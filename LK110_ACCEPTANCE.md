@@ -1,25 +1,26 @@
 # LK110 combined Keycloak and guest read acceptance
 
-Delivered against merged `main` commit `327992b94149bb011e0c409d0bda5ace30ce2a1f`.
+The original implementation was based on `327992b94149bb011e0c409d0bda5ace30ce2a1f`.
+LK110 and its repairs are now merged to `main` by user confirmation (2026-11-28).
 **All ten real laptop acceptance cases passed (2026-11-28), including successful
 recovery, release compilation and final lab restoration.**
 This overlay does not enable live executable or boot admission.
 
-## Apply and run
+## Reproduce the accepted gate
 
-Extract the documentation overlay into the repository root.
-`LK110_ACCEPTED_DOCS_FILES.json` records the changed document hashes against the
-latest supplied archive. The accepted runtime source is unchanged by this overlay.
-It contains no credentials, lab state, build output or Python caches.
+Use the merged checkout and an existing private disposable Keycloak lab. If an
+interrupted run left `bridge-recovery.json`, recover it before starting another
+run using the conditional recovery instructions below. The accepted run already
+restored its lab; it needs no further recovery.
 
 From the repository root:
 
 ```bash
 bash scripts/check-anka110-keycloak-bridge.sh --python-only
 
-python3 scripts/keycloak/lab.py resume --state target/keycloak-preflight-01
+python3 scripts/keycloak/lab.py resume --state target/keycloak-bridge-01
 
-bash scripts/check-anka110-keycloak-bridge.sh --real target/keycloak-preflight-01
+bash scripts/check-anka110-keycloak-bridge.sh --real target/keycloak-bridge-01
 
 cargo test --release --locked --lib -- --test-threads=1
 ```
@@ -103,7 +104,7 @@ journal remains, run:
 
 ```bash
 python3 scripts/keycloak/bridge_acceptance.py recover \
-  --state target/keycloak-preflight-01
+  --state target/keycloak-bridge-01
 ```
 
 A recovery conflict must be resolved explicitly; the driver does not overwrite
@@ -193,7 +194,8 @@ on the laptop; live and boot admission remain disabled.
 <a id="delivery-refresh-retry"></a>
 #### Recover the existing lab and retry
 
-Apply `anka110-keycloak-delivery-refresh-fix.zip` from the repository root, then run:
+The delivery-refresh repair is merged. For an interrupted run with a remaining
+`bridge-recovery.json`, run from the repository root:
 
 ```bash
 python3 scripts/keycloak/bridge_acceptance.py recover \
@@ -261,4 +263,23 @@ neither controls Keycloak nor requires runtime administrator access.
 The prior full-suite result is **2080 passed, 0 failed, 22 ignored in 412.20s**.
 This focused gate did not rerun that suite. The 22.64s value is compilation time,
 not credential/read latency. No new profiling result or Kleis witness count is
-claimed. Commit/PR/merge status remains separate from acceptance evidence.
+claimed. The developer subsequently confirmed LK110 merged to `main` (2026-11-28).
+Merge confirmation is separate from the test evidence above.
+
+
+## Work after this milestone
+
+The [current roadmap](DESIGN_NOTES.md#boot-then-compiler-plan) prioritizes trusted
+boot readiness, enrollment and one-use attempt consumption through final workload
+admission. Guest compiler enrichment follows boot completion. Remote TLS storage,
+production provider registration and concrete native bootstrap remain separately
+specified obligations. No further repair or acceptance rerun is required solely
+because these documentation summaries changed.
+
+
+The following BR110 readiness contract passed on the laptop through Podman:
+239 positive / 239 hostile disproofs and nine runner checks. Its [hosted readiness
+adapter](scripts/boot/README.md) subsequently passed Rust/compiled CLI acceptance:
+20 focused Rust tests, five CLI checks, twenty Python checks and nine runner checks.
+The latest full-suite result is 2100/0/22 in 411.82s; see [BR110 acceptance](BR110_ACCEPTANCE.md). It does not change LK110's accepted runtime path, register production
+storage/attempt/recovery suppliers or enable boot.

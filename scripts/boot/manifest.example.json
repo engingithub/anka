@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "installation": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scope": "0000000000000000000000000000000000000000000000000000000000000000",
+  "revision": 1,
+  "platform": "hosted",
+  "profile": "online",
+  "clock": "host-monotonic-seconds+unix-seconds",
+  "closure_policy": "operator-reviewed-host-closure-v1",
+  "timeout_seconds": 300,
+  "age_seconds": 300,
+  "work": 25,
+  "max_reply_bytes": 16384,
+  "files": [
+    {
+      "id": "runtime",
+      "path": "/replace/with/canonical/anka",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uid": 0,
+      "private": false
+    },
+    {
+      "id": "python",
+      "path": "/replace/with/canonical/python3",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uid": 0,
+      "private": false
+    },
+    {
+      "id": "openssl",
+      "path": "/replace/with/canonical/openssl",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "uid": 0,
+      "private": false
+    }
+  ],
+  "roles": [
+    {
+      "role": "runtime",
+      "supplier": "pinned-host-runtime-v1",
+      "files": [
+        "runtime"
+      ]
+    },
+    {
+      "role": "helpers",
+      "supplier": "pinned-python-worker-v1",
+      "files": [
+        "python"
+      ]
+    },
+    {
+      "role": "crypto",
+      "supplier": "pinned-openssl-v1",
+      "files": [
+        "openssl"
+      ]
+    },
+    {
+      "role": "clocks",
+      "supplier": "host-clock-pair-v1",
+      "files": []
+    },
+    {
+      "role": "entropy",
+      "supplier": "host-entropy-v1",
+      "files": []
+    },
+    {
+      "role": "credentials",
+      "supplier": "private-file-credentials-v1",
+      "files": []
+    },
+    {
+      "role": "local_policy",
+      "supplier": "deny-only-local-policy-v1",
+      "files": []
+    },
+    {
+      "role": "network_tls",
+      "supplier": "keycloak-https-v1",
+      "files": []
+    },
+    {
+      "role": "external_identity",
+      "supplier": "keycloak-client-v1",
+      "files": []
+    },
+    {
+      "role": "artifact_service",
+      "supplier": "unsupported-v1",
+      "files": []
+    },
+    {
+      "role": "attempt_service",
+      "supplier": "unsupported-v1",
+      "files": []
+    },
+    {
+      "role": "persistent_recovery",
+      "supplier": "unsupported-v1",
+      "files": []
+    }
+  ],
+  "identity": null
+}

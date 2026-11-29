@@ -5,7 +5,22 @@ files in this directory. It implies neither Unix `/etc` semantics nor automatic
 filesystem access, credential discovery or runtime authority.
 
 An installation recognizes one explicitly configured trust anchor in the Phase
-10.9 model. No identity protocol or credential encoding has been selected; OIDC
-is not an architectural requirement. Recognition, grants and boot admission are
+10.9 model. The hosted KC110/LA110/LK110 profile now uses Keycloak with RS256
+verification and TLS/certificate-bound holder evidence; this does not make OIDC
+an ISA or Kernel requirement. Recognition, local grants and boot admission are
 separate decisions. This directory does not yet implement persistent installation
 configuration or login. See [DN-72](../../DESIGN_NOTES.md#dn72-status).
+
+Installation credentials and trust configuration belong to the trusted bootstrap,
+not ambient guest configuration discovery. [Boot readiness and enrollment](../../DESIGN_NOTES.md#boot-then-compiler-plan)
+are the next priority before broad guest compiler enrichment. Keycloak
+administration stays external, and one-use boot freshness requires a separately
+retained consumption mechanism.
+
+The [BR110 formal readiness contract](../../DESIGN_NOTES.md#boot-readiness-contract)
+is laptop-validated, and its hosted diagnostic command passed laptop Rust/CLI
+acceptance. The [hosted manifest](../../scripts/boot/README.md) is
+explicit trusted-launcher configuration outside this guest directory; no ambient
+`/etc` search or guest credential discovery is added. Installation provisioning,
+production supplier registration and native readiness remain work. Missing suppliers
+deny; no diagnostic report can authorize boot or consume an attempt.

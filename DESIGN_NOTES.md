@@ -9,7 +9,8 @@ the project's purpose and development entry points. Architectural decisions
 and future directions belong in these documents rather than separate root notes.
 
 For current work, start with [DN-72: authority and persistence status](#dn72-status)
-and the [KC110 Keycloak adapter contract](#keycloak-adapter-contract). Accepted
+and the [boot-then-compiler plan](#boot-then-compiler-plan). The real hosted
+credential chain is [accepted and merged](#keycloak-guest-acceptance). Accepted
 restart evidence remains in [RR110](#stored-restart-runtime). For the closed rebuild, see the
 [DN-71 status table](#dn71-status) and [final 10.8 evidence](#phase-108-final-evidence).
 DN-1 through DN-71 and the detailed DN-72 entries retain decisions and test results
@@ -10097,7 +10098,8 @@ unrestricted heap sharing, durable artifact storage, arbitrary legacy-C
 compatibility, hardware DMA, SMP and timing/cache guarantees. R1/C1 do not
 depend on completing these directions. The existing single trust-anchor
 direction gains no new implementation scope at this checkpoint. DN-72 now
-records the technology-neutral authority plan; no protocol is selected.
+records the technology-neutral authority plan; the later KC110 hosted profile
+selects its concrete protocol without making it an ISA requirement.
 
 
 ### R1 — Protected local-frame initialization refinement (2026-10-26)
@@ -13523,13 +13525,11 @@ or silently widen its accepted language profile.
   test zero, positive/negative operands, nested expressions, width boundaries,
   and pointer rejection in both compiler paths.
 
-**Bounded closure priority after the regression fixes:** formalize typed socket
-copying into private protected buffers (endpoint/process incarnation, RX/TX
-rights, short reads/writes, EOF, cancellation/close, quotas, stale notifications
-and drain-before-reuse); implement the protected network service rebuild and
-real NIC-to-HTTP-to-NIC response; run remaining real and full regression gates.
-The compiler ergonomics items above are explicit future work. Metal/FPGA work
-remains separate from Phase 10.8 acceptance. No new phase is inserted.
+The typed-socket/private-buffer and protected NIC-to-HTTP closure work that
+originally preceded this backlog is complete within Phase 10.8's accepted scope.
+The six compiler gaps remain open. The updated priority is [boot completion first,
+then compiler enrichment](#boot-then-compiler-plan); this does not reopen Phase 10.8.
+Metal/FPGA implementation remains a separate target-dependent effort.
 
 ### S1 — Typed socket ingress and egress (2026-11-02)
 
@@ -13797,12 +13797,14 @@ This documentation update did not rerun or extend the accepted gates.
 
 <a id="dn72-status"></a>
 
-### Current status — KC110/SA110/AC110 and LG110 formal merged; LG110 runtime accepted and merged
+### Current status — LK110 real credential/guest/file path accepted and merged
 
 **Phase 10.8 is closed and merged. Within Phases 10.9–10.10, bounded artifact
 persistence, guest download, stored launch, independent restart and the SC110
-performance checkpoint are accepted and merged. The broader phases remain open
-pending production identity, enrollment, boot and deployment integration.**
+performance checkpoint are accepted and merged. LG110/LA110 local authority and
+hosted verification, LT110 localhost transport, and the ten-case LK110 real
+Keycloak/guest/file witness are also accepted and merged. The broader phases
+remain open for production admission, enrollment, boot and deployment integration.**
 The protected virtual-NIC service can answer `/alive`. The persistence binder
 below governs a different service: accepting E8 does not authenticate HTTP
 requesters or authorize boot.
@@ -13823,7 +13825,7 @@ requesters or authorize boot.
 | Stored retrieval / live launch | SL110 foundation: 49 positive / 56 hostile explicitly disproved. [SR110 refinement](#stored-retrieval-launch): 92 positive / 78 hostile explicitly disproved locally. SR110 R1 accepted: 20 focused Rust tests passed in 7.20s. [AR110 read protocol](#artifact-read-protocol) formal gate passed: 117 positive / 98 hostile. AR110 Rust read codec/client and host TCP path accepted: 23 focused + 24 compatibility tests passed. [GD110 guest download](#guest-artifact-download) formal gate: 174 positive / 149 hostile explicitly disproved. GD110 retrieval and SR110 R2 fresh live admission are accepted and merged to main (user confirmation, 2026-11-18): 11 focused live-admission tests and the real witness passed (84.35s); full library suite: 1,935 passed, 0 failed, 19 ignored (307.91s). The subsequent bounded restart acceptance is recorded below. |
 | RR110 independent restart | [Composition gate](#stored-restart-contract): 234 positive / 192 explicitly disproved hostile witnesses. [Runtime acceptance](#stored-restart-runtime): 14 focused tests passed in 4.21s; real CC2/socket/NIC/file restart witness passed in 92.13s. Service-only, guest-only and combined restart cases launch the retained target to exit 42 without recompilation. |
 | SC110 full release library regression (historical) | SC110 laptop log reviewed 2026-11-22: **1,964 passed, 0 failed, 20 ignored, 0 measured, 0 filtered out in 267.06s**. All 15 focused cases and the separately selected real GD110/SR110/RR110 witnesses also passed (70.30s/69.50s/69.53s). Ignored tests are not all claimed as executed. |
-| Integration status | RR110 and profiling/SC110 are accepted and merged. The user also confirmed KC110 preflight merged after 201/201 formal witnesses, 40 Python checks, the Rust binary build and all 14 real Keycloak lab cases. No new full Rust suite is claimed for KC110. SA110 formal gates are developer-confirmed (185 positive / 185 hostile disproofs). SA110 passed 33/33 focused Rust tests; AC110 passed 15/15 focused Rust tests, 56/56 formal witnesses, 21 new Python checks plus 40 regressions, and the real Podman probe. Both are merged by user confirmation. That checkpoint’s full suite passed 2012 tests, with 0 failures and 20 ignored. LG110 formal checks passed on the developer laptop (264 positive / 264 hostile disproofs) and were merged by user confirmation. Its bounded Rust owner/evidence interface passed 38/38 focused tests and 33/33 SA110 regressions; the latest full suite passed 2050/0/20 in 267.41s; runtime is merged to main (user confirmation, 2026-11-27). LA110 hosted adapter is accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness and full suite 2080/0/21); real-path integration, live use, enrollment, boot authorization and installation remain open. |
+| Integration status | RR110 and profiling/SC110 are accepted and merged. The user also confirmed KC110 preflight merged after 201/201 formal witnesses, 40 Python checks, the Rust binary build and all 14 real Keycloak lab cases. No new full Rust suite is claimed for KC110. SA110 formal gates are developer-confirmed (185 positive / 185 hostile disproofs). SA110 passed 33/33 focused Rust tests; AC110 passed 15/15 focused Rust tests, 56/56 formal witnesses, 21 new Python checks plus 40 regressions, and the real Podman probe. Both are merged by user confirmation. That checkpoint’s full suite passed 2012 tests, with 0 failures and 20 ignored. LG110 formal checks passed on the developer laptop (264 positive / 264 hostile disproofs) and were merged by user confirmation. Its bounded Rust owner/evidence interface passed 38/38 focused tests and 33/33 SA110 regressions; the LG110 checkpoint full suite passed 2050/0/20 in 267.41s; runtime is merged to main (user confirmation, 2026-11-27). LA110 hosted adapter is accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness and full suite 2080/0/21); LK110 passed all ten real credential/guest/file cases and is merged (2026-11-28). Latest reported full suite: 2100/0/22 in 411.82s at BR110 hosted acceptance (2026-11-29), with 20 focused Rust and five compiled CLI checks also passing; BR110 merge is not yet confirmed. Production live use, enrollment, boot authorization and installation remain open. |
 
 E7/E8 are merged to main. The 148-test E10 run includes E8’s tests; it is a
 persistence reference result, not a whole-system regression.
@@ -13846,10 +13848,11 @@ and cannot amplify its scope. An anchor relationship does not imply an online
 query for every memory operation; evidence lifetime and revalidation boundaries
 must be defined explicitly.
 
-No protocol, credential format, cryptographic suite, certificate hierarchy,
-transport or hardware identity representation is chosen here. Earlier OIDC
-consideration remains a candidate, not a requirement. Formalizing the semantic
-contracts comes before choosing or implementing their concrete evidence format.
+The original T1/T2 model is protocol-neutral. The later KC110/LA110/LK110 hosted
+profile now selects Keycloak, RS256 token verification, TLS and certificate-bound
+holder evidence. Those adapter choices are not ISA/Kernel requirements or a native
+hardware identity specification. See the [selected profile](#keycloak-adapter-contract)
+and [external identity/local authority boundary](#external-identity-local-authority).
 
 ### Identity and authority vocabulary
 
@@ -17290,7 +17293,7 @@ The KC110 adapter contract is developer-confirmed in the [agreed plan](#post-rr1
 Bounded CLI preflight, its binary build and all real Keycloak acceptance cases
 have passed and merged. SA110 formal gates also passed on the laptop. Its bounded
 Rust coordinator passed 33/33 focused tests. AC110 passed 15/15 focused Rust and
-the real Podman probe; the latest full suite passed 2012/0/20, and both slices are
+the real Podman probe; that checkpoint full suite passed 2012/0/20, and both slices are
 merged. The [LG110 formal contract](#local-grant-contract) is accepted and merged;
 its [bounded runtime](#local-grant-runtime) is accepted on the laptop with runtime merged to main (user confirmation, 2026-11-27);
 live-use integration, enrollment and boot authorization follow.
@@ -17541,10 +17544,11 @@ is implemented by this documentation change.
 | 2 — accepted and merged | SC110 formal, focused/full/real Rust checks and fresh laptop measurements accepted. Median rebuild/restart workload times reduced 19.8%/17.6%. Preserve both sessions and recording caveats; user confirmed profiling/SC110 merged to `main`. |
 | 3a — KC110 accepted and merged | 201 positive / 201 hostile disproofs, 40 Python checks, Rust binary build and all 14 real Keycloak cases passed on the laptop; user confirmed merge. Diagnostic success supplies no live operation or boot authority. |
 | 3b — SA110 accepted and merged | 185 positive / 185 hostile disproofs and 33/33 focused Rust. Preserve local ordering; explicitly refine the original external-control assumption before live use. |
-| 3c — AC110 accepted and merged | Administrative test harness only. 56/56 formal, 21 new Python checks plus 40 regressions, 15/15 focused Rust and real Podman probe passed. Latest full suite 2012/0/20. No live authority. |
-| 3d — LG110 formal merged; runtime accepted and merged | [Local grant contract](#local-grant-contract): developer-confirmed 264 positive / 264 hostile disproofs. Bounded owner/evidence interface accepted: 38/38 focused Rust, 33/33 SA110 regressions and full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27). LA110 below delivers the hosted adapter and holder-proof codec, now accepted and merged by user confirmation. LT110 follows with the hosted bridge; laptop acceptance passed (11 focused tests, real guest witness and full suite 2080/0/21). Real CC2/socket/NIC/file acceptance precedes live admission. No Keycloak administration prerequisite. |
+| 3c — AC110 accepted and merged | Administrative test harness only. 56/56 formal, 21 new Python checks plus 40 regressions, 15/15 focused Rust and real Podman probe passed. Checkpoint full suite 2012/0/20. No live authority. |
+| 3d — LG110 formal merged; runtime accepted and merged | [Local grant contract](#local-grant-contract): developer-confirmed 264 positive / 264 hostile disproofs. Bounded owner/evidence interface accepted: 38/38 focused Rust, 33/33 SA110 regressions and full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27). LA110 below delivers the hosted adapter and holder-proof codec, now accepted and merged by user confirmation. LT110 follows with the hosted bridge; laptop acceptance passed (11 focused tests, real guest witness and full suite 2080/0/21). LK110 passed all ten real credential/CC2/socket/NIC/file cases and is merged. Production live admission remains separate. No Keycloak administration prerequisite. |
 | 4 | Specify and validate the [boot dependency inventory/readiness gate](#boot-dependency-readiness), then implement installation enrollment and boot authorization with explicit machine-credential provisioning, authenticated trust selection and externally retained attempt consumption. Specify rollback/crash/retry behavior and verify the platform-independent flow in the emulator. |
 | 5 | Build the installation wizard on the tested CLI enrollment/recovery operations. Implement the native/FPGA bootstrap adapter when a concrete hardware target determines firmware, key storage and communication facilities. |
+| 6 — after boot completion | Enrich the guest compiler using the compatibility backlog, useful guest applications, better diagnostics and explicit libraries/headers. Preserve fixed-point and protected ABI evidence; see the updated sequence below. |
 
 Performance work is measurement first. Investigate clear consequential hotspots;
 do not turn it into an open-ended optimization prerequisite for authentication.
@@ -17558,8 +17562,8 @@ reductions are 19.8%/17.6%. Detailed phase timers and whole-workload allocation
 counts remain unmeasured. No further optimization is required before the identity
 contract work; the user has confirmed the profiling/SC110 merge.
 
-**Keycloak's role.** Keycloak is the intended first deployed identity and
-authorization provider. Its product/protocol choices belong in an adapter, not
+**Keycloak's role.** Keycloak is the selected first external identity provider. Anka64 owns its local
+authorization policy and grants. Its product/protocol choices belong in an adapter, not
 the ISA or Kernel/Fabric contract. The adapter must validate issuer, audience,
 credential authenticity/possession, validity and current permission evidence and
 bind them to Anka's exact installation, artifact generation, operation and live
@@ -18653,11 +18657,11 @@ changed issuer/subject/holder/scope, local revocation racing evidence refresh,
 stale incarnation, replay, budget exhaustion and denied suffix/final delivery.
 Use SA110's local ordering machinery where its contract remains applicable.
 
-The formal gate is accepted and merged. The first bounded owner/evidence interface
-is delivered below; concrete ordinary-client adapter and local-grant integration
-follow its acceptance. The developer will compile and test Rust on the laptop. Use AC110's
-privileged lab fixture only to generate remote changes for acceptance, and test
-the real CC2/typed-socket/NIC/file path before enabling fresh live admission.
+The formal gate and bounded owner/evidence interface are accepted and merged.
+LA110/LT110/LK110 subsequently passed and merged the ordinary-client adapter,
+local-grant transport and real credential/CC2/typed-socket/NIC/file composition.
+AC110's privileged lab fixture is only for remote changes during testing.
+Production live admission remains a separate gate.
 No production admin credential or Keycloak policy-inspection step belongs in that
 runtime path. Enrollment, external one-use boot-attempt consumption, installation,
 guest file CRUD, threads/SMP and native bootstrap remain separate planned work.
@@ -18896,22 +18900,18 @@ checks, **not Rust compilation or test execution**. Subsequent developer laptop 
 then the full suite (2050/0/20, 267.41s). Intentional unwind diagnostics are expected
 and their tests passed. The 20 ignored witnesses were not run by that full-suite
 command. Runtime acceptance and merge are complete by user confirmation (2026-11-27).
-Real adapter integration remains open.
-
-**Follow-up:** LA110 below delivers hosted token/query verification, staging and
-full holder-proof encoding, binding proofs to a trusted transport-supplied channel.
-Its Rust acceptance remains pending. Next acquire the actual authenticated channel
-binding, register the selected local trust domain and connect the owner to existing
-Kernel/Fabric/storage checks. Prove the real CC2/typed-socket/NIC/file path under positive, outage, expiry,
-observed negative and local-revocation cases before enabling fresh live admission.
-Use privileged AC110 credentials only in the disposable test fixture to provoke
-remote changes. Do not broaden runtime access to Keycloak Admin REST.
+LA110's hosted verifier and holder-proof encoding, LT110's transport and LK110's
+real credential/guest/file composition are now accepted and merged. The retained
+grant survives socket closure through final E11 validation. Production provider
+registration and live/boot admission remain separate gates.
 
 <a id="boot-dependency-readiness"></a>
 
 ### Trusted boot dependency inventory and readiness plan (2026-11-24)
 
-**Planned; no native boot path or readiness command is implemented here.** Boot
+**BR110's formal contract is laptop-validated and its hosted diagnostic command
+is implemented below and laptop-accepted. The native boot path and
+production boot admission remain unimplemented.** Boot
 code precedes guest C compilation and workload admission, but still needs trusted
 communication, verification and platform services. The hosted prototype already
 uses Rust/Python/OpenSSL and host services. A native/FPGA implementation must
@@ -18946,7 +18946,8 @@ versions/build provenance, configuration, keys, endpoints, permissions, clocks,
 storage and failure modes used by the hosted path. For each dependency record a
 native supplier or a remaining gap. A future readiness gate must fail closed on
 missing/untrusted inputs, unavailable identity service in the online profile,
-clock failure, insufficient budget and failed/uncertain attempt consumption.
+clock failure and insufficient budget. The later boot-admission gate must handle
+failed/uncertain attempt consumption independently of readiness.
 Exercise crash/retry and cloned/rolled-back installation cases independently of
 ordinary token validation. Do not silently substitute cached diagnostic success
 or an offline profile; offline boot policy requires a separate explicit contract.
@@ -19068,18 +19069,11 @@ mismatch, retained accounting, replay, local revocation, preparation clock rollb
 nonreading subprocesses and descendants holding stdout. Rust syntax parsing and
 mock gate-routing checks are static tooling checks, not Rust acceptance.
 
-No real Podman or CC2/typed-socket/NIC/file execution was run for LA110. Existing
-standalone preflight/control CLI behavior stays diagnostic and live/boot false.
-This slice does not register a new authority domain in E9/E11 or expose an
-installation CLI; the trusted mapping/profile constructor supplies the internal
-bindings only. LT110 below now delivers the first hosted transport/read-provider
-connection and a private-fixture guest/file witness. Combined real-credential
-acceptance remains required with explicit local
-trust registration, holder signing/channel acquisition, positive use, outage,
-expiry, observed inactive and local revocation before live admission. Preserve all
-Kernel/Fabric/permit/content checks at each fragment and final delivery. AC110's
-privileged credentials remain disposable test-fixture inputs only.
-
+LA110's initial delivery did not run real Podman/CC2 acceptance. Subsequent
+laptop acceptance and merge are confirmed. LT110 then supplied the hosted bridge,
+and LK110 passed and merged the real token/holder/grant/CC2/socket/NIC/file/E11
+composition. The runtime still requires explicit trusted transport selection and
+local grant registration; production live/boot admission remains disabled.
 
 <a id="local-transport-runtime"></a>
 ### LT110 — hosted localhost read bridge (2026-11-28)
@@ -19175,7 +19169,7 @@ Rust, preventing empty-filter success. The existing 264/264 LG110 formal contrac
 unchanged; LT110 refines its existing-operation gate with a scoped read projection.
 This delivery adds no new Kleis acceptance claim or full-suite count.
 
-**Next acceptance work before live admission:** connect the ordinary-client real
+**Original follow-up, now accepted by LK110 below:** connect the ordinary-client real
 Keycloak observation/holder workflow to this hosted bridge and the final guest-side
 E11 read/content provider, rather than treating separate Python and private-fixture
 Rust tests as one end-to-end credential witness. Exercise positive use, outage within
@@ -19187,8 +19181,9 @@ no installation or live-admission CLI is added by LT110.
 <a id="remote-storage-tls-plan"></a>
 ### Planned follow-up — remote TLS storage transport
 
-After hosted acceptance, specify the remote transport in Kleis before implementing
-it. Provision storage-server trust and holder credentials separately; authenticate
+Hosted LK110 acceptance is complete and merged. Specify the remote transport in
+Kleis before implementing it, sequencing it with the selected boot/deployment
+profile's transport needs. Provision storage-server trust and holder credentials separately; authenticate
 the configured server and actual client holder, and derive the binding from the
 actual authenticated TLS session. A peer-selected nonce or endpoint address cannot
 substitute for that binding. Carry full range, grant, runtime/incarnation and
@@ -19291,9 +19286,9 @@ the subsequent separate formal-first transport task in the recorded plan.
 
 **Status: all ten real laptop acceptance cases passed (2026-11-28).** The release
 test executable compiled and the driver reported acceptance after recovery, exact
-witness execution and restoration. LT110 is merged by user confirmation; no LK110
-merge is inferred. This is a bounded test embedding, not a production admission
-CLI. The previous full-suite result remains 2080 passed / 0 failed / 22 ignored.
+witness execution and restoration. LT110 and LK110 are merged to `main` by user
+confirmation (LK110: 2026-11-28). This is a bounded test embedding, not a production
+admission CLI. The previous full-suite result remains 2080 passed / 0 failed / 22 ignored.
 
 The new test-only `read_bridge/acceptance.rs` embedding verifies actual Keycloak
 observations through LA110, signs and independently verifies canonical holder
@@ -19336,7 +19331,8 @@ The repair's 80 Python checks passed in the delivery workspace. On the laptop,
 passed. No new Kleis model/count or production authority semantics are introduced;
 LG110's accepted 264 positive / 264 disproved hostile witnesses remain the formal
 baseline. This supplies the bounded hosted credential-chain acceptance evidence;
-remote TLS storage remains the next separate Kleis-first transport task.
+remote TLS storage remains a separate Kleis-first transport task. The immediate
+major priority is the boot milestone, followed by guest compiler enrichment.
 Live executable admission, boot-attempt consumption and native suppliers retain
 separate prerequisites. See the final acceptance record below.
 
@@ -19416,5 +19412,294 @@ The uploaded terminal output confirms successful journal recovery, **16/16 drive
 checks**, release compilation, and **all ten real Keycloak/CC2/E11/file cases**.
 The driver printed `LK110 accepted; live and boot admission remain disabled.`
 This supersedes the earlier same-day TLS and first-positive-case failure checkpoints.
-No fresh full-suite or performance result is claimed, and no LK110 merge is assumed.
+LK110 is merged to `main` by developer confirmation (2026-11-28).
+No fresh full-suite or performance result is claimed.
 See [case results, evidence filename and acceptance limits](LK110_ACCEPTANCE.md#laptop-acceptance).
+
+
+<a id="boot-then-compiler-plan"></a>
+### Agreed priority — complete boot, then enrich the guest compiler (2026-11-28)
+
+**User decision after LK110 merge:** finish the booting items, then make the guest
+compiler the next major development focus. This orders the existing plan; it does
+not claim boot, a wizard, native execution or new language support is implemented.
+
+The first bounded task, the trusted boot dependency/readiness contract, is now
+[BR110](#boot-readiness-contract). Its laptop gate passed 239 positive and 239
+explicit hostile disproofs through Podman, with nine runner checks. The hosted
+readiness adapter is implemented and passed laptop Rust/compiled CLI acceptance. T1/T2, RR110, LG110 and the
+[dependency inventory](#boot-dependency-readiness) remain its composition baseline. Inventory the actual hosted Rust/Python/OpenSSL binaries,
+libraries, configuration, clocks, entropy, credentials, endpoints and persistent
+state. Record provenance, authority and failure behavior for each dependency, plus
+its native supplier or explicit remaining gap. A readiness result is not boot
+permission and cannot be reused as a saved authority receipt.
+
+| Work | Required completion evidence |
+| --- | --- |
+| Bootstrap readiness and custody | Missing/untrusted dependencies, unset/rolled-back time, insufficient resources and unavailable required services deny. Trusted bootstrap can operate before guest compilation or workload admission. |
+| Installation enrollment and recovery | Authenticated trust and machine-credential provisioning; explicit storage, rotation/recovery and local principal/grant policy. Personal login is separate from unattended machine boot. |
+| Boot permission and one-use attempt | Bind installation, boot scope and selected artifact; atomically retain/consume an attempt outside the rollback domain or detect rollback under the declared threat model. Define exact retry, uncertain completion and crash reconciliation. Keycloak token validity and Podman state are insufficient. |
+| Final workload admission | Retrieve and validate bytes/dependencies, then enforce current boot/read/execute authority and Kernel accounting at the defined admission boundary. End-to-end restart/crash/replay/rollback/denial tests precede enabling production admission. |
+| Installation experience | Build wizard operations on already tested enrollment/recovery interfaces. Users should not need to paste boot tokens manually. Online and offline policies are explicit separate profiles. |
+| Native target refinement | Identify and validate concrete trusted loader, clock, entropy, key custody, storage, crypto and communication providers when a hardware target is selected. Hosted boot acceptance does not establish bare-metal acceptance. |
+
+Remote TLS storage remains a separate Kleis-first task. The boot profile must say
+which transport it depends on; a hosted localhost acceptance is not evidence for
+remote TLS. Keycloak remains externally administered; Anka64 neither inspects its
+internal policy nor requires runtime administrator credentials.
+
+**After the boot milestone:** use real guest application needs to prioritize the
+six open [compiler compatibility items](#toolchain-compatibility-backlog): comments,
+short-circuit logical operators, source-order-independent `main`, subscripting,
+unary minus and `>`/`>=`. Improve diagnostics, explicit headers and reusable guest
+libraries alongside that work. No complete ISO C/libc or Unix ABI is implied.
+Every change must preserve CC2 fixed-point closure, protected pointer/lifetime and
+module evidence, publication/execute separation, and finite resource accounting.
+Review and extend Kleis lexical/lowering/ABI/authority contracts where affected;
+require focused positive/hostile tests, the real fixed point and affected service
+witnesses. Optimize generated code only against measured guest workloads.
+
+Guest file CRUD and threading/SMP remain separate OS contracts. Compiler support
+can expose those interfaces as they become available; it does not itself implement
+persistent namespaces, file deletion, shared-memory synchronization or thread
+authority. The [CRUD plan](#guest-file-crud-plan) and threading survey retain scope.
+
+### Documentation consistency review (2026-11-28)
+
+Reviewed all 16 Markdown files in `Archive(20261128-163627).zip`, including every
+README and the profiling results template. Current summaries now record LK110's
+accepted ten-case path and confirmed merge, retain the latest reported full-suite
+count (2080/0/22), and distinguish historical fixture results from real credentials
+and production boot admission. Userspace guides no longer describe RR110 as
+uncommitted or identity protocol selection as absent. The roadmap now explicitly
+prioritizes boot completion before compiler enrichment. Historical checkpoint
+counts remain dated evidence, not new test runs. The blank profiling template
+remains unchanged. No runtime source, Rust build/test, formal gate or new measurement
+is part of this documentation update.
+
+
+<a id="boot-readiness-contract"></a>
+### BR110 — trusted boot dependency readiness contract (2026-11-29)
+
+**Formal acceptance:** `anka110_boot_readiness.kleis` and its hostile pair passed
+**239 positive witnesses and 239/239 explicit disproofs**, with nine runner checks,
+on the developer laptop through the corrected Linux AMD64 Podman runtime
+(2026-11-29). The hosted Rust owner/diagnostic implementation is delivered below;
+no Rust compilation/tests were performed in the delivery environment. Subsequent
+laptop runtime acceptance passed the 20 focused Rust tests and five compiled CLI
+checks; the full suite passed 2100/0/22 in 411.82s. The formal gate itself does not
+run Rust. Native boot acceptance and BR110 merge are not claimed.
+
+This slice refines the inventory/readiness portion of the boot roadmap. T1 already
+separates identity from permission; T2 requires enrolled/current boot evidence and
+an independently fresh attempt; RR110 exercises bounded stored restart; LG110 owns
+bounded local identity/grant evidence. BR110 imports only T1's verdict vocabulary
+and adds no axioms. It does not reinterpret `b109_admit`, synthesize RR110 freshness,
+or issue an LG110 grant. It frames `boot` and `consumed` state on every transition.
+They are abstract externally owned state markers, not a new durable boot format.
+
+#### Twelve dependency roles and actual supplier inventory
+
+The inventory is an authenticated, immutable, complete manifest of **exactly twelve
+ordered roles**. A supplier may implement more than one role, but every role needs
+its own verified manifest entry and observation. Identity and measurement fields
+are opaque equality handles for complete records, never truncated hashes. The
+future runtime must bind them to exact canonical manifests and full measurements.
+A source path or version string alone is not proof of executable provenance.
+
+| Slot | Required role | Current hosted facilities and remaining gap | Native/FPGA obligation |
+| --- | --- | --- | --- |
+| 1 | Trusted bootstrap/runtime | Built Rust runtime, Cargo inputs and launch environment. Authenticate the actual executable, configuration and dependency closure; no bootstrap installation mechanism yet. | Trusted loader/image and authenticated update/recovery chain. |
+| 2 | Bounded helper execution | `adapter/process.rs` uses `python3 -I`, private pipes and a nonrenewable deadline; helpers are found in the build checkout. Inventory Python, its standard-library/import closure, helpers and process supervision. Copying only the Rust executable is insufficient. | Bounded pre-admission execution, cancellation, memory and watchdog services; Python itself is not required. |
+| 3 | Cryptographic verification/signing | `preflight.py`, `adapter.py` and `holder.py` use Python SSL and OpenSSL RSA/SHA-256 operations. Pin actual binaries/libraries, loader configuration and approved algorithm policy. | Validated crypto implementation with protected signing-key access. |
+| 4 | Trusted clock pair | `HostClock` uses monotonic `Instant` and wall `SystemTime`. Establish trusted clock domain/units, initialization, high-water marks and suspend/rollback policy. | Trusted monotonic and wall sources and startup/rollback handling. |
+| 5 | Entropy | Existing host entropy supplies random session/channel values. Verify an initialized trusted supplier and failure behavior before challenge/key operations. | Validated entropy source available before guest admission. |
+| 6 | Machine credentials and custody | Private profile/config/token/certificate/key files and bounded regular-file reads exist. Production enrollment, key provisioning, rotation and recovery remain gaps. | Protected credential storage and an authenticated provisioning/recovery path. |
+| 7 | Trust and local policy configuration | Explicit issuer/audience/client/holder, principal mapping, local scope/grant and artifact policy. Authenticate the complete selected configuration and revision; runtime installation management remains open. | Authenticated trust/configuration storage and authorized local policy updates. |
+| 8 | Network, endpoint resolution and TLS | Host sockets and Python SSL verify the configured HTTPS endpoint. Pin endpoints, CA/name/holder policy and DNS only where required. Host and helper TLS implementations are explicit dependencies. | Trusted NIC/driver/transport/TLS facilities or an explicitly trusted platform service. |
+| 9 | External identity availability | Keycloak JWKS/introspection using ordinary client access, independently verified by LA110. LK110 real composition is accepted; availability/identity evidence is not local permission. | Reach/verify the selected external service. No need to run Keycloak or Podman inside Anka64. |
+| 10 | Artifact retrieval service | LT110 owns hosted localhost TCP endpoints; LK110 verifies real credential/read/content composition and reopened files. Production provider registration remains open; remote TLS storage is separately planned. | Explicitly authenticated selected storage transport and protected byte custody. |
+| 11 | Independent boot-attempt service readiness | **Missing production supplier.** T2/RR110 fixtures and the lab recovery journal do not provide rollback-resistant consumption. A read-only readiness probe must not reserve or consume an attempt. | Independently retained/rollback-detecting authority under the declared threat model; consumption and crash reconciliation require their own contract. |
+| 12 | Persistent state and recovery facilities | Host file backend and bounded restart exist. Pin path/object identity, ownership, durability/recovery policy and storage trust; whole-machine installation recovery remains open. | Trusted storage/durability and recovery suppliers with explicit rollback domain. |
+
+For each role the deployment manifest must record the selected implementation and
+full transitive dependency closure, provenance/build identity, platform, measurement,
+configuration, key/endpoint handles, required permissions, budgets, validation
+procedure and failure behavior. Do not record private key or token contents in
+shareable reports. `BR110Need.selected = Valid` means a trusted validator established
+membership of that exact entry at that exact slot in the selected manifest;
+`independent = Valid` means its dependency closure does not require running the
+unadmitted guest/compiler/workload. These verdicts are trusted refinement inputs,
+not self-reported flags accepted from a user, child process or network peer.
+
+This inventory records facilities and gaps, not an assertion that the current host
+satisfies all roles. Until slot 11 and other selected deployment gaps have genuine
+suppliers, a runtime readiness check must deny. Formal positive fixtures supply
+all roles symbolically to establish the permitted transition; they do not provision
+those suppliers. Native profile witnesses likewise do not establish native execution.
+
+#### Bounded owner, transitions and freshness
+
+`BR110Config` binds installation, boot scope, complete inventory identity, revision,
+platform, selected profile, age and reply-byte bounds. Profile 1 is online only;
+unknown/other profiles deny rather than silently switching offline. Platforms 1
+(hosted) and 2 (native) require their own authenticated complete manifests. A native
+supplier gap cannot be masked by relabeling a hosted supplier. An offline profile
+requires a separate future contract.
+
+A trusted allocator creates one process-local owner/incarnation with 25–4096 work
+units. The minimum covers twelve begins, twelve completions and one final check.
+This process-local uniqueness is not nonrollback boot freshness. The original
+operation deadline is strictly future and at most 300 selected monotonic ticks
+away. Maximum observation age is 1–300 ticks, and each reply is 1–65536 bytes.
+These are explicit bounded readiness-profile policies, not changes to LA110/LG110's
+separate identity observation window. No tick-to-wall conversion is assumed. The
+runtime must select the clock units/domain explicitly in authenticated configuration.
+
+Modes are idle scan, pending observation, ready for one final check, and closed.
+A begin accepts only the next slot; it charges work, advances the nonwrapping query
+sequence and retains its start tick and exact expected manifest entry. Blocking
+probe/crypto/network work occurs outside the owner guard. Completion checks the
+same config, owner/incarnation, sequence, start and entry, bounded bytes, trusted
+whole-result validation, availability, bootstrap source and observation timing.
+Every checked transition revalidates local input integrity and nondecreasing trusted
+wall/monotonic samples. Missing/untrusted evidence, unavailable services, expiry,
+changed input, busy/repeated begins, malformed replies and exhausted bounds close
+the scan and consume at most one remaining unit without underflow.
+
+The model retains the **minimum of the original deadline and every observation's
+start plus age**. A late response cannot date evidence from its arrival; probing
+another role cannot refresh earlier roles. The twelfth successful completion alone
+creates a candidate ready state. If the scan takes too long, it denies instead of
+silently restarting under a fresh budget. Remote observations establish bounded
+past evidence, not instantaneous knowledge of unobserved external changes. The
+`current` verdict covers local configuration/provenance/custody revalidation; it
+does not assert control of remote Keycloak policy or freeze remote availability.
+
+The final `br110_check` evaluates readiness and closes the same owned candidate
+atomically, charging the final unit. A saved report, stale owner/incarnation,
+changed manifest or expired evidence cannot stand in for that check. Cancellation,
+restart or uncertainty uses terminal close; no old candidate resumes or refills.
+Starting a separate scan requires a new authorized owner/allocation, never a retry
+that recreates an old owner's budget. Runtime ingress, helper descendants, timeout
+and byte accounting must refine these bounds; Kleis does not implement OS supervision.
+
+Every transition preserves installation/config, owner/incarnation, original
+deadline, boot marker and consumed-attempt marker, and never increases remaining
+work. The universal frame laws supplement concrete transitions and one-field
+substitution witnesses. Readiness has no execution/boot grant output and performs
+no durable reservation, consumption, guest launch or configuration mutation.
+The later boot gate must independently check local boot/read/execute authority,
+consume its one-use attempt at the specified boundary, and reconcile crash/uncertain
+completion. A valid Keycloak token or a successful readiness Boolean cannot replace it.
+
+#### Gate, evidence and next implementation
+
+From the repository root on the laptop:
+
+```bash
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-boot-readiness
+
+# Runner behavior only; mocked solver outputs, no Rust or Podman:
+python3 scripts/test-anka110-boot-readiness-gate.py
+```
+
+The dedicated selector and default sweep include the new pair. Each positive
+assertion must pass; every hostile assertion must be explicitly disproved. Unknown,
+parse/import error, timeout, missing/duplicate witnesses, zero-test summaries and
+wrong exit status fail. Laptop evidence is 239/239 plus nine runner checks; no
+full formal sweep or new Rust suite result is inferred. The pair covers
+all twelve successful transitions, missing suppliers and duplicate slots, all config/
+reply substitutions, clock/time boundaries, finite work, replay/terminal behavior,
+current input revalidation, one-use diagnostic checks and framed boot state.
+
+**Hosted implementation delivered:** the bounded readiness owner/adapter and
+`anka boot-readiness` diagnostic now implement this contract's hosted subset.
+Actual local measurements and ordinary-client validators supply private evidence;
+there are no arbitrary positive fixtures in the public path. Unsupported suppliers
+are reported safely, and full readiness cannot be claimed while the independent
+attempt provider and other selected production suppliers are missing. Laptop Rust
+and compiled CLI acceptance passed. Enrollment, actual attempt consumption
+and final boot admission follow as separate gated slices; compiler enrichment follows
+boot completion as agreed. Remote TLS storage and native suppliers remain explicit work.
+
+
+<a id="boot-readiness-hosted"></a>
+### BR110 hosted owner and diagnostic adapter (2026-11-29)
+
+The concrete interface, manifest schema, supplier table and operational trust
+boundary are documented in [scripts/boot/README.md](scripts/boot/README.md).
+The public entry point accepts only an absolute private manifest path, an externally
+trusted full SHA-256 pin and an explicitly selected Python executable. These are
+trusted launcher inputs, not guest authority. Exact digest matching does not
+self-authenticate an untrusted deployment; no enrollment/installer is supplied.
+The manifest's complete dependency closure is reviewed by that trusted deployment,
+not inferred from a handful of hashes or a tool version. The worker and KC110 source
+are embedded in the measured Rust executable; runtime checkout edits cannot swap
+them. Host/loader/Python startup, clock validity and immutable installation selection
+remain explicit prerequisites. Native/offline profiles and guest-dependent suppliers
+deny. A diagnostic cannot attest its own bootstrap root of trust.
+
+`owner.rs` is a direct bounded transition implementation with immutable full config,
+exact entry digests and process-local nonreused owner/incarnation allocation. It
+retains the twelve ordered roles, work range 25–4096, lifetime at most 300 monotonic
+seconds, age 1–300 seconds, independent UNIX wall samples and nondecreasing high-water
+marks. The worker profile requires 16384–65536 reply bytes, a stricter model subset.
+Configuration, need, source, current-input, sequence, timing and whole-reply checks
+precede success; denial charges at most one remaining work unit and closes without
+wrap or retry. A complete twelve-role test fixture can produce one diagnostic check;
+that check consumes the candidate. No public result can be rehydrated into an owner.
+The `boot` and `consumed` markers are never mutated or persisted.
+
+`hosted.rs` reserves before external work and supervises private embedded Python
+workers with a cleared environment, exact input/reply echo, bounded output, success
+status and real EOF. No guard/callback spans network or crypto work. Workers are
+limited to 26 calls and the original absolute deadline, further narrowed by the
+current/earliest observation expiry. Initial validation has a ten-second cap whose
+elapsed time is included in that original lifetime. Manifest reads are capped at
+16384 bytes; at most 64 files of at most 64 MiB and 128 MiB total are hashed per pass;
+there are at most two passes per call. Streams and helper descendants remain bounded,
+failures never refund work, and SIGINT/SIGTERM cancel/reap the worker group. Host loss
+or SIGKILL cannot execute cleanup and leaves no durable authority to restore.
+
+The snapshot includes exact file owner/mode/device/inode/size/mtime/ctime and complete
+content digests, with canonical paths and no symlink/FIFO inputs. A changed manifest,
+file replacement, altered credential or mismatched digest closes the scan. Private
+input paths, credentials and raw exception/child output are absent from shareable
+reports. Local revalidation is observation-based under the trusted host assumption;
+it does not freeze privileged host writes. Reports remain diagnostic, never permission.
+
+The optional identity selection binds the existing private KC110 config, exact token
+bytes, subject and full holder certificate digest. TLS metadata must identify the
+configured issuer and exact JWKS/introspection endpoints. RS256/mTLS and correlated
+active introspection reuse ordinary-client KC110 validation, with no Keycloak admin
+access or policy-control claim. Identity-configured scans retain the existing maximum
+five-second observation age. The local-policy supplier accepts only an exact explicit
+deny-live/deny-boot policy tied to installation, scope and revision; it installs no
+local grant. Key pairing/custody observations do not implement enrollment or recovery.
+
+Roles 10–12 are explicit unsupported production suppliers: artifact-service
+registration, independent rollback-resistant boot-attempt service, and complete
+installation persistence/recovery. Prior LT110/LK110/RR110 tests prove their stated
+mechanics, not these deployment obligations. The manifest cannot replace these gaps
+with a generic success flag. The command returns `not_ready` (exit 1), even if earlier
+roles were observed; all reports disable live/boot admission and attempt consumption.
+Missing inputs also deny. No storage write, attempt reservation, guest execution or
+installer operation occurs. Full positive state-machine fixtures are test-private.
+
+Validation in delivery: 20 Python actual-file/private-pipe/crypto/local-mTLS checks
+and nine existing gate-runner checks passed; no Rust was compiled/run here.
+Subsequent laptop acceptance passed all 20 focused Rust owner/transport tests, all
+five compiled CLI checks, and the full suite (2100/0/22 in 411.82s). The successful
+focused rerun also passed all 20 Python and nine runner checks. The compiled checks cover the actual
+Rust→embedded worker→file path, expected missing-provider denial, wrong manifest pin,
+argument redaction, help and cooperative cancellation. The Kleis model is unchanged.
+The accepted macOS command selects system Python with
+`PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" bash scripts/check-anka110-boot-readiness.sh`.
+The earlier selected Python was group-writable (0775); system Python (0755) passed
+the unchanged policy. See [BR110 acceptance](BR110_ACCEPTANCE.md).
+Enrollment/trust selection/rotation/recovery is the next separately gated boot slice, ahead of actual attempt consumption and
+final boot admission. Broad guest compiler enrichment follows completion of boot.

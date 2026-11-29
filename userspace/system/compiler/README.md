@@ -128,8 +128,23 @@ service. No compiler producer runs or publication receipt is recreated after tha
 boundary. The retained target exits 42 through the real socket/NIC/file path.
 
 Run `bash scripts/check-anka110-stored-restart.sh --real` from the repository root.
-The 14 focused cases and real witness passed (92.13s for the real case); the latest
-full release suite passed 1,949 tests, with 0 failures and 20 ignored, in 317.84s.
-The supplied RR110 worktree is tested but uncommitted on `main`. Whole-machine
-reboot and production credential/freshness integration remain open. Existing
+The historical RR110 checkpoint passed 14 focused cases, its real witness (92.13s)
+and a full release suite of 1,949 tests, with 0 failures and 20 ignored, in 317.84s.
+RR110 is accepted and merged. LK110 now also passed and merged the real external
+identity/holder/grant/guest/file path. The latest reported full library suite is
+2080/0/22; see [current evidence](../../../LK110_ACCEPTANCE.md#laptop-acceptance).
+Whole-machine boot and production admission/nonrollback freshness remain open. Existing
 rebuild and HTTP scripts remain regression entry points.
+
+## Development sequence — boot first, then compiler enrichment
+
+The user confirmed this priority after LK110 merge (2026-11-28). Complete the
+trusted boot milestone before broad compiler work; bootstrap verification and
+credential access cannot depend on compiling or admitting the target workload.
+Then close the six compatibility gaps above, improve diagnostics and explicit
+headers/reusable libraries, and use measured guest workloads to improve generated
+code. Preserve the real CC2 fixed point and both compiler profiles' protected ABI,
+pointer/lifetime, module evidence and resource accounting. Extend the affected
+Kleis contracts before semantic changes and run the corresponding hostile and
+service witnesses. See [the canonical plan](../../../DESIGN_NOTES.md#boot-then-compiler-plan).
+General file CRUD and thread APIs also need separately implemented OS support.

@@ -20,3 +20,14 @@ bounded guest/service restart are accepted. RR110's real witness passed in 92.13
 using retained precompiled pump/target images and current boot/read/execute evidence.
 This does not install a general remote filesystem, integrate whole-machine reboot
 or authenticate external HTTP requesters. See [DN-72](../../../DESIGN_NOTES.md#dn72-status).
+
+## Real credential integration and boot boundary
+
+LK110 passed all ten real Keycloak/holder/local-grant/CC2/typed-socket/NIC/file
+cases and is merged to `main`. It extends the hosted read witness with actual
+credential verification and final E11 checks; it does not turn the legacy network
+stack into a general TLS service or grant production boot/execute authority.
+The trusted hosted verifier/transport uses Rust/Python and host crypto/network
+facilities. Native boot must explicitly supply those functions before workload
+admission. See [accepted scope](../../../LK110_ACCEPTANCE.md#laptop-acceptance)
+and [boot first, then compiler enrichment](../../../DESIGN_NOTES.md#boot-then-compiler-plan).

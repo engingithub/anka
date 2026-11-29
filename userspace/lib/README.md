@@ -12,3 +12,9 @@ Reusable C modules can be compiled separately and guest-linked through the
 protected rebuild service. Their interfaces must satisfy the supported scalar/
 protected-pointer and module type-evidence ABI. Mutable globals and arbitrary
 host ABI assumptions are not introduced by putting a source in this directory.
+
+The [agreed sequence](../../DESIGN_NOTES.md#boot-then-compiler-plan) completes boot
+before broad guest compiler enrichment. Explicit headers and reusable guest
+libraries are part of that later work; no new library/API or ambient include
+search behavior is introduced by the plan. File CRUD and thread interfaces depend
+on separately specified and implemented OS services.

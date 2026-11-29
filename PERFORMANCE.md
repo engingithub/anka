@@ -392,7 +392,7 @@ acceptance cases passed. No new full Rust suite is claimed for this milestone.
 The [SA110 coordinator contract](DESIGN_NOTES.md#serialized-current-authority)
 and AC110 administrative lab harness are accepted and merged. SA110 passed 185/185
 formal and 33/33 focused Rust; AC110 passed 56/56 formal, 21 new Python checks plus
-40 regressions, 15/15 focused Rust and the real Podman probe. The latest full suite
+40 regressions, 15/15 focused Rust and the real Podman probe. That checkpoint full suite
 passed 2012 tests, with 0 failures and 20 ignored (272.04s). No new live authority
 or performance acceptance is inferred. These runtime changes require a fresh
 profiling session for new comparisons. No SA110/AC110 speedup is claimed; preserve
@@ -424,7 +424,7 @@ The [LG110 formal contract](DESIGN_NOTES.md#local-grant-contract) is accepted an
 merged: developer-confirmed 264 positive / 264 hostile disproofs. The bounded Rust
 owner and trusted evidence interface passed 38/38 focused tests and 33/33 SA110
 regressions on the developer laptop, followed by the full suite: 2050 passed,
-0 failed, 20 ignored in 267.41s. Runtime merge remains pending. This is correctness
+0 failed, 20 ignored in 267.41s. Runtime merge was confirmed by the developer on 2026-11-27. This is correctness
 evidence, not a new performance comparison; no speedup is claimed. Historical
 SC110 results remain unchanged.
 
@@ -441,7 +441,7 @@ providers; hosted Rust/Python timings do not establish hardware cost.
 
 ## LA110 measurement boundary
 
-LG110 is accepted and merged; its last full suite remains 2050/0/20 (267.41s).
+LG110 is accepted and merged; its checkpoint full suite passed 2050/0/20 (267.41s).
 LA110's hosted verifier/holder codec is accepted and merged by user confirmation. No new speedup or workload timing is claimed. After
 correctness and real-path acceptance, build a fresh profiling session.
 
@@ -501,56 +501,44 @@ speedup, native/FPGA cost or new full-suite result is claimed. For performance w
 create a fresh profiling session; see [LK110 runbook](LK110_ACCEPTANCE.md).
 
 
-### LK110 laptop checkpoint and TLS repair (2026-11-28)
+### Current priority and evidence boundary (2026-11-28)
 
-> Historical checkpoint, superseded by the successful ten-case laptop run below.
+LK110 passed all ten real Keycloak/CC2/E11/file cases and is merged to `main` by
+user confirmation. At the LK110 checkpoint the full library suite was 2080/0/22 in
+412.20s; its subsequent focused real gate did not rerun it. BR110 later supplied
+the 2100/0/22 checkpoint recorded below. Release compilation
+in that run took 22.64s, which is not credential-chain latency. See the
+[acceptance record](LK110_ACCEPTANCE.md#laptop-acceptance).
 
-The laptop compiled successfully and passed **2080 tests, 0 failures, 22 ignored
-in 412.20s**. LK110's ignored real credential-chain witness remains pending: both
-containers run, but strict HTTPS readiness rejected the lab server certificate for
-a missing Authority Key Identifier (error 85). The generator now explicitly emits
-key identifiers; a server-certificate-only repair preserves CA, holder bindings,
-credentials and database without weakening TLS. Five real-certificate regressions
-and the existing 71 Python checks pass. No new performance result or live/boot
-admission is claimed. See the TLS repair commands in
-[LK110_ACCEPTANCE.md](LK110_ACCEPTANCE.md).
-
-
-### LK110 delivery refresh and failure recovery (2026-11-28)
-
-> Historical checkpoint, superseded by the successful ten-case laptop run below.
-
-The laptop's certificate repair passed strict TLS. The subsequent real witness
-completed CC2 bootstrap and initial grant issuance, then failed in its first
-positive case with `storage reply refused` / `Run(SocketProvisionRejected)`.
-The old log does not identify the denied predicate; it is not evidence that the
-credential chain passed. A recovery journal remained from that failed attempt;
-it was successfully processed before the accepted rerun.
-
-The test embedding now refreshes the same retained grant before host EOF processing
-and before ordinary virtual-NIC reply frames/FIN. This addresses the scheduling gap
-between expensive signed host writes and guest delivery. Refresh uses a correlated
-real observation outside the authority lanes; it does not replace the owner or
-reset work, the five-second freshness bound, or the original deadline. Delivery
-refresh is suppressed after an intentionally injected fault. First-denial diagnostics
-report fixed stages/errors and nonsensitive counters to identify any remaining failure.
-
-The Python driver preserves test, cleanup and restoration errors separately in a
-private schema-2 report. Pipe cleanup cannot skip restoration, and a restoration
-conflict retains the journal. All **80 Python checks passed** in this delivery,
-including 16 driver checks; both changed Rust files passed static syntax parsing.
-No Rust compilation/tests or real Podman witness were run here. The earlier laptop
-full-suite result remains **2080 passed, 0 failed, 22 ignored in 412.20s**.
-At this checkpoint real ten-case acceptance was pending. It subsequently passed
-on the laptop; live and boot admission remain disabled.
-See [the recovery and retry instructions](LK110_ACCEPTANCE.md#delivery-refresh-retry).
+The agreed priority is [boot completion, then guest compiler enrichment](DESIGN_NOTES.md#boot-then-compiler-plan).
+Keep the accepted SC110 results and profiling procedure. Future probes should
+separate bootstrap dependencies, network/TLS/identity costs, one-use attempt
+consumption, workload retrieval/admission and guest execution. Compiler work should
+measure generated code on useful guest workloads as well as compiler time. Use
+fresh sessions for changed binaries/inputs; this update supplies no new measurements.
 
 
-### LK110 real laptop acceptance passed (2026-11-28)
+### BR110 readiness model and future measurements (2026-11-29)
 
-The uploaded terminal output confirms successful journal recovery, **16/16 driver
-checks**, release compilation, and **all ten real Keycloak/CC2/E11/file cases**.
-The driver printed `LK110 accepted; live and boot admission remain disabled.`
-This supersedes the earlier same-day TLS and first-positive-case failure checkpoints.
-No fresh full-suite or performance result is claimed, and no LK110 merge is assumed.
-See [case results, evidence filename and acceptance limits](LK110_ACCEPTANCE.md#laptop-acceptance).
+BR110's 239 positive / 239 hostile disproofs and nine gate-runner checks are formal/
+tooling evidence, not timing measurements; these formal checks now also passed on
+the laptop through Podman. The hosted readiness adapter is implemented and has
+passed laptop Rust/CLI acceptance. Its probes retain the original deadline and earliest
+observation expiry while charging finite work. Separate dependency scan,
+helper startup, crypto, remote availability, local revalidation and final diagnostic
+check time. Actual boot-attempt consumption and workload admission are later costs.
+No SC110 result, Rust suite count or profiling baseline changes in this delivery.
+See [the readiness contract](DESIGN_NOTES.md#boot-readiness-contract).
+
+
+BR110's hosted implementation deliberately performs complete selected-file
+remeasurement before/after probes and uses fresh supervised Python workers. Measure
+file hashing, worker startup, OpenSSL, mTLS discovery and identity observation
+separately before considering caching. At most 26 workers and explicit file/byte/
+deadline bounds apply; a slow scan denies rather than refreshing early evidence.
+Twenty Python fixture checks and nine gate checks passed in delivery; no Rust was
+run here. Subsequent laptop acceptance passed twenty focused Rust tests in 0.90s,
+five compiled CLI checks and the full library suite (2100/0/22 in 411.82s).
+The focused rerun passed twenty Python checks in 1.782s and nine gate checks in
+0.166s; release binary compilation finished in 7.38s. These are correctness/build
+durations, not a profiling baseline, boot latency or speedup measurement. See the [hosted runbook](scripts/boot/README.md).

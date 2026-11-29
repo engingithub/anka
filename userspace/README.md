@@ -51,7 +51,7 @@ admission reconstructs the guest; the retained target runs through the real
 socket/NIC/file path without recompilation. Reproduce with
 `bash scripts/check-anka110-stored-restart.sh --real`. The real witness passed in
 92.13s; the subsequent full release suite passed 1,949 tests with 0 failures and
-20 ignored. RR110 is tested but still uncommitted on `main` in the supplied status.
+20 ignored. These are historical RR110 results; RR110 is accepted and merged to `main`.
 There is no general guest filesystem/CRUD, whole-machine reboot integration,
 S3/Ceph backend or production credential provider in this source tree. See [DN-72](../DESIGN_NOTES.md#dn72-status) for current
 evidence and [the root README](../README.md) for commands.
@@ -69,3 +69,17 @@ anka64> run /bin/hello
 The original network services use explicit legacy mappings, device capabilities
 and IPC. They are implemented software, but their original CC_B tests do not
 certify their rebuild as protected CC2 applications. Keep the original stack as a protocol regression reference.
+
+## Current hosted identity path and next priority
+
+LK110 is accepted and merged: all ten real Keycloak/holder/local-grant/CC2/
+typed-socket/NIC/file cases passed, including final E11 content checks. The hosted
+Rust/Python adapters verify ordinary-client evidence; credentials do not become
+guest authority by name. Production live and boot admission remain disabled.
+The latest reported full library suite is 2080/0/22; the separate real acceptance
+is documented in [LK110_ACCEPTANCE.md](../LK110_ACCEPTANCE.md#laptop-acceptance).
+
+The agreed sequence is [boot completion, then guest compiler enrichment](../DESIGN_NOTES.md#boot-then-compiler-plan).
+The trusted bootstrap must work before guest compilation. Compiler language,
+diagnostics and explicit library/header improvements follow; general guest file
+CRUD and threads/SMP retain their own OS contracts.

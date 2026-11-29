@@ -57,12 +57,14 @@ The original MC68000 implementation remains in the repository as the project's
 experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
-## Current checkpoint — stored restart and SC110 accepted
+## Current checkpoint — real Keycloak guest-file path accepted and merged
 
 **Phase 10.8 is closed and merged. Within Phases 10.9–10.10, bounded artifact
 persistence, guest download, stored launch, independent restart and the SC110
-performance checkpoint are accepted and merged. The broader phases remain open
-pending production identity, enrollment, boot and deployment integration.**
+performance checkpoint are accepted and merged. LG110/LA110 local authority and
+hosted verification, LT110 localhost transport, and the ten-case LK110 real
+Keycloak/guest/file witness are also accepted and merged. The broader phases
+remain open for production admission, enrollment, boot and deployment integration.**
 The protected service stack serves `/alive` through the virtual NIC. CC2 guests
 upload and retrieve actual linked images through typed sockets, NIC DMA, guarded
 localhost TCP and a durable host-file store. Fresh execute admission runs the
@@ -76,7 +78,10 @@ stored target both live and after independent bounded guest/service restarts.
 | Guest download and live launch (GD110 / SR110 R2) | GD110 174 positive / 149 hostile; 11 focused live-admission cases and real download/live-launch witness (84.35s), target exit 42; merged to main on 2026-11-18 |
 | Independent restart (RR110) | 234 positive / 192 explicitly disproved hostile witnesses; 14 focused cases passed in 4.21s; separately selected real restart witness passed in 92.13s |
 | SC110 full release library suite (historical) | **1,964 passed, 0 failed, 20 ignored** in 267.06s, verified in the developer Mac SC110 acceptance log on 2026-11-22 |
-| Latest full release library suite (LG110 checkpoint) | **2,050 passed, 0 failed, 20 ignored** in 267.41s, verified in the developer laptop log on 2026-11-24; runtime merged to main (user confirmation, 2026-11-27) |
+| LG110 full release library suite (historical) | **2,050 passed, 0 failed, 20 ignored** in 267.41s, verified in the developer laptop log on 2026-11-24; runtime merged to main (user confirmation, 2026-11-27) |
+| Latest reported full release library suite | **2,100 passed, 0 failed, 22 ignored** in **411.82s** at the BR110 hosted checkpoint (2026-11-29); includes all 20 BR110 Rust tests |
+| LK110 real Keycloak/guest/file composition | All ten real cases passed; 16 driver checks passed and the release test executable compiled. Merged to main by developer confirmation, 2026-11-28. [Evidence and scope](LK110_ACCEPTANCE.md#laptop-acceptance) |
+
 
 RR110 persists the download pump A and target B, destroys the original compiler
 and lineage, and reconstructs a fresh accounted guest under current boot
@@ -93,8 +98,9 @@ profiling harness and SC110 checkpoint merged to `main`.
 The original and SC110 comparison sessions have been reviewed; see
 [accepted measurements and limitations](PERFORMANCE.md#sc110-accepted-results).
 
-The runtime consumes trusted evidence; test providers are deterministic fixtures.
-External nonrollback freshness, production credential verification, general
+The runtime consumes trusted evidence. Earlier persistence tests use deterministic
+fixtures; LK110 now supplies real token and holder verification through the hosted
+adapter. Production provider registration, external nonrollback boot freshness,
 installation/enrollment and whole-machine reboot integration remain open.
 This does not provide general guest file CRUD, arbitrary process migration,
 concurrent peer application progress or a standalone deployed storage server.
@@ -168,8 +174,8 @@ bash scripts/check-anka110-local-grants.sh
 
 Ordinary client verification stays outside the local effect guard; no Keycloak
 administrator credential is involved. The hosted ordinary-client evidence adapter and holder-proof encoding are now
-delivered as LA110 below. The real CC2/typed-socket/NIC/file
-integration remain required before live admission. The current
+accepted and merged as LA110 below. LK110 passed the real credential/CC2/typed-
+socket/NIC/file composition; production live admission remains a separate gate. The current
 CLI still publishes no live or boot authority. See the
 [runtime boundary](DESIGN_NOTES.md#local-grant-runtime) and
 [boot dependency plan](DESIGN_NOTES.md#boot-dependency-readiness).
@@ -224,6 +230,27 @@ See [DN-72 current status](DESIGN_NOTES.md#dn72-status),
 The legacy CC_B/shared-buffer network stack remains a protocol regression oracle;
 its retention does not reopen Phase 10.8. Podman deployment with persistent host
 files, S3/Ceph adapters and Metal execution remain later work.
+
+## Next priority — boot completion, then guest compiler enrichment
+
+The agreed sequence (2026-11-28) is to finish the boot milestone before expanding
+the guest C toolchain. The BR110 trusted boot dependency/readiness contract now
+passes its formal gate on the laptop through Podman (239 positive / 239 explicit
+hostile disproofs and nine runner checks). The bounded hosted readiness owner and
+diagnostic command passed laptop Rust/CLI acceptance. Next validate installation
+enrollment, credential provisioning, local boot/workload
+admission, separately retained one-use boot-attempt consumption, and crash/retry/
+rollback recovery. Keep machine boot distinct from personal login. Hosted boot
+must work without compiling or running the workload whose admission is pending;
+native targets must explicitly supply the same trusted functions.
+
+After boot acceptance, enrich the guest compiler for useful applications: close
+the six documented C compatibility gaps, improve diagnostics and explicit headers/
+libraries, and measure generated-code costs. Preserve the CC2 fixed point and
+protected ABI; file CRUD and threads/SMP require their own OS contracts.
+See [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan),
+[boot dependencies](DESIGN_NOTES.md#boot-dependency-readiness) and the
+[compiler backlog](DESIGN_NOTES.md#toolchain-compatibility-backlog).
 
 ## Build and explore
 
@@ -337,7 +364,7 @@ ignored real CC2/typed-socket/NIC/file mechanics witness;
 live/boot admission defaults stay disabled. See [LA110 details](DESIGN_NOTES.md#local-adapter-runtime).
 
 
-## LT110 hosted localhost read bridge — laptop acceptance passed
+## LT110 hosted localhost read bridge — accepted and merged
 
 The bridge explicitly registers the local grant and exact read range, owns both
 localhost TCP endpoints, separates holder signing/verification from guarded use,
@@ -347,8 +374,8 @@ Independent read/content checks remain mandatory. Remote TLS storage transport i
 
 Laptop evidence (2026-11-28): **59 Python checks, 11 LT110 focused tests,
 19 LA110, 38 LG110 and 33 SA110 regressions passed**. The ignored real CC2/socket/
-NIC/TCP/file mechanics witness passed separately in **103.82s**. The full suite
-now passes: **2080 passed, 0 failed, 21 ignored** in **409.66s**. The repaired
+NIC/TCP/file mechanics witness passed separately in **103.82s**. The LT110 checkpoint full suite
+passed: **2080 passed, 0 failed, 21 ignored** in **409.66s**. The repaired
 N110 fixture also passed its exact focused rerun (1/1, 0.01s). Reproduction commands:
 
 ```bash
@@ -362,9 +389,9 @@ authority fixtures; it does not prove the full deployed Keycloak credential chai
 LK110 below passed the combined real credential-chain acceptance on the laptop. See [LT110 scope and acceptance](DESIGN_NOTES.md#local-transport-runtime).
 
 
-## LK110 combined Keycloak / E11 / guest-file acceptance — laptop passed
+## LK110 combined Keycloak / E11 / guest-file acceptance — accepted and merged
 
-LT110 is merged. The accepted LK110 harness joins real Keycloak token and
+LT110 and LK110 are merged to `main`. The accepted LK110 harness joins real Keycloak token and
 holder verification to the retained local grant, hosted read bridge, real CC2 guest
 pump and final E11 content/dependency checks. It includes ten positive and negative
 cases and a separate disposable-lab driver for outage and administrative fault setup.
@@ -384,56 +411,44 @@ remains disabled and remote TLS storage remains a separate planned task. See the
 [acceptance evidence and scope](LK110_ACCEPTANCE.md#laptop-acceptance).
 
 
-### LK110 laptop checkpoint and TLS repair (2026-11-28)
+## BR110 boot dependency readiness — hosted diagnostic implemented
 
-> Historical checkpoint, superseded by the successful ten-case laptop run below.
+The new [BR110 contract](DESIGN_NOTES.md#boot-readiness-contract) scans twelve
+explicitly provisioned dependency roles under one owner, deadline and work budget.
+It rejects missing/untrusted or guest-dependent suppliers, changed inventory,
+clock rollback, late or substituted replies, skipped/duplicate slots and replay.
+The earliest observation expiry is preserved through the final one-use check.
+Readiness neither grants boot/execute permission nor consumes a boot attempt.
 
-The laptop compiled successfully and passed **2080 tests, 0 failures, 22 ignored
-in 412.20s**. LK110's ignored real credential-chain witness remains pending: both
-containers run, but strict HTTPS readiness rejected the lab server certificate for
-a missing Authority Key Identifier (error 85). The generator now explicitly emits
-key identifiers; a server-certificate-only repair preserves CA, holder bindings,
-credentials and database without weakening TLS. Five real-certificate regressions
-and the existing 71 Python checks pass. No new performance result or live/boot
-admission is claimed. See the TLS repair commands in
-[LK110_ACCEPTANCE.md](LK110_ACCEPTANCE.md).
+```bash
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-boot-readiness
+```
 
+Laptop formal validation (2026-11-29): **239 positive witnesses, 239/239 hostile
+assertions explicitly disproved**, and **9 Python gate-runner checks passed** using
+the corrected Linux AMD64 Podman runtime. The whole formal sweep was not rerun.
 
-### LK110 delivery refresh and failure recovery (2026-11-28)
+`anka boot-readiness` now implements the hosted diagnostic path: a bounded Rust
+owner, exact pinned inventory and file measurements, supervised embedded Python
+workers, ordinary-client mTLS/RS256 identity validation, and redacted gap reports.
+There is no public fake-ready provider. Missing production artifact, independent
+attempt and whole-installation recovery suppliers keep the result `not_ready`;
+no boot grant, attempt consumption or guest execution is performed.
 
-> Historical checkpoint, superseded by the successful ten-case laptop run below.
+```bash
+# Run on the developer laptop; includes release compilation and CLI acceptance:
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-boot-readiness.sh
+```
 
-The laptop's certificate repair passed strict TLS. The subsequent real witness
-completed CC2 bootstrap and initial grant issuance, then failed in its first
-positive case with `storage reply refused` / `Run(SocketProvisionRejected)`.
-The old log does not identify the denied predicate; it is not evidence that the
-credential chain passed. A recovery journal remained from that failed attempt;
-it was successfully processed before the accepted rerun.
-
-The test embedding now refreshes the same retained grant before host EOF processing
-and before ordinary virtual-NIC reply frames/FIN. This addresses the scheduling gap
-between expensive signed host writes and guest delivery. Refresh uses a correlated
-real observation outside the authority lanes; it does not replace the owner or
-reset work, the five-second freshness bound, or the original deadline. Delivery
-refresh is suppressed after an intentionally injected fault. First-denial diagnostics
-report fixed stages/errors and nonsensitive counters to identify any remaining failure.
-
-The Python driver preserves test, cleanup and restoration errors separately in a
-private schema-2 report. Pipe cleanup cannot skip restoration, and a restoration
-conflict retains the journal. All **80 Python checks passed** in this delivery,
-including 16 driver checks; both changed Rust files passed static syntax parsing.
-No Rust compilation/tests or real Podman witness were run here. The earlier laptop
-full-suite result remains **2080 passed, 0 failed, 22 ignored in 412.20s**.
-At this checkpoint real ten-case acceptance was pending. It subsequently passed
-on the laptop; live and boot admission remain disabled.
-See [the recovery and retry instructions](LK110_ACCEPTANCE.md#delivery-refresh-retry).
-
-
-### LK110 real laptop acceptance passed (2026-11-28)
-
-The uploaded terminal output confirms successful journal recovery, **16/16 driver
-checks**, release compilation, and **all ten real Keycloak/CC2/E11/file cases**.
-The driver printed `LK110 accepted; live and boot admission remain disabled.`
-This supersedes the earlier same-day TLS and first-positive-case failure checkpoints.
-No fresh full-suite or performance result is claimed, and no LK110 merge is assumed.
-See [case results, evidence filename and acceptance limits](LK110_ACCEPTANCE.md#laptop-acceptance).
+Laptop hosted acceptance passed (2026-11-29): **20 Python checks, nine gate checks,
+20 focused Rust tests and all five compiled CLI checks**. The full release library
+suite passed **2,100 tests, 0 failed, 22 ignored in 411.82s**. The system Python
+(mode 0755) passed the unchanged file policy; the earlier Python (mode 0775) was
+correctly rejected as group-writable. No permissions or validation rules were
+relaxed. See [BR110 acceptance](BR110_ACCEPTANCE.md). BR110 merge is not claimed. See the [hosted runbook and
+manifest trust boundary](scripts/boot/README.md). Enrollment and independent
+attempt consumption remain later gates; boot completion precedes compiler enrichment.

@@ -38,6 +38,12 @@ capabilities and does not imply a Unix process or library ABI.
   guest-only and combined restart witness in 92.13s, launching the retained target
   to exit 42 without recompilation. This is a bounded adapter, not a guest
   filesystem or a standalone authenticated storage client.
+  The LK110 harness also uses this pump with real Keycloak/holder verification,
+  the retained local grant, hosted localhost bridge and final E11 content checks.
+  All ten cases passed and LK110 is merged. Reproduce with
+  `bash scripts/check-anka110-keycloak-bridge.sh --real target/keycloak-bridge-01`
+  against the prepared private disposable lab. This does not enable production
+  live/boot admission or add general file CRUD.
 - `local_initialization_probe.c` exercises initialized local bytes and pointer kinds.
 
 Some probes intentionally fault or reject malformed inputs; their Rust harnesses
@@ -47,3 +53,8 @@ without its harness is not a regression suite.
 Use `anka rebuild` for the protected compiler/publication path. Use `anka dev`
 for legacy CC_B monitor examples. Commands and current acceptance are recorded in
 [the source-tree README](../README.md) and [DESIGN_NOTES.md](../../DESIGN_NOTES.md).
+
+Boot completion precedes broad guest compiler enrichment in the
+[agreed roadmap](../../DESIGN_NOTES.md#boot-then-compiler-plan). These probes remain
+explicitly authorized acceptance workloads, not prerequisites that bootstrap
+must compile before it can verify a boot.

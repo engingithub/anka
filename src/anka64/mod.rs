@@ -77,6 +77,8 @@ pub mod rebuild;
 
 // Host laboratory control-path probe; never a production authority provider.
 pub mod keycloak_control;
+// Host dependency diagnostics; never boot permission or attempt consumption.
+pub mod boot_readiness;
 
 // Phase 10.10 reference core; not yet wired into Kernel admission or boot.
 pub(crate) mod authority_persistence;

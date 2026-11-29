@@ -14,6 +14,15 @@ There are no new Cargo dependencies. Credentials never enter guest memory.
 
 ## Acceptance status
 
+**Current combined path (2026-11-28): LK110 passed all ten real cases and is merged
+to main.** The latest invocation passed 16 driver checks, compiled the release
+executable and completed restoration. The repair's Python-only gate passed 80
+checks; no new full-suite result is implied. The latest reported full library suite
+is 2080 passed / 0 failed / 22 ignored in 412.20s. See the
+[real acceptance evidence](../../LK110_ACCEPTANCE.md#laptop-acceptance).
+KC110 and AC110 remain diagnostics/test harnesses, not boot admission commands.
+
+
 **Accepted and merged to main, developer confirmation on 2026-11-23.** KC110 has
 201 positive / 201 hostile formal witnesses, all 40 Python checks, a successful
 Rust binary build and all 14 real Keycloak acceptance cases passing on the laptop.
@@ -29,7 +38,7 @@ The following commands reproduce acceptance; they are not outstanding blockers.
 The CLI remains diagnostic and publishes no live/boot authority. SA110 formal
 and Rust gates are accepted (185/185 formal, 33/33 focused Rust). SA110 and AC110
 are merged by user confirmation. AC110 passed 15/15 focused Rust and the real Podman
-probe; the latest full suite passed 2012 tests, with 0 failures and 20 ignored.
+probe; that checkpoint full suite passed 2012 tests, with 0 failures and 20 ignored.
 AC110 is an administrative test harness and supplies no runtime authority.
 
 ## Run on the laptop
@@ -344,8 +353,9 @@ AC110's separate administrator credential is only for provoking remote changes i
 the disposable lab. Passing that probe does not turn remote observations into
 current local permission. The accepted [LG110 contract](../../DESIGN_NOTES.md#local-grant-contract)
 defines freshness, expiry, outage and local grant semantics, refining the original
-KC110/SA110 assumption. LA110 supplies the concrete hosted verifier; Rust and
-real-path acceptance remain pending; existing live-source defaults and CLI flags stay unchanged.
+KC110/SA110 assumption. LA110 supplies the accepted hosted verifier; LT110 and
+LK110 passed the hosted transport and combined real credential/guest/file gates.
+All are merged. Production live/boot defaults and CLI authority remain disabled.
 
 
 ## LG110 formal acceptance and bounded runtime delivery
@@ -363,7 +373,7 @@ python3 scripts/check-anka109-gates.py \
 
 The bounded local grant owner and default-denying trusted evidence interface are
 laptop-accepted: 38/38 LG110 tests, 33/33 SA110 regressions and full suite
-2050 passed / 0 failed / 20 ignored in 267.41s. Runtime merge remains pending.
+2050 passed / 0 failed / 20 ignored in 267.41s. Runtime merge was confirmed by the developer on 2026-11-27.
 The existing AC110 privileged helper remains a disposable-lab fixture for provoking
 remote changes; it supplies no local grant or runtime admin credential. Remote
 outage retains only an already issued grant's bounded validity. Local revocation is
@@ -378,8 +388,9 @@ The developer ran Rust compilation and tests successfully. This acceptance did
 not execute the 20 ignored real witnesses or add a live identity-backed file run.
 The trusted source is an interface, not a complete ordinary-client adapter or a
 new permission-producing CLI. See the [runtime boundary](../../DESIGN_NOTES.md#local-grant-runtime).
-Concrete evidence staging, full holder-proof encoding and real CC2/socket/NIC/file
-acceptance remain next; the existing live/boot defaults stay false/Unknown.
+Concrete evidence staging and holder-proof encoding subsequently passed in LA110;
+LT110/LK110 passed and merged the real CC2/socket/NIC/file composition. Production
+live/boot defaults stay false/Unknown.
 
 Boot also depends on trusted tooling. The hosted Rust/Python/OpenSSL functions,
 platform clocks, entropy, TLS/network and credential storage must have explicit
@@ -405,8 +416,8 @@ bash scripts/check-anka110-local-adapter.sh
 
 15 new Python fixtures passed, along with the 26 preflight, 14 lab and 21 control
 regressions. The 19 LA110 Rust tests were not run in the delivery workspace; the user subsequently accepted and merged LA110. The default gate runs
-those Rust tests and then the accepted LG110/SA110 gates. No real Podman or guest
-file acceptance is claimed for this new adapter.
+those Rust tests and then the accepted LG110/SA110 gates. LA110 alone did not
+claim real Podman or guest-file acceptance; LK110 below supplies that composition.
 
 The trusted caller must provide an immutable profile, a separately provisioned
 local grant and a channel observation from the actual authenticated transport.
@@ -435,9 +446,10 @@ expects eleven focused bridge tests and one ignored CC2/typed-socket/NIC/TCP/fil
 all eleven focused tests and the separate guest witness now passed on the laptop,
 along with the LA110/LG110/SA110 regressions. The repaired N110 fixture passed its
 exact rerun (1/1), and the final full suite passed **2080/0/21 in 409.66s**. The guest
-witness uses private authority fixtures, not a real Keycloak token. The next combined acceptance must use ordinary
-Keycloak identity/holder evidence and final guest-side read/content verification
-before live admission. Use the existing disposable lab for administrative fault
+witness uses private authority fixtures, not a real Keycloak token. LK110 below
+subsequently passed and merged the combined ordinary-client Keycloak identity/
+holder and final guest-side read/content verification path. Production live
+admission remains a separate gate. Use the existing disposable lab for administrative fault
 setup only; runtime adapters cannot control Keycloak policy.
 
 The user selected hosted localhost first. Remote TLS storage transport is recorded
@@ -555,5 +567,32 @@ The uploaded terminal output confirms successful journal recovery, **16/16 drive
 checks**, release compilation, and **all ten real Keycloak/CC2/E11/file cases**.
 The driver printed `LK110 accepted; live and boot admission remain disabled.`
 This supersedes the earlier same-day TLS and first-positive-case failure checkpoints.
-No fresh full-suite or performance result is claimed, and no LK110 merge is assumed.
+LK110 is merged to `main` by developer confirmation (2026-11-28).
+No fresh full-suite or performance result is claimed.
 See [case results, evidence filename and acceptance limits](../../LK110_ACCEPTANCE.md#laptop-acceptance).
+
+## Next integration priority
+
+Complete [boot dependency readiness, enrollment and boot admission](../../DESIGN_NOTES.md#boot-then-compiler-plan)
+before broad guest compiler enrichment. Python, OpenSSL, host TLS/networking and
+private credential files are explicit trusted hosted dependencies. Native boot
+must supply their functions independently of an unadmitted guest compiler/workload.
+Keycloak remains external; boot-attempt consumption needs its own nonrollback
+mechanism and cannot be inferred from active tokens, introspection or this lab's
+recovery journal. Remote TLS storage remains separately planned.
+
+## BR110 boot readiness boundary (2026-11-29)
+
+[BR110](../../DESIGN_NOTES.md#boot-readiness-contract) now has laptop formal
+acceptance: 239 positive / 239 explicit hostile disproofs and nine runner checks
+through Podman. Its hosted Rust owner and `anka boot-readiness` diagnostic are
+implemented and laptop-accepted: twenty focused Rust and five compiled CLI checks
+passed, alongside twenty Python and nine runner checks. This adds
+no Keycloak privilege or live/boot admission. The worker embeds KC110 verification,
+uses ordinary-client mTLS/RS256/introspection and cannot inspect/administer Keycloak
+policy. See [manifest selection and supplier gaps](../boot/README.md).
+Keycloak availability and verified identity satisfy only one dependency role;
+local boot permission and independently retained attempt consumption stay separate.
+The full inventory includes actual Python/helper/OpenSSL/SSL dependency closure,
+credential custody, clock/network suppliers and gaps. A missing attempt provider
+must deny readiness; an AC110/LK110 lab recovery journal cannot substitute for it.
