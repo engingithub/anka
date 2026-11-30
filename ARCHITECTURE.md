@@ -6120,7 +6120,7 @@ on the developer laptop through Linux AMD64 Podman, with nine gate-runner checks
 (2026-11-29). It adds no axioms, boot authority or attempt-consumption mechanism.
 It reuses T1 verdicts and keeps T2/RR110 boot admission and LG110 local grants
 independent. The hosted runtime implementation below passed laptop Rust/CLI
-acceptance; merge confirmation remains pending.
+acceptance and was subsequently merged to `main` by developer confirmation.
 
 Readiness is a serialized, bounded scan of twelve fixed manifest roles: runtime,
 helper supervision, crypto, clocks, entropy, credential custody, trust/local policy,
@@ -6179,3 +6179,38 @@ checks, nine gate checks, twenty focused Rust tests and five compiled CLI checks
 The full library suite passed 2100/0/22 in 411.82s. No source or permission relaxation
 was needed: the successful run selected the system Python instead of the initially
 group-writable interpreter. See [BR110 acceptance](BR110_ACCEPTANCE.md).
+
+### IE110 installation enrollment contract (2026-11-30)
+
+The [IE110 formal slice](INSTALLATION_ENROLLMENT.md) refines T1 enrollment into
+four exact operations: initial enrollment, machine-credential rotation,
+authenticated trust rotation and credential recovery. A trusted bootstrap root
+selects the installation configuration; neither an arbitrary manifest nor an
+active external identity can select its own authority. Initial enrollment runs
+the T1 recognition/permit predicate. Later approvals require separately scoped
+local authority under the existing root and bind the complete proposed change.
+Anka64 does not administer or inspect Keycloak policies.
+
+A bounded owner captures the complete configuration, intent and correlation,
+original deadline/work and clock high-water marks. Private staging precedes a
+journal bound to the exact intent. Publication is modeled as one independently
+retained, locally authorized compare-and-swap; it advances the exact revision
+without wrapping. Conflicting writers, stale baselines, substitution and revocation
+deny. Trust rotation preserves the credential; credential rotation/recovery
+preserves trust. Combined rotation and person transfer are separate future scopes.
+
+Lost replies fence the original owner. A distinct bounded reader classifies an
+independently verified current outcome, with no store mutation, new authority or
+automatic resubmission. Restoration of local files cannot establish current state.
+Credential recovery requires an independent current baseline and recovery permit,
+not the lost old key. Boot, attempt-consumption and grant markers remain unchanged.
+
+The model adds no axioms. Delivery verification passed 258 positive and 258
+explicitly disproved hostile assertions, plus nine new and nine existing runner
+checks. Developer laptop confirmation remains pending. Authenticity,
+candidate/key custody, trusted clocks and
+the independent provider are explicit refinement obligations. The native profile
+is a modeled supplier contract only. No installer, production rollback-resistant
+record provider or boot-attempt provider is added in this delivery. Implement the
+hosted owner/adapter after developer formal acceptance; retain missing-provider
+denial. Complete the remaining boot gates before broad guest compiler enrichment.

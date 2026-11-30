@@ -3,7 +3,7 @@
 The hosted diagnostic slice passed the developer's laptop gate. This is acceptance
 of bounded readiness diagnostics, not production boot readiness or authorization.
 The implementation retains missing production suppliers and disabled live/boot
-admission. Merge confirmation is still pending.
+admission. The developer subsequently confirmed merge to `main`.
 
 | Check | Observed result |
 | --- | --- |
@@ -71,10 +71,12 @@ suppliers remain unimplemented. The accepted CLI checks deliberately require tha
 denial. Native/FPGA boot, enrollment, final admission and remote TLS storage remain
 separate work; no profiling or performance improvement is claimed.
 
-Next, define and validate installation enrollment, authenticated trust selection,
-machine-credential provisioning/rotation/recovery and local boot policy. Independent
-attempt consumption/crash reconciliation and final admission follow. Broad guest
-compiler enrichment remains after boot completion.
+The subsequent [IE110 formal slice](INSTALLATION_ENROLLMENT.md) specifies installation
+enrollment, authenticated trust selection and machine-credential provisioning,
+rotation and recovery. Its hosted implementation is next after developer formal
+acceptance. Local boot policy, independent attempt consumption/crash reconciliation
+and final admission follow. Broad guest compiler enrichment remains after boot
+completion. IE110 does not alter the BR110 acceptance results above.
 
 ## Evidence and delivery records
 

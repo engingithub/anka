@@ -57,13 +57,15 @@ The original MC68000 implementation remains in the repository as the project's
 experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
-## Current checkpoint — real Keycloak guest-file path accepted and merged
+## Current checkpoint — hosted readiness merged; enrollment contract delivered
 
 **Phase 10.8 is closed and merged. Within Phases 10.9–10.10, bounded artifact
 persistence, guest download, stored launch, independent restart and the SC110
 performance checkpoint are accepted and merged. LG110/LA110 local authority and
 hosted verification, LT110 localhost transport, and the ten-case LK110 real
-Keycloak/guest/file witness are also accepted and merged. The broader phases
+Keycloak/guest/file witness and BR110 hosted readiness are also accepted and merged.
+IE110 installation enrollment is now specified by a separate formal contract;
+its runtime implementation and laptop acceptance remain pending. The broader phases
 remain open for production admission, enrollment, boot and deployment integration.**
 The protected service stack serves `/alive` through the virtual NIC. CC2 guests
 upload and retrieve actual linked images through typed sockets, NIC DMA, guarded
@@ -411,7 +413,7 @@ remains disabled and remote TLS storage remains a separate planned task. See the
 [acceptance evidence and scope](LK110_ACCEPTANCE.md#laptop-acceptance).
 
 
-## BR110 boot dependency readiness — hosted diagnostic implemented
+## BR110 boot dependency readiness — accepted and merged
 
 The new [BR110 contract](DESIGN_NOTES.md#boot-readiness-contract) scans twelve
 explicitly provisioned dependency roles under one owner, deadline and work budget.
@@ -449,6 +451,42 @@ Laptop hosted acceptance passed (2026-11-29): **20 Python checks, nine gate chec
 suite passed **2,100 tests, 0 failed, 22 ignored in 411.82s**. The system Python
 (mode 0755) passed the unchanged file policy; the earlier Python (mode 0775) was
 correctly rejected as group-writable. No permissions or validation rules were
-relaxed. See [BR110 acceptance](BR110_ACCEPTANCE.md). BR110 merge is not claimed. See the [hosted runbook and
-manifest trust boundary](scripts/boot/README.md). Enrollment and independent
-attempt consumption remain later gates; boot completion precedes compiler enrichment.
+relaxed. See [BR110 acceptance](BR110_ACCEPTANCE.md). The developer confirmed BR110 merged to `main`. See the [hosted runbook and
+manifest trust boundary](scripts/boot/README.md). The IE110 enrollment formal slice
+below comes next; independent attempt consumption and final boot admission remain
+later gates. Boot completion precedes compiler enrichment.
+
+## IE110 installation enrollment — formal contract delivered
+
+The [IE110 contract and runbook](INSTALLATION_ENROLLMENT.md) specify initial
+installation enrollment, credential rotation, authenticated trust rotation and
+credential recovery. Initial enrollment composes the existing T1 person and local
+permit gate. Every operation binds its complete baseline/candidate, local authority,
+owner and selected profile; identity recognition alone is insufficient.
+
+Publication requires durable intent and an independently verified exact-record CAS.
+A lost reply leads to read-only reconciliation under a separate bounded reader;
+local backups do not establish current state. All operations preserve boot,
+consumed-attempt and grant state. Keycloak remains externally administered and
+requires no administrator privileges from Anka64.
+
+```bash
+python3 scripts/test-anka110-installation-enrollment-gate.py
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-installation-enrollment --timeout 1800
+```
+
+Delivery verification passed **258 positive witnesses, 258/258 explicit hostile
+disproofs, nine new runner checks and nine BR110 runner regressions**. Developer
+laptop confirmation of IE110 is still pending; the complete prior formal sweep was
+not rerun.
+
+This delivery changes theories, the formal runner and documentation. It adds no
+installer command or production enrollment provider. The next implementation is
+the bounded hosted enrollment owner/adapter after developer acceptance of the
+formal gate. Required independent providers must remain explicit gaps until built.
+BR110 still reports `not_ready`. No Rust compilation/tests or new performance
+measurement were run for IE110; the latest laptop full-suite result remains the
+BR110 checkpoint above. See the runbook for the existing Podman Kleis command.

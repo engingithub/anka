@@ -542,3 +542,22 @@ five compiled CLI checks and the full library suite (2100/0/22 in 411.82s).
 The focused rerun passed twenty Python checks in 1.782s and nine gate checks in
 0.166s; release binary compilation finished in 7.38s. These are correctness/build
 durations, not a profiling baseline, boot latency or speedup measurement. See the [hosted runbook](scripts/boot/README.md).
+
+
+### IE110 formal enrollment slice (2026-11-30)
+
+BR110 is merged by developer confirmation. The following
+[IE110 formal contract](INSTALLATION_ENROLLMENT.md) covers enrollment,
+trust/credential rotation and recovery, bounded publication and uncertain-outcome
+reconciliation. Its verification is correctness evidence only. No Rust compilation,
+new full-suite run, real Keycloak deployment run, boot latency or speedup is claimed.
+The latest reported library result remains BR110's 2100/0/22 in 411.82s.
+
+For the later hosted implementation, separate authenticated configuration and
+candidate file measurement, identity/local entitlement validation, replacement-key
+possession/custody checks, durable intent persistence, independent current-record
+CAS and reconciliation. Keep crypto/network/storage work outside the serialized
+owner lane, then measure that lane separately. A slow provider must spend bounded
+work and reach the original deadline; retries cannot reset the measurement scope
+or silently extend authorization. Do not infer hardware/FPGA costs from hosted
+verification duration. Boot completion still precedes broad compiler enrichment.

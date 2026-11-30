@@ -24,3 +24,9 @@ explicit trusted-launcher configuration outside this guest directory; no ambient
 `/etc` search or guest credential discovery is added. Installation provisioning,
 production supplier registration and native readiness remain work. Missing suppliers
 deny; no diagnostic report can authorize boot or consume an attempt.
+
+The [IE110 enrollment contract](../../INSTALLATION_ENROLLMENT.md) now specifies
+initial provisioning, trust/credential rotation and independent credential recovery.
+It is a formal bootstrap contract, not guest configuration or a file CRUD API.
+The hosted adapter and production enrollment provider remain to be implemented;
+no private credentials or bootstrap roots are discovered through this directory.

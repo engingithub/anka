@@ -182,8 +182,10 @@ acceptance; no latency or speedup claim is made here.
 
 ## Following work
 
-After laptop runtime acceptance, define and validate installation enrollment,
-authenticated trust selection/rotation/recovery and local boot/workload policy.
+BR110 is laptop-accepted and merged. The [IE110 formal contract](../../INSTALLATION_ENROLLMENT.md)
+now specifies installation enrollment and authenticated trust/credential rotation
+and recovery. Implement its bounded hosted owner/adapter after developer formal
+acceptance; local boot/workload-policy integration remains a separate obligation.
 Then supply independent one-use boot-attempt consumption and crash/uncertain-result
 reconciliation under an explicit rollback threat model, register production
 artifact/recovery suppliers, and integrate final boot/read/execute admission.
@@ -213,4 +215,16 @@ persistent PATH or repair an untrusted production installation. A deployment sti
 needs an approved complete manifest and trusted interpreter selection. Temporary
 `br110-diagnose.py`/`BR110_DIAGNOSTIC_README.md` troubleshooting files are not runtime
 dependencies and need not be committed. The shipped profile still reports
-`not_ready` because production suppliers are absent. Merge confirmation is pending.
+`not_ready` because production suppliers are absent. The developer confirmed merge
+to `main`.
+
+## IE110 formal enrollment boundary
+
+[IE110](../../INSTALLATION_ENROLLMENT.md) adds no installer command to this directory.
+Its formal gate is `--only-installation-enrollment`; the linked runbook includes
+native Kleis and existing Podman image commands, neither of which builds Rust.
+A pinned manifest and successful diagnostic cannot enroll an installation.
+Authenticated initial selection, separate local authority, credential custody and
+an independently retained current record/CAS provider are required. Read-only
+reconciliation of a lost reply cannot install a restored backup or grant boot
+permission. Missing production providers remain explicit gaps.

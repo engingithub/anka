@@ -596,3 +596,19 @@ local boot permission and independently retained attempt consumption stay separa
 The full inventory includes actual Python/helper/OpenSSL/SSL dependency closure,
 credential custody, clock/network suppliers and gaps. A missing attempt provider
 must deny readiness; an AC110/LK110 lab recovery journal cannot substitute for it.
+
+## IE110 installation enrollment (2026-11-30)
+
+The [formal enrollment contract](../../INSTALLATION_ENROLLMENT.md) follows merged
+BR110. Anka64 uses ordinary-client Keycloak identity observations; initial
+enrollment, credential rotation, trust replacement and recovery require separate
+local authority over the exact installation change. A Keycloak active token or
+administrator role is not an Anka64 enrollment permit. Anka64 neither controls nor
+inspects Keycloak administrative policy, and these contracts require no runtime
+Keycloak administrator privilege.
+
+The hosted IE110 adapter remains to be implemented after developer formal
+acceptance. It must preserve the five-second external-identity age bound, exact
+holder binding and supervised private helper boundary. The independent enrollment
+record provider and independent boot-attempt provider are separate future
+suppliers; the lab's database and recovery journals do not implement either.
