@@ -17,9 +17,9 @@ const PREFLIGHT: &str = include_str!("../../../scripts/keycloak/preflight.py");
 static CANCELLED: AtomicBool = AtomicBool::new(false);
 static RUNNING: AtomicBool = AtomicBool::new(false);
 extern "C" fn cancel_signal(_: libc::c_int) { CANCELLED.store(true, Ordering::SeqCst); }
-struct Signals { int: libc::sigaction, term: libc::sigaction }
+pub(in crate::anka64) struct Signals { int: libc::sigaction, term: libc::sigaction }
 impl Signals {
-    fn install() -> Result<Self, ()> {
+    pub(in crate::anka64) fn install() -> Result<Self, ()> {
         if RUNNING.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst).is_err() { return Err(()); }
         CANCELLED.store(false, Ordering::SeqCst);
         unsafe {
@@ -120,7 +120,7 @@ fn nonblocking(fd: i32) -> Result<(), ()> {
 }
 /// All descendants share a supervised process group. Exact EOF, exact length,
 /// successful exit and original deadline are mandatory, including partial IO.
-fn capture(mut command: Command, input: &[u8], expected: usize, deadline: Instant) -> Result<Vec<u8>, ()> {
+pub(in crate::anka64) fn capture(mut command: Command, input: &[u8], expected: usize, deadline: Instant) -> Result<Vec<u8>, ()> {
     if CANCELLED.load(Ordering::SeqCst) || Instant::now() >= deadline || input.len() > REQUEST_LIMIT || expected > 65536 { return Err(()); }
     command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     unsafe { command.pre_exec(|| {

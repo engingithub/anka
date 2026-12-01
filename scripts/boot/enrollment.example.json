@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "operation": "enroll",
+  "bootstrap": "REPLACE_WITH_AUTHENTICATED_BOOTSTRAP_ROOT_ID",
+  "provider": "REPLACE_WITH_SELECTED_INDEPENDENT_PROVIDER_ID",
+  "transaction": "REPLACE_WITH_FRESH_TRANSACTION_ID",
+  "baseline": null,
+  "candidate": {
+    "installation": "REPLACE_WITH_INSTALLATION_ID",
+    "revision": 1,
+    "root": "REPLACE_WITH_AUTHENTICATED_BOOTSTRAP_ROOT_ID",
+    "issuer": "REPLACE_WITH_FULL_ISSUER_HANDLE",
+    "trust": "REPLACE_WITH_SELECTED_CA_FILE_SHA256",
+    "credential": "REPLACE_WITH_HOLDER_CERTIFICATE_DER_SHA256",
+    "policy": "REPLACE_WITH_DENY_ONLY_POLICY_FILE_SHA256",
+    "bundle": "REPLACE_WITH_READINESS_MANIFEST_SHA256",
+    "person": "REPLACE_WITH_FULL_ISSUER_AND_SUBJECT_HANDLE",
+    "platform": 1
+  },
+  "readiness_manifest": "/absolute/private/readiness-manifest.json",
+  "readiness_sha256": "REPLACE_WITH_READINESS_MANIFEST_SHA256"
+}

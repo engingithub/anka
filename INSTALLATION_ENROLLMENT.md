@@ -1,8 +1,13 @@
 # IE110 installation enrollment contract
 
-Status: Kleis-first formal slice, 2026-11-30. BR110 is accepted and merged by
-developer confirmation. IE110 does not yet supply an installer or production
-enrollment service. Boot and live admission remain disabled.
+Status: IE110 formal contract accepted on the developer laptop (258/258) and
+merged in [PR #48](https://github.com/engingithub/anka/pull/48), 2026-11-30.
+The bounded hosted owner and candidate-observation adapter passed the developer
+laptop's focused Python/Rust/compiled-CLI gate and full release library suite:
+**2,128 passed, 0 failed, 22 ignored in 270.84s**. The hosted implementation is still
+uncommitted in the reported working tree on `main`; its merge is not yet recorded.
+There is no production enrollment service or installation wizard. Production boot
+and live admission remain disabled.
 
 ## What is being established
 
@@ -118,7 +123,7 @@ Reconciliation preserves the entire caller's local store even on a successful
 classification. Enrollment status is not readiness, live admission, boot
 authorization or proof of unused boot attempts.
 
-## Validation in this delivery
+## Formal contract validation
 
 The supplied Linux AMD64 Kleis 1.0.0 binary and matching standard library passed
 **258 positive witnesses and 258/258 explicitly disproved hostile assertions**
@@ -128,7 +133,8 @@ All nine new IE110 gate-runner checks and nine existing BR110 runner regression
 checks passed. The full earlier formal sweep was not rerun. These results validate
 the stated abstract contracts and runner behavior; they do not provide a concrete
 cryptographic, persistence or antirollback implementation. No Rust was compiled
-or tested. Developer laptop formal confirmation is the next acceptance step.
+or tested in that formal delivery. The developer subsequently reproduced all
+258 positive and 258 explicit hostile disproofs through Podman; PR #48 is merged.
 
 The cases cover four successful operations, missing/changed record fields,
 configuration and owner substitution, T1 identity/permit separation, independent
@@ -169,22 +175,26 @@ cases/laws; the checker requires disproof rather than treating any test failure
 as success. Runner unit tests validate routing/output handling using mocked child
 results; they are separate from running the real Kleis theories.
 
-## Next implementation and acceptance
+## Next provider implementation and acceptance
 
-After developer acceptance of IE110, implement the bounded hosted enrollment
-owner and trusted adapter. Keep the production publication path unavailable until
+The bounded hosted owner and candidate-observation adapter are implemented and
+laptop-accepted. Commit and review this slice before starting provider integration.
+Keep the production publication path unavailable until
 authenticated root selection, local entitlement verification, candidate custody
 and the independently retained record/CAS/reconciliation provider actually exist.
 Use test-private providers for refinement tests, never a public fake-enrolled
 mode. The initial CLI can report missing suppliers without enrolling anything.
 
-Runtime acceptance must exercise actual private files, strict bounded framing,
-wrong/symlinked/public credentials, substituted identity/permit/configuration,
-key rotation, lost-key recovery, concurrent CAS, revocation before commit and
-crashes before intent persistence, before publication and after publication before
-reply. Reopening a local journal alone must never assert current state. Test the
-ordinary-client Keycloak identity path independently from local enrollment
-authorization. Rust compilation and runtime tests remain on the developer laptop.
+The accepted hosted gate exercises actual private files, strict bounded framing,
+wrong/symlinked/public credentials, local RSA/mTLS identity observations and required
+provider-gap denial. The private reference owner tests cover operation shapes,
+concurrent CAS and fault boundaries in memory. Concrete provider acceptance must
+still exercise authenticated enrollment, rotation, lost-key recovery, revocation
+before commit and crashes before intent persistence, before publication and after
+publication before reply. Reopening a local journal alone must never assert current
+state. Exercise deployed ordinary-client Keycloak identity separately from local
+enrollment authorization. Rust compilation and runtime tests remain on the
+developer laptop.
 
 Then complete local boot/workload-policy integration, production artifact/recovery
 suppliers, independent one-use boot-attempt consumption and final boot admission.
@@ -192,3 +202,207 @@ The enrollment-record provider and boot-attempt provider have different contract
 neither substitutes for the other. Native bootstrap suppliers and remote TLS
 storage remain explicit follow-ups. Broad guest compiler enrichment follows boot
 completion, including useful guest file operations under separately scoped grants.
+
+
+## Hosted implementation and laptop acceptance
+
+`src/anka64/installation_enrollment/` supplies a private non-Clone owner and full
+32-byte identifiers/digests, complete record/intent/configuration equality,
+nonwrapping process-local owner allocation plus a random session, exact initial
+T1-derived permit bindings, explicit current-state checkpoints and durable-intent
+bindings. Blocking work is outside transitions. Prepare/submit/publication each
+recheck authority and time. Closing retains the intent and original deadline.
+The reference CAS updates only the selected record/last intent; it preserves boot,
+consumed-attempt and grant markers. Read-only reconciliation takes no mutable store.
+
+The reference provider state and trusted verdict records are private Rust types.
+They are not a concrete independent database, disk journal or rollback defense.
+Only test fixtures currently construct positive local-authority/current-record
+proofs. The public adapter has no route from JSON, a successful worker exit or a
+local backup to those types. Owner reference tests cover competing writers and
+fault boundaries before journal/publication and after commit before reply; these
+are **in-memory transition tests**, not real machine-crash/storage acceptance.
+Production crash recovery still needs a concrete independent provider and its
+fault-injection tests.
+
+The new command is read-only candidate inspection:
+
+```bash
+anka installation-enrollment \
+  --candidate /absolute/private/enrollment.json \
+  --candidate-sha256 TRUSTED_FULL_SHA256 \
+  --python /usr/bin/python3
+```
+
+Exit 0 is help only. Exit 1 reports `not_enrolled`; exit 2 rejects arguments or an
+unsupported platform. `not_enrolled` means this invocation performed no enrollment;
+it is not authoritative proof that an installation was never enrolled. All reports have `published`, `boot_authorized`,
+`attempt_consumed` and `live_admission` set to false. Even successful real identity
+observations report missing `authenticated_installation_authority`,
+`local_enrollment_entitlement` and `independent_record_provider`. These gaps cannot
+be replaced by a manifest success flag. No grant, persistent journal, key generation,
+root installation, record publication or guest launch is performed.
+
+### Candidate schema and observation boundary
+
+[enrollment.example.json](scripts/boot/enrollment.example.json) is an intentionally
+invalid template, not a positive fixture. The candidate JSON and its referenced
+BR110 manifest must be private canonical files. Every identifier/digest is a
+nonzero lowercase 64-character hex value. `baseline` is null only for initial
+enrollment; later operations carry the complete prior record, whose currency is
+**not** established by reading that JSON. Operations are `enroll`,
+`rotate-credential`, `rotate-trust` and `recover-credential`; combined changes,
+unknown fields, booleans in integer fields and unsupported profiles reject.
+
+The referenced BR110 manifest selects the actual runtime, Python, OpenSSL,
+credential/configuration files and reviewed host dependency closure. IE110 checks
+it with the existing strict BR110 file/owner/mode/digest rules, without permission
+relaxation. It requires hosted/online configuration and an observation age no
+larger than five seconds. Its revision is the local policy revision; it need not
+be the installation-record revision. Its scope is the existing local-policy scope,
+not automatically a new transaction ID.
+
+| Candidate field | Hosted observation binding |
+| --- | --- |
+| `installation` | Exact BR110 manifest installation |
+| `bundle` | Full SHA-256 of the referenced BR110 manifest |
+| `issuer` | `identity_handle(issuer)` in the embedded enrollment worker; domain-separated SHA-256 over length-prefixed UTF-8 |
+| `person` | `identity_handle(issuer, subject)` over the complete selected strings; this observes the external principal and does not prove the T1 person permit |
+| `credential` | Full SHA-256 of the holder certificate DER, bound to the exact KC110 identity expectation |
+| `trust` | Full hash of the selected CA file |
+| `policy` | Full hash of the private deny-only local-policy file |
+| `root`, `provider`, `transaction` | Structurally bound selected identifiers; their authority/current-state suppliers remain absent |
+
+The worker checks actual CA/certificate/key parsing and matching, the existing
+deny-only local-policy predicate, and ordinary-client RS256/mTLS/correlated active
+introspection. It does not use Keycloak administrator APIs. A valid service-account
+identity may satisfy this observation but cannot become a person enrollment
+permit. The exact selected inputs are remeasured after observations; replacement,
+permission changes, substituted holder/person/trust and changed files deny.
+Provisioning signatures, authentic enrollment root selection and action-specific
+local entitlements remain explicit provider integration work.
+
+Runtime/Python/OS loader and complete dependency provenance remain trusted-launcher
+assumptions. This command cannot authenticate its own launcher by comparing a
+self-selected digest, freeze privileged host modifications or establish whole-machine
+rollback protection. Files are measured relative to the selected trusted closure.
+No raw token, key, private path or child exception is emitted in public reports.
+
+### Bounds and process supervision
+
+The Rust binary embeds IE110, BR110 and KC110 worker source; no mutable checkout
+helper is imported. Two worker invocations maximum are charged before spawn.
+Initial structural validation is capped at ten seconds and included in the
+original selected lifetime (at most 300 seconds). The observation worker is capped
+by both that original deadline and five-second-or-shorter selected observation
+age. The owner reserves work before external observation and closes on missing
+production evidence; no reconnect/retry refills it. Whole-second owner samples are
+supplemented by exact `Instant` deadlines in the supervisor.
+
+The private protocol echoes the entire request and has a fixed 840-byte payload;
+real EOF, successful exit and exact length are mandatory. Requests are capped at
+10,000 bytes and replies at 65,536. Both candidate and BR110 manifest are capped at
+16 KiB. Existing BR110 inventory limits apply: at most 64 files, 64 MiB per file,
+128 MiB total per pass, two passes per worker, at most four passes overall. Candidate
+record size is separately checked against the retained owner's configured bound.
+
+IE110 shares BR110's process-group supervisor and cooperative SIGINT/SIGTERM
+handling; only visibility was widened inside `anka64`. Existing BR110 behavior is
+unchanged and its tests remain in the laptop gate. Child output is bounded, the
+environment is cleared, and cancellation/timeouts kill and reap the worker group.
+SIGKILL or host loss cannot execute cleanup; this read-only adapter leaves no
+persistent enrollment mutation or authority to restore.
+
+### Run on the developer laptop
+
+Use the same system-Python selection that passed BR110; do not relax permissions
+on a group-writable interpreter:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-installation-enrollment.sh
+
+cargo test --release --locked --lib -- --test-threads=1
+```
+
+The focused script runs 17 new Python checks, 20 BR110 Python regressions and both
+nine-test formal-runner suites, requires exactly 28 IE110 Rust tests, runs the
+BR110 Rust regressions, builds the CLI, then runs six IE110 and five BR110 compiled
+CLI acceptance cases. The IE110 compiled cases include actual Rust → embedded
+Python → private files and local real RSA/mTLS identity → required provider-gap
+denial, plus exact pin rejection, public-verdict argument rejection, help and
+cooperative cancellation. The TLS fixture is local; this is not fresh acceptance
+against deployed Podman Keycloak.
+
+For Python-only checks, without invoking Rust or an Anka binary:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-installation-enrollment.sh --python-only
+```
+
+### Accepted laptop evidence (2026-11-30)
+
+The supplied terminal logs confirm the complete focused gate and full release
+library suite passed after the macOS fixture repair below.
+
+| Check | Observed result |
+|---|---|
+| IE110 Python file/identity checks | 17 passed |
+| BR110 Python worker regressions | 20 passed |
+| IE110 and BR110 formal-runner regressions | 9 + 9 passed; 55 Python checks in total |
+| IE110 focused Rust tests | 28 passed, 0 failed in 0.37s |
+| BR110 focused Rust regressions | 20 passed, 0 failed in 0.77s |
+| IE110 compiled CLI acceptance | All 6 cases passed, including local RSA/mTLS identity with required provider-gap denial |
+| BR110 compiled CLI regressions | All 5 cases passed |
+| Full release library suite | **2,128 passed, 0 failed, 22 ignored in 270.84s** |
+| Formal contract, previously accepted and merged in PR #48 | 258 positive witnesses and 258/258 explicit hostile disproofs; unchanged by this hosted slice |
+
+Evidence sources: `test-output-anka110_installation_enrollment.txt.zip` and
+`test-output-anka110_full_test.txt.zip`. The focused Rust cases overlap the full
+suite; do not add them to its total. The 22 ignored tests were not executed by
+the full-suite command. Compiler warnings remain in the supplied logs; these are
+successful builds and tests, not warning-free builds.
+
+These runs establish the bounded owner and hosted inspection/denial behavior.
+The identity fixture uses local RSA/mTLS; it is not a new deployed Podman Keycloak
+acceptance run. In-memory CAS/fault tests do not establish independent durable
+publication, whole-machine crash recovery or rollback resistance. Suite elapsed
+time is correctness-run metadata, not a profiling baseline, boot latency or speedup.
+The implementation is laptop-accepted but remains uncommitted in the reported
+working tree. No Rust compilation or tests were run for this documentation update.
+
+**Following task:** integrate authenticated installation-root/local-entitlement
+verification and the concrete independent enrollment record provider, starting
+with a provider contract and acceptance plan that preserves IE110's atomic
+current-authority/CAS boundary. Do not use a restored local journal as the provider.
+After provider acceptance, wire real provisioning/rotation/recovery and fault
+injection before enabling publication. Boot-attempt consumption and final boot
+admission remain later, separate gates; compiler enrichment follows boot completion.
+
+
+### macOS path-alias fixture repair
+
+The first laptop hosted gate passed 16 of the 17 IE110 Python cases, then the
+mismatched-key test errored before the actual keypair probe. The fixture compared
+an unresolved key path from its configuration with canonical inventory paths.
+On macOS, directory aliases such as `/var` and `/private/var` can make those
+strings different. It changed the key bytes without updating the inventory hash;
+initial validation correctly refused the inconsistent snapshot and returned a
+zero binding. Attempting the next private request with that binding caused the
+reported `candidate_rejected` error.
+
+The fixture now resolves the selected key path, requires exactly one matching
+inventory entry, updates its hash, and explicitly requires a successful nonzero
+snapshot before testing the mismatched keypair. It exercises both the ordinary
+configuration path and a directory-symlink alias, restoring the original key in
+`finally`. The keypair denial must occur before any introspection request.
+
+The original stale-hash/zero-binding behavior was reproduced using an explicit
+directory alias. All 55 Python checks then passed with the repair, including both
+path variants inside the existing test. No production validator, file policy,
+protocol, Rust source or Kleis contract changed. The subsequent laptop run passed
+all 17 IE110 Python cases, the rest of the focused gate including Rust and compiled
+CLI acceptance, and the full release library suite recorded above. The earlier
+failed run is superseded by that acceptance; no rerun is required solely for this
+documentation update.

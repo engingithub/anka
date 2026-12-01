@@ -73,8 +73,12 @@ separate work; no profiling or performance improvement is claimed.
 
 The subsequent [IE110 formal slice](INSTALLATION_ENROLLMENT.md) specifies installation
 enrollment, authenticated trust selection and machine-credential provisioning,
-rotation and recovery. Its hosted implementation is next after developer formal
-acceptance. Local boot policy, independent attempt consumption/crash reconciliation
+rotation and recovery. IE110 formal acceptance passed on the developer laptop and
+PR #48 is merged. Its hosted owner/inspection adapter subsequently passed the
+laptop gate, including all BR110 regressions, and the full release library suite
+(2128/0/22 in 270.84s); [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30)
+records the exact scope. Hosted changes await commit/review; production enrollment
+providers remain absent. Local boot policy, independent attempt consumption/crash reconciliation
 and final admission follow. Broad guest compiler enrichment remains after boot
 completion. IE110 does not alter the BR110 acceptance results above.
 

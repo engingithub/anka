@@ -28,5 +28,7 @@ deny; no diagnostic report can authorize boot or consume an attempt.
 The [IE110 enrollment contract](../../INSTALLATION_ENROLLMENT.md) now specifies
 initial provisioning, trust/credential rotation and independent credential recovery.
 It is a formal bootstrap contract, not guest configuration or a file CRUD API.
-The hosted adapter and production enrollment provider remain to be implemented;
-no private credentials or bootstrap roots are discovered through this directory.
+The hosted owner/inspection adapter passed laptop Rust/compiled-CLI acceptance
+and awaits commit/review. Production enrollment providers remain absent. No private credentials
+or bootstrap roots are discovered through this directory; the hosted command
+reports `not_enrolled` and installs no configuration or authority.

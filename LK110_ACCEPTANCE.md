@@ -281,5 +281,9 @@ The following BR110 readiness contract passed on the laptop through Podman:
 239 positive / 239 hostile disproofs and nine runner checks. Its [hosted readiness
 adapter](scripts/boot/README.md) subsequently passed Rust/compiled CLI acceptance:
 20 focused Rust tests, five CLI checks, twenty Python checks and nine runner checks.
-The latest full-suite result is 2100/0/22 in 411.82s; see [BR110 acceptance](BR110_ACCEPTANCE.md). It does not change LK110's accepted runtime path, register production
-storage/attempt/recovery suppliers or enable boot.
+The BR110 checkpoint full suite passed 2100/0/22 in 411.82s; see
+[BR110 acceptance](BR110_ACCEPTANCE.md). IE110 subsequently passed its hosted
+inspection gate and the latest full suite (2128/0/22 in 270.84s), with the hosted
+changes awaiting commit/review. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+These later local RSA/mTLS fixture runs do not rerun LK110's deployed Keycloak path,
+register production storage/attempt/recovery suppliers or enable boot.

@@ -57,15 +57,17 @@ The original MC68000 implementation remains in the repository as the project's
 experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
-## Current checkpoint — hosted readiness merged; enrollment contract delivered
+## Current checkpoint — hosted enrollment inspection laptop-accepted
 
 **Phase 10.8 is closed and merged. Within Phases 10.9–10.10, bounded artifact
 persistence, guest download, stored launch, independent restart and the SC110
 performance checkpoint are accepted and merged. LG110/LA110 local authority and
 hosted verification, LT110 localhost transport, and the ten-case LK110 real
 Keycloak/guest/file witness and BR110 hosted readiness are also accepted and merged.
-IE110 installation enrollment is now specified by a separate formal contract;
-its runtime implementation and laptop acceptance remain pending. The broader phases
+IE110 installation enrollment has a laptop-accepted, merged formal contract.
+Its bounded hosted owner/inspection adapter passed laptop runtime acceptance and
+the full release library suite; the hosted changes remain uncommitted in the
+reported working tree. Production provider integration remains pending. The broader phases
 remain open for production admission, enrollment, boot and deployment integration.**
 The protected service stack serves `/alive` through the virtual NIC. CC2 guests
 upload and retrieve actual linked images through typed sockets, NIC DMA, guarded
@@ -81,7 +83,8 @@ stored target both live and after independent bounded guest/service restarts.
 | Independent restart (RR110) | 234 positive / 192 explicitly disproved hostile witnesses; 14 focused cases passed in 4.21s; separately selected real restart witness passed in 92.13s |
 | SC110 full release library suite (historical) | **1,964 passed, 0 failed, 20 ignored** in 267.06s, verified in the developer Mac SC110 acceptance log on 2026-11-22 |
 | LG110 full release library suite (historical) | **2,050 passed, 0 failed, 20 ignored** in 267.41s, verified in the developer laptop log on 2026-11-24; runtime merged to main (user confirmation, 2026-11-27) |
-| Latest reported full release library suite | **2,100 passed, 0 failed, 22 ignored** in **411.82s** at the BR110 hosted checkpoint (2026-11-29); includes all 20 BR110 Rust tests |
+| Latest reported full release library suite | **2,128 passed, 0 failed, 22 ignored** in **270.84s** at IE110 hosted acceptance (2026-11-30); includes the 28 IE110 and 20 BR110 focused Rust cases |
+| IE110 hosted inspection | 55 Python checks, 28 IE110 Rust tests, 20 BR110 Rust regressions, 6 IE110 and 5 BR110 compiled CLI cases passed; [evidence and limits](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30). Hosted changes await commit/review; production enrollment remains unavailable |
 | LK110 real Keycloak/guest/file composition | All ten real cases passed; 16 driver checks passed and the release test executable compiled. Merged to main by developer confirmation, 2026-11-28. [Evidence and scope](LK110_ACCEPTANCE.md#laptop-acceptance) |
 
 
@@ -239,10 +242,13 @@ The agreed sequence (2026-11-28) is to finish the boot milestone before expandin
 the guest C toolchain. The BR110 trusted boot dependency/readiness contract now
 passes its formal gate on the laptop through Podman (239 positive / 239 explicit
 hostile disproofs and nine runner checks). The bounded hosted readiness owner and
-diagnostic command passed laptop Rust/CLI acceptance. Next validate installation
-enrollment, credential provisioning, local boot/workload
-admission, separately retained one-use boot-attempt consumption, and crash/retry/
-rollback recovery. Keep machine boot distinct from personal login. Hosted boot
+diagnostic command passed laptop Rust/CLI acceptance and is merged. IE110's formal
+contract is merged; its hosted inspection slice passed laptop acceptance and awaits
+commit/review. Next specify and integrate authenticated local installation authority,
+action entitlements and an independently retained current-record/CAS/reconciliation
+provider. Validate real enrollment and credential provisioning before enabling
+publication, then complete local boot/workload admission, separately retained
+one-use boot-attempt consumption and crash/retry/rollback recovery. Keep machine boot distinct from personal login. Hosted boot
 must work without compiling or running the workload whose admission is pending;
 native targets must explicitly supply the same trusted functions.
 
@@ -452,11 +458,11 @@ suite passed **2,100 tests, 0 failed, 22 ignored in 411.82s**. The system Python
 (mode 0755) passed the unchanged file policy; the earlier Python (mode 0775) was
 correctly rejected as group-writable. No permissions or validation rules were
 relaxed. See [BR110 acceptance](BR110_ACCEPTANCE.md). The developer confirmed BR110 merged to `main`. See the [hosted runbook and
-manifest trust boundary](scripts/boot/README.md). The IE110 enrollment formal slice
-below comes next; independent attempt consumption and final boot admission remain
-later gates. Boot completion precedes compiler enrichment.
+manifest trust boundary](scripts/boot/README.md). IE110 below subsequently passed
+formal and hosted runtime acceptance; independent enrollment providers, attempt
+consumption and final boot admission remain later gates. Boot completion precedes compiler enrichment.
 
-## IE110 installation enrollment — formal contract delivered
+## IE110 installation enrollment — formal merged; hosted slice laptop-accepted
 
 The [IE110 contract and runbook](INSTALLATION_ENROLLMENT.md) specify initial
 installation enrollment, credential rotation, authenticated trust rotation and
@@ -479,14 +485,30 @@ python3 scripts/check-anka109-gates.py \
 ```
 
 Delivery verification passed **258 positive witnesses, 258/258 explicit hostile
-disproofs, nine new runner checks and nine BR110 runner regressions**. Developer
-laptop confirmation of IE110 is still pending; the complete prior formal sweep was
-not rerun.
+disproofs, nine new runner checks and nine BR110 runner regressions**. The developer
+reproduced all 258/258 through Podman, and [PR #48](https://github.com/engingithub/anka/pull/48)
+is merged. The complete prior formal sweep was not rerun.
 
-This delivery changes theories, the formal runner and documentation. It adds no
-installer command or production enrollment provider. The next implementation is
-the bounded hosted enrollment owner/adapter after developer acceptance of the
-formal gate. Required independent providers must remain explicit gaps until built.
-BR110 still reports `not_ready`. No Rust compilation/tests or new performance
-measurement were run for IE110; the latest laptop full-suite result remains the
-BR110 checkpoint above. See the runbook for the existing Podman Kleis command.
+The subsequent hosted slice implements the private owner and
+`anka installation-enrollment` candidate-inspection command. It checks pinned
+files, key custody and ordinary-client identity, then reports `not_enrolled` because
+authenticated local enrollment authority and an independent current-record
+provider remain absent. It cannot publish records, install grants or authorize boot.
+BR110 still reports `not_ready`. See the [hosted runbook](INSTALLATION_ENROLLMENT.md#hosted-implementation-and-laptop-acceptance).
+
+Laptop acceptance passed **55 Python checks, 28 IE110 Rust tests, 20 BR110 Rust
+regressions, six IE110 and five BR110 compiled CLI cases**. The full release library
+suite passed **2,128 tests, 0 failed, 22 ignored in 270.84s**. The local RSA/mTLS
+fixture is not a fresh Podman Keycloak witness, and the suite duration is not a
+performance result. See the [acceptance record](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+The hosted source and documentation remain uncommitted in the reported working
+tree; formal PR #48's merge does not include this runtime slice. Reproduce on the
+laptop with:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-installation-enrollment.sh
+```
+
+After committing and reviewing this accepted slice, next comes authenticated
+local-authority and independent record-provider integration before real enrollment publication. Boot completion still precedes compiler enrichment.

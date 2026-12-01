@@ -76,8 +76,12 @@ LK110 is accepted and merged: all ten real Keycloak/holder/local-grant/CC2/
 typed-socket/NIC/file cases passed, including final E11 content checks. The hosted
 Rust/Python adapters verify ordinary-client evidence; credentials do not become
 guest authority by name. Production live and boot admission remain disabled.
-The latest reported full library suite is 2080/0/22; the separate real acceptance
-is documented in [LK110_ACCEPTANCE.md](../LK110_ACCEPTANCE.md#laptop-acceptance).
+The separate real acceptance is documented in
+[LK110_ACCEPTANCE.md](../LK110_ACCEPTANCE.md#laptop-acceptance). BR110 hosted readiness
+is accepted and merged; IE110 hosted candidate inspection subsequently passed
+laptop acceptance and awaits commit/review. The latest full release library suite
+is 2128/0/22 in 270.84s; see [IE110 evidence](../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+These host commands add no guest filesystem, credentials or enrollment authority.
 
 The agreed sequence is [boot completion, then guest compiler enrichment](../DESIGN_NOTES.md#boot-then-compiler-plan).
 The trusted bootstrap must work before guest compilation. Compiler language,

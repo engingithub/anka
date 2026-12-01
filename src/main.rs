@@ -27,6 +27,9 @@ fn main() {
         process::exit(keycloak_preflight::command(&args[2..]));
     }
 
+    if args.get(1).is_some_and(|s| s == "installation-enrollment") {
+        process::exit(anka::anka64::installation_enrollment::command(&args[2..]));
+    }
     if args.get(1).is_some_and(|s| s == "boot-readiness") {
         process::exit(anka::anka64::boot_readiness::command(&args[2..]));
     }
@@ -935,6 +938,7 @@ EXAMPLES:
     anka asm hello.s                Assemble source → hello.srec
     anka asm hello.s -o out.srec    Assemble with explicit output path
     anka keycloak-preflight --help   Check external identity (no live admission)
+    anka installation-enrollment --help  Inspect enrollment candidate (no publication)
     anka boot-readiness --help       Check hosted boot dependencies (diagnostic only)
     anka keycloak-control-lab --help Probe guarded lab administration (no live admission)
     anka dev                         Start the Anka64 Development Shell

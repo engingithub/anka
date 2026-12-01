@@ -5,7 +5,9 @@ Podman: **239 positive witnesses, 239/239 explicit hostile disproofs, nine runne
 checks** (2026-11-29). The hosted Rust owner and diagnostic command are now
 implemented and laptop-accepted: **20 Python checks, nine runner checks, 20 focused
 Rust tests and all five compiled CLI checks passed**. The full library suite passed
-**2100/0/22 in 411.82s**. These results establish the hosted diagnostic slice, not
+**2100/0/22 in 411.82s** at BR110 acceptance. The later IE110 gate below passed all
+BR110 regressions and the full suite (2128/0/22 in 270.84s). These results establish
+the hosted diagnostic slice, not
 production boot readiness or admission. See [acceptance evidence](../../BR110_ACCEPTANCE.md).
 
 Run from the Anka repository root:
@@ -184,8 +186,11 @@ acceptance; no latency or speedup claim is made here.
 
 BR110 is laptop-accepted and merged. The [IE110 formal contract](../../INSTALLATION_ENROLLMENT.md)
 now specifies installation enrollment and authenticated trust/credential rotation
-and recovery. Implement its bounded hosted owner/adapter after developer formal
-acceptance; local boot/workload-policy integration remains a separate obligation.
+and recovery. Its formal gate is laptop-accepted/merged and its bounded hosted
+owner/inspection adapter is laptop-accepted and awaits commit/review. Next supply
+authenticated local installation authority, action entitlements and an independent
+current-record/CAS/reconciliation provider before real enrollment publication.
+Local boot/workload-policy integration remains a separate obligation.
 Then supply independent one-use boot-attempt consumption and crash/uncertain-result
 reconciliation under an explicit rollback threat model, register production
 artifact/recovery suppliers, and integrate final boot/read/execute admission.
@@ -220,7 +225,8 @@ to `main`.
 
 ## IE110 formal enrollment boundary
 
-[IE110](../../INSTALLATION_ENROLLMENT.md) adds no installer command to this directory.
+[IE110](../../INSTALLATION_ENROLLMENT.md) now adds `enrollment.py`, embedded behind
+`anka installation-enrollment`. This is candidate inspection, not an installer.
 Its formal gate is `--only-installation-enrollment`; the linked runbook includes
 native Kleis and existing Podman image commands, neither of which builds Rust.
 A pinned manifest and successful diagnostic cannot enroll an installation.
@@ -228,3 +234,22 @@ Authenticated initial selection, separate local authority, credential custody an
 an independently retained current record/CAS provider are required. Read-only
 reconciliation of a lost reply cannot install a restored backup or grant boot
 permission. Missing production providers remain explicit gaps.
+
+
+## IE110 hosted gate
+
+Run `PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" bash scripts/check-anka110-installation-enrollment.sh`
+from the repository root on the laptop. `--python-only` runs 55 Python checks without
+Cargo. The full gate includes 28 IE110 Rust tests, BR110 regressions, six IE110 and
+five BR110 compiled CLI cases. All passed on the developer laptop, including
+20 BR110 Rust regressions; the full release library suite passed 2128/0/22 in
+270.84s. The accepted Kleis pair is unchanged and PR #48 is merged. The hosted
+implementation is still uncommitted in the reported working tree. See the
+[acceptance evidence](../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+
+The [candidate template](enrollment.example.json) deliberately contains invalid
+placeholders. A private candidate references a separately pinned BR110 manifest;
+its baseline is proposed data, never independently current evidence. Real identity,
+keypair and file observations still yield `not_enrolled` with missing providers.
+There is no public success-fixture switch, journal restore or record publication.
+See the [schema, limits and remaining providers](../../INSTALLATION_ENROLLMENT.md#hosted-implementation-and-laptop-acceptance).

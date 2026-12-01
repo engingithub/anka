@@ -4,7 +4,7 @@
 //! Production suppliers for roles 10-12 remain unavailable and must deny.
 mod owner;
 #[cfg(unix)]
-mod hosted;
+pub(super) mod hosted;
 
 const ROLES: [&str; 12] = ["runtime", "helpers", "crypto", "clocks", "entropy",
     "credentials", "local_policy", "network_tls", "external_identity",

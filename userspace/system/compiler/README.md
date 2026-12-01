@@ -132,7 +132,9 @@ The historical RR110 checkpoint passed 14 focused cases, its real witness (92.13
 and a full release suite of 1,949 tests, with 0 failures and 20 ignored, in 317.84s.
 RR110 is accepted and merged. LK110 now also passed and merged the real external
 identity/holder/grant/guest/file path. The latest reported full library suite is
-2080/0/22; see [current evidence](../../../LK110_ACCEPTANCE.md#laptop-acceptance).
+2128/0/22 in 270.84s at IE110 hosted inspection acceptance; see
+[current evidence](../../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+The hosted slice awaits commit/review and adds no guest compiler features.
 Whole-machine boot and production admission/nonrollback freshness remain open. Existing
 rebuild and HTTP scripts remain regression entry points.
 

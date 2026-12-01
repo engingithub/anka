@@ -17,9 +17,11 @@ There are no new Cargo dependencies. Credentials never enter guest memory.
 **Current combined path (2026-11-28): LK110 passed all ten real cases and is merged
 to main.** The latest invocation passed 16 driver checks, compiled the release
 executable and completed restoration. The repair's Python-only gate passed 80
-checks; no new full-suite result is implied. The latest reported full library suite
-is 2080 passed / 0 failed / 22 ignored in 412.20s. See the
-[real acceptance evidence](../../LK110_ACCEPTANCE.md#laptop-acceptance).
+checks; no new full-suite result is implied by that focused run. Its prior library
+checkpoint was 2080/0/22 in 412.20s. The subsequent IE110 hosted acceptance passed
+the full suite (2128/0/22 in 270.84s); see [current evidence](../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+That later gate uses local RSA/mTLS fixtures and does not replace or rerun the
+[real Keycloak acceptance](../../LK110_ACCEPTANCE.md#laptop-acceptance).
 KC110 and AC110 remain diagnostics/test harnesses, not boot admission commands.
 
 
@@ -607,8 +609,14 @@ administrator role is not an Anka64 enrollment permit. Anka64 neither controls n
 inspects Keycloak administrative policy, and these contracts require no runtime
 Keycloak administrator privilege.
 
-The hosted IE110 adapter remains to be implemented after developer formal
-acceptance. It must preserve the five-second external-identity age bound, exact
-holder binding and supervised private helper boundary. The independent enrollment
+The IE110 formal gate is laptop-accepted and merged in PR #48. Its hosted
+candidate-observation adapter passed laptop acceptance: 55 Python checks, 28 IE110
+and 20 BR110 Rust tests, six IE110 and five BR110 CLI cases. The full release library
+suite passed 2128/0/22 in 270.84s. Hosted changes await commit/review.
+It preserves the five-second external-identity age bound, exact holder binding and
+supervised private helper boundary. Its local RSA/mTLS fixtures passed; no fresh
+real Podman Keycloak deployment acceptance is claimed. Valid identity observations
+still report `not_enrolled` because local enrollment authority and current-record
+providers are absent. The independent enrollment
 record provider and independent boot-attempt provider are separate future
 suppliers; the lab's database and recovery journals do not implement either.

@@ -506,7 +506,8 @@ create a fresh profiling session; see [LK110 runbook](LK110_ACCEPTANCE.md).
 LK110 passed all ten real Keycloak/CC2/E11/file cases and is merged to `main` by
 user confirmation. At the LK110 checkpoint the full library suite was 2080/0/22 in
 412.20s; its subsequent focused real gate did not rerun it. BR110 later supplied
-the 2100/0/22 checkpoint recorded below. Release compilation
+the historical 2100/0/22 checkpoint recorded below. IE110 later passed 2128/0/22;
+its separate correctness evidence is recorded at the end of this document. Release compilation
 in that run took 22.64s, which is not credential-chain latency. See the
 [acceptance record](LK110_ACCEPTANCE.md#laptop-acceptance).
 
@@ -549,11 +550,12 @@ durations, not a profiling baseline, boot latency or speedup measurement. See th
 BR110 is merged by developer confirmation. The following
 [IE110 formal contract](INSTALLATION_ENROLLMENT.md) covers enrollment,
 trust/credential rotation and recovery, bounded publication and uncertain-outcome
-reconciliation. Its verification is correctness evidence only. No Rust compilation,
-new full-suite run, real Keycloak deployment run, boot latency or speedup is claimed.
-The latest reported library result remains BR110's 2100/0/22 in 411.82s.
+reconciliation. Its formal verification is correctness evidence only; the formal
+slice added no Rust run, real Keycloak deployment run, boot latency or speedup.
+Its then-current library result was BR110's 2100/0/22 in 411.82s; subsequent hosted
+runtime acceptance is recorded below.
 
-For the later hosted implementation, separate authenticated configuration and
+For hosted implementation measurement, separate authenticated configuration and
 candidate file measurement, identity/local entitlement validation, replacement-key
 possession/custody checks, durable intent persistence, independent current-record
 CAS and reconciliation. Keep crypto/network/storage work outside the serialized
@@ -561,3 +563,23 @@ owner lane, then measure that lane separately. A slow provider must spend bounde
 work and reach the original deadline; retries cannot reset the measurement scope
 or silently extend authorization. Do not infer hardware/FPGA costs from hosted
 verification duration. Boot completion still precedes broad compiler enrichment.
+
+
+### IE110 hosted acceptance; profiling still pending (2026-11-30)
+
+The enrollment formal contract passed on the laptop and is merged in PR #48. The
+hosted owner/inspection adapter is now implemented. It deliberately remeasures
+complete candidate/inventory files and creates at most two supervised embedded
+Python workers. The second worker performs actual key/certificate/CA checks,
+deny-only policy checks and ordinary-client identity validation under a five-second
+maximum observation cap. It cannot publish an installation record.
+
+Laptop correctness acceptance passed 55 Python checks, 28 IE110 and 20 BR110 Rust
+tests, six IE110 and five BR110 compiled CLI cases. The latest full release library
+suite passed **2128/0/22 in 270.84s**; see [the evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+This duration is test-run metadata, not a comparable profiling baseline or evidence
+of improvement over BR110's 411.82s run. There is no new deployed Podman Keycloak
+witness, enrollment/boot latency result or performance claim. Hosted changes await
+commit/review. Future performance work must separate input hashing,
+worker startup, crypto/TLS, local entitlement verification and independent durable
+CAS/reconciliation costs. The latter production providers remain absent.
