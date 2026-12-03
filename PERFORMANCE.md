@@ -579,7 +579,17 @@ tests, six IE110 and five BR110 compiled CLI cases. The latest full release libr
 suite passed **2128/0/22 in 270.84s**; see [the evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
 This duration is test-run metadata, not a comparable profiling baseline or evidence
 of improvement over BR110's 411.82s run. There is no new deployed Podman Keycloak
-witness, enrollment/boot latency result or performance claim. Hosted changes await
-commit/review. Future performance work must separate input hashing,
+witness, enrollment/boot latency result or performance claim. Hosted changes are now merged by user confirmation. Future performance work must separate input hashing,
 worker startup, crypto/TLS, local entitlement verification and independent durable
 CAS/reconciliation costs. The latter production providers remain absent.
+
+
+### EP110 provider contract (2026-12-02)
+
+The [provider refinement](ENROLLMENT_PROVIDER.md) adds formal correctness work,
+not a running service or measurement. Future measurements must separate external
+identity/crypto, transport, durable reservation, current-authority/CAS transaction,
+flush/acknowledgement and outcome query. Do not remove durability barriers or move
+current authority outside the transaction to improve timing. Local fixture speed
+cannot predict an independently deployed service. The latest full Rust suite
+remains IE110's 2128/0/22 correctness run; no new speedup or boot latency is claimed.

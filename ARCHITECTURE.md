@@ -1724,7 +1724,8 @@ LG110/LA110 and LT110 are accepted and merged. LK110 subsequently passed all ten
 real Keycloak/holder/grant/CC2/socket/NIC/file/E11 cases and is merged to `main`
 by developer confirmation (2026-11-28). BR110 hosted readiness is also accepted
 and merged. IE110's formal contract is merged in PR #48; its hosted owner and
-candidate inspection subsequently passed laptop acceptance and await commit/review.
+candidate inspection subsequently passed laptop acceptance and is now merged by
+user confirmation (2026-12-01).
 The latest full release library suite passed **2128 tests, 0 failed, 22 ignored in
 270.84s**. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30)
 and [the separate real Keycloak record](LK110_ACCEPTANCE.md#laptop-acceptance).
@@ -3642,7 +3643,7 @@ toolchains.
 | 10.7 | Protected local pointer ABI and application rebuild | Closed; DN-59 fixes its scope |
 | 10.8 | Shared allocation, compiler resource growth, typed modules and protected network-service rebuild | Closed; final evidence in DN-71 |
 | 10.9 | Identity/authority model, supply-chain closure and hostile CPU-to-HTTP audit | T1 and initial T2 model delivered; persistence/evidence refinements implemented in 10.10; bounded RR110 boot admission accepted; general enrollment/whole-machine reboot, broader T3–T5 and production integration open; DN-72 |
-| 10.10 | Durable network persistence using the artifact/publication foundation | File backend, guarded transfer, guest upload/download, fresh live launch and bounded RR110 restart accepted; RR110 merged to main (user confirmation, 2026-11-19). SC110 formal, Rust and laptop performance acceptance complete; profiling/SC110 merged by user confirmation; KC110 preflight formal/Python/binary-build/14 real Keycloak cases accepted and merged; SA110 and AC110 accepted and merged; 185/185 and 56/56 formal, 33/33 and 15/15 focused Rust, real Podman probe passed; SA110/AC110 full suite 2012/0/20; LG110 formal gate developer-accepted and merged (264/264); bounded local owner/evidence interface accepted with 38/38 focused Rust and 33/33 SA110 regressions; LG110 full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27); LA110 hosted adapter accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness, full suite 2080/0/21); LK110 combined real credential/guest/file acceptance passed all ten cases on the laptop and is merged; BR110 hosted readiness accepted and merged; IE110 formal contract merged in PR #48 and hosted inspection laptop-accepted, awaiting commit/review; latest full release library suite 2128/0/22 in 270.84s; production enrollment providers and live admission remain pending; production credentials, broader deployment and whole-machine reboot remain open; DN-72 |
+| 10.10 | Durable network persistence using the artifact/publication foundation | File backend, guarded transfer, guest upload/download, fresh live launch and bounded RR110 restart accepted; RR110 merged to main (user confirmation, 2026-11-19). SC110 formal, Rust and laptop performance acceptance complete; profiling/SC110 merged by user confirmation; KC110 preflight formal/Python/binary-build/14 real Keycloak cases accepted and merged; SA110 and AC110 accepted and merged; 185/185 and 56/56 formal, 33/33 and 15/15 focused Rust, real Podman probe passed; SA110/AC110 full suite 2012/0/20; LG110 formal gate developer-accepted and merged (264/264); bounded local owner/evidence interface accepted with 38/38 focused Rust and 33/33 SA110 regressions; LG110 full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27); LA110 hosted adapter accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness, full suite 2080/0/21); LK110 combined real credential/guest/file acceptance passed all ten cases on the laptop and is merged; BR110 hosted readiness accepted and merged; IE110 formal contract merged in PR #48 and hosted inspection laptop-accepted and merged; EP110 provider contract delivered, runtime pending; latest full release library suite 2128/0/22 in 270.84s; production enrollment providers and live admission remain pending; production credentials, broader deployment and whole-machine reboot remain open; DN-72 |
 
 Phase 10.8's implementation chronology and test commands live in
 [DN-71](DESIGN_NOTES.md#dn-71). The repeated allocation/worker/compiler progress
@@ -6241,9 +6242,38 @@ No persistent journal, key generation or selected-record mutation occurs.
 Laptop acceptance passed all 55 Python checks, 28 IE110 Rust tests, 20 BR110 Rust
 regressions, six IE110 and five BR110 compiled CLI cases. The full release library
 suite passed 2128/0/22 in 270.84s. The unchanged 258/258 Kleis contract is merged;
-the hosted implementation remains uncommitted in the reported working tree.
+the hosted implementation is now merged by user confirmation (2026-12-01).
 See the [implementation and exact scope](INSTALLATION_ENROLLMENT.md#hosted-implementation-and-laptop-acceptance).
 The local RSA/mTLS fixtures are not fresh deployed Keycloak acceptance, and the
 reference CAS/fault tests do not establish durable crash/rollback safety.
-After commit/review, integrate real authority/current-record providers and their
+The EP110 contract below specifies the next boundary. Implement real
+authority/current-record providers and their
 crash/recovery acceptance before publication. Independent boot attempts remain a separate service.
+
+
+### EP110 independent enrollment provider (2026-12-02)
+
+The [provider contract](ENROLLMENT_PROVIDER.md) chooses an online, separately
+administered service outside the installation's restorable failure domain. Current
+local authority and installation-record CAS share one serialized durable commit.
+The trusted launcher selects the pinned endpoint, complete configuration and
+service epoch. Keycloak remains external and supplies identity observations only.
+
+A durable reservation binds an exact IE110 intent/caller and authority generation
+to a monotonic, nonwrapping service serial. Commit rechecks authority and the full
+baseline and persists record plus outcome atomically. Revocation fences earlier
+authority. Recovery may durably abort a reservation; read-only reconciliation can
+then distinguish exact commitment from fenced noncommitment. An unchanged baseline
+without an abort fence remains unknown because delayed work could still commit.
+Terminal-slot reuse advances the serial and requires a newer authority version,
+new transaction and fresh owner/query, preventing reuse of an aborted request.
+Old outcomes no longer retained are quarantined rather than guessed.
+
+EP110 imports IE110 and adds no axioms. Authentication, durable atomic storage,
+actual failure-domain separation and trusted management remain runtime obligations.
+Provider compromise or undetected same-epoch rollback is outside the selected
+profile, not solved by the model. Same-host fixtures prove mechanics only. The
+formal slice adds no running service, public positive verdicts or boot authority.
+Delivery verification passed 125 positive witnesses, 125/125 hostile disproofs and
+31 runner checks. Its next refinement, after laptop formal confirmation, is the
+authenticated hosted provider and crash/fault acceptance.

@@ -66,8 +66,7 @@ hosted verification, LT110 localhost transport, and the ten-case LK110 real
 Keycloak/guest/file witness and BR110 hosted readiness are also accepted and merged.
 IE110 installation enrollment has a laptop-accepted, merged formal contract.
 Its bounded hosted owner/inspection adapter passed laptop runtime acceptance and
-the full release library suite; the hosted changes remain uncommitted in the
-reported working tree. Production provider integration remains pending. The broader phases
+the full release library suite and is now merged by user confirmation. Production provider integration remains pending. The broader phases
 remain open for production admission, enrollment, boot and deployment integration.**
 The protected service stack serves `/alive` through the virtual NIC. CC2 guests
 upload and retrieve actual linked images through typed sockets, NIC DMA, guarded
@@ -84,7 +83,7 @@ stored target both live and after independent bounded guest/service restarts.
 | SC110 full release library suite (historical) | **1,964 passed, 0 failed, 20 ignored** in 267.06s, verified in the developer Mac SC110 acceptance log on 2026-11-22 |
 | LG110 full release library suite (historical) | **2,050 passed, 0 failed, 20 ignored** in 267.41s, verified in the developer laptop log on 2026-11-24; runtime merged to main (user confirmation, 2026-11-27) |
 | Latest reported full release library suite | **2,128 passed, 0 failed, 22 ignored** in **270.84s** at IE110 hosted acceptance (2026-11-30); includes the 28 IE110 and 20 BR110 focused Rust cases |
-| IE110 hosted inspection | 55 Python checks, 28 IE110 Rust tests, 20 BR110 Rust regressions, 6 IE110 and 5 BR110 compiled CLI cases passed; [evidence and limits](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30). Hosted changes await commit/review; production enrollment remains unavailable |
+| IE110 hosted inspection | 55 Python checks, 28 IE110 Rust tests, 20 BR110 Rust regressions, 6 IE110 and 5 BR110 compiled CLI cases passed; [evidence and limits](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30). Hosted changes are merged; production enrollment remains unavailable |
 | LK110 real Keycloak/guest/file composition | All ten real cases passed; 16 driver checks passed and the release test executable compiled. Merged to main by developer confirmation, 2026-11-28. [Evidence and scope](LK110_ACCEPTANCE.md#laptop-acceptance) |
 
 
@@ -243,8 +242,9 @@ the guest C toolchain. The BR110 trusted boot dependency/readiness contract now
 passes its formal gate on the laptop through Podman (239 positive / 239 explicit
 hostile disproofs and nine runner checks). The bounded hosted readiness owner and
 diagnostic command passed laptop Rust/CLI acceptance and is merged. IE110's formal
-contract is merged; its hosted inspection slice passed laptop acceptance and awaits
-commit/review. Next specify and integrate authenticated local installation authority,
+contract and hosted inspection slice are accepted and merged. The
+[EP110 provider contract](ENROLLMENT_PROVIDER.md) now specifies the next service
+boundary. After formal acceptance, implement authenticated local installation authority,
 action entitlements and an independently retained current-record/CAS/reconciliation
 provider. Validate real enrollment and credential provisioning before enabling
 publication, then complete local boot/workload admission, separately retained
@@ -501,8 +501,8 @@ regressions, six IE110 and five BR110 compiled CLI cases**. The full release lib
 suite passed **2,128 tests, 0 failed, 22 ignored in 270.84s**. The local RSA/mTLS
 fixture is not a fresh Podman Keycloak witness, and the suite duration is not a
 performance result. See the [acceptance record](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
-The hosted source and documentation remain uncommitted in the reported working
-tree; formal PR #48's merge does not include this runtime slice. Reproduce on the
+The hosted source and documentation are now merged by user confirmation
+(2026-12-01); this is subsequent to formal PR #48. Reproduce on the
 laptop with:
 
 ```bash
@@ -510,5 +510,26 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-installation-enrollment.sh
 ```
 
-After committing and reviewing this accepted slice, next comes authenticated
-local-authority and independent record-provider integration before real enrollment publication. Boot completion still precedes compiler enrichment.
+The next slice is the [EP110 enrollment provider contract](ENROLLMENT_PROVIDER.md),
+followed by authenticated local-authority and independent record-provider
+implementation before real enrollment publication. Boot completion still precedes compiler enrichment.
+
+
+## EP110 enrollment provider — formal refinement
+
+[EP110](ENROLLMENT_PROVIDER.md) specifies the separately administered enrollment
+authority service, exact-intent local entitlements, atomic current-authority/CAS,
+durable reservation and abort fences, and read-only lost-reply reconciliation.
+It explicitly separates installation rollback from provider compromise/rollback;
+a second container on the same restorable host is not independent retention.
+The service runtime, durable database and production registration remain pending.
+Delivery verification passed **125 positive witnesses, 125/125 hostile disproofs**
+and **31 runner checks** (13 EP110 + 9 IE110 + 9 BR110). Laptop confirmation of the
+new formal gate remains the next acceptance step.
+
+Run `python3 scripts/test-anka110-enrollment-provider-gate.py` and the
+`--only-enrollment-provider --timeout 1800` Kleis gate. The linked runbook includes
+the existing Linux AMD64 Podman command. This slice adds no Rust source, enrollment
+permission, boot-attempt consumption or new performance claim. After laptop formal
+acceptance, implement the concrete provider and its storage/crash tests before
+connecting real provisioning and final boot admission.

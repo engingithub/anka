@@ -284,6 +284,6 @@ adapter](scripts/boot/README.md) subsequently passed Rust/compiled CLI acceptanc
 The BR110 checkpoint full suite passed 2100/0/22 in 411.82s; see
 [BR110 acceptance](BR110_ACCEPTANCE.md). IE110 subsequently passed its hosted
 inspection gate and the latest full suite (2128/0/22 in 270.84s), with the hosted
-changes awaiting commit/review. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
+changes subsequently merged by user confirmation. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
 These later local RSA/mTLS fixture runs do not rerun LK110's deployed Keycloak path,
 register production storage/attempt/recovery suppliers or enable boot.

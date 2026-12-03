@@ -4,8 +4,7 @@ Status: IE110 formal contract accepted on the developer laptop (258/258) and
 merged in [PR #48](https://github.com/engingithub/anka/pull/48), 2026-11-30.
 The bounded hosted owner and candidate-observation adapter passed the developer
 laptop's focused Python/Rust/compiled-CLI gate and full release library suite:
-**2,128 passed, 0 failed, 22 ignored in 270.84s**. The hosted implementation is still
-uncommitted in the reported working tree on `main`; its merge is not yet recorded.
+**2,128 passed, 0 failed, 22 ignored in 270.84s**. The hosted implementation is now merged to `main` by user confirmation (2026-12-01).
 There is no production enrollment service or installation wizard. Production boot
 and live admission remain disabled.
 
@@ -178,7 +177,9 @@ results; they are separate from running the real Kleis theories.
 ## Next provider implementation and acceptance
 
 The bounded hosted owner and candidate-observation adapter are implemented and
-laptop-accepted. Commit and review this slice before starting provider integration.
+laptop-accepted and merged. The [EP110 provider contract](ENROLLMENT_PROVIDER.md)
+now specifies the independent service profile and durable fencing required for
+provider integration.
 Keep the production publication path unavailable until
 authenticated root selection, local entitlement verification, candidate custody
 and the independently retained record/CAS/reconciliation provider actually exist.
@@ -369,12 +370,12 @@ The identity fixture uses local RSA/mTLS; it is not a new deployed Podman Keyclo
 acceptance run. In-memory CAS/fault tests do not establish independent durable
 publication, whole-machine crash recovery or rollback resistance. Suite elapsed
 time is correctness-run metadata, not a profiling baseline, boot latency or speedup.
-The implementation is laptop-accepted but remains uncommitted in the reported
-working tree. No Rust compilation or tests were run for this documentation update.
+The implementation is laptop-accepted and subsequently merged to `main` by user
+confirmation (2026-12-01). No Rust compilation or tests were run for this documentation update.
 
-**Following task:** integrate authenticated installation-root/local-entitlement
-verification and the concrete independent enrollment record provider, starting
-with a provider contract and acceptance plan that preserves IE110's atomic
+**Following task:** validate the [EP110 formal provider contract](ENROLLMENT_PROVIDER.md),
+then implement authenticated installation-root/local-entitlement verification and
+the concrete independent enrollment record provider under its atomic
 current-authority/CAS boundary. Do not use a restored local journal as the provider.
 After provider acceptance, wire real provisioning/rotation/recovery and fault
 injection before enabling publication. Boot-attempt consumption and final boot

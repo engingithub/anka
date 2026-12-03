@@ -77,7 +77,7 @@ rotation and recovery. IE110 formal acceptance passed on the developer laptop an
 PR #48 is merged. Its hosted owner/inspection adapter subsequently passed the
 laptop gate, including all BR110 regressions, and the full release library suite
 (2128/0/22 in 270.84s); [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30)
-records the exact scope. Hosted changes await commit/review; production enrollment
+records the exact scope. Hosted changes are now merged by user confirmation; production enrollment
 providers remain absent. Local boot policy, independent attempt consumption/crash reconciliation
 and final admission follow. Broad guest compiler enrichment remains after boot
 completion. IE110 does not alter the BR110 acceptance results above.
