@@ -593,3 +593,19 @@ flush/acknowledgement and outcome query. Do not remove durability barriers or mo
 current authority outside the transaction to improve timing. Local fixture speed
 cannot predict an independently deployed service. The latest full Rust suite
 remains IE110's 2128/0/22 correctness run; no new speedup or boot latency is claimed.
+
+### EP110 hosted reference implementation (2026-12-02)
+
+The formal contract is laptop-accepted (125/125) and merged. The hosted service,
+durable SQLite transaction, mTLS client and supervised identity adapter now exist;
+[implementation and limits](scripts/enrollment_provider/README.md). Delivery
+verification passed 104 Python correctness checks. No profiling, boot latency,
+new Rust suite or speedup is claimed. Local test duration cannot predict a service
+outside the installation's storage/administrative failure domain.
+
+When measuring, distinguish private intent sync, supervised worker startup,
+file/key/identity reobservation, TLS setup, serialized authority/CAS decisions,
+SQLite flush and post-commit reply/reconciliation. A durable write can complete
+after the client deadline; preserve unknown-outcome recovery rather than weakening
+flush or authority checks. Deployment acceptance and Rust supplier integration
+precede production registration. Guest compiler enrichment still follows boot completion.

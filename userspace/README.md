@@ -79,7 +79,7 @@ guest authority by name. Production live and boot admission remain disabled.
 The separate real acceptance is documented in
 [LK110_ACCEPTANCE.md](../LK110_ACCEPTANCE.md#laptop-acceptance). BR110 hosted readiness
 is accepted and merged; IE110 hosted candidate inspection subsequently passed
-laptop acceptance and awaits commit/review. The latest full release library suite
+laptop acceptance and is merged by user confirmation. The latest full release library suite
 is 2128/0/22 in 270.84s; see [IE110 evidence](../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
 These host commands add no guest filesystem, credentials or enrollment authority.
 

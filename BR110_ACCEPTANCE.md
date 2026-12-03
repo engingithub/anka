@@ -96,3 +96,12 @@ The earlier `BR110_HOSTED_DELIVERY.md` and generated `*_FILES.json` manifests de
 what was known at delivery time; this document supersedes their pending-validation
 notes. They are handoff records rather than runtime inputs. Temporary diagnostics,
 ZIP files, delivery manifests and Python caches need not be staged for this PR.
+
+## Subsequent EP110 reference checkpoint
+
+The [EP110 formal contract](ENROLLMENT_PROVIDER.md) passed 125/125 on the laptop
+and is merged. Its [hosted reference runtime](scripts/enrollment_provider/README.md)
+now has 104 passing delivery Python checks, including the existing BR110 worker and
+runner regressions. This adds actual local TLS/durable-store/crash mechanics, with
+laptop runtime confirmation pending. It does not alter BR110's accepted evidence,
+register production suppliers, prove independent retention or enable boot.

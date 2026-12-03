@@ -134,7 +134,10 @@ RR110 is accepted and merged. LK110 now also passed and merged the real external
 identity/holder/grant/guest/file path. The latest reported full library suite is
 2128/0/22 in 270.84s at IE110 hosted inspection acceptance; see
 [current evidence](../../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
-The hosted slice awaits commit/review and adds no guest compiler features.
+The hosted slice is merged by user confirmation and adds no guest compiler features.
+The subsequent [EP110 reference provider](../../../scripts/enrollment_provider/README.md)
+implements the next local bootstrapping refinement; production integration and boot
+completion still precede compiler enrichment.
 Whole-machine boot and production admission/nonrollback freshness remain open. Existing
 rebuild and HTTP scripts remain regression entry points.
 

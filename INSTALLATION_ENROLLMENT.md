@@ -178,8 +178,9 @@ results; they are separate from running the real Kleis theories.
 
 The bounded hosted owner and candidate-observation adapter are implemented and
 laptop-accepted and merged. The [EP110 provider contract](ENROLLMENT_PROVIDER.md)
-now specifies the independent service profile and durable fencing required for
-provider integration.
+is laptop-accepted and merged. Its hosted reference service/client implements the
+local TLS/durable-store/fencing refinement, while independent deployment and
+supervised Rust supplier integration remain pending.
 Keep the production publication path unavailable until
 authenticated root selection, local entitlement verification, candidate custody
 and the independently retained record/CAS/reconciliation provider actually exist.
@@ -373,12 +374,11 @@ time is correctness-run metadata, not a profiling baseline, boot latency or spee
 The implementation is laptop-accepted and subsequently merged to `main` by user
 confirmation (2026-12-01). No Rust compilation or tests were run for this documentation update.
 
-**Following task:** validate the [EP110 formal provider contract](ENROLLMENT_PROVIDER.md),
-then implement authenticated installation-root/local-entitlement verification and
-the concrete independent enrollment record provider under its atomic
-current-authority/CAS boundary. Do not use a restored local journal as the provider.
-After provider acceptance, wire real provisioning/rotation/recovery and fault
-injection before enabling publication. Boot-attempt consumption and final boot
+**Following task:** the [EP110 formal contract](ENROLLMENT_PROVIDER.md) is now
+laptop-accepted and merged, and its hosted reference service/client has 104 passing
+delivery Python checks. Next validate deployed Keycloak/provider/IE110 composition
+and independent retention, then integrate the supervised Rust supplier before
+production publication. A restored local journal is never the provider. Boot-attempt consumption and final boot
 admission remain later, separate gates; compiler enrichment follows boot completion.
 
 
@@ -407,3 +407,14 @@ all 17 IE110 Python cases, the rest of the focused gate including Rust and compi
 CLI acceptance, and the full release library suite recorded above. The earlier
 failed run is superseded by that acceptance; no rerun is required solely for this
 documentation update.
+
+## EP110 hosted reference refinement
+
+The [provider runbook](scripts/enrollment_provider/README.md) now documents the
+implemented service, mTLS roles, durable current-authority/CAS/outcome transaction,
+immutable client journal and supervised trusted observation adapter. Its 104-check
+Python gate passed in delivery; laptop runtime acceptance is pending. The public
+Rust IE110 command remains deliberately `not_enrolled`. Local real identity/file
+fixtures and process-crash tests do not establish independent deployment or fresh
+real Keycloak acceptance. The 2128/0/22 library result above remains historical;
+no new Rust compilation/tests or performance claim belongs to this slice.

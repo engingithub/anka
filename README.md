@@ -243,10 +243,10 @@ passes its formal gate on the laptop through Podman (239 positive / 239 explicit
 hostile disproofs and nine runner checks). The bounded hosted readiness owner and
 diagnostic command passed laptop Rust/CLI acceptance and is merged. IE110's formal
 contract and hosted inspection slice are accepted and merged. The
-[EP110 provider contract](ENROLLMENT_PROVIDER.md) now specifies the next service
-boundary. After formal acceptance, implement authenticated local installation authority,
-action entitlements and an independently retained current-record/CAS/reconciliation
-provider. Validate real enrollment and credential provisioning before enabling
+[EP110 provider contract](ENROLLMENT_PROVIDER.md) is laptop-accepted and merged.
+Its hosted reference authority service, durable current-record/CAS, pinned mTLS
+client and supervised identity adapter are implemented. Next validate deployed
+Keycloak/IE110 composition and independently retained provider state before enabling
 publication, then complete local boot/workload admission, separately retained
 one-use boot-attempt consumption and crash/retry/rollback recovery. Keep machine boot distinct from personal login. Hosted boot
 must work without compiling or running the workload whose admission is pending;
@@ -510,26 +510,34 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-installation-enrollment.sh
 ```
 
-The next slice is the [EP110 enrollment provider contract](ENROLLMENT_PROVIDER.md),
-followed by authenticated local-authority and independent record-provider
-implementation before real enrollment publication. Boot completion still precedes compiler enrichment.
+The [EP110 enrollment provider contract](ENROLLMENT_PROVIDER.md) subsequently
+passed 125/125 on the laptop and is merged. The hosted reference implementation
+below now supplies the next local refinement. Production publication still requires
+deployed provider/Keycloak integration and independent-retention acceptance.
+Boot completion still precedes compiler enrichment.
 
 
-## EP110 enrollment provider — formal refinement
+## EP110 enrollment provider — hosted reference implementation
 
-[EP110](ENROLLMENT_PROVIDER.md) specifies the separately administered enrollment
-authority service, exact-intent local entitlements, atomic current-authority/CAS,
-durable reservation and abort fences, and read-only lost-reply reconciliation.
-It explicitly separates installation rollback from provider compromise/rollback;
-a second container on the same restorable host is not independent retention.
-The service runtime, durable database and production registration remain pending.
-Delivery verification passed **125 positive witnesses, 125/125 hostile disproofs**
-and **31 runner checks** (13 EP110 + 9 IE110 + 9 BR110). Laptop confirmation of the
-new formal gate remains the next acceptance step.
+The [accepted contract](ENROLLMENT_PROVIDER.md) now has a separately authenticated
+Python reference service, durable SQLite authority/record/outcome transaction,
+immutable client intent journal and supervised IE110/KC110 observation adapter.
+Lost replies close the owner; fresh read-only reconciliation requires an exact
+committed outcome or durable abort fence. Keycloak remains external and grants no
+local enrollment authority by itself.
 
-Run `python3 scripts/test-anka110-enrollment-provider-gate.py` and the
-`--only-enrollment-provider --timeout 1800` Kleis gate. The linked runbook includes
-the existing Linux AMD64 Podman command. This slice adds no Rust source, enrollment
-permission, boot-attempt consumption or new performance claim. After laptop formal
-acceptance, implement the concrete provider and its storage/crash tests before
-connecting real provisioning and final boot admission.
+The formal gate is laptop-accepted and merged: **125 positive / 125 hostile
+assertions explicitly disproved**. Delivery verification passed **104 Python checks**,
+including 36 new real TLS/file/durability/identity-worker checks. Run on the laptop:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-enrollment-provider.sh
+```
+
+This gate does not compile Rust. See the [provider runbook](scripts/enrollment_provider/README.md)
+for implementation, trust roles and remaining acceptance. Same-host tests are not
+independent retention or a fresh deployed Keycloak run. Production registration,
+`anka installation-enrollment` publication and boot/live admission remain disabled.
+The next task is deployed Keycloak/EP110/IE110 acceptance and supervised Rust supplier
+integration, before the separate boot-attempt service and final boot admission.

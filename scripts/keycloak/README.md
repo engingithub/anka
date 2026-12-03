@@ -612,11 +612,16 @@ Keycloak administrator privilege.
 The IE110 formal gate is laptop-accepted and merged in PR #48. Its hosted
 candidate-observation adapter passed laptop acceptance: 55 Python checks, 28 IE110
 and 20 BR110 Rust tests, six IE110 and five BR110 CLI cases. The full release library
-suite passed 2128/0/22 in 270.84s. Hosted changes await commit/review.
+suite passed 2128/0/22 in 270.84s. Hosted changes are merged by user confirmation.
 It preserves the five-second external-identity age bound, exact holder binding and
 supervised private helper boundary. Its local RSA/mTLS fixtures passed; no fresh
 real Podman Keycloak deployment acceptance is claimed. Valid identity observations
 still report `not_enrolled` because local enrollment authority and current-record
 providers are absent. The independent enrollment
-record provider and independent boot-attempt provider are separate future
-suppliers; the lab's database and recovery journals do not implement either.
+record provider now has an [EP110 hosted reference implementation](../enrollment_provider/README.md),
+whose formal contract is accepted/merged. The independent boot-attempt provider
+remains separate future work; the Keycloak lab database and recovery journals
+implement neither service. EP110 reuses ordinary-client identity checks in isolated
+workers and needs no Keycloak administration privileges. Its 104 passing local
+Python checks do not replace the next deployed Keycloak/EP110/IE110 acceptance or
+prove independent retention. Production Anka registration remains unavailable.

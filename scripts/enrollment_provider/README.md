@@ -1,0 +1,237 @@
+# EP110 hosted reference enrollment provider
+
+This implements the [accepted EP110 contract](../../ENROLLMENT_PROVIDER.md) as a
+separate Python service, authenticated client and trusted observation adapter.
+The formal pair passed on the developer laptop (125 positive, 125/125 hostile
+assertions explicitly disproved) and is merged. This runtime slice is ready for
+laptop verification. It does **not** register an Anka production supplier or enable
+`anka installation-enrollment`, boot admission or live execution.
+
+## Run the local gate
+
+From the Anka repository root:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-enrollment-provider.sh
+```
+
+The gate needs Python 3.9+, its SQLite/SSL modules, OpenSSL, a POSIX filesystem and
+local loopback sockets. It runs **104 Python checks**: 36 provider checks, 13 EP110
+runner checks and the 55 existing IE110/BR110 Python regressions. It never runs
+Cargo, Rust binaries, Podman or a deployed Keycloak instance. All test certificates,
+keys, databases and journals are generated in private temporary directories.
+
+The provider checks use real TLS, RSA, files, SQLite transactions, process crashes
+and isolated identity workers. They exercise initial enrollment through the actual
+IE110/KC110 observation path. The other three operations exercise durable provider
+transitions; full deployed rotation/recovery and separately retained storage remain
+acceptance work. These tests do not simulate a power cut, prove hardware flush
+behavior, establish independent retention, or rerun LK110's real Keycloak witness.
+The full gate passed in the delivery environment; laptop confirmation is pending.
+
+The unchanged formal gate can still be run using the laptop's local Kleis:
+
+```bash
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-enrollment-provider --timeout 1800
+```
+
+## Trust and process boundaries
+
+| Component | Responsibility |
+|---|---|
+| `server.py` | Authenticate mTLS callers, verify complete selection and request binding, serialize requests and bound connection work. |
+| `store.py` | Current local authority, durable reservation, baseline CAS, record/outcome commit, revocation and recovery fencing in one SQLite lane. |
+| `client.py` | Pin the connected server, retain a finite owner, persist immutable local intent before network reservation and reject uncertain/replayed replies. |
+| `verifier.py` | Supervise real IE110/BR110/KC110 observations before reserve and commit; submit bound evidence using a separate trusted verifier identity. |
+| `common.py` | Strict types, canonical bounded encoding, full-width digests, framing, private files and exclusive deadlines. |
+
+There is one installation per service/database. A fleet needs a separately designed
+bounded registry. This slice has no replication, offline authority or migration.
+
+The service configuration selects separate certificate SHA-256 fingerprints for:
+
+- The current installation root administrator: may issue exact action grants,
+  revoke them or fence reservations. This is an Anka authority, not a Keycloak admin.
+- The trusted verifier: may submit freshly checked identity/custody/journal evidence.
+- The recovery reader: may query this installation under the current authority
+  version with a different owner/incarnation and query binding.
+- The mutation caller: proves possession of the candidate holder credential by
+  mTLS; the trusted adapter checks its fingerprint against the candidate.
+
+Root, verifier and reader roles must use distinct certificates. An ordinary caller
+cannot self-issue a grant or submit `observe` evidence. The verifier's private key
+must be exclusive to trusted adapter code. A compromised verifier/root/provider is
+outside EP110's trust model. No caller-supplied positive JSON report is imported.
+`people` is an authenticated local recognized-person/service classification; it is
+not inferred from a Keycloak username. Initial enrollment requires a person entry
+plus a separate exact local grant. Keycloak remains externally administered and
+supplies ordinary-client identity observations only.
+
+Provider/client domain identifiers must differ, but identifiers alone prove no
+physical separation. Running both on this laptop is only a development fixture.
+The selected service must eventually be deployed outside the installation's
+restorable administrative/storage domain before production registration.
+
+## Configuration and initialization
+
+`service.example.json` contains deliberately invalid placeholders and no keys.
+An authenticated operator must supply full-width lower-case SHA-256 values,
+trusted person mappings, root/role certificate pins and a selected nonzero epoch.
+The `endpoint` value is SHA-256 of the actual server certificate's DER bytes, in
+addition to normal CA and hostname validation. Digests are never shortened.
+
+The trusted launcher must authenticate the whole configuration and its initial
+root out of band. Computing a hash of an arbitrary local file does not provide
+that trust. Runtime configurations use canonical JSON (sorted keys, compact
+separators, ASCII escapes, no trailing newline). For an **already authenticated**
+configuration, prepare the canonical encoding with `common.canonical` or equivalent
+`json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True)`.
+
+All input paths must be absolute, canonical, regular, single-link files owned by
+the launching user with mode 0600 or stricter. The database and journal directories
+must be private (0700); symlinks, FIFOs and public credentials are refused. TLS
+material is loaded from private frozen copies. The deployment must separately
+approve the Python/SQLite/SSL/OpenSSL/helper dependency closure.
+
+The following commands describe an operator-provisioned service; replace the
+paths and authenticated pin. They do not generate or obtain trust credentials:
+
+```bash
+python3 scripts/enrollment_provider/server.py init \
+  --config /absolute/private/provider.json \
+  --config-sha256 AUTHENTICATED_CONFIG_SHA256 \
+  --database /absolute/private/provider-state/authority.db
+
+python3 scripts/enrollment_provider/server.py serve \
+  --config /absolute/private/provider.json \
+  --config-sha256 AUTHENTICATED_CONFIG_SHA256 \
+  --database /absolute/private/provider-state/authority.db \
+  --cert /absolute/private/server.pem \
+  --key /absolute/private/server.key \
+  --ca /absolute/private/client-ca.pem \
+  --listen 127.0.0.1 --port 9543 --connections 4096
+```
+
+`init` creates exclusively and never overwrites an existing store. `serve` refuses
+missing/corrupt stores and changed configuration/epoch. A directory lock prevents
+two CLI services from owning the same lane. Startup durably fences pending
+reservations as aborted and clears external observations; it never resumes a
+write. Committed records, authority/serial high-water marks and consumed work
+remain retained. Even an unchanged-byte file replacement is refused while open.
+Configuration changes require a separate authenticated migration procedure; no
+in-place trust reset or automatic reinitialization is supplied.
+
+## Protocol and trusted client sequence
+
+Transport uses mutual TLS 1.2 or newer with normal certificate/hostname validation
+and an exact server certificate pin. Addresses are literal IPs to avoid unbounded
+DNS resolution. Each connection carries one 4-byte big-endian length followed by
+canonical JSON, at most 65536 bytes. Only that single request is dispatched; the
+connection closes after its one reply, and extra request frames are never executed.
+The client requires reply EOF and rejects suffixes, truncation, stale nonce,
+wrong request hash or selection, and any positive boot/live admission flag.
+
+Each request binds schema 1, complete service selection, a fresh 32-byte nonce,
+exclusive Unix-second expiry no more than five seconds away, action and exact body.
+The server bounds handshake/frame/reply work to five seconds and 4096 accepted
+connections per process; malformed/TLS-failed connections spend that process quota.
+The database retains a separate finite mutation-call quota across restarts.
+Reads do not change the database; their request/connection deadlines still apply.
+These are distinct budgets, not a claim that a restart preserves socket counters.
+
+Authenticated service actions are `grant`, `revoke`, `observe`, `reserve`, `commit`,
+`fence` and `query`. The administrator CLI in `client.py` exposes only grant,
+revoke, fence and query, using a private canonical request file and the same pinned
+configuration/TLS options. It does not expose mutation or observation verdict flags.
+
+Trusted integration uses the Python API:
+
+1. An authenticated administrator issues `grant` over the exact intent, owner
+   binding, caller certificate, original expiry, work and expected authority version.
+2. Construct `client.Owner(caller_client, intent, binding, next_serial, version,
+   journal_path, seconds=30)`. This exclusively writes and syncs the immutable
+   intent/selection/serial/version journal and directory before any reservation IO.
+3. Call `verifier.run(owner, verifier_client, candidate_path, candidate_sha256,
+   runtime_path, grant_until)`. Its isolated worker validates the journal, complete
+   IE110 candidate and BR110 inventory, current ordinary-client identity, holder,
+   actual keypair/CA and deny-only policy. It repeats observation before commit.
+4. The provider rechecks exact grant, current version, observation age/serial,
+   baseline, retained reservation, remaining work and original expiry under the
+   same transaction lock. Only then may it persist record and committed outcome.
+5. Failure closes the owner. Retain the journal for a separate fresh-reader query;
+   never reconstruct an owner or automatically resend the original mutation.
+
+The worker has a five-second total supervision deadline including startup,
+crypto and network work, capped further by the original owner's remaining time.
+Timeout kills the dedicated worker process group and descendants. Environment is
+minimal; OpenSSL selection follows the measured BR110 inventory. Raw credentials
+and exception text never appear in public reports or the provider database.
+
+A query binds the original intent/owner/serial plus a new reader binding and the
+**current** authority version. The pinned reader role is installation-scoped;
+each query is freshly authenticated and correlated over TLS. It cannot mutate,
+fence, install a record or authorize boot. A pending/missing/replaced outcome is
+unknown. Only an exact retained committed outcome proves commitment; only a
+retained durable abort fence plus exact baseline proves noncommitment.
+
+## Durable storage and remaining acceptance
+
+SQLite rollback journaling (`DELETE`), `synchronous=EXTRA`, `fullfsync=ON` and one
+`BEGIN IMMEDIATE` transaction cover current authority and record/outcome writes.
+The single bounded state blob is capped by the 64KiB protocol parser, with an
+additional 4096-page SQLite ceiling. Management, observation, reserve/commit and
+fencing share the lane. No network or crypto callback runs while its lock is held.
+
+Authority/deadline checks precede the durable write decision; filesystem flushes
+can finish after expiry. A late or lost reply is unknown to the owner and requires
+reconciliation, even if the transaction committed. Provider OS/storage flush
+semantics remain trusted assumptions: Python cannot bound a hung kernel `fsync`
+or prove power-loss durability. See the official [SQLite transaction description](https://www.sqlite.org/atomiccommit.html)
+and [synchronous settings](https://www.sqlite.org/pragma.html#pragma_synchronous).
+
+The database retains boot/attempt/grant marker fields unchanged at zero. They are
+placeholders for noninterference checks, not a boot-attempt ledger or integration
+with an existing Anka installation. No accepted enrollment result creates boot
+permission. The Rust IE110 diagnostic continues reporting `not_enrolled`.
+
+Next: validate this gate on the laptop, then build the deployed ordinary-client
+Keycloak/EP110/IE110 acceptance harness for all four operations and reviewed
+independent retention. Include installation rollback against retained remote state,
+provider recovery fencing under a new authenticated epoch, and supervised Rust
+supplier integration before production publication. Same-epoch provider snapshot
+rollback is outside this profile; there is no hidden rollback detector here.
+Independent one-use boot-attempt consumption and final boot/read/execute admission
+follow. Guest compiler enrichment follows boot completion; native/FPGA suppliers
+and remote TLS **artifact storage** are separate work from this enrollment transport.
+
+## macOS crash-fixture repair
+
+The first laptop runtime gate passed the other 34 provider tests, but the two
+process-crash tests failed at all six fault boundaries: child status was `-11`
+(SIGSEGV), not the intentional exit `73`. The gate therefore stopped before its
+later regression suites. These unexpected crashes are failures, not successful
+fault injection or evidence of durable recovery. The terminal output alone does
+not identify the native stack responsible.
+
+Those fixtures previously used `os.fork()` and then executed Python/SQLite work
+inside the child. They now start a fresh isolated Python interpreter via
+`subprocess.run`, import SQLite there, and open a new database connection. No
+parent Python/SQLite state is reused by the worker. Each child emits the exact
+action/boundary marker immediately before its intentional `os._exit(73)`; both
+that marker and exit status are required. Reaching the end without hitting the
+requested boundary returns `74` and fails the test. The parent always reopens the
+store and recovers a hot journal before the next case, including on worker failure.
+The crash fixture's explicit transaction/recovery clock is kept consistent so
+interpreter startup latency cannot accidentally turn this into an expiry test;
+separate deadline/clock-rollback checks are unchanged.
+
+All six crash points and their commit/noncommit/unknown assertions remain active.
+No production provider code, permissions, TLS checks, Kleis theory or Rust source
+changed. The repaired 104-check gate passed in the Linux delivery environment;
+macOS confirmation is pending. Apply the repair ZIP from the repository root and
+rerun the same command shown above. No Rust build or Kleis rerun is required for
+this test-only portability repair.

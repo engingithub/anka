@@ -29,6 +29,11 @@ The [IE110 enrollment contract](../../INSTALLATION_ENROLLMENT.md) now specifies
 initial provisioning, trust/credential rotation and independent credential recovery.
 It is a formal bootstrap contract, not guest configuration or a file CRUD API.
 The hosted owner/inspection adapter passed laptop Rust/compiled-CLI acceptance
-and awaits commit/review. Production enrollment providers remain absent. No private credentials
+and is merged by user confirmation. Production enrollment providers remain absent. No private credentials
 or bootstrap roots are discovered through this directory; the hosted command
 reports `not_enrolled` and installs no configuration or authority.
+
+The [EP110 hosted provider](../../scripts/enrollment_provider/README.md) is a
+trusted external bootstrap component with local reference acceptance checks. Its
+private configuration, keys and journal do not belong in this guest directory.
+Production enrollment/boot registration remains disabled.

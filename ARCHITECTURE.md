@@ -3643,7 +3643,7 @@ toolchains.
 | 10.7 | Protected local pointer ABI and application rebuild | Closed; DN-59 fixes its scope |
 | 10.8 | Shared allocation, compiler resource growth, typed modules and protected network-service rebuild | Closed; final evidence in DN-71 |
 | 10.9 | Identity/authority model, supply-chain closure and hostile CPU-to-HTTP audit | T1 and initial T2 model delivered; persistence/evidence refinements implemented in 10.10; bounded RR110 boot admission accepted; general enrollment/whole-machine reboot, broader T3–T5 and production integration open; DN-72 |
-| 10.10 | Durable network persistence using the artifact/publication foundation | File backend, guarded transfer, guest upload/download, fresh live launch and bounded RR110 restart accepted; RR110 merged to main (user confirmation, 2026-11-19). SC110 formal, Rust and laptop performance acceptance complete; profiling/SC110 merged by user confirmation; KC110 preflight formal/Python/binary-build/14 real Keycloak cases accepted and merged; SA110 and AC110 accepted and merged; 185/185 and 56/56 formal, 33/33 and 15/15 focused Rust, real Podman probe passed; SA110/AC110 full suite 2012/0/20; LG110 formal gate developer-accepted and merged (264/264); bounded local owner/evidence interface accepted with 38/38 focused Rust and 33/33 SA110 regressions; LG110 full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27); LA110 hosted adapter accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness, full suite 2080/0/21); LK110 combined real credential/guest/file acceptance passed all ten cases on the laptop and is merged; BR110 hosted readiness accepted and merged; IE110 formal contract merged in PR #48 and hosted inspection laptop-accepted and merged; EP110 provider contract delivered, runtime pending; latest full release library suite 2128/0/22 in 270.84s; production enrollment providers and live admission remain pending; production credentials, broader deployment and whole-machine reboot remain open; DN-72 |
+| 10.10 | Durable network persistence using the artifact/publication foundation | File backend, guarded transfer, guest upload/download, fresh live launch and bounded RR110 restart accepted; RR110 merged to main (user confirmation, 2026-11-19). SC110 formal, Rust and laptop performance acceptance complete; profiling/SC110 merged by user confirmation; KC110 preflight formal/Python/binary-build/14 real Keycloak cases accepted and merged; SA110 and AC110 accepted and merged; 185/185 and 56/56 formal, 33/33 and 15/15 focused Rust, real Podman probe passed; SA110/AC110 full suite 2012/0/20; LG110 formal gate developer-accepted and merged (264/264); bounded local owner/evidence interface accepted with 38/38 focused Rust and 33/33 SA110 regressions; LG110 full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27); LA110 hosted adapter accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness, full suite 2080/0/21); LK110 combined real credential/guest/file acceptance passed all ten cases on the laptop and is merged; BR110 hosted readiness accepted and merged; IE110 formal contract merged in PR #48 and hosted inspection laptop-accepted and merged; EP110 formal contract laptop-accepted and merged; hosted reference provider/client implemented with 104 delivery Python checks; independent deployment and Anka registration pending; latest full release library suite 2128/0/22 in 270.84s; production enrollment providers and live admission remain pending; production credentials, broader deployment and whole-machine reboot remain open; DN-72 |
 
 Phase 10.8's implementation chronology and test commands live in
 [DN-71](DESIGN_NOTES.md#dn-71). The repeated allocation/worker/compiler progress
@@ -6246,9 +6246,9 @@ the hosted implementation is now merged by user confirmation (2026-12-01).
 See the [implementation and exact scope](INSTALLATION_ENROLLMENT.md#hosted-implementation-and-laptop-acceptance).
 The local RSA/mTLS fixtures are not fresh deployed Keycloak acceptance, and the
 reference CAS/fault tests do not establish durable crash/rollback safety.
-The EP110 contract below specifies the next boundary. Implement real
-authority/current-record providers and their
-crash/recovery acceptance before publication. Independent boot attempts remain a separate service.
+The EP110 contract below is now accepted and merged. Its hosted reference
+provider supplies local TLS/durable-store/crash refinement; deployed composition,
+independent-retention acceptance and Anka registration remain before publication. Independent boot attempts remain a separate service.
 
 
 ### EP110 independent enrollment provider (2026-12-02)
@@ -6273,7 +6273,39 @@ EP110 imports IE110 and adds no axioms. Authentication, durable atomic storage,
 actual failure-domain separation and trusted management remain runtime obligations.
 Provider compromise or undetected same-epoch rollback is outside the selected
 profile, not solved by the model. Same-host fixtures prove mechanics only. The
-formal slice adds no running service, public positive verdicts or boot authority.
-Delivery verification passed 125 positive witnesses, 125/125 hostile disproofs and
-31 runner checks. Its next refinement, after laptop formal confirmation, is the
-authenticated hosted provider and crash/fault acceptance.
+formal contract adds no boot authority. The laptop confirmed 125 positive witnesses
+and 125/125 hostile disproofs, then merge. The hosted reference refinement below
+implements the next service boundary while retaining the production admission gap.
+
+### EP110 hosted reference service and trusted adapter (2026-12-02)
+
+The [hosted service](scripts/enrollment_provider/README.md) uses a separately pinned
+mTLS endpoint and distinct local-root administrator, verifier, reader and caller
+roles. Its SQLite lane serializes local grant/version changes, durable reservations,
+full baseline CAS, record/outcome commit and recovery fencing. Initial enrollment
+requires authenticated local person classification and an exact action grant;
+ordinary-client Keycloak identity alone is insufficient. Recovery can authorize a
+replacement holder without requiring the lost old key. Anka does not inspect or
+control Keycloak administrative policy.
+
+A private immutable client journal is flushed before network reservation. The
+trusted adapter supervises IE110/BR110/KC110 file, holder, keypair and identity checks
+before reserve and again before commit, under the original owner deadline. The
+provider rechecks current authority and bound observation age/serial inside the
+transaction. A failed or uncertain mutation closes the owner. Startup durably
+fences pending reservations; a distinct authenticated reader may reconcile exact
+retained outcomes without mutation. Record/outcome persistence precedes replies.
+
+Delivery verification passed 104 Python checks, including 36 new real local
+TLS/RSA/file/SQLite/process checks. These establish reference mechanics, not actual
+independent retention, provider snapshot rollback detection or power-loss durability.
+There is one installation per service, with finite request/connection/call/storage
+bounds; filesystem flush completion is a trusted platform assumption. Boot/attempt/
+grant markers remain unchanged and are not an implemented boot ledger.
+
+No Rust source, Cargo dependencies or production supplier registration changed.
+The Rust enrollment/readiness commands retain their explicit gaps. Next implement
+the deployed ordinary-client Keycloak/EP110/IE110 acceptance harness and supervised
+Rust boundary, including all four operations and independent-state recovery. Only
+after that gate may publication be enabled. Independent boot-attempt consumption
+and final boot/read/execute composition remain separate work before compiler enrichment.

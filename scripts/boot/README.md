@@ -187,7 +187,8 @@ acceptance; no latency or speedup claim is made here.
 BR110 is laptop-accepted and merged. The [IE110 formal contract](../../INSTALLATION_ENROLLMENT.md)
 now specifies installation enrollment and authenticated trust/credential rotation
 and recovery. Its formal gate is laptop-accepted/merged and its bounded hosted
-owner/inspection adapter is laptop-accepted and awaits commit/review. Next supply
+owner/inspection adapter is laptop-accepted and merged. The EP110 reference runtime
+now exists; next validate independent deployment and integrate production
 authenticated local installation authority, action entitlements and an independent
 current-record/CAS/reconciliation provider before real enrollment publication.
 Local boot/workload-policy integration remains a separate obligation.
@@ -244,7 +245,7 @@ Cargo. The full gate includes 28 IE110 Rust tests, BR110 regressions, six IE110 
 five BR110 compiled CLI cases. All passed on the developer laptop, including
 20 BR110 Rust regressions; the full release library suite passed 2128/0/22 in
 270.84s. The accepted Kleis pair is unchanged and PR #48 is merged. The hosted
-implementation is still uncommitted in the reported working tree. See the
+implementation is now merged by user confirmation. See the
 [acceptance evidence](../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
 
 The [candidate template](enrollment.example.json) deliberately contains invalid
@@ -253,3 +254,14 @@ its baseline is proposed data, never independently current evidence. Real identi
 keypair and file observations still yield `not_enrolled` with missing providers.
 There is no public success-fixture switch, journal restore or record publication.
 See the [schema, limits and remaining providers](../../INSTALLATION_ENROLLMENT.md#hosted-implementation-and-laptop-acceptance).
+
+## EP110 provider reference runtime
+
+The [EP110 formal contract](../../ENROLLMENT_PROVIDER.md) passed the laptop's local
+Kleis gate (125/125) and is merged. The new [provider service/client](../enrollment_provider/README.md)
+implements local authority, durable record/outcome transactions, immutable intent
+journals and supervised reuse of these IE110/BR110/KC110 validators. Its Python-only
+gate passed 104 checks in delivery and awaits laptop confirmation. It registers no
+Rust production supplier: `boot-readiness` remains `not_ready` and
+`installation-enrollment` remains `not_enrolled`. Deployed composition and independent
+retention are next, before boot-attempt consumption and final admission.

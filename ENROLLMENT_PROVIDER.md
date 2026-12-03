@@ -1,9 +1,13 @@
 # EP110 enrollment authority and independent record-provider contract
 
-Status: formal refinement and acceptance plan implemented; provider runtime is not
-implemented. IE110's hosted owner/inspection slice is accepted and merged by
-user confirmation. EP110 leaves the public `installation-enrollment` command at
-`not_enrolled` and leaves production boot/live admission disabled.
+Status: the formal contract passed the developer laptop's local Kleis gate
+(125 positive witnesses and 125/125 explicit hostile disproofs) and is merged by
+user confirmation. The hosted reference service, durable store, mTLS client and
+supervised trusted observation adapter are now implemented. Delivery verification
+passed 104 Python checks; laptop runtime confirmation is pending. The public
+`installation-enrollment` command remains `not_enrolled`; production supplier
+registration and boot/live admission remain disabled. See the
+[hosted runtime runbook](scripts/enrollment_provider/README.md).
 
 ## Selected first deployment profile
 
@@ -66,8 +70,10 @@ lane. Keycloak administration is not in this lane and remains external.
 
 EP110 models revocation as an internal management transition. It does not expose
 an unauthenticated revoke endpoint, grant-creation API or administrator credential.
-Authenticated root provisioning and management command validation remain runtime
-refinement obligations, with no caller-supplied positive verdict flags.
+The hosted refinement implements pinned mTLS administrator, verifier and reader
+roles, strict management commands and exact local grants. Initial authenticated
+root provisioning and reviewed independent deployment remain operator/integration
+obligations. No caller-supplied positive verdict flags grant authority.
 
 ## Durable transaction and fencing protocol
 
@@ -164,16 +170,15 @@ checks do not replace running Kleis. The complete EP110 gate passed in the deliv
 environment: **125 positive witnesses and 125/125 explicitly disproved hostile
 assertions**, using Linux AMD64 Kleis 1.0.0 with SHA-256
 `1c4af4ced450f5df7a71e43d5d1bba707a40680def583e05250e7eadf74bef0a`.
-The matching standard library was supplied through `--kleis-root`. Reproduce this
-new gate on the laptop before runtime work; the full earlier formal sweep was not
-rerun. No file splitting was needed after flattening repeated witness fixtures.
+The matching standard library was supplied through `--kleis-root`. The developer subsequently reproduced the 125/125 gate using local Kleis and
+confirmed merge. The full earlier formal sweep was not rerun for the runtime slice. No file splitting was needed after flattening repeated witness fixtures.
 The committed-slot recovery property is stated universally and proved by Z3;
 unknown results still fail the runner.
 No Rust compilation/tests, fresh deployed Keycloak witness or performance result
-are part of this formal delivery. IE110's prior laptop suite remains 2128 passed,
+are part of either the formal or hosted reference delivery. IE110's prior laptop suite remains 2128 passed,
 0 failed, 22 ignored in 270.84s.
 
-From the repository root, using the existing tested Podman image:
+Optional historical Podman route (the developer now uses local Kleis):
 
 ```bash
 python3 scripts/test-anka110-enrollment-provider-gate.py
@@ -197,13 +202,39 @@ python3 scripts/check-anka109-gates.py \
   --only-enrollment-provider --timeout 1800
 ```
 
-## Next runtime slice and acceptance gates
+## Hosted reference implementation and remaining acceptance
 
-After the formal gate passes on the laptop, implement the hosted reference service
-and trusted client adapter with a concrete authenticated management boundary,
-bounded framing and durable storage transaction format. A same-host fixture can
-validate protocol/durability mechanics; label it explicitly as non-independent.
-Production enablement requires a separately deployed and reviewed service.
+Implemented in `scripts/enrollment_provider/`: one installation per service,
+current root/action authority and record/outcome state in a SQLite transaction,
+pinned mutual TLS roles, bounded canonical framing, durable immutable client intent,
+nonretryable owners and a supervised IE110/KC110 observation adapter. It checks
+actual files/identity/key custody before reserve and commit. Recovery startup
+fences pending work, never resumes writes. Read-only queries classify exact retained
+outcomes without changing the store. Production Anka registration remains absent.
+
+Run the local gate without Rust compilation:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-enrollment-provider.sh
+```
+
+Delivery verification passed 36 new provider checks and 68 EP110/IE110/BR110 Python
+regressions (104 total). Tests use real local TLS/RSA, files, subprocesses and SQLite,
+including crashes around reservation and commit, lost replies, current-authority
+revocation, finite work, fresh slot reuse and supervised identity observations.
+All four operation shapes exercise durable state transitions; only initial enrollment
+currently composes the full real file/identity/holder observation fixture. No deployed
+Keycloak, independent retention, hardware power-loss test or new Rust suite is claimed.
+
+The concrete framing/storage/roles, bounds and trusted deployment assumptions are
+in the [runtime runbook](scripts/enrollment_provider/README.md). The public Rust
+command remains `not_enrolled`, and enrollment still cannot authorize boot.
+
+Next build the deployed Keycloak/EP110/IE110 acceptance harness, exercise all four
+operations against independently retained state, and integrate the supervised Rust
+supplier boundary before production publication. The checklist below is the
+production acceptance target; local mechanics tests satisfy only its stated subset.
 
 Required runtime evidence, before registration as a production supplier:
 

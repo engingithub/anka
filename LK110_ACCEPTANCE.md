@@ -287,3 +287,9 @@ inspection gate and the latest full suite (2128/0/22 in 270.84s), with the hoste
 changes subsequently merged by user confirmation. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
 These later local RSA/mTLS fixture runs do not rerun LK110's deployed Keycloak path,
 register production storage/attempt/recovery suppliers or enable boot.
+
+The subsequent [EP110 hosted reference service](scripts/enrollment_provider/README.md)
+passed 104 local Python checks in delivery after the 125/125 formal contract was
+laptop-accepted and merged. This is a separate enrollment-provider checkpoint;
+it does not rerun this real Keycloak/guest/file witness or register production
+Anka suppliers. Deployed Keycloak/EP110/IE110 composition remains the next gate.
