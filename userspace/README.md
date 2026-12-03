@@ -77,7 +77,7 @@ typed-socket/NIC/file cases passed, including final E11 content checks. The host
 Rust/Python adapters verify ordinary-client evidence; credentials do not become
 guest authority by name. Production live and boot admission remain disabled.
 The separate real acceptance is documented in
-[LK110_ACCEPTANCE.md](../LK110_ACCEPTANCE.md#laptop-acceptance). BR110 hosted readiness
+[LK110 acceptance](../docs/ACCEPTANCE.md#lk110-laptop-acceptance). BR110 hosted readiness
 is accepted and merged; IE110 hosted candidate inspection subsequently passed
 laptop acceptance and is merged by user confirmation. The latest full release library suite
 is 2128/0/22 in 270.84s; see [IE110 evidence](../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
@@ -87,3 +87,7 @@ The agreed sequence is [boot completion, then guest compiler enrichment](../DESI
 The trusted bootstrap must work before guest compilation. Compiler language,
 diagnostics and explicit library/header improvements follow; general guest file
 CRUD and threads/SMP retain their own OS contracts.
+
+The subsequent [SU111 positive real browser login](../docs/ACCEPTANCE.md#su111-real-login)
+passed on the developer laptop. This hosted setup evidence adds no guest authority
+and does not complete EP110 production enrollment or whole-machine boot.

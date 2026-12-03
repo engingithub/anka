@@ -1,5 +1,11 @@
 # Anka Project and Anka64 Architectural Principles
 
+> Current setup checkpoint: [SU111 positive real browser login accepted](docs/ACCEPTANCE.md#su111-real-login).
+> Machine enrollment and boot remain unavailable. The next authority-bearing task is
+> the Kleis-first login/action/machine-key binding to separate local entitlement and
+> holder-bound credential issuance; see [the current roadmap](README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
+> Dated sections below retain their original decisions, test counts and pending work.
+
 ## 1. Project Purpose
 
 **Anka** is a vertically integrated computer architecture project built from the bottom up.
@@ -1728,7 +1734,7 @@ candidate inspection subsequently passed laptop acceptance and is now merged by
 user confirmation (2026-12-01).
 The latest full release library suite passed **2128 tests, 0 failed, 22 ignored in
 270.84s**. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30)
-and [the separate real Keycloak record](LK110_ACCEPTANCE.md#laptop-acceptance).
+and [the separate real Keycloak record](docs/ACCEPTANCE.md#lk110-laptop-acceptance).
 Production enrollment and live/boot admission remain unavailable.
 
 
@@ -3643,7 +3649,7 @@ toolchains.
 | 10.7 | Protected local pointer ABI and application rebuild | Closed; DN-59 fixes its scope |
 | 10.8 | Shared allocation, compiler resource growth, typed modules and protected network-service rebuild | Closed; final evidence in DN-71 |
 | 10.9 | Identity/authority model, supply-chain closure and hostile CPU-to-HTTP audit | T1 and initial T2 model delivered; persistence/evidence refinements implemented in 10.10; bounded RR110 boot admission accepted; general enrollment/whole-machine reboot, broader T3–T5 and production integration open; DN-72 |
-| 10.10 | Durable network persistence using the artifact/publication foundation | File backend, guarded transfer, guest upload/download, fresh live launch and bounded RR110 restart accepted; RR110 merged to main (user confirmation, 2026-11-19). SC110 formal, Rust and laptop performance acceptance complete; profiling/SC110 merged by user confirmation; KC110 preflight formal/Python/binary-build/14 real Keycloak cases accepted and merged; SA110 and AC110 accepted and merged; 185/185 and 56/56 formal, 33/33 and 15/15 focused Rust, real Podman probe passed; SA110/AC110 full suite 2012/0/20; LG110 formal gate developer-accepted and merged (264/264); bounded local owner/evidence interface accepted with 38/38 focused Rust and 33/33 SA110 regressions; LG110 full suite 2050/0/20; runtime merged to main (user confirmation, 2026-11-27); LA110 hosted adapter accepted and merged by user confirmation; LT110 hosted bridge laptop acceptance passed (11 focused tests, real guest witness, full suite 2080/0/21); LK110 combined real credential/guest/file acceptance passed all ten cases on the laptop and is merged; BR110 hosted readiness accepted and merged; IE110 formal contract merged in PR #48 and hosted inspection laptop-accepted and merged; EP110 formal contract laptop-accepted and merged; hosted reference provider/client implemented with 104 delivery Python checks; independent deployment and Anka registration pending; latest full release library suite 2128/0/22 in 270.84s; production enrollment providers and live admission remain pending; production credentials, broader deployment and whole-machine reboot remain open; DN-72 |
+| 10.10 | Durable network persistence using the artifact/publication foundation | Bounded upload/download, stored launch/restart, SC110 profiling, hosted identity/local grants, LK110 real guest/file bridge, BR110 readiness and IE110/EP110 reference checkpoints accepted. SU111 focused checks and positive real Podman browser login passed. Production enrollment, independent retention, boot-attempt consumption and final admission remain open. See [current evidence](docs/ACCEPTANCE.md#current-checkpoint) and DN-72. |
 
 Phase 10.8's implementation chronology and test commands live in
 [DN-71](DESIGN_NOTES.md#dn-71). The repeated allocation/worker/compiler progress
@@ -6080,13 +6086,13 @@ still cannot inspect or control external Keycloak policy.
 The delivered ignored witness covers ten positive/hostile cases with real CC2,
 typed sockets, NIC DMA, owned localhost TCP and reopened artifact files. The initial implementation compiled on the laptop; its full suite passed
 2080/0/22. After certificate and delivery-refresh repairs, the real Podman witness passed
-all ten cases on the laptop. This focused result does not replace a full-suite run. See [LK110 runbook](LK110_ACCEPTANCE.md). Remote TLS, production provider
+all ten cases on the laptop. This focused result does not replace a full-suite run. See [LK110 runbook](docs/ACCEPTANCE.md#lk110). Remote TLS, production provider
 registration, native bootstrap and live/boot admission remain separate gates.
 
 
 LK110 is accepted and merged by developer confirmation (2026-11-28). Recovery,
 16 driver checks, release compilation and all ten real cases passed. The TLS and
-refresh/recovery repair history is retained in [the runbook](LK110_ACCEPTANCE.md).
+refresh/recovery repair history is retained in [the runbook](docs/ACCEPTANCE.md#lk110).
 No new full-suite or performance result is inferred from the focused real gate.
 
 <a id="boot-then-compiler-plan"></a>
@@ -6182,7 +6188,7 @@ runbook](scripts/boot/README.md). Laptop acceptance passed twenty Python worker
 checks, nine gate checks, twenty focused Rust tests and five compiled CLI checks.
 The full library suite passed 2100/0/22 in 411.82s. No source or permission relaxation
 was needed: the successful run selected the system Python instead of the initially
-group-writable interpreter. See [BR110 acceptance](BR110_ACCEPTANCE.md).
+group-writable interpreter. See [BR110 acceptance](docs/ACCEPTANCE.md#br110).
 
 ### IE110 installation enrollment contract (2026-11-30)
 
@@ -6309,3 +6315,110 @@ the deployed ordinary-client Keycloak/EP110/IE110 acceptance harness and supervi
 Rust boundary, including all four operations and independent-state recovery. Only
 after that gate may publication be enabled. Independent boot-attempt consumption
 and final boot/read/execute composition remain separate work before compiler enrichment.
+
+### EP110 supervised integration and external Keycloak provisioning
+
+The hosted provider's 104-check gate, including its repaired macOS crash tests, is
+laptop-accepted and merged. [The next integration slice](ENROLLMENT_PROVIDER.md#supervised-integration)
+adds an acceptance-only Rust supervisor, embedded IE110/KC110/client sources and a
+runner for already provisioned identities. Its 116 Python checks passed in delivery;
+the laptop subsequently passed eight Rust tests and four compiled CLI checks.
+Real existing-Keycloak acceptance remains pending. Production authority types/registration remain absent.
+
+**Invariant:** boot, enrollment and the acceptance runner do not create Keycloak
+realms, users, clients, policies or keys, and do not use Keycloak administrator
+credentials. Those are externally administered prerequisites. The runner takes a
+pinned bundle of ordinary-client person/holder credentials; the separate Anka
+provider's local authority issues exact action grants. Machine boot is distinct
+from initial person enrollment. Generating a disposable local provider's test TLS
+keys is not Keycloak provisioning and does not install machine trust.
+
+The compiled command binds actual runtime, manifest and nonce, requires exact
+bounded replies, keeps nested workers in its supervised process group and never
+converts JSON into production authority. It may change only the selected loopback
+acceptance provider and its private client journal. Four-operation, revocation,
+restart and lost-reply mechanics are covered by local fixture tests; the real gate
+uses existing identity inputs without mutating them or administering Keycloak.
+
+Reports explicitly deny independent retention and boot/live admission. A reviewed
+independent deployment, actual installation rollback against separately retained
+state, authenticated provider recovery/epochs and production registration remain
+future gates. Independent one-use boot attempts and final boot/read/execute admission
+follow; compiler enrichment still follows boot completion.
+
+## EP110 identity-input checking before acceptance
+
+The developer laptop passed all eight EP110 supervisor Rust tests and all four
+compiled CLI checks, and built the release binary. No new full Rust-suite result
+is claimed. The [existing-identity input workflow](ENROLLMENT_PROVIDER.md#identity-inputs) adds
+private bundle preparation, local file/key/chain/token checks, and optional bounded
+ordinary-client signature/introspection checks. Its 20 new Python tests and 116
+regressions pass (136 total). This follow-up changes no Rust or formal authority
+contract and runs no Rust compilation/tests in delivery.
+
+No Keycloak realm, client, user, key or token is created or changed. Configuration
+and identity provisioning remain external; a successful diagnostic never supplies
+an enrollment grant, production registration or boot permission. The next acceptance
+action is to supply the three existing recognized-person/holder configurations and
+run the existing real gate. Real Keycloak acceptance, independent provider deployment
+and rollback/epoch recovery remain pending; independent boot-attempt consumption
+and final admission still precede broad guest compiler enrichment.
+
+## Integrated installation lifecycle: SU110 local preparation
+
+**Correction to the user workflow:** the three-identity EP110 runner is developer
+acceptance tooling, not an installation prerequisite. The public lifecycle belongs
+in the Anka codebase: trusted distribution, `anka setup`, initial personal
+authentication and local enrollment authorization, machine credential issuance and
+independent record registration, then `anka boot`. Normal machine boot must not
+repeat personal enrollment. Rotation/recovery are explicit later operations, not
+three sets of credentials required at first installation.
+
+The first [SU110 setup stage](SETUP.md) is implemented as a public Rust entry point
+with embedded supervised Python. It checks hosted dependencies, creates exactly one
+private RSA-3072 machine key/public key/CSR, flushes an exclusive pending draft, and
+publishes only `prepared_not_enrolled`. Repeated setup verifies the same identity;
+status is read-only. Partial, changed, foreign or runtime-mismatched state is refused
+without replacement. Local JSON can never become enrollment/boot authority. A
+first-class `anka boot` refusal consumes no attempt and starts no guest.
+
+SU110 passed 20 Python checks with both OpenSSL 3.5.9 and LibreSSL 3.3.6,
+including real crypto, corrupted CSR signatures and process crashes. The laptop
+subsequently accepted those 20 checks, six focused Rust and three compiled CLI
+checks. No new formal enrollment/boot transition, production registration or
+independent-retention claim was introduced.
+
+**SU111 implemented:** [Keycloak operator provisioning](KEYCLOAK_DEPLOYMENT.md)
+now has an explicit client/profile guide and codebase staging/install helper.
+`anka setup login` consumes only the root-installed profile, opens the system browser
+with S256 PKCE, verifies correlated OIDC identity and rechecks exact installation/
+profile inputs. A successful attempt reports `authenticated_not_enrolled` and
+discards credentials; it never publishes a reusable login/authority receipt. The
+private deployment binding pins the selected profile to this machine key. Existing
+SU110 preparation/status behavior and all false authority flags remain intact.
+
+**Next authority-bearing task (Kleis first):** bind a live verified login, exact
+enrollment action and machine key custody to local enrollment entitlement and a
+real holder-bound credential issuer. Then connect IE110/EP110 production registration
+and independently retained current-state/recovery evidence. The ordinary ID token
+cannot substitute for a KC110 certificate-bound access token. Root-owned hosted
+selection is not native secure boot, an independent provider or rollback protection.
+A public login success or self-selected manifest pin cannot create a grant.
+
+The preceding SU110 repair passed the laptop's 20 Python, six Rust and three CLI
+checks. SU111 supplies 20 new Python checks (40 setup checks total), eight focused
+Rust tests and four compiled CLI checks. All passed on the developer laptop,
+followed by a successful real personal sign-in through the local Podman Keycloak
+profile. See [accepted scope](docs/ACCEPTANCE.md#su111-real-login). Real negative
+deployment/cancellation cases were not separately reported; no new full-suite
+acceptance is claimed.
+
+The installer must package or check the trusted runtime dependencies. Current setup
+checks the hosted Python/OpenSSL path; it does not yet ship a standalone installer
+bundle. Native/FPGA bootstrap must supply equivalent trusted functions without a
+host OS or guest-compiled bootstrap code. Neither setup nor boot administers
+Keycloak. An existing realm/client is an external deployment prerequisite; Keycloak
+is not assumed to issue the machine certificate. Person identity and installation
+key custody remain separate. Independent one-use boot-attempt consumption and final
+boot/read/execute admission still follow production enrollment; broad guest compiler
+enrichment stays after boot completion.

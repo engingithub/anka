@@ -23,10 +23,20 @@ const TIMER_BASE: u32 = 0x00F0_0010;
 fn main() {
     let args: Vec<String> = env::args().collect();
 
+    if args.get(1).is_some_and(|s| s == "setup") {
+        process::exit(anka::anka64::setup::command(&args[2..]));
+    }
+    if args.get(1).is_some_and(|s| s == "boot") {
+        process::exit(anka::anka64::setup::boot_command(&args[2..]));
+    }
+
     if args.get(1).is_some_and(|s| s == "keycloak-preflight") {
         process::exit(keycloak_preflight::command(&args[2..]));
     }
 
+    if args.get(1).is_some_and(|s| s == "enrollment-provider-lab") {
+        process::exit(anka::anka64::installation_enrollment::provider_command(&args[2..]));
+    }
     if args.get(1).is_some_and(|s| s == "installation-enrollment") {
         process::exit(anka::anka64::installation_enrollment::command(&args[2..]));
     }
@@ -889,6 +899,7 @@ EXAMPLE:
 }
 
 fn print_help() {
+    println!("Installation: anka setup [status | login] [--directory PATH]\nBoot: anka boot (currently unavailable; see anka setup --help)");
     println!(
         "\
 Anka — MC68000 CPU Emulator v{}
@@ -939,6 +950,7 @@ EXAMPLES:
     anka asm hello.s -o out.srec    Assemble with explicit output path
     anka keycloak-preflight --help   Check external identity (no live admission)
     anka installation-enrollment --help  Inspect enrollment candidate (no publication)
+    anka enrollment-provider-lab --help  Exercise disposable enrollment provider (no boot admission)
     anka boot-readiness --help       Check hosted boot dependencies (diagnostic only)
     anka keycloak-control-lab --help Probe guarded lab administration (no live admission)
     anka dev                         Start the Anka64 Development Shell

@@ -498,7 +498,7 @@ checks. It retains the five-second observation-age limit and original 30-second
 worker deadline. Up to three pre-submission tick-crossing preparations are charged;
 measure those discarded attempts separately. No deadline relaxation, work refill,
 speedup, native/FPGA cost or new full-suite result is claimed. For performance work,
-create a fresh profiling session; see [LK110 runbook](LK110_ACCEPTANCE.md).
+create a fresh profiling session; see [LK110 runbook](docs/ACCEPTANCE.md#lk110).
 
 
 ### Current priority and evidence boundary (2026-11-28)
@@ -509,7 +509,7 @@ user confirmation. At the LK110 checkpoint the full library suite was 2080/0/22 
 the historical 2100/0/22 checkpoint recorded below. IE110 later passed 2128/0/22;
 its separate correctness evidence is recorded at the end of this document. Release compilation
 in that run took 22.64s, which is not credential-chain latency. See the
-[acceptance record](LK110_ACCEPTANCE.md#laptop-acceptance).
+[acceptance record](docs/ACCEPTANCE.md#lk110-laptop-acceptance).
 
 The agreed priority is [boot completion, then guest compiler enrichment](DESIGN_NOTES.md#boot-then-compiler-plan).
 Keep the accepted SC110 results and profiling procedure. Future probes should
@@ -609,3 +609,37 @@ SQLite flush and post-commit reply/reconciliation. A durable write can complete
 after the client deadline; preserve unknown-outcome recovery rather than weakening
 flush or authority checks. Deployment acceptance and Rust supplier integration
 precede production registration. Guest compiler enrichment still follows boot completion.
+
+### EP110 supervised integration correctness checkpoint
+
+The hosted provider is laptop-accepted and merged (104 Python checks). The new
+[supervised integration](ENROLLMENT_PROVIDER.md#supervised-integration) passes 116 Python checks in
+delivery, including full four-operation mechanics against a local identity fixture.
+The laptop subsequently passed eight Rust and four compiled CLI checks; real
+existing-Keycloak acceptance remains pending. No profiling or speedup claim is made.
+
+The worker now supervises the embedded source closure and nested observations in
+one process group, with a retained owner deadline. Measure source/interpreter
+startup, hashing, external introspection, durable journal/record flush and read-only
+recovery separately after correctness acceptance. Keycloak realm creation or admin
+work is never part of Anka boot cost: provisioning is an external prerequisite,
+and the new runner does not perform it.
+
+## EP110 correctness checkpoint, no new performance result
+
+The laptop passed eight EP110 Rust tests and four compiled CLI checks. The
+[input workflow](ENROLLMENT_PROVIDER.md#identity-inputs) adds 20 local tests
+(136 Python checks total) for private bundle preparation and optional ordinary-client
+verification. It never provisions Keycloak or supplies enrollment/boot authority.
+Real EP110 enrollment-path Keycloak acceptance and independent provider deployment
+remain pending.
+
+## Subsequent integrated setup stage
+
+[SU110 setup](SETUP.md) adds local machine identity preparation and read-only status.
+The laptop accepted its 20 Python, six Rust and three compiled CLI checks.
+[SU111](KEYCLOAK_DEPLOYMENT.md) adds root-installed deployment selection and browser
+PKCE sign-in. The laptop passed 40 total Python, eight Rust and four compiled
+CLI checks, then the positive real Podman Keycloak browser login. Login discards tokens and supplies no enrollment or boot authority.
+Neither stage reruns earlier deployed acceptance or establishes performance results.
+Developer identity fixtures are not ordinary-user installation prerequisites.

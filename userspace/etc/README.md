@@ -37,3 +37,7 @@ The [EP110 hosted provider](../../scripts/enrollment_provider/README.md) is a
 trusted external bootstrap component with local reference acceptance checks. Its
 private configuration, keys and journal do not belong in this guest directory.
 Production enrollment/boot registration remains disabled.
+
+The subsequent [SU111 positive real browser login](../../docs/ACCEPTANCE.md#su111-real-login)
+passed on the developer laptop. This hosted setup evidence adds no guest authority
+and does not complete EP110 production enrollment or whole-machine boot.

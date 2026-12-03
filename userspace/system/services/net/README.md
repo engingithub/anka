@@ -312,5 +312,5 @@ credential verification and final E11 checks; it does not turn the legacy networ
 stack into a general TLS service or grant production boot/execute authority.
 The trusted hosted verifier/transport uses Rust/Python and host crypto/network
 facilities. Native boot must explicitly supply those functions before workload
-admission. See [accepted scope](../../../../LK110_ACCEPTANCE.md#laptop-acceptance)
+admission. See [accepted scope](../../../../docs/ACCEPTANCE.md#lk110-laptop-acceptance)
 and [boot first, then compiler enrichment](../../../../DESIGN_NOTES.md#boot-then-compiler-plan).

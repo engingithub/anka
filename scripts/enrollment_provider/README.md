@@ -3,8 +3,8 @@
 This implements the [accepted EP110 contract](../../ENROLLMENT_PROVIDER.md) as a
 separate Python service, authenticated client and trusted observation adapter.
 The formal pair passed on the developer laptop (125 positive, 125/125 hostile
-assertions explicitly disproved) and is merged. This runtime slice is ready for
-laptop verification. It does **not** register an Anka production supplier or enable
+assertions explicitly disproved) and is merged. The provider runtime passed all 104 Python checks on the laptop and is merged
+by user confirmation. The subsequent integration slice is described below. It does **not** register an Anka production supplier or enable
 `anka installation-enrollment`, boot admission or live execution.
 
 ## Run the local gate
@@ -28,7 +28,8 @@ IE110/KC110 observation path. The other three operations exercise durable provid
 transitions; full deployed rotation/recovery and separately retained storage remain
 acceptance work. These tests do not simulate a power cut, prove hardware flush
 behavior, establish independent retention, or rerun LK110's real Keycloak witness.
-The full gate passed in the delivery environment; laptop confirmation is pending.
+The full 104-check gate passed in delivery and subsequently on the developer laptop;
+the hosted provider and macOS repair are merged.
 
 The unchanged formal gate can still be run using the laptop's local Kleis:
 
@@ -232,6 +233,58 @@ separate deadline/clock-rollback checks are unchanged.
 All six crash points and their commit/noncommit/unknown assertions remain active.
 No production provider code, permissions, TLS checks, Kleis theory or Rust source
 changed. The repaired 104-check gate passed in the Linux delivery environment;
-macOS confirmation is pending. Apply the repair ZIP from the repository root and
-rerun the same command shown above. No Rust build or Kleis rerun is required for
+The developer subsequently confirmed all 104 checks passed on macOS, including
+both repaired crash tests, and merged the implementation. No Rust build or Kleis rerun is required for
 this test-only portability repair.
+
+## Supervised integration with preprovisioned Keycloak identities
+
+[EP110 supervised integration](../../ENROLLMENT_PROVIDER.md#supervised-integration) documents the next slice:
+`anka enrollment-provider-lab`, embedded source supervision, read-only recovery and
+an existing-identity acceptance runner. The new Python gate passes 116 checks in
+delivery. The laptop subsequently passed eight Rust tests and four compiled CLI
+cases. The real existing-Keycloak run remains pending. Rust was not run in delivery.
+
+Neither boot nor this runner creates a Keycloak realm, user, client or key, reads
+an administrator credential, or calls a Keycloak admin API. Use the externally
+prepared [identity bundle template](identity.example.json) with ordinary-client
+credentials. Keycloak administration stays outside Anka64. The provider's local
+administrative role governs only Anka enrollment entitlements.
+
+The existing standalone provider gate remains 104 checks. The new integration gate
+has explicit `--python-only`, `--input-checks`, `--rust` and `--real` modes. Same-host acceptance always
+reports `independent_retention: false`; production enrollment and boot admission
+remain disabled.
+
+## Prepare and check existing identity inputs
+
+The developer laptop passed all eight EP110 supervisor Rust tests and all four
+compiled CLI checks, and built the release binary. No new full Rust-suite result
+is claimed. The [existing-identity input workflow](../../ENROLLMENT_PROVIDER.md#identity-inputs) adds
+private bundle preparation, local file/key/chain/token checks, and optional bounded
+ordinary-client signature/introspection checks. Its 20 new Python tests and 116
+regressions pass (136 total). This follow-up changes no Rust or formal authority
+contract and runs no Rust compilation/tests in delivery.
+
+No Keycloak realm, client, user, key or token is created or changed. Configuration
+and identity provisioning remain external; a successful diagnostic never supplies
+an enrollment grant, production registration or boot permission. The next acceptance
+action is to supply the three existing recognized-person/holder configurations and
+run the existing real gate. Real Keycloak acceptance, independent provider deployment
+and rollback/epoch recovery remain pending; independent boot-attempt consumption
+and final admission still precede broad guest compiler enrichment.
+
+## User setup versus developer acceptance
+
+The first user-facing [setup stage](../../SETUP.md) now lives in the Anka executable:
+`anka setup` prepares one private machine key/CSR and a deny-only draft;
+`anka setup status` checks it without mutation. It does not complete enrollment.
+The three-identity acceptance runner remains developer tooling and is not the way
+other users will install or boot Anka64. [SU111](../../KEYCLOAK_DEPLOYMENT.md)
+now implements root-installed hosted deployment selection and browser/PKCE login.
+It discards tokens and supplies no enrollment authority. Credential issuance and
+production registration remain pending. Setup and boot never administer Keycloak.
+
+The subsequent [SU111 positive real browser login](../../docs/ACCEPTANCE.md#su111-real-login)
+passed on the developer laptop. This hosted setup evidence adds no guest authority
+and does not complete EP110 production enrollment or whole-machine boot.

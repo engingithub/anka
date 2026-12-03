@@ -5,8 +5,12 @@ merged in [PR #48](https://github.com/engingithub/anka/pull/48), 2026-11-30.
 The bounded hosted owner and candidate-observation adapter passed the developer
 laptop's focused Python/Rust/compiled-CLI gate and full release library suite:
 **2,128 passed, 0 failed, 22 ignored in 270.84s**. The hosted implementation is now merged to `main` by user confirmation (2026-12-01).
-There is no production enrollment service or installation wizard. Production boot
-and live admission remain disabled.
+There is no production enrollment service or complete installation wizard. The
+first [integrated setup stage](SETUP.md) now prepares one local machine key/CSR and
+retains a deny-only draft. [SU111](KEYCLOAK_DEPLOYMENT.md) now adds root-installed
+hosted deployment selection and browser/PKCE login, without creating an IE110
+observation, local grant or reusable authority. Machine credentials, production
+registration, boot and live admission remain unavailable.
 
 ## What is being established
 
@@ -179,8 +183,9 @@ results; they are separate from running the real Kleis theories.
 The bounded hosted owner and candidate-observation adapter are implemented and
 laptop-accepted and merged. The [EP110 provider contract](ENROLLMENT_PROVIDER.md)
 is laptop-accepted and merged. Its hosted reference service/client implements the
-local TLS/durable-store/fencing refinement, while independent deployment and
-supervised Rust supplier integration remain pending.
+local TLS/durable-store/fencing refinement. Supervised lab integration passed eight
+Rust and four compiled CLI checks; independent deployment and production supplier
+registration remain pending.
 Keep the production publication path unavailable until
 authenticated root selection, local entitlement verification, candidate custody
 and the independently retained record/CAS/reconciliation provider actually exist.
@@ -413,8 +418,41 @@ documentation update.
 The [provider runbook](scripts/enrollment_provider/README.md) now documents the
 implemented service, mTLS roles, durable current-authority/CAS/outcome transaction,
 immutable client journal and supervised trusted observation adapter. Its 104-check
-Python gate passed in delivery; laptop runtime acceptance is pending. The public
+Python gate passed both in delivery and on the laptop; the hosted provider is
+accepted and merged. The public
 Rust IE110 command remains deliberately `not_enrolled`. Local real identity/file
 fixtures and process-crash tests do not establish independent deployment or fresh
 real Keycloak acceptance. The 2128/0/22 library result above remains historical;
 no new Rust compilation/tests or performance claim belongs to this slice.
+
+## Supervised provider composition
+
+The EP110 reference provider is now laptop-accepted (104 Python checks) and merged.
+[EP110 supervised integration](ENROLLMENT_PROVIDER.md#supervised-integration) describes its acceptance-only
+Rust supervisor and existing-identity runner. Delivery passed 116 Python checks;
+the laptop passed eight Rust tests and four compiled CLI checks. Real Keycloak
+acceptance remains pending. The public production
+`installation-enrollment` command still reports `not_enrolled`.
+
+Neither this command nor the acceptance runner provisions or administers Keycloak.
+Use externally configured realms and ordinary-client identities. Person enrollment
+rights come from Anka's separate local authority. Independent provider retention,
+production registration and boot-attempt consumption remain distinct obligations.
+
+## Existing-identity input workflow
+
+The developer laptop passed all eight EP110 supervisor Rust tests and all four
+compiled CLI checks, and built the release binary. No new full Rust-suite result
+is claimed. The [existing-identity input workflow](ENROLLMENT_PROVIDER.md#identity-inputs) adds
+private bundle preparation, local file/key/chain/token checks, and optional bounded
+ordinary-client signature/introspection checks. Its 20 new Python tests and 116
+regressions pass (136 total). This follow-up changes no Rust or formal authority
+contract and runs no Rust compilation/tests in delivery.
+
+No Keycloak realm, client, user, key or token is created or changed. Configuration
+and identity provisioning remain external; a successful diagnostic never supplies
+an enrollment grant, production registration or boot permission. The next acceptance
+action is to supply the three existing recognized-person/holder configurations and
+run the existing real gate. Real Keycloak acceptance, independent provider deployment
+and rollback/epoch recovery remain pending; independent boot-attempt consumption
+and final admission still precede broad guest compiler enrichment.

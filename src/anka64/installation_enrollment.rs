@@ -4,6 +4,7 @@
 mod types;
 mod owner;
 #[cfg(unix)] mod hosted;
+#[cfg(unix)] mod provider;
 struct Report { reason: &'static str, candidate: bool, identity: bool, remaining: u64 }
 impl Report {
     fn denied(reason: &'static str) -> Self { Self { reason,candidate:false,identity:false,remaining:0 } }
@@ -26,4 +27,10 @@ pub fn command(args: &[String]) -> i32 {
         hosted::run(options).print(); return 1;
     }
     Report::denied("arguments_or_platform").print(); 2
+}
+
+/// Explicit acceptance boundary; never registers the production enrollment command.
+pub fn provider_command(args: &[String]) -> i32 {
+    #[cfg(unix)] { provider::command(args) }
+    #[cfg(not(unix))] { let _=args; eprintln!("EP110 acceptance requires a supported hosted platform"); 2 }
 }

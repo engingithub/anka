@@ -83,3 +83,6 @@ pub mod installation_enrollment;
 
 // Phase 10.10 reference core; not yet wired into Kernel admission or boot.
 pub(crate) mod authority_persistence;
+
+/// Hosted user installation entry point; production enrollment/boot remain unavailable.
+pub mod setup;

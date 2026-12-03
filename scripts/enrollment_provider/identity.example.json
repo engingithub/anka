@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "profile": "ep110-preprovisioned-identity-v1",
+  "kind": "person",
+  "subject": "REPLACE_WITH_EXISTING_RECOGNIZED_PERSON_SUBJECT",
+  "holder_ca_file": "/absolute/private/existing-holder-ca.pem",
+  "holder_ca_sha256": "REPLACE_WITH_AUTHENTICATED_SHA256",
+  "identities": {
+    "initial": {"config": "/absolute/private/initial/config.json", "sha256": "REPLACE_WITH_AUTHENTICATED_SHA256"},
+    "replacement": {"config": "/absolute/private/replacement/config.json", "sha256": "REPLACE_WITH_AUTHENTICATED_SHA256"},
+    "recovery": {"config": "/absolute/private/recovery/config.json", "sha256": "REPLACE_WITH_AUTHENTICATED_SHA256"}
+  }
+}

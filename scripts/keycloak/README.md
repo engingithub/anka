@@ -21,7 +21,7 @@ checks; no new full-suite result is implied by that focused run. Its prior libra
 checkpoint was 2080/0/22 in 412.20s. The subsequent IE110 hosted acceptance passed
 the full suite (2128/0/22 in 270.84s); see [current evidence](../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
 That later gate uses local RSA/mTLS fixtures and does not replace or rerun the
-[real Keycloak acceptance](../../LK110_ACCEPTANCE.md#laptop-acceptance).
+[real Keycloak acceptance](../../docs/ACCEPTANCE.md#lk110-laptop-acceptance).
 KC110 and AC110 remain diagnostics/test harnesses, not boot admission commands.
 
 
@@ -491,7 +491,7 @@ python3 scripts/keycloak/bridge_acceptance.py recover --state target/keycloak-pr
 Restore refuses unexpected realm identity or policy. Use the disposable lab without
 concurrent administrative mutation. This harness does not make Anka64 a Keycloak
 administrator or enable live/boot admission. See the
-[full LK110 runbook](../../LK110_ACCEPTANCE.md).
+[full LK110 runbook](../../docs/ACCEPTANCE.md#lk110).
 
 
 ### LK110 strict TLS certificate repair (2026-11-28)
@@ -560,7 +560,7 @@ No Rust compilation/tests or real Podman witness were run here. The earlier lapt
 full-suite result remains **2080 passed, 0 failed, 22 ignored in 412.20s**.
 At this checkpoint real ten-case acceptance was pending. It subsequently passed
 on the laptop; live and boot admission remain disabled.
-See [the recovery and retry instructions](../../LK110_ACCEPTANCE.md#delivery-refresh-retry).
+See [the recovery and retry instructions](../../docs/ACCEPTANCE.md#lk110-delivery-refresh-retry).
 
 
 ### LK110 real laptop acceptance passed (2026-11-28)
@@ -571,7 +571,7 @@ The driver printed `LK110 accepted; live and boot admission remain disabled.`
 This supersedes the earlier same-day TLS and first-positive-case failure checkpoints.
 LK110 is merged to `main` by developer confirmation (2026-11-28).
 No fresh full-suite or performance result is claimed.
-See [case results, evidence filename and acceptance limits](../../LK110_ACCEPTANCE.md#laptop-acceptance).
+See [case results, evidence filename and acceptance limits](../../docs/ACCEPTANCE.md#lk110-laptop-acceptance).
 
 ## Next integration priority
 
@@ -625,3 +625,47 @@ implement neither service. EP110 reuses ordinary-client identity checks in isola
 workers and needs no Keycloak administration privileges. Its 104 passing local
 Python checks do not replace the next deployed Keycloak/EP110/IE110 acceptance or
 prove independent retention. Production Anka registration remains unavailable.
+
+## EP110 consumes existing identities; no realm provisioning
+
+The [enrollment integration runner](../../ENROLLMENT_PROVIDER.md#supervised-integration) uses a pinned
+bundle of existing ordinary-client configurations for three holders of the same
+recognized person identity. It does not invoke this directory's administrative lab
+setup/control tools, create a realm/user/client/key, or read administrator secrets.
+Boot has no Keycloak administration responsibility. The earlier KC110/AC110/LK110
+laboratory administration remains a separate, explicitly invoked test facility.
+
+The service-account-only laboratory profile cannot stand in for initial T1 person
+enrollment. The identity operator/user must supply the required existing identity
+inputs through their external workflow. The adapter validates identity, while the
+Anka provider checks a separate local enrollment grant. The compiled gate passed eight Rust and four CLI checks; the real EP110
+enrollment-identity gate has not yet run. Local Python integration checks passed. Production boot remains off.
+
+## EP110 ordinary-client input checking
+
+The laptop passed eight EP110 Rust tests and four compiled CLI checks. The
+[input workflow](../../ENROLLMENT_PROVIDER.md#identity-inputs) adds 20 local tests
+(136 Python checks total) for private bundle preparation and optional ordinary-client
+verification. It never provisions Keycloak or supplies enrollment/boot authority.
+Real EP110 enrollment-path Keycloak acceptance and independent provider deployment
+remain pending.
+
+## User setup versus developer acceptance
+
+The first user-facing [setup stage](../../SETUP.md) now lives in the Anka executable:
+`anka setup` prepares one private machine key/CSR and a deny-only draft;
+`anka setup status` checks it without mutation. It does not complete enrollment.
+The three-identity acceptance runner remains developer tooling and is not the way
+other users will install or boot Anka64. [SU111](../../KEYCLOAK_DEPLOYMENT.md)
+now supplies root-installed hosted deployment selection and `anka setup login`
+through the system browser with PKCE. It reports `authenticated_not_enrolled`,
+discards tokens and grants no authority. Credential issuance and production
+registration remain pending. Setup and boot never administer Keycloak.
+
+For a separate local browser-login Podman lab, use the explicit operator helper
+and [local Keycloak instructions](../../KEYCLOAK_DEPLOYMENT.md#local-podman). This provisions
+only a new developer lab; Anka setup and boot never invoke it.
+
+The subsequent [SU111 positive real browser login](../../docs/ACCEPTANCE.md#su111-real-login)
+passed on the developer laptop. This hosted setup evidence adds no guest authority
+and does not complete EP110 production enrollment or whole-machine boot.

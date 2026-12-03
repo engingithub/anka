@@ -122,3 +122,22 @@ def read_frame(sock,deadline):
 def write_frame(sock,deadline,value):
     raw=canonical(value);need(len(raw)<=LIMIT)
     sock.settimeout(deadline.left());sock.sendall(len(raw).to_bytes(4,'big')+raw);deadline.left()
+
+
+def configuration(value):
+    exact(value,{'schema','selection','roots','people','verifier','reader','max_calls'})
+    need(type(value['schema']) is int and value['schema']==1)
+    s=value['selection'];exact(s,{'installation','bootstrap','issuer','provider','endpoint','epoch','client_domain','provider_domain'})
+    for k in set(s)-{'epoch'}:digest(s[k])
+    uint(s['epoch'],1);need(s['client_domain']!=s['provider_domain'])
+    need(type(value['roots']) is dict and 1<=len(value['roots'])<=16)
+    for root,peer in value['roots'].items():digest(root);digest(peer)
+    need(s['bootstrap'] in value['roots'])
+    need(type(value['people']) is dict and 1<=len(value['people'])<=16)
+    for person,entry in value['people'].items():
+        digest(person);exact(entry,{'issuer','kind'});digest(entry['issuer']);need(entry['kind'] in ('person','service'))
+    for k in ('verifier','reader'):digest(value[k])
+    rolepins=list(value['roots'].values())+[value['verifier'],value['reader']]
+    need(len(set(rolepins))==len(rolepins),'roles_not_separate');uint(value['max_calls'],16,100000)
+    return value
+

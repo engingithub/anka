@@ -8,7 +8,7 @@ Rust tests and all five compiled CLI checks passed**. The full library suite pas
 **2100/0/22 in 411.82s** at BR110 acceptance. The later IE110 gate below passed all
 BR110 regressions and the full suite (2128/0/22 in 270.84s). These results establish
 the hosted diagnostic slice, not
-production boot readiness or admission. See [acceptance evidence](../../BR110_ACCEPTANCE.md).
+production boot readiness or admission. See [acceptance evidence](../../docs/ACCEPTANCE.md#br110).
 
 Run from the Anka repository root:
 
@@ -261,7 +261,47 @@ The [EP110 formal contract](../../ENROLLMENT_PROVIDER.md) passed the laptop's lo
 Kleis gate (125/125) and is merged. The new [provider service/client](../enrollment_provider/README.md)
 implements local authority, durable record/outcome transactions, immutable intent
 journals and supervised reuse of these IE110/BR110/KC110 validators. Its Python-only
-gate passed 104 checks in delivery and awaits laptop confirmation. It registers no
+gate passed 104 checks both in delivery and on the laptop; the hosted provider
+is accepted and merged. It registers no
 Rust production supplier: `boot-readiness` remains `not_ready` and
 `installation-enrollment` remains `not_enrolled`. Deployed composition and independent
 retention are next, before boot-attempt consumption and final admission.
+
+## Existing-Keycloak provider composition
+
+The hosted EP110 provider and crash repair are accepted/merged after 104 laptop
+Python checks. The [supervised integration](../../ENROLLMENT_PROVIDER.md#supervised-integration) now has
+116 delivery Python checks; eight Rust and four compiled CLI checks subsequently
+passed on the laptop. Its real enrollment-identity gate remains pending. This adds
+an acceptance-only command, not production boot permission.
+
+Boot never creates a Keycloak realm or uses a Keycloak administrator credential.
+The runner likewise takes only preprovisioned ordinary-client identity inputs and
+has no Keycloak setup/cleanup actions. Realm/client/trust provisioning remains an
+external prerequisite. Independent state/attempt providers and final admission
+remain open.
+
+## Existing identity inputs remain external to boot
+
+The laptop passed eight EP110 Rust tests and four compiled CLI checks. The
+[input workflow](../../ENROLLMENT_PROVIDER.md#identity-inputs) adds 20 local tests
+(136 Python checks total) for private bundle preparation and optional ordinary-client
+verification. It never provisions Keycloak or supplies enrollment/boot authority.
+Real EP110 enrollment-path Keycloak acceptance and independent provider deployment
+remain pending.
+
+## User setup versus developer acceptance
+
+The first user-facing [setup stage](../../SETUP.md) now lives in the Anka executable:
+`anka setup` prepares one private machine key/CSR and a deny-only draft;
+`anka setup status` checks it without mutation. It does not complete enrollment.
+The three-identity acceptance runner remains developer tooling and is not the way
+other users will install or boot Anka64. [SU111](../../KEYCLOAK_DEPLOYMENT.md)
+now supplies root-installed hosted deployment selection and `anka setup login`
+through the system browser with PKCE. It reports `authenticated_not_enrolled`,
+discards tokens and grants no authority. Credential issuance and production
+registration remain pending. Setup and boot never administer Keycloak.
+
+The subsequent [SU111 positive real browser login](../../docs/ACCEPTANCE.md#su111-real-login)
+passed on the developer laptop. This hosted setup evidence adds no guest authority
+and does not complete EP110 production enrollment or whole-machine boot.

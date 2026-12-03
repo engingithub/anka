@@ -153,3 +153,7 @@ pointer/lifetime, module evidence and resource accounting. Extend the affected
 Kleis contracts before semantic changes and run the corresponding hostile and
 service witnesses. See [the canonical plan](../../../DESIGN_NOTES.md#boot-then-compiler-plan).
 General file CRUD and thread APIs also need separately implemented OS support.
+
+The subsequent [SU111 positive real browser login](../../../docs/ACCEPTANCE.md#su111-real-login)
+passed on the developer laptop. This hosted setup evidence adds no guest authority
+and does not complete EP110 production enrollment or whole-machine boot.
