@@ -374,3 +374,14 @@ it does not infer entitlement from Keycloak roles or ask Anka to administer a re
 A holder certificate is not a certificate-bound Keycloak access token. That ordinary
 client integration and exact IE110/EP110 publication remain the next boundary.
 The earlier real SU111 login result does not count as new SU112 issuer acceptance.
+
+The focused SU112 core is accepted and merged. All nine separate
+[real existing-Keycloak/issuer acceptance cases](docs/ACCEPTANCE.md#su112-real-acceptance)
+subsequently passed on the laptop. That runner reuses this deployment, opens four fresh sign-ins and exercises
+only the dedicated issuer's local permissions. It creates no realm, client or user
+and performs no Keycloak policy administration.
+
+If the enrollment-provider profile does not exist yet, follow the explicit
+[local Anka provider/issuer preparation](SETUP.md#local-provider-preparation).
+That profile is not a Keycloak client or realm configuration. The operator helper
+creates local reference PKI and an empty EP110 database; it makes no Keycloak calls.

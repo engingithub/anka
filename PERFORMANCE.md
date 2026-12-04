@@ -648,9 +648,11 @@ Developer identity fixtures are not ordinary-user installation prerequisites.
 
 [SU112](SETUP.md#setup-enrollment-contract) adds a bounded authorization/issuance and
 reconciliation model, now followed by a hosted reference issuer and setup
-continuation. The laptop accepted the formal pair; delivery Python correctness
-checks cover the new runtime. Rust, real Keycloak composition and performance
-acceptance for this slice remain unreported. Future measurements
+continuation. The laptop accepted the formal pair, 91 Python checks, nine focused
+Rust tests, the release build and six compiled CLI checks; the implementation is merged.
+The subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases
+passed. These are correctness/integration results, not new performance measurements.
+See the [acceptance record](docs/ACCEPTANCE.md#su112-real-acceptance). Future measurements
 should distinguish interactive login delay, private evidence validation, local
 permission evaluation, issuer signing/durable outcome, candidate revalidation and
 EP110 publication/reconciliation. Solver time and correctness-suite duration are

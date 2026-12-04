@@ -30,7 +30,9 @@ realm or require Keycloak administrator credentials. Hosted browser login is
 implemented. `anka setup enroll` now adds fresh-login reference certificate issuance;
 `anka setup reconcile` inspects an uncertain issuer outcome with separate fresh
 authorization. These commands still exit **3**, create no enrollment or boot grant,
-and await laptop runtime acceptance. Production registration remains pending. Broad guest compiler enrichment still
+and passed focused laptop acceptance. The SU112 core is merged, and all nine
+[real Keycloak/issuer acceptance cases](docs/ACCEPTANCE.md#su112-real-acceptance)
+subsequently passed. Exact enrollment publication and production registration remain pending. Broad guest compiler enrichment still
 follows completion of boot.
 
 ## Why Anka64 matters
@@ -107,9 +109,11 @@ helper is operator provisioning, never part of normal setup or boot.
 1. The [SU112 Kleis contract](SETUP.md#setup-enrollment-contract) now specifies
    the live login/action/machine-key binding, separate local issuance permission,
    exact credential outcome, one-use candidate handoff and read-only reconciliation.
-   The laptop passed 267 positive and 267 hostile checks. Validate the implemented
-   [hosted issuer continuation](SETUP.md#hosted-issuance), including real Keycloak
-   composition. Public login reports never become grants.
+   The laptop passed 267 positive / 267 hostile Kleis checks, 91 Python checks,
+   nine focused Rust tests, the release build and six CLI checks; SU112 is merged.
+   The subsequent 125 Python checks and all nine real existing-Keycloak/issuer
+   cases passed; [accepted scope](docs/ACCEPTANCE.md#su112-real-acceptance).
+   Public login reports never become grants. Record and merge this acceptance follow-up.
 2. Connect the exact issued candidate and required holder-bound access credential to
    IE110/EP110 registration; the reference issuer currently pins but does not call the provider.
    Complete real enrollment-path acceptance and independently retained current-state,
@@ -195,7 +199,7 @@ disproofs; errors, unknown results, and timeouts do not count as proofs.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architectural rules, trust boundaries, implementation facts, and roadmap |
 | [DESIGN_NOTES.md](DESIGN_NOTES.md) | Dated decisions, alternatives and deferred work; historical “next” entries retain their original context |
-| [SETUP.md](SETUP.md) | User setup, status, browser login and current boot limitations |
+| [SETUP.md](SETUP.md) | User setup, issuer workflow, real acceptance and boot limitations |
 | [KEYCLOAK_DEPLOYMENT.md](KEYCLOAK_DEPLOYMENT.md) | Operator client/profile provisioning and the [local Podman runbook](KEYCLOAK_DEPLOYMENT.md#local-podman) |
 | [INSTALLATION_ENROLLMENT.md](INSTALLATION_ENROLLMENT.md) | IE110 installation, rotation and recovery contract and inspection CLI |
 | [ENROLLMENT_PROVIDER.md](ENROLLMENT_PROVIDER.md) | EP110 contract, supervised integration and developer identity-input workflow |
@@ -216,14 +220,7 @@ and an Apple Silicon/Metal execution prototype are planned directions, not
 implemented backends. They require refinement against the reference machine,
 including authority, synchronization, memory ordering and observable timing.
 
-Directory READMEs describe their own code, interfaces or runbooks. They are retained
-where they serve those distinct purposes. `LOCAL_KEYCLOAK.md` and
-`ENROLLMENT_IDENTITY_INPUTS.md` are short compatibility pointers because existing
-CLI tools name them; new documentation links to the consolidated guides directly.
-
-## License
-
-Anka, including Anka64, is available under the [non-commercial license](LICENSE).
-Non-commercial use, modification and redistribution are permitted subject to
-its terms. Commercial use requires prior written permission from Engin Atik;
-contact **atik@kleis.io**. Third-party components retain their own licenses.
+Documentation now has **23 Markdown files**, down from 25. Two redirect-only pages
+were removed after their CLI messages were updated to name the consolidated guides.
+Directory READMEs retain their local interfaces and commands; acceptance counts are
+centralized rather than copied into each directory.

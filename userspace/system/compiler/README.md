@@ -154,6 +154,7 @@ Kleis contracts before semantic changes and run the corresponding hostile and
 service witnesses. See [the canonical plan](../../../DESIGN_NOTES.md#boot-then-compiler-plan).
 General file CRUD and thread APIs also need separately implemented OS support.
 
-The subsequent [SU111 positive real browser login](../../../docs/ACCEPTANCE.md#su111-real-login)
-passed on the developer laptop. This hosted setup evidence adds no guest authority
-and does not complete EP110 production enrollment or whole-machine boot.
+Hosted SU112 setup issuance is now accepted by the focused laptop gates and merged;
+[the evidence index](../../../docs/ACCEPTANCE.md#su112-laptop-acceptance) records its scope.
+All nine [real existing-Keycloak/issuer cases](../../../docs/ACCEPTANCE.md#su112-real-acceptance)
+passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.

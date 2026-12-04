@@ -672,12 +672,13 @@ and does not complete EP110 production enrollment or whole-machine boot.
 
 ## SU112 hosted setup continuation
 
-The [SU112 contract](../../SETUP.md#setup-enrollment-contract) passed the developer's
-laptop gate: 267 positive witnesses, 267/267 explicit hostile disproofs and 15 runner
-checks. `anka setup enroll` now performs fresh private login and reference holder
-certificate issuance under separate local authority; `setup reconcile` performs a
-fresh read-only outcome query. Neither command administers Keycloak or grants
-installation/boot authority. The private result is a certificate candidate; final
-IE110 intent construction, holder-bound access-credential integration and EP110
-publication remain pending. See the [operator/user runbook](../../SETUP.md#hosted-issuance)
-and [acceptance record](../../docs/ACCEPTANCE.md#su112-contract).
+SU112's formal, Python and focused compiled laptop checks passed and the runtime
+is merged; [accepted evidence](../../docs/ACCEPTANCE.md#su112-laptop-acceptance).
+`anka setup enroll` obtains a private certificate candidate under separate local
+permission, while `setup reconcile` makes a fresh read-only outcome query.
+Neither command administers Keycloak or grants installation/boot authority.
+All nine [real existing-Keycloak/issuer cases](../../docs/ACCEPTANCE.md#su112-real-acceptance)
+passed on the laptop after the 125-check Python gate. The completed issuer instance
+has issue/read permissions revoked; preserve its state. The next boundary is the
+holder-bound access-credential/IE110 handoff and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
+

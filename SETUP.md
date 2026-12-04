@@ -4,10 +4,11 @@ Installation belongs in Anka64 itself. A normal user must not assemble enrollmen
 JSON, paste access tokens into commands, supply three holder identities, or run the
 EP110 developer acceptance harness to boot a machine. The reference installation
 entry point is **`anka setup`**. Local identity preparation and browser sign-in
-are implemented; complete enrollment and boot are not yet available. The operator
+and reference certificate issuance/reconciliation are implemented and laptop-accepted;
+complete enrollment and boot are not yet available. The operator
 provisions the existing realm/client using [KEYCLOAK_DEPLOYMENT.md](KEYCLOAK_DEPLOYMENT.md).
 
-## Current implemented step: SU110 hosted preparation
+## Local preparation (SU110)
 
 From a built checkout:
 
@@ -122,7 +123,7 @@ OS and system browser; it is not the native bootstrap supplier.
 | Install trusted distribution | Obtain Anka with its trusted bootstrap runtime and operator-selected deployment profile. | Root-installed hosted deployment selection implemented; distributable dependency packaging and native authenticated selection remain pending. |
 | `anka setup` | Choose installation location; Anka manages one machine identity and private state. | Local key/CSR preparation and read-only status implemented. |
 | Initial personal authentication | Sign in through the existing realm's ordinary configured client flow. Anka handles protocol exchange and sensitive temporary data. | SU111 browser/PKCE login implemented; positive real Podman Keycloak sign-in accepted. No manual token files; no enrollment authority. |
-| Enroll installation | Obtain separate local installation authorization and a machine certificate/credential from the configured issuer; publish the exact installation through the independent provider. | SU112 reference certificate issuance and read-only outcome query implemented; laptop runtime acceptance, exact IE110/EP110 integration and independent retention/rollback/epoch acceptance pending. |
+| Enroll installation | Obtain separate local installation authorization and a machine certificate/credential from the configured issuer; publish the exact installation through the independent provider. | SU112 reference certificate issuance and read-only outcome query implemented; focused core runtime accepted and merged; all nine real existing-Keycloak/issuer cases passed. Exact IE110/EP110 integration and independent retention/rollback/epoch acceptance remain pending. |
 | `anka boot` | Use enrolled machine identity, fresh authority/readiness and one independently consumed boot attempt to admit the selected system image. | Explicitly unavailable. No requirement to repeat personal enrollment during ordinary unattended machine boot. |
 | Rotate or recover | Invoke an explicit supported operation when necessary; authenticate current rights and reconcile uncertain outcomes without replay. | Reference operation contracts exist; user-facing production commands pending. |
 
@@ -352,7 +353,10 @@ broad guest compiler enrichment remains after boot completion.
 <a id="hosted-issuance"></a>
 ## Hosted certificate issuance and reconciliation
 
-**Implemented reference slice, 2026-12-04; laptop runtime acceptance pending.**
+**Core runtime accepted and merged; real reference acceptance passed, 2026-12-04.**
+All nine existing-Keycloak/issuer cases passed after the 125-check Python gate.
+See [real evidence and remaining boundaries](docs/ACCEPTANCE.md#su112-real-acceptance).
+The next implementation is the exact holder-bound evidence/IE110/EP110 handoff.
 `anka setup enroll --directory PATH` performs fresh browser login and one bounded
 reserve/issue/take sequence. It does not consume an earlier `setup login` result.
 A successful result is `credential_candidate_not_enrolled` (exit **3**). The private
@@ -417,28 +421,124 @@ target/release/anka setup --directory target/setup-enroll-01
 # Exit 3 here is expected: prepared, not enrolled. Do not chain with &&.
 ```
 
-The operator must already know the intended person's exact OIDC `sub` for the
-selected realm and possess the reviewed provider deployment/profile file. Neither
-is discovered through Keycloak administration by Anka. Keep the subject in a private
-file with no added line ending (not a command-line argument); the provider file is pinned for later integration,
-not read as proof of a current provider baseline. The lab helper consumes only the
-public draft/key/CSR data from the installation, never `machine.key`.
+The operator supplies the exact subject ID (`sub`) for the selected realm. For the
+existing local lab this is the **ID** of `anka-user`, not its username. Anka never
+retrieves it through Keycloak administration. The following workflow creates the
+previously missing local reference provider profile using an explicit operator
+command; ordinary setup/boot never invokes it.
 
-Replace the two example operator paths below with those actual reviewed inputs:
+<a id="local-provider-preparation"></a>
+### Prepare the local provider and issuer
+
+For the established lab, the existing directories are:
+
+| Path | Purpose |
+|---|---|
+| `target/release/anka` | Accepted compiled binary; this helper needs no rebuild |
+| `target/keycloak-login-01/deployment` | Existing operator deployment bundle |
+| `target/setup-enroll-01` | Prepared machine identity for that binary |
+| `target/setup-operator-01/person-subject.txt` | Exact operator-selected person subject, mode 0600, no newline |
+| `target/setup-login-01` | Earlier login draft; preserve it, do not substitute it for the new draft |
+
+The new steps create `target/setup-provider-01` and `target/setup-issuer-01`.
+They do not change `target/keycloak-preflight-01`, the existing Keycloak lab, earlier
+login state, profiling sessions or the release binary.
+
+If the private subject file has not been created yet, record the reviewed ID without
+putting it in shell history. This uses terminal input, not a token or password:
 
 ```bash
-python3 scripts/setup/issuer.py provision \
+(
+  set -e
+  umask 077
+  mkdir -p target/setup-operator-01
+  read -r -p 'Exact Keycloak user ID: ' anka_subject
+  test -n "$anka_subject"
+  set -o noclobber
+  printf '%s' "$anka_subject" > target/setup-operator-01/person-subject.txt
+)
+```
+
+Skip that command if the file already exists. It refuses to overwrite an existing
+file. Do not append a newline or replace the ID with `anka-user`.
+
+1. Create the **local reference provider** configuration and private PKI:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  python3 scripts/setup/provider_lab.py prepare \
+  --directory target/setup-provider-01 \
+  --installation target/setup-enroll-01 \
+  --subject-file target/setup-operator-01/person-subject.txt
+```
+
+The standalone-command import repair loads the shared Keycloak helpers before the
+login module. If the previous command stopped with `ModuleNotFoundError: preflight`,
+it failed before entering preparation and created no provider directory. Apply the
+repair, run the Python gate, and repeat the same preparation command; do not delete
+or recreate any installation state.
+
+The helper authenticates the root-installed identity deployment, validates the
+public installation manifest/key/CSR, and creates a real EP110 `provider.json`,
+a TLS server identity, separate administrator/verifier/reader keys and certificates,
+and an empty `authority.db`. It does not read the installation's private machine
+key. It creates no action grant, contacts no service, starts no daemon and changes
+no Keycloak realm, user or policy. The person entry is an operator-selected local
+classification; identity is still freshly verified during actual issuance.
+
+`lab.json` records the local preparation and file hashes with false enrollment,
+boot, production-registration and independent-retention flags. Logical client and
+provider identifiers are distinct, but both remain on this laptop; this does not
+prove physical or administrative independence. These are development credentials,
+not a production provider deployment. The configuration uses the existing EP110
+schema; SU112 pins its complete bytes, but does not call the provider yet.
+
+Preparation is exclusive. An existing destination is refused. A failure leaves
+`provision.pending` and any generated material for review; it never deletes,
+regenerates, resumes or resets the directory. Do not pass a partial profile to the
+issuer. Issuer provisioning rejects a pending provider directory and checks for a
+missing profile before creating issuer keys.
+
+2. Provision the separate **credential issuer**, using the actual new profile:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  python3 scripts/setup/issuer.py provision \
   --directory target/setup-issuer-01 \
   --deployment target/keycloak-login-01/deployment \
   --installation target/setup-enroll-01 \
-  --subject-file /absolute/operator/person-subject.txt \
-  --provider-profile /absolute/operator/provider-profile.json \
+  --subject-file target/setup-operator-01/person-subject.txt \
+  --provider-profile target/setup-provider-01/provider.json \
   --port 9455
+```
 
+This is a different CA/service from the enrollment provider. The subject and draft
+scope the issuer's separate local issuance/read permission. Missing, pending or
+changed provider input cannot result in publication of a new issuer selection.
+
+3. Install the issuer's **public selection** using the explicit host administrator
+operation:
+
+```bash
 sudo /usr/bin/python3 scripts/setup/issuer.py install \
   --source target/setup-issuer-01/selection
+```
 
-# Keep this service running in its own terminal.
+The destination is `/Library/Application Support/Anka64/Enrollment` on macOS.
+Installation refuses an existing selection rather than rotating trust implicitly.
+The root-installed selection contains no CA or machine private key. The existing
+Keycloak `Deployment` selection is preserved.
+
+4. For the automated acceptance run, go directly to the
+[read-only preflight and real gate](#existing-keycloak-acceptance). Do not manually
+start the issuer or run `setup enroll` first: the gate owns its service and needs an
+unused issuance slot. Four fresh sign-ins and the explicitly requested local
+revocation exercise follow only during that real gate.
+
+For a separately selected **manual** development workflow, instead of that gate,
+start the already provisioned issuer in its own terminal:
+
+```bash
 python3 scripts/setup/issuer.py serve --directory target/setup-issuer-01
 ```
 
@@ -463,9 +563,9 @@ target/release/anka setup reconcile --directory target/setup-enroll-01
 ```
 
 If the host `/usr/bin/openssl` is LibreSSL, use `openssl version` (not `--version`).
-The existing affirmative CSR-signature check remains in force. These new issuer
-paths still require laptop LibreSSL acceptance; do not change validation rules to
-make a platform failure pass. `--openssl ABSOLUTE_PATH` can select another reviewed
+The existing affirmative CSR-signature check remains in force. The repaired issuer Python gate and compiled CLI checks passed on the laptop;
+the real existing-Keycloak/issuer composition has also passed. Preserve those
+validation rules when reproducing the gate. `--openssl ABSOLUTE_PATH` can select another reviewed
 OpenSSL binary for both the operator service and user command.
 
 An operator can revoke local issuance permission without undoing a signed effect:
@@ -495,9 +595,114 @@ gates. `anka boot` stays disabled; broad guest compiler enrichment still follows
 boot completion.
 
 
-The SU112 store supports Python 3.9 using `Path.lstat()` for no-follow database
+The repaired SU112 store, now laptop-accepted, supports Python 3.9 using `Path.lstat()` for no-follow database
 inspection. The initial runtime ZIP mistakenly used a newer `Path.stat` keyword;
 apply the Python compatibility repair if the gate reports that keyword error.
 No Python upgrade, permission relaxation, database deletion or new Kleis run is
-needed for this repair. Rerun the Python gate before proceeding to Rust or live
-issuer acceptance.
+needed for this repair. The developer passed the repaired Python and Rust/CLI gates. The new acceptance
+runner below reuses that binary and does not rebuild it.
+
+
+<a id="existing-keycloak-acceptance"></a>
+## Run the existing-Keycloak acceptance gate
+
+**Accepted on the laptop, 2026-12-04:** all nine cases passed; see the
+[evidence record](docs/ACCEPTANCE.md#su112-real-acceptance). The accepted instance uses
+`target/setup-acceptance-01/result.json`; its issuer's issue/read permissions are
+revoked and its retained outcome must be preserved. The commands below document
+reproduction with separately authorized unused resources, not a request to rerun
+issuance against the completed instance.
+
+This is developer acceptance of the merged SU112 implementation, not another
+ordinary-user installation prerequisite. The user-facing commands remain `anka
+setup enroll` and `anka setup reconcile`. The runner automates evidence collection,
+issuer restart and local revocation around those compiled commands.
+
+Use the existing release binary that passed the nine Rust and six compiled CLI
+checks. **No Rust rebuild or new Kleis run is needed for this tooling-only update.**
+First run its Python checks:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-enrollment.sh --python-only
+```
+
+The gate now runs 125 checks: the accepted 91, 19 acceptance-runner checks and
+15 local provider/provisioning checks. These local
+fixtures do not count as real Keycloak acceptance.
+
+Before the real gate, complete [local provider preparation, issuer provisioning and root selection
+installation](#local-provider-preparation). Use an **unused dedicated**
+issuer/database and the matching prepared installation directory. For this automated
+run, skip the standalone `issuer.py serve` and manual `setup enroll` examples: the
+runner starts and stops its own service. An existing issuer service must be stopped
+by its operator first; the runner will not kill or reuse a foreign process.
+
+The existing Keycloak deployment must already be reachable and trusted by the
+browser. Anka does not start Podman, create a realm, retrieve administrator secrets,
+learn a subject from unverified claims, or install a new trust profile. The operator's
+exact subject remains an explicit operator input. The separate provider preparation
+command produces the reference profile; the acceptance runner does not manufacture
+configuration or assert that the provider is production-registered.
+
+Check all local inputs without starting the issuer, signing in, issuing a certificate
+or changing permission:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-enrollment.sh --preflight \
+  --binary target/release/anka \
+  --directory target/setup-enroll-01 \
+  --issuer-directory target/setup-issuer-01
+```
+
+Local permission must cover the exact draft/key and have at least 30 minutes left.
+The issuer must have an empty slot and sufficient retained work; old outcomes are
+never reset. A changed runtime requires its own correctly bound draft. The command
+reports safe failure categories such as missing files, untrusted selection, runtime
+mismatch or non-fresh issuer without printing credential material.
+
+Run once, explicitly authorizing the acceptance exercise to revoke this dedicated
+issuer's **Anka local permission**:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-enrollment.sh --real \
+  --binary target/release/anka \
+  --directory target/setup-enroll-01 \
+  --issuer-directory target/setup-issuer-01 \
+  --report-directory target/setup-acceptance-01 \
+  --exercise-revocation
+```
+
+Expect **four fresh browser sign-ins** for the same authorized person: issuance,
+reconciliation after restart, reconciliation after issuance permission is revoked,
+and the final expected denial after read permission is also revoked. No password,
+token or private key is pasted into the runner. Each command retains its existing
+bounded deadline; the overall session is limited to 25 minutes. Cancellation signals
+allow the Rust supervisor to close its private worker before forced cleanup.
+
+The nine checks require both the exact public CLI response and private retained
+state. A success string alone cannot pass. The issuer record and candidate must
+match, restart must preserve the exact outcome, request work cannot refill, the old
+owner cannot issue again, and reconciliation cannot return another credential or
+change the installation. The final state is still **unenrolled**, with both local
+issuance and read permissions revoked on this dedicated issuer. Keycloak policy is
+unchanged. The runner stops only its own service and preserves all issuer/draft files.
+
+A successful run returns exit 0 and prints `PASS: SU112 existing-Keycloak acceptance`.
+The shareable result is `target/setup-acceptance-01/result.json`: all nine case IDs,
+the unique run ID, selected binary/profile hashes and explicit false authority flags.
+It contains no subject, tokens, certificates, keys, raw logs or private configuration.
+Do not share the issuer or installation directories themselves.
+
+A failed/interrupted run returns nonzero and retains its last stage and completed
+case IDs. Do not rerun the mutation in a new report directory, delete the intent,
+reset the database, restore permission automatically or interpret failure as proof
+that no certificate was issued. Preserve the state and use separately authorized
+`setup reconcile` as appropriate. The runner has no mutation-resume mode. A missing
+final result after abrupt termination is incomplete evidence, never acceptance.
+
+With this real gate accepted, the next implementation boundary is the exact holder
+access-credential/IE110 intent handoff and EP110 publication. Independent retention,
+rollback protection, boot-attempt consumption and final admission still follow.

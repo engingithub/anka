@@ -470,4 +470,9 @@ a failure between them leaves an orphan requiring issuer-specific reconciliation
 not automatic reissuance or inferred enrollment. The EP110 three-holder real gate
 and independent deployment remain pending. The laptop formal gate passed. A hosted reference certificate-candidate
 continuation is implemented, but final IE110 intent construction and EP110
-publication are not yet connected; laptop runtime acceptance remains pending; [status](docs/ACCEPTANCE.md#su112-contract).
+publication are not yet connected. The focused laptop runtime gates passed and the
+implementation is merged; [accepted evidence](docs/ACCEPTANCE.md#su112-laptop-acceptance).
+All nine [real SU112 existing-Keycloak/issuer cases](docs/ACCEPTANCE.md#su112-real-acceptance)
+subsequently passed. Next connect the exact candidate and required holder-bound
+access evidence to IE110 authorization and EP110 publication. This does not complete
+the separate EP110 three-holder acceptance or independent-retention requirements.

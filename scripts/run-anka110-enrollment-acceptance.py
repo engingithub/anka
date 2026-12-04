@@ -95,7 +95,7 @@ def failed(result, work):
     role = result.get('role') or 'inputs'
     print('Stopped at ' + role + '/' + result.get('stage', 'unknown') + '. No provider was started.')
     print('Private diagnostic directory: ' + str(work))
-    print('See ENROLLMENT_IDENTITY_INPUTS.md for the stage checklist. No token was refreshed or replaced.')
+    print('See ENROLLMENT_PROVIDER.md#identity-inputs-redacted-failures for the stage checklist. No token was refreshed or replaced.')
 
 
 class Parser(argparse.ArgumentParser):

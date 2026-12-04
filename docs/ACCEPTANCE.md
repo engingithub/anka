@@ -8,6 +8,7 @@ are not additive. A documentation update does not rerun tests or establish a mer
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
+| SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is not yet confirmed. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
@@ -17,8 +18,8 @@ are not additive. A documentation update does not rerun tests or establish a mer
 
 The developer subsequently confirmed hosted setup/login, enrollment integration
 and consolidated documentation merged to `main`. SU112 formal validation subsequently passed on the laptop: 267 positive witnesses,
-267/267 hostile disproofs and 15 runner checks. Its new runtime slice is not yet
-laptop-accepted or confirmed merged. No new full Rust suite is claimed after the IE110 result above.
+267/267 hostile disproofs and 15 runner checks. The developer subsequently accepted its repaired runtime and confirmed merge
+to `main`; details are recorded below. No new full Rust suite is claimed after the IE110 result above.
 For the next task and boot sequence, see [the roadmap](../README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
 
 <a id="su112-contract"></a>
@@ -73,10 +74,12 @@ Python crypto state. Embedded Python source loading is checked outside the check
 
 The gate contains nine focused Rust tests, a release build and six compiled CLI
 checks **for the developer laptop**. None was executed in delivery. New real
-Keycloak/issuer composition, macOS LibreSSL behavior, independent storage/rollback
-acceptance, full Rust suite and performance measurements remain pending. The model's
+Keycloak/issuer composition, independent storage/rollback acceptance, a new full
+Rust suite and performance measurements remain pending. The subsequent laptop
+run below passed the repaired Python and compiled gates. The model's
 complete selected-provider/IE110 final-intent refinement is also still pending;
-a retained certificate candidate is not enrollment authority. No merge is claimed.
+a retained certificate candidate is not enrollment authority. Merge was subsequently
+confirmed by the developer after the repaired laptop gates passed.
 
 ### SU112 Python 3.9 compatibility repair
 
@@ -92,8 +95,152 @@ regressions cover the Python 3.9 pathlib API, replacement by a symlink to the or
 database, and replacement by an identical-byte database. The repaired delivery gate
 passes **91 Python checks**: 20 preparation, 20 login, 36 issuer/runtime and 15
 formal-runner checks. The compatibility regression emulates the older pathlib API;
-it is not a claim of an actual macOS/Python 3.9 run in delivery. Laptop rerun remains
-pending. Rust and Kleis sources are unchanged; no Rust compilation or tests were run.
+it is not a claim of an actual macOS/Python 3.9 run in delivery. The developer
+subsequently passed the complete repaired gate on the laptop. Rust and Kleis sources are unchanged; no Rust compilation or tests were run.
+
+<a id="su112-laptop-acceptance"></a>
+### SU112 laptop acceptance and merge
+
+The developer's terminal output confirms:
+
+- Kleis: **267 positive witnesses; 267/267 hostile assertions explicitly disproved**.
+- Repaired Python gate: **91 passed** (20 preparation, 20 login, 36 issuer/runtime,
+  15 formal-runner checks).
+- Focused release Rust gate: **nine passed**, zero failed, 2,158 filtered out.
+- Release binary build succeeded; **six compiled CLI checks passed** in 1.545s.
+- The developer subsequently confirmed the PR merged to `main`.
+
+These are focused tests, not a new full Rust suite or real SU112 Keycloak acceptance.
+The previous real SU111 sign-in and historical full-suite results remain separate.
+
+<a id="su112-real-acceptance"></a>
+## SU112 real existing-Keycloak/issuer acceptance — 2026-12-04
+
+**All nine real cases passed on the developer laptop.** Evidence source: the
+operator's pasted terminal output, ending in `PASS: SU112 existing-Keycloak acceptance`.
+The runner reported `target/setup-acceptance-01/result.json` as its retained evidence.
+That JSON file has not been attached or independently inspected; no run ID, binary
+hash or timing is inferred here.
+
+The standalone import repair was applied, and the laptop passed **125 Python
+checks** (20 preparation + 20 login + 36 issuer + 15 formal runner + 19 acceptance
+runner + 15 provider preparation checks). Local reference provider preparation,
+credential-issuer provisioning, public selection installation and read-only
+preflight then succeeded. The real gate used the existing accepted release binary,
+existing Keycloak deployment and these separate reference components.
+
+| Case | Result |
+|---|---|
+| `offline_prepared` | PASS |
+| `fresh_login_certificate_candidate` | PASS |
+| `original_owner_cannot_retry` | PASS |
+| `issuer_restart_preserves_outcome` | PASS |
+| `fresh_reader_after_restart` | PASS |
+| `issuance_revocation_preserves_effect` | PASS |
+| `fresh_reader_after_issuance_revocation` | PASS |
+| `read_revocation_denies_disclosure` | PASS |
+| `installation_stays_unenrolled` | PASS |
+
+The gate reached and passed all four fresh-sign-in checkpoints. It exercised the
+compiled setup command, real Keycloak identity verification, machine-key custody,
+local TLS issuer and retained certificate outcome. The original owner could not
+issue again; issuer restart preserved the outcome. Fresh reconciliation succeeded
+after restart and after issuance permission was revoked. Revoking read permission
+then denied disclosure without undoing the retained effect.
+
+Final state and scope:
+
+- The installation remains **unenrolled**, with no boot authorization or live
+  admission and no boot attempt consumed.
+- The dedicated issuer's local **issue and read permissions are revoked**. Its
+  retained outcome and the installation/candidate files are preserved. The runner
+  stopped its owned issuer service; it did not administer or change Keycloak.
+- The local EP110 profile/database was prepared, but SU112 only pins that profile.
+  This run did **not** publish an enrollment record through EP110, validate the
+  separate three-holder EP110 gate, or establish independent storage/rollback safety.
+- No new full Rust suite, Kleis witness count, performance result or production
+  admission is claimed. The earlier SU112 core merge remains confirmed; the later
+  runner/provisioning fixes and this documentation update await separate merge confirmation.
+
+Retain the reported result and private issuer/installation state. Do not delete the
+intent, reset the database, restore permissions or rerun the mutation against this
+consumed acceptance instance. A new acceptance run requires separately provisioned
+and authorized resources; see the [runbook](../SETUP.md#existing-keycloak-acceptance).
+
+The next implementation boundary is the exact issued-candidate and required
+holder-bound access-credential handoff to IE110 authorization and EP110 publication.
+Independent retention/recovery, boot-attempt consumption and final boot/read/execute
+admission remain later gates, before broad guest compiler enrichment.
+
+<a id="su112-local-provider-preparation"></a>
+## SU112 local operator provisioning follow-up
+
+The developer laptop passed all **110 Python checks** from the existing-Keycloak
+runner delivery (20 preparation, 20 login, 36 issuer, 15 formal runner, 19 acceptance
+runner checks). Its updated archive matches that delivery. The subsequent local
+preflight correctly stopped because the new installation/issuer paths and installed
+Enrollment selection were absent. The installation draft was then prepared.
+
+Operator provisioning now includes `scripts/setup/provider_lab.py`: it creates real
+EP110 reference configuration, distinct role certificates and an empty database
+from the prepared installation/public CSR and explicit existing person subject.
+It makes no network calls and starts no provider. Issuer provisioning checks the
+profile before generating keys and rejects pending or changed provider input.
+
+Delivery validation: **123 Python checks** (the preceding 110 plus 13 new operator
+preparation/provisioning tests). The new tests use real crypto/SQLite and verify
+profile pinning through actual issuer provisioning. They do not claim real Keycloak,
+Rust, production provider or independent-retention acceptance. The real SU112 gate was pending at that delivery checkpoint and has now
+[passed](#su112-real-acceptance); use the [complete sequence](../SETUP.md#local-provider-preparation).
+
+### Standalone provider command import repair
+
+The developer laptop passed the full 123-check operator-helper gate, then the
+actual `provider_lab.py prepare` command failed at import with
+`ModuleNotFoundError: preflight`. The test process had already added the shared
+Keycloak directory, hiding the standalone startup defect. The failure occurred
+before argument handling or filesystem mutation; no provider state was created.
+
+The helper now initializes that path before importing `login`. Two fresh-process
+regressions cover help and controlled refusal from an unrelated current directory
+with a minimal environment; unknown arguments must also produce a controlled
+refusal rather than a traceback. The corrected gate has **125 Python checks**
+(110 existing plus 15 provider-helper checks), passing in delivery and subsequently
+on the laptop. The standalone provider command then succeeded. The later
+[real acceptance](#su112-real-acceptance) passed separately; this import repair
+itself changed no Rust or Kleis contract. Preserve the accepted issuer/installation state.
+
+<a id="su112-real-runner"></a>
+### Existing-Keycloak acceptance runner
+
+The implemented `scripts/setup/acceptance.py` provides `--preflight` / `--real`
+modes on the SU112 gate. It uses an already-built binary, existing root-installed
+profiles and an unused dedicated one-slot issuer. It starts only the reference
+issuer process it owns and drives four fresh browser sign-ins through the compiled
+setup command. It never builds Rust, provisions Keycloak, installs trust, infers
+permission from a public login report, or retries uncertain issuance.
+
+Nine cases require actual CLI outcomes, exact candidate and private SQLite evidence:
+offline preparation, fresh issuance, no replay, issuer restart, fresh reconciliation,
+issuance revocation preserving the effect, reconciliation after that revocation,
+read revocation denying disclosure, and unchanged unenrolled installation state.
+An explicit revocation option is required because the dedicated issuer's permission
+ends revoked. The exclusive evidence directory holds a unique attempt record and
+redacted result; a partial run, unknown reply, crash or cleanup failure cannot pass.
+The result is diagnostic evidence, never an enrollment/boot grant.
+
+Delivery validation: **110 Python checks passed** (the accepted 91-check suite plus
+19 acceptance-runner checks). The composed fixture uses actual Python PKCE, RSA,
+TLS, certificate and SQLite paths, and tests an actual issuer subprocess lifecycle.
+It substitutes the Python entry point for the compiled CLI and a local identity
+fixture for Keycloak; it is **not** a live Keycloak or new Rust acceptance result.
+The real four-login/nine-case gate subsequently [passed on the laptop](#su112-real-acceptance).
+See the [runbook](../SETUP.md#existing-keycloak-acceptance).
+
+Documentation review consolidated the two redirect-only guides into their existing
+canonical destinations, updated their CLI messages, and retained 23 Markdown files.
+No new root guide was added. Rust, Kleis and authority-transition sources are unchanged
+by this acceptance-tooling/documentation task.
 
 <a id="su111-real-login"></a>
 ## SU111 positive real browser-login acceptance

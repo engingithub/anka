@@ -1,10 +1,12 @@
 # Anka Project and Anka64 Architectural Principles
 
-> Current setup checkpoint: [SU111 positive real browser login accepted](docs/ACCEPTANCE.md#su111-real-login).
-> Machine enrollment and boot remain unavailable. The [SU112 contract](SETUP.md#setup-enrollment-contract)
-> passed the laptop formal gate (267 positive / 267 explicit hostile disproofs).
-> A hosted certificate-issuance continuation is implemented; laptop runtime acceptance is pending; see [the current roadmap](README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
-> Dated sections below retain their original decisions, test counts and pending work.
+> Current setup checkpoint: the SU112 core is merged. The laptop subsequently
+> passed 125 Python checks and all nine real existing-Keycloak/issuer acceptance
+> cases on 2026-12-04; [evidence and limits](docs/ACCEPTANCE.md#su112-real-acceptance).
+> Next: connect the exact certificate candidate and required holder-bound access
+> evidence to IE110 authorization and EP110 publication. Production enrollment,
+> independent retention and boot remain unavailable. Follow-up merge is not yet
+> confirmed; dated sections retain their historical decisions and counts.
 
 ## 1. Project Purpose
 
@@ -6399,7 +6401,7 @@ SU110 preparation/status behavior and all false authority flags remain intact.
 
 **SU112 formal contract now supplied:** the [setup authorization contract](SETUP.md#setup-enrollment-contract)
 binds live verified login, exact action and machine key custody to separate local
-permission and an exact credential-issuer outcome. The hosted reference continuation is now implemented; validate it on the laptop, then connect the exact candidate to IE110/EP110 production registration
+permission and an exact credential-issuer outcome. The hosted reference continuation is accepted and merged; the real existing-Keycloak/issuer gate has now passed; next connect the exact candidate to IE110/EP110 production registration
 and independently retained current-state/recovery evidence. The ordinary ID token
 cannot substitute for a KC110 certificate-bound access token. Root-owned hosted
 selection is not native secure boot, an independent provider or rollback protection.
@@ -6481,5 +6483,10 @@ claimed. The candidate cannot enable an existing production supplier. A same-acc
 localhost lab does not establish separation of issuer authority from the installer.
 Production requires protected issuer custody/administration and independent retention.
 The operator runbook and concrete remaining work are in [SETUP.md](SETUP.md#hosted-issuance).
-No Rust compilation or tests were run in delivery; laptop runtime acceptance remains
-pending. Existing performance results are unchanged.
+No Rust compilation or tests were run in delivery. The developer subsequently
+passed all 91 Python, nine focused Rust and six compiled CLI checks plus the release
+build, and confirmed the core merge. The follow-up 125 Python checks and all nine
+real existing-Keycloak/issuer cases subsequently passed; see the
+[real acceptance record](docs/ACCEPTANCE.md#su112-real-acceptance). The next boundary
+is exact holder-bound evidence and IE110/EP110 publication, not another issuance run.
+Existing performance results are unchanged.

@@ -22,14 +22,14 @@ No token is retained and no local enrollment or boot authority is created.
   invoked by setup or boot. Its [runbook](../../KEYCLOAK_DEPLOYMENT.md#local-podman)
   covers provisioning, trust installation, resume and diagnostics.
 
-`bash scripts/check-anka110-setup-enrollment.sh --python-only` runs 91 checks:
-20 SU110, 20 SU111, 36 SU112 runtime and 15 SU112 runner checks. The new `--rust`
-gate runs nine focused Rust tests, a release build and six compiled CLI checks
-on the developer laptop; it has not yet been run for this slice. The preceding
-SU110/SU111 gates passed there; the positive real
-Podman Keycloak browser login subsequently succeeded. The [acceptance record](../../docs/ACCEPTANCE.md#su111-real-login)
-distinguishes these from unreported real negative/cancellation cases and production
-registration. No new full Rust suite is claimed.
+`bash scripts/check-anka110-setup-enrollment.sh --python-only` now runs 125 checks:
+20 SU110, 20 SU111, 36 SU112 runtime, 15 formal-runner and 19 real-acceptance-runner
+checks, plus 15 provider preparation/provisioning checks. The preceding 91-check Python gate, nine focused Rust tests, release build
+and six compiled CLI checks passed on the developer laptop; SU112 is merged.
+The new runner changes no Rust code and does not require recompilation of the
+accepted binary. Its real existing-Keycloak run passed all nine cases. See the
+[acceptance record](../../docs/ACCEPTANCE.md#su112-real-acceptance).
+No new full Rust suite or production registration is claimed.
 
 The LibreSSL 3.3.6 CSR repair remains mandatory: an affirmative signature verification
 result is required even when the crypto tool returns zero. Delivery checks covered
@@ -38,15 +38,16 @@ and real Mac/Podman acceptance were performed on the developer laptop, not in de
 
 ## SU112 hosted setup continuation
 
-The [SU112 contract](../../SETUP.md#setup-enrollment-contract) passed the developer's
-laptop gate: 267 positive witnesses, 267/267 explicit hostile disproofs and 15 runner
-checks. `anka setup enroll` now performs fresh private login and reference holder
-certificate issuance under separate local authority; `setup reconcile` performs a
-fresh read-only outcome query. Neither command administers Keycloak or grants
-installation/boot authority. The private result is a certificate candidate; final
-IE110 intent construction, holder-bound access-credential integration and EP110
-publication remain pending. See the [operator/user runbook](../../SETUP.md#hosted-issuance)
-and [acceptance record](../../docs/ACCEPTANCE.md#su112-contract).
+SU112's formal, Python and focused compiled laptop checks passed and the runtime
+is merged; [accepted evidence](../../docs/ACCEPTANCE.md#su112-laptop-acceptance).
+`anka setup enroll` obtains a private certificate candidate under separate local
+permission, while `setup reconcile` makes a fresh read-only outcome query.
+Neither command administers Keycloak or grants installation/boot authority.
+All nine [real existing-Keycloak/issuer cases](../../docs/ACCEPTANCE.md#su112-real-acceptance)
+passed on the laptop after the 125-check Python gate. The completed issuer instance
+has issue/read permissions revoked; preserve its state. The next boundary is the
+holder-bound access-credential/IE110 handoff and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
+
 
 Runtime modules added for issuance:
 
@@ -68,3 +69,34 @@ The Python 3.9 compatibility repair replaces unsupported `Path.stat` keyword cal
 with `Path.lstat()` in the issuer store. The no-follow inode checks remain enforced;
 the gate includes older-pathlib API and database replacement regressions. See the
 [repair evidence](../../docs/ACCEPTANCE.md#su112-python-39-compatibility-repair).
+
+## Existing-Keycloak acceptance runner
+
+`acceptance.py` checks the selected inputs and drives the existing compiled setup
+command through nine cases, including issuer restart and explicit local permission
+revocation. It starts only its own reference issuer; it never provisions or
+administers Keycloak. `test_acceptance.py` covers report validation, subprocess
+cleanup, input replacement and the composed Python/TLS/SQLite path.
+
+The default `check-anka110-setup-enrollment.sh --python-only` gate now runs 125 checks
+(91 existing, 19 runner and 15 provider preparation/provisioning checks). `--preflight` performs local input checks;
+`--real` requires an exclusive report directory and explicit `--exercise-revocation`.
+Follow the [canonical runbook](../../SETUP.md#existing-keycloak-acceptance); the real
+run ends with both local issue and read permissions revoked on its dedicated issuer.
+
+## Local reference provider preparation
+
+`provider_lab.py prepare` supplies the missing operator workflow for a real local
+EP110 configuration, separate role PKI and empty database. It uses the prepared
+installation's public files and explicit subject, authenticates the installed
+identity profile and never accesses the machine private key or Keycloak admin API.
+`test_provider_lab.py` covers actual certificates/store initialization, issuer
+binding, private input checks and incomplete-state preservation. Follow the
+[ordered runbook](../../SETUP.md#local-provider-preparation), then the real gate.
+No Rust change or new authority transition is introduced. Production registration
+and independent retention remain unavailable.
+
+The standalone provider command now initializes its shared helper import path before
+loading `login`. Two subprocess regressions run with a minimal environment from an
+unrelated working directory, so earlier test imports cannot hide this dependency.
+The negative CLI check also rejects a traceback masquerading as a normal refusal.

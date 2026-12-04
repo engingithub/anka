@@ -1,10 +1,12 @@
 # Design Notes
 
-> Current setup checkpoint: [SU111 positive real browser login accepted](docs/ACCEPTANCE.md#su111-real-login).
-> Machine enrollment and boot remain unavailable. The [SU112 contract](SETUP.md#setup-enrollment-contract)
-> passed the laptop formal gate (267 positive / 267 explicit hostile disproofs).
-> A hosted certificate-issuance continuation is implemented; laptop runtime acceptance is pending; see [the current roadmap](README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
-> Dated sections below retain their original decisions, test counts and pending work.
+> Current setup checkpoint: the SU112 core is merged. The laptop subsequently
+> passed 125 Python checks and all nine real existing-Keycloak/issuer acceptance
+> cases on 2026-12-04; [evidence and limits](docs/ACCEPTANCE.md#su112-real-acceptance).
+> Next: connect the exact certificate candidate and required holder-bound access
+> evidence to IE110 authorization and EP110 publication. Production enrollment,
+> independent retention and boot remain unavailable. Follow-up merge is not yet
+> confirmed; dated sections retain their historical decisions and counts.
 
 Architectural decisions, alternatives considered, rejected assumptions,
 deferred changes, and reasoning about why we chose not to act.
@@ -19446,7 +19448,7 @@ permission and cannot be reused as a saved authority receipt.
 | Installation enrollment and recovery | IE110 formal contract accepted/merged; hosted owner/inspection adapter laptop-accepted and merged. EP110 formal contract is accepted/merged and its hosted reference service/client is implemented. Supervised lab integration passed eight Rust and four compiled CLI checks; real identity acceptance, independent deployment and production registration remain pending. Authenticated trust and machine-credential provisioning, exact publication and independent recovery; local boot/grant-policy integration remains separate. Personal login is separate from unattended machine boot. |
 | Boot permission and one-use attempt | Bind installation, boot scope and selected artifact; atomically retain/consume an attempt outside the rollback domain or detect rollback under the declared threat model. Define exact retry, uncertain completion and crash reconciliation. Keycloak token validity and Podman state are insufficient. |
 | Final workload admission | Retrieve and validate bytes/dependencies, then enforce current boot/read/execute authority and Kernel accounting at the defined admission boundary. End-to-end restart/crash/replay/rollback/denial tests precede enabling production admission. |
-| Installation experience | SU110 `anka setup` prepares one private machine key/CSR and verifies the local draft; status is read-only. SU111 root-installed hosted deployment and browser/PKCE login passed focused laptop checks and the positive real Podman sign-in; reference certificate issuance is implemented; laptop issuance acceptance, enrollment registration and packaging remain pending. Users do not supply three test identities or paste boot tokens. Online and offline policies are explicit separate profiles. |
+| Installation experience | SU110 `anka setup` prepares one private machine key/CSR and verifies the local draft; status is read-only. SU111 root-installed hosted deployment and browser/PKCE login passed focused laptop checks and the positive real Podman sign-in; reference certificate issuance is implemented; SU112 focused laptop acceptance passed and is merged; real issuer composition passed; enrollment registration and packaging remain pending. Users do not supply three test identities or paste boot tokens. Online and offline policies are explicit separate profiles. |
 | Native target refinement | Identify and validate concrete trusted loader, clock, entropy, key custody, storage, crypto and communication providers when a hardware target is selected. Hosted boot acceptance does not establish bare-metal acceptance. |
 
 Remote TLS storage remains a separate Kleis-first task. The boot profile must say
@@ -20018,7 +20020,7 @@ SU110 preparation/status behavior and all false authority flags remain intact.
 
 **SU112 formal contract now supplied:** the [setup authorization contract](SETUP.md#setup-enrollment-contract)
 binds live verified login, exact action and machine key custody to separate local
-permission and an exact credential-issuer outcome. The hosted reference continuation is now implemented; validate it on the laptop, then connect the exact candidate to IE110/EP110 production registration
+permission and an exact credential-issuer outcome. The hosted reference continuation is accepted and merged; the real existing-Keycloak/issuer gate has now passed; next connect the exact candidate to IE110/EP110 production registration
 and independently retained current-state/recovery evidence. The ordinary ID token
 cannot substitute for a KC110 certificate-bound access token. Root-owned hosted
 selection is not native secure boot, an independent provider or rollback protection.
@@ -20100,5 +20102,10 @@ claimed. The candidate cannot enable an existing production supplier. A same-acc
 localhost lab does not establish separation of issuer authority from the installer.
 Production requires protected issuer custody/administration and independent retention.
 The operator runbook and concrete remaining work are in [SETUP.md](SETUP.md#hosted-issuance).
-No Rust compilation or tests were run in delivery; laptop runtime acceptance remains
-pending. Existing performance results are unchanged.
+No Rust compilation or tests were run in delivery. The developer subsequently
+passed all 91 Python, nine focused Rust and six compiled CLI checks plus the release
+build, and confirmed the core merge. The follow-up 125 Python checks and all nine
+real existing-Keycloak/issuer cases subsequently passed; see the
+[real acceptance record](docs/ACCEPTANCE.md#su112-real-acceptance). The next boundary
+is exact holder-bound evidence and IE110/EP110 publication, not another issuance run.
+Existing performance results are unchanged.

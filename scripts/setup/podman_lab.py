@@ -186,7 +186,7 @@ def start(root,v):
     print('Setup login user: anka-user; password is in '+str(root/'person.secret'))
     print('Admin user: lab-admin; password is in '+str(root/'admin.secret'))
     print('Deployment bundle: '+str(root/'deployment'))
-    print('Next: trust this lab CA in your browser and install the deployment bundle; see LOCAL_KEYCLOAK.md.')
+    print('Next: trust this lab CA in your browser and install the deployment bundle; see KEYCLOAK_DEPLOYMENT.md#local-podman.')
 
 
 def main():

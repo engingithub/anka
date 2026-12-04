@@ -174,6 +174,11 @@ def provision(args):
            value['files']['machine.pub']==w.digest(public) and value['files']['machine.csr']==w.digest(machine_csr),17)
     subject=deployment.operator_read(Path(args.subject_file).resolve(strict=True)).decode('utf-8')
     kc.text(subject,256)
+    # Resolve the required provider before creating any issuer key or directory.
+    provider_path=Path(args.provider_profile).resolve(strict=True)
+    w.need(not (provider_path.parent/'provision.pending').exists(),3)
+    provider_raw=deployment.operator_read(provider_path)
+    provider_mark=w.stamp(provider_path.stat())
     dest=Path(args.directory).absolute();w.directory_parents(dest);dest.mkdir(mode=0o700);w.sync_dir(dest.parent)
     # Creating lab CA material is an explicit operator task, never an enrollment
     # privilege inferred from the sign-in. Production CA custody is a later profile.
@@ -195,7 +200,9 @@ def provision(args):
     selected=dict(schema=1,profile=s.PROFILE,host='127.0.0.1',port=args.port,tls_ca_sha256=w.digest(ca),
                   server_sha256=w.digest(ssl.PEM_cert_to_DER_cert(cert.decode('ascii'))),
                   credential_ca_sha256=w.digest(ca),identity_profile=w.digest(w.canonical(identity)),epoch=1,
-                  policy=os.urandom(32).hex(),provider=w.digest(deployment.operator_read(Path(args.provider_profile).resolve(strict=True))))
+                  policy=os.urandom(32).hex(),provider=w.digest(provider_raw))
+    w.need(not (provider_path.parent/'provision.pending').exists() and
+           deployment.operator_read(provider_path)==provider_raw and w.stamp(provider_path.stat())==provider_mark,6)
     s.profile(selected,ca)
     permission=dict(schema=1,policy=selected['policy'],version=1,until=int(time.time())+86400,
                     person=s.person(identity['issuer'],subject),installation=value['installation_id'],
