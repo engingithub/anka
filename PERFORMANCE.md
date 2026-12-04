@@ -643,3 +643,15 @@ PKCE sign-in. The laptop passed 40 total Python, eight Rust and four compiled
 CLI checks, then the positive real Podman Keycloak browser login. Login discards tokens and supplies no enrollment or boot authority.
 Neither stage reruns earlier deployed acceptance or establishes performance results.
 Developer identity fixtures are not ordinary-user installation prerequisites.
+
+## SU112 setup contract and reference runtime: no new performance evidence
+
+[SU112](SETUP.md#setup-enrollment-contract) adds a bounded authorization/issuance and
+reconciliation model, now followed by a hosted reference issuer and setup
+continuation. The laptop accepted the formal pair; delivery Python correctness
+checks cover the new runtime. Rust, real Keycloak composition and performance
+acceptance for this slice remain unreported. Future measurements
+should distinguish interactive login delay, private evidence validation, local
+permission evaluation, issuer signing/durable outcome, candidate revalidation and
+EP110 publication/reconciliation. Solver time and correctness-suite duration are
+not boot latency. Preserve authority rechecks, durability and original deadlines.

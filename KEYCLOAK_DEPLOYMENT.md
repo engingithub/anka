@@ -184,9 +184,11 @@ remaining real negative/cancellation cases have not been separately reported;
 see [accepted scope](docs/ACCEPTANCE.md#su111-real-login). Preserve only
 redacted command results; do not capture callback URLs or token responses.
 
-**Next authority-bearing task:** specify and prove the live binding from this
-fresh login, exact enrollment action and machine key custody to local enrollment
-entitlement and a real holder-bound credential supplier. Then connect production
+**SU112 hosted follow-up:** the [setup contract](SETUP.md#setup-enrollment-contract)
+now specifies the live login/action/key binding to separate local permission and a
+selected holder-bound credential supplier. The laptop formal gate passed; the
+reference runtime now implements fresh-login certificate issuance and read-only
+reconciliation. Validate the new runtime, then connect production
 IE110/EP110 registration and independently retained current-state/recovery evidence.
 No public login result may be converted into `A109Valid`, a local grant or a saved
 boot credential. Separate boot-attempt consumption and final admission still follow.
@@ -354,3 +356,21 @@ References: [Keycloak containers](https://www.keycloak.org/server/containers),
 [realm import behavior](https://www.keycloak.org/server/importExport),
 [client-certificate modes](https://www.keycloak.org/server/mutual-tls), and
 [default basic claim mappers](https://www.keycloak.org/docs/26.4.7/upgrading/index.html).
+
+SU111's positive real login and the integrated setup changes are now merged by user
+confirmation. SU112 does not change the Keycloak client/profile settings above.
+The future local entitlement and credential issuer require their own authenticated
+operator selection; a Keycloak admin role or realm policy inspection is not an
+Anka issuance permit. No new Keycloak provisioning is required to run the formal gate.
+
+
+## Reference issuer is separate from Keycloak
+
+The [SU112 reference issuer runbook](SETUP.md#hosted-issuance) adds a separately
+installed localhost TLS selection and an explicit Anka operator permission for one
+person/installation/key. The public setup client settings above remain unchanged.
+The issuer verifies the signed ordinary-client ID token and fresh machine proof;
+it does not infer entitlement from Keycloak roles or ask Anka to administer a realm.
+A holder certificate is not a certificate-bound Keycloak access token. That ordinary
+client integration and exact IE110/EP110 publication remain the next boundary.
+The earlier real SU111 login result does not count as new SU112 issuer acceptance.

@@ -8,16 +8,92 @@ are not additive. A documentation update does not rerun tests or establish a mer
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
-| SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | Local entitlement, holder-bound credential issuance, production registration and boot remain unavailable. |
+| SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
 | BR110 hosted readiness | Accepted and merged; detailed evidence [below](#br110). | Missing production suppliers keep the diagnostic `not_ready`. |
 | LK110 Keycloak/guest/file bridge | Ten real cases accepted and merged; detailed evidence [below](#lk110-laptop-acceptance). | Hosted localhost composition does not enable production live/boot admission or remote TLS storage. |
 | SC110 performance | Accepted and merged; [measurements](../PERFORMANCE.md#sc110-accepted-results). | No subsequent setup/enrollment test duration is a new performance result. |
 
-The latest setup/integration changes are not marked merged without developer
-confirmation. No new full Rust suite is claimed after the IE110 result above.
+The developer subsequently confirmed hosted setup/login, enrollment integration
+and consolidated documentation merged to `main`. SU112 formal validation subsequently passed on the laptop: 267 positive witnesses,
+267/267 hostile disproofs and 15 runner checks. Its new runtime slice is not yet
+laptop-accepted or confirmed merged. No new full Rust suite is claimed after the IE110 result above.
 For the next task and boot sequence, see [the roadmap](../README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
+
+<a id="su112-contract"></a>
+## SU112 setup authorization and issuance contract
+
+The next formal slice defines a live private login/action/key binding, separate
+local issuance permission, durable issuer reservation/outcome, one-use candidate
+handoff and fresh read-only reconciliation. It frames the whole installation store
+and exports no production approval or boot authority. The [setup guide](../SETUP.md#setup-enrollment-contract)
+is the canonical runbook; no new root document was introduced.
+
+Delivery validation on 2026-12-04:
+
+- **267 positive witnesses passed; 267/267 hostile counterparts explicitly disproved.**
+  The gate rejects unknowns, parser/import errors, wrong counts and missing disproofs.
+- **46 Python runner checks passed:** 15 SU112 plus 13 EP110, nine IE110 and nine BR110
+  regressions. These test routing/rejection behavior, not the truth of the model.
+- Three solver mutation probes detected deliberately removed private-login,
+  separate-local-permission and exact-credential-key guards. The delivered model
+  retains all three guards.
+- All 400 local Markdown links/anchors resolve; the repository still has 25 Markdown
+  files. Runtime source is byte-identical to the supplied archive.
+
+The final full pair used the available Linux AMD64 Kleis 1.0.0 binary with SHA-256
+`1c4af4ced450f5df7a71e43d5d1bba707a40680def583e05250e7eadf74bef0a` and its matching
+standard library. The developer now uses local Kleis on macOS; Podman is not needed.
+The earlier combined resource inequalities returned unknown and were not accepted.
+The final laws factor exact state-update equations from universal spend/minimum
+bounds; their composition proves that work cannot refill and expiry cannot extend.
+All final positive and hostile results above are from the complete final pair.
+The previous full formal sweep was not rerun.
+
+The developer subsequently reproduced the entire formal gate on the laptop: all
+267 positive witnesses and all 267 hostile disproofs passed, as did all 15 runner
+checks. No formal-file change is required for the runtime slice below. The prior
+SU111 real positive sign-in and merged integration remain separate accepted evidence.
+
+### SU112 hosted runtime delivery
+
+The bounded certificate-candidate continuation and independently verifying reference
+issuer are implemented. The [runbook](../SETUP.md#hosted-issuance) distinguishes this
+slice from final IE110 intent construction, EP110 publication and independent retention.
+Delivery validation: **88 Python checks passed** (20 SU110, 20 SU111, 33 SU112 runtime,
+15 formal-runner checks). The runtime tests use real local PKCE callback, signed ID
+tokens, TLS, machine-key signatures, certificate signing/verification and SQLite.
+They cover exact local permission, original observation age, expiry/clock rollback,
+non-refilling work, revocation before/after issuance, dropped acknowledgement,
+read-only reconciliation, replay, redaction, exclusive operator provisioning and
+selection installation. Six fresh-subprocess crash cases exit before write,
+before commit and after commit for reservation/issuance; they do not use forked
+Python crypto state. Embedded Python source loading is checked outside the checkout.
+
+The gate contains nine focused Rust tests, a release build and six compiled CLI
+checks **for the developer laptop**. None was executed in delivery. New real
+Keycloak/issuer composition, macOS LibreSSL behavior, independent storage/rollback
+acceptance, full Rust suite and performance measurements remain pending. The model's
+complete selected-provider/IE110 final-intent refinement is also still pending;
+a retained certificate candidate is not enrollment authority. No merge is claimed.
+
+### SU112 Python 3.9 compatibility repair
+
+The subsequent laptop run passed the 20 preparation and 20 login checks, then all
+33 issuer checks failed during database initialization with
+`TypeError: stat() got an unexpected keyword argument 'follow_symlinks'`.
+This was a runtime compatibility defect in the delivered `issue_store.py`, not 33
+separate authorization failures. The later runner checks were not reached.
+
+The three no-follow database inspections now use `Path.lstat()`, which preserves
+the inode, permissions and link-count checks while supporting Python 3.9. Three
+regressions cover the Python 3.9 pathlib API, replacement by a symlink to the original
+database, and replacement by an identical-byte database. The repaired delivery gate
+passes **91 Python checks**: 20 preparation, 20 login, 36 issuer/runtime and 15
+formal-runner checks. The compatibility regression emulates the older pathlib API;
+it is not a claim of an actual macOS/Python 3.9 run in delivery. Laptop rerun remains
+pending. Rust and Kleis sources are unchanged; no Rust compilation or tests were run.
 
 <a id="su111-real-login"></a>
 ## SU111 positive real browser-login acceptance

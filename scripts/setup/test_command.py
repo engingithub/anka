@@ -36,6 +36,18 @@ class Checks(unittest.TestCase):
         self.assertFalse(self.directory.exists())
         code,out=collect([str(BINARY),'setup','--help']);self.assertEqual(code,0);self.assertIn(b'login',out)
 
+    def test_compiled_issuance_modes_cannot_override_trust(self):
+        for mode in ('enroll','reconcile'):
+            code,out=collect([str(BINARY),'setup',mode,'--issuer','private-do-not-echo'])
+            self.assertEqual(code,1);self.assertNotIn(b'private-do-not-echo',out)
+        code,out=collect([str(BINARY),'setup','--help']);self.assertEqual(code,0)
+        self.assertIn(b'enroll',out);self.assertIn(b'reconcile',out)
+    def test_compiled_reconciliation_of_missing_draft_never_authorizes(self):
+        code,out=collect([str(BINARY),'setup','reconcile','--directory',str(self.directory),'--json',
+                          '--python',str(Path(sys.executable).resolve()),'--openssl',str(self.tool)],seconds=85)
+        self.assertEqual(code,1);value=json.loads(out)
+        self.assertTrue(all(value[k] is False for k in fixtures.w.FLAGS))
+
     def test_compiled_missing_status_and_argument_redaction(self):
         self.assertEqual(self.invoke(True)[0],1);self.assertFalse(self.directory.exists())
         code,out=collect([str(BINARY),'setup','--private-do-not-echo']);self.assertEqual(code,1);self.assertNotIn(b'private-do-not-echo',out)

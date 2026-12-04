@@ -1,9 +1,9 @@
 # Anka Project and Anka64 Architectural Principles
 
 > Current setup checkpoint: [SU111 positive real browser login accepted](docs/ACCEPTANCE.md#su111-real-login).
-> Machine enrollment and boot remain unavailable. The next authority-bearing task is
-> the Kleis-first login/action/machine-key binding to separate local entitlement and
-> holder-bound credential issuance; see [the current roadmap](README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
+> Machine enrollment and boot remain unavailable. The [SU112 contract](SETUP.md#setup-enrollment-contract)
+> passed the laptop formal gate (267 positive / 267 explicit hostile disproofs).
+> A hosted certificate-issuance continuation is implemented; laptop runtime acceptance is pending; see [the current roadmap](README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
 > Dated sections below retain their original decisions, test counts and pending work.
 
 ## 1. Project Purpose
@@ -6397,9 +6397,9 @@ discards credentials; it never publishes a reusable login/authority receipt. The
 private deployment binding pins the selected profile to this machine key. Existing
 SU110 preparation/status behavior and all false authority flags remain intact.
 
-**Next authority-bearing task (Kleis first):** bind a live verified login, exact
-enrollment action and machine key custody to local enrollment entitlement and a
-real holder-bound credential issuer. Then connect IE110/EP110 production registration
+**SU112 formal contract now supplied:** the [setup authorization contract](SETUP.md#setup-enrollment-contract)
+binds live verified login, exact action and machine key custody to separate local
+permission and an exact credential-issuer outcome. The hosted reference continuation is now implemented; validate it on the laptop, then connect the exact candidate to IE110/EP110 production registration
 and independently retained current-state/recovery evidence. The ordinary ID token
 cannot substitute for a KC110 certificate-bound access token. Root-owned hosted
 selection is not native secure boot, an independent provider or rollback protection.
@@ -6422,3 +6422,64 @@ is not assumed to issue the machine certificate. Person identity and installatio
 key custody remain separate. Independent one-use boot-attempt consumption and final
 boot/read/execute admission still follow production enrollment; broad guest compiler
 enrichment stays after boot completion.
+
+<a id="setup-credential-binding"></a>
+## SU112 setup credential binding — 2026-12-04
+
+The user confirmed hosted setup/login, enrollment integration and consolidated docs
+merged to `main`. The next formal slice is implemented in
+`theories/anka110_setup_enrollment.kleis` and its hostile counterpart. The complete
+[contract and runtime obligations](SETUP.md#setup-enrollment-contract) live in the
+existing setup guide. This adds no new root-level guide or runtime authority.
+
+Login observation, local permission, issuer effect and installation publication are
+four separate boundaries. The issuer reserves one exact action durably, rechecks
+current permission and captured version, retains its outcome before disclosure,
+and permits one fresh private handoff of proposed IE110 data. Failed/uncertain
+owners close. A separately authorized reader distinguishes exact issuance, durable
+fencing and unknown state without mutation or credential disclosure. Revocation
+never rolls back an already-issued credential. Full installation/boot/attempt/grant
+state is framed through every transition; the existing IE110/EP110 publication
+checks still apply afterward.
+
+This initial hosted profile excludes rotation/recovery issuance, slot recycling,
+issuer migration and native bootstrap. Those need separate refinements of the
+already accepted lifecycle contracts. Formal proof assumes trusted complete-value
+verification, unique owner state, serialized authority and honest durable issuer
+behavior; real service/crypto/retention acceptance remains mandatory. Neither
+setup nor boot administers Keycloak, and the credential issuer is not assumed to
+be Keycloak. The hosted continuation now keeps login evidence private and live inside a fresh setup attempt; it cannot resume from SU111's discarded token or public success message.
+See [validation status](docs/ACCEPTANCE.md#su112-contract). Broad guest compiler
+work still follows production enrollment and boot completion.
+
+
+### SU112 hosted issuer refinement — 2026-12-04
+
+The laptop accepted the formal pair (267 positive, 267/267 hostile disproofs) and
+15 runner checks. `anka setup enroll` now starts fresh PKCE login, correlates the
+signed nonce with the selected action/key/CSR and owner, proves machine-key custody,
+and contacts a separately selected localhost TLS issuer. The issuer independently
+checks the ID-token signature and exact full issuer/subject mapping. Its operator
+provisions a separate exact local permission; Keycloak roles and public login flags
+supply no Anka authority. No Keycloak administrative operation is called.
+
+The one-slot SQLite reference issuer retains reserve/issue/take state, finite ingress
+work, policy-version and wall-clock high-water marks. A five-second observation
+window is captured before login verification I/O and cannot refresh across steps;
+the original 300-second attempt deadline and earliest token/permission/certificate
+expiry also remain binding. Current local permission, selected inputs and actual
+certificate/key/chain/usage are checked before private handoff. A process restart
+fences a pending reservation and closes old owners while preserving issued effects.
+Fresh reconciliation returns issued/fenced/unknown without a certificate or candidate.
+Only ingress accounting and authority high-water metadata change during a query.
+
+This is a hosted **certificate-candidate** slice, not a completed refinement of
+SU112's final IE110 intent/publication boundary. The selected provider is pinned but
+not contacted; no independent empty baseline, holder-bound Keycloak access token,
+final IE110 authorization, EP110 publication, rollback protection or boot grant is
+claimed. The candidate cannot enable an existing production supplier. A same-account
+localhost lab does not establish separation of issuer authority from the installer.
+Production requires protected issuer custody/administration and independent retention.
+The operator runbook and concrete remaining work are in [SETUP.md](SETUP.md#hosted-issuance).
+No Rust compilation or tests were run in delivery; laptop runtime acceptance remains
+pending. Existing performance results are unchanged.

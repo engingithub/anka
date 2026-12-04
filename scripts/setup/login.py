@@ -219,13 +219,14 @@ def verify_id(response, p, nonce, budget, tool, context):
     return claims_check
 
 
-def login(directory, runtime_hash, tool):
+def login(directory, runtime_hash, tool, continuation=None):
     budget = kc.Budget(SECONDS)
     budget.login_started_wall = budget.check()[0]
     # No local mutation/browser/network on missing, malformed or untrusted profile.
     try: deployment = Deployment()
     except (OSError, ValueError, UnicodeError, kc.Denied): raise w.Refused(11) from None
     p = deployment.profile
+    if continuation is not None:continuation.preflight(deployment,directory,runtime_hash,tool)
     _, value = w.prepare(directory, runtime_hash, tool)
     fd = os.open(directory, os.O_RDONLY | os.O_NOFOLLOW)
     try:
@@ -235,13 +236,18 @@ def login(directory, runtime_hash, tool):
         w.need(held == (os.fstat(fd).st_dev, os.fstat(fd).st_ino), 6)
         bind_deployment(directory, value, deployment)
         value = w.inspect(directory, runtime_hash, tool)
-        saved = {f: w.read_file(directory/f) for f in (*w.FILES, 'installation.json', BINDING)}
+        saved = {f.name: w.read_file(f) for f in directory.iterdir()}
+        def remember(name):
+            w.need(name not in saved, 6)
+            saved[name] = w.read_file(directory/name)
         def recheck():
             deployment.recheck(); budget.check()
             w.need(w.private_dir(directory) == held and
                    set(x.name for x in directory.iterdir()) == set(saved), 6)
             for f, old in saved.items(): w.need(w.read_file(directory/f) == old, 6)
         state, nonce, verifier = (secrets.token_urlsafe(32) for _ in range(3))
+        if continuation is not None:
+            nonce = continuation.begin(directory,value,deployment,budget,tool,recheck,remember)
         url, redirect = authorization_url(p, state, nonce, verifier)
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             # Reuse a completed connection's TIME_WAIT, never an active listener.
@@ -252,12 +258,18 @@ def login(directory, runtime_hash, tool):
         recheck()
         body = urlencode(dict(grant_type='authorization_code', client_id=p['client_id'],
                               code=code, redirect_uri=redirect, code_verifier=verifier)).encode('ascii')
+        observed = budget.check()[1]
         response = kc.https_json(p['issuer']+'/protocol/openid-connect/token', deployment.context,
                                 budget, body, {'Content-Type':'application/x-www-form-urlencoded'})
         final_claims = verify_id(response, p, nonce, budget, tool, deployment.context)
         def final_check():
             recheck(); final_claims()
+            if continuation is not None: w.need(budget.check()[1] < observed+5, 18)
         final_check()
+        if continuation is not None:
+            claims = kc.parse_token(response['id_token'].encode('ascii'))[2]
+            continuation.finish(response,claims,final_check)
+            final_check()
         return value, final_check
     finally:
         os.close(fd)

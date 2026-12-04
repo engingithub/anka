@@ -669,3 +669,15 @@ only a new developer lab; Anka setup and boot never invoke it.
 The subsequent [SU111 positive real browser login](../../docs/ACCEPTANCE.md#su111-real-login)
 passed on the developer laptop. This hosted setup evidence adds no guest authority
 and does not complete EP110 production enrollment or whole-machine boot.
+
+## SU112 hosted setup continuation
+
+The [SU112 contract](../../SETUP.md#setup-enrollment-contract) passed the developer's
+laptop gate: 267 positive witnesses, 267/267 explicit hostile disproofs and 15 runner
+checks. `anka setup enroll` now performs fresh private login and reference holder
+certificate issuance under separate local authority; `setup reconcile` performs a
+fresh read-only outcome query. Neither command administers Keycloak or grants
+installation/boot authority. The private result is a certificate candidate; final
+IE110 intent construction, holder-bound access-credential integration and EP110
+publication remain pending. See the [operator/user runbook](../../SETUP.md#hosted-issuance)
+and [acceptance record](../../docs/ACCEPTANCE.md#su112-contract).

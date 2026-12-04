@@ -143,7 +143,7 @@ def inspect(directory, runtime_hash, tool):
     # A pending marker is never proof of a complete or uncommitted operation.
     need(not (directory/'setup.pending').exists(), 3)
     names = set(p.name for p in directory.iterdir())
-    need(names in ({'installation.json', *FILES}, {'installation.json', *FILES, 'deployment.binding'}), 2)
+    need({'installation.json', *FILES} <= names and names <= {'installation.json', *FILES, 'deployment.binding', 'issuance.intent', 'holder.candidate'}, 2)
     raw, mark = read_file(directory/'installation.json')
     value = strict(raw)
     need(set(value) == {'schema','profile','installation_id','state','runtime_sha256','public_key_sha256','files',*FLAGS})
@@ -168,6 +168,9 @@ def inspect(directory, runtime_hash, tool):
     if 'deployment.binding' in names:
         from login import check_binding
         check_binding(directory, value)
+    if names & {'issuance.intent','holder.candidate'}:
+        from enrollment import inspect_extra
+        inspect_extra(directory,value)
     return value
 
 
@@ -204,7 +207,7 @@ def prepare(directory, runtime_hash, tool):
 
 def request(raw):
     need(45 <= len(raw) <= 10000 and raw[:8] == QMAGIC and any(raw[8:40]), 10)
-    mode = raw[40]; need(mode in (0,1,2), 10)
+    mode = raw[40]; need(mode in (0,1,2,3,4), 10)
     offset = 41; paths = []
     for _ in range(3):
         need(offset+4 <= len(raw), 10); n = int.from_bytes(raw[offset:offset+4], 'little'); offset += 4
@@ -220,7 +223,10 @@ def execute(raw):
         mode, directory, runtime, tool = request(raw)
         runtime_hash, rs, tool_hash, ts = dependencies(runtime, tool)
         final_check = None
-        if mode == 2:
+        if mode in (3,4):
+            from enrollment import run
+            value, final_check, status = run(directory,runtime_hash,tool,mode==4)
+        elif mode == 2:
             from login import login
             value, final_check = login(directory, runtime_hash, tool); status = 4
         elif mode == 1: status, value = 3, inspect(directory, runtime_hash, tool)

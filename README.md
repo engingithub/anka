@@ -27,7 +27,10 @@ Users will not prepare three identities, paste tokens or run the enrollment
 acceptance harness to install Anka64. Those are developer fixtures. Setup and boot
 use an existing externally administered Keycloak deployment and never create a
 realm or require Keycloak administrator credentials. Hosted browser login is
-implemented; machine credential issuance and production registration remain pending. Broad guest compiler enrichment still
+implemented. `anka setup enroll` now adds fresh-login reference certificate issuance;
+`anka setup reconcile` inspects an uncertain issuer outcome with separate fresh
+authorization. These commands still exit **3**, create no enrollment or boot grant,
+and await laptop runtime acceptance. Production registration remains pending. Broad guest compiler enrichment still
 follows completion of boot.
 
 ## Why Anka64 matters
@@ -90,8 +93,8 @@ Phase 10.8 is closed and merged. Phases 10.9–10.10 remain open: the bounded ar
 restart, local-authority, Keycloak/guest/file, hosted readiness and enrollment
 reference checkpoints are accepted, while production enrollment and boot are still
 unfinished. The latest reported full release suite remains the IE110 checkpoint:
-**2,128 passed, 0 failed, 22 ignored**. No new full-suite run or merge is inferred
-from focused setup acceptance. [Acceptance history](docs/ACCEPTANCE.md) records the
+**2,128 passed, 0 failed, 22 ignored**. The developer confirmed the setup/integration and consolidated documentation
+merged to `main`. No new full-suite run is inferred from focused setup acceptance. [Acceptance history](docs/ACCEPTANCE.md) records the
 specific formal, runtime and real-system evidence without adding overlapping counts.
 
 Anka64 cannot control Keycloak. Setup and boot consume ordinary identity-service
@@ -101,11 +104,14 @@ helper is operator provisioning, never part of normal setup or boot.
 
 ## Next priority — boot completion, then guest compiler enrichment
 
-1. **Kleis first:** specify the live binding between fresh personal login, the exact
-   enrollment action and machine key custody, separate local entitlement and a real
-   holder-bound credential issuer. A public login report or ID token cannot become
-   a grant or substitute for a KC110 certificate-bound access token.
-2. Implement that setup continuation and compose IE110/EP110 production registration.
+1. The [SU112 Kleis contract](SETUP.md#setup-enrollment-contract) now specifies
+   the live login/action/machine-key binding, separate local issuance permission,
+   exact credential outcome, one-use candidate handoff and read-only reconciliation.
+   The laptop passed 267 positive and 267 hostile checks. Validate the implemented
+   [hosted issuer continuation](SETUP.md#hosted-issuance), including real Keycloak
+   composition. Public login reports never become grants.
+2. Connect the exact issued candidate and required holder-bound access credential to
+   IE110/EP110 registration; the reference issuer currently pins but does not call the provider.
    Complete real enrollment-path acceptance and independently retained current-state,
    installation rollback, provider recovery and authenticated epoch handling.
 3. Complete independently retained one-use boot-attempt consumption, current local

@@ -456,3 +456,18 @@ action is to supply the three existing recognized-person/holder configurations a
 run the existing real gate. Real Keycloak acceptance, independent provider deployment
 and rollback/epoch recovery remain pending; independent boot-attempt consumption
 and final admission still precede broad guest compiler enrichment.
+
+## SU112 predecessor to exact enrollment publication
+
+The [live setup contract](SETUP.md#setup-enrollment-contract) now specifies initial
+machine credential issuance under separate local permission. Its private handoff
+constructs proposed IE110 data only; it does not construct an IE110 approval, EP110
+authority, journal commitment or current independent checkpoint. The final credential
+bytes and bundle are bound after issuer completion, and the complete resulting
+intent still needs the existing current-person/custody/local-authority and provider
+checks. Certificate issuance and record publication are separate durable effects;
+a failure between them leaves an orphan requiring issuer-specific reconciliation,
+not automatic reissuance or inferred enrollment. The EP110 three-holder real gate
+and independent deployment remain pending. The laptop formal gate passed. A hosted reference certificate-candidate
+continuation is implemented, but final IE110 intent construction and EP110
+publication are not yet connected; laptop runtime acceptance remains pending; [status](docs/ACCEPTANCE.md#su112-contract).

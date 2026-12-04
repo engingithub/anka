@@ -672,3 +672,18 @@ The input gate now has 20 top-level tests; the full Python gate has 136. Deliver
 verification used the aliased temporary directory. The developer subsequently
 confirmed all 20 input checks passed on macOS in 15.305 seconds. No Rust source, runtime checker, Kleis contract, Keycloak realm or
 credential is changed by this fixture repair.
+
+## SU112 predecessor to exact enrollment publication
+
+The [live setup contract](SETUP.md#setup-enrollment-contract) now specifies initial
+machine credential issuance under separate local permission. Its private handoff
+constructs proposed IE110 data only; it does not construct an IE110 approval, EP110
+authority, journal commitment or current independent checkpoint. The final credential
+bytes and bundle are bound after issuer completion, and the complete resulting
+intent still needs the existing current-person/custody/local-authority and provider
+checks. Certificate issuance and record publication are separate durable effects;
+a failure between them leaves an orphan requiring issuer-specific reconciliation,
+not automatic reissuance or inferred enrollment. The EP110 three-holder real gate
+and independent deployment remain pending. The laptop formal gate passed. A hosted reference certificate-candidate
+continuation is implemented, but final IE110 intent construction and EP110
+publication are not yet connected; laptop runtime acceptance remains pending; [status](docs/ACCEPTANCE.md#su112-contract).

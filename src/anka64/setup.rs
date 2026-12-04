@@ -10,10 +10,13 @@ mod hosted {
     use std::process::Command;
     use std::time::{Duration, Instant};
     const BOOTSTRAP: &str = include_str!("../../scripts/setup/bootstrap.py");
-    const SOURCES: [&str; 3] = [
+    const SOURCES: [&str; 6] = [
         include_str!("../../scripts/keycloak/preflight.py"),
         include_str!("../../scripts/setup/hosted.py"),
         include_str!("../../scripts/setup/login.py"),
+        include_str!("../../scripts/setup/issuance.py"),
+        include_str!("../../scripts/setup/credential.py"),
+        include_str!("../../scripts/setup/enrollment.py"),
     ];
     fn hex(source: &str) -> String {
         use std::fmt::Write;
@@ -38,7 +41,7 @@ mod hosted {
             let mut directory = None; let mut python = None; let mut openssl = None;
             let mut mode = 0; let mut json = false; let mut i = 0;
             if let Some(first) = args.first() {
-                match first.as_str() { "status" => {mode=1; i=1;}, "login" => {mode=2; i=1;}, _=>{} }
+                match first.as_str() { "status" => {mode=1; i=1;}, "login" => {mode=2; i=1;}, "enroll" => {mode=3; i=1;}, "reconcile" => {mode=4; i=1;}, _=>{} }
             }
             while i < args.len() {
                 match args[i].as_str() {
@@ -80,13 +83,13 @@ mod hosted {
         let status = u64::from_le_bytes(p[..8].try_into().unwrap());
         let reason = u64::from_le_bytes(p[8..16].try_into().unwrap());
         if status == 0 {
-            if !(1..=16).contains(&reason) || p[16..].iter().any(|x| *x != 0) { return Err(()); }
-        } else if !(1..=4).contains(&status) || reason != 0 || p[16..].chunks(32).any(|x| x.iter().all(|b| *b == 0)) { return Err(()); }
+            if !(1..=18).contains(&reason) || p[16..].iter().any(|x| *x != 0) { return Err(()); }
+        } else if !(1..=8).contains(&status) || reason != 0 || p[16..].chunks(32).any(|x| x.iter().all(|b| *b == 0)) { return Err(()); }
         Ok(Evidence {status, reason})
     }
     pub(super) fn run(o: &Options) -> Result<Evidence, ()> {
         let _signals = Signals::install()?;
-        let deadline = Instant::now()+Duration::from_secs(if o.mode==2 {360} else {75});
+        let deadline = Instant::now()+Duration::from_secs(if o.mode>=2 {360} else {75});
         let runtime = std::env::current_exe().and_then(|p| p.canonicalize()).map_err(|_| ())?;
         let mut nonce = [0;32]; std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut nonce)).map_err(|_| ())?;
         let raw = request(o, &runtime, nonce)?;
@@ -106,6 +109,8 @@ mod hosted {
             0 => !matches!(value.status, 1 | 2),
             1 => value.status != 3,
             2 => value.status != 4,
+            3 => value.status != 5,
+            4 => !matches!(value.status, 6 | 7 | 8),
             _ => true,
         };
         if value.status != 0 && wrong_mode { return Err(()); }
@@ -124,7 +129,7 @@ mod hosted {
             let mut tail=r;tail.push(0);assert!(decode(&q,&tail).is_err());
         }
         #[test] fn su110_echo_and_reserved_status() {
-            let(q,mut r)=fixture();r[8]^=1;assert!(decode(&q,&r).is_err());r[8]^=1;r[8+q.len()]=5;assert!(decode(&q,&r).is_err());
+            let(q,mut r)=fixture();r[8]^=1;assert!(decode(&q,&r).is_err());r[8]^=1;r[8+q.len()]=9;assert!(decode(&q,&r).is_err());
         }
         #[test] fn su110_denial_never_carries_identity() {
             let(q,mut r)=fixture();let at=8+q.len();r[at]=0;r[at+8]=3;assert!(decode(&q,&r).is_err());r[at+16..].fill(0);assert_eq!(decode(&q,&r).unwrap().reason,3);
@@ -149,6 +154,16 @@ mod hosted {
             assert_eq!(decode(&q,&r).unwrap().status,4);
             r[8+q.len()+8]=1;assert!(decode(&q,&r).is_err());
         }
+        #[test] fn su112_modes_and_candidate_replies_remain_distinct() {
+            for (name,mode) in [("enroll",3),("reconcile",4)] {
+                let args=vec![name.into(),"--directory".into(),"/private/setup".into(),"--python".into(),"/usr/bin/python3".into(),"--openssl".into(),"/usr/bin/openssl".into()];
+                let o=Options::parse(&args).unwrap(); assert_eq!(o.mode,mode);
+                assert_eq!(request(&o,Path::new("/runtime"),[1;32]).unwrap()[40],mode);
+                assert!(Options::parse(&[name.into(),"--issuer".into(),"https://untrusted".into()]).is_none());
+            }
+            let(q,r)=fixture();
+            for status in 5..=8 { let mut v=r.clone();v[8+q.len()]=status;assert_eq!(decode(&q,&v).unwrap().status,status as u64); }
+        }
         #[test] fn su110_request_refuses_zero_nonce() {
             let o=Options{directory:"/private/setup".into(),python:"/usr/bin/python3".into(),openssl:"/usr/bin/openssl".into(),mode:0,json:false};
             assert!(request(&o,Path::new("/runtime"),[1;32]).is_ok());assert!(request(&o,Path::new("/runtime"),[0;32]).is_err());
@@ -157,27 +172,30 @@ mod hosted {
 }
 
 fn help() {
-    println!("Usage: anka setup [status | login] [--directory PATH] [--json] [--python ABSOLUTE_PATH] [--openssl ABSOLUTE_PATH]\n\
+    println!("Usage: anka setup [status | login | enroll | reconcile] [--directory PATH] [--json] [--python ABSOLUTE_PATH] [--openssl ABSOLUTE_PATH]\n\
         Prepare one private hosted installation key and certificate request.\n\
         Defaults to your user installation directory; existing state is inspected, never overwritten.\n\
         login uses the operator-installed deployment and your browser (PKCE); no token files.\n\
-        status is read-only. Interrupted or altered drafts require explicit future recovery.\n\
+        enroll performs fresh login and selected reference issuance; reconcile reads a retained outcome with fresh login.\n\
+        status is offline and read-only. An issuance intent is never an instruction to retry.\n\
         Local preparation reports prepared_not_enrolled; login reports authenticated_not_enrolled. Both remain unenrolled.\n\
         Exit 3: local identity prepared/verified but setup is incomplete. Exit 1: refused or unavailable.");
 }
 fn reason(code: u64) -> &'static str {
-    match code {1=>"unsafe_path",2=>"invalid_state",3=>"unfinished_setup",4=>"dependency_unavailable",5=>"key_or_csr_check_failed",6=>"input_changed",7=>"io_or_dependency_failure",8=>"runtime_changed",9=>"unsafe_file",10=>"arguments_rejected",11=>"deployment_untrusted_or_changed",12=>"browser_unavailable",13=>"login_callback_rejected",14=>"login_cancelled",15=>"login_identity_rejected",16=>"login_busy",_=>"supervisor_failed"}
+    match code {1=>"unsafe_path",2=>"invalid_state",3=>"unfinished_setup",4=>"dependency_unavailable",5=>"key_or_csr_check_failed",6=>"input_changed",7=>"io_or_dependency_failure",8=>"runtime_changed",9=>"unsafe_file",10=>"arguments_rejected",11=>"deployment_untrusted_or_changed",12=>"browser_unavailable",13=>"login_callback_rejected",14=>"login_cancelled",15=>"login_identity_rejected",16=>"login_busy",17=>"issuer_selection_or_binding_rejected",18=>"issuance_closed_or_not_authorized",_=>"supervisor_failed"}
 }
 pub fn command(args: &[String]) -> i32 {
     if args.len()==1 && args[0]=="--help" {help();return 0;}
     #[cfg(unix)] {
         if let Some(o)=hosted::Options::parse(args) {
             let result=hosted::run(&o); let (status, why)=match result {Ok(e)=>(e.status,reason(e.reason)),Err(())=>(0,"supervisor_failed")};
-            let label=match status {0=>"refused",4=>"authenticated_not_enrolled",_=>"prepared_not_enrolled"};
+            let label=match status {0=>"refused",4=>"authenticated_not_enrolled",5=>"credential_candidate_not_enrolled",6=>"issuer_outcome_retained",7=>"issuer_reservation_fenced",8=>"issuer_outcome_unknown",_=>"prepared_not_enrolled"};
             if o.json {
-                println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":false,\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else {"production_suppliers_unavailable"}, status==4);
+                println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":false,\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else {"production_suppliers_unavailable"}, status>=4);
             } else if status==0 {
                 eprintln!("Setup stopped: {why}. Existing installation material was not intentionally replaced. Preserve incomplete state for inspection.");
+            } else if status>=5 {
+                println!("Setup result: {label}. No enrollment publication, boot attempt or live admission occurred. Preserve the private installation directory; do not replay an issuance intent. See SETUP.md.");
             } else if status==4 {
                 println!("Personal sign-in verified for this setup attempt. Credentials were discarded.\nThis machine is NOT enrolled or boot-authorized. Local entitlement, holder-bound credential issuance and independent registration remain pending. See KEYCLOAK_DEPLOYMENT.md.");
             } else {

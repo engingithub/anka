@@ -104,8 +104,9 @@ a new invocation starts a fresh attempt, never a retry of the old code exchange.
 
 Success is `authenticated_not_enrolled`, exit 3, with `login_verified: true` only
 for this invocation. The worker discards tokens and never changes the manifest's
-false authority flags. Later `status` cannot replay the login. Current entitlement,
-holder-bound credential issuance and production registration remain unavailable;
+false authority flags. Later `status` cannot replay the login. The separate
+`setup enroll` continuation below supplies reference issuance under local entitlement;
+production registration remains unavailable;
 the ID token cannot substitute for KC110's certificate-bound access token.
 
 Runtime accepts no user-supplied issuer/profile override. Initial trust is the
@@ -121,7 +122,7 @@ OS and system browser; it is not the native bootstrap supplier.
 | Install trusted distribution | Obtain Anka with its trusted bootstrap runtime and operator-selected deployment profile. | Root-installed hosted deployment selection implemented; distributable dependency packaging and native authenticated selection remain pending. |
 | `anka setup` | Choose installation location; Anka manages one machine identity and private state. | Local key/CSR preparation and read-only status implemented. |
 | Initial personal authentication | Sign in through the existing realm's ordinary configured client flow. Anka handles protocol exchange and sensitive temporary data. | SU111 browser/PKCE login implemented; positive real Podman Keycloak sign-in accepted. No manual token files; no enrollment authority. |
-| Enroll installation | Obtain separate local installation authorization and a machine certificate/credential from the configured issuer; publish the exact installation through the independent provider. | Reference IE110/EP110 interfaces exist; production supplier registration, independent retention/rollback/epoch acceptance and credential issuance integration pending. |
+| Enroll installation | Obtain separate local installation authorization and a machine certificate/credential from the configured issuer; publish the exact installation through the independent provider. | SU112 reference certificate issuance and read-only outcome query implemented; laptop runtime acceptance, exact IE110/EP110 integration and independent retention/rollback/epoch acceptance pending. |
 | `anka boot` | Use enrolled machine identity, fresh authority/readiness and one independently consumed boot attempt to admit the selected system image. | Explicitly unavailable. No requirement to repeat personal enrollment during ordinary unattended machine boot. |
 | Rotate or recover | Invoke an explicit supported operation when necessary; authenticate current rights and reconcile uncertain outcomes without replay. | Reference operation contracts exist; user-facing production commands pending. |
 
@@ -222,3 +223,281 @@ SU111 delivery validation: **40 Python checks passed** with OpenSSL 3.5.9 and
 LibreSSL 3.3.6. The OpenSSL run also used an aliased temporary directory with spaces
 to exercise macOS-style path handling. No SU111 Rust compilation/tests or real
 Keycloak sign-in were run in delivery.
+
+<a id="setup-enrollment-contract"></a>
+## SU112 live setup authorization and credential-issuance contract
+
+**Formal slice, 2026-12-04:** the new
+[`anka110_setup_enrollment.kleis`](theories/anka110_setup_enrollment.kleis) contract
+and its explicitly false counterparts specify the next boundary after accepted
+SU111 login. The laptop accepted 267 positive witnesses and 267/267 hostile
+disproofs. The hosted runtime slice below implements certificate issuance and
+outcome reconciliation; production registration and boot remain unavailable.
+Formal validation is recorded in [acceptance](docs/ACCEPTANCE.md#su112-contract).
+
+### Live handoff, not a saved login report
+
+The current `anka setup login` command discards credentials and exits incomplete.
+The `setup enroll` continuation keeps the verified observation inside the same
+bounded trusted attempt while obtaining separate local permission. It cannot read
+an earlier stdout/JSON `login_verified` flag or turn `deployment.binding` into
+current authority. No persisted login receipt or manually pasted token is accepted.
+
+The complete proposed action binds the selected deployment/profile, bootstrap
+root, exact identity issuer/client, credential issuer and trust, enrollment provider,
+epoch/policy, transaction, installation, recognized person, machine public key,
+CSR, exact draft files, empty baseline, hosted platform and credential validity
+ceiling. Every observation also binds the owner, incarnation, query and fresh nonce.
+The trusted identity mapping must preserve the full issuer/subject pair; it must
+not correlate people by display name, email, a bare subject or truncated hashes.
+
+The request authorizes issuance for the exact key/CSR and constraints **before** a
+certificate exists. The issuer outcome then binds the actual credential and the
+verified final candidate bundle. That produces a fully specified IE110 initial
+intent; it does not pretend to know certificate bytes before issuance. The machine
+credential issuer may differ from the Keycloak identity issuer. A new certificate
+is not a Keycloak certificate-bound access token: obtaining and validating any
+required machine/holder access token is a separate ordinary-client integration
+obligation. Keycloak is not assumed to issue machine certificates.
+
+### Separate permissions and effects
+
+| Boundary | Required evidence | Result |
+|---|---|---|
+| Fresh personal login | Private trusted OIDC verification, exact action/session correlation, recognized-person mapping, original observation time and unexpired token | Identity observation only; no introspection/current-Keycloak-policy claim |
+| Machine custody | Proof of possession for the selected public key, CSR consistency and unchanged exact inputs | Key/action evidence only |
+| Issuance permission | Separately authenticated local authority for the complete action and caller, active version and exclusive expiry | Permission for this one issuance; neither Keycloak roles nor login success supplies it |
+| Issuer commit | Exact durable reservation, current permission/version recheck, selected issuer, key, chain/status and policy verification, non-CA holder usage and bounded validity | Retained issuer credential/outcome; installation record remains unchanged |
+| Private candidate handoff | Fresh login/custody and credential/issuer-status checks again, exact retained serial/outcome and live original owner | One proposed IE110 intent; no IE110 approval or EP110 publication permission |
+| IE110/EP110 publication | Their existing fresh identity/custody, exact candidate, local action grant, journal, independent current baseline and atomic publication requirements | Remains a later runtime gate; SU112 does not bypass it |
+
+Credential validation is a separate fresh private observation on both issuance and
+handoff, bound to the complete credential, caller and observation start. An issued
+record does not cache a current positive issuer-status verdict. Its earlier validity
+limit is retained even if a later observation offers a longer window.
+
+The local issuer authority serializes reservation, permission changes and commit.
+An external signer must support this contract through its trusted adapter; an
+unrelated permission check followed by an uncontrolled issuance request is
+insufficient. The model assumes the issuer does not disclose signed bytes before
+retaining the exact durable outcome. It does not prove signing, disk flushes,
+certificate revocation, physical independence or external service behavior.
+Keycloak administration is outside this serialization and outside Anka setup/boot.
+
+### Owner lifecycle and uncertain issuance
+
+| Transition | Owner / issuer behavior |
+|---|---|
+| Begin | Spend work; reserve the exact intent durably, allocate a checked nonwrapping serial and capture the current permission version and earliest expiry. |
+| Issue | Recheck the complete action, live login/custody and current permission inside the serialized commit; retain the exact credential/outcome before acknowledgement. |
+| Take | Recheck again and close the owner after one private candidate handoff. Keep issuer history; do not install a record or grant. |
+| Denial, cancellation, disconnect or restart | Close the owner without refill or deadline reset. An uncertain reply does not prove issuance failed. Never resend the mutation automatically. |
+| Trusted issuer recovery | Durably fence a still-reserved request; preserve an already-issued credential and outcome even if permission was subsequently revoked. |
+| Read-only reconciliation | A distinct bounded reader needs fresh private login and separate exact read permission. Classify the retained issuance or durable fence; a pending/missing/mismatched outcome is unknown. Do not reissue, return a usable credential, install state or reopen the original owner. |
+
+Revocation after issuance cannot undo that external effect; it blocks subsequent
+handoff under the revoked permission. Revoking or quarantining an orphaned
+credential requires the issuer's separately authorized operational process.
+A read permit may remain available after mutation permission is revoked, but it
+must match the **current** authority version and service epoch. Restored local state
+or a baseline still being present never proves nonissuance. A new owner is not
+permission to duplicate a quarantined issuance.
+
+The first profile retains one issuance slot per exact action and has no recycling
+transition. The runtime must bound the service registry, retain action/serial fences
+across restart and refuse at capacity. Retention loss, snapshot restore or issuer
+migration requires authenticated epoch recovery and separate review; a same-host
+SQLite/Podman fixture is not independent rollback protection.
+
+### Bounds, assumptions and runtime refinement
+
+The owner has at most 4096 charged transitions, a fixed lifetime at most 300 seconds,
+and an action representation at most 65,536 bytes. Observation age is at most five
+seconds from **before** I/O. The original wall expiry and monotonic deadline are
+independent exclusive bounds; clock rollback denies. A refreshed/replaced login
+cannot replace the captured session or extend its earliest validity. Failed calls
+spend work; saturation never wraps. These semantic units do not bound the work
+inside crypto, parsing or storage: the runtime needs separate byte/call/process/
+connection quotas and bounded supplier deadlines, as in IE110/EP110.
+
+All `A109Valid` values stand for trusted complete-record verification; they are not
+caller-controlled JSON. Opaque 64-bit values model equality of complete immutable
+objects, not runtime digest widths or raw secrets. Private key custody, authentic
+selection and a unique mutable owner are explicit assumptions. The contract imports
+IE110, adds no axioms and preserves the complete installation store, including boot,
+attempt and grant markers, through every issuer transition.
+
+Before runtime implementation, reproduce the new formal gate:
+
+```bash
+python3 scripts/test-anka110-setup-enrollment-gate.py
+
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-setup-enrollment --timeout 1800
+```
+
+Then implement one bounded hosted continuation with private typed evidence,
+authenticated local entitlement/issuer selection, exact proof-of-possession,
+durable issuer reservation/outcome and read-only recovery. The current SU111 profile
+selects only the login deployment; it does **not** yet configure an entitlement or
+credential issuer. Extend that authenticated profile deliberately; do not add an
+ambient URL, public verdict flag or silent trust override. Keep production enrollment
+disabled until real issuer/identity/provider acceptance and independent-retention
+requirements pass. Independent boot-attempt consumption and final admission follow;
+broad guest compiler enrichment remains after boot completion.
+
+
+<a id="hosted-issuance"></a>
+## Hosted certificate issuance and reconciliation
+
+**Implemented reference slice, 2026-12-04; laptop runtime acceptance pending.**
+`anka setup enroll --directory PATH` performs fresh browser login and one bounded
+reserve/issue/take sequence. It does not consume an earlier `setup login` result.
+A successful result is `credential_candidate_not_enrolled` (exit **3**). The private
+`holder.candidate` contains the exact certificate/outcome and explicitly false
+`enrolled` flag. `installation.json` remains unchanged and unenrolled.
+
+`anka setup reconcile --directory PATH` starts a distinct fresh login, proves the
+same key, obtains separate current read permission and reports
+`issuer_outcome_retained`, `issuer_reservation_fenced`, or `issuer_outcome_unknown`
+(exit **3**). None returns a certificate, restores an owner, proves noncommitment,
+or grants enrollment/boot authority. A live old owner must be closed, fenced by
+issuer restart, or past its original deadline before its outcome is disclosed.
+A query spends persistent abuse-control work and may advance authority/clock
+high-water metadata; the retained issuance and installation state do not change.
+
+The first profile is localhost TLS with explicit CA verification, hostname checking
+and a server-certificate pin. Runtime accepts no issuer URL, CA, profile or permission
+override. A separate root-owned `Enrollment` selection lives at
+`/Library/Application Support/Anka64/Enrollment` on macOS, or
+`/etc/anka64/enrollment` on other Unix hosts. It binds the identity deployment,
+credential issuer/CA, endpoint, policy, epoch and intended provider-profile digest.
+It is installed exclusively; changing it is not an implicit trust rotation.
+
+The issuer verifies the signed ID token itself, including exact issuer/client,
+authentication time and action-bound nonce, and verifies a signature made by the
+machine key over each exact request. The operator permission recognizes the full
+issuer/subject pair and exact installation/key/CSR/draft. It is independent of
+Keycloak roles. Fresh JWKS/signature checks do **not** claim introspection or current
+Keycloak administrative-policy visibility. Local revocation is enforced by the
+issuer's own versioned permission, not by controlling Keycloak.
+
+The one-slot issuer has no slot recycling or serial refill. A SQLite transaction
+retains the exact signed certificate before acknowledgement, and `take` is one use.
+The client writes `issuance.intent` durably before requesting reservation; any later
+failure makes further `enroll` attempts refuse. Preserve that intent and use
+reconciliation. Do not delete it to retry, reset the issuer database, edit a public
+success report, or infer that no certificate exists from a failed command. The
+client cannot reliably distinguish a lost acknowledgement from a committed effect.
+A certificate retained but not delivered needs separately authorized issuer recovery;
+this slice intentionally does not implement retrieval, reissuance or slot reset.
+
+### Operator reference setup
+
+These are explicit **Anka operator** tasks, never actions performed by setup/boot
+or by Keycloak login. A production issuer must run under an authority/custody boundary
+that the installing person cannot edit. The same-account localhost runbook is a
+reference lab, not proof of that separation or independent durability.
+
+First build and validate the new runtime on your laptop. A changed runtime binary
+has a new draft binding: use a fresh directory for this revision rather than
+silently rewriting the old `target/setup-login-01` draft.
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-enrollment.sh --python-only
+
+# Laptop only: nine focused Rust checks, release build, six compiled CLI checks.
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-enrollment.sh --rust
+
+target/release/anka setup --directory target/setup-enroll-01
+# Exit 3 here is expected: prepared, not enrolled. Do not chain with &&.
+```
+
+The operator must already know the intended person's exact OIDC `sub` for the
+selected realm and possess the reviewed provider deployment/profile file. Neither
+is discovered through Keycloak administration by Anka. Keep the subject in a private
+file with no added line ending (not a command-line argument); the provider file is pinned for later integration,
+not read as proof of a current provider baseline. The lab helper consumes only the
+public draft/key/CSR data from the installation, never `machine.key`.
+
+Replace the two example operator paths below with those actual reviewed inputs:
+
+```bash
+python3 scripts/setup/issuer.py provision \
+  --directory target/setup-issuer-01 \
+  --deployment target/keycloak-login-01/deployment \
+  --installation target/setup-enroll-01 \
+  --subject-file /absolute/operator/person-subject.txt \
+  --provider-profile /absolute/operator/provider-profile.json \
+  --port 9455
+
+sudo /usr/bin/python3 scripts/setup/issuer.py install \
+  --source target/setup-issuer-01/selection
+
+# Keep this service running in its own terminal.
+python3 scripts/setup/issuer.py serve --directory target/setup-issuer-01
+```
+
+`provision` exclusively creates a private reference CA, TLS service identity,
+one-day local permission, one-slot database and public selection bundle. It does
+not contact Keycloak, issue a holder certificate, modify the user's key/draft or
+publish an installation. Initial provisioning uses an explicit operator-chosen
+subject; ordinary users never paste tokens or prepare the three-holder test fixture.
+The dedicated CA and localhost endpoint are a reference profile, not automatic
+production CA/remote issuer enrollment. Paths containing spaces and macOS canonical
+temporary-directory aliases are supported by resolving operator inputs and retaining
+strict canonical private paths at runtime.
+
+In the user's terminal, after the existing Keycloak deployment is available:
+
+```bash
+target/release/anka setup enroll --directory target/setup-enroll-01
+# Expected candidate result: exit 3, not boot authorization.
+
+# After an uncertain result or for retained-outcome inspection:
+target/release/anka setup reconcile --directory target/setup-enroll-01
+```
+
+If the host `/usr/bin/openssl` is LibreSSL, use `openssl version` (not `--version`).
+The existing affirmative CSR-signature check remains in force. These new issuer
+paths still require laptop LibreSSL acceptance; do not change validation rules to
+make a platform failure pass. `--openssl ABSOLUTE_PATH` can select another reviewed
+OpenSSL binary for both the operator service and user command.
+
+An operator can revoke local issuance permission without undoing a signed effect:
+
+```bash
+python3 scripts/setup/issuer.py revoke --directory target/setup-issuer-01
+# Add --disable-read only when also withdrawing reconciliation permission.
+```
+
+The service and revoke command share an exclusive authority lane. A busy lane
+refuses; it does not race or bypass the active request. Existing pending permission
+updates and failed provisioning are preserved for explicit inspection. No command
+silently restores permission, refills work, rolls back policy version or migrates
+an issuer epoch. Do not edit permission files behind a running service.
+
+### Exact remaining boundary
+
+The implemented output is a **certificate candidate**, not yet the model's complete
+IE110 intent or approval. It pins but does not contact the selected EP110 provider;
+it cannot establish an independently current empty baseline. The next integration
+must bind the actual candidate bytes, obtain any required certificate-bound ordinary
+Keycloak access credential, perform fresh IE110 identity/custody/local-action checks,
+and publish through the selected EP110 authority. Same-host SQLite, root-installed
+selection and a signed certificate do not prove independent retention or rollback
+protection. Independent boot-attempt consumption and final admission remain later
+gates. `anka boot` stays disabled; broad guest compiler enrichment still follows
+boot completion.
+
+
+The SU112 store supports Python 3.9 using `Path.lstat()` for no-follow database
+inspection. The initial runtime ZIP mistakenly used a newer `Path.stat` keyword;
+apply the Python compatibility repair if the gate reports that keyword error.
+No Python upgrade, permission relaxation, database deletion or new Kleis run is
+needed for this repair. Rerun the Python gate before proceeding to Rust or live
+issuer acceptance.
