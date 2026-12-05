@@ -2,6 +2,17 @@
 
 ## Current integration status (2026-12-05)
 
+Use `hosted_connection.py stage/status/install` to connect the existing instance-02
+issuer/provider and root-installed enrollment routes. It stages a combined provider
+client trust bundle without replacing either CA or creating identities.
+`operator_selection.py` preserves matching selections and requires the exact old
+fingerprint before retaining/replacing a different tree. `hosted_live.py` supplies
+foreground service launch, preflight and one live enrollment-to-boot acceptance run.
+Follow [the instance-02 continuation](../../SETUP.md#existing-02-live-workflow).
+These operator tools are not embedded in Rust; preserve the existing pinned binary.
+`bash scripts/check-anka110-hosted-live.sh` runs the focused Python checks only.
+
+
 New entry points are publication_operator.py (select the existing verifier role), boot_operator.py (stage/install images and grant local boot permission), boot_worker.py (embedded supervised machine-authentication dialogue), and boot_acceptance.py (real compiled boot/restart/revocation evidence). They never administer Keycloak.
 
 SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
@@ -44,6 +55,20 @@ The LibreSSL 3.3.6 CSR repair remains mandatory: an affirmative signature verifi
 result is required even when the crypto tool returns zero. Delivery checks covered
 OpenSSL 3.5.9, LibreSSL 3.3.6 and aliased temporary paths with spaces. Rust compilation
 and real Mac/Podman acceptance were performed on the developer laptop, not in delivery.
+
+## Existing Keycloak lab enrollment upgrade
+
+`keycloak_enrollment.py` is an explicitly invoked operator companion to
+`podman_lab.py`. It prepares private pinned inputs, creates only absent owned
+holder/resource clients, replaces only the lab's Keycloak container, and preserves
+the original server for rollback. A dedicated public credential-CA mount enables
+optional client-certificate HTTPS without changing browser login. It never runs
+from `anka setup`/boot and is not included in embedded runtime source lists.
+
+Run `bash scripts/check-anka110-keycloak-enrollment.sh` for the 39 Python checks.
+Follow [the operator runbook](../../KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
+for prepare/apply/status/rollback. After preparation, legacy lab resume is fenced;
+use the upgrade helper. Real upgrade apply/status passed on the laptop; actual holder-token, public enrollment and boot acceptance remain pending.
 
 ## SU112 hosted setup continuation
 
@@ -142,3 +167,34 @@ permission. `bootstrap.py` embeds the fixed trusted modules, including checkpoin
 `enrollment_pipe.py` binds both observations and the journal to the original Rust
 owner. No public JSON report or retained file supplies a resumable owner.
 
+
+## Local instance-02 preparation continuation
+
+`prepare_enrollment_lab.py` handles the expected setup-status exit code 3 and
+validates `prepared_not_enrolled` before preparing the provider/issuer and applying
+the existing Keycloak upgrade. It uses the already-created installation and
+refuses existing downstream state; it never resets or regenerates credentials.
+Default mode checks only; `--run` explicitly executes operator provisioning.
+See [the continuation runbook](../../SETUP.md#local-preparation-exit-code-and-paste-safe-continuation).
+Run `python3 scripts/setup/test_prepare_enrollment_lab.py` for its nine control-flow
+checks. These simulate child commands; they do not establish real provisioning.
+
+The container environment parser accepts ordinary mixed/lowercase identifiers,
+including Podman's `container` variable. It still rejects duplicate or malformed
+names and requires the exact selected Keycloak settings. The upgrade fixtures now
+include container defaults for both original and replacement servers.
+
+The audience mapper explicitly sets `userinfo.token.claim` to the string `false`,
+matching the real Keycloak readback. Full mapper equality remains required; missing,
+boolean, enabled or unknown settings are rejected. Existing matching clients are
+reconciled by `apply` without recreation or secret rotation.
+
+## Keycloak/PostgreSQL backup
+
+`backup_keycloak.py` creates a private logical database/roles backup, lab-state
+archive, pinned image archives, metadata, checksums and recovery notes without
+stopping services. Its default destination is outside the repository under
+`~/AnkaBackups`; `--verify` checks an existing backup. Read the
+[backup runbook](../../KEYCLOAK_DEPLOYMENT.md#back-up-the-upgraded-keycloak-and-postgresql-lab)
+for scope, secret handling and restore limitations. Run
+`python3 scripts/setup/test_backup_keycloak.py` for the 13 backup checks.

@@ -201,6 +201,9 @@ def main():
             root.parent.mkdir(parents=True,exist_ok=True)
             prepare(root,a.port)
         v=load(root)
+        if (root/'enrollment-upgrade').exists() or (root/'enrollment-upgrade').is_symlink():
+            print('Enrollment upgrade state exists. Use scripts/setup/keycloak_enrollment.py apply, status or rollback with the same --state; legacy resume is fenced.',file=sys.stderr)
+            return 1
         if a.action=='status':probe(root,v);print('Ready: local HTTPS realm reachable; browser login not yet verified.')
         else:start(root,v)
         return 0

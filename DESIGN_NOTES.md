@@ -9,6 +9,14 @@ tests, zero failures, 22 ignored, plus focused Rust, Python and compiled CLI che
 pending.** Implementation and regression acceptance do not establish that real run.
 The authoritative commands and limitations are in [SETUP.md](SETUP.md#hosted-boot-runbook),
 and evidence is in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
+**Local deployment prerequisite (2026-12-05):** the supplied browser-lab export
+and startup configuration lacked the holder/resource clients and client-certificate
+trust needed by SU116. An explicit [operator upgrade](KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
+now prepares those settings while preserving the existing realm/database. It stays
+outside setup/boot; no Kernel, identity width, authority or Kleis contract changes
+are made by this delivery. Python regression checks passed; real Podman and public
+boot acceptance still require the developer's run.
+
 Earlier checkpoint sections retain their historical scope; their refusal/pending
 statements describe those earlier revisions, not the new public boot implementation.
 
@@ -30,6 +38,25 @@ at the time they were made. Read a checkpoint’s “next” or “pending” in
 counts from successive runs of the same suite are not additive.
 
 ---
+
+## Immediate hosted boot completion sequence — 2026-12-05
+
+1. Apply the existing-Keycloak lab upgrade using the **selected issuer's** credential
+   CA. Confirm unchanged browser login and the holder/resource client configuration.
+2. Finish the existing Anka operator selections for one fresh installation and final
+   executable. Include both client CAs in the provider's TLS trust bundle. Keep
+   local permission, provider reader and verifier roles separate as already implemented.
+3. Run the public SU116 handoff once and require exact enrollment publication.
+   Preserve uncertain outcomes; no new mutation owner is manufactured by retry.
+4. Run the existing HB117 real boot/restart/revocation harness. Completion evidence is
+   actual guest exit 42 twice with distinct consumed attempts, then revoked-run
+   denial. Record that evidence before describing public hosted boot as accepted.
+
+This iteration implements item 1's missing operator tooling and documents the
+CA wiring in item 2. It does not introduce another Kernel protocol or formal
+milestone. The existing boot command/harness is the completion target. Native/FPGA
+suppliers, remote storage TLS and richer guest userspace remain later work.
+
 
 ## DN-1: Compiler residence and fixed output-image size
 
@@ -20354,3 +20381,32 @@ service remain explicit follow-up scope. After hosted execution acceptance, prio
 guest compiler and library usability, then initial services, rather than extending
 setup documentation indefinitely. Keep commands in SETUP.md and evidence in the single
 acceptance index; no new root status document is needed.
+
+
+### Existing instance-02 continuation: reviewed connection and live run (2026-12-05)
+
+The developer confirmed the existing Keycloak upgrade apply/status, completed
+PostgreSQL/Keycloak backup and backup file-integrity check. Restore remains untested.
+Preserve `setup-enroll-02`, `setup-provider-02`, `setup-issuer-02` and
+`keycloak-login-01`; provisioning these identities again is not a continuation.
+
+The concrete missing operator connection is now implemented in
+`hosted_connection.py`: exact issuer/provider/installation bindings, complete
+root-installed enrollment routes, and separate combined provider-client trust.
+`operator_selection.py` requires an observed fingerprint before explicitly retaining
+and replacing a different installed selection. No source identity or authority
+store is rewritten. It preserves matching selections and existing revocations.
+This host-selection operation is not a new runtime identity-rotation protocol.
+
+`hosted_live.py` uses existing service databases and the pinned executable, checks
+prerequisites, prepares guest images offline, obtains the signed local permit,
+performs one public live setup handoff and runs actual hosted boot/restart plus
+optional revoked-run denial. It retains started markers and outcomes and stops on
+incomplete or uncertain effects. Signing/installation and boot grants remain
+explicit operator actions; Keycloak administration remains external. A successful
+Python gate does not establish the actual laptop public workflow.
+
+No Rust source/embedded worker or Kleis contract changed. Rebuilding the executable
+would invalidate this already prepared draft's runtime binding; preserve it for
+live acceptance. Follow the [single runnable runbook](SETUP.md#existing-02-live-workflow)
+and record results in [the acceptance index](docs/ACCEPTANCE.md#hosted-live-connection).

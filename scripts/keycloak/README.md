@@ -21,6 +21,13 @@ the executable to another machine does not install this command. Python 3.9+ and
 OpenSSL with RSA/SHA-256 verification support must be on the trusted host PATH.
 There are no new Cargo dependencies. Credentials never enter guest memory.
 
+The browser setup lab is distinct from this KC110 lab. Its new
+[enrollment upgrade](../../KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade) lives in
+`scripts/setup/keycloak_enrollment.py`; it is a Keycloak operator command, never
+part of boot or preflight. It configures the holder/resource clients and selected
+credential CA in the existing browser realm. It does not reset or upgrade the
+separate KC110/LK110 containers. Real upgraded-lab acceptance remains pending.
+
 ## Acceptance status
 
 **Current combined path (2026-11-28): LK110 passed all ten real cases and is merged

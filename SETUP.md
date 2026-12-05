@@ -18,7 +18,161 @@ and exits with **42**. A successful public boot command returns **0** and report
 that guest result. This establishes the hosted execution boundary, not an
 interactive shell, a native firmware boot, or an FPGA implementation.
 
-### Validate before provisioning
+<a id="existing-02-live-workflow"></a>
+### Continue the existing instance 02: operator connection and live run
+
+**December 5 checkpoint:** Keycloak enrollment upgrade `apply` and `status`
+succeeded on the laptop. PostgreSQL/Keycloak backup completed and file integrity
+was verified; a full restore drill remains **untested**. Preserve
+`target/setup-enroll-02`, `target/setup-provider-02`, `target/setup-issuer-02` and
+`target/keycloak-login-01`. Do not run the preparation driver or provision/init
+commands again. Keycloak administration remains an external operator prerequisite;
+none of the commands in this continuation administers Keycloak.
+
+This delivery changes operator Python tooling and documentation only. It changes
+no Rust source, embedded worker, Kleis contract or runtime authority transition.
+**Keep the existing `target/release/anka`: its exact digest is already pinned.**
+There is no Rust rebuild requirement for this delivery. Rust compilations/tests
+remain laptop-run; if independently rebuilding for review, use a separate Cargo
+target directory and do not substitute that executable into the existing draft.
+
+Run from the repository root:
+
+```bash
+bash scripts/check-anka110-hosted-live.sh
+
+python3 scripts/setup/hosted_connection.py stage
+python3 scripts/setup/hosted_connection.py status
+sudo /usr/bin/python3 scripts/setup/hosted_connection.py install
+```
+
+The default connection is `target/hosted-connection-02`. Staging is exclusive and
+uses the four existing state directories, the existing
+`target/setup-operator-01/person-subject.txt`, and the pinned release executable.
+It checks the draft/public key/CSR, issuer permission scope, installed identity
+profile, provider identity/role pins, and the retained Keycloak upgrade's resource
+secret and credential CA. It reads the two existing authority databases in
+read-only mode; it never opens the issuer's mutating recovery constructor.
+It refuses used/uncertain enrollment state, revoked or expired issuance permission,
+an altered binary, missing files, aliases and unsafe permissions.
+
+The public selection combines the existing issuer with its handoff, reader and
+verifier routes. Its `local-policy.json` commits the selected installation,
+provider, runtime and identity profile; it grants no permission. Reader/verifier
+keys and the introspection secret remain in their existing private files; only
+paths and hashes appear in the installed selection. `provider-clients.pem` is a
+new private bundle containing the existing provider CA and existing machine
+credential CA. Neither original CA nor pinned `provider.json` changes.
+
+**Review before replacing an installed selection.** A matching connection is
+preserved byte-for-byte, including any existing permit/revocation. A different
+installed selection causes refusal and prints its full tree SHA-256. After
+reviewing that selection and the staged bundle, explicitly acknowledge that exact
+fingerprint:
+
+```bash
+sudo /usr/bin/python3 scripts/setup/hosted_connection.py install \
+  --expected-installed-sha256 PASTE_THE_REPORTED_64_HEX_FINGERPRINT
+```
+
+The operator activates the reviewed new tree and retains the entire previous
+Enrollment tree in a sibling `Enrollment.retired-…` directory (lowercase on Linux).
+This can change the active host selection used by older installations; it never
+changes their machine keys, provider databases or permissions. It is not an
+IE110 credential/trust rotation or a recovery of an old enrollment owner.
+Run it with setup/boot clients stopped. Activation serializes these new installers,
+but cannot lock out unrelated legacy administrative commands. A crash between the
+two renames leaves the fixed path absent, both trees retained, and runtime fails
+closed. Inspect that state manually; no automatic restore, deletion or replay is
+provided. An existing selection is never silently overwritten.
+
+Start the existing services as your ordinary installation user in **two separate
+terminals**. Keep them running through the live run:
+
+```bash
+# Terminal A: existing provider database/server, combined client trust, port 9466.
+python3 scripts/setup/hosted_live.py serve-provider
+```
+
+```bash
+# Terminal B: existing credential issuer and retained issuer database, port 9455.
+python3 scripts/setup/hosted_live.py serve-issuer
+```
+
+These commands use `serve`, never `init` or `provision`. They do not start or alter
+Keycloak. Keycloak must already be running in its upgraded configuration. Do not
+start duplicate provider/issuer processes; existing service locks and port binds
+refuse that. An explicit service restart preserves/fences retained effects under
+the existing protocol. No background service is silently restarted by the runner.
+
+In a third terminal:
+
+```bash
+python3 scripts/setup/hosted_live.py preflight
+python3 scripts/setup/hosted_live.py run --exercise-revocation
+```
+
+Preflight checks installed connection equality, unused local/provider/issuer state,
+issuer permission validity, and real pinned TLS handshakes to both services. These
+probes consume bounded ingress work, but issue no provider grant or credential.
+They are not proof of the real Keycloak holder flow; the live handoff must prove it.
+An enrollment permit already installed is a stop, not an instruction to delete or
+renew it. The fresh runner must not silently revive revoked/expired permission.
+If this is a partial prior run, preserve it and inspect its logs.
+
+If a **Boot** selection is already installed, preflight stops and reports its full
+tree hash. Review it first. Add `--expected-boot-sha256` with that exact reported
+fingerprint to **both** preflight and run. The new images are fully validated before
+replacing it; its entire previous tree is retained as `Boot.retired-…`. A stale
+fingerprint refuses replacement. No replacement is inferred merely from an old
+selection's existence. This flag affects only explicit operator image selection;
+`anka boot` accepts no trust override.
+
+The run creates a new private `target/hosted-live-02` and performs:
+
+1. Offline `anka boot-image` using the existing executable/CC2, before consuming
+   personal enrollment. This prepares the bounded exit-42 guest; ordinary boot
+   still invokes no compiler.
+2. Sign the exact installation/person/runtime/provider enrollment permit for the
+   unused provider's observed version 0 and install it with host `sudo`.
+3. Invoke the public `anka setup handoff --json` once. Complete the browser sign-in.
+   Only exit 0 with `enrolled`/`enrollment_committed`, matching retained provider
+   record, and no consumed boot attempt permits continuation. Exit 3 is incomplete
+   and stops the run. No prior issuance owner or saved token is reused.
+4. Stage/install selected images, then grant exact machine/image/runtime permission
+   with the committed provider's version-1 CAS. The runner records a started marker
+   before the grant; an uncertain reply is never automatically retried.
+5. Run the public boot command twice in separate processes, verify guest exit 42,
+   one additional durable consumption per run, distinct attempts and unchanged
+   stored images. With `--exercise-revocation`, revoke local Anka permission, run a
+   third denied boot, and leave that permission **revoked**. Keycloak is untouched.
+
+Host `sudo` may prompt when installing the permit and images. The runner itself
+and the services must not run under `sudo`. Outputs, started markers, child return
+codes and the final result stay under the report directory. `boot-acceptance/`
+contains the actual boot/restart/revocation logs. Any failure preserves all state;
+there is no whole-run resume or automatic refund. A new report-directory name
+cannot make consumed enrollment state unused. Do not rerun after uncertainty or
+delete journals, permits, records or identities to force success. Inspect the
+specific failing step and reconcile retained effects first.
+
+After enrollment, ordinary boot remains:
+
+```bash
+target/release/anka boot --directory target/setup-enroll-02
+```
+
+It needs the existing provider and a current explicit boot grant, not the issuer
+service or a browser/Keycloak administration session. The command is expected to
+be denied after the revocation acceptance case until an operator explicitly grants
+new permission at the current provider version. Do not use the live enrollment
+runner to obtain another boot grant.
+
+Delivery Python results are recorded in [ACCEPTANCE.md](docs/ACCEPTANCE.md#hosted-live-connection).
+Actual composed laptop enrollment, hosted boot/restart/revocation and the backup
+restore drill remain pending until their separate results are reported.
+
+### Validate before provisioning a new instance
 
 The merged revision has passed the laptop gate. The commands below reproduce its
 Python/Rust checks and the two formal refinements (previously passed in Linux
@@ -47,9 +201,83 @@ SHA-256 is pinned into its draft and selected boot configuration. Do not reuse a
 machine identity prepared for an older executable, edit its runtime hash, delete
 its key, or treat an old acceptance directory as unused. Use a fresh reviewed
 installation/provider for this reference profile, or a separately implemented and
-authorized rotation workflow. Automatic migration of old root selections and
-uncertain setup state is not provided. Back up and retain old selections and
+authorized rotation workflow. Root selection replacement now has the explicit fingerprint-checked operator path
+above; it does not migrate pinned installations or recover uncertain setup state. Back up and retain old selections and
 journals; their retirement/replacement is an explicit operator action.
+
+### Local preparation exit code and paste-safe continuation
+
+`anka setup` and `anka setup status` deliberately return **3** for
+`prepared_not_enrolled`. This is a successfully prepared draft, not an enrollment
+success. Do not place the preparation command directly in a `set -e` or `&&`
+sequence expecting exit 0; that stops before provider/issuer provisioning.
+Do not blindly ignore all nonzero exits either.
+
+For the local instance `02` whose installation was already prepared, use the
+repository helper instead of pasting the long provisioning block:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  python3 scripts/setup/prepare_enrollment_lab.py --run
+```
+
+Without `--run` it only checks prerequisites and calls read-only setup status.
+It requires exit 3, the exact prepared status, and false login/enrollment/boot
+flags before continuing. It never recreates the existing installation. It prepares
+the missing `setup-provider-02` and `setup-issuer-02`, then resumes and upgrades
+`keycloak-login-01` using that issuer's credential CA. It uses the existing reviewed
+`setup-operator-01/person-subject.txt`, deployment and compiled release binary.
+No compilation or tests are invoked by the helper.
+
+Provider, issuer and upgrade destinations must all be absent before starting.
+If any already exists, or a command fails, the helper stops and preserves state;
+it is not a generic recovery or reset command. Do not delete partial state to
+repeat it. The existing upgrade helper remains responsible for its own explicit
+apply/rollback recovery. This operator sequence does not replace root-installed
+Anka selections, grant enrollment or perform boot. Complete those existing
+runbook steps after the configuration succeeds.
+
+### Continuing after the Keycloak environment-parser refusal
+
+If preparation reported successful provider and issuer creation, followed by
+`Keycloak enrollment operator stopped: environment`, preserve `setup-enroll-02`,
+`setup-provider-02` and `setup-issuer-02`. The original parser incorrectly restricted
+container environment names to uppercase; Podman/image defaults can be lowercase.
+The corrected parser accepts standard identifiers and still rejects duplicate
+names and altered selected settings. This failure occurs before the upgrade plan
+is written and before any client/container mutation by the upgrade helper.
+
+After applying the parser repair, continue at the upgrade step. Do not rerun the
+whole preparation driver, which intentionally refuses existing provider/issuer state.
+The helper's default lab is `target/keycloak-login-01`:
+
+```bash
+python3 scripts/setup/keycloak_enrollment.py prepare --credential-ca target/setup-issuer-02/credential-ca.pem &&
+python3 scripts/setup/keycloak_enrollment.py apply &&
+python3 scripts/setup/keycloak_enrollment.py status
+```
+
+### Continuing after the audience-mapper readback refusal
+
+The real Keycloak diagnostic showed both clients present, all selected fields and
+attributes equal, and one additional holder mapper setting:
+`"userinfo.token.claim": "false"`. The requested audience mapper now specifies
+that exact value. Full configuration equality is retained; this is not an
+exception that ignores extra mapper settings.
+
+For this diagnosed case, keep the existing upgrade plan, resource secret and both
+clients. After applying the mapper repair, resume the existing apply operation:
+
+```bash
+python3 scripts/setup/keycloak_enrollment.py apply &&
+python3 scripts/setup/keycloak_enrollment.py status
+```
+
+Do not run `prepare` or the full provisioning driver again. Readback reconciliation
+reuses matching owned clients and checks the retained resource secret. It does not
+update those clients or rotate their credentials. The container replacement proceeds
+only after all required client settings pass. This diagnostic establishes client
+configuration, not a successful holder-token exchange, enrollment or public boot.
 
 ### Prepare trust once, then publish live enrollment
 
@@ -68,6 +296,43 @@ provider services running. These earlier instructions are prerequisite reference
 their historical exit-3 endpoint is superseded by the live publication below.
 Do not run an intermediate handoff merely to test prerequisites: it can leave a
 one-use issuance/enrollment intent. Complete all operator selections first.
+
+For the supplied local Podman browser lab, complete the
+[existing-lab enrollment upgrade](KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
+after provisioning the selected credential issuer and before starting the live
+handoff. The recorded lab initially has neither the holder/resource clients nor
+client-certificate trust. The operator helper supplies those prerequisites without
+recreating the realm. It needs no Rust rebuild and does not perform enrollment.
+
+Keep the three CA purposes distinct:
+
+| TLS boundary | Public trust material |
+|---|---|
+| Browser/native client → Keycloak server | Existing `keycloak-login-01/ca.pem` |
+| Keycloak → holder certificate validation | Selected `setup-issuer-02/credential-ca.pem` |
+| Anka client → provider server | Selected `setup-provider-02/ca.pem` plus the existing endpoint pin |
+| Provider → authenticated clients | Provider CA for administrator/verifier/reader certificates **and** credential issuer CA for the enrolled machine certificate |
+
+For the local reference provider, create a separate client trust bundle exclusively;
+do not overwrite either CA file or modify pinned `provider.json`:
+
+```bash
+(
+  set -e
+  umask 077
+  set -o noclobber
+  cat target/setup-provider-02/ca.pem \
+      target/setup-issuer-02/credential-ca.pem \
+      > target/setup-provider-clients-02.pem
+)
+```
+
+Pass this bundle as `--ca` when starting the existing provider `server.py serve`.
+Its `--cert`/`--key` remain the provider's server identity. TLS trust permits the
+handshake; exact certificate pins, provider roles, current grants and retained
+attempt accounting still decide authorization. The Keycloak operator helper does
+not change provider trust, grant permission, replace root selections or copy any
+private CA key. A bundle already present must be reviewed rather than overwritten.
 
 The new publication supplier selects the existing dedicated provider **verifier**
 role. It is separate from the reader and root-administrator roles. For the example

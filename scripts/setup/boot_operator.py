@@ -59,7 +59,7 @@ def stage(output,installation,images,provider,port):
     w.write_new(output/'boot.json',ep.canonical(p));w.sync_dir(output)
     print('Boot selection staged. No authority granted and no boot attempt created.')
 
-def install(source):
+def install(source, expected=None):
     ep.need(os.geteuid()==0,'operator_required');source=source.absolute();ep.need(source==source.resolve(strict=True))
     # sudo can read the invoking operator's private staging files, but rejects
     # symlinks and writable-by-other principals before copying reviewed bytes.
@@ -76,6 +76,12 @@ def install(source):
         for file in ('artifact.bytes','artifact.record','module.aom','artifact.lock'):copies[name+'/'+file]=read(source/name/file,2*1024*1024)
         ep.need(w.digest(copies[name+'/artifact.bytes'])==p[name]['sha256'] and len(copies[name+'/artifact.bytes'])==p[name]['manifest']['size'])
         dep=p['dependencies'][0 if name=='bootstrap' else 1];ep.need(dep['path']==str(dest/name/'module.aom') and w.digest(copies[name+'/module.aom'])==dep['sha256'])
+    if expected is not None:
+        # Explicit operator rotation only, after validating every new image above.
+        # Preserve the exact previous tree; never change machine/provider identity.
+        import operator_selection
+        operator_selection.activate(dest,dict(copies,**{'boot.json':raw}),expected,file_mode=0o444)
+        return
     if not dest.parent.exists():dest.parent.mkdir(mode=0o755,parents=True)
     login.trusted_path(dest.parent);dest.mkdir(mode=0o755);dest.chmod(0o755)
     for name in ('bootstrap','target'):(dest/name).mkdir(mode=0o755);(dest/name).chmod(0o755)
@@ -99,14 +105,16 @@ def main():
     a=sub.add_parser('stage')
     for name in ('output','installation','images','provider-directory'):a.add_argument('--'+name,type=Path,required=True)
     a.add_argument('--port',type=int,required=True)
-    a=sub.add_parser('install');a.add_argument('--source',type=Path,required=True)
+    a=sub.add_parser('install');a.add_argument('--source',type=Path,required=True);a.add_argument('--expected-installed-sha256')
     a=sub.add_parser('authorize');a.add_argument('--provider-directory',type=Path,required=True);a.add_argument('--expected-version',type=int,required=True);a.add_argument('--seconds',type=int,default=3600)
     try:
         a=p.parse_args()
         if a.action=='stage':stage(a.output.absolute(),a.installation.absolute(),a.images.absolute(),a.provider_directory.absolute(),a.port)
-        elif a.action=='install':install(a.source)
+        elif a.action=='install':install(a.source,a.expected_installed_sha256)
         else:authorize(a.provider_directory.absolute(),a.expected_version,a.seconds)
         return 0
-    except Exception:
+    except Exception as error:
+        import operator_selection
+        if isinstance(error,operator_selection.Stopped):print(str(error),file=sys.stderr)
         print('Boot operator action stopped. Preserve state; no automatic retry or overwrite.',file=sys.stderr);return 1
 if __name__=='__main__':raise SystemExit(main())

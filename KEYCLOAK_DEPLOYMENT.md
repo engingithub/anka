@@ -399,6 +399,138 @@ That profile is not a Keycloak client or realm configuration. The operator helpe
 creates local reference PKI and an empty EP110 database; it makes no Keycloak calls.
 
 <a id="current-setup-enrollment-boundary"></a>
+<a id="local-enrollment-upgrade"></a>
+## Upgrade the existing Podman browser lab for enrollment
+
+The December 5 archive and supplied `anka-setup-lab` realm export expose a concrete
+prerequisite gap: the lab has `anka-setup`, but not `anka-holder` or `anka-resource`,
+and its recorded server environment uses `KC_HTTPS_CLIENT_AUTH=none`. Passing the
+browser login or SU112 issuance acceptance does not establish holder-token readiness.
+
+`scripts/setup/keycloak_enrollment.py` is an **explicit Keycloak operator tool**.
+It is not embedded in, imported by, or called by `anka setup`, `anka setup handoff`
+or `anka boot`. Its administrator access stays outside Anka's runtime authority
+boundary. It upgrades the existing local lab; it does not create another realm.
+
+The upgrade configures:
+
+| Component | Configuration |
+|---|---|
+| Existing `anka-setup` | Unchanged public browser client and callback on port 43821 |
+| `anka-holder` | Public authorization-code client, S256 PKCE, exact callback `http://127.0.0.1:43822/anka/setup/callback`, RS256 ID/access tokens, certificate-bound access tokens, default `basic` scope, no extra consent |
+| Holder audience mapper | `anka-resource` in the access token and introspection result, not in the ID token |
+| `anka-resource` | Confidential introspection client; browser, password and service-account grant flows disabled; no administration roles assigned |
+| Keycloak HTTPS | `request` client-certificate mode and a dedicated PEM truststore containing only the selected credential issuer CA; certificate-free browser requests remain possible |
+| Containers | Same pinned Keycloak image, loopback port, network and PostgreSQL container/volume; original server retained stopped for rollback |
+
+### Prepare and apply
+
+Run from the repository as the ordinary lab owner, **not sudo**. Podman must be
+reachable. First run the Python-only checks:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-keycloak-enrollment.sh
+```
+
+Use the credential CA of the issuer selected for the forthcoming enrollment. For
+fresh instance `02`, this is `target/setup-issuer-02/credential-ca.pem`. It must
+already exist: prepare the installation/provider/issuer using
+[the setup runbook](SETUP.md#prepare-the-local-provider-and-issuer), substituting
+`02` for the historical instance `01`. Keep the existing
+`target/keycloak-login-01/deployment` and reviewed person-subject input. Do not
+reuse a consumed/revoked issuance owner or a draft pinned to an older executable.
+This upgrade does not install or rotate root-owned Anka selections.
+
+Before preparing the upgrade, resume the **existing** browser lab if necessary:
+
+```bash
+python3 scripts/setup/podman_lab.py resume --state target/keycloak-login-01
+
+python3 scripts/setup/keycloak_enrollment.py prepare \
+  --state target/keycloak-login-01 \
+  --credential-ca target/setup-issuer-02/credential-ca.pem
+
+python3 scripts/setup/keycloak_enrollment.py apply \
+  --state target/keycloak-login-01
+
+python3 scripts/setup/keycloak_enrollment.py status \
+  --state target/keycloak-login-01
+```
+
+`prepare` performs local checks and read-only administration queries. It refuses
+both client names if either already exists, then exclusively saves a private plan,
+public CA copy, environment and new resource secret under
+`target/keycloak-login-01/enrollment-upgrade`. It performs no remote mutation.
+A partial prepare is preserved and is not automatically regenerated.
+
+`apply` authenticates as the existing `lab-admin` using the private `admin.secret`
+file over CA-verified HTTPS. The password and transient administrator token are
+never command-line arguments or printed. It creates only the two absent clients.
+A lost create reply is resolved by reading the exact owned configuration and secret;
+it never rotates a secret or adopts a foreign client. Both names are checked before
+either creation. Existing users, their passwords, realm policy, signing keys,
+`anka-setup`, and the PostgreSQL database are left intact.
+
+The helper stops and renames only the recorded Keycloak server to
+`<lab-name>-server-before-enrollment`, then starts its replacement under the original
+name. The replacement uses **`start` without `--import-realm`**. Only server TLS
+certificate/key and the public credential CA directory are mounted; credential CA
+private keys and administrator/password files are not mounted. Original lab files
+and their manifest are unchanged. The replacement also omits bootstrap admin
+credentials because the account already exists in the retained database.
+
+Use the resource-secret **file path**, never its contents, for the existing
+handoff-route staging command:
+
+```text
+target/keycloak-login-01/enrollment-upgrade/resource.secret
+```
+
+It is mode 0600 and remains outside Git. `status` checks the selected container's
+configuration, loopback binding, read-only mounts, realm HTTPS and both client
+configurations through the administration API. It creates no objects. Successful
+status is configuration evidence, **not a successful person login, holder-token
+exchange, enrollment or boot**. Those remain checks of the real SU116/HB117 run.
+
+### Resume or restore the original server
+
+Once an upgrade directory exists, legacy `podman_lab.py resume/status` refuses to
+operate on it. This prevents silently starting an old server configuration. Use
+`keycloak_enrollment.py apply` to reconcile an interrupted upgrade or restart the
+retained upgraded server/database. It refuses a replaced database, foreign
+container, changed client, altered secret or changed pinned input. It does not
+create a replacement database or volume. A retired/foreign lab needs operator
+review, not deletion of its state or a new `start` command.
+
+If the upgraded server cannot start, restore the original browser server:
+
+```bash
+python3 scripts/setup/keycloak_enrollment.py rollback \
+  --state target/keycloak-login-01
+```
+
+Rollback preserves the upgraded container as `<lab-name>-server-enrollment-paused`
+when one exists, starts the original server, and preserves the database and added
+clients. It does not restore a database snapshot, erase client effects or revoke
+Anka grants. An `apply` after a completed rollback with a paused upgraded container
+stops for operator review; it does not silently undo the rollback. Keep all saved
+containers and upgrade files until the issue is understood. An interrupted
+rollback can be repeated. If preparation failed before `plan.json` was written,
+there were no remote mutations; retain the partial directory for review.
+
+This helper is specific to the managed, rootless developer lab. It is not a general
+production Keycloak migrator. It requires the recorded administrator password to
+still be valid. Credential/HTTPS certificate expiry, administrator credential
+rotation, an already-existing holder/resource client, or a new credential CA after
+this upgrade requires a separately reviewed operator change, not weakening TLS.
+
+Keycloak's [mTLS configuration](https://www.keycloak.org/server/mutual-tls) defines
+`request` and dedicated PEM truststores. Its
+[server administration guide](https://www.keycloak.org/docs/latest/server_admin/index.html)
+describes certificate-bound access tokens. The lab keeps its pinned 26.8.1 image;
+this delivery does not silently upgrade the image version.
+
 ## Current hosted boot integration
 
 SU115–HB117 is merged after passing the laptop regression gates. Authenticated
@@ -412,3 +544,67 @@ and [central evidence](docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no 
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.
+
+## Back up the upgraded Keycloak and PostgreSQL lab
+
+Run the operator backup helper from the repository. It preserves running services
+and writes a new private directory outside the checkout:
+
+```bash
+python3 scripts/setup/test_backup_keycloak.py
+python3 scripts/setup/backup_keycloak.py
+```
+
+The default destination is `~/AnkaBackups/keycloak-<UTC timestamp>-<suffix>`.
+Allow several minutes and space for both container images. To use encrypted
+external storage instead, pass `--output` with a **new** directory path there.
+Do not change realm settings, database roles or lab configuration during the run.
+The helper locks against concurrent upgrade operations; it cannot lock out manual
+Keycloak administration. PostgreSQL provides a consistent database dump, but the
+role dump and host configuration are separate captures.
+
+The backup contains:
+
+- `keycloak.dump`: custom-format logical dump of the entire Keycloak database.
+- `postgres-globals.sql`: PostgreSQL roles, including password hashes.
+- `keycloak-lab-state.tar.gz`: the private lab directory, including TLS/CA keys,
+  passwords, original environment, upgraded environment, trust and resource secret.
+- Both pinned images as Docker archives, plus private container/network/volume
+  metadata and a copy of repository operator scripts.
+- `COMPLETE.json`: file hashes and explicit validation/scope metadata.
+- `RECOVERY.txt`: isolated recovery guidance and the container-ID limitation.
+
+A successful backup has `COMPLETE.json` and no `INCOMPLETE` marker. Failure leaves
+private partial files; it never stops or restarts services, restores data, rotates
+credentials or overwrites an existing backup. The destination directory is mode
+0700 and files are mode 0600. **These permissions are not encryption.** Store the
+backup on encrypted storage, copy it to independent storage, and keep it outside
+Git and chat uploads. No password is placed in a shell argument.
+
+Check a completed backup later with:
+
+```bash
+python3 scripts/setup/backup_keycloak.py --verify /absolute/path/to/the/backup
+```
+
+The helper checks the dump header and invokes `pg_restore --list`; checksum
+verification detects changed files. Neither is a full restore drill. Validate
+recovery in a separate empty PostgreSQL instance before relying on the backup.
+Use the saved image, restore globals with a distinct bootstrap administrator, then
+restore the database with `pg_restore --exit-on-error --create`. Never restore or
+use `--clean` against the live lab as a test. Start Keycloak only after restoring
+its database, with its saved upgraded environment/TLS mounts and no realm import.
+
+The existing upgrade plan pins old container IDs and host paths. Recreated
+containers need an explicit operator-reviewed recovery selection; simply copying
+the plan to a new machine will not make `apply` accept them. Automatic recovery
+selection is not implemented by this backup helper. Separate Anka machine,
+credential issuer, provider databases, installed root selections and consumed boot
+attempts are outside this Keycloak-only backup; it is not a coordinated authority
+snapshot or a rollback-protection mechanism.
+
+A realm export alone does not cover the same state. See the official
+[PostgreSQL 17 pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html),
+[global-object backup](https://www.postgresql.org/docs/17/app-pg-dumpall.html),
+[Keycloak export limitations](https://www.keycloak.org/server/importExport), and
+[Podman image archives](https://docs.podman.io/en/latest/markdown/podman-save.1.html).

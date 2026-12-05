@@ -4,6 +4,141 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="hosted-live-connection"></a>
+## Operator connection and runnable live workflow — 2026-12-05
+
+Developer-reported laptop checkpoint: the existing Keycloak upgrade apply/status
+succeeded, PostgreSQL/Keycloak backup completed, and file integrity verified.
+**Full restore drill remains untested.** The existing installation, provider,
+issuer and Keycloak state are retained. No real public enrollment or hosted boot
+success is inferred from these results.
+
+Delivery added `hosted_connection.py`, `operator_selection.py`, `hosted_live.py`,
+a focused Python gate, and explicit reviewed Boot-selection replacement in the
+operator installer. No Rust source, embedded Python worker or Kleis contract was
+changed. No Rust compilation/test or deployed Keycloak operation ran in delivery.
+The original pinned executable must be preserved for this prepared installation.
+
+Delivery validation:
+
+| Gate | Result | Scope |
+|---|---|---|
+| `bash scripts/check-anka110-hosted-live.sh` | 21 passed | 15 connection/runner checks and 6 boot-operator checks |
+| `bash scripts/check-anka110-hosted-boot.sh --python-only` | 44 passed | 9 provider boot-authority, 5 publication, 8 boot-worker, 6 boot-operator and 16 formal-runner checks |
+| Python syntax and shell syntax | Passed | New/changed operator tooling |
+
+These gates overlap in the six boot-operator checks; do not add their totals.
+The 16 formal-runner checks test runner behavior, not a new Kleis proof execution.
+The new connection checks use actual RSA certificates, CSR verification, SQLite
+read-only observations and TLS with distinct provider and credential-issuer CAs.
+They verify acceptance of both selected role and issued machine credentials and
+rejection of a third CA, exact source preservation, exclusive staging, installed
+selection conflict/refusal/retention, existing revocation preservation, changed
+runtime/secret/provider/CA rejection and unsafe input rejection. Orchestration
+failure tests simulate subprocess results; they prove no automatic retry or boot
+grant after incomplete enrollment and retention after an uncertain grant, not
+actual public guest execution.
+
+The [runnable continuation](../SETUP.md#existing-02-live-workflow) drives the real
+public handoff, image selection, explicit boot grant, two distinct public boots
+and optional revoked-run denial on the laptop. Its actual composed result remains
+pending. The full backup restore drill, native/FPGA suppliers and independent
+whole-provider rollback protection remain separate outstanding evidence/work.
+
+## Live Keycloak upgrade configuration accepted; backup tooling — 2026-12-05
+
+The developer reported **39 Python gate checks passed**, followed by successful
+real `keycloak_enrollment.py apply` and `status` on the existing Podman lab. This
+establishes the upgraded container/client configuration and reachable realm, not
+an actual holder-token exchange or Anka enrollment/boot. The fresh `02` provider
+and issuer were previously prepared; keep those and the existing upgrade state.
+
+The separate backup helper passed **13 delivery checks**, covering output content,
+private permissions, checksums, failure without a completion marker, changed state,
+symlink/existing-path refusal, binary subprocess streaming and private error capture.
+Podman/PostgreSQL operations were simulated in those delivery tests. The developer
+subsequently reported a completed real backup and successful file-integrity
+verification on the laptop. No full restore drill has been reported. No Rust
+compilation or test was performed in delivery. The helper reports structural dump
+validation separately from a restore drill.
+
+## Real client mapper diagnostic and exact-setting repair — 2026-12-05
+
+The laptop gate passed **37 Python checks**. Upgrade preparation then succeeded;
+the live apply stopped with `client_mapper_conflict`. The subsequent read-only
+report showed both owned clients present and every selected client field and
+attribute equal. The holder audience mapper had exactly one additional setting,
+`userinfo.token.claim` with the string value `false`; all four previously expected
+configuration values matched and there were no unknown fields or configuration keys.
+
+The request/expected mapper now explicitly includes that setting. Strict equality
+is unchanged. Delivery validation: **39 gate checks passed** (8 existing lab,
+31 upgrade/HTTPS) plus **5 diagnostic checks**. The new regression uses the observed
+mapper representation and proves reconciliation reuses existing clients and the
+resource secret. Hostile variants cover missing, boolean, enabled and extra settings.
+Podman mutations are simulated; no Rust compilation/tests or live upgrade was run
+in delivery. The next laptop operation is `apply`, then `status`, using retained
+state. Actual upgraded-server, holder-token and public boot acceptance remain pending.
+
+## Container environment compatibility repair — 2026-12-05
+
+The developer's continuation verified the existing `setup-enroll-02` draft,
+prepared `setup-provider-02`, provisioned `setup-issuer-02`, and resumed the existing
+Keycloak browser lab. Upgrade preparation then stopped with `environment` before
+writing its plan or making client/container changes. The source parser rejected
+ordinary lowercase container environment identifiers; it now accepts standard
+mixed/lowercase names while retaining duplicate-name and configuration checks.
+
+Delivery validation: **37 Python checks passed** (8 existing lab regressions and
+29 upgrade/transport checks). Both container fixtures now include `container` and
+`PATH`; new checks cover accepted values, empty values, duplicates and malformed
+names. Podman mutations remain simulated. No Rust compilation/tests or live
+Keycloak upgrade was run in delivery. The developer should continue at upgrade
+preparation using the existing fresh issuer; real upgraded-lab and public boot
+acceptance remain pending.
+
+## Local preparation driver and laptop upgrade checks — 2026-12-05
+
+The developer's macOS transcript confirms all **35 Keycloak upgrade Python checks
+passed** (8 existing lab checks plus 27 upgrade/transport checks). The tests simulate
+Podman mutation; their “Pulling” and “Ready” messages are not live lab acceptance.
+
+The subsequent shell sequence created `setup-enroll-02`, then stopped because
+`anka setup` returned its documented **3** (`prepared_not_enrolled`) under `set -e`.
+The pasted block was also corrupted. No later provider/issuer/Keycloak success is
+established by that output. The new explicit operator continuation verifies the
+existing installation through read-only JSON status and handles this expected code.
+It refuses existing downstream state and stops on the first failed provisioning step.
+
+Delivery: **9 driver checks passed** with simulated child commands, including
+expected-exit handling, invalid/duplicate JSON, false authority flags, existing
+state, missing/symlinked inputs and failure at each step. No Rust compilation/tests
+or live provisioning were run. Real public enrollment/boot acceptance remains pending.
+
+<a id="keycloak-enrollment-upgrade"></a>
+## Existing-Keycloak enrollment configuration tooling — 2026-12-05
+
+The supplied archive and realm export show a public browser client only and
+`KC_HTTPS_CLIENT_AUTH=none`. The new explicit operator helper adds the missing
+holder/resource clients and optional client-certificate HTTPS with the selected
+credential CA. It retains the existing database and original server for rollback.
+See the [operator runbook](../KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade).
+
+Delivery validation: **35 Python checks passed** (8 existing Podman-lab regressions,
+27 upgrade/transport checks). These use real OpenSSL certificates and local HTTPS
+with distinct server/credential CAs, plus simulated Podman/Admin mutation and crash
+boundaries. They cover certificate-free browser access, correct/foreign holder
+certificates, client readback, lost create replies, interrupted stop/rename/run,
+rollback, restart, private files, conflicts, redirects and response limits.
+
+**No Rust compilation/tests, Kleis run, live Podman mutation or actual Keycloak
+holder-token exchange was performed for this delivery.** Existing authority
+contracts and embedded runtime sources are unchanged. These checks do not establish
+SU116 enrollment or HB117 guest execution. Both real configuration acceptance and
+the complete public boot/restart/revocation run remain pending. The previous laptop
+runtime results below remain the latest reported Rust evidence.
+
+
 <a id="hb117-delivery"></a>
 <a id="hb117-laptop-validation-after-status-test-correction"></a>
 ## SU116 / HB117 merged implementation and laptop validation — 2026-12-05

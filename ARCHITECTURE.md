@@ -9,6 +9,14 @@ tests, zero failures, 22 ignored, plus focused Rust, Python and compiled CLI che
 pending.** Implementation and regression acceptance do not establish that real run.
 The authoritative commands and limitations are in [SETUP.md](SETUP.md#hosted-boot-runbook),
 and evidence is in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
+**Local deployment prerequisite (2026-12-05):** the supplied browser-lab export
+and startup configuration lacked the holder/resource clients and client-certificate
+trust needed by SU116. An explicit [operator upgrade](KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
+now prepares those settings while preserving the existing realm/database. It stays
+outside setup/boot; no Kernel, identity width, authority or Kleis contract changes
+are made by this delivery. Python regression checks passed; real Podman and public
+boot acceptance still require the developer's run.
+
 Earlier checkpoint sections retain their historical scope; their refusal/pending
 statements describe those earlier revisions, not the new public boot implementation.
 
@@ -6656,3 +6664,29 @@ records exact results. The bounded initial guest must exit 42 in the real public
 boot run. Interactive services and native/FPGA implementations are separate. Python
 models and the passing full library suite do not establish this real execution;
 complete hosted boot requires the actual boot, fresh-process restart and denial evidence.
+
+
+### Existing hosted operator selection and provider trust (2026-12-05)
+
+The operator connection binds the already prepared installation, exact runtime,
+issuer selection, person, provider roles and retained Keycloak upgrade inputs. It
+packages the issuer/handoff/reader/verifier routes as one public selection. Private
+keys and the ordinary introspection secret remain in their existing owner-private
+files. The provider's new client trust bundle contains both the provider role CA
+and machine credential issuer CA; server validation still uses the provider CA and
+exact endpoint pin. TLS acceptance is distinct from role/grant authorization.
+
+A differing installed selection requires its exact observed tree fingerprint.
+Activation retains the old tree and writes the new tree before switching fixed
+paths; an interruption between renames leaves an absent path and fails closed.
+Matching selections preserve permit and revocation state. This is explicit host
+configuration selection, not IE110 identity rotation, re-enrollment, restoration
+of authority or whole-provider rollback protection. Run it without active clients.
+
+The live operator runner uses the pinned executable for offline image preparation,
+then one public live handoff, explicit boot-image selection and boot grant, and
+actual public boot/restart acceptance. It never administers Keycloak, compiles Rust,
+recreates identities or retries an uncertain mutation. Ordinary boot remains the
+existing browser-free machine path and needs no issuer service. These operator
+modules are not embedded runtime suppliers; no runtime or Kleis transition changed.
+[Commands and failure handling](SETUP.md#existing-02-live-workflow).

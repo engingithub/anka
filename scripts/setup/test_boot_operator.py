@@ -55,6 +55,24 @@ class Checks(fixture.Checks):
         with patch.object(os,'geteuid',return_value=501),self.assertRaises(Exception):target.install(self.output)
         self.assertFalse(self.destination.exists())
 
+    def test_operator_explicit_boot_replacement_preserves_previous_images(self):
+        import operator_selection as selections
+        self.stage_boot_selection()
+        with patch.object(os,'geteuid',return_value=0):target.install(self.output)
+        original=selections.tree(self.destination,True)
+        # Simulate a different prior selected runtime, retaining valid stored images.
+        p=ep.parse((self.destination/'boot.json').read_bytes());p['runtime']='f'*64
+        (self.destination/'boot.json').chmod(0o600);(self.destination/'boot.json').write_bytes(ep.canonical(p))
+        previous=selections.tree(self.destination,True);expected=selections.fingerprint(previous)
+        with patch.object(os,'geteuid',return_value=0):
+            with self.assertRaises(selections.Stopped):target.install(self.output,'e'*64)
+            self.assertEqual(selections.tree(self.destination,True),previous)
+            target.install(self.output,expected)
+        self.assertEqual(selections.tree(self.destination,True),original)
+        retired=list(self.destination.parent.glob(self.destination.name+'.retired-*'))
+        self.assertEqual(len(retired),1);self.assertEqual(selections.tree(retired[0],True),previous)
+        self.assertEqual((self.destination/'target/artifact.bytes').stat().st_mode&0o777,0o444)
+
 if __name__=='__main__':
     os.umask(0o077)
     names=[n for n in Checks.__dict__ if n.startswith('test_operator_')]

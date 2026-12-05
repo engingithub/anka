@@ -134,6 +134,14 @@ python3 scripts/enrollment_provider/server.py serve \
   --listen 127.0.0.1 --port 9543 --connections 4096
 ```
 
+For the composed SU116/HB117 local lab, `--ca` must trust both the provider CA
+(administrator/verifier/reader certificates) and the selected credential issuer CA
+(enrolled machine certificate). The provider's server certificate and endpoint pin
+remain unchanged. See [the CA wiring table](../../SETUP.md#prepare-trust-once-then-publish-live-enrollment).
+The [Keycloak operator upgrade](../../KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
+configures only Keycloak's client trust; it does not configure this provider or
+create a local Anka grant.
+
 `init` creates exclusively and never overwrites an existing store. `serve` refuses
 missing/corrupt stores and changed configuration/epoch. A directory lock prevents
 two CLI services from owning the same lane. Startup durably fences pending

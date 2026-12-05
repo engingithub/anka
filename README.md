@@ -27,6 +27,15 @@ exit-42 program; its real boot/restart/revocation run is the immediate completio
 Follow the [current setup and boot runbook](SETUP.md#hosted-boot-runbook), including
 its fresh-installation/runtime-pin requirements and operator prerequisites.
 
+The existing Keycloak enrollment upgrade passed laptop `apply`/`status`. The
+PostgreSQL/Keycloak backup completed and file integrity was verified; a full restore
+drill remains untested. Continue the existing instance 02 with the
+[operator connection and runnable live workflow](SETUP.md#existing-02-live-workflow).
+It preserves the existing identities, requires an exact fingerprint for explicit
+selection replacement, and connects provider client trust to the issued machine
+credential. No Rust rebuild is needed: keep the executable pinned by the draft.
+Real public enrollment/boot acceptance remains pending.
+
 ## Why Anka64 matters
 
 The project's hypothesis is that inherited complexity can be removed rather
