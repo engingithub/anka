@@ -4,13 +4,13 @@ use std::path::{Path, PathBuf};
 #[cfg(unix)]
 mod hosted {
     use super::*;
-    use crate::anka64::boot_readiness::hosted::{capture, Signals};
+    use crate::anka64::boot_readiness::hosted::{capture, capture_dialogue, Signals};
     use std::io::Read;
     use std::os::unix::ffi::OsStrExt;
     use std::process::Command;
     use std::time::{Duration, Instant};
     const BOOTSTRAP: &str = include_str!("../../scripts/setup/bootstrap.py");
-    const SOURCES: [&str; 9] = [
+    const SOURCES: [&str; 10] = [
         include_str!("../../scripts/keycloak/preflight.py"),
         include_str!("../../scripts/setup/hosted.py"),
         include_str!("../../scripts/setup/login.py"),
@@ -20,6 +20,7 @@ mod hosted {
         include_str!("../../scripts/enrollment_provider/common.py"),
         include_str!("../../scripts/setup/handoff.py"),
         include_str!("../../scripts/setup/holder_login.py"),
+        include_str!("../../scripts/setup/enrollment_pipe.py"),
     ];
     fn hex(source: &str) -> String {
         use std::fmt::Write;
@@ -99,13 +100,24 @@ mod hosted {
         let mut command = Command::new(&o.python);
         command.env_clear().env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin").env("OPENSSL_CONF", "/dev/null")
             .arg("-I").arg("-B").arg("-c").arg(BOOTSTRAP);
+        if o.mode==5 {command.arg("--private-setup-pipe-v1");}
         for source in SOURCES { command.arg(hex(source)); }
         // Desktop session routing for the system browser; no proxy, BROWSER,
         // PYTHONPATH or trust override is inherited.
         for key in ["HOME", "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"] {
             if let Some(value) = std::env::var_os(key) { command.env(key, value); }
         }
-        let reply = capture(command, &raw, 8+raw.len()+PAYLOAD, deadline)?;
+        let reply = if o.mode==5 {
+            use crate::anka64::installation_enrollment::setup_bridge::Exchange;
+            let mut exchange=Exchange::new(nonce)?;
+            capture_dialogue(command,&raw,deadline,|frame| {
+                if frame.starts_with(b"SU110R1\0") {
+                    let result=decode(&raw,frame)?;
+                    if result.status!=0 && (result.status!=9 || !exchange.complete()) {return Err(());}
+                    Ok(None)
+                } else {let answer=exchange.packet(frame)?;Ok(Some((answer,exchange.complete())))}
+            })?
+        } else {capture(command, &raw, 8+raw.len()+PAYLOAD, deadline)?};
         if Instant::now() >= deadline { return Err(()); }
         let value = decode(&raw, &reply)?;
         let wrong_mode = match o.mode {
@@ -169,7 +181,7 @@ mod hosted {
             for status in 5..=8 { let mut v=r.clone();v[8+q.len()]=status;assert_eq!(decode(&q,&v).unwrap().status,status as u64); }
         }
         #[test] fn su113_private_handoff_has_no_public_authority_options() {
-            assert_eq!(SOURCES.len(),9);
+            assert_eq!(SOURCES.len(),10);
             assert!(SOURCES[7].contains("class Proposal:"));
             assert!(SOURCES[7].contains("source._handoff_window"));
             for args in [vec!["handoff","--token","saved"],vec!["enroll","--token","saved"],vec!["enroll","--handoff","saved"],vec!["enroll","--provider","saved"]] {
@@ -200,7 +212,7 @@ fn help() {
         Defaults to your user installation directory; existing state is inspected, never overwritten.\n\
         login uses the operator-installed deployment and your browser (PKCE); no token files.\n\
         enroll performs fresh login and selected reference issuance; reconcile reads a retained outcome with fresh login.\n\
-        handoff adds holder-token acquisition and phase-zero inspection; it does not enroll.\n\
+        handoff carries the live proposal into Rust enrollment; missing local authority closes it without publication.\n\
         status is offline and read-only. An issuance intent is never an instruction to retry.\n\
         Local preparation reports prepared_not_enrolled; login reports authenticated_not_enrolled. Both remain unenrolled.\n\
         Exit 3: local identity prepared/verified but setup is incomplete. Exit 1: refused or unavailable.");
@@ -215,7 +227,7 @@ pub fn command(args: &[String]) -> i32 {
             let result=hosted::run(&o); let (status, why)=match result {Ok(e)=>(e.status,reason(e.reason)),Err(())=>(0,"supervisor_failed")};
             let label=match status {0=>"refused",4=>"authenticated_not_enrolled",5=>"credential_candidate_not_enrolled",6=>"issuer_outcome_retained",7=>"issuer_reservation_fenced",8=>"issuer_outcome_unknown",9=>"handoff_checked_not_enrolled",_=>"prepared_not_enrolled"};
             if o.json {
-                println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":false,\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else {"production_suppliers_unavailable"}, status>=4);
+                println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":false,\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else if status==9 {"local_enrollment_authority_unavailable"} else {"production_suppliers_unavailable"}, status>=4);
             } else if status==0 {
                 eprintln!("Setup stopped: {why}. Existing installation material was not intentionally replaced. Preserve incomplete state for inspection.");
             } else if status>=5 {

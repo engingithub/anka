@@ -357,7 +357,7 @@ broad guest compiler enrichment remains after boot completion.
 All nine existing-Keycloak/issuer cases passed after the 125-check Python gate.
 See [real evidence and remaining boundaries](docs/ACCEPTANCE.md#su112-real-acceptance).
 The private SU113 adapter is accepted and merged. The ordinary-client refinement
-registers acquisition and phase-zero inspection; private Rust/BR110 integration
+registers acquisition and private Rust owner import; BR110 inventory integration
 and separately authorized IE110/EP110 publication remain pending.
 `anka setup enroll --directory PATH` performs fresh browser login and one bounded
 reserve/issue/take sequence. It does not consume an earlier `setup login` result.
@@ -797,7 +797,7 @@ This implements the in-process boundary covered by the accepted handoff contract
 `handoff.Adapter` is passed by trusted code to `enrollment.Continuation`; it is not
 a CLI option, JSON verdict, plugin path or token-file loader. `anka setup enroll`
 still performs SU112 only. The [ordinary-client refinement](#hosted-holder-acquisition)
-registers fixed acquisition and phase-zero inspection via `anka setup handoff`.
+registers fixed acquisition and a private Rust owner exchange via `anka setup handoff`.
 Neither command publishes enrollment; a production enrollment consumer is pending.
 
 ### Live operation and lifetime
@@ -831,10 +831,10 @@ Neither command publishes enrollment; a production enrollment consumer is pendin
    preserves the retained issuer effect and the terminal issuance intent.
 
 The consumer receives no IE110 approval, journal, checkpoint, enrollment permit,
-independence assertion or boot grant. This slice uses a Python private proposal
-lease and the shared IE110/EP110 record grammar; it does not wire that lease into
-the Rust IE110 owner/publication lane. That later bridge must preserve the complete
-binding and lifetime rather than truncate handles or call a fresh-budget constructor.
+independence assertion or boot grant. The original slice used a Python private
+proposal lease and the shared IE110/EP110 record grammar. The current
+[private Rust continuation](#private-rust-continuation) imports the exact live
+owner without truncation or a fresh budget. Authorized publication remains pending.
 
 ### Input bundle and trusted route
 
@@ -888,17 +888,18 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
 
 The script discovers exactly eleven setup Rust tests, runs them, builds the release
 binary and runs seven compiled CLI checks. Delivery did not run these commands.
-The preceding revision's ten Rust/six CLI checks passed on the laptop and merged;
-that evidence does not substitute for testing this revision.
+The developer subsequently passed all eleven Rust/seven CLI checks and confirmed
+merge. The newer continuation has its own gate below; earlier acceptance does not
+substitute for testing it.
 The accepted Kleis files and formal runner are unchanged; the long Kleis gate need
 not be repeated just for this runtime update.
 
 ### Next integration
 
-Connect the private proposal to the supervised Rust IE110 continuation and derive
-BR110's inventory without resetting/truncating the original binding, clocks or
-budget. Obtain separate local enrollment approval and an authenticated current
-checkpoint, durably journal the exact intent, then perform EP110 reserve/commit.
+The private proposal now reaches a supervised Rust IE110 owner. Next derive
+BR110's actual inventory, obtain separate authenticated local enrollment approval
+and a current independent checkpoint, durably journal the exact intent, then
+perform EP110 reserve/commit without resetting the original binding, clocks or work.
 Real existing-Keycloak acceptance precedes production enablement. Independent
 rollback/epoch recovery, one-use boot-attempt consumption and final admission then
 lead to the first hosted guest boot. The fixed inspector below is not this
@@ -933,9 +934,11 @@ status cannot resume that proposal.
    original machine key. Verify its ID signature/nonce/fresh authentication/same
    person, then independently verify its access signature, issuer/client/audience,
    certificate binding and current correlated introspection in SU113.
-6. Inspect the exact private proposal once. The Rust setup wrapper receives only
-   a bounded, request-echoed non-authorizing status; it does not receive a live
-   Rust IE110 owner. Close all private continuation state on success or failure.
+6. Pass the exact private proposal through the supervised Rust dialogue described
+   below. Rust imports the actual IE110 owner; Python reinspects inputs after the
+   acknowledgement and both ends retain the original work/lifetime bounds. With
+   no local approval supplier, Rust closes the owner without staging/publication.
+   Close all private continuation state on success or failure.
 
 The additional authorization exists to bind access evidence to the newly issued
 certificate, not because boot is slow or repeated authentication prevents
@@ -1013,3 +1016,95 @@ Do not run this against `target/setup-enroll-01` from the completed/revoked SU11
 acceptance. This revision does not provide automatic selection rotation or recover
 a consumed handoff. The immediate developer step is the Python/Rust gates above;
 real deployment acceptance remains a separate checkpoint.
+
+
+<a id="private-rust-continuation"></a>
+## Private Rust enrollment continuation
+
+This implementation closes the live Python-to-Rust owner boundary. It does **not**
+complete enrollment or boot. `anka setup handoff` still exits 3 with
+`handoff_checked_not_enrolled`; its JSON reason is
+`local_enrollment_authority_unavailable`. An exact typed proposal was checked,
+but current separately authenticated local approval was unavailable. The command
+uses IE110's real missing-approval transition, which closes without staging or
+publishing. A login, certificate, policy hash or public report never supplies that approval.
+
+The embedded worker sends two fixed 640-byte snapshots in a bounded private
+framed dialogue. The initial snapshot contains the exact configuration/intent,
+four complete 256-bit identifiers, original start/deadline/high-water clocks,
+wall floor, expiry ceiling, size and remaining work. Rust imports these into the
+existing IE110 `Owner`; it does not call the fresh-owner constructor. Local
+legacy numeric bindings retain their checked encoding; a full-width identifier
+cannot silently truncate into the older hosted observation request.
+
+Rust charges the initial import reservation and echoes the exact snapshot plus
+remaining work. Python accounts for that charge, reinspects the live files and
+evidence, spends its next inspection charge and sends the second snapshot. Rust
+accepts only unchanged scope and nonincreasing work/deadline/expiry, then charges
+the missing-approval transition. Python accounts for that charge and requires
+real parent EOF before its final source recheck and result. No worker result may
+claim success before this exchange completed. Truncation, tails, changed scope,
+clock rollback, deadline exhaustion, work refill, replay, cancellation or child
+failure close the operation. The supervisor kills its process group on exit.
+
+Monotonic coordinates use explicit little-endian microseconds; deadlines round
+down and observations round up. They remain private observations from the trusted
+hosted worker, not proof supplied by an external caller. The source lease is
+checked throughout; this bridge must not be extended into publication without
+current approval and supplier freshness checks at the actual effect boundary.
+No raw token, private key, certificate or reusable approval travels in this exchange.
+
+From the checkout, on either supported hosted platform:
+
+```bash
+bash scripts/check-anka110-setup-continuation.sh --python-only
+# Developer laptop: builds and runs Rust, then compiled CLI checks.
+bash scripts/check-anka110-setup-continuation.sh --rust
+```
+
+The Python gate runs **229 checks**: 214 accepted regressions plus 15 private-pipe
+checks with real crypto/TLS/SQLite fixtures and a simulated protocol peer. These
+are not executions of the Rust bridge. The Rust gate discovers/runs 28 IE110
+regressions, eight bridge tests, six duplex-process tests, eleven setup tests,
+then builds the binary and runs seven compiled CLI checks. Delivery does not run
+Rust compilation/tests. Real deployed-Keycloak continuation acceptance is pending.
+The Kleis files are unchanged; no repeated long formal run is needed for this slice.
+
+Next: authenticated local approval, independent current checkpoint and durable
+journal, authorized EP110 publication, BR110 inventory, then independently retained
+recovery/epoch state, one-use boot attempts and final guest admission. Preserve
+completed/revoked acceptance installations and issuers; this gate does not reset them.
+
+<a id="hosted-and-native-platforms"></a>
+## Hosted Linux/macOS and future native FPGA boot
+
+Hosted boot is required on **Linux and macOS**. Current setup uses Python 3.9+,
+OpenSSL/compatible LibreSSL, Unix process groups/private pipes and a desktop
+browser. Linux uses `/etc/anka64/setup`, `/etc/anka64/enrollment` and
+`/usr/bin/xdg-open`; macOS uses the corresponding `Anka64` directories beneath
+`/Library/Application Support` and `/usr/bin/open`. Ordinary setup cannot override
+installed trust. Explicit operator installation requires the host's administrative
+privilege. A headless browser flow and distributable dependency packaging remain
+separate work; this change does not silently assume either exists.
+
+The new Python checks run on Linux in delivery. macOS and Rust acceptance for this
+revision remain laptop work. Neither result alone establishes complete hosted boot.
+
+Future native FPGA boot, including direct network communication, must replace the
+hosted suppliers rather than require the guest compiler to build Python or TLS:
+
+| Boundary | Hosted implementation | Native FPGA requirement |
+|---|---|---|
+| Bootstrap and trust | Installed runtime and protected operator-selected files | Authenticated initial code/trust selection before guest admission |
+| Identity and crypto | Python/OpenSSL, protected key files, TLS client | Protected key custody, entropy and a trusted bounded crypto/identity/network stack |
+| Time and freshness | Host monotonic/wall clocks and checked expiry | Explicit trusted time/rollback assumptions; missing freshness denies boot |
+| Durable authority | Separately authenticated provider/epoch/journal services | Independently retained enrollment and one-use attempt state; local flash alone is not rollback protection |
+| Execution | Rust reference machine and fabric checks | Equivalent final read/execute admission enforced by the native capability fabric |
+
+The local pipe protocol is **not** a network API. Network/FPGA transport must
+authenticate endpoints, bind every request to its exact owner/action, bound work
+and time, and preserve replay/crash/uncertain-outcome rules. A trusted bootstrap
+processor or hardware-supported service is a possible implementation; the board
+and partition are not selected here. Remote TLS storage remains separately planned.
+Keycloak remains externally administered on every platform. Setup and boot use
+ordinary authorized client operations and enforce Anka's own local grants.

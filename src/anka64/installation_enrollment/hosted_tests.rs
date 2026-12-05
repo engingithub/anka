@@ -40,7 +40,7 @@ fn ie110_hosted_arguments_and_request_bind_all_private_correlation() {
     assert!(Options::parse(&args).is_some());
     for end in 0..args.len(){assert!(Options::parse(&args[..end]).is_none());}
     let mut more=args.clone();more.push("private-do-not-echo".into());assert!(Options::parse(&more).is_none());
-    let b=Binding {session:[6;32],owner:1,incarnation:2,query:3,installation:[1;32],platform:1};
+    let b=Binding {session:[6;32],owner:local_handle(1),incarnation:local_handle(2),query:local_handle(3),installation:[1;32],platform:1};
     let q=request(&options(),Path::new("/private/anka with spaces"),Some(&b),[8;32]).unwrap();
     assert_eq!(&q[40..72],&[6;32]);assert_eq!(&q[72..104],&[9;32]);assert_eq!(&q[104..136],&[8;32]);
     assert!(q.ends_with(b"/private/anka with spaces"));

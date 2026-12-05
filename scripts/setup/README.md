@@ -45,8 +45,8 @@ permission, while `setup reconcile` makes a fresh read-only outcome query.
 Neither command administers Keycloak or grants installation/boot authority.
 All nine [real existing-Keycloak/issuer cases](../../docs/ACCEPTANCE.md#su112-real-acceptance)
 passed on the laptop after the 125-check Python gate. The completed issuer instance
-has issue/read permissions revoked; preserve its state. The next boundary is the
-the private Rust/BR110 enrollment continuation and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
+has issue/read permissions revoked; preserve its state. The next boundary is authenticated local enrollment approval, BR110 inventory
+and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
 
 
 Runtime modules added for issuance:
@@ -62,7 +62,8 @@ Runtime modules added for issuance:
   It never calls Keycloak administration. Root installs public selection separately;
   the ordinary setup worker never receives the issuer CA private key.
 
-The compiled worker embeds six modules. No checkout imports, saved public login
+The compiled worker now embeds ten modules (including the private handoff and
+`enrollment_pipe.py`); earlier SU112 used six. No checkout imports, saved public login
 reports, user-supplied issuer profiles or environment-selected trust are accepted.
 
 The Python 3.9 compatibility repair replaces unsupported `Path.stat` keyword calls
@@ -101,26 +102,23 @@ loading `login`. Two subprocess regressions run with a minimal environment from 
 unrelated working directory, so earlier test imports cannot hide this dependency.
 The negative CLI check also rejects a traceback masquerading as a normal refusal.
 
-## SU113 hosted handoff
+## SU113 hosted handoff and Rust continuation
 
-The original formal/runtime slice is accepted on the laptop and merged. The
-[setup runbook](../../SETUP.md#hosted-holder-acquisition) now documents the fixed
-ordinary-client PKCE/mTLS supplier, phase-zero inspection command and explicit
-operator route tooling. The code authorizes through existing browser SSO before
-issuance, then redeems with the actual issued certificate. It asks for credentials
-once; it never creates a realm, changes Keycloak policy or uses an administrator.
+The ordinary-client refinement is merged after laptop acceptance (214 Python,
+eleven focused Rust, release build and seven CLI checks). The new private
+Python/Rust exchange transfers the exact proposal into the IE110 owner and closes
+without publication when local approval is absent. It adds no interactive login,
+Keycloak administration, enrollment grant or boot authority.
 
-Run `bash scripts/check-anka110-setup-handoff.sh --python-only` from the repository
-root. `--rust` is laptop-only: eleven focused tests, a release build and seven
-compiled CLI tests. See [central evidence](../../docs/ACCEPTANCE.md#su113-formal)
-for exact validation scope. The Kleis pair is unchanged. Public reports never
-become enrollment grants; the private Rust/BR110/provider publication connection
-and real existing-Keycloak acceptance remain outstanding.
+Use the [canonical continuation runbook](../../SETUP.md#private-rust-continuation)
+and [central acceptance record](../../docs/ACCEPTANCE.md#su113-rust-continuation).
+`check-anka110-setup-continuation.sh --python-only` runs 229 checks;
+`--rust` is the developer's separate gate. Hosted Linux and macOS use the same
+protocol; [native FPGA suppliers](../../SETUP.md#hosted-and-native-platforms) remain planned.
 
-`holder_login.py` is embedded, with fixed supplier and consumer registration.
-`handoff_operator.py stage/install` validates and installs reviewed profiles
-without network access. No runtime option accepts a token, provider URL, arbitrary
-callback, secret, verified flag or saved proposal. `handoff.py` retains the exact
-in-process lease; `enrollment_common` is embedded rather than imported from a
-checkout. The final Rust reply is a non-authorizing status, not a transferred
-IE110 owner or live proposal.
+`enrollment_pipe.py` is selected only by the embedded Rust bootstrap for handoff.
+It sends fixed-size, nonce-bound proposals over private pipes, reinspects inputs
+after acknowledgement, accounts for Rust work charges and requires EOF before
+its final report. No runtime argument can load a saved proposal or callback.
+`holder_login.py` retains the one-interactive-login PKCE/mTLS flow;
+`handoff_operator.py` stages/installs operator-reviewed routes without network I/O.

@@ -14,6 +14,7 @@ import struct
 import subprocess
 import sys
 
+HANDOFF_CONSUMER = None  # Filled only by the embedded private duplex entry.
 QMAGIC = b'SU110Q1\0'
 RMAGIC = b'SU110R1\0'
 LIMIT = 16384
@@ -225,7 +226,7 @@ def execute(raw):
         final_check = None
         if mode == 5:
             from holder_login import run
-            value, final_check, status = run(directory,runtime_hash,tool,runtime)
+            value, final_check, status = run(directory,runtime_hash,tool,runtime,HANDOFF_CONSUMER)
         elif mode in (3,4):
             from enrollment import run
             value, final_check, status = run(directory,runtime_hash,tool,mode==4)

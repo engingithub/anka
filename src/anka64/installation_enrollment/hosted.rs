@@ -30,7 +30,7 @@ fn sample(start:Instant) -> Result<Now,()> {
 }
 fn request(o:&Options,runtime:&Path,b:Option<&Binding>,binding:Digest)->Result<Vec<u8>,()> {
     let mut raw=b"IE110Q1\0".to_vec();
-    let words=b.map(|x| [1,x.owner,x.incarnation,x.query]).unwrap_or([0;4]);
+    let words=match b {Some(x)=>x.legacy_words().ok_or(())?,None=>[0;4]};
     for n in words {raw.extend(n.to_le_bytes());}
     raw.extend(b.map(|x| x.session).unwrap_or(ZERO)); raw.extend(o.pin);raw.extend(binding);
     for path in [o.candidate.as_path(),runtime] {

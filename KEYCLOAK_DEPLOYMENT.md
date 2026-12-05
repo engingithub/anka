@@ -388,17 +388,16 @@ creates local reference PKI and an empty EP110 database; it makes no Keycloak ca
 
 ## SU113 runtime boundary
 
-SU113 is accepted and merged: 124 positive/124 hostile formal checks, 183 Python
-checks, ten focused Rust tests, release build and six compiled CLI checks on the
-laptop. The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition) now
-registers PKCE/mTLS acquisition and a fixed phase-zero inspector through
-`anka setup handoff`. It uses one interactive sign-in and an additional
-noninteractive code authorization, not repeated credential prompts. The original
-clock/work and exact live certificate/person/binding remain required.
+The ordinary-client refinement is merged after 214 Python checks, eleven focused
+Rust tests, a release build and seven CLI checks on the developer laptop. One
+interactive sign-in is followed by silent SSO authorization and redemption with
+the actual issued certificate; no Keycloak administration is involved.
 
-The command reports `handoff_checked_not_enrolled` (exit 3). The private proposal
-is not yet a Rust IE110 owner, local approval or provider publication. Its new
-laptop/real-Keycloak acceptance remains pending. No boot authority or Keycloak
-administration is introduced. Preserve accepted/revoked lab state. The next
-connection is the supervised Rust/BR110 continuation and separately authorized
-EP110 publication; independent recovery/boot-attempt/final admission follow.
+The new [private Rust continuation](SETUP.md#private-rust-continuation) preserves
+the complete live binding, clocks and remaining work in an IE110 owner. It closes
+that owner on absent local approval and reports `handoff_checked_not_enrolled`
+(exit 3). It does not infer an enrollment grant from identity or a policy hash.
+Separate current approval/checkpoint/journal, authorized EP110 publication and
+BR110 inventory remain to be connected. Real SU113 acceptance is still pending;
+preserve earlier accepted/revoked state. Hosted Linux/macOS and future native FPGA
+supplier obligations are in [the platform plan](SETUP.md#hosted-and-native-platforms).

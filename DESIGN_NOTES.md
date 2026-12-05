@@ -1,12 +1,12 @@
 # Design Notes
 
-> Current setup checkpoint: SU112 and SU113 are merged to `main`, confirmed by
-> the developer. SU113 passed 124 positive/124 hostile Kleis checks, 183 Python
-> checks, ten focused Rust tests, a release build and six compiled CLI checks.
-> The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition) now registers
-> a concrete PKCE/mTLS supplier and phase-zero consumer in `anka setup handoff`.
-> It does not publish enrollment or grant boot. New laptop and real-Keycloak
-> acceptance remain pending. Setup and boot do not administer Keycloak.
+> Current setup checkpoint: the ordinary-client SU113 refinement is merged,
+> confirmed by the developer after 214 Python checks, eleven focused Rust tests,
+> a release build and seven compiled CLI checks. The new
+> [private Rust continuation](SETUP.md#private-rust-continuation) imports the live
+> owner and closes it when local enrollment approval is absent. Its Rust and real
+> Keycloak acceptance remain pending. No enrollment publication or boot is enabled.
+> Hosted Linux and macOS share the protocol; native FPGA suppliers remain planned.
 
 Architectural decisions, alternatives considered, rejected assumptions,
 deferred changes, and reasoning about why we chose not to act.
@@ -20138,11 +20138,28 @@ Current introspection and local authorization checks, not repeated logins, addre
 revocation. Normal boot is planned to use enrolled machine identity; personal
 sign-in belongs to setup/recovery or an explicit user-presence policy.
 
-The Rust setup wrapper reports phase-zero inspection only; the Python proposal
-is not yet transferred into the Rust IE110 owner. The next bounded connection is
-that private continuation plus BR110 inventory, separate local approval/current
-checkpoint/journal and EP110 publication. Then complete independently retained
-rollback/epoch recovery, one-use boot attempts and final executable admission to
-a running guest. Remote TLS storage, native/FPGA bootstrap, warning cleanup and
-compiler enrichment do not expand this first hosted-boot milestone. Preserve the
+The private Rust continuation now imports the actual IE110 owner with all four
+full-width bindings, original clock bounds and remaining work. Both ends charge
+work and recheck the live source; cancellation or malformed framing closes the
+owner. Missing local approval invokes IE110's real denial transition, without
+staging or publishing. The public result remains `handoff_checked_not_enrolled`.
+
+Next connect authenticated local approval, a current independent checkpoint and
+durable journal to EP110 publication, and derive BR110's actual readiness inventory.
+Then finish independent rollback/epoch recovery, one-use boot attempts and final
+executable admission to a running guest. These are still substantive implementation
+and acceptance tasks; this delivery does not complete enrollment. Preserve the
 completed/revoked SU112 instance; no automatic trust rotation or state reset.
+
+Hosted boot must work on Linux and macOS. Unix process supervision, Python,
+OpenSSL, host files and desktop browser routing belong to the hosted adapter.
+A future native FPGA boot must instead provide authenticated bootstrap code and
+trust selection, protected key custody, entropy, trustworthy time/rollback bounds,
+network/TLS and identity verification, independent durable enrollment/attempt
+services, and final capability-fabric admission before guest execution. It must
+not depend on the guest compiler, a Unix filesystem or a host Python interpreter.
+The private pipe format is a local transport, not an authenticated network protocol.
+Direct network/FPGA deployment needs an authenticated bounded transport and native
+suppliers preserving the same authority, expiry, replay and crash invariants.
+No deployment gives Anka64 Keycloak administrator rights or control over its policy.
+See [platform boundaries](SETUP.md#hosted-and-native-platforms).

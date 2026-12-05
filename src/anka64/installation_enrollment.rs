@@ -3,6 +3,7 @@
 #![allow(dead_code)] // Reference transitions await concrete trusted providers.
 mod types;
 mod owner;
+#[cfg(unix)] pub(in crate::anka64) mod setup_bridge;
 #[cfg(unix)] mod hosted;
 #[cfg(unix)] mod provider;
 struct Report { reason: &'static str, candidate: bool, identity: bool, remaining: u64 }

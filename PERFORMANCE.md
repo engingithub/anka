@@ -671,3 +671,14 @@ separately. Do not relax original deadlines or repeat logins as a latency workar
 No new Xcode capture, full Rust-suite run or speedup is claimed. New Rust and real
 Keycloak validation remain for the laptop; correctness tests are not performance
 measurements. Enrollment publication and hosted boot remain the bounded next work.
+
+
+## Private setup continuation scope
+
+The SU113 private Rust owner exchange adds bounded supervision and correlation,
+not a measured performance optimization. Its Linux Python regression evidence
+and pending laptop Rust/macOS/real-Keycloak acceptance are tracked in
+[the acceptance index](docs/ACCEPTANCE.md#su113-rust-continuation). No new Xcode
+trace, latency comparison, full Rust suite or hardware cost result is claimed.
+Hosted Linux and macOS are both required; native FPGA supplier costs must be
+measured separately against [the platform plan](SETUP.md#hosted-and-native-platforms).

@@ -57,8 +57,28 @@ impl Intent {
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct Binding {
-    pub session: Digest, pub owner: u64, pub incarnation: u64, pub query: u64,
+    pub session: Digest, pub owner: Digest, pub incarnation: Digest, pub query: Digest,
     pub installation: Digest, pub platform: u64,
+}
+impl Binding {
+    pub fn valid(&self) -> bool {
+        self.platform == 1 && [self.session,self.owner,self.incarnation,self.query,self.installation]
+            .iter().all(|d| *d != ZERO)
+    }
+    /// Legacy observation protocol accepts only locally allocated numeric handles.
+    /// Imported full-width setup identifiers must never be truncated into this ABI.
+    pub fn legacy_words(&self) -> Option<[u64; 4]> {
+        let mut result = [1,0,0,0];
+        for (i,d) in [self.owner,self.incarnation,self.query].iter().enumerate() {
+            if d[8..].iter().any(|b| *b != 0) { return None; }
+            result[i+1] = u64::from_le_bytes(d[..8].try_into().ok()?);
+            if result[i+1] == 0 { return None; }
+        }
+        Some(result)
+    }
+}
+pub(super) fn local_handle(value: u64) -> Digest {
+    let mut out = ZERO; out[..8].copy_from_slice(&value.to_le_bytes()); out
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Now { pub tick: u64, pub wall: u64 }
@@ -71,7 +91,7 @@ pub(super) fn fresh(observed: u64, until: u64, age: u64, wall: u64) -> bool {
 #[derive(Clone, Debug)]
 pub(super) struct InitialPermit {
     pub root: Digest, pub installation: Digest, pub person: Digest, pub policy: Digest,
-    pub query: u64, pub observed_wall: u64, pub first: u64, pub until: u64,
+    pub query: Digest, pub observed_wall: u64, pub first: u64, pub until: u64,
     pub person_kind: u64, pub selected: Verdict, pub identity: Verdict,
     pub possession: Verdict, pub identity_current: Verdict, pub enroll: bool,
     pub authentic: Verdict, pub current: Verdict,

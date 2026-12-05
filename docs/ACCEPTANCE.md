@@ -9,7 +9,7 @@ are not additive. A documentation update does not rerun tests or establish a mer
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
 | SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is confirmed by the developer. |
-| SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement: 214 Python checks passed in delivery; see below. | New Rust/real-Keycloak acceptance, private Rust/BR110 continuation and authorized provider publication pending; no enrollment or boot. |
+| SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement accepted and merged: 214 Python, eleven Rust, release build and seven CLI checks on laptop. New continuation: 229 Python checks in Linux delivery; see below. | New Rust and real-Keycloak acceptance, BR110 inventory and authorized provider publication pending; no enrollment or boot. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
@@ -135,15 +135,36 @@ introspection, input replacement, deadlines, single-use terminal behavior and
 exclusive/redacted operator provisioning. An SSO interaction error stops before
 issuance; no repeated login fallback exists.
 
-No Rust compilation or tests were run for this revision in delivery. The laptop
-gate now expects **eleven focused Rust tests, a release build and seven CLI checks**.
-Real deployed-Keycloak SU113 acceptance is still pending. The exact private proposal
-is inspected inside Python; Rust receives only the non-authorizing result status.
-The Rust IE110 owner/BR110 continuation, separate approval/journal/checkpoint and
-EP110 publication are not yet connected. No independent rollback, boot authority,
-full-suite or new performance result is claimed. The earlier real nine-case SU112
-acceptance remains unchanged. The Kleis files are unchanged and need no repeated
-long run for this runtime refinement. See [runbook](../SETUP.md#hosted-holder-acquisition).
+The developer subsequently passed all 214 Python checks, eleven focused Rust tests,
+a release build and seven compiled CLI checks and confirmed merge to `main`.
+Real deployed-Keycloak SU113 acceptance remains pending. That revision inspected
+the private proposal inside Python and returned only a status to Rust. The next
+boundary is implemented below; historical SU112 acceptance is unchanged.
+
+<a id="su113-rust-continuation"></a>
+## SU113 private Rust owner continuation — implementation, acceptance pending
+
+The supervised exchange imports the exact live IE110 owner, preserves full binding
+and original budget/lifetime, reinspects the source after acknowledgement, charges
+both sides' work and closes on absent local approval. It does not create approval,
+checkpoint, journal, provider publication, BR110 inventory or boot authority.
+
+Delivery validation: **229 Python checks passed on Linux** (214 regressions +
+15 new private-protocol checks). The new tests use actual RSA/TLS/SQLite fixtures
+with a simulated Rust protocol peer; they do not execute Rust. Python 3.9 syntax
+compatibility is checked, not execution under that version in delivery.
+
+**No Rust compilation or Rust tests were run in delivery.** The laptop gate expects
+28 IE110 regressions, eight new bridge tests, six new duplex tests, eleven setup
+tests, a release build and seven CLI checks. Cross-process tests cover fragmentation,
+EOF/tails, child failure and deadline termination. New real-Keycloak and macOS
+acceptance remain pending; no full Rust suite or performance improvement is claimed.
+The unchanged Kleis pair retains its prior 124 positive/124 hostile laptop evidence.
+
+Run [the continuation gate](../SETUP.md#private-rust-continuation). Hosted Linux and
+macOS are required; native FPGA/network suppliers remain future work under the
+[same boot guarantees](../SETUP.md#hosted-and-native-platforms). Earlier accepted or
+revoked lab state must be preserved. This source update is not recorded as merged.
 
 <a id="su112-real-acceptance"></a>
 ## SU112 real existing-Keycloak/issuer acceptance — 2026-12-04

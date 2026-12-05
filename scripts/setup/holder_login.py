@@ -100,15 +100,15 @@ class Consumer:
         # No retained proposal, permission, journal or provider effect.
 
 class Adapter(h.Adapter):
-    def __init__(self, runtime): super().__init__(Supplier(), Consumer(), runtime=runtime)
+    def __init__(self, runtime, consumer=None): super().__init__(Supplier(), Consumer() if consumer is None else consumer, runtime=runtime)
     def preflight(self, *args):
         super().preflight(*args); self.supplier.configure(self.route)
     def authorization_ready(self, source): self.supplier.prepare(source)
     def close(self): self.supplier.close()
 
-def run(directory, runtime_hash, tool, runtime):
+def run(directory, runtime_hash, tool, runtime, consumer=None):
     import enrollment
-    adapter = Adapter(runtime); continuation = enrollment.Continuation(handoff=adapter)
+    adapter = Adapter(runtime, consumer); continuation = enrollment.Continuation(handoff=adapter)
     try:
         value, check = login.login(directory, runtime_hash, tool, continuation)
         w.need(adapter.used and adapter.consumer.checked, 18)

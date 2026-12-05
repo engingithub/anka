@@ -158,3 +158,9 @@ Hosted SU112 setup issuance is now accepted by the focused laptop gates and merg
 [the evidence index](../../../docs/ACCEPTANCE.md#su112-laptop-acceptance) records its scope.
 All nine [real existing-Keycloak/issuer cases](../../../docs/ACCEPTANCE.md#su112-real-acceptance)
 passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
+
+
+The private setup continuation now reaches a Rust enrollment owner and closes
+without publication when local approval is absent. It does not admit guest code.
+Hosted Linux/macOS dependencies and future native FPGA bootstrap suppliers are
+kept outside guest compiler responsibilities; see [the platform boundary](../../../SETUP.md#hosted-and-native-platforms).

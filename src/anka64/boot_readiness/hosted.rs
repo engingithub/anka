@@ -272,3 +272,78 @@ fn probe(worker: &mut Worker, options: &Options, runtime: &Path, binding: Digest
 #[cfg(test)]
 #[path = "hosted_tests.rs"]
 mod tests;
+
+/// One supervised duplex setup exchange. Every frame is bounded; callbacks can
+/// answer (with an explicit close-input-after-send bit) or mark a final reply.
+/// Closing input after the last acknowledgement lets the worker verify real EOF
+/// before producing its final report. No frame starts a new deadline.
+/// The worker's entire process group is killed on every exit path.
+pub(in crate::anka64) fn capture_dialogue<F>(mut command:Command,input:&[u8],deadline:Instant,
+    mut respond:F)->Result<Vec<u8>,()>
+where F:FnMut(&[u8])->Result<Option<(Vec<u8>,bool)>,()> {
+    const LIMIT:usize=16384;
+    if CANCELLED.load(Ordering::SeqCst) || Instant::now()>=deadline || input.is_empty() || input.len()>REQUEST_LIMIT {return Err(());}
+    let frame=|v:&[u8]| {let mut b=(v.len() as u32).to_le_bytes().to_vec();b.extend_from_slice(v);b};
+    command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
+    unsafe {command.pre_exec(|| {
+        if libc::setpgid(0,0)==-1 {Err(std::io::Error::last_os_error())} else {Ok(())}
+    });}
+    let mut child=Group(command.spawn().map_err(|_| ())?);
+    let mut send=Some(child.0.stdin.take().ok_or(())?);
+    let mut receive=child.0.stdout.take().ok_or(())?;
+    nonblocking(send.as_ref().ok_or(())?.as_raw_fd())?;nonblocking(receive.as_raw_fd())?;
+    let mut outgoing=frame(input);let mut sent=0;let mut close_after_send=false;
+    let mut incoming=Vec::new();let mut eof=false;let mut final_reply=None;let mut frames=0;
+    loop {
+        if CANCELLED.load(Ordering::SeqCst) || Instant::now()>=deadline {return Err(());}
+        if sent<outgoing.len() {
+            let pipe=send.as_mut().ok_or(())?;
+            match pipe.write(&outgoing[sent..]) {
+                Ok(0)=>return Err(()),Ok(n)=>sent+=n,
+                Err(e) if matches!(e.kind(),std::io::ErrorKind::WouldBlock|std::io::ErrorKind::Interrupted)=>(),
+                Err(_)=>return Err(()),
+            }
+        }
+        if close_after_send && sent==outgoing.len() {send.take();}
+        if !eof {
+            let mut block=[0;1024];
+            match receive.read(&mut block) {
+                Ok(0)=>eof=true,
+                Ok(n)=> {
+                    if final_reply.is_some() || incoming.len()+n>LIMIT+4 {return Err(());}
+                    incoming.extend_from_slice(&block[..n]);
+                },
+                Err(e) if matches!(e.kind(),std::io::ErrorKind::WouldBlock|std::io::ErrorKind::Interrupted)=>(),
+                Err(_)=>return Err(()),
+            }
+        }
+        if incoming.len()>=4 {
+            let size=u32::from_le_bytes(incoming[..4].try_into().unwrap()) as usize;
+            if size==0 || size>LIMIT || incoming.len()>size+4 {return Err(());}
+            if incoming.len()==size+4 {
+                if sent!=outgoing.len() || final_reply.is_some() || frames==3 {return Err(());}
+                frames+=1;
+                let body=incoming[4..].to_vec();incoming.clear();
+                match respond(&body)? {
+                    Some((answer,close))=> {
+                        if answer.is_empty() || answer.len()>LIMIT || frames==3 {return Err(());}
+                        if send.is_none() {return Err(());}
+                        outgoing=frame(&answer);sent=0;close_after_send=close;
+                    },
+                    None=> {final_reply=Some(body);send.take();},
+                }
+            }
+        }
+        if let Some(status)=child.0.try_wait().map_err(|_| ())? {
+            if !status.success() {return Err(());}
+            if eof {
+                if sent!=outgoing.len() || !incoming.is_empty() {return Err(());}
+                return final_reply.ok_or(());
+            }
+        }
+        if eof && final_reply.is_none() {return Err(());}
+        std::thread::sleep(Duration::from_millis(2));
+    }
+}
+#[cfg(test)]
+#[path="dialogue_tests.rs"] mod dialogue_tests;

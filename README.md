@@ -119,15 +119,20 @@ helper is operator provisioning, never part of normal setup or boot.
    passed 183 Python checks, ten focused Rust tests, a release build and six CLI
    checks on the laptop and is merged. The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition)
    implements `anka setup handoff`: one interactive login, private code redemption
-   with the issued certificate, and phase-zero proposal inspection. Its laptop/real
-   acceptance is pending. Next connect the private Rust/BR110 continuation and
-   separate local enrollment authorization to EP110 publication.
+   with the issued certificate, and phase-zero proposal inspection. It is merged
+   after laptop acceptance: 214 Python, eleven Rust, release build and seven CLI checks.
+   The new [private Rust continuation](SETUP.md#private-rust-continuation) imports
+   the live IE110 owner and closes on missing local approval. Rust acceptance for
+   this change and real SU113 acceptance are pending. Next connect authenticated
+   local approval/checkpoint/journal to EP110 publication and derive BR110 inventory.
    Complete real enrollment-path acceptance and independently retained current-state,
    installation rollback, provider recovery and authenticated epoch handling.
 3. Complete independently retained one-use boot-attempt consumption, current local
    boot/workload policy and final boot/read/execute admission, including crash and
    uncertain-outcome recovery. Package or explicitly supply the trusted dependencies;
-   native/FPGA bootstrap must provide equivalents without relying on guest compilation.
+   Hosted Linux and macOS are required targets; future native/FPGA network boot
+   must provide equivalent trusted suppliers without Python, a host OS or guest
+   compilation. See [platform boundaries](SETUP.md#hosted-and-native-platforms).
 4. After boot acceptance, enrich the guest compiler's supported C subset, diagnostics,
    explicit headers/libraries and measured generated-code costs. Preserve the CC2
    fixed point and protected ABI. Guest file CRUD, threads/SMP and remote TLS storage

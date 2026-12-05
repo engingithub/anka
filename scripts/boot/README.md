@@ -315,22 +315,20 @@ permission, while `setup reconcile` makes a fresh read-only outcome query.
 Neither command administers Keycloak or grants installation/boot authority.
 All nine [real existing-Keycloak/issuer cases](../../docs/ACCEPTANCE.md#su112-real-acceptance)
 passed on the laptop after the 125-check Python gate. The completed issuer instance
-has issue/read permissions revoked; preserve its state. The next boundary is the
-the private Rust/BR110 enrollment continuation and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
+has issue/read permissions revoked; preserve its state. The next boundary is authenticated local enrollment approval, BR110 inventory
+and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
 
 
-## SU113 hosted handoff
+## SU113 hosted handoff and Rust continuation
 
-The original formal/runtime slice is accepted on the laptop and merged. The
-[setup runbook](../../SETUP.md#hosted-holder-acquisition) now documents the fixed
-ordinary-client PKCE/mTLS supplier, phase-zero inspection command and explicit
-operator route tooling. The code authorizes through existing browser SSO before
-issuance, then redeems with the actual issued certificate. It asks for credentials
-once; it never creates a realm, changes Keycloak policy or uses an administrator.
+The ordinary-client refinement is merged after laptop acceptance (214 Python,
+eleven focused Rust, release build and seven CLI checks). The new private
+Python/Rust exchange transfers the exact proposal into the IE110 owner and closes
+without publication when local approval is absent. It adds no interactive login,
+Keycloak administration, enrollment grant or boot authority.
 
-Run `bash scripts/check-anka110-setup-handoff.sh --python-only` from the repository
-root. `--rust` is laptop-only: eleven focused tests, a release build and seven
-compiled CLI tests. See [central evidence](../../docs/ACCEPTANCE.md#su113-formal)
-for exact validation scope. The Kleis pair is unchanged. Public reports never
-become enrollment grants; the private Rust/BR110/provider publication connection
-and real existing-Keycloak acceptance remain outstanding.
+Use the [canonical continuation runbook](../../SETUP.md#private-rust-continuation)
+and [central acceptance record](../../docs/ACCEPTANCE.md#su113-rust-continuation).
+`check-anka110-setup-continuation.sh --python-only` runs 229 checks;
+`--rust` is the developer's separate gate. Hosted Linux and macOS use the same
+protocol; [native FPGA suppliers](../../SETUP.md#hosted-and-native-platforms) remain planned.

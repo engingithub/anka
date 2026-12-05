@@ -46,7 +46,7 @@ fn ie110_identity_alone_or_missing_providers_never_prepare() {
 fn ie110_initial_t1_context_and_permit_are_required() {
     for field in 0..9 {
         let mut o=owner(Operation::Enroll);let mut a=approval(&o);let k=checkpoint(&o);let p=a.initial.as_mut().unwrap();
-        match field {0=>p.root=[44;32],1=>p.person=[44;32],2=>p.installation=[44;32],3=>p.query+=1,
+        match field {0=>p.root=[44;32],1=>p.person=[44;32],2=>p.installation=[44;32],3=>p.query[0]^=1,
             4=>p.observed_wall-=1,5=>p.person_kind=2,6=>p.enroll=false,7=>p.policy=[44;32],_=>p.current=Verdict::Unknown}
         assert!(!o.prepare(&config(),Some((&a,&k)),now()));
     }
@@ -55,9 +55,9 @@ fn ie110_initial_t1_context_and_permit_are_required() {
 fn ie110_approval_full_intent_binding_and_configuration_cannot_change() {
     for field in 0..9 {
         let mut o=owner(Operation::Enroll);let mut a=approval(&o);let k=checkpoint(&o);
-        match field {0=>a.binding.session=[44;32],1=>a.binding.query+=1,2=>a.intent.transaction=[44;32],
+        match field {0=>a.binding.session=[44;32],1=>a.binding.query[0]^=1,2=>a.intent.transaction=[44;32],
             3=>a.intent.candidate.bundle=[44;32],4=>a.config.snapshot=[44;32],5=>a.root=[44;32],
-            6=>a.person=[44;32],7=>a.binding.owner+=1,_=>a.binding.incarnation+=1}
+            6=>a.person=[44;32],7=>a.binding.owner[0]^=1,_=>a.binding.incarnation[0]^=1}
         assert!(!o.prepare(&config(),Some((&a,&k)),now()));
     }
 }
@@ -121,7 +121,7 @@ fn ie110_journal_must_match_exact_intent_owner_and_durability() {
     for field in 0..3 {
         let mut o=owner(Operation::Enroll);let a=approval(&o);let k=checkpoint(&o);let mut j=journal(&o);
         assert!(o.prepare(&config(),Some((&a,&k)),now()));
-        match field {0=>j.durable=Verdict::Unknown,1=>j.intent.transaction=[44;32],_=>j.binding.query+=1}
+        match field {0=>j.durable=Verdict::Unknown,1=>j.intent.transaction=[44;32],_=>j.binding.query[0]^=1}
         assert!(!o.submit(&config(),&a,&k,&j,now()));assert_eq!(o.view().phase,Phase::Closed);
     }
 }

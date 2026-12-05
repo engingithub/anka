@@ -15,7 +15,7 @@ pub(super) struct View {
 /// worker replies; it does NOT establish durable antirollback or boot freshness.
 pub(super) struct Owner {
     pub(super) config: Config, pub(super) intent: Intent, pub(super) binding: Binding,
-    state: View, size: u64,
+    state: View, size: u64, wallfloor: u64, ceiling: Option<u64>,
 }
 impl Owner {
     pub fn new(config: Config, intent: Intent, session: Digest, work: u64,
@@ -25,14 +25,41 @@ impl Owner {
             size == 0 || size > config.bytes { return Err(()); }
         let id = NEXT.fetch_update(Ordering::SeqCst,Ordering::SeqCst,|n| n.checked_add(1)).map_err(|_| ())?;
         if id == 0 { return Err(()); }
-        let binding = Binding { session, owner:id, incarnation:id, query:id,
+        let binding = Binding { session, owner:local_handle(id), incarnation:local_handle(id), query:local_handle(id),
             installation:config.installation, platform:config.platform };
-        Ok(Self { config,intent,binding,size,state:View {phase:Phase::Open,work,start:now.tick,deadline,last:now} })
+        Ok(Self { config,intent,binding,size,wallfloor:now.wall,ceiling:None,state:View {phase:Phase::Open,work,start:now.tick,deadline,last:now} })
+    }
+    /// Private live SU113 import. Preserve full binding and supplied original
+    /// microsecond clock coordinates; do not allocate a new ID, work or deadline.
+    pub fn from_setup(config: Config, intent: Intent, binding: Binding, state: View,
+                      size: u64, wallfloor: u64, ceiling: u64) -> Result<Self, ()> {
+        if !intent.valid(&config) || intent.operation != Operation::Enroll ||
+            config.snapshot != intent.candidate.bundle || !binding.valid() ||
+            binding.installation != config.installation || binding.platform != config.platform ||
+            state.phase != Phase::Open || !(3..=4096).contains(&state.work) ||
+            state.start > state.last.tick || state.last.tick >= state.deadline ||
+            state.deadline.checked_sub(state.start).is_none_or(|n| n > 300_000_000) ||
+            wallfloor == 0 || wallfloor > state.last.wall || state.last.wall >= ceiling ||
+            !(1..=5).contains(&config.age) || size == 0 || size > config.bytes {
+            return Err(());
+        }
+        Ok(Self {config,intent,binding,state,size,wallfloor,ceiling:Some(ceiling)})
+    }
+    /// Fresh worker recheck may narrow but never replenish the imported lane.
+    pub fn sync_setup(&mut self, work: u64, deadline: u64, ceiling: u64, now: Now) -> Result<(), ()> {
+        if self.ceiling.is_none() || !self.live(&self.config,now) || work == 0 ||
+            work > self.state.work || deadline > self.state.deadline || now.tick >= deadline ||
+            ceiling > self.ceiling.unwrap_or(0) || now.wall >= ceiling {
+            self.close(now); return Err(());
+        }
+        self.state.work = work; self.state.deadline = deadline;
+        self.ceiling = Some(ceiling); self.state.last = now; Ok(())
     }
     pub fn view(&self) -> View { self.state.clone() }
     fn live(&self, c: &Config, now: Now) -> bool {
         c == &self.config && self.state.phase != Phase::Closed && self.state.work != 0 &&
         now.tick >= self.state.last.tick && now.wall >= self.state.last.wall &&
+            now.wall >= self.wallfloor && self.ceiling.is_none_or(|until| now.wall < until) &&
         now.tick < self.state.deadline && self.size != 0 && self.size <= c.bytes
     }
     fn advance(&mut self, phase: Phase, now: Now) {

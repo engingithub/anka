@@ -1,0 +1,82 @@
+use super::*;
+fn packet(sequence:u64)->Vec<u8> {
+    let mut raw=b"SH113P1\0".to_vec();raw.extend([42;32]);
+    for n in [sequence,1,0,12,1_000_000,11_000_000,2_000_000,100,99,104,1024,5,65536,1,1] {
+        raw.extend(n.to_le_bytes());
+    }
+    for i in 0..15 {raw.extend([if i==9 {5} else {i as u8+1};32]);}
+    assert_eq!(raw.len(),PACKET);raw
+}
+fn word(raw:&mut[u8],i:usize,n:u64){raw[40+i*8..48+i*8].copy_from_slice(&n.to_le_bytes());}
+fn second()->Vec<u8>{let mut raw=packet(2);word(&mut raw,3,10);word(&mut raw,6,3_000_000);word(&mut raw,7,101);raw}
+#[test]
+fn su113_bridge_imports_original_full_scope_and_closes_without_approval() {
+    let mut x=Exchange::new([42;32]).unwrap();let first=packet(1);
+    assert_eq!(x.packet(&first).unwrap(),[ACK.as_slice(),first.as_slice(),11u64.to_le_bytes().as_slice()].concat());
+    let o=x.owner.as_ref().unwrap();assert_eq!(o.view().work,11);
+    assert_eq!(o.view().start,1_000_000);assert_eq!(o.view().deadline,11_000_000);
+    assert_eq!(o.binding.owner,[13;32]);assert_eq!(o.binding.incarnation,[14;32]);
+    assert_eq!(o.binding.query,[15;32]);assert_eq!(o.binding.session,[12;32]);
+    assert!(o.binding.legacy_words().is_none());
+    let next=second();let reply=x.packet(&next).unwrap();
+    assert_eq!(&reply[..8],CLOSED);assert_eq!(&reply[8..8+PACKET],&next);
+    assert_eq!(u64::from_le_bytes(reply[8+PACKET..].try_into().unwrap()),9);
+    assert!(x.complete());assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+}
+#[test]
+fn su113_bridge_every_truncation_tail_and_failure_are_terminal() {
+    let raw=packet(1);
+    for n in 0..raw.len() {
+        let mut x=Exchange::new([42;32]).unwrap();assert!(x.packet(&raw[..n]).is_err());assert!(x.packet(&raw).is_err());
+    }
+    let mut tail=raw.clone();tail.push(0);assert!(Exchange::new([42;32]).unwrap().packet(&tail).is_err());
+}
+#[test]
+fn su113_bridge_correlation_sequence_and_reserved_fields_deny() {
+    for (index,value) in [(0,2),(1,2),(2,1),(3,0),(3,4097),(4,3_000_000),(5,2_000_000),
+        (8,101),(9,100),(10,0),(10,65537),(11,6),(12,65537),(13,2),(14,2)] {
+        let mut raw=packet(1);word(&mut raw,index,value);
+        assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err(),"word {index}");
+    }
+    let mut raw=packet(1);raw[8]^=1;assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err());
+    assert!(Exchange::new(ZERO).is_err());
+}
+#[test]
+fn su113_bridge_every_digest_and_high_binding_byte_is_exact() {
+    for i in 0..15 {
+        let mut x=Exchange::new([42;32]).unwrap();x.packet(&packet(1)).unwrap();
+        let mut raw=second();raw[160+i*32+31]^=1;
+        assert!(x.packet(&raw).is_err(),"digest {i}");
+        assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    }
+}
+#[test]
+fn su113_bridge_refill_deadline_extension_and_clock_rollback_deny() {
+    for (index,value) in [(3,12),(3,0),(4,0),(5,12_000_000),(5,3_000_000),(6,1_000_000),
+        (7,99),(7,104),(8,98),(9,105),(9,101),(10,1023)] {
+        let mut x=Exchange::new([42;32]).unwrap();x.packet(&packet(1)).unwrap();
+        let mut raw=second();word(&mut raw,index,value);assert!(x.packet(&raw).is_err(),"word {index}");
+        assert!(!x.complete());assert!(x.packet(&second()).is_err());
+        assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    }
+}
+#[test]
+fn su113_bridge_narrowed_lifetime_is_retained_without_refund() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&packet(1)).unwrap();
+    let mut raw=second();word(&mut raw,3,7);word(&mut raw,5,9_000_000);word(&mut raw,9,103);
+    x.packet(&raw).unwrap();let v=x.owner.as_ref().unwrap().view();assert_eq!(v.work,6);assert_eq!(v.deadline,9_000_000);
+}
+#[test]
+fn su113_bridge_replay_and_cancel_never_reopen_owner() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&packet(1)).unwrap();x.fence();
+    assert!(x.packet(&second()).is_err());assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&packet(1)).unwrap();x.packet(&second()).unwrap();
+    let work=x.owner.as_ref().unwrap().view().work;assert!(x.packet(&packet(1)).is_err());
+    assert_eq!(x.owner.as_ref().unwrap().view().work,work);
+}
+#[test]
+fn su113_bridge_legacy_handle_conversion_is_checked_not_truncated() {
+    let b=Binding {session:[1;32],owner:local_handle(1),incarnation:local_handle(2),query:local_handle(3),installation:[2;32],platform:1};
+    assert_eq!(b.legacy_words(),Some([1,1,2,3]));
+    let mut b=b;b.query[31]=1;assert_eq!(b.legacy_words(),None);
+}
