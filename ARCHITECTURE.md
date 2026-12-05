@@ -1,10 +1,12 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Delivery status, 2026-12-05:** SU116 connects live enrollment publication; HB117
+**Merged status, 2026-12-05:** SU116 connects live enrollment publication; HB117
 connects enrolled-machine authentication, independently retained one-use attempts,
 and the public `anka boot` command to fresh Kernel guest download and execution.
-The implementation is ready for laptop compilation and acceptance, **not yet
-accepted hosted boot**. No Rust compilation or tests were run in this delivery.
+The developer confirmed merge after the laptop gate passed: 2,198 release library
+tests, zero failures, 22 ignored, plus focused Rust, Python and compiled CLI checks.
+**Real public hosted boot, fresh-process restart and revocation acceptance remain
+pending.** Implementation and regression acceptance do not establish that real run.
 The authoritative commands and limitations are in [SETUP.md](SETUP.md#hosted-boot-runbook),
 and evidence is in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
 Earlier checkpoint sections retain their historical scope; their refusal/pending
@@ -1736,10 +1738,13 @@ by developer confirmation (2026-11-28). BR110 hosted readiness is also accepted
 and merged. IE110's formal contract is merged in PR #48; its hosted owner and
 candidate inspection subsequently passed laptop acceptance and is now merged by
 user confirmation (2026-12-01).
-The latest full release library suite passed **2128 tests, 0 failed, 22 ignored in
-270.84s**. See [IE110 evidence](INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30)
-and [the separate real Keycloak record](docs/ACCEPTANCE.md#lk110-laptop-acceptance).
-Production enrollment and live/boot admission remain unavailable.
+The latest full release library suite passed **2,198 tests, 0 failed, 22 ignored
+in 271.53s**. SU115–HB117 is merged: provider checkpoints, exact live enrollment
+publication, full-width boot identity and current one-use machine admission are
+connected. Real public enrollment/boot/restart/revocation acceptance remains pending;
+see [current evidence](docs/ACCEPTANCE.md#hb117-delivery). Earlier IE110 inspection
+and [LK110 guest/file acceptance](docs/ACCEPTANCE.md#lk110-laptop-acceptance) remain
+separate historical results, not acceptance of the new public boot command.
 
 
 The accepted persistence chain covers AS110/CS110 file custody and receipt
@@ -1771,7 +1776,7 @@ acceptance. Older dated counts below are historical, not additional current pass
 | CC_A (bootstrap seed) | 45 functions, frozen at Phase 7.3 semantics |
 | Current CC2 witness | Accepted lineage witness: CC2_0 = 168840 bytes; exact CC2_1 = CC2_2 = 191576 bytes; entry 188888 (confirmed again by the RR110 witness). Protected producer images are separate artifacts. |
 | CC2 source | `userspace/system/compiler/ankacc2_stage3.c` and protected producer `ankacc2_abi2.c` |
-| Regression evidence | Latest reported full suite: 2128 passed, 0 failed, 22 ignored in 270.84s at IE110 hosted acceptance. LK110 ten-case real witness passed separately and is merged. Historical SC110: 1,964 passed, 0 failed, 20 ignored in 267.06s; 15 focused cases and separately selected real GD110/SR110/RR110 witnesses passed (70.30s/69.50s/69.53s). Historical RR110 real witness: 92.13s. Historical final 10.8 acceptance: 1628 ordinary library tests passed, 15 ignored guest witnesses explicitly passed, complete Cargo suite passed; formal sweep: 48 pairs, 4467 positive witnesses and 3664 explicit hostile disproofs. See DN-71 for scope and input digest. |
+| Regression evidence | Latest reported full suite: 2198 passed, 0 failed, 22 ignored in 271.53s at HB117 laptop validation; implementation merged, real public boot acceptance pending. Historical IE110 suite: 2128/0/22 in 270.84s. LK110 ten-case real witness passed separately and is merged. Historical SC110: 1,964 passed, 0 failed, 20 ignored in 267.06s; 15 focused cases and separately selected real GD110/SR110/RR110 witnesses passed (70.30s/69.50s/69.53s). Historical RR110 real witness: 92.13s. Historical final 10.8 acceptance: 1628 ordinary library tests passed, 15 ignored guest witnesses explicitly passed, complete Cargo suite passed; formal sweep: 48 pairs, 4467 positive witnesses and 3664 explicit hostile disproofs. See DN-71 for scope and input digest. |
 | Protected modules | Typed separate compilation, exact interface evidence, guest linking, ordered dependency receipts and separately authorized protected execution accepted, including heap-list and stale/bounds denial witnesses. |
 | Module formal gate | Included in the final 48-pair sweep; per-theory counts and development history are retained in DN-65 through DN-71. |
 | Shared allocation and compiler resources | Shared protected allocation/free, C malloc/free, post-malloc review and R1 local initialization accepted. C1–C5 resource growth, charged preprocessing/link/run storage, retained publication and concurrent compiler/rebuild jobs accepted within configured profiles. |
@@ -1801,7 +1806,7 @@ acceptance. Older dated counts below are historical, not additional current pass
 | SYS_WRITE | Buffer-based, capability-checked, output-atomic |
 | Literal authority | Immutable R-only, two-ended image allocator |
 | Bootstrap development model | CC_A frozen; new features via canonical source + CC_B |
-| Boot contract | `kernel.boot(BootInfo)` establishes runtime root authority from trusted boot state. RR110 composes T2/BootLatch with a private accounted guest; general installation/enrollment and whole-machine reboot integration remain Phase 10.9 work. |
+| Boot contract | `kernel.boot(BootInfo)` establishes runtime root authority from trusted boot state. RR110 composes T2/BootLatch with a private accounted guest. Merged SU116/HB117 connects exact enrollment, one-use machine authority and public hosted boot; real end-to-end acceptance remains pending. Native boot and broader Phase 10.9 work are separate. |
 | Shared process primitive | `prepare_process()` used by boot, SYS_EXEC, and SYS_SPAWN |
 | Process lifecycle | SYS_SPAWN (R1-R8) / SYS_WAIT with capability-shaped authority |
 | Initial environment | SpawnGrant (authority) ≠ SpawnMap (placement) ≠ SpawnLayout (process structure) |
@@ -3655,7 +3660,7 @@ toolchains.
 | 10.7 | Protected local pointer ABI and application rebuild | Closed; DN-59 fixes its scope |
 | 10.8 | Shared allocation, compiler resource growth, typed modules and protected network-service rebuild | Closed; final evidence in DN-71 |
 | 10.9 | Identity/authority model, supply-chain closure and hostile CPU-to-HTTP audit | T1 and initial T2 model delivered; persistence/evidence refinements implemented in 10.10; bounded RR110 boot admission accepted; general enrollment/whole-machine reboot, broader T3–T5 and production integration open; DN-72 |
-| 10.10 | Durable network persistence using the artifact/publication foundation | Bounded upload/download, stored launch/restart, SC110 profiling, hosted identity/local grants, LK110 real guest/file bridge, BR110 readiness and IE110/EP110 reference checkpoints accepted. SU112 real issuance and SU113 private Rust continuation passed and merged. SU114 local permits passed laptop acceptance and merged; SU115 passed focused laptop acceptance. SU116/HB117 connects publication and hosted boot, pending Rust compilation and real boot acceptance; stronger provider rollback resistance remains open. See [current evidence](docs/ACCEPTANCE.md#current-checkpoint) and DN-72. |
+| 10.10 | Durable network persistence using the artifact/publication foundation | Bounded upload/download, stored launch/restart, SC110 profiling, hosted identity/local grants, LK110 real guest/file bridge, BR110 readiness and IE110/EP110 reference checkpoints accepted. SU112 real issuance and SU113 private Rust continuation passed and merged. SU114 local permits passed laptop acceptance and merged; SU115–HB117 passed laptop Python, focused/full Rust and CLI gates and merged. Publication and public hosted boot are connected; real composed boot/restart/revocation acceptance is pending; stronger provider rollback resistance remains open. See [current evidence](docs/ACCEPTANCE.md#current-checkpoint) and DN-72. |
 
 Phase 10.8's implementation chronology and test commands live in
 [DN-71](DESIGN_NOTES.md#dn-71). The repeated allocation/worker/compiler progress
@@ -6645,7 +6650,9 @@ Host interruption never refunds a consumed attempt. This is a trusted-host refer
 not protection from host-root compromise or full provider-database rollback.
 
 The operator/user workflow and exact acceptance commands are centralized in
-[SETUP.md](SETUP.md#hosted-boot-runbook). All new Rust remains uncompiled in this
-delivery. The bounded initial guest exits 42; interactive services and native/FPGA
-implementations are separate. Python mocks of the private Rust peer do not establish
-actual guest execution. Complete hosted boot is accepted only after the laptop gate.
+[SETUP.md](SETUP.md#hosted-boot-runbook). The laptop regression gate passed and the
+implementation is merged; [current evidence](docs/ACCEPTANCE.md#hb117-delivery)
+records exact results. The bounded initial guest must exit 42 in the real public
+boot run. Interactive services and native/FPGA implementations are separate. Python
+models and the passing full library suite do not establish this real execution;
+complete hosted boot requires the actual boot, fresh-process restart and denial evidence.

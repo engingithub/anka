@@ -4,8 +4,9 @@
 
 The provider now also hosts SU116 exact live publication and the HB117 serialized boot lane. Machine peer, full record/image/runtime scope, current grant generation, finite work and one-use consumption are enforced. Reference SQLite remains outside guest snapshots, not outside whole-host rollback.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 > Developer acceptance tooling is separate from installation. A normal user does
@@ -19,8 +20,9 @@ Historical EP110 acceptance: the formal contract passed the developer laptop's l
 user confirmation. The hosted reference service, durable store, mTLS client and
 supervised trusted observation adapter are now implemented. All 104 Python checks subsequently passed on the developer laptop, including the
 macOS crash-fixture repair, and this hosted runtime is merged by user confirmation. The public
-`installation-enrollment` command remains `not_enrolled`; production supplier
-registration and boot/live admission remain disabled. See the
+`installation-enrollment` command remains an inspection-only `not_enrolled` path.
+The separate `setup handoff` and `boot` commands now compose publication and
+current admission; their real deployment acceptance is still pending. See the
 [hosted runtime runbook](scripts/enrollment_provider/README.md).
 
 ## Selected first deployment profile
@@ -658,9 +660,10 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
 
 This separate command starts only its disposable Anka provider and runs the 14
 acceptance cases. It does not administer Keycloak. Real Keycloak acceptance remains
-pending until this gate succeeds on your selected deployment. Independent retention,
-production supplier registration and boot/live admission remain unavailable. The
-one-use boot-attempt service and final boot/read/execute composition still follow;
+pending until this gate succeeds on your selected deployment. This developer
+three-holder harness is distinct from the merged normal setup/boot workflow.
+SU116/HB117 now connects publication and one-use boot admission, with real composed
+acceptance and stronger independent rollback protection still pending;
 broad guest compiler enrichment stays after boot completion.
 
 <a id="identity-inputs-macos-temporary-directory-fixture-repair"></a>
@@ -683,7 +686,8 @@ credential is changed by this fixture repair.
 
 ## SU112 predecessor to exact enrollment publication
 
-The [live setup contract](SETUP.md#setup-enrollment-contract) now specifies initial
+This historical SU112 slice predates the merged SU116 publication path.
+The [live setup contract](SETUP.md#setup-enrollment-contract) specifies initial
 machine credential issuance under separate local permission. Its private handoff
 constructs proposed IE110 data only; it does not construct an IE110 approval, EP110
 authority, journal commitment or current independent checkpoint. The final credential
@@ -693,40 +697,26 @@ checks. Certificate issuance and record publication are separate durable effects
 a failure between them leaves an orphan requiring issuer-specific reconciliation,
 not automatic reissuance or inferred enrollment. The EP110 three-holder real gate
 and independent deployment remain pending. The laptop formal gate passed. A hosted reference certificate-candidate
-continuation is implemented, but final IE110 intent construction and EP110
-publication are not yet connected. The focused laptop runtime gates passed and the
+continuation was implemented at that checkpoint, before final IE110 intent
+construction and EP110 publication were connected. The focused laptop runtime gates passed and the
 implementation is merged; [accepted evidence](docs/ACCEPTANCE.md#su112-laptop-acceptance).
 All nine [real SU112 existing-Keycloak/issuer cases](docs/ACCEPTANCE.md#su112-real-acceptance)
-subsequently passed. Next connect the exact candidate and required holder-bound
-access evidence to IE110 authorization and EP110 publication. This does not complete
+subsequently passed. SU116 now connects the exact candidate and required
+holder-bound access evidence to IE110 authorization and EP110 publication; real
+composed acceptance remains pending. This does not complete
 the separate EP110 three-holder acceptance or independent-retention requirements.
 
-## Current setup/enrollment boundary
-
-SU113 private Rust continuation is accepted and merged: 229 Python, 53 focused
-Rust tests, release build and seven CLI checks on the laptop. The new
-[SU114 local permit](SETUP.md#local-enrollment-permit) supplies explicit initial
-enrollment permission signed by the selected Anka root, independently of Keycloak
-identity. SU114 passed laptop acceptance and merged (253 Python checks across two runs,
-60 focused Rust checks, release build and seven CLI checks); this does not claim
-a real-deployment enrollment or boot acceptance.
-
-The permit carries a reviewed expected provider generation; it does not prove
-that generation is current. Full authenticated approval/checkpoint, durable journal,
-EP110 reserve/commit, BR110 inventory and subsequent boot admission remain to be
-composed. Runtime reports `local_permit_checked_not_enrolled` when a permit was
-checked but no checkpoint exists. It publishes nothing and creates no boot grant.
-Preserve accepted/revoked state. See [central evidence](docs/ACCEPTANCE.md#current-checkpoint)
-and [hosted/native boundaries](SETUP.md#hosted-and-native-platforms).
-
+<a id="current-setup-enrollment-boundary"></a>
 ## Current hosted boot integration
 
-SU114 local permits passed laptop acceptance and merged (253 Python checks across
-two runs, 60 focused Rust, release build, seven CLI). SU115 adds actual provider
-checkpoint reads and exact live intent journaling, and removes the legacy numeric
-restriction from EP110's setup-owner path without truncation. These are correctness
-changes; no performance improvement, production enrollment or boot is claimed.
-The live current action-grant/observation/publication composition remains unfinished.
-Use [the current runbook](SETUP.md#provider-checkpoint),
-[complete boot dependencies](SETUP.md#hosted-boot-critical-path) and
-[central evidence](docs/ACCEPTANCE.md#su115-provider-checkpoint).
+SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+provider checkpoints and exact intent journaling now feed live enrollment publication;
+the public boot command uses current machine permission and a retained one-use attempt.
+Receipts, diagnostic reports and saved owner frames are not reusable authority.
+
+The remaining immediate gate is the real configured setup-to-enrollment and public
+boot/restart/revocation run. Follow [the current runbook](SETUP.md#hosted-boot-runbook)
+and [central evidence](docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
+targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
+separate work. Preserve uncertain, consumed and revoked state.

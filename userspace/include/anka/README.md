@@ -4,8 +4,9 @@
 
 The hosted boot integration adds no guest-visible credential or trust-override API. Existing typed interfaces remain the guest boundary; host TLS and enrollment tooling are not guest header dependencies.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Location for explicit Anka64 guest-interface headers. This directory is not an

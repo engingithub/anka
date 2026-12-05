@@ -4,8 +4,9 @@
 
 HB117 selects precompiled guest images and starts a fresh Kernel. The initial acceptance guest exits 42; it is not an interactive installed service. Normal boot never invokes CC2. Broader compiler/library enrichment follows successful real hosted boot acceptance.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 This directory is a host-side source mirror, not a filesystem mounted into the
@@ -80,34 +81,21 @@ certify their rebuild as protected CC2 applications. Keep the original stack as 
 
 ## Current hosted identity path and next priority
 
-LK110 is accepted and merged: all ten real Keycloak/holder/local-grant/CC2/
-typed-socket/NIC/file cases passed, including final E11 content checks. The hosted
-Rust/Python adapters verify ordinary-client evidence; credentials do not become
-guest authority by name. Production live and boot admission remain disabled.
-The separate real acceptance is documented in
-[LK110 acceptance](../docs/ACCEPTANCE.md#lk110-laptop-acceptance). BR110 hosted readiness
-is accepted and merged; IE110 hosted candidate inspection subsequently passed
-laptop acceptance and is merged by user confirmation. The latest full release library suite
-is 2128/0/22 in 270.84s; see [IE110 evidence](../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
-These host commands add no guest filesystem, credentials or enrollment authority.
+LK110's ten real Keycloak/holder/grant/CC2/socket/NIC/file cases remain accepted
+and merged; [historical evidence](../docs/ACCEPTANCE.md#lk110-laptop-acceptance).
+SU115–HB117 now connects live enrollment and the ordinary hosted boot command.
+The implementation is merged after laptop regression acceptance; the real public
+boot, fresh-process restart and revocation run is the immediate completion gate.
+[Current evidence](../docs/ACCEPTANCE.md#hb117-delivery) records the distinction.
 
-The agreed sequence is [boot completion, then guest compiler enrichment](../DESIGN_NOTES.md#boot-then-compiler-plan).
-The trusted bootstrap must work before guest compilation. Compiler language,
-diagnostics and explicit library/header improvements follow; general guest file
-CRUD and threads/SMP retain their own OS contracts.
+The initial selected guest must exit 42 after a precompiled bootstrap downloads
+it through the real typed-socket/NIC/TCP/file path into Kernel-accounted storage.
+Normal boot runs no compiler and exposes no host credentials to the guest.
+Use [the boot runbook](../SETUP.md#hosted-boot-runbook); this source tree supplies
+neither enrollment authority nor a mounted guest filesystem.
 
-Hosted SU112 setup issuance is now accepted by the focused laptop gates and merged;
-[the evidence index](../docs/ACCEPTANCE.md#su112-laptop-acceptance) records its scope.
-All nine [real existing-Keycloak/issuer cases](../docs/ACCEPTANCE.md#su112-real-acceptance)
-passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
-
-
-Current hosted setup uses the accepted SU113 Rust owner continuation and SU114
-local-permit adapter. SU115 adds provider checkpoints and an exact durable journal;
-current live provider publication and guest boot admission remain unfinished. Guest compiler/file-CRUD scope is unchanged. See
-[the current checkpoint](../docs/ACCEPTANCE.md#current-checkpoint) and
-[Linux/macOS/native boundaries](../SETUP.md#hosted-and-native-platforms).
-
-The current hosted boot integration and remaining acceptance are tracked in
-[the complete boot path](../SETUP.md#hosted-boot-critical-path);
-this directory does not supply enrollment or boot authority.
+The agreed sequence is [boot completion, then compiler enrichment](../DESIGN_NOTES.md#boot-then-compiler-plan).
+After actual hosted execution passes, improve language coverage, diagnostics,
+explicit headers/libraries and initial services. General file CRUD and threads/SMP
+retain their separate OS contracts. Linux/macOS are hosted targets; native/FPGA
+boot requires equivalent trusted suppliers and separate execution evidence.

@@ -1,10 +1,12 @@
 # Design Notes
 
-**Delivery status, 2026-12-05:** SU116 connects live enrollment publication; HB117
+**Merged status, 2026-12-05:** SU116 connects live enrollment publication; HB117
 connects enrolled-machine authentication, independently retained one-use attempts,
 and the public `anka boot` command to fresh Kernel guest download and execution.
-The implementation is ready for laptop compilation and acceptance, **not yet
-accepted hosted boot**. No Rust compilation or tests were run in this delivery.
+The developer confirmed merge after the laptop gate passed: 2,198 release library
+tests, zero failures, 22 ignored, plus focused Rust, Python and compiled CLI checks.
+**Real public hosted boot, fresh-process restart and revocation acceptance remain
+pending.** Implementation and regression acceptance do not establish that real run.
 The authoritative commands and limitations are in [SETUP.md](SETUP.md#hosted-boot-runbook),
 and evidence is in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
 Earlier checkpoint sections retain their historical scope; their refusal/pending
@@ -13807,21 +13809,23 @@ This documentation update did not rerun or extend the accepted gates.
 
 <a id="dn72-status"></a>
 
-### Current status — SU116/HB117 implemented; laptop boot acceptance pending
+### Current status — SU116/HB117 merged; real hosted boot acceptance pending
 
-SU114 is merged; SU115 laptop checks passed (356 Python, 68/68 Kleis, 75 focused
-Rust, release build, 11 CLI). The current delivery connects live publication,
-full-width boot identity, one-use provider consumption and public hosted execution.
-It has not been compiled or accepted as a real hosted boot in the delivery environment.
-See [current evidence](docs/ACCEPTANCE.md#hb117-delivery) and
-[the runbook](SETUP.md#hosted-boot-runbook). Earlier phase entries retain their dated scope.
+SU115–HB117 is merged after the laptop Python, focused Rust, full release library,
+release build and compiled CLI gates passed. The implementation connects live
+publication, full-width boot identity, one-use provider consumption and public
+hosted execution. The full suite passed 2,198 tests with zero failures and 22 ignored.
+The immediate completion gate is real configured enrollment followed by public
+guest boot, fresh-process restart and revoked-run denial. See
+[current evidence](docs/ACCEPTANCE.md#hb117-delivery) and
+[the runbook](SETUP.md#hosted-boot-runbook). Earlier entries retain their dated scope.
 The protected virtual-NIC service can answer `/alive`. The persistence binder
 below governs a different service: accepting E8 does not authenticate HTTP
 requesters or authorize boot.
 
 | Scope | Evidence and boundary |
 |---|---|
-| 10.9 recognition, enrollment and reboot | [T1](#dn72-t1) and the initial [T2 model](#dn72-t2) have passing formal gates. A durable reservation and an authorized boot are separate transitions. RR110 now connects T2/BootLatch to a fresh accounted guest. General installation/enrollment, whole-machine reboot integration and broader T3–T5 work remain open. |
+| 10.9 recognition, enrollment and reboot | [T1](#dn72-t1) and the initial [T2 model](#dn72-t2) have passing formal gates. A durable reservation and an authorized boot are separate transitions. RR110 now connects T2/BootLatch to a fresh accounted guest. SU116/HB117 now connects hosted enrollment and machine boot; real composed acceptance, native boot and broader T3–T5 work remain open. |
 | 10.10 persistence and bounded transport | The [local durable backend](#dn72-local-backend), [codec](#dn72-persistence-codec), loopback transport and [client](#dn72-persistence-client) have accepted Rust reference evidence, including exact retry after a lost reply. The client checkpoint reached 83 tests and the protocol pair 137 positive / 108 hostile. |
 | E1–E4: trusted evidence and serialized use | E1 admission: 119 positive / 99 hostile; E2 Rust checkpoint: 105 tests. E3 provider-use contract: 116 / 94; E4 registry and guarded dispatch: 130 tests. These checks consume trusted verifier outputs. |
 | E5–E6: guarded replies on a real stream | E5: 21 positive / 16 hostile. E6: 135 reference tests passed. Authority is checked before each reply fragment; revocation cannot recall a prefix already written or undo a durable commit. E6 is merged to main. |
@@ -13835,7 +13839,7 @@ requesters or authorize boot.
 | Stored retrieval / live launch | SL110 foundation: 49 positive / 56 hostile explicitly disproved. [SR110 refinement](#stored-retrieval-launch): 92 positive / 78 hostile explicitly disproved locally. SR110 R1 accepted: 20 focused Rust tests passed in 7.20s. [AR110 read protocol](#artifact-read-protocol) formal gate passed: 117 positive / 98 hostile. AR110 Rust read codec/client and host TCP path accepted: 23 focused + 24 compatibility tests passed. [GD110 guest download](#guest-artifact-download) formal gate: 174 positive / 149 hostile explicitly disproved. GD110 retrieval and SR110 R2 fresh live admission are accepted and merged to main (user confirmation, 2026-11-18): 11 focused live-admission tests and the real witness passed (84.35s); full library suite: 1,935 passed, 0 failed, 19 ignored (307.91s). The subsequent bounded restart acceptance is recorded below. |
 | RR110 independent restart | [Composition gate](#stored-restart-contract): 234 positive / 192 explicitly disproved hostile witnesses. [Runtime acceptance](#stored-restart-runtime): 14 focused tests passed in 4.21s; real CC2/socket/NIC/file restart witness passed in 92.13s. Service-only, guest-only and combined restart cases launch the retained target to exit 42 without recompilation. |
 | SC110 full release library regression (historical) | SC110 laptop log reviewed 2026-11-22: **1,964 passed, 0 failed, 20 ignored, 0 measured, 0 filtered out in 267.06s**. All 15 focused cases and the separately selected real GD110/SR110/RR110 witnesses also passed (70.30s/69.50s/69.53s). Ignored tests are not all claimed as executed. |
-| Integration status | Accepted artifact/restart, profiling, identity/local-grant, LK110, BR110 and IE110/EP110 reference checkpoints retain their historical scope below. SU111 focused laptop checks and positive real Podman browser sign-in passed; machine enrollment and boot remain unavailable. [Current acceptance index](docs/ACCEPTANCE.md#current-checkpoint) distinguishes real login from the still-pending EP110 enrollment-path witness and records merge confirmations. Latest reported full release suite remains IE110: 2128/0/22 in 270.84s. |
+| Integration status | SU115–HB117 is merged after laptop regression acceptance: 2198 full release library tests passed, 0 failed, 22 ignored, plus focused Rust, Python, build and CLI gates. Existing real LK110 and SU112 acceptance remains separate. Actual public hosted enrollment/boot/restart/revocation acceptance is pending; [current evidence](docs/ACCEPTANCE.md#hb117-delivery) records provenance. |
 
 E7/E8 are merged to main. The 148-test E10 run includes E8’s tests; it is a
 persistence reference result, not a whole-system regression.
@@ -19431,8 +19435,12 @@ See [case results, evidence filename and acceptance limits](docs/ACCEPTANCE.md#l
 ### Agreed priority — complete boot, then enrich the guest compiler (2026-11-28)
 
 **User decision after LK110 merge:** finish the booting items, then make the guest
-compiler the next major development focus. This orders the existing plan; it does
-not claim boot, a wizard, native execution or new language support is implemented.
+compiler the next major development focus. **Current state (2026-12-05):** the
+connected SU116/HB117 implementation is merged and laptop regression gates passed.
+The next task is actual public hosted boot/restart/revocation acceptance, not another
+internal refusal-only milestone. No native execution or new language support is
+claimed. [Current evidence](docs/ACCEPTANCE.md#hb117-delivery) and the
+[runbook](SETUP.md#hosted-boot-runbook) define the completion gate.
 
 The first bounded task, the trusted boot dependency/readiness contract, is now
 [BR110](#boot-readiness-contract). Its laptop gate passed 239 positive and 239
@@ -19447,10 +19455,10 @@ permission and cannot be reused as a saved authority receipt.
 | Work | Required completion evidence |
 | --- | --- |
 | Bootstrap readiness and custody | Missing/untrusted dependencies, unset/rolled-back time, insufficient resources and unavailable required services deny. Trusted bootstrap can operate before guest compilation or workload admission. |
-| Installation enrollment and recovery | IE110 formal contract accepted/merged; hosted owner/inspection adapter laptop-accepted and merged. EP110 formal contract is accepted/merged and its hosted reference service/client is implemented. Supervised lab integration passed eight Rust and four compiled CLI checks; real identity acceptance, independent deployment and production registration remain pending. Authenticated trust and machine-credential provisioning, exact publication and independent recovery; local boot/grant-policy integration remains separate. Personal login is separate from unattended machine boot. |
+| Installation enrollment and recovery | IE110/EP110 and SU115–HB117 are merged. Live setup now connects exact provider publication and private confirmation; real configured enrollment acceptance remains pending. Lost/uncertain replies preserve retained effects and require separately authorized reconciliation. Automatic repair of a missing client receipt is not implemented. Personal login is separate from machine boot. |
 | Boot permission and one-use attempt | Bind installation, boot scope and selected artifact; atomically retain/consume an attempt outside the rollback domain or detect rollback under the declared threat model. Define exact retry, uncertain completion and crash reconciliation. Keycloak token validity and Podman state are insufficient. |
 | Final workload admission | Retrieve and validate bytes/dependencies, then enforce current boot/read/execute authority and Kernel accounting at the defined admission boundary. End-to-end restart/crash/replay/rollback/denial tests precede enabling production admission. |
-| Installation experience | SU110 `anka setup` prepares one private machine key/CSR and verifies the local draft; status is read-only. SU111 root-installed hosted deployment and browser/PKCE login passed focused laptop checks and the positive real Podman sign-in; reference certificate issuance is implemented; SU112 focused laptop acceptance passed and is merged; real issuer composition passed; enrollment registration and packaging remain pending. Users do not supply three test identities or paste boot tokens. Online and offline policies are explicit separate profiles. |
+| Installation experience | `anka setup` prepares a private identity; `setup handoff` connects one fresh personal sign-in, issuance, local permission and provider publication; `anka boot` uses machine mTLS with no browser or compiler. Existing SU111 login and SU112 real issuance evidence are separate from pending SU116/HB117 real composition. Operator prerequisites remain explicit; distributable dependency packaging is follow-up work. Users do not supply three test identities or paste boot tokens. |
 | Native target refinement | Identify and validate concrete trusted loader, clock, entropy, key custody, storage, crypto and communication providers when a hardware target is selected. Hosted boot acceptance does not establish bare-metal acceptance. |
 
 Remote TLS storage remains a separate Kleis-first task. The boot profile must say
@@ -20323,8 +20331,9 @@ add no new root-level status document for these internal steps.
 ## HB117 delivery decision and remaining acceptance
 
 The complete-hosted-boot plan above is implemented as the SU116 publication and
-HB117 public boot path. The next step is to compile and accept that composition,
-not introduce another refusal-only milestone. External identities were widened in
+HB117 public boot path, now merged after the laptop compilation and regression
+gates passed. The next step is the real configured enrollment and public
+boot/restart/revocation run, not another refusal-only milestone. External identities were widened in
 the shared core and boot-facing interfaces; a high-bit rejection workaround or
 64-bit mapping was not introduced. Artifact handles remain local numeric coordinates.
 
@@ -20337,8 +20346,9 @@ and forces final admission checks instead of requesting repeated browser logins.
 
 Acceptance must include the actual selected exit-42 guest, a fresh host-process
 restart, exactly one independent consumption per run, and a revoked attempt that
-never executes. Rust and real guest acceptance are pending; Python and Kleis evidence
-alone cannot close that obligation. Full-host rollback, automatic uncertain-enrollment
+never executes. Rust regression acceptance is complete; the real public guest
+acceptance remains pending. Neither the passing full suite nor Python/Kleis
+evidence alone closes that obligation. Full-host rollback, automatic uncertain-enrollment
 receipt recovery, native board trust suppliers, and a sustained interactive initial
 service remain explicit follow-up scope. After hosted execution acceptance, prioritize
 guest compiler and library usability, then initial services, rather than extending

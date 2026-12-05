@@ -4,8 +4,9 @@
 
 The explicit anka boot-image command uses the existing CC2 fixed-point/rebuild path ahead of boot and retains artifact and dependency bytes. Normal anka boot requires those selected images and does not invoke the compiler.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 These are executable Anka64 userspace tools. The host transports and validates
@@ -138,16 +139,12 @@ boundary. The retained target exits 42 through the real socket/NIC/file path.
 Run `bash scripts/check-anka110-stored-restart.sh --real` from the repository root.
 The historical RR110 checkpoint passed 14 focused cases, its real witness (92.13s)
 and a full release suite of 1,949 tests, with 0 failures and 20 ignored, in 317.84s.
-RR110 is accepted and merged. LK110 now also passed and merged the real external
-identity/holder/grant/guest/file path. The latest reported full library suite is
-2128/0/22 in 270.84s at IE110 hosted inspection acceptance; see
-[current evidence](../../../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30).
-The hosted slice is merged by user confirmation and adds no guest compiler features.
-The subsequent [EP110 reference provider](../../../scripts/enrollment_provider/README.md)
-implements the next local bootstrapping refinement; production integration and boot
-completion still precede compiler enrichment.
-Whole-machine boot and production admission/nonrollback freshness remain open. Existing
-rebuild and HTTP scripts remain regression entry points.
+RR110 and LK110 are accepted and merged. Their guest/file witnesses are historical
+foundations for the merged SU116/HB117 public boot implementation. The current
+laptop regression gates passed; actual public boot/restart/revocation acceptance
+remains pending. See [current evidence](../../../docs/ACCEPTANCE.md#hb117-delivery).
+These host-side changes add no guest compiler language features. Existing rebuild
+and HTTP scripts remain regression entry points.
 
 ## Development sequence — boot first, then compiler enrichment
 
@@ -162,18 +159,7 @@ Kleis contracts before semantic changes and run the corresponding hostile and
 service witnesses. See [the canonical plan](../../../DESIGN_NOTES.md#boot-then-compiler-plan).
 General file CRUD and thread APIs also need separately implemented OS support.
 
-Hosted SU112 setup issuance is now accepted by the focused laptop gates and merged;
-[the evidence index](../../../docs/ACCEPTANCE.md#su112-laptop-acceptance) records its scope.
-All nine [real existing-Keycloak/issuer cases](../../../docs/ACCEPTANCE.md#su112-real-acceptance)
-passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
-
-
-Current hosted setup uses the accepted SU113 Rust owner continuation and SU114
-local-permit adapter. SU115 adds provider checkpoints and an exact durable journal;
-current live provider publication and guest boot admission remain unfinished. Guest compiler/file-CRUD scope is unchanged. See
-[the current checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint) and
-[Linux/macOS/native boundaries](../../../SETUP.md#hosted-and-native-platforms).
-
-The current hosted boot integration and remaining acceptance are tracked in
-[the complete boot path](../../../SETUP.md#hosted-boot-critical-path);
-this directory does not supply enrollment or boot authority.
+The immediate task is the [real hosted boot gate](../../../SETUP.md#hosted-boot-runbook),
+using precompiled selected images. Normal boot does not bootstrap CC2 or admit a
+compiler producer. The passing full library suite does not substitute for the
+actual public boot run. This compiler source tree supplies no enrollment authority.

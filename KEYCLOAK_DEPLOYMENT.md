@@ -4,8 +4,9 @@
 
 Existing Keycloak administration remains exclusively an operator prerequisite. SU116 consumes one live person/holder flow; HB117 normal boot uses the enrolled machine certificate and current Anka permission, with no browser or realm mutation. Person revocation is not automatically a machine-grant revocation.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 This is the **operator provisioning guide**, including a separate disposable Podman lab section. It is distinct from the
@@ -14,13 +15,13 @@ configures the identity service; the host administrator installs its authenticat
 selection on each machine. Anka users then run `anka setup login` and sign in in
 their browser. The command prepares local machine identity when needed.
 
-SU111 implements this hosted sign-in step. A successful run reports
-`authenticated_not_enrolled` and exits **3**: it verified a fresh OIDC login for
-this attempt, discarded tokens, and did not enroll the machine. SU112 subsequently supplied accepted reference credential issuance; SU113 connects
-the live Rust owner. SU114 adds a separately signed Anka local enrollment permit.
-Current provider registration, independent retention and boot-attempt consumption
-remain unfinished; [the acceptance index](docs/ACCEPTANCE.md#current-checkpoint)
-records these later milestones.
+`anka setup login` remains a sign-in diagnostic: `authenticated_not_enrolled`,
+exit **3**, discards tokens and does not enroll the machine. The integrated
+`anka setup handoff` path now combines one fresh sign-in with separately selected
+holder, local-permit and provider suppliers, and returns enrolled only after
+exact publication and private confirmation. Subsequent `anka boot` uses the
+machine credential, not repeated personal browser prompts. The implementation
+is merged; [real composed acceptance](docs/ACCEPTANCE.md#hb117-delivery) is pending.
 
 For a separate local Podman development instance, follow
 [local Podman runbook](#local-podman). Its explicit operator helper provisions the
@@ -382,7 +383,8 @@ person/installation/key. The public setup client settings above remain unchanged
 The issuer verifies the signed ordinary-client ID token and fresh machine proof;
 it does not infer entitlement from Keycloak roles or ask Anka to administer a realm.
 A holder certificate is not a certificate-bound Keycloak access token. That ordinary
-client integration and exact IE110/EP110 publication remain the next boundary.
+client integration and exact IE110/EP110 publication are now connected by the
+merged handoff; real composed acceptance remains the next boundary.
 The earlier real SU111 login result does not count as new SU112 issuer acceptance.
 
 The focused SU112 core is accepted and merged. All nine separate
@@ -396,32 +398,17 @@ If the enrollment-provider profile does not exist yet, follow the explicit
 That profile is not a Keycloak client or realm configuration. The operator helper
 creates local reference PKI and an empty EP110 database; it makes no Keycloak calls.
 
-## Current setup/enrollment boundary
-
-SU113 private Rust continuation is accepted and merged: 229 Python, 53 focused
-Rust tests, release build and seven CLI checks on the laptop. The new
-[SU114 local permit](SETUP.md#local-enrollment-permit) supplies explicit initial
-enrollment permission signed by the selected Anka root, independently of Keycloak
-identity. SU114 passed laptop acceptance and merged (253 Python checks across two runs,
-60 focused Rust checks, release build and seven CLI checks); this does not claim
-a real-deployment enrollment or boot acceptance.
-
-The permit carries a reviewed expected provider generation; it does not prove
-that generation is current. Full authenticated approval/checkpoint, durable journal,
-EP110 reserve/commit, BR110 inventory and subsequent boot admission remain to be
-composed. Runtime reports `local_permit_checked_not_enrolled` when a permit was
-checked but no checkpoint exists. It publishes nothing and creates no boot grant.
-Preserve accepted/revoked state. See [central evidence](docs/ACCEPTANCE.md#current-checkpoint)
-and [hosted/native boundaries](SETUP.md#hosted-and-native-platforms).
-
+<a id="current-setup-enrollment-boundary"></a>
 ## Current hosted boot integration
 
-SU114 local permits passed laptop acceptance and merged (253 Python checks across
-two runs, 60 focused Rust, release build, seven CLI). SU115 adds actual provider
-checkpoint reads and exact live intent journaling, and removes the legacy numeric
-restriction from EP110's setup-owner path without truncation. These are correctness
-changes; no performance improvement, production enrollment or boot is claimed.
-The live current action-grant/observation/publication composition remains unfinished.
-Use [the current runbook](SETUP.md#provider-checkpoint),
-[complete boot dependencies](SETUP.md#hosted-boot-critical-path) and
-[central evidence](docs/ACCEPTANCE.md#su115-provider-checkpoint).
+SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+provider checkpoints and exact intent journaling now feed live enrollment publication;
+the public boot command uses current machine permission and a retained one-use attempt.
+Receipts, diagnostic reports and saved owner frames are not reusable authority.
+
+The remaining immediate gate is the real configured setup-to-enrollment and public
+boot/restart/revocation run. Follow [the current runbook](SETUP.md#hosted-boot-runbook)
+and [central evidence](docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
+targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
+separate work. Preserve uncertain, consumed and revoked state.

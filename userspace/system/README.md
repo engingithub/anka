@@ -4,8 +4,9 @@
 
 HB117 creates a fresh Kernel and runs a selected bounded guest. Sustained initial services and native/FPGA reset integration are separate follow-up work; no old process, pointer or capability state is restored.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Source mirror for programs that form the Anka64 operating environment.
@@ -27,7 +28,8 @@ retrieval, fresh live launch and RR110 bounded independent restart are accepted.
 RR110 reuses a persisted precompiled download pump and reconstructs fresh guest
 state under current boot authority. The file service and evidence adapters are
 Rust host reference components, not additional C services installed here.
-Current provider enrollment composition and whole-machine boot remain unfinished;
+The merged hosted implementation connects provider enrollment and public boot;
+real composed boot/restart/revocation acceptance remains pending;
 see the [current checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint).
 
 ## Real credential integration and boot boundary

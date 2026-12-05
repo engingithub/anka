@@ -4,8 +4,9 @@
 
 The HB117 selected image travels through the real typed-socket/NIC/TCP/file path. The existing /alive service witness is a separate accepted networking result, not evidence that the new public boot command has run.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../../../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../../../../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Home of the user-space networking stack.

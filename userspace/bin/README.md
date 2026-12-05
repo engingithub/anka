@@ -4,8 +4,9 @@
 
 storage_download.c is the precompiled HB117 download bootstrap, driven through the actual typed-socket/NIC/TCP/file path before selected guest admission. Offline image building is explicit; normal boot never compiles this file.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Ordinary programs and executable acceptance probes. Placement here conveys no

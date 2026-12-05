@@ -19,10 +19,11 @@ and a separately retained one-use attempt to start a fresh Kernel and execute th
 selected guest through the typed-socket/NIC/TCP/file download path. Normal boot
 opens no browser, administers no Keycloak realm, and invokes no compiler.
 
-**SU116/HB117 is implemented for laptop acceptance; actual hosted boot is not yet
-accepted.** Rust test compilation and all 23 focused checks passed on the laptop; the full
-library suite found one stale status assertion (2197 passed, 1 failed, 22 ignored).
-Its test-only repair and real public boot acceptance still need the laptop rerun. The first image is a bounded CC2-compiled exit-42 guest.
+**SU116/HB117 is merged to `main`; real public hosted boot acceptance is still
+pending.** The laptop gate passed all 43 Python checks, 23 focused Rust tests,
+**2,198 release library tests (zero failures, 22 ignored)**, the release build and
+seven compiled CLI checks. The initial acceptance guest is a bounded CC2-compiled
+exit-42 program; its real boot/restart/revocation run is the immediate completion gate.
 Follow the [current setup and boot runbook](SETUP.md#hosted-boot-runbook), including
 its fresh-installation/runtime-pin requirements and operator prerequisites.
 
@@ -74,17 +75,14 @@ The original MC68000 implementation remains in the repository as the project's
 experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
-## Current checkpoint — hosted boot implementation delivered
+<a id="current-checkpoint--hosted-boot-implementation-delivered"></a>
+## Current checkpoint — hosted boot implementation merged
 
-SU114 is accepted and merged. SU115 laptop evidence subsequently passed: 356
-Python checks, 68 positive/68 explicitly disproved hostile Kleis witnesses, 75
-focused Rust checks, release build and 11 compiled CLI checks. This is not a new
-full-library run; SU115 merge confirmation is not assumed.
-
-This delivery adds live enrollment publication, full-width boot interfaces,
-immutable selected image loading, durable one-use machine boot authority, and
-the ordinary public hosted boot command. [Central acceptance evidence](docs/ACCEPTANCE.md#hb117-delivery)
-distinguishes executed Python/Kleis checks from unrun Rust and real guest acceptance.
+The merged SU115–HB117 implementation connects authenticated provider checkpoints,
+exact enrollment publication, full-width boot interfaces, immutable selected image
+loading and durable one-use machine boot authority to the ordinary public command.
+[Central acceptance evidence](docs/ACCEPTANCE.md#hb117-delivery) records the passing
+laptop suite, earlier formal checks and the still-unrun real boot acceptance.
 External identity remains 256 bits end-to-end; the generic authority core also has
 an arbitrary-width representation and a 1024-bit test. No legacy u64 adapter is
 used to narrow the hosted identity.
@@ -95,8 +93,8 @@ and the real LK110 guest/file bridge. These are foundations, not evidence that t
 new public boot command has already passed. Broad Phase 10.9 authority/supply-chain
 closure and 10.10 deployment/retention work are not declared complete by this delivery.
 
-The immediate task is laptop compilation and real boot/restart/revocation acceptance
-of this connected implementation. After that, enrich the guest compiler, explicit
+The immediate task is real setup-to-enrollment and boot/restart/revocation acceptance
+of this connected implementation on the operator-prepared deployment. After that, enrich the guest compiler, explicit
 libraries and initial services. File CRUD, threads/SMP, remote TLS storage and native
 FPGA boot retain their separate contracts and validation work. See
 [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).

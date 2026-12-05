@@ -4,8 +4,9 @@
 
 Guest configuration does not supply enrollment or boot authority. Root-selected hosted deployment material stays outside the guest tree, and current machine permission is checked at the independent provider. No saved JSON flag restores authority.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Reserved for future configuration payloads. There are no active configuration
@@ -20,44 +21,19 @@ separate decisions. This directory does not yet implement persistent installatio
 configuration or login. See [DN-72](../../DESIGN_NOTES.md#dn72-status).
 
 Installation credentials and trust configuration belong to the trusted bootstrap,
-not ambient guest configuration discovery. [Boot readiness and enrollment](../../DESIGN_NOTES.md#boot-then-compiler-plan)
-are the next priority before broad guest compiler enrichment. Keycloak
-administration stays external, and one-use boot freshness requires a separately
-retained consumption mechanism.
+not ambient guest configuration discovery. Root-selected host deployment, enrollment
+provider and boot-image material live outside this directory. Keycloak administration
+stays external; personal setup identity, Anka local permission and machine boot
+admission remain separate decisions.
 
-The [BR110 formal readiness contract](../../DESIGN_NOTES.md#boot-readiness-contract)
-is laptop-validated, and its hosted diagnostic command passed laptop Rust/CLI
-acceptance. The [hosted manifest](../../scripts/boot/README.md) is
-explicit trusted-launcher configuration outside this guest directory; no ambient
-`/etc` search or guest credential discovery is added. Installation provisioning,
-production supplier registration and native readiness remain work. Missing suppliers
-deny; no diagnostic report can authorize boot or consume an attempt.
+BR110 readiness and the low-level IE110 inspection commands remain diagnostics;
+their reports do not authorize boot. The merged SU116/HB117 path connects exact
+live enrollment publication and fresh machine admission using current provider
+state and independently retained one-use attempts. It does not load authority from
+a guest JSON file or restore saved Kernel capabilities.
 
-The [IE110 enrollment contract](../../INSTALLATION_ENROLLMENT.md) now specifies
-initial provisioning, trust/credential rotation and independent credential recovery.
-It is a formal bootstrap contract, not guest configuration or a file CRUD API.
-The hosted owner/inspection adapter passed laptop Rust/compiled-CLI acceptance
-and is merged by user confirmation. Production enrollment providers remain absent. No private credentials
-or bootstrap roots are discovered through this directory; the hosted command
-reports `not_enrolled` and installs no configuration or authority.
-
-The [EP110 hosted provider](../../scripts/enrollment_provider/README.md) is a
-trusted external bootstrap component with local reference acceptance checks. Its
-private configuration, keys and journal do not belong in this guest directory.
-Production enrollment/boot registration remains disabled.
-
-Hosted SU112 setup issuance is now accepted by the focused laptop gates and merged;
-[the evidence index](../../docs/ACCEPTANCE.md#su112-laptop-acceptance) records its scope.
-All nine [real existing-Keycloak/issuer cases](../../docs/ACCEPTANCE.md#su112-real-acceptance)
-passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
-
-
-Current hosted setup uses the accepted SU113 Rust owner continuation and SU114
-local-permit adapter. SU115 adds provider checkpoints and an exact durable journal;
-current live provider publication and guest boot admission remain unfinished. Guest compiler/file-CRUD scope is unchanged. See
-[the current checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint) and
-[Linux/macOS/native boundaries](../../SETUP.md#hosted-and-native-platforms).
-
-The current hosted boot integration and remaining acceptance are tracked in
-[the complete boot path](../../SETUP.md#hosted-boot-critical-path);
-this directory does not supply enrollment or boot authority.
+The real public hosted boot/restart/revocation run is still pending. See
+[the current evidence](../../docs/ACCEPTANCE.md#hb117-delivery) and
+[the operational runbook](../../SETUP.md#hosted-boot-runbook). This directory remains
+reserved configuration payload space; file CRUD and native/FPGA bootstrap suppliers
+are separate work.

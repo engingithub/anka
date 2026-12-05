@@ -2,10 +2,11 @@
 
 ## Current integration status (2026-12-05)
 
-The next measurement boundary is the connected HB117 hosted boot after laptop acceptance. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report unrun Rust or modeled-peer tests as boot latency.
+The next measurement boundary is the connected HB117 hosted boot after laptop acceptance. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report regression-suite durations or modeled-peer tests as boot latency.
 
-SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
-acceptance remain pending on the laptop. See [the current runbook](SETUP.md#hosted-boot-runbook).
+SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
+release build and compiled CLI checks passed. Real public hosted boot, fresh-process
+restart and revocation acceptance remain pending. See [the current runbook](SETUP.md#hosted-boot-runbook).
 Earlier slice-specific acceptance and limitations below are historical.
 
 The first laptop baseline and the SC110 comparison are accepted
@@ -599,8 +600,9 @@ not a running service or measurement. Future measurements must separate external
 identity/crypto, transport, durable reservation, current-authority/CAS transaction,
 flush/acknowledgement and outcome query. Do not remove durability barriers or move
 current authority outside the transaction to improve timing. Local fixture speed
-cannot predict an independently deployed service. The latest full Rust suite
-remains IE110's 2128/0/22 correctness run; no new speedup or boot latency is claimed.
+cannot predict an independently deployed service. At this historical checkpoint the latest full Rust suite was IE110's 2128/0/22
+correctness run; the current result is in the acceptance index. Neither establishes
+a speedup or boot latency.
 
 ### EP110 hosted reference implementation (2026-12-02)
 
@@ -699,12 +701,11 @@ real enrollment/boot acceptance is distinct in the [central index](docs/ACCEPTAN
 
 ## Current hosted boot integration
 
-SU114 local permits passed laptop acceptance and merged (253 Python checks across
-two runs, 60 focused Rust, release build, seven CLI). SU115 adds actual provider
-checkpoint reads and exact live intent journaling, and removes the legacy numeric
-restriction from EP110's setup-owner path without truncation. These are correctness
-changes; no performance improvement, production enrollment or boot is claimed.
-The live current action-grant/observation/publication composition remains unfinished.
-Use [the current runbook](SETUP.md#provider-checkpoint),
-[complete boot dependencies](SETUP.md#hosted-boot-critical-path) and
-[central evidence](docs/ACCEPTANCE.md#su115-provider-checkpoint).
+SU115–HB117 is merged and the final laptop correctness gates passed; see
+[the evidence index](docs/ACCEPTANCE.md#hb117-delivery). Real public hosted boot,
+restart and revocation acceptance is still pending. No new boot latency, Xcode
+trace, speedup or hardware cost result is claimed. The full-suite duration is not
+a boot benchmark. After real execution passes, measure provider TLS/SQLite,
+content hashing, guest download and execution separately. Keep offline CC2 image
+construction and interactive installation outside normal boot timing. Use
+[the current boot workflow](SETUP.md#hosted-boot-runbook).

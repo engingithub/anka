@@ -5,74 +5,61 @@ Historical counts describe their named source revision and run; overlapping chec
 are not additive. A documentation update does not rerun tests or establish a merge.
 
 <a id="hb117-delivery"></a>
-## SU116 / HB117 delivery — 2026-12-05
+<a id="hb117-laptop-validation-after-status-test-correction"></a>
+## SU116 / HB117 merged implementation and laptop validation — 2026-12-05
 
-**Latest laptop run (after the macOS CSR fixture repair):** all **43 Python
-checks passed**. Rust test compilation succeeded; the focused filters passed
-**16 HB110, 3 HB117 and 4 SU116 tests**. The full release library run finished
-with **2197 passed, 1 failed, 22 ignored in 274.07 seconds**. Its sole failure was
-`su110_echo_and_reserved_status`, which still expected status 12 to be undefined
-after SU116 assigned it to committed enrollment. The test now accepts the defined
-wire shape and rejects 13, 255, 256 and u64::MAX. Runtime authorization checks are
-unchanged. The repair has not been compiled or tested in delivery; the laptop
-rerun remains pending. The gate stopped before its subsequent release binary build
-and compiled CLI checks. Real public boot acceptance also remains pending.
+The developer confirmed merge to `main` after the final laptop gate passed.
+This is acceptance of the implementation and regression suite. **The real public
+hosted boot/restart/revocation run has not yet been reported.**
 
-The earlier failure and delivery statements below describe their respective runs.
+| Validation | Result and provenance |
+|---|---|
+| HB117 Python gate | Developer macOS laptop: **43 passed** (9 durable provider, 5 publication, 8 machine boot, 5 operator and 16 runner checks) |
+| Focused Rust gate | Developer laptop: **23 passed** (16 HB110, 3 HB117 and 4 SU116) |
+| Full release library | Developer laptop: **2,198 passed, 0 failed, 22 ignored**, 271.53 seconds |
+| Release binary and public CLI | Developer laptop: build succeeded; **7 compiled CLI checks passed** |
+| Full-width boot identity Kleis | Linux delivery: **57 positive witnesses / 57 hostile assertions explicitly disproved** |
+| Hosted boot transition Kleis | Linux delivery: **35 positive witnesses / 35 hostile assertions explicitly disproved** |
+| SU115 prerequisite | Earlier laptop gate: **356 Python**, **68 positive / 68 hostile disproofs**, **75 focused Rust**, release build and **11 CLI** checks passed; included in the merged implementation |
+| Real SU116/HB117 composition | **Pending:** existing-Keycloak enrollment publication, selected guest execution, fresh-process restart and revoked-run denial |
 
-**Subsequent laptop report:** nine boot-provider Python checks passed, followed by
-four publication fixture errors at verifier CSR creation (`hosted.Refused: 5`).
-The new fixture omitted LibreSSL's explicit nonempty DN configuration. The repair
-adds that configuration and a regression test, increasing the gate to 43 checks.
-The transcript includes repeated older EP110 results and shell errors from output
-pasted as commands; it does not establish completion of the HB117 Rust gate.
-The repaired gate passed all **43 checks on Linux** in delivery; Python 3.9
-syntax was checked. The macOS rerun and real hosted boot acceptance remain pending. No Rust compilation
-or tests were performed for this fixture repair.
+The focused filters overlap the full suite; do not add their counts. The 22 ignored
+tests are not claimed as executed. The final transcript includes 28 test-build and
+339 library-build warnings, with no compilation failure. Test durations are
+correctness-run durations, not boot performance measurements. This documentation
+review reran no Rust, Python runtime or Kleis gates.
 
-The connected implementation covers live setup publication and the public hosted
-boot command. **No Rust compilation/tests or real public guest boot were executed
-in delivery.** The private Rust peer is modeled in Python composition tests.
-The ZIP validation record lists actual gate outcomes; compilation, real Keycloak
-handoff, CC2 image preparation and two-process guest acceptance remain laptop work.
+Two intermediate failures were repaired before this final run: the publication
+fixture needed an explicit LibreSSL CSR configuration, and a setup codec test
+incorrectly treated the newly assigned status 12 as reserved. The final passing
+run supersedes those failed/pending reports; the status repair changed the test,
+not runtime authorization. Delivery Python tests model the private Rust peer and
+cannot establish actual Kernel guest execution.
 
-Formal checks passed: full-width boot identity **57 positive / 57 hostile explicitly
-disproved**; hosted boot transitions **35 positive / 35 hostile explicitly disproved**.
-The new runtime gate covers nine durable boot-authority tests, four publication
-composition tests, eight machine-boot composition tests, five operator image-selection
-tests and sixteen gate-runner tests. Operator fixtures use temporary roots and modeled
-image bytes; only the compiled real gate can establish Kernel guest execution.
-
-Delivery execution on Linux passed **all 42 new gate checks and all 356 existing
-provider-checkpoint regression checks**. The initial reconciliation regression was
-fixed by avoiding an unconditional publication-module dependency in the legacy
-read-only path. Python 3.9 syntax and shell syntax were checked; all 299 Rust source
-files passed syntax-only parsing, which is not type checking or compilation.
-
-Earlier SU115 laptop evidence passed: **356 Python checks, 68/68 Kleis witnesses,
-75 focused Rust checks, release build and 11 compiled CLI checks**. SU115 merge
-confirmation is not assumed. Counts from overlapping slices are not additive.
-
-Run [SETUP.md's current workflow](../SETUP.md#hosted-boot-runbook). Record the real
-`target/hosted-boot-acceptance-02/result.json` only after it actually passes. Required
-observations are initial actual guest exit 42, fresh-process guest exit 42 with a new
-consumed attempt, immutable image files, and optional revoked-run denial retaining
-consumed effects. Same-host SQLite is not a hostile whole-host rollback defense.
+Use [SETUP.md's current workflow](../SETUP.md#hosted-boot-runbook). Complete the
+existing operator prerequisites and real live enrollment before running the public
+boot acceptance harness. Record its `result.json` only after it passes. Required
+observations are the initial actual guest exit 42, fresh-process guest exit 42 with
+a distinct consumed attempt, immutable image files, and revoked-run denial without
+undoing retained effects. The boot command itself returns 0 on success. Normal boot
+uses machine mTLS with no browser, Keycloak administration or guest compilation.
+Same-host SQLite is not a hostile whole-host/provider rollback defense.
 
 ## Current checkpoint
 
 The following rows retain evidence and remaining boundaries **at each named checkpoint**.
-The current SU116/HB117 delivery status is above.
+The current merged SU116/HB117 status is above; older rows describe their historical boundaries, not missing implementation in the merged revision.
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
+| SU116/HB117 public hosted boot | Merged after the final laptop gate: 43 Python, 23 focused Rust, 2198 full release library tests, release build and seven CLI checks passed; formal provenance above. | Real configured enrollment, public guest boot, fresh-process restart and revoked-run denial remain pending. |
 | SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is confirmed by the developer. |
 | SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement accepted and merged: 214 Python, eleven Rust, release build and seven CLI checks on laptop. Private continuation accepted and merged: 229 Python, 53 focused Rust, release build and seven CLI checks on laptop. | Real SU113 Keycloak acceptance, BR110 inventory and authorized provider publication pending; no enrollment or boot. |
 | SU114 local enrollment permit | Accepted and merged: 253 Python checks across two laptop runs, 60 focused Rust tests, release build and seven compiled CLI checks. | Focused acceptance; deployed SU114 composition and boot remain unclaimed. |
-| SU115 provider checkpoint/journal/full-width owners | Implementation with Linux delivery checks below. | Laptop Rust/macOS and real deployment pending; live setup publication and boot are not complete. |
+| SU115 provider checkpoint/journal/full-width owners | Laptop Python, Kleis, focused Rust, release build and CLI gates passed; included in the confirmed merge. | SU115 alone stops at checkpoint/journal; SU116/HB117 now implements publication/boot. Real composed acceptance remains pending. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
-| IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
+| IE110 hosted inspection | Accepted and merged; historical full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
 | BR110 hosted readiness | Accepted and merged; detailed evidence [below](#br110). | Missing production suppliers keep the diagnostic `not_ready`. |
 | LK110 Keycloak/guest/file bridge | Ten real cases accepted and merged; detailed evidence [below](#lk110-laptop-acceptance). | Hosted localhost composition does not enable production live/boot admission or remote TLS storage. |
 | SC110 performance | Accepted and merged; [measurements](../PERFORMANCE.md#sc110-accepted-results). | No subsequent setup/enrollment test duration is a new performance result. |
@@ -80,7 +67,7 @@ The current SU116/HB117 delivery status is above.
 The developer subsequently confirmed hosted setup/login, enrollment integration
 and consolidated documentation merged to `main`. SU112 formal validation subsequently passed on the laptop: 267 positive witnesses,
 267/267 hostile disproofs and 15 runner checks. The developer subsequently accepted its repaired runtime and confirmed merge
-to `main`; details are recorded below. No new full Rust suite is claimed after the IE110 result above.
+to `main`; details are recorded below. The final HB117 full release suite above supersedes IE110 as the latest reported regression run.
 For the next task and boot sequence, see [the roadmap](../README.md#current-checkpoint--hosted-boot-implementation-delivered).
 
 <a id="su112-contract"></a>
@@ -793,7 +780,7 @@ and production gaps use the checkpoint at the top of this document.
 | Independent restart (RR110) | 234 positive / 192 explicitly disproved hostile witnesses; 14 focused cases passed in 4.21s; separately selected real restart witness passed in 92.13s |
 | SC110 full release library suite (historical) | **1,964 passed, 0 failed, 20 ignored** in 267.06s, verified in the developer Mac SC110 acceptance log on 2026-11-22 |
 | LG110 full release library suite (historical) | **2,050 passed, 0 failed, 20 ignored** in 267.41s, verified in the developer laptop log on 2026-11-24; runtime merged to main (user confirmation, 2026-11-27) |
-| Latest reported full release library suite | **2,128 passed, 0 failed, 22 ignored** in **270.84s** at IE110 hosted acceptance (2026-11-30); includes the 28 IE110 and 20 BR110 focused Rust cases |
+| Historical IE110 full release library suite | **2,128 passed, 0 failed, 22 ignored** in **270.84s** at IE110 hosted acceptance (2026-11-30); includes the 28 IE110 and 20 BR110 focused Rust cases |
 | IE110 hosted inspection | 55 Python checks, 28 IE110 Rust tests, 20 BR110 Rust regressions, 6 IE110 and 5 BR110 compiled CLI cases passed; [evidence and limits](../INSTALLATION_ENROLLMENT.md#accepted-laptop-evidence-2026-11-30). Hosted changes are merged; production enrollment remains unavailable |
 | LK110 real Keycloak/guest/file composition | All ten real cases passed; 16 driver checks passed and the release test executable compiled. Merged to main by developer confirmation, 2026-11-28. [Evidence and scope](#lk110-laptop-acceptance) |
 
@@ -1072,21 +1059,10 @@ passed **68 positive witnesses and 68/68 explicit hostile disproofs** in deliver
 Identities are `BitVec(256)`; separate bounded counters remain 64-bit. A 1024-bit
 witness also guards against conflating arbitrary bitvector widths with machine words.
 The gate tests models of trusted suppliers, not TLS/OS correctness or boot completion.
-No macOS, live Keycloak,
-full-suite, SU115 merge, production enrollment or boot acceptance is claimed.
+The subsequent laptop SU115 gate passed all 356 Python checks, 68/68 formal
+witnesses, 75 focused Rust checks, the release build and 11 CLI checks. SU115 is
+now included in the confirmed merge. The final HB117 full-suite result is above;
+real SU116/HB117 enrollment and public boot acceptance remain pending.
 [Runbook](../SETUP.md#provider-checkpoint) and
 [remaining end-to-end acceptance](../SETUP.md#hosted-boot-critical-path).
 
-### HB117 laptop validation after status-test correction
-
-The developer laptop passed the corrected status test and all focused checks:
-16 HB110, 3 HB117, and 4 SU116 tests.
-
-The full release library suite passed: 2198 passed, 0 failed, 22 ignored,
-finished in 271.53 seconds. The release binary build succeeded, followed by
-all seven compiled CLI checks. The preceding macOS Python gate passed all
-43 checks.
-
-These results supersede earlier pending compilation/full-suite statements.
-Build warnings remain. Actual public hosted boot, fresh-process restart,
-and revocation acceptance remain pending; these tests do not establish them.

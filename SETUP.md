@@ -7,10 +7,10 @@ This delivery connects the ordinary hosted path on Linux and macOS. One live
 setup sign-in can publish the exact enrollment through the selected provider.
 Subsequent `anka boot` uses the machine certificate and key, current local boot
 permission, and an independently retained one-use attempt. It does not open a
-browser, administer Keycloak, or invoke CC2. **Rust test compilation and all 23 focused checks passed on the laptop. The full
-library suite requires a rerun after a stale status-12 assertion was corrected;
-the release binary build, CLI checks and actual guest boot acceptance remain pending.** Python and formal checks
-are listed in [the acceptance record](docs/ACCEPTANCE.md#hb117-delivery).
+browser, administer Keycloak, or invoke CC2. **The implementation is merged to
+`main`; laptop Python, focused Rust, full release library, release build and CLI
+checks passed. Real public enrollment/boot/restart/revocation acceptance remains
+pending.** Results and provenance are in [the acceptance record](docs/ACCEPTANCE.md#hb117-delivery).
 
 The first selected initial guest is intentionally bounded: it is compiled with
 CC2 ahead of boot, downloaded through the real typed-socket/NIC/TCP/file path,
@@ -20,14 +20,11 @@ interactive shell, a native firmware boot, or an FPGA implementation.
 
 ### Validate before provisioning
 
-**macOS fixture repair (2026-12-05):** if publication tests stop at
-`hosted.Refused: 5` during verifier CSR creation, apply the explicit-configuration
-fixture repair. The repaired Python gate has 43 checks. A failed Python command
-before `&&` does not run the following Rust gate. Save output as a log; traceback
-lines and shell prompts are not commands.
-
-From the repository root, run the Python and Kleis checks. The Rust gate is for
-the laptop; the delivery environment has not run it.
+The merged revision has passed the laptop gate. The commands below reproduce its
+Python/Rust checks and the two formal refinements (previously passed in Linux
+delivery). A documentation-only update needs no rebuild or new installation.
+For changed runtime code, validate and build the final executable before preparing
+new pinned installation state. Rust compilation/tests remain developer-run.
 
 ```bash
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
@@ -1564,14 +1561,14 @@ The target is a user command that actually starts an authorized guest on hosted
 Linux/macOS. A new successful `not_enrolled` status is not that target. Broad guest
 compiler enrichment follows actual hosted boot acceptance.
 
-| Dependency | Existing implementation | Integration still required |
+| Dependency | Merged implementation | Remaining acceptance or separate follow-up |
 |---|---|---|
-| Identity, custody and local intent | One interactive sign-in, holder token, signed initial permit, full-width owner, fresh provider checkpoint and fsynced exact intent | Derive the exact provider action grant and live trusted observation without saving/replaying identity tokens or installing the operator signing key in runtime |
-| Enrollment publication | EP110 full-width grant/observe/reserve/commit/reconciliation works through real TLS/SQLite; private Rust owner predicates exist | Connect that path to the actual live setup owner, verify exact atomic result, and preserve uncertain completion for distinct-reader reconciliation |
-| Readiness and recovery | BR110 checks dependency inventory; durable authority/artifact/restart primitives exist | Derive inventory from the exact enrolled record and authenticated current service state; reject rollback/restored local authority |
-| Identity widths at boot | Setup identity fields are full 256-bit vectors; older restart authority APIs contain `u64` fields | Preserve full identity vectors through the typed boot boundary. Do not truncate, hash down or introduce a mapping service to hide a mismatch. Distinguish genuinely bounded counters/handles from identities |
-| One-use attempt | RR110 exposes a mandatory independent `consume_boot` supplier and final rechecks | Implement the externally retained atomic consumption service and its current policy binding; uncertain consumption cannot be refunded/reused |
-| Running guest | Stored bootstrap, typed-socket/NIC/file download and checked launch exist | Wire authenticated current read/execute suppliers into `RestartGuest` and the public boot command; verify actual startup and restart |
+| Identity, custody and local intent | One personal sign-in, holder evidence, signed local permit, fresh checkpoint and fsynced exact intent feed the original live owner | Exercise the real configured existing-Keycloak handoff; never reuse a saved token or mutation owner |
+| Enrollment publication | Exact grant/observe/reserve/commit and private Rust confirmation are connected to setup | Verify enrolled success against the selected real provider; uncertain completion stays fenced, with distinct-reader reconciliation |
+| Readiness and recovery | Exact enrollment inventory and authenticated current provider state feed boot checks | Exercise changed inputs and restored local state; automatic uncertain-receipt recovery remains a separate follow-up |
+| Identity widths at boot | External identities use full 256-bit vectors through boot-facing interfaces; the generic core also tests 1024-bit identity representation | No legacy truncation/mapping remains in the hosted path; bounded counters and local handles are separate |
+| One-use attempt | Serialized independent provider grant/reserve/consume/current operations retain consumed effects and fence pending attempts across restart | Verify a new consumed attempt for each real boot and denial after revocation; whole-provider rollback resistance needs a separate retention anchor |
+| Running guest | Selected precompiled images, fresh Kernel, typed-socket/NIC/TCP/file download and final admission are wired to `anka boot` | Run the actual exit-42 guest, a fresh-process restart and revoked-run denial; native/FPGA boot and sustained interactive services are separate |
 
 Acceptance must cover one real setup-to-enrollment-to-boot run, a separate process
 restart, denial after revocation, lost replies and crashes around durable effects,
