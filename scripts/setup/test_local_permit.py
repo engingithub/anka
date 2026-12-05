@@ -28,6 +28,7 @@ class Checks(fixture.Checks):
         self.stop_server();self.server=None
         provider=s.decode((self.route_dir/'provider.json').read_bytes())
         provider['roots'][provider['selection']['bootstrap']]=w.digest(ssl.PEM_cert_to_DER_cert(self.cert.read_text()))
+        if hasattr(self,'configure_provider'):provider=self.configure_provider(provider)
         raw=s.encode(provider);(self.route_dir/'provider.json').write_bytes(raw)
         self.selected['provider']=w.digest(raw)
         for directory in (self.issuer_dir,self.selection_dir):(directory/'issuer.json').write_bytes(s.encode(self.selected))

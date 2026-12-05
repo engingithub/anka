@@ -1,5 +1,14 @@
 # Hosted setup and browser sign-in
 
+## Current integration status (2026-12-05)
+
+New entry points are publication_operator.py (select the existing verifier role), boot_operator.py (stage/install images and grant local boot permission), boot_worker.py (embedded supervised machine-authentication dialogue), and boot_acceptance.py (real compiled boot/restart/revocation evidence). They never administer Keycloak.
+
+SU116/HB117 implementation is delivered; Rust test compilation and focused checks
+passed on the laptop. The corrected full-suite assertion, binary/CLI and actual
+hosted boot acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 This is the embedded backend for `anka setup`, not the three-identity enrollment
 acceptance runner. See [SETUP.md](../../SETUP.md) and the operator's
 [Keycloak deployment guide](../../KEYCLOAK_DEPLOYMENT.md).
@@ -62,7 +71,7 @@ Runtime modules added for issuance:
   It never calls Keycloak administration. Root installs public selection separately;
   the ordinary setup worker never receives the issuer CA private key.
 
-The compiled worker now embeds eleven modules (including the private handoff and
+The compiled worker now embeds twelve modules (including the private handoff and
 `enrollment_pipe.py`); earlier SU112 used six. No checkout imports, saved public login
 reports, user-supplied issuer profiles or environment-selected trust are accepted.
 
@@ -104,21 +113,45 @@ The negative CLI check also rejects a traceback masquerading as a normal refusal
 
 ## Current setup/enrollment integration
 
-The SU113 private Rust continuation is accepted and merged (229 Python, 53 focused
-Rust, release build, seven CLI checks on the laptop). SU114 now adds an operator-signed
-local enrollment permit, checked against the exact live owner. Current provider
-approval/checkpoint and publication remain missing; no enrollment or boot is claimed.
+SU114 is accepted and merged: 253 Python checks across two laptop runs, 60 focused
+Rust tests, release build and seven CLI checks. SU115 now connects authenticated
+provider state reads and an exact durable journal to the live setup owner. EP110
+also preserves full-width identifiers through its mutation/recovery path. Live
+setup action approval/publication and boot are still incomplete.
 
-Use the [canonical operator/runbook steps](../../SETUP.md#local-enrollment-permit)
-and [central acceptance index](../../docs/ACCEPTANCE.md#current-checkpoint).
-`bash scripts/check-anka110-local-enrollment-permit.sh --python-only` runs 253
-checks. `--rust` is the separate laptop gate (60 focused Rust tests, release build,
-seven CLI checks). Linux and macOS are required hosted targets; native suppliers
-remain planned. Keycloak administration is never part of setup or boot.
+Use the [current operator and test runbook](../../SETUP.md#provider-checkpoint),
+[whole hosted boot path](../../SETUP.md#hosted-boot-critical-path), and
+[central acceptance](../../docs/ACCEPTANCE.md#su115-provider-checkpoint).
+The current gate is `bash scripts/check-anka110-provider-checkpoint.sh --python-only`
+(356 checks); `--rust` selects 75 focused tests, release build and 11 CLI checks.
+No additional interactive login or Keycloak administration is introduced.
 
-`local_permit.py` verifies the selected root signature and exact scope and observes
-the root-installed files during the live proposal. `permit_operator.py` provides
-explicit stage/sign, exclusive install and one-way local revocation commands.
-The signer key is not copied into the route. `enrollment_pipe.py` carries the
-checked permit observation alongside the full owner; the public report is not a
-reusable grant. `bootstrap.py` embeds these modules in the Rust binary.
+`checkpoint.py` checks the selected reader material and bounded TLS replies, and
+creates the immutable `enrollment.intent`. `checkpoint_operator.py` stages and
+installs the public selection; private keys remain in pinned private files.
+`local_permit.py` verifies local entitlement, separately from checkpoint read
+permission. `bootstrap.py` embeds twelve fixed modules, including both suppliers.
+`enrollment_pipe.py` binds both observations and the journal to the original Rust
+owner. No public JSON report or retained file supplies a resumable owner.
+
+### HB117 macOS CSR fixture repair (2026-12-05)
+
+The initial laptop HB117 Python run passed the nine provider boot-authority checks
+then stopped in all four publication tests while constructing the verifier CSR.
+The new fixture had omitted the explicit CSR configuration already required by
+our sanitized OpenSSL wrapper for LibreSSL. It now supplies the trusted nonempty
+DN configuration on stdin with `-batch` and `-sha256`. A new test requires that
+configuration and verifies the resulting CSR and certificate/key pair. Production
+cryptographic checks are unchanged; neither Rust nor formal contracts changed.
+
+The repaired gate contains 43 tests (9 + 5 + 8 + 5 + 16). Rerun it on macOS before
+the Rust gate. Only paste commands into the terminal, not previous test output.
+
+### Defined enrollment status test correction (2026-12-05)
+
+The laptop passed all 43 Python and 23 focused Rust checks. The full library suite
+reported 2197 passed, 1 failed, 22 ignored: an older setup codec test still called
+status 12 reserved. SU116 defines status 12 as committed enrollment. Only the test
+is corrected, with explicit undefined full-width status cases. Runtime handoff
+mode and private publication confirmation remain required. Rerun the Rust gate;
+release binary/CLI and real boot acceptance have not yet completed.

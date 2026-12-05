@@ -13,39 +13,57 @@
 //! One retained successful outcome is bounded storage: older requests expire and
 //! cannot execute again. Exhausted counters fail closed; they never reset.
 
+/// Identity representation is independent of the machine word size. The legacy
+/// protocol explicitly uses u64; hosted boot instantiates this core with all
+/// 256 bits. No conversion between those domains is provided.
+pub(crate) trait Identity: Copy + Eq + core::fmt::Debug {
+    const ZERO: Self;
+}
+impl Identity for u64 { const ZERO: Self = 0; }
+impl<const N: usize> Identity for [u8; N] { const ZERO: Self = [0; N]; }
+
+// Existing numeric persistence wire contracts keep their explicit representation.
+// The boot path uses Typed*<[u8; 32]> and cannot pass through these aliases.
+pub(crate) type Context = TypedContext<u64>;
+pub(crate) type Access = TypedAccess<u64>;
+pub(crate) type Request = TypedRequest<u64>;
+pub(crate) type State = TypedState<u64>;
+pub(crate) type Enrollment = TypedEnrollment<u64>;
+pub(crate) type Outcome = TypedOutcome<u64>;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Verdict { Unknown, Invalid, Valid }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Operation { Select, ReserveBoot }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) struct Context {
-    pub anchor: u64, pub installation: u64, pub policy: u64,
-    pub challenge: u64, pub now: u64, pub selected: bool,
+pub(crate) struct TypedContext<I: Identity> {
+    pub anchor: I, pub installation: I, pub policy: I,
+    pub challenge: I, pub now: u64, pub selected: bool,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) struct Access {
-    pub anchor: u64, pub installation: u64, pub policy: u64,
-    pub caller: u64, pub incarnation: u64, pub operation: Operation,
+pub(crate) struct TypedAccess<I: Identity> {
+    pub anchor: I, pub installation: I, pub policy: I,
+    pub caller: I, pub incarnation: I, pub operation: Operation,
     pub first: u64, pub until: u64, pub authentic: Verdict, pub status: Verdict,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) struct Request {
-    pub anchor: u64, pub installation: u64, pub policy: u64,
-    pub caller: u64, pub incarnation: u64, pub sequence: u64,
-    pub expected: u64, pub operation: Operation, pub argument: u64, pub attempt: u64,
+pub(crate) struct TypedRequest<I: Identity> {
+    pub anchor: I, pub installation: I, pub policy: I,
+    pub caller: I, pub incarnation: I, pub sequence: u64,
+    pub expected: u64, pub operation: Operation, pub argument: I, pub attempt: I,
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct State {
-    pub revision: u64, pub value: u64, pub boot: u64,
+pub(crate) struct TypedState<I: Identity> {
+    pub revision: u64, pub value: I, pub boot: u64,
     // Immutable namespace binding belongs to the backend envelope. The latest
     // request is persisted with the result, including policy and caller identity.
-    pub last: Option<Request>,
+    pub last: Option<TypedRequest<I>>,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) struct Outcome { pub revision: u64, pub value: u64, pub boot: u64 }
-impl State {
-    fn outcome(&self) -> Outcome { Outcome { revision:self.revision,value:self.value,boot:self.boot } }
+pub(crate) struct TypedOutcome<I: Identity> { pub revision: u64, pub value: I, pub boot: u64 }
+impl<I: Identity> TypedState<I> {
+    fn outcome(&self) -> TypedOutcome<I> { TypedOutcome { revision:self.revision,value:self.value,boot:self.boot } }
     fn sequence(&self) -> u64 { self.last.map_or(0, |r| r.sequence) }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,24 +76,24 @@ pub(crate) enum Error {
 /// compare-and-commit against all writers, and atomically persist the whole State.
 /// Ok means recoverable durability, not just visibility. An uncertain error may
 /// have committed; the caller must reload, not rollback or blindly issue a new ID.
-pub(crate) trait DurableRecord {
-    fn load(&mut self, anchor:u64, installation:u64) -> Result<State,Error>;
-    fn commit(&mut self, anchor:u64, installation:u64, before:&State, after:&State) -> Result<(),Error>;
+pub(crate) trait DurableRecord<I: Identity = u64> {
+    fn load(&mut self, anchor:I, installation:I) -> Result<TypedState<I>,Error>;
+    fn commit(&mut self, anchor:I, installation:I, before:&TypedState<I>, after:&TypedState<I>) -> Result<(),Error>;
 }
 
-pub(crate) fn authorized(c:Context,r:Request,a:Access) -> bool {
-    c.selected && c.anchor!=0 && c.installation!=0
+pub(crate) fn authorized<I: Identity>(c:TypedContext<I>,r:TypedRequest<I>,a:TypedAccess<I>) -> bool {
+    c.selected && c.anchor!=I::ZERO && c.installation!=I::ZERO
         && r.anchor==c.anchor && r.installation==c.installation && r.policy==c.policy
         && a.anchor==r.anchor && a.installation==r.installation && a.policy==r.policy
-        && r.caller!=0 && r.incarnation!=0
+        && r.caller!=I::ZERO && r.incarnation!=I::ZERO
         && a.caller==r.caller && a.incarnation==r.incarnation && a.operation==r.operation
         && a.authentic==Verdict::Valid && a.status==Verdict::Valid
         && a.first<a.until && a.first<=c.now && c.now<a.until
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-enum Decision { Replay(Outcome), Commit(State) }
-fn prepare(c:Context,s:&State,r:Request,a:Access,capacity:bool) -> Result<Decision,Error> {
+enum Decision<I: Identity> { Replay(TypedOutcome<I>), Commit(TypedState<I>) }
+fn prepare<I: Identity>(c:TypedContext<I>,s:&TypedState<I>,r:TypedRequest<I>,a:TypedAccess<I>,capacity:bool) -> Result<Decision<I>,Error> {
     if !authorized(c,r,a) {return Err(Error::Authority)}
     if s.last==Some(r) && r.sequence!=0 {return Ok(Decision::Replay(s.outcome()))}
     if r.sequence<s.sequence() {return Err(Error::ExpiredRequest)}
@@ -84,21 +102,21 @@ fn prepare(c:Context,s:&State,r:Request,a:Access,capacity:bool) -> Result<Decisi
     let revision=s.revision.checked_add(1).ok_or(Error::Exhausted)?;
     if r.sequence!=sequence || r.expected!=s.revision {return Err(Error::Conflict)}
     if !capacity {return Err(Error::Capacity)}
-    if r.argument==0 {return Err(Error::InvalidRequest)}
+    if r.argument==I::ZERO {return Err(Error::InvalidRequest)}
     let (value,boot)=match r.operation {
-        Operation::Select if r.attempt==0 => (r.argument,s.boot),
-        Operation::ReserveBoot if r.attempt!=0 && r.argument==s.value =>
+        Operation::Select if r.attempt==I::ZERO => (r.argument,s.boot),
+        Operation::ReserveBoot if r.attempt!=I::ZERO && r.argument==s.value =>
             (s.value,s.boot.checked_add(1).ok_or(Error::Exhausted)?),
         _ => return Err(Error::InvalidRequest),
     };
-    Ok(Decision::Commit(State {revision,value,boot,last:Some(r)}))
+    Ok(Decision::Commit(TypedState {revision,value,boot,last:Some(r)}))
 }
 
 /// Each invocation obtains current trusted evidence and reloads durable state.
 /// A result says committed/recovered; a missing response never means rollback.
 /// The caller must keep validation and commit in one authority-serialized lane.
-pub(crate) fn transact<B:DurableRecord>(b:&mut B,c:Context,r:Request,a:Access,capacity:bool)
-    -> Result<Outcome,Error>
+pub(crate) fn transact<I: Identity,B:DurableRecord<I>>(b:&mut B,c:TypedContext<I>,r:TypedRequest<I>,a:TypedAccess<I>,capacity:bool)
+    -> Result<TypedOutcome<I>,Error>
 {
     // Reject unauthorized requests before accessing the store at all.
     if !authorized(c,r,a) {return Err(Error::Authority)}
@@ -113,8 +131,8 @@ pub(crate) fn transact<B:DurableRecord>(b:&mut B,c:Context,r:Request,a:Access,ca
 }
 
 #[derive(Clone,Copy,Debug)]
-pub(crate) struct Enrollment {
-    pub anchor:u64,pub installation:u64,pub person:u64,pub revision:u64,pub enrolled:bool,
+pub(crate) struct TypedEnrollment<I: Identity> {
+    pub anchor:I,pub installation:I,pub person:I,pub revision:u64,pub enrolled:bool,
 }
 #[derive(Clone,Copy,Debug)]
 pub(crate) struct BootEvidence {
@@ -123,11 +141,11 @@ pub(crate) struct BootEvidence {
 /// RR110: a new sequence may not reuse the retained boot attempt. Exact lost
 /// reply recovery still uses transact's one-outcome replay window. This helper
 /// does not activate a Kernel; BootLatch and current external freshness follow.
-pub(crate) fn reserve_restart_boot<B:DurableRecord>(b:&mut B,c:Context,r:Request,a:Access)
-    ->Result<Outcome,Error>
+pub(crate) fn reserve_restart_boot<I: Identity,B:DurableRecord<I>>(b:&mut B,c:TypedContext<I>,r:TypedRequest<I>,a:TypedAccess<I>)
+    ->Result<TypedOutcome<I>,Error>
 {
     if !authorized(c,r,a) || r.operation!=Operation::ReserveBoot
-        || c.challenge==0 || r.attempt!=c.challenge {return Err(Error::BootDenied)}
+        || c.challenge==I::ZERO || r.attempt!=c.challenge {return Err(Error::BootDenied)}
     let head=b.load(c.anchor,c.installation)?;
     if head.last.is_some_and(|old|old!=r && old.attempt==r.attempt) {return Err(Error::BootDenied)}
     transact(b,c,r,a,true)
@@ -137,14 +155,14 @@ pub(crate) fn reserve_restart_boot<B:DurableRecord>(b:&mut B,c:Context,r:Request
 #[derive(Default)]
 pub(crate) struct BootLatch { active:Option<u64> }
 impl BootLatch {
-    pub(crate) fn admit(&mut self,c:Context,s:&State,r:Request,a:Access,e:Enrollment,f:BootEvidence)
+    pub(crate) fn admit<I: Identity>(&mut self,c:TypedContext<I>,s:&TypedState<I>,r:TypedRequest<I>,a:TypedAccess<I>,e:TypedEnrollment<I>,f:BootEvidence)
         -> Result<u64,Error>
     {
         if self.active.is_some() || !authorized(c,r,a) || s.last!=Some(r) || r.sequence==0
             || r.operation!=Operation::ReserveBoot
-            || !e.enrolled || e.revision==0 || e.person==0 || e.anchor!=c.anchor || e.installation!=c.installation
+            || !e.enrolled || e.revision==0 || e.person==I::ZERO || e.anchor!=c.anchor || e.installation!=c.installation
             || s.revision!=f.head || s.boot!=f.boot || f.boot==0
-            || c.challenge==0 || r.attempt!=c.challenge || s.value!=r.argument || s.value==0
+            || c.challenge==I::ZERO || r.attempt!=c.challenge || s.value!=r.argument || s.value==I::ZERO
             || f.freshness!=Verdict::Valid || f.artifact!=Verdict::Valid {
             return Err(Error::BootDenied)
         }
@@ -175,3 +193,7 @@ pub(crate) mod evidence;
 #[cfg(any(target_os="linux", target_os="macos"))]
 #[path="authority_persistence/artifact.rs"]
 pub(crate) mod artifact;
+
+/// Full-width hosted boot vocabulary and durable format; no legacy ID conversion.
+#[cfg(any(target_os="linux", target_os="macos"))]
+pub(crate) mod boot;

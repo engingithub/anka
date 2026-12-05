@@ -1,8 +1,8 @@
 use super::*;
-use crate::anka64::os::compiler_retry::publication::consumer::{stored_restart::{Authority,RestartGuest,tests::{Policy as BootPolicy,Memory,initial,request}},DownloadConfig,DownloadTransport,DownloadConnection};
+use crate::anka64::os::compiler_retry::publication::consumer::{stored_restart::{Authority,RestartGuest,Request,tests::{Policy as BootPolicy,Memory,initial,request,id}},DownloadConfig,DownloadTransport,DownloadConnection};
 use crate::anka64::dev_runner::{DeveloperInputAuthority,DevelopmentRunConfig};
 use crate::anka64::os::compiler_retry::service::frame_port::DeveloperFrameAuthority;
-use crate::anka64::authority_persistence::{Request,DurableRecord};
+
 use std::sync::{Arc,Mutex};
 fn fixture()->(Temp,ArtifactStore,Arc<Mutex<Authority<BootPolicy>>>,Memory,Request){
     let(k,_,t,s,p)=exported();drop(k);
@@ -15,7 +15,7 @@ fn manifest(lane:&Arc<Mutex<Authority<BootPolicy>>>)->Manifest{lane.lock().unwra
 fn rr110_boot_opens_fresh_accounted_kernel_without_compiler_receipts(){
     let(t,mut store,lane,mut head,r)=fixture();let m=manifest(&lane);let record=fs::read(t.0.join("artifact.record")).unwrap();
     let before=head.state.clone();let mut guest=RestartGuest::open(&mut head,r,&mut store,m,caller(),read_limits(),lane.clone()).unwrap();
-    assert_eq!(guest.identity().boot,1);assert_eq!(guest.identity().selected,m.artifact);assert_ne!(guest.identity().realm,0);
+    assert_eq!(guest.identity().boot,1);assert_eq!(guest.identity().selected,id(m.artifact));assert_ne!(guest.identity().realm,0);
     assert_eq!(guest.launch_revision(),0);assert_eq!(guest.test_kernel().compiler_publication_epoch(),0);
     assert!(charge(guest.test_kernel())>=70*1024*1024+m.size+32768);
     assert_eq!(head.state,before);assert_eq!(fs::read(t.0.join("artifact.record")).unwrap(),record);

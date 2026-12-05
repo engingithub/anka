@@ -96,12 +96,21 @@ def intent(t,selection):
         else:need(b['credential']!=n['credential'] and all(b[k]==n[k] for k in ('root','issuer','trust','policy')))
 
 def binding(b):
-    exact(b,{'session','owner','incarnation','query'})
-    digest(b['session'])
-    for k in ('owner','incarnation','query'):uint(b[k],1)
+    # Two disjoint protocols: legacy numeric handles or full-width live setup IDs.
+    # Never coerce, truncate, hash down, or mix their fields.
+    need(type(b) is dict)
+    if 'nonce' in b:
+        exact(b,{'nonce','owner','incarnation','query'})
+        for value in b.values():digest(value)
+    else:
+        exact(b,{'session','owner','incarnation','query'})
+        digest(b['session'])
+        for k in ('owner','incarnation','query'):uint(b[k],1)
 
 def fresh_owner(a,b):
-    return (a['session'],a['owner'],a['incarnation']) != (b['session'],b['owner'],b['incarnation']) and a['query']!=b['query']
+    binding(a);binding(b)
+    identity=lambda x:('setup' if 'nonce' in x else 'legacy',x.get('nonce',x.get('session')),x['owner'],x['incarnation'])
+    return identity(a)!=identity(b) and a['query']!=b['query']
 
 class Deadline:
     def __init__(self,seconds=5):

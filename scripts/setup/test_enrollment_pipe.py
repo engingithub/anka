@@ -43,7 +43,7 @@ class Checks(fixture.Checks):
                 if self.after_ack:self.after_ack()
                 second=read();self.packets.append(second)
                 self.assertEqual(struct.unpack_from('<Q',second,40)[0],2)
-                remaining=struct.unpack_from('<Q',second,64)[0]-(2 if len(second)==744 else 1)
+                remaining=struct.unpack_from('<Q',second,64)[0]-(4 if len(second)==888 else 2 if len(second)==744 else 1)
                 reply=b'SH113C1\0'+second+struct.pack('<Q',remaining)
                 if self.receipt_change:reply=self.receipt_change(reply)
                 send(reply);parent.shutdown(socket.SHUT_WR)

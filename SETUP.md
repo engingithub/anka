@@ -1,5 +1,221 @@
 # Installing and booting Anka64
 
+<a id="hosted-boot-runbook"></a>
+## Current hosted boot workflow — SU116 / HB117
+
+This delivery connects the ordinary hosted path on Linux and macOS. One live
+setup sign-in can publish the exact enrollment through the selected provider.
+Subsequent `anka boot` uses the machine certificate and key, current local boot
+permission, and an independently retained one-use attempt. It does not open a
+browser, administer Keycloak, or invoke CC2. **Rust test compilation and all 23 focused checks passed on the laptop. The full
+library suite requires a rerun after a stale status-12 assertion was corrected;
+the release binary build, CLI checks and actual guest boot acceptance remain pending.** Python and formal checks
+are listed in [the acceptance record](docs/ACCEPTANCE.md#hb117-delivery).
+
+The first selected initial guest is intentionally bounded: it is compiled with
+CC2 ahead of boot, downloaded through the real typed-socket/NIC/TCP/file path,
+and exits with **42**. A successful public boot command returns **0** and reports
+that guest result. This establishes the hosted execution boundary, not an
+interactive shell, a native firmware boot, or an FPGA implementation.
+
+### Validate before provisioning
+
+**macOS fixture repair (2026-12-05):** if publication tests stop at
+`hosted.Refused: 5` during verifier CSR creation, apply the explicit-configuration
+fixture repair. The repaired Python gate has 43 checks. A failed Python command
+before `&&` does not run the following Rust gate. Save output as a log; traceback
+lines and shell prompts are not commands.
+
+From the repository root, run the Python and Kleis checks. The Rust gate is for
+the laptop; the delivery environment has not run it.
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-hosted-boot.sh --python-only
+
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" --kleis-root "$HOME/git/cee/kleis" \
+  --only-boot-identity --timeout 1800
+
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" --kleis-root "$HOME/git/cee/kleis" \
+  --only-hosted-boot --timeout 1800
+
+# Developer laptop: focused and full release Rust tests, build and CLI checks.
+bash scripts/check-anka110-hosted-boot.sh --rust
+```
+
+Build the final binary **before** preparing an installation: the exact executable
+SHA-256 is pinned into its draft and selected boot configuration. Do not reuse a
+machine identity prepared for an older executable, edit its runtime hash, delete
+its key, or treat an old acceptance directory as unused. Use a fresh reviewed
+installation/provider for this reference profile, or a separately implemented and
+authorized rotation workflow. Automatic migration of old root selections and
+uncertain setup state is not provided. Back up and retain old selections and
+journals; their retirement/replacement is an explicit operator action.
+
+### Prepare trust once, then publish live enrollment
+
+Keep the existing externally administered Keycloak deployment. The operator
+prerequisites remain in [KEYCLOAK_DEPLOYMENT.md](KEYCLOAK_DEPLOYMENT.md): browser
+PKCE client, holder client, resource introspection credentials, issuer/CA trust,
+and the exact person subject. These are deployment provisioning, never boot actions.
+
+For a fresh reference instance, follow the existing steps below for
+[provider and issuer preparation](#prepare-the-local-provider-and-issuer),
+[holder route](#operator-prerequisites-and-packaging),
+[local signed enrollment permit](#explicit-operator-workflow), and
+[provider reader checkpoint](#provider-checkpoint). All must select the **same**
+installation, provider profile, endpoint, root and person. Keep the issuer and
+provider services running. These earlier instructions are prerequisite references;
+their historical exit-3 endpoint is superseded by the live publication below.
+Do not run an intermediate handoff merely to test prerequisites: it can leave a
+one-use issuance/enrollment intent. Complete all operator selections first.
+
+The new publication supplier selects the existing dedicated provider **verifier**
+role. It is separate from the reader and root-administrator roles. For the example
+fresh instance `02` (substitute the actual reviewed instance paths and port):
+
+```bash
+python3 scripts/setup/publication_operator.py stage \
+  --output target/publication-selection-02 \
+  --installation target/setup-enroll-02 \
+  --verifier-certificate "$PWD/target/setup-provider-02/verifier.pem" \
+  --verifier-key "$PWD/target/setup-provider-02/verifier.key" \
+  --provider-ca "$PWD/target/setup-provider-02/ca.pem" \
+  --port 9466
+
+sudo /usr/bin/python3 scripts/setup/publication_operator.py install \
+  --source target/publication-selection-02 \
+  --installation target/setup-enroll-02
+
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  target/release/anka setup handoff --directory target/setup-enroll-02
+```
+
+Complete the personal sign-in once. Success is **`enrolled`, exit 0**, after exact
+provider commit and private Rust-owner confirmation. Missing prerequisites retain
+explicit incomplete/refusal results; they never become an enrollment by changing
+a JSON flag. `enrollment.receipt` and `enrollment.inventory` are private caches of
+the exact outcome and inputs. Boot independently authenticates and checks the
+provider; neither file is a reusable authorization or restored Kernel state.
+
+A lost commit reply or failed final private echo can leave a committed provider
+record without client success. Preserve the intent and provider outcome. Never
+rerun the mutation owner or delete its journal to force enrollment. Existing
+provider reconciliation is read-only and separately authorized; this delivery
+does not add an automatic user-facing repair of a missing enrollment receipt.
+That recovery case remains an operator stop, not a boot success.
+
+### Build and install the selected images
+
+This explicit offline operation invokes CC2. Normal boot does not.
+
+```bash
+target/release/anka boot-image --directory target/boot-images-02
+
+python3 scripts/setup/boot_operator.py stage \
+  --output target/boot-selection-02 \
+  --installation target/setup-enroll-02 \
+  --images target/boot-images-02 \
+  --provider-directory target/setup-provider-02 \
+  --port 9466
+
+sudo /usr/bin/python3 scripts/setup/boot_operator.py install \
+  --source target/boot-selection-02
+```
+
+The builder retains a CS110 envelope, AS110 file ledger and actual AOM dependency
+for each image. The operator pins their complete SHA-256 values and exact local
+artifact manifests. Installation is exclusive and places read-only files under
+`/Library/Application Support/Anka64/Boot` on macOS or `/etc/anka64/boot` on Linux.
+The descriptor is installed last. Partial output is preserved and refused, not
+silently repaired. The runtime accepts no alternate trust roots or image paths on
+the command line. Local artifact coordinates remain numeric; external identities
+and image/attempt bindings are complete 256-bit values.
+
+### Grant boot permission and run
+
+Enrollment does not itself grant execution. The local Anka operator grants the
+selected machine/image/runtime scope through the existing provider's authenticated
+administrator role. `--expected-version` is a compare-and-swap precondition, not
+a suggested value. A fresh version-0 provider followed by one successful SU116
+initial enrollment is at version **1**; use that example only if no other grant or
+revocation occurred. A stale version is refused; inspect the actual provider state
+rather than repeatedly guessing. This changes Anka permission, not Keycloak policy.
+
+```bash
+python3 scripts/setup/boot_operator.py authorize \
+  --provider-directory target/setup-provider-02 \
+  --expected-version 1 --seconds 3600
+
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  target/release/anka boot --directory target/setup-enroll-02
+```
+
+The reference grant has a finite 100000-call/work allowance and 32 attempts. Each
+boot reserves a new full-width nonce and runtime incarnation and consumes exactly
+one provider slot before the bootstrap can run. The original attempt lasts at most
+120 seconds. Revocation, exhaustion, changed files, unavailable authority, wrong
+machine, replay and expiry stop the path. A consumed or uncertain attempt is never
+refunded. A new explicitly requested boot starts a distinct attempt; saved files
+never resume the old one.
+
+Read disclosure uses bounded live authority observations (at most 250 ms of local
+cache); execution admission and its final commit clock force fresh provider checks.
+This is bounded freshness, not instantaneous global revocation. Machine permission
+is distinct from personal Keycloak status: disabling a person does not automatically
+revoke an independently issued machine grant without an explicit policy link.
+
+### Accept real boot and a fresh process restart
+
+Run after the above setup succeeds. The harness invokes the compiled public boot
+command twice in distinct host processes, checks the actual guest exit-42 marker,
+checks one additional durable consumption per run, and verifies unchanged stored
+images and enrollment. Optional revocation exercises a third denied run and leaves
+the local boot permission revoked. It performs no Keycloak administration and does
+not compile Rust.
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-hosted-boot.sh --real \
+  --binary target/release/anka \
+  --directory target/setup-enroll-02 \
+  --provider-directory target/setup-provider-02 \
+  --report-directory target/hosted-boot-acceptance-02 \
+  --exercise-revocation
+```
+
+Keep the private report directory and provider database. A Python-only test run,
+a saved trace, a certificate or a success-shaped JSON object is not this acceptance.
+When the real gate passes, record the exact laptop result centrally in
+[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
+
+### Trust boundary and native follow-up
+
+The reference provider uses serialized SQLite transactions, machine mTLS and
+persistent budgets. It is independent of guest snapshots and local installation
+files. A same-host service/database is **not** resistant to a privileged administrator
+restoring the entire host or provider snapshot. Stronger rollback resistance needs
+an independently retained epoch/authority anchor. No such hardware property is
+claimed here.
+
+The host supplies Python/OpenSSL, TLS, trusted clocks/entropy, supervision and
+filesystem durability. These are deployment dependencies, not guest compiler
+requirements. Native/FPGA implementations must refine these contracts with their
+own trusted suppliers; board-specific root-key custody, counters, reset, DMA and
+network implementations remain design/verification work. A formal hosted model
+does not establish a silicon proof. After successful hosted boot acceptance, the
+next product work is guest compiler/library enrichment and sustained initial services.
+
+
+## Historical setup checkpoints and prerequisite details
+
+The sections below record successive implementation slices. Their statements that
+boot or publication were unavailable are historical. Use the current workflow above
+for the public command behavior and acceptance status; reuse prerequisite commands
+only against a reviewed fresh installation and its selected profiles.
+
 Installation belongs in Anka64 itself. A normal user must not assemble enrollment
 JSON, paste access tokens into commands, supply three holder identities, or run the
 EP110 developer acceptance harness to boot a machine. The reference installation
@@ -173,7 +389,7 @@ private fixtures and do not contact Keycloak or run Rust.
 The developer laptop accepted the preceding SU110 repair: 20 Python, six focused
 Rust and three compiled CLI checks. SU111 adds 20 Python login/operator checks;
 that SU111 checkpoint gate had 40 Python, eight focused Rust and four compiled CLI checks.
-Use the latest [SU114 gate](#local-enrollment-permit) for current composed setup coverage.
+Use the latest [SU115 gate](#provider-checkpoint) for current composed setup coverage.
 All passed on the developer laptop. Positive real Podman Keycloak sign-in also
 succeeded; see [the evidence and limits](docs/ACCEPTANCE.md#su111-real-login).
 No new full-suite or production enrollment acceptance is claimed.
@@ -1093,7 +1309,7 @@ privilege. A headless browser flow and distributable dependency packaging remain
 separate work; this change does not silently assume either exists.
 
 The Python checks run on Linux in delivery. The developer subsequently passed the SU113 continuation gate on macOS and merged
-it. SU114 adds the separate gate below; its macOS/Rust acceptance is pending.
+it. SU114 subsequently passed 253 Python, 60 Rust, release build and seven CLI checks and merged. SU115 below is the current implementation gate.
 Neither result alone establishes complete hosted boot.
 
 Future native FPGA boot, including direct network communication, must replace the
@@ -1237,7 +1453,8 @@ See the [repair evidence](docs/ACCEPTANCE.md#su114-macos-fixture-path-correction
 The private-protocol tests simulate the Rust peer; they do not execute Rust.
 The Rust gate expects **60 focused tests** (seven new plus the accepted 53), release
 build and seven CLI checks. No Rust compilation/tests were run in delivery.
-macOS/Rust and real-Keycloak acceptance for SU114 remain pending. Existing Kleis
+SU114 subsequently passed the macOS Python/Rust/CLI gate and merged; deployed-Keycloak
+acceptance remains unclaimed. Existing Kleis
 contracts are unchanged: this supplies the IE110 initial-permit predicate without
 adding a new publication or boot transition.
 
@@ -1247,3 +1464,120 @@ supply equivalent authenticated root/key/scope/current-state observations throug
 trusted native services. A host file or local pipe is not a wire protocol or
 rollback-proof record. Python/OpenSSL and the desktop browser remain hosted-only
 dependencies; no guest compilation is needed to establish boot trust.
+
+<a id="provider-checkpoint"></a>
+## SU115 provider checkpoint and durable live intent
+
+SU114 passed laptop acceptance and merged. This change connects live setup to a
+fresh provider checkpoint, writes the exact durable enrollment intent and fixes
+the provider's legacy owner-width mismatch. **It does not yet publish the live
+setup enrollment. `anka boot` still refuses.** The full completion target below
+is the governing goal; these checks are implementation evidence, not boot success.
+
+The optional root-installed `handoff/checkpoint/checkpoint.json` selects an existing
+EP110 provider on localhost over authenticated TLS. It pins the complete provider
+configuration and exact dedicated reader certificate/key/CA files. The server
+certificate is pinned by the existing provider selection, and the reader leaf by
+its separately selected reader role. The local permit must already be installed.
+The operator command neither creates a provider nor contacts Keycloak. No admin
+root key is copied to the runtime and no provider admin grant is inferred from
+reader access. The reader private key stays in its canonical private source file.
+
+With a **new, reviewed installation and existing provider**, stage and install:
+
+```bash
+python3 scripts/setup/checkpoint_operator.py stage \
+  --output target/checkpoint-selection-02 \
+  --installation target/setup-enroll-02 \
+  --reader-certificate /absolute/private/provider/reader.pem \
+  --reader-key /absolute/private/provider/reader.key \
+  --provider-ca /absolute/private/provider/ca.pem \
+  --port 9466
+
+sudo /usr/bin/python3 scripts/setup/checkpoint_operator.py install \
+  --source target/checkpoint-selection-02 \
+  --installation target/setup-enroll-02
+```
+
+The absolute paths and port are deployment inputs, not files the command creates.
+Use the selected provider's reviewed port and existing reader material. Do not
+reuse or delete a retained/revoked acceptance installation. Staging and installation
+are exclusive. Changed files, unknown fields, partial staging, wrong reader key,
+wrong provider pin, remote addresses and unsafe paths refuse. Linux and macOS use
+the existing platform-specific enrollment root. Native/FPGA boot must supply the
+same trusted observations without this hosted Python/filesystem adapter.
+
+At runtime, the original owner pays for provider I/O. Fresh nonce-bound requests
+include the exact proposed intent, full-width binding and the permit's expected
+provider generation. The provider serializes the read with its SQLite write lane
+and returns actual record/root/epoch/generation/serial/pending state. Its database
+is unchanged. The client requires an empty, nonpending initial baseline and the
+exact expected generation; that observation is not proof of noncommitment of an
+older request. The observation starts at request time and lasts at most five
+seconds, bounded by the original login/token/permit lifetime. A late reply cannot
+refresh it. Three reads surround import and final completion; these are provider
+reads, not browser logins or repeated Keycloak prompts.
+
+The `enrollment.intent` file is exclusively created with private permissions,
+fsynced with its directory and rechecked by bytes and file identity. It contains
+only exact provider selection, intent, owner and proposed next serial/generation;
+no token, private key, positive public verdict or boot permission is serialized.
+Those proposed numbers must be confirmed by a later successful provider grant and
+reservation; the file does not allocate them. Failure preserves uncertain state.
+The private Rust frames bind its digest and carry a checked typed Journal; there
+is still no full action Approval and the owner closes without publishing.
+
+A successful configured check reports `provider_checkpoint_checked_not_enrolled`
+with reason `provider_action_approval_unavailable`, exit **3**. Without a checkpoint
+selection the accepted SU114 behavior remains. Neither public status nor a saved
+journal is a retry/resume capability. Runtime never initializes a missing provider.
+
+Run the implementation gates before a real setup attempt:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-provider-checkpoint.sh --python-only
+
+# Developer laptop: Rust compilation/tests and compiled CLI checks.
+bash scripts/check-anka110-provider-checkpoint.sh --rust
+```
+
+The Python gate has 356 checks. The Rust gate has 75 focused tests, release build
+and 11 compiled CLI checks. Run the new full-width Kleis refinement as well:
+
+```bash
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-provider-checkpoint --timeout 1800
+```
+
+The delivery run passed 68 positive witnesses and explicitly disproved all 68
+hostile assertions. Existing abstract contracts alone did not cover this new
+256-bit checkpoint/journal representation. See
+[the exact evidence scope](docs/ACCEPTANCE.md#su115-provider-checkpoint).
+
+<a id="hosted-boot-critical-path"></a>
+## Complete hosted boot: integration and acceptance target
+
+The target is a user command that actually starts an authorized guest on hosted
+Linux/macOS. A new successful `not_enrolled` status is not that target. Broad guest
+compiler enrichment follows actual hosted boot acceptance.
+
+| Dependency | Existing implementation | Integration still required |
+|---|---|---|
+| Identity, custody and local intent | One interactive sign-in, holder token, signed initial permit, full-width owner, fresh provider checkpoint and fsynced exact intent | Derive the exact provider action grant and live trusted observation without saving/replaying identity tokens or installing the operator signing key in runtime |
+| Enrollment publication | EP110 full-width grant/observe/reserve/commit/reconciliation works through real TLS/SQLite; private Rust owner predicates exist | Connect that path to the actual live setup owner, verify exact atomic result, and preserve uncertain completion for distinct-reader reconciliation |
+| Readiness and recovery | BR110 checks dependency inventory; durable authority/artifact/restart primitives exist | Derive inventory from the exact enrolled record and authenticated current service state; reject rollback/restored local authority |
+| Identity widths at boot | Setup identity fields are full 256-bit vectors; older restart authority APIs contain `u64` fields | Preserve full identity vectors through the typed boot boundary. Do not truncate, hash down or introduce a mapping service to hide a mismatch. Distinguish genuinely bounded counters/handles from identities |
+| One-use attempt | RR110 exposes a mandatory independent `consume_boot` supplier and final rechecks | Implement the externally retained atomic consumption service and its current policy binding; uncertain consumption cannot be refunded/reused |
+| Running guest | Stored bootstrap, typed-socket/NIC/file download and checked launch exist | Wire authenticated current read/execute suppliers into `RestartGuest` and the public boot command; verify actual startup and restart |
+
+Acceptance must cover one real setup-to-enrollment-to-boot run, a separate process
+restart, denial after revocation, lost replies and crashes around durable effects,
+rejected replay/restored state, exact downloaded artifact execution, and observation
+of the running guest. A test provider, a public JSON success flag or a development
+runner invocation cannot stand in for those bindings. Local Podman provisions an
+explicit development deployment; boot never creates a Keycloak realm or requires
+Keycloak administrator privileges. No extra interactive login is required merely
+to cross an internal provider boundary.

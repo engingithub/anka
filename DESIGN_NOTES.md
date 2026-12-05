@@ -1,12 +1,14 @@
 # Design Notes
 
-> Current accepted checkpoint: SU113 private Rust continuation is merged after
-> laptop acceptance of 229 Python checks, 53 focused Rust tests, a release build
-> and seven compiled CLI checks. SU114 now adds an operator-signed, exact-scope
-> [local enrollment permit](SETUP.md#local-enrollment-permit); its Rust and deployed
-> acceptance remain pending. Current provider approval/checkpoint, publication,
-> BR110 inventory and boot are not supplied by that permit. See the
-> [acceptance index](docs/ACCEPTANCE.md#current-checkpoint) for current evidence.
+**Delivery status, 2026-12-05:** SU116 connects live enrollment publication; HB117
+connects enrolled-machine authentication, independently retained one-use attempts,
+and the public `anka boot` command to fresh Kernel guest download and execution.
+The implementation is ready for laptop compilation and acceptance, **not yet
+accepted hosted boot**. No Rust compilation or tests were run in this delivery.
+The authoritative commands and limitations are in [SETUP.md](SETUP.md#hosted-boot-runbook),
+and evidence is in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
+Earlier checkpoint sections retain their historical scope; their refusal/pending
+statements describe those earlier revisions, not the new public boot implementation.
 
 Architectural decisions, alternatives considered, rejected assumptions,
 deferred changes, and reasoning about why we chose not to act.
@@ -13805,16 +13807,14 @@ This documentation update did not rerun or extend the accepted gates.
 
 <a id="dn72-status"></a>
 
-### Current status — SU113 private Rust continuation accepted and merged
+### Current status — SU116/HB117 implemented; laptop boot acceptance pending
 
-**Phase 10.8 and the bounded artifact, restart, SC110, identity/local-grant,
-LK110, reference enrollment and SU113 continuation checkpoints are accepted and
-merged.** The laptop accepted the latest continuation with 229 Python, 53 focused
-Rust and seven CLI checks. SU114 local permit verification is implemented in this
-delivery; its Rust/deployed acceptance remains pending. Provider-current approval,
-checkpoint, journal/publication, independent retention and one-use boot admission
-are still implementation work. [Current evidence](docs/ACCEPTANCE.md#current-checkpoint)
-is authoritative; earlier phase entries retain their dated scope.
+SU114 is merged; SU115 laptop checks passed (356 Python, 68/68 Kleis, 75 focused
+Rust, release build, 11 CLI). The current delivery connects live publication,
+full-width boot identity, one-use provider consumption and public hosted execution.
+It has not been compiled or accepted as a real hosted boot in the delivery environment.
+See [current evidence](docs/ACCEPTANCE.md#hb117-delivery) and
+[the runbook](SETUP.md#hosted-boot-runbook). Earlier phase entries retain their dated scope.
 The protected virtual-NIC service can answer `/alive`. The persistence binder
 below governs a different service: accepting E8 does not authenticate HTTP
 requesters or authorize boot.
@@ -20167,7 +20167,7 @@ No deployment gives Anka64 Keycloak administrator rights or control over its pol
 See [platform boundaries](SETUP.md#hosted-and-native-platforms).
 
 
-## SU114 signed local enrollment permission
+## SU114 signed local enrollment permission — merged baseline
 
 The [local-permit adapter](SETUP.md#local-enrollment-permit) verifies an explicit
 operator signature against the root credential already selected by EP110. Scope
@@ -20180,9 +20180,8 @@ signing and is never installed in the user's route.
 The root-installed permit is read before login, bound into the live input bundle
 and rechecked throughout handoff. Revocation adds a preserved tombstone; removal,
 replacement, unknown files or expiry deny. Rust checks the existing IE110 initial
-permit predicate against the original owner and charges work, then closes because
-no independent checkpoint is available. It constructs no full Approval, journal
-or provider publication. Future integration must verify the selected root/current
+permit predicate against the original owner and charges work, then closes without a full action Approval. SU115 below supplies the checkpoint
+and exact intent journal; neither alone authorizes publication. Integration must verify the selected root/current
 epoch, exact expected generation, action grant and independent baseline at the
 effect boundary. Restoring a local permit or deleting a tombstone cannot bypass
 those remaining gates; local files do not prove current provider authority.
@@ -20191,3 +20190,157 @@ This is a hosted Linux/macOS adapter of the existing IE110 initial-permit contra
 Kleis files are unchanged. Native FPGA/network boot must supply equivalent trusted
 observations and custody without a host filesystem or Python. No Keycloak
 administration or additional interactive login is introduced.
+
+## SU115 provider checkpoint, exact journal and full-width owner integration
+
+[The implementation](SETUP.md#provider-checkpoint) uses the selected independent
+provider's pinned mTLS endpoint and dedicated reader role. A serialized checkpoint
+returns the actual record, root, epoch, authority generation and reservation state.
+Reads change no database bytes, grant, slot, counters or quotas. Empty state is
+not proof that an earlier request did not commit. A pending reservation refuses
+the initial setup continuation. Nonce/request echoes, EOF, observation age and the
+original caller budget/deadline are checked; three fresh reads surround the
+private Rust import and completion, without another browser sign-in.
+
+The actual proposal's `enrollment.intent` is written exclusively, fsynced with its
+parent and bound to both private frames. It retains exact intent, full owner,
+provider selection and proposed successor serial/generation. These are proposals,
+not successful grant or commit receipts. A failed/uncertain write is preserved;
+status cannot resume it or promote it to enrollment. Rust checks typed checkpoint
+and journal evidence against the same owner but closes without full action Approval.
+
+EP110 now accepts a disjoint full-width setup binding grammar alongside its legacy
+numeric grammar. All 256 bits of the current identifiers survive grant, observe,
+reserve, commit, persistent reopen and separate-reader reconciliation. Mixed
+representations, booleans and high-bit substitution are rejected. No numeric
+conversion, identity hash-down or lossy map is used. Bitvectors are not intrinsically
+64-bit: future formats can declare other widths; wire lengths must remain bounded.
+An ordinary counter's numeric bound is separate from an identity's representation.
+
+The next engineering objective is **completed hosted boot**, with the dependencies
+and acceptance criteria in [the critical path](SETUP.md#hosted-boot-critical-path).
+Do not count another non-enrolled status as completion. No Keycloak administration
+or additional interactive login is introduced. SU115 adds a dedicated Kleis refinement
+using actual `BitVec(256)` identities: high-bit substitution, exact checkpoint/journal
+bindings, time and budget limits, state preservation and denial of enrollment/boot
+authority. Its 68 positive and 68 hostile witnesses pass in delivery. Earlier abstract
+contracts remain, but their smaller opaque values alone did not cover this wire refinement.
+
+<a id="complete-hosted-boot-delivery"></a>
+## Complete hosted boot — delivery boundary (2026-12-05)
+
+The next delivery is the complete hosted boot path on Linux and macOS. The tasks
+below are internal dependencies of that delivery, not separate user-facing
+`not_enrolled` milestones. Work is in progress; this entry does not claim boot
+acceptance. The developer continues to run Rust compilation/tests locally.
+
+1. **Correct the identity representation throughout boot.** Parameterize the
+   persistence transition core by identity representation, instantiate boot with
+   complete 256-bit identities, and use a separately versioned durable boot record.
+   Carry root, installation, policy, person/caller, incarnation, selected image,
+   attempt and external service identities without conversion to machine words.
+   Revisions, quotas, local process/object handles and sequence counters retain
+   explicitly bounded integer types. Old numeric persistence protocols remain
+   distinct; their records cannot be decoded as new boot records. No mapping
+   service, hash-down, prefix comparison or automatic identity migration is allowed.
+2. **Complete enrollment in the live setup owner.** Verify the root-signed local
+   permission and the pinned verifier's current identity/custody observation;
+   atomically establish the exact provider action grant at its expected generation.
+   Pass typed Approval, Checkpoint and Journal through the existing IE110 owner,
+   reserve and commit through EP110, and validate the exact returned record before
+   reporting enrollment. A missing reply leaves uncertainty. A distinct authorized
+   reader may inspect the retained outcome; neither a cached receipt nor an empty
+   current baseline permits replaying the original mutation owner.
+3. **Install and validate an actual boot selection.** The explicit Anka operator
+   selects the enrolled record, trusted runtime/dependencies, bootstrap pump and
+   initial guest image, their full content identities and read/execute permissions.
+   Bind readiness to actual files and current provider state, including file
+   replacement with identical bytes. Build images before boot with the existing
+   guest CC2/toolchain path; boot never invokes a guest compiler to establish trust.
+   Ordinary user commands cannot override installed roots or select arbitrary
+   executable bytes. No setup or boot action administers Keycloak.
+4. **Provide durable one-use attempts.** An authenticated authority retains the
+   full installation, enrollment revision, policy generation, selected image,
+   attempt nonce and consuming runtime incarnation outside guest/file snapshots.
+   Reserve and consume under its serialized durable transaction. Check current
+   permission again at consumption; expiry, revocation, wrong bindings, replay,
+   missing/corrupt provider state and counter exhaustion deny. A crash or lost
+   reply after consumption never refunds or revives the attempt. Reconciliation
+   reads effects; it does not turn a consumed attempt into a launch capability.
+5. **Wire the public boot command to real execution.** Start a fresh Kernel,
+   validate and charge the stored bootstrap, consume the attempt, and download
+   the selected image through the existing guest typed-socket/NIC/file path.
+   The same complete authority binding must cover read disclosure, image custody
+   and final execution admission before the first instruction. Reuse RR110/GD110/
+   SR110 execution machinery, not fixture policies or a development execution
+   grant. An admitted initial guest must execute and produce an observable result;
+   a host-generated success banner is insufficient. Host supervision and cleanup
+   must retain the consumed effect on failure or cancellation.
+6. **Accept the composition, not just its parts.** Add Kleis refinements for the
+   full-width representation and the composed enrollment/attempt/admission
+   transitions, including explicit hostile disproofs. Add real TLS/SQLite/file
+   tests, compiled command tests, and an explicitly selected real CC2 witness.
+   Exercise a fresh host-process restart with no compiler lineage, concurrent
+   attempt consumption, crashes on both sides of commit/consume, revoked read
+   and execute authority, modified/rolled-back local state and unavailable
+   services. Check zero unexpected guest execution in denial cases. Supply the
+   exact Linux/macOS commands and evidence requirements in SETUP.md and record
+   actual results only in docs/ACCEPTANCE.md.
+
+### Identity, authentication and retention decisions
+
+Normal boot authenticates the enrolled machine and obtains current Anka boot
+permission. It does not repeat personal enrollment or require another browser
+login at every internal boundary. Personal setup uses one interactive sign-in;
+current observations are checked within their original lifetime. A future
+machine-token profile must be supplied explicitly by the operator if deployment
+policy requires it; a saved personal token or login receipt is not a substitute.
+Keycloak identity and Anka's action permission remain separate. Disabling a person
+in Keycloak must not be described as automatically revoking an independently
+issued machine permission without an implemented policy link.
+
+The hosted reference trusts the selected host and authority service's storage and
+clock assumptions. A separate process/container is not protection against an
+administrator restoring that service's complete storage snapshot. Hosted
+acceptance must demonstrate rejection of restored guest/local state against the
+still-current authority. Stronger provider rollback resistance requires an
+independent epoch/retention anchor; it must not be claimed from SQLite or a local
+file alone. Native/FPGA boot must replace host suppliers with equivalent trusted
+bootstrap, key custody, clocks, entropy, network and retention facilities. It is
+outside this hosted delivery, but the identity and authority contracts must not
+require Python, a desktop browser or a host OS.
+
+### Completion rule
+
+Release the iteration as complete hosted boot only when the ordinary installed
+setup/boot workflow reaches actual selected guest execution and the restart and
+denial gates have evidence. Enrollment-only success, a readiness report, a fixture
+boot, or newly written but unrun Rust tests do not meet that rule. If laptop
+validation is still outstanding, label the code ready for acceptance, not accepted
+boot. Keep the user runbook, architecture and directory README status consistent;
+add no new root-level status document for these internal steps.
+
+## HB117 delivery decision and remaining acceptance
+
+The complete-hosted-boot plan above is implemented as the SU116 publication and
+HB117 public boot path. The next step is to compile and accept that composition,
+not introduce another refusal-only milestone. External identities were widened in
+the shared core and boot-facing interfaces; a high-bit rejection workaround or
+64-bit mapping was not introduced. Artifact handles remain local numeric coordinates.
+
+Personal enrollment and machine boot are different lifecycles. One setup sign-in
+feeds the original bounded owner; boot uses an already-enrolled machine credential
+and current Anka permission. Keycloak administration never appears in either path.
+Machine revocation does not automatically follow person revocation without an
+explicit deployment policy link. The current reference bounds authority caching
+and forces final admission checks instead of requesting repeated browser logins.
+
+Acceptance must include the actual selected exit-42 guest, a fresh host-process
+restart, exactly one independent consumption per run, and a revoked attempt that
+never executes. Rust and real guest acceptance are pending; Python and Kleis evidence
+alone cannot close that obligation. Full-host rollback, automatic uncertain-enrollment
+receipt recovery, native board trust suppliers, and a sustained interactive initial
+service remain explicit follow-up scope. After hosted execution acceptance, prioritize
+guest compiler and library usability, then initial services, rather than extending
+setup documentation indefinitely. Keep commands in SETUP.md and evidence in the single
+acceptance index; no new root status document is needed.

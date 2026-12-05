@@ -1,5 +1,13 @@
 # /system/services
 
+## Current integration status (2026-12-05)
+
+The new hosted boot target is a bounded exit-42 acceptance guest. Persistent service orchestration is not claimed by this target; services retain their own authority and lifecycle contracts.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 Operating services composed through explicit process/domain, IPC, memory and
 device authority. The current service sources are in [net/](net/README.md).
 
@@ -34,3 +42,7 @@ and [boot first, then compiler enrichment](../../../DESIGN_NOTES.md#boot-then-co
 
 Current setup/boot acceptance is maintained in [the central checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
 constitute whole-machine boot acceptance.
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

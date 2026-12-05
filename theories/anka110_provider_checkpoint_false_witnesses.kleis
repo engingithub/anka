@@ -1,0 +1,71 @@
+// Every hostile assertion must be explicitly disproved.
+import "anka110_provider_checkpoint.kleis"
+
+example "forbidden: valid current checkpoint and journal" { assert(¬(kr_checked(kr0())=ku(1))) }
+example "forbidden: checkpoint leaves provider unchanged" { assert(¬(kp_same(kr_state(kr0()),kp0()))) }
+example "forbidden: read preserves provider record" { assert(¬(kp_record(kr_state(kr0()))=kd(0))) }
+example "forbidden: read preserves provider version" { assert(¬(kp_version(kr_state(kr0()))=ku(0))) }
+example "forbidden: read preserves provider serial" { assert(¬(kp_serial(kr_state(kr0()))=ku(0))) }
+example "forbidden: read preserves provider calls" { assert(¬(kp_calls(kr_state(kr0()))=ku(7))) }
+example "forbidden: read preserves provider boot" { assert(¬(kp_boot(kr_state(kr0()))=ku(0))) }
+example "forbidden: read does not grant" { assert(¬(kp_grant(kr_state(kr0()))=SU115Invalid)) }
+example "forbidden: checked journal does not enroll" { assert(¬(kr_enrolled(kr0())=SU115Invalid)) }
+example "forbidden: checked journal does not boot" { assert(¬(kr_boot(kr0())=SU115Invalid)) }
+example "forbidden: completion fences owner" { assert(¬(kl_phase(kr_lane(kr0()))=ku(3))) }
+example "forbidden: close spends work" { assert(¬(kl_work(kr_lane(kr0()))=ku(7))) }
+example "forbidden: close preserves start" { assert(¬(kl_start(kr_lane(kr0()))=kl_start(kl0()))) }
+example "forbidden: close preserves deadline" { assert(¬(kl_deadline(kr_lane(kr0()))=kl_deadline(kl0()))) }
+example "forbidden: close preserves ceiling" { assert(¬(kl_ceiling(kr_lane(kr0()))=kl_ceiling(kl0()))) }
+example "forbidden: close preserves scope" { assert(¬(ks_same(kl_scope(kr_lane(kr0())),kl_scope(kl0())))) }
+example "forbidden: close preserves binding" { assert(¬(kb_same(kl_binding(kr_lane(kr0())),kl_binding(kl0())))) }
+example "forbidden: closed owner cannot resume" { assert(¬(¬klive(kr_lane(kr0()),ku(12),ku(102)))) }
+example "forbidden: high bit substitution in nonce" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(bvor(kd(1),bvshl(kd(1),kd(200))),kd(2),kd(3),kd(4)),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: journal full binding nonce" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(bvor(kd(1),bvshl(kd(1),kd(200))),kd(2),kd(3),kd(4)),ku(1),ku(1),SU115Valid,SU115Valid)))) }
+example "forbidden: zero binding nonce" { assert(¬(¬kbinding(SU115Binding(kd(0),kd(2),kd(3),kd(4))))) }
+example "forbidden: high bit substitution in owner" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(kd(1),bvor(kd(2),bvshl(kd(1),kd(200))),kd(3),kd(4)),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: journal full binding owner" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(kd(1),bvor(kd(2),bvshl(kd(1),kd(200))),kd(3),kd(4)),ku(1),ku(1),SU115Valid,SU115Valid)))) }
+example "forbidden: zero binding owner" { assert(¬(¬kbinding(SU115Binding(kd(1),kd(0),kd(3),kd(4))))) }
+example "forbidden: high bit substitution in incarnation" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(kd(1),kd(2),bvor(kd(3),bvshl(kd(1),kd(200))),kd(4)),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: journal full binding incarnation" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(kd(1),kd(2),bvor(kd(3),bvshl(kd(1),kd(200))),kd(4)),ku(1),ku(1),SU115Valid,SU115Valid)))) }
+example "forbidden: zero binding incarnation" { assert(¬(¬kbinding(SU115Binding(kd(1),kd(2),kd(0),kd(4))))) }
+example "forbidden: high bit substitution in query" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(kd(1),kd(2),kd(3),bvor(kd(4),bvshl(kd(1),kd(200)))),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: journal full binding query" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(kd(1),kd(2),kd(3),bvor(kd(4),bvshl(kd(1),kd(200)))),ku(1),ku(1),SU115Valid,SU115Valid)))) }
+example "forbidden: zero binding query" { assert(¬(¬kbinding(SU115Binding(kd(1),kd(2),kd(3),kd(0))))) }
+example "forbidden: changed scope installation" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(99),kd(11),kd(12),kd(13),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: changed scope provider" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(99),kd(12),kd(13),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: changed scope root" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(99),kd(13),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: changed scope intent" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(99),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: changed scope selection" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(99),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: changed scope epoch" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(14),ku(99),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: changed scope version" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(14),ku(1),ku(99)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: provider nonempty denies" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Invalid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: denied read keeps nonempty" { assert(¬(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Invalid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Invalid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0))))) }
+example "forbidden: provider pending denies" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Valid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: denied read keeps pending" { assert(¬(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Valid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Valid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0))))) }
+example "forbidden: provider root denies" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(99),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: denied read keeps root" { assert(¬(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(99),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(99),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0))))) }
+example "forbidden: provider epoch denies" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(2),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: denied read keeps epoch" { assert(¬(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(2),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(2),ku(0),ku(0),ku(7),SU115Invalid,ku(0))))) }
+example "forbidden: provider generation denies" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(1),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: denied read keeps generation" { assert(¬(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(1),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(1),ku(0),ku(7),SU115Invalid,ku(0))))) }
+example "forbidden: missing authenticated" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Invalid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: missing reader" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Invalid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: missing independent" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Invalid),ku(11),ku(101)))) }
+example "forbidden: future" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(102),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: exclusive expiry" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(104)))) }
+example "forbidden: stale" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(90),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: ceiling extension" { assert(¬(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(103),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101)))) }
+example "forbidden: monotonic rollback" { assert(¬(¬kcheckpoint(kl0(),kc0(),ku(9),ku(101)))) }
+example "forbidden: deadline" { assert(¬(¬kcheckpoint(kl0(),kc0(),ku(30),ku(101)))) }
+example "forbidden: wall rollback" { assert(¬(¬kcheckpoint(kl0(),kc0(),ku(11),ku(99)))) }
+example "forbidden: journal serial denies" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(0),ku(1),SU115Valid,SU115Valid)))) }
+example "forbidden: journal version denies" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(1),ku(0),SU115Valid,SU115Valid)))) }
+example "forbidden: journal durability denies" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(1),ku(1),SU115Invalid,SU115Valid)))) }
+example "forbidden: journal replacement denies" { assert(¬(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(1),ku(1),SU115Valid,SU115Invalid)))) }
+example "forbidden: version cannot wrap" { assert(¬(¬kjournal(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),kmax(),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0()))) }
+example "forbidden: serial cannot wrap" { assert(¬(¬kjournal(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(0),kmax(),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0()))) }
+example "forbidden: exact repeated scope continuous" { assert(¬(kcontinuous(kc0(),kc0()))) }
+example "forbidden: later observation cannot extend ceiling" { assert(¬(¬kcontinuous(kc0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(101),ku(105),SU115Valid,SU115Valid,SU115Valid)))) }
+example "forbidden: zero budget cannot wrap" { assert(¬(kspend(ku(0))=ku(0))) }
+example "forbidden: identity can exceed 64 bits" { assert(¬(bvor(kd(1),bvshl(kd(1),kd(200)))≠kd(1))) }
+example "forbidden: bitvector width is not limited to 256" { assert(¬(bvor(bvconst(1,1024),bvshl(bvconst(1,1024),bvconst(900,1024)))≠bvconst(1,1024))) }

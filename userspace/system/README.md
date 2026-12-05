@@ -1,5 +1,13 @@
 # /system
 
+## Current integration status (2026-12-05)
+
+HB117 creates a fresh Kernel and runs a selected bounded guest. Sustained initial services and native/FPGA reset integration are separate follow-up work; no old process, pointer or capability state is restored.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 Source mirror for programs that form the Anka64 operating environment.
 
 - `compiler/` contains real guest compiler, preprocessor and linker sources.
@@ -32,3 +40,7 @@ The trusted hosted verifier/transport uses Rust/Python and host crypto/network
 facilities. Native boot must explicitly supply those functions before workload
 admission. See [accepted scope](../../docs/ACCEPTANCE.md#lk110-laptop-acceptance)
 and [boot first, then compiler enrichment](../../DESIGN_NOTES.md#boot-then-compiler-plan).
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

@@ -12,6 +12,7 @@ import ssl
 import sqlite3
 import sys
 import time
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from common import *
 from store import Store
 
@@ -21,7 +22,7 @@ def envelope(q,selection,now):
     exact(q,{'schema','selection','nonce','expires','action','body'})
     need(type(q['schema']) is int and q['schema']==1 and canonical(q['selection'])==canonical(selection),'selection_changed')
     digest(q['nonce']);uint(q['expires'],now+1,now+5)
-    need(q['action'] in ('grant','revoke','observe','reserve','commit','fence','query'))
+    need(q['action'] in ('grant','revoke','observe','reserve','commit','fence','query','checkpoint','setup-authorize','boot-grant','boot-inspect','boot-reserve','boot-consume','boot-current'))
     need(type(q['body']) is dict)
 
 class Server:
@@ -42,10 +43,19 @@ class Server:
                 peer=hashlib.sha256(sock.getpeercert(binary_form=True)).hexdigest()
                 q=read_frame(sock,deadline);deadline.left();now=int(time.time())
                 envelope(q,self.store.config['selection'],now)
-                try:answer=self.store.apply(q,peer)
+                try:
+                    evidence=None
+                    if q['action']=='setup-authorize':
+                        import live_authority
+                        evidence=live_authority.verify(q,peer,self.store.config)
+                    answer=self.store.apply(q,peer,evidence=evidence)
                 except Refused as e:answer={'status':'denied','reason':str(e)}
                 # No second frame dispatch: one connection, one effect, one reply.
                 deadline.left();late=int(time.time());need(now<=late<q['expires'],'deadline')
+                if q['action'] in ('boot-reserve','boot-consume','boot-current','boot-inspect') and answer['status']!='denied':
+                    import boot_authority
+                    b,g=boot_authority.current(self.store.load(),peer,late)
+                    if q['action']!='boot-inspect':need(b['slot'] and late<b['slot']['until'],'deadline')
                 if q['action'] in ('reserve','commit') and answer['status'] in ('reserved','committed'):
                     state=self.store.load();need(state['grant']['active'] and late<state['grant']['until'] and
                         state['observation'] is not None and late<state['observation']['until'],'disclosure_expired')

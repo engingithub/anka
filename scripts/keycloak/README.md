@@ -1,5 +1,13 @@
 # KC110 identity preflight
 
+## Current integration status (2026-12-05)
+
+Keycloak remains an externally administered identity source. Hosted boot does not create realms, users, clients or keys, and it does not repeatedly request a personal login. The separate Anka provider grants and consumes machine boot authority.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 `anka keycloak-preflight --config FILE` checks a certificate-bound access token
 against a separately running Keycloak service. This is a host diagnostic, with
 **no live Anka authorization, capability publication, artifact access or boot permission**.
@@ -685,14 +693,15 @@ and EP110 publication, which remain pending. Keep user/operator instructions in 
 
 ## Current setup/enrollment integration
 
-The SU113 private Rust continuation is accepted and merged (229 Python, 53 focused
-Rust, release build, seven CLI checks on the laptop). SU114 now adds an operator-signed
-local enrollment permit, checked against the exact live owner. Current provider
-approval/checkpoint and publication remain missing; no enrollment or boot is claimed.
+SU114 is accepted and merged: 253 Python checks across two laptop runs, 60 focused
+Rust tests, release build and seven CLI checks. SU115 now connects authenticated
+provider state reads and an exact durable journal to the live setup owner. EP110
+also preserves full-width identifiers through its mutation/recovery path. Live
+setup action approval/publication and boot are still incomplete.
 
-Use the [canonical operator/runbook steps](../../SETUP.md#local-enrollment-permit)
-and [central acceptance index](../../docs/ACCEPTANCE.md#current-checkpoint).
-`bash scripts/check-anka110-local-enrollment-permit.sh --python-only` runs 253
-checks. `--rust` is the separate laptop gate (60 focused Rust tests, release build,
-seven CLI checks). Linux and macOS are required hosted targets; native suppliers
-remain planned. Keycloak administration is never part of setup or boot.
+Use the [current operator and test runbook](../../SETUP.md#provider-checkpoint),
+[whole hosted boot path](../../SETUP.md#hosted-boot-critical-path), and
+[central acceptance](../../docs/ACCEPTANCE.md#su115-provider-checkpoint).
+The current gate is `bash scripts/check-anka110-provider-checkpoint.sh --python-only`
+(356 checks); `--rust` selects 75 focused tests, release build and 11 CLI checks.
+No additional interactive login or Keycloak administration is introduced.

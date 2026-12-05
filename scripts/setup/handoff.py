@@ -20,6 +20,8 @@ import login
 import issuance as s
 import enrollment_common as ep
 import local_permit
+import checkpoint
+import publication
 
 PROFILE = 'su113-private-handoff-v1'
 SEAL = object()
@@ -78,10 +80,13 @@ class Route:
         self.tool_saved = w.read_file(tool,False,w.MAX_FILE)
         self.digest = w.digest(raw)
         self.local_permit=local_permit.LocalPermit(self,directory)
+        self.checkpoint=checkpoint.Route(self)
+        w.need(not self.checkpoint.present or self.local_permit.value is not None,17)
+        self.publication=publication.Route(self)
         self.recheck()
 
     def recheck(self):
-        self.local_permit.recheck()
+        self.local_permit.recheck();self.checkpoint.recheck();self.publication.recheck()
         self.selected.recheck(); self.deployment.recheck(); login.trusted_path(self.root)
         w.need(w.stamp(self.root.stat())==self.mark,6)
         for path, saved in self.saved.items():
@@ -171,13 +176,13 @@ def _access(route, source, claims, certificate, outcome, supplier):
 
 class Proposal:
     """Phase-zero proposal lease. Inspecting it does not issue IE110 approval."""
-    __slots__ = ('_intent','_binding','_bundle','_clock','_check','_ceiling','_closed','_start','_wallfloor','_config','_permit')
+    __slots__ = ('_intent','_binding','_bundle','_clock','_check','_ceiling','_closed','_start','_wallfloor','_config','_permit','_checkpoint','_checkpoint_scope','_journal','_frozen','_publication')
     def __init__(self, seal, intent, binding, bundle, source, ceiling, check, config):
         w.need(seal is SEAL,18)
         self._intent=s.encode(intent);self._binding=s.encode(binding);self._bundle=bundle
         self._clock=source.clock;self._check=check;self._ceiling=ceiling;self._closed=False
         self._start=source.started;self._wallfloor=source.budget.login_started_wall
-        self._config=s.encode(config);self._permit=None
+        self._config=s.encode(config);self._permit=None;self._checkpoint=None;self._checkpoint_scope=None;self._journal=None;self._frozen=None;self._publication=None
     def __copy__(self): raise TypeError('private_proposal')
     def __deepcopy__(self,memo): raise TypeError('private_proposal')
     def __reduce_ex__(self,protocol): raise TypeError('private_proposal')
@@ -193,6 +198,19 @@ class Proposal:
             if self._permit is not None:
                 observation=self._permit.observation(view['intent']['candidate']['person'],wall)
                 if observation is not None:view['local_permit']=observation
+            if self._checkpoint is not None and self._checkpoint.present:
+                value=copy.deepcopy(self._frozen) if self._frozen is not None else self._checkpoint.read(view,self._clock,self._check)
+                scope={k:value[k] for k in ('root','provider','epoch','version','serial')}
+                w.need(self._checkpoint_scope is None or scope==self._checkpoint_scope,17)
+                self._checkpoint_scope=scope;self._ceiling=min(self._ceiling,value['until'])
+                self._check();wall,tick=self._clock.check();w.need(wall<self._ceiling,18)
+                view.update(checkpoint=value,until=self._ceiling,last_wall=wall,last_mono=tick,
+                            remaining_work=self._clock.work)
+                view['local_permit']=self._permit.observation(view['intent']['candidate']['person'],wall)
+                value['journal']=self._journal.bind(view)
+                self._check();wall,tick=self._clock.check();w.need(wall<self._ceiling,18)
+                view.update(remaining_work=self._clock.work,last_wall=wall,last_mono=tick)
+                view['local_permit']=self._permit.observation(view['intent']['candidate']['person'],wall)
             return view
         except BaseException:
             self.close();raise
@@ -251,7 +269,9 @@ class Adapter:
                     age=self.route.profile['age_seconds'],bytes=self.route.profile['max_bundle_bytes'])
         if self.route.local_permit.value is not None:ceiling=min(ceiling,self.route.local_permit.value['until'])
         proposal=Proposal(SEAL,intent,source.owner,bundle,source,ceiling,access_check,config)
-        proposal._permit=self.route.local_permit
+        proposal._permit=self.route.local_permit;proposal._checkpoint=self.route.checkpoint
+        proposal._journal=checkpoint.Journal(self.route,source)
+        if self.route.publication.present:proposal._publication=publication.Flow(self.route.publication,source,certificate)
         try:
             self.consumer(proposal)
             access_check();w.need(source.clock.work>0,18)

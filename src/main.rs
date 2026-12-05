@@ -26,6 +26,9 @@ fn main() {
     if args.get(1).is_some_and(|s| s == "setup") {
         process::exit(anka::anka64::setup::command(&args[2..]));
     }
+    if args.get(1).is_some_and(|s| s == "boot-image") {
+        process::exit(anka::anka64::setup::boot_image_command(&args[2..]));
+    }
     if args.get(1).is_some_and(|s| s == "boot") {
         process::exit(anka::anka64::setup::boot_command(&args[2..]));
     }
@@ -899,7 +902,7 @@ EXAMPLE:
 }
 
 fn print_help() {
-    println!("Installation: anka setup [status | login] [--directory PATH]\nBoot: anka boot (currently unavailable; see anka setup --help)");
+    println!("Installation: anka setup [status | login] [--directory PATH]\nBoot: anka boot --directory INSTALLATION (operator selection and enrolled machine required)");
     println!(
         "\
 Anka — MC68000 CPU Emulator v{}

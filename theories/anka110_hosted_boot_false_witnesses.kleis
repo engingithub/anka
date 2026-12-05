@@ -1,0 +1,55 @@
+// HB117 hosted boot transition contract. TLS/root selection and honest durable
+// storage are explicit trusted assumptions; these checks do not prove host/RTL.
+data HBPhase = HBIdle | HBReserved | HBConsumed | HBFenced
+data HBState = HBState(phase : HBPhase, serial : BitVec64, work : BitVec64, active : Bool)
+define hb_u(n : ℕ) = bvconst(n,64)
+define hb_true() = hb_u(1)=hb_u(1)
+define hb_false() = hb_u(0)=hb_u(1)
+define hb_phase(s : HBState) = match s { HBState(p,n,w,a) => p }
+define hb_serial(s : HBState) = match s { HBState(p,n,w,a) => n }
+define hb_work(s : HBState) = match s { HBState(p,n,w,a) => w }
+define hb_active(s : HBState) = match s { HBState(p,n,w,a) => a }
+define hb_spend(w : BitVec64) = if w=hb_u(0) then w else bvsub(w,hb_u(1))
+define hb_reserve(s : HBState, nonce : BitVec(256), old : BitVec(256), scope : Bool, fresh : Bool) = if hb_active(s) ∧ hb_work(s)≠hb_u(0) ∧ hb_serial(s)≠bvnot(hb_u(0)) ∧ nonce≠bvconst(0,256) ∧ nonce≠old ∧ scope ∧ fresh then HBState(HBReserved,bvadd(hb_serial(s),hb_u(1)),hb_spend(hb_work(s)),hb_true()) else HBState(hb_phase(s),hb_serial(s),hb_spend(hb_work(s)),hb_active(s))
+define hb_consume(s : HBState, exact : Bool, fresh : Bool) = if hb_phase(s)=HBReserved ∧ hb_active(s) ∧ hb_work(s)≠hb_u(0) ∧ exact ∧ fresh then HBState(HBConsumed,hb_serial(s),hb_spend(hb_work(s)),hb_true()) else HBState(hb_phase(s),hb_serial(s),hb_spend(hb_work(s)),hb_active(s))
+define hb_restart(s : HBState) = HBState(if hb_phase(s)=HBReserved then HBFenced else hb_phase(s),hb_serial(s),hb_work(s),hb_active(s))
+define hb_revoke(s : HBState) = HBState(hb_phase(s),hb_serial(s),hb_work(s),hb_false())
+define hb_admit(s : HBState, enrolled : Bool, runtime : Bool, image : Bool, binding : Bool, fresh : Bool) = hb_phase(s)=HBConsumed ∧ hb_active(s) ∧ hb_work(s)≠hb_u(0) ∧ enrolled ∧ runtime ∧ image ∧ binding ∧ fresh
+define hb_base() = HBState(HBIdle,hb_u(0),hb_u(8),hb_true())
+define hb_reserved() = hb_reserve(hb_base(),bvshl(bvconst(1,256),bvconst(255,256)),bvconst(1,256),hb_true(),hb_true())
+define hb_consumed() = hb_consume(hb_reserved(),hb_true(),hb_true())
+example "fresh full width attempt reserved" { assert(¬(hb_phase(hb_reserved())=HBReserved)) }
+example "reservation advances sequence" { assert(¬(hb_serial(hb_reserved())=hb_u(1))) }
+example "reservation spends original work" { assert(¬(hb_work(hb_reserved())=hb_u(7))) }
+example "consume advances phase" { assert(¬(hb_phase(hb_consumed())=HBConsumed)) }
+example "consume preserves sequence" { assert(¬(hb_serial(hb_consumed())=hb_u(1))) }
+example "consume spends work" { assert(¬(hb_work(hb_consumed())=hb_u(6))) }
+example "repeat consumption cannot reserve again" { assert(¬(hb_phase(hb_consume(hb_consumed(),hb_true(),hb_true()))=HBConsumed)) }
+example "repeat consumption spends work" { assert(¬(hb_work(hb_consume(hb_consumed(),hb_true(),hb_true()))=hb_u(5))) }
+example "restart fences pending" { assert(¬(hb_phase(hb_restart(hb_reserved()))=HBFenced)) }
+example "restart preserves consumed" { assert(¬(hb_phase(hb_restart(hb_consumed()))=HBConsumed)) }
+example "restart no refund" { assert(¬(hb_work(hb_restart(hb_reserved()))=hb_u(7))) }
+example "restart no sequence reset" { assert(¬(hb_serial(hb_restart(hb_reserved()))=hb_u(1))) }
+example "fenced cannot consume" { assert(¬(hb_phase(hb_consume(hb_restart(hb_reserved()),hb_true(),hb_true()))=HBFenced)) }
+example "revocation preserves effect" { assert(¬(hb_phase(hb_revoke(hb_consumed()))=HBConsumed)) }
+example "revocation preserves sequence" { assert(¬(hb_serial(hb_revoke(hb_consumed()))=hb_u(1))) }
+example "current consumed admission" { assert(¬(hb_admit(hb_consumed(),hb_true(),hb_true(),hb_true(),hb_true(),hb_true()))) }
+example "revoked admission denied" { assert(¬(¬hb_admit(hb_revoke(hb_consumed()),hb_true(),hb_true(),hb_true(),hb_true(),hb_true()))) }
+example "enrollment missing denies" { assert(¬(¬hb_admit(hb_consumed(),hb_false(),hb_true(),hb_true(),hb_true(),hb_true()))) }
+example "runtime missing denies" { assert(¬(¬hb_admit(hb_consumed(),hb_true(),hb_false(),hb_true(),hb_true(),hb_true()))) }
+example "image missing denies" { assert(¬(¬hb_admit(hb_consumed(),hb_true(),hb_true(),hb_false(),hb_true(),hb_true()))) }
+example "binding missing denies" { assert(¬(¬hb_admit(hb_consumed(),hb_true(),hb_true(),hb_true(),hb_false(),hb_true()))) }
+example "freshness missing denies" { assert(¬(¬hb_admit(hb_consumed(),hb_true(),hb_true(),hb_true(),hb_true(),hb_false()))) }
+example "HBIdle cannot admit" { assert(¬(¬hb_admit(HBState(HBIdle,hb_u(1),hb_u(6),hb_true()),hb_true(),hb_true(),hb_true(),hb_true(),hb_true()))) }
+example "HBReserved cannot admit" { assert(¬(¬hb_admit(HBState(HBReserved,hb_u(1),hb_u(6),hb_true()),hb_true(),hb_true(),hb_true(),hb_true(),hb_true()))) }
+example "HBFenced cannot admit" { assert(¬(¬hb_admit(HBState(HBFenced,hb_u(1),hb_u(6),hb_true()),hb_true(),hb_true(),hb_true(),hb_true(),hb_true()))) }
+example "consume rejects hb_false() hb_true()" { assert(¬(hb_phase(hb_consume(hb_reserved(),hb_false(),hb_true()))=HBReserved)) }
+example "consume rejects hb_true() hb_false()" { assert(¬(hb_phase(hb_consume(hb_reserved(),hb_true(),hb_false()))=HBReserved)) }
+example "consume rejects hb_false() hb_false()" { assert(¬(hb_phase(hb_consume(hb_reserved(),hb_false(),hb_false()))=HBReserved)) }
+example "zero nonce cannot reserve" { assert(¬(hb_phase(hb_reserve(hb_base(),bvconst(0,256),bvconst(1,256),hb_true(),hb_true()))=HBIdle)) }
+example "replayed nonce cannot reserve" { assert(¬(hb_phase(hb_reserve(hb_base(),bvconst(1,256),bvconst(1,256),hb_true(),hb_true()))=HBIdle)) }
+example "scope substitution cannot reserve" { assert(¬(hb_phase(hb_reserve(hb_base(),bvconst(2,256),bvconst(1,256),hb_false(),hb_true()))=HBIdle)) }
+example "expiry cannot reserve" { assert(¬(hb_phase(hb_reserve(hb_base(),bvconst(2,256),bvconst(1,256),hb_true(),hb_false()))=HBIdle)) }
+example "sequence exhausted cannot reserve" { assert(¬(hb_phase(hb_reserve(HBState(HBIdle,bvnot(hb_u(0)),hb_u(8),hb_true()),bvconst(2,256),bvconst(1,256),hb_true(),hb_true()))=HBIdle)) }
+example "work exhausted cannot reserve" { assert(¬(hb_phase(hb_reserve(HBState(HBIdle,hb_u(0),hb_u(0),hb_true()),bvconst(2,256),bvconst(1,256),hb_true(),hb_true()))=HBIdle)) }
+example "grant revoked cannot reserve" { assert(¬(hb_phase(hb_reserve(HBState(HBIdle,hb_u(0),hb_u(8),hb_false()),bvconst(2,256),bvconst(1,256),hb_true(),hb_true()))=HBIdle)) }

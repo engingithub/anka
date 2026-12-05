@@ -4,13 +4,72 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="hb117-delivery"></a>
+## SU116 / HB117 delivery — 2026-12-05
+
+**Latest laptop run (after the macOS CSR fixture repair):** all **43 Python
+checks passed**. Rust test compilation succeeded; the focused filters passed
+**16 HB110, 3 HB117 and 4 SU116 tests**. The full release library run finished
+with **2197 passed, 1 failed, 22 ignored in 274.07 seconds**. Its sole failure was
+`su110_echo_and_reserved_status`, which still expected status 12 to be undefined
+after SU116 assigned it to committed enrollment. The test now accepts the defined
+wire shape and rejects 13, 255, 256 and u64::MAX. Runtime authorization checks are
+unchanged. The repair has not been compiled or tested in delivery; the laptop
+rerun remains pending. The gate stopped before its subsequent release binary build
+and compiled CLI checks. Real public boot acceptance also remains pending.
+
+The earlier failure and delivery statements below describe their respective runs.
+
+**Subsequent laptop report:** nine boot-provider Python checks passed, followed by
+four publication fixture errors at verifier CSR creation (`hosted.Refused: 5`).
+The new fixture omitted LibreSSL's explicit nonempty DN configuration. The repair
+adds that configuration and a regression test, increasing the gate to 43 checks.
+The transcript includes repeated older EP110 results and shell errors from output
+pasted as commands; it does not establish completion of the HB117 Rust gate.
+The repaired gate passed all **43 checks on Linux** in delivery; Python 3.9
+syntax was checked. The macOS rerun and real hosted boot acceptance remain pending. No Rust compilation
+or tests were performed for this fixture repair.
+
+The connected implementation covers live setup publication and the public hosted
+boot command. **No Rust compilation/tests or real public guest boot were executed
+in delivery.** The private Rust peer is modeled in Python composition tests.
+The ZIP validation record lists actual gate outcomes; compilation, real Keycloak
+handoff, CC2 image preparation and two-process guest acceptance remain laptop work.
+
+Formal checks passed: full-width boot identity **57 positive / 57 hostile explicitly
+disproved**; hosted boot transitions **35 positive / 35 hostile explicitly disproved**.
+The new runtime gate covers nine durable boot-authority tests, four publication
+composition tests, eight machine-boot composition tests, five operator image-selection
+tests and sixteen gate-runner tests. Operator fixtures use temporary roots and modeled
+image bytes; only the compiled real gate can establish Kernel guest execution.
+
+Delivery execution on Linux passed **all 42 new gate checks and all 356 existing
+provider-checkpoint regression checks**. The initial reconciliation regression was
+fixed by avoiding an unconditional publication-module dependency in the legacy
+read-only path. Python 3.9 syntax and shell syntax were checked; all 299 Rust source
+files passed syntax-only parsing, which is not type checking or compilation.
+
+Earlier SU115 laptop evidence passed: **356 Python checks, 68/68 Kleis witnesses,
+75 focused Rust checks, release build and 11 compiled CLI checks**. SU115 merge
+confirmation is not assumed. Counts from overlapping slices are not additive.
+
+Run [SETUP.md's current workflow](../SETUP.md#hosted-boot-runbook). Record the real
+`target/hosted-boot-acceptance-02/result.json` only after it actually passes. Required
+observations are initial actual guest exit 42, fresh-process guest exit 42 with a new
+consumed attempt, immutable image files, and optional revoked-run denial retaining
+consumed effects. Same-host SQLite is not a hostile whole-host rollback defense.
+
 ## Current checkpoint
+
+The following rows retain evidence and remaining boundaries **at each named checkpoint**.
+The current SU116/HB117 delivery status is above.
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
 | SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is confirmed by the developer. |
 | SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement accepted and merged: 214 Python, eleven Rust, release build and seven CLI checks on laptop. Private continuation accepted and merged: 229 Python, 53 focused Rust, release build and seven CLI checks on laptop. | Real SU113 Keycloak acceptance, BR110 inventory and authorized provider publication pending; no enrollment or boot. |
-| SU114 local enrollment permit | Original delivery: 252 Python checks passed on Linux. Laptop: 229 regressions passed; permit fixture path failure corrected, 24 permit cases passed on Linux. | New Rust/macOS and real-Keycloak acceptance pending. No provider-current approval/checkpoint, publication or boot. |
+| SU114 local enrollment permit | Accepted and merged: 253 Python checks across two laptop runs, 60 focused Rust tests, release build and seven compiled CLI checks. | Focused acceptance; deployed SU114 composition and boot remain unclaimed. |
+| SU115 provider checkpoint/journal/full-width owners | Implementation with Linux delivery checks below. | Laptop Rust/macOS and real deployment pending; live setup publication and boot are not complete. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
@@ -22,7 +81,7 @@ The developer subsequently confirmed hosted setup/login, enrollment integration
 and consolidated documentation merged to `main`. SU112 formal validation subsequently passed on the laptop: 267 positive witnesses,
 267/267 hostile disproofs and 15 runner checks. The developer subsequently accepted its repaired runtime and confirmed merge
 to `main`; details are recorded below. No new full Rust suite is claimed after the IE110 result above.
-For the next task and boot sequence, see [the roadmap](../README.md#next-priority--boot-completion-then-guest-compiler-enrichment).
+For the next task and boot sequence, see [the roadmap](../README.md#current-checkpoint--hosted-boot-implementation-delivered).
 
 <a id="su112-contract"></a>
 ## SU112 setup authorization and issuance contract
@@ -956,8 +1015,8 @@ new `su114_permit_` cases and the accepted 53 focused regressions (60 total), bu
 the executable and runs seven CLI checks. Existing Kleis files are byte-identical;
 this adapter uses IE110's existing initial-permit predicate and does not add a
 publication/admission rule. No repeated long formal run is required for this slice.
-macOS/Rust and real-Keycloak acceptance remain pending for SU114. No merge or full
-suite is claimed. [Runbook and commands](../SETUP.md#local-enrollment-permit).
+At original delivery, macOS/Rust and real-Keycloak acceptance were pending.
+The subsequent laptop acceptance and merge are recorded below; no new full suite is claimed. [Runbook and commands](../SETUP.md#local-enrollment-permit).
 
 ### SU114 macOS fixture path correction
 
@@ -976,5 +1035,58 @@ staging with canonical signer inputs while raw aliased paths remain rejected.
 All 24 permit cases passed on Linux after the correction, including a run with
 an explicitly aliased `TMPDIR`. The current composed Python gate contains 253
 checks (229 existing + 24 permit). The 229 preceding checks were not rerun for
-this fixture-only repair; they passed in the supplied laptop log. macOS rerun,
-Rust compilation/tests and deployed-Keycloak SU114 acceptance remain pending.
+this fixture-only repair; they passed in the supplied laptop log. The subsequent macOS rerun and Rust results below supersede those pending checks.
+Deployed-Keycloak SU114 acceptance remains unclaimed.
+
+### SU114 laptop acceptance and merge
+
+The attached repair log passed **24 permit Python tests**, **60 focused Rust tests**
+(7 SU114, 28 IE110, 8 bridge, 6 duplex, 11 setup), the release build and **7 compiled
+CLI checks**. Together with the preceding 229 Python checks, the two laptop logs
+cover **253 Python checks**. Test builds reported 26 warnings and the library build
+433, with no errors. The user confirmed merge to main. This is not a full-suite
+run or proof of production enrollment/boot. The supplied archive matches delivery.
+
+<a id="su115-provider-checkpoint"></a>
+## SU115 provider checkpoint, journal and full-width owner validation
+
+The current composed Python gate has **356 checks**: 253 preceding setup checks,
+36 EP110 provider regressions, 9 checkpoint-store checks, 7 full-width provider
+checks, 27 live checkpoint/journal/operator checks, 16 formal-runner checks
+and eight existing provider integration checks. Linux delivery results are
+recorded in the ZIP validation metadata. No Rust compilation/tests run in delivery.
+
+Actual TLS, certificates, PKCE/mTLS, SQLite and files are used. The private-pipe
+peer in Python simulates Rust. Full-width provider tests separately exercise actual
+mTLS grant/observe/reserve/commit and separately authorized reconciliation, but do
+not imply that live user setup now publishes its enrollment. Setup tests stop at
+authenticated checkpoint and durable intent, with no provider mutation. Tests
+cover stale generation, pending state, wrong role/epoch/root, reply nonce/tail,
+changed inputs, expiry, alias-safe fixtures, exclusive install, root-operator reads bound to the selected installation owner, failed fsync,
+journal replacement/replay and full-bit identity substitution.
+
+The laptop gate selects **75 focused Rust tests** (7 new SU115 + 60 prior setup/
+owner + 8 EP110 supervisor), builds release and runs **11 compiled CLI checks**
+(7 setup + 4 provider). The new `--only-provider-checkpoint` formal refinement
+passed **68 positive witnesses and 68/68 explicit hostile disproofs** in delivery.
+Identities are `BitVec(256)`; separate bounded counters remain 64-bit. A 1024-bit
+witness also guards against conflating arbitrary bitvector widths with machine words.
+The gate tests models of trusted suppliers, not TLS/OS correctness or boot completion.
+No macOS, live Keycloak,
+full-suite, SU115 merge, production enrollment or boot acceptance is claimed.
+[Runbook](../SETUP.md#provider-checkpoint) and
+[remaining end-to-end acceptance](../SETUP.md#hosted-boot-critical-path).
+
+### HB117 laptop validation after status-test correction
+
+The developer laptop passed the corrected status test and all focused checks:
+16 HB110, 3 HB117, and 4 SU116 tests.
+
+The full release library suite passed: 2198 passed, 0 failed, 22 ignored,
+finished in 271.53 seconds. The release binary build succeeded, followed by
+all seven compiled CLI checks. The preceding macOS Python gate passed all
+43 checks.
+
+These results supersede earlier pending compilation/full-suite statements.
+Build warnings remain. Actual public hosted boot, fresh-process restart,
+and revocation acceptance remain pending; these tests do not establish them.

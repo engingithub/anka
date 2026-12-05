@@ -1,5 +1,6 @@
 use super::*;
 use authority::*;
+fn principal(n:u64)->[u8;32] {let mut out=[0xa7;32];out[..8].copy_from_slice(&n.to_le_bytes());out}
 use crate::anka64::state::{ProcessKey,DomainId};
 /// Fixture evidence is deliberately test-only; no production allow-all provider.
 pub(crate) struct Policy {
@@ -35,14 +36,14 @@ impl LaunchPolicy for Policy {
 }
 fn evidence(s:LaunchScope,challenge:u64,now:u64)->ExecuteEvidence {
     ExecuteEvidence {
-        context:Context{anchor:s.manifest.anchor,installation:s.manifest.installation,epoch:3,challenge,now,selected:true},
-        identity:Identity{issuer:10,subject:30,kind:1,audience:20,epoch:3,challenge,first:90,until:110,
+        context:Context{anchor:principal(10),installation:principal(20),epoch:3,challenge,now,selected:true},
+        identity:Identity{issuer:principal(10),subject:principal(30),kind:1,audience:principal(20),epoch:3,challenge,first:90,until:110,
             authentic:Verdict::Valid,possession:Verdict::Valid,status:Verdict::Valid},
-        enrollment:Enrollment{anchor:10,installation:20,enrolled:true},
-        grant:Grant{issuer:10,subject:30,kind:1,installation:20,epoch:3,purpose:3,
+        enrollment:Enrollment{anchor:principal(10),installation:principal(20),enrolled:true},
+        grant:Grant{issuer:principal(10),subject:principal(30),kind:1,installation:principal(20),epoch:3,purpose:3,
             resource:s.manifest.artifact,generation:s.manifest.generation,resource_kind:3,
             offset:0,length:0,rights:0,first:90,until:110,authentic:Verdict::Valid,status:Verdict::Valid},
-        owner:s.owner,boot:s.id.boot,owner_binding:Verdict::Valid,
+        owner:s.owner,boot:s.id.boot,owner_binding:Verdict::Valid,storage_anchor:s.manifest.anchor,storage_installation:s.manifest.installation,
     }
 }
 fn fixture()->(LaunchScope,LaunchState,ExecuteEvidence) {
@@ -63,13 +64,13 @@ fn sr110_live_t1_exact_execute_allows_actual_zero_incarnation() {
 fn sr110_live_t1_each_identity_and_grant_binding_denies() {
     let(s,state,e)=fixture();
     let mutations:&[fn(&mut ExecuteEvidence)]=&[
-        |e|e.context.selected=false,|e|e.context.anchor+=1,|e|e.context.installation+=1,
+        |e|e.context.selected=false,|e|e.context.anchor[31]^=1,|e|e.context.installation[31]^=1,
         |e|e.context.epoch+=1,|e|e.context.challenge=0,|e|e.context.now-=1,
-        |e|e.identity.issuer+=1,|e|e.identity.subject=0,|e|e.identity.kind=4,|e|e.identity.audience+=1,
+        |e|e.identity.issuer[31]^=1,|e|e.identity.subject=[0;32],|e|e.identity.kind=4,|e|e.identity.audience[31]^=1,
         |e|e.identity.epoch+=1,|e|e.identity.challenge+=1,|e|e.identity.first=101,|e|e.identity.until=100,
         |e|e.identity.authentic=Verdict::Unknown,|e|e.identity.possession=Verdict::Invalid,|e|e.identity.status=Verdict::Unknown,
-        |e|e.enrollment.enrolled=false,|e|e.enrollment.anchor+=1,|e|e.enrollment.installation+=1,
-        |e|e.grant.issuer+=1,|e|e.grant.subject+=1,|e|e.grant.kind+=1,|e|e.grant.installation+=1,
+        |e|e.enrollment.enrolled=false,|e|e.enrollment.anchor[31]^=1,|e|e.enrollment.installation[31]^=1,
+        |e|e.grant.issuer[31]^=1,|e|e.grant.subject[31]^=1,|e|e.grant.kind+=1,|e|e.grant.installation[31]^=1,
         |e|e.grant.epoch+=1,|e|e.grant.purpose=1,|e|e.grant.resource+=1,|e|e.grant.generation+=1,
         |e|e.grant.resource_kind=1,|e|e.grant.offset=1,|e|e.grant.length=1,|e|e.grant.rights=4,
         |e|e.grant.first=101,|e|e.grant.until=100,|e|e.grant.authentic=Verdict::Unknown,|e|e.grant.status=Verdict::Invalid,

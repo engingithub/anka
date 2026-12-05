@@ -27,7 +27,7 @@ struct ActiveJob {
 /// Boot capacities remain charged until this entire owned realm is destroyed.
 /// Completed source/tool/plan objects remain immutable for receipt validation.
 pub(crate) struct RebuildService {
-    pub(super) kernel:Kernel,
+    pub(crate) kernel:Kernel,
     _storage:HostStorageReservation,
     identity:u64,cursor:u64,objects:u32,next_serial:u64,
     compiler:LinkedArtifactKey,preprocessor:LinkedArtifactKey,linker:LinkedArtifactKey,

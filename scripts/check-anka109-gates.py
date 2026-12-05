@@ -50,6 +50,9 @@ BOOT_READINESS_PAIRS = ('anka110_boot_readiness',)
 INSTALLATION_ENROLLMENT_PAIRS = ('anka110_installation_enrollment',)
 ENROLLMENT_PROVIDER_PAIRS = ('anka110_enrollment_provider',)
 SETUP_ENROLLMENT_PAIRS = ('anka110_setup_enrollment',)
+PROVIDER_CHECKPOINT_PAIRS = ('anka110_provider_checkpoint',)
+HOSTED_BOOT_PAIRS = ('anka110_hosted_boot',)
+BOOT_IDENTITY_PAIRS = ('anka110_boot_identity',)
 SETUP_HANDOFF_PAIRS = ('anka110_setup_handoff',)
 
 
@@ -90,6 +93,9 @@ def main():
     selection.add_argument('--only-installation-enrollment', action='store_true', help='authenticated installation enrollment, rotation, recovery and exact publication; no boot authority')
     selection.add_argument('--only-enrollment-provider', action='store_true', help='independent enrollment provider authority, durable fencing, atomic CAS and read-only outcomes; no boot authority')
     selection.add_argument('--only-setup-enrollment', action='store_true', help='live login, local permission, exact machine credential issuance and one-use candidate handoff; no boot authority')
+    selection.add_argument('--only-hosted-boot', action='store_true', help='hosted boot attempt consumption and admission')
+    selection.add_argument('--only-boot-identity', action='store_true', help='full-width boot request, authority and durable-record identity refinement')
+    selection.add_argument('--only-provider-checkpoint', action='store_true', help='full-width setup checkpoint and durable intent journal refinement')
     selection.add_argument('--only-setup-handoff', action='store_true', help='private live issuance handoff, exact identity/provider mapping and holder-bound access evidence; IE110 proposal only')
     parser.add_argument('--timeout', type=int, default=None,
                         help='seconds per theory file (default: 120; LG110/IE110/EP110/SU112/SU113 complete snapshots: 1800)')
@@ -132,8 +138,11 @@ def main():
              INSTALLATION_ENROLLMENT_PAIRS if args.only_installation_enrollment else
              ENROLLMENT_PROVIDER_PAIRS if args.only_enrollment_provider else
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
+             HOSTED_BOOT_PAIRS if args.only_hosted_boot else
+             BOOT_IDENTITY_PAIRS if args.only_boot_identity else
+             PROVIDER_CHECKPOINT_PAIRS if args.only_provider_checkpoint else
              SETUP_HANDOFF_PAIRS if args.only_setup_handoff else
-             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS)
+             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + HOSTED_BOOT_PAIRS)
     for stem in pairs:
         for hostile in (False, True):
             path = root / 'theories' / (stem + ('_false_witnesses' if hostile else '') + '.kleis')
@@ -145,7 +154,7 @@ def main():
                 result = subprocess.run([executable, 'test', str(path)], cwd=cwd, env=env,
                                         capture_output=True, text=True,
                                         timeout=args.timeout if args.timeout is not None else
-                                        (1800 if stem in LOCAL_GRANTS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS else 120))
+                                        (1800 if stem in LOCAL_GRANTS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS else 120))
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                 print(f'FAIL: {path.name}: {error}', file=sys.stderr)
                 all_ok = False

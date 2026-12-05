@@ -86,3 +86,6 @@ pub(crate) mod authority_persistence;
 
 /// Hosted user installation entry point; production enrollment/boot remain unavailable.
 pub mod setup;
+
+#[cfg(any(target_os="linux",target_os="macos"))]
+pub(crate) mod hosted_boot;

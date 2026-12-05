@@ -143,3 +143,85 @@ fn su114_permit_replay_cannot_regenerate_authority() {
     assert!(x.packet(&permitted(1)).is_err());assert!(!x.permit_checked());
     assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
 }
+
+fn checkpointed(sequence:u64)->Vec<u8> {
+    let mut raw=permitted(sequence);raw.extend(b"SH115K1\0");raw.extend([2;32]);raw.extend([4;32]);
+    for n in [1u64,0,0,if sequence==1 {100} else {101},104] {raw.extend(n.to_le_bytes());}
+    raw.extend([88;32]);assert_eq!(raw.len(),888);raw
+}
+#[test]
+fn su115_checkpoint_checked_without_action_approval_still_closes() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&checkpointed(1)).unwrap();
+    let out=x.packet(&checkpointed(2)).unwrap();assert!(x.checkpoint_checked());assert!(x.permit_checked());
+    assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    assert_eq!(u64::from_le_bytes(out[out.len()-8..].try_into().unwrap()),6);
+}
+#[test]
+fn su115_checkpoint_every_extension_truncation_tail_and_magic_refuse() {
+    let raw=checkpointed(1);
+    for n in 745..888 {assert!(Exchange::new([42;32]).unwrap().packet(&raw[..n]).is_err());}
+    let mut tail=raw.clone();tail.push(0);assert!(Exchange::new([42;32]).unwrap().packet(&tail).is_err());
+    let mut bad=raw;bad[744]^=1;assert!(Exchange::new([42;32]).unwrap().packet(&bad).is_err());
+}
+#[test]
+fn su115_checkpoint_root_provider_epoch_and_version_refuse() {
+    for at in [752,784,816,824] {
+        let mut raw=checkpointed(1);raw[at]^=1;
+        assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err());
+    }
+}
+#[test]
+fn su115_checkpoint_observation_age_expiry_and_ceiling_refuse() {
+    for (at,value) in [(840,0u64),(840,101),(840,98),(848,100),(848,106),(848,103)] {
+        let mut raw=checkpointed(1);raw[at..at+8].copy_from_slice(&value.to_le_bytes());
+        assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err(),"field {at} value {value}");
+    }
+}
+#[test]
+fn su115_checkpoint_scope_change_after_import_closes_owner() {
+    for at in [752,784,816,824,832,848,856] {
+        let mut x=Exchange::new([42;32]).unwrap();x.packet(&checkpointed(1)).unwrap();
+        let mut raw=checkpointed(2);raw[at]^=1;assert!(x.packet(&raw).is_err());
+        assert!(!x.checkpoint_checked());assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    }
+}
+#[test]
+fn su115_checkpoint_presence_cannot_change_after_import() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&permitted(1)).unwrap();assert!(x.packet(&checkpointed(2)).is_err());
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&checkpointed(1)).unwrap();assert!(x.packet(&permitted(2)).is_err());
+}
+#[test]
+fn su115_checkpoint_replay_and_budget_refill_refused() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&checkpointed(1)).unwrap();
+    let mut raw=checkpointed(2);word(&mut raw,3,12);assert!(x.packet(&raw).is_err());assert!(!x.checkpoint_checked());
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&checkpointed(1)).unwrap();x.packet(&checkpointed(2)).unwrap();
+    assert!(x.packet(&checkpointed(2)).is_err());assert!(!x.checkpoint_checked());
+}
+
+fn publication_packet(sequence:u64)->Vec<u8>{
+    let mut raw=checkpointed(if sequence==1{1}else{2});word(&mut raw,0,sequence);
+    if sequence>1{
+        raw[840..848].copy_from_slice(&100u64.to_le_bytes()); // original checkpoint observation
+        raw.extend(b"SH116A1\0");
+        for n in [1u64,1,101,104,u64::from(sequence==3)]{raw.extend(n.to_le_bytes());}
+    }
+    if sequence==3{word(&mut raw,3,7);word(&mut raw,6,4_000_000);}
+    raw
+}
+#[test]fn su116_live_publication_import_stage_commit_and_fence(){
+ let mut x=Exchange::new([42;32]).unwrap();x.packet(&publication_packet(1)).unwrap();
+ let r=x.packet(&publication_packet(2)).unwrap();assert_eq!(&r[..8],b"SH116S1\0");assert!(!x.complete());
+ let r=x.packet(&publication_packet(3)).unwrap();assert_eq!(&r[..8],b"SH116C1\0");assert!(x.published());
+ assert!(x.packet(&publication_packet(3)).is_err());assert!(!x.published());
+}
+#[test]fn su116_commit_cannot_appear_before_staging(){
+ let mut x=Exchange::new([42;32]).unwrap();x.packet(&publication_packet(1)).unwrap();assert!(x.packet(&publication_packet(3)).is_err());
+}
+#[test]fn su116_every_action_truncation_and_tail_closes(){
+ let raw=publication_packet(2);
+ for n in 889..raw.len(){let mut x=Exchange::new([42;32]).unwrap();x.packet(&publication_packet(1)).unwrap();assert!(x.packet(&raw[..n]).is_err());assert!(!x.published());}
+ let mut tail=raw;tail.push(0);let mut x=Exchange::new([42;32]).unwrap();x.packet(&publication_packet(1)).unwrap();assert!(x.packet(&tail).is_err());
+}
+#[test]fn su116_changed_action_generation_or_commit_binding_denied(){
+ for at in [160usize,608,896,904,912,920,928]{let mut x=Exchange::new([42;32]).unwrap();x.packet(&publication_packet(1)).unwrap();x.packet(&publication_packet(2)).unwrap();let mut raw=publication_packet(3);raw[at]^=1;assert!(x.packet(&raw).is_err());assert!(!x.published());}
+}

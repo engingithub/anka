@@ -1,5 +1,13 @@
 # Keycloak deployment for Anka64 setup
 
+## Current integration status (2026-12-05)
+
+Existing Keycloak administration remains exclusively an operator prerequisite. SU116 consumes one live person/holder flow; HB117 normal boot uses the enrolled machine certificate and current Anka permission, with no browser or realm mutation. Person revocation is not automatically a machine-grant revocation.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 This is the **operator provisioning guide**, including a separate disposable Podman lab section. It is distinct from the
 three-identity developer enrollment acceptance harness. The Keycloak operator
 configures the identity service; the host administrator installs its authenticated
@@ -394,7 +402,9 @@ SU113 private Rust continuation is accepted and merged: 229 Python, 53 focused
 Rust tests, release build and seven CLI checks on the laptop. The new
 [SU114 local permit](SETUP.md#local-enrollment-permit) supplies explicit initial
 enrollment permission signed by the selected Anka root, independently of Keycloak
-identity. Its Python checks passed in delivery; Rust/deployed acceptance is pending.
+identity. SU114 passed laptop acceptance and merged (253 Python checks across two runs,
+60 focused Rust checks, release build and seven CLI checks); this does not claim
+a real-deployment enrollment or boot acceptance.
 
 The permit carries a reviewed expected provider generation; it does not prove
 that generation is current. Full authenticated approval/checkpoint, durable journal,
@@ -403,3 +413,15 @@ composed. Runtime reports `local_permit_checked_not_enrolled` when a permit was
 checked but no checkpoint exists. It publishes nothing and creates no boot grant.
 Preserve accepted/revoked state. See [central evidence](docs/ACCEPTANCE.md#current-checkpoint)
 and [hosted/native boundaries](SETUP.md#hosted-and-native-platforms).
+
+## Current hosted boot integration
+
+SU114 local permits passed laptop acceptance and merged (253 Python checks across
+two runs, 60 focused Rust, release build, seven CLI). SU115 adds actual provider
+checkpoint reads and exact live intent journaling, and removes the legacy numeric
+restriction from EP110's setup-owner path without truncation. These are correctness
+changes; no performance improvement, production enrollment or boot is claimed.
+The live current action-grant/observation/publication composition remains unfinished.
+Use [the current runbook](SETUP.md#provider-checkpoint),
+[complete boot dependencies](SETUP.md#hosted-boot-critical-path) and
+[central evidence](docs/ACCEPTANCE.md#su115-provider-checkpoint).

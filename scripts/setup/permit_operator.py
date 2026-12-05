@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import secrets
+import stat
 import sys
 import time
 ROOT=Path(__file__).resolve().parents[2]
@@ -18,10 +19,37 @@ import local_permit as lp
 import deployment
 
 
-def context(installation,tool):
+def operator_material(path, private, limit, owner):
+    """Root operator validates the selected user's files without changing runtime rules."""
+    w.need(os.geteuid()==0 and path.is_absolute() and path==path.resolve(strict=True),11)
+    fd=os.open(path,os.O_RDONLY|os.O_NONBLOCK|os.O_NOFOLLOW)
+    try:
+        mark=os.fstat(fd)
+        w.need(stat.S_ISREG(mark.st_mode) and mark.st_nlink==1 and
+               mark.st_uid in ((owner,) if private else (owner,0)) and
+               not mark.st_mode & (0o077 if private else 0o022) and 0<mark.st_size<=limit,9)
+        data=bytearray()
+        while len(data)<=limit:
+            chunk=os.read(fd,min(65536,limit+1-len(data)))
+            if not chunk:break
+            data.extend(chunk)
+        w.need(len(data)==mark.st_size and w.stamp(mark)==w.stamp(os.fstat(fd)) and
+               w.stamp(mark)==w.stamp(os.stat(path,follow_symlinks=False)),6)
+        return bytes(data),w.stamp(mark)
+    finally:os.close(fd)
+
+
+def context(installation,tool,privileged=False):
     identity=login.Deployment();selected=enrollment.Selection(identity)
-    installation=installation.absolute();w.private_dir(installation)
-    saved={p:w.read_file(installation/p) for p in ('installation.json','machine.pub')}
+    installation=installation.absolute()
+    if privileged:
+        w.need(os.geteuid()==0 and installation==installation.resolve(strict=True),11)
+        directory=os.stat(installation,follow_symlinks=False)
+        w.need(stat.S_ISDIR(directory.st_mode) and not directory.st_mode&0o077,9)
+        read=lambda path:operator_material(path,True,w.LIMIT,directory.st_uid)
+    else:
+        w.private_dir(installation);directory=os.stat(installation,follow_symlinks=False);read=w.read_file
+    saved={p:read(installation/p) for p in ('installation.json','machine.pub')}
     draft=w.strict(saved['installation.json'][0])
     s.exact(draft,{'schema','profile','installation_id','state','runtime_sha256','public_key_sha256','files',*w.FLAGS})
     w.need(type(draft['schema']) is int and draft['schema']==1,17)
@@ -35,6 +63,7 @@ def context(installation,tool):
     # Use the selected runtime image from the prepared installation only for its
     # digest commitment; operator signing does not execute or authorize that image.
     route=type('PermitRoute',(),{})();route.root=selected.directory/'handoff';login.trusted_path(route.root)
+    route.installation_uid=directory.st_uid
     route.tool=tool;route.runtime_hash=draft['runtime_sha256'];route.saved={}
     for name in ('provider.json','ca.pem','local-policy.json'):
         path=route.root/name;login.trusted_path(path);route.saved[path]=w.read_file(path,False,s.LIMIT)
@@ -46,7 +75,8 @@ def context(installation,tool):
     w.need(route.ca==identity.saved[identity.directory/'ca.pem'][0],17)
     def recheck():
         identity.recheck();selected.recheck()
-        for name,old in saved.items():w.need(w.read_file(installation/name)==old,6)
+        w.need(w.stamp(os.stat(installation,follow_symlinks=False))==w.stamp(directory),6)
+        for name,old in saved.items():w.need(read(installation/name)==old,6)
         for path,old in route.saved.items():login.trusted_path(path);w.need(w.read_file(path,False,s.LIMIT)==old,6)
     return route,identity,saved,recheck
 
@@ -82,12 +112,15 @@ def install(source,installation,tool):
     w.need(os.geteuid()==0,11);source=source.absolute();w.need(source==source.resolve(strict=True),11)
     w.need(set(p.name for p in source.iterdir())==set(lp.NAMES),17)
     files={name:deployment.operator_read(source/name) for name in lp.NAMES}
-    route,_,saved,recheck=context(installation,tool)
+    route,_,saved,recheck=context(installation,tool,privileged=True)
     lp.verify(files,route,w.digest(saved['machine.pub'][0]),int(time.time()));recheck()
     dest=route.root/'enrollment-permit';dest.mkdir(mode=0o755);dest.chmod(0o755)
     for name,data in files.items():w.write_new(dest/name,data);(dest/name).chmod(0o644)
     w.sync_dir(dest);w.sync_dir(dest.parent)
-    lp.LocalPermit(route,installation).recheck()
+    recheck();login.trusted_path(dest)
+    for name,data in files.items():
+        login.trusted_path(dest/name);w.need(w.read_file(dest/name,False,s.LIMIT)[0]==data,6)
+    lp.verify(files,route,w.digest(saved['machine.pub'][0]),int(time.time()))
 
 
 def revoke():

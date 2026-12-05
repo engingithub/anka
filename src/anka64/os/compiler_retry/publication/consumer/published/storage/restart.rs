@@ -7,23 +7,28 @@
 use super::*;
 use super::{download::{DownloadConfig,DownloadTransport,GuestReadPump},retrieval::RetrievedCompilerImage,
     launch::{LaunchPolicy,LaunchScope,StoredLaunchReport,authority::ExecuteEvidence}};
-use crate::anka64::{authority_persistence::{self as ap,DurableRecord,Request,State,BootLatch,BootEvidence,
+use crate::anka64::{authority_persistence::{self as ap,DurableRecord,BootLatch,BootEvidence,
     artifact::retrieval::{StoredEnvelope,RetrievalLimits,RetrievalPolicy},protocol::client::{Binding,ServerVerifier}},
     dev_runner::{self,DeveloperInputAuthority,DevelopmentRunConfig,DevelopmentRunReport},
     os::compiler_retry::service::frame_port::{DeveloperFrameAuthority,tcp::outbound::SelectStream},
     dev_shell::DevelopmentArtifactRegistry,placement::PhysicalPlacementManager};
 use std::sync::{Arc,Mutex};
+pub(crate) use ap::boot::{Id,Context,Access,Request,State,Enrollment,Outcome};
+use ap::boot::ZERO;
 fn err(e:impl std::fmt::Debug)->String {format!("{e:?}")}
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub(crate) struct BootIdentity {
-    pub anchor:u64,pub installation:u64,pub policy:u64,pub head:u64,pub selected:u64,
-    pub boot:u64,pub attempt:u64,pub realm:u64,
+    pub anchor:Id,pub installation:Id,pub policy:Id,pub head:u64,pub selected:Id,
+    pub boot:u64,pub attempt:Id,pub realm:u64,pub caller:Id,pub incarnation:Id,pub person:Id,
+    // Artifact namespace handles are scoped by this complete authority binding.
+    // They are never substitutes or encodings for the installation identity.
+    pub bootstrap:Manifest,
 }
 #[derive(Clone,Copy,Debug)]
 pub(crate) struct BootAuthorization {
-    pub context:ap::Context,pub access:ap::Access,pub enrollment:ap::Enrollment,
-    pub evidence:BootEvidence,pub realm:u64,pub selected:u64,
+    pub context:Context,pub access:Access,pub enrollment:Enrollment,
+    pub evidence:BootEvidence,pub realm:u64,pub selected:Id,pub bootstrap:Manifest,
 }
 /// Freshness/consume_boot must be backed by an authority OUTSIDE any rollback
 /// of the guest and file store. A process-local counter is only a realm label.
@@ -32,27 +37,27 @@ pub(crate) struct BootAuthorization {
 /// a CRC, matching manifest or localhost connection is never authentication.
 /// Methods default to denial. Callbacks must be bounded and must not reenter.
 pub(crate) trait RestartEvidence:Send {
-    fn reservation(&mut self,_request:Request)->Option<(ap::Context,ap::Access)>{None}
+    fn reservation(&mut self,_request:Request)->Option<(Context,Access)>{None}
     fn boot(&mut self,_request:Request,_head:&State,_realm:u64)->Option<BootAuthorization>{None}
-    fn bootstrap_access(&mut self,_scope:Scope)->Verdict{Verdict::Unknown}
-    fn inspect_bootstrap(&mut self,_input:&mut dyn Read)->Result<Manifest,ap::Error>{Err(ap::Error::Authority)}
+    fn bootstrap_access(&mut self,_boot:BootIdentity,_scope:Scope)->Verdict{Verdict::Unknown}
+    fn inspect_bootstrap(&mut self,_boot:BootIdentity,_input:&mut dyn Read)->Result<Manifest,ap::Error>{Err(ap::Error::Authority)}
     fn bootstrap(&mut self,_boot:BootIdentity,_image:StoredEnvelope<'_>)->Verdict{Verdict::Unknown}
     /// Atomically consume this externally fresh boot attempt for this realm.
     /// No fallible adapter work follows success. An uncertain provider result
     /// denies; it must never cause the attempt to become reusable.
     fn consume_boot(&mut self,_boot:BootIdentity)->Verdict{Verdict::Unknown}
     fn current_boot(&mut self,_boot:BootIdentity)->Verdict{Verdict::Unknown}
-    fn service(&mut self,_boot:BootIdentity)->Option<u64>{None}
-    fn read(&mut self,_boot:BootIdentity,_service:u64,_binding:Binding,
+    fn service(&mut self,_boot:BootIdentity)->Option<Id>{None}
+    fn read(&mut self,_boot:BootIdentity,_service:Id,_binding:Binding,
         _request:ap::artifact::transfer::read::ReadRequest)->Verdict{Verdict::Unknown}
-    fn reply(&mut self,_boot:BootIdentity,_service:u64,_binding:Binding,
+    fn reply(&mut self,_boot:BootIdentity,_service:Id,_binding:Binding,
         _request:ap::artifact::transfer::read::ReadRequest,_bytes:&[u8])->Verdict{Verdict::Unknown}
-    fn downloaded(&mut self,_boot:BootIdentity,_service:u64,_image:StoredEnvelope<'_>)->Verdict{Verdict::Unknown}
+    fn downloaded(&mut self,_boot:BootIdentity,_service:Id,_image:StoredEnvelope<'_>)->Verdict{Verdict::Unknown}
     fn now(&mut self)->Option<u64>{None}
     fn execute(&mut self,_boot:BootIdentity,_scope:LaunchScope,_now:u64)->Option<ExecuteEvidence>{None}
 }
 #[derive(Clone,Copy)]
-struct Session {boot:BootIdentity,service:u64,manifest:Manifest}
+struct Session {boot:BootIdentity,service:Id,manifest:Manifest}
 /// One lane shared by read validation and T1 commit. Trusted updates MUST take
 /// this mutex (through update); no independently mutable allow bits are supplied.
 pub(crate) struct Authority<P> {
@@ -64,7 +69,7 @@ pub(crate) struct Authority<P> {
 impl<P:RestartEvidence> Authority<P> {
     pub(crate) fn new(provider:P)->Self {Self{provider,active:None,session:None,connection_high:0,bound:None}}
     pub(crate) fn update<T>(&mut self,update:impl FnOnce(&mut P)->T)->T {update(&mut self.provider)}
-    pub(crate) fn reserve(&mut self,record:&mut impl DurableRecord,request:Request)->Result<ap::Outcome,String> {
+    pub(crate) fn reserve(&mut self,record:&mut impl DurableRecord<Id>,request:Request)->Result<Outcome,String> {
         if self.active.is_some(){return Err("guest is already admitted".into())}
         let (c,a)=self.provider.reservation(request).ok_or("boot reservation evidence unavailable")?;
         ap::reserve_restart_boot(record,c,request,a).map_err(err)
@@ -73,7 +78,7 @@ impl<P:RestartEvidence> Authority<P> {
     fn current(&mut self)->Option<Session> {
         let s=self.session?;
         if self.active!=Some(s.boot) || self.provider.current_boot(s.boot)!=Verdict::Valid
-            || self.provider.service(s.boot)!=Some(s.service) || s.service==0 {return None}
+            || self.provider.service(s.boot)!=Some(s.service) || s.service==ZERO {return None}
         Some(s)
     }
 }
@@ -113,14 +118,17 @@ impl<P:RestartEvidence> LaunchPolicy for Authority<P> {
     fn execute(&mut self,scope:LaunchScope,now:u64)->Option<ExecuteEvidence> {
         let s=self.current()?;
         if scope.id.boot!=s.boot.realm || scope.manifest!=s.manifest{return None}
-        self.provider.execute(s.boot,scope,now)
+        let e=self.provider.execute(s.boot,scope,now)?;
+        if e.context.anchor!=s.boot.anchor || e.context.installation!=s.boot.installation ||
+            e.identity.subject!=s.boot.caller {return None;}
+        Some(e)
     }
 }
 struct Bootstrap {bytes:Vec<u8>,manifest:Manifest,charge:HostStorageReservation}
 struct BootstrapReader<'a,P>{provider:&'a mut P,boot:BootIdentity}
 impl<P:RestartEvidence> Evidence for BootstrapReader<'_,P> {
-    fn authorize(&mut self,s:Scope)->Verdict{self.provider.bootstrap_access(s)}
-    fn inspect(&mut self,r:&mut dyn Read)->Result<Manifest,ap::Error>{self.provider.inspect_bootstrap(r)}
+    fn authorize(&mut self,s:Scope)->Verdict{self.provider.bootstrap_access(self.boot,s)}
+    fn inspect(&mut self,r:&mut dyn Read)->Result<Manifest,ap::Error>{self.provider.inspect_bootstrap(self.boot,r)}
 }
 impl<P:RestartEvidence> RetrievalPolicy for BootstrapReader<'_,P> {
     fn validate_retrieved(&mut self,_s:Scope,e:StoredEnvelope<'_>)->Verdict{self.provider.bootstrap(self.boot,e)}
@@ -133,7 +141,7 @@ pub(crate) struct RestartGuest<P:RestartEvidence> {
     authority:Arc<Mutex<Authority<P>>>,_storage:HostStorageReservation,
 }
 impl<P:RestartEvidence+'static> RestartGuest<P> {
-    pub(crate) fn open(record:&mut impl DurableRecord,request:Request,store:&mut ArtifactStore,
+    pub(crate) fn open(record:&mut impl DurableRecord<Id>,request:Request,store:&mut ArtifactStore,
         manifest:Manifest,caller:Caller,limits:RetrievalLimits,authority:Arc<Mutex<Authority<P>>>)
         ->Result<Self,String>
     {
@@ -145,14 +153,15 @@ impl<P:RestartEvidence+'static> RestartGuest<P> {
         if lane.active.is_some(){return Err("boot lane already occupied".into())}
         let (c,a)=lane.provider.reservation(request).ok_or("boot authority unavailable")?;
         if !ap::authorized(c,request,a) || request.operation!=ap::Operation::ReserveBoot
-            || c.policy==0 || c.challenge==0 || c.challenge!=request.attempt
-            || manifest.anchor!=c.anchor || manifest.installation!=c.installation {return Err("current boot request denied".into())}
+            || c.policy==ZERO || c.challenge==ZERO || c.challenge!=request.attempt {return Err("current boot request denied".into())}
         let head=record.load(c.anchor,c.installation).map_err(err)?;
         let (kernel,storage,_)=crate::anka64::os::compiler_retry::service::realm()?;
         let realm=kernel.stored_launch_realm();
         if realm==0{return Err("local realm identity exhausted".into())}
+        let first=lane.provider.boot(request,&head,realm).ok_or("boot enrollment unavailable")?;
         let identity=BootIdentity{anchor:c.anchor,installation:c.installation,policy:c.policy,
-            head:head.revision,selected:head.value,boot:head.boot,attempt:request.attempt,realm};
+            head:head.revision,selected:head.value,boot:head.boot,attempt:request.attempt,realm,bootstrap:manifest,
+            caller:request.caller,incarnation:request.incarnation,person:first.enrollment.person};
         let mut guest=Self{kernel,bootstrap:None,identity,authority:authority.clone(),_storage:storage};
         // Verify reservation/freshness before reading bootstrap bytes. A fresh
         // BootLatch is private until final validation and external consumption.
@@ -196,10 +205,10 @@ impl<P:RestartEvidence+'static> RestartGuest<P> {
         {
             let mut p=self.authority.try_lock().map_err(err)?;
             if p.active!=Some(self.identity) || p.provider.current_boot(self.identity)!=Verdict::Valid
-                || manifest.anchor!=self.identity.anchor || manifest.installation!=self.identity.installation {
+                || manifest.anchor!=self.identity.bootstrap.anchor || manifest.installation!=self.identity.bootstrap.installation {
                 return Err("current restart guest denied".into())
             }
-            let service=p.provider.service(self.identity).filter(|n|*n!=0).ok_or("current service identity unavailable")?;
+            let service=p.provider.service(self.identity).filter(|n|*n!=ZERO).ok_or("current service identity unavailable")?;
             p.session=Some(Session{boot:self.identity,service,manifest});p.bound=None;
         }
         let verifier:crate::anka64::os::typed_socket::select::ServerLane=self.authority.clone();
@@ -216,7 +225,8 @@ impl<P:RestartEvidence+'static> RestartGuest<P> {
 }
 fn check_boot<P:RestartEvidence>(p:&mut P,r:Request,h:&State,id:BootIdentity)->Result<(),String>{
     let a=p.boot(r,h,id.realm).ok_or("current boot evidence unavailable")?;
-    if id.policy==0 || id.head==0 || a.realm!=id.realm || a.selected!=id.selected || a.context.anchor!=id.anchor
+    if id.policy==ZERO || id.head==0 || id.person==ZERO || a.bootstrap!=id.bootstrap
+        || a.enrollment.person!=id.person || a.access.caller!=id.caller || a.access.incarnation!=id.incarnation || a.realm!=id.realm || a.selected!=id.selected || a.context.anchor!=id.anchor
         || a.context.installation!=id.installation || a.context.policy!=id.policy
         || a.context.challenge!=id.attempt || a.evidence.head!=id.head || a.evidence.boot!=id.boot {
         return Err("boot evidence scope mismatch".into())

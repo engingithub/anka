@@ -10,7 +10,7 @@ mod hosted {
     use std::process::Command;
     use std::time::{Duration, Instant};
     const BOOTSTRAP: &str = include_str!("../../scripts/setup/bootstrap.py");
-    const SOURCES: [&str; 11] = [
+    const SOURCES: [&str; 13] = [
         include_str!("../../scripts/keycloak/preflight.py"),
         include_str!("../../scripts/setup/hosted.py"),
         include_str!("../../scripts/setup/login.py"),
@@ -19,6 +19,8 @@ mod hosted {
         include_str!("../../scripts/setup/enrollment.py"),
         include_str!("../../scripts/enrollment_provider/common.py"),
         include_str!("../../scripts/setup/local_permit.py"),
+        include_str!("../../scripts/setup/checkpoint.py"),
+        include_str!("../../scripts/setup/publication.py"),
         include_str!("../../scripts/setup/handoff.py"),
         include_str!("../../scripts/setup/holder_login.py"),
         include_str!("../../scripts/setup/enrollment_pipe.py"),
@@ -89,7 +91,7 @@ mod hosted {
         let reason = u64::from_le_bytes(p[8..16].try_into().unwrap());
         if status == 0 {
             if !(1..=18).contains(&reason) || p[16..].iter().any(|x| *x != 0) { return Err(()); }
-        } else if !(1..=10).contains(&status) || reason != 0 || p[16..].chunks(32).any(|x| x.iter().all(|b| *b == 0)) { return Err(()); }
+        } else if !(1..=12).contains(&status) || reason != 0 || p[16..].chunks(32).any(|x| x.iter().all(|b| *b == 0)) { return Err(()); }
         Ok(Evidence {status, reason})
     }
     pub(super) fn run(o: &Options) -> Result<Evidence, ()> {
@@ -102,7 +104,8 @@ mod hosted {
         command.env_clear().env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin").env("OPENSSL_CONF", "/dev/null")
             .arg("-I").arg("-B").arg("-c").arg(BOOTSTRAP);
         if o.mode==5 {command.arg("--private-setup-pipe-v1");}
-        for source in SOURCES { command.arg(hex(source)); }
+        command.arg("--source-text-v1");
+        for source in SOURCES { command.arg(source); }
         // Desktop session routing for the system browser; no proxy, BROWSER,
         // PYTHONPATH or trust override is inherited.
         for key in ["HOME", "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"] {
@@ -114,7 +117,7 @@ mod hosted {
             capture_dialogue(command,&raw,deadline,|frame| {
                 if frame.starts_with(b"SU110R1\0") {
                     let result=decode(&raw,frame)?;
-                    if result.status!=0 && (!matches!(result.status,9|10) || !exchange.complete() || (result.status==10)!=exchange.permit_checked()) {return Err(());}
+                    if result.status!=0 && (!matches!(result.status,9|10|11|12) || !exchange.complete() || (result.status>=10)!=exchange.permit_checked() || (result.status>=11)!=exchange.checkpoint_checked() || (result.status==12)!=exchange.published()) {return Err(());}
                     Ok(None)
                 } else {let answer=exchange.packet(frame)?;Ok(Some((answer,exchange.complete())))}
             })?
@@ -127,7 +130,7 @@ mod hosted {
             2 => value.status != 4,
             3 => value.status != 5,
             4 => !matches!(value.status, 6 | 7 | 8),
-            5 => !matches!(value.status,9|10),
+            5 => !matches!(value.status,9|10|11|12),
             _ => true,
         };
         if value.status != 0 && wrong_mode { return Err(()); }
@@ -146,7 +149,18 @@ mod hosted {
             let mut tail=r;tail.push(0);assert!(decode(&q,&tail).is_err());
         }
         #[test] fn su110_echo_and_reserved_status() {
-            let(q,mut r)=fixture();r[8]^=1;assert!(decode(&q,&r).is_err());r[8]^=1;r[8+q.len()]=11;assert!(decode(&q,&r).is_err());
+            let(q,mut r)=fixture();
+            r[8]^=1;assert!(decode(&q,&r).is_err());r[8]^=1;
+            let at=8+q.len();
+            // SU116 assigned status 12 to committed enrollment. Decoding its
+            // shape is not authorization: run() also requires the exact private
+            // exchange's published state and the handoff command mode.
+            r[at..at+8].copy_from_slice(&12u64.to_le_bytes());
+            assert_eq!(decode(&q,&r).unwrap().status,12);
+            for status in [13u64,255,256,u64::MAX] {
+                r[at..at+8].copy_from_slice(&status.to_le_bytes());
+                assert!(decode(&q,&r).is_err());
+            }
         }
         #[test] fn su110_denial_never_carries_identity() {
             let(q,mut r)=fixture();let at=8+q.len();r[at]=0;r[at+8]=3;assert!(decode(&q,&r).is_err());r[at+16..].fill(0);assert_eq!(decode(&q,&r).unwrap().reason,3);
@@ -182,9 +196,9 @@ mod hosted {
             for status in 5..=8 { let mut v=r.clone();v[8+q.len()]=status;assert_eq!(decode(&q,&v).unwrap().status,status as u64); }
         }
         #[test] fn su113_private_handoff_has_no_public_authority_options() {
-            assert_eq!(SOURCES.len(),11);
-            assert!(SOURCES[8].contains("class Proposal:"));
-            assert!(SOURCES[8].contains("source._handoff_window"));
+            assert_eq!(SOURCES.len(),13);
+            assert!(SOURCES[10].contains("class Proposal:"));
+            assert!(SOURCES[10].contains("source._handoff_window"));
             for args in [vec!["handoff","--token","saved"],vec!["enroll","--token","saved"],vec!["enroll","--handoff","saved"],vec!["enroll","--provider","saved"]] {
                 assert!(Options::parse(&args.iter().map(|s|s.to_string()).collect::<Vec<_>>()).is_none());
             }
@@ -199,6 +213,7 @@ mod hosted {
             assert_eq!(decode(&q, &r).unwrap().status, 9);
             let mut permitted=r.clone();permitted[8+q.len()]=10;
             assert_eq!(decode(&q,&permitted).unwrap().status,10);
+            permitted[8+q.len()]=11;assert_eq!(decode(&q,&permitted).unwrap().status,11);
             for n in 0..r.len() { assert!(decode(&q, &r[..n]).is_err()); }
             r.push(0); assert!(decode(&q, &r).is_err());
         }
@@ -215,10 +230,10 @@ fn help() {
         Defaults to your user installation directory; existing state is inspected, never overwritten.\n\
         login uses the operator-installed deployment and your browser (PKCE); no token files.\n\
         enroll performs fresh login and selected reference issuance; reconcile reads a retained outcome with fresh login.\n\
-        handoff checks the live Rust owner and optional signed local permit; missing provider evidence closes it without publication.\n\
+        handoff uses the live Rust owner, signed local permit and selected provider to commit enrollment.\n\
         status is offline and read-only. An issuance intent is never an instruction to retry.\n\
         Local preparation reports prepared_not_enrolled; login reports authenticated_not_enrolled. Both remain unenrolled.\n\
-        Exit 3: local identity prepared/verified but setup is incomplete. Exit 1: refused or unavailable.");
+        Exit 0: exact enrollment committed. Exit 3: setup incomplete. Exit 1: refused or unavailable.");
 }
 fn reason(code: u64) -> &'static str {
     match code {1=>"unsafe_path",2=>"invalid_state",3=>"unfinished_setup",4=>"dependency_unavailable",5=>"key_or_csr_check_failed",6=>"input_changed",7=>"io_or_dependency_failure",8=>"runtime_changed",9=>"unsafe_file",10=>"arguments_rejected",11=>"deployment_untrusted_or_changed",12=>"browser_unavailable",13=>"login_callback_rejected",14=>"login_cancelled",15=>"login_identity_rejected",16=>"login_busy",17=>"issuer_selection_or_binding_rejected",18=>"issuance_closed_or_not_authorized",_=>"supervisor_failed"}
@@ -228,28 +243,36 @@ pub fn command(args: &[String]) -> i32 {
     #[cfg(unix)] {
         if let Some(o)=hosted::Options::parse(args) {
             let result=hosted::run(&o); let (status, why)=match result {Ok(e)=>(e.status,reason(e.reason)),Err(())=>(0,"supervisor_failed")};
-            let label=match status {0=>"refused",4=>"authenticated_not_enrolled",5=>"credential_candidate_not_enrolled",6=>"issuer_outcome_retained",7=>"issuer_reservation_fenced",8=>"issuer_outcome_unknown",9=>"handoff_checked_not_enrolled",10=>"local_permit_checked_not_enrolled",_=>"prepared_not_enrolled"};
+            let label=match status {0=>"refused",4=>"authenticated_not_enrolled",5=>"credential_candidate_not_enrolled",6=>"issuer_outcome_retained",7=>"issuer_reservation_fenced",8=>"issuer_outcome_unknown",9=>"handoff_checked_not_enrolled",10=>"local_permit_checked_not_enrolled",11=>"provider_checkpoint_checked_not_enrolled",12=>"enrolled",_=>"prepared_not_enrolled"};
             if o.json {
-                println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":false,\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else if status==10 {"provider_checkpoint_unavailable"} else if status==9 {"local_enrollment_authority_unavailable"} else {"production_suppliers_unavailable"}, status>=4);
+                println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":{},\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else if status==12 {"enrollment_committed"} else if status==11 {"provider_action_approval_unavailable"} else if status==10 {"provider_checkpoint_unavailable"} else if status==9 {"local_enrollment_authority_unavailable"} else {"production_suppliers_unavailable"}, status>=4,status==12);
             } else if status==0 {
                 eprintln!("Setup stopped: {why}. Existing installation material was not intentionally replaced. Preserve incomplete state for inspection.");
+            } else if status==12 {
+                println!("Installation enrolled: the provider committed the exact live setup record. No boot attempt was consumed. See SETUP.md for the boot workflow.");
             } else if status>=5 {
                 println!("Setup result: {label}. No enrollment publication, boot attempt or live admission occurred. Preserve the private installation directory; do not replay an issuance intent. See SETUP.md.");
             } else if status==4 {
-                println!("Personal sign-in verified for this setup attempt. Credentials were discarded.\nThis machine is NOT enrolled or boot-authorized. Local entitlement, holder-bound credential issuance and independent registration remain pending. See KEYCLOAK_DEPLOYMENT.md.");
+                println!("Personal sign-in verified for this setup attempt. Credentials were discarded.\nThis sign-in alone does NOT enroll or boot-authorize the machine. Continue with the operator-prepared setup handoff. See KEYCLOAK_DEPLOYMENT.md.");
             } else {
-                println!("Local installation identity {} at {}.\nProduction enrollment is unavailable in this release; this machine is NOT enrolled or boot-authorized.\nNext: anka setup login uses the operator-installed deployment. Credential issuance and independent enrollment registration remain pending.\nNo Keycloak realm, client or token was created. See SETUP.md.",if status==1 {"prepared"} else {"verified"},o.directory.display());
+                println!("Local installation identity {} at {}.\nThis preparation alone does NOT enroll or boot-authorize the machine.\nNext: follow SETUP.md for the operator-prepared live enrollment handoff and hosted boot.\nNo Keycloak realm, client or token was created. See SETUP.md.",if status==1 {"prepared"} else {"verified"},o.directory.display());
             }
-            return if status==0 {1} else {3};
+            return if status==0 {1} else if status==12 {0} else {3};
         }
     }
     eprintln!("Setup arguments, hosted platform or Python/OpenSSL dependencies are unavailable. Use anka setup --help."); 1
 }
 
-/// A deliberate boundary, not a simulated boot. Never reads public/local JSON as a grant.
-pub fn boot_command(args: &[String]) -> i32 {
-    if args.len()==1 && args[0]=="--help" {
-        println!("anka boot: production boot is unavailable until independent enrollment registration, one-use boot-attempt consumption and final admission are implemented. anka setup prepares identity, acquires credentials and checks local permission; it does not complete enrollment."); return 0;
-    }
-    eprintln!("Boot unavailable: production enrollment, independent boot-attempt consumption and final admission are not implemented. No attempt was consumed and no guest was started."); 1
+/// Hosted boot consumes independently retained authority before guest execution.
+pub fn boot_command(args:&[String])->i32 {
+    #[cfg(any(target_os="linux",target_os="macos"))]
+    {return crate::anka64::hosted_boot::command(args);}
+    #[cfg(not(any(target_os="linux",target_os="macos")))]
+    {let _=args;eprintln!("Hosted boot requires Linux or macOS.");1}
+}
+pub fn boot_image_command(args:&[String])->i32 {
+    #[cfg(any(target_os="linux",target_os="macos"))]
+    {return crate::anka64::hosted_boot::image_command(args);}
+    #[cfg(not(any(target_os="linux",target_os="macos")))]
+    {let _=args;eprintln!("Hosted image preparation requires Linux or macOS.");1}
 }

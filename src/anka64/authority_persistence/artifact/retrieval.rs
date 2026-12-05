@@ -58,6 +58,7 @@ impl<'a> StoredEnvelope<'a> {
         Ok(result)
     }
     pub(crate) fn manifest(self)->Manifest {self.manifest}
+    pub(crate) fn encoded(self)->&'a [u8] {self.bytes}
     pub(crate) fn image(self)->&'a [u8] {&self.bytes[self.image_start..]}
     pub(crate) fn code_size(self)->u64 {self.code}
     pub(crate) fn literal_start(self)->u64 {self.lit}

@@ -6,7 +6,7 @@ use crate::anka64::{state::ProcessKey,os::typed_socket::{select::{Select,ServerL
 use crate::anka64::os::typed_socket::select::download::DownloadLane;
 use crate::anka64::authority_persistence::artifact::transfer::read::{ReadRequest,encode_read};
 use std::sync::atomic::{AtomicU32,Ordering};
-mod wire;
+pub(crate) mod wire;
 use wire::*;
 static NEXT_ISS:AtomicU32=AtomicU32::new(1);
 

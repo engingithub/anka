@@ -1,8 +1,8 @@
 //! RR110 real acceptance: compile once, persist pump A and target B, destroy
 //! compiler/lineage, then independently restart file service and guest realm.
 use super::*;
-use crate::anka64::authority_persistence::{DurableRecord,file_backend::FileRecord};
-use crate::anka64::os::compiler_retry::publication::consumer::stored_restart::{Authority,RestartGuest,tests::{Policy as BootPolicy,request}};
+use crate::anka64::authority_persistence::{DurableRecord,boot::{State,file::FileRecord}};
+use crate::anka64::os::compiler_retry::publication::consumer::stored_restart::{Authority,RestartGuest,tests::{Policy as BootPolicy,request,id}};
 struct BootstrapExport {manifest:Option<store::Manifest>}
 impl CompilerStoragePolicy for BootstrapExport {
     fn bind_link(&mut self,_:&LinkedCompilerReceipt<'_>,c:store::Caller)->Result<PersistentLinkIdentity,ap::Error>{
@@ -49,10 +49,10 @@ fn rr110_real_cc2_independent_restart_and_stored_launch(){
     // validators; guest execution reads the persisted file through its adapters.
     drop(compiler);drop(lineage);
     let lane=Arc::new(Mutex::new(Authority::new(BootPolicy::new(bm,boot_bytes.clone(),m,bytes.clone()))));
-    let mut record=FileRecord::create(&boot_dir.0,10,20,&ap::State{revision:7,value:bm.artifact,boot:0,last:None}).unwrap();
-    let mut r=request(&record.load(10,20).unwrap(),72);
+    let mut record=FileRecord::create(&boot_dir.0,id(10),id(20),&State{revision:7,value:id(bm.artifact),boot:0,last:None}).unwrap();
+    let mut r=request(&record.load(id(10),id(20)).unwrap(),72);
     let outcome=lane.lock().unwrap().reserve(&mut record,r).unwrap();drop(record);
-    let mut record=FileRecord::open(&boot_dir.0,10,20).unwrap();
+    let mut record=FileRecord::open(&boot_dir.0,id(10),id(20)).unwrap();
     assert_eq!(lane.lock().unwrap().reserve(&mut record,r).unwrap(),outcome); // lost reply/reopen recovery
     let mut bootstrap=store::ArtifactStore::open(&bootstrap_dir.0,10,20,2,limits()).unwrap();
     let mut guest=Some(RestartGuest::open(&mut record,r,&mut bootstrap,bm,caller(),download_config().limits,lane.clone()).unwrap());
@@ -67,7 +67,7 @@ fn rr110_real_cc2_independent_restart_and_stored_launch(){
         }
         if case>=2 {
             drop(guest.take());lane.lock().unwrap().update(|p|p.attempt+=1);
-            let attempt=lane.lock().unwrap().update(|p|p.attempt);r=request(&record.load(10,20).unwrap(),attempt);
+            let attempt=lane.lock().unwrap().update(|p|p.attempt);r=request(&record.load(id(10),id(20)).unwrap(),attempt);
             lane.lock().unwrap().reserve(&mut record,r).unwrap();
             guest=Some(RestartGuest::open(&mut record,r,&mut bootstrap,bm,caller(),download_config().limits,lane.clone()).unwrap());
             let id=guest.as_ref().unwrap().identity();assert_ne!(id.realm,previous.realm);assert_eq!(id.boot,previous.boot+1);
@@ -84,7 +84,7 @@ fn rr110_real_cc2_independent_restart_and_stored_launch(){
         k.fabric.scoped_pointers.check_host_storage(peer,owner,k.fabric.scoped_pointers.revision()).unwrap();
         assert_eq!(k.processes[owner.process.slot].state,peer_state);
         let baseline=k.fabric.scoped_pointers.total_reserved_bytes();
-        let head=record.load(10,20).unwrap();let revision=g.launch_revision();
+        let head=record.load(id(10),id(20)).unwrap();let revision=g.launch_revision();
         lane.lock().unwrap().update(|p|p.challenge+=1);
         let mut factory=Factory{service:network.as_ref().unwrap(),attempts:Vec::new(),fault:if case==0{Fault::LostPrefix}else{Fault::None}};
         let run=g.download_and_launch(m,&input,&net,&mut factory,download_config(),revision,DevelopmentRunConfig::default()).unwrap();
@@ -94,7 +94,7 @@ fn rr110_real_cc2_independent_restart_and_stored_launch(){
         saved_binding=lane.lock().unwrap().test_binding();
         assert_eq!(g.test_kernel().fabric.scoped_pointers.total_reserved_bytes(),baseline);
         assert_eq!(g.test_kernel().processes[owner.process.slot].state,peer_state);
-        assert_eq!(g.test_kernel().compiler_publication_epoch(),0);assert_eq!(record.load(10,20).unwrap(),head);
+        assert_eq!(g.test_kernel().compiler_publication_epoch(),0);assert_eq!(record.load(id(10),id(20)).unwrap(),head);
         assert_eq!(fs::read(target_dir.0.join("artifact.record")).unwrap(),target_record);
         assert_eq!(fs::read(target_dir.0.join("artifact.bytes")).unwrap(),*bytes);
         assert_eq!(fs::read(bootstrap_dir.0.join("artifact.record")).unwrap(),bootstrap_record);

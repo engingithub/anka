@@ -1,5 +1,13 @@
 # /bin
 
+## Current integration status (2026-12-05)
+
+storage_download.c is the precompiled HB117 download bootstrap, driven through the actual typed-socket/NIC/TCP/file path before selected guest admission. Offline image building is explicit; normal boot never compiles this file.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 Ordinary programs and executable acceptance probes. Placement here conveys no
 capabilities and does not imply a Unix process or library ABI.
 
@@ -61,3 +69,7 @@ must compile before it can verify a boot.
 
 Current setup/boot acceptance is maintained in [the central checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
 constitute whole-machine boot acceptance.
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

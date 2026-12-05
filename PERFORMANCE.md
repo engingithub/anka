@@ -1,5 +1,13 @@
 # Anka64 laptop performance baseline
 
+## Current integration status (2026-12-05)
+
+The next measurement boundary is the connected HB117 hosted boot after laptop acceptance. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report unrun Rust or modeled-peer tests as boot latency.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 The first laptop baseline and the SC110 comparison are accepted
 (2026-11-22, developer local date). Both sessions have six valid unprofiled runs
 and reviewed Time Profiler exports. SC110 scalar CPU Read/Fetch payload storage
@@ -685,5 +693,18 @@ measured separately against [the platform plan](SETUP.md#hosted-and-native-platf
 
 
 SU114 local-permit crypto/supervision adds no measured speedup. Its Python
-checks (253 in the current gate) are correctness evidence, not benchmarks. Rust and real deployment evidence
-for this slice remain pending in the [central index](docs/ACCEPTANCE.md#su114-local-permit).
+checks (253 across the laptop acceptance runs), 60 focused Rust tests and seven
+compiled CLI checks are correctness evidence, not benchmarks. The slice is merged;
+real enrollment/boot acceptance is distinct in the [central index](docs/ACCEPTANCE.md#su114-local-permit).
+
+## Current hosted boot integration
+
+SU114 local permits passed laptop acceptance and merged (253 Python checks across
+two runs, 60 focused Rust, release build, seven CLI). SU115 adds actual provider
+checkpoint reads and exact live intent journaling, and removes the legacy numeric
+restriction from EP110's setup-owner path without truncation. These are correctness
+changes; no performance improvement, production enrollment or boot is claimed.
+The live current action-grant/observation/publication composition remains unfinished.
+Use [the current runbook](SETUP.md#provider-checkpoint),
+[complete boot dependencies](SETUP.md#hosted-boot-critical-path) and
+[central evidence](docs/ACCEPTANCE.md#su115-provider-checkpoint).

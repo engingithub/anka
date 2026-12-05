@@ -1,5 +1,13 @@
 # /system/services/net
 
+## Current integration status (2026-12-05)
+
+The HB117 selected image travels through the real typed-socket/NIC/TCP/file path. The existing /alive service witness is a separate accepted networking result, not evidence that the new public boot command has run.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 Home of the user-space networking stack.
 
 Implemented progression:
@@ -317,3 +325,7 @@ and [boot first, then compiler enrichment](../../../../DESIGN_NOTES.md#boot-then
 
 Current setup/boot acceptance is maintained in [the central checkpoint](../../../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
 constitute whole-machine boot acceptance.
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

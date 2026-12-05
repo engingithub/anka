@@ -36,6 +36,9 @@ class Selection:
 
 def inspect_extra(directory,value):
     """Shape only; status never treats retained candidates/reports as authority."""
+    if any((directory/name).exists() for name in ('enrollment.receipt','enrollment.inventory')):
+        import publication
+        publication.inspect_saved(directory,value)
     if (directory/INTENT).exists():
         v=s.decode(w.read_file(directory/INTENT)[0]);s.exact(v,{'schema','plan','binding','base'})
         w.need(type(v['schema']) is int and v['schema']==1,17);s.plan(v['plan']);s.binding(v['binding'])
@@ -45,6 +48,17 @@ def inspect_extra(directory,value):
         c=s.decode(w.read_file(directory/CANDIDATE)[0]);s.exact(c,{'schema','intent','outcome','certificate','enrolled'})
         w.need(type(c['schema']) is int and c['schema']==1 and c['enrolled'] is False and
                c['intent']==w.digest(w.read_file(directory/INTENT)[0]) and type(c['certificate']) is str,17)
+
+    if (directory/'enrollment.intent').exists():
+        import enrollment_common as ep
+        w.need((directory/INTENT).exists(),17)
+        j=ep.parse(w.read_file(directory/'enrollment.intent')[0]);ep.exact(j,{'schema','selection','body'})
+        w.need(type(j['schema']) is int and j['schema']==1,17)
+        b=j['body'];ep.exact(b,{'intent','binding','serial','version'})
+        ep.intent(b['intent'],j['selection']);ep.binding(b['binding']);ep.uint(b['serial'],1);ep.uint(b['version'],1)
+        old=s.decode(w.read_file(directory/INTENT)[0])
+        w.need(b['binding']==old['binding'] and b['intent']['transaction']==old['plan']['transaction'] and
+               b['intent']['candidate']['installation']==value['installation_id'],17)
 
 
 class Continuation:

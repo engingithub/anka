@@ -1,0 +1,171 @@
+// SU115 representation and checkpoint/journal refinement for the live setup owner.
+// Identity values are actual 256-bit vectors here, not BitVec64 stand-ins.
+// Counter/time widths are separately bounded at 64 bits. No identity conversion.
+// Trusted authenticated/read/independent/durable verdicts model verified suppliers;
+// boolean inputs on a public wire cannot manufacture these verdicts. This model
+// does not prove TLS, signatures, fsync, OS isolation or physical independence.
+// It proves exact bindings, time/budget narrowing, read-only state preservation,
+// durable-intent correlation and no enrollment/boot from the new continuation.
+// Earlier IE110/EP110 abstract contracts remain; this adds missing refinement tests.
+
+data SU115Verdict = SU115Valid | SU115Invalid
+
+data SU115Binding = SU115Binding(nonce : BitVec(256), owner : BitVec(256), incarnation : BitVec(256), query : BitVec(256))
+define kb_nonce(v : SU115Binding) = match v { SU115Binding(nonce, owner, incarnation, query) => nonce }
+define kb_owner(v : SU115Binding) = match v { SU115Binding(nonce, owner, incarnation, query) => owner }
+define kb_incarnation(v : SU115Binding) = match v { SU115Binding(nonce, owner, incarnation, query) => incarnation }
+define kb_query(v : SU115Binding) = match v { SU115Binding(nonce, owner, incarnation, query) => query }
+define kb_same(a : SU115Binding, b : SU115Binding) = kb_nonce(a)=kb_nonce(b) ∧ kb_owner(a)=kb_owner(b) ∧ kb_incarnation(a)=kb_incarnation(b) ∧ kb_query(a)=kb_query(b)
+
+data SU115Selection = SU115Selection(installation : BitVec(256), provider : BitVec(256), root : BitVec(256), intent : BitVec(256), selection : BitVec(256), epoch : BitVec64, version : BitVec64)
+define ks_installation(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => installation }
+define ks_provider(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => provider }
+define ks_root(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => root }
+define ks_intent(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => intent }
+define ks_selection(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => selection }
+define ks_epoch(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => epoch }
+define ks_version(v : SU115Selection) = match v { SU115Selection(installation, provider, root, intent, selection, epoch, version) => version }
+define ks_same(a : SU115Selection, b : SU115Selection) = ks_installation(a)=ks_installation(b) ∧ ks_provider(a)=ks_provider(b) ∧ ks_root(a)=ks_root(b) ∧ ks_intent(a)=ks_intent(b) ∧ ks_selection(a)=ks_selection(b) ∧ ks_epoch(a)=ks_epoch(b) ∧ ks_version(a)=ks_version(b)
+
+data SU115Provider = SU115Provider(record : BitVec(256), empty : SU115Verdict, pending : SU115Verdict, root : BitVec(256), epoch : BitVec64, version : BitVec64, serial : BitVec64, calls : BitVec64, grant : SU115Verdict, boot : BitVec64)
+define kp_record(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => record }
+define kp_empty(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => empty }
+define kp_pending(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => pending }
+define kp_root(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => root }
+define kp_epoch(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => epoch }
+define kp_version(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => version }
+define kp_serial(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => serial }
+define kp_calls(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => calls }
+define kp_grant(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => grant }
+define kp_boot(v : SU115Provider) = match v { SU115Provider(record, empty, pending, root, epoch, version, serial, calls, grant, boot) => boot }
+define kp_same(a : SU115Provider, b : SU115Provider) = kp_record(a)=kp_record(b) ∧ kp_empty(a)=kp_empty(b) ∧ kp_pending(a)=kp_pending(b) ∧ kp_root(a)=kp_root(b) ∧ kp_epoch(a)=kp_epoch(b) ∧ kp_version(a)=kp_version(b) ∧ kp_serial(a)=kp_serial(b) ∧ kp_calls(a)=kp_calls(b) ∧ kp_grant(a)=kp_grant(b) ∧ kp_boot(a)=kp_boot(b)
+
+data SU115Checkpoint = SU115Checkpoint(scope : SU115Selection, binding : SU115Binding, state : SU115Provider, observed : BitVec64, until : BitVec64, authenticated : SU115Verdict, reader : SU115Verdict, independent : SU115Verdict)
+define kc_scope(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => scope }
+define kc_binding(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => binding }
+define kc_state(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => state }
+define kc_observed(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => observed }
+define kc_until(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => until }
+define kc_authenticated(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => authenticated }
+define kc_reader(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => reader }
+define kc_independent(v : SU115Checkpoint) = match v { SU115Checkpoint(scope, binding, state, observed, until, authenticated, reader, independent) => independent }
+
+data SU115Journal = SU115Journal(scope : SU115Selection, binding : SU115Binding, serial : BitVec64, version : BitVec64, durable : SU115Verdict, unchanged : SU115Verdict)
+define kj_scope(v : SU115Journal) = match v { SU115Journal(scope, binding, serial, version, durable, unchanged) => scope }
+define kj_binding(v : SU115Journal) = match v { SU115Journal(scope, binding, serial, version, durable, unchanged) => binding }
+define kj_serial(v : SU115Journal) = match v { SU115Journal(scope, binding, serial, version, durable, unchanged) => serial }
+define kj_version(v : SU115Journal) = match v { SU115Journal(scope, binding, serial, version, durable, unchanged) => version }
+define kj_durable(v : SU115Journal) = match v { SU115Journal(scope, binding, serial, version, durable, unchanged) => durable }
+define kj_unchanged(v : SU115Journal) = match v { SU115Journal(scope, binding, serial, version, durable, unchanged) => unchanged }
+
+data SU115Lane = SU115Lane(scope : SU115Selection, binding : SU115Binding, phase : BitVec64, work : BitVec64, start : BitVec64, deadline : BitVec64, mono : BitVec64, wall : BitVec64, ceiling : BitVec64)
+define kl_scope(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => scope }
+define kl_binding(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => binding }
+define kl_phase(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => phase }
+define kl_work(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => work }
+define kl_start(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => start }
+define kl_deadline(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => deadline }
+define kl_mono(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => mono }
+define kl_wall(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => wall }
+define kl_ceiling(v : SU115Lane) = match v { SU115Lane(scope, binding, phase, work, start, deadline, mono, wall, ceiling) => ceiling }
+
+data SU115Result = SU115Result(lane : SU115Lane, state : SU115Provider, checked : BitVec64, enrolled : SU115Verdict, boot : SU115Verdict)
+define kr_lane(v : SU115Result) = match v { SU115Result(lane, state, checked, enrolled, boot) => lane }
+define kr_state(v : SU115Result) = match v { SU115Result(lane, state, checked, enrolled, boot) => state }
+define kr_checked(v : SU115Result) = match v { SU115Result(lane, state, checked, enrolled, boot) => checked }
+define kr_enrolled(v : SU115Result) = match v { SU115Result(lane, state, checked, enrolled, boot) => enrolled }
+define kr_boot(v : SU115Result) = match v { SU115Result(lane, state, checked, enrolled, boot) => boot }
+
+define ku(n : ℕ) = bvconst(n,64)
+define kd(n : ℕ) = bvconst(n,256)
+define kmax() = bvnot(ku(0))
+define knonzero(x : BitVec(256)) = x≠kd(0)
+define kbinding(b : SU115Binding) = knonzero(kb_nonce(b)) ∧ knonzero(kb_owner(b)) ∧ knonzero(kb_incarnation(b)) ∧ knonzero(kb_query(b))
+define kscope(s : SU115Selection) = knonzero(ks_installation(s)) ∧ knonzero(ks_provider(s)) ∧ knonzero(ks_root(s)) ∧ knonzero(ks_intent(s)) ∧ knonzero(ks_selection(s)) ∧ ks_epoch(s)≠ku(0)
+define klive(l : SU115Lane,m : BitVec64,w : BitVec64) = kscope(kl_scope(l)) ∧ kbinding(kl_binding(l)) ∧ kl_phase(l)=ku(0) ∧ bvult(ku(0),kl_work(l)) ∧ bvule(kl_start(l),kl_mono(l)) ∧ bvule(kl_mono(l),m) ∧ bvult(m,kl_deadline(l)) ∧ bvule(kl_wall(l),w) ∧ bvult(w,kl_ceiling(l))
+define kfresh(c : SU115Checkpoint,w : BitVec64) = bvule(kc_observed(c),w) ∧ bvult(w,kc_until(c)) ∧ bvule(bvsub(kc_until(c),kc_observed(c)),ku(5))
+define kcheckpoint(l : SU115Lane,c : SU115Checkpoint,m : BitVec64,w : BitVec64) = klive(l,m,w) ∧ ks_same(kc_scope(c),kl_scope(l)) ∧ kb_same(kc_binding(c),kl_binding(l)) ∧ kc_authenticated(c)=SU115Valid ∧ kc_reader(c)=SU115Valid ∧ kc_independent(c)=SU115Valid ∧ kp_empty(kc_state(c))=SU115Valid ∧ kp_pending(kc_state(c))=SU115Invalid ∧ kp_root(kc_state(c))=ks_root(kl_scope(l)) ∧ kp_epoch(kc_state(c))=ks_epoch(kl_scope(l)) ∧ kp_version(kc_state(c))=ks_version(kl_scope(l)) ∧ kfresh(c,w) ∧ bvule(kl_ceiling(l),kc_until(c))
+define kjournal(l : SU115Lane,c : SU115Checkpoint,j : SU115Journal) = ks_same(kj_scope(j),kl_scope(l)) ∧ kb_same(kj_binding(j),kl_binding(l)) ∧ kj_durable(j)=SU115Valid ∧ kj_unchanged(j)=SU115Valid ∧ kp_serial(kc_state(c))≠kmax() ∧ kp_version(kc_state(c))≠kmax() ∧ kj_serial(j)=bvadd(kp_serial(kc_state(c)),ku(1)) ∧ kj_version(j)=bvadd(kp_version(kc_state(c)),ku(1))
+define kspend(work : BitVec64) = if work=ku(0) then ku(0) else bvsub(work,ku(1))
+define kclose(l : SU115Lane) = SU115Lane(kl_scope(l),kl_binding(l),ku(3),kspend(kl_work(l)),kl_start(l),kl_deadline(l),kl_mono(l),kl_wall(l),kl_ceiling(l))
+define kfinish(l : SU115Lane,c : SU115Checkpoint,j : SU115Journal,m : BitVec64,w : BitVec64) = if kcheckpoint(l,c,m,w) ∧ kjournal(l,c,j) then SU115Result(kclose(l),kc_state(c),ku(1),SU115Invalid,SU115Invalid) else SU115Result(kclose(l),kc_state(c),ku(0),SU115Invalid,SU115Invalid)
+// A successful diagnostic continuation closes its owner. Neither an empty snapshot
+// nor a durable journal allocates a grant, publishes a record or authorizes boot.
+define kb0() = SU115Binding(kd(1),kd(2),kd(3),kd(4))
+define ks0() = SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(14),ku(1),ku(0))
+define kp0() = SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0))
+define kl0() = SU115Lane(ks0(),kb0(),ku(0),ku(8),ku(1),ku(30),ku(10),ku(100),ku(104))
+define kc0() = SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid)
+define kj0() = SU115Journal(ks0(),kb0(),ku(1),ku(1),SU115Valid,SU115Valid)
+define kr0() = kfinish(kl0(),kc0(),kj0(),ku(11),ku(101))
+// Frame continuity preserves all selected scope/state identifiers and narrows time.
+define kcontinuous(a : SU115Checkpoint,b : SU115Checkpoint) = ks_same(kc_scope(a),kc_scope(b)) ∧ kb_same(kc_binding(a),kc_binding(b)) ∧ kp_root(kc_state(a))=kp_root(kc_state(b)) ∧ kp_epoch(kc_state(a))=kp_epoch(kc_state(b)) ∧ kp_version(kc_state(a))=kp_version(kc_state(b)) ∧ kp_serial(kc_state(a))=kp_serial(kc_state(b)) ∧ bvule(kc_observed(a),kc_observed(b)) ∧ bvule(kc_until(b),kc_until(a))
+
+example "valid current checkpoint and journal" { assert(kr_checked(kr0())=ku(1)) }
+example "checkpoint leaves provider unchanged" { assert(kp_same(kr_state(kr0()),kp0())) }
+example "read preserves provider record" { assert(kp_record(kr_state(kr0()))=kd(0)) }
+example "read preserves provider version" { assert(kp_version(kr_state(kr0()))=ku(0)) }
+example "read preserves provider serial" { assert(kp_serial(kr_state(kr0()))=ku(0)) }
+example "read preserves provider calls" { assert(kp_calls(kr_state(kr0()))=ku(7)) }
+example "read preserves provider boot" { assert(kp_boot(kr_state(kr0()))=ku(0)) }
+example "read does not grant" { assert(kp_grant(kr_state(kr0()))=SU115Invalid) }
+example "checked journal does not enroll" { assert(kr_enrolled(kr0())=SU115Invalid) }
+example "checked journal does not boot" { assert(kr_boot(kr0())=SU115Invalid) }
+example "completion fences owner" { assert(kl_phase(kr_lane(kr0()))=ku(3)) }
+example "close spends work" { assert(kl_work(kr_lane(kr0()))=ku(7)) }
+example "close preserves start" { assert(kl_start(kr_lane(kr0()))=kl_start(kl0())) }
+example "close preserves deadline" { assert(kl_deadline(kr_lane(kr0()))=kl_deadline(kl0())) }
+example "close preserves ceiling" { assert(kl_ceiling(kr_lane(kr0()))=kl_ceiling(kl0())) }
+example "close preserves scope" { assert(ks_same(kl_scope(kr_lane(kr0())),kl_scope(kl0()))) }
+example "close preserves binding" { assert(kb_same(kl_binding(kr_lane(kr0())),kl_binding(kl0()))) }
+example "closed owner cannot resume" { assert(¬klive(kr_lane(kr0()),ku(12),ku(102))) }
+example "high bit substitution in nonce" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(bvor(kd(1),bvshl(kd(1),kd(200))),kd(2),kd(3),kd(4)),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "journal full binding nonce" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(bvor(kd(1),bvshl(kd(1),kd(200))),kd(2),kd(3),kd(4)),ku(1),ku(1),SU115Valid,SU115Valid))) }
+example "zero binding nonce" { assert(¬kbinding(SU115Binding(kd(0),kd(2),kd(3),kd(4)))) }
+example "high bit substitution in owner" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(kd(1),bvor(kd(2),bvshl(kd(1),kd(200))),kd(3),kd(4)),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "journal full binding owner" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(kd(1),bvor(kd(2),bvshl(kd(1),kd(200))),kd(3),kd(4)),ku(1),ku(1),SU115Valid,SU115Valid))) }
+example "zero binding owner" { assert(¬kbinding(SU115Binding(kd(1),kd(0),kd(3),kd(4)))) }
+example "high bit substitution in incarnation" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(kd(1),kd(2),bvor(kd(3),bvshl(kd(1),kd(200))),kd(4)),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "journal full binding incarnation" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(kd(1),kd(2),bvor(kd(3),bvshl(kd(1),kd(200))),kd(4)),ku(1),ku(1),SU115Valid,SU115Valid))) }
+example "zero binding incarnation" { assert(¬kbinding(SU115Binding(kd(1),kd(2),kd(0),kd(4)))) }
+example "high bit substitution in query" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),SU115Binding(kd(1),kd(2),kd(3),bvor(kd(4),bvshl(kd(1),kd(200)))),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "journal full binding query" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),SU115Binding(kd(1),kd(2),kd(3),bvor(kd(4),bvshl(kd(1),kd(200)))),ku(1),ku(1),SU115Valid,SU115Valid))) }
+example "zero binding query" { assert(¬kbinding(SU115Binding(kd(1),kd(2),kd(3),kd(0)))) }
+example "changed scope installation" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(99),kd(11),kd(12),kd(13),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "changed scope provider" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(99),kd(12),kd(13),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "changed scope root" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(99),kd(13),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "changed scope intent" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(99),kd(14),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "changed scope selection" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(99),ku(1),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "changed scope epoch" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(14),ku(99),ku(0)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "changed scope version" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(SU115Selection(kd(10),kd(11),kd(12),kd(13),kd(14),ku(1),ku(99)),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "provider nonempty denies" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Invalid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "denied read keeps nonempty" { assert(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Invalid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Invalid,SU115Invalid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)))) }
+example "provider pending denies" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Valid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "denied read keeps pending" { assert(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Valid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Valid,kd(12),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)))) }
+example "provider root denies" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(99),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "denied read keeps root" { assert(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(99),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(99),ku(1),ku(0),ku(0),ku(7),SU115Invalid,ku(0)))) }
+example "provider epoch denies" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(2),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "denied read keeps epoch" { assert(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(2),ku(0),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(2),ku(0),ku(0),ku(7),SU115Invalid,ku(0)))) }
+example "provider generation denies" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(1),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "denied read keeps generation" { assert(kp_same(kr_state(kfinish(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(1),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0(),ku(11),ku(101))),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(1),ku(0),ku(7),SU115Invalid,ku(0)))) }
+example "missing authenticated" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Invalid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "missing reader" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Invalid,SU115Valid),ku(11),ku(101))) }
+example "missing independent" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Invalid),ku(11),ku(101))) }
+example "future" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(102),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "exclusive expiry" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(104))) }
+example "stale" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(90),ku(104),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "ceiling extension" { assert(¬kcheckpoint(kl0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(100),ku(103),SU115Valid,SU115Valid,SU115Valid),ku(11),ku(101))) }
+example "monotonic rollback" { assert(¬kcheckpoint(kl0(),kc0(),ku(9),ku(101))) }
+example "deadline" { assert(¬kcheckpoint(kl0(),kc0(),ku(30),ku(101))) }
+example "wall rollback" { assert(¬kcheckpoint(kl0(),kc0(),ku(11),ku(99))) }
+example "journal serial denies" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(0),ku(1),SU115Valid,SU115Valid))) }
+example "journal version denies" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(1),ku(0),SU115Valid,SU115Valid))) }
+example "journal durability denies" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(1),ku(1),SU115Invalid,SU115Valid))) }
+example "journal replacement denies" { assert(¬kjournal(kl0(),kc0(),SU115Journal(ks0(),kb0(),ku(1),ku(1),SU115Valid,SU115Invalid))) }
+example "version cannot wrap" { assert(¬kjournal(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),kmax(),ku(0),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0())) }
+example "serial cannot wrap" { assert(¬kjournal(kl0(),SU115Checkpoint(ks0(),kb0(),SU115Provider(kd(0),SU115Valid,SU115Invalid,kd(12),ku(1),ku(0),kmax(),ku(7),SU115Invalid,ku(0)),ku(100),ku(104),SU115Valid,SU115Valid,SU115Valid),kj0())) }
+example "exact repeated scope continuous" { assert(kcontinuous(kc0(),kc0())) }
+example "later observation cannot extend ceiling" { assert(¬kcontinuous(kc0(),SU115Checkpoint(ks0(),kb0(),kp0(),ku(101),ku(105),SU115Valid,SU115Valid,SU115Valid))) }
+example "zero budget cannot wrap" { assert(kspend(ku(0))=ku(0)) }
+example "identity can exceed 64 bits" { assert(bvor(kd(1),bvshl(kd(1),kd(200)))≠kd(1)) }
+example "bitvector width is not limited to 256" { assert(bvor(bvconst(1,1024),bvshl(bvconst(1,1024),bvconst(900,1024)))≠bvconst(1,1024)) }

@@ -1,5 +1,13 @@
 # /include/anka
 
+## Current integration status (2026-12-05)
+
+The hosted boot integration adds no guest-visible credential or trust-override API. Existing typed interfaces remain the guest boundary; host TLS and enrollment tooling are not guest header dependencies.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 Location for explicit Anka64 guest-interface headers. This directory is not an
 ambient include search path and has no associated runtime authority.
 
@@ -21,3 +29,7 @@ on separately specified and implemented OS services.
 
 Current setup/boot acceptance is maintained in [the central checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
 constitute whole-machine boot acceptance.
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

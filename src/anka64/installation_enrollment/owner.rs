@@ -101,12 +101,25 @@ impl Owner {
         self.advance(if ok {Phase::Open} else {Phase::Closed},now);ok
     }
 
+    /// Read-only provider evidence is not local action approval or a journal.
+    pub fn inspect_checkpoint(&mut self,k:&Checkpoint,now:Now)->bool {
+        let ok=self.live(&self.config,now) && self.state.phase==Phase::Open &&
+            k.record==self.intent.baseline && k.provider==self.config.provider &&
+            fresh(k.observed,k.until,self.config.age,now.wall) &&
+            [k.authentic,k.current,k.independent].iter().all(|v| *v==Verdict::Valid);
+        self.advance(if ok {Phase::Open} else {Phase::Closed},now);ok
+    }
+
     pub fn prepare(&mut self, c: &Config, proof: Option<(&Approval,&Checkpoint)>, now: Now) -> bool {
         let ok = self.state.phase == Phase::Open && proof.is_some_and(|(a,k)| self.approved(c,a,k,now));
         self.advance(if ok {Phase::Staged} else {Phase::Closed},now); ok
     }
     fn journal(&self, j: &Journal) -> bool {
         j.intent == self.intent && j.binding == self.binding && j.durable == Verdict::Valid
+    }
+    pub fn inspect_journal(&mut self,j:&Journal,now:Now)->bool {
+        let ok=self.live(&self.config,now) && self.state.phase==Phase::Open && self.journal(j);
+        self.advance(if ok {Phase::Open} else {Phase::Closed},now);ok
     }
     pub fn submit(&mut self, c: &Config, a: &Approval, k: &Checkpoint, j: &Journal, now: Now) -> bool {
         let ok = self.state.phase == Phase::Staged && self.approved(c,a,k,now) && self.journal(j);
@@ -119,6 +132,15 @@ impl Owner {
         if !ok { return Outcome::Unknown; }
         s.record = Some(self.intent.candidate.clone()); s.last = Some(self.intent.clone());
         Outcome::Committed // Boot, consumed and grants are deliberately untouched.
+    }
+    /// Complete only an already-submitted live owner after the trusted adapter
+    /// validates the exact durable provider result. This does not write a local
+    /// shadow Store or make a receipt reusable as authority.
+    pub fn complete_external(&mut self,c:&Config,a:&Approval,k:&Checkpoint,j:&Journal,
+                             committed:&Record,now:Now)->bool {
+        let ok=self.state.phase==Phase::Pending && self.approved(c,a,k,now) &&
+            self.journal(j) && committed==&self.intent.candidate;
+        self.close(now);ok
     }
     pub fn reconcile(&mut self, old: &Owner, c: &Config, q: &Receipt, now: Now) -> Outcome {
         let ok = old.state.phase == Phase::Closed && self.state.phase == Phase::Open && self.live(c,now) &&

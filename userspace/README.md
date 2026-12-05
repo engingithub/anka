@@ -1,5 +1,13 @@
 # Anka64 userspace source tree
 
+## Current integration status (2026-12-05)
+
+HB117 selects precompiled guest images and starts a fresh Kernel. The initial acceptance guest exits 42; it is not an interactive installed service. Normal boot never invokes CC2. Broader compiler/library enrichment follows successful real hosted boot acceptance.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 This directory is a host-side source mirror, not a filesystem mounted into the
 guest. Host paths, logical source names and runtime `(ObjectId, Generation)`
 identities are distinct. A pathname never grants authority.
@@ -94,8 +102,12 @@ All nine [real existing-Keycloak/issuer cases](../docs/ACCEPTANCE.md#su112-real-
 passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
 
 
-Current hosted setup uses the accepted SU113 Rust owner continuation and the new
-SU114 local-permit adapter. Neither supplies current provider publication or guest
-boot admission. Guest compiler/file-CRUD scope is unchanged. See
+Current hosted setup uses the accepted SU113 Rust owner continuation and SU114
+local-permit adapter. SU115 adds provider checkpoints and an exact durable journal;
+current live provider publication and guest boot admission remain unfinished. Guest compiler/file-CRUD scope is unchanged. See
 [the current checkpoint](../docs/ACCEPTANCE.md#current-checkpoint) and
 [Linux/macOS/native boundaries](../SETUP.md#hosted-and-native-platforms).
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

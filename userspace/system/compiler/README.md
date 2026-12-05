@@ -1,5 +1,13 @@
 # Anka64 guest toolchain
 
+## Current integration status (2026-12-05)
+
+The explicit anka boot-image command uses the existing CC2 fixed-point/rebuild path ahead of boot and retains artifact and dependency bytes. Normal anka boot requires those selected images and does not invoke the compiler.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 These are executable Anka64 userspace tools. The host transports and validates
 artifacts; it does not replace guest C preprocessing, compilation or linking.
 
@@ -160,8 +168,12 @@ All nine [real existing-Keycloak/issuer cases](../../../docs/ACCEPTANCE.md#su112
 passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
 
 
-Current hosted setup uses the accepted SU113 Rust owner continuation and the new
-SU114 local-permit adapter. Neither supplies current provider publication or guest
-boot admission. Guest compiler/file-CRUD scope is unchanged. See
+Current hosted setup uses the accepted SU113 Rust owner continuation and SU114
+local-permit adapter. SU115 adds provider checkpoints and an exact durable journal;
+current live provider publication and guest boot admission remain unfinished. Guest compiler/file-CRUD scope is unchanged. See
 [the current checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint) and
 [Linux/macOS/native boundaries](../../../SETUP.md#hosted-and-native-platforms).
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

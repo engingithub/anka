@@ -321,12 +321,12 @@ where F:FnMut(&[u8])->Result<Option<(Vec<u8>,bool)>,()> {
             let size=u32::from_le_bytes(incoming[..4].try_into().unwrap()) as usize;
             if size==0 || size>LIMIT || incoming.len()>size+4 {return Err(());}
             if incoming.len()==size+4 {
-                if sent!=outgoing.len() || final_reply.is_some() || frames==3 {return Err(());}
+                if sent!=outgoing.len() || final_reply.is_some() || frames==4 {return Err(());}
                 frames+=1;
                 let body=incoming[4..].to_vec();incoming.clear();
                 match respond(&body)? {
                     Some((answer,close))=> {
-                        if answer.is_empty() || answer.len()>LIMIT || frames==3 {return Err(());}
+                        if answer.is_empty() || answer.len()>LIMIT || frames==4 {return Err(());}
                         if send.is_none() {return Err(());}
                         outgoing=frame(&answer);sent=0;close_after_send=close;
                     },
@@ -347,3 +347,5 @@ where F:FnMut(&[u8])->Result<Option<(Vec<u8>,bool)>,()> {
 }
 #[cfg(test)]
 #[path="dialogue_tests.rs"] mod dialogue_tests;
+
+pub(in crate::anka64) fn cancelled()->bool {CANCELLED.load(Ordering::SeqCst)}

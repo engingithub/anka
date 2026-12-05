@@ -1,5 +1,13 @@
 # /lib
 
+## Current integration status (2026-12-05)
+
+The HB117 hosted adapters do not become guest libraries. Guest library expansion remains a follow-up after real boot acceptance, with explicit source/header dependencies and the existing protected execution contracts.
+
+SU116/HB117 implementation is delivered; Rust compilation and actual hosted boot
+acceptance remain pending on the laptop. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+Earlier slice-specific acceptance and limitations below are historical.
+
 Reserved for guest libraries shared by Anka64 programs. The current tree does
 not install a complete libc, dynamic linker or Unix library hierarchy.
 
@@ -21,3 +29,7 @@ on separately specified and implemented OS services.
 
 Current setup/boot acceptance is maintained in [the central checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
 constitute whole-machine boot acceptance.
+
+The current hosted boot integration and remaining acceptance are tracked in
+[the complete boot path](../../SETUP.md#hosted-boot-critical-path);
+this directory does not supply enrollment or boot authority.

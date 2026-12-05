@@ -25,7 +25,7 @@ pub(crate) struct Manifest {
     pub dependencies:u64, pub provenance:u64,
 }
 impl Manifest {
-    fn valid(self)->bool {
+    pub(crate) fn valid(self)->bool {
         self.anchor!=0 && self.installation!=0 && self.artifact!=0 && self.generation!=0
             && matches!(self.role,1|2) && self.profile!=0 && self.size!=0
             && self.image!=0 && self.metadata!=0 && self.provenance!=0
@@ -99,7 +99,7 @@ enum Cut {BeforeLedger,PartialLedger,LedgerSynced,Renamed,DirectorySynced,Payloa
 
 #[derive(Debug)]
 pub(crate) struct ArtifactStore {
-    dir:PathBuf, _lock:File, state:Snapshot, boot:u64, poisoned:bool,
+    dir:PathBuf, _lock:File, state:Snapshot, boot:u64, poisoned:bool, read_only:bool,
     #[cfg(test)] cut:Option<Cut>,
 }
 impl ArtifactStore {
@@ -116,7 +116,7 @@ impl ArtifactStore {
         let mut head=OpenOptions::new().write(true).create_new(true).mode(0o600).open(dir.join(HEAD)).map_err(io_error)?;
         head.write_all(&bytes).map_err(io_error)?;file_barrier(&head)?;
         dir_barrier(&dir)?;dir_barrier(&parent)?;file_barrier(&head)?;
-        Ok(Self{dir,_lock:lock,state,boot,poisoned:false,#[cfg(test)]cut:None})
+        Ok(Self{dir,_lock:lock,state,boot,poisoned:false,read_only:false,#[cfg(test)]cut:None})
     }
     pub(crate) fn open(path:&Path,anchor:u64,installation:u64,boot:u64,limits:Limits)->Result<Self,Error> {
         if anchor==0 || installation==0 || boot==0 {return Err(Error::Authority)}
@@ -125,7 +125,7 @@ impl ArtifactStore {
         let lock=lock_file(&dir.join(LOCK),false)?;
         let state=Self::load(&dir,anchor,installation)?;
         if state.limits!=limits {return Err(Error::Conflict)}
-        let mut s=Self{dir,_lock:lock,state,boot,poisoned:false,#[cfg(test)]cut:None};
+        let mut s=Self{dir,_lock:lock,state,boot,poisoned:false,read_only:false,#[cfg(test)]cut:None};
         let head=OpenOptions::new().read(true).write(true).open(s.dir.join(HEAD)).map_err(io_error)?;
         file_barrier(&head)?;dir_barrier(&s.dir)?;file_barrier(&head)?;
         s.remove_pending()?; // only after a valid settled head, never fallback
@@ -137,6 +137,18 @@ impl ArtifactStore {
         }
         Ok(s)
     }
+    /// Settled operator-installed image. No recovery, deletion or ledger write.
+    pub(crate) fn open_readonly(path:&Path,anchor:u64,installation:u64,boot:u64,limits:Limits)->Result<Self,Error>{
+        if anchor==0 || installation==0 || boot==0 || fs::canonicalize(path).map_err(io_error)?!=path {return Err(Error::Authority)}
+        regular(&path.join(LOCK))?;
+        let lock=OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW).open(path.join(LOCK)).map_err(io_error)?;
+        use std::os::fd::AsRawFd;
+        if unsafe{libc::flock(lock.as_raw_fd(),libc::LOCK_EX|libc::LOCK_NB)}!=0{return Err(Error::BackendBusy)}
+        let state=Self::load(path,anchor,installation)?;
+        if state.limits!=limits || state.phase!=Phase::Published{return Err(Error::Authority)}
+        let s=Self{dir:path.to_path_buf(),_lock:lock,state,boot,poisoned:false,read_only:true,#[cfg(test)]cut:None};
+        drop(s.checked_file()?);Ok(s)
+    }
     fn load(dir:&Path,anchor:u64,installation:u64)->Result<Snapshot,Error> {
         let path=dir.join(HEAD);regular(&path)?;
         let mut data=Vec::with_capacity(RECORD_BYTES+1);
@@ -146,7 +158,7 @@ impl ArtifactStore {
     fn live(&self)->Result<(),Error> {if self.poisoned {Err(Error::CommitUncertain)} else {Ok(())}}
     fn scope(&self,m:Manifest,caller:Caller,ticket:u64,action:Action)->Scope {Scope{manifest:m,caller,boot:self.boot,ticket,action}}
     fn auth(&self,e:&mut impl Evidence,m:Manifest,c:Caller,t:u64,a:Action)->Result<(),Error> {
-        if c.owner==0 || c.incarnation==0 || e.authorize(self.scope(m,c,t,a))!=Verdict::Valid {return Err(Error::Authority)}
+        if (self.read_only && a!=Action::Read) || c.owner==0 || c.incarnation==0 || e.authorize(self.scope(m,c,t,a))!=Verdict::Valid {return Err(Error::Authority)}
         Ok(())
     }
     fn current_ticket(&self)->Ticket {Ticket{anchor:self.state.anchor,installation:self.state.installation,serial:self.state.ticket,caller:self.state.caller}}
@@ -283,7 +295,7 @@ impl ArtifactStore {
     }
     pub(crate) fn reap(&mut self,t:Ticket,e:&mut impl Evidence)->Result<(),Error> {
         let m=self.bound(t)?;
-        if e.retired(self.scope(m,t.caller,t.serial,Action::Retire))!=Verdict::Valid {return Err(Error::Authority)}
+        if self.read_only || e.retired(self.scope(m,t.caller,t.serial,Action::Retire))!=Verdict::Valid {return Err(Error::Authority)}
         self.start_delete()
     }
     fn start_delete(&mut self)->Result<(),Error> {

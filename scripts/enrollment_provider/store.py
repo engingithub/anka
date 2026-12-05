@@ -10,6 +10,9 @@ import sqlite3
 import stat
 import time
 from common import *
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import boot_authority
 
 class Store:
     def __init__(self,path,config,create=False):
@@ -51,7 +54,8 @@ class Store:
         rows=self.db.execute('SELECT body FROM state WHERE id=1').fetchall()
         need(len(rows)==1,'corrupt_store');return parse(rows[0][0])
     def validate(self,s):
-        exact(s,{'schema','config','record','last','serial','version','grant','observation','slot','wall','calls','boot','attempts','grants'})
+        exact(s,{'schema','config','record','last','serial','version','grant','observation','slot','wall','calls','boot','attempts','grants'} | ({'boot_lane'} if 'boot_lane' in s else set()))
+        boot_authority.validate(s.get('boot_lane'))
         need(type(s['schema']) is int and s['schema']==1 and s['config']==hash_value(self.config),'selection_changed')
         for k in ('serial','version','wall','calls','boot','attempts','grants'):uint(s[k])
         need((s['record'] is None)==(s['last'] is None),'corrupt_store')
@@ -98,7 +102,7 @@ class Store:
         try:
             s=self.load();self.validate(s);now=int(time.time());need(now>=s['wall'],'clock_rollback')
             if s['slot'] and s['slot']['status']=='reserved':s['slot']['status']='aborted'
-            s['observation']=None;s['wall']=now
+            s['observation']=None;s['wall']=now;boot_authority.startup(s)
             self.db.execute('UPDATE state SET body=? WHERE id=1',(canonical(s),));self.db.execute('COMMIT')
         except BaseException:
             self.db.execute('ROLLBACK');raise
@@ -107,7 +111,7 @@ class Store:
         root=s['record']['root'] if s['record'] else self.config['selection']['bootstrap']
         need(self.config['roots'].get(root)==peer,'local_authority_required')
 
-    def apply(self,request,peer,now=None):
+    def apply(self,request,peer,now=None,evidence=None):
         need(not self.poisoned,'provider_poisoned');digest(peer);self.check_files()
         tick=time.monotonic();need(tick>=self.tick,'clock_rollback');self.tick=tick
         sample_now=now is None
@@ -119,8 +123,9 @@ class Store:
             need(now>=s['wall'],'clock_rollback')
             if 'expires' in request:need(type(request['expires']) is int and now<request['expires'],'deadline')
             # Read-only reconciliation changes no provider state, including quotas.
-            if request.get('action')=='query':
-                try:answer=self.query(s,request,peer,now)
+            if request.get('action') in ('query','checkpoint','boot-inspect'):
+                try:
+                    answer=boot_authority.transition(self,s,request,peer,now) if request['action']=='boot-inspect' else (self.query if request['action']=='query' else self.checkpoint)(s,request,peer,now)
                 except Refused as e:answer={'status':'denied','reason':str(e)}
                 self.db.execute('ROLLBACK');return answer
             need(s['calls']<self.config['max_calls'],'service_budget')
@@ -133,13 +138,29 @@ class Store:
             answer={'status':'denied','reason':'request_rejected'}
             try:
                 if request.get('action')=='commit':need(not exhausted,'owner_exhausted')
-                answer=self.transition(s,request,peer,now)
+                if request.get('action','').startswith('boot-'):
+                    answer=boot_authority.transition(self,s,request,peer,now)
+                elif request.get('action')=='setup-authorize':
+                    from live_authority import Verified
+                    need(type(evidence) is Verified,'signed_permission_required')
+                    grant,observation=evidence.take(request,peer,self.config,now)
+                    # Validate on a copy: a failed composite never leaves a grant
+                    # behind. Service/owner work charged above is still retained.
+                    candidate=copy.deepcopy(s)
+                    root=self.config['roots'][self.config['selection']['bootstrap']]
+                    answer=self.transition(candidate,dict(action='grant',body=grant),root,now)
+                    self.transition(candidate,dict(action='observe',body=observation),peer,now)
+                    s=candidate
+                    answer=dict(status='authorized',version=s['version'],serial=observation['serial'],observed=observation['observed'],until=observation['until'])
+                else:answer=self.transition(s,request,peer,now)
             except Refused as e:answer={'status':'denied','reason':str(e)}
             self.validate(s);self.boundary('before_write')
             if sample_now:
                 late=int(time.time());need(late>=now,'clock_rollback')
                 need(late<request['expires'],'deadline')
-                if answer['status'] in ('reserved','committed'):
+                if answer['status'] in ('boot_reserved','boot_consumed','boot_current'):
+                    lane,grant=boot_authority.current(s,peer,late);need(late<lane['slot']['until'],'deadline')
+                if answer['status'] in ('reserved','committed','authorized'):
                     need(late<s['grant']['until'] and late<s['observation']['until'],'deadline')
             self.db.execute('UPDATE state SET body=? WHERE id=1',(canonical(s),))
             self.boundary('before_commit');self.db.execute('COMMIT');self.boundary('after_commit')
@@ -164,11 +185,13 @@ class Store:
             if body['intent']['operation']=='enroll':need(self.config['people'][person]['kind']=='person','person_required')
             if s['slot']:
                 need(body['intent']['transaction']!=s['slot']['intent']['transaction'] and fresh_owner(body['binding'],s['slot']['binding']),'fresh_owner_required')
+            boot_authority.revoke(s)
             s['version']+=1;s['grant']=copy.deepcopy(body);s['grant']['active']=True;s['grant']['version']=s['version'];s['observation']=None
             return {'status':'granted','version':s['version']}
         if action=='revoke':
             exact(body,{'expected_version'});self.root_peer(s,peer)
             need(type(body['expected_version']) is int and body['expected_version']==s['version'],'stale_authority')
+            boot_authority.revoke(s)
             s['version']=min(MAX,s['version']+1)
             if s['grant']:s['grant']['active']=False
             s['observation']=None
@@ -230,3 +253,21 @@ class Store:
             if o['status']=='committed' and s['record']==b['intent']['candidate'] and s['last']==b['intent']:status='committed'
             elif o['status']=='aborted' and s['record']==b['intent']['baseline']:status='uncommitted'
         return {'status':status,'serial':b['serial'],'version':s['version']}
+
+    def checkpoint(self,s,q,peer,now):
+        """Fresh state inspection, not absence-of-commit proof or an action grant.
+
+        Authenticated dedicated readers only. BEGIN IMMEDIATE serializes this
+        snapshot with grant/revoke/CAS; apply rolls back without changing state.
+        Full-width setup bindings use a separate grammar, never legacy integers.
+        """
+        b=q['body'];exact(b,{'intent','binding','expected_version'})
+        need(peer==self.config['reader'],'read_permission_required')
+        intent(b['intent'],self.config['selection']);uint(b['expected_version'])
+        binding=b['binding'];exact(binding,{'nonce','owner','incarnation','query'})
+        for value in binding.values():digest(value)
+        need(b['expected_version']==s['version'],'stale_reader')
+        root=s['record']['root'] if s['record'] else self.config['selection']['bootstrap']
+        return dict(status='checkpoint',record=copy.deepcopy(s['record']),root=root,
+                    version=s['version'],serial=s['serial'],epoch=self.config['selection']['epoch'],
+                    pending=bool(s['slot'] and s['slot']['status']=='reserved'),observed=now,until=now+5)

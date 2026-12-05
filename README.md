@@ -11,29 +11,20 @@ data-center workloads as a long-term objective.
 
 ## Installation and boot
 
-`anka setup` prepares one private machine key/CSR; `anka setup status` inspects it
-without mutation. **`anka setup login`** now selects the host administrator's
-root-installed deployment profile, opens the system browser and verifies an OIDC
-Authorization Code + PKCE sign-in. No manual token files are required.
+`anka setup` prepares a private machine identity. Operator-selected existing
+Keycloak trust and local Anka permission allow `anka setup handoff` to perform one
+personal sign-in and publish the exact enrollment through the provider.
+`anka boot --directory PATH` then uses machine mTLS, a current image/runtime grant,
+and a separately retained one-use attempt to start a fresh Kernel and execute the
+selected guest through the typed-socket/NIC/TCP/file download path. Normal boot
+opens no browser, administers no Keycloak realm, and invokes no compiler.
 
-Preparation reports `prepared_not_enrolled`; sign-in reports
-`authenticated_not_enrolled`. Both exit **3** because machine enrollment and boot
-remain unavailable. Tokens are discarded, and a successful login is never local
-Anka authority. `anka boot` explicitly refuses without starting a guest.
-See [SETUP.md](SETUP.md) and the operator's
-[Keycloak deployment guide](KEYCLOAK_DEPLOYMENT.md).
-
-Users will not prepare three identities, paste tokens or run the enrollment
-acceptance harness to install Anka64. Those are developer fixtures. Setup and boot
-use an existing externally administered Keycloak deployment and never create a
-realm or require Keycloak administrator credentials. Hosted browser login is
-implemented. `anka setup enroll` now adds fresh-login reference certificate issuance;
-`anka setup reconcile` inspects an uncertain issuer outcome with separate fresh
-authorization. These commands still exit **3**, create no enrollment or boot grant,
-and passed focused laptop acceptance. The SU112 core is merged, and all nine
-[real Keycloak/issuer acceptance cases](docs/ACCEPTANCE.md#su112-real-acceptance)
-subsequently passed. Exact enrollment publication and production registration remain pending. Broad guest compiler enrichment still
-follows completion of boot.
+**SU116/HB117 is implemented for laptop acceptance; actual hosted boot is not yet
+accepted.** Rust test compilation and all 23 focused checks passed on the laptop; the full
+library suite found one stale status assertion (2197 passed, 1 failed, 22 ignored).
+Its test-only repair and real public boot acceptance still need the laptop rerun. The first image is a bounded CC2-compiled exit-42 guest.
+Follow the [current setup and boot runbook](SETUP.md#hosted-boot-runbook), including
+its fresh-installation/runtime-pin requirements and operator prerequisites.
 
 ## Why Anka64 matters
 
@@ -83,56 +74,32 @@ The original MC68000 implementation remains in the repository as the project's
 experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
-## Current checkpoint — private enrollment continuation accepted
+## Current checkpoint — hosted boot implementation delivered
 
-The private setup-to-Rust continuation is **accepted and merged to main**:
-229 Python checks, 53 focused Rust tests, the release build and seven compiled
-CLI checks passed on the developer laptop. The build reported 433 warnings;
-this was not a new full-suite run. [Central evidence](docs/ACCEPTANCE.md#su113-rust-continuation)
-keeps that scope separate from real-Keycloak acceptance.
+SU114 is accepted and merged. SU115 laptop evidence subsequently passed: 356
+Python checks, 68 positive/68 explicitly disproved hostile Kleis witnesses, 75
+focused Rust checks, release build and 11 compiled CLI checks. This is not a new
+full-library run; SU115 merge confirmation is not assumed.
 
-| Completed and merged | What it establishes |
-|---|---|
-| Phase 10.8 toolchain/runtime | Protected allocation, compiler resources, module composition and the accepted rebuild path |
-| Bounded persistence/restart | Guest upload/download, stored launch and independently restarted guest/file-service witnesses |
-| Identity and local authority | Keycloak verification, local grants, real LK110 guest/file composition and reference provider/readiness infrastructure |
-| SU110–SU112 setup | Local machine identity, browser login and certificate issuance; nine real Keycloak/issuer cases accepted |
-| SU113 continuation | One interactive setup login, holder-bound evidence and the exact live Rust IE110 owner with retained work and lifetime |
+This delivery adds live enrollment publication, full-width boot interfaces,
+immutable selected image loading, durable one-use machine boot authority, and
+the ordinary public hosted boot command. [Central acceptance evidence](docs/ACCEPTANCE.md#hb117-delivery)
+distinguishes executed Python/Kleis checks from unrun Rust and real guest acceptance.
+External identity remains 256 bits end-to-end; the generic authority core also has
+an arbitrary-width representation and a 1024-bit test. No legacy u64 adapter is
+used to narrow the hosted identity.
 
-The current delivery adds [SU114 signed local enrollment permits](SETUP.md#local-enrollment-permit).
-Its Python checks pass in delivery; its Rust and real-deployment acceptance are
-pending. It supplies explicit scoped local permission, **not completed enrollment
-or boot**. Remaining tasks are listed below. Phase 10.9/10.10 labels are retained
-in the design history; their broader deployment/audit closure has not been claimed.
+Earlier accepted work includes the protected compiler/runtime, guest artifact
+upload/download, stored restart, Keycloak identity verification, local grants,
+and the real LK110 guest/file bridge. These are foundations, not evidence that the
+new public boot command has already passed. Broad Phase 10.9 authority/supply-chain
+closure and 10.10 deployment/retention work are not declared complete by this delivery.
 
-The latest reported full release suite remains the IE110 checkpoint:
-**2,128 passed, 0 failed, 22 ignored**. Focused setup counts do not replace it.
-Anka64 consumes ordinary Keycloak identity responses and never administers its
-realm, users, keys or policies. Anka's enrollment permission is separate.
-
-## Next priority — boot completion, then guest compiler enrichment
-
-1. Validate the signed local permit adapter. Then connect it to a **current,
-   independently authenticated provider checkpoint and action grant**, durably
-   journal the exact live intent and perform EP110 reserve/commit with current
-   authority checks. A locally installed permit cannot prove the provider's
-   current generation or survive revocation as reusable authority.
-2. Derive BR110's actual readiness inventory and complete real-Keycloak enrollment
-   composition, independent retention, rollback/recovery and authenticated epochs.
-3. Implement independently retained one-use boot-attempt consumption, current
-   boot/workload policy and final read/execute admission through a running guest,
-   including crash and uncertain-outcome recovery. Hosted Linux and macOS are both
-   required. Future native FPGA/network boot must supply equivalent trusted
-   services without Python, a host OS or guest compilation; see
-   [platform boundaries](SETUP.md#hosted-and-native-platforms).
-4. After hosted boot acceptance, enrich the guest compiler's C subset, diagnostics,
-   explicit libraries/headers and measured generated-code costs. Guest file CRUD,
-   threads/SMP and remote TLS storage retain their separate contracts.
-
-The three-holder enrollment harness remains developer acceptance tooling, not the
-installer. Personal setup login is distinct from normal machine boot. See
-[the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan) and
-[compiler backlog](DESIGN_NOTES.md#toolchain-compatibility-backlog).
+The immediate task is laptop compilation and real boot/restart/revocation acceptance
+of this connected implementation. After that, enrich the guest compiler, explicit
+libraries and initial services. File CRUD, threads/SMP, remote TLS storage and native
+FPGA boot retain their separate contracts and validation work. See
+[the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).
 
 ## Build and explore
 

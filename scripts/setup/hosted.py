@@ -144,7 +144,15 @@ def inspect(directory, runtime_hash, tool):
     # A pending marker is never proof of a complete or uncommitted operation.
     need(not (directory/'setup.pending').exists(), 3)
     names = set(p.name for p in directory.iterdir())
-    need({'installation.json', *FILES} <= names and names <= {'installation.json', *FILES, 'deployment.binding', 'issuance.intent', 'holder.candidate'}, 2)
+    # Retained boot attempts are diagnostic journals, never setup authority.
+    attempts={name for name in names if name.startswith('boot-') and valid_digest(name[5:])}
+    need(len(attempts)<=4096,2)
+    for name in attempts:
+        d=directory/name;private_dir(d)
+        need({p.name for p in d.iterdir()} in ({'intent.json'},{'intent.json','consumed.json'}),2)
+        for p in d.iterdir():strict(read_file(p)[0])
+    names-=attempts
+    need({'installation.json', *FILES} <= names and names <= {'installation.json', *FILES, 'deployment.binding', 'issuance.intent', 'holder.candidate', 'enrollment.intent','enrollment.receipt','enrollment.inventory'}, 2)
     raw, mark = read_file(directory/'installation.json')
     value = strict(raw)
     need(set(value) == {'schema','profile','installation_id','state','runtime_sha256','public_key_sha256','files',*FLAGS})
@@ -169,7 +177,7 @@ def inspect(directory, runtime_hash, tool):
     if 'deployment.binding' in names:
         from login import check_binding
         check_binding(directory, value)
-    if names & {'issuance.intent','holder.candidate'}:
+    if names & {'issuance.intent','holder.candidate','enrollment.intent','enrollment.receipt','enrollment.inventory'}:
         from enrollment import inspect_extra
         inspect_extra(directory,value)
     return value
