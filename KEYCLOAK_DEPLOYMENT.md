@@ -385,3 +385,17 @@ If the enrollment-provider profile does not exist yet, follow the explicit
 [local Anka provider/issuer preparation](SETUP.md#local-provider-preparation).
 That profile is not a Keycloak client or realm configuration. The operator helper
 creates local reference PKI and an empty EP110 database; it makes no Keycloak calls.
+
+## SU113 runtime boundary
+
+The complete native handoff gate passed (124 positive witnesses, 124 hostile
+disproofs, 16 runner checks). The [private runtime adapter](SETUP.md#setup-handoff-runtime)
+now derives an exact IE110-shaped proposal from live issuance and independently
+verified holder-bound access evidence; 183 delivery Python checks passed. It uses
+the selected full provider configuration and complete identity mapping, not a
+saved candidate/public success report. Laptop Rust/runtime acceptance is pending.
+
+Public setup has no registered handoff token supplier or consumer yet. The
+ordinary-client acquisition/profile, BR110/Rust bridge and separate IE110/EP110
+approval/publication remain pending. No Keycloak administration or boot authority
+is introduced. Existing accepted and revoked SU112 state must be preserved.

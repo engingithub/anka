@@ -221,7 +221,7 @@ def verify_id(response, p, nonce, budget, tool, context):
 
 def login(directory, runtime_hash, tool, continuation=None):
     budget = kc.Budget(SECONDS)
-    budget.login_started_wall = budget.check()[0]
+    budget.login_started_wall, budget.login_started_tick = budget.check()
     # No local mutation/browser/network on missing, malformed or untrusted profile.
     try: deployment = Deployment()
     except (OSError, ValueError, UnicodeError, kc.Denied): raise w.Refused(11) from None

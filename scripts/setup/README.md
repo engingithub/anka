@@ -100,3 +100,25 @@ The standalone provider command now initializes its shared helper import path be
 loading `login`. Two subprocess regressions run with a minimal environment from an
 unrelated working directory, so earlier test imports cannot hide this dependency.
 The negative CLI check also rejects a traceback masquerading as a normal refusal.
+
+## SU113 private handoff runtime
+
+The [formal pair](../../SETUP.md#setup-handoff-contract) passed on the laptop:
+124 positive witnesses and 124 explicit hostile disproofs. The new
+[private runtime adapter](../../SETUP.md#setup-handoff-runtime) is embedded with
+setup and connected to the live issuance callback; its lease closes on return or
+failure. It independently verifies access evidence and uses the existing EP110
+record grammar without creating approval, publication or boot authority.
+
+`bash scripts/check-anka110-setup-handoff.sh --python-only` (from the repository
+root) runs 183 checks: 125 existing SU112, 42 handoff and 16 formal-runner checks.
+Delivery passed them. `--rust` is for the laptop and expects ten focused Rust tests,
+a release build and six CLI checks; delivery did not run it. The accepted Kleis
+files are unchanged. Public supplier/consumer registration and real SU113 acceptance
+remain pending; neither setup nor boot creates or administers a Keycloak realm.
+
+`handoff.py` accepts only trusted in-process supplier/consumer code. Its root-owned
+route and original clock/work are checked before I/O and again before disclosure.
+No public option accepts a supplier command, token file, verified flag or provider
+URL. `bootstrap.py` embeds the shared `enrollment_provider/common.py` validator as
+`enrollment_common`; no checkout imports are needed by the compiled worker.

@@ -1,0 +1,458 @@
+// SU113 formal private handoff: accepted SU112 issuance -> exact IE110 proposal.
+// No new axioms, network/token acquisition, enrollment publication or boot authority.
+// A109Valid values are authenticated private validators over COMPLETE immutable inputs.
+// Opaque BitVec handles denote complete values; they are not truncated runtime hashes.
+// Mapping binds full issuer/subject strings and the complete provider configuration.
+// SU112 person hashes and IE110 identity handles are deliberately not assumed equal.
+// The provider-file pin is not its logical provider ID. It may name a local reference
+// provider; independence is NOT manufactured here and remains an EP110 requirement.
+// The only entry is a successful live su112_take: files, reports and query results
+// cannot reopen that unique owner. Runtime must keep this continuation in one private
+// supervised attempt, authenticate all suppliers, and preserve the returned ceiling.
+// Access evidence models ordinary-client certificate-bound token verification and
+// correlated active introspection. It does not control/serialize Keycloak policies.
+// Crypto, truthful mapping/status/manifest validators, byte accounting and unique
+// mutable ownership are refinement assumptions, not mechanisms proved by this model.
+import "anka110_setup_enrollment.kleis"
+
+data SU113Route = SU113Route(plan : SU112Plan, config : IE110Config, snapshot : BitVec64, endpoint : BitVec64, epoch : BitVec64, accessprofile : BitVec64, audience : BitVec64, client : BitVec64, person : BitVec64, trust : BitVec64, policy : BitVec64, authenticated : A109Verdict, mapping : A109Verdict)
+
+define shr_plan(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => plan }
+
+define shr_config(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => config }
+
+define shr_snapshot(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => snapshot }
+
+define shr_endpoint(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => endpoint }
+
+define shr_epoch(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => epoch }
+
+define shr_accessprofile(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => accessprofile }
+
+define shr_audience(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => audience }
+
+define shr_client(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => client }
+
+define shr_person(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => person }
+
+define shr_trust(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => trust }
+
+define shr_policy(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => policy }
+
+define shr_authenticated(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => authenticated }
+
+define shr_mapping(v : SU113Route) = match v { SU113Route(plan,config,snapshot,endpoint,epoch,accessprofile,audience,client,person,trust,policy,authenticated,mapping) => mapping }
+
+data SU113Access = SU113Access(plan : SU112Plan, binding : SU112Binding, profile : BitVec64, issuer : BitVec64, audience : BitVec64, client : BitVec64, person : BitVec64, session : BitVec64, token : BitVec64, certificate : BitVec64, key : BitVec64, kind : BitVec64, issued : BitVec64, notbefore : BitVec64, expires : BitVec64, observed : BitVec64, signature : A109Verdict, introspection : A109Verdict, active : A109Verdict, privatechannel : A109Verdict, custody : A109Verdict)
+
+define sht_plan(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => plan }
+
+define sht_binding(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => binding }
+
+define sht_profile(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => profile }
+
+define sht_issuer(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => issuer }
+
+define sht_audience(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => audience }
+
+define sht_client(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => client }
+
+define sht_person(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => person }
+
+define sht_session(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => session }
+
+define sht_token(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => token }
+
+define sht_certificate(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => certificate }
+
+define sht_key(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => key }
+
+define sht_kind(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => kind }
+
+define sht_issued(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => issued }
+
+define sht_notbefore(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => notbefore }
+
+define sht_expires(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => expires }
+
+define sht_observed(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => observed }
+
+define sht_signature(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => signature }
+
+define sht_introspection(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => introspection }
+
+define sht_active(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => active }
+
+define sht_privatechannel(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => privatechannel }
+
+define sht_custody(v : SU113Access) = match v { SU113Access(plan,binding,profile,issuer,audience,client,person,session,token,certificate,key,kind,issued,notbefore,expires,observed,signature,introspection,active,privatechannel,custody) => custody }
+
+data SU113Bundle = SU113Bundle(plan : SU112Plan, binding : SU112Binding, route : SU113Route, certificate : BitVec64, token : BitVec64, bundle : BitVec64, bytes : BitVec64, observed : BitVec64, until : BitVec64, verified : A109Verdict, unchanged : A109Verdict)
+
+define shb_plan(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => plan }
+
+define shb_binding(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => binding }
+
+define shb_route(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => route }
+
+define shb_certificate(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => certificate }
+
+define shb_token(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => token }
+
+define shb_bundle(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => bundle }
+
+define shb_bytes(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => bytes }
+
+define shb_observed(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => observed }
+
+define shb_until(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => until }
+
+define shb_verified(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => verified }
+
+define shb_unchanged(v : SU113Bundle) = match v { SU113Bundle(plan,binding,route,certificate,token,bundle,bytes,observed,until,verified,unchanged) => unchanged }
+
+data SU113Result = SU113Result(source : SU112Owner, issuer : SU112Store, owner : IE110Owner, ceiling : BitVec64, code : BitVec64)
+
+define shx_source(v : SU113Result) = match v { SU113Result(source,issuer,owner,ceiling,code) => source }
+
+define shx_issuer(v : SU113Result) = match v { SU113Result(source,issuer,owner,ceiling,code) => issuer }
+
+define shx_owner(v : SU113Result) = match v { SU113Result(source,issuer,owner,ceiling,code) => owner }
+
+define shx_ceiling(v : SU113Result) = match v { SU113Result(source,issuer,owner,ceiling,code) => ceiling }
+
+define shx_code(v : SU113Result) = match v { SU113Result(source,issuer,owner,ceiling,code) => code }
+
+
+define su113_route(r : SU113Route,o : SU112Owner) =
+    shr_plan(r)=suo_plan(o) ∧ shr_authenticated(r)=A109Valid ∧ shr_mapping(r)=A109Valid ∧
+    ie110_config(shr_config(r)) ∧ iec_installation(shr_config(r))=sup_installation(suo_plan(o)) ∧
+    iec_platform(shr_config(r))=sup_platform(suo_plan(o)) ∧
+    shr_snapshot(r)=suc_provider(sup_selection(suo_plan(o))) ∧
+    a109_nonzero(shr_endpoint(r)) ∧ a109_nonzero(shr_epoch(r)) ∧
+    a109_nonzero(shr_accessprofile(r)) ∧ a109_nonzero(shr_audience(r)) ∧
+    a109_nonzero(shr_client(r)) ∧ a109_nonzero(shr_person(r)) ∧
+    a109_nonzero(shr_trust(r)) ∧ a109_nonzero(shr_policy(r)) ∧
+    bvule(iec_age(shr_config(r)),bvconst(5,64)) ∧ bvule(iec_bytes(shr_config(r)),bvconst(65536,64))
+// Issuer/audience/client/holder/custody checks all concern the SAME complete token.
+// Introspection is correlated to that token and original binding; observation starts
+// before I/O. Neither a signed ID token nor TLS alone supplies this observation.
+define su113_access(r : SU113Route,o : SU112Owner,e : SU112Credential,t : SU113Access,m : BitVec64,w : BitVec64) =
+    sht_plan(t)=suo_plan(o) ∧ sht_binding(t)=suo_binding(o) ∧ sht_profile(t)=shr_accessprofile(r) ∧
+    sht_issuer(t)=suc_identityissuer(sup_selection(suo_plan(o))) ∧
+    sht_audience(t)=shr_audience(r) ∧ sht_client(t)=shr_client(r) ∧ sht_person(t)=sup_person(suo_plan(o)) ∧
+    sht_session(t)=sul_session(suo_login(o)) ∧ a109_nonzero(sht_token(t)) ∧
+    sht_certificate(t)=sue_credential(e) ∧ sht_key(t)=sue_key(e) ∧ sht_kind(t)=a109_one() ∧
+    bvule(suo_wallfloor(o),sht_issued(t)) ∧ bvule(sht_issued(t),w) ∧
+    a109_window(w,sht_notbefore(t),sht_expires(t)) ∧ bvult(sht_issued(t),sht_expires(t)) ∧
+    su112_recent(o,sht_observed(t),m) ∧
+    sht_signature(t)=A109Valid ∧ sht_introspection(t)=A109Valid ∧ sht_active(t)=A109Valid ∧
+    sht_privatechannel(t)=A109Valid ∧ sht_custody(t)=A109Valid
+// Bundle validation binds actual runtime/input bytes, final holder certificate,
+// provider selection, mapped person/root/policy and token binding to one new digest.
+// The earlier issuer bundle and the complete IE110 readiness bundle are distinct.
+define su113_bundle(r : SU113Route,o : SU112Owner,e : SU112Credential,t : SU113Access,b : SU113Bundle,m : BitVec64,w : BitVec64) =
+    shb_plan(b)=suo_plan(o) ∧ shb_binding(b)=suo_binding(o) ∧ shb_route(b)=r ∧
+    shb_certificate(b)=sue_credential(e) ∧ shb_token(b)=sht_token(t) ∧
+    a109_nonzero(shb_bundle(b)) ∧ a109_nonzero(shb_bytes(b)) ∧ bvule(shb_bytes(b),iec_bytes(shr_config(r))) ∧
+    su112_recent(o,shb_observed(b),m) ∧ bvult(w,shb_until(b)) ∧
+    shb_verified(b)=A109Valid ∧ shb_unchanged(b)=A109Valid
+
+define su113_intent(r : SU113Route,e : SU112Credential,b : SU113Bundle) =
+    IE110Intent(a109_one(),sup_transaction(shr_plan(r)),iec_provider(shr_config(r)),ie110_empty(),
+        IE110Record(iec_installation(shr_config(r)),a109_one(),iec_bootstrap(shr_config(r)),
+            iec_issuer(shr_config(r)),shr_trust(r),sue_credential(e),shr_policy(r),shb_bundle(b),
+            shr_person(r),iec_platform(shr_config(r))))
+define su113_binding(o : SU112Owner) =
+    IE110Binding(sub_owner(suo_binding(o)),sub_incarnation(suo_binding(o)),sub_query(suo_binding(o)),
+        sup_installation(suo_plan(o)),sup_platform(suo_plan(o)))
+// Never generate an IE110Approval, local enrollment permit, checkpoint or journal.
+// A new owner begins at phase zero and still needs every IE110/EP110 boundary.
+define su113_owner(r : SU113Route,q : SU112Result,b : SU113Bundle) =
+    IE110Owner(su113_intent(r,sus_credential(sur_store(q)),b),su113_binding(sur_owner(q)),shr_config(r),a109_z(),
+        ie110_spend(suo_work(sur_owner(q))),suo_start(sur_owner(q)),suo_deadline(sur_owner(q)),
+        suo_wallfloor(sur_owner(q)),suo_mono(sur_owner(q)),suo_wall(sur_owner(q)),shb_bytes(b))
+define su113_denied(r : SU113Route,q : SU112Result,m : BitVec64,w : BitVec64) =
+    SU113Result(sur_owner(q),sur_store(q),
+        IE110Owner(su112_null(),su113_binding(sur_owner(q)),shr_config(r),bvconst(3,64),a109_z(),
+            suo_start(sur_owner(q)),suo_deadline(sur_owner(q)),suo_wallfloor(sur_owner(q)),
+            ie110_high(suo_mono(sur_owner(q)),m),ie110_high(suo_wall(sur_owner(q)),w),a109_z()),a109_z(),a109_z())
+define su113_finish(r : SU113Route,q : SU112Result,t : SU113Access,b : SU113Bundle,until : BitVec64,m : BitVec64,w : BitVec64) =
+    if bvult(w,until) ∧ sur_code(q)=a109_one() ∧ suo_phase(sur_owner(q))=bvconst(3,64) ∧
+        bvugt(suo_work(sur_owner(q)),a109_one()) ∧
+        su113_route(r,sur_owner(q)) ∧ su113_access(r,sur_owner(q),sus_credential(sur_store(q)),t,m,w) ∧
+        su113_bundle(r,sur_owner(q),sus_credential(sur_store(q)),t,b,m,w) ∧
+        ie110_shape(shr_config(r),su113_intent(r,sus_credential(sur_store(q)),b))
+    then SU113Result(sur_owner(q),sur_store(q),su113_owner(r,q,b),
+        su112_min(until,su112_min(suo_until(sur_owner(q)),su112_min(sht_expires(t),shb_until(b)))),a109_one())
+    else su113_denied(r,q,m,w)
+// Only public model entry. finish/owner are internal trusted composition helpers;
+// a caller must never supply an invented SU112Result or reconstruct one from JSON.
+define su113_handoff(r : SU113Route,o : SU112Owner,s : SU112Store,l : SU112Login,k : SU112Custody,
+    v : SU112CredentialCheck,t : SU113Access,b : SU113Bundle,m : BitVec64,w : BitVec64) =
+    su113_finish(r,su112_take(sup_selection(suo_plan(o)),suo_binding(o),o,s,l,k,v,m,w),t,b,
+        su112_min(sue_notafter(sus_credential(s)),su112_min(suv_until(v),
+            su112_min(suk_until(k),su112_min(sul_until(l),sua_until(sus_authority(s)))))),m,w)
+// Downstream adapters must retain this wrapper/ceiling, not discard it for the
+// embedded IE110Owner. This predicate is necessary, never sufficient, for publish.
+define su113_live(r : SU113Result,m : BitVec64,w : BitVec64) =
+    shx_code(r)=a109_one() ∧ bvult(ieo_phase(shx_owner(r)),bvconst(3,64)) ∧
+    ie110_live(ieo_config(shx_owner(r)),shx_owner(r),m,w) ∧ bvult(w,shx_ceiling(r))
+
+define sh_fixture_route() = SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid)
+
+define sh_fixture_access() = SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid)
+
+define sh_fixture_bundle() = SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid)
+
+define sh_fixture_taken() = SU112Result(su_fixture_closed_owner(),su_fixture_issued_store(),su112_candidate(su_fixture_plan(),su_fixture_credential()),a109_one())
+
+define sh_fixture_result() = su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64))
+
+example "composition invokes exact one use take" { assert(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64))=sh_fixture_result()) }
+
+example "live issued handoff accepted" { assert(shx_code(sh_fixture_result())=a109_one()) }
+
+example "fresh IE owner not approval" { assert(ieo_phase(shx_owner(sh_fixture_result()))=a109_z()) }
+
+example "source owner closes" { assert(suo_phase(shx_source(sh_fixture_result()))=bvconst(3,64)) }
+
+example "issuer outcome preserved" { assert(shx_issuer(sh_fixture_result())=su_fixture_issued_store()) }
+
+example "whole installation preserved" { assert(sus_installation(shx_issuer(sh_fixture_result()))=sus_installation(su_fixture_issued_store())) }
+
+example "two transitions spend work" { assert(ieo_work(shx_owner(sh_fixture_result()))=bvconst(4,64)) }
+
+example "owner retains start" { assert(ieo_start(shx_owner(sh_fixture_result()))=bvconst(9,64)) }
+
+example "owner retains deadline" { assert(ieo_deadline(shx_owner(sh_fixture_result()))=bvconst(29,64)) }
+
+example "owner retains wallfloor" { assert(ieo_wallfloor(shx_owner(sh_fixture_result()))=bvconst(99,64)) }
+
+example "owner retains lastmono" { assert(ieo_lastmono(shx_owner(sh_fixture_result()))=bvconst(10,64)) }
+
+example "owner retains lastwall" { assert(ieo_lastwall(shx_owner(sh_fixture_result()))=bvconst(100,64)) }
+
+example "owner retains size" { assert(ieo_size(shx_owner(sh_fixture_result()))=bvconst(4096,64)) }
+
+example "earliest wall ceiling retained" { assert(shx_ceiling(sh_fixture_result())=bvconst(132,64)) }
+
+example "IE initial shape" { assert(ie110_shape(ieo_config(shx_owner(sh_fixture_result())),ieo_intent(shx_owner(sh_fixture_result())))) }
+
+example "exact target installation" { assert(ier_installation(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(22,64)) }
+
+example "exact target revision" { assert(ier_revision(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(1,64)) }
+
+example "exact target root" { assert(ier_root(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(111,64)) }
+
+example "exact target issuer" { assert(ier_issuer(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(112,64)) }
+
+example "exact target trust" { assert(ier_trust(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(115,64)) }
+
+example "exact target credential" { assert(ier_credential(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(61,64)) }
+
+example "exact target policy" { assert(ier_policy(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(124,64)) }
+
+example "exact target bundle" { assert(ier_bundle(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(126,64)) }
+
+example "exact target person" { assert(ier_person(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(123,64)) }
+
+example "exact target platform" { assert(ier_platform(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))=bvconst(1,64)) }
+
+example "provider logical ID is not profile pin" { assert(iei_provider(ieo_intent(shx_owner(sh_fixture_result())))=bvconst(116,64) ∧ iei_provider(ieo_intent(shx_owner(sh_fixture_result())))≠shr_snapshot(sh_fixture_route())) }
+
+example "source and IE person encodings distinct" { assert(ier_person(iei_candidate(ieo_intent(shx_owner(sh_fixture_result()))))≠sup_person(su_fixture_plan())) }
+
+example "transaction retained" { assert(iei_transaction(ieo_intent(shx_owner(sh_fixture_result())))=sup_transaction(su_fixture_plan())) }
+
+example "initial empty baseline" { assert(iei_baseline(ieo_intent(shx_owner(sh_fixture_result())))=ie110_empty()) }
+
+example "valid downstream live guard" { assert(su113_live(sh_fixture_result(),bvconst(11,64),bvconst(101,64))) }
+
+example "exclusive original deadline" { assert(¬su113_live(sh_fixture_result(),bvconst(29,64),bvconst(101,64))) }
+
+example "exclusive wall ceiling" { assert(¬su113_live(sh_fixture_result(),bvconst(11,64),bvconst(132,64))) }
+
+example "monotonic rollback" { assert(¬su113_live(sh_fixture_result(),bvconst(9,64),bvconst(100,64))) }
+
+example "wall rollback" { assert(¬su113_live(sh_fixture_result(),bvconst(10,64),bvconst(99,64))) }
+
+example "route rejects snapshot bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(0,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(0,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects endpoint bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(0,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(0,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects epoch bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(0,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(0,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects accessprofile bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(0,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(0,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects audience bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(0,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(0,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects client bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(0,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(0,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects person bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(0,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(0,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects trust bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(0,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(0,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects policy bvconst(0,64)" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(0,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(0,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects authenticated A109Invalid" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Invalid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Invalid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects mapping A109Invalid" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Invalid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Invalid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route rejects substituted plan" { assert(shx_code(su113_finish(SU113Route(SU112Plan(su_fixture_selection(),bvconst(1,64),bvconst(999,64),bvconst(22,64),bvconst(23,64),bvconst(24,64),bvconst(25,64),bvconst(26,64),bvconst(1,64),bvconst(1024,64),bvconst(200,64),ie110_empty()),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(SU112Plan(su_fixture_selection(),bvconst(1,64),bvconst(999,64),bvconst(22,64),bvconst(23,64),bvconst(24,64),bvconst(25,64),bvconst(26,64),bvconst(1,64),bvconst(1024,64),bvconst(200,64),ie110_empty()),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects profile bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(0,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects issuer bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(0,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects audience bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(0,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects client bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(0,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects person bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(0,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects session bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(0,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects token bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(0,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects certificate bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(0,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects key bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(0,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects kind bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(0,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects issued bvconst(101,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(101,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects issued bvconst(98,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(98,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects notbefore bvconst(101,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(101,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects expires bvconst(100,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(100,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects observed bvconst(11,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(11,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects observed bvconst(4,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(4,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects signature A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Invalid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects introspection A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Invalid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects active A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Invalid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects privatechannel A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Invalid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects custody A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Invalid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects substituted plan" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(SU112Plan(su_fixture_selection(),bvconst(1,64),bvconst(999,64),bvconst(22,64),bvconst(23,64),bvconst(24,64),bvconst(25,64),bvconst(26,64),bvconst(1,64),bvconst(1024,64),bvconst(200,64),ie110_empty()),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access rejects substituted binding" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_reader_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects certificate bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(0,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects token bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(0,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects bundle bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(0,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects bytes bvconst(0,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(0,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects bytes bvconst(65537,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(65537,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects observed bvconst(11,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(11,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects observed bvconst(4,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(4,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects until bvconst(100,64)" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(100,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects verified A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Invalid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects unchanged A109Invalid" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Invalid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects substituted plan" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(SU112Plan(su_fixture_selection(),bvconst(1,64),bvconst(999,64),bvconst(22,64),bvconst(23,64),bvconst(24,64),bvconst(25,64),bvconst(26,64),bvconst(1,64),bvconst(1024,64),bvconst(200,64),ie110_empty()),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects substituted binding" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_reader_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle rejects substituted route" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(998,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution profile" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(999,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution issuer" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(999,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution audience" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(999,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution client" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(999,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution person" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(999,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution session" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(999,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution certificate" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(999,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution key" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(999,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "access nonzero substitution kind" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(999,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "route nonzero substitution snapshot" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(999,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(999,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle nonzero substitution certificate" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(999,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "bundle nonzero substitution token" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(999,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "closed source cannot handoff" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_closed_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "reserved source cannot handoff" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_reserved_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "new source cannot handoff" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "revocation cannot disclose candidate" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su112_revoke(su_fixture_issued_store()),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "revocation retains issued effect" { assert(shx_issuer(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su112_revoke(su_fixture_issued_store()),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=su112_revoke(su_fixture_issued_store())) }
+
+example "second handoff denied" { assert(shx_source(sh_fixture_result())=su_fixture_closed_owner() ∧ shx_code(su113_handoff(sh_fixture_route(),su_fixture_closed_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "insufficient or oversized work 0" { assert(shx_code(su113_handoff(sh_fixture_route(),SU112Owner(su_fixture_plan(),su_fixture_binding(),su_fixture_login(),bvconst(2,64),bvconst(0,64),bvconst(9,64),bvconst(29,64),bvconst(10,64),bvconst(100,64),bvconst(99,64),bvconst(140,64),bvconst(51,64)),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "insufficient or oversized work 1" { assert(shx_code(su113_handoff(sh_fixture_route(),SU112Owner(su_fixture_plan(),su_fixture_binding(),su_fixture_login(),bvconst(2,64),bvconst(1,64),bvconst(9,64),bvconst(29,64),bvconst(10,64),bvconst(100,64),bvconst(99,64),bvconst(140,64),bvconst(51,64)),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "insufficient or oversized work 2" { assert(shx_code(su113_handoff(sh_fixture_route(),SU112Owner(su_fixture_plan(),su_fixture_binding(),su_fixture_login(),bvconst(2,64),bvconst(2,64),bvconst(9,64),bvconst(29,64),bvconst(10,64),bvconst(100,64),bvconst(99,64),bvconst(140,64),bvconst(51,64)),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "insufficient or oversized work 4097" { assert(shx_code(su113_handoff(sh_fixture_route(),SU112Owner(su_fixture_plan(),su_fixture_binding(),su_fixture_login(),bvconst(2,64),bvconst(4097,64),bvconst(9,64),bvconst(29,64),bvconst(10,64),bvconst(100,64),bvconst(99,64),bvconst(140,64),bvconst(51,64)),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "source original monotonic deadline" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(29,64),bvconst(100,64)))=a109_z()) }
+
+example "source source wall expiry" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(140,64)))=a109_z()) }
+
+example "source mono rollback" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(9,64),bvconst(100,64)))=a109_z()) }
+
+example "source wall rollback" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(99,64)))=a109_z()) }
+
+example "public report cannot open IE owner" { assert(ieo_phase(shx_owner(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Invalid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64))))=bvconst(3,64)) }
+
+example "denial has no proposal" { assert(ieo_intent(shx_owner(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Invalid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64))))=su112_null()) }
+
+example "denial has no usable ceiling" { assert(shx_ceiling(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Invalid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "denial preserves whole issuer" { assert(shx_issuer(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Invalid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=su_fixture_issued_store()) }
+
+example "denial closes unique source" { assert(suo_phase(shx_source(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(135,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Invalid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64))))=bvconst(3,64)) }
+
+example "token tightens lifetime" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(110,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_one() ∧ shx_ceiling(su113_finish(sh_fixture_route(),sh_fixture_taken(),SU113Access(su_fixture_plan(),su_fixture_binding(),bvconst(119,64),bvconst(12,64),bvconst(120,64),bvconst(121,64),bvconst(23,64),bvconst(41,64),bvconst(125,64),bvconst(61,64),bvconst(24,64),bvconst(1,64),bvconst(100,64),bvconst(100,64),bvconst(110,64),bvconst(10,64),A109Valid,A109Valid,A109Valid,A109Valid,A109Valid),sh_fixture_bundle(),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=bvconst(110,64)) }
+
+example "bundle cannot extend original" { assert(shx_code(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(200,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_one() ∧ shx_ceiling(su113_finish(sh_fixture_route(),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),sh_fixture_route(),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(200,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=bvconst(135,64)) }
+
+example "fresh credential expiry narrows" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),SU112CredentialCheck(su_fixture_credential(),su_fixture_binding(),bvconst(10,64),bvconst(105,64),A109Valid),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_one() ∧ shx_ceiling(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),su_fixture_custody(),SU112CredentialCheck(su_fixture_credential(),su_fixture_binding(),bvconst(10,64),bvconst(105,64),A109Valid),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=bvconst(105,64)) }
+
+example "fresh custody expiry narrows" { assert(shx_code(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),SU112Custody(su_fixture_plan(),su_fixture_binding(),bvconst(10,64),bvconst(105,64),A109Valid,A109Valid),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=a109_one() ∧ shx_ceiling(su113_handoff(sh_fixture_route(),su_fixture_issued_owner(),su_fixture_issued_store(),su_fixture_login(),SU112Custody(su_fixture_plan(),su_fixture_binding(),bvconst(10,64),bvconst(105,64),A109Valid,A109Valid),su_fixture_credential_check(),sh_fixture_access(),sh_fixture_bundle(),bvconst(10,64),bvconst(100,64)))=bvconst(105,64)) }
+
+example "configuration rejects installation" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(999,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(999,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "configuration rejects bootstrap" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(0,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(0,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "configuration rejects issuer" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(0,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(0,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "configuration rejects platform" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(2,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(2,64),bvconst(116,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "configuration rejects provider" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(0,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(0,64),bvconst(5,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "configuration rejects age" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(6,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(6,64),bvconst(65536,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }
+
+example "configuration rejects bytes" { assert(shx_code(su113_finish(SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65537,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),sh_fixture_taken(),sh_fixture_access(),SU113Bundle(su_fixture_plan(),su_fixture_binding(),SU113Route(su_fixture_plan(),IE110Config(bvconst(22,64),bvconst(111,64),bvconst(112,64),bvconst(1,64),bvconst(116,64),bvconst(5,64),bvconst(65537,64),A109Valid),bvconst(16,64),bvconst(117,64),bvconst(118,64),bvconst(119,64),bvconst(120,64),bvconst(121,64),bvconst(123,64),bvconst(115,64),bvconst(124,64),A109Valid,A109Valid),bvconst(61,64),bvconst(125,64),bvconst(126,64),bvconst(4096,64),bvconst(10,64),bvconst(132,64),A109Valid,A109Valid),bvconst(140,64),bvconst(10,64),bvconst(100,64)))=a109_z()) }

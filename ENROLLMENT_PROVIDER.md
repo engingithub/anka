@@ -692,3 +692,17 @@ All nine [real SU112 existing-Keycloak/issuer cases](docs/ACCEPTANCE.md#su112-re
 subsequently passed. Next connect the exact candidate and required holder-bound
 access evidence to IE110 authorization and EP110 publication. This does not complete
 the separate EP110 three-holder acceptance or independent-retention requirements.
+
+## SU113 runtime boundary
+
+The complete native handoff gate passed (124 positive witnesses, 124 hostile
+disproofs, 16 runner checks). The [private runtime adapter](SETUP.md#setup-handoff-runtime)
+now derives an exact IE110-shaped proposal from live issuance and independently
+verified holder-bound access evidence; 183 delivery Python checks passed. It uses
+the selected full provider configuration and complete identity mapping, not a
+saved candidate/public success report. Laptop Rust/runtime acceptance is pending.
+
+Public setup has no registered handoff token supplier or consumer yet. The
+ordinary-client acquisition/profile, BR110/Rust bridge and separate IE110/EP110
+approval/publication remain pending. No Keycloak administration or boot authority
+is introduced. Existing accepted and revoked SU112 state must be preserved.

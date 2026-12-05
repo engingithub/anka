@@ -10,13 +10,15 @@ mod hosted {
     use std::process::Command;
     use std::time::{Duration, Instant};
     const BOOTSTRAP: &str = include_str!("../../scripts/setup/bootstrap.py");
-    const SOURCES: [&str; 6] = [
+    const SOURCES: [&str; 8] = [
         include_str!("../../scripts/keycloak/preflight.py"),
         include_str!("../../scripts/setup/hosted.py"),
         include_str!("../../scripts/setup/login.py"),
         include_str!("../../scripts/setup/issuance.py"),
         include_str!("../../scripts/setup/credential.py"),
         include_str!("../../scripts/setup/enrollment.py"),
+        include_str!("../../scripts/enrollment_provider/common.py"),
+        include_str!("../../scripts/setup/handoff.py"),
     ];
     fn hex(source: &str) -> String {
         use std::fmt::Write;
@@ -163,6 +165,14 @@ mod hosted {
             }
             let(q,r)=fixture();
             for status in 5..=8 { let mut v=r.clone();v[8+q.len()]=status;assert_eq!(decode(&q,&v).unwrap().status,status as u64); }
+        }
+        #[test] fn su113_private_handoff_has_no_public_authority_options() {
+            assert_eq!(SOURCES.len(),8);
+            assert!(SOURCES[7].contains("class Proposal:"));
+            assert!(SOURCES[7].contains("source._handoff_window"));
+            for args in [vec!["handoff"],vec!["enroll","--token","saved"],vec!["enroll","--handoff","saved"],vec!["enroll","--provider","saved"]] {
+                assert!(Options::parse(&args.iter().map(|s|s.to_string()).collect::<Vec<_>>()).is_none());
+            }
         }
         #[test] fn su110_request_refuses_zero_nonce() {
             let o=Options{directory:"/private/setup".into(),python:"/usr/bin/python3".into(),openssl:"/usr/bin/openssl".into(),mode:0,json:false};

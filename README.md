@@ -113,9 +113,13 @@ helper is operator provisioning, never part of normal setup or boot.
    nine focused Rust tests, the release build and six CLI checks; SU112 is merged.
    The subsequent 125 Python checks and all nine real existing-Keycloak/issuer
    cases passed; [accepted scope](docs/ACCEPTANCE.md#su112-real-acceptance).
-   Public login reports never become grants. Record and merge this acceptance follow-up.
-2. Connect the exact issued candidate and required holder-bound access credential to
-   IE110/EP110 registration; the reference issuer currently pins but does not call the provider.
+   The real-acceptance/operator follow-up is also merged. Public login reports never become grants.
+2. SU113's [formal gate](SETUP.md#setup-handoff-contract) passed on the laptop
+   (124 positive / 124 hostile). Its [private runtime adapter](SETUP.md#setup-handoff-runtime)
+   now passes 183 delivery Python checks; laptop runtime/Rust validation is pending.
+   Next, register the concrete ordinary-client holder-bound token supplier and
+   private enrollment consumer. Public setup still stops at a certificate candidate;
+   the reference issuer pins but does not call the enrollment provider.
    Complete real enrollment-path acceptance and independently retained current-state,
    installation rollback, provider recovery and authenticated epoch handling.
 3. Complete independently retained one-use boot-attempt consumption, current local

@@ -1,12 +1,12 @@
 # Design Notes
 
-> Current setup checkpoint: the SU112 core is merged. The laptop subsequently
-> passed 125 Python checks and all nine real existing-Keycloak/issuer acceptance
-> cases on 2026-12-04; [evidence and limits](docs/ACCEPTANCE.md#su112-real-acceptance).
-> Next: connect the exact certificate candidate and required holder-bound access
-> evidence to IE110 authorization and EP110 publication. Production enrollment,
-> independent retention and boot remain unavailable. Follow-up merge is not yet
-> confirmed; dated sections retain their historical decisions and counts.
+> Current setup checkpoint: SU112 and its real-acceptance/operator tooling are
+> merged to `main` by developer confirmation. SU113's complete native Kleis gate
+> passed: 124 positive witnesses, 124 hostile disproofs and 16 runner checks.
+> The [private runtime adapter](SETUP.md#setup-handoff-runtime) is now implemented;
+> 183 delivery Python checks passed. Laptop runtime/Rust acceptance is pending.
+> Public token-supplier/consumer registration, independent publication and boot
+> remain unavailable. Setup and boot do not administer Keycloak.
 
 Architectural decisions, alternatives considered, rejected assumptions,
 deferred changes, and reasoning about why we chose not to act.
@@ -20109,3 +20109,28 @@ real existing-Keycloak/issuer cases subsequently passed; see the
 [real acceptance record](docs/ACCEPTANCE.md#su112-real-acceptance). The next boundary
 is exact holder-bound evidence and IE110/EP110 publication, not another issuance run.
 Existing performance results are unchanged.
+
+## SU113 private setup-to-enrollment handoff
+
+The [formal contract](SETUP.md#setup-handoff-contract) passed the complete native
+laptop selector: 124 positive witnesses and 124 explicit hostile disproofs.
+The [runtime adapter](SETUP.md#setup-handoff-runtime) connects a trusted in-process
+continuation to SU112's one-use take. It independently verifies a supplied live
+holder-bound access token with RS256 and correlated mTLS introspection, maps the
+complete issuer/person and selected provider configuration, and creates an exact
+initial IE110-shaped proposal using the existing EP110 record validator.
+
+The proposal lease retains the original binding, clocks and remaining work, narrows
+expiry, and closes when its private consumer returns or fails. It is neither a
+public/serializable approval nor a provider publication. Its input bundle commits
+the exact runtime/tool, installation, deployment, issuer, provider, local policy,
+certificate and token snapshot; it is not a BR110 boot-readiness manifest.
+
+Delivery validation passed 183 Python checks, including 42 actual crypto/TLS/file
+handoff checks. No Rust compilation or tests were run in delivery; laptop acceptance
+is pending. Public setup still has no registered holder-bound token supplier or
+proposal consumer. Register those concrete trusted implementations next, preserving
+these boundaries and adding real existing-Keycloak acceptance before publication.
+Fresh local enrollment authority, independent current-state/rollback/epoch evidence,
+provider publication, boot-attempt consumption and final admission remain separate.
+The completed and revoked SU112 lab installation must not be reset or reused.

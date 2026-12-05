@@ -309,3 +309,19 @@ passed on the laptop after the 125-check Python gate. The completed issuer insta
 has issue/read permissions revoked; preserve its state. The next boundary is the
 holder-bound access-credential/IE110 handoff and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
 
+
+## SU113 private handoff runtime
+
+The [formal pair](../../SETUP.md#setup-handoff-contract) passed on the laptop:
+124 positive witnesses and 124 explicit hostile disproofs. The new
+[private runtime adapter](../../SETUP.md#setup-handoff-runtime) is embedded with
+setup and connected to the live issuance callback; its lease closes on return or
+failure. It independently verifies access evidence and uses the existing EP110
+record grammar without creating approval, publication or boot authority.
+
+`bash scripts/check-anka110-setup-handoff.sh --python-only` (from the repository
+root) runs 183 checks: 125 existing SU112, 42 handoff and 16 formal-runner checks.
+Delivery passed them. `--rust` is for the laptop and expects ten focused Rust tests,
+a release build and six CLI checks; delivery did not run it. The accepted Kleis
+files are unchanged. Public supplier/consumer registration and real SU113 acceptance
+remain pending; neither setup nor boot creates or administers a Keycloak realm.

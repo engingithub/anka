@@ -223,7 +223,7 @@ class Checks(unittest.TestCase):
     def test_embedded_sources_have_no_checkout_dependency(self):
         import subprocess
         root=Path(__file__).resolve().parents[2]
-        names=['scripts/keycloak/preflight.py',*[f'scripts/setup/{n}.py' for n in ('hosted','login','issuance','credential','enrollment')]]
+        names=['scripts/keycloak/preflight.py',*[f'scripts/setup/{n}.py' for n in ('hosted','login','issuance','credential','enrollment')], 'scripts/enrollment_provider/common.py','scripts/setup/handoff.py']
         sources=[(root/p).read_bytes() for p in names];self.assertTrue(all(len(v)*2<100000 for v in sources))
         p=subprocess.run([sys.executable,'-I','-B','-c',(root/'scripts/setup/bootstrap.py').read_text(),*[v.hex() for v in sources]],
                          input=self.wire(1),capture_output=True,timeout=30,cwd='/')

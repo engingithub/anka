@@ -8,7 +8,8 @@ are not additive. A documentation update does not rerun tests or establish a mer
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
-| SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is not yet confirmed. |
+| SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is confirmed by the developer. |
+| SU113 private handoff | Native formal pair accepted: 124 positive / 124 hostile, 16 runner checks. Private runtime adapter: 183 delivery Python checks passed. | Laptop runtime/Rust acceptance, concrete public supplier/consumer registration, BR110/Rust continuation and provider publication remain pending; no enrollment or boot authority. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
@@ -25,7 +26,7 @@ For the next task and boot sequence, see [the roadmap](../README.md#next-priorit
 <a id="su112-contract"></a>
 ## SU112 setup authorization and issuance contract
 
-The next formal slice defines a live private login/action/key binding, separate
+The SU112 formal slice defines a live private login/action/key binding, separate
 local issuance permission, durable issuer reservation/outcome, one-use candidate
 handoff and fresh read-only reconciliation. It frames the whole installation store
 and exports no production approval or boot authority. The [setup guide](../SETUP.md#setup-enrollment-contract)
@@ -113,6 +114,37 @@ The developer's terminal output confirms:
 These are focused tests, not a new full Rust suite or real SU112 Keycloak acceptance.
 The previous real SU111 sign-in and historical full-suite results remain separate.
 
+<a id="su113-formal"></a>
+## SU113 private handoff — formal and runtime status
+
+The developer completed the full native two-file selector with `--timeout 1800`:
+**124 positive witnesses passed; 124/124 hostile assertions explicitly disproved**.
+All **16 runner checks passed** in 0.111 seconds. This supersedes the prior pending
+laptop formal acceptance. The earlier delivery proof used bulk prefixes plus
+isolated remaining cases; the laptop subsequently ran the complete pair. A merge
+of SU113 has not yet been reported.
+
+The private runtime adapter is now implemented and delivery-validated:
+
+- **183 Python checks passed:** 125 SU112 setup/issuance/operator regressions,
+  42 new handoff tests and 16 SU113 runner checks.
+- The new path uses actual local PKCE/issuer RSA/SQLite/file work, then independently
+  verifies a synthetic holder-bound access token over HTTPS/mTLS with correlated
+  introspection. It checks mapping, one-use lifetime, retained issuer effects,
+  original budgets/clocks, file replacement, hostile tokens and callback failures.
+- The source is embedded with the existing setup worker; public setup does not
+  register a token supplier or consumer and still stops at a certificate candidate.
+- No Rust compilation or tests ran in delivery. The laptop gate expects ten focused
+  Rust checks, a release build and six compiled CLI checks; those remain pending.
+- No new real deployed-Keycloak SU113 acceptance, provider publication, independent
+  rollback proof, boot authority or performance result is claimed. The previously
+  accepted nine-case real SU112 result remains separate and unchanged.
+
+The [runtime boundary and commands](../SETUP.md#setup-handoff-runtime) document the
+private callback, exact proposal shape, scope of the input bundle, trusted supplier
+assumptions and remaining public/Rust/provider integration. The Kleis files are
+unchanged; there is no need to repeat the long formal gate for this runtime slice.
+
 <a id="su112-real-acceptance"></a>
 ## SU112 real existing-Keycloak/issuer acceptance — 2026-12-04
 
@@ -160,7 +192,7 @@ Final state and scope:
   separate three-holder EP110 gate, or establish independent storage/rollback safety.
 - No new full Rust suite, Kleis witness count, performance result or production
   admission is claimed. The earlier SU112 core merge remains confirmed; the later
-  runner/provisioning fixes and this documentation update await separate merge confirmation.
+  runner/provisioning fixes and acceptance documentation were subsequently confirmed merged.
 
 Retain the reported result and private issuer/installation state. Do not delete the
 intent, reset the database, restore permissions or rerun the mutation against this

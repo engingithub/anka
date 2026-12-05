@@ -657,3 +657,13 @@ should distinguish interactive login delay, private evidence validation, local
 permission evaluation, issuer signing/durable outcome, candidate revalidation and
 EP110 publication/reconciliation. Solver time and correctness-suite duration are
 not boot latency. Preserve authority rechecks, durability and original deadlines.
+
+## SU113 validation and performance scope
+
+The complete native handoff gate passed 124 positive and 124 hostile checks on the
+laptop; its long solver duration is verification cost, not boot execution time.
+The [private runtime adapter](SETUP.md#setup-handoff-runtime) passed 183 delivery
+Python checks, including 42 crypto/TLS/file tests. These are correctness checks,
+not comparable profiling measurements. No new Xcode capture, baseline speedup,
+Rust build, full suite or real SU113 Keycloak acceptance is claimed. Public
+supplier/consumer registration and production enrollment/boot remain pending.

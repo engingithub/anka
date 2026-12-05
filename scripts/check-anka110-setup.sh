@@ -19,7 +19,7 @@ case "$mode" in
 from pathlib import Path
 import sys
 names=[s[:-6] for s in Path(sys.argv[1]).read_text().splitlines() if s.endswith(': test')]
-assert len(names)==9 and len(set(names))==9
+assert len(names)==10 and len(set(names))==10
 assert all(s.startswith('anka64::setup::hosted::tests::su11') for s in names)
 PY
     cargo test --release --locked --lib anka64::setup::hosted::tests:: -- --nocapture --test-threads=1

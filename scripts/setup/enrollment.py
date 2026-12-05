@@ -48,15 +48,22 @@ def inspect_extra(directory,value):
 
 
 class Continuation:
-    def __init__(self,read_only=False):self.read_only=read_only
+    def __init__(self,read_only=False,*,handoff=None):
+        self.read_only=read_only;self.handoff=handoff
+        self._begun=False;self._finished=False;self._handoff_window=False
+        w.need(not (read_only and handoff is not None),18)
     def preflight(self,deployment,directory,runtime_hash,tool):
         self.selected=Selection(deployment)
+        if self.handoff is not None:
+            self.handoff.preflight(self.selected,deployment,directory,runtime_hash,tool)
         if self.read_only:
             value=w.inspect(directory,runtime_hash,tool)
             w.need((directory/INTENT).exists(),18)
             inspect_extra(directory,value)
     def begin(self,directory,value,deployment,budget,tool,recheck,remember):
+        w.need(not self._begun,18);self._begun=True
         self.selected.recheck();self.directory=directory;self.tool=tool;self.budget=budget
+        self.started=budget.login_started_tick
         self.recheck_inputs=recheck;self.remember=remember
         self.clock=s.Clock();self.clock.budget=budget  # original browser deadline, never a fresh attempt
         self.owner={k:secrets.token_hex(32) for k in s.BINDING}
@@ -77,6 +84,7 @@ class Continuation:
         self.nonce=s.nonce(self.base,self.owner)
         return self.nonce
     def finish(self,response,claims,final_check):
+        w.need(self._begun and not self._finished,18);self._finished=True
         self.final_login=final_check
         p=dict(self.plan,person=s.person(claims['iss'],claims['sub']))
         if self.read_only:w.need(p==self.plan,18)
@@ -111,6 +119,11 @@ class Continuation:
             credential.check(self.tool,reply['certificate'].encode('ascii'),self.selected.saved['credential-ca.pem'][0],
                              self.plan['key'],out['serial'],out['start'],out['end'],self.budget.check()[0])
             self.recheck()
+            if self.handoff is not None:
+                self._handoff_window=True
+                try:self.handoff.finish(self,claims,reply['certificate'].encode('ascii'),out)
+                finally:self._handoff_window=False
+                self.recheck()
             candidate=dict(schema=1,intent=w.digest(s.encode(self.intent)),outcome=out,certificate=reply['certificate'],enrolled=False)
             w.write_new(self.directory/CANDIDATE,s.encode(candidate));w.sync_dir(self.directory);self.remember(CANDIDATE)
             self.result=5

@@ -356,7 +356,8 @@ broad guest compiler enrichment remains after boot completion.
 **Core runtime accepted and merged; real reference acceptance passed, 2026-12-04.**
 All nine existing-Keycloak/issuer cases passed after the 125-check Python gate.
 See [real evidence and remaining boundaries](docs/ACCEPTANCE.md#su112-real-acceptance).
-The next implementation is the exact holder-bound evidence/IE110/EP110 handoff.
+The private SU113 adapter is now implemented; public supplier/consumer integration
+and IE110/EP110 authorization/publication remain pending.
 `anka setup enroll --directory PATH` performs fresh browser login and one bounded
 reserve/issue/take sequence. It does not consume an earlier `setup login` result.
 A successful result is `credential_candidate_not_enrolled` (exit **3**). The private
@@ -703,6 +704,199 @@ that no certificate was issued. Preserve the state and use separately authorized
 `setup reconcile` as appropriate. The runner has no mutation-resume mode. A missing
 final result after abrupt termination is incomplete evidence, never acceptance.
 
-With this real gate accepted, the next implementation boundary is the exact holder
-access-credential/IE110 intent handoff and EP110 publication. Independent retention,
-rollback protection, boot-attempt consumption and final admission still follow.
+With this real gate accepted, the private SU113 handoff is implemented below.
+Registering its concrete public supplier/consumer and connecting separate
+IE110/EP110 authorization/publication are next. Independent retention, rollback
+protection, boot-attempt consumption and final admission still follow.
+
+<a id="setup-handoff-contract"></a>
+## SU113 private setup-to-enrollment handoff contract
+
+SU112 and its accepted real/operator follow-up are merged. The SU113 formal pair
+is now laptop-accepted: 124 positive witnesses and 124/124 explicit hostile
+disproofs, plus 16 runner checks. The subsequent private runtime adapter is
+[described below](#setup-handoff-runtime). Public setup still reports unenrolled
+and leaves boot disabled; no token acquisition profile or provider publication has
+been registered in the command.
+
+### What must be connected explicitly
+
+| Input or boundary | Required interpretation |
+|---|---|
+| Original issuer owner | Still live at the single `su112_take` call; terminal, cancelled, reserved-only, exhausted or revoked owners cannot enter. A file or read-only issuer query is not this owner. |
+| Person identity | Authenticate the complete issuer/subject mapping. SU112's canonical-JSON person hash and IE110's length-prefixed person/issuer handles are different encodings, not interchangeable identifiers. Email, display name and bare subject are insufficient. |
+| Provider selection | Authenticate the entire selected configuration and its endpoint/epoch. The file digest pinned by SU112 is distinct from the logical provider ID used by the IE110 intent. A local profile cannot assert independent retention. |
+| Holder-bound access observation | Private trusted verification over the same actual token: selected profile/issuer/audience/client, recognized person, original attempt correlation, exact certificate and key, signed access-token type, correlated active introspection, custody and exclusive validity. An ID token, bearer token, public login receipt or TLS connection alone is insufficient. |
+| Complete readiness bundle | Bind the exact draft/runtime/input snapshot, final certificate, mapped person/root/policy, selected provider and access-token binding to a verified final bundle. The earlier issuer candidate bundle is not automatically the IE110 readiness manifest. |
+| Result | An initial IE110 intent and phase-zero owner, carrying the remaining work, original monotonic deadline/wall high-water bounds and earliest validity ceiling. No approval, action grant, checkpoint, journal, publication or boot permission is generated. |
+
+The model's token/session/identity handles represent complete immutable values.
+The session field is private setup-attempt correlation; it does not assume that
+separate OIDC token types have identical `sid` claims. Trusted validity/mapping
+fields are outputs of authenticated adapters, never public CLI or JSON switches.
+Observation age begins before supplier I/O and is bounded to five seconds; token
+expiry and the original attempt deadline remain separate exclusive limits. External
+identity-service policy changes are not serialized by Anka; the model requires a
+fresh bounded observation, not administrative control or an instantaneous global
+revocation guarantee.
+
+Handoff charges the accepted SU112 take and a separate construction step. It cannot
+refill work, reset clocks or extend expiry: the minimum of the original ceiling,
+current login/custody/credential/local-permission bounds, certificate expiry, access
+token expiry and bundle-observation expiry is retained. The source owner closes on
+either success or denial. Failure creates no usable IE110 proposal and preserves
+the entire retained issuer/installation state, including boot/attempt/grant markers.
+The result wrapper and its ceiling must survive later adapter calls; extracting
+only the embedded IE110 owner and dropping the ceiling is not a valid refinement.
+
+`su113_handoff` is the model entry point. Internal `su113_finish` and constructors
+must never become public deserializers for a caller-asserted SU112 success result.
+The positive suite checks the entry's composition with the accepted SU112 take;
+smaller factored witnesses then check the mapping and evidence conditions without
+re-solving the entire issuer transition for each field mutation.
+
+### Run the native formal gate
+
+```bash
+python3 scripts/test-anka110-setup-handoff-gate.py
+
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-setup-handoff --timeout 1800
+```
+
+The selector runs only the positive/hostile handoff pair; both receive the explicit
+timeout. Unknowns, parse/import errors, duplicate witnesses, missing disproofs and
+wrong exits cannot pass. Runner tests are not formal proof; both Kleis files must
+also pass. No Rust compilation or runtime test is needed for this formal slice.
+
+### Subsequent runtime acceptance
+
+The private continuation now runs inside the same live issuance attempt in the
+runtime tests. The next integration must register an explicitly selected
+ordinary-client holder-bound credential flow and trusted consumer; if that
+supplier/profile is unavailable, refuse without inventing a token or changing
+Keycloak configuration. Do not import the
+existing saved `holder.candidate`, reuse the completed `setup-acceptance-01` owner,
+restore its revoked permissions or reissue its certificate automatically.
+
+Then refine the final IE110 readiness manifest and exact intent, obtain separate
+fresh IE110 local action/custody approval and durable journal, and connect the
+selected EP110 provider's current baseline and serialized publication. Every later
+use must keep the inherited expiry/work and recheck its required evidence. New
+end-to-end acceptance requires separately authorized unused resources. Independent
+retention/rollback/epoch recovery, one-use boot-attempt consumption and final boot
+admission remain later gates; broad guest compiler enrichment still follows boot.
+
+<a id="setup-handoff-runtime"></a>
+## SU113 private runtime adapter
+
+This implements the in-process boundary covered by the accepted handoff contract.
+`handoff.Adapter` is passed by trusted code to `enrollment.Continuation`; it is not
+a CLI option, JSON verdict, plugin path or token-file loader. Default `anka setup
+enroll` still performs SU112 only. There is no new public `handoff` command and no
+production token supplier or enrollment consumer registered yet.
+
+### Live operation and lifetime
+
+1. Before the browser or issuer request, authenticate the operator-installed route
+   under the existing Enrollment directory's `handoff` subdirectory. Pin the actual
+   runtime and OpenSSL files and verify the entire provider file against the hash
+   already selected by SU112. A provider file hash is not its logical provider ID.
+2. Preserve SU112's existing fresh login, custody proof, local issuance permission,
+   reserve/issue/take sequence and durable issuer outcome. A private take window
+   can invoke the adapter only once. Read-only reconciliation cannot invoke it.
+3. Give the trusted token supplier the exact issued certificate, plan and original
+   owner binding plus the original clock/work interface. It returns raw token
+   bytes privately. The adapter independently verifies RS256/JWKS, issuer, full
+   subject, audience, client, access type, times, exact certificate thumbprint and
+   correlated active introspection over mTLS. It does not trust a supplier's verdict.
+   Observation age starts before supplier I/O; the original login age/deadline also
+   remains in force. No ID-token/access-token `sid` equality is assumed.
+4. Map the full issuer/subject to IE110's length-prefixed handles and require that
+   the selected provider configuration recognizes that exact person as a person.
+   Hash the actual trust and local-policy bytes; do not turn either into a grant.
+5. Build an initial IE110-shaped intent (revision one, empty baseline, original
+   transaction, logical provider ID) and validate it with the existing EP110
+   `intent` validator. Give its private `Proposal` lease to the trusted consumer.
+   The lease retains the original full SU112 owner binding, start, wall floor,
+   deadline, high-water clocks and remaining work. Inspection spends work. Expiry
+   cannot exceed any retained issuer/credential/login/access limit.
+6. Close the lease when the callback returns or fails. Copies/pickles are refused;
+   returned inspection dictionaries are data, never authority. A saved candidate
+   or previous report cannot reconstruct or resume the lease. An error after take
+   preserves the retained issuer effect and the terminal issuance intent.
+
+The consumer receives no IE110 approval, journal, checkpoint, enrollment permit,
+independence assertion or boot grant. This slice uses a Python private proposal
+lease and the shared IE110/EP110 record grammar; it does not wire that lease into
+the Rust IE110 owner/publication lane. That later bridge must preserve the complete
+binding and lifetime rather than truncate handles or call a fresh-budget constructor.
+
+### Input bundle and trusted route
+
+The in-memory `su113-live-inputs-v1` bundle commits the exact plan/binding,
+operator route, full provider selection (including endpoint/epoch), installation
+files, deployment and issuer selection, policy/trust, runtime/OpenSSL, certificate
+and token digest. File identities include inode/metadata, so replacement with
+identical bytes is still refused. Token bytes and the introspection secret are not
+written into the bundle or installation. This is the complete input snapshot for
+this proposal, **not** a BR110 readiness inventory or proof of unavailable boot
+suppliers; BR110 inventory derivation remains part of the later integration.
+
+Trusted route inputs are implementation-facing until a public integration is
+registered. They are not a request for users to assemble another setup by hand:
+
+| File | Meaning |
+|---|---|
+| `handoff/handoff.json` | Strict canonical `su113-private-handoff-v1` profile: schema, selected issuer/deployment hashes, issuer/audience/issuing/introspection clients, pinned secret path/hash, CA/policy hashes, age (1–5 seconds), bundle limit (1–65536 bytes). Unknown fields and boolean integers fail. |
+| `handoff/provider.json` | Complete existing EP110 configuration. Its byte hash must equal the SU112 selected provider-file pin; installation, issuer and person mapping must agree. A logical domain distinction is not proof of independent retention. |
+| `handoff/local-policy.json` | Operator-selected policy bytes, committed by hash; no local action authority is inferred here. |
+| `handoff/ca.pem` | Pinned identity HTTPS trust root. Holder certificate/key matching is checked separately against the live issued certificate. |
+| Selected introspection secret | Private regular non-symlink file readable by the setup identity, pinned by the root-installed profile; ordinary resource-client credential, never a Keycloak administrator credential. |
+
+The route directory and public route files use the existing root-owned safe-path
+checks. Trusted code supplies the current runtime path and source digest; no public
+argument can override this route or manufacture a verified token/owner. Supplier
+and consumer code run inside the existing trusted, supervised Python process and
+must obey the inherited bounded I/O interface. This does not sandbox arbitrary
+callbacks or provide process isolation between mutually trusted Python modules.
+
+### Test this slice
+
+From the repository root, run the new Python gate first:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-handoff.sh --python-only
+```
+
+Expected: **183 Python checks** (125 SU112 regressions, 42 handoff tests, 16 SU113
+runner checks). Fixtures use actual RSA, HTTPS/mTLS, correlated introspection,
+SQLite issuer effects and private files. They supply synthetic signed identity
+tokens; this is not real deployed-Keycloak SU113 acceptance.
+
+On the laptop, run Rust/compiled CLI checks separately:
+
+```bash
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
+  bash scripts/check-anka110-setup-handoff.sh --rust
+```
+
+The script discovers exactly ten setup Rust tests, runs them, builds the release
+binary and runs the six compiled CLI checks. Delivery did not run these commands.
+The accepted Kleis files and formal runner are unchanged; the long Kleis gate need
+not be repeated just for this runtime update.
+
+### Next integration
+
+Register the concrete ordinary-client holder-bound token acquisition profile and
+private enrollment consumer through operator-installed setup configuration. Do
+not infer the flow from the existing PKCE ID-token report, import an old candidate,
+request Keycloak administration, or reset the revoked SU112 acceptance instance.
+Add the corresponding supervised Rust/private continuation and BR110 inventory
+bridge, retain SU113's clocks/binding/budget, then require separate IE110 local
+approval/current checkpoint/journal and EP110 reserve/commit authorization. Real
+existing-Keycloak acceptance precedes any production enablement. Independent
+rollback/recovery, boot-attempt consumption and final admission remain later gates.
