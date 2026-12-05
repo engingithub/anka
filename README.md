@@ -19,32 +19,35 @@ and a separately retained one-use attempt to start a fresh Kernel and execute th
 selected guest through the typed-socket/NIC/TCP/file download path. Normal boot
 opens no browser, administers no Keycloak realm, and invokes no compiler.
 
-**SU116/HB117 and the operator connection/live workflow are merged to `main`.**
-The latest laptop operator gate passed **28 Python checks**; the earlier hosted-boot
-gate passed **44 Python checks**. These suites overlap. The existing boot-identity and hosted-boot Kleis gates also
-passed. The earlier HB117 runtime gate passed 23 focused Rust tests,
-**2,198 release library tests (zero failures, 22 ignored)**, the release build and
-seven compiled CLI checks. See [evidence and provenance](docs/ACCEPTANCE.md#hosted-live-connection).
+**Real hosted boot acceptance passed on the laptop, December 5, 2026:**
 
-The existing Keycloak enrollment upgrade passed laptop `apply`/`status`.
-PostgreSQL/Keycloak backup completed and file integrity was verified; a full restore
-drill remains untested. The reviewed connection is now installed with the old
-selection retained. **Real public enrollment committed and boot permission was
-granted at provider version 2.** The first boot reserved serial 1 and stopped
-before consumption: no guest success, restart or revoked-run denial is established.
+- Initial public boot executed the installed guest to **exit 42**.
+- A fresh host process executed it to **exit 42** using a separate consumed attempt.
+- After explicit revocation, boot was denied without additional consumption.
 
-The read-only artifact opener repair passed laptop validation: **four new Rust
-regressions and all 92 artifact-module tests**, with overlap. RM118 now supplies
-[reviewed runtime migration](SETUP.md#runtime-migration), preserving the enrollment
-draft, original executable and attempt history. Its new Kleis gate passed **35
-positive witnesses and 35 hostile disproofs**. The laptop candidate build passed
-**2,202 library tests (22 ignored)** and seven CLI checks. A Python test clock
-fixture was corrected after the laptop failure; its rerun and real execution remain pending. Do not rebuild the original executable
-in place, rerun enrollment or edit runtime hashes by hand.
+The observation-expiry repair passed all laptop Python suites, **2,202 release
+library tests (zero failures, 22 ignored)**, the candidate build and seven CLI
+checks. The existing hosted-boot Kleis gate passed 35 positive witnesses and 35
+hostile disproofs in delivery. Counts from overlapping gates are not additive.
+See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted).
 
-**Real hosted boot, fresh-process restart and revoked-run denial remain pending.** The initial acceptance guest is a bounded CC2-compiled exit-42
-program. Passing component tests or staging a connection does not establish that
-public execution result.
+Reviewed runtime migration preserved the enrolled identity, original draft,
+installed images and previous attempt history. **Boot permission is now deliberately
+revoked** by the acceptance test. Preserve all three runtime executables and
+`target/hosted-runtime-04/acceptance`, together with instance-02 and earlier failed-run
+state. Do not repeat acceptance or rebuild a selected executable in place.
+[Post-acceptance operation](SETUP.md#hosted-boot-accepted) explains this checkpoint.
+
+SU116/HB117, the operator connection and RM118 were merged previously. The
+observation-expiry fix and this evidence update are ready for commit/PR review;
+their merge is not yet claimed. Keycloak upgrade and backup integrity passed;
+the full restore drill remains untested.
+
+A binary distribution and managed provider service remain packaging work. Normal
+boot loads durable precompiled images: compilation belongs to image preparation
+or an explicit runtime upgrade. The accepted guest is bounded; this result does
+not establish an interactive desktop/shell, a booted network-service stack,
+production deployment or native/FPGA boot.
 
 ## Why Anka64 matters
 
@@ -95,37 +98,39 @@ experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
 <a id="current-checkpoint--hosted-boot-implementation-delivered"></a>
-## Current checkpoint — hosted boot implementation merged
+## Current checkpoint — real hosted boot accepted
 
 The merged SU115–HB117 implementation connects authenticated provider checkpoints,
 exact enrollment publication, full-width boot interfaces, immutable selected image
 loading and durable one-use machine boot authority to the ordinary public command.
-[Central acceptance evidence](docs/ACCEPTANCE.md#hosted-live-connection) records the passing
-laptop suite, earlier formal checks and the failed first real boot and remaining acceptance.
+[Central acceptance evidence](docs/ACCEPTANCE.md#hb117-live-accepted) records the
+passing laptop gates and actual public boot/restart/revocation result, while
+retaining the earlier failed attempts.
 External identity remains 256 bits end-to-end; the generic authority core also has
 an arbitrary-width representation and a 1024-bit test. No legacy u64 adapter is
 used to narrow the hosted identity.
 
 Earlier accepted work includes the protected compiler/runtime, guest artifact
 upload/download, stored restart, Keycloak identity verification, local grants,
-and the real LK110 guest/file bridge. These are foundations, not evidence that the
-new public boot command has already passed. Broad Phase 10.9 authority/supply-chain
+and the real LK110 guest/file bridge. The new public boot acceptance now
+adds its own execution evidence to these foundations. Broad Phase 10.9 authority/supply-chain
 closure and 10.10 deployment/retention work are not declared complete by this delivery.
 
-The RM118 candidate has passed the laptop Rust/build/CLI gate in a separate Cargo
-target. Next, rerun the corrected Python gate, explicitly review/install/authorize
-the runtime migration, then require real boot/restart/revocation acceptance with
-fresh attempts. The read-only artifact fix has passed its laptop gate. After that, enrich the guest compiler, explicit
-libraries and initial services. File CRUD, threads/SMP, remote TLS storage and native
-FPGA boot retain their separate contracts and validation work. See
-[the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).
+The immediate task is to commit and review the observation-expiry repair and
+accepted evidence. The user's agreed development direction remains richer guest
+compiler support, explicit libraries and initial services. Binary distribution and
+provider service management should make the hosted user workflow simpler. File
+CRUD, threads/SMP, remote TLS storage and native FPGA boot retain separate
+contracts and validation work. See [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).
 
 ## Build and explore
 
 These commands are for a development checkout. Preserve the existing instance-02
-`target/release/anka`; rebuilding it changes the digest pinned by that draft.
-Use a separate checkout for general development; for this migration use the
-isolated build command in [SETUP.md](SETUP.md#runtime-migration).
+`target/release/anka` and both successor binaries; each digest is retained in
+enrollment/migration history. The currently installed executable is
+`target/hosted-observation-build/release/anka`. Use a separate checkout or fresh
+Cargo target for further development; do not rebuild any of these in place. See
+[SETUP.md](SETUP.md#hosted-boot-accepted).
 
 Use a Rust toolchain supporting edition 2024 and Cargo. From the repository root:
 

@@ -1,7 +1,202 @@
 # Installing and booting Anka64
 
+<a id="hosted-boot-accepted"></a>
+## Current state: real hosted boot acceptance passed — 2026-12-05
+
+The observation-repair candidate passed the laptop Python/Rust/build/CLI gates.
+The second reviewed migration committed at version 4, then the public acceptance
+runner passed initial guest exit 42, exit 42 in a fresh host process with a separate
+consumed attempt, and denied boot after revocation. See
+[the exact evidence and bindings](docs/ACCEPTANCE.md#hb117-live-accepted).
+
+**The boot grant is deliberately revoked now.** This is the expected successful
+end of `accept --exercise-revocation`. Do not rerun that command, repeat enrollment,
+clear started markers, refund consumed attempts, or create another report directory
+to bypass the retained run. Further booting requires a separate explicit operator
+review and fresh current permission; restarting the provider alone does not grant it.
+
+### Preserve the accepted installation
+
+Keep these executables unchanged because their hashes are retained in enrollment
+or runtime-selection history:
+
+- `target/release/anka` — original enrollment runtime.
+- `target/hosted-runtime-build/release/anka` — first migrated runtime.
+- `target/hosted-observation-build/release/anka` — accepted, currently selected runtime.
+
+Keep `target/setup-enroll-02`, `target/setup-provider-02`, `target/setup-issuer-02`,
+`target/keycloak-login-01`, `target/hosted-connection-02`, all installed/retired host
+selections, and the reports/plans in `target/hosted-live-02`,
+`target/hosted-runtime-03` and `target/hosted-runtime-04`.
+The accepted evidence is under `target/hosted-runtime-04/acceptance`:
+
+- `result.json`
+- `initial_real_guest.log`
+- `fresh_host_process_real_guest.log`
+- `revoked_boot_denied_without_execution.log`
+
+The provider terminal may now be stopped with **Ctrl+C**. No issuer terminal is
+needed. Service shutdown has not been independently observed; this is an operator
+instruction, not a claim that it has already happened. No further live mutation
+is needed to complete this acceptance gate.
+
+### What comes next
+
+Commit/review the observation-expiry fix and these acceptance records. This update
+changes documentation only and requires no rebuild or test rerun. The existing
+candidate and its successful evidence remain valid. Use a separate checkout or
+fresh Cargo target for future runtime work; do not overwrite a selected executable.
+
+The agreed development direction after hosted boot is richer guest compiler
+support, explicit libraries and initial services. The accepted guest is a bounded
+exit-42 program, not an interactive shell or a booted network-service stack.
+The full backup restore drill and stronger provider rollback protection remain
+separate validation tasks. Keycloak administration stays an external prerequisite.
+
+### Ordinary boot, services and binary installation
+
+The multiple foreground terminals were development orchestration. Enrollment used
+an issuer to obtain a machine credential; subsequent boot uses that enrolled
+credential and the live provider. A finished hosted package should run the provider
+under service management and expose one ordinary launch command. That packaging
+has not been delivered yet. The provider remains a live dependency of this profile;
+an offline profile needs separately specified authorization/revocation/replay rules.
+
+The initial live driver combined offline CC2 image preparation, installation,
+enrollment/authorization and boot. The acceptance run reused the durable installed
+images. Neither cold boot nor a fresh-process restart requires recompiling them.
+A future binary distribution should ship a verified prebuilt host runtime and
+precompiled bootstrap/guest images, with installation, enrollment and upgrades as
+separate explicit operations. Native/FPGA boot must supply equivalent trust and
+retention properties without inheriting the hosted terminal/Python/SQLite layout.
+
+The procedures below are retained as reproducible implementation history. Their
+`hosted-runtime-03` and `hosted-runtime-04` paths already exist on this laptop;
+do not execute their staging or acceptance commands again as routine boot.
+
+<a id="boot-observation-repair"></a>
+## Completed continuation: consumed attempt and observation-boundary repair
+
+RM118 merged after the corrected laptop Python gate and isolated Rust/build/CLI
+checks. Explicit migration committed at version 3; Boot selection
+`9036ac35e76428db29963d13509d8516c266ff7b058e11a0d26646ec6feb414a`
+selects runtime `62069b922530695ff06eddd6939f3610d58186930bbc8c8b894b1e76cbe6dbf6`.
+The original draft runtime remains
+`31c78c4fb3ddde9375f35c1ce424021cd19afddec00f69b1833d4c0b9aba3a3f`.
+
+Acceptance then consumed **serial 2**, reaching the bootstrap guest's storage
+reply path before refusal. The saved result is failed with no passed checks.
+The provider observation is version 3, attempts 1, serial 2, phase `consumed`,
+active grant and one retained migration. The failure took 2.212s; 99,991 work
+units and 31 reservations remained. It preceded attempt expiry by about 117s
+and grant expiry by about 3,464s. This was not exhaustion of those limits.
+
+The embedded worker incorrectly clamped a provider observation to `floor(now)+1`.
+That can expire during final validation or in transit across a second boundary.
+The fix retains the provider's original expiry and the independent 250 ms
+monotonic cache limit, never slides either on reuse, and refuses actual expiry
+before encoding a reply. Rust's existing expiry/sequence checks remain unchanged.
+Authority-observation failures now emit bounded escaped diagnostics before a
+higher layer returns its generic denial. This is a reproduced defect consistent
+with the timing; the saved log cannot prove that it was the only cause.
+
+### Preserve the existing installation and both runtimes
+
+Do not repeat `accept` for `hosted-runtime-03`, clear markers, regenerate images,
+re-enroll, or refund the consumed attempt. Keep all instance-02 state,
+`target/hosted-live-02`, `target/hosted-runtime-03`, `target/release/anka` and
+`target/hosted-runtime-build/release/anka`. The last executable is selected now;
+rebuilding it would invalidate both the installed selection and retained plan.
+
+You may stop terminal A with Ctrl+C while testing. Its consumed slot is already
+durable. Restart only the provider against the same database before staging the
+next reviewed migration. There is no need for the issuer or a Keycloak login.
+
+### Validate a separate candidate on the laptop
+
+```bash
+bash scripts/check-anka110-boot-observation.sh --python-only
+bash scripts/check-anka110-boot-observation.sh --rust
+```
+
+The first command runs nine deterministic observation tests and the existing
+migration/hosted gates with temporary fixtures. The second uses only
+`target/hosted-observation-build` for focused/full release library tests, candidate
+build and compiled CLI checks. No Rust compilation/tests were run in delivery.
+A rebuilt executable is required because `boot_worker.py` is embedded in Rust;
+editing the checkout cannot repair an already-built executable.
+
+### Stage the next reviewed migration only after validation passes
+
+In terminal A, if it was stopped:
+
+```bash
+python3 scripts/setup/hosted_live.py serve-provider
+```
+
+In another terminal:
+
+```bash
+python3 scripts/setup/runtime_migration.py stage \
+  --directory target/hosted-runtime-04 \
+  --binary "$PWD/target/hosted-observation-build/release/anka"
+python3 scripts/setup/runtime_migration.py status \
+  --directory target/hosted-runtime-04
+```
+
+This is an explicit new runtime successor, not a retry of the failed acceptance.
+It retains the exact consumed predecessor in the next history entry. Review the
+new plan's hashes and grant window. For the last observed state, the predecessor
+must be version 3 / serial 2 / attempts 1, with a consumed slot; the previous
+runtime must match `62069b...` and the origin must remain `31c78c...`. Stop on any
+unexpected change. An expired but unrevoked predecessor requires this explicit
+fresh grant; migration does not silently renew or revive revoked authority.
+
+Use the **new plan hash** and the **installed Boot hash reported by this staging**:
+
+```bash
+read -r -p 'Reviewed expected installed Boot SHA-256: ' boot_sha
+sudo /usr/bin/python3 scripts/setup/boot_operator.py install \
+  --source target/hosted-runtime-04/selection \
+  --expected-installed-sha256 "$boot_sha"
+```
+
+Only after successful installation:
+
+```bash
+read -r -p 'Reviewed new migration Plan SHA-256: ' plan_sha
+python3 scripts/setup/runtime_migration.py authorize \
+  --directory target/hosted-runtime-04 \
+  --expected-plan-sha256 "$plan_sha"
+python3 scripts/setup/runtime_migration.py status \
+  --directory target/hosted-runtime-04
+```
+
+Require the exact new installed selection and confirmed committed/reply-recorded
+migration. For the observed predecessor, version becomes **4**, serial stays **2**,
+consumed count stays **1**, and the current slot is empty. The consumed predecessor
+remains retained; no effect or identity is erased.
+
+Only after those checks:
+
+```bash
+python3 scripts/setup/runtime_migration.py accept \
+  --directory target/hosted-runtime-04 --exercise-revocation
+```
+
+Success requires real guest exit 42 twice, then revoked denial. With no intervening
+operations the successful boots use serials 3 and 4; total consumption becomes 3
+(including the earlier failed consumed attempt). Evidence belongs to
+`target/hosted-runtime-04/acceptance`; the original two failed runs remain untouched.
+A failure is terminal for this acceptance invocation: preserve state and inspect
+logs, including any `Hosted boot authority observation refused` message. Do not
+retry, clear journals or change report names to bypass the started marker.
+
+The earlier RM118 procedure below is retained as the completed first migration.
+Its `hosted-runtime-03` commands are not recovery instructions for the consumed slot.
+
 <a id="runtime-migration"></a>
-## Continue the enrolled laptop: reviewed runtime migration — RM118
+## Completed first runtime migration — RM118
 
 **Current evidence, December 5:** the reviewed connection is installed and public
 enrollment committed. The first boot stopped at provider version 2, serial 1,
@@ -9,11 +204,12 @@ zero consumed attempts, slot `reserved`. No guest completion was reported.
 The immutable-image opener repair subsequently passed laptop validation: four new
 Rust regressions and all 92 artifact-module tests (the four are included in 92).
 RM118 now implements the explicit runtime change needed to use that repair.
-Its candidate Rust/build/CLI gate passed on the laptop: 2,202 library tests, zero
+At this earlier checkpoint, its candidate Rust/build/CLI gate passed on the laptop: 2,202 library tests, zero
 failures, 22 ignored, and seven CLI checks. The Python gate stopped at a fixture
 clock mismatch; apply the test-only correction and rerun `--python-only` before
 activation. The remaining Python suites were not reached in that laptop run.
-Real boot acceptance remains pending. No Rust rebuild is needed for this correction.
+The subsequent repaired runtime passed real boot acceptance; see the current
+checkpoint above. This earlier fixture-only correction required no Rust rebuild.
 
 Preserve `target/release/anka`, `target/setup-enroll-02`, `target/setup-provider-02`,
 `target/setup-issuer-02`, `target/keycloak-login-01`, `target/hosted-connection-02`,
@@ -194,7 +390,7 @@ permission, and an independently retained one-use attempt. It does not open a
 browser, administer Keycloak, or invoke CC2. **The runtime and operator workflow
 are merged to `main`. The latest laptop Python and existing Kleis gates passed;
 public enrollment has now committed, but hosted boot/restart/revocation acceptance
-remains pending after the first reserved attempt stopped.**
+subsequently passed after the two retained failures and reviewed runtime upgrades.**
 See [current evidence](docs/ACCEPTANCE.md#hosted-live-connection) for provenance and
 [the earlier runtime gate](docs/ACCEPTANCE.md#hb117-delivery) for Rust results.
 
@@ -390,7 +586,8 @@ runner to obtain another boot grant.
 
 Laptop Python and Linux Kleis results are recorded in [ACCEPTANCE.md](docs/ACCEPTANCE.md#hosted-live-connection).
 Actual composed laptop enrollment, hosted boot/restart/revocation and the backup
-restore drill remain pending until their separate results are reported.
+restore drill were separate pending gates at this checkpoint. Live boot/restart/
+revocation subsequently passed; the restore drill remains untested.
 
 ### Validate before provisioning a new instance
 
@@ -825,8 +1022,8 @@ OS and system browser; it is not the native bootstrap supplier.
 | Install trusted distribution | Obtain Anka with its trusted bootstrap runtime and operator-selected deployment profile. | Root-installed hosted deployment selection implemented; distributable dependency packaging and native authenticated selection remain pending. |
 | `anka setup` | Choose installation location; Anka manages one machine identity and private state. | Local key/CSR preparation and read-only status implemented. |
 | Initial personal authentication | Sign in through the existing realm's ordinary configured client flow. Anka handles protocol exchange and sensitive temporary data. | SU111 browser/PKCE login implemented; positive real Podman Keycloak sign-in accepted. No manual token files; no enrollment authority. |
-| Enroll installation | Obtain separate local installation authorization and a machine certificate/credential from the configured issuer; publish the exact installation through the independent provider. | SU112 reference certificate issuance and read-only outcome query implemented; focused core runtime accepted and merged; all nine real existing-Keycloak/issuer cases passed. Exact IE110/EP110 integration and independent retention/rollback/epoch acceptance remain pending. |
-| `anka boot` | Use enrolled machine identity, fresh authority/readiness and one independently consumed boot attempt to admit the selected system image. | Explicitly unavailable. No requirement to repeat personal enrollment during ordinary unattended machine boot. |
+| Enroll installation | Obtain separate local installation authorization and a machine certificate/credential from the configured issuer; publish the exact installation through the independent provider. | SU112 reference certificate issuance and read-only outcome query implemented; focused core runtime accepted and merged; all nine real existing-Keycloak/issuer cases passed. Exact IE110/EP110 integration and real enrollment completed through SU116. Independent retention/rollback/epoch acceptance remains separate work. |
+| `anka boot` | Use enrolled machine identity, fresh authority/readiness and one independently consumed boot attempt to admit the selected system image. | HB117 real guest boot, fresh-process restart and revoked-run denial passed. Ordinary boot repeats no personal enrollment; the accepted run deliberately revoked its grant. |
 | Rotate or recover | Invoke an explicit supported operation when necessary; authenticate current rights and reconcile uncertain outcomes without replay. | Reference operation contracts exist; user-facing production commands pending. |
 
 The SU111 profile is installed by host administration in a fixed root-owned
@@ -1060,8 +1257,9 @@ broad guest compiler enrichment remains after boot completion.
 All nine existing-Keycloak/issuer cases passed after the 125-check Python gate.
 See [real evidence and remaining boundaries](docs/ACCEPTANCE.md#su112-real-acceptance).
 The private SU113 adapter is accepted and merged. The ordinary-client refinement
-registers acquisition and private Rust owner import; BR110 inventory integration
-and separately authorized IE110/EP110 publication remain pending.
+registers acquisition and private Rust owner import. This section records the
+SU112 boundary; SU116 later connected BR110 inventory and separately authorized
+IE110/EP110 publication, now exercised by real enrollment.
 `anka setup enroll --directory PATH` performs fresh browser login and one bounded
 reserve/issue/take sequence. It does not consume an earlier `setup login` result.
 A successful result is `credential_candidate_not_enrolled` (exit **3**). The private
@@ -1501,7 +1699,9 @@ This implements the in-process boundary covered by the accepted handoff contract
 a CLI option, JSON verdict, plugin path or token-file loader. `anka setup enroll`
 still performs SU112 only. The [ordinary-client refinement](#hosted-holder-acquisition)
 registers fixed acquisition and a private Rust owner exchange via `anka setup handoff`.
-Neither command publishes enrollment; a production enrollment consumer is pending.
+At this SU113 checkpoint neither command published enrollment. SU116 later
+connected exact publication through `setup handoff`; production registration
+remains outside the accepted hosted reference profile.
 
 ### Live operation and lifetime
 
@@ -1537,7 +1737,8 @@ The consumer receives no IE110 approval, journal, checkpoint, enrollment permit,
 independence assertion or boot grant. The original slice used a Python private
 proposal lease and the shared IE110/EP110 record grammar. The current
 [private Rust continuation](#private-rust-continuation) imports the exact live
-owner without truncation or a fresh budget. Authorized publication remains pending.
+owner without truncation or a fresh budget. SU116 subsequently connected
+authorized publication, exercised by the accepted live enrollment.
 
 ### Input bundle and trusted route
 
@@ -1673,7 +1874,9 @@ The resource client needs ordinary introspection credentials and the required
 correlated claims, including `cnf`, but no realm-management/admin roles. The
 secret is a reviewed private user-readable file (0600), pinned by the root-installed
 route. Anka checks actual token results; a profile claiming these settings is not
-proof that the deployment implements them. Actual Keycloak acceptance is pending.
+proof that the deployment implements them. The upgraded laptop deployment
+subsequently completed the real configured enrollment; other deployments need
+their own evidence.
 See [Keycloak's certificate-bound-token documentation](https://www.keycloak.org/docs/latest/server_admin/index.html),
 [OIDC prompt semantics](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest)
 and [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html).
@@ -1772,7 +1975,8 @@ regressions, eight bridge tests, six duplex-process tests, eleven setup tests,
 then builds the binary and runs seven compiled CLI checks. Delivery did not run
 Rust compilation/tests. The developer subsequently passed this complete gate:
 229 Python, 53 focused Rust, release build and seven CLI checks, and confirmed
-merge to main. Real deployed-Keycloak continuation acceptance is pending.
+merge to main. The later SU116 live run exercised the configured Keycloak
+continuation and completed enrollment; this older component gate alone did not.
 The Kleis files are unchanged; no repeated long formal run is needed for this slice.
 
 Next: connect the signed local permit to provider-current action approval, an
@@ -2042,20 +2246,21 @@ hostile assertions. Existing abstract contracts alone did not cover this new
 [the exact evidence scope](docs/ACCEPTANCE.md#su115-provider-checkpoint).
 
 <a id="hosted-boot-critical-path"></a>
-## Complete hosted boot: integration and acceptance target
+## Complete hosted boot: accepted integration and remaining scope
 
-The target is a user command that actually starts an authorized guest on hosted
-Linux/macOS. A new successful `not_enrolled` status is not that target. Broad guest
-compiler enrichment follows actual hosted boot acceptance.
+The public command now passed real authorized guest execution on the developer
+laptop, followed by fresh-process restart and revoked-run denial. The table
+distinguishes that accepted hosted profile from remaining work. Broad guest
+compiler enrichment follows this completed live gate.
 
 | Dependency | Merged implementation | Remaining acceptance or separate follow-up |
 |---|---|---|
-| Identity, custody and local intent | One personal sign-in, holder evidence, signed local permit, fresh checkpoint and fsynced exact intent feed the original live owner | Exercise the real configured existing-Keycloak handoff; never reuse a saved token or mutation owner |
-| Enrollment publication | Exact grant/observe/reserve/commit and private Rust confirmation are connected to setup | Verify enrolled success against the selected real provider; uncertain completion stays fenced, with distinct-reader reconciliation |
+| Identity, custody and local intent | One personal sign-in, holder evidence, signed local permit, fresh checkpoint and fsynced exact intent feed the original live owner | Real configured existing-Keycloak handoff completed; never reuse a saved token or mutation owner |
+| Enrollment publication | Exact grant/observe/reserve/commit and private Rust confirmation are connected to setup | Enrolled success verified against the selected provider; uncertain completion stays fenced, with distinct-reader reconciliation |
 | Readiness and recovery | Exact enrollment inventory and authenticated current provider state feed boot checks | Exercise changed inputs and restored local state; automatic uncertain-receipt recovery remains a separate follow-up |
 | Identity widths at boot | External identities use full 256-bit vectors through boot-facing interfaces; the generic core also tests 1024-bit identity representation | No legacy truncation/mapping remains in the hosted path; bounded counters and local handles are separate |
-| One-use attempt | Serialized independent provider grant/reserve/consume/current operations retain consumed effects and fence pending attempts across restart | Verify a new consumed attempt for each real boot and denial after revocation; whole-provider rollback resistance needs a separate retention anchor |
-| Running guest | Selected precompiled images, fresh Kernel, typed-socket/NIC/TCP/file download and final admission are wired to `anka boot` | Run the actual exit-42 guest, a fresh-process restart and revoked-run denial; native/FPGA boot and sustained interactive services are separate |
+| One-use attempt | Serialized independent provider grant/reserve/consume/current operations retain consumed effects and fence pending attempts across restart | Accepted runner verified a new consumption for each real boot and denial after revocation; whole-provider rollback resistance needs a separate retention anchor |
+| Running guest | Selected precompiled images, fresh Kernel, typed-socket/NIC/TCP/file download and final admission are wired to `anka boot` | Actual exit-42 guest, fresh-process restart and revoked-run denial passed; native/FPGA boot and sustained interactive services are separate |
 
 Acceptance must cover one real setup-to-enrollment-to-boot run, a separate process
 restart, denial after revocation, lost replies and crashes around durable effects,

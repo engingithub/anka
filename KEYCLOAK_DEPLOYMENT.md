@@ -4,18 +4,22 @@
 
 Existing Keycloak administration remains exclusively an operator prerequisite. SU116 consumes one live person/holder flow; HB117 normal boot uses the enrolled machine certificate and current Anka permission, with no browser or realm mutation. Person revocation is not automatically a machine-grant revocation.
 
-SU116/HB117 and the operator-selection/provider-trust connection are merged to
-`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
-see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection).
-Instance 02’s connection is installed and real enrollment committed. The first
-boot reserved attempt 1 but stopped before consumption. The read-only artifact
-repair passed laptop validation: four new regressions and all 92 artifact-module
-checks (overlapping counts). RM118 now implements reviewed runtime migration;
-its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
-repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
-original executable and retained state; do not repeat enrollment or the live runner.
-**Real public hosted boot, fresh-process restart and revoked-run denial remain
-pending.** Follow [the runtime-migration runbook](SETUP.md#runtime-migration).
+**Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
+initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,
+and denied boot after revocation. The selected runtime is the observation-repair
+candidate; explicit migration committed at version 4 while preserving enrollment
+and prior attempt history. Its full Rust gate passed 2,202 tests (22 ignored),
+the build and seven CLI checks; all Python suites passed. The issuer, Keycloak
+administration and compilation are not ordinary boot actions.
+
+Boot permission is deliberately revoked after acceptance. Preserve the three
+runtime executables, instance-02 state, earlier failed reports, and
+`target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
+were previously merged; commit/PR/merge of the observation repair remains pending.
+See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted) and
+[post-acceptance operation](SETUP.md#hosted-boot-accepted).
+Binary distribution/service packaging, stronger provider rollback protection,
+native/FPGA boot and the full backup restore drill remain separate work.
 Earlier slice-specific acceptance and limitations below are historical.
 
 This is the **operator provisioning guide**, including a separate disposable Podman lab section. It is distinct from the
@@ -30,7 +34,8 @@ exit **3**, discards tokens and does not enroll the machine. The integrated
 holder, local-permit and provider suppliers, and returns enrolled only after
 exact publication and private confirmation. Subsequent `anka boot` uses the
 machine credential, not repeated personal browser prompts. The implementation
-is merged; [real composed acceptance](docs/ACCEPTANCE.md#hb117-delivery) is pending.
+is merged; [real composed acceptance](docs/ACCEPTANCE.md#hb117-live-accepted) passed.
+The observation-expiry repair still awaits commit/review/merge.
 
 For a separate local Podman development instance, follow
 [local Podman runbook](#local-podman). Its explicit operator helper provisions the
@@ -393,7 +398,7 @@ The issuer verifies the signed ordinary-client ID token and fresh machine proof;
 it does not infer entitlement from Keycloak roles or ask Anka to administer a realm.
 A holder certificate is not a certificate-bound Keycloak access token. That ordinary
 client integration and exact IE110/EP110 publication are now connected by the
-merged handoff; real composed acceptance remains the next boundary.
+merged handoff; real composed enrollment/boot/restart/revocation acceptance passed.
 The earlier real SU111 login result does not count as new SU112 issuer acceptance.
 
 The focused SU112 core is accepted and merged. All nine separate

@@ -115,6 +115,32 @@ class Checks(fixture.Checks):
         for raw in (b'PRIVATE KEY',b'certificate'):
             self.assertNotIn(raw,stream.getvalue().encode())
 
+    def test_migrate_second_successor_retains_consumed_predecessor(self):
+        self.stage_migration();self.install_migration();self.authorize_migration()
+        original_candidate=self.candidate;original_bytes=original_candidate.read_bytes()
+        first_directory=self.migration_dir;first_plan=(first_directory/'plan.json').read_bytes()
+        self.session=boot_worker.Session(self.directory,self.candidate,b'V'*32)
+        self.session.step(bytes([2])+struct.pack('<Q',1)+b'V'*32);self.session.close()
+        before=self.provider_state();self.assertEqual(before['attempts'],1)
+        self.candidate=self.root/'second executable'
+        w.write_new(self.candidate,b'next observation repair fixture');self.candidate.chmod(0o700)
+        self.migration_dir=self.root/'second migration'
+        self.stage_migration();self.install_migration();self.authorize_migration()
+        after=self.provider_state()
+        self.assertEqual(after['record'],before['record'])
+        self.assertEqual(after['attempts'],1);self.assertEqual(after['boot_lane']['serial'],2)
+        self.assertEqual(after['version'],before['version']+1)
+        self.assertEqual(after['runtime_history'][:-1],before['runtime_history'])
+        self.assertEqual(after['runtime_history'][-1]['lane'],before['boot_lane'])
+        self.assertEqual(after['runtime_history'][-1]['lane']['slot']['phase'],'consumed')
+        self.assertEqual(original_candidate.read_bytes(),original_bytes)
+        self.assertEqual((first_directory/'plan.json').read_bytes(),first_plan)
+        target.verify_pins(self.directory,self.identity_before)
+        self.session=boot_worker.Session(self.directory,self.candidate,b'U'*32)
+        self.session.step(bytes([2])+struct.pack('<Q',1)+b'U'*32)
+        self.assertEqual(self.provider_state()['attempts'],2)
+        self.assertEqual(self.provider_state()['boot_lane']['serial'],3)
+
     def test_migrate_no_install_or_wrong_plan_refuses_before_grant(self):
         self.stage_migration()
         with patch.object(target,'Client') as client:

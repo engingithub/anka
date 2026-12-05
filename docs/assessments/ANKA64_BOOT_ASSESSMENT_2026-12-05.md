@@ -4,21 +4,23 @@
 **Author:** Codex, following discussion with Engin Atik
 **Status:** Provisional engineering assessment, not an accepted architecture change
 
-**Subsequent integration update (December 5):** the operator connection merged at
-`4587867`, was explicitly installed, and public enrollment committed. First boot
-stopped before consumption with serial 1 reserved. The immutable-image opener
-repair passed laptop Rust tests (four new regressions and 92 module checks,
-overlapping). RM118 now implements reviewed runtime migration; its candidate
-build and real boot/restart/revocation acceptance remain pending. See
-[current evidence](../ACCEPTANCE.md#runtime-migration). The assessment and source
-basis below remain the original snapshot; this addendum does not revise its
-security or FPGA conclusions. No performance result is implied.
+**Subsequent integration update (December 5):** the operator connection and RM118
+are merged. The observation-expiry repair passed laptop Python, focused Rust,
+2,202 full library tests (zero failed, 22 ignored), build and seven CLI checks.
+A second reviewed runtime migration preserved enrollment and failed-attempt
+history. Real public guest boot to exit 42, fresh-process restart and revoked-run
+denial all passed; the grant is deliberately revoked. The repair and this evidence
+update await commit/review/merge. See [accepted evidence](../ACCEPTANCE.md#hb117-live-accepted).
+The earlier serial 2 failure remains recorded; its generic log does not establish
+the expiry race as its only possible cause. This addendum establishes bounded
+hosted target execution, not performance, sustained interactive services or FPGA
+results. The mechanism assessment retains its original source scope.
 
 ## Judgment
 
 Anka64 has a defensible boot-security core, surrounded by more hosted orchestration than we have demonstrated is necessary. Some current steps protect essential properties. Others arise from composing separately developed reference implementations and acceptance mechanisms. We should not presume that every hosted step belongs in the eventual native machine.
 
-The immediate goal remains actual public hosted boot: an enrolled machine obtains current permission, consumes a fresh attempt, loads the selected guest under Kernel accounting, and executes it. Passing component or regression tests is not evidence that this entire public workflow has succeeded.
+The original immediate goal was actual public hosted boot: an enrolled machine obtains current permission, consumes a fresh attempt, loads the selected guest under Kernel accounting, and executes it. The subsequent live run met that bounded goal, including restart and revocation. This execution evidence supplements component and regression tests; it does not establish that every hosted mechanism is necessary for a native machine.
 
 This assessment may change with execution evidence, measurements, threat-model decisions and available technology. Technological progress may change the cost or feasibility of a mechanism; it does not, by itself, prove that a security obligation has been satisfied.
 
@@ -26,7 +28,7 @@ This assessment may change with execution evidence, measurements, threat-model d
 
 The developer confirmed that the hosted implementation and subsequent documentation update were merged to main. Reported laptop validation includes 2,198 passing release library tests, zero failures and 22 ignored tests, plus 23 focused Rust tests, 43 Python checks, a successful release binary build and seven compiled CLI checks. These counts overlap and must not be added.
 
-At the original assessment, real SU116/HB117 enrollment and public boot acceptance had not been reported. Enrollment subsequently committed; successful public boot, fresh-process restart and revoked-run denial remain unreported. Earlier real Keycloak, issuer and guest/file witnesses remain separate evidence.
+At the original assessment, real SU116/HB117 enrollment and public boot acceptance had not been reported. Enrollment subsequently committed; successful public boot, fresh-process restart and revoked-run denial were then reported and accepted as recorded above. Earlier real Keycloak, issuer and guest/file witnesses remain separate evidence.
 
 This assessment examines the supplied source snapshot, particularly the public Rust boot path, Python boot worker, provider boot transitions, private IPC and loopback storage transport. It is not a complete security audit, a hardware implementation study or a performance benchmark. No source was changed and no Rust compilation or tests were run for this assessment.
 
@@ -110,11 +112,11 @@ Wide identity fields are not a reason to narrow authority identifiers into machi
 
 The development process accumulated individually defensible mechanisms without demonstrating their complete public composition soon enough. That is an integration failure in how the work was organized, even if many components are useful.
 
-The immediate priority is to execute the existing configured hosted path and address concrete failures. This assessment must not become another prerequisite document or a reason to postpone the real boot run.
+The original priority was to execute the configured hosted path and address concrete failures. That bounded acceptance is now complete. Preserve its evidence and review the repairs; future simplification requires measurements and explicit custody/authority analysis rather than another prerequisite document.
 
 Before adding a new layer, identify the exact missing obligation. Before removing a layer, identify the property it currently enforces and where that property will remain enforced. Track runtime changes separately from tests, fixtures, operator tooling and documentation; aggregate line count obscures the actual boot dependency burden.
 
-The hosted completion criterion remains actual selected guest execution through the public command, a fresh-process restart with a distinct consumed attempt, and denial after revocation without undoing retained effects. The initial exit-42 guest establishes bounded hosted execution, not a sustained interactive OS or native/FPGA boot.
+The hosted completion criterion was actual selected guest execution through the public command, a fresh-process restart with a distinct consumed attempt, and denial after revocation without undoing retained effects. The reported live run now satisfies it. The initial exit-42 guest establishes bounded hosted execution, not a sustained interactive OS or native/FPGA boot.
 
 ## When to revise this assessment
 

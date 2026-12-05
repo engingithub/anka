@@ -4,18 +4,22 @@
 
 The live setup owner now completes only after exact external provider publication and private confirmation. Offline status/receipts remain non-authoritative; uncertain publication does not automatically resume. Boot authorization is a separate current machine operation.
 
-SU116/HB117 and the operator-selection/provider-trust connection are merged to
-`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
-see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection).
-Instance 02’s connection is installed and real enrollment committed. The first
-boot reserved attempt 1 but stopped before consumption. The read-only artifact
-repair passed laptop validation: four new regressions and all 92 artifact-module
-checks (overlapping counts). RM118 now implements reviewed runtime migration;
-its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
-repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
-original executable and retained state; do not repeat enrollment or the live runner.
-**Real public hosted boot, fresh-process restart and revoked-run denial remain
-pending.** Follow [the runtime-migration runbook](SETUP.md#runtime-migration).
+**Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
+initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,
+and denied boot after revocation. The selected runtime is the observation-repair
+candidate; explicit migration committed at version 4 while preserving enrollment
+and prior attempt history. Its full Rust gate passed 2,202 tests (22 ignored),
+the build and seven CLI checks; all Python suites passed. The issuer, Keycloak
+administration and compilation are not ordinary boot actions.
+
+Boot permission is deliberately revoked after acceptance. Preserve the three
+runtime executables, instance-02 state, earlier failed reports, and
+`target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
+were previously merged; commit/PR/merge of the observation repair remains pending.
+See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted) and
+[post-acceptance operation](SETUP.md#hosted-boot-accepted).
+Binary distribution/service packaging, stronger provider rollback protection,
+native/FPGA boot and the full backup restore drill remain separate work.
 Earlier slice-specific acceptance and limitations below are historical.
 
 Historical IE110 acceptance: the formal contract accepted on the developer laptop (258/258) and
@@ -27,7 +31,7 @@ The low-level `installation-enrollment` command remains an inspection adapter an
 cannot enroll a machine. The user-facing `anka setup handoff` path now connects
 live identity, local permission and exact provider publication; `anka boot` is a
 separate current machine operation. Their merged implementation passed regression
-gates, while real composed acceptance is still pending. See [the current workflow](SETUP.md#hosted-boot-runbook).
+gates, and real composed enrollment/boot/restart/revocation acceptance has now passed. See [the current workflow](SETUP.md#hosted-boot-runbook).
 
 ## What is being established
 
@@ -447,8 +451,9 @@ no new Rust compilation/tests or performance claim belongs to this slice.
 The EP110 reference provider is now laptop-accepted (104 Python checks) and merged.
 [EP110 supervised integration](ENROLLMENT_PROVIDER.md#supervised-integration) describes its acceptance-only
 Rust supervisor and existing-identity runner. Delivery passed 116 Python checks;
-the laptop passed eight Rust tests and four compiled CLI checks. Real Keycloak
-acceptance remains pending. The public production
+the laptop passed eight Rust tests and four compiled CLI checks. The separate
+EP110 three-holder Keycloak acceptance remains pending; the normal SU116/HB117
+workflow subsequently passed real enrollment and boot. The public production
 `installation-enrollment` command still reports `not_enrolled`.
 
 Neither this command nor the acceptance runner provisions or administers Keycloak.
@@ -470,9 +475,10 @@ No Keycloak realm, client, user, key or token is created or changed. Configurati
 and identity provisioning remain external; a successful diagnostic never supplies
 an enrollment grant, production registration or boot permission. The next acceptance
 action is to supply the three existing recognized-person/holder configurations and
-run the existing real gate. Real Keycloak acceptance, independent provider deployment
-and rollback/epoch recovery remain pending; independent boot-attempt consumption
-and final admission still precede broad guest compiler enrichment.
+run the existing real gate. The separate EP110 three-holder Keycloak acceptance, independent provider
+deployment and rollback/epoch recovery remain pending. SU116/HB117 subsequently
+passed normal enrollment, boot-attempt consumption and final admission; broader
+guest compiler work follows that accepted hosted gate.
 
 ## SU112 predecessor to exact enrollment publication
 
@@ -493,7 +499,7 @@ implementation is merged; [accepted evidence](docs/ACCEPTANCE.md#su112-laptop-ac
 All nine [real SU112 existing-Keycloak/issuer cases](docs/ACCEPTANCE.md#su112-real-acceptance)
 subsequently passed. SU116 now connects the exact candidate and required
 holder-bound access evidence to IE110 authorization and EP110 publication; real
-composed acceptance remains pending. This does not complete
+composed enrollment/boot/restart/revocation acceptance has now passed. This does not complete
 the separate EP110 three-holder acceptance or independent-retention requirements.
 
 <a id="current-setup-enrollment-boundary"></a>

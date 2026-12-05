@@ -4,18 +4,22 @@
 
 The provider now also hosts SU116 exact live publication and the HB117 serialized boot lane. Machine peer, full record/image/runtime scope, current grant generation, finite work and one-use consumption are enforced. Reference SQLite remains outside guest snapshots, not outside whole-host rollback.
 
-SU116/HB117 and the operator-selection/provider-trust connection are merged to
-`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
-see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection).
-Instance 02’s connection is installed and real enrollment committed. The first
-boot reserved attempt 1 but stopped before consumption. The read-only artifact
-repair passed laptop validation: four new regressions and all 92 artifact-module
-checks (overlapping counts). RM118 now implements reviewed runtime migration;
-its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
-repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
-original executable and retained state; do not repeat enrollment or the live runner.
-**Real public hosted boot, fresh-process restart and revoked-run denial remain
-pending.** Follow [the runtime-migration runbook](SETUP.md#runtime-migration).
+**Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
+initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,
+and denied boot after revocation. The selected runtime is the observation-repair
+candidate; explicit migration committed at version 4 while preserving enrollment
+and prior attempt history. Its full Rust gate passed 2,202 tests (22 ignored),
+the build and seven CLI checks; all Python suites passed. The issuer, Keycloak
+administration and compilation are not ordinary boot actions.
+
+Boot permission is deliberately revoked after acceptance. Preserve the three
+runtime executables, instance-02 state, earlier failed reports, and
+`target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
+were previously merged; commit/PR/merge of the observation repair remains pending.
+See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted) and
+[post-acceptance operation](SETUP.md#hosted-boot-accepted).
+Binary distribution/service packaging, stronger provider rollback protection,
+native/FPGA boot and the full backup restore drill remain separate work.
 Earlier slice-specific acceptance and limitations below are historical.
 
 > Developer acceptance tooling is separate from installation. A normal user does
@@ -31,7 +35,7 @@ supervised trusted observation adapter are now implemented. All 104 Python check
 macOS crash-fixture repair, and this hosted runtime is merged by user confirmation. The public
 `installation-enrollment` command remains an inspection-only `not_enrolled` path.
 The separate `setup handoff` and `boot` commands now compose publication and
-current admission; their real deployment acceptance is still pending. See the
+current admission; their real laptop enrollment/boot/restart/revocation acceptance passed. See the
 [hosted runtime runbook](scripts/enrollment_provider/README.md).
 
 ## Current runtime successor contract
@@ -380,7 +384,7 @@ specified in [EP110](ENROLLMENT_PROVIDER.md).
   run was supplied for this integration. Rust was not run in delivery.
 - Follow-up input workflow: **20 new Python checks**, bringing the full Python
   gate to **136**. See [input preparation/checking](#identity-inputs).
-- Real existing-Keycloak/compiled-Rust acceptance is pending. No new full Rust suite,
+- The separate EP110 three-holder existing-Keycloak/compiled-Rust acceptance is pending. No new full Rust suite,
   independent-retention proof, performance measurement or boot acceptance is claimed.
 - The accepted 125-positive/125-hostile EP110 Kleis contract is unchanged. No formal
   rerun is required solely for this integration refinement.
@@ -683,8 +687,8 @@ acceptance cases. It does not administer Keycloak. Real Keycloak acceptance rema
 pending until this gate succeeds on your selected deployment. This developer
 three-holder harness is distinct from the merged normal setup/boot workflow.
 SU116/HB117 now connects publication and one-use boot admission, with real composed
-acceptance and stronger independent rollback protection still pending;
-broad guest compiler enrichment stays after boot completion.
+enrollment/boot/restart/revocation acceptance passed. Stronger independent rollback
+protection remains open; broader guest compiler work follows this accepted boot gate.
 
 <a id="identity-inputs-macos-temporary-directory-fixture-repair"></a>
 ### macOS temporary-directory fixture repair
@@ -723,7 +727,7 @@ implementation is merged; [accepted evidence](docs/ACCEPTANCE.md#su112-laptop-ac
 All nine [real SU112 existing-Keycloak/issuer cases](docs/ACCEPTANCE.md#su112-real-acceptance)
 subsequently passed. SU116 now connects the exact candidate and required
 holder-bound access evidence to IE110 authorization and EP110 publication; real
-composed acceptance remains pending. This does not complete
+composed enrollment/boot/restart/revocation acceptance has now passed. This does not complete
 the separate EP110 three-holder acceptance or independent-retention requirements.
 
 <a id="current-setup-enrollment-boundary"></a>

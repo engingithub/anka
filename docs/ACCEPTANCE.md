@@ -4,6 +4,139 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="hb117-live-accepted"></a>
+## Real HB117 hosted boot, fresh-process restart and revocation accepted — 2026-12-05
+
+The developer's live terminal transcript reports all three acceptance checks and
+the final `PASS: HB117 real hosted boot acceptance`:
+
+| Live check | Established result |
+|---|---|
+| `initial_real_guest` | Public boot completed; the selected guest exited with 42 and consumed a fresh provider attempt. |
+| `fresh_host_process_real_guest` | A separate host process booted the same installed guest to exit 42 using another consumed attempt. |
+| `revoked_boot_denied_without_execution` | After explicit provider revocation, boot was refused without additional consumption or a success report. |
+
+The existing acceptance runner requires process exit 0 and the actual guest
+`Exited(42)`/completion output for each positive case. It also checks one new
+consumption and serial increment, the retained consumed receipt, unchanged enrolled
+record and unchanged installed image/dependency bytes. The negative case requires
+a nonzero exit, no completion claim and unchanged consumption. These are executed
+public-command checks, not inferred success from compilation or a saved receipt.
+
+### Tested candidate and migration
+
+| Binding | Value |
+|---|---|
+| Original enrolled runtime | `31c78c4fb3ddde9375f35c1ce424021cd19afddec00f69b1833d4c0b9aba3a3f` |
+| Previous selected runtime | `62069b922530695ff06eddd6939f3610d58186930bbc8c8b894b1e76cbe6dbf6` |
+| Accepted runtime | `3b5ea8a2f5e5ac2dbbcda6c756b0f6389ff7ed398d8dd4ada604d67d5f13587c` |
+| Reviewed plan | `4f2d8219e2f857584634960bb28afec377b3dc1f0a5834df550c1e2f17a8bc82` |
+| Installed Boot selection | `e23e9579e6e6ee796b9c87d12dc8801471d99879a9d3de91395ad840a3919679` |
+| Executable | `target/hosted-observation-build/release/anka` |
+| Acceptance directory | `target/hosted-runtime-04/acceptance` |
+
+The explicit installer retained the previous Boot tree at
+`/Library/Application Support/Anka64/Boot.retired-9036ac35e76428db-f41aca86fc5f0321`.
+Authorization reported committed migration with enrollment/history retained.
+Pre-acceptance status confirmed version 4, serial 2, consumed count 1, empty current
+slot, both committed/reply-recorded flags true and an exact installed/proposed hash
+match. The passing runner's two increments imply serials 3 and 4 and total
+consumption 3, including the earlier failed consumed attempt. These final counter
+values are derived from the validated increments; no separate post-run database
+dump was supplied. Revocation intentionally leaves the boot grant inactive.
+
+### Laptop validation before the live run
+
+The supplied candidate-test archive matched the delivered source files. Every
+suite in `check-anka110-boot-observation.sh --python-only` passed: nine observation
+regressions, ten provider migration tests, twelve operator/policy tests, the 44-check
+hosted-boot gate and the 28-check connection/operator gate. That is 103 test
+executions; six operator tests run in both existing gates, so counts overlap.
+
+Focused Rust suites passed 16 `hb110_`, seven `hb117_` and four `su116_` tests.
+The full release library suite passed **2,202 tests, zero failed, 22 ignored in
+255.21s**. The isolated candidate build passed, followed by **seven compiled CLI
+checks in 2.209s**. Focused tests overlap the full suite; ignored witnesses are
+not claimed as executed. The original and prior selected executables were preserved.
+The existing hosted-boot Kleis gate passed **35 positive witnesses and 35/35 hostile
+disproofs** in delivery; the earlier RM118 gate also passed 35/35. No new formal
+transition or new Rust execution is claimed for this documentation-only update.
+
+### Scope and retained state
+
+This closes the live HB117 public boot/restart/revocation gate for the tested
+hosted laptop profile. The bootstrap and target were durable precompiled images;
+ordinary boot invoked no compiler, browser, issuer or Keycloak administration.
+The two earlier failures remain part of the record: serial 1 was fenced before
+consumption; serial 2 was consumed before storage-reply rejection. Neither was
+refunded or replayed. The observation-expiry correction is now exercised by the
+successful run; the earlier generic failure log alone still does not identify
+every internal cause retrospectively.
+
+Preserve all instance-02 identity/authority data, the three runtime executables,
+installed/retired selections, `target/hosted-live-02`, `target/hosted-runtime-03`
+and `target/hosted-runtime-04`. The provider can be stopped with Ctrl+C after this
+completed run. Restarting it does not restore revoked permission. Do not repeat
+acceptance or remove its started marker. Further execution requires separately
+reviewed current boot authorization.
+
+The earlier implementation/operator/RM118 work is merged by developer confirmation.
+Commit/PR/merge of the observation-expiry repair and this final evidence update is
+next and is not yet claimed. Binary installation/service packaging, richer guest
+compiler/libraries/services, remote storage, independent provider rollback defense
+and native/FPGA boot retain their own scope. Keycloak backup integrity passed;
+the full PostgreSQL/Keycloak restore drill remains untested. See
+[post-acceptance operation](../SETUP.md#hosted-boot-accepted).
+
+<a id="boot-observation-repair"></a>
+## Historical stop: serial 2 consumed; observation-boundary repair — 2026-12-05
+
+The corrected complete Python gate passed on the laptop: suites of 10, 11, 9, 5,
+8, 6, 16, 22 and 6 tests all reported OK (93 executions, with six repeated operator
+tests). Its supplied source archive matched the delivered files. The user then
+confirmed merge to main. Prior laptop Rust evidence remains 2,202 passed / zero
+failed / 22 ignored, plus the isolated candidate build and seven CLI checks.
+
+The provider restarted and fenced serial 1. The user explicitly installed the
+reviewed runtime selection, retaining the prior Boot tree, then authorized plan
+`5e4bd29e7fd10ec61a80ec5e6e9d9f43720f281bcbaf3a28670e48f4a7f429e1`.
+Status confirmed migration committed at version 3, serial 1, zero consumed and
+no current slot. The new installed Boot fingerprint matched
+`9036ac35e76428db29963d13509d8516c266ff7b058e11a0d26646ec6feb414a`.
+
+The subsequent acceptance failed with no passed checks and no second-process or
+revocation log. Its first log reports `guest Select: storage reply refused`, then
+`StoredAdmissionRejected`. Provider state: **version 3, consumed attempts 1,
+serial 2, phase consumed, active grant, one retained runtime migration**.
+The bootstrap reached the storage-reply path; target guest completion is unproven.
+
+Read-only diagnostic evidence: remaining work 99,991; reservations 31; provider
+calls 17; provider wall 1796504995; attempt expiry 1796505113; grant expiry
+1796508460; failure-log mtime 1796504996.0418618; elapsed 2.212s. Those limits were
+not exhausted at failure. Do not infer current permission from this saved snapshot.
+
+Source inspection and deterministic tests reproduced a different expiry defect:
+the Python worker capped a valid observation at the next integer wall-clock second.
+It could emit `(observed, until) = (101, 101)`, or Rust could receive a reply at its
+artificial expiry despite the provider authorizing through 105. The failure near a
+second boundary is consistent with this defect; the generic saved log cannot prove
+it was the only cause. The repair retains the original provider expiry separately
+from the existing 250 ms monotonic cache, refuses expiry at final encoding, and adds
+bounded authority-observation diagnostics. Provider grants, consumption and the
+Rust expiry validator are unchanged; no retry or provider-deadline extension is introduced.
+
+Nine deterministic tests cover second-boundary transit, cache expiry/reuse,
+forced refresh, provider expiry/denial and attempt bounds. Five failed against the
+old source; all nine pass with the correction. Existing Python migration/hosted
+gates also pass in delivery. The operator/policy suite now has 12 checks, including
+a second real-TLS migration after consumption: the earlier executable, plan,
+enrollment and history remain unchanged, and the new attempt advances counters. The existing hosted-boot Kleis gate passed 35 positive witnesses and 35 hostile
+disproofs again; no formal authority transition changed. No Rust compilation/tests or new live boot were run
+in delivery. At that delivery checkpoint the new candidate still needed laptop validation and
+explicit migration. Both subsequently passed, followed by real boot/restart/revocation
+acceptance [recorded above](#hb117-live-accepted). Preserve consumed serial 2 and
+all earlier evidence. The full backup restore drill remains untested.
+
 <a id="runtime-migration-laptop"></a>
 ## RM118 laptop build passed; Python clock fixture corrected — 2026-12-05
 
@@ -28,8 +161,8 @@ unchanged. The original fixture reproduced the error deterministically in delive
 
 After correction the complete delivery Python gate passed: 10 migration-provider,
 11 operator/policy, 44 hosted-boot and 28 connection/operator checks (the latter
-suites overlap). **The corrected laptop Python rerun is still required before
-activation or marking the PR ready.** The accepted Rust/build/CLI results remain
+suites overlap). **The corrected laptop Python rerun subsequently passed, and merge to main was
+confirmed; the later live outcome is recorded above.** The accepted Rust/build/CLI results remain
 valid: this follow-up changes only the test fixture and documentation. No Rust
 compilation/tests were run in delivery, and no new Kleis contract changed.
 
@@ -72,11 +205,11 @@ Delivery validation:
 
 No Rust compilation/tests were run in delivery. The changed embedded worker, IPC
 source list and bounded boot diagnostics subsequently passed the laptop's isolated
-Rust/build/CLI gate recorded above. The corrected Python rerun remains pending. No migration was applied to the laptop, no identity was
-recreated, and no successful guest boot/restart/revocation is claimed. The observed
-laptop authority remains version 2 / serial 1 / attempts 0 / reserved unless the
-operator has since stopped/restarted its services. Service shutdown is not independently
-confirmed. Keycloak administration remains external; backup restore remains untested.
+Rust/build/CLI gate recorded above. The corrected Python rerun subsequently passed
+and RM118 was merged. At original delivery, no migration or successful guest boot
+had occurred; authority was version 2 / serial 1 / attempts 0 / reserved. Later
+explicit migration and live acceptance are recorded [above](#hb117-live-accepted).
+No identity was recreated. Keycloak administration remains external; backup restore remains untested.
 Follow [the exact continuation](../SETUP.md#runtime-migration). A failed/uncertain
 step preserves journals and blocks replay; new report names are not recovery.
 
@@ -145,7 +278,8 @@ found. The installed hash remains
 Nothing was installed, no identity created, no service contacted and no boot attempted.
 
 Delivery validation after the fixture repair: **28 focused Python checks passed**
-(22 connection/workflow/review plus six boot-operator). Laptop rerun is pending.
+(22 connection/workflow/review plus six boot-operator). The laptop subsequently
+passed all 28, as recorded in the first-live-run evidence above.
 Only test isolation and this evidence record changed; no runtime/operator behavior,
 Rust source or Kleis contract changed. No Rust compilation/tests or new Kleis run
 was performed. Reviewed activation and actual public boot acceptance remain next.
@@ -176,9 +310,9 @@ state remain unchanged. This gate overlaps the 44-check hosted-boot gate in six
 boot-operator checks; counts are not additive.
 
 No Rust source, embedded worker, formal contract or runtime transition changed.
-No Rust compilation/tests or new Kleis run was performed for this extension. Laptop
-acceptance of this extension and real public enrollment/boot/restart/revocation
-remain pending. The previously verified backup still lacks a full restore drill.
+No Rust compilation/tests or new Kleis run was performed for this extension.
+Laptop acceptance of this extension subsequently passed, followed by real public
+enrollment/boot/restart/revocation; see [accepted evidence](#hb117-live-accepted). The previously verified backup still lacks a full restore drill.
 The merge confirmation below applies to the preceding operator-workflow revision.
 
 <a id="hosted-live-connection"></a>
@@ -243,8 +377,8 @@ the existing identities to resolve this difference.
 
 The [runnable continuation](../SETUP.md#existing-02-live-workflow) drives the real
 public handoff, image selection, explicit boot grant, two distinct public boots
-and optional revoked-run denial on the laptop. Its actual composed result remains
-pending. The full backup restore drill, native/FPGA suppliers and independent
+and optional revoked-run denial on the laptop. The composed run subsequently
+passed after the two recorded repairs and explicit runtime migrations. The full backup restore drill, native/FPGA suppliers and independent
 whole-provider rollback protection remain separate outstanding evidence/work.
 
 ## Live Keycloak upgrade configuration accepted; backup tooling — 2026-12-05
@@ -281,7 +415,8 @@ resource secret. Hostile variants cover missing, boolean, enabled and extra sett
 Podman mutations are simulated; no Rust compilation/tests or live upgrade was run
 in delivery. At this repair checkpoint the next operation was `apply`, then
 `status`, using retained state. Those operations subsequently passed, as recorded
-above; actual holder-token and public boot acceptance remain pending.
+above; the configured holder-token enrollment and public boot subsequently
+completed, as recorded in [accepted evidence](#hb117-live-accepted).
 
 ## Container environment compatibility repair — 2026-12-05
 
@@ -297,8 +432,7 @@ Delivery validation: **37 Python checks passed** (8 existing lab regressions and
 `PATH`; new checks cover accepted values, empty values, duplicates and malformed
 names. Podman mutations remain simulated. No Rust compilation/tests or live
 Keycloak upgrade was run in delivery. Upgrade preparation and apply/status
-subsequently succeeded using the retained issuer, as recorded above. Public boot
-acceptance remains pending.
+subsequently succeeded using the retained issuer, as recorded above. Public boot, restart and revocation acceptance subsequently passed.
 
 ## Local preparation driver and laptop upgrade checks — 2026-12-05
 
@@ -316,7 +450,8 @@ It refuses existing downstream state and stops on the first failed provisioning 
 Delivery: **9 driver checks passed** with simulated child commands, including
 expected-exit handling, invalid/duplicate JSON, false authority flags, existing
 state, missing/symlinked inputs and failure at each step. No Rust compilation/tests
-or live provisioning were run. Real public enrollment/boot acceptance remains pending.
+or live provisioning were run for that delivery. Real public enrollment/boot
+acceptance subsequently passed, as recorded above.
 
 <a id="keycloak-enrollment-upgrade"></a>
 ## Existing-Keycloak enrollment configuration tooling — 2026-12-05
@@ -338,9 +473,9 @@ rollback, restart, private files, conflicts, redirects and response limits.
 holder-token exchange was performed for this delivery.** Existing authority
 contracts and embedded runtime sources are unchanged. These checks do not establish
 SU116 enrollment or HB117 guest execution. Real configuration acceptance subsequently
-passed, as recorded above; the complete public boot/restart/revocation run remains
-pending. The previous laptop runtime results below remain the latest reported Rust
-evidence.
+passed, as recorded above. The complete public boot/restart/revocation run
+subsequently passed; its candidate and latest laptop Rust evidence are recorded
+in [the accepted live checkpoint](#hb117-live-accepted).
 
 
 <a id="hb117-delivery"></a>
@@ -360,7 +495,7 @@ hosted boot/restart/revocation run has not yet been reported.**
 | Full-width boot identity Kleis | Linux delivery: **57 positive witnesses / 57 hostile assertions explicitly disproved** |
 | Hosted boot transition Kleis | Linux delivery: **35 positive witnesses / 35 hostile assertions explicitly disproved** |
 | SU115 prerequisite | Earlier laptop gate: **356 Python**, **68 positive / 68 hostile disproofs**, **75 focused Rust**, release build and **11 CLI** checks passed; included in the merged implementation |
-| Real SU116/HB117 composition | **Pending:** existing-Keycloak enrollment publication, selected guest execution, fresh-process restart and revoked-run denial |
+| Real SU116/HB117 composition | Pending at this implementation checkpoint; subsequently **passed** existing-Keycloak enrollment publication, selected guest execution, fresh-process restart and revoked-run denial. See [accepted live evidence](#hb117-live-accepted). |
 
 The focused filters overlap the full suite; do not add their counts. The 22 ignored
 tests are not claimed as executed. The final transcript includes 28 test-build and
@@ -391,14 +526,15 @@ The latest merged operator-connection and SU116/HB117 status is above; older row
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
-| Operator connection/live workflow | Merged at `4587867`; laptop 28 operator and earlier 44 hosted-boot Python checks passed. Connection installed with prior tree retained; public enrollment committed. Existing formal gates passed. | First boot stopped at reserved serial 1, zero consumption. Successful boot/restart/revocation and full backup restore remain untested. |
-| RM118 runtime migration | Artifact fix passed laptop 4/92 overlapping Rust checks. New migration passed 35/35 Kleis and 21 new Python checks; existing 44/28 Python gates passed in delivery. | Laptop candidate Rust/build/CLI gate passed (2,202 library tests, seven CLI checks). Corrected Python rerun, reviewed migration and actual guest acceptance remain pending. No migration merge claimed. |
-| SU116/HB117 original runtime revision | Merged after its final laptop gate: 43 Python, 23 focused Rust, 2198 full release library tests, release build and seven CLI checks passed; formal provenance above. | Public enrollment subsequently committed; successful public guest boot, fresh-process restart and revoked-run denial remain pending. |
-| SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is confirmed by the developer. |
-| SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement accepted and merged: 214 Python, eleven Rust, release build and seven CLI checks on laptop. Private continuation accepted and merged: 229 Python, 53 focused Rust, release build and seven CLI checks on laptop. | Real SU113 Keycloak acceptance, BR110 inventory and authorized provider publication pending; no enrollment or boot. |
-| SU114 local enrollment permit | Accepted and merged: 253 Python checks across two laptop runs, 60 focused Rust tests, release build and seven compiled CLI checks. | Focused acceptance; deployed SU114 composition and boot remain unclaimed. |
-| SU115 provider checkpoint/journal/full-width owners | Laptop Python, Kleis, focused Rust, release build and CLI gates passed; included in the confirmed merge. | SU115 alone stops at checkpoint/journal; SU116/HB117 now implements publication/boot. Real composed acceptance remains pending. |
-| SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
+| HB117 live acceptance with observation repair | Laptop initial guest exit 42, fresh-process exit 42 with separate consumption, and revoked-run denial all passed. Candidate gate: 2,202 Rust tests, build, seven CLI checks and all Python suites passed. | Repair/evidence commit and PR review next. Boot grant deliberately revoked. Binary packaging, native boot, provider rollback protection and backup restore are separate. |
+| Operator connection/live workflow | Merged at `4587867`; reviewed selection installed with prior tree retained; real public enrollment committed. Existing formal and Python gates passed. | Original failed runs remain retained; live boot gate subsequently passed as above. No identity recreation or routine re-enrollment is needed. |
+| RM118 runtime migration | Merged; two explicit runtime successions preserved the original enrollment and prior attempt history. Latest migration committed at version 4 before successful acceptance. | Credential/issuer rotation and automatic uncertain-outcome recovery remain separate. |
+| SU116/HB117 original runtime revision | Historical merged checkpoint: 43 Python, 23 focused Rust, 2198 full release library tests, build and seven CLI checks passed. | Latest repaired candidate and real execution evidence above supersede the earlier live-acceptance gap. |
+| SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | SU112 alone yields a certificate candidate. Later SU116/HB117 exercised holder-bound evidence, IE110/EP110 publication and real boot. Independent retention remains separate work. Follow-up tooling/documentation merge is confirmed by the developer. |
+| SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement accepted and merged: 214 Python, eleven Rust, release build and seven CLI checks on laptop. Private continuation accepted and merged: 229 Python, 53 focused Rust, release build and seven CLI checks on laptop. | The SU113 slice alone stopped before enrollment/boot. Later SU116/HB117 live acceptance exercised the configured continuation, BR110 inventory and authorized publication. |
+| SU114 local enrollment permit | Accepted and merged: 253 Python checks across two laptop runs, 60 focused Rust tests, release build and seven compiled CLI checks. | Focused slice evidence; later SU116/HB117 live acceptance exercised the signed local permit and boot composition. |
+| SU115 provider checkpoint/journal/full-width owners | Laptop Python, Kleis, focused Rust, release build and CLI gates passed; included in the confirmed merge. | SU115 alone stops at checkpoint/journal; SU116/HB117 now implements publication/boot. Real composed enrollment/boot/restart/revocation acceptance has now passed. |
+| SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. Later SU112/SU116/HB117 supplied issuance, hosted enrollment and accepted boot; production registration remains outside this profile. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; historical full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
 | BR110 hosted readiness | Accepted and merged; detailed evidence [below](#br110). | Missing production suppliers keep the diagnostic `not_ready`. |
@@ -464,9 +600,9 @@ Python crypto state. Embedded Python source loading is checked outside the check
 The gate contains nine focused Rust tests, a release build and six compiled CLI
 checks **for the developer laptop**. None was executed in delivery. New real
 Keycloak/issuer composition, independent storage/rollback acceptance, a new full
-Rust suite and performance measurements remain pending. The subsequent laptop
+Rust suite and performance measurements were pending at that delivery checkpoint. The subsequent laptop
 run below passed the repaired Python and compiled gates. The model's
-complete selected-provider/IE110 final-intent refinement is also still pending;
+complete selected-provider/IE110 final-intent refinement was also pending then;
 a retained certificate candidate is not enrollment authority. Merge was subsequently
 confirmed by the developer after the repaired laptop gates passed.
 
@@ -525,7 +661,8 @@ issuance; no repeated login fallback exists.
 
 The developer subsequently passed all 214 Python checks, eleven focused Rust tests,
 a release build and seven compiled CLI checks and confirmed merge to `main`.
-Real deployed-Keycloak SU113 acceptance remains pending. That revision inspected
+Real deployed-Keycloak acceptance was pending at the SU113 checkpoint; the
+later SU116 live run completed enrollment. That revision inspected
 the private proposal inside Python and returned only a status to Rust. The next
 boundary is implemented below; historical SU112 acceptance is unchanged.
 
@@ -547,8 +684,9 @@ compatibility is checked, not execution under that version in delivery.
 tests, a release build and seven CLI checks. Cross-process tests cover fragmentation,
 EOF/tails, child failure and deadline termination. The developer subsequently passed all 229 Python checks, all 53 focused Rust
 tests, the release build and seven compiled CLI checks on macOS and confirmed
-merge to main. The build reported 433 warnings. Real SU113 Keycloak acceptance
-remains pending; no full Rust suite or performance improvement is claimed.
+merge to main. The build reported 433 warnings. Real Keycloak acceptance was
+pending at that checkpoint and was later exercised by SU116 live enrollment;
+no full Rust suite or performance improvement belongs to this slice.
 The unchanged Kleis pair retains its prior 124 positive/124 hostile laptop evidence.
 
 Run [the continuation gate](../SETUP.md#private-rust-continuation). Hosted Linux and
@@ -967,8 +1105,9 @@ Kleis-first task; live/boot admission and native bootstrap retain their prerequi
 > Historical checkpoint, superseded by the successful ten-case laptop run below.
 
 The laptop compiled the LK110 additions and passed the full library suite:
-**2080 passed, 0 failed, 22 ignored in 412.20s**. The combined real witness is still
-pending. Both disposable containers started, but realm readiness failed with TLS
+**2080 passed, 0 failed, 22 ignored in 412.20s**. The combined real witness was
+pending at this checkpoint (the later ten-case run passed). Both disposable
+containers started, but realm readiness failed with TLS
 verification code 85 (missing Authority Key Identifier).
 
 The lab generator now explicitly supplies Subject Key Identifier and Authority
@@ -1364,7 +1503,8 @@ All 24 permit cases passed on Linux after the correction, including a run with
 an explicitly aliased `TMPDIR`. The current composed Python gate contains 253
 checks (229 existing + 24 permit). The 229 preceding checks were not rerun for
 this fixture-only repair; they passed in the supplied laptop log. The subsequent macOS rerun and Rust results below supersede those pending checks.
-Deployed-Keycloak SU114 acceptance remains unclaimed.
+That fixture repair alone did not establish deployed-Keycloak SU114 acceptance;
+the later live enrollment exercised its signed local permit.
 
 ### SU114 laptop acceptance and merge
 
@@ -1403,7 +1543,8 @@ The gate tests models of trusted suppliers, not TLS/OS correctness or boot compl
 The subsequent laptop SU115 gate passed all 356 Python checks, 68/68 formal
 witnesses, 75 focused Rust checks, the release build and 11 CLI checks. SU115 is
 now included in the confirmed merge. The final HB117 full-suite result is above;
-real SU116/HB117 enrollment and public boot acceptance remain pending.
+real SU116/HB117 enrollment and public boot acceptance subsequently passed
+([accepted evidence](#hb117-live-accepted)).
 [Runbook](../SETUP.md#provider-checkpoint) and
 [remaining end-to-end acceptance](../SETUP.md#hosted-boot-critical-path).
 

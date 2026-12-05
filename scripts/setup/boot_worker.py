@@ -153,10 +153,16 @@ class Session:
                 ep.need(r['status']==('boot_consumed' if op==2 else 'boot_current') and ep.canonical(r['ticket'])==ep.canonical(self.ticket))
                 ep.uint(r['observed'],1);ep.uint(r['until'],1);now=self.check()
                 ep.need(r['observed']<=now<r['until']<=min(r['observed']+5,self.until))
-                self.cached=(time.monotonic()+0.25,min(r['until'],now+1))
+                # Cache reuse has its own 250 ms monotonic bound. Keep the
+                # provider's original expiry on the pipe: floor(wall)+1 can
+                # expire during this final check or before Rust receives it.
+                # Reusing a cache entry never extends either bound.
+                self.cached=(time.monotonic()+0.25,r['until'])
                 if op==2:self.phase='consumed';w.write_new(self.attempt/'consumed.json',ep.canonical(r));w.sync_dir(self.attempt)
         else:raise ep.Refused('pipe_operation')
-        return raw+struct.pack('<2Q',self.check(),min(self.until,self.cached[1] if op!=1 else r['until']))
+        observed=self.check();until=min(self.until,self.cached[1] if op!=1 else r['until'])
+        ep.need(observed<until,'boot_observation_expired')
+        return raw+struct.pack('<2Q',observed,until)
     def __del__(self):
         self.close()
     def close(self):

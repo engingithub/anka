@@ -4,18 +4,22 @@
 
 Keycloak remains an externally administered identity source. Hosted boot does not create realms, users, clients or keys, and it does not repeatedly request a personal login. The separate Anka provider grants and consumes machine boot authority.
 
-SU116/HB117 and the operator-selection/provider-trust connection are merged to
-`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
-see [current evidence](../../docs/ACCEPTANCE.md#hosted-live-connection).
-Instance 02’s connection is installed and real enrollment committed. The first
-boot reserved attempt 1 but stopped before consumption. The read-only artifact
-repair passed laptop validation: four new regressions and all 92 artifact-module
-checks (overlapping counts). RM118 now implements reviewed runtime migration;
-its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
-repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
-original executable and retained state; do not repeat enrollment or the live runner.
-**Real public hosted boot, fresh-process restart and revoked-run denial remain
-pending.** Follow [the runtime-migration runbook](../../SETUP.md#runtime-migration).
+**Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
+initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,
+and denied boot after revocation. The selected runtime is the observation-repair
+candidate; explicit migration committed at version 4 while preserving enrollment
+and prior attempt history. Its full Rust gate passed 2,202 tests (22 ignored),
+the build and seven CLI checks; all Python suites passed. The issuer, Keycloak
+administration and compilation are not ordinary boot actions.
+
+Boot permission is deliberately revoked after acceptance. Preserve the three
+runtime executables, instance-02 state, earlier failed reports, and
+`target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
+were previously merged; commit/PR/merge of the observation repair remains pending.
+See [accepted evidence](../../docs/ACCEPTANCE.md#hb117-live-accepted) and
+[post-acceptance operation](../../SETUP.md#hosted-boot-accepted).
+Binary distribution/service packaging, stronger provider rollback protection,
+native/FPGA boot and the full backup restore drill remain separate work.
 Earlier slice-specific acceptance and limitations below are historical.
 
 `anka keycloak-preflight --config FILE` checks a certificate-bound access token
@@ -36,7 +40,7 @@ The browser setup lab is distinct from this KC110 lab. Its new
 part of boot or preflight. It configures the holder/resource clients and selected
 credential CA in the existing browser realm. It does not reset or upgrade the
 separate KC110/LK110 containers. Upgrade apply/status passed on the laptop. Public
-enrollment subsequently committed; successful public boot acceptance remains pending.
+enrollment subsequently committed; public boot, fresh-process restart and revoked-run denial subsequently passed.
 
 ## Acceptance status
 
@@ -525,8 +529,9 @@ administrator or enable live/boot admission. See the
 > Historical checkpoint, superseded by the successful ten-case laptop run below.
 
 The laptop compiled the LK110 additions and passed the full library suite:
-**2080 passed, 0 failed, 22 ignored in 412.20s**. The combined real witness is still
-pending. Both disposable containers started, but realm readiness failed with TLS
+**2080 passed, 0 failed, 22 ignored in 412.20s**. The combined real witness was
+pending at this checkpoint (the later ten-case run passed). Both disposable
+containers started, but realm readiness failed with TLS
 verification code 85 (missing Authority Key Identifier).
 
 The lab generator now explicitly supplies Subject Key Identifier and Authority
@@ -677,8 +682,8 @@ The laptop passed eight EP110 Rust tests and four compiled CLI checks. The
 [input workflow](../../ENROLLMENT_PROVIDER.md#identity-inputs) adds 20 local tests
 (136 Python checks total) for private bundle preparation and optional ordinary-client
 verification. It never provisions Keycloak or supplies enrollment/boot authority.
-Real EP110 enrollment-path Keycloak acceptance and independent provider deployment
-remain pending.
+The separate EP110 three-holder Keycloak acceptance and independent provider
+deployment remain pending; the normal SU116/HB117 live workflow passed.
 
 ## User setup versus developer acceptance
 
@@ -693,8 +698,8 @@ The three-identity acceptance runner remains developer tooling and is not the wa
 other users will install or boot Anka64. [SU111](../../KEYCLOAK_DEPLOYMENT.md)
 now supplies root-installed hosted deployment selection and `anka setup login`
 through the system browser with PKCE. It reports `authenticated_not_enrolled`,
-discards tokens and grants no authority. Credential issuance and production
-registration remain pending. Setup and boot never administer Keycloak.
+discards tokens and grants no authority. SU112 subsequently accepted credential issuance. Production
+registration remains separate work. Setup and boot never administer Keycloak.
 
 For a separate local browser-login Podman lab, use the explicit operator helper
 and [local Keycloak instructions](../../KEYCLOAK_DEPLOYMENT.md#local-podman). This provisions
@@ -715,7 +720,7 @@ All nine [real existing-Keycloak/issuer cases](../../docs/ACCEPTANCE.md#su112-re
 passed on the laptop after the 125-check Python gate. The completed issuer instance
 has issue/read permissions revoked; preserve its state. At that checkpoint the next boundary was authenticated local enrollment approval,
 BR110 inventory and EP110 publication. SU116/HB117 now connects those mechanisms;
-real composed acceptance is still pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
+real composed enrollment/boot/restart/revocation acceptance has now passed. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
 
 
 ## Current setup/enrollment integration

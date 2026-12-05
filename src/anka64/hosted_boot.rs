@@ -37,7 +37,11 @@ impl DurableRecord<Id> for ReservedRecord{
  fn commit(&mut self,_:Id,_:Id,_:&State,_:&State)->Result<(),ap::Error>{Err(ap::Error::Authority)}
 }
 struct Live{pipe:ipc::Pipe,consumed:bool}
-impl Live{fn current(&mut self,force:bool)->Result<(u64,u64),String>{self.pipe.call(if !self.consumed{1}else if force{4}else{3})}}
+impl Live{fn current(&mut self,force:bool)->Result<(u64,u64),String>{
+ let result=self.pipe.call(if !self.consumed{1}else if force{4}else{3});
+ if let Err(reason)=&result{let detail:String=reason.chars().take(512).collect();eprintln!("Hosted boot authority observation refused ({detail:?}).");}
+ result
+}}
 #[derive(Clone)]struct Proof{config:Arc<Config>,live:Arc<Mutex<Live>>,active:Option<BootIdentity>,admission:Option<(u64,u64,std::time::Instant)>}
 impl Proof{
  fn current(&self,force:bool)->Option<(u64,u64)>{self.live.try_lock().ok()?.current(force).ok()}
