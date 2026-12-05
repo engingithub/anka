@@ -1,24 +1,28 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Merged status, 2026-12-05:** SU116 connects live enrollment publication; HB117
-connects enrolled-machine authentication, independently retained one-use attempts,
-and the public `anka boot` command to fresh Kernel guest download and execution.
-The developer confirmed merge after the laptop gate passed: 2,198 release library
-tests, zero failures, 22 ignored, plus focused Rust, Python and compiled CLI checks.
-**Real public hosted boot, fresh-process restart and revocation acceptance remain
-pending.** Implementation and regression acceptance do not establish that real run.
-The authoritative commands and limitations are in [SETUP.md](SETUP.md#hosted-boot-runbook),
-and evidence is in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md#hb117-delivery).
-**Local deployment prerequisite (2026-12-05):** the supplied browser-lab export
-and startup configuration lacked the holder/resource clients and client-certificate
-trust needed by SU116. An explicit [operator upgrade](KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
-now prepares those settings while preserving the existing realm/database. It stays
-outside setup/boot; no Kernel, identity width, authority or Kleis contract changes
-are made by this delivery. Python regression checks passed; real Podman and public
-boot acceptance still require the developer's run.
+**Current checkpoint, 2026-12-05:** the connection is installed and real public
+enrollment committed. The first boot stopped with provider version 2, serial 1,
+zero consumed attempts and a reserved slot. No guest completion was reported.
+The read-only artifact opener repair passed the laptop's four new Rust regressions
+and all 92 artifact-module tests; these counts overlap. RM118 now implements
+reviewed runtime migration with retained identity and attempt history. Its 35
+positive Kleis witnesses and 35 hostile disproofs passed. The laptop candidate
+Rust/CLI gate passed (2,202 library tests, 22 ignored); the Python clock-fixture
+repair needs a laptop rerun. Real boot/restart/revocation remains pending. Preserve the
+original executable, all instance-02 state and the failed live-run directory.
+See [the migration runbook](SETUP.md#runtime-migration) and
+[current evidence](docs/ACCEPTANCE.md#runtime-migration).
 
-Earlier checkpoint sections retain their historical scope; their refusal/pending
-statements describe those earlier revisions, not the new public boot implementation.
+SU116/HB117 and the operator connection are merged at `4587867`. The laptop passed
+28 operator Python checks and the earlier 44 hosted-boot checks (overlapping).
+The earlier full Rust checkpoint remains 2,198 passing release library tests,
+zero failures and 22 ignored. These earlier results do not validate the new build.
+Keycloak upgrade apply/status and backup integrity verification passed; the full
+restore drill remains untested. Keycloak administration is an external operator
+prerequisite, never a boot or runtime-migration action.
+
+Earlier checkpoint sections retain their historical scope. Their pending/next
+statements describe those earlier revisions unless explicitly updated below.
 
 ## 1. Project Purpose
 
@@ -1714,7 +1718,13 @@ Both are exactly the class of bugs that self-hosting is designed to find: code p
 
 # 18. Current Implementation Facts
 
-**Current status (2026-11-28):** Phase 10.8 and the earlier stored live-launch
+The SU116/HB117 runtime and operator connection are merged. The latest laptop
+Python and existing Kleis gates passed; instance 02 is now installed and enrolled.
+First boot stopped at reserved attempt 1. The artifact repair passed laptop tests;
+reviewed runtime migration and fresh boot acceptance are next. [Current evidence](docs/ACCEPTANCE.md#hosted-live-connection) distinguishes
+these results from the historical foundation and runtime checkpoints below.
+
+**Historical foundation checkpoint (2026-11-28):** Phase 10.8 and the earlier stored live-launch
 milestone are accepted and merged. RR110's bounded independent guest/service
 restart is now accepted on the developer Mac: **14 focused tests in 4.21s** and
 its separately selected **real CC2/typed-socket/NIC/file witness in 92.13s**.
@@ -1749,8 +1759,8 @@ user confirmation (2026-12-01).
 The latest full release library suite passed **2,198 tests, 0 failed, 22 ignored
 in 271.53s**. SU115–HB117 is merged: provider checkpoints, exact live enrollment
 publication, full-width boot identity and current one-use machine admission are
-connected. Real public enrollment/boot/restart/revocation acceptance remains pending;
-see [current evidence](docs/ACCEPTANCE.md#hb117-delivery). Earlier IE110 inspection
+connected. Real public enrollment committed; successful boot/restart/revocation remains pending;
+see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection). Earlier IE110 inspection
 and [LK110 guest/file acceptance](docs/ACCEPTANCE.md#lk110-laptop-acceptance) remain
 separate historical results, not acceptance of the new public boot command.
 
@@ -6690,3 +6700,66 @@ recreates identities or retries an uncertain mutation. Ordinary boot remains the
 existing browser-free machine path and needs no issuer service. These operator
 modules are not embedded runtime suppliers; no runtime or Kleis transition changed.
 [Commands and failure handling](SETUP.md#existing-02-live-workflow).
+
+
+This operator workflow merged to `main` (`4587867`). Subsequently the laptop
+passed 28 operator checks, installed the reviewed connection and committed public
+enrollment. First boot stopped at reserved attempt 1, before consumption. Continue
+with [RM118](SETUP.md#runtime-migration), preserving that history. Actual successful
+boot/restart/revocation and backup restore remain untested; see
+[the current acceptance record](docs/ACCEPTANCE.md#runtime-migration).
+
+
+### Read-only selection review before first live run (2026-12-05)
+
+The laptop reconfirmed the staged/installed selection mismatch and absence of the
+live-run report directory. The operator connection now provides `review`: a
+read-only comparison of file paths, hashes and sizes, including explicit handling
+of installed permit/revocation files. A matching selection preserves them; a
+reviewed replacement retains the old tree and does not migrate its permission
+files into the new active selection. No file contents or secrets are printed.
+
+The report rechecks its inputs but is not an approval token; activation retains its
+existing exact-fingerprint check. It creates no identities, changes no selections,
+contacts no services and grants no authority. This is operator tooling only: no
+new Kernel, embedded worker or Kleis transition. See the
+[runbook](SETUP.md#existing-02-live-workflow) and
+[delivery evidence](docs/ACCEPTANCE.md#selection-review). Actual public boot and
+restore-drill evidence remain pending.
+
+<a id="runtime-migration"></a>
+### RM118: runtime succession without replacing enrollment (2026-12-05)
+
+The enrollment draft's runtime digest is an immutable origin. A migrated root-owned
+Boot descriptor optionally carries `runtime_migration`: the origin and immediate
+predecessor/successor digests, exact enrolled-record/policy/lane/tree hashes, and
+expected authority version, serial and consumed count. Legacy descriptors still
+require the original runtime. Migrated descriptors require the same enrollment
+origin/record and the actual candidate digest, then current provider authorization
+for the full new descriptor. A mutable draft or saved migration receipt is never
+an authorization source.
+
+The provider's root-authenticated `boot-migrate` transition requires the exact
+active predecessor at its current version, unchanged images/record and no reserved
+slot. Provider startup must explicitly fence a pending slot first. One SQLite
+commit retains the old lane and migration binding, advances the version, and
+installs the fresh finite grant without resetting serials or consumed counters.
+A revoked predecessor is refused. An expired unrevoked predecessor still requires
+explicit new authority. Plain `boot-grant` cannot change an existing runtime and
+bypass migration history. Retired nonces/incarnations cannot be reused.
+
+The host helper stages a private plan and snapshots; the existing privileged
+installer requires the observed Boot-tree hash and retains the old tree. A separate
+owner invocation authorizes the reviewed plan once. Durable started/completed
+journals prevent automatic replay after missing replies or failed boot acceptance.
+History is bounded to 16 entries, never silently pruned. Whole-provider rollback,
+identity/credential rotation and automatic uncertain-outcome recovery remain outside
+this contract. The grant has a fresh explicit budget; spent predecessor work and
+attempt history remain retained.
+
+`runtime_policy.py` is embedded alongside the supervised boot worker. IPC framing,
+full-width identity and Kernel admission remain unchanged. The ordinary command
+now reports bounded, escaped failure detail with phase context where available.
+The host helper and administrative action do not run during ordinary boot. Use
+[the runbook](SETUP.md#runtime-migration) and
+[validation evidence](docs/ACCEPTANCE.md#runtime-migration).

@@ -4,6 +4,16 @@
 **Author:** Codex, following discussion with Engin Atik
 **Status:** Provisional engineering assessment, not an accepted architecture change
 
+**Subsequent integration update (December 5):** the operator connection merged at
+`4587867`, was explicitly installed, and public enrollment committed. First boot
+stopped before consumption with serial 1 reserved. The immutable-image opener
+repair passed laptop Rust tests (four new regressions and 92 module checks,
+overlapping). RM118 now implements reviewed runtime migration; its candidate
+build and real boot/restart/revocation acceptance remain pending. See
+[current evidence](../ACCEPTANCE.md#runtime-migration). The assessment and source
+basis below remain the original snapshot; this addendum does not revise its
+security or FPGA conclusions. No performance result is implied.
+
 ## Judgment
 
 Anka64 has a defensible boot-security core, surrounded by more hosted orchestration than we have demonstrated is necessary. Some current steps protect essential properties. Others arise from composing separately developed reference implementations and acceptance mechanisms. We should not presume that every hosted step belongs in the eventual native machine.
@@ -16,7 +26,7 @@ This assessment may change with execution evidence, measurements, threat-model d
 
 The developer confirmed that the hosted implementation and subsequent documentation update were merged to main. Reported laptop validation includes 2,198 passing release library tests, zero failures and 22 ignored tests, plus 23 focused Rust tests, 43 Python checks, a successful release binary build and seven compiled CLI checks. These counts overlap and must not be added.
 
-Successful real SU116/HB117 enrollment, public hosted boot, fresh-process restart and revoked-run denial have not yet been reported. Earlier real Keycloak, issuer and guest/file witnesses remain separate evidence.
+At the original assessment, real SU116/HB117 enrollment and public boot acceptance had not been reported. Enrollment subsequently committed; successful public boot, fresh-process restart and revoked-run denial remain unreported. Earlier real Keycloak, issuer and guest/file witnesses remain separate evidence.
 
 This assessment examines the supplied source snapshot, particularly the public Rust boot path, Python boot worker, provider boot transitions, private IPC and loopback storage transport. It is not a complete security audit, a hardware implementation study or a performance benchmark. No source was changed and no Rust compilation or tests were run for this assessment.
 

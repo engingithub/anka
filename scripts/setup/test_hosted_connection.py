@@ -3,6 +3,7 @@
 import argparse
 import copy
 import json
+import io
 import os
 from pathlib import Path
 import socket
@@ -13,7 +14,7 @@ import tempfile
 import threading
 import time
 import unittest
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stdout
 from unittest.mock import patch
 import test_provider_lab as fixture
 import hosted_connection as target
@@ -158,12 +159,98 @@ class Checks(fixture.Checks):
         self.assertEqual(denied,[True])
         self.assert_sources_unchanged()
 
+    def test_connection_review_cli_uses_real_bundle_without_network_or_mutation(self):
+        self.stage()
+        self.selected.mkdir(mode=0o700)
+        w.write_new(self.selected/'issuer.json',b'previous issuer selection')
+        before=selection.tree(self.selected,True)
+        with patch.object(sys,'argv',['hosted_connection.py','review','--directory',str(self.output)]), \
+             patch.object(socket,'create_connection',side_effect=AssertionError('network called')), \
+             patch.object(selection,'activate',side_effect=AssertionError('activation called')):
+            stream=io.StringIO()
+            with redirect_stdout(stream):self.assertEqual(target.main(),0)
+        result=json.loads(stream.getvalue())
+        self.assertEqual(result['disposition'],'replace')
+        self.assertEqual(result['installed_sha256'],selection.fingerprint(before))
+        self.assertEqual(result['staged_sha256'],target.load(self.output)[0]['selection'])
+        self.assertEqual(result['permit_handling'],'no_existing_permit_files')
+        self.assertFalse(any(result[k] for k in ('service_contacted','identity_created','selection_changed','permission_granted','boot_attempted')))
+        self.assertNotIn('previous issuer selection',stream.getvalue())
+        self.assertNotIn('existing-resource-secret',stream.getvalue())
+        self.assertEqual(selection.tree(self.selected,True),before)
+        self.assertEqual(self.request_count,0);self.assert_sources_unchanged()
+
     def test_connection_source_symlink_and_world_readable_secret_rejected(self):
         secret=self.kc/'enrollment-upgrade/resource.secret';secret.chmod(0o644)
         with self.assertRaises(Exception):self.stage()
         secret.chmod(0o600);original=secret.with_name('original');secret.rename(original);secret.symlink_to(original)
         with self.assertRaises(Exception):self.stage()
         self.assertFalse(self.output.exists())
+
+
+class SelectionReviewChecks(unittest.TestCase):
+    def setUp(self):
+        td=tempfile.TemporaryDirectory();self.addCleanup(td.cleanup)
+        self.root=Path(td.name).resolve();self.destination=self.root/'installed'
+        def trusted(path):
+            self.assertEqual(path,path.resolve(strict=True))
+            self.assertFalse(path.stat().st_mode & 0o022)
+        patcher=patch.object(selection.login,'trusted_path',side_effect=trusted)
+        patcher.start();self.addCleanup(patcher.stop)
+
+    def put(self,name,raw):
+        path=self.destination/name;path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+        w.write_new(path,raw)
+
+    def test_review_absent_does_not_create_selection(self):
+        r=selection.review(self.destination,{'issuer.json':b'new'})
+        self.assertEqual(r['disposition'],'install');self.assertIsNone(r['installed_sha256'])
+        self.assertFalse(r['expected_installed_sha256_required'])
+        self.assertEqual(r['changes'][0]['change'],'added')
+        self.assertFalse(self.destination.exists())
+
+    def test_review_differences_have_hashes_and_sizes_but_no_contents(self):
+        self.put('issuer.json',b'old-secret');self.put('removed.json',b'removed-secret')
+        self.put('same.pem',b'unchanged')
+        before={p:(p.read_bytes(),w.stamp(p.stat())) for p in self.destination.iterdir()}
+        r=selection.review(self.destination,{'issuer.json':b'new-secret','added.json':b'added-secret','same.pem':b'unchanged'})
+        self.assertEqual([(x['path'],x['change']) for x in r['changes']],
+                         [('added.json','added'),('issuer.json','modified'),('removed.json','removed')])
+        self.assertEqual(r['unchanged_files'],1);self.assertTrue(r['retained_previous_tree'])
+        self.assertTrue(r['expected_installed_sha256_required'])
+        self.assertEqual(r['changes'][1]['installed'],dict(sha256=w.digest(b'old-secret'),bytes=10))
+        self.assertNotIn('secret',json.dumps(r))
+        self.assertEqual(before,{p:(p.read_bytes(),w.stamp(p.stat())) for p in self.destination.iterdir()})
+
+    def test_review_matching_selection_preserves_permit_and_revocation(self):
+        files={'issuer.json':b'same'};self.put('issuer.json',b'same')
+        for name in target.EXTRA_PERMIT:self.put(name,b'permission or revocation')
+        r=selection.review(self.destination,files,target.EXTRA_PERMIT)
+        self.assertEqual(r['disposition'],'preserve');self.assertEqual(r['changes'],[])
+        self.assertEqual(r['preserved_extra_files'],sorted(target.EXTRA_PERMIT))
+        self.assertEqual(r['resulting_sha256'],r['installed_sha256'])
+        self.assertNotEqual(r['resulting_sha256'],r['staged_sha256'])
+        self.assertFalse(r['expected_installed_sha256_required'])
+
+    def test_review_replacement_discloses_permit_removal_without_reactivating(self):
+        self.put('issuer.json',b'old');self.put('handoff/enrollment-permit/revoked',b'revoked')
+        r=selection.review(self.destination,{'issuer.json':b'new'},target.EXTRA_PERMIT)
+        self.assertEqual(r['disposition'],'replace');self.assertTrue(r['retained_previous_tree'])
+        self.assertEqual(r['changes'][0]['path'],'handoff/enrollment-permit/revoked')
+        self.assertEqual(r['changes'][0]['change'],'removed')
+        self.assertEqual((self.destination/'handoff/enrollment-permit/revoked').read_bytes(),b'revoked')
+
+    def test_review_refuses_symlinks_and_unsupported_empty_files(self):
+        self.put('issuer.json',b'old');(self.destination/'alias').symlink_to(self.destination/'issuer.json')
+        with self.assertRaises(selection.Stopped):selection.review(self.destination,{'issuer.json':b'new'})
+        (self.destination/'alias').unlink();self.put('empty',b'')
+        with self.assertRaises(selection.Stopped):selection.review(self.destination,{'issuer.json':b'new'})
+
+    def test_review_refuses_changed_installed_snapshot(self):
+        self.put('issuer.json',b'old')
+        with patch.object(selection,'tree',side_effect=[{'issuer.json':b'old'},{'issuer.json':b'changed'}]):
+            with self.assertRaisesRegex(selection.Stopped,'changed during review'):
+                selection.review(self.destination,{'issuer.json':b'new'})
 
 
 class WorkflowChecks(unittest.TestCase):
@@ -245,16 +332,27 @@ class WorkflowChecks(unittest.TestCase):
             self.assertEqual(argv[argv.index('--database')+1],'/provider/authority.db')
 
     def test_cli_help_and_missing_inputs_work_outside_checkout(self):
-        for name in ('hosted_connection.py','hosted_live.py'):
-            script=Path(__file__).resolve().parent/name
-            for args,expected in ((['--help'],0),(['status'] if name=='hosted_connection.py' else ['preflight'],1)):
-                cp=subprocess.run([sys.executable,'-B',str(script),*args],cwd='/tmp',capture_output=True,timeout=15)
-                self.assertEqual(cp.returncode,expected,cp.stderr)
-                self.assertNotIn(b'Traceback',cp.stderr)
+        # A different cwd does not change these tools' repository-based defaults.
+        # Always select an absent fixture, even on a prepared operator laptop.
+        with tempfile.TemporaryDirectory(prefix='anka missing connection ') as td:
+            outside=Path(td).resolve();missing=outside/'absent-connection'
+            cases=(('hosted_connection.py', ['status','--repo',str(outside),'--directory',str(missing)]),
+                   ('hosted_connection.py', ['review','--repo',str(outside),'--directory',str(missing)]),
+                   ('hosted_live.py', ['preflight','--connection',str(missing)]))
+            for name,args in cases:
+                script=Path(__file__).resolve().parent/name
+                for argv,expected in ((['--help'],0),(args,1)):
+                    with self.subTest(script=name,args=argv):
+                        cp=subprocess.run([sys.executable,'-B',str(script),*argv],cwd=str(outside),
+                                          capture_output=True,timeout=15)
+                        self.assertEqual(cp.returncode,expected,cp.stderr)
+                        self.assertNotIn(b'Traceback',cp.stderr)
+            self.assertEqual(list(outside.iterdir()),[])
 
 
 if __name__=='__main__':
     os.umask(0o077)
     suite=unittest.TestSuite(Checks(n) for n in Checks.__dict__ if n.startswith('test_connection_'))
     suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(WorkflowChecks))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(SelectionReviewChecks))
     raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())

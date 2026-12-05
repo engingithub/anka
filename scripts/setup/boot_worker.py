@@ -16,6 +16,7 @@ import time
 import hosted as w
 import login
 import common as ep
+import runtime_policy
 
 PROFILE='anka-hosted-boot-v1'
 MANIFEST=('anchor','installation','artifact','generation','role','profile','size','image','metadata','dependencies','provenance')
@@ -24,9 +25,13 @@ def root():
     return Path('/Library/Application Support/Anka64/Boot' if sys.platform=='darwin' else '/etc/anka64/boot')
 
 def validate(p):
-    ep.exact(p,{'schema','profile','record','runtime','selection','address','hostname','port','ca','bootstrap','target','dependencies'})
+    ep.exact(p,{'schema','profile','record','runtime','selection','address','hostname','port','ca','bootstrap','target','dependencies'} |
+             ({'runtime_migration'} if 'runtime_migration' in p else set()))
     ep.need(type(p['schema']) is int and p['schema']==1 and p['profile']==PROFILE)
     ep.record(p['record']);ep.digest(p['runtime']);sel=p['selection']
+    if 'runtime_migration' in p:
+        m=runtime_policy.validate(p['runtime_migration'])
+        ep.need(m['next']==p['runtime'] and m['record']==ep.hash_value(p['record']),'runtime_migration_binding')
     ep.exact(sel,{'installation','bootstrap','issuer','provider','endpoint','epoch','client_domain','provider_domain'})
     for k in set(sel)-{'epoch'}:ep.digest(sel[k])
     ep.uint(sel['epoch'],1);ep.need(sel['client_domain']!=sel['provider_domain'])
@@ -56,7 +61,8 @@ class Session:
         path=root()/'boot.json';login.trusted_path(path);self.profile=validate(ep.parse(self.keep(path,False)))
         p=self.profile;self.root_mark=w.stamp(root().stat())
         ep.need(w.digest(self.keep(runtime,False,w.MAX_FILE))==p['runtime'],'runtime_changed')
-        draft=ep.parse(self.keep(directory/'installation.json'));ep.need(draft['installation_id']==p['record']['installation'] and draft['runtime_sha256']==p['runtime'])
+        draft=ep.parse(self.keep(directory/'installation.json'));ep.need(draft['installation_id']==p['record']['installation'])
+        runtime_policy.selected(p,draft['runtime_sha256'])
         receipt=ep.parse(self.keep(directory/'enrollment.receipt'));ep.need(receipt['record']==p['record'] and receipt['selection']==p['selection'])
         candidate=ep.parse(self.keep(directory/'holder.candidate'));cert=candidate['certificate'].encode('ascii')
         ep.need(w.digest(ssl.PEM_cert_to_DER_cert(cert.decode('ascii')))==p['record']['credential'],'holder_binding')

@@ -1,16 +1,202 @@
 # Installing and booting Anka64
 
+<a id="runtime-migration"></a>
+## Continue the enrolled laptop: reviewed runtime migration — RM118
+
+**Current evidence, December 5:** the reviewed connection is installed and public
+enrollment committed. The first boot stopped at provider version 2, serial 1,
+zero consumed attempts, slot `reserved`. No guest completion was reported.
+The immutable-image opener repair subsequently passed laptop validation: four new
+Rust regressions and all 92 artifact-module tests (the four are included in 92).
+RM118 now implements the explicit runtime change needed to use that repair.
+Its candidate Rust/build/CLI gate passed on the laptop: 2,202 library tests, zero
+failures, 22 ignored, and seven CLI checks. The Python gate stopped at a fixture
+clock mismatch; apply the test-only correction and rerun `--python-only` before
+activation. The remaining Python suites were not reached in that laptop run.
+Real boot acceptance remains pending. No Rust rebuild is needed for this correction.
+
+Preserve `target/release/anka`, `target/setup-enroll-02`, `target/setup-provider-02`,
+`target/setup-issuer-02`, `target/keycloak-login-01`, `target/hosted-connection-02`,
+`target/hosted-live-02` and all installed/retired selections. Do not rerun enrollment,
+clear journals, reset the database, edit runtime hashes, make installed images
+writable, or boot under sudo. Keycloak upgrade apply/status and backup integrity
+passed; the full restore drill remains untested.
+
+The original executable remains pinned by the original enrollment draft and
+connection. Migration selects a separate executable for **boot only**, preserving
+the installation ID, person, keys, certificate, receipt, images and original draft.
+The root-owned Boot selection records the exact predecessor and successor; a
+separate provider authorization binds the new runtime and complete boot policy.
+The embedded worker still checks the actual executable digest and current grant.
+The issuer and Keycloak are not contacted by this continuation.
+
+### 1. Validate and build on the laptop
+
+**For the supplied passing RM118 Rust log:** apply the clock-fixture correction,
+then rerun only the Python gate. The existing candidate remains valid; do not
+repeat the Rust build for this test/documentation-only follow-up. The complete
+commands below remain the reproducible build procedure for a fresh checkout.
+
+Run from `/Users/enginatik/git/cee/anka` after applying the changed files:
+
+```bash
+bash scripts/check-anka110-runtime-migration.sh --python-only
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-runtime-migration --timeout 1800
+bash scripts/check-anka110-runtime-migration.sh --rust
+```
+
+The Python command runs the new provider/operator checks and the existing hosted
+boot and connection gates. These use temporary fixtures, not laptop identities.
+The formal pair has 35 positive witnesses and 35 explicitly disproved hostile
+claims. The Rust command runs the focused and full release library tests, builds
+`anka` and runs seven compiled CLI checks. It fixes `CARGO_TARGET_DIR` to
+`target/hosted-runtime-build`, leaving the enrolled `target/release/anka` untouched.
+Do not use the older hosted-boot `--rust` command here: it builds in the normal target.
+Stop if any gate fails. These commands install nothing and grant no permission.
+
+### 2. Restart only the existing provider
+
+If terminals A and B still run the original services, press **Ctrl+C in each** and
+wait for the shell prompts. Save their output if useful; keep all state directories.
+Do not use `kill -9`, delete databases or provision new service identities.
+
+In terminal A, start the updated provider against its existing database:
+
+```bash
+python3 scripts/setup/hosted_live.py serve-provider
+```
+
+Leave it running. This explicit startup fences the old reserved slot, preserving
+serial 1 and consumed count 0. Migration itself refuses a still-reserved slot.
+The old attempt cannot be consumed or retried. **Leave the issuer stopped**;
+normal boot and runtime migration use the already enrolled machine. Do not start
+the live enrollment runner or repeat its preflight for a fresh installation.
+
+### 3. Stage and review the runtime successor
+
+In terminal C:
+
+```bash
+python3 scripts/setup/runtime_migration.py stage \
+  --binary "$PWD/target/hosted-runtime-build/release/anka"
+python3 scripts/setup/runtime_migration.py status
+```
+
+The new private directory is `target/hosted-runtime-03`. Staging creates a plan,
+retained provider/Boot snapshots and an exact copy of the selected images with a
+new boot descriptor. It checks the old grant, enrolled record, original connection,
+identity files and candidate executable. It neither installs nor grants nor boots.
+An existing or partial migration directory is refused and preserved.
+
+Review `plan.json` and `status`: the origin/previous runtime must be the original
+runtime for this first migration; the proposed runtime must be the separately
+built candidate. The provider must show the retained serial/count, with a fenced
+slot. Note the printed **Plan SHA-256** and **Expected installed Boot SHA-256**.
+The latter is a Boot-tree fingerprint, **not** the earlier Enrollment-tree hash
+`7326e374...`. Do not reuse the earlier connection-install hash.
+
+The plan requests a fresh finite boot grant: 3,600 seconds from staging by default,
+100,000 work units and 32 reservations. `--seconds` accepts 60–3,600 at stage time.
+This is new explicit authority; spent work, consumed attempts and old serials are
+not refunded. A revoked predecessor is refused. An expired but unrevoked predecessor
+may be replaced only through this explicit review and fresh authorization.
+
+### 4. Explicitly install, then separately authorize
+
+Use the two hashes just reviewed. These Bash prompts avoid placeholder hashes:
+
+```bash
+read -r -p 'Expected installed Boot SHA-256 from stage/status: ' boot_sha
+sudo /usr/bin/python3 scripts/setup/boot_operator.py install \
+  --source target/hosted-runtime-03/selection \
+  --expected-installed-sha256 "$boot_sha"
+```
+
+Require the installer to succeed before proceeding. It retains the old Boot tree
+under a reported `.retired-...` sibling. Installation grants no authority. The
+existing Enrollment and Deployment selections remain unchanged.
+
+```bash
+read -r -p 'Reviewed migration Plan SHA-256: ' plan_sha
+python3 scripts/setup/runtime_migration.py authorize \
+  --expected-plan-sha256 "$plan_sha"
+python3 scripts/setup/runtime_migration.py status
+```
+
+Require `Runtime migration committed` and status showing
+`migration_committed: true`, `authorization_reply_recorded: true`, the exact
+proposed installed hash, unchanged consumed count/serial and no current slot.
+For the observed laptop predecessor, version advances **2 → 3**, serial remains
+**1**, consumed count remains **0**. Any intervening state change is refused.
+The atomic provider commit retains the old fenced lane in `runtime_history`.
+
+Authorization writes a durable started marker before sending its one request.
+A timeout/lost reply never triggers a resend. `status` can reveal a committed
+migration without granting anything; missing completion evidence still blocks
+acceptance. Preserve all journals for inspection rather than clearing markers or
+constructing a replacement plan. The same applies if the grant expires or a step
+fails after installation; no automatic rollback or renewal is performed.
+
+### 5. Run fresh public boot acceptance
+
+Only after the confirmed migration:
+
+```bash
+python3 scripts/setup/runtime_migration.py accept --exercise-revocation
+```
+
+This invokes the candidate's ordinary `boot` command twice in separate processes,
+requires real guest **exit 42**, verifies distinct consumed attempts and unchanged
+images/record, then explicitly revokes permission and requires a denied boot with
+no new consumption. It performs no enrollment or guest/Rust compilation. With the
+reported predecessor and no intervening operations, successful runs consume
+serials **2 and 3**; consumed count becomes **2**. Serial 1 remains fenced history.
+The revocation check intentionally leaves boot permission revoked.
+
+Evidence is written to `target/hosted-runtime-03/acceptance/`, including
+`initial_real_guest.log`, `fresh_host_process_real_guest.log`,
+`revoked_boot_denied_without_execution.log` and `result.json`. The original failed
+`target/hosted-live-02` remains untouched. A started/failed acceptance cannot be
+rerun. Preserve provider/installation state and logs on any failure; improved
+bounded boot diagnostics identify the failing phase when available.
+
+Migration history retains at most 16 predecessors and is never pruned by this
+workflow. Older provider code that does not understand `runtime_history` must not
+be used after migration. The reference SQLite deployment still does not protect
+against whole-provider rollback; identity/issuer rotation, credential renewal and
+automatic recovery from uncertain effects are separate work.
+
+<a id="readonly-artifact-repair"></a>
+### Accepted read-only artifact repair and retained first failure
+
+`ArtifactStore::open_readonly()` formerly requested read/write payload access.
+Root-owned mode-0444 boot images correctly reject that request for an ordinary
+user. The fix requests read-only access for read-only stores and preserves mutable
+store writes. The generic first-failure log is consistent with this defect but
+cannot exclude additional later defects. No file-permission relaxation is needed.
+
+The laptop ran `bash scripts/check-anka110-readonly-artifacts.sh` in the isolated
+`target/hosted-readonly-validation` target: four new tests passed in 0.35s; all 92
+artifact tests passed in 10.62s, with zero failures/ignored. That library-only gate
+did not replace the enrolled executable. No Rust compilation/tests were run in
+delivery. Continue above with the separately built migration candidate.
+
 <a id="hosted-boot-runbook"></a>
-## Current hosted boot workflow — SU116 / HB117
+## Original hosted boot workflow — SU116 / HB117
 
 This delivery connects the ordinary hosted path on Linux and macOS. One live
 setup sign-in can publish the exact enrollment through the selected provider.
 Subsequent `anka boot` uses the machine certificate and key, current local boot
 permission, and an independently retained one-use attempt. It does not open a
-browser, administer Keycloak, or invoke CC2. **The implementation is merged to
-`main`; laptop Python, focused Rust, full release library, release build and CLI
-checks passed. Real public enrollment/boot/restart/revocation acceptance remains
-pending.** Results and provenance are in [the acceptance record](docs/ACCEPTANCE.md#hb117-delivery).
+browser, administer Keycloak, or invoke CC2. **The runtime and operator workflow
+are merged to `main`. The latest laptop Python and existing Kleis gates passed;
+public enrollment has now committed, but hosted boot/restart/revocation acceptance
+remains pending after the first reserved attempt stopped.**
+See [current evidence](docs/ACCEPTANCE.md#hosted-live-connection) for provenance and
+[the earlier runtime gate](docs/ACCEPTANCE.md#hb117-delivery) for Rust results.
 
 The first selected initial guest is intentionally bounded: it is compiled with
 CC2 ahead of boot, downloaded through the real typed-socket/NIC/TCP/file path,
@@ -19,7 +205,10 @@ that guest result. This establishes the hosted execution boundary, not an
 interactive shell, a native firmware boot, or an FPGA implementation.
 
 <a id="existing-02-live-workflow"></a>
-### Continue the existing instance 02: operator connection and live run
+### Retained first-run procedure: operator connection and live run
+
+**Completed first-run preparation; do not repeat for the enrolled instance.**
+Use [runtime migration](#runtime-migration) for its current continuation.
 
 **December 5 checkpoint:** Keycloak enrollment upgrade `apply` and `status`
 succeeded on the laptop. PostgreSQL/Keycloak backup completed and file integrity
@@ -29,22 +218,53 @@ was verified; a full restore drill remains **untested**. Preserve
 commands again. Keycloak administration remains an external operator prerequisite;
 none of the commands in this continuation administers Keycloak.
 
-This delivery changes operator Python tooling and documentation only. It changes
-no Rust source, embedded worker, Kleis contract or runtime authority transition.
+The original merged connection delivery changed operator Python tooling and documentation
+only; RM118 above additionally changes embedded runtime code. It changed no Rust source, embedded worker, Kleis contract or runtime
+authority transition.
 **Keep the existing `target/release/anka`: its exact digest is already pinned.**
-There is no Rust rebuild requirement for this delivery. Rust compilations/tests
+There was no Rust rebuild requirement for that original connection delivery. Rust compilations/tests
 remain laptop-run; if independently rebuilding for review, use a separate Cargo
 target directory and do not substitute that executable into the existing draft.
 
-Run from the repository root:
+**Subsequent laptop checkpoint:** the expanded 28-check operator gate passed,
+review/install completed, and both connection hashes now equal
+`7326e37425bc35a513b2c142c91c74a158d16e68ce6f792250ce2810cdf5613e`.
+Public enrollment committed; first boot failed at a retained reservation.
+The following commands document the completed review flow. `status` and `review`
+remain read-only, but do not repeat install or the live run as recovery.
 
 ```bash
-bash scripts/check-anka110-hosted-live.sh
-
-python3 scripts/setup/hosted_connection.py stage
 python3 scripts/setup/hosted_connection.py status
-sudo /usr/bin/python3 scripts/setup/hosted_connection.py install
+python3 scripts/setup/hosted_connection.py review
 ```
+
+`review` emits JSON with the observed installed hash, staged hash, proposed result
+hash, and each added/modified/removed relative file path with its old/new SHA-256
+and byte count. It never prints file contents, contacts services, installs a
+selection or grants permission. It rechecks the staged inputs and installed tree
+before reporting; activation still independently verifies the installed hash.
+
+Read `disposition` as follows:
+
+| Value | Proposed install behavior |
+|---|---|
+| `preserve` | The configured connection already matches. Existing allowed permit/revocation files remain in place; `changes` is empty. |
+| `install` | No installed selection exists. The listed files would be added. |
+| `replace` | The selection differs. Review `changes`; installation requires the exact observed installed hash and retains the entire old tree. |
+
+If `installed_permit_files` is nonempty and `permit_handling` says
+`retained_only_in_previous_tree`, replacing the selection would remove those files
+from the active path while retaining them in the retired tree. Do not interpret
+that as permission to revive a revoked installation or repeat enrollment. Review
+the existing installation's state before deciding whether replacement is appropriate.
+The report is an observation, not an approval or reusable authority receipt.
+
+The earlier differing-hash/no-live-report observation is superseded by the
+installed connection and retained failed live run recorded at the top of this guide.
+
+Do not rerun `stage` for this existing connection. For a future prepared instance
+whose connection directory does not exist, `hosted_connection.py stage` is the
+exclusive creation step; it is not a reset or replacement command.
 
 The default connection is `target/hosted-connection-02`. Staging is exclusive and
 uses the four existing state directories, the existing
@@ -168,7 +388,7 @@ be denied after the revocation acceptance case until an operator explicitly gran
 new permission at the current provider version. Do not use the live enrollment
 runner to obtain another boot grant.
 
-Delivery Python results are recorded in [ACCEPTANCE.md](docs/ACCEPTANCE.md#hosted-live-connection).
+Laptop Python and Linux Kleis results are recorded in [ACCEPTANCE.md](docs/ACCEPTANCE.md#hosted-live-connection).
 Actual composed laptop enrollment, hosted boot/restart/revocation and the backup
 restore drill remain pending until their separate results are reported.
 
@@ -177,8 +397,10 @@ restore drill remain pending until their separate results are reported.
 The merged revision has passed the laptop gate. The commands below reproduce its
 Python/Rust checks and the two formal refinements (previously passed in Linux
 delivery). A documentation-only update needs no rebuild or new installation.
-For changed runtime code, validate and build the final executable before preparing
-new pinned installation state. Rust compilation/tests remain developer-run.
+For changed runtime code, use a separate development checkout: the `--rust` gate
+below builds and tests `target/release/anka`, so it must not run in the prepared
+instance-02 checkout. Validate the final executable before preparing any new pinned
+installation state. Rust compilation/tests remain developer-run.
 
 ```bash
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
@@ -550,7 +772,7 @@ state automatically. The preparation directory contains:
 
 A `setup.pending` marker, incomplete directory, unexpected file, inconsistent key,
 unsafe owner/permissions, symlink or changed runtime makes setup refuse. Keep such
-state for inspection; this release has no automatic retry, migration or destructive
+state for inspection; this release has no automatic retry or destructive
 reset command. The local draft is **not** a rollback-resistant enrollment record.
 A restored or edited local file cannot create production authority.
 
@@ -1571,7 +1793,7 @@ privilege. A headless browser flow and distributable dependency packaging remain
 separate work; this change does not silently assume either exists.
 
 The Python checks run on Linux in delivery. The developer subsequently passed the SU113 continuation gate on macOS and merged
-it. SU114 subsequently passed 253 Python, 60 Rust, release build and seven CLI checks and merged. SU115 below is the current implementation gate.
+it. SU114 subsequently passed 253 Python, 60 Rust, release build and seven CLI checks and merged. SU115 below records the next historical checkpoint; the current continuation is at the top of this guide.
 Neither result alone establishes complete hosted boot.
 
 Future native FPGA boot, including direct network communication, must replace the

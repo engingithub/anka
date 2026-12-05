@@ -19,22 +19,32 @@ and a separately retained one-use attempt to start a fresh Kernel and execute th
 selected guest through the typed-socket/NIC/TCP/file download path. Normal boot
 opens no browser, administers no Keycloak realm, and invokes no compiler.
 
-**SU116/HB117 is merged to `main`; real public hosted boot acceptance is still
-pending.** The laptop gate passed all 43 Python checks, 23 focused Rust tests,
+**SU116/HB117 and the operator connection/live workflow are merged to `main`.**
+The latest laptop operator gate passed **28 Python checks**; the earlier hosted-boot
+gate passed **44 Python checks**. These suites overlap. The existing boot-identity and hosted-boot Kleis gates also
+passed. The earlier HB117 runtime gate passed 23 focused Rust tests,
 **2,198 release library tests (zero failures, 22 ignored)**, the release build and
-seven compiled CLI checks. The initial acceptance guest is a bounded CC2-compiled
-exit-42 program; its real boot/restart/revocation run is the immediate completion gate.
-Follow the [current setup and boot runbook](SETUP.md#hosted-boot-runbook), including
-its fresh-installation/runtime-pin requirements and operator prerequisites.
+seven compiled CLI checks. See [evidence and provenance](docs/ACCEPTANCE.md#hosted-live-connection).
 
-The existing Keycloak enrollment upgrade passed laptop `apply`/`status`. The
+The existing Keycloak enrollment upgrade passed laptop `apply`/`status`.
 PostgreSQL/Keycloak backup completed and file integrity was verified; a full restore
-drill remains untested. Continue the existing instance 02 with the
-[operator connection and runnable live workflow](SETUP.md#existing-02-live-workflow).
-It preserves the existing identities, requires an exact fingerprint for explicit
-selection replacement, and connects provider client trust to the issued machine
-credential. No Rust rebuild is needed: keep the executable pinned by the draft.
-Real public enrollment/boot acceptance remains pending.
+drill remains untested. The reviewed connection is now installed with the old
+selection retained. **Real public enrollment committed and boot permission was
+granted at provider version 2.** The first boot reserved serial 1 and stopped
+before consumption: no guest success, restart or revoked-run denial is established.
+
+The read-only artifact opener repair passed laptop validation: **four new Rust
+regressions and all 92 artifact-module tests**, with overlap. RM118 now supplies
+[reviewed runtime migration](SETUP.md#runtime-migration), preserving the enrollment
+draft, original executable and attempt history. Its new Kleis gate passed **35
+positive witnesses and 35 hostile disproofs**. The laptop candidate build passed
+**2,202 library tests (22 ignored)** and seven CLI checks. A Python test clock
+fixture was corrected after the laptop failure; its rerun and real execution remain pending. Do not rebuild the original executable
+in place, rerun enrollment or edit runtime hashes by hand.
+
+**Real hosted boot, fresh-process restart and revoked-run denial remain pending.** The initial acceptance guest is a bounded CC2-compiled exit-42
+program. Passing component tests or staging a connection does not establish that
+public execution result.
 
 ## Why Anka64 matters
 
@@ -90,8 +100,8 @@ Anka64.
 The merged SU115–HB117 implementation connects authenticated provider checkpoints,
 exact enrollment publication, full-width boot interfaces, immutable selected image
 loading and durable one-use machine boot authority to the ordinary public command.
-[Central acceptance evidence](docs/ACCEPTANCE.md#hb117-delivery) records the passing
-laptop suite, earlier formal checks and the still-unrun real boot acceptance.
+[Central acceptance evidence](docs/ACCEPTANCE.md#hosted-live-connection) records the passing
+laptop suite, earlier formal checks and the failed first real boot and remaining acceptance.
 External identity remains 256 bits end-to-end; the generic authority core also has
 an arbitrary-width representation and a 1024-bit test. No legacy u64 adapter is
 used to narrow the hosted identity.
@@ -102,13 +112,20 @@ and the real LK110 guest/file bridge. These are foundations, not evidence that t
 new public boot command has already passed. Broad Phase 10.9 authority/supply-chain
 closure and 10.10 deployment/retention work are not declared complete by this delivery.
 
-The immediate task is real setup-to-enrollment and boot/restart/revocation acceptance
-of this connected implementation on the operator-prepared deployment. After that, enrich the guest compiler, explicit
+The RM118 candidate has passed the laptop Rust/build/CLI gate in a separate Cargo
+target. Next, rerun the corrected Python gate, explicitly review/install/authorize
+the runtime migration, then require real boot/restart/revocation acceptance with
+fresh attempts. The read-only artifact fix has passed its laptop gate. After that, enrich the guest compiler, explicit
 libraries and initial services. File CRUD, threads/SMP, remote TLS storage and native
 FPGA boot retain their separate contracts and validation work. See
 [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).
 
 ## Build and explore
+
+These commands are for a development checkout. Preserve the existing instance-02
+`target/release/anka`; rebuilding it changes the digest pinned by that draft.
+Use a separate checkout for general development; for this migration use the
+isolated build command in [SETUP.md](SETUP.md#runtime-migration).
 
 Use a Rust toolchain supporting edition 2024 and Cargo. From the repository root:
 
@@ -196,7 +213,6 @@ and an Apple Silicon/Metal execution prototype are planned directions, not
 implemented backends. They require refinement against the reference machine,
 including authority, synchronization, memory ordering and observable timing.
 
-Documentation now has **23 Markdown files**, down from 25. Two redirect-only pages
-were removed after their CLI messages were updated to name the consolidated guides.
-Directory READMEs retain their local interfaces and commands; acceptance counts are
-centralized rather than copied into each directory.
+Directory READMEs retain their local interfaces and commands. Current acceptance
+results and their provenance are centralized in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md).
+Dated assessments and earlier checkpoint records retain their historical scope.

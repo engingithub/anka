@@ -4,9 +4,18 @@
 
 Guest configuration does not supply enrollment or boot authority. Root-selected hosted deployment material stays outside the guest tree, and current machine permission is checked at the independent provider. No saved JSON flag restores authority.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](../../docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](../../SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Reserved for future configuration payloads. There are no active configuration

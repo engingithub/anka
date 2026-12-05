@@ -4,9 +4,18 @@
 
 Existing Keycloak administration remains exclusively an operator prerequisite. SU116 consumes one live person/holder flow; HB117 normal boot uses the enrolled machine certificate and current Anka permission, with no browser or realm mutation. Person revocation is not automatically a machine-grant revocation.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
 This is the **operator provisioning guide**, including a separate disposable Podman lab section. It is distinct from the
@@ -35,7 +44,7 @@ laboratory; it is never called by Anka setup or boot.
 | Host administrator / trusted distribution | Install the approved issuer/client/CA profile in the fixed root-owned directory | Host installation privileges; no Keycloak administration |
 | Installing person | Run Anka setup and authenticate through the system browser | Existing personal login; Anka never collects the password |
 | Anka enrollment authority and credential issuer | Authenticate local action rights, bind the person/action to the exact machine key and issue the appropriate credential | Separately configured authority, not inferred from a Keycloak role or login success |
-| Future machine boot | Use enrolled machine credentials and fresh independent boot authority | Not a manually pasted person's access token |
+| Enrolled machine boot | Use enrolled machine credentials and fresh independent boot authority | Not a manually pasted person's access token |
 
 Keycloak is not assumed to issue machine certificates. Its administrator roles are
 not Anka enrollment grants. The client below does not use the confidential KC110
@@ -319,8 +328,8 @@ target/release/anka setup login --directory target/setup-login-01
 In the browser enter **anka-user** and paste the password into Keycloak's password
 field. Do not use `lab-admin` for this step. After login, return to the terminal.
 Expected result: **`authenticated_not_enrolled` / exit 3**. Credentials are discarded;
-local entitlement, machine credential issuance, production registration and boot
-remain pending. You may clear the copied password afterward with `pbcopy < /dev/null`.
+this standalone login supplies no local entitlement, machine credential issuance,
+enrollment publication or boot authority. You may clear the copied password afterward with `pbcopy < /dev/null`.
 
 The admin console, if you want to inspect the disposable realm, is
 <https://localhost:9444/admin/>. The person account is not an administrator.
@@ -402,7 +411,12 @@ creates local reference PKI and an empty EP110 database; it makes no Keycloak ca
 <a id="local-enrollment-upgrade"></a>
 ## Upgrade the existing Podman browser lab for enrollment
 
-The December 5 archive and supplied `anka-setup-lab` realm export expose a concrete
+**Accepted laptop checkpoint:** upgrade `apply` and `status` succeeded while
+retaining the existing realm/database. Do not prepare a new lab or recreate clients
+for instance 02. Continue with [the staged connection](SETUP.md#existing-02-live-workflow).
+Actual holder-token exchange and public enrollment/boot remain untested.
+
+The initial December 5 archive and `anka-setup-lab` realm export exposed a concrete
 prerequisite gap: the lab has `anka-setup`, but not `anka-holder` or `anka-resource`,
 and its recorded server environment uses `KC_HTTPS_CLIENT_AUTH=none`. Passing the
 browser login or SU112 issuance acceptance does not establish holder-token readiness.
@@ -533,19 +547,24 @@ this delivery does not silently upgrade the image version.
 
 ## Current hosted boot integration
 
-SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+SU115–HB117 and the existing-instance operator workflow are merged. Authenticated
 provider checkpoints and exact intent journaling now feed live enrollment publication;
 the public boot command uses current machine permission and a retained one-use attempt.
 Receipts, diagnostic reports and saved owner frames are not reusable authority.
 
-The remaining immediate gate is the real configured setup-to-enrollment and public
-boot/restart/revocation run. Follow [the current runbook](SETUP.md#hosted-boot-runbook)
-and [central evidence](docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+Review and explicitly activate the staged connection, then run real enrollment and
+public boot/restart/revocation acceptance. Follow [the current runbook](SETUP.md#existing-02-live-workflow)
+and [central evidence](docs/ACCEPTANCE.md#hosted-live-connection). Normal boot opens no browser,
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.
 
 ## Back up the upgraded Keycloak and PostgreSQL lab
+
+**Current evidence:** the laptop backup completed and file-integrity verification
+passed. A full database/Keycloak restore drill remains untested. These commands
+create or verify a backup when explicitly needed; repeating backup is not a
+prerequisite for the staged connection or boot run.
 
 Run the operator backup helper from the repository. It preserves running services
 and writes a new private directory outside the checkout:

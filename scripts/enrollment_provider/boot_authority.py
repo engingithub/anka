@@ -5,6 +5,7 @@ The selected authority store must remain outside guest/local snapshot rollback.
 """
 import copy
 from common import *
+import runtime_policy
 MANIFEST=('anchor','installation','artifact','generation','role','profile','size','image','metadata','dependencies','provenance')
 
 def manifest(m):
@@ -54,21 +55,63 @@ def revoke(s):
     b=s.get('boot_lane')
     if b:b['active']=False
 
+def validate_history(s):
+    history=s.get('runtime_history',[])
+    need(type(history) is list and len(history)<=16,'runtime_history_capacity')
+    previous=0
+    for entry in history:
+        exact(entry,{'migration','lane'})
+        m=runtime_policy.validate(entry['migration']);b=entry['lane'];validate(b)
+        need(b is not None and m['version']>previous and m['version']<s['version'] and
+             m['serial']<=s['boot'] and m['attempts']<=s['attempts'] and
+             hash_value(b)==m['lane'] and b['version']==m['version'] and b['serial']==m['serial'] and
+             b['grant']['runtime']==m['previous'] and b['grant']['policy']==m['policy'] and
+             hash_value(b['grant']['record'])==m['record'] and
+             (b['slot'] is None or b['slot']['phase']!='reserved'),'corrupt_runtime_history')
+        previous=m['version']
+
+def grant(store,s,body,peer,now,migration=False):
+    store.root_peer(s,peer);selection(body)
+    need(s['record'] is not None and body['record']==s['record'],'enrollment_required')
+    need(body['expected_version']==s['version'] and s['version']<MAX,'stale_authority')
+    need(body['first']<=now<body['until'],'boot_permission_expired')
+    previous=s.get('boot_lane');serial=previous['serial'] if previous else 0
+    need(migration or previous is None or previous['grant']['runtime']==body['runtime'],'runtime_migration_required')
+    # A new permission does not reset the independent attempt sequence.
+    s['version']+=1
+    if s['grant']:s['grant']['active']=False
+    s['observation']=None
+    s['boot_lane']=dict(grant=copy.deepcopy(body),active=True,version=s['version'],serial=serial,
+                        remaining=body['work'],attempts_left=body['attempt_limit'],slot=None)
+    return dict(status='boot_granted',version=s['version'],serial=serial)
+
+def migrate(store,s,body,peer,now):
+    store.root_peer(s,peer)
+    exact(body,{'migration','grant'})
+    m=runtime_policy.validate(body['migration']);g=body['grant'];selection(g)
+    b=s.get('boot_lane');need(b is not None,'boot_permission_missing');validate(b)
+    need(b['active'] and b['version']==s['version']==m['version'] and
+         b['serial']==m['serial'] and s['attempts']==m['attempts'] and
+         hash_value(b)==m['lane'],'runtime_predecessor_changed')
+    need(b['slot'] is None or b['slot']['phase'] in ('fenced','consumed'),'runtime_attempt_pending')
+    need(b['grant']['runtime']==m['previous'] and b['grant']['policy']==m['policy'] and
+         hash_value(s['record'])==m['record'] and s['record']==b['grant']['record']==g['record'] and
+         g['runtime']==m['next'] and g['expected_version']==m['version'],'runtime_migration_scope')
+    for key in ('bootstrap','bootstrap_hash','target','target_hash'):
+        need(g[key]==b['grant'][key],'runtime_images_changed')
+    history=s.get('runtime_history',[])
+    need(len(history)<16,'runtime_history_capacity')
+    retained=dict(migration=copy.deepcopy(m),lane=copy.deepcopy(b))
+    # All checks precede the existing grant transition, in the same transaction.
+    result=grant(store,s,g,peer,now,migration=True)
+    s['runtime_history']=[*history,retained]
+    return dict(status='runtime_migrated',version=result['version'],serial=result['serial'],
+                migration=hash_value(m),attempts=s['attempts'])
+
 def transition(store,s,q,peer,now):
     action=q['action'];body=q['body']
-    if action=='boot-grant':
-        store.root_peer(s,peer);selection(body)
-        need(s['record'] is not None and body['record']==s['record'],'enrollment_required')
-        need(body['expected_version']==s['version'] and s['version']<MAX,'stale_authority')
-        need(body['first']<=now<body['until'],'boot_permission_expired')
-        previous=s.get('boot_lane');serial=previous['serial'] if previous else 0
-        # A new permission does not reset the independent attempt sequence.
-        s['version']+=1
-        if s['grant']:s['grant']['active']=False
-        s['observation']=None
-        s['boot_lane']=dict(grant=copy.deepcopy(body),active=True,version=s['version'],serial=serial,
-                            remaining=body['work'],attempts_left=body['attempt_limit'],slot=None)
-        return dict(status='boot_granted',version=s['version'],serial=serial)
+    if action=='boot-migrate':return migrate(store,s,body,peer,now)
+    if action=='boot-grant':return grant(store,s,body,peer,now)
     b,g=current(s,peer,now)
     if action=='boot-inspect':
         exact(body,{'record','runtime'});digest(body['record']);digest(body['runtime'])
@@ -85,6 +128,11 @@ def transition(store,s,q,peer,now):
              body['runtime']==g['runtime'] and body['policy']==g['policy'] and
              body['image']==g['target_hash'] and body['bootstrap']==g['bootstrap_hash'],'boot_scope')
         if b['slot']:need(body['nonce']!=b['slot']['ticket']['nonce'] and body['incarnation']!=b['slot']['ticket']['incarnation'],'fresh_boot_required')
+        for entry in s.get('runtime_history',[]):
+            retired=entry['lane']['slot']
+            if retired:
+                need(body['nonce']!=retired['ticket']['nonce'] and body['incarnation']!=retired['ticket']['incarnation'],
+                     'retired_boot_attempt')
         b['serial']+=1;b['attempts_left']-=1;s['boot']=b['serial']
         ticket={k:v for k,v in body.items() if k!='until'};ticket['installation']=s['record']['installation']
         b['slot']=dict(ticket=ticket,phase='reserved',until=body['until'])

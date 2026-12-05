@@ -49,6 +49,68 @@ fn resign(bytes:&mut [u8]) {let n=bytes.len();let crc=checksum(&bytes[..n-8]);by
 fn word(bytes:&mut [u8],index:usize,n:u64) {bytes[8+index*8..16+index*8].copy_from_slice(&n.to_le_bytes());resign(bytes);}
 
 #[test]
+fn hb117_readonly_artifact_descriptor_and_immutable_read() {
+    use std::os::{fd::AsRawFd,unix::fs::PermissionsExt};
+    use std::io::Write;
+    let(t,mut s,mut e,h)=sealed();s.publish(h,70,7,&mut e).unwrap();drop(s);
+    let path=fs::canonicalize(&t.0).unwrap();
+    for name in [HEAD,DATA,LOCK] {fs::set_permissions(path.join(name),fs::Permissions::from_mode(0o444)).unwrap();}
+    let before=[HEAD,DATA,LOCK].map(|name|fs::read(path.join(name)).unwrap());
+    let mut s=ArtifactStore::open_readonly(&path,10,20,9,limits()).unwrap();
+    let mut file=s.payload_file().unwrap();
+    // Check the descriptor itself: chmod alone can miss O_RDWR bugs under root.
+    let flags=unsafe{libc::fcntl(file.as_raw_fd(),libc::F_GETFL)};
+    assert!(flags>=0);assert_eq!(flags&libc::O_ACCMODE,libc::O_RDONLY);
+    assert!(file.write_all(b"X").is_err());
+    assert_eq!(s.read(caller(),4096,4096,&mut e).unwrap(),payload()[4096..8192]);
+    assert_eq!(s.reserve(manifest(),caller(),&mut e),Err(Error::Authority));
+    assert_eq!(s.append(h,0,&payload()[..4096],&mut e),Err(Error::Authority));
+    assert_eq!(s.seal(h,&mut e),Err(Error::Authority));
+    assert_eq!(s.publish(h,70,7,&mut e),Err(Error::Authority));
+    assert_eq!(s.discard(h,&mut e),Err(Error::Authority));
+    assert_eq!(s.reap(h,&mut e),Err(Error::Authority));
+    assert_eq!([HEAD,DATA,LOCK].map(|name|fs::read(path.join(name)).unwrap()),before);
+    for name in [HEAD,DATA,LOCK] {assert_eq!(fs::metadata(path.join(name)).unwrap().permissions().mode()&0o777,0o444);}
+    assert!(!path.join(PENDING).exists());
+}
+
+#[test]
+fn hb117_readonly_artifact_corruption_is_refused_without_repair() {
+    use std::os::unix::fs::PermissionsExt;
+    let(t,mut s,mut e,h)=sealed();s.publish(h,70,7,&mut e).unwrap();drop(s);
+    let path=fs::canonicalize(&t.0).unwrap();let original_head=fs::read(path.join(HEAD)).unwrap();
+    let mut corrupted=payload();corrupted[100]^=1;fs::write(path.join(DATA),&corrupted).unwrap();
+    fs::set_permissions(path.join(DATA),fs::Permissions::from_mode(0o444)).unwrap();
+    assert_eq!(ArtifactStore::open_readonly(&path,10,20,9,limits()).unwrap_err(),Error::CorruptRecord);
+    assert_eq!(fs::read(path.join(DATA)).unwrap(),corrupted);
+    assert_eq!(fs::read(path.join(HEAD)).unwrap(),original_head);
+    assert!(!path.join(PENDING).exists());
+}
+
+#[test]
+fn hb117_readonly_artifact_requires_publication_scope_and_limits() {
+    let(t,mut s,mut e,h)=sealed();let path=fs::canonicalize(&t.0).unwrap();drop(s);
+    assert_eq!(ArtifactStore::open_readonly(&path,10,20,9,limits()).unwrap_err(),Error::Authority);
+    s=reopen(&t);s.publish(h,70,7,&mut e).unwrap();drop(s);
+    assert_eq!(ArtifactStore::open_readonly(&path,11,20,9,limits()).unwrap_err(),Error::Authority);
+    assert_eq!(ArtifactStore::open_readonly(&path,10,20,0,limits()).unwrap_err(),Error::Authority);
+    assert_eq!(ArtifactStore::open_readonly(&path,10,20,9,Limits{work:19,..limits()}).unwrap_err(),Error::Authority);
+    let mut s=ArtifactStore::open_readonly(&path,10,20,9,limits()).unwrap();let before=head(&s);
+    assert_eq!(s.read(caller(),0,64,&mut Deny),Err(Error::Authority));
+    assert_eq!(head(&s),before);
+}
+
+#[test]
+fn hb117_readonly_artifact_mutable_store_keeps_write_access() {
+    use std::os::fd::AsRawFd;
+    let(_t,mut s,mut e,h)=reserved();fill(&mut s,h,&mut e);
+    let file=s.payload_file().unwrap();let flags=unsafe{libc::fcntl(file.as_raw_fd(),libc::F_GETFL)};
+    assert!(flags>=0);assert_eq!(flags&libc::O_ACCMODE,libc::O_RDWR);
+    s.seal(h,&mut e).unwrap();s.publish(h,70,7,&mut e).unwrap();
+    assert_eq!(s.read(caller(),0,64,&mut e).unwrap(),payload()[..64]);
+}
+
+#[test]
 fn as110_codec_exact_shape_and_all_bit_flips() {
     let(_t,s,_e)=empty();let bytes=codec::encode(&s.state).unwrap();assert_eq!(bytes.len(),336);
     assert_eq!(codec::decode(&bytes,10,20),Ok(s.state.clone()));

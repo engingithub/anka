@@ -4,9 +4,18 @@
 
 The next measurement boundary is the connected HB117 hosted boot after laptop acceptance. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report regression-suite durations or modeled-peer tests as boot latency.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
 The first laptop baseline and the SC110 comparison are accepted
@@ -701,11 +710,12 @@ real enrollment/boot acceptance is distinct in the [central index](docs/ACCEPTAN
 
 ## Current hosted boot integration
 
-SU115–HB117 is merged and the final laptop correctness gates passed; see
-[the evidence index](docs/ACCEPTANCE.md#hb117-delivery). Real public hosted boot,
+SU115–HB117 and the operator workflow are merged; the latest laptop correctness
+and existing Kleis gates passed. See
+[the evidence index](docs/ACCEPTANCE.md#hosted-live-connection). Real public hosted boot,
 restart and revocation acceptance is still pending. No new boot latency, Xcode
 trace, speedup or hardware cost result is claimed. The full-suite duration is not
 a boot benchmark. After real execution passes, measure provider TLS/SQLite,
 content hashing, guest download and execution separately. Keep offline CC2 image
 construction and interactive installation outside normal boot timing. Use
-[the current boot workflow](SETUP.md#hosted-boot-runbook).
+[the current boot workflow](SETUP.md#existing-02-live-workflow).

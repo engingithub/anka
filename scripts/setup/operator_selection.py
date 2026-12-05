@@ -66,6 +66,42 @@ def installed(directory):
     return fingerprint(tree(directory, True))
 
 
+def review(destination, files, keep_extra=()):
+    """Describe activation without exposing file contents or changing selections.
+
+    This is an observation, never an approval token. Activation still rechecks the
+    exact installed fingerprint under its existing lock.
+    """
+    def snapshot():
+        if not destination.exists() and not destination.is_symlink():
+            return None
+        return tree(destination, True)
+    old = snapshot()
+    previous = {} if old is None else old
+    extra = set(previous) - set(files)
+    matching = old is not None and all(previous.get(k) == v for k, v in files.items()) and extra <= set(keep_extra)
+    intended = previous if matching else files
+    changes = []
+    unchanged = 0
+    def describe(raw):
+        return None if raw is None else dict(sha256=w.digest(raw), bytes=len(raw))
+    for name in sorted(set(previous) | set(intended)):
+        before, after = previous.get(name), intended.get(name)
+        if before == after:
+            unchanged += 1
+            continue
+        changes.append(dict(path=name, change='added' if before is None else 'removed' if after is None else 'modified',
+                            installed=describe(before), proposed=describe(after)))
+    require(snapshot() == old, 'Installed selection changed during review. No replacement performed.')
+    return dict(schema=1, profile='anka-selection-review-v1',
+                disposition='preserve' if matching else 'install' if old is None else 'replace',
+                staged_sha256=fingerprint(files), installed_sha256=None if old is None else fingerprint(old),
+                resulting_sha256=fingerprint(intended), changes=changes, unchanged_files=unchanged,
+                preserved_extra_files=sorted(extra) if matching else [],
+                retained_previous_tree=old is not None and not matching,
+                expected_installed_sha256_required=old is not None and not matching)
+
+
 def activate(destination, files, expected=None, keep_extra=(), file_mode=0o644):
     """Install only public reviewed bytes. Replacement requires exact old tree hash.
 

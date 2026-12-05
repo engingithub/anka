@@ -54,8 +54,9 @@ class Store:
         rows=self.db.execute('SELECT body FROM state WHERE id=1').fetchall()
         need(len(rows)==1,'corrupt_store');return parse(rows[0][0])
     def validate(self,s):
-        exact(s,{'schema','config','record','last','serial','version','grant','observation','slot','wall','calls','boot','attempts','grants'} | ({'boot_lane'} if 'boot_lane' in s else set()))
+        exact(s,{'schema','config','record','last','serial','version','grant','observation','slot','wall','calls','boot','attempts','grants'} | ({'boot_lane'} if 'boot_lane' in s else set()) | ({'runtime_history'} if 'runtime_history' in s else set()))
         boot_authority.validate(s.get('boot_lane'))
+        boot_authority.validate_history(s)
         need(type(s['schema']) is int and s['schema']==1 and s['config']==hash_value(self.config),'selection_changed')
         for k in ('serial','version','wall','calls','boot','attempts','grants'):uint(s[k])
         need((s['record'] is None)==(s['last'] is None),'corrupt_store')

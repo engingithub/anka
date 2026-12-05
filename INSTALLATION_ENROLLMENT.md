@@ -4,9 +4,18 @@
 
 The live setup owner now completes only after exact external provider publication and private confirmation. Offline status/receipts remain non-authoritative; uncertain publication does not automatically resume. Boot authorization is a separate current machine operation.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
 Historical IE110 acceptance: the formal contract accepted on the developer laptop (258/258) and
@@ -490,14 +499,14 @@ the separate EP110 three-holder acceptance or independent-retention requirements
 <a id="current-setup-enrollment-boundary"></a>
 ## Current hosted boot integration
 
-SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+SU115–HB117 and the existing-instance operator workflow are merged. Authenticated
 provider checkpoints and exact intent journaling now feed live enrollment publication;
 the public boot command uses current machine permission and a retained one-use attempt.
 Receipts, diagnostic reports and saved owner frames are not reusable authority.
 
-The remaining immediate gate is the real configured setup-to-enrollment and public
-boot/restart/revocation run. Follow [the current runbook](SETUP.md#hosted-boot-runbook)
-and [central evidence](docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+Review and explicitly activate the staged connection, then run real enrollment and
+public boot/restart/revocation acceptance. Follow [the current runbook](SETUP.md#existing-02-live-workflow)
+and [central evidence](docs/ACCEPTANCE.md#hosted-live-connection). Normal boot opens no browser,
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.

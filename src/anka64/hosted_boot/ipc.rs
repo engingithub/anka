@@ -2,15 +2,16 @@
 use super::*;
 use std::{io::{Read,Write},process::{Child,ChildStdin,ChildStdout,Command,Stdio},os::{fd::AsRawFd,unix::{process::CommandExt,fs::MetadataExt}},time::{Duration,Instant}};
 const BOOTSTRAP:&str=r#"import sys,types
-names=('preflight','hosted','login','common','boot_worker')
-if len(sys.argv)!=9: raise SystemExit(1)
-for name,source in zip(names,sys.argv[1:6]):
+names=('preflight','hosted','login','common','runtime_policy','boot_worker')
+if len(sys.argv)!=10: raise SystemExit(1)
+for name,source in zip(names,sys.argv[1:7]):
  m=types.ModuleType(name);m.__file__='<embedded-'+name+'>';sys.modules[name]=m;exec(compile(source,m.__file__,'exec'),m.__dict__)
-raise SystemExit(sys.modules['boot_worker'].main(*sys.argv[6:9]))
+raise SystemExit(sys.modules['boot_worker'].main(*sys.argv[7:10]))
 "#;
-const SOURCES:[&str;5]=[
+const SOURCES:[&str;6]=[
 include_str!("../../../scripts/keycloak/preflight.py"),include_str!("../../../scripts/setup/hosted.py"),
 include_str!("../../../scripts/setup/login.py"),include_str!("../../../scripts/enrollment_provider/common.py"),
+include_str!("../../../scripts/enrollment_provider/runtime_policy.py"),
 include_str!("../../../scripts/setup/boot_worker.py")];
 pub(super) struct Pipe {child:Child,input:ChildStdin,output:ChildStdout,nonce:Id,sequence:u64,deadline:Instant,last:u64,poisoned:bool}
 fn trusted_python()->Result<PathBuf,String>{

@@ -22,7 +22,7 @@ def envelope(q,selection,now):
     exact(q,{'schema','selection','nonce','expires','action','body'})
     need(type(q['schema']) is int and q['schema']==1 and canonical(q['selection'])==canonical(selection),'selection_changed')
     digest(q['nonce']);uint(q['expires'],now+1,now+5)
-    need(q['action'] in ('grant','revoke','observe','reserve','commit','fence','query','checkpoint','setup-authorize','boot-grant','boot-inspect','boot-reserve','boot-consume','boot-current'))
+    need(q['action'] in ('grant','revoke','observe','reserve','commit','fence','query','checkpoint','setup-authorize','boot-grant','boot-migrate','boot-inspect','boot-reserve','boot-consume','boot-current'))
     need(type(q['body']) is dict)
 
 class Server:

@@ -1,12 +1,41 @@
 # EP110 hosted reference enrollment provider
 
+## Reviewed runtime migration (RM118)
+
+The enrolled instance's next operation is [runtime migration](../../SETUP.md#runtime-migration),
+not provisioning or a new enrollment handoff. Stop the old provider if still running,
+then start the updated service against the existing database once to fence its
+reserved attempt. This keeps serial 1 and consumed count 0; it does not grant or boot.
+
+`boot-migrate` is an explicit operator mTLS action, separate from machine boot. It
+compares the exact predecessor lane/version/serial/count, keeps record/images
+unchanged, rejects pending/revoked predecessors, appends the old lane to
+`runtime_history`, and commits a fresh finite successor grant. It preserves global
+spent work and consumed counters. Ordinary `boot-grant` cannot change an existing
+runtime. The history is bounded to 16 entries and never pruned; do not reopen a
+migrated database with provider code that lacks this schema. No whole-host rollback
+protection or identity/issuer rotation is implied.
+
+`runtime_policy.py` validates the full-width binding shared with the embedded boot
+worker. The server still derives roles from actual TLS peers, not request fields.
+The new gate is `bash scripts/check-anka110-runtime-migration.sh --python-only`.
+
 ## Current integration status (2026-12-05)
 
 live_authority.py validates exact setup publication; boot_authority.py retains scoped boot grants and one-use attempts. The normal server carries these actions over authenticated TLS. test_boot_authority.py exercises persistence, fencing, full identities, expiry, revocation and budgets.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](../../docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](../../SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
 This implements the [accepted EP110 contract](../../ENROLLMENT_PROVIDER.md) as a
@@ -115,8 +144,13 @@ must be private (0700); symlinks, FIFOs and public credentials are refused. TLS
 material is loaded from private frozen copies. The deployment must separately
 approve the Python/SQLite/SSL/OpenSSL/helper dependency closure.
 
-The following commands describe an operator-provisioned service; replace the
-paths and authenticated pin. They do not generate or obtain trust credentials:
+For existing instance 02, use the staged connection and
+`python3 scripts/setup/hosted_live.py serve-provider` from [the continuation runbook](../../SETUP.md#existing-02-live-workflow).
+It selects the existing database and combined provider-role/machine-issuer trust
+bundle. Do not run `init` against that instance.
+
+The following manual example is for a new operator-provisioned service; replace
+the paths and authenticated pin. It does not generate or obtain trust credentials:
 
 ```bash
 python3 scripts/enrollment_provider/server.py init \
@@ -283,6 +317,10 @@ remain disabled.
 
 ## Prepare and check existing identity inputs
 
+Historical component checkpoint: the following acceptance and remaining work
+refer to this slice. SU116/HB117 and the operator connection now implement the
+public composition; see the current integration section below for the next action.
+
 The developer laptop passed all eight EP110 supervisor Rust tests and all four
 compiled CLI checks, and built the release binary. No new full Rust-suite result
 is claimed. The [existing-identity input workflow](../../ENROLLMENT_PROVIDER.md#identity-inputs) adds
@@ -300,6 +338,10 @@ and rollback/epoch recovery remain pending; independent boot-attempt consumption
 and final admission still precede broad guest compiler enrichment.
 
 ## User setup versus developer acceptance
+
+Historical component checkpoint: the following acceptance and remaining work
+refer to this slice. SU116/HB117 and the operator connection now implement the
+public composition; see the current integration section below for the next action.
 
 The first user-facing [setup stage](../../SETUP.md) now lives in the Anka executable:
 `anka setup` prepares one private machine key/CSR and a deny-only draft;
@@ -330,21 +372,27 @@ real composed acceptance is still pending. Keep user/operator instructions in th
 
 ## Current setup/enrollment integration
 
-SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+SU115–HB117 and the existing-instance operator workflow are merged. Authenticated
 provider checkpoints and exact intent journaling now feed live enrollment publication;
 the public boot command uses current machine permission and a retained one-use attempt.
 Receipts, diagnostic reports and saved owner frames are not reusable authority.
 
-The remaining immediate gate is the real configured setup-to-enrollment and public
-boot/restart/revocation run. Follow [the current runbook](../../SETUP.md#hosted-boot-runbook)
-and [central evidence](../../docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+Review and explicitly activate the staged connection, then run real enrollment and
+public boot/restart/revocation acceptance. Follow [the current runbook](../../SETUP.md#existing-02-live-workflow)
+and [central evidence](../../docs/ACCEPTANCE.md#hosted-live-connection). Normal boot opens no browser,
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.
 
-`bash scripts/check-anka110-hosted-boot.sh --python-only` selects 43 checks;
-`--rust` selects the focused and full release Rust suites, release build and seven
-compiled CLI checks. `--real` selects the actual boot/restart acceptance harness;
+`bash scripts/check-anka110-hosted-boot.sh --python-only` selects 44 checks.
+`bash scripts/check-anka110-hosted-live.sh` selects 28 operator checks after the
+read-only selection-review extension. That expanded gate passed in delivery; the
+preceding 21-check gate and the 44-check gate passed on the laptop. The gates overlap
+in six boot-operator checks. `--rust` selects
+the focused and full release Rust suites, release build and seven compiled CLI
+checks. Run that rebuilding gate only in a separate development checkout or before
+preparing a new installation; preserve instance 02’s pinned executable.
+`--real` selects the actual boot/restart acceptance harness;
 include `--exercise-revocation` for the denial case. Use the runbook's complete
 arguments and operator prerequisites. The provider-checkpoint gate remains a
 prerequisite regression entry point; its passing result alone is not real boot.

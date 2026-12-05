@@ -322,7 +322,9 @@ impl ArtifactStore {
     }
     fn payload_file(&self)->Result<File,Error> {
         let path=self.dir.join(DATA);regular(&path)?;
-        OpenOptions::new().read(true).write(true).open(path).map_err(io_error)
+        // Installed boot images are immutable, root-owned files. A read-only
+        // store must not request O_RDWR while validating or retrieving them.
+        OpenOptions::new().read(true).write(!self.read_only).open(path).map_err(io_error)
     }
     fn recover_prefix(&mut self)->Result<(),Error> {
         let path=self.dir.join(DATA);

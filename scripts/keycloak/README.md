@@ -4,9 +4,18 @@
 
 Keycloak remains an externally administered identity source. Hosted boot does not create realms, users, clients or keys, and it does not repeatedly request a personal login. The separate Anka provider grants and consumes machine boot authority.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](../../docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](../../SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
 `anka keycloak-preflight --config FILE` checks a certificate-bound access token
@@ -26,11 +35,12 @@ The browser setup lab is distinct from this KC110 lab. Its new
 `scripts/setup/keycloak_enrollment.py`; it is a Keycloak operator command, never
 part of boot or preflight. It configures the holder/resource clients and selected
 credential CA in the existing browser realm. It does not reset or upgrade the
-separate KC110/LK110 containers. Real upgraded-lab acceptance remains pending.
+separate KC110/LK110 containers. Upgrade apply/status passed on the laptop. Public
+enrollment subsequently committed; successful public boot acceptance remains pending.
 
 ## Acceptance status
 
-**Current combined path (2026-11-28): LK110 passed all ten real cases and is merged
+**Historical LK110 checkpoint (2026-11-28): LK110 passed all ten real cases and is merged
 to main.** The latest invocation passed 16 driver checks, compiled the release
 executable and completed restoration. The repair's Python-only gate passed 80
 checks; no new full-suite result is implied by that focused run. Its prior library
@@ -659,6 +669,10 @@ enrollment-identity gate has not yet run. Local Python integration checks passed
 
 ## EP110 ordinary-client input checking
 
+Historical component checkpoint: the following acceptance and remaining work
+refer to this slice. SU116/HB117 and the operator connection now implement the
+public composition; see the current integration section below for the next action.
+
 The laptop passed eight EP110 Rust tests and four compiled CLI checks. The
 [input workflow](../../ENROLLMENT_PROVIDER.md#identity-inputs) adds 20 local tests
 (136 Python checks total) for private bundle preparation and optional ordinary-client
@@ -667,6 +681,10 @@ Real EP110 enrollment-path Keycloak acceptance and independent provider deployme
 remain pending.
 
 ## User setup versus developer acceptance
+
+Historical component checkpoint: the following acceptance and remaining work
+refer to this slice. SU116/HB117 and the operator connection now implement the
+public composition; see the current integration section below for the next action.
 
 The first user-facing [setup stage](../../SETUP.md) now lives in the Anka executable:
 `anka setup` prepares one private machine key/CSR and a deny-only draft;
@@ -702,21 +720,27 @@ real composed acceptance is still pending. Keep user/operator instructions in th
 
 ## Current setup/enrollment integration
 
-SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+SU115–HB117 and the existing-instance operator workflow are merged. Authenticated
 provider checkpoints and exact intent journaling now feed live enrollment publication;
 the public boot command uses current machine permission and a retained one-use attempt.
 Receipts, diagnostic reports and saved owner frames are not reusable authority.
 
-The remaining immediate gate is the real configured setup-to-enrollment and public
-boot/restart/revocation run. Follow [the current runbook](../../SETUP.md#hosted-boot-runbook)
-and [central evidence](../../docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+Review and explicitly activate the staged connection, then run real enrollment and
+public boot/restart/revocation acceptance. Follow [the current runbook](../../SETUP.md#existing-02-live-workflow)
+and [central evidence](../../docs/ACCEPTANCE.md#hosted-live-connection). Normal boot opens no browser,
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.
 
-`bash scripts/check-anka110-hosted-boot.sh --python-only` selects 43 checks;
-`--rust` selects the focused and full release Rust suites, release build and seven
-compiled CLI checks. `--real` selects the actual boot/restart acceptance harness;
+`bash scripts/check-anka110-hosted-boot.sh --python-only` selects 44 checks.
+`bash scripts/check-anka110-hosted-live.sh` selects 28 operator checks after the
+read-only selection-review extension. That expanded gate passed in delivery; the
+preceding 21-check gate and the 44-check gate passed on the laptop. The gates overlap
+in six boot-operator checks. `--rust` selects
+the focused and full release Rust suites, release build and seven compiled CLI
+checks. Run that rebuilding gate only in a separate development checkout or before
+preparing a new installation; preserve instance 02’s pinned executable.
+`--real` selects the actual boot/restart acceptance harness;
 include `--exercise-revocation` for the denial case. Use the runbook's complete
 arguments and operator prerequisites. The provider-checkpoint gate remains a
 prerequisite regression entry point; its passing result alone is not real boot.

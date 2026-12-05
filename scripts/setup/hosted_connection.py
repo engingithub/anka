@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Connect existing instance-02 identities and provider trust. No provisioning/network."""
 import argparse
+import json
 import os
 from pathlib import Path
 import sqlite3
@@ -243,9 +244,29 @@ def selected(files):
             'Installed enrollment connection differs. Run connection status and review explicit installation.')
 
 
+def review(directory):
+    manifest, _, files = load(directory)
+    result = selection.review(enrollment.issuer_directory(), files, EXTRA_PERMIT)
+    # Loading again revalidates the staged bundle and pinned source inputs before
+    # publishing this report. Nothing in the report authorizes a later mutation.
+    checked, _, checked_files = load(directory)
+    require(checked == manifest and checked_files == files, 'Connection changed during review.')
+    require(selection.installed(enrollment.issuer_directory()) == result['installed_sha256'],
+            'Installed selection changed during review. No replacement performed.')
+    result['installed_permit_files'] = sorted(
+        set(result['preserved_extra_files']) & set(EXTRA_PERMIT) |
+        {item['path'] for item in result['changes'] if item['installed'] is not None and item['path'] in EXTRA_PERMIT})
+    result['permit_handling'] = ('preserved_in_place' if result['disposition'] == 'preserve'
+                                else 'retained_only_in_previous_tree' if result['installed_permit_files']
+                                else 'no_existing_permit_files')
+    result.update(service_contacted=False, identity_created=False, selection_changed=False,
+                  permission_granted=False, boot_attempted=False)
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=('stage','status','install'))
+    p.add_argument('action',choices=('stage','status','review','install'))
     p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[2])
     p.add_argument('--directory',type=Path,default=Path('target/hosted-connection-02'))
     p.add_argument('--port',type=int,default=9466)
@@ -254,9 +275,13 @@ def main():
     try:
         repo=args.repo.resolve(strict=True)
         directory=args.directory if args.directory.is_absolute() else repo/args.directory
+        require(args.action == 'install' or args.expected_installed_sha256 is None,
+                'Replacement fingerprint is only accepted for install.')
         if args.action=='stage':
-            require(args.expected_installed_sha256 is None,'Replacement is only an install action.')
             stage(directory,defaults(repo),args.port)
+        elif args.action=='review':
+            # JSON escapes unusual filenames and emits hashes/sizes, never bytes.
+            print(json.dumps(review(directory),sort_keys=True,indent=2,ensure_ascii=True))
         else:
             manifest,data,files=load(directory,args.action=='install')
             if args.action=='install':
@@ -267,7 +292,9 @@ def main():
                 print('Installed selection SHA-256: '+(current or 'absent'))
                 if current:
                     try:selected(files);print('Installed connection matches; existing permit, if any, is preserved.')
-                    except Stopped:print('Installed connection differs. No replacement performed.')
+                    except Stopped:
+                        print('Installed connection differs. No replacement performed.')
+                        print('Run hosted_connection.py review with the same --directory to inspect file changes before installation.')
                 print('Inputs verified; no service contacted, identity created, permission granted or boot attempted.')
         return 0
     except Stopped as error:

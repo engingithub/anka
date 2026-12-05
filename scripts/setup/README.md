@@ -1,27 +1,65 @@
 # Hosted setup and browser sign-in
 
+**Current live stop:** public enrollment committed and boot permission was granted,
+but attempt 1 stopped while reserved, before consumption. Preserve the failed run
+and pinned executable; do not rerun enrollment. The artifact payload opener repair
+passed laptop Rust validation. Continue with [reviewed runtime migration](../../SETUP.md#runtime-migration).
+
+
+## Reviewed runtime migration (RM118)
+
+`runtime_migration.py stage/status/authorize/accept` continues the existing enrolled
+installation using a separately built runtime. Follow the complete
+[runbook](../../SETUP.md#runtime-migration), including an explicit restart of the
+existing provider to fence attempt 1. The issuer is not needed. Stage/status are
+local checks; root Boot installation and exact provider authorization are separate
+operations. Started journals prevent replay after uncertainty. No identities,
+images or enrollment drafts are recreated, and the old executable remains intact.
+
+The default new plan is `target/hosted-runtime-03`; its acceptance evidence is under
+`acceptance/`. The isolated laptop build target is `target/hosted-runtime-build`.
+Use `check-anka110-runtime-migration.sh --rust`, not the older default-target build
+gates, for this installation. `runtime_policy.py` and `boot_worker.py` are embedded
+in the candidate; migration operator tools are not. All Rust compilation/tests
+remain laptop-run.
+
 ## Current integration status (2026-12-05)
 
-Use `hosted_connection.py stage/status/install` to connect the existing instance-02
+Use `hosted_connection.py stage/status/review/install` to connect the existing instance-02
 issuer/provider and root-installed enrollment routes. It stages a combined provider
 client trust bundle without replacing either CA or creating identities.
 `operator_selection.py` preserves matching selections and requires the exact old
 fingerprint before retaining/replacing a different tree. `hosted_live.py` supplies
 foreground service launch, preflight and one live enrollment-to-boot acceptance run.
-Follow [the instance-02 continuation](../../SETUP.md#existing-02-live-workflow).
+For the enrolled instance, follow [runtime migration](../../SETUP.md#runtime-migration).
+The original live workflow below is retained for a fresh prepared installation.
 These operator tools are not embedded in Rust; preserve the existing pinned binary.
+`hosted_connection.py review` compares the validated staged and installed trees,
+reports hashes/sizes without contents, and identifies how permit/revocation files
+would be handled. It changes no selection and grants no authority. The connection review/install is now complete. Continue through RM118; do not
+stage the connection or provision identities again.
 `bash scripts/check-anka110-hosted-live.sh` runs the focused Python checks only.
 
 
-New entry points are publication_operator.py (select the existing verifier role), boot_operator.py (stage/install images and grant local boot permission), boot_worker.py (embedded supervised machine-authentication dialogue), and boot_acceptance.py (real compiled boot/restart/revocation evidence). They never administer Keycloak.
+Runtime support includes `publication_operator.py` (select the existing verifier role), `boot_operator.py` (stage/install images and grant local boot permission), `boot_worker.py` (embedded supervised machine-authentication dialogue), and `boot_acceptance.py` (real compiled boot/restart/revocation evidence). They never administer Keycloak.
 
-SU116/HB117 is merged to `main`. Laptop Python, focused Rust, full release library,
-release build and compiled CLI checks passed. Real public hosted boot, fresh-process
-restart and revocation acceptance remain pending. See [the current runbook](../../SETUP.md#hosted-boot-runbook).
+SU116/HB117 and the operator-selection/provider-trust connection are merged to
+`main`. The latest laptop Python gates and the existing boot Kleis gates passed;
+see [current evidence](../../docs/ACCEPTANCE.md#hosted-live-connection).
+Instance 02’s connection is installed and real enrollment committed. The first
+boot reserved attempt 1 but stopped before consumption. The read-only artifact
+repair passed laptop validation: four new regressions and all 92 artifact-module
+checks (overlapping counts). RM118 now implements reviewed runtime migration;
+its candidate build passed the laptop Rust/CLI gate. The Python clock-fixture
+repair needs a laptop rerun; real boot acceptance remains pending. Preserve the
+original executable and retained state; do not repeat enrollment or the live runner.
+**Real public hosted boot, fresh-process restart and revoked-run denial remain
+pending.** Follow [the runtime-migration runbook](../../SETUP.md#runtime-migration).
 Earlier slice-specific acceptance and limitations below are historical.
 
-This is the embedded backend for `anka setup`, not the three-identity enrollment
-acceptance runner. See [SETUP.md](../../SETUP.md) and the operator's
+This directory contains the embedded `anka setup` backend plus separate operator
+and acceptance tools. The connection, live runner and Keycloak administration
+helpers are not embedded runtime modules. See [SETUP.md](../../SETUP.md) and the operator's
 [Keycloak deployment guide](../../KEYCLOAK_DEPLOYMENT.md).
 
 - `hosted.py`: private machine key/CSR preparation, immutable draft inspection and
@@ -68,7 +106,7 @@ from `anka setup`/boot and is not included in embedded runtime source lists.
 Run `bash scripts/check-anka110-keycloak-enrollment.sh` for the 39 Python checks.
 Follow [the operator runbook](../../KEYCLOAK_DEPLOYMENT.md#local-enrollment-upgrade)
 for prepare/apply/status/rollback. After preparation, legacy lab resume is fenced;
-use the upgrade helper. Real upgrade apply/status passed on the laptop; actual holder-token, public enrollment and boot acceptance remain pending.
+use the upgrade helper. Real upgrade apply/status passed on the laptop; public enrollment subsequently committed; successful public boot acceptance remains pending.
 
 ## SU112 hosted setup continuation
 
@@ -140,21 +178,27 @@ The negative CLI check also rejects a traceback masquerading as a normal refusal
 
 ## Current setup/enrollment integration
 
-SU115–HB117 is merged after passing the laptop regression gates. Authenticated
+SU115–HB117 and the existing-instance operator workflow are merged. Authenticated
 provider checkpoints and exact intent journaling now feed live enrollment publication;
 the public boot command uses current machine permission and a retained one-use attempt.
 Receipts, diagnostic reports and saved owner frames are not reusable authority.
 
-The remaining immediate gate is the real configured setup-to-enrollment and public
-boot/restart/revocation run. Follow [the current runbook](../../SETUP.md#hosted-boot-runbook)
-and [central evidence](../../docs/ACCEPTANCE.md#hb117-delivery). Normal boot opens no browser,
+Review and explicitly activate the staged connection, then run real enrollment and
+public boot/restart/revocation acceptance. Follow [the current runbook](../../SETUP.md#existing-02-live-workflow)
+and [central evidence](../../docs/ACCEPTANCE.md#hosted-live-connection). Normal boot opens no browser,
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.
 
-`bash scripts/check-anka110-hosted-boot.sh --python-only` selects 43 checks;
-`--rust` selects the focused and full release Rust suites, release build and seven
-compiled CLI checks. `--real` selects the actual boot/restart acceptance harness;
+`bash scripts/check-anka110-hosted-boot.sh --python-only` selects 44 checks.
+`bash scripts/check-anka110-hosted-live.sh` selects 28 operator checks after the
+read-only selection-review extension. That expanded gate passed in delivery; the
+preceding 21-check gate and the 44-check gate passed on the laptop. The gates overlap
+in six boot-operator checks. `--rust` selects
+the focused and full release Rust suites, release build and seven compiled CLI
+checks. Run that rebuilding gate only in a separate development checkout or before
+preparing a new installation; preserve instance 02’s pinned executable.
+`--real` selects the actual boot/restart acceptance harness;
 include `--exercise-revocation` for the denial case. Use the runbook's complete
 arguments and operator prerequisites. The provider-checkpoint gate remains a
 prerequisite regression entry point; its passing result alone is not real boot.
@@ -175,6 +219,8 @@ validates `prepared_not_enrolled` before preparing the provider/issuer and apply
 the existing Keycloak upgrade. It uses the already-created installation and
 refuses existing downstream state; it never resets or regenerates credentials.
 Default mode checks only; `--run` explicitly executes operator provisioning.
+Instance 02 has already completed this preparation: continue with the staged
+connection instead of invoking this driver again.
 See [the continuation runbook](../../SETUP.md#local-preparation-exit-code-and-paste-safe-continuation).
 Run `python3 scripts/setup/test_prepare_enrollment_lab.py` for its nine control-flow
 checks. These simulate child commands; they do not establish real provisioning.
@@ -197,4 +243,5 @@ stopping services. Its default destination is outside the repository under
 `~/AnkaBackups`; `--verify` checks an existing backup. Read the
 [backup runbook](../../KEYCLOAK_DEPLOYMENT.md#back-up-the-upgraded-keycloak-and-postgresql-lab)
 for scope, secret handling and restore limitations. Run
-`python3 scripts/setup/test_backup_keycloak.py` for the 13 backup checks.
+`python3 scripts/setup/test_backup_keycloak.py` for the 13 backup checks. The real
+laptop backup and file-integrity verification passed; a full restore remains untested.

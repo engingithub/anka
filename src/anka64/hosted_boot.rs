@@ -72,13 +72,13 @@ impl RestartEvidence for Proof{
 }
 fn run(directory:&Path)->Result<ProcessResult,String>{
  let _signals=crate::anka64::boot_readiness::hosted::Signals::install().map_err(|_|"signal supervisor unavailable")?;
- let (pipe,c)=ipc::Pipe::open(directory)?;let c=Arc::new(c);let live=Arc::new(Mutex::new(Live{pipe,consumed:false}));
+ let (pipe,c)=ipc::Pipe::open(directory).map_err(|e|format!("worker/reservation: {e}"))?;let c=Arc::new(c);let live=Arc::new(Mutex::new(Live{pipe,consumed:false}));
  let proof=Proof{config:c.clone(),live:live.clone(),active:None,admission:None};let authority=Arc::new(Mutex::new(Authority::new(proof)));
  let mut record=ReservedRecord{config:c.clone()};let m=c.bootstrap;
- let mut bootstrap=store::ArtifactStore::open_readonly(&c.bootstrap_path,m.anchor,m.installation,c.serial,limits()).map_err(err)?;
+ let mut bootstrap=store::ArtifactStore::open_readonly(&c.bootstrap_path,m.anchor,m.installation,c.serial,limits()).map_err(|e|format!("bootstrap store: {e:?}"))?;
  let retrieval=store::retrieval::RetrievalLimits{max_bytes:2*1024*1024,work:100_000_000,timeout:Duration::from_secs(120)};
- let mut guest=RestartGuest::open(&mut record,c.request(),&mut bootstrap,m,caller(),retrieval,authority)?;
- let m=c.target;let backend=store::ArtifactStore::open_readonly(&c.target_path,m.anchor,m.installation,c.serial,limits()).map_err(err)?;
+ let mut guest=RestartGuest::open(&mut record,c.request(),&mut bootstrap,m,caller(),retrieval,authority).map_err(|e|format!("bootstrap admission: {e}"))?;
+ let m=c.target;let backend=store::ArtifactStore::open_readonly(&c.target_path,m.anchor,m.installation,c.serial,limits()).map_err(|e|format!("target store: {e:?}"))?;
  let service=transport::service(backend,c.clone(),live)?;let mut transport=transport::Factory::new(&service);
  let input=DeveloperInputAuthority::provision();let net=DeveloperFrameAuthority::provision();let revision=guest.launch_revision();
  let report=guest.download_and_launch(m,&input,&net,&mut transport,DownloadConfig{limits:retrieval,window:4096,retries:0,run:DevelopmentRunConfig::default()},revision,DevelopmentRunConfig::default())?;
@@ -88,7 +88,7 @@ pub(crate) fn command(args:&[String])->i32{
  if args==["--help"]{println!("Usage: anka boot --directory INSTALLATION\nUses root-installed boot selection and enrolled machine mTLS credential; no browser login.\nRuns the selected precompiled guest in a fresh supervised Kernel. No automatic retry after uncertain consumption.");return 0}
  if args.len()!=2 || args[0]!="--directory"{eprintln!("Boot arguments rejected. Use anka boot --help.");return 1}
  let directory=PathBuf::from(&args[1]);let directory=if directory.is_absolute(){directory}else{match std::env::current_dir(){Ok(p)=>p.join(directory),Err(_)=>return 1}};
- match run(&directory){Ok(ProcessResult::Exited(code))=>{println!("Hosted boot completed; selected guest exited with {code}.");0},Ok(_)=>{eprintln!("Hosted guest did not complete normally.");1},Err(_)=>{eprintln!("Hosted boot stopped. Preserve installation and provider state; an uncertain attempt must not be retried. No success is inferred from a saved receipt.");1}}
+ match run(&directory){Ok(ProcessResult::Exited(code))=>{println!("Hosted boot completed; selected guest exited with {code}.");0},Ok(_)=>{eprintln!("Hosted guest did not complete normally.");1},Err(reason)=>{let detail:String=reason.chars().take(512).collect();eprintln!("Hosted boot stopped ({detail:?}). Preserve installation and provider state; an uncertain attempt must not be retried. No success is inferred from a saved receipt.");1}}
 }
 pub(crate) fn image_command(args:&[String])->i32{image::command(args)}
 
