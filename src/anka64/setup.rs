@@ -10,7 +10,7 @@ mod hosted {
     use std::process::Command;
     use std::time::{Duration, Instant};
     const BOOTSTRAP: &str = include_str!("../../scripts/setup/bootstrap.py");
-    const SOURCES: [&str; 8] = [
+    const SOURCES: [&str; 9] = [
         include_str!("../../scripts/keycloak/preflight.py"),
         include_str!("../../scripts/setup/hosted.py"),
         include_str!("../../scripts/setup/login.py"),
@@ -19,6 +19,7 @@ mod hosted {
         include_str!("../../scripts/setup/enrollment.py"),
         include_str!("../../scripts/enrollment_provider/common.py"),
         include_str!("../../scripts/setup/handoff.py"),
+        include_str!("../../scripts/setup/holder_login.py"),
     ];
     fn hex(source: &str) -> String {
         use std::fmt::Write;
@@ -43,7 +44,7 @@ mod hosted {
             let mut directory = None; let mut python = None; let mut openssl = None;
             let mut mode = 0; let mut json = false; let mut i = 0;
             if let Some(first) = args.first() {
-                match first.as_str() { "status" => {mode=1; i=1;}, "login" => {mode=2; i=1;}, "enroll" => {mode=3; i=1;}, "reconcile" => {mode=4; i=1;}, _=>{} }
+                match first.as_str() { "status" => {mode=1; i=1;}, "login" => {mode=2; i=1;}, "enroll" => {mode=3; i=1;}, "reconcile" => {mode=4; i=1;}, "handoff" => {mode=5; i=1;}, _=>{} }
             }
             while i < args.len() {
                 match args[i].as_str() {
@@ -86,7 +87,7 @@ mod hosted {
         let reason = u64::from_le_bytes(p[8..16].try_into().unwrap());
         if status == 0 {
             if !(1..=18).contains(&reason) || p[16..].iter().any(|x| *x != 0) { return Err(()); }
-        } else if !(1..=8).contains(&status) || reason != 0 || p[16..].chunks(32).any(|x| x.iter().all(|b| *b == 0)) { return Err(()); }
+        } else if !(1..=9).contains(&status) || reason != 0 || p[16..].chunks(32).any(|x| x.iter().all(|b| *b == 0)) { return Err(()); }
         Ok(Evidence {status, reason})
     }
     pub(super) fn run(o: &Options) -> Result<Evidence, ()> {
@@ -113,6 +114,7 @@ mod hosted {
             2 => value.status != 4,
             3 => value.status != 5,
             4 => !matches!(value.status, 6 | 7 | 8),
+            5 => value.status != 9,
             _ => true,
         };
         if value.status != 0 && wrong_mode { return Err(()); }
@@ -131,7 +133,7 @@ mod hosted {
             let mut tail=r;tail.push(0);assert!(decode(&q,&tail).is_err());
         }
         #[test] fn su110_echo_and_reserved_status() {
-            let(q,mut r)=fixture();r[8]^=1;assert!(decode(&q,&r).is_err());r[8]^=1;r[8+q.len()]=9;assert!(decode(&q,&r).is_err());
+            let(q,mut r)=fixture();r[8]^=1;assert!(decode(&q,&r).is_err());r[8]^=1;r[8+q.len()]=10;assert!(decode(&q,&r).is_err());
         }
         #[test] fn su110_denial_never_carries_identity() {
             let(q,mut r)=fixture();let at=8+q.len();r[at]=0;r[at+8]=3;assert!(decode(&q,&r).is_err());r[at+16..].fill(0);assert_eq!(decode(&q,&r).unwrap().reason,3);
@@ -167,12 +169,23 @@ mod hosted {
             for status in 5..=8 { let mut v=r.clone();v[8+q.len()]=status;assert_eq!(decode(&q,&v).unwrap().status,status as u64); }
         }
         #[test] fn su113_private_handoff_has_no_public_authority_options() {
-            assert_eq!(SOURCES.len(),8);
+            assert_eq!(SOURCES.len(),9);
             assert!(SOURCES[7].contains("class Proposal:"));
             assert!(SOURCES[7].contains("source._handoff_window"));
-            for args in [vec!["handoff"],vec!["enroll","--token","saved"],vec!["enroll","--handoff","saved"],vec!["enroll","--provider","saved"]] {
+            for args in [vec!["handoff","--token","saved"],vec!["enroll","--token","saved"],vec!["enroll","--handoff","saved"],vec!["enroll","--provider","saved"]] {
                 assert!(Options::parse(&args.iter().map(|s|s.to_string()).collect::<Vec<_>>()).is_none());
             }
+        }
+        #[test] fn su113_registered_handoff_mode_is_not_enrollment() {
+            let args = vec!["handoff".into(), "--directory".into(), "/private/setup".into(),
+                "--python".into(), "/usr/bin/python3".into(), "--openssl".into(), "/usr/bin/openssl".into()];
+            let o = Options::parse(&args).unwrap();
+            assert_eq!(o.mode, 5);
+            assert_eq!(request(&o, Path::new("/runtime"), [1;32]).unwrap()[40], 5);
+            let (q, mut r) = fixture(); r[8+q.len()] = 9;
+            assert_eq!(decode(&q, &r).unwrap().status, 9);
+            for n in 0..r.len() { assert!(decode(&q, &r[..n]).is_err()); }
+            r.push(0); assert!(decode(&q, &r).is_err());
         }
         #[test] fn su110_request_refuses_zero_nonce() {
             let o=Options{directory:"/private/setup".into(),python:"/usr/bin/python3".into(),openssl:"/usr/bin/openssl".into(),mode:0,json:false};
@@ -182,11 +195,12 @@ mod hosted {
 }
 
 fn help() {
-    println!("Usage: anka setup [status | login | enroll | reconcile] [--directory PATH] [--json] [--python ABSOLUTE_PATH] [--openssl ABSOLUTE_PATH]\n\
+    println!("Usage: anka setup [status | login | enroll | reconcile | handoff] [--directory PATH] [--json] [--python ABSOLUTE_PATH] [--openssl ABSOLUTE_PATH]\n\
         Prepare one private hosted installation key and certificate request.\n\
         Defaults to your user installation directory; existing state is inspected, never overwritten.\n\
         login uses the operator-installed deployment and your browser (PKCE); no token files.\n\
         enroll performs fresh login and selected reference issuance; reconcile reads a retained outcome with fresh login.\n\
+        handoff adds holder-token acquisition and phase-zero inspection; it does not enroll.\n\
         status is offline and read-only. An issuance intent is never an instruction to retry.\n\
         Local preparation reports prepared_not_enrolled; login reports authenticated_not_enrolled. Both remain unenrolled.\n\
         Exit 3: local identity prepared/verified but setup is incomplete. Exit 1: refused or unavailable.");
@@ -199,7 +213,7 @@ pub fn command(args: &[String]) -> i32 {
     #[cfg(unix)] {
         if let Some(o)=hosted::Options::parse(args) {
             let result=hosted::run(&o); let (status, why)=match result {Ok(e)=>(e.status,reason(e.reason)),Err(())=>(0,"supervisor_failed")};
-            let label=match status {0=>"refused",4=>"authenticated_not_enrolled",5=>"credential_candidate_not_enrolled",6=>"issuer_outcome_retained",7=>"issuer_reservation_fenced",8=>"issuer_outcome_unknown",_=>"prepared_not_enrolled"};
+            let label=match status {0=>"refused",4=>"authenticated_not_enrolled",5=>"credential_candidate_not_enrolled",6=>"issuer_outcome_retained",7=>"issuer_reservation_fenced",8=>"issuer_outcome_unknown",9=>"handoff_checked_not_enrolled",_=>"prepared_not_enrolled"};
             if o.json {
                 println!("{{\"schema\":1,\"status\":\"{label}\",\"reason\":\"{}\",\"login_verified\":{},\"enrolled\":false,\"boot_authorized\":false,\"attempt_consumed\":false,\"live_admission\":false}}",if status==0 {why} else {"production_suppliers_unavailable"}, status>=4);
             } else if status==0 {

@@ -9,6 +9,7 @@ case "$mode" in
   --python-only)
     bash scripts/check-anka110-setup-enrollment.sh --python-only
     python3 scripts/setup/test_handoff.py
+    python3 scripts/setup/test_holder_login.py
     python3 scripts/test-anka110-setup-handoff-gate.py
     ;;
   --rust)

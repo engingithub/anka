@@ -83,6 +83,8 @@ class Continuation:
                          original=w.digest(s.encode(self.intent['binding'] if self.read_only else self.owner)))
         self.nonce=s.nonce(self.base,self.owner)
         return self.nonce
+    def authorization_ready(self):
+        if self.handoff is not None:self.handoff.authorization_ready(self)
     def finish(self,response,claims,final_check):
         w.need(self._begun and not self._finished,18);self._finished=True
         self.final_login=final_check

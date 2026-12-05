@@ -356,8 +356,9 @@ broad guest compiler enrichment remains after boot completion.
 **Core runtime accepted and merged; real reference acceptance passed, 2026-12-04.**
 All nine existing-Keycloak/issuer cases passed after the 125-check Python gate.
 See [real evidence and remaining boundaries](docs/ACCEPTANCE.md#su112-real-acceptance).
-The private SU113 adapter is now implemented; public supplier/consumer integration
-and IE110/EP110 authorization/publication remain pending.
+The private SU113 adapter is accepted and merged. The ordinary-client refinement
+registers acquisition and phase-zero inspection; private Rust/BR110 integration
+and separately authorized IE110/EP110 publication remain pending.
 `anka setup enroll --directory PATH` performs fresh browser login and one bounded
 reserve/issue/take sequence. It does not consume an earlier `setup login` result.
 A successful result is `credential_candidate_not_enrolled` (exit **3**). The private
@@ -414,7 +415,7 @@ silently rewriting the old `target/setup-login-01` draft.
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-setup-enrollment.sh --python-only
 
-# Laptop only: nine focused Rust checks, release build, six compiled CLI checks.
+# Laptop only: current focused Rust checks, release build and compiled CLI checks.
 PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-setup-enrollment.sh --rust
 
@@ -705,7 +706,7 @@ that no certificate was issued. Preserve the state and use separately authorized
 final result after abrupt termination is incomplete evidence, never acceptance.
 
 With this real gate accepted, the private SU113 handoff is implemented below.
-Registering its concrete public supplier/consumer and connecting separate
+Its concrete acquisition/inspection command is implemented below; connecting separate
 IE110/EP110 authorization/publication are next. Independent retention, rollback
 protection, boot-attempt consumption and final admission still follow.
 
@@ -794,9 +795,10 @@ admission remain later gates; broad guest compiler enrichment still follows boot
 
 This implements the in-process boundary covered by the accepted handoff contract.
 `handoff.Adapter` is passed by trusted code to `enrollment.Continuation`; it is not
-a CLI option, JSON verdict, plugin path or token-file loader. Default `anka setup
-enroll` still performs SU112 only. There is no new public `handoff` command and no
-production token supplier or enrollment consumer registered yet.
+a CLI option, JSON verdict, plugin path or token-file loader. `anka setup enroll`
+still performs SU112 only. The [ordinary-client refinement](#hosted-holder-acquisition)
+registers fixed acquisition and phase-zero inspection via `anka setup handoff`.
+Neither command publishes enrollment; a production enrollment consumer is pending.
 
 ### Live operation and lifetime
 
@@ -845,8 +847,8 @@ written into the bundle or installation. This is the complete input snapshot for
 this proposal, **not** a BR110 readiness inventory or proof of unavailable boot
 suppliers; BR110 inventory derivation remains part of the later integration.
 
-Trusted route inputs are implementation-facing until a public integration is
-registered. They are not a request for users to assemble another setup by hand:
+The explicit `handoff_operator.py stage/install` workflow below packages these
+operator-selected inputs. Users do not assemble JSON or paste tokens at runtime:
 
 | File | Meaning |
 |---|---|
@@ -872,8 +874,8 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-setup-handoff.sh --python-only
 ```
 
-Expected: **183 Python checks** (125 SU112 regressions, 42 handoff tests, 16 SU113
-runner checks). Fixtures use actual RSA, HTTPS/mTLS, correlated introspection,
+Expected: **214 Python checks** (125 SU112 regressions, 42 private handoff tests, 31
+ordinary-client/operator tests, 16 SU113 runner checks). Fixtures use actual RSA, HTTPS/mTLS, correlated introspection,
 SQLite issuer effects and private files. They supply synthetic signed identity
 tokens; this is not real deployed-Keycloak SU113 acceptance.
 
@@ -884,19 +886,130 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-setup-handoff.sh --rust
 ```
 
-The script discovers exactly ten setup Rust tests, runs them, builds the release
-binary and runs the six compiled CLI checks. Delivery did not run these commands.
+The script discovers exactly eleven setup Rust tests, runs them, builds the release
+binary and runs seven compiled CLI checks. Delivery did not run these commands.
+The preceding revision's ten Rust/six CLI checks passed on the laptop and merged;
+that evidence does not substitute for testing this revision.
 The accepted Kleis files and formal runner are unchanged; the long Kleis gate need
 not be repeated just for this runtime update.
 
 ### Next integration
 
-Register the concrete ordinary-client holder-bound token acquisition profile and
-private enrollment consumer through operator-installed setup configuration. Do
-not infer the flow from the existing PKCE ID-token report, import an old candidate,
-request Keycloak administration, or reset the revoked SU112 acceptance instance.
-Add the corresponding supervised Rust/private continuation and BR110 inventory
-bridge, retain SU113's clocks/binding/budget, then require separate IE110 local
-approval/current checkpoint/journal and EP110 reserve/commit authorization. Real
-existing-Keycloak acceptance precedes any production enablement. Independent
-rollback/recovery, boot-attempt consumption and final admission remain later gates.
+Connect the private proposal to the supervised Rust IE110 continuation and derive
+BR110's inventory without resetting/truncating the original binding, clocks or
+budget. Obtain separate local enrollment approval and an authenticated current
+checkpoint, durably journal the exact intent, then perform EP110 reserve/commit.
+Real existing-Keycloak acceptance precedes production enablement. Independent
+rollback/epoch recovery, one-use boot-attempt consumption and final admission then
+lead to the first hosted guest boot. The fixed inspector below is not this
+publisher and is not evidence of independent retention.
+
+<a id="hosted-holder-acquisition"></a>
+## Ordinary-client acquisition toward hosted boot
+
+`anka setup handoff --directory PATH` now runs a fixed embedded continuation.
+Success is **`handoff_checked_not_enrolled`, exit 3**. It creates no enrollment
+record, boot grant, consumed attempt or guest. It closes the proposal after
+inspection and saves only the ordinary SU112 certificate candidate. A printed
+status cannot resume that proposal.
+
+### One sign-in, not repeated login prompts
+
+1. Authenticate the operator-installed identity, issuer and handoff profiles.
+2. Perform the existing fresh personal browser login once. Receive its PKCE code.
+3. Before redeeming that first code, obtain a separate code for the selected holder
+   client through existing browser SSO with `prompt=none`, fresh state/nonce and
+   S256 PKCE and bounded `max_age` (to require `auth_time` in the ID token).
+   Verification still requires authentication since this original setup began.
+   No password, consent, `id_token_hint` or subject is passed in the URL.
+   This may open a second browser tab, but must not ask for credentials. An
+   `interaction_required`, `login_required`, consent error or bad callback stops
+   setup before issuance; there is no interactive fallback or retry loop.
+4. Redeem the first code, verify the original identity, and complete the unchanged
+   SU112 reserve/issue/take operation. This starts the existing five-second evidence
+   window only after the browser authorization work; the original 300-second total
+   deadline and finite work budget still apply from the beginning.
+5. Redeem the held second code once over mTLS using the exact new certificate and
+   original machine key. Verify its ID signature/nonce/fresh authentication/same
+   person, then independently verify its access signature, issuer/client/audience,
+   certificate binding and current correlated introspection in SU113.
+6. Inspect the exact private proposal once. The Rust setup wrapper receives only
+   a bounded, request-echoed non-authorizing status; it does not receive a live
+   Rust IE110 owner. Close all private continuation state on success or failure.
+
+The additional authorization exists to bind access evidence to the newly issued
+certificate, not because boot is slow or repeated authentication prevents
+revocation. Current introspection and separate local authorization at effect/use
+boundaries address revocation. Normal boot is planned to use the enrolled machine
+identity; personal login belongs to initial setup, recovery or an explicit
+user-presence policy. The repeated sign-ins in historical revocation acceptance
+were independent test cases, not the intended ordinary boot experience.
+
+No code/PKCE verifier/access token/refresh token is saved. There is no refresh flow,
+password grant, token exchange, administration request or token-file input.
+A failed code redemption is terminal. A failure after issuance retains the issuer
+effect and cannot recreate the original live handoff from the saved candidate.
+The earlier accepted/revoked SU112 instance must not be reset or reused.
+
+### Operator prerequisites and packaging
+
+The existing realm's operator must configure a **separate public holder client**
+for authorization-code flow with S256 PKCE, exact loopback redirect
+`http://127.0.0.1:43822/anka/setup/callback`, and certificate-bound access tokens.
+It must use the same realm and existing browser SSO, require no additional consent
+or required actions for this authorized flow, include the selected resource client
+as its access audience, and return ordinary RS256 ID/access tokens. Keycloak's
+HTTPS endpoint must request client certificates and trust the credential issuer's
+CA. Browser-facing HTTPS must remain usable without the machine certificate;
+the native token request supplies it. The first setup login client remains separate.
+
+The resource client needs ordinary introspection credentials and the required
+correlated claims, including `cnf`, but no realm-management/admin roles. The
+secret is a reviewed private user-readable file (0600), pinned by the root-installed
+route. Anka checks actual token results; a profile claiming these settings is not
+proof that the deployment implements them. Actual Keycloak acceptance is pending.
+See [Keycloak's certificate-bound-token documentation](https://www.keycloak.org/docs/latest/server_admin/index.html),
+[OIDC prompt semantics](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest)
+and [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html).
+
+The following commands are for an operator who already has a reviewed, unused
+installation/issuer selection, its pinned provider profile, policy file and
+resource-client secret. They do not create those credentials, modify Keycloak,
+rotate an existing selection or revive completed acceptance state. Use real
+reviewed paths in place of `REVIEWED_*`; do not create placeholder policy grants.
+
+```bash
+python3 scripts/setup/handoff_operator.py stage \
+  --output target/setup-handoff-route-01 \
+  --provider-profile REVIEWED_PROVIDER_JSON \
+  --local-policy REVIEWED_LOCAL_POLICY_JSON \
+  --resource-secret-file REVIEWED_RESOURCE_SECRET_FILE \
+  --holder-client anka-holder \
+  --resource-client anka-resource \
+  --redirect-port 43822
+
+sudo /usr/bin/python3 scripts/setup/handoff_operator.py install \
+  --source target/setup-handoff-route-01
+```
+
+Staging authenticates the already-installed deployment/issuer, pins the exact
+provider bytes and derives the route. Install writes exclusively beneath the
+existing Enrollment directory's `handoff` subdirectory. Partial or existing
+outputs are refused; no automatic overwrite or trust rotation. The secret is not
+copied into the bundle. `local-policy.json` is an input commitment, not an action
+grant. The fixed five-second age and 65536-byte bundle limits cannot be configured
+upward. The extra `holder-login.json` is strict, root-installed and included in
+the checked input snapshot.
+
+After laptop validation and operator preparation, with the selected issuer service
+running, the explicit command is:
+
+```bash
+target/release/anka setup handoff --directory REVIEWED_UNUSED_INSTALLATION
+# Exit 3 means the handoff was checked, not that enrollment or boot succeeded.
+```
+
+Do not run this against `target/setup-enroll-01` from the completed/revoked SU112
+acceptance. This revision does not provide automatic selection rotation or recover
+a consumed handoff. The immediate developer step is the Python/Rust gates above;
+real deployment acceptance remains a separate checkpoint.

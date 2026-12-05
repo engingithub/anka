@@ -9,7 +9,7 @@ are not additive. A documentation update does not rerun tests or establish a mer
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
 | SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | Certificate candidate only. Exact holder-bound access evidence, IE110/EP110 publication, independent retention and boot remain pending. Follow-up tooling/documentation merge is confirmed by the developer. |
-| SU113 private handoff | Native formal pair accepted: 124 positive / 124 hostile, 16 runner checks. Private runtime adapter: 183 delivery Python checks passed. | Laptop runtime/Rust acceptance, concrete public supplier/consumer registration, BR110/Rust continuation and provider publication remain pending; no enrollment or boot authority. |
+| SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement: 214 Python checks passed in delivery; see below. | New Rust/real-Keycloak acceptance, private Rust/BR110 continuation and authorized provider publication pending; no enrollment or boot. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. The new SU112 reference slice is below; production registration and boot remain unavailable. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
 | IE110 hosted inspection | Accepted and merged; latest reported full release library suite: **2,128 passed, 0 failed, 22 ignored, 270.84s**, at IE110 acceptance. | Candidate inspection is not production enrollment. |
@@ -117,33 +117,33 @@ The previous real SU111 sign-in and historical full-suite results remain separat
 <a id="su113-formal"></a>
 ## SU113 private handoff — formal and runtime status
 
-The developer completed the full native two-file selector with `--timeout 1800`:
-**124 positive witnesses passed; 124/124 hostile assertions explicitly disproved**.
-All **16 runner checks passed** in 0.111 seconds. This supersedes the prior pending
-laptop formal acceptance. The earlier delivery proof used bulk prefixes plus
-isolated remaining cases; the laptop subsequently ran the complete pair. A merge
-of SU113 has not yet been reported.
+The developer accepted the complete native pair: **124 positive witnesses and
+124/124 hostile disproofs**, plus **16 runner checks**. The original runtime then
+passed **183 Python checks, ten focused Rust tests, a release build and six compiled
+CLI checks** on the laptop. Merge to main is confirmed. The release library emitted
+433 warnings (429 dead-code and four unused imports); cleanup is separate, and
+this was not a new full Rust suite.
 
-The private runtime adapter is now implemented and delivery-validated:
+The ordinary-client refinement registers `anka setup handoff`, a fixed embedded
+supplier and a phase-zero inspector. Its test gate passed **214 Python checks** in delivery:
+125 SU112 regressions, 42 private handoff, 31 supplier/operator, 16 formal-runner.
+Fixtures use real RSA, TLS/mTLS, PKCE callbacks, SQLite issuance and files, with
+synthetic identity-provider responses. The positive path authorizes the second
+code before issuance and redeems it with the actual issued certificate after take.
+Hostile cases cover callback/signature/person/holder/nonce substitutions, inactive
+introspection, input replacement, deadlines, single-use terminal behavior and
+exclusive/redacted operator provisioning. An SSO interaction error stops before
+issuance; no repeated login fallback exists.
 
-- **183 Python checks passed:** 125 SU112 setup/issuance/operator regressions,
-  42 new handoff tests and 16 SU113 runner checks.
-- The new path uses actual local PKCE/issuer RSA/SQLite/file work, then independently
-  verifies a synthetic holder-bound access token over HTTPS/mTLS with correlated
-  introspection. It checks mapping, one-use lifetime, retained issuer effects,
-  original budgets/clocks, file replacement, hostile tokens and callback failures.
-- The source is embedded with the existing setup worker; public setup does not
-  register a token supplier or consumer and still stops at a certificate candidate.
-- No Rust compilation or tests ran in delivery. The laptop gate expects ten focused
-  Rust checks, a release build and six compiled CLI checks; those remain pending.
-- No new real deployed-Keycloak SU113 acceptance, provider publication, independent
-  rollback proof, boot authority or performance result is claimed. The previously
-  accepted nine-case real SU112 result remains separate and unchanged.
-
-The [runtime boundary and commands](../SETUP.md#setup-handoff-runtime) document the
-private callback, exact proposal shape, scope of the input bundle, trusted supplier
-assumptions and remaining public/Rust/provider integration. The Kleis files are
-unchanged; there is no need to repeat the long formal gate for this runtime slice.
+No Rust compilation or tests were run for this revision in delivery. The laptop
+gate now expects **eleven focused Rust tests, a release build and seven CLI checks**.
+Real deployed-Keycloak SU113 acceptance is still pending. The exact private proposal
+is inspected inside Python; Rust receives only the non-authorizing result status.
+The Rust IE110 owner/BR110 continuation, separate approval/journal/checkpoint and
+EP110 publication are not yet connected. No independent rollback, boot authority,
+full-suite or new performance result is claimed. The earlier real nine-case SU112
+acceptance remains unchanged. The Kleis files are unchanged and need no repeated
+long run for this runtime refinement. See [runbook](../SETUP.md#hosted-holder-acquisition).
 
 <a id="su112-real-acceptance"></a>
 ## SU112 real existing-Keycloak/issuer acceptance — 2026-12-04

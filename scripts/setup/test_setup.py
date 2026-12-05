@@ -103,7 +103,7 @@ class Checks(unittest.TestCase):
         raw=self.wire()
         for n in range(len(raw)):
             with self.assertRaises(w.Refused):w.request(raw[:n])
-        for bad in (raw+b'!',raw[:40]+b'\x05'+raw[41:],raw[:8]+bytes(32)+raw[40:]):
+        for bad in (raw+b'!',raw[:40]+b'\x06'+raw[41:],raw[:8]+bytes(32)+raw[40:]):
             with self.assertRaises(w.Refused):w.request(bad)
         self.assertFalse(self.directory.exists())
     def test_worker_exact_echo_and_real_key_generation(self):

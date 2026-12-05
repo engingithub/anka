@@ -1,12 +1,12 @@
 # Anka Project and Anka64 Architectural Principles
 
-> Current setup checkpoint: SU112 and its real-acceptance/operator tooling are
-> merged to `main` by developer confirmation. SU113's complete native Kleis gate
-> passed: 124 positive witnesses, 124 hostile disproofs and 16 runner checks.
-> The [private runtime adapter](SETUP.md#setup-handoff-runtime) is now implemented;
-> 183 delivery Python checks passed. Laptop runtime/Rust acceptance is pending.
-> Public token-supplier/consumer registration, independent publication and boot
-> remain unavailable. Setup and boot do not administer Keycloak.
+> Current setup checkpoint: SU112 and SU113 are merged to `main`, confirmed by
+> the developer. SU113 passed 124 positive/124 hostile Kleis checks, 183 Python
+> checks, ten focused Rust tests, a release build and six compiled CLI checks.
+> The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition) now registers
+> a concrete PKCE/mTLS supplier and phase-zero consumer in `anka setup handoff`.
+> It does not publish enrollment or grant boot. New laptop and real-Keycloak
+> acceptance remain pending. Setup and boot do not administer Keycloak.
 
 ## 1. Project Purpose
 
@@ -6507,11 +6507,23 @@ public/serializable approval nor a provider publication. Its input bundle commit
 the exact runtime/tool, installation, deployment, issuer, provider, local policy,
 certificate and token snapshot; it is not a BR110 boot-readiness manifest.
 
-Delivery validation passed 183 Python checks, including 42 actual crypto/TLS/file
-handoff checks. No Rust compilation or tests were run in delivery; laptop acceptance
-is pending. Public setup still has no registered holder-bound token supplier or
-proposal consumer. Register those concrete trusted implementations next, preserving
-these boundaries and adding real existing-Keycloak acceptance before publication.
-Fresh local enrollment authority, independent current-state/rollback/epoch evidence,
-provider publication, boot-attempt consumption and final admission remain separate.
-The completed and revoked SU112 lab installation must not be reset or reused.
+The developer accepted the original runtime (183 Python checks, ten focused Rust
+checks, release build, six compiled CLI checks) and confirmed merge to main.
+The ordinary-client refinement now registers a fixed supplier and phase-zero
+consumer via `anka setup handoff`; details and operator tooling are in
+[SETUP.md](SETUP.md#hosted-holder-acquisition). There is one interactive personal
+sign-in. A noninteractive SSO code is obtained before issuance and redeemed with
+the exact new certificate after take. No repeated password prompt, refresh flow,
+Keycloak administration or extension of the original clocks/work is introduced.
+Current introspection and local authorization checks, not repeated logins, address
+revocation. Normal boot is planned to use enrolled machine identity; personal
+sign-in belongs to setup/recovery or an explicit user-presence policy.
+
+The Rust setup wrapper reports phase-zero inspection only; the Python proposal
+is not yet transferred into the Rust IE110 owner. The next bounded connection is
+that private continuation plus BR110 inventory, separate local approval/current
+checkpoint/journal and EP110 publication. Then complete independently retained
+rollback/epoch recovery, one-use boot attempts and final executable admission to
+a running guest. Remote TLS storage, native/FPGA bootstrap, warning cleanup and
+compiler enrichment do not expand this first hosted-boot milestone. Preserve the
+completed/revoked SU112 instance; no automatic trust rotation or state reset.

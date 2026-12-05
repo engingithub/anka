@@ -116,10 +116,12 @@ helper is operator provisioning, never part of normal setup or boot.
    The real-acceptance/operator follow-up is also merged. Public login reports never become grants.
 2. SU113's [formal gate](SETUP.md#setup-handoff-contract) passed on the laptop
    (124 positive / 124 hostile). Its [private runtime adapter](SETUP.md#setup-handoff-runtime)
-   now passes 183 delivery Python checks; laptop runtime/Rust validation is pending.
-   Next, register the concrete ordinary-client holder-bound token supplier and
-   private enrollment consumer. Public setup still stops at a certificate candidate;
-   the reference issuer pins but does not call the enrollment provider.
+   passed 183 Python checks, ten focused Rust tests, a release build and six CLI
+   checks on the laptop and is merged. The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition)
+   implements `anka setup handoff`: one interactive login, private code redemption
+   with the issued certificate, and phase-zero proposal inspection. Its laptop/real
+   acceptance is pending. Next connect the private Rust/BR110 continuation and
+   separate local enrollment authorization to EP110 publication.
    Complete real enrollment-path acceptance and independently retained current-state,
    installation rollback, provider recovery and authenticated epoch handling.
 3. Complete independently retained one-use boot-attempt consumption, current local

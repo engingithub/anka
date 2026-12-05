@@ -208,7 +208,7 @@ class Checks(unittest.TestCase):
     def test_embedded_worker_loads_sources_and_rejects_arbitrary_profile_argument(self):
         base=Path(__file__).resolve().parent
         argv=[sys.executable,'-I','-B','-c',(base/'bootstrap.py').read_text()]
-        for p in (base.parent/'keycloak/preflight.py',base/'hosted.py',base/'login.py',base/'issuance.py',base/'credential.py',base/'enrollment.py',base.parent/'enrollment_provider/common.py',base/'handoff.py'):argv.append(p.read_bytes().hex())
+        for p in (base.parent/'keycloak/preflight.py',base/'hosted.py',base/'login.py',base/'issuance.py',base/'credential.py',base/'enrollment.py',base.parent/'enrollment_provider/common.py',base/'handoff.py',base/'holder_login.py'):argv.append(p.read_bytes().hex())
         r=subprocess.run(argv,input=self.wire(),capture_output=True,timeout=60)
         self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(struct.unpack('<Q',r.stdout[8+len(self.wire()):][:8]),(1,))
         self.assertEqual(r.stderr,b'')

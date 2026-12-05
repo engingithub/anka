@@ -256,6 +256,9 @@ def login(directory, runtime_hash, tool, continuation=None):
             recheck(); browser(url, budget)
             code = receive(listener, p, state, budget)
         recheck()
+        if continuation is not None:
+            continuation.authorization_ready()
+            recheck()
         body = urlencode(dict(grant_type='authorization_code', client_id=p['client_id'],
                               code=code, redirect_uri=redirect, code_verifier=verifier)).encode('ascii')
         observed = budget.check()[1]

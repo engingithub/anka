@@ -479,14 +479,17 @@ the separate EP110 three-holder acceptance or independent-retention requirements
 
 ## SU113 runtime boundary
 
-The complete native handoff gate passed (124 positive witnesses, 124 hostile
-disproofs, 16 runner checks). The [private runtime adapter](SETUP.md#setup-handoff-runtime)
-now derives an exact IE110-shaped proposal from live issuance and independently
-verified holder-bound access evidence; 183 delivery Python checks passed. It uses
-the selected full provider configuration and complete identity mapping, not a
-saved candidate/public success report. Laptop Rust/runtime acceptance is pending.
+SU113 is accepted and merged: 124 positive/124 hostile formal checks, 183 Python
+checks, ten focused Rust tests, release build and six compiled CLI checks on the
+laptop. The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition) now
+registers PKCE/mTLS acquisition and a fixed phase-zero inspector through
+`anka setup handoff`. It uses one interactive sign-in and an additional
+noninteractive code authorization, not repeated credential prompts. The original
+clock/work and exact live certificate/person/binding remain required.
 
-Public setup has no registered handoff token supplier or consumer yet. The
-ordinary-client acquisition/profile, BR110/Rust bridge and separate IE110/EP110
-approval/publication remain pending. No Keycloak administration or boot authority
-is introduced. Existing accepted and revoked SU112 state must be preserved.
+The command reports `handoff_checked_not_enrolled` (exit 3). The private proposal
+is not yet a Rust IE110 owner, local approval or provider publication. Its new
+laptop/real-Keycloak acceptance remains pending. No boot authority or Keycloak
+administration is introduced. Preserve accepted/revoked lab state. The next
+connection is the supervised Rust/BR110 continuation and separately authorized
+EP110 publication; independent recovery/boot-attempt/final admission follow.

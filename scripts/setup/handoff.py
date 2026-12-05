@@ -201,6 +201,9 @@ class Adapter:
     def preflight(self, selected, deployment, directory, runtime_hash, tool):
         w.need(not self.used,18)
         self.route=Route(selected,deployment,directory,runtime_hash,tool,self.runtime)
+    def authorization_ready(self, source):
+        # Generic trusted suppliers need not acquire a browser code.
+        pass
     def finish(self, source, claims, certificate, outcome):
         w.need(not self.used,18);self.used=True
         # Only Continuation's private, one-use take window reaches here. No saved

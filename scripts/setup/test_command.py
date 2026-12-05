@@ -37,7 +37,7 @@ class Checks(unittest.TestCase):
         code,out=collect([str(BINARY),'setup','--help']);self.assertEqual(code,0);self.assertIn(b'login',out)
 
     def test_compiled_issuance_modes_cannot_override_trust(self):
-        for mode in ('enroll','reconcile'):
+        for mode in ('enroll','reconcile','handoff'):
             code,out=collect([str(BINARY),'setup',mode,'--issuer','private-do-not-echo'])
             self.assertEqual(code,1);self.assertNotIn(b'private-do-not-echo',out)
         code,out=collect([str(BINARY),'setup','--help']);self.assertEqual(code,0)
@@ -47,6 +47,14 @@ class Checks(unittest.TestCase):
                           '--python',str(Path(sys.executable).resolve()),'--openssl',str(self.tool)],seconds=85)
         self.assertEqual(code,1);value=json.loads(out)
         self.assertTrue(all(value[k] is False for k in fixtures.w.FLAGS))
+
+    def test_compiled_handoff_refuses_token_and_profile_overrides(self):
+        for option in ('--token','--handoff','--provider','--profile'):
+            code,out=collect([str(BINARY),'setup','handoff',option,'private-do-not-echo'])
+            self.assertEqual(code,1);self.assertNotIn(b'private-do-not-echo',out)
+        code,out=collect([str(BINARY),'setup','--help'])
+        self.assertEqual(code,0);self.assertIn(b'handoff',out)
+        self.assertFalse(self.directory.exists())
 
     def test_compiled_missing_status_and_argument_redaction(self):
         self.assertEqual(self.invoke(True)[0],1);self.assertFalse(self.directory.exists())

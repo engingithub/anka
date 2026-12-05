@@ -660,10 +660,14 @@ not boot latency. Preserve authority rechecks, durability and original deadlines
 
 ## SU113 validation and performance scope
 
-The complete native handoff gate passed 124 positive and 124 hostile checks on the
-laptop; its long solver duration is verification cost, not boot execution time.
-The [private runtime adapter](SETUP.md#setup-handoff-runtime) passed 183 delivery
-Python checks, including 42 crypto/TLS/file tests. These are correctness checks,
-not comparable profiling measurements. No new Xcode capture, baseline speedup,
-Rust build, full suite or real SU113 Keycloak acceptance is claimed. Public
-supplier/consumer registration and production enrollment/boot remain pending.
+The complete native gate passed 124 positive/124 hostile checks; long solver time
+is verification cost, not boot latency. SU113's 183 Python checks, ten focused Rust
+tests, release build and six compiled CLI checks were accepted on the laptop and
+merged. The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition) adds
+code acquisition before certificate issuance and mTLS redemption afterward. One
+interactive login is used; the additional SSO authorization is noninteractive.
+Measure browser/session routing, HTTPS/JWKS/introspection and durable issuer work
+separately. Do not relax original deadlines or repeat logins as a latency workaround.
+No new Xcode capture, full Rust-suite run or speedup is claimed. New Rust and real
+Keycloak validation remain for the laptop; correctness tests are not performance
+measurements. Enrollment publication and hosted boot remain the bounded next work.

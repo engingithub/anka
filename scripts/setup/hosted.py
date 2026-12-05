@@ -207,7 +207,7 @@ def prepare(directory, runtime_hash, tool):
 
 def request(raw):
     need(45 <= len(raw) <= 10000 and raw[:8] == QMAGIC and any(raw[8:40]), 10)
-    mode = raw[40]; need(mode in (0,1,2,3,4), 10)
+    mode = raw[40]; need(mode in (0,1,2,3,4,5), 10)
     offset = 41; paths = []
     for _ in range(3):
         need(offset+4 <= len(raw), 10); n = int.from_bytes(raw[offset:offset+4], 'little'); offset += 4
@@ -223,7 +223,10 @@ def execute(raw):
         mode, directory, runtime, tool = request(raw)
         runtime_hash, rs, tool_hash, ts = dependencies(runtime, tool)
         final_check = None
-        if mode in (3,4):
+        if mode == 5:
+            from holder_login import run
+            value, final_check, status = run(directory,runtime_hash,tool,runtime)
+        elif mode in (3,4):
             from enrollment import run
             value, final_check, status = run(directory,runtime_hash,tool,mode==4)
         elif mode == 2:
