@@ -18,3 +18,6 @@ before broad guest compiler enrichment. Explicit headers and reusable guest
 libraries are part of that later work; no new library/API or ambient include
 search behavior is introduced by the plan. File CRUD and thread interfaces depend
 on separately specified and implemented OS services.
+
+Current setup/boot acceptance is maintained in [the central checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
+constitute whole-machine boot acceptance.

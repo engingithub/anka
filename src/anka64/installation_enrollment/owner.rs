@@ -85,11 +85,22 @@ impl Owner {
             [k.authentic,k.current,k.independent].iter().any(|v| *v != Verdict::Valid) { return false; }
         if self.intent.operation != Operation::Enroll { return a.initial.is_none(); }
         let Some(p) = &a.initial else { return false; };
-        p.root == c.bootstrap && p.installation == c.installation && p.person == a.person &&
+        self.initial_allowed(c,p,now)
+    }
+    fn initial_allowed(&self,c:&Config,p:&InitialPermit,now:Now)->bool {
+        p.root == c.bootstrap && p.installation == c.installation && p.person == self.intent.candidate.person &&
         p.policy == self.intent.candidate.policy && p.query == self.binding.query && p.observed_wall == now.wall &&
         p.person_kind == 1 && p.enroll && window(p.first,p.until,now.wall) &&
         [p.selected,p.identity,p.possession,p.identity_current,p.authentic,p.current].iter().all(|v| *v == Verdict::Valid)
     }
+    /// Check only the selected local initial permit. No checkpoint, staging or
+    /// publication follows from this check; full Approval remains separate.
+    pub fn inspect_initial(&mut self,p:&InitialPermit,now:Now)->bool {
+        let ok=self.live(&self.config,now) && self.state.phase==Phase::Open &&
+            self.intent.operation==Operation::Enroll && self.initial_allowed(&self.config,p,now);
+        self.advance(if ok {Phase::Open} else {Phase::Closed},now);ok
+    }
+
     pub fn prepare(&mut self, c: &Config, proof: Option<(&Approval,&Checkpoint)>, now: Now) -> bool {
         let ok = self.state.phase == Phase::Open && proof.is_some_and(|(a,k)| self.approved(c,a,k,now));
         self.advance(if ok {Phase::Staged} else {Phase::Closed},now); ok

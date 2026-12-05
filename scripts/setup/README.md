@@ -62,7 +62,7 @@ Runtime modules added for issuance:
   It never calls Keycloak administration. Root installs public selection separately;
   the ordinary setup worker never receives the issuer CA private key.
 
-The compiled worker now embeds ten modules (including the private handoff and
+The compiled worker now embeds eleven modules (including the private handoff and
 `enrollment_pipe.py`); earlier SU112 used six. No checkout imports, saved public login
 reports, user-supplied issuer profiles or environment-selected trust are accepted.
 
@@ -102,23 +102,23 @@ loading `login`. Two subprocess regressions run with a minimal environment from 
 unrelated working directory, so earlier test imports cannot hide this dependency.
 The negative CLI check also rejects a traceback masquerading as a normal refusal.
 
-## SU113 hosted handoff and Rust continuation
+## Current setup/enrollment integration
 
-The ordinary-client refinement is merged after laptop acceptance (214 Python,
-eleven focused Rust, release build and seven CLI checks). The new private
-Python/Rust exchange transfers the exact proposal into the IE110 owner and closes
-without publication when local approval is absent. It adds no interactive login,
-Keycloak administration, enrollment grant or boot authority.
+The SU113 private Rust continuation is accepted and merged (229 Python, 53 focused
+Rust, release build, seven CLI checks on the laptop). SU114 now adds an operator-signed
+local enrollment permit, checked against the exact live owner. Current provider
+approval/checkpoint and publication remain missing; no enrollment or boot is claimed.
 
-Use the [canonical continuation runbook](../../SETUP.md#private-rust-continuation)
-and [central acceptance record](../../docs/ACCEPTANCE.md#su113-rust-continuation).
-`check-anka110-setup-continuation.sh --python-only` runs 229 checks;
-`--rust` is the developer's separate gate. Hosted Linux and macOS use the same
-protocol; [native FPGA suppliers](../../SETUP.md#hosted-and-native-platforms) remain planned.
+Use the [canonical operator/runbook steps](../../SETUP.md#local-enrollment-permit)
+and [central acceptance index](../../docs/ACCEPTANCE.md#current-checkpoint).
+`bash scripts/check-anka110-local-enrollment-permit.sh --python-only` runs 253
+checks. `--rust` is the separate laptop gate (60 focused Rust tests, release build,
+seven CLI checks). Linux and macOS are required hosted targets; native suppliers
+remain planned. Keycloak administration is never part of setup or boot.
 
-`enrollment_pipe.py` is selected only by the embedded Rust bootstrap for handoff.
-It sends fixed-size, nonce-bound proposals over private pipes, reinspects inputs
-after acknowledgement, accounts for Rust work charges and requires EOF before
-its final report. No runtime argument can load a saved proposal or callback.
-`holder_login.py` retains the one-interactive-login PKCE/mTLS flow;
-`handoff_operator.py` stages/installs operator-reviewed routes without network I/O.
+`local_permit.py` verifies the selected root signature and exact scope and observes
+the root-installed files during the live proposal. `permit_operator.py` provides
+explicit stage/sign, exclusive install and one-way local revocation commands.
+The signer key is not copied into the route. `enrollment_pipe.py` carries the
+checked permit observation alongside the full owner; the public report is not a
+reusable grant. `bootstrap.py` embeds these modules in the Rust binary.

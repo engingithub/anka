@@ -314,3 +314,6 @@ The trusted hosted verifier/transport uses Rust/Python and host crypto/network
 facilities. Native boot must explicitly supply those functions before workload
 admission. See [accepted scope](../../../../docs/ACCEPTANCE.md#lk110-laptop-acceptance)
 and [boot first, then compiler enrichment](../../../../DESIGN_NOTES.md#boot-then-compiler-plan).
+
+Current setup/boot acceptance is maintained in [the central checkpoint](../../../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
+constitute whole-machine boot acceptance.

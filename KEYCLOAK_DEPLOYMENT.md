@@ -8,9 +8,11 @@ their browser. The command prepares local machine identity when needed.
 
 SU111 implements this hosted sign-in step. A successful run reports
 `authenticated_not_enrolled` and exits **3**: it verified a fresh OIDC login for
-this attempt, discarded tokens, and did not enroll the machine. Machine credential
-issuance, local enrollment entitlement, production provider registration,
-independent retention and boot-attempt consumption remain separate work.
+this attempt, discarded tokens, and did not enroll the machine. SU112 subsequently supplied accepted reference credential issuance; SU113 connects
+the live Rust owner. SU114 adds a separately signed Anka local enrollment permit.
+Current provider registration, independent retention and boot-attempt consumption
+remain unfinished; [the acceptance index](docs/ACCEPTANCE.md#current-checkpoint)
+records these later milestones.
 
 For a separate local Podman development instance, follow
 [local Podman runbook](#local-podman). Its explicit operator helper provisions the
@@ -23,7 +25,7 @@ laboratory; it is never called by Anka setup or boot.
 | Keycloak operator | Configure an existing realm, native login client, authentication policy and signing/TLS lifecycle | Operator's own administration credentials, never supplied to Anka |
 | Host administrator / trusted distribution | Install the approved issuer/client/CA profile in the fixed root-owned directory | Host installation privileges; no Keycloak administration |
 | Installing person | Run Anka setup and authenticate through the system browser | Existing personal login; Anka never collects the password |
-| Future enrollment authority and credential issuer | Authenticate local action rights, bind the person/action to the exact machine key and issue the appropriate credential | Separately configured authority, not inferred from a Keycloak role or login success |
+| Anka enrollment authority and credential issuer | Authenticate local action rights, bind the person/action to the exact machine key and issue the appropriate credential | Separately configured authority, not inferred from a Keycloak role or login success |
 | Future machine boot | Use enrolled machine credentials and fresh independent boot authority | Not a manually pasted person's access token |
 
 Keycloak is not assumed to issue machine certificates. Its administrator roles are
@@ -386,18 +388,18 @@ If the enrollment-provider profile does not exist yet, follow the explicit
 That profile is not a Keycloak client or realm configuration. The operator helper
 creates local reference PKI and an empty EP110 database; it makes no Keycloak calls.
 
-## SU113 runtime boundary
+## Current setup/enrollment boundary
 
-The ordinary-client refinement is merged after 214 Python checks, eleven focused
-Rust tests, a release build and seven CLI checks on the developer laptop. One
-interactive sign-in is followed by silent SSO authorization and redemption with
-the actual issued certificate; no Keycloak administration is involved.
+SU113 private Rust continuation is accepted and merged: 229 Python, 53 focused
+Rust tests, release build and seven CLI checks on the laptop. The new
+[SU114 local permit](SETUP.md#local-enrollment-permit) supplies explicit initial
+enrollment permission signed by the selected Anka root, independently of Keycloak
+identity. Its Python checks passed in delivery; Rust/deployed acceptance is pending.
 
-The new [private Rust continuation](SETUP.md#private-rust-continuation) preserves
-the complete live binding, clocks and remaining work in an IE110 owner. It closes
-that owner on absent local approval and reports `handoff_checked_not_enrolled`
-(exit 3). It does not infer an enrollment grant from identity or a policy hash.
-Separate current approval/checkpoint/journal, authorized EP110 publication and
-BR110 inventory remain to be connected. Real SU113 acceptance is still pending;
-preserve earlier accepted/revoked state. Hosted Linux/macOS and future native FPGA
-supplier obligations are in [the platform plan](SETUP.md#hosted-and-native-platforms).
+The permit carries a reviewed expected provider generation; it does not prove
+that generation is current. Full authenticated approval/checkpoint, durable journal,
+EP110 reserve/commit, BR110 inventory and subsequent boot admission remain to be
+composed. Runtime reports `local_permit_checked_not_enrolled` when a permit was
+checked but no checkpoint exists. It publishes nothing and creates no boot grant.
+Preserve accepted/revoked state. See [central evidence](docs/ACCEPTANCE.md#current-checkpoint)
+and [hosted/native boundaries](SETUP.md#hosted-and-native-platforms).

@@ -58,3 +58,6 @@ Boot completion precedes broad guest compiler enrichment in the
 [agreed roadmap](../../DESIGN_NOTES.md#boot-then-compiler-plan). These probes remain
 explicitly authorized acceptance workloads, not prerequisites that bootstrap
 must compile before it can verify a boot.
+
+Current setup/boot acceptance is maintained in [the central checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
+constitute whole-machine boot acceptance.

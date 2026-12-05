@@ -36,14 +36,14 @@ class Checks(fixture.Checks):
         def peer():
             try:
                 first=read();self.packets.append(first)
-                self.assertEqual(len(first),640);self.assertEqual(first[:40],b'SH113P1\0'+nonce)
+                self.assertEqual(len(first),getattr(self,'expected_packet',640));self.assertEqual(first[:40],b'SH113P1\0'+nonce)
                 ack=b'SH113A1\0'+first+struct.pack('<Q',struct.unpack_from('<Q',first,64)[0]-1)
                 if self.packet_change:ack=self.packet_change(ack)
                 send(ack)
                 if self.after_ack:self.after_ack()
                 second=read();self.packets.append(second)
                 self.assertEqual(struct.unpack_from('<Q',second,40)[0],2)
-                remaining=struct.unpack_from('<Q',second,64)[0]-1
+                remaining=struct.unpack_from('<Q',second,64)[0]-(2 if len(second)==744 else 1)
                 reply=b'SH113C1\0'+second+struct.pack('<Q',remaining)
                 if self.receipt_change:reply=self.receipt_change(reply)
                 send(reply);parent.shutdown(socket.SHUT_WR)

@@ -1,6 +1,6 @@
 # IE110 installation enrollment contract
 
-Status: IE110 formal contract accepted on the developer laptop (258/258) and
+Historical IE110 acceptance: the formal contract accepted on the developer laptop (258/258) and
 merged in [PR #48](https://github.com/engingithub/anka/pull/48), 2026-11-30.
 The bounded hosted owner and candidate-observation adapter passed the developer
 laptop's focused Python/Rust/compiled-CLI gate and full release library suite:
@@ -9,8 +9,10 @@ There is no production enrollment service or complete installation wizard. The
 first [integrated setup stage](SETUP.md) now prepares one local machine key/CSR and
 retains a deny-only draft. [SU111](KEYCLOAK_DEPLOYMENT.md) now adds root-installed
 hosted deployment selection and browser/PKCE login, without creating an IE110
-observation, local grant or reusable authority. Machine credentials, production
-registration, boot and live admission remain unavailable.
+observation, local grant or reusable authority. SU112 subsequently added accepted reference machine-credential issuance and SU113
+added the accepted private Rust owner. SU114 now implements a signed local permit;
+current provider composition, production registration, boot and live admission
+remain unavailable. See [current status](docs/ACCEPTANCE.md#current-checkpoint).
 
 ## What is being established
 
@@ -477,18 +479,18 @@ subsequently passed. Next connect the exact candidate and required holder-bound
 access evidence to IE110 authorization and EP110 publication. This does not complete
 the separate EP110 three-holder acceptance or independent-retention requirements.
 
-## SU113 runtime boundary
+## Current setup/enrollment boundary
 
-The ordinary-client refinement is merged after 214 Python checks, eleven focused
-Rust tests, a release build and seven CLI checks on the developer laptop. One
-interactive sign-in is followed by silent SSO authorization and redemption with
-the actual issued certificate; no Keycloak administration is involved.
+SU113 private Rust continuation is accepted and merged: 229 Python, 53 focused
+Rust tests, release build and seven CLI checks on the laptop. The new
+[SU114 local permit](SETUP.md#local-enrollment-permit) supplies explicit initial
+enrollment permission signed by the selected Anka root, independently of Keycloak
+identity. Its Python checks passed in delivery; Rust/deployed acceptance is pending.
 
-The new [private Rust continuation](SETUP.md#private-rust-continuation) preserves
-the complete live binding, clocks and remaining work in an IE110 owner. It closes
-that owner on absent local approval and reports `handoff_checked_not_enrolled`
-(exit 3). It does not infer an enrollment grant from identity or a policy hash.
-Separate current approval/checkpoint/journal, authorized EP110 publication and
-BR110 inventory remain to be connected. Real SU113 acceptance is still pending;
-preserve earlier accepted/revoked state. Hosted Linux/macOS and future native FPGA
-supplier obligations are in [the platform plan](SETUP.md#hosted-and-native-platforms).
+The permit carries a reviewed expected provider generation; it does not prove
+that generation is current. Full authenticated approval/checkpoint, durable journal,
+EP110 reserve/commit, BR110 inventory and subsequent boot admission remain to be
+composed. Runtime reports `local_permit_checked_not_enrolled` when a permit was
+checked but no checkpoint exists. It publishes nothing and creates no boot grant.
+Preserve accepted/revoked state. See [central evidence](docs/ACCEPTANCE.md#current-checkpoint)
+and [hosted/native boundaries](SETUP.md#hosted-and-native-platforms).

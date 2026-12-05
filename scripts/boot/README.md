@@ -319,16 +319,16 @@ has issue/read permissions revoked; preserve its state. The next boundary is aut
 and EP110 publication, which remain pending. Keep user/operator instructions in the [setup runbook](../../SETUP.md).
 
 
-## SU113 hosted handoff and Rust continuation
+## Current setup/enrollment integration
 
-The ordinary-client refinement is merged after laptop acceptance (214 Python,
-eleven focused Rust, release build and seven CLI checks). The new private
-Python/Rust exchange transfers the exact proposal into the IE110 owner and closes
-without publication when local approval is absent. It adds no interactive login,
-Keycloak administration, enrollment grant or boot authority.
+The SU113 private Rust continuation is accepted and merged (229 Python, 53 focused
+Rust, release build, seven CLI checks on the laptop). SU114 now adds an operator-signed
+local enrollment permit, checked against the exact live owner. Current provider
+approval/checkpoint and publication remain missing; no enrollment or boot is claimed.
 
-Use the [canonical continuation runbook](../../SETUP.md#private-rust-continuation)
-and [central acceptance record](../../docs/ACCEPTANCE.md#su113-rust-continuation).
-`check-anka110-setup-continuation.sh --python-only` runs 229 checks;
-`--rust` is the developer's separate gate. Hosted Linux and macOS use the same
-protocol; [native FPGA suppliers](../../SETUP.md#hosted-and-native-platforms) remain planned.
+Use the [canonical operator/runbook steps](../../SETUP.md#local-enrollment-permit)
+and [central acceptance index](../../docs/ACCEPTANCE.md#current-checkpoint).
+`bash scripts/check-anka110-local-enrollment-permit.sh --python-only` runs 253
+checks. `--rust` is the separate laptop gate (60 focused Rust tests, release build,
+seven CLI checks). Linux and macOS are required hosted targets; native suppliers
+remain planned. Keycloak administration is never part of setup or boot.

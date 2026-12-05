@@ -11,6 +11,7 @@ import sys
 import hosted as w
 import issuance as s
 import handoff
+import local_permit
 
 PACKET=640
 LIMIT=16384
@@ -34,7 +35,7 @@ def encode(view,nonce,sequence):
     digests+=[t['transaction']]+[r[k] for k in ('trust','credential','policy','bundle','person')]
     digests+=[b[k] for k in ('nonce','owner','incarnation','query')]
     raw=b'SH113P1\0'+nonce+struct.pack('<15Q',*words)+b''.join(bytes.fromhex(s.hashed(d)) for d in digests)
-    w.need(len(raw)==PACKET,18);return raw
+    w.need(len(raw)==PACKET,18);return raw+local_permit.encode(view.get('local_permit'))
 
 class Channel:
     def __init__(self,source,sink,check):self.source=source;self.sink=sink;self.check=check
@@ -61,7 +62,7 @@ class Channel:
 
 class Consumer:
     def __init__(self,nonce,source,sink):
-        self.nonce=nonce;self.source=source;self.sink=sink;self.used=False;self.checked=False
+        self.nonce=nonce;self.source=source;self.sink=sink;self.used=False;self.checked=False;self.permit_checked=False
     def __call__(self,proposal):
         w.need(not self.used and type(proposal) is handoff.Proposal,18);self.used=True
         def check():
@@ -70,7 +71,7 @@ class Consumer:
             return proposal._clock.timeout()
         channel=Channel(self.source,self.sink,check)
         def receipt(reply,tag,packet,work):
-            w.need(len(reply)==8+PACKET+8 and reply[:8]==tag and reply[8:-8]==packet,18)
+            w.need(len(reply)==8+len(packet)+8 and reply[:8]==tag and reply[8:-8]==packet,18)
             remaining=struct.unpack('<Q',reply[-8:])[0]
             w.need(0<remaining<work,18)
             while proposal._clock.work>remaining:proposal._clock.spend()
@@ -79,7 +80,8 @@ class Consumer:
         # Reinspect all actual inputs and live evidence after the private Rust import.
         second_view=proposal.inspect();second=encode(second_view,self.nonce,2);channel.send(second)
         receipt(channel.receive(),b'SH113C1\0',second,second_view['remaining_work'])
-        channel.end();proposal.inspect();self.checked=True
+        channel.end();final=proposal.inspect();self.checked=True
+        self.permit_checked='local_permit' in final
 
 
 def main():
@@ -95,7 +97,7 @@ def main():
     consumer=Consumer(raw[8:40],sys.stdin.fileno(),sys.stdout.fileno())
     w.HANDOFF_CONSUMER=consumer
     status,reason,fields=w.execute(raw)
-    if status==9 and not consumer.checked:status,reason,fields=0,18,bytes(96)
+    if status in (9,10) and not consumer.checked:status,reason,fields=0,18,bytes(96)
     # Only a fixed result report leaves the worker after the live lease is closed.
     channel.send(w.RMAGIC+raw+struct.pack('<2Q',status,reason)+fields)
     return 0

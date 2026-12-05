@@ -19,6 +19,7 @@ import preflight as kc
 import login
 import issuance as s
 import enrollment_common as ep
+import local_permit
 
 PROFILE = 'su113-private-handoff-v1'
 SEAL = object()
@@ -75,9 +76,12 @@ class Route:
         self.runtime=runtime;self.runtime_saved=w.read_file(runtime,False,w.MAX_FILE)
         w.need(w.digest(self.runtime_saved[0])==runtime_hash,17)
         self.tool_saved = w.read_file(tool,False,w.MAX_FILE)
-        self.digest = w.digest(raw); self.recheck()
+        self.digest = w.digest(raw)
+        self.local_permit=local_permit.LocalPermit(self,directory)
+        self.recheck()
 
     def recheck(self):
+        self.local_permit.recheck()
         self.selected.recheck(); self.deployment.recheck(); login.trusted_path(self.root)
         w.need(w.stamp(self.root.stat())==self.mark,6)
         for path, saved in self.saved.items():
@@ -167,13 +171,13 @@ def _access(route, source, claims, certificate, outcome, supplier):
 
 class Proposal:
     """Phase-zero proposal lease. Inspecting it does not issue IE110 approval."""
-    __slots__ = ('_intent','_binding','_bundle','_clock','_check','_ceiling','_closed','_start','_wallfloor','_config')
+    __slots__ = ('_intent','_binding','_bundle','_clock','_check','_ceiling','_closed','_start','_wallfloor','_config','_permit')
     def __init__(self, seal, intent, binding, bundle, source, ceiling, check, config):
         w.need(seal is SEAL,18)
         self._intent=s.encode(intent);self._binding=s.encode(binding);self._bundle=bundle
         self._clock=source.clock;self._check=check;self._ceiling=ceiling;self._closed=False
         self._start=source.started;self._wallfloor=source.budget.login_started_wall
-        self._config=s.encode(config)
+        self._config=s.encode(config);self._permit=None
     def __copy__(self): raise TypeError('private_proposal')
     def __deepcopy__(self,memo): raise TypeError('private_proposal')
     def __reduce_ex__(self,protocol): raise TypeError('private_proposal')
@@ -182,10 +186,14 @@ class Proposal:
         try:
             self._clock.spend();self._check();wall,tick=self._clock.check()
             w.need(wall<self._ceiling and self._clock.work>0,18)
-            return dict(intent=s.decode(self._intent),binding=s.decode(self._binding),
+            view=dict(intent=s.decode(self._intent),binding=s.decode(self._binding),
                         bundle=kc.strict_json(self._bundle),config=s.decode(self._config),phase='open',remaining_work=self._clock.work,
                         start=self._start,wallfloor=self._wallfloor,size=len(self._bundle),deadline=self._clock.budget.deadline,
                         last_mono=tick,last_wall=wall,until=self._ceiling)
+            if self._permit is not None:
+                observation=self._permit.observation(view['intent']['candidate']['person'],wall)
+                if observation is not None:view['local_permit']=observation
+            return view
         except BaseException:
             self.close();raise
     def close(self):
@@ -241,7 +249,9 @@ class Adapter:
         config=dict(installation=selection['installation'],bootstrap=selection['bootstrap'],issuer=selection['issuer'],
                     provider=selection['provider'],snapshot=w.digest(bundle),platform=1,
                     age=self.route.profile['age_seconds'],bytes=self.route.profile['max_bundle_bytes'])
+        if self.route.local_permit.value is not None:ceiling=min(ceiling,self.route.local_permit.value['until'])
         proposal=Proposal(SEAL,intent,source.owner,bundle,source,ceiling,access_check,config)
+        proposal._permit=self.route.local_permit
         try:
             self.consumer(proposal)
             access_check();w.need(source.clock.work>0,18)

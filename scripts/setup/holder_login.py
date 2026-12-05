@@ -112,5 +112,5 @@ def run(directory, runtime_hash, tool, runtime, consumer=None):
     try:
         value, check = login.login(directory, runtime_hash, tool, continuation)
         w.need(adapter.used and adapter.consumer.checked, 18)
-        return value, continuation.recheck, 9
+        return value, continuation.recheck, 10 if getattr(adapter.consumer,'permit_checked',False) else 9
     finally: adapter.close()

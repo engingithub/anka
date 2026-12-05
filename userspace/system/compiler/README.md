@@ -160,7 +160,8 @@ All nine [real existing-Keycloak/issuer cases](../../../docs/ACCEPTANCE.md#su112
 passed; exact installation publication remains pending. These host tools add no guest credentials, filesystem or boot authority.
 
 
-The private setup continuation now reaches a Rust enrollment owner and closes
-without publication when local approval is absent. It does not admit guest code.
-Hosted Linux/macOS dependencies and future native FPGA bootstrap suppliers are
-kept outside guest compiler responsibilities; see [the platform boundary](../../../SETUP.md#hosted-and-native-platforms).
+Current hosted setup uses the accepted SU113 Rust owner continuation and the new
+SU114 local-permit adapter. Neither supplies current provider publication or guest
+boot admission. Guest compiler/file-CRUD scope is unchanged. See
+[the current checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint) and
+[Linux/macOS/native boundaries](../../../SETUP.md#hosted-and-native-platforms).

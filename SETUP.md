@@ -5,7 +5,9 @@ JSON, paste access tokens into commands, supply three holder identities, or run 
 EP110 developer acceptance harness to boot a machine. The reference installation
 entry point is **`anka setup`**. Local identity preparation and browser sign-in
 and reference certificate issuance/reconciliation are implemented and laptop-accepted;
-complete enrollment and boot are not yet available. The operator
+the private Rust owner continuation is also laptop-accepted and merged. The new
+[SU114 local-permit adapter](#local-enrollment-permit) supplies explicit scoped
+permission; complete enrollment and boot are not yet available. The operator
 provisions the existing realm/client using [KEYCLOAK_DEPLOYMENT.md](KEYCLOAK_DEPLOYMENT.md).
 
 ## Local preparation (SU110)
@@ -170,7 +172,8 @@ private fixtures and do not contact Keycloak or run Rust.
 
 The developer laptop accepted the preceding SU110 repair: 20 Python, six focused
 Rust and three compiled CLI checks. SU111 adds 20 Python login/operator checks;
-the current gate has 40 Python, eight focused Rust and four compiled CLI checks.
+that SU111 checkpoint gate had 40 Python, eight focused Rust and four compiled CLI checks.
+Use the latest [SU114 gate](#local-enrollment-permit) for current composed setup coverage.
 All passed on the developer laptop. Positive real Podman Keycloak sign-in also
 succeeded; see [the evidence and limits](docs/ACCEPTANCE.md#su111-real-login).
 No new full-suite or production enrollment acceptance is claimed.
@@ -886,7 +889,7 @@ PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" \
   bash scripts/check-anka110-setup-handoff.sh --rust
 ```
 
-The script discovers exactly eleven setup Rust tests, runs them, builds the release
+The original handoff script discovers exactly eleven setup Rust tests, runs them, builds the release
 binary and runs seven compiled CLI checks. Delivery did not run these commands.
 The developer subsequently passed all eleven Rust/seven CLI checks and confirmed
 merge. The newer continuation has its own gate below; earlier acceptance does not
@@ -1022,7 +1025,7 @@ real deployment acceptance remains a separate checkpoint.
 ## Private Rust enrollment continuation
 
 This implementation closes the live Python-to-Rust owner boundary. It does **not**
-complete enrollment or boot. `anka setup handoff` still exits 3 with
+complete enrollment or boot. Without a selected local permit, `anka setup handoff` exits 3 with
 `handoff_checked_not_enrolled`; its JSON reason is
 `local_enrollment_authority_unavailable`. An exact typed proposal was checked,
 but current separately authenticated local approval was unavailable. The command
@@ -1064,14 +1067,16 @@ bash scripts/check-anka110-setup-continuation.sh --rust
 
 The Python gate runs **229 checks**: 214 accepted regressions plus 15 private-pipe
 checks with real crypto/TLS/SQLite fixtures and a simulated protocol peer. These
-are not executions of the Rust bridge. The Rust gate discovers/runs 28 IE110
+are not executions of the Rust bridge. The original continuation Rust gate discovers/runs 28 IE110
 regressions, eight bridge tests, six duplex-process tests, eleven setup tests,
-then builds the binary and runs seven compiled CLI checks. Delivery does not run
-Rust compilation/tests. Real deployed-Keycloak continuation acceptance is pending.
+then builds the binary and runs seven compiled CLI checks. Delivery did not run
+Rust compilation/tests. The developer subsequently passed this complete gate:
+229 Python, 53 focused Rust, release build and seven CLI checks, and confirmed
+merge to main. Real deployed-Keycloak continuation acceptance is pending.
 The Kleis files are unchanged; no repeated long formal run is needed for this slice.
 
-Next: authenticated local approval, independent current checkpoint and durable
-journal, authorized EP110 publication, BR110 inventory, then independently retained
+Next: connect the signed local permit to provider-current action approval, an
+independent checkpoint and durable journal, EP110 publication, BR110 inventory, then retained
 recovery/epoch state, one-use boot attempts and final guest admission. Preserve
 completed/revoked acceptance installations and issuers; this gate does not reset them.
 
@@ -1087,8 +1092,9 @@ installed trust. Explicit operator installation requires the host's administrati
 privilege. A headless browser flow and distributable dependency packaging remain
 separate work; this change does not silently assume either exists.
 
-The new Python checks run on Linux in delivery. macOS and Rust acceptance for this
-revision remain laptop work. Neither result alone establishes complete hosted boot.
+The Python checks run on Linux in delivery. The developer subsequently passed the SU113 continuation gate on macOS and merged
+it. SU114 adds the separate gate below; its macOS/Rust acceptance is pending.
+Neither result alone establishes complete hosted boot.
 
 Future native FPGA boot, including direct network communication, must replace the
 hosted suppliers rather than require the guest compiler to build Python or TLS:
@@ -1108,3 +1114,136 @@ processor or hardware-supported service is a possible implementation; the board
 and partition are not selected here. Remote TLS storage remains separately planned.
 Keycloak remains externally administered on every platform. Setup and boot use
 ordinary authorized client operations and enforce Anka's own local grants.
+
+
+<a id="local-enrollment-permit"></a>
+## SU114 explicit local enrollment permission
+
+The next supplier is implemented: an operator can sign a permit for one exact
+installation, machine public key, person, runtime, identity issuer, provider and
+selection/epoch, trust, policy and **initial enrollment**. It is a separate action
+from installing identity/issuer profiles. A Keycloak login, a certificate or a
+policy file containing an enrollment flag does not create this permission.
+
+The signer's certificate fingerprint must match the bootstrap-root credential
+already pinned in the selected EP110 configuration. The operator signs with that
+Anka authority's key; this is **not a Keycloak administrator key**. The private key
+is never copied into the setup route or exposed to the ordinary setup worker.
+A signature from any other certificate, including a certificate supplied as its
+own trust root, is refused. Permit files are canonical, bounded and strictly typed;
+RSA/SHA-256 verification requires an affirmative result, not just exit status zero.
+
+A permit lasts at most one hour (default 15 minutes), never beyond the signer
+certificate. It commits an explicitly reviewed expected provider generation.
+**That number is not evidence that the provider is currently at that generation.**
+The missing provider checkpoint/action-grant integration must check it under the
+current selected root and epoch before publication. A restored file cannot prove
+freshness, noncommitment or independent retention.
+
+### Explicit operator workflow
+
+Run the test gate first. The following are operator steps for an already-reviewed,
+unused installation, issuer and handoff route prepared by the earlier runbook.
+They do not prepare a realm, rotate a selection or reset accepted/revoked state.
+The example uses a separate fresh development instance `02`; version `0` is only
+correct for a reviewed fresh EP110 instance that has never granted/revoked authority.
+Use its actual current version for any other reviewed instance; do not guess.
+
+```bash
+# Sign locally as the authorized Anka enrollment operator.
+python3 scripts/setup/permit_operator.py stage \
+  --output target/setup-permit-02 \
+  --installation target/setup-enroll-02 \
+  --subject-file target/setup-operator-02/person-subject.txt \
+  --root-certificate target/setup-provider-02/admin.pem \
+  --root-key target/setup-provider-02/admin.key \
+  --expected-provider-version 0 \
+  --valid-for 900
+
+# Install the reviewed signed public bundle under the existing trusted route.
+sudo /usr/bin/python3 scripts/setup/permit_operator.py install \
+  --source target/setup-permit-02 \
+  --installation target/setup-enroll-02
+```
+
+The subject file identifies the existing person; it is not a token/password file.
+Signing validates the prepared public identity and selected provider/root/person,
+and creates an exclusive private staging directory. Installation requires host
+root, verifies the signature and scope again, and refuses an existing destination.
+It writes only `permit.json`, `root.pem` and `signature.bin` beneath the fixed
+Enrollment/handoff/enrollment-permit directory. No signing key is installed.
+Partial output is retained and rejected; no automatic overwrite/repair is attempted.
+
+After explicit preparation, the ordinary user runs the same `anka setup handoff`
+command with the chosen unused installation. There is still one interactive login.
+When a valid permit is present, the result is **`local_permit_checked_not_enrolled`,
+exit 3**, with reason `provider_checkpoint_unavailable`. Without a permit, the
+existing `handoff_checked_not_enrolled` result remains. An invalid, expired or
+revoked present permit is an error, not a fallback to permissionless success.
+**Do not run a real issuance just to obtain this status:** it consumes the original
+issuer attempt but cannot yet publish enrollment. Real deployed acceptance remains
+an explicit subsequent checkpoint with a dedicated unused instance.
+
+To revoke the installed local permission, the operator runs:
+
+```bash
+sudo /usr/bin/python3 scripts/setup/permit_operator.py revoke
+```
+
+Revocation creates a durable local tombstone and preserves signed files. Every
+subsequent observation rejects it, including a live handoff between Rust import
+and its second check. It does not undo an already issued certificate or committed
+provider effect, and does not claim to be global provider revocation. Do not delete
+the tombstone or replace the directory to revive authority; authenticated rotation
+and recovery remain separate work.
+
+### Live binding and remaining provider boundary
+
+The worker authenticates the optional installed permit before opening the browser,
+checks its exact scope against the live person/machine, includes its bytes and
+file identities in the proposal bundle and rechecks those identities throughout.
+A missing permit cannot appear midway. Expiry narrows the original ceiling, and
+file replacement with identical bytes still denies. A signed scope copied into
+ordinary user-controlled files or a public report is not accepted as an adapter.
+
+The private proposal frame retains its 640-byte owner core. An optional 104-byte
+`SH114L1` extension carries the selected root, permit digest, validity, observation
+time and expected provider generation. The complete frame is echoed, and its
+scope cannot change between phases. Rust checks the existing IE110 `InitialPermit`
+predicate and charges an additional work unit. It then closes the owner because
+there is no independent checkpoint. The public status is correlated to completion
+of both private checks; it is never a reusable permission or a publication receipt.
+
+This adapter establishes local initial permission only. It constructs no full
+`Approval`, current provider `Checkpoint`, durable `Journal` or record mutation.
+Next connect provider-current root/epoch/generation and exact action approval,
+independently authenticated baseline, durable journal and EP110 reserve/commit;
+then BR110 inventory, recovery/rollback and one-use boot/final guest admission.
+Neither root-owned host files nor a second local container prove independent state.
+
+### Test commands and platform scope
+
+```bash
+bash scripts/check-anka110-local-enrollment-permit.sh --python-only
+# On the developer laptop: includes Rust compilation and tests.
+bash scripts/check-anka110-local-enrollment-permit.sh --rust
+```
+
+Original delivery passed **252 Python checks on Linux** (229 regressions + 23 permit tests).
+The current gate has **253 checks** after adding a temporary-path alias regression.
+The supplied laptop run passed the preceding 229 but exposed a fixture path error;
+the corrected 24 permit tests passed on Linux, including with an aliased `TMPDIR`.
+See the [repair evidence](docs/ACCEPTANCE.md#su114-macos-fixture-path-correction).
+The private-protocol tests simulate the Rust peer; they do not execute Rust.
+The Rust gate expects **60 focused tests** (seven new plus the accepted 53), release
+build and seven CLI checks. No Rust compilation/tests were run in delivery.
+macOS/Rust and real-Keycloak acceptance for SU114 remain pending. Existing Kleis
+contracts are unchanged: this supplies the IE110 initial-permit predicate without
+adding a new publication or boot transition.
+
+Linux uses the existing `/etc/anka64/enrollment` route; macOS uses
+`/Library/Application Support/Anka64/Enrollment`. Native FPGA/network boot must
+supply equivalent authenticated root/key/scope/current-state observations through
+trusted native services. A host file or local pipe is not a wire protocol or
+rollback-proof record. Python/OpenSSL and the desktop browser remain hosted-only
+dependencies; no guest compilation is needed to establish boot trust.

@@ -677,8 +677,13 @@ measurements. Enrollment publication and hosted boot remain the bounded next wor
 
 The SU113 private Rust owner exchange adds bounded supervision and correlation,
 not a measured performance optimization. Its Linux Python regression evidence
-and pending laptop Rust/macOS/real-Keycloak acceptance are tracked in
+and subsequent laptop acceptance (229 Python, 53 Rust, seven CLI checks) are tracked in
 [the acceptance index](docs/ACCEPTANCE.md#su113-rust-continuation). No new Xcode
 trace, latency comparison, full Rust suite or hardware cost result is claimed.
 Hosted Linux and macOS are both required; native FPGA supplier costs must be
 measured separately against [the platform plan](SETUP.md#hosted-and-native-platforms).
+
+
+SU114 local-permit crypto/supervision adds no measured speedup. Its Python
+checks (253 in the current gate) are correctness evidence, not benchmarks. Rust and real deployment evidence
+for this slice remain pending in the [central index](docs/ACCEPTANCE.md#su114-local-permit).

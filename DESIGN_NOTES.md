@@ -1,12 +1,12 @@
 # Design Notes
 
-> Current setup checkpoint: the ordinary-client SU113 refinement is merged,
-> confirmed by the developer after 214 Python checks, eleven focused Rust tests,
-> a release build and seven compiled CLI checks. The new
-> [private Rust continuation](SETUP.md#private-rust-continuation) imports the live
-> owner and closes it when local enrollment approval is absent. Its Rust and real
-> Keycloak acceptance remain pending. No enrollment publication or boot is enabled.
-> Hosted Linux and macOS share the protocol; native FPGA suppliers remain planned.
+> Current accepted checkpoint: SU113 private Rust continuation is merged after
+> laptop acceptance of 229 Python checks, 53 focused Rust tests, a release build
+> and seven compiled CLI checks. SU114 now adds an operator-signed, exact-scope
+> [local enrollment permit](SETUP.md#local-enrollment-permit); its Rust and deployed
+> acceptance remain pending. Current provider approval/checkpoint, publication,
+> BR110 inventory and boot are not supplied by that permit. See the
+> [acceptance index](docs/ACCEPTANCE.md#current-checkpoint) for current evidence.
 
 Architectural decisions, alternatives considered, rejected assumptions,
 deferred changes, and reasoning about why we chose not to act.
@@ -13805,14 +13805,16 @@ This documentation update did not rerun or extend the accepted gates.
 
 <a id="dn72-status"></a>
 
-### Current status — IE110 hosted enrollment inspection laptop-accepted
+### Current status — SU113 private Rust continuation accepted and merged
 
-**Phase 10.8 is closed and merged. Within Phases 10.9–10.10, bounded artifact
-persistence, guest download, stored launch, independent restart and the SC110
-performance checkpoint are accepted and merged. LG110/LA110 local authority and
-hosted verification, LT110 localhost transport, and the ten-case LK110 real
-Keycloak/guest/file witness are also accepted and merged. The broader phases
-remain open for production admission, enrollment, boot and deployment integration.**
+**Phase 10.8 and the bounded artifact, restart, SC110, identity/local-grant,
+LK110, reference enrollment and SU113 continuation checkpoints are accepted and
+merged.** The laptop accepted the latest continuation with 229 Python, 53 focused
+Rust and seven CLI checks. SU114 local permit verification is implemented in this
+delivery; its Rust/deployed acceptance remains pending. Provider-current approval,
+checkpoint, journal/publication, independent retention and one-use boot admission
+are still implementation work. [Current evidence](docs/ACCEPTANCE.md#current-checkpoint)
+is authoritative; earlier phase entries retain their dated scope.
 The protected virtual-NIC service can answer `/alive`. The persistence binder
 below governs a different service: accepting E8 does not authenticate HTTP
 requesters or authorize boot.
@@ -20144,8 +20146,8 @@ work and recheck the live source; cancellation or malformed framing closes the
 owner. Missing local approval invokes IE110's real denial transition, without
 staging or publishing. The public result remains `handoff_checked_not_enrolled`.
 
-Next connect authenticated local approval, a current independent checkpoint and
-durable journal to EP110 publication, and derive BR110's actual readiness inventory.
+Next connect the signed local permit to provider-current approval, an independent
+checkpoint and durable journal for EP110 publication, and derive BR110's inventory.
 Then finish independent rollback/epoch recovery, one-use boot attempts and final
 executable admission to a running guest. These are still substantive implementation
 and acceptance tasks; this delivery does not complete enrollment. Preserve the
@@ -20163,3 +20165,29 @@ Direct network/FPGA deployment needs an authenticated bounded transport and nati
 suppliers preserving the same authority, expiry, replay and crash invariants.
 No deployment gives Anka64 Keycloak administrator rights or control over its policy.
 See [platform boundaries](SETUP.md#hosted-and-native-platforms).
+
+
+## SU114 signed local enrollment permission
+
+The [local-permit adapter](SETUP.md#local-enrollment-permit) verifies an explicit
+operator signature against the root credential already selected by EP110. Scope
+includes installation, person, machine public key, runtime, issuer, provider and
+provider selection/epoch, trust, policy, hosted platform, initial-enrollment action,
+expiry and expected provider generation. Identity, issuance permission and a
+policy-file hash cannot supply it. The signer key is used only by explicit operator
+signing and is never installed in the user's route.
+
+The root-installed permit is read before login, bound into the live input bundle
+and rechecked throughout handoff. Revocation adds a preserved tombstone; removal,
+replacement, unknown files or expiry deny. Rust checks the existing IE110 initial
+permit predicate against the original owner and charges work, then closes because
+no independent checkpoint is available. It constructs no full Approval, journal
+or provider publication. Future integration must verify the selected root/current
+epoch, exact expected generation, action grant and independent baseline at the
+effect boundary. Restoring a local permit or deleting a tombstone cannot bypass
+those remaining gates; local files do not prove current provider authority.
+
+This is a hosted Linux/macOS adapter of the existing IE110 initial-permit contract;
+Kleis files are unchanged. Native FPGA/network boot must supply equivalent trusted
+observations and custody without a host filesystem or Python. No Keycloak
+administration or additional interactive login is introduced.

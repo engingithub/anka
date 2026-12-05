@@ -80,3 +80,66 @@ fn su113_bridge_legacy_handle_conversion_is_checked_not_truncated() {
     assert_eq!(b.legacy_words(),Some([1,1,2,3]));
     let mut b=b;b.query[31]=1;assert_eq!(b.legacy_words(),None);
 }
+
+fn permitted(sequence:u64)->Vec<u8> {
+    let mut raw=if sequence==1 {packet(1)} else {second()};
+    raw.extend(b"SH114L1\0");raw.extend([2;32]);raw.extend([77;32]);
+    for n in [90u64,104,if sequence==1 {100} else {101},0] {raw.extend(n.to_le_bytes());}
+    assert_eq!(raw.len(),744);raw
+}
+#[test]
+fn su114_permit_checked_but_missing_checkpoint_closes_without_staging() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&permitted(1)).unwrap();
+    let out=x.packet(&permitted(2)).unwrap();
+    assert!(x.complete());assert!(x.permit_checked());
+    assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    assert_eq!(u64::from_le_bytes(out[out.len()-8..].try_into().unwrap()),8);
+}
+#[test]
+fn su114_permit_every_extension_truncation_tail_and_magic_deny() {
+    let raw=permitted(1);
+    for n in 641..744 {assert!(Exchange::new([42;32]).unwrap().packet(&raw[..n]).is_err());}
+    let mut b=raw.clone();b.push(0);assert!(Exchange::new([42;32]).unwrap().packet(&b).is_err());
+    let mut b=raw;b[640]^=1;assert!(Exchange::new([42;32]).unwrap().packet(&b).is_err());
+}
+#[test]
+fn su114_permit_root_digest_time_and_version_rejected() {
+    for (offset,value) in [(712,0u64),(712,101),(720,100),(720,4000),(728,99),(736,u64::MAX)] {
+        let mut raw=permitted(1);raw[offset..offset+8].copy_from_slice(&value.to_le_bytes());
+        assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err(),"field {offset}");
+    }
+    for offset in [648,680] {
+        let mut raw=permitted(1);raw[offset..offset+32].fill(0);
+        assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err());
+    }
+}
+#[test]
+fn su114_permit_scope_cannot_change_after_import() {
+    for offset in [648,680,712,720,736] {
+        let mut x=Exchange::new([42;32]).unwrap();x.packet(&permitted(1)).unwrap();
+        let mut raw=permitted(2);raw[offset]^=1;
+        assert!(x.packet(&raw).is_err());assert!(!x.permit_checked());
+        assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+    }
+}
+#[test]
+fn su114_permit_cannot_appear_or_disappear_mid_exchange() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&packet(1)).unwrap();
+    assert!(x.packet(&permitted(2)).is_err());
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&permitted(1)).unwrap();
+    assert!(x.packet(&second()).is_err());assert!(!x.complete());
+}
+#[test]
+fn su114_permit_expiry_cannot_be_extended_by_source() {
+    let mut raw=permitted(1);word(&mut raw,9,105);
+    assert!(Exchange::new([42;32]).unwrap().packet(&raw).is_err());
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&permitted(1)).unwrap();
+    let mut raw=permitted(2);word(&mut raw,7,104);raw[728..736].copy_from_slice(&104u64.to_le_bytes());
+    assert!(x.packet(&raw).is_err());
+}
+#[test]
+fn su114_permit_replay_cannot_regenerate_authority() {
+    let mut x=Exchange::new([42;32]).unwrap();x.packet(&permitted(1)).unwrap();x.packet(&permitted(2)).unwrap();
+    assert!(x.packet(&permitted(1)).is_err());assert!(!x.permit_checked());
+    assert_eq!(x.owner.as_ref().unwrap().view().phase,Phase::Closed);
+}

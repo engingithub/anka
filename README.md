@@ -83,60 +83,51 @@ The original MC68000 implementation remains in the repository as the project's
 experimental foundation. Active architecture and toolchain development targets
 Anka64.
 
-## Current checkpoint — hosted setup login accepted
+## Current checkpoint — private enrollment continuation accepted
 
-The developer laptop passed 40 Python setup checks, eight focused Rust tests,
-a release build and four compiled CLI checks. **Real personal browser sign-in
-also succeeded** against the explicitly provisioned local Podman Keycloak lab.
-Setup discarded credentials and correctly reported that the machine is not enrolled
-or boot-authorized. See [the observed result](docs/ACCEPTANCE.md#su111-real-login).
+The private setup-to-Rust continuation is **accepted and merged to main**:
+229 Python checks, 53 focused Rust tests, the release build and seven compiled
+CLI checks passed on the developer laptop. The build reported 433 warnings;
+this was not a new full-suite run. [Central evidence](docs/ACCEPTANCE.md#su113-rust-continuation)
+keeps that scope separate from real-Keycloak acceptance.
 
-Phase 10.8 is closed and merged. Phases 10.9–10.10 remain open: the bounded artifact,
-restart, local-authority, Keycloak/guest/file, hosted readiness and enrollment
-reference checkpoints are accepted, while production enrollment and boot are still
-unfinished. The latest reported full release suite remains the IE110 checkpoint:
-**2,128 passed, 0 failed, 22 ignored**. The developer confirmed the setup/integration and consolidated documentation
-merged to `main`. No new full-suite run is inferred from focused setup acceptance. [Acceptance history](docs/ACCEPTANCE.md) records the
-specific formal, runtime and real-system evidence without adding overlapping counts.
+| Completed and merged | What it establishes |
+|---|---|
+| Phase 10.8 toolchain/runtime | Protected allocation, compiler resources, module composition and the accepted rebuild path |
+| Bounded persistence/restart | Guest upload/download, stored launch and independently restarted guest/file-service witnesses |
+| Identity and local authority | Keycloak verification, local grants, real LK110 guest/file composition and reference provider/readiness infrastructure |
+| SU110–SU112 setup | Local machine identity, browser login and certificate issuance; nine real Keycloak/issuer cases accepted |
+| SU113 continuation | One interactive setup login, holder-bound evidence and the exact live Rust IE110 owner with retained work and lifetime |
 
-Anka64 cannot control Keycloak. Setup and boot consume ordinary identity-service
-responses and never administer its realm, users, keys or policies. Anka's own
-entitlement and admission decisions remain separate. The explicit Podman lab
-helper is operator provisioning, never part of normal setup or boot.
+The current delivery adds [SU114 signed local enrollment permits](SETUP.md#local-enrollment-permit).
+Its Python checks pass in delivery; its Rust and real-deployment acceptance are
+pending. It supplies explicit scoped local permission, **not completed enrollment
+or boot**. Remaining tasks are listed below. Phase 10.9/10.10 labels are retained
+in the design history; their broader deployment/audit closure has not been claimed.
+
+The latest reported full release suite remains the IE110 checkpoint:
+**2,128 passed, 0 failed, 22 ignored**. Focused setup counts do not replace it.
+Anka64 consumes ordinary Keycloak identity responses and never administers its
+realm, users, keys or policies. Anka's enrollment permission is separate.
 
 ## Next priority — boot completion, then guest compiler enrichment
 
-1. The [SU112 Kleis contract](SETUP.md#setup-enrollment-contract) now specifies
-   the live login/action/machine-key binding, separate local issuance permission,
-   exact credential outcome, one-use candidate handoff and read-only reconciliation.
-   The laptop passed 267 positive / 267 hostile Kleis checks, 91 Python checks,
-   nine focused Rust tests, the release build and six CLI checks; SU112 is merged.
-   The subsequent 125 Python checks and all nine real existing-Keycloak/issuer
-   cases passed; [accepted scope](docs/ACCEPTANCE.md#su112-real-acceptance).
-   The real-acceptance/operator follow-up is also merged. Public login reports never become grants.
-2. SU113's [formal gate](SETUP.md#setup-handoff-contract) passed on the laptop
-   (124 positive / 124 hostile). Its [private runtime adapter](SETUP.md#setup-handoff-runtime)
-   passed 183 Python checks, ten focused Rust tests, a release build and six CLI
-   checks on the laptop and is merged. The [ordinary-client refinement](SETUP.md#hosted-holder-acquisition)
-   implements `anka setup handoff`: one interactive login, private code redemption
-   with the issued certificate, and phase-zero proposal inspection. It is merged
-   after laptop acceptance: 214 Python, eleven Rust, release build and seven CLI checks.
-   The new [private Rust continuation](SETUP.md#private-rust-continuation) imports
-   the live IE110 owner and closes on missing local approval. Rust acceptance for
-   this change and real SU113 acceptance are pending. Next connect authenticated
-   local approval/checkpoint/journal to EP110 publication and derive BR110 inventory.
-   Complete real enrollment-path acceptance and independently retained current-state,
-   installation rollback, provider recovery and authenticated epoch handling.
-3. Complete independently retained one-use boot-attempt consumption, current local
-   boot/workload policy and final boot/read/execute admission, including crash and
-   uncertain-outcome recovery. Package or explicitly supply the trusted dependencies;
-   Hosted Linux and macOS are required targets; future native/FPGA network boot
-   must provide equivalent trusted suppliers without Python, a host OS or guest
-   compilation. See [platform boundaries](SETUP.md#hosted-and-native-platforms).
-4. After boot acceptance, enrich the guest compiler's supported C subset, diagnostics,
-   explicit headers/libraries and measured generated-code costs. Preserve the CC2
-   fixed point and protected ABI. Guest file CRUD, threads/SMP and remote TLS storage
-   keep their separate contracts.
+1. Validate the signed local permit adapter. Then connect it to a **current,
+   independently authenticated provider checkpoint and action grant**, durably
+   journal the exact live intent and perform EP110 reserve/commit with current
+   authority checks. A locally installed permit cannot prove the provider's
+   current generation or survive revocation as reusable authority.
+2. Derive BR110's actual readiness inventory and complete real-Keycloak enrollment
+   composition, independent retention, rollback/recovery and authenticated epochs.
+3. Implement independently retained one-use boot-attempt consumption, current
+   boot/workload policy and final read/execute admission through a running guest,
+   including crash and uncertain-outcome recovery. Hosted Linux and macOS are both
+   required. Future native FPGA/network boot must supply equivalent trusted
+   services without Python, a host OS or guest compilation; see
+   [platform boundaries](SETUP.md#hosted-and-native-platforms).
+4. After hosted boot acceptance, enrich the guest compiler's C subset, diagnostics,
+   explicit libraries/headers and measured generated-code costs. Guest file CRUD,
+   threads/SMP and remote TLS storage retain their separate contracts.
 
 The three-holder enrollment harness remains developer acceptance tooling, not the
 installer. Personal setup login is distinct from normal machine boot. See
