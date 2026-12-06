@@ -291,3 +291,82 @@ fn p105_bundle_preprocesses_to_one_stage3_translation_unit_and_links() {
     assert!(linked.code_size > 0);
     assert_eq!(linked.process_slots_observed, 1);
 }
+
+// TC120: these execute checked-in C inside Anka; native scanner checks alone
+// cannot establish bootstrap compatibility, AOM equivalence or publication.
+#[test]
+fn tc120_stage3_comments_preserve_aom_and_reject_token_joining() {
+    use super::dev_compiler::DevelopmentCompileError;
+    let plain = b"int main(){int x=40;return x+2;}";
+    let comments = b"/* lead */int/**/main(){int/**/x=40;// line\r\nreturn x/**/+/**/2;}/* tail */";
+    let expected = compile_c_to_aom_stage3(&stage3_image().bytes, plain).unwrap();
+    let actual = compile_c_to_aom_stage3(&stage3_image().bytes, comments).unwrap();
+    assert_eq!(actual.bytes, expected.bytes);
+    for source in [b"int main(){return 4/**/2;}".as_slice(),
+        b"in/**/t main(){return 42;}", b"int main(){return 42;}/"] {
+        assert!(compile_c_to_aom_stage3(&stage3_image().bytes, source).is_err());
+    }
+    for source in [b"int main(){return 42;}/*/".as_slice(),
+        b"int main(){return 42;}/**", b"//x\\\ny", b"/*\0*/"] {
+        assert_eq!(compile_c_to_aom_stage3(&stage3_image().bytes, source),
+            Err(DevelopmentCompileError::CompilerRejected(27)));
+    }
+}
+
+#[test]
+fn tc120_preprocessor_masks_comments_and_preserves_literals_and_positions() {
+    let source = "int/**/x;/*abc\r\ndef*/\n//tail";
+    let bundle = SourceBundle::new("/main.c", [member("/main.c", source)]).unwrap();
+    let before = bundle.clone();
+    let result = run_ankapp(&ankapp_image().bytes, &bundle).unwrap();
+    assert_eq!(result.bytes, b"int    x;     \r\n     \n      ");
+    assert_eq!(result.bytes.len(), source.len());
+    assert_eq!(bundle, before);
+    // Preprocessor shielding is independent of the compiler's literal grammar.
+    let literal = "\"http://host/*path*/\" '\\'' \"escaped\\\"//text\"";
+    let bundle = SourceBundle::new("/main.c", [member("/main.c", literal)]).unwrap();
+    assert_eq!(run_ankapp(&ankapp_image().bytes, &bundle).unwrap().bytes, literal.as_bytes());
+}
+
+#[test]
+fn tc120_preprocessor_shields_directives_and_expands_commented_include() {
+    let bundle = SourceBundle::new("/main.c", [
+        member("/main.c", "/*\n#include \"/missing.h\"\n*/\n/* lead */ # /* gap */ include /* gap */ \"/h\" /* tail\n#include \"/missing.h\"\n*/int main(){return 42;}"),
+        member("/h", "int helper(); // header EOF"),
+    ]).unwrap();
+    let before = bundle.clone();
+    let result = run_ankapp(&ankapp_image().bytes, &bundle).unwrap();
+    let text = std::str::from_utf8(&result.bytes).unwrap();
+    assert!(text.contains("int helper();"));
+    assert!(text.ends_with("int main(){return 42;}"));
+    assert!(!text.contains("include"));
+    assert_eq!(bundle, before);
+    let module = compile_source_bundle_to_aom_stage3(
+        &ankapp_image().bytes, &stage3_image().bytes, &bundle).unwrap();
+    AomModule::parse(&module.bytes).unwrap();
+    // Include operands are exact header names, not escaped string values.
+    let opaque = SourceBundle::new("/main.c", [
+        member("/main.c", "#include \"/a\\\"\n"),
+        member("/a\\", "int helper();"),
+    ]).unwrap();
+    assert_eq!(run_ankapp(&ankapp_image().bytes, &opaque).unwrap().bytes,
+        b"int helper();\n");
+}
+
+#[test]
+fn tc120_preprocessor_malformed_comment_cannot_publish_or_cross_members() {
+    for source in ["/*/", "/**", "//x\\\ny", "x\\\r\ny", "\"unclosed", "/*\0*/"] {
+        let bundle = SourceBundle::new("/main.c", [member("/main.c", source)]).unwrap();
+        assert_eq!(run_ankapp(&ankapp_image().bytes, &bundle),
+            Err(AnkaPreprocessError::PreprocessorRejected(9)));
+        assert!(matches!(compile_source_bundle_to_aom_stage3(
+            &ankapp_image().bytes, &stage3_image().bytes, &bundle),
+            Err(SourceBundleCompileError::Preprocess(AnkaPreprocessError::PreprocessorRejected(9)))));
+    }
+    let bundle = SourceBundle::new("/main.c", [
+        member("/main.c", "#include \"/h\"\n*/int main(){return 42;}"),
+        member("/h", "/*"),
+    ]).unwrap();
+    assert_eq!(run_ankapp(&ankapp_image().bytes, &bundle),
+        Err(AnkaPreprocessError::PreprocessorRejected(9)));
+}

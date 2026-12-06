@@ -64,6 +64,48 @@ class GateChecks(unittest.TestCase):
             self.assertEqual(calls.count(stem + '.kleis'), 1)
             self.assertEqual(calls.count(stem + '_false_witnesses.kleis'), 1)
 
+    def test_comment_selector_and_default_sweep_include_exact_pair(self):
+        result, calls = self.run_gate(arguments=['--only-compiler-comments'])
+        expected = [name + suffix + '.kleis' for name in gate.COMPILER_COMMENT_PAIRS
+                    for suffix in ('', '_false_witnesses')]
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for name in expected:
+            self.assertEqual(calls.count(name), 1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-compiler-comments', '--only-compiler-foundations'])
+
+    def test_comment_selector_rejects_incomplete_or_unknown_proof(self):
+        for bad in ('unknown', 'missing', 'import'):
+            def reply(argv, count, hostile):
+                if bad == 'import':
+                    return subprocess.CompletedProcess(argv, 0, f'✅ {count} examples passed', 'import error')
+                if not hostile:
+                    return subprocess.CompletedProcess(argv, 0, f'✅ {count} examples passed', '')
+                output = 'Assertion unknown' if bad == 'unknown' else 'Assertion disproved by Z3.\n' * (count-1)
+                return subprocess.CompletedProcess(argv, 1, output + f'\n0/{count} examples passed ({count} failed)', '')
+            self.assertEqual(self.run_gate(reply, arguments=['--only-compiler-comments'])[0], 1)
+
+    def test_bootstrap_table_selector_is_exact_and_registered_once(self):
+        result,calls=self.run_gate(arguments=['--only-bootstrap-tables'])
+        expected=[name+suffix+'.kleis' for name in gate.BOOTSTRAP_TABLE_PAIRS
+                  for suffix in ('','_false_witnesses')]
+        self.assertEqual(result,0);self.assertEqual(calls,expected)
+        result,calls=self.run_gate(arguments=[],stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result,0)
+        for name in expected:self.assertEqual(calls.count(name),1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-bootstrap-tables','--only-compiler-comments'])
+
+    def test_bootstrap_table_unknown_is_not_accepted(self):
+        def reply(argv,count,hostile):
+            if not hostile:return subprocess.CompletedProcess(argv,0,f'✅ {count} examples passed','')
+            return subprocess.CompletedProcess(argv,1,
+                f'Assertion unknown\n0/{count} examples passed ({count} failed)','')
+        self.assertEqual(self.run_gate(reply,arguments=['--only-bootstrap-tables'])[0],1)
+
     def test_unknown_is_not_a_hostile_disproof(self):
         def reply(argv, count, hostile):
             return subprocess.CompletedProcess(argv, 1,

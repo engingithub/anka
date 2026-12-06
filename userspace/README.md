@@ -1,6 +1,16 @@
 # Anka64 userspace source tree
 
-## Current integration status (2026-12-05)
+## Current integration status (2026-12-06)
+
+CF119 is accepted and merged. TC120 block/line comments passed laptop acceptance,
+including the real fixed point and full release suite (2,206 passed, zero failed,
+22 ignored); its merge is not recorded. Current work is
+[BT121 compiler-build table capacity](../DESIGN_NOTES.md#compiler-bootstrap-capacity),
+with no active legacy layout fallback. Laptop formal/native, fixed-point and
+protected-service acceptance passed, with 33 focused Rust tests and a full suite
+of 2,213 passed, zero failed and 22 ignored. BT121 merge is not yet recorded. No installed hosted runtime is replaced.
+Compiler construction is a build operation; running the compiler as a guest after
+system boot is an ordinary application launch.
 
 HB117 selects precompiled guest images and starts a fresh Kernel. The initial acceptance guest exits 42; it is not an interactive installed service. Normal boot never invokes CC2. Broader compiler/library enrichment follows successful real hosted boot acceptance.
 

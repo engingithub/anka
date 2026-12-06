@@ -109,6 +109,42 @@ wb(outp()+p,ch);
 return 1;
 }
 
+int cmstep(int mode,int ch,int next){
+if((9<=mode)|(ch==0)|((ch==92)&((next==10)|(next==13)))){return 9;}
+if(mode==0){
+if((ch==47)&(next==42)){return 8;}
+if((ch==47)&(next==47)){return 5;}
+if(ch==34){return 1;}
+if(ch==39){return 2;}
+return 0;
+}
+if(mode==1){
+if((ch==10)|(ch==13)){return 9;}
+if(ch==92){return 3;}
+if(ch==34){return 0;}
+return 1;
+}
+if(mode==2){
+if((ch==10)|(ch==13)){return 9;}
+if(ch==92){return 4;}
+if(ch==39){return 0;}
+return 2;
+}
+if(mode==3){if((ch==10)|(ch==13)){return 9;}return 1;}
+if(mode==4){if((ch==10)|(ch==13)){return 9;}return 2;}
+if(mode==5){if((ch==10)|(ch==13)){return 0;}return 5;}
+if(mode==8){return 6;}
+if((mode==7)&(ch==47)){return 0;}
+if(ch==42){return 7;}
+return 6;
+}
+int cmbyte(int mode,int ch,int next){
+if((ch==10)|(ch==13)){return ch;}
+if((5<=mode)&(mode<=8)){return 32;}
+if((mode==0)&(ch==47)&((next==42)|(next==47))){return 32;}
+return ch;
+}
+int cmfinish(int mode){if((mode==0)|(mode==5)){return 1;}return 0;}
 int ws(int ch){if((ch==32)|(ch==9)){return 1;}return 0;}
 
 int kwinclude(int s,int p,int n){
@@ -123,52 +159,62 @@ if(rb(s+p+6)!=101){return 0;}
 return 1;
 }
 
-int skipws(int s,int q,int n){
-while(q<n){if(ws(rb(s+q))==0){return q;}q=q+1;}
-return q;
-}
-
 int dirparse(int s,int p,int n,int want){
-int q=skipws(s,p,n);
-if(n<=q){if(want==0){return 0;}return 0-1;}
-if(rb(s+q)!=35){if(want==0){return 0;}return 0-1;}
-q=skipws(s,q+1,n);
-if(kwinclude(s,q,n)==0){if(want==0){return 2;}return 0-1;}
-q=skipws(s,q+7,n);
-if(n<=q){if(want==0){return 3;}return 0-1;}
-if(rb(s+q)!=34){if(want==0){return 3;}return 0-1;}
+int q=p+1;
+int mode=0;
+int phase=0;
+int np=0;
+int nl=0;
+int ch=0;
+int next=0;
+int masked=0;
+while(q<n){
+ch=rb(s+q);next=0;
+if(q+1<n){next=rb(s+q+1);}
+if(phase==2){
+masked=ch;
+if((ch==0)|((ch==92)&((next==10)|(next==13)))){return 4;}
+if(ch==34){mode=0;}else{mode=1;}
+}else{
+masked=cmbyte(mode,ch,next);
+mode=cmstep(mode,ch,next);
+if(mode==9){return 4;}
+}
+if((masked==10)|(masked==13)){
+if(phase!=3){return 3;}
 q=q+1;
-int np=q;
-int done=0;
-while((q<n)&(done==0)){
-int ch=rb(s+q);
-if((ch==34)|(ch==10)|(ch==13)){done=1;}else{q=q+1;}
-}
-int nl=q-np;
-if((nl<=0)|(127<nl)|(n<=q)){if(want==0){return 3;}return 0-1;}
-if(rb(s+q)!=34){if(want==0){return 3;}return 0-1;}
-q=skipws(s,q+1,n);
-if(q<n){
-if(rb(s+q)==13){q=q+1;}
-}
-if(q<n){
-if(rb(s+q)!=10){if(want==0){return 3;}return 0-1;}
-q=q+1;
-}
+if((masked==13)&(q<n)){if(rb(s+q)==10){q=q+1;}}
 if(want==0){return 1;}
 if(want==1){return np;}
 if(want==2){return nl;}
+if(want==4){return mode;}
 return q;
 }
-
-int copyline(int s,int p,int n){
-int q=p;
-while(q<n){
-int ch=rb(s+q);
-if(emit(ch)==0){return 0-1;}
-q=q+1;
-if(ch==10){return q;}
+if(phase==0){
+if(ws(masked)==0){
+if(kwinclude(s,q,n)==0){return 2;}
+q=q+6;phase=1;
 }
+}else{
+if(phase==1){
+if(ws(masked)==0){
+if(masked!=34){return 3;}
+np=q+1;phase=2;
+}
+}else{
+if(phase==2){
+if(masked==34){nl=q-np;if((nl<=0)|(127<nl)){return 3;}phase=3;}
+}else{if(ws(masked)==0){return 3;}}
+}
+}
+q=q+1;
+}
+if(cmfinish(mode)==0){return 4;}
+if(phase!=3){return 3;}
+if(want==0){return 1;}
+if(want==1){return np;}
+if(want==2){return nl;}
+if(want==4){return mode;}
 return q;
 }
 
@@ -176,18 +222,21 @@ int expand(int idx){
 int s=srcp(idx);
 int n=srcn(idx);
 int p=0;
+int mode=0;
+int bol=1;
 while(p<n){
+int ch=rb(s+p);
+int next=0;
+if(p+1<n){next=rb(s+p+1);}
+if((mode==0)&(bol==1)&(ch==35)){
 int t=dirparse(s,p,n,0);
-if(t==0){
-int q=copyline(s,p,n);
-if(q<0){return 7;}
-p=q;
-}else{
 if(t==2){return 6;}
 if(t==3){return 8;}
+if(t!=1){return 9;}
 int np=dirparse(s,p,n,1);
 int nl=dirparse(s,p,n,2);
-int next=dirparse(s,p,n,3);
+int after=dirparse(s,p,n,3);
+mode=dirparse(s,p,n,4);
 int count=findname(s+np,nl,0);
 if(count==0){return 2;}
 if(count!=1){return 3;}
@@ -199,9 +248,18 @@ int e=expand(target);
 pop();
 if(e!=0){return e;}
 if(emit(10)==0){return 7;}
-p=next;
+p=after;bol=1;
+}else{
+int masked=cmbyte(mode,ch,next);
+mode=cmstep(mode,ch,next);
+if(mode==9){return 9;}
+if(emit(masked)==0){return 7;}
+if((masked==10)|(masked==13)){bol=1;}
+else{if(ws(masked)==0){bol=0;}}
+p=p+1;
 }
 }
+if(cmfinish(mode)==0){return 9;}
 return 0;
 }
 

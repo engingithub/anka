@@ -1,0 +1,45 @@
+// TC120 / TC-1: bounded comment scanning, not an ISO C conformance proof.
+// No new axioms. Modes: normal=0, quoted=1/2, escaped=3/4,
+// line=5, block=6, block-star=7, opening-star=8, error=9.
+// Backslash-newline splicing, trigraphs and nested block comments are not supported.
+// Literal shielding here does not extend the compiler's expression grammar.
+define cm_u(n : ℕ) = bvconst(n,64)
+define cm_yes() = cm_u(0)=cm_u(0)
+define cm_no() = cm_u(0)≠cm_u(0)
+define cm_nl(c : BitVec64) = c=cm_u(10) ∨ c=cm_u(13)
+define cm_comment(m : BitVec64) = bvuge(m,cm_u(5)) ∧ bvule(m,cm_u(8))
+define cm_start(c : BitVec64, n : BitVec64) = c=cm_u(47) ∧ (n=cm_u(42) ∨ n=cm_u(47))
+define cm_bad(c : BitVec64, n : BitVec64) = c=cm_u(0) ∨ (c=cm_u(92) ∧ cm_nl(n))
+define cm_step(m : BitVec64, c : BitVec64, n : BitVec64) =
+    if bvuge(m,cm_u(9)) ∨ cm_bad(c,n) then cm_u(9)
+    else if m=cm_u(0) then
+        if c=cm_u(47) ∧ n=cm_u(42) then cm_u(8)
+        else if c=cm_u(47) ∧ n=cm_u(47) then cm_u(5)
+        else if c=cm_u(34) then cm_u(1)
+        else if c=cm_u(39) then cm_u(2) else cm_u(0)
+    else if m=cm_u(1) then
+        if cm_nl(c) then cm_u(9) else if c=cm_u(92) then cm_u(3)
+        else if c=cm_u(34) then cm_u(0) else cm_u(1)
+    else if m=cm_u(2) then
+        if cm_nl(c) then cm_u(9) else if c=cm_u(92) then cm_u(4)
+        else if c=cm_u(39) then cm_u(0) else cm_u(2)
+    else if m=cm_u(3) then if cm_nl(c) then cm_u(9) else cm_u(1)
+    else if m=cm_u(4) then if cm_nl(c) then cm_u(9) else cm_u(2)
+    else if m=cm_u(5) then if cm_nl(c) then cm_u(0) else cm_u(5)
+    else if m=cm_u(8) then cm_u(6)
+    else if m=cm_u(7) ∧ c=cm_u(47) then cm_u(0)
+    else if c=cm_u(42) then cm_u(7) else cm_u(6)
+define cm_byte(m : BitVec64, c : BitVec64, n : BitVec64) =
+    if cm_nl(c) then c
+    else if cm_comment(m) ∨ (m=cm_u(0) ∧ cm_start(c,n)) then cm_u(32) else c
+define cm_finish(m : BitVec64) = m=cm_u(0) ∨ m=cm_u(5)
+define cm_advance(p : BitVec64, length : BitVec64) =
+    if bvult(p,length) then bvadd(p,cm_u(1)) else p
+define cm_lookahead(p : BitVec64, length : BitVec64) =
+    bvult(p,length) ∧ bvult(bvadd(p,cm_u(1)),length)
+define cm_directive(m : BitVec64, bol : Bool, c : BitVec64) =
+    m=cm_u(0) ∧ bol ∧ c=cm_u(35)
+// Each expanded member starts normal and must finish independently. No pending
+// block state can be discharged by a parent's bytes or a later bundle member.
+define cm_member_admitted(final : BitVec64, output_fits : Bool, includes_valid : Bool) =
+    cm_finish(final) ∧ output_fits ∧ includes_valid

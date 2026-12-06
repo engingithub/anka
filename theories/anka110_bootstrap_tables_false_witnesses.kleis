@@ -1,0 +1,141 @@
+import "anka110_bootstrap_tables_core.kleis"
+
+example "BT121-1 function count 1" {
+    assert(¬(bt_plan(bt_u(1),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-2 function count 63" {
+    assert(¬(bt_plan(bt_u(63),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-3 function count 64" {
+    assert(¬(bt_plan(bt_u(64),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-4 function count 65" {
+    assert(¬(bt_plan(bt_u(65),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-5 function count 127" {
+    assert(¬(bt_plan(bt_u(127),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-6 function count 128" {
+    assert(¬(bt_plan(bt_u(128),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-7 function count 129" {
+    assert(¬(bt_plan(bt_u(129),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-8 function count 4096" {
+    assert(¬(bt_plan(bt_u(4096),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-9 bad function count 0" {
+    assert(¬(¬bt_plan(bt_u(0),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-10 bad fixup count 0" {
+    assert(¬(¬bt_plan(bt_u(128),bt_u(0),bt_u(1048576))))
+}
+
+example "BT121-11 bad function count 4097" {
+    assert(¬(¬bt_plan(bt_u(4097),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-12 bad fixup count 4097" {
+    assert(¬(¬bt_plan(bt_u(128),bt_u(4097),bt_u(1048576))))
+}
+
+example "BT121-13 bad function count 18446744073709551615" {
+    assert(¬(¬bt_plan(bvnot(bt_u(0)),bt_u(1024),bt_u(1048576))))
+}
+
+example "BT121-14 bad fixup count 18446744073709551615" {
+    assert(¬(¬bt_plan(bt_u(128),bvnot(bt_u(0)),bt_u(1048576))))
+}
+
+example "BT121-15 explicit default charge" {
+    assert(¬(bt_capacity(bt_u(128),bt_u(1024))=bt_u(53248)))
+}
+
+example "BT121-16 quota denied" {
+    assert(¬(¬bt_plan(bt_u(128),bt_u(1024),bt_u(4096))))
+}
+
+example "BT121-17 quota cannot be unbounded" {
+    assert(¬(¬bt_plan(bt_u(128),bt_u(1024),bvnot(bt_u(0)))))
+}
+
+example "BT121-18 used extent bounded" {
+    assert(¬(∀(f : BitVec64, r : BitVec64). (bt_count(f) ∧ bt_count(r)) → (bvule(bt_used(f,r),bt_capacity(f,r)) ∧ bvule(bt_capacity(f,r),bt_u(1048576)))))
+}
+
+example "BT121-19 page aligned" {
+    assert(¬(∀(f : BitVec64, r : BitVec64). bvand(bt_capacity(f,r),bt_u(4095))=bt_u(0)))
+}
+
+example "BT121-20 zero base rejected" {
+    assert(¬(∀(s : BitVec64). ¬bt_base(bt_u(0),s)))
+}
+
+example "BT121-21 wrapped allocation denied" {
+    assert(¬(¬bt_base(bvnot(bt_u(4095)),bt_u(4096))))
+}
+
+example "BT121-22 function fixup frame separation" {
+    assert(¬(∀(b : BitVec64, f : BitVec64, r : BitVec64). (bt_plan(f,r,bt_u(1048576)) ∧ bt_base(b,bt_capacity(f,r))) → (bvult(b,bt_functions(b)) ∧ bvult(bt_functions(b),bt_fixups(b,f)) ∧ bvult(bt_fixups(b,f),bt_frames(b,f,r)) ∧ bvule(bt_end(b,f,r),bvadd(b,bt_capacity(f,r))))))
+}
+
+example "BT121-23 bad magic" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(1048704),bt_u(1058944),bt_u(1091712),bt_u(0),bt_u(1),bt_u(0))))
+}
+
+example "BT121-24 old version" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(1048704),bt_u(1058944),bt_u(1091712),bt_u(825381954),bt_u(0),bt_u(0))))
+}
+
+example "BT121-25 reserved words" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(1048704),bt_u(1058944),bt_u(1091712),bt_u(825381954),bt_u(1),bt_u(1))))
+}
+
+example "BT121-26 wrong functions base" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(0),bt_u(1058944),bt_u(1091712),bt_u(825381954),bt_u(1),bt_u(0))))
+}
+
+example "BT121-27 wrong calls base" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(1048704),bt_u(0),bt_u(1091712),bt_u(825381954),bt_u(1),bt_u(0))))
+}
+
+example "BT121-28 wrong frames base" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(1048704),bt_u(1058944),bt_u(0),bt_u(825381954),bt_u(1),bt_u(0))))
+}
+
+example "BT121-29 wrong capacity" {
+    assert(¬(¬bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(0),bt_u(1048704),bt_u(1058944),bt_u(1091712),bt_u(825381954),bt_u(1),bt_u(0))))
+}
+
+example "BT121-30 canonical header admitted" {
+    assert(¬(bt_header(bt_u(1048576),bt_u(128),bt_u(1024),bt_u(53248),bt_u(1048704),bt_u(1058944),bt_u(1091712),bt_u(825381954),bt_u(1),bt_u(0))))
+}
+
+example "BT121-31 capacity append is atomic" {
+    assert(¬(∀(c : BitVec64). bt_append(c,c,bt_yes())=c))
+}
+
+example "BT121-32 failure cannot append" {
+    assert(¬(∀(n : BitVec64, c : BitVec64). bt_append(n,c,bt_no())=n))
+}
+
+example "BT121-33 one stable next index" {
+    assert(¬(∀(n : BitVec64, c : BitVec64). (bt_count(c) ∧ bvult(n,c)) → (bt_append(n,c,bt_yes())=bvadd(n,bt_u(1)) ∧ bvule(bt_append(n,c,bt_yes()),c))))
+}
+
+example "BT121-34 invalid tables cannot publish" {
+    assert(¬(∀(s : Bool, c : Bool). ¬bt_publish(s,bt_no(),c)))
+}
+
+example "BT121-35 failed source cannot publish" {
+    assert(¬(∀(t : Bool, c : Bool). ¬bt_publish(bt_no(),t,c)))
+}

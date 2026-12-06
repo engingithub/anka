@@ -81,6 +81,13 @@ pub(crate) fn build_ankad_code_with_layout(
 pub(crate) fn build_ankad_code_with_source(compiler_len:usize,parent_compiler_vaddr:u64,
     child_code_vaddr:u64,output_size:u64,layout_stack:u64,trap_vaddr:u64,
     source_vaddr:u64,source_size:u64) -> Vec<u8> {
+    build_ankad_code_with_tables(compiler_len,parent_compiler_vaddr,child_code_vaddr,
+        output_size,layout_stack,trap_vaddr,source_vaddr,source_size,None)
+}
+
+pub(crate) fn build_ankad_code_with_tables(compiler_len:usize,parent_compiler_vaddr:u64,
+    child_code_vaddr:u64,output_size:u64,layout_stack:u64,trap_vaddr:u64,
+    source_vaddr:u64,source_size:u64,tables:Option<(u64,u64)>) -> Vec<u8> {
     assert!(compiler_len<=0x40000,"compiler image exceeds bounded output arena");
     assert!(output_size != 0 && output_size % PLACEMENT_PAGE_SIZE == 0);
     assert!(layout_stack % PLACEMENT_PAGE_SIZE == 0);
@@ -158,6 +165,19 @@ pub(crate) fn build_ankad_code_with_source(compiler_len:usize,parent_compiler_va
     asm.st(R3, R6, 104);             // size = OUTPUT_SIZE
     asm.st(R9, R6, 112);             // reserved = 0
 
+    if let Some((base,size))=tables {
+        assert!(base%4096==0 && size>=4096 && size%4096==0);
+        // Two grant records fit in the existing 256-byte grant region.
+        for (at,offset,length,perms) in [(120,0,size,1),(160,128,size-128,3)] {
+            emit_layout_value(&mut asm,R3,base);asm.st(R3,R4,at);
+            emit_layout_value(&mut asm,R3,offset);asm.st(R3,R4,at+8);
+            emit_layout_value(&mut asm,R3,length);asm.st(R3,R4,at+16);
+            asm.movi(R3,perms);asm.st(R3,R4,at+24);asm.st(R9,R4,at+32);
+        }
+        emit_layout_value(&mut asm,R3,base);asm.st(R3,R6,120);asm.st(R3,R6,128);
+        asm.st(R9,R6,136);emit_layout_value(&mut asm,R3,size);asm.st(R3,R6,144);asm.st(R9,R6,152);
+    }
+
     // ── Phase 2g: SpawnLayout ──
     // [code_vaddr, stack_vaddr, stack_size, trap_vaddr, reserved]
     emit_layout_value(&mut asm, R3, child_code_vaddr);
@@ -175,8 +195,8 @@ pub(crate) fn build_ankad_code_with_source(compiler_len:usize,parent_compiler_va
     emit_layout_value(&mut asm, R1, parent_compiler_vaddr);
     emit_layout_value(&mut asm,R2,compiler_len as u64); // R2 = code_size (fits MOVI)
     asm.movi(R3, 0);                 // R3 = lit_start = 0
-    asm.movi(R5, 3);                 // R5 = grant_count
-    asm.movi(R7, 3);                 // R7 = map_count
+    asm.movi(R5, if tables.is_some() {5} else {3}); // grant_count
+    asm.movi(R7, if tables.is_some() {4} else {3}); // map_count
     // R4 = grant_base, R6 = map_base, R8 = layout_base (already set)
     asm.movi(R0, SYS_SPAWN as i32);
     asm.trap(0);

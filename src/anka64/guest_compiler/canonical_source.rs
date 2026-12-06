@@ -1,5 +1,4 @@
-//! Canonical self-hosted compiler source used to bootstrap CC_B for the
-//! interactive development shell.
+//! Compiler-construction sources: frozen seed witnesses and the active CC_B.
 //!
 //! The generator intentionally lives as a child of `guest_compiler` so it
 //! shares the exact workspace/token/ISA constants used by the bootstrap AST.
@@ -813,7 +812,7 @@ pub(crate) fn canonical_compiler_source() -> String {
 // The canonical fixed-point source remains frozen. The extended bootstrap
 // resolves calls to already-defined functions immediately, preserving the
 // first matching declaration and exact arity used by resolvefixups(). Only
-// genuinely forward calls consume the existing 512-entry deferred table.
+// genuinely forward calls consume the explicitly reserved deferred table.
 fn extended_stmt_prelude() -> String {
     let source = canonical_stmt_prelude();
     let deferred = "addfixup(pos, ns, nl, argc);";
@@ -847,21 +846,47 @@ fn extended_stmt_prelude() -> String {
     source
 }
 
-/// CC_B source variant used only when bootstrapping a compiler whose own
-/// generated image no longer fits the historical 80 KiB fixed-point arena.
-///
-/// The canonical source above is intentionally frozen by the Phase 9.3h
-/// fixed-point regression. This variant resolves known calls immediately and changes the entry
-/// point so a supervised harness can supply a larger output frontier through
-/// WS_OUTPUT_LIMIT. A zero word retains the historical 80 KiB behavior.
+// The literal btinit definition is shared with the checked-in Stage-3 source.
+// This assembles trusted compiler source; it never rewrites a user's source or
+// patches compiled bytes. The frozen AST/canonical witnesses remain seed tests.
+pub(crate) fn bootstrap_table_source() -> &'static str {
+    // CC_A's scanner accepts decimal tokens only through 131071. The shared
+    // initializer composes larger constants using shifts of admitted tokens.
+    include_str!("../../../userspace/system/compiler/ankacc2_stage3.c")
+        .split_once("int q0(").expect("Stage-3 starts with BT121 initializer").0
+}
+
 pub(crate) fn extended_compiler_source() -> String {
-    format!(
-        "{}{}{}{}{}{}{}",
-        extended_stmt_prelude(),
-        canonical_compilefuncdef(),
-        canonical_findmain(),
-        extended_compilermain(),
-        "", "", "")
+    let mut source = format!("{}{}{}{}{}", bootstrap_table_source(),
+        extended_stmt_prelude(), canonical_compilefuncdef(),
+        canonical_findmain(), extended_compilermain());
+    for index in ["i", "cnt"] {
+        source = source.replace(&format!("{} + {index} * 32", WS_FUNC_TABLE),
+            &format!("*73224 + {index} * 80"));
+    }
+    source = source.replace(&format!("{} + ", WS_FIX_TABLE), "*73240 + ");
+    let old = format!("if (64 <= cnt) {{ *{} = 1; return 0; }}", WS_ERROR);
+    assert_eq!(source.matches(&old).count(),1);
+    source = source.replace(&old, &format!("if (*73232 <= cnt) {{ *{} = 28; return 0; }}",WS_ERROR));
+    let old = format!("if (512 <= cnt) {{ *{} = 1; return 0; }}", WS_ERROR);
+    assert_eq!(source.matches(&old).count(),1);
+    source = source.replace(&old, &format!("if (*73248 <= cnt) {{ *{} = 28; return 0; }}",WS_ERROR));
+    let signature = "int addfunc(int ns, int nl, int arity) { ";
+    assert_eq!(source.matches(signature).count(),1);
+    source = source.replace(signature,&format!("{signature}int i = 0; int old = 0; \
+        while (i < *{fc}) {{ old = *73224 + i * 80; \
+        if (nameseq(ns,nl,*old,*(old+8)) == 1) {{ *{e} = 5; return 0; }} \
+        i = i + 1; }} ",fc=WS_FUNC_COUNT,e=WS_ERROR));
+    // Preserve the first failure before parser cleanup or output patching.
+    for (marker,count) in [("addfunc(ns, fnl, pc); ",1), ("ns = compileblock(); ",2),
+                          ("compilefuncdef(); } ",1)] {
+        assert_eq!(source.matches(marker).count(),count);
+        source = source.replace(marker, &format!("{marker}if (*{e} != 0) {{ return 0 - 1; }} ",e=WS_ERROR));
+    }
+    let signature = "int main() { ";
+    assert_eq!(source.matches(signature).count(),1);
+    source.replace(signature, &format!("{signature}*{e} = 0; \
+        if (btinit() == 0) {{ return 0 - 1; }} ",e=WS_ERROR))
 }
 
 fn canonical_compilermain() -> String {
@@ -1262,7 +1287,8 @@ mod extended_call_fixup_tests {
         assert!(!canonical.contains("int known = 0;"));
         assert!(extended.contains("int known = 0;"));
         assert!(canonical.contains("if (512 <= cnt)"));
-        assert!(extended.contains("if (512 <= cnt)"));
+        assert!(extended.contains("if (*73248 <= cnt)"));
+        assert!(!extended.contains("if (512 <= cnt)"));
         assert!(extended.len() + 8 <= SOURCE_SIZE as usize);
     }
 
@@ -1302,11 +1328,50 @@ mod extended_call_fixup_tests {
         let mut forward = String::from("int main(){int v=0;");
         for _ in 0..513 { forward.push_str("v=later(7);"); }
         forward.push_str("return v;}int later(int x){return x;}");
-        assert!(matches!(compile_c_with_extended_ccb(extended_ccb(), forward.as_bytes()),
-            Err(DevelopmentCompileError::CompilerRejected(1))),
-            "the existing bound still rejects 513 unresolved calls");
+        compile_c_with_extended_ccb(extended_ccb(), forward.as_bytes())
+            .expect("513 unresolved calls fit the explicit 1024-entry reservation");
+        let mut full = String::from("int main(){int v=0;");
+        for _ in 0..1025 { full.push_str("v=later(7);"); }
+        full.push_str("return v;}int later(int x){return x;}");
+        assert!(matches!(compile_c_with_extended_ccb(extended_ccb(), full.as_bytes()),
+            Err(DevelopmentCompileError::CompilerRejected(28))),
+            "1025 unresolved calls exceed the selected reservation");
         assert!(matches!(compile_c_with_extended_ccb(extended_ccb(),
             b"int leaf(int x){return x;}int main(){return leaf();}"),
             Err(DevelopmentCompileError::CompilerRejected(1))));
+    }
+}
+
+#[cfg(test)]
+mod table_profile_tests {
+    use super::*;
+    #[test]
+    fn bt121_generated_constructor_fits_seed_numeric_tokens() {
+        // Audit the actual assembled source, not just its overall byte count.
+        // Generated constructor C has no quoted literals or comments.
+        let source=extended_compiler_source();
+        for token in source.split(|c:char| !c.is_ascii_alphanumeric() && c!='_') {
+            if token.as_bytes().first().is_some_and(u8::is_ascii_digit) {
+                assert!(token.parse::<u64>().is_ok_and(|n|n<=131071),
+                    "CC_A cannot scan constructor numeric token {token}");
+            }
+        }
+    }
+    #[test]
+    fn bt121_active_source_uses_descriptor_and_seed_only_constructs_the_compiler() {
+        let source=extended_compiler_source();
+        assert!(source.len()+8<=SOURCE_SIZE as usize,
+            "compiler constructor source exceeds seed input reservation: {}",source.len());
+        let definitions=source.split("int ").skip(1).filter(|part|
+            part.split_once('(').is_some_and(|(name,_)|
+                !name.trim().is_empty() && name.trim().chars().all(|c|c.is_ascii_alphanumeric() || c=='_'))).count();
+        assert!(definitions<=64,"seed only has to construct {definitions} compiler functions");
+        assert!(source.contains("if (btinit() == 0)"));
+        assert!(!source.contains(&format!("base = {} +",WS_FUNC_TABLE)));
+        assert!(!source.contains(&format!("base = {} +",WS_FIX_TABLE)));
+        assert!(!source.contains("if (64 <= cnt)"));
+        assert!(source.contains("if (*73232 <= cnt)"));
+        assert!(source.contains("if (*73248 <= cnt)"));
+        assert!(bootstrap_table_source().starts_with("int btinit()"));
     }
 }

@@ -4,6 +4,100 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="bootstrap-tables"></a>
+## BT121 compiler-build tables — laptop accepted, 2026-12-06
+
+Active CC_B and Stage-3 now require bounded function/fixup/frame storage with no
+historical 64-slot fallback. Default policy is 128 functions and 1,024 deferred
+calls. The protected compiler's existing runtime growth protocol remains intact.
+Stage-3 has 66 definitions and the protected producer 65. Ordinary system boot
+still uses precompiled images and does not construct or invoke the compiler.
+
+| BT121 accepted laptop evidence | Result |
+|---|---|
+| Actual Kleis/Z3 gate | 35 positive laws/examples; 35/35 explicit hostile disproofs |
+| Native comment regressions | 15 passed after extracting the shared transition |
+| Native descriptor/table and seed-token checks | Repair: 10 passed using actual extracted guest functions, bounded host memory and seed-literal regressions |
+| Python formal-runner tests | 15 passed; mocked solver output is not proof evidence |
+| Focused Rust/real guest checks | 33 passed, including seven BT121 checks, real fixed point and protected workspace/retry/service witnesses |
+| Full release library suite | 2,213 passed; zero failed; 22 ignored; 300.55s |
+| CC2_0 | Code/backing 175,848 bytes |
+| CC2_1 and CC2_2 | Byte-identical; code/backing 200,264 bytes; entry 197,368 |
+| Protected producer | Code 418,608; backing 617,136; entry 0 |
+
+The uploaded second laptop log passes the entire focused gate and full suite.
+The accompanying archive matches the repaired delivery exactly. This closes
+BT121's testing gate; a merge is not yet recorded. No Rust compilation or tests
+were run in the delivery environment.
+
+The 33 focused Rust passes comprise seven BT121 checks, four extended-CC_B
+regressions, 17 source-bundle checks, the producer function-count guard, the real
+p107 rebuild, and the three explicitly selected long tests
+`c31_real_workspace_compiler`, `c3_workspace_retry_real_compiler` and
+`c5_service_real_concurrent_rebuild`. They overlap the full suite and are not
+additional unique passes. Full-suite ignored entries are not counted as passes.
+
+The native harness alone does not prove guest execution. The successful laptop
+guest tests cover 63/64/65/configured-limit boundaries, read-only header transport,
+fixed point, protected workspace growth and service regressions. [Contract, limits and commands](../DESIGN_NOTES.md#compiler-bootstrap-capacity).
+No installed selection, pinned runtime, identity or provider state is changed.
+
+### BT121 first laptop failure and repair (2026-12-06)
+
+The first native table harness failed to compile under Apple Clang because
+`-Werror` promoted `-Wbitwise-instead-of-logical`. The earlier 15 gate tests and
+15 comment tests passed; the script stopped before its formal/Rust steps.
+The separately invoked Rust release suite compiled and reported **2,014 passed,
+198 failed, 22 ignored in 49.71s**. All 198 failures share the constructor's
+`CompilerRejected(1)` at source position 147; this is one cascading compiler-build
+failure, not 198 separately diagnosed runtime defects. Table geometry and the
+read-only-header transport test passed in that run.
+
+The shared initializer used numeric tokens above the frozen seed scanner's
+131,071 limit. The first offending token was `16777088`; the magic and other
+large bounds also exceeded it. The repair composes the same values from small
+shifted tokens. Descriptor bytes, accepted capacities and rejection policy are
+unchanged; no legacy fallback is added. Python checks exercise the seed-token
+limit and original failures; a Rust regression audits the complete generated
+constructor source. Static inspection reports 19,557 bytes and 47 functions,
+within the seed's existing input and function reservations.
+
+The native harness now scopes a Clang-only diagnostic suppression around the
+extracted guest bodies. Their eager bitwise semantics remain unchanged; all
+other warnings remain errors. The repair gate passed **40 Python/native checks
+and 35 positive / 35 explicit hostile Kleis results on Linux**. The subsequent
+second laptop log passed the macOS native harness, full focused Rust gate and
+release suite recorded above. That executed evidence supersedes the repair's
+pending-validation status and closes both reported failure causes. Continue to
+run the focused gate before the full suite, using `&&` so a failed prerequisite
+stops the sequence.
+
+<a id="compiler-comments"></a>
+## TC120 / TC-1 comments — laptop accepted, 2026-12-06
+
+CF119 is merged by developer confirmation. TC120 changes the Stage-3 and protected
+ABI-2 lexers and guest include preprocessor. Its laptop logs and the developer's
+confirmation close TC-1 within the documented lexical profile. TC120 merge is not
+yet recorded. The original delivery fit the old 64-function construction limit;
+BT121 above supersedes that implementation constraint.
+
+| TC120 evidence | Result |
+|---|---|
+| Actual Kleis/Z3 comments | 48 positive laws; 48/48 explicit hostile disproofs |
+| Native scanner/preprocessor checks | 15 passed |
+| Python gate wiring/fail-closed checks | 13 passed at the TC120 checkpoint |
+| Focused laptop Rust | 22 passed, including actual fixed point, protected producer, charged include growth and concurrent service |
+| Full release library suite | 2,206 passed; zero failed; 22 ignored; 288.91s |
+| CC2_0 | Code/backing 171,336 bytes |
+| CC2_1 and CC2_2 | Byte-identical; code/backing 194,568 bytes; entry 191,880 |
+| Protected producer | Code 418,312; backing 616,616; entry 0 |
+
+These measurements belong to the tested TC120 revision. Ignored tests in the full
+suite are not counted as passes; the selected long witnesses ran separately in
+the focused gate. No Rust compilation/tests ran in delivery. The accepted hosted
+boot evidence belongs to its pinned executable, not these changed compiler sources.
+[TC120 scope and commands](../DESIGN_NOTES.md#compiler-comments).
+
 <a id="compiler-foundations"></a>
 ## CF119 compiler evolution foundations — laptop accepted, 2026-12-06
 
@@ -43,8 +137,8 @@ implemented. The conservative byte-copy model is not a claim of full ISO C behav
 The developer laptop subsequently passed all three pairs: **37/37, 41/41 and
 29/29 positive/hostile checks**, totaling **107 positive witnesses and 107 explicit
 hostile disproofs**. All **11 Python gate checks passed in 0.016s**. CF119 formal
-acceptance is confirmed on 2026-12-06; runtime refinement remains open and CF119
-merge is not yet claimed. The reported extra blank line at the end of
+acceptance is confirmed on 2026-12-06; runtime refinement remains open. The developer
+subsequently confirmed CF119 merged to main. The reported extra blank line at the end of
 `DESIGN_NOTES.md` was removed in this documentation-only correction.
 No new CC2 fixed-point, guest execution or Rust result belongs to this packet.
 Use the [roadmap, commands and exact exclusions](../DESIGN_NOTES.md#compiler-evolution-plan).

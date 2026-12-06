@@ -63,7 +63,7 @@ fn c5_service_real_concurrent_rebuild() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
     let a=s.submit(&bundle(b"int main(){return 0;}"),0x40000,512,&exec,&auth).unwrap();
-    let b=s.submit(&bundle(b"int main(){return 42;}"),0x40000,WORK,&exec,&auth).unwrap();
+    let b=s.submit(&bundle(b"/* TC120 */int/**/main(){// service source\nreturn 42;}"),0x40000,WORK,&exec,&auth).unwrap();
     let aj=s.jobs[a.slot].as_ref().unwrap();let ap=aj.process;let old=aj.old;
     let aheap=s.kernel.fabric.diagnostic_heap_extents(old.0);
     let astack=stack(&s,ap);let bp=s.jobs[b.slot].as_ref().unwrap().process;let bstack=stack(&s,bp);

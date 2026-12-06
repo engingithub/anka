@@ -1,8 +1,9 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-06: hosted boot accepted and merged; CF119 compiler foundations started.**
+**Current checkpoint, 2026-12-06: hosted boot and CF119 merged; TC120 laptop accepted; BT121 compiler-build tables laptop accepted, merge not recorded.**
 See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
-formal scope and the complete enhancement roadmap. All six TC language gaps remain open.
+formal scope and the complete enhancement roadmap. TC-1 is accepted; TC-2 through
+TC-6 remain open. No TC120 or BT121 merge is claimed.
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
 The explicit successor migration committed at version 4. The public acceptance
@@ -54,7 +55,8 @@ revocation intentionally leaves this installation unable to boot under the old g
 
 The observation-expiry fix and acceptance records are now merged. The agreed
 development priority turns to [compiler evolution](#compiler-evolution-plan),
-explicit libraries and initial services. CF119 starts its formal foundations. Packaging a prebuilt runtime/image bundle and a managed
+explicit libraries and initial services. CF119 is merged and TC120 is laptop
+accepted; BT121's compiler-build capacity gate has now passed. Packaging a prebuilt runtime/image bundle and a managed
 provider service remains a separate usability task; neither requires compilation
 during ordinary boot. The issuer is an enrollment service, not a boot dependency.
 
@@ -13520,11 +13522,14 @@ in 289.36s**.
 
 Track these items here rather than in a separate Markdown file. Historical
 failure notes may link here; this checklist owns current status and acceptance.
-All six items below remain **open**. A probe workaround is not feature support.
+TC-1 is **accepted** within the TC120 lexical profile. Its laptop checks include
+the real fixed point, protected producer, service and full suite. TC-2 through
+TC-6 remain unimplemented. BT121 capacity acceptance has passed; the next
+language slice can proceed after review and merge. A probe workaround is not feature support.
 
 | ID | Gap | Completion evidence |
 | --- | --- | --- |
-| TC-1 | C comments | Lexical handling of block and line comments, preserving token separation and source positions; literal and malformed-input cases. |
+| TC-1 | C comments | TC120 laptop accepted: 48/48 formal, 15 native, 13 gate checks, 22 focused Rust and 2,206 full-suite passes (22 ignored). [Details](#compiler-comments). |
 | TC-2 | `&&` / `||` | True short-circuit lowering, precedence and normalized results, with skipped side effects and faults. |
 | TC-3 | `main` placement | Entry selected by symbol or validated startup trampoline, independent of function and module order. |
 | TC-4 | Array subscripting expressions | Typed `a[i]` reads and assignments with element scaling, evaluation order and protected bounds/lifetime checks. Array declarations alone do not establish expression support. |
@@ -13537,13 +13542,12 @@ Accept with focused positive/hostile cases in both compiler paths, then the
 real CC2 fixed point and affected service witnesses. Do not reopen Phase 10.8
 or silently widen its accepted language profile.
 
-- **TC-1 — Comments:** `ankapp` currently copies comment bytes into effective
-  source; the protected lexer skips whitespace but not comments. The guest
-  Select probe therefore omits comments. Implement lexical comment handling,
-  not a raw text replacement: `int/**/x` must remain two tokens; `"/*"` and
-  `"//"` inside literals must remain literal content; preserve newlines/source
-  diagnostics and reject unterminated block comments. Include adjacent tokens,
-  EOF and line-ending cases and state the supported line-splicing policy.
+- **TC-1 — Comments:** TC120 now skips comments in the direct Stage-3 and ABI-2
+  lexers and masks them during guest preprocessing. `int/**/x` remains two
+  tokens; quoted marker bytes remain literal in preprocessing. Unterminated
+  blocks and backslash-newline splicing reject. Existing Select workarounds
+  may now be removed in later source work; the accepted installed boot images
+  are not rebuilt by this compiler-source delivery.
 
 
 - **TC-2 — Logical operators:** the current lexer splits adjacent `&&` into binary
@@ -20592,7 +20596,8 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 | Step | Deliverable | Acceptance boundary |
 |---|---|---|
 | CF119 foundation | Checked layout, protected-value transport/persistence boundary and ABI compatibility models | Positive laws pass and every hostile assertion is explicitly disproved. Runtime refinement remains open. |
-| Language usability | Close TC-1 through TC-6, with comments, short-circuit logic and indexing early; remove source/link-order `main` restrictions before larger applications | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
+| BT121 compiler construction | Mandatory bounded function/fixup/frame storage, no active legacy fallback | Laptop formal/native, real fixed point, protected producer and service passed; full suite 2,213 passed, zero failed, 22 ignored. |
+| Language usability | TC-1 accepted; close TC-2 through TC-6, with comments, short-circuit logic and indexing early; remove source/link-order `main` restrictions before larger applications | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
 | Diagnostics | Preserve filename, line/column and include origin through preprocessing; report offending token, expected/actual type, resource failure and link provenance | Errors point to original sources, including nested includes; bounded diagnostics expose no unauthorized source or data. |
 | Small reusable libraries | Explicit headers/modules for bytes/strings, integer conversion, bounded output, typed I/O, encoding and storage | Separately compile/link a real guest client; test rights, lifetimes, bounds, failures and quotas. No complete libc claim. |
 | Preprocessing | Named constants, conditional inclusion and header guards; later function-like macros if application needs justify them | Specify token expansion, recursion/work limits, source mapping and dependency identity. Retain explicit bundles and no ambient host search. |
@@ -20601,8 +20606,8 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 | Mutable data CRUD | Names, identities, create/update/version conflicts, deletion and reclamation under explicit rights | Real persistent application plus conflicting writers, uncertain replies, stale handles, quotas and restart. See the existing CRUD plan. |
 
 These are dependency milestones, not a promise to implement every row in one patch.
-The first runtime work should be a bounded TC item with diagnostics and real guest
-evidence. Keep the storage client as the growing workload so syntax work serves
+TC120 supplies the first accepted bounded TC implementation. BT121 capacity
+acceptance has now passed, removing that prerequisite before further TC work. Keep the storage client as the growing workload so syntax work serves
 actual applications. Audit existing support before labeling a proposed feature new.
 
 ### Future features whose contracts must remain possible
@@ -20682,4 +20687,226 @@ CC2 rebuild, live service, enrollment or boot action is required for this packet
 Delivery and developer laptop verification both passed: **107 positive examples/laws,
 107/107 explicit hostile disproofs and 11 Python gate checks** (laptop runner: 0.016s).
 CF119 formal acceptance is confirmed on 2026-12-06. Runtime refinement remains open;
-no compiler feature or ABI change is implemented and merge of CF119 is not yet claimed. See [the acceptance record](docs/ACCEPTANCE.md#compiler-foundations).
+CF119 itself implements no compiler feature or ABI change. Its merge to main is now
+confirmed by the developer (2026-12-06). TC120 below subsequently passed laptop acceptance. See [the acceptance record](docs/ACCEPTANCE.md#compiler-foundations).
+
+<a id="compiler-comments"></a>
+## TC120 — TC-1 C comments (2026-12-06)
+
+**Status:** laptop accepted on 2026-12-06, including focused real guest and full
+release-suite checks. CF119 is merged; TC120 merge is not yet recorded. TC-1 is
+closed within the lexical profile below. This packet does not change TC-2 through TC-6,
+C widths, value-copy policy, AOM/ABI layout, storage APIs or installed selections.
+
+### Supported lexical behavior
+
+- Stage-3 and protected ABI-2 skip `/* ... */` and `// ...` between tokens.
+  Blocks do not nest. A line comment may end at EOF; an unterminated block rejects
+  with compiler diagnostic **27**. `/*/` is unterminated. A slash that is not a
+  comment opener is left to the existing token parser, not silently discarded.
+- Direct scanners leave source immutable and advance the original byte cursor.
+  `int/**/x`, `4/**/2` and `+/**/+` cannot be concatenated into different tokens.
+  Lookahead checks the source bound. The protected eight-space fast path remains.
+- `ankapp` replaces each comment byte with a space except CR/LF, which are
+  preserved. Quoted strings/characters and escaped quotes shield marker bytes.
+  This shielding does not add string/character expression support to either
+  compiler profile. Within a member, masked byte length and line-ending offsets
+  are preserved; include expansion still changes effective-source coordinates.
+  A full original-file source map remains future diagnostics work.
+- Only normal lexical state at a line's first non-whitespace position recognizes
+  `#include`. Comments around the directive are allowed; a commented-out directive
+  cannot resolve a member. Keyword fragments cannot join across comments.
+  Include names remain exact quoted bundle keys; backslashes are literal name
+  bytes, not escape sequences.
+  Each member starts normal and must finish independently: a child cannot leave
+  an open block or literal for the parent to close.
+- Backslash followed by LF or CR is explicitly unsupported and rejects in
+  preprocessing and within direct comments. There is no line-splicing or trigraph
+  translation. Unclosed literals, raw newlines inside literals and NUL reject in
+  preprocessing. New preprocessor code **9** denotes this lexical failure.
+- Output-capacity exhaustion remains code 7 under the existing retry contract.
+  Missing includes, cycles, depth limits and work accounting keep their existing
+  checks. Failure may have written private output bytes, but it returns no
+  accepted source/artifact. No new syscall, host file access or authority is added.
+
+The original TC120 direct loops inlined comment states to fit 64 definitions.
+BT121 below extracts the transition after removing that construction limit.
+`ankapp` uses a bounded
+finite-state scanner and a constant number of scans per include directive; it
+adds no mutable source copy or unbounded scratch buffer.
+
+### Evidence and laptop commands
+
+Delivery ran the actual Kleis/Z3 executable: **48 positive laws and 48/48 explicit
+hostile disproofs**. The shared definition-only model covers delimiter states,
+EOF, masking, literal shielding, bounded cursor arithmetic and admission guards.
+It adds no axioms and is not a mechanical proof of the C implementations or full
+ISO C conformance. Boolean include/capacity evidence is an explicit assumption.
+
+**15 native C checks** compiled extracted, unchanged scanner/parser bodies with a
+bounded test transport, including exhaustive transition classes and short comment
+strings, token boundaries, literal shielding, include failures and capacity.
+**13 Python gate checks** passed, including exact/default/exclusive TC120 selection
+and refusal of incomplete/unknown proof output. Mocked solver tests are not formal
+evidence; the native harness is not Anka guest execution evidence.
+
+New guest tests exercise direct Stage-3 AOM equality/rejection, actual `ankapp`
+masking/directive shielding, immutable source and rejected publication. The
+existing fixed-point/protected-producer witness now tests commented direct input,
+exact successful AOM equality, diagnostic/cursor 27 at EOF and no retained artifact
+on rejection. Existing concurrent publication and service fixtures carry comments.
+The charged include-growth regression retains its finite work/capacity policy.
+
+```bash
+cd /Users/enginatik/git/cee/anka
+# Python + native C (requires cc/Clang) + actual Kleis. No Rust:
+bash scripts/check-anka110-compiler-comments.sh
+
+# Developer laptop: focused Rust, actual CC2 fixed point, protected producer,
+# charged include growth and concurrent service checks, single-threaded:
+bash scripts/check-anka110-compiler-comments.sh --rust
+
+# Full regression before merge, still in an isolated target directory:
+CARGO_TARGET_DIR="$PWD/target/compiler-comments-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The `--rust` script always uses `target/compiler-comments-build`, overriding any
+ambient Cargo target directory. No Rust command was run in delivery. Subsequent
+laptop logs passed all 22 focused Rust checks and the full release library suite:
+**2,206 passed, zero failed, 22 ignored, 288.91s**. They record CC2_0 code/backing
+171,336 bytes; byte-identical CC2_1/CC2_2 code/backing 194,568 bytes, entry 191,880.
+The protected producer is code 418,312, backing 616,616, entry 0. These are TC120
+measurements; they must not be presented as BT121 results.
+Keep all three pinned executables, instance-02 identities, provider state, failed
+and accepted boot reports, and installed/retired selections intact. No provider or
+issuer terminal, Keycloak action, enrollment, grant or live boot is needed here.
+
+<a id="compiler-bootstrap-capacity"></a>
+## BT121 — bounded compiler-build tables, clean break (2026-12-06)
+
+**Status:** laptop accepted on 2026-12-06 after repair. All 40 Python/native
+checks, 35 positive/35 explicit hostile Kleis results and 33 focused Rust tests
+passed. The full release library suite passed **2,213 tests, zero failed,
+22 ignored in 300.55s**. The real fixed point, protected workspace growth and
+concurrent service passed. The supplied archive matches the repaired source.
+The initial seed-literal and Apple Clang harness failures are retained in the
+[acceptance history](docs/ACCEPTANCE.md#bootstrap-tables). BT121 merge is not yet
+recorded; accepted hosted runtime and installation state remain unchanged.
+
+### Compiler construction and system boot are separate
+
+System boot starts selected precompiled images. A compiler can subsequently run
+as an ordinary guest application. Compiler bootstrapping instead constructs tools:
+seed → CC_B → CC2_0 → CC2_1 → CC2_2, with the last generations compared exactly.
+Our development workflow sometimes prepares images immediately before a boot
+acceptance run; that ordering is not a system-boot requirement. Durable installation
+of compiler/tool images and binary packaging can avoid repeated construction.
+This slice changes the compiler build chain, not boot admission or packaging.
+
+The user explicitly requested a clean break: there are no users requiring an
+active historical 64-slot profile. Active development CC_B and Stage-3 require
+a valid descriptor, reject missing/old layouts and offer no compatibility switch.
+The frozen AST/canonical sources remain seed and historical fixed-point witnesses.
+The seed only constructs the smaller CC_B implementation; its own internal bounds
+do not constrain what the new compiler can compile. Removing that seed would be
+a different provenance decision, not necessary to remove the active limit.
+
+### Reservation and layout
+
+| Field | BT121 policy |
+|---|---|
+| Default function capacity | 128 entries, including Stage-3 declarations |
+| Default deferred-call capacity | 1,024 entries; known CC_B calls resolve immediately |
+| Frame capacity | Same count as function entries |
+| Count bounds | 1–4,096 per selected function/fixup count |
+| Allocation | `pageceil(128 + functions*144 + fixups*32)`, at most 1 MiB; default 53,248 bytes |
+| Header | 128 bytes, read-only to launcher and compiler; magic/version, exact capacity, counts, canonical table bases, zero reserved words |
+| Record strides | Function 80 bytes, fixup 32 bytes, frame 64 bytes |
+| Descriptor control | Workspace word 73,216; validated cached controls at 73,224–73,256 |
+| Exhaustion | Diagnostic 28; no append past capacity and no automatic retry |
+| Malformed/missing mapped descriptor | Diagnostic 29; no fallback and no partial cached-layout update |
+
+`BootstrapTables::new` checks finite counts, multiplication/addition, rounding and
+byte quota. Virtual placement checks the complete allocation against the 16 MiB
+compiler machine and keeps source, output, table storage, code, stack and trap
+regions disjoint. The supervisor gives READ over the allocation and READ/WRITE
+over the tail only, with no EXEC or SEAL for tables. This whole READ range also
+provides the map's covering grant. An inaccessible descriptor fails through the existing memory-access checks.
+The bridge verifies the header and descriptor control after execution before
+accepting output. Adapter profile version 2 binds
+the table policy. This is transient tool storage, not an artifact ABI revision.
+
+Insertion preserves existing indices. Stage-3 reuses matching declarations,
+rejects incompatible signatures and duplicate definitions, and keeps deferred
+calls and frame records within separate regions. CC_B now rejects duplicate
+function definitions too. Failed compilation cannot publish a partial artifact.
+Source/output limits, local-name/type bounds and finite work remain independent;
+this does not promise that every 4,096-function program fits all other budgets.
+An explicitly larger reservation is a separate invocation, never a hidden retry.
+
+The protected ABI-2 compiler already has checked workspace/table growth. BT121
+changes the preceding construction edges and retains that protected protocol.
+Extracting TC120's common comment transition yields **66 Stage-3 definitions and
+65 protected-producer definitions**, requiring real builds beyond the old limit.
+The constructor source-size/function-count guard checks the seed's finite storage.
+The repair also checks numeric-token representability: the seed admits decimal
+tokens only through 131,071, so larger constants must be composed from smaller
+tokens using supported expressions. Size checks alone did not catch the original
+failure. The complete generated-source regression enforces this additional bound.
+
+### Evidence and acceptance
+
+The definition-only Kleis core adds no axioms. **35 positive laws/examples and
+35/35 explicit hostile disproofs pass**: count/byte bounds, checked layout,
+non-overlap, canonical descriptors, stable append indices, rejected append and
+failed-publication guards. Trusted mapped-allocation/header immutability and
+output-validation predicates remain assumptions; this is not proof of the full
+C compiler, OS or Fabric.
+
+**15 gate-runner checks, 15 native comment checks and ten native/table source checks
+pass** after repair (40 total). Native table checks extract actual Stage-3 initializer and
+directory functions into bounded host memory. They cover 63/64/65 and configured
+limits, missing/bad headers, reserved bits, no partial initialization, stable
+prototypes, signature/duplicate rejection and overflow canaries. They are not
+Anka guest execution evidence. Static template inspection also checked seed input
+headroom; an auxiliary host-native constructor diagnostic exercised success at
+65/128 functions, explicit 129-capacity admission, duplicate rejection and
+513/1,025 forward-call boundaries. Rust/guest tests remain decisive.
+
+Laptop regressions exercise both real CC_B and Stage-3, explicit small capacities,
+129 rejection/acceptance, capacity-independent output bytes, forward calls and
+read-only header transport. Existing fixed-point, source-bundle, protected growth
+and concurrent-service witnesses passed on the laptop. The 33 focused passes
+comprise seven BT121 checks, four extended-CC_B regressions, 17 source-bundle
+checks, the producer function-count guard, the real p107 rebuild, and three
+explicitly selected long workspace/retry/service witnesses. These overlap the
+full suite and must not be added to it as unique tests. Ignored entries in the
+full suite are not passes; the three selected long witnesses ran separately.
+
+The accepted BT121 build records CC2_0 code/backing **175,848 bytes**;
+byte-identical CC2_1 and CC2_2 code/backing **200,264 bytes**, entry **197,368**;
+and protected producer code **418,608**, backing **617,136**, entry **0**.
+The Apple Clang harness repair suppresses only its bitwise-versus-logical advice
+around extracted guest code, preserving eager operations and all other warning
+checks. Both macOS native checks and Rust/guest acceptance are now supported by
+the supplied laptop log, not inferred from Linux results.
+
+```bash
+cd /Users/enginatik/git/cee/anka
+# Python/native C and actual Kleis; no Rust:
+bash scripts/check-anka110-bootstrap-tables.sh
+
+# Laptop: isolated Rust build and real guest acceptance:
+bash scripts/check-anka110-bootstrap-tables.sh --rust
+
+# Full release regression before merge:
+CARGO_TARGET_DIR="$PWD/target/compiler-capacity-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The script always selects `target/compiler-capacity-build`. Preserve the pinned
+runtime executables, instance-02 identities/provider journals and all installed/
+retired selections. No provider/issuer terminal, Keycloak administration,
+enrollment, permission grant or hosted boot is involved. TC-2 through TC-6,
+library decomposition and durable compiler binary packaging remain later work.

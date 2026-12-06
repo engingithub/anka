@@ -1,8 +1,14 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot accepted and merged; compiler foundations started.**
-CF119 adds executable models for checked layout, protected-value copying and ABI
-compatibility, not a runtime ABI or new C semantics. See the
+**Current checkpoint, 2026-12-06: hosted boot and CF119 merged; TC120 laptop accepted; BT121 laptop accepted, merge not recorded.**
+CF119 provides accepted executable models for checked layout, protected-value
+copying and ABI compatibility. TC120 comments passed focused and full laptop
+acceptance (2,206 passed, zero failed, 22 ignored); its merge is not recorded.
+BT121 replaces the active compiler-build table layout with explicit bounded
+storage. Its laptop gate passed 33 focused Rust tests, including the real fixed
+point and protected service; the full suite passed 2,213 tests (zero failed,
+22 ignored).
+No installed runtime is replaced. See the
 [compiler evolution plan](DESIGN_NOTES.md#compiler-evolution-plan).
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
@@ -6798,10 +6804,63 @@ pointers from persistent references, and exact artifact profile/feature selectio
 Artifact/cache compatibility remains separate from current execution authority.
 They preserve full-width identities and add no axioms. They do not freeze new C
 type widths, implement a general memcpy or CRUD API, change AOM, or prove runtime
-refinement. The six TC compatibility gaps remain open.
+refinement. At the CF119 checkpoint all six TC compatibility gaps remained open; TC120 below
+subsequently closed TC-1 within its stated lexical profile.
 
 Trusted snapshot, layout, current-authority and dependency-closure inputs are
 explicit assumptions to discharge in later compiler/library/loader work. The
 existing pointer, typed-module and execution contracts remain authoritative.
 See the [complete roadmap and model boundaries](DESIGN_NOTES.md#compiler-evolution-plan)
 and [CF119 evidence](docs/ACCEPTANCE.md#compiler-foundations).
+
+### TC120: comments remain source syntax, not authority (2026-12-06)
+
+Both direct guest lexers consume block/line comments without rewriting source
+bytes. The bundle preprocessor masks each comment byte with a space, preserving
+CR/LF and shielding quoted bytes; only a normal-state `#` at logical line start
+can introduce an include. Each included member must finish its own lexical state.
+Unterminated blocks, NUL and unsupported backslash-newline splicing fail; partial
+output on failure never becomes an admitted compiler input or published artifact.
+Include expansion still uses exact bundle names, active-cycle/depth checks and
+existing output/work budgets. It supplies no host file fallback or authority.
+
+TC120 passed laptop guest acceptance, including the real CC2 fixed point,
+protected producer, include growth and concurrent service. Its original inline
+comment implementation fit 64 functions. BT121 below extracts a shared transition
+helper and removes that construction constraint. Historical TC120 binary sizes
+are not measurements of the BT121 candidate.
+See [TC120 scope and tests](DESIGN_NOTES.md#compiler-comments).
+
+### BT121: bounded tables for compiler construction (2026-12-06)
+
+System boot starts selected precompiled images. Compiler bootstrapping constructs
+and validates tool binaries through seed → CC_B → CC2_0 → CC2_1 → CC2_2. These are
+separate operations; running a compiler later as a guest does not make compiler
+construction part of ordinary boot. Development acceptance may prepare images
+immediately before testing boot, but installation can retain those images.
+
+Active CC_B and Stage-3 require the BT121 descriptor. A missing or malformed
+mapped descriptor reports diagnostic 29; an inaccessible descriptor fails through
+the memory-access checks. There is no zero-descriptor or 64-slot fallback.
+The initial policy reserves 128 functions, 1,024 deferred calls and 128 frame
+records. Checked counts (1–4,096 each), byte quota (at most 1 MiB), page rounding
+and virtual placement precede allocation. Exhaustion reports diagnostic 28; the
+bridge does not silently retry with larger counts. Source, output, locals, types
+and work have their own unchanged limits.
+
+The transient allocation has a read-only 128-byte header followed by writable
+function/fixup/frame storage; none is executable. Both launcher and child receive
+only the required ranges. Adapter profile version 2 binds table policy as well
+as output policy. Exact header/control checks and existing sealed-output validation
+precede publication. This changes compiler construction storage, not the ISA,
+AOM format, protected value semantics or execution authority.
+
+The frozen AST/canonical sources remain construction/regression witnesses; they
+are not a selectable legacy profile for the active compiler. The seed only builds
+the small CC_B constructor. Stage-3 now has 66 definitions and the protected
+producer 65. The latter retains its existing checked workspace-growth protocol.
+Actual fixed-point, protected producer and service acceptance for these changed
+sources passed on the laptop. CC2_1 and CC2_2 are byte-identical at 200,264 bytes
+with entry 197,368; the full suite passed 2,213 tests with no failures and 22
+ignored. The three selected long witnesses passed separately in the focused gate. See [BT121 contract and commands](DESIGN_NOTES.md#compiler-bootstrap-capacity)
+and [evidence](docs/ACCEPTANCE.md#bootstrap-tables).

@@ -1,6 +1,6 @@
 # Anka64 guest toolchain
 
-## Current integration status (2026-12-05)
+## Current integration status (2026-12-06)
 
 The explicit `anka boot-image` command uses the existing CC2 fixed-point/rebuild path ahead of boot and retains artifact and dependency bytes. Normal `anka boot` requires those selected images and does not invoke the compiler.
 
@@ -78,7 +78,8 @@ mutable globals or a complete libc. Consult current compiler code and DN-71 for
 profile-specific limits instead of extrapolating Stage 1/2 limits.
 
 The [compatibility backlog](../../../DESIGN_NOTES.md#toolchain-compatibility-backlog)
-tracks six open gaps: comments, short-circuit `&&`/`||`, source-order-independent
+tracks six acceptance items. TC-1 comments passed TC120 laptop acceptance;
+the other five remain unimplemented: short-circuit `&&`/`||`, source-order-independent
 `main`, array subscripting expressions, unary minus, and `>`/`>=`. Fixed array
 declarations do not imply subscripting support. Current probes use pointer
 arithmetic, `(0-2)` and reversed `<` comparisons; these workarounds are not
@@ -104,6 +105,7 @@ Preprocessor codes retain these meanings:
 | 6 | Unsupported directive/profile |
 | 7 | Output capacity exhausted; retry only after validated normal completion |
 | 8 | Malformed include directive |
+| 9 | Lexical failure: unterminated comment/literal, NUL or unsupported line splice |
 
 Source growth beyond 64 KiB and real preprocessor capacity retry are accepted.
 The original fixed `SOURCE_SIZE - 8` transport remains a legacy entry point; it
@@ -162,10 +164,15 @@ and HTTP scripts remain regression entry points.
 
 ## Development sequence — compiler evolution after accepted boot
 
-The trusted hosted boot milestone is accepted and merged. Current work is
-[CF119 compiler foundations](../../../DESIGN_NOTES.md#compiler-evolution-plan):
-checked-layout, protected-copy/persistence and ABI-compatibility Kleis models.
-Close the six compatibility gaps next, improve source diagnostics and explicit
+The trusted hosted boot milestone and CF119 are accepted and merged. TC120 / TC-1
+comments passed laptop acceptance; no TC120 merge is yet recorded. Current work is
+[BT121 compiler-build tables](../../../DESIGN_NOTES.md#compiler-bootstrap-capacity),
+with laptop acceptance passed: 33 focused Rust tests, including the real fixed
+point and protected workspace/service witnesses; full suite 2,213 passed, zero
+failed, 22 ignored. BT121 merge is not yet recorded. The accepted
+[CF119 foundations](../../../DESIGN_NOTES.md#compiler-evolution-plan) cover
+checked-layout, protected-copy/persistence and ABI compatibility. Close the
+remaining compatibility acceptance gates next, improve source diagnostics and explicit
 headers/reusable libraries, and grow a storage-backed guest application.
 Bootstrap verification and credential access remain independent of compiling or
 admitting that workload. Use measured guest workloads for code-generation changes.
@@ -180,6 +187,35 @@ CF119 is formal-only: 107 positive witnesses, 107 explicit hostile disproofs and
 (2026-12-06). Formal acceptance is confirmed; runtime refinement remains open.
 Run `--only-compiler-foundations` in
 `check-anka109-gates.py`; [commands and exact scope](../../../DESIGN_NOTES.md#compiler-evolution-plan).
-No compiler/runtime feature is enabled and no pinned binary needs rebuilding.
+CF119 itself enabled no compiler/runtime feature. TC120 changes compiler sources,
+so use the isolated laptop test build; no pinned binary should be overwritten.
 Normal boot uses precompiled images and does not admit a compiler producer.
 This compiler source tree supplies no enrollment authority.
+
+TC120 implements block/line comments in both direct lexers (diagnostic 27 for
+unterminated blocks or unsupported splices inside comments). `ankapp` masks comments
+with spaces, preserves CR/LF and literal bytes, and recognizes directives only
+outside comments/literals. Include names stay exact; no escape interpretation or
+line-splicing is added. Original source bytes remain immutable. Masking preserves
+member offsets; expansion is not a complete original-file source map.
+
+BT121 replaces active CC_B/Stage-3 fixed tables with a mandatory descriptor and
+explicit reservation: initially 128 functions, 1,024 deferred calls and 128 frame
+records. Diagnostic 28 means exhaustion; 29 means invalid/missing descriptor.
+There is no fallback to the former 64-slot layout. Counts are bounded at 4,096
+and allocation at 1 MiB; other compiler/work limits still apply. Protected ABI-2
+retains its existing checked workspace-growth mechanism. Its source now has 65
+definitions and Stage-3 has 66; accepted real builds crossed the old boundary.
+The BT121 laptop run records CC2_0 code/backing 175,848 bytes, byte-identical
+CC2_1/CC2_2 code/backing 200,264 bytes (entry 197,368), and protected producer
+code 418,608 / backing 617,136 bytes (entry 0).
+
+Compiler bootstrapping is the toolchain build chain, not system boot. The frozen
+seed constructs CC_B; it need not compile the complete protected compiler itself.
+Installed images can be launched without reconstructing their compilers. Our
+current development tools may construct tool binaries when explicitly compiling;
+packaging retained compiler binaries is separate future work.
+
+Run `bash scripts/check-anka110-bootstrap-tables.sh --rust` from the checkout
+to reproduce acceptance, using isolated `target/compiler-capacity-build`.
+[Exact contract, geometry and limits](../../../DESIGN_NOTES.md#compiler-bootstrap-capacity).

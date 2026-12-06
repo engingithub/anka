@@ -116,14 +116,23 @@ and the real LK110 guest/file bridge. The new public boot acceptance now
 adds its own execution evidence to these foundations. Broad Phase 10.9 authority/supply-chain
 closure and 10.10 deployment/retention work are not declared complete by this delivery.
 
-Current work is [CF119 compiler foundations and persistent applications](DESIGN_NOTES.md#compiler-evolution-plan):
-a documented enhancement roadmap and three executable Kleis contract pairs for
-checked layouts, protected copying/persistence and ABI compatibility. Delivery
-and developer laptop gates passed 107 positive laws/examples, 107 explicit hostile
-disproofs and 11 Python checks. CF119 formal acceptance is confirmed; runtime
-refinement remains open. This adds no C feature or runtime ABI, and CF119 merge
-is not yet claimed. Guest compiler usability, libraries and
-initial services follow this foundation. Binary distribution and
+CF119 compiler foundations are accepted and merged by developer confirmation
+(2026-12-06): 107 positive laws/examples, 107 explicit hostile disproofs and 11
+Python checks. Those abstract layout/copy/ABI models still require runtime refinement.
+[TC120 / TC-1 C comments](DESIGN_NOTES.md#compiler-comments) passed laptop acceptance:
+48 positive laws and 48 hostile disproofs, 15 native checks, 13 gate checks,
+22 focused Rust checks and the full release suite (2,206 passed, zero failed,
+22 ignored). TC-1 is closed within its documented profile; merge is not yet recorded.
+Current work is [BT121 compiler-build table capacity](DESIGN_NOTES.md#compiler-bootstrap-capacity):
+a mandatory bounded descriptor replaces the active 64-function layout, with no
+legacy fallback. Its default reservation is 128 functions and 1,024 deferred
+calls. Laptop acceptance passed: 40 Python/native checks, 35 positive and 35
+explicit hostile Kleis results, 33 focused Rust tests and the full release suite
+(2,213 passed, zero failed, 22 ignored). The real fixed point, protected workspace
+growth and concurrent service passed. BT121 merge is not yet recorded.
+The installed hosted runtime and boot permission are unchanged. The
+[compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) retains TC-2 through
+TC-6 and the later library/storage work. Binary distribution and
 provider service management should make the hosted user workflow simpler. File
 CRUD, threads/SMP, remote TLS storage and native FPGA boot retain separate
 contracts and validation work. See [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).
@@ -152,7 +161,10 @@ compile bin/hello.c
 run /bin/hello
 ```
 
-The shell's basic compile path lazily bootstraps CC_B. The CC2 rebuild and
+The development shell lazily constructs CC_B on the first explicit `compile`.
+This is compiler bootstrapping, a toolchain build operation. Ordinary system boot
+uses installed executable images; it does not construct or invoke the compiler.
+The CC2 rebuild and
 protected-module path has separate acceptance tests; a shell hello program is
 not its completion gate. See [the userspace guide](userspace/README.md).
 

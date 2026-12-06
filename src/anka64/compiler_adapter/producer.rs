@@ -78,7 +78,8 @@ mod bootstrap_limits {
         let source=std::str::from_utf8(super::SOURCE).unwrap();
         let definitions=source.lines().filter(|line|
             line.starts_with("int ") && line.contains('(') && line.ends_with('{')).count();
-        assert!(definitions>0 && definitions<=64,
-            "ABI-2 producer has {definitions} definitions; the accepted bootstrap CC2 has 64 function slots");
+        let limit=crate::anka64::dev_compiler::bootstrap_tables::DEFAULT_FUNCTIONS as usize;
+        assert!(definitions>64 && definitions<=limit,
+            "BT121 producer must exercise >64 functions and fit the selected {limit}-function reservation; got {definitions}");
     }
 }

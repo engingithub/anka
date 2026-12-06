@@ -85,7 +85,7 @@ fn sealed(k:&mut Kernel,cursor:&mut u64,bytes:&[u8]) -> LinkedArtifactKey {
 
 fn bundle(source:&[u8]) -> SourceBundle {
     SourceBundle::new("/job/main.c",[
-        SourceBundleMember::new("/job/main.c",b"#include \"/job/body.h\"\n".to_vec()).unwrap(),
+        SourceBundleMember::new("/job/main.c",b"/* TC120 include shielding */\n// #include \"/missing.h\"\n# /* gap */ include \"/job/body.h\" // tail\n".to_vec()).unwrap(),
         SourceBundleMember::new("/job/body.h",source.to_vec()).unwrap(),
     ]).unwrap()
 }
@@ -147,7 +147,7 @@ fn verify(k:&Kernel,epoch:u64,expected:&[u8],source:&[u8],bundle:&SourceBundle,
 }
 
 pub(super) fn check(image:&AnkaldLinkedImage,lineage:&Cc2FixedPointWitness,authority:&DeveloperExecutionAuthority) {
-    let small=b"int main(){int x=41;int *p=&x;return *p+1;}";
+    let small=b"/* TC120 */int/**/main(){int x=41;int *p=&x;// comment\nreturn *p+1;}";
     let mut large=String::from("int main(){int x=0;");large.push_str(&"x=x+1;".repeat(70));large.push_str("return x;}");
     let ba=bundle(large.as_bytes());let bb=bundle(small);
     let (compiler,pp,_)=lineage.application_tools().unwrap();

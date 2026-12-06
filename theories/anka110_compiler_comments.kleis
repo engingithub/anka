@@ -1,0 +1,193 @@
+import "anka110_compiler_comments_core.kleis"
+
+example "TC120-1 block opening" {
+    assert(cm_step(cm_u(0),cm_u(47),cm_u(42))=cm_u(8))
+}
+
+example "TC120-2 opening star cannot close" {
+    assert(cm_step(cm_u(8),cm_u(42),cm_u(47))=cm_u(6))
+}
+
+example "TC120-3 slash alone cannot close" {
+    assert(cm_step(cm_u(6),cm_u(47),cm_u(0))=cm_u(6))
+}
+
+example "TC120-4 block closing star" {
+    assert(cm_step(cm_u(6),cm_u(42),cm_u(47))=cm_u(7))
+}
+
+example "TC120-5 block closing slash" {
+    assert(cm_step(cm_u(7),cm_u(47),cm_u(0))=cm_u(0))
+}
+
+example "TC120-6 repeated stars" {
+    assert(cm_step(cm_u(7),cm_u(42),cm_u(47))=cm_u(7))
+}
+
+example "TC120-7 nested opener is plain block text" {
+    assert(cm_step(cm_u(6),cm_u(47),cm_u(42))=cm_u(6))
+}
+
+example "TC120-8 line opening" {
+    assert(cm_step(cm_u(0),cm_u(47),cm_u(47))=cm_u(5))
+}
+
+example "TC120-9 block close cannot end line" {
+    assert(cm_step(cm_u(5),cm_u(42),cm_u(47))=cm_u(5))
+}
+
+example "TC120-10 LF ends line" {
+    assert(cm_step(cm_u(5),cm_u(10),cm_u(0))=cm_u(0))
+}
+
+example "TC120-11 CR ends line" {
+    assert(cm_step(cm_u(5),cm_u(13),cm_u(10))=cm_u(0))
+}
+
+example "TC120-12 trailing slash stays code" {
+    assert(cm_step(cm_u(0),cm_u(47),cm_u(0))=cm_u(0))
+}
+
+example "TC120-13 string shields block marker" {
+    assert(cm_step(cm_u(1),cm_u(47),cm_u(42))=cm_u(1))
+}
+
+example "TC120-14 character shields line marker" {
+    assert(cm_step(cm_u(2),cm_u(47),cm_u(47))=cm_u(2))
+}
+
+example "TC120-15 string escape" {
+    assert(cm_step(cm_u(1),cm_u(92),cm_u(34))=cm_u(3))
+}
+
+example "TC120-16 escaped quote" {
+    assert(cm_step(cm_u(3),cm_u(34),cm_u(47))=cm_u(1))
+}
+
+example "TC120-17 character escape" {
+    assert(cm_step(cm_u(2),cm_u(92),cm_u(39))=cm_u(4))
+}
+
+example "TC120-18 escaped apostrophe" {
+    assert(cm_step(cm_u(4),cm_u(39),cm_u(47))=cm_u(2))
+}
+
+example "TC120-19 closing string" {
+    assert(cm_step(cm_u(1),cm_u(34),cm_u(0))=cm_u(0))
+}
+
+example "TC120-20 closing character" {
+    assert(cm_step(cm_u(2),cm_u(39),cm_u(0))=cm_u(0))
+}
+
+example "TC120-21 EOF mode 0" {
+    assert(cm_finish(cm_u(0)))
+}
+
+example "TC120-22 EOF mode 1" {
+    assert(¬cm_finish(cm_u(1)))
+}
+
+example "TC120-23 EOF mode 2" {
+    assert(¬cm_finish(cm_u(2)))
+}
+
+example "TC120-24 EOF mode 3" {
+    assert(¬cm_finish(cm_u(3)))
+}
+
+example "TC120-25 EOF mode 4" {
+    assert(¬cm_finish(cm_u(4)))
+}
+
+example "TC120-26 EOF mode 5" {
+    assert(cm_finish(cm_u(5)))
+}
+
+example "TC120-27 EOF mode 6" {
+    assert(¬cm_finish(cm_u(6)))
+}
+
+example "TC120-28 EOF mode 7" {
+    assert(¬cm_finish(cm_u(7)))
+}
+
+example "TC120-29 EOF mode 8" {
+    assert(¬cm_finish(cm_u(8)))
+}
+
+example "TC120-30 EOF mode 9" {
+    assert(¬cm_finish(cm_u(9)))
+}
+
+example "TC120-31 sticky error" {
+    assert(∀(c : BitVec64, n : BitVec64). cm_step(cm_u(9),c,n)=cm_u(9))
+}
+
+example "TC120-32 NUL rejected" {
+    assert(∀(m : BitVec64, n : BitVec64). cm_step(m,cm_u(0),n)=cm_u(9))
+}
+
+example "TC120-33 splice LF rejected" {
+    assert(∀(m : BitVec64). cm_step(m,cm_u(92),cm_u(10))=cm_u(9))
+}
+
+example "TC120-34 splice CR rejected" {
+    assert(∀(m : BitVec64). cm_step(m,cm_u(92),cm_u(13))=cm_u(9))
+}
+
+example "TC120-35 one space per comment byte" {
+    assert(∀(m : BitVec64, c : BitVec64, n : BitVec64). (cm_comment(m) ∧ ¬cm_nl(c)) → cm_byte(m,c,n)=cm_u(32))
+}
+
+example "TC120-36 LF offset preserved" {
+    assert(∀(m : BitVec64, n : BitVec64). cm_byte(m,cm_u(10),n)=cm_u(10))
+}
+
+example "TC120-37 CR offset preserved" {
+    assert(∀(m : BitVec64, n : BitVec64). cm_byte(m,cm_u(13),n)=cm_u(13))
+}
+
+example "TC120-38 quoted bytes unchanged" {
+    assert(∀(m : BitVec64, c : BitVec64, n : BitVec64). (bvuge(m,cm_u(1)) ∧ bvule(m,cm_u(4))) → cm_byte(m,c,n)=c)
+}
+
+example "TC120-39 block marker separates tokens" {
+    assert(cm_byte(cm_u(0),cm_u(47),cm_u(42))=cm_u(32))
+}
+
+example "TC120-40 line marker separates tokens" {
+    assert(cm_byte(cm_u(0),cm_u(47),cm_u(47))=cm_u(32))
+}
+
+example "TC120-41 advance stays bounded" {
+    assert(∀(p : BitVec64, n : BitVec64). bvult(p,n) → (bvugt(cm_advance(p,n),p) ∧ bvule(cm_advance(p,n),n)))
+}
+
+example "TC120-42 EOF does not advance" {
+    assert(∀(n : BitVec64). cm_advance(n,n)=n)
+}
+
+example "TC120-43 lookahead never wraps" {
+    assert(∀(p : BitVec64, n : BitVec64). cm_lookahead(p,n) → (bvugt(bvadd(p,cm_u(1)),p) ∧ bvult(bvadd(p,cm_u(1)),n)))
+}
+
+example "TC120-44 directive only in normal mode" {
+    assert(∀(m : BitVec64, b : Bool). cm_directive(m,b,cm_u(35)) → m=cm_u(0))
+}
+
+example "TC120-45 directive only at line start" {
+    assert(∀(m : BitVec64). ¬cm_directive(m,cm_no(),cm_u(35)))
+}
+
+example "TC120-46 unterminated included member denied" {
+    assert(∀(fits : Bool, includes : Bool). ¬cm_member_admitted(cm_u(6),fits,includes))
+}
+
+example "TC120-47 capacity failure denies publication" {
+    assert(∀(m : BitVec64, includes : Bool). ¬cm_member_admitted(m,cm_no(),includes))
+}
+
+example "TC120-48 bad include denies publication" {
+    assert(∀(m : BitVec64, fits : Bool). ¬cm_member_admitted(m,fits,cm_no()))
+}

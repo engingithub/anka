@@ -1,0 +1,27 @@
+// BT121 bounded transient tables. No new axioms or authority.
+// The trusted loader supplies a disjoint mapped allocation and immutable header.
+// This model proves arithmetic/append guards, not the whole compiler or Fabric.
+define bt_u(n : ℕ) = bvconst(n,64)
+define bt_yes() = bt_u(0)=bt_u(0)
+define bt_no() = bt_u(0)≠bt_u(0)
+define bt_count(n : BitVec64) = bvuge(n,bt_u(1)) ∧ bvule(n,bt_u(4096))
+define bt_used(f : BitVec64, r : BitVec64) = bvadd(bt_u(128),bvadd(bvmul(f,bt_u(144)),bvmul(r,bt_u(32))))
+define bt_capacity(f : BitVec64, r : BitVec64) = bvand(bvadd(bt_used(f,r),bt_u(4095)),bvnot(bt_u(4095)))
+define bt_plan(f : BitVec64, r : BitVec64, limit : BitVec64) =
+    bt_count(f) ∧ bt_count(r) ∧ bvule(limit,bt_u(1048576)) ∧ bvule(bt_capacity(f,r),limit)
+define bt_base(b : BitVec64, size : BitVec64) =
+    b≠bt_u(0) ∧ bvand(b,bt_u(4095))=bt_u(0) ∧ bvult(b,bt_u(16777216)) ∧
+    bvule(size,bvsub(bt_u(16777216),b))
+define bt_functions(b : BitVec64) = bvadd(b,bt_u(128))
+define bt_fixups(b : BitVec64, f : BitVec64) = bvadd(bt_functions(b),bvmul(f,bt_u(80)))
+define bt_frames(b : BitVec64, f : BitVec64, r : BitVec64) = bvadd(bt_fixups(b,f),bvmul(r,bt_u(32)))
+define bt_end(b : BitVec64, f : BitVec64, r : BitVec64) = bvadd(bt_frames(b,f,r),bvmul(f,bt_u(64)))
+define bt_header(b : BitVec64, f : BitVec64, r : BitVec64, cap : BitVec64,
+    funcs : BitVec64, calls : BitVec64, frames : BitVec64, magic : BitVec64,
+    version : BitVec64, reserved : BitVec64) =
+    bt_plan(f,r,bt_u(1048576)) ∧ cap=bt_capacity(f,r) ∧ bt_base(b,cap) ∧
+    funcs=bt_functions(b) ∧ calls=bt_fixups(b,f) ∧ frames=bt_frames(b,f,r) ∧
+    magic=bt_u(825381954) ∧ version=bt_u(1) ∧ reserved=bt_u(0)
+define bt_append(count : BitVec64, cap : BitVec64, good : Bool) =
+    if good ∧ bt_count(cap) ∧ bvult(count,cap) then bvadd(count,bt_u(1)) else count
+define bt_publish(source_ok : Bool, tables_ok : Bool, code_ok : Bool) = source_ok ∧ tables_ok ∧ code_ok

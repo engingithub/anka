@@ -287,6 +287,7 @@ mod tests {
             include_bytes!("../../userspace/system/compiler/ankacc2_stage3.c"),
             include_bytes!("../../userspace/system/compiler/ankapp.c"),
             include_bytes!("../../userspace/system/compiler/ankald.c")).unwrap();
+        assert!(producer.seed.function_count>64,"BT121 real compiler build must exceed 64 functions");
         check_protected_module_emission(&producer, &authority, &publication);
         crate::anka64::os::compiler_retry::producer_tests::check_protected_producer(
             &producer, &authority);

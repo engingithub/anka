@@ -235,6 +235,25 @@ pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
     let entry = program.frames.iter().find(|frame| frame.entry == 0).unwrap();
     eprintln!("protected CC2 frame budget: entry_locals={} largest_frame_locals={} ABI_regions=5 registry_slots=4096",
         entry.locals.len(), program.frames.iter().map(|frame| frame.locals.len()).max().unwrap());
+    // TC120: direct protected lexer, not only preprocessed source. All
+    // accepted bytes still pass production capture and independent retention.
+    let plain = b"int main(){int x=40;return x+2;}";
+    let commented = b"/*lead*/int/**/main(){int/**/x=40;//line\r\nreturn x/**/+2;} //tail";
+    let (plain_report, plain_bytes) = observe("TC120 plain", &image, plain, 65536);
+    let (comment_report, comment_bytes) = observe("TC120 comments", &image, commented, 65536);
+    assert!(matches!(plain_report, CompilerReplyMetadata::SuccessMetadata { .. }));
+    assert!(matches!(comment_report, CompilerReplyMetadata::SuccessMetadata { .. }));
+    assert_eq!(comment_bytes, plain_bytes);
+    let malformed = b"int main(){return 42;}/*/";
+    let (report, bytes) = observe("TC120 unterminated", &image, malformed, 65536);
+    assert!(matches!(report, CompilerReplyMetadata::SourceRejected { diagnostic: 27, cursor }
+        if cursor == malformed.len() as u64));
+    assert!(bytes.is_empty(), "malformed source must not retain a partial artifact");
+    let (report, bytes) = observe("TC120 token boundary", &image,
+        b"int main(){return 4/**/2;}", 65536);
+    assert!(matches!(report, CompilerReplyMetadata::SourceRejected { .. }));
+    assert!(bytes.is_empty());
+
     publication_tests::check(&image,lineage,authority);
 
     let (report, bytes) = observe("source rejection", &image, b"int main(){return missing;}", 65536);

@@ -195,6 +195,7 @@ mod tests {
             include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
                 "/userspace/system/compiler/ankald.c")))
             .expect("Phase 10.6 must produce identical CC2_1 and CC2_2 linked compilers");
+        assert!(witness.seed.function_count>64,"BT121 fixed point must cross former bootstrap capacity");
         assert!(linked_compilers_identical(&witness.cc2_1, &witness.cc2_2));
         assert_ne!(witness.cc2_1_key.object, witness.cc2_2_key.object);
         assert_eq!(witness.cc2_1.process_slots_observed, 1);

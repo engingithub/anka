@@ -5,6 +5,7 @@ int q0(int **cx,int c);
 int q1(int **cx);
 int q2(int **cx);
 int q3(int **cx,int bo);
+int qcomment(int mode,int ch,int next);
 int q4(int **cx);
 int q7(int **cx,int g,int m);
 int q8(int **cx);
@@ -245,30 +246,49 @@ if(c<need){*(w+3024)=need;bo=17;}
 }
 *(w+3)=bo;
 return 0;}
+int qcomment(int mode,int ch,int next){
+if((ch==0)|((ch==92)&((next==10)|(next==13)))){return 9;}
+if(mode==5){if((ch==10)|(ch==13)){return 0;}return 5;}
+if(mode==8){return 6;}
+if((mode==7)&(ch==47)){return 0;}
+if(ch==42){return 7;}
+return 6;
+}
 int q4(int **cx){
 int *s=0;
 int *w=0;
 int c=0;
 int length=0;
 int value=0;
-int n=0;
-s=*(cx+10);
-w=*(cx+18);
-c=*w;
-length=*(w+1);
+int ch=0;
+int next=0;
+int mode=0;
+s=*(cx+10);w=*(cx+18);c=*w;length=*(w+1);
 if(c<0){return 0;}
 while((c<length)&(*(w+3)==0)){
 value=*(s+(c>>3));
-if(((c&7)==0)&(8<=length-c)&(value==2314885530818453536)){
-c=c+8;
-}
+if((mode==0)&((c&7)==0)&(8<=length-c)&(value==2314885530818453536)){c=c+8;}
 else{
-n=(value>>((c&7)*8))&255;
-if((n==0)|(32<n)){return 0;}
+ch=(value>>((c&7)*8))&255;
+if(mode==0){
+if((0<ch)&(ch<=32)){c=c+1;}
+else{
+next=0;
+if(c+1<length){next=q0(cx,c+1);}
+if((ch!=47)|((next!=42)&(next!=47))){return 0;}
+if(next==42){mode=8;}else{mode=5;}c=c+1;
+}
+}else{
+next=0;
+if(c+1<length){next=q0(cx,c+1);}
+mode=qcomment(mode,ch,next);
+if(mode==9){q3(cx,27);return 0;}
 c=c+1;
+}
 }
 *w=c;
 }
+if((mode!=0)&(mode!=5)){q3(cx,27);}
 return 0;
 }
 

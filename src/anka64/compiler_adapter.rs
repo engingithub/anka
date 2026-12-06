@@ -32,7 +32,12 @@ pub enum RebuildAdmissionRole { ClosedTranslationUnit, RelocatableModule, Linked
 const COPY_LIMIT: u64 = 65536;
 // Adapter ABI version, target profile, output bound. This is coordinator-owned
 // immutable configuration, not an alleged identity supplied by an AOM header.
-const PROFILE_WORDS: [u64; 3] = [1, 2, DEVELOPMENT_COMPILER_OUTPUT_SIZE];
+// Version 2 binds the active bootstrap table reservation as well as output.
+const PROFILE_WORDS: [u64; 7] = [2, 2, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+    super::dev_compiler::bootstrap_tables::TABLE_VERSION,
+    super::dev_compiler::bootstrap_tables::DEFAULT_FUNCTIONS,
+    super::dev_compiler::bootstrap_tables::DEFAULT_FIXUPS,
+    super::dev_compiler::bootstrap_tables::TABLE_LIMIT];
 pub(crate) fn profile_bytes() -> Vec<u8> {
     PROFILE_WORDS.iter().flat_map(|word| word.to_le_bytes()).collect()
 }

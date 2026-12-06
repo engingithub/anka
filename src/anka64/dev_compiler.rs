@@ -9,11 +9,13 @@
 //! that sealed output.  Importing them into the development registry is a
 //! separate step and still creates no execution authority.
 
-use super::ankad::{build_ankad_code_with_source};
+use super::ankad::build_ankad_code_with_tables;
+pub mod bootstrap_tables;
+use bootstrap_tables::{BootstrapTables, TABLE_HEADER, TABLE_CONTROL};
 use super::fabric::Fabric;
 use super::cc;
 use super::guest_compiler::{
-    build_6b4_compiler, canonical_compiler_source, CCB_MODE_COMPILE_ONLY,
+    build_6b4_compiler, CCB_MODE_COMPILE_ONLY,
     LAYOUT_OUT, LAYOUT_SRC, LAYOUT_WS, OUTPUT_SIZE, SOURCE_SIZE, STACK_SIZE,
     WS_FUNC_COUNT, WS_LIT_POS, WS_MODE, WS_OUT_POS, WS_OUTPUT_LIMIT, WS_SIZE,
 };
@@ -70,6 +72,7 @@ pub struct CompiledCImage {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum DevelopmentCompileError {
+    InvalidBootstrapTables,
     EmptyCompilerImage,
     CompilerImageTooLarge,
     SourceTooLarge,
@@ -198,31 +201,18 @@ pub(crate) fn compile_bootstrap_aom_stage3(
 /// Bootstrap the self-hosted CC_B image from the Rust AST seed (CC_A).
 ///
 /// This is development tooling, not a host C compiler shortcut: CC_A itself
-/// runs as an ordinary Anka process under ankad and compiles the canonical C
+/// runs as an ordinary Anka process under ankad and compiles the active BT121 C
 /// source in compile-only mode.  The resulting sealed bytes are cached by the
 /// interactive development shell and used for subsequent user-source builds.
 pub fn bootstrap_development_ccb() -> Result<Vec<u8>, DevelopmentCompileError> {
-    let compiler_prog = build_6b4_compiler();
-    let cca_image = cc::compile(&compiler_prog).to_bytes();
-    let canonical_source = canonical_compiler_source();
-    let ccb = compile_c_with_compiler_image(
-        &cca_image,
-        true,
-        canonical_source.as_bytes(),
-        OUTPUT_SIZE as u64,
-    )?;
-    if ccb.lit_start != 0 {
-        // The compiler image itself is intentionally code-only today.  If the
-        // canonical compiler gains literals, its child-image grant/mapping
-        // contract must be extended before silently treating them as RX code.
-        return Err(DevelopmentCompileError::BootstrappedCompilerHasLiterals);
-    }
-    Ok(ccb.bytes)
+    // BT121 clean break: active development and compiler builds use one table
+    // profile. The frozen canonical compiler is only a historical seed witness.
+    bootstrap_extended_ccb()
 }
 
-/// Bootstrap the output-limit-aware CC_B used only to build Phase 10.3's
-/// larger AnkaCC2 compiler image.  The ordinary development-shell CC_B above
-/// remains the exact Phase 9.3h fixed point and keeps its 80 KiB ABI.
+/// Bootstrap the BT121 compiler used by both active development and CC2
+/// construction. Historical canonical/AST compiler witnesses are seed tests,
+/// not a selectable old table profile for this compiler.
 pub fn bootstrap_extended_ccb() -> Result<Vec<u8>, DevelopmentCompileError> {
     let compiler_prog = build_6b4_compiler();
     let cca_image = cc::compile(&compiler_prog).to_bytes();
@@ -340,6 +330,21 @@ pub(crate) fn compile_for_adapter(image: &super::ankald::AnkaldLinkedImage,
 fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool) -> Result<CompilerRun, DevelopmentCompileError> {
+    run_compiler_with_tables(compiler_image,seed_at_zero,source,output_limit,linked,
+        compiler_profile,strict_adapter,BootstrapTables::compiler())
+}
+
+/// Explicit per-invocation reservation. No retry or silent capacity increase.
+pub fn compile_c_with_bootstrap_tables(compiler_image: &[u8], source: &[u8],
+    tables: BootstrapTables) -> Result<CompiledCImage,DevelopmentCompileError> {
+    run_compiler_with_tables(compiler_image,false,source,DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+        None,0,false,tables).map(|r|r.image)
+}
+
+fn run_compiler_with_tables(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+    output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
+    compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables)
+    -> Result<CompilerRun, DevelopmentCompileError> {
     if compiler_image.is_empty() {
         return Err(DevelopmentCompileError::EmptyCompilerImage);
     }
@@ -358,7 +363,7 @@ fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
     let source_size=if source.len()+8>SOURCE_SIZE as usize {
         ((source.len() as u64+8+PLACEMENT_PAGE_SIZE-1)/PLACEMENT_PAGE_SIZE)*PLACEMENT_PAGE_SIZE
     } else { SOURCE_SIZE as u64 };
-    let layout = compiler_virtual_layout_with_source(compiler_image.len(), seed_at_zero, output_limit,source_size)?;
+    let layout = compiler_virtual_layout_with_tables(compiler_image.len(), seed_at_zero, output_limit,source_size,tables)?;
 
     let mut fabric = Fabric::new(DEVELOPMENT_COMPILER_RAM);
     let mut placement = PhysicalPlacementManager::new(
@@ -385,10 +390,19 @@ fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
         &mut fabric, &mut placement, "dev-c-workspace", WS_SIZE as u64,
     )?;
 
-    for object in [ankad_obj, compiler_obj, source_obj, output_obj, workspace_obj] {
+    let tables_obj = allocate_placed(&mut fabric,&mut placement,"bootstrap-tables",tables.capacity())?;
+    let tables_header = tables.header(layout.tables_base)?;
+
+    for object in [ankad_obj, compiler_obj, source_obj, output_obj, workspace_obj, tables_obj] {
         if !fabric.zero_object_extent(object) {
             return Err(DevelopmentCompileError::InitializationRejected);
         }
+    }
+
+    if !fabric.initialize_object(tables_obj,0,&tables_header)
+        || !fabric.initialize_object(workspace_obj,TABLE_CONTROL-LAYOUT_WS as u64,
+            &layout.tables_base.to_le_bytes()) {
+        return Err(DevelopmentCompileError::InitializationRejected);
     }
 
     if !fabric.initialize_object(compiler_obj, 0, compiler_image)
@@ -496,9 +510,10 @@ fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
         launcher.trap(0);
         launcher.to_bytes()
     } else {
-        build_ankad_code_with_source(
+        build_ankad_code_with_tables(
             compiler_image.len(), layout.parent_code, layout.child_code,
             output_limit, layout.child_stack, layout.child_trap, layout.source_base,source_size,
+            Some((layout.tables_base,tables.capacity())),
         )
     };
     if ankad_code.len() as u64 > ANKAD_OBJECT_SIZE
@@ -574,6 +589,14 @@ fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
         trap_vaddr: layout.parent_trap,
     };
 
+    // Header is immutable to both launcher and child; table storage is RW,
+    // never executable or sealable. The virtual reservation is disjoint.
+    info.grants.extend([
+        BootGrant {obj:tables_obj,offset:0,size:tables.capacity(),perms:Permissions::READ},
+        BootGrant {obj:tables_obj,offset:TABLE_HEADER,size:tables.capacity()-TABLE_HEADER,perms:Permissions::RW},
+    ]);
+    info.maps.push(BootMap {vaddr:layout.tables_base,size:tables.capacity(),obj:tables_obj,obj_offset:0});
+
     if let Some(image) = linked {
         info.grants.retain(|grant| grant.obj != compiler_obj);
         info.grants.push(BootGrant { obj: compiler_obj, offset: 0,
@@ -635,6 +658,13 @@ fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
         let bytes = kernel.fabric.read_physical(workspace_phys + offset, 8);
         u64::from_le_bytes(bytes.try_into().expect("workspace u64 read"))
     };
+
+    let table_phys=placement.allocated_extent(tables_obj)
+        .ok_or(DevelopmentCompileError::InvalidBootstrapTables)?.base;
+    if kernel.fabric.read_physical(table_phys,TABLE_HEADER) != tables_header
+        || read_ws(TABLE_CONTROL-LAYOUT_WS as u64)!=layout.tables_base {
+        return Err(DevelopmentCompileError::InvalidBootstrapTables);
+    }
 
     let ws_error = read_ws(0x18);
     if ws_error != 0 {
@@ -766,6 +796,7 @@ fn allocate_placed(
 
 #[derive(Debug)]
 struct CompilerVirtualLayout {
+    tables_base: u64,
     source_base: u64,
     parent_code: u64,
     parent_stack: u64,
@@ -782,6 +813,11 @@ fn compiler_virtual_layout(
 }
 fn compiler_virtual_layout_with_source(compiler_len:usize,seed_at_zero:bool,output_size:u64,source_size:u64)
     -> Result<CompilerVirtualLayout,DevelopmentCompileError> {
+    compiler_virtual_layout_with_tables(compiler_len,seed_at_zero,output_size,source_size,
+        BootstrapTables::compiler())
+}
+fn compiler_virtual_layout_with_tables(compiler_len:usize,seed_at_zero:bool,output_size:u64,
+    source_size:u64,tables:BootstrapTables) -> Result<CompilerVirtualLayout,DevelopmentCompileError> {
     let output_end = (LAYOUT_OUT as u64).checked_add(output_size)
         .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
     // The occupied ABI prefix includes source, workspace, and the exact output
@@ -790,6 +826,9 @@ fn compiler_virtual_layout_with_source(compiler_len:usize,seed_at_zero:bool,outp
         .map_err(DevelopmentCompileError::Placement)?;
     let source_base=if source_size>SOURCE_SIZE as u64 { parent.reserve(source_size)
         .map_err(DevelopmentCompileError::Placement)?.base } else { LAYOUT_SRC as u64 };
+    let tables_base = parent.reserve(tables.capacity())
+        .map_err(DevelopmentCompileError::Placement)?.base;
+    tables.header(tables_base)?;
     let parent_code = parent.reserve(compiler_len as u64)
         .map_err(DevelopmentCompileError::Placement)?.base;
     let parent_stack = parent.reserve(ANKAD_STACK_SIZE)
@@ -799,6 +838,8 @@ fn compiler_virtual_layout_with_source(compiler_len:usize,seed_at_zero:bool,outp
     let mut child = VirtualLayoutBuilder::after_image(0, output_end, COMPILER_VIRTUAL_LIMIT)
         .map_err(DevelopmentCompileError::Placement)?;
     if source_size>SOURCE_SIZE as u64 { child.reserve(source_size).map_err(DevelopmentCompileError::Placement)?; }
+    let child_tables=child.reserve(tables.capacity()).map_err(DevelopmentCompileError::Placement)?;
+    if child_tables.base!=tables_base {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
     // CC_A uses absolute code addresses and stays below the fixed source ABI.
     // CC_B/CC2 use relative control flow and can occupy an allocated suffix.
     let child_code = if seed_at_zero {
@@ -814,7 +855,7 @@ fn compiler_virtual_layout_with_source(compiler_len:usize,seed_at_zero:bool,outp
         .map_err(DevelopmentCompileError::Placement)?.base;
     let child_trap = child.reserve(CHILD_TRAP_SIZE)
         .map_err(DevelopmentCompileError::Placement)?.base;
-    Ok(CompilerVirtualLayout { source_base,parent_code, parent_stack, parent_trap,
+    Ok(CompilerVirtualLayout { tables_base,source_base,parent_code, parent_stack, parent_trap,
         child_code, child_stack, child_trap })
 }
 
@@ -955,3 +996,7 @@ mod virtual_layout_tests {
         assert!(compiler_virtual_layout(LAYOUT_SRC as usize + 1, true, OUTPUT_SIZE as u64).is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "dev_compiler/bootstrap_tables_tests.rs"]
+mod bootstrap_tables_tests;
