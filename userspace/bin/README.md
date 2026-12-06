@@ -78,7 +78,11 @@ Some probes intentionally fault or reject malformed inputs; their Rust harnesses
 supply the required authority and exact expected inputs. Running every file
 without its harness is not a regression suite.
 
-Use `anka rebuild` for the protected compiler/publication path. Use `anka dev`
+Use `anka rebuild` for the protected compiler/publication path.
+TC126 adds `--storage-profile config/compiler-storage-large.conf` for explicit
+fresh-service storage ceilings; [scope and validation](../../docs/COMPILER_STORAGE_PROFILES.md)
+distinguish this from physical pools and language limits. TC126 laptop acceptance
+passed; merge is not yet confirmed. Use `anka dev`
 for legacy CC_B monitor examples. Commands and current acceptance are recorded in
 [the source-tree README](../README.md) and [DESIGN_NOTES.md](../../DESIGN_NOTES.md).
 

@@ -1,5 +1,7 @@
 # Anka64
 
+Documentation status review: [current versus historical gaps](docs/STATUS_AUDIT_2026-12-06.md).
+
 **A computer architecture built around explicit authority, an inspectable
 toolchain, and executable security contracts.**
 
@@ -172,12 +174,14 @@ real ABI-2 service test (83.31s). All 11 execution cases passed twice and all ni
 invalid-source cases were rejected. The fifth laptop run passed the remaining
 entry/storage/restart checks and the full release suite: **2,236 passed, zero
 failed, 22 ignored** (320.51s). TC124 is laptop accepted and merged to main by developer confirmation. [Acceptance record](docs/ACCEPTANCE.md#compiler-subscript-accepted).
-Current development is [TC125 unary minus](DESIGN_NOTES.md#compiler-unary-minus):
-both compiler paths implemented; native/formal and laptop p107 Stage-3 checks
-passed. C5 compiled/linked the TC125 probe but launch hit the retained owner storage
-ceiling. The test-isolation repair and full suite await laptop acceptance.
-Configurable storage profiles are the next system task; TC-6 `>`/`>=` remains the
-next language task. The
+[TC125 unary minus](DESIGN_NOTES.md#compiler-unary-minus) is accepted and merged:
+p107, the repaired C5 witness and the full release suite passed (2,236 passed,
+zero failed, 22 ignored).
+Current development is [TC126 configurable storage profiles](docs/COMPILER_STORAGE_PROFILES.md).
+`anka rebuild --storage-profile FILE` pins finite storage ceilings for a new
+service. Laptop acceptance passed: 39/39 formal, 27 runner checks, the production
+build, focused Rust checks, both real-service witnesses and the full release suite
+(**2,250 passed, zero failed, 23 ignored**). TC126 merge is not yet confirmed. TC-6 `>`/`>=` remains the next language task. The
 [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) now includes the
 [C compatibility gaps and protected-library plan](docs/C_COMPILER_CONVERGENCE.md).
 Protection takes precedence over ISO compatibility; demonstrated conflicts get

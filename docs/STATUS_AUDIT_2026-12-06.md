@@ -1,0 +1,64 @@
+# Documentation status audit — 2026-12-06
+
+The supplied merged-TC125 baseline contains 25 documentation files, including
+14 `README.md` files. All were searched case-insensitively for `pending` and
+`unimplemented`; surrounding status statements and nearby `await`/`untested`
+claims were reviewed. Substrings such as “appending” are not unfinished work.
+This audit and the storage-profile guide are new documents in the TC126 delivery.
+
+The evidence is the supplied source, laptop logs and explicit developer merge
+confirmations. No Rust builds, live boot, Keycloak action or restore drill
+were performed during documentation preparation. The subsequently supplied
+TC126 laptop log establishes its build, focused/real-service and full-suite
+acceptance (2,250/0/23); it closes the earlier TC126 pending-acceptance row.
+Commit/PR/merge remain to be completed.
+
+## Corrections
+
+| Documents | Current interpretation / update |
+|---|---|
+| Root `README.md`, `ARCHITECTURE.md`, `DESIGN_NOTES.md` | TC125 is accepted and merged. Repaired C5 passed in 112.94s; full release suite passed 2,236/0/22 in 290.08s. TC126 storage profiles have now passed laptop Rust acceptance; merge is not yet confirmed. |
+| `docs/ACCEPTANCE.md` | Current TC125 table records the successful rerun and merge. The initial owner-limit failure remains a historical diagnostic record. TC126 has a separate delivery/acceptance table. |
+| `docs/C_COMPILER_CONVERGENCE.md`, `userspace/README.md`, `userspace/system/compiler/README.md` | Unary minus is accepted; storage configuration is implemented, not merely the next proposed task. TC-6 comparisons and broader stack/frame/local configuration remain open. |
+| `KEYCLOAK_DEPLOYMENT.md` | Removed the stale claim that actual public enrollment/boot remained untested after the lab upgrade. Subsequent SU116/HB117 passed; instance-02 must not be enrolled again. |
+| Historical architecture/design sections | Marked old pointer-ABI, local-frame initialization, AR110 launch/restart and TC124 diagnostic/merge claims as superseded by their later accepted refinements. Distinguished reference hosted boot from production registration and native boot. |
+| `PERFORMANCE.md` | Functional HB117 acceptance has passed; connected-boot profiling still lacks new measurements. Functional test duration is not boot latency. |
+| `userspace/bin/README.md` | Added the explicit storage-profile entry point and its validation boundary. Probe descriptions, raw entry/CALL-to-main distinction and installed images remain unchanged. |
+
+## Open work that remains open
+
+| Item | Why its pending/unimplemented status remains |
+|---|---|
+| TC-6 `>`/`>=`, complete C data model, standard library and ISO convergence | No implementation evidence closes these language/library gaps. Protected-data restrictions remain mandatory. |
+| Coherent stack, call-depth, live-local and bootstrap-local profiles | TC126 only configures accounted storage. Trace/registry settings already exist but do not configure every resource. |
+| Explicit retained-artifact retirement and durable build-cache lifecycle | Larger ceilings are finite. TC126 does not evict receipts or add a retirement policy. |
+| Separate EP110 three-holder existing-Keycloak/compiled-Rust acceptance | SU116/HB117 is a different accepted composition, not evidence that this named gate ran. |
+| Production provider registration, independent rollback/epoch retention and deployment recovery | Hosted reference SQLite/mTLS acceptance does not establish production registration or resistance to whole-host rollback. |
+| Full PostgreSQL/Keycloak restore drill | Backup completion and file-integrity verification passed; restoration has not been demonstrated. |
+| Binary distribution/managed service packaging, native/FPGA boot, threads/SMP, general guest file CRUD and remote TLS storage | These remain separately scoped implementation/validation work, not consequences of the bounded hosted acceptance. |
+| Profiling templates and unmeasured results | Template placeholders are intentional; no measurements were fabricated. |
+
+## Reviewed text retained without changing its meaning
+
+`pending` also names real protocol states: outstanding interrupts, in-flight
+requests, pending reservations, unfinished durable journals and queued cleanup.
+These are still valid states of implemented systems. Removing the word would
+misdescribe their behavior. Quoted original terminal output and stable historical
+anchors retain their original text; surrounding notes identify later acceptance.
+
+The following existing documents were reviewed and retain accurate scoped
+limitations: `ENROLLMENT_PROVIDER.md`, `INSTALLATION_ENROLLMENT.md`, `SETUP.md`,
+`docs/assessments/ANKA64_BOOT_ASSESSMENT_2026-12-05.md`,
+`scripts/boot/README.md`, `scripts/enrollment_provider/README.md`,
+`scripts/keycloak/README.md`, `scripts/setup/README.md`,
+`scripts/profiling/RESULTS_TEMPLATE.md`, `userspace/lib/README.md`,
+`userspace/etc/README.md`, `userspace/include/anka/README.md`,
+`userspace/system/README.md`, `userspace/system/services/README.md` and
+`userspace/system/services/net/README.md`. Their older evidence counts remain tied
+to their named revision; they are not overwritten with the latest compiler count.
+
+The accepted hosted run deliberately revoked boot permission. Its selected
+executables, instance-02 enrollment/provider/issuer/Keycloak state, retired
+selections and failed/successful run journals remain preserved. Documentation
+changes do not authorize another enrollment, an uncertain retry or an installed
+runtime replacement. Keycloak administration remains an external operator task.

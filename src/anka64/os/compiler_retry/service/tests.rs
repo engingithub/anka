@@ -371,3 +371,41 @@ fn service_language_cases(s:&mut RebuildService,exec:&DeveloperExecutionAuthorit
     }
     eprintln!("{label}: real ABI-2 service execution and invalid-source rejection passed");
 }
+
+#[test]
+fn tc126_service_profile_is_pinned_and_boot_storage_is_retained() {
+    let profile=CompilerStorageProfile::default();
+    let (mut k,_held,_)=realm_with_storage(CompilerRegistryConfig::service(),profile).unwrap();
+    let (_,account)=k.compiler_candidate_account().unwrap();
+    let usage=k.fabric.scoped_pointers.storage_usage(account).unwrap();
+    assert_eq!(usage.owner_limit,256<<20);assert_eq!(usage.retained_used,70<<20);
+    assert_eq!(usage.transient_used,0);
+    let before=k.fabric.scoped_pointers.total_reserved_bytes();
+    assert!(k.enable_heap_service_with_storage(512<<20,profile.custodian()).is_err());
+    assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),before);
+    assert_eq!(k.fabric.scoped_pointers.storage_usage(account).unwrap(),usage);
+    let small=CompilerStorageProfile::new(4096,4096,4096,4096,512<<20).unwrap();
+    assert!(realm_with_storage(CompilerRegistryConfig::service(),small).err().unwrap().contains("StorageDenied"));
+}
+
+#[test]
+#[ignore="TC126 real ABI-2 compiler and retained language suites under explicit storage profile"]
+fn tc126_storage_profile_real_service() {
+    use crate::anka64::userspace_rebuild::{subscript_tests as ix,unary_minus_tests as neg};
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    let profile=CompilerStorageProfile::parse(include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/config/compiler-storage-large.conf"))).unwrap();
+    let mut s=RebuildService::new_with_storage(&lineage,&exec,profile).unwrap();let identity=s.identity;
+    let (_,account)=s.kernel.compiler_candidate_account().unwrap();
+    assert_eq!(s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap().owner_limit,512<<20);
+    service_language_cases(&mut s,&exec,&auth,"TC126/subscript",ix::PROBE,42,ix::PROTECTED_CASES,ix::INVALID);
+    let held=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap().retained_used;
+    service_language_cases(&mut s,&exec,&auth,"TC126/unary",neg::PROBE,0,neg::PROTECTED_CASES,neg::INVALID);
+    let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
+    assert_eq!(s.identity,identity);assert!(usage.retained_used>held);
+    assert_eq!(usage.transient_used,0);assert!(usage.owner_used<=usage.owner_limit);
+    eprintln!("TC126: explicit larger profile retained both language suites in one service: {usage:?}");
+}

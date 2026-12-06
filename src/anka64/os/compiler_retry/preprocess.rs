@@ -25,7 +25,7 @@ impl Kernel {
             self.compiler_input(tool,CompilerInputRole::Tool).map_err(CompilerPreprocessError::Input)?,
             bundle,policy).map_err(CompilerPreprocessError::Preprocess)?;
         let (_,account)=self.compiler_candidate_account().map_err(CompilerPreprocessError::Heap)?;
-        let storage=self.fabric.scoped_pointers.reserve_host_storage(account,charge,
+        let storage=self.fabric.scoped_pointers.reserve_transient_host_storage(account,charge,
             self.fabric.scoped_pointers.revision()).map_err(CompilerPreprocessError::Heap)?;
         // Exclusive Kernel custody prevents tool replacement/discard while the
         // isolated machine runs. Its entire charge survives ALL capacity retries.

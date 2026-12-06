@@ -20,6 +20,38 @@ fn config()->DevelopmentRunConfig {
     DevelopmentRunConfig {quantum:2000,max_rounds:32,..DevelopmentRunConfig::default()}
 }
 #[test]
+fn tc126_transient_execution_denial_preserves_receipt_and_refunds_partial_report() {
+    use crate::anka64::scoped_pointers::heap::{StorageAllowance,StorageClass,Resource};
+    use crate::anka64::os::compiler_retry::tests::machine_with_storage;
+    let k=machine_with_storage(256<<20,1024<<20,
+        Some(StorageAllowance::new(512<<20,384<<20,256<<20).unwrap()));
+    let (mut k,m)=super::super::tests::fixture_bytes_in(k,aom(false,1));
+    let e=link(&mut k,m).publish(m,Some(&RebuildPublicationAuthority::provision())).unwrap();
+    let (_,account)=k.compiler_candidate_account().unwrap();
+    let base=k.fabric.scoped_pointers.storage_usage(account).unwrap();
+    assert_eq!(base.transient_used,0);
+    let filler=k.fabric.scoped_pointers.reserve_transient_host_storage(account,
+        base.transient_limit-REPORT_CHARGE,k.fabric.scoped_pointers.revision()).unwrap();
+    let held=k.fabric.scoped_pointers.storage_usage(account).unwrap();
+    let processes=k.processes.len();
+    // Consume/drop the borrowing Ok variant before inspecting the Kernel again.
+    let error=k.run_linked_compiler_publication(e,Some(&DeveloperExecutionAuthority::provision()),config())
+        .err().expect("expected execution refusal");
+    let denial=match error {
+        CompilerLinkError::Heap(HeapError::StorageDenied(d))=>d,
+        _=>panic!("expected a profile-specific execution refusal"),
+    };
+    assert_eq!(denial.resource,Resource::TransientBytes);
+    assert_eq!(denial.class,StorageClass::Transient);assert_eq!(denial.class_remaining,0);
+    assert!(denial.owner_remaining>=denial.rounded_bytes);
+    assert!(denial.global_remaining>=denial.rounded_bytes);
+    assert_eq!(k.processes.len(),processes);
+    assert_eq!(k.fabric.scoped_pointers.storage_usage(account).unwrap(),held);
+    assert!(k.compiler_publication_receipt(m).is_some());assert!(k.linked_compiler_receipt(e).is_ok());
+    k.fabric.scoped_pointers.release_host_storage(filler).unwrap();
+    assert_eq!(k.fabric.scoped_pointers.storage_usage(account).unwrap(),base);
+}
+#[test]
 fn c4_execution_runs_current_receipt_via_spawn_wait_without_widening_publication() {
     let(mut k,m,e)=fixture();let before=charge(&k);
     let auth=DeveloperExecutionAuthority::provision();

@@ -1,13 +1,59 @@
 # Acceptance records
 
+Documentation status review: [current versus historical gaps](STATUS_AUDIT_2026-12-06.md).
+
 This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
-<a id="compiler-unary-minus"></a>
-## TC125 unary minus — implementation delivered; laptop acceptance pending
+<a id="compiler-storage-profiles"></a>
+## TC126 storage profiles — laptop accepted; merge not yet confirmed
 
-TC124 merge to main is confirmed by the developer. TC125 changes both guest C
+The new `anka rebuild --storage-profile FILE` interface selects finite immutable
+accounted ceilings for a fresh service. Defaults preserve existing owner/global
+limits. See [the profile guide](COMPILER_STORAGE_PROFILES.md) for class semantics,
+remaining limits and the complete laptop command.
+
+| Evidence | Status |
+|---|---|
+| Actual storage-profile Kleis/Z3 | Passed: 39 positive witnesses, 39/39 explicit hostile disproofs |
+| Gate-runner regressions | Passed: 27 tests, including exact selector/default registration and unknown-result rejection |
+| TC126 Rust parsing, ledger, immutability, diagnostics and execution denial | Passed: 14 tests; the ignored combined service witness ran separately below |
+| Existing host-storage / run-accounting / execution / launch / restart filters | Passed: 9 / 8 / 9 / 7 / 6 tests, respectively; overlapping full-suite coverage |
+| Default C5 and new larger-profile combined real-service witness | Both explicitly passed: 1 test in 131.96s and 1 test in 91.05s, respectively |
+| Production CLI build and help | Passed; the gate continued through all subsequent commands |
+| Full release library suite | Passed: 2,250 passed, zero failed, 23 ignored (320.07s) |
+
+The new model does not prove host allocations, Rust refinement or trusted
+classification/drop ordering. The actual combined witness now demonstrates that
+TC124 and TC125 retain their publications in the same larger-profile realm while
+transient charges are refunded. The supplied
+`test-output-anka110-storage-profiles-visibility-fix.txt.zip` records final usage of
+179,269,632 retained owner bytes, zero transient bytes and 256,787,664 global bytes.
+This acceptance comes from the new TC126 run, not the prior TC125 result. Counts
+from overlapping filters are not additive; the other ignored tests were not run
+by the full-suite command. The user confirms the tests passed; merge is not yet confirmed. No installed state or live boot operation is part of this gate.
+
+### TC126 first laptop build — module visibility repair
+
+The laptop reran all 27 gate-runner tests and the 39 positive / 39 hostile Kleis
+pair successfully. The initial `cargo build --release --bin anka` then failed
+with two E0624 errors: `check_storage_growth` was private to `heap::storage_profile`,
+while its callers are in parent `heap` and sibling `heap::host_storage`. The
+focused Rust tests, real-service witnesses and full suite were not reached.
+
+The repair makes the helper `pub(super)`, visible within `heap` and its descendants,
+and removes the unused `StorageUsage` re-export. Quota arithmetic, admission checks,
+refunds, profile limits and Kleis contracts are unchanged. This is a source-level
+visibility repair, not Rust acceptance. No Rust compilation/tests were run while
+preparing it. The subsequent laptop run passed the complete TC126 gate and full
+release suite, as recorded above, superseding this first-build failure. No quota
+or protection relaxation was needed.
+
+<a id="compiler-unary-minus"></a>
+## TC125 unary minus — laptop accepted and merged, 2026-12-06
+
+TC124 and TC125 merges to main are confirmed by the developer. TC125 changes both guest C
 compiler sources and adds shared Stage-3/actual ABI-2 fixtures for scalar negation,
 char promotion, precedence, once-only effects, rejected operands and protected faults.
 
@@ -20,8 +66,8 @@ char promotion, precedence, once-only effects, rejected operands and protected f
 | Subscript/trace formal regression | 40/40 and 35/35 positive/hostile pairs passed |
 | Native self-source and parser-frame checks | Passed within the existing subscript regression suite |
 | Laptop Rust build and p107 fixed-point/Stage-3 execution | Passed: 1 test, zero failures, 187.53s; TC125 raw/protected output, invalid sources and protected faults passed |
-| Actual ABI-2 C5 service | Failed after 91.45s: TC125 case 0 compiled and linked, then launch reservation refused with `Heap(Capacity(OwnerBytes))`; repair awaits laptop rerun |
-| Full release library suite for TC125 | Not reached because the focused command failed; TC124's 2,236/0/22 is prior-revision evidence |
+| Actual ABI-2 C5 service | Repaired test passed: 1 test, zero failures, 112.94s; TC125 cases 0–6 run twice and invalid sources rejected |
+| Full release library suite for TC125 | Passed after the repair: 2,236 passed, zero failed, 22 ignored (290.08s) |
 
 The [roadmap](C_COMPILER_CONVERGENCE.md) records ISO gaps and the protection-first
 library direction; that planning work implements no additional language/library
@@ -34,11 +80,11 @@ CARGO_TARGET_DIR="$PWD/target/compiler-unary-build" \
 ```
 
 The focused gate explicitly runs C5 because the full suite ignores that expensive
-integration witness. The supplied laptop log confirms p107 passed; C5 and the full
-suite still require successful reruns after the repair below.
+integration witness. The supplied laptop logs confirm p107, repaired C5 and the
+full release suite passed. The developer subsequently confirmed merge to main.
 [Implementation scope](../DESIGN_NOTES.md#compiler-unary-minus).
 
-### TC125 first laptop run — retained service storage boundary
+### TC125 first laptop run — historical failure, superseded by successful rerun
 
 The supplied `test-output-anka110-cnary-minus.txt` confirms all 91 Python/native
 checks and 34/34 unary, 40/40 subscript and 35/35 trace formal results. Rust compiled.
@@ -82,7 +128,11 @@ CARGO_TARGET_DIR="$PWD/target/compiler-unary-build" \
 ```
 
 The complete suite also reruns p107; there is no need to rebuild a separate target
-or change a live runtime selection. TC125 acceptance and merge remain pending.
+or change a live runtime selection. At this repair-delivery checkpoint acceptance
+was still open. The supplied `test-output-anka110-cunary-minus-service-lifetime-fix.txt.zip`
+subsequently recorded C5 passing in 112.94s and the full suite passing
+2,236/0/22 in 290.08s. TC125 acceptance and merge are now complete; the failed
+run above remains diagnostic history and does not override that result.
 
 <a id="compiler-subscript"></a>
 ## TC124 / TC-4 subscripting — laptop accepted, 2026-12-06
@@ -353,7 +403,7 @@ Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
 Preserve the installed hosted binaries and earlier accepted/failed-run journals.
 TC-2 is closed within its documented profile; merge to main is confirmed by the developer.
-TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 implements TC-5 with laptop Rust acceptance pending; TC-6 remains unimplemented.
+TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 / TC-5 is accepted and merged; TC-6 remains unimplemented.
 
 ### First TC122 laptop run: frame-pressure failure retained
 
@@ -1480,8 +1530,10 @@ The public diagnostic still returns `not_ready` and cannot emit boot permission,
 consume an attempt or launch a guest. Production artifact-service registration,
 independent rollback-resistant attempt readiness and complete installation recovery
 suppliers remain unimplemented. The accepted CLI checks deliberately require that
-denial. Native/FPGA boot, enrollment, final admission and remote TLS storage remain
-separate work; no profiling or performance improvement is claimed.
+denial. Enrollment and final admission were separate work at this BR110
+checkpoint; SU116/HB117 subsequently passed the bounded hosted composition.
+Native/FPGA boot, production registration, independent rollback retention and
+remote TLS storage remain separate; no profiling or performance improvement is claimed.
 
 The subsequent [IE110 formal slice](../INSTALLATION_ENROLLMENT.md) specifies installation
 enrollment, authenticated trust selection and machine-credential provisioning,

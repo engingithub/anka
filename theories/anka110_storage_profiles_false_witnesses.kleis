@@ -1,0 +1,157 @@
+import "anka110_storage_profiles_core.kleis"
+
+example "TC126-1 default" {
+    assert(¬(sp_profile(sp_u(268435456),sp_u(268435456),sp_u(268435456),sp_u(268435456),sp_u(536870912))))
+}
+
+example "TC126-2 larger" {
+    assert(¬(sp_profile(sp_u(268435456),sp_u(536870912),sp_u(402653184),sp_u(268435456),sp_u(1073741824))))
+}
+
+example "TC126-3 elastic" {
+    assert(¬(sp_profile(sp_u(8192),sp_u(8192),sp_u(8192),sp_u(8192),sp_u(16384))))
+}
+
+example "TC126-4 max" {
+    assert(¬(sp_profile(sp_u(4294967296),sp_u(4294967296),sp_u(4294967296),sp_u(4294967296),sp_u(4294967296))))
+}
+
+example "TC126-5 zero" {
+    assert(¬(¬sp_profile(sp_u(0),sp_u(4096),sp_u(4096),sp_u(4096),sp_u(4096))))
+}
+
+example "TC126-6 unaligned" {
+    assert(¬(¬sp_profile(sp_u(4097),sp_u(8192),sp_u(4096),sp_u(4096),sp_u(16384))))
+}
+
+example "TC126-7 owner exceeds global" {
+    assert(¬(¬sp_profile(sp_u(4096),sp_u(16384),sp_u(4096),sp_u(4096),sp_u(8192))))
+}
+
+example "TC126-8 compiler exceeds global" {
+    assert(¬(¬sp_profile(sp_u(16384),sp_u(8192),sp_u(4096),sp_u(4096),sp_u(8192))))
+}
+
+example "TC126-9 retained exceeds owner" {
+    assert(¬(¬sp_profile(sp_u(4096),sp_u(4096),sp_u(8192),sp_u(4096),sp_u(8192))))
+}
+
+example "TC126-10 transient exceeds owner" {
+    assert(¬(¬sp_profile(sp_u(4096),sp_u(4096),sp_u(4096),sp_u(8192),sp_u(8192))))
+}
+
+example "TC126-11 global ceiling" {
+    assert(¬(¬sp_profile(sp_u(4096),sp_u(4096),sp_u(4096),sp_u(4096),sp_u(4294971392))))
+}
+
+example "TC126-12 round 1" {
+    assert(¬(sp_round(sp_u(1))=sp_u(4096)))
+}
+
+example "TC126-13 round 4095" {
+    assert(¬(sp_round(sp_u(4095))=sp_u(4096)))
+}
+
+example "TC126-14 round 4096" {
+    assert(¬(sp_round(sp_u(4096))=sp_u(4096)))
+}
+
+example "TC126-15 round 4097" {
+    assert(¬(sp_round(sp_u(4097))=sp_u(8192)))
+}
+
+example "TC126-16 round 8192" {
+    assert(¬(sp_round(sp_u(8192))=sp_u(8192)))
+}
+
+example "TC126-17 bad size 0" {
+    assert(¬(¬sp_size(sp_u(0))))
+}
+
+example "TC126-18 bad size 9223372036854775807" {
+    assert(¬(¬sp_size(sp_u(9223372036854775807))))
+}
+
+example "TC126-19 safe rounding boundary" {
+    assert(¬(sp_size(sp_u(9223372036854771712))))
+}
+
+example "TC126-20 fits" {
+    assert(¬(sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-21 class full" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(8192),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-22 owner full" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-23 global full" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(16384),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-24 class inconsistent" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(12288),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-25 rounding charged" {
+    assert(¬(¬sp_admit(sp_u(4097),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-26 stale revision" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-27 closed owner" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-28 identity exhausted" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-29 directory full" {
+    assert(¬(¬sp_admit(sp_u(1),sp_u(4096),sp_u(8192),sp_u(8192),sp_u(12288),sp_u(12288),sp_u(16384),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(1)))))
+}
+
+example "TC126-30 denial preserves usage" {
+    assert(¬(∀ x : BitVec64 . sp_after(x,sp_u(4096),(sp_u(0)=sp_u(1)))=x))
+}
+
+example "TC126-31 accepted charge" {
+    assert(¬(sp_after(sp_u(4096),sp_u(8192),(sp_u(0)=sp_u(0)))=sp_u(12288)))
+}
+
+example "TC126-32 fresh valid profile" {
+    assert(¬(sp_pinned((sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-33 no live reconfigure" {
+    assert(¬(¬sp_pinned((sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)))))
+}
+
+example "TC126-34 no invalid install" {
+    assert(¬(¬sp_pinned((sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(1)))))
+}
+
+example "TC126-35 refund" {
+    assert(¬(sp_refund((sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),sp_u(8192),sp_u(4096))))
+}
+
+example "TC126-36 stale token" {
+    assert(¬(¬sp_refund((sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(0)),sp_u(8192),sp_u(4096))))
+}
+
+example "TC126-37 double refund" {
+    assert(¬(¬sp_refund((sp_u(0)=sp_u(1)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),sp_u(8192),sp_u(4096))))
+}
+
+example "TC126-38 payload live" {
+    assert(¬(¬sp_refund((sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(1)),sp_u(8192),sp_u(4096))))
+}
+
+example "TC126-39 refund underflow" {
+    assert(¬(¬sp_refund((sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),(sp_u(0)=sp_u(0)),sp_u(0),sp_u(4096))))
+}

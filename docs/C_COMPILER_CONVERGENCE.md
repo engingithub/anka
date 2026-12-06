@@ -1,9 +1,10 @@
 # Guest C compatibility and protected-library roadmap
 
 Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI or protection changes. The accompanying
-[TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is implemented
-with native/formal and laptop p107 Stage-3 checks passed. Actual ABI-2 execution
-and full-suite acceptance remain pending after a service test storage-limit failure. This is part of the
+[TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is accepted and
+merged after p107, repaired C5 and full-suite laptop acceptance.
+[TC126 storage profiles](COMPILER_STORAGE_PROFILES.md) are implemented with
+formal and laptop Rust acceptance passed; merge is not yet confirmed. This is part of the
 [compiler enhancement plan](../DESIGN_NOTES.md#compiler-evolution-plan).
 
 ## Direction and precedence
@@ -39,7 +40,7 @@ an ISO C hosted implementation.
 ## What the accepted work establishes
 
 TC-1 comments, TC-2 short-circuit logic, TC-3 checked `main` selection and TC-4
-subscripting are accepted and merged by developer confirmation. TC124 includes
+subscripting and TC-5 unary minus are accepted and merged by developer confirmation. TC124 includes
 both compiler paths and the configurable compiler-trace repair. Its laptop
 release library suite passed **2,236 tests, zero failures, 22 ignored**; the
 explicit C5 integration test passed separately. See the
@@ -64,7 +65,7 @@ traceable requirements during the first milestone.
 | CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Complete translation phases, escapes, character sets, literals and required diagnostics are not established. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
 | CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted bundle inclusion exists. | Token-based expansion and rescan rules, predefined macros and standard-header resolution within authorized bundles; bounded work and precise dependencies. |
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
-| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is implemented with laptop acceptance pending; TC-6 `>`/`>=` remains missing. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
+| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC-6 `>`/`>=` remains missing. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
 | CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
 | CCG-06 | Arrays and initialization | Partial: fixed local arrays and subscript expressions. Multidimensional declarations, variable-length arrays and multiple-element protected pointer arrays are unsupported. General aggregate/designated initialization remains incomplete. | Layout, decay, parameter adjustment, initialization and protected element handling; determine edition-specific mandatory versus conditional forms. Subscripts alone do not close this row. |
 | CCG-07 | Objects, aliasing and copying | Design decision: CF119 typed-value model and plain-data-only byte-copy model exist; complete object-representation semantics do not. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
@@ -74,7 +75,7 @@ traceable requirements during the first milestone.
 | CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
 | CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |
 | CCG-13 | Atomics, threads and special environments | Audit/planned: machine primitives are not a C memory model or library. | Determine mandatory/conditional facilities for the pinned edition; specify ordering, TLS, sharing, `volatile`, nonlocal control and any supported signals. Do not make POSIX a prerequisite. |
-| CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; broader execution profiles remain planned. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
+| CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; TC126 adds immutable storage ceilings (laptop accepted). Stack/frame/live-local profiles remain planned. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
 | CCG-15 | C23 differences | Audit: the current subset has no complete edition-specific inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
 
 Examples requiring special attention include general pointer-array storage,
@@ -143,9 +144,10 @@ compatibility layer only where it can truthfully implement the promised C behavi
 ## Staged enhancement plan
 
 These milestones extend the existing roadmap; they are not an instruction to
-implement all features immediately. TC125 implements TC-5 with overall acceptance pending. Configurable storage
-profiles are the next system task before further syntax work; TC-6 is the next
-language task. See the [profile plan](../DESIGN_NOTES.md#compiler-unary-minus).
+implement all features immediately. TC125 / TC-5 is accepted and merged. TC126
+storage profiles have passed laptop acceptance and are ready for commit/PR;
+TC-6 is the next language task. See the
+[storage profile interface and boundaries](COMPILER_STORAGE_PROFILES.md).
 
 | Stage | Planned work | Completion evidence |
 |---|---|---|
@@ -179,11 +181,12 @@ behavior; agreement alone is not a specification. Record external suite provenan
 and license before adoption. Neither raw test counts nor self-compilation support
 a percentage-complete claim.
 
-Resource configuration must be explicit and charged before use. The fixed
-256 MiB service owner allowance is a current gap: the next profile task separates
-retained artifact/provenance, transient compile/link/run and aggregate service
-capacity. Increasing a profile does not replace explicit artifact retirement.
-This profile work is planned; the TC125 test-isolation repair changes no limits. The parser's
+Resource configuration must be explicit and charged before use. TC126 now
+configures compiler-owner, shared-custodian, retained, transient and global storage
+ceilings at fresh-service creation. It retains the 256 MiB default custodian
+ceiling; operators can select a validated larger profile. Laptop acceptance has
+passed; this does not establish ISO translation-limit conformance. Increasing a profile does not replace explicit artifact retirement or
+resize physical pools. The broader stack/frame/local profile work remains planned. The parser's
 128-local self-source regression budget is not a standard-wide source-variable
 limit. The compiler trace's 4,096-record default and supported configurable range
 are execution policies, not ISO translation-limit units. Review each relevant
@@ -194,8 +197,9 @@ retain controlled failure when resources are exhausted. See
 The broader roadmap still includes durable storage, debugging, optimization,
 service packaging and native/FPGA execution. These improve Anka but are not all
 ISO C requirements. The roadmap changes no installed boot selection, identity, authority or runtime.
-The accompanying TC125 code requires the separately documented laptop Rust
-acceptance before merge; documentation review alone does not accept that code.
+TC125 has passed laptop acceptance and is merged. TC126 has passed its separately
+recorded laptop Rust acceptance; commit/PR/merge are not yet confirmed. The
+acceptance is based on the supplied test log, not this documentation update.
 
 ## References and source boundaries
 

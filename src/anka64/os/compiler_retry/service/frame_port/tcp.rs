@@ -172,7 +172,7 @@ impl RebuildService{
         for e in [tcp,http]{self.kernel.validate_linked_compiler_publication(e).map_err(err)?;}
         let (_,account)=self.kernel.compiler_candidate_account().map_err(err)?;
         let reg=&mut self.kernel.fabric.scoped_pointers;
-        let hold=reg.reserve_host_storage(account,SESSION_CHARGE,reg.revision()).map_err(err)?;
+        let hold=reg.reserve_transient_host_storage(account,SESSION_CHARGE,reg.revision()).map_err(err)?;
         let mut guard=DriverHold{kernel:&mut self.kernel,token:Some(hold)};
         let result=(||{
             let mut s=TcpSession{kernel:&mut *guard.kernel,driver:Driver::new()?,exec,input,socket,tcp,http,

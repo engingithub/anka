@@ -169,7 +169,7 @@ impl<'k> CompilerPublishedModules<'k> {
         for &epoch in &self.epochs {self.kernel.recheck_link_publication(epoch)?;}
         let transport=ankald::linker_storage_charge(&self.linker,&self.modules,self.profile)
             .map_err(CompilerLinkError::Link)?;
-        self.transport_reservation=Some(self.kernel.fabric.scoped_pointers.reserve_host_storage(
+        self.transport_reservation=Some(self.kernel.fabric.scoped_pointers.reserve_transient_host_storage(
             account,transport,self.kernel.fabric.scoped_pointers.revision())?);
         let image=ankald::run_accounted_application_ankald(&self.linker,&self.modules,self.profile)
             .map_err(CompilerLinkError::Link)?;

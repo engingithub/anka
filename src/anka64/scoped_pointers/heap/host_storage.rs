@@ -17,6 +17,7 @@ pub(super) struct HostStorageRecord {
     token: HostStorageReservation,
     logical: u64,
     rounded: u64,
+    class: StorageClass,
 }
 
 impl ScopedPointers {
@@ -26,6 +27,16 @@ impl ScopedPointers {
     pub(crate) fn reserve_host_storage(&mut self, owner: OwnerAccount, logical: u64,
         expected_revision: u64) -> Result<HostStorageReservation, HeapError>
     {
+        self.reserve_classified_host_storage(owner,logical,expected_revision,StorageClass::Retained)
+    }
+    /// Only trusted operation implementations select transient custody. Ordinary
+    /// guest allocations cannot select a class or alter the pinned allowance.
+    pub(crate) fn reserve_transient_host_storage(&mut self,owner:OwnerAccount,logical:u64,
+        expected_revision:u64)->Result<HostStorageReservation,HeapError> {
+        self.reserve_classified_host_storage(owner,logical,expected_revision,StorageClass::Transient)
+    }
+    fn reserve_classified_host_storage(&mut self,owner:OwnerAccount,logical:u64,
+        expected_revision:u64,class:StorageClass)->Result<HostStorageReservation,HeapError> {
         let account = *self.account(owner)?;
         if account.closed { return Err(HeapError::Closed); }
         if logical == 0 || logical > i64::MAX as u64 { return Err(HeapError::Size); }
@@ -34,18 +45,15 @@ impl ScopedPointers {
         if self.revision() == u64::MAX || self.heap.next_job == u64::MAX {
             return Err(HeapError::Capacity(Resource::Identity));
         }
-        if account.limit.checked_sub(account.reserved).is_none_or(|n| n < rounded) {
-            return Err(HeapError::Capacity(Resource::OwnerBytes));
-        }
-        if self.heap.limit.checked_sub(self.total_reserved_bytes()).is_none_or(|n| n < rounded) {
-            return Err(HeapError::Capacity(Resource::GlobalBytes));
-        }
+        self.check_storage_growth(owner,logical,rounded,class)?;
         let row = self.heap.host_storage.iter().position(Option::is_none)
             .ok_or(HeapError::Capacity(Resource::HostStorage))?;
         let token = HostStorageReservation { row, identity: self.heap.next_job, account: owner };
         // All checks before any mutation; neither placement manager is touched.
-        self.heap.host_storage[row] = Some(HostStorageRecord { token, logical, rounded });
-        self.heap.accounts[owner.index].as_mut().unwrap().reserved += rounded;
+        self.heap.host_storage[row] = Some(HostStorageRecord { token, logical, rounded, class });
+        let a=self.heap.accounts[owner.index].as_mut().unwrap();
+        a.reserved += rounded;
+        if class==StorageClass::Transient {a.transient_reserved += rounded;}
         self.heap.reserved_bytes += rounded;
         self.heap.next_job += 1;
         self.heap.advance();
@@ -76,11 +84,19 @@ impl ScopedPointers {
     pub(crate) fn release_host_storage(&mut self, token: HostStorageReservation) -> Result<(), HeapError> {
         let record = self.host_storage_record(token)?;
         let account = *self.account(token.account)?;
-        if account.reserved < record.rounded || self.heap.reserved_bytes < account.reserved {
+        let class_used=match record.class {
+            StorageClass::Retained=>account.reserved.checked_sub(account.transient_reserved),
+            StorageClass::Transient=>Some(account.transient_reserved),
+        };
+        if account.reserved < record.rounded || self.heap.reserved_bytes < account.reserved
+            || account.transient_reserved>account.reserved
+            || class_used.is_none_or(|used|used<record.rounded) {
             return Err(HeapError::Configuration);
         }
         self.heap.host_storage[token.row] = None;
-        self.heap.accounts[token.account.index].as_mut().unwrap().reserved -= record.rounded;
+        let a=self.heap.accounts[token.account.index].as_mut().unwrap();
+        a.reserved -= record.rounded;
+        if record.class==StorageClass::Transient {a.transient_reserved -= record.rounded;}
         self.heap.reserved_bytes -= record.rounded;
         self.heap.advance();
         Ok(())

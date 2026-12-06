@@ -2,7 +2,7 @@
 
 ## Current integration status (2026-12-05)
 
-The next measurement boundary is the connected HB117 hosted boot after laptop acceptance. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report regression-suite durations or modeled-peer tests as boot latency.
+HB117 laptop functional acceptance passed. Its connected hosted boot remains the next profiling boundary; no new timing measurement is claimed. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report regression-suite durations or modeled-peer tests as boot latency.
 
 **Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
 initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,

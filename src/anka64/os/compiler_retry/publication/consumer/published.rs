@@ -220,7 +220,9 @@ mod tests {
         fixture_bytes(aom(false,1))
     }
     pub(super) fn fixture_bytes(bytes:Vec<u8>)->(Kernel,u64) {
-        let mut k=machine_with_limits(256*1024*1024,512*1024*1024);
+        fixture_bytes_in(machine_with_limits(256*1024*1024,512*1024*1024),bytes)
+    }
+    pub(super) fn fixture_bytes_in(mut k:Kernel,bytes:Vec<u8>)->(Kernel,u64) {
         let linker=&crate::anka64::ankald_tests::ankald_image().bytes;
         let owner=k.compiler_candidate_custodian().unwrap();
         let object=k.fabric.alloc_object("linked-publication-tool",linker.len()as u64,ObjectKind::Memory);

@@ -14,6 +14,10 @@ pub(super) fn machine_with_owner_limit(owner_limit:u64) -> Kernel {
     machine_with_limits(owner_limit,64*1024*1024)
 }
 pub(super) fn machine_with_limits(owner_limit:u64,global_bytes:u64) -> Kernel {
+    machine_with_storage(owner_limit,global_bytes,None)
+}
+pub(super) fn machine_with_storage(owner_limit:u64,global_bytes:u64,
+    storage:Option<crate::anka64::scoped_pointers::heap::StorageAllowance>)->Kernel {
     let f = Fabric::with_private_heap_cpu_work(
         4 * 1024 * 1024,
         RegistryLimits {
@@ -43,7 +47,10 @@ pub(super) fn machine_with_limits(owner_limit:u64,global_bytes:u64) -> Kernel {
     )
     .unwrap();
     let mut k = Kernel::new(f);
-    k.enable_heap_service(owner_limit).unwrap();
+    match storage {
+        Some(storage)=>k.enable_heap_service_with_storage(owner_limit,storage),
+        None=>k.enable_heap_service(owner_limit),
+    }.unwrap();
     k
 }
 

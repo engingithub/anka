@@ -17,6 +17,7 @@ use crate::anka64::compiler_adapter::RebuildPublicationAuthority;
 use crate::anka64::ankald::LinkedArtifactKey;
 fn error(e:impl std::fmt::Debug)->String {format!("{e:?}")}
 use super::registry_config::CompilerRegistryConfig;
+use super::storage_profile::CompilerStorageProfile;
 const POOL_START:u64=0x400000;
 const POOL_END:u64=0x1000000;
 const MAX_OBJECTS:u32=256;
@@ -55,12 +56,24 @@ impl RebuildService {
     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority,registry:CompilerRegistryConfig,trace:CompilerTraceConfig)
         ->Result<Self,String> {
-        let registry = registry.validate_service()?;
+        let storage=CompilerStorageProfile::default().with_global(registry.limits().global_bytes)?;
+        Self::new_with_profiles(lineage,authority,registry,trace,storage)
+    }
+    pub(crate) fn new_with_storage(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+        authority:&DeveloperExecutionAuthority,storage:CompilerStorageProfile)->Result<Self,String> {
+        let base=CompilerRegistryConfig::service().limits();
+        let registry=CompilerRegistryConfig::new(base.slots,base.scopes,storage.global_bytes())?;
+        Self::new_with_profiles(lineage,authority,registry,CompilerTraceConfig::default(),storage)
+    }
+    fn new_with_profiles(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+        authority:&DeveloperExecutionAuthority,registry:CompilerRegistryConfig,trace:CompilerTraceConfig,
+        storage:CompilerStorageProfile)->Result<Self,String> {
+        storage.validate_registry(registry)?;
         #[cfg(test)]
         eprintln!("compiler service trace profile: records={} charge={:?}",trace.records(),trace.storage_charge());
+        let (mut k,held,identity)=realm_with_storage(registry,storage)?;
         let image=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
-        let (mut k,storage,identity)=realm_with_registry(registry)?;
         let compiler=k.configure_compiler_admission_with_trace(&image,0x10000,2,Some(authority),trace).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
         let mut cursor=POOL_START;let mut objects=0;
@@ -69,7 +82,7 @@ impl RebuildService {
         let profile=seal(&mut k,&mut cursor,&mut objects,&publication_profile())?;
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];
-        Ok(Self {kernel:k,_storage:storage,identity,cursor,objects,next_serial:1,
+        Ok(Self {kernel:k,_storage:held,identity,cursor,objects,next_serial:1,
             compiler,preprocessor,linker,profile,dependencies,pp:pp_handle,jobs:[None,None]})
     }
     pub(crate) fn submit(&mut self,bundle:&source_bundle::SourceBundle,initial_output:u64,
@@ -207,6 +220,15 @@ pub(crate) fn realm()->Result<(Kernel,HostStorageReservation,u64),String> {
 }
 pub(crate) fn realm_with_registry(registry: CompilerRegistryConfig)
     -> Result<(Kernel,HostStorageReservation,u64),String> {
+        realm_with_optional_storage(registry,None)
+}
+pub(crate) fn realm_with_storage(registry:CompilerRegistryConfig,storage:CompilerStorageProfile)
+    ->Result<(Kernel,HostStorageReservation,u64),String> {
+    storage.validate_registry(registry)?;
+    realm_with_optional_storage(registry,Some(storage))
+}
+fn realm_with_optional_storage(registry:CompilerRegistryConfig,storage:Option<CompilerStorageProfile>)
+    ->Result<(Kernel,HostStorageReservation,u64),String> {
         let registry = registry.validate_service()?;
         let fabric=Fabric::with_private_heap_cpu_work(0x4000000,
             // Two CPU-only jobs each have a bounded local-frame allowance.
@@ -216,7 +238,11 @@ pub(crate) fn realm_with_registry(registry: CompilerRegistryConfig)
             HeapPlacementLimits{physical_pool:PhysicalExtent{base:0x1000000,size:0x2000000},physical_claims:512,
                 virtual_window:VirtualExtent{base:0x40000000,size:0x2000000},per_owner_claims:128},
             1,HeapWorkLimits{tickets:16,requests:16}).map_err(error)?;
-        let mut k=Kernel::new(fabric);k.enable_heap_service(0x10000000).map_err(error)?;
+        let mut k=Kernel::new(fabric);
+        match storage {
+            Some(profile)=>k.enable_heap_service_with_storage(profile.compiler_owner_bytes(),profile.custodian()),
+            None=>k.enable_heap_service(0x10000000),
+        }.map_err(error)?;
         let (owner,account)=k.compiler_candidate_account().map_err(error)?;
         if owner.context==0 {return Err("zero service identity".into());}
         // Fixed RAM + bounded provenance/grant/job metadata + canonical bundle

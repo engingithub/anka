@@ -30,8 +30,8 @@ impl<P:RestartEvidence> GuestReadPump for Pump<'_,P>{
         let charge=machine_charge(e.image().len(),config).map_err(err)?
             .checked_add(12*1024*1024+2*INPUT_BYTES as u64+4096).ok_or("bootstrap run charge overflow")?;
         let (_,account)=k.compiler_candidate_account().map_err(err)?;
-        let report=k.fabric.scoped_pointers.reserve_host_storage(account,OUTPUT_BYTES as u64+4096,k.fabric.scoped_pointers.revision()).map_err(err)?;
-        let machine=match k.fabric.scoped_pointers.reserve_host_storage(account,charge,k.fabric.scoped_pointers.revision()){
+        let report=k.fabric.scoped_pointers.reserve_transient_host_storage(account,OUTPUT_BYTES as u64+4096,k.fabric.scoped_pointers.revision()).map_err(err)?;
+        let machine=match k.fabric.scoped_pointers.reserve_transient_host_storage(account,charge,k.fabric.scoped_pointers.revision()){
             Ok(r)=>r,Err(e)=>{let _=k.fabric.scoped_pointers.release_host_storage(report);return Err(err(e))}
         };
         let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||->Result<DevelopmentRunReport,String>{

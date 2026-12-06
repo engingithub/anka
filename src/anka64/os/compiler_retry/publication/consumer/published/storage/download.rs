@@ -78,7 +78,7 @@ impl Kernel{
         // metadata must fit the already charged private-retrieval overhead.
         if verifier_bytes>16384 {return Err("retained read verifier exceeds private metadata budget".into())}
         let charge=SCRATCH.checked_add(verifier_bytes).ok_or("download scratch overflow")?;
-        guard.scratch=Some(image.kernel.fabric.scoped_pointers.reserve_host_storage(account,charge,
+        guard.scratch=Some(image.kernel.fabric.scoped_pointers.reserve_transient_host_storage(account,charge,
             image.kernel.fabric.scoped_pointers.revision()).map_err(err)?);
         // Reserve before allocating the Arc/mutex and retained response bytes.
         guard.state=Some(Arc::new(Mutex::new(Download::with_budget(manifest,budget).map_err(err)?)));

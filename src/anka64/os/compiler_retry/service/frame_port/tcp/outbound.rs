@@ -54,7 +54,7 @@ fn with_storage_request<T>(k:&mut Kernel,key:ProcessKey,cap:SocketCapacity,reque
     // driver storage before constructing it; all failure paths cancel the socket.
     let reg=&mut guard.k.fabric.scoped_pointers;
     let account=reg.heap_account(owner).ok_or("unfunded guest")?;
-    let token=reg.reserve_host_storage(account,SESSION_CHARGE,reg.revision()).map_err(err)?;
+    let token=reg.reserve_transient_host_storage(account,SESSION_CHARGE,reg.revision()).map_err(err)?;
     let mut charge=DriverHold{kernel:&mut *guard.k,token:Some(token)};
     let result=(||{
         let iss=NEXT_ISS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(8192)).map_err(err)?;

@@ -3,26 +3,30 @@
 mod tcp_replay;
 use super::{cc2_fixed_point,compiler_adapter,dev_runner,source_bundle};
 use super::os::compiler_retry::service::RebuildService;
+use super::os::compiler_retry::storage_profile::CompilerStorageProfile;
 use super::os::ProcessResult;
 use std::io::{Read,Write};
 use std::path::Path;
 use std::time::{Duration,Instant};
-const HELP:&str="Usage: anka rebuild [--include FILE] [--initial-output BYTES] [--run] [--input FILE | --frame FILE | --tcp-replay FILE] ROOT.c [MODULE.c ...]\n\
+const HELP:&str="Usage: anka rebuild [--storage-profile FILE] [--include FILE] [--initial-output BYTES] [--run] [--input FILE | --frame FILE | --tcp-replay FILE] ROOT.c [MODULE.c ...]\n\
 Compiles up to eight modules in argument order, guest-links and publishes them.\n\
 Bundle lookup names are file basenames; includes must use those exact names.\n\
 --run executes the linked protected application and writes its captured bytes.\n\
 --input supplies up to 65536 bytes to the actual child; requires --run.\n\
 --frame supplies one 1..1514-byte virtual NIC frame; requires --run. Stdout is committed TX only.\n\
 --tcp-replay requires --run and two roots (TCP, HTTP). Stdout is u16-BE-length-prefixed TX frames.\n\
+--storage-profile selects immutable accounted storage ceilings from a version=1 file.\n\
 Bootstraps accepted tools once per invocation. No source is compiled by the host.";
 fn fail(e:impl std::fmt::Debug)->String {format!("{e:?}")}
-struct Options {roots:Vec<String>,includes:Vec<String>,run:bool,capacity:u64,input:Option<String>,frame:Option<String>,replay:Option<String>}
+struct Options {storage:Option<String>,roots:Vec<String>,includes:Vec<String>,run:bool,capacity:u64,input:Option<String>,frame:Option<String>,replay:Option<String>}
 fn options(args:&[String])->Result<Options,String> {
-    let mut o=Options{roots:Vec::new(),includes:Vec::new(),run:false,capacity:0x40000,input:None,frame:None,replay:None};
+    let mut o=Options{storage:None,roots:Vec::new(),includes:Vec::new(),run:false,capacity:0x40000,input:None,frame:None,replay:None};
     let mut it=args.iter();
     while let Some(a)=it.next() {
         match a.as_str() {
             "--run"=>o.run=true,
+            "--storage-profile"=>{if o.storage.is_some(){return Err("duplicate --storage-profile".into());}
+                o.storage=Some(it.next().ok_or("missing storage profile path")?.clone());},
             "--tcp-replay"=>{if o.replay.is_some(){return Err("duplicate replay".into());}o.replay=Some(it.next().ok_or("missing replay file")?.clone());},
             "--frame"=>{if o.frame.is_some(){return Err("duplicate --frame".into());}
                 o.frame=Some(it.next().ok_or("missing frame path")?.clone());},
@@ -58,6 +62,8 @@ pub fn command(args:&[String])->i32 {
 }
 fn execute(args:&[String])->Result<i32,String> {
     let o=options(args)?;
+    let storage=match o.storage.as_deref() {Some(path)=>CompilerStorageProfile::load(path)?,None=>CompilerStorageProfile::default()};
+    eprintln!("Rebuild storage profile: {storage:?}");
     let replay=o.replay.as_deref().map(tcp_replay::Replay::load).transpose()?;
     let input=if let Some(path)=&o.input {
         let mut bytes=Vec::new();std::fs::File::open(path).map_err(fail)?.take(65537)
@@ -87,7 +93,7 @@ fn execute(args:&[String])->Result<i32,String> {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).map_err(fail)?;
-    let mut service=RebuildService::new(&lineage,&execution)?;
+    let mut service=RebuildService::new_with_storage(&lineage,&execution,storage)?;
     let mut epochs=Vec::with_capacity(8);
     for (i,name) in roots.iter().enumerate() {
         if i>0 {bundle=source_bundle::SourceBundle::new(name,bundle.members().cloned()).map_err(fail)?;}
@@ -128,6 +134,15 @@ fn execute(args:&[String])->Result<i32,String> {
 mod tests {
     use super::*;
     fn args(a:&[&str])->Vec<String>{a.iter().map(|s|s.to_string()).collect()}
+    #[test] fn tc126_storage_cli_requires_one_explicit_profile_path() {
+        for a in [vec!["--storage-profile"],vec!["--storage-profile","x","--storage-profile","y","a.c"]] {
+            assert!(options(&args(&a)).is_err());
+        }
+        assert_eq!(options(&args(&["--storage-profile","quota.conf","--run","a.c"])).unwrap().storage.as_deref(),Some("quota.conf"));
+        assert!(options(&args(&["a.c"])).unwrap().storage.is_none());
+        // Malformed profile fails before opening source files or provisioning tools.
+        assert!(execute(&args(&["--storage-profile","/anka-no-such-profile","absent.c"])).unwrap_err().starts_with("storage profile:"));
+    }
     #[test] fn s3_frame_cli_requires_explicit_exclusive_run_mode() {
         for a in [vec!["--frame","rx","a.c"],vec!["--run","--input","x","--frame","rx","a.c"],
             vec!["--run","--frame","a","--frame","b","a.c"]]{assert!(options(&args(&a)).is_err());}

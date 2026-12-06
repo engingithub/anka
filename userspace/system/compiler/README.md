@@ -82,11 +82,11 @@ tracks six acceptance items. TC-1 comments are accepted and merged. TC122
 implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
 real fixed-point/guest/workspace/service and full-suite checks. Merge to main is confirmed by the developer. TC123 now implements source/module-order-independent `main` and is laptop
 accepted and merged by developer confirmation. TC124 implements TC-4 array
-subscripting, accepted and merged. TC125 adds unary minus with laptop Rust acceptance pending; `>`/`>=` remains unimplemented. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
+subscripting, accepted and merged. TC125 unary minus is accepted and merged; `>`/`>=` remains unimplemented. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
 TC125 acceptance is tracked separately. Array-expression support does not add new declaration forms or remove
 protected pointer-array allocation restrictions.
 
-## Compatibility direction and current TC125 work
+## Compatibility direction and accepted TC125 work
 
 The [C compatibility gap matrix](../../../docs/C_COMPILER_CONVERGENCE.md) is part
 of the compiler enhancement plan. C23 is the published reference; the compiler
@@ -105,13 +105,21 @@ retained, including signed minimum; this is not an ISO signed-overflow guarantee
 `--` is unsupported decrement and rejects; `- -x` is nested negation. ABI-2 `->`
 is unchanged. No slot/frame limit, protection rule or installed artifact changes.
 
-Native/formal and laptop p107 Stage-3 checks passed. C5 compiled/linked TC125
-case 0, but launch hit the retained owner storage ceiling. Its test harness now
-starts TC125 in a fresh accounted service after finishing TC124, retaining the same
-lineage and resource configuration. **Repaired C5 and full-suite acceptance are
-pending**. Configurable storage profiles are the next system task; this repair
-does not implement them or raise quotas. Run `bash scripts/check-anka110-unary-minus.sh --rust`, then the full
-library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-unary-build"`.
+Native/formal and laptop p107 checks passed. The repaired C5 test passed in
+112.94s, followed by 2,236 full-suite passes, zero failures and 22 ignored tests
+(290.08s). TC125 is accepted and merged. The repair uses a fresh accounted test
+service after TC124 and does not change production quotas.
+
+[TC126 configurable storage profiles](../../../docs/COMPILER_STORAGE_PROFILES.md)
+now add `anka rebuild --storage-profile FILE` with immutable, charged ceilings.
+Default owner/global allowances remain 256/512 MiB. The supplied larger profile
+provides a 512 MiB custodian ceiling under a 1 GiB global ceiling, with retained
+and transient sublimits. The physical pool, source, image, stack, frame and
+registry-slot bounds remain separate. TC126 formal, production-build, focused Rust
+and both real-service gates passed on the laptop. The full release suite passed
+2,250 tests, zero failed, 23 ignored (320.07s). Merge is not yet confirmed. Reproduce with
+`bash scripts/check-anka110-storage-profiles.sh --rust`, then the full release
+library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-storage-build"`.
 TC-6 `>`/`>=` remains the next language gap. General constant expressions and the
 complete integer conversion model are separate tasks.
 
@@ -343,8 +351,8 @@ supports `*p[i]`, `(*p)[i]`, calls returning pointers and parenthesized bases.
 Protected profiles also support `(p+1)[i]` through existing pointer arithmetic.
 Reads, assignments and `&a[i]` retain distinct value/address behavior. Pointer
 cells use PLOAD/PSTORE; scalar cells retain byte/word widths. Negative indexes
-use existing signed pointer displacement. TC125 now adds `-1` syntax; its laptop
-Rust acceptance is pending. The accepted TC124 fixtures retain their original `0-1`.
+use existing signed pointer displacement. TC125 adds accepted `-1` syntax; its laptop
+Rust acceptance and merge are complete. The accepted TC124 fixtures retain their original `0-1`.
 ABI-2's existing struct-field paths compose with subscripts.
 
 Malformed or ill-typed subscripts, unsupported declarations and exhausted output
@@ -388,7 +396,8 @@ Repair delivery: 77 Python/native checks and 40 positive / 40 hostile Kleis
 results passed. That first failed laptop run did not reach the actual ABI-2 service
 gate or full suite. The second run passed the repaired p107 test completely, then
 stopped during ABI-2 service compilation with `ExecutionFailure`. Overall TC124
-acceptance is still pending.
+acceptance was still pending at that second-run checkpoint. The fourth/fifth
+runs below passed; TC124 is now accepted and merged.
 
 ### TC124 second laptop run — ABI-2 diagnostic checkpoint
 

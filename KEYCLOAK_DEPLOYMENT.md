@@ -419,8 +419,11 @@ creates local reference PKI and an empty EP110 database; it makes no Keycloak ca
 
 **Accepted laptop checkpoint:** upgrade `apply` and `status` succeeded while
 retaining the existing realm/database. Do not prepare a new lab or recreate clients
-for instance 02. Continue with [the staged connection](SETUP.md#existing-02-live-workflow).
-Actual holder-token exchange and public enrollment/boot remain untested.
+for instance 02. The subsequent SU116 live holder/enrollment flow and HB117
+initial boot, fresh-process restart and revoked-run denial passed. Follow
+[post-acceptance operation](SETUP.md#hosted-boot-accepted), not the original
+fresh-enrollment procedure. Boot permission is deliberately revoked; the full
+backup restore drill and separate EP110 three-holder acceptance remain open.
 
 The initial December 5 archive and `anka-setup-lab` realm export exposed a concrete
 prerequisite gap: the lab has `anka-setup`, but not `anka-holder` or `anka-resource`,

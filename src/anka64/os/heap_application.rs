@@ -11,6 +11,7 @@ pub(super) struct HeapService {
     worker: ProcessKey,
     role: CleanupWorker,
     owner_limit: u64,
+    candidate_storage: Option<crate::anka64::scoped_pointers::heap::StorageAllowance>,
     cursor: usize,
 }
 #[derive(Debug, Clone, Copy)]
@@ -49,7 +50,10 @@ impl Kernel {
         let owner = self.process_heap_owner(service.worker.slot)?;
         let account = match self.fabric.scoped_pointers.heap_account(owner) {
             Some(account) => account,
-            None => self.fabric.scoped_pointers.admit_owner(owner, service.owner_limit)?,
+            None => match service.candidate_storage {
+                Some(storage)=>self.fabric.scoped_pointers.admit_owner_with_storage(owner,storage)?,
+                None=>self.fabric.scoped_pointers.admit_owner(owner,service.owner_limit)?,
+            },
         };
         Ok((owner, account))
     }
@@ -92,8 +96,20 @@ impl Kernel {
             worker,
             role,
             owner_limit,
+            candidate_storage: None,
             cursor: 0,
         });
+        Ok(())
+    }
+    /// Explicit immutable profile, admitted only on a fresh service. No live
+    /// account limit can be changed by this interface, even to a larger value.
+    pub(crate) fn enable_heap_service_with_storage(&mut self,compiler_limit:u64,
+        storage:crate::anka64::scoped_pointers::heap::StorageAllowance)->Result<(),HeapError> {
+        let global=self.fabric.scoped_pointers.global_storage_limit();
+        if self.heap_service.is_some() || compiler_limit==0 || compiler_limit%4096!=0
+            || compiler_limit>global || storage.total()>global {return Err(HeapError::Configuration);}
+        self.enable_heap_service(compiler_limit)?;
+        self.heap_service.as_mut().unwrap().candidate_storage=Some(storage);
         Ok(())
     }
     pub(super) fn is_heap_service_process(&self, slot: usize) -> bool {

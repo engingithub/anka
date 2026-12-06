@@ -1,6 +1,6 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is implemented; laptop Rust acceptance is pending.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles passed laptop acceptance; commit/PR/merge remain to be completed.**
 TC123 removes the application entry-zero restriction without rearranging code.
 Both compiler paths already emit function symbols; guest `ankald` selects `main`
 and the host checks that the selected address names the unique correctly typed
@@ -38,9 +38,15 @@ release suite: 2,236 passed, zero failed, 22 ignored (320.51s). TC124 is laptop
 accepted and merged to main by developer confirmation. See the
 [trace repair](DESIGN_NOTES.md#compiler-subscript-trace-repair).
 [TC125 unary minus](DESIGN_NOTES.md#compiler-unary-minus) adds scalar negation
-without relaxing protected operand checks. Laptop p107 Stage-3 passed; C5 hit
-its retained owner storage ceiling before TC125 execution. The test-lifetime
-repair and full suite remain pending.
+without relaxing protected operand checks. Laptop p107 passed, followed by the
+repaired C5 service witness (112.94s) and full suite (2,236 passed, zero failed,
+22 ignored; 290.08s). The developer confirmed merge to main.
+[TC126 storage profiles](docs/COMPILER_STORAGE_PROFILES.md) now configure fresh
+rebuild services through an explicit operator file. Retained and transient
+charges share the existing owner/global ledger; each class also has a ceiling.
+Configuration does not create authority or resize physical pools. TC126 laptop
+acceptance passed: the production build, focused checks, both real-service witnesses
+and full release suite (2,250 passed, zero failed, 23 ignored; 320.07s).
 The [C compatibility roadmap](docs/C_COMPILER_CONVERGENCE.md) keeps protection
 mandatory and records explicit standards gaps and Rust-inspired library alternatives.
 See [TC124](DESIGN_NOTES.md#compiler-subscript) and the planned
@@ -3808,7 +3814,9 @@ reference coverage. It is not yet an authenticated external service.
 
 #### Phase 10.9 — identity, authority and supply-chain closure
 
-**T1 and initial T2 formal gates delivered, 2026-11-04; production authority/boot integration remains pending.**
+**Historical T1/T2 formal checkpoint, 2026-11-04.** The bounded hosted
+authority/enrollment/boot composition subsequently passed SU116/HB117. Production
+registration and independently retained rollback protection remain open.
 Three new Kleis pairs locally pass 132 positive witnesses (18 quantified laws)
 and explicitly disprove all 114 hostile assertions. Recognition, installation
 enrollment and direct-anchor grant admission are modeled; the source and exact
@@ -3911,7 +3919,9 @@ flush barriers and a stable advisory writer lock. A version-1 bounded reference
 wire contract is formalized; its Rust codec/dispatcher/loopback/client has 83
 passing developer tests and the checkpoint is merged.
 This original bounded core consumes trusted evidence. Later LA110/LK110 provide
-real hosted identity verification; production boot integration remains pending.
+real hosted identity verification, and SU116/HB117 subsequently passed bounded
+hosted enrollment/boot. Production registration and independent rollback protection
+remain open; reference hosted acceptance does not establish them.
 The core's fixed CRC-protected encoding detects corruption and is
 not authenticated remote evidence. See the [backend record](DESIGN_NOTES.md#dn72-local-backend)
 for host assumptions, uncertain-commit fencing and developer test commands. Crash injection and common Rust/C operation traces must distinguish
@@ -5118,8 +5128,9 @@ Compile/export/upload/publication, charged retrieval and fresh live launch now
 have acceptance, followed by RR110's independent bounded guest/service restarts.
 RR110 adds boot admission and reconstructs a retained precompiled pump without
 CC2 after restart. GA110's earlier file-service recreation remains outcome-recovery
-evidence only. Production authentication, whole-machine reboot and general object
-storage remain unimplemented.
+evidence only. The later SU116/HB117 path adds accepted machine-authenticated
+hosted boot/restart. Production registration, native whole-machine reboot and
+general-purpose guest object storage remain unimplemented.
 New storage transitions require Kleis gates before Rust implementation; the
 existing stored-launch gate is not a proof of blob storage or publication.
 See [DN-72 durable artifact storage plan](DESIGN_NOTES.md#durable-artifact-storage-plan)

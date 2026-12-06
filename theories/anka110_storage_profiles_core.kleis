@@ -1,0 +1,21 @@
+// TC126: bounded immutable profiles and one atomic reservation/refund step.
+// No axioms. Authentic custody, payload destruction, real allocation and call-site
+// classification remain implementation obligations represented by checked inputs.
+define sp_u(n : ℕ) = bvconst(n,64)
+define sp_page(n : BitVec64) = bvugt(n,sp_u(0)) ∧ bvand(n,sp_u(4095))=sp_u(0)
+define sp_profile(compiler : BitVec64, owner : BitVec64, retained : BitVec64, transient : BitVec64, global : BitVec64) =
+    sp_page(compiler) ∧ sp_page(owner) ∧ sp_page(retained) ∧ sp_page(transient) ∧ sp_page(global) ∧
+    bvule(compiler,global) ∧ bvule(owner,global) ∧ bvule(retained,owner) ∧ bvule(transient,owner) ∧ bvule(global,sp_u(4294967296))
+define sp_round(n : BitVec64) = bvand(bvadd(n,sp_u(4095)),bvnot(sp_u(4095)))
+define sp_size(n : BitVec64) = bvugt(n,sp_u(0)) ∧ bvule(n,sp_u(9223372036854771712))
+define sp_fit(used : BitVec64, limit : BitVec64, charge : BitVec64) =
+    bvule(used,limit) ∧ bvule(charge,bvsub(limit,used))
+define sp_admit(n : BitVec64, class_used : BitVec64, class_limit : BitVec64,
+                owner_used : BitVec64, owner_limit : BitVec64, global_used : BitVec64, global_limit : BitVec64,
+                current : Bool, open : Bool, identity : Bool, directory : Bool) =
+    sp_size(n) ∧ current ∧ open ∧ identity ∧ directory ∧
+    sp_fit(class_used,class_limit,sp_round(n)) ∧ sp_fit(owner_used,owner_limit,sp_round(n)) ∧ sp_fit(global_used,global_limit,sp_round(n))
+define sp_after(used : BitVec64, charge : BitVec64, admitted : Bool) = if admitted then bvadd(used,charge) else used
+define sp_refund(live : Bool, exact_token : Bool, payload_gone : Bool, used : BitVec64, charge : BitVec64) =
+    live ∧ exact_token ∧ payload_gone ∧ bvule(charge,used)
+define sp_pinned(existing : Bool, valid : Bool) = ¬existing ∧ valid

@@ -42,11 +42,12 @@ no variable-length or multidimensional arrays, and protected local arrays with
 multiple pointer elements are still rejected. See
 [scope and validation](../DESIGN_NOTES.md#compiler-subscript).
 
-[TC125 unary minus](../DESIGN_NOTES.md#compiler-unary-minus) is implemented in both
-compiler paths with native/formal checks and passed laptop p107 Stage-3 execution.
-C5 hit its retained owner storage ceiling before the first TC125 execution; the
-test-isolation repair and full suite await laptop acceptance. Configurable storage
-profiles are planned next, preserving protection and explicit retention lifetimes.
+[TC125 unary minus](../DESIGN_NOTES.md#compiler-unary-minus) is accepted and merged.
+Both real compiler paths and the full release library suite passed (2,236/0/22).
+[TC126 storage profiles](../docs/COMPILER_STORAGE_PROFILES.md) now let the operator
+choose immutable owner, retained, transient and global byte ceilings for a fresh
+rebuild service. TC126 laptop acceptance passed, including both real-service
+witnesses and the full release suite (2,250/0/23). Merge is not yet confirmed. Storage configuration preserves protection and explicit retention lifetimes.
 The [C compatibility and protected-library roadmap](../docs/C_COMPILER_CONVERGENCE.md)
 tracks eventual coverage while preserving protected-data restrictions. Rust library
 patterns inform alternatives where standard behavior conflicts with those rules.

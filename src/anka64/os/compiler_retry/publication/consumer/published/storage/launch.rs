@@ -127,9 +127,9 @@ impl<'k> RetrievedCompilerImage<'k> {
             origin:self.origin.ok_or("missing read origin")?,expected_revision};
         let mut custody=Custody{image:self,machine:None,report:None,execution:None,id,committed:false};
         let (_,account)=custody.image.kernel.compiler_candidate_account().map_err(err)?;
-        custody.report=Some(custody.image.kernel.fabric.scoped_pointers.reserve_host_storage(account,REPORT_CHARGE,
+        custody.report=Some(custody.image.kernel.fabric.scoped_pointers.reserve_transient_host_storage(account,REPORT_CHARGE,
             custody.image.kernel.fabric.scoped_pointers.revision()).map_err(err)?);
-        custody.machine=Some(custody.image.kernel.fabric.scoped_pointers.reserve_host_storage(account,machine_charge,
+        custody.machine=Some(custody.image.kernel.fabric.scoped_pointers.reserve_transient_host_storage(account,machine_charge,
             custody.image.kernel.fabric.scoped_pointers.revision()).map_err(err)?);
         let execution={
             // All parser/copy/placement/core allocations follow full reservation.

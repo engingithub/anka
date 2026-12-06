@@ -12,6 +12,8 @@ use crate::anka64::state::{DomainId, ProcessKey};
 use std::mem::size_of;
 mod application;
 mod host_storage;
+mod storage_profile;
+pub(crate) use storage_profile::{StorageAllowance,StorageClass,StorageDenial};
 pub(crate) use host_storage::HostStorageReservation;
 pub(crate) use application::HeapJob;
 mod placement;
@@ -57,6 +59,8 @@ pub(crate) struct AllocationOwner {
 pub(crate) enum Resource {
     GlobalBytes,
     OwnerBytes,
+    RetainedBytes,
+    TransientBytes,
     Slots,
     Owners,
     Cleanup,
@@ -72,6 +76,7 @@ pub(crate) enum HeapError {
     Configuration,
     HostAllocation,
     Capacity(Resource),
+    StorageDenied(StorageDenial),
     Size,
     Owner,
     Closed,
@@ -115,6 +120,8 @@ struct Account {
     closed: bool,
     limit: u64,
     reserved: u64,
+    transient_reserved: u64,
+    storage: Option<StorageAllowance>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -279,6 +286,10 @@ impl ScopedPointers {
         owner: AllocationOwner,
         limit: u64,
     ) -> Result<OwnerAccount, HeapError> {
+        self.admit_owner_storage(owner,limit,None)
+    }
+    fn admit_owner_storage(&mut self,owner:AllocationOwner,limit:u64,storage:Option<StorageAllowance>)
+        ->Result<OwnerAccount,HeapError> {
         if owner.context == 0 {
             return Err(HeapError::Owner);
         }
@@ -320,6 +331,8 @@ impl ScopedPointers {
             closed: false,
             limit,
             reserved: 0,
+            transient_reserved: 0,
+            storage,
         });
         self.heap.next_owner += 1;
         self.heap.advance();
@@ -349,12 +362,7 @@ impl ScopedPointers {
         if self.heap.revision == u64::MAX || self.heap.next_job == u64::MAX {
             return Err(HeapError::Capacity(Resource::Identity));
         }
-        if rounded > account.limit - account.reserved {
-            return Err(HeapError::Capacity(Resource::OwnerBytes));
-        }
-        if rounded > self.heap.limit - self.total_reserved_bytes() {
-            return Err(HeapError::Capacity(Resource::GlobalBytes));
-        }
+        self.check_storage_growth(owner,logical,rounded,StorageClass::Retained)?;
         let slot = self
             .free_slot()
             .ok_or(HeapError::Capacity(Resource::Slots))?;

@@ -108,7 +108,7 @@ impl Kernel {
                 .ok_or(CompilerCaptureError::Storage)?;
             let account = self.fabric.scoped_pointers.heap_account(attempt.owner)
                 .ok_or(CompilerRuntimeError::Process)?;
-            Ok(self.fabric.scoped_pointers.reserve_host_storage(
+            Ok(self.fabric.scoped_pointers.reserve_transient_host_storage(
                 account, charge, self.fabric.scoped_pointers.revision())?)
         })();
         let reservation = match reserve {
@@ -140,7 +140,7 @@ impl Kernel {
 }
 
 // Mirrors pub108_capture_budget's geometry/arithmetic guards. Shared owner,
-// global and identity reservations are enforced by reserve_host_storage.
+// global and identity reservations are enforced by reserve_transient_host_storage.
 fn capture_charge(used: u64, capacity: u64) -> Option<u64> {
     if used < 112 || used % 8 != 0 || used > capacity || capacity > i64::MAX as u64 {
         return None;
