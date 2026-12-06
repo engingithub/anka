@@ -80,8 +80,9 @@ profile-specific limits instead of extrapolating Stage 1/2 limits.
 The [compatibility backlog](../../../DESIGN_NOTES.md#toolchain-compatibility-backlog)
 tracks six acceptance items. TC-1 comments are accepted and merged. TC122
 implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
-real fixed-point/guest/workspace/service and full-suite checks. Merge is not yet recorded. Four items remain unimplemented: source-order-independent
-`main`, array subscripting expressions, unary minus, and `>`/`>=`. Fixed array
+real fixed-point/guest/workspace/service and full-suite checks. Merge to main is confirmed by the developer. TC123 now implements source/module-order-independent `main` and is laptop
+accepted; merge is not yet recorded. Three items remain unimplemented: array subscripting expressions,
+unary minus, and `>`/`>=`. Fixed array
 declarations do not imply subscripting support. Current probes use pointer
 arithmetic, `(0-2)` and reversed `<` comparisons; these workarounds are not
 implementation of the missing language features.
@@ -170,10 +171,10 @@ comments are accepted and merged. Accepted compiler construction uses
 [BT121 compiler-build tables](../../../DESIGN_NOTES.md#compiler-bootstrap-capacity),
 with laptop acceptance passed: 33 focused Rust tests, including the real fixed
 point and protected workspace/service witnesses; full suite 2,213 passed, zero
-failed, 22 ignored. The developer confirmed BT121 merged to main. Current work
+failed, 22 ignored. The developer confirmed BT121 merged to main. The next accepted milestone
 is [TC122 short-circuit logic](../../../DESIGN_NOTES.md#compiler-short-circuit),
 laptop accepted: 53 Python/native, 53/53 formal, 17 focused Rust and 2,218
-full-suite passes (zero failed, 22 ignored). Merge is not yet recorded. The accepted
+full-suite passes (zero failed, 22 ignored). Merge to main is confirmed by the developer. The accepted
 [CF119 foundations](../../../DESIGN_NOTES.md#compiler-evolution-plan) cover
 checked-layout, protected-copy/persistence and ABI compatibility. Close the
 remaining compatibility acceptance gates next, improve source diagnostics and explicit
@@ -270,3 +271,36 @@ registry. Execution stopped at the RET following the value 42. The corrected
 fixture subsequently passed laptop acceptance; the compiler and registry policy
 were unchanged by this fix. The full gate now has 53 Python/native checks and the
 unchanged 53/53 Kleis pair.
+
+
+## TC123 main entry — laptop accepted, 2026-12-06
+
+Both compilers already emit function definitions and symbols in source order.
+The common guest linker now accepts a correctly typed protected application
+`main` at a nonzero offset, including in a later module. It rejects missing,
+duplicate, import-only and invalid-signature entry symbols. The host verifies
+the guest-selected export and exact relocated code/manifest, without choosing an
+alternative address or rewriting the image. Ordered dependency receipts remain
+order-sensitive even when either module order produces the same result.
+
+The application registry retains the selected entry with object/generation and
+image geometry. Callable execution checks a real protected frame entry and uses
+CALL main followed by SYS_EXIT. Direct process APIs keep explicit-exit semantics
+and do not acquire return authority. Neither entry mode grants execution merely
+because linking succeeded. Existing stored envelopes already bind an entry field;
+retrieval and restart now permit bounded nonzero entries. No installed image or
+identity is changed by this compiler update.
+
+The compiler producer's separate two-pointer ABI still starts at zero. This is a
+tool-loader contract, not a requirement that application `main` come first. This
+change adds no argc/argv ABI, C runtime initialization or constructor support.
+
+Run `bash scripts/check-anka110-main-entry.sh --rust`, then the full release
+library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-entry-build"`.
+The laptop log confirms 62 Python/native tests and 51 positive / 51 explicitly
+disproved hostile Kleis witnesses, all focused Rust gates and the full release
+suite: 2,226 passed, zero failed, 22 ignored (311.79s). Both compiler paths,
+fixed point, service, storage and restart passed. CC2_0 remains 182,264 bytes;
+CC2_1 and CC2_2 remain byte-identical at 207,632 bytes (entry 204,736).
+The protected ABI-2 producer remains 431,808 code / 636,576 backing bytes
+(entry zero). These are build/test results; installed hosted images are unchanged.

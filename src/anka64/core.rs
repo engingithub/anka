@@ -464,6 +464,23 @@ impl Anka64Core {
         Ok(())
     }
 
+    /// Trusted raw-process startup after exact-image admission, before any
+    /// instruction. Select a real frame boundary without creating CALL authority.
+    pub(crate) fn select_pointer_process_entry(&mut self,fabric:&Fabric,entry:u64)
+        ->Result<(),PointerMachineError> {
+        let fail=||PointerMachineError::Frame(super::pointer_frames::FrameError::Control);
+        let state=self.frame_current(fabric)?;
+        let offset=entry.checked_sub(state.code_base).ok_or_else(fail)?;
+        if self.halted || !self.event_frames.is_empty() || !self.return_stack.is_empty()
+            || self.pc!=state.code_base || state.pending_entry!=Some(state.code_base)
+            || !state.active.is_empty() || !state.program.frames.iter().any(|f|f.entry==offset) {
+            return Err(fail());
+        }
+        self.pointer_frames.as_mut().ok_or_else(fail)?.pending_entry=Some(entry);
+        self.pc=entry;
+        Ok(())
+    }
+
     /// Historical application envelope. Compiler admission uses the explicitly
     /// charged larger profile; changing it must not widen application authority.
     pub(crate) fn compiler_admission_depth_ok(&self)->bool {

@@ -4,6 +4,8 @@
 mod malloc_tests;
 #[cfg(test)]
 mod short_circuit_tests;
+#[cfg(test)]
+mod main_entry_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};
@@ -23,7 +25,6 @@ pub enum RebuildError {
     Preprocess(AnkaPreprocessError),
     Compile(DevelopmentCompileError),
     Link(AnkaldError),
-    UnsupportedEntry,
     InvalidProtectedManifest,
     Publish(AnkaldPublishError),
     Register(DevelopmentShellError),
@@ -112,8 +113,8 @@ fn rebuild_application_profile(producer:&Cc2FixedPointWitness,bundle:&SourceBund
             return Err(RebuildError::InvalidProtectedManifest);
         }
     }
-    // Ordinary spawn currently enters at zero. Do not silently patch a linked image.
-    if image.entry != 0 { return Err(RebuildError::UnsupportedEntry); }
+    // Preserve the guest linker entry. The trusted runner binds it to this
+    // exact publication; no code bytes or module order are rewritten.
     let mut fabric = if protected { Fabric::with_application_heap(0x1000000).expect("valid protected application heap profile") } else { Fabric::new(0x1000000) };
     let mut placement = PhysicalPlacementManager::new(0x10000, 0x700000).expect("valid application pool");
     let artifact = publish_linked_image(&mut fabric, &mut placement, "rebuilt-application", &image)
@@ -302,6 +303,7 @@ mod tests {
         eprintln!("protected local initialization: fresh/reused bytes, typed nulls and nested arguments passed");
         super::malloc_tests::check_malloc_free(&producer, &authority, &publication);
         super::short_circuit_tests::check_short_circuit(&producer, &authority, &publication);
+        super::main_entry_tests::check_main_entry(&producer, &authority, &publication);
         let source = include_bytes!("../../userspace/bin/pointer_probe.c");
         let mut application = rebuild_application(&producer, &bundle(source), Some(&authority)).unwrap();
         assert_eq!(application.effective_source(), source);

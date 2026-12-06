@@ -192,7 +192,10 @@ fn p108_protected_link_rejects_mixed_profiles_and_changed_entry_contract() {
     let mut legacy = inputs[1].bytes().to_vec();
     set_word(&mut legacy, 112, (63u64 << 26) | (63u64 << 58));
     assert_eq!(run_ankald(&ankald_image().bytes, &[inputs[0].bytes(), &legacy], "main"), Err(AnkaldError::LinkerRejected(9)));
-    assert_eq!(run_protected_ankald(&ankald_image().bytes, &[inputs[1].clone(), inputs[0].clone()]), Err(AnkaldError::LinkerRejected(8)));
+    let reversed=[inputs[1].clone(),inputs[0].clone()];
+    let image=run_protected_ankald(&ankald_image().bytes,&reversed).unwrap();
+    assert_eq!(image.entry,inputs[1].module().code.len()as u64);
+    super::ankald::validate_protected_link_result(&reversed,&image).unwrap();
     assert_eq!(run_ankald(&ankald_image().bytes, &[inputs[0].bytes(), inputs[1].bytes()], "tail"), Err(AnkaldError::LinkerRejected(8)));
     for (offset, value) in [(112, 2), (120, 1)] {
         let mut changed = inputs[0].bytes().to_vec();
@@ -510,3 +513,15 @@ fn p108_compiler_producer_link_requires_exact_loader_entry_signature() {
 
 #[path="ankald_tests/typed.rs"]
 mod typed;
+
+
+#[test]
+fn tc123_nonzero_entry_validator_rejects_decoy_interior_and_out_of_range() {
+    let original=protected_test_modules();let inputs=[original[1].clone(),original[0].clone()];
+    let image=super::ankald::run_protected_ankald(&ankald_image().bytes,&inputs).unwrap();
+    assert!(image.entry>0);
+    for entry in [0,4,image.entry+8,image.code_size,u64::MAX] {
+        let mut forged=image.clone();forged.entry=entry;
+        assert_eq!(super::ankald::validate_protected_link_result(&inputs,&forged),Err(AnkaldError::InvalidProtectedResult));
+    }
+}

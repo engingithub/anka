@@ -791,7 +791,8 @@ int es=findentry(2);
 int ent=codebase(em)+*(symbase(em,es)+96);
 if((ent<0)|(cs<=ent)|((ent&7)!=0)){return fail(8);}
 if(0<pf){
-if((ent!=0)|(el!=4)){return fail(8);}
+if(el!=4){return fail(8);}
+if((profile==2)&(ent!=0)){return fail(8);}
 if((rb(ep)!=109)|(rb(ep+1)!=97)|(rb(ep+2)!=105)|(rb(ep+3)!=110)){return fail(8);}
 int entrysym=symbase(em,es);
 if(*(entrysym+112)!=1){return fail(8);}

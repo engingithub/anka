@@ -72,6 +72,8 @@ pub struct DevelopmentArtifact {
     pub logical_size: u64,
     /// Executable code prefix length.
     pub code_size: u64,
+    /// Checked linker-selected entry offset; raw ingress starts at zero.
+    pub entry: u64,
     /// Zero when no literal segment exists.  Otherwise literals occupy
     /// `[lit_start, logical_size)` and must be mapped read-only at run time.
     pub lit_start: u64,
@@ -177,7 +179,7 @@ impl DevelopmentArtifactRegistry {
         let artifact = DevelopmentArtifact {
             key: ArtifactKey { object: linked.key.object, generation: linked.key.generation },
             logical_size: linked.logical_size, code_size: linked.code_size,
-            lit_start: linked.lit_start, kind: DevelopmentArtifactKind::CompiledC,
+            entry: linked.entry, lit_start: linked.lit_start, kind: DevelopmentArtifactKind::CompiledC,
             logical_path: None,
         };
         Self::validate_current(fabric, &artifact)?;
@@ -414,6 +416,7 @@ impl DevelopmentArtifactLoader {
                 key,
                 logical_size,
                 code_size,
+                entry: 0,
                 lit_start,
                 kind,
                 logical_path,

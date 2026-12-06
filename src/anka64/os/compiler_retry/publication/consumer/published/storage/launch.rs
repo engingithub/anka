@@ -114,7 +114,7 @@ impl<'k> RetrievedCompilerImage<'k> {
         self.budget.as_ref().ok_or("missing retrieval budget")?.check().map_err(err)?;
         let envelope=self.envelope().map_err(err)?;
         let limit=if self.manifest.profile==1 {0x100000}else{0x200000};
-        if envelope.entry()!=0 || envelope.code_size()!=envelope.literal_start()
+        if envelope.entry()>=envelope.code_size() || envelope.entry()%8!=0 || envelope.code_size()!=envelope.literal_start()
             || envelope.literal_start()>=envelope.image().len()as u64 || envelope.image().len()>limit {
             return Err("stored executable geometry/profile".into())
         }

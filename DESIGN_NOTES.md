@@ -1,11 +1,11 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic passed laptop acceptance; merge is not yet recorded.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is laptop accepted; merge is not yet recorded.**
 See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
 formal scope and the complete enhancement roadmap. TC-1 is accepted and merged;
 [TC-2 / TC122](#compiler-short-circuit) is laptop accepted: 53 Python/native,
 53/53 formal, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored).
-Its merge is not yet recorded. TC-3 through TC-6 remain unimplemented.
+Its merge to main is confirmed by the developer. TC-3 is laptop accepted by TC123; TC-4 through TC-6 remain unimplemented.
 The developer confirmed TC120 and BT121 merged to main.
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
@@ -7260,8 +7260,10 @@ guest writes one v2 manifest, rebases each frame entry/end and its PFRAME index,
 and copies frame sizes and local records unchanged. Internal CALLs, branches,
 PLOCAL operands and all other instructions retain their bytes. Imported CALLs
 use the existing signed 22-bit displacement encoding and range checks. No
-trampoline or inter-module padding is introduced. The entry must remain
-`int main(void)` at offset zero. AOM/profile/manifest versions remain 1/2/2.
+trampoline or inter-module padding is introduced. At this checkpoint the entry
+was restricted to `int main(void)` at offset zero. TC123 removes the application
+offset-zero restriction while preserving its signature and exact-image checks.
+AOM/profile/manifest versions remain 1/2/2.
 
 `run_protected_ankald` accepts immutable `ValidatedPointerModule` values. It
 checks the aggregate limits before executing the guest, then independently
@@ -13429,8 +13431,8 @@ measured progress after the occupied-row lookup correction, not a Metal result.
 
 The next failure was `Link(LinkerRejected(8))` at the HTTP link call. The HTTP
 fixture defined helpers before `main`; CC2 emits definitions in source order.
-The protected application linker requires exported `int main()` at code offset
-zero. The HTTP source now places helper prototypes first, the `main` definition
+At that checkpoint the protected application linker required exported `int main()`
+at code offset zero; TC123 now removes this restriction, with laptop acceptance recorded on 2026-12-06. The HTTP source now places helper prototypes first, the `main` definition
 next, then unchanged helper definitions. Neither the host nor guest linker entry
 checks are relaxed. This repairs source conformance to the existing entry
 contract; it introduces no new authority or architectural invariant requiring a
@@ -13531,14 +13533,14 @@ TC-1 is **accepted and merged** within the TC120 lexical profile. Its laptop che
 include the real fixed point, protected producer, service and full suite. BT121
 capacity is also accepted and merged. TC-2 is implemented and laptop accepted as
 TC122; formal/native, fixed-point/guest/workspace/service and full-suite checks
-passed. TC122 merge is not yet recorded. TC-3 through TC-6 remain
-unimplemented. A probe workaround is not feature support.
+passed and the developer confirmed merge to main. TC123 implements TC-3, with
+laptop acceptance recorded on 2026-12-06. TC-4 through TC-6 remain unimplemented. A probe workaround is not feature support.
 
 | ID | Gap | Completion evidence |
 | --- | --- | --- |
 | TC-1 | C comments | TC120 laptop accepted: 48/48 formal, 15 native, 13 gate checks, 22 focused Rust and 2,206 full-suite passes (22 ignored). [Details](#compiler-comments). |
-| TC-2 | `&&` / `||` | [TC122 laptop accepted](#compiler-short-circuit): 53/53 formal, 53 Python/native, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored). Both compiler paths, real fixed point, workspace retry and service passed; merge is not yet recorded. |
-| TC-3 | `main` placement | Entry selected by symbol or validated startup trampoline, independent of function and module order. |
+| TC-2 | `&&` / `||` | [TC122 laptop accepted](#compiler-short-circuit): 53/53 formal, 53 Python/native, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored). Both compiler paths, real fixed point, workspace retry and service passed; merge to main is confirmed by the developer. |
+| TC-3 | `main` placement | [TC123 laptop accepted](#compiler-main-entry): checked symbol-selected entry survives source/module order, publication and launch. 62 Python/native, 51 positive / 51 hostile formal results, all focused Rust gates and 2,226 full-suite passes (zero failed, 22 ignored). Merge is not yet recorded. |
 | TC-4 | Array subscripting expressions | Typed `a[i]` reads and assignments with element scaling, evaluation order and protected bounds/lifetime checks. Array declarations alone do not establish expression support. |
 | TC-5 | Unary minus | Typed unary negation with correct precedence and defined integer-width/overflow behavior; reject pointer negation. |
 | TC-6 | `>` / `>=` comparisons | Lexical distinction from `>>`, relational precedence, scalar type/width semantics and exactly-once evaluation in both compiler paths; positive and hostile lowering witnesses. |
@@ -13565,14 +13567,13 @@ or silently widen its accepted language profile.
   operators remain eager. Formal/native, real fixed-point, both-profile execution,
   workspace/service and full-suite laptop acceptance passed.
   HTTP's existing side-effect-free `&` workarounds are unchanged.
-- **TC-3 — Entry placement:** source-order-dependent `main` at code offset zero is a
-  current compiler/linker profile restriction, not a C language requirement.
-  Define and prove symbol-selected entry or a validated startup trampoline
-  before implementation. Preserve the exact main signature, frame entry,
-  relocation, return authority, receipt binding and startup/exit accounting.
-  Acceptance must place helper definitions before main and the main-containing
-  module later in link order, while rejecting duplicate, missing or invalid
-  main symbols. Until then, supported applications define main first.
+- **TC-3 — Entry placement:** [TC123](#compiler-main-entry) carries the guest
+  linker's selected `main` address through exact-image publication and execution.
+  Helpers may precede main and libraries may precede its module. Protected
+  applications retain the exact `int main()` signature, frame-entry validation,
+  checked relocation, receipt binding and CALL/return-to-exit accounting. Direct
+  process entry retains explicit SYS_EXIT semantics. Formal/native diagnostics,
+  both-compiler real execution and storage/restart tests passed on the laptop.
 - **TC-4 — Subscripting:** the guest Select run rejected its first
   `request[i]=0` at effective-source cursor 124 with diagnostic 10. The probe
   now uses `*(request+i)` and `*(reply+i)`, preserving typed byte accesses.
@@ -13849,8 +13850,8 @@ their documented profiles.
 
 This gate covers the emulator's bounded virtual NIC and single-connection
 service. It does not establish requester identity/authorization, general TCP or
-host-network deployment. Metal/FPGA and source-order-independent entry selection
-remain separate work. Short-circuit logic is now implemented by TC122 with
+host-network deployment. Metal/FPGA remains separate work. TC123 implements
+source-order-independent application entry with laptop acceptance recorded on 2026-12-06. Short-circuit logic is now implemented by TC122 with
 laptop acceptance passed; it does not widen this earlier networking gate. Phase 10.9
 addresses identity/authority and the remaining supply-chain/hostile audit.
 This documentation update did not rerun or extend the accepted gates.
@@ -20606,7 +20607,7 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 |---|---|---|
 | CF119 foundation | Checked layout, protected-value transport/persistence boundary and ABI compatibility models | Positive laws pass and every hostile assertion is explicitly disproved. Runtime refinement remains open. |
 | BT121 compiler construction | Mandatory bounded function/fixup/frame storage, no active legacy fallback | Laptop formal/native, real fixed point, protected producer and service passed; full suite 2,213 passed, zero failed, 22 ignored. |
-| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merge not yet recorded; TC-3 through TC-6 remain open, including source/link-order `main` and indexing | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
+| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merged to main by developer confirmation; TC123 entry selection laptop accepted; TC-4 through TC-6 remain open | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
 | Diagnostics | Preserve filename, line/column and include origin through preprocessing; report offending token, expected/actual type, resource failure and link provenance | Errors point to original sources, including nested includes; bounded diagnostics expose no unauthorized source or data. |
 | Small reusable libraries | Explicit headers/modules for bytes/strings, integer conversion, bounded output, typed I/O, encoding and storage | Separately compile/link a real guest client; test rights, lifetimes, bounds, failures and quotas. No complete libc claim. |
 | Preprocessing | Named constants, conditional inclusion and header guards; later function-like macros if application needs justify them | Specify token expansion, recursion/work limits, source mapping and dependency identity. Retain explicit bundles and no ambient host search. |
@@ -20617,7 +20618,7 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 These are dependency milestones, not a promise to implement every row in one patch.
 TC120 supplies the first accepted bounded TC implementation. TC120 and BT121
 capacity are now accepted and merged. TC122 implements the next language slice;
-its real guest and full-suite acceptance passed, with merge not yet recorded. Keep the storage client as the growing workload so syntax work serves
+its real guest and full-suite acceptance passed, with merged to main by developer confirmation. Keep the storage client as the growing workload so syntax work serves
 actual applications. Audit existing support before labeling a proposed feature new.
 
 ### Future features whose contracts must remain possible
@@ -20920,7 +20921,7 @@ The script always selects `target/compiler-capacity-build`. Preserve the pinned
 runtime executables, instance-02 identities/provider journals and all installed/
 retired selections. No provider/issuer terminal, Keycloak administration,
 enrollment, permission grant or hosted boot is involved. TC122 below implements
-TC-2 with laptop acceptance passed. TC-3 through TC-6, library decomposition
+TC-2 with laptop acceptance passed; TC123 below now accepts TC-3. TC-4 through TC-6, library decomposition
 and durable compiler binary packaging remain later work.
 
 <a id="compiler-short-circuit"></a>
@@ -20932,7 +20933,7 @@ hostile disproofs passed**. The delivery gate passed **53 Python/native checks**
 The final developer laptop run passed **17 focused Rust tests**, CC2 fixed-point
 parity, real protected guest/workspace/service execution and the full release
 suite: **2,218 passed, zero failed, 22 ignored in 310.82s**. TC-2 is accepted within
-this profile; merge is not yet recorded. Image sizes below are laptop evidence,
+this profile; merge to main is confirmed by the developer. Image sizes below are laptop evidence,
 not inferred from the host C diagnostic.
 
 ### Language and execution contract
@@ -21025,7 +21026,7 @@ Kleis solver. It uses `CC` (default `cc`), `KLEIS_BIN` (default
 `$HOME/.cargo/bin/kleis`) and `KLEIS_ROOT` (default `$HOME/git/cee/kleis`). The Rust
 path uses isolated `target/compiler-logical-build`; preserve all pinned hosted
 binaries and instance-02/migration state. No provider/issuer terminals are needed.
-TC-2 is closed within the accepted profile. TC-3 through TC-6, broader diagnostics,
+TC-2 is closed within the accepted profile; TC123 below now accepts TC-3. TC-4 through TC-6, broader diagnostics,
 libraries and durable source/build workflows remain separate tasks.
 
 ### First laptop run and frame-pressure repair
@@ -21129,7 +21130,8 @@ result to the exit argument, then SYS_EXIT. Returning a value from main is valid
 under that explicit profile. The README references to boot/restart **exit 42**
 are historical process-status evidence, not instructions to RET from raw entry.
 Historical CC_B `return 42` examples retain their own compiler/launcher contract;
-source-order-independent entry selection remains a separate TC-3 item.
+source-order-independent entry selection is implemented separately by TC123 below,
+with laptop acceptance recorded on 2026-12-06.
 
 ### Final TC122 laptop acceptance — 2026-12-06
 
@@ -21148,6 +21150,81 @@ with its default 36,864 slots / 4,096 scopes / 512 MiB profile.
 
 This resolves both earlier failures without increasing default registry limits
 or weakening return authority. TC-2 is closed within its documented scalar/pointer
-profile; merge is not yet recorded. TC-3 through TC-6 remain separate work.
+profile; merge to main is confirmed by the developer. TC123 below now accepts TC-3; TC-4 through TC-6 remain separate work.
 All Rust evidence comes from the developer's laptop. This documentation update
 performed no Rust build, hosted boot, enrollment or permission change.
+
+
+<a id="compiler-main-entry"></a>
+## TC123 — TC-3 source/module-order-independent main (2026-12-06)
+
+**Status:** laptop accepted on 2026-12-06; merge is not yet recorded. Actual Kleis/Z3 passed **51 positive witnesses
+and 51/51 explicit hostile disproofs**. **62 Python/native checks** passed
+(19 runner, 15 comments, 10 tables, 11 logical, 7 entry/link diagnostics).
+Rust compilation and all focused guest/fixed-point/service/storage/restart gates
+passed on the developer laptop. The full release library suite passed **2,226
+tests, zero failed, 22 ignored in 311.79s**. TC122 is accepted and merged by
+developer confirmation; its 2,218 passes belong to the earlier revision.
+
+The earlier restriction was imposed after compilation: both compiler paths
+already emit symbols for definitions in their original order. Protected guest
+`ankald` previously located main and then rejected a nonzero result. The new
+application policy accepts its bounded aligned result, while still requiring
+one exported `int main()` with no parameters. Missing/import-only main,
+duplicate exports, bad signatures, bad manifests and unresolved imports reject
+before output. Compiler-tool profile 2 remains separate: one protected module,
+two pointer parameters and zero entry for its fixed loader. General application
+entry does not change that tool ABI or claim a host C ABI.
+
+The independent host validator looks up the export at the guest-selected address
+and checks its name/signature. It does not search for a replacement entry. It
+still verifies every frame, relocation and unchanged instruction against the
+ordered input modules. Definition and module order are never rewritten. Changing
+module order changes the image and dependency receipt; both orders may be valid,
+but their identities are not interchangeable.
+
+`DevelopmentArtifact` now retains the linked entry. Trusted startup binds entry,
+object, generation, geometry and entry mode before dispatch. A protected entry
+must be a manifest frame start. Callable mode CALLs that address from the existing
+trap-page launcher, then passes the returned value to SYS_EXIT. Branch displacement
+and address arithmetic are checked. Raw entry dispatches directly and supplies no
+CALL authority; it still needs an explicit exit syscall. Initial PFRAME admission
+is retargeted to that selected frame only while the core is unstarted, with no
+active frames, return tokens or events. This preserves frame accounting for a
+nonzero raw entry. The spawn wire ABI stays
+unchanged: the private exact-image selection overrides the initial PC only for its
+bound object. A selection cannot be replaced or silently retargeted.
+
+CS110 envelopes and linked receipts already record entry. The publication runner,
+stored-image launcher and restart bootstrap now accept bounded nonzero offsets;
+normal identity, current-authority, budget, freshness and final-admission checks
+remain mandatory. No persisted format is converted. This delivery does not touch
+installed selections, instance-02 identities, boot grants or retained journals.
+
+Native diagnostics exercise the actual Stage-3 compiler in both emission profiles
+and the actual guest linker source through a bounded host adapter. They check
+function/module permutations, exact entry rebasing, unchanged code positions,
+entry-symbol corruption, signature/definition failures, unresolved imports and
+output capacity. Host C is only a diagnostic harness. Real ABI-2 execution is
+confirmed separately by the laptop concurrent-service test.
+
+The laptop gate adds nonzero callable/raw startup and hostile-binding tests,
+actual publication/storage/reopen/launch and restart admission, Stage-3 execution
+sharing the p107 fixed point, and real ABI-2 compilation/execution through the
+concurrent service. Both compiler gates exercise both module orders and helper
+definitions before main. The previous reversed-module-order rejection
+is replaced by a successful exact-entry assertion. Historical HTTP source order
+and installed images are preserved.
+
+```bash
+cd /Users/enginatik/git/cee/anka
+bash scripts/check-anka110-main-entry.sh --rust
+CARGO_TARGET_DIR="$PWD/target/compiler-entry-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+Without `--rust`, the script runs only Python/native diagnostics and the actual
+Kleis gate. The supplied laptop log confirms both commands passed. TC-3 is
+accepted. TC-4 subscripting is next;
+unary minus, `>`/`>=`, richer diagnostics, library decomposition and durable
+source/build workflows retain their own contracts and acceptance work.

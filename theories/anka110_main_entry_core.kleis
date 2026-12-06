@@ -1,0 +1,35 @@
+// TC123: linker-selected main and exact-image startup. No new axioms.
+// Symbol resolution, manifest validation and signature checking are checked
+// inputs; this model does not prove a parser or authenticate supplied bytes.
+define en_u(n : ℕ) = bvconst(n,64)
+define en_yes() = en_u(0)=en_u(0)
+define en_no() = en_u(0)≠en_u(0)
+define en_geometry(entry : BitVec64, code : BitVec64) =
+    bvugt(code,en_u(0)) ∧ bvult(entry,code) ∧ bvand(entry,en_u(7))=en_u(0)
+define en_link(entry : BitVec64, code : BitVec64, definitions : BitVec64,
+               named_main : Bool, signature : Bool, manifest : Bool, exact_bytes : Bool) =
+    en_geometry(entry,code) ∧ definitions=en_u(1) ∧ named_main ∧ signature ∧ manifest ∧ exact_bytes
+// One already-resolved symbol is translated by its module base, without wrap.
+define en_rebase(base : BitVec64, local : BitVec64, size : BitVec64, total : BitVec64) =
+    bvule(base,total) ∧ bvule(size,bvsub(total,base)) ∧ bvult(local,size) ∧
+    en_geometry(bvadd(base,local),total)
+define en_binding(selected_object : BitVec64, object : BitVec64,
+                  selected_generation : BitVec64, generation : BitVec64,
+                  selected_entry : BitVec64, entry : BitVec64, sealed : Bool, geometry : Bool) =
+    selected_object=object ∧ selected_generation=generation ∧ selected_entry=entry ∧ sealed ∧ geometry
+// A callable launcher must CALL; a direct process entry receives no invented return authority.
+define en_start(bound : Bool, current_execution : Bool, callable : Bool, frame : Bool) =
+    bound ∧ current_execution ∧ (¬callable ∨ frame)
+define en_return_authority(started : Bool, callable : Bool) = started ∧ callable
+define en_install(empty : Bool, valid : Bool) = empty ∧ valid
+// CALL uses signed 22-bit word displacement; arithmetic is checked before encoding.
+define en_call(pc : BitVec64, target : BitVec64) =
+    bvand(pc,en_u(3))=en_u(0) ∧ bvand(target,en_u(3))=en_u(0) ∧
+    (if bvuge(target,pc) then bvult(bvsub(target,pc),en_u(8388608))
+     else bvule(bvsub(pc,target),en_u(8388608)))
+
+// Initial PFRAME must follow the selected raw entry, not the code mapping base.
+// No active frame, call token or event may be retargeted after execution starts.
+define en_raw_frame(initial : Bool, active : BitVec64, calls : BitVec64,
+                    events : BitVec64, target_frame : Bool) =
+    initial ∧ active=en_u(0) ∧ calls=en_u(0) ∧ events=en_u(0) ∧ target_frame

@@ -1,0 +1,205 @@
+import "anka110_main_entry_core.kleis"
+
+example "TC123-1 entry 0" {
+    assert(¬(en_geometry(en_u(0),en_u(1024))))
+}
+
+example "TC123-2 entry 8" {
+    assert(¬(en_geometry(en_u(8),en_u(1024))))
+}
+
+example "TC123-3 entry 256" {
+    assert(¬(en_geometry(en_u(256),en_u(1024))))
+}
+
+example "TC123-4 entry 1016" {
+    assert(¬(en_geometry(en_u(1016),en_u(1024))))
+}
+
+example "TC123-5 invalid entry 0 code 0" {
+    assert(¬(¬en_geometry(en_u(0),en_u(0))))
+}
+
+example "TC123-6 invalid entry 1024 code 1024" {
+    assert(¬(¬en_geometry(en_u(1024),en_u(1024))))
+}
+
+example "TC123-7 invalid entry 1025 code 1024" {
+    assert(¬(¬en_geometry(en_u(1025),en_u(1024))))
+}
+
+example "TC123-8 invalid entry 4 code 1024" {
+    assert(¬(¬en_geometry(en_u(4),en_u(1024))))
+}
+
+example "TC123-9 invalid entry 1 code 1024" {
+    assert(¬(¬en_geometry(en_u(1),en_u(1024))))
+}
+
+example "TC123-10 invalid entry 18446744073709551615 code 1024" {
+    assert(¬(¬en_geometry(bvsub(en_u(0),en_u(1)),en_u(1024))))
+}
+
+example "TC123-11 missing main" {
+    assert(¬(¬en_link(en_u(256),en_u(1024),en_u(0),en_yes(),en_yes(),en_yes(),en_yes())))
+}
+
+example "TC123-12 duplicate main" {
+    assert(¬(¬en_link(en_u(256),en_u(1024),en_u(2),en_yes(),en_yes(),en_yes(),en_yes())))
+}
+
+example "TC123-13 wrong name" {
+    assert(¬(¬en_link(en_u(256),en_u(1024),en_u(1),en_no(),en_yes(),en_yes(),en_yes())))
+}
+
+example "TC123-14 wrong signature" {
+    assert(¬(¬en_link(en_u(256),en_u(1024),en_u(1),en_yes(),en_no(),en_yes(),en_yes())))
+}
+
+example "TC123-15 bad manifest" {
+    assert(¬(¬en_link(en_u(256),en_u(1024),en_u(1),en_yes(),en_yes(),en_no(),en_yes())))
+}
+
+example "TC123-16 changed bytes" {
+    assert(¬(¬en_link(en_u(256),en_u(1024),en_u(1),en_yes(),en_yes(),en_yes(),en_no())))
+}
+
+example "TC123-17 valid selected main" {
+    assert(¬(en_link(en_u(256),en_u(1024),en_u(1),en_yes(),en_yes(),en_yes(),en_yes())))
+}
+
+example "TC123-18 library before main" {
+    assert(¬(en_rebase(en_u(256),en_u(32),en_u(128),en_u(384))))
+}
+
+example "TC123-19 main module first" {
+    assert(¬(en_rebase(en_u(0),en_u(32),en_u(128),en_u(384))))
+}
+
+example "TC123-20 local out of bounds" {
+    assert(¬(¬en_rebase(en_u(256),en_u(128),en_u(128),en_u(384))))
+}
+
+example "TC123-21 module overflow" {
+    assert(¬(¬en_rebase(bvsub(en_u(0),en_u(8)),en_u(16),en_u(24),en_u(1024))))
+}
+
+example "TC123-22 object substitution" {
+    assert(¬(¬en_binding(en_u(7),en_u(8),en_u(9),en_u(9),en_u(256),en_u(256),en_yes(),en_yes())))
+}
+
+example "TC123-23 generation substitution" {
+    assert(¬(¬en_binding(en_u(7),en_u(7),en_u(9),en_u(8),en_u(256),en_u(256),en_yes(),en_yes())))
+}
+
+example "TC123-24 entry substitution" {
+    assert(¬(¬en_binding(en_u(7),en_u(7),en_u(9),en_u(9),en_u(256),en_u(8),en_yes(),en_yes())))
+}
+
+example "TC123-25 unsealed image" {
+    assert(¬(¬en_binding(en_u(7),en_u(7),en_u(9),en_u(9),en_u(256),en_u(256),en_no(),en_yes())))
+}
+
+example "TC123-26 changed geometry" {
+    assert(¬(¬en_binding(en_u(7),en_u(7),en_u(9),en_u(9),en_u(256),en_u(256),en_yes(),en_no())))
+}
+
+example "TC123-27 exact binding" {
+    assert(¬(en_binding(en_u(7),en_u(7),en_u(9),en_u(9),en_u(256),en_u(256),en_yes(),en_yes())))
+}
+
+example "TC123-28 callable start" {
+    assert(¬(en_start(en_yes(),en_yes(),en_yes(),en_yes())))
+}
+
+example "TC123-29 raw start" {
+    assert(¬(en_start(en_yes(),en_yes(),en_no(),en_no())))
+}
+
+example "TC123-30 unbound denied" {
+    assert(¬(¬en_start(en_no(),en_yes(),en_yes(),en_yes())))
+}
+
+example "TC123-31 no authority denied" {
+    assert(¬(¬en_start(en_yes(),en_no(),en_yes(),en_yes())))
+}
+
+example "TC123-32 nonframe denied" {
+    assert(¬(¬en_start(en_yes(),en_yes(),en_yes(),en_no())))
+}
+
+example "TC123-33 direct no return authority" {
+    assert(¬(¬en_return_authority(en_yes(),en_no())))
+}
+
+example "TC123-34 CALL return authority" {
+    assert(¬(en_return_authority(en_yes(),en_yes())))
+}
+
+example "TC123-35 cannot replace selection" {
+    assert(¬(∀(valid : Bool). ¬en_install(en_no(),valid)))
+}
+
+example "TC123-36 invalid cannot select" {
+    assert(¬(∀(empty : Bool). ¬en_install(empty,en_no())))
+}
+
+example "TC123-37 CALL range 8388624 256" {
+    assert(¬(en_call(en_u(8388624),en_u(256))))
+}
+
+example "TC123-38 CALL range 0 8388604" {
+    assert(¬(en_call(en_u(0),en_u(8388604))))
+}
+
+example "TC123-39 CALL range 8388608 0" {
+    assert(¬(en_call(en_u(8388608),en_u(0))))
+}
+
+example "TC123-40 CALL range 0 8388608" {
+    assert(¬(¬en_call(en_u(0),en_u(8388608))))
+}
+
+example "TC123-41 CALL range 8388612 0" {
+    assert(¬(¬en_call(en_u(8388612),en_u(0))))
+}
+
+example "TC123-42 CALL range 1 8" {
+    assert(¬(¬en_call(en_u(1),en_u(8))))
+}
+
+example "TC123-43 CALL range 8 2" {
+    assert(¬(¬en_call(en_u(8),en_u(2))))
+}
+
+example "TC123-44 entry never outside code" {
+    assert(¬(∀(e : BitVec64,c : BitVec64). en_geometry(e,c) ⇒ bvult(e,c)))
+}
+
+example "TC123-45 rebase bounded" {
+    assert(¬(∀(b : BitVec64,l : BitVec64,s : BitVec64,t : BitVec64). en_rebase(b,l,s,t) ⇒ bvult(bvadd(b,l),t)))
+}
+
+example "TC123-46 unstarted raw frame" {
+    assert(¬(en_raw_frame(en_yes(),en_u(0),en_u(0),en_u(0),en_yes())))
+}
+
+example "TC123-47 already started" {
+    assert(¬(¬en_raw_frame(en_no(),en_u(0),en_u(0),en_u(0),en_yes())))
+}
+
+example "TC123-48 active frame" {
+    assert(¬(¬en_raw_frame(en_yes(),en_u(1),en_u(0),en_u(0),en_yes())))
+}
+
+example "TC123-49 existing call" {
+    assert(¬(¬en_raw_frame(en_yes(),en_u(0),en_u(1),en_u(0),en_yes())))
+}
+
+example "TC123-50 active event" {
+    assert(¬(¬en_raw_frame(en_yes(),en_u(0),en_u(0),en_u(1),en_yes())))
+}
+
+example "TC123-51 not a frame" {
+    assert(¬(¬en_raw_frame(en_yes(),en_u(0),en_u(0),en_u(0),en_no())))
+}

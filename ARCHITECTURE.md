@@ -1,6 +1,19 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic passed laptop acceptance; merge is not yet recorded.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is laptop accepted; merge is not yet recorded.**
+TC123 removes the application entry-zero restriction without rearranging code.
+Both compiler paths already emit function symbols; guest `ankald` selects `main`
+and the host checks that the selected address names the unique correctly typed
+export. The registry retains that address with the sealed artifact identity.
+Callable startup validates a frame boundary, CALLs the selected address and exits
+with its return value; direct process startup jumps to its selected entry without
+inventing return authority. Stored envelopes already encode entry offsets, so no
+format conversion or installed-state migration is required. The separate compiler
+tool ABI remains pinned to its two-pointer entry contract. See
+[TC123](DESIGN_NOTES.md#compiler-main-entry) for the accepted gate: 62 Python/native checks, 51 positive / 51 hostile
+Kleis results, all focused Rust gates and 2,226 full-suite passes (zero failed,
+22 ignored).
+
 CF119 provides accepted executable models for checked layout, protected-value
 copying and ABI compatibility. TC120 comments passed focused and full laptop
 acceptance (2,206 passed, zero failed, 22 ignored) and is merged.
@@ -19,7 +32,7 @@ The second laptop run passed the registry/configuration checks and compiled the
 logical probe, then exposed a direct-entry test using RET without a caller. The
 fixture now uses explicit SYS_EXIT. The final laptop run passed all 17 focused
 Rust checks and the full release suite: 2,218 passed, zero failed, 22 ignored
-(310.82s). TC-2 is accepted within this profile; merge is not yet recorded. Hosted C-application launchers separately provide a protected
+(310.82s). TC-2 is accepted within this profile; merge to main is confirmed by the developer. Hosted C-application launchers separately provide a protected
 CALL-to-main/return-to-exit path, so their accepted exit-42 results remain valid. See the
 [TC122 contract](DESIGN_NOTES.md#compiler-short-circuit).
 No installed runtime is replaced. See the
@@ -4777,9 +4790,10 @@ validation; all existing access checks remain current. Fixed capacity and the
 boundary field remain charged. This removes reserved-table-size work from the
 ordinary translation path, which became costly in the larger compiler profile.
 DN-71 records the HTTP timeout and subsequent successful 21.83-second guest
-compilation. The protected application entry contract still requires exported
+compilation. At that checkpoint the protected application entry contract required exported
 `int main()` at code offset zero: the HTTP source declares helpers, defines main
-first, then defines helpers. The subsequent local run compiled in 22.47 seconds and passed linking. HTTP
+first, then defines helpers. TC123 now carries the linker-selected entry through
+publication and launch; its laptop acceptance passed on 2026-12-06. The subsequent local run compiled in 22.47 seconds and passed linking. HTTP
 execution subsequently passed after correcting its read-loop condition
 to the supported scalar bitwise conjunction of parenthesized comparisons. At
 that checkpoint CC2 did not implement C short-circuit logical operators.

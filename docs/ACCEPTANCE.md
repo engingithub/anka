@@ -4,6 +4,43 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="compiler-main-entry"></a>
+## TC123 / TC-3 main entry — laptop accepted, 2026-12-06
+
+TC122 is accepted and merged by developer confirmation (2026-12-06). TC123
+removes the application entry-zero restriction in the common linker, publication
+and launch path used by both compilers. It retains symbol/signature validation,
+exact-image binding and distinct raw versus callable entry policies.
+
+| TC123 laptop evidence | Result |
+|---|---|
+| Actual Kleis/Z3 | 51 positive witnesses; 51/51 explicit hostile disproofs |
+| Python gate-runner checks | 19 passed; mocked solver output tests the runner only |
+| Native comment/table/logical regressions | 15 + 10 + 11 passed |
+| Actual compiler/linker native entry diagnostics | 7 passed |
+| Rust compilation and focused startup/storage tests | Passed: `tc123_` 8; linker 27 (1 ignored); application entry 9; stored launch 7; restart 6. Filters overlap; counts are not additive. |
+| Both compiler paths, fixed point, module order and concurrent service | Passed: `p107` and explicitly selected ignored `c5_service_real_concurrent_rebuild`, one each |
+| Full release library suite | 2,226 passed; zero failed; 22 ignored; 311.79s |
+
+The supplied laptop log confirms `bash scripts/check-anka110-main-entry.sh --rust`
+and the full release library suite with
+`CARGO_TARGET_DIR="$PWD/target/compiler-entry-build"` passed. No Rust build or
+test was run in the delivery environment. Native diagnostics and real VM/Fabric
+execution are separate evidence; both passed. Merge is not yet recorded.
+
+CC2_0 remains 182,264 code/backing bytes. CC2_1 and CC2_2 remain byte-identical
+at 207,632 code/backing bytes with entry 204,736. The protected ABI-2 producer
+remains 431,808 code / 636,576 backing bytes with entry zero. Stage-3 and
+ABI-2 service tests exercised helpers before main and both module orders.
+Publication/storage/reopen/launch and restart admission also passed.
+
+This accepts TC-3 within its application-entry scope, including distinct direct
+and CALL-based startup. It adds no argc/argv ABI, constructors or general C
+runtime initialization. Installed hosted images, identities and boot grants are
+unchanged; no new live hosted boot acceptance is claimed. The 2,218-pass result
+below remains the historical TC122 record.
+See [TC123 design and boundaries](../DESIGN_NOTES.md#compiler-main-entry).
+
 <a id="compiler-short-circuit"></a>
 ## TC122 / TC-2 logical operators — laptop accepted, 2026-12-06
 
@@ -37,8 +74,8 @@ are documented in [TC122](../DESIGN_NOTES.md#compiler-short-circuit).
 Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
 Preserve the installed hosted binaries and earlier accepted/failed-run journals.
-TC-2 is closed within its documented profile; merge is not yet recorded.
-TC-3 through TC-6 remain unimplemented.
+TC-2 is closed within its documented profile; merge to main is confirmed by the developer.
+TC-3 is laptop accepted by TC123; TC-4 through TC-6 remain unimplemented.
 
 ### First TC122 laptop run: frame-pressure failure retained
 

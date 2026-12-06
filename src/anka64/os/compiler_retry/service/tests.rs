@@ -63,7 +63,7 @@ fn c5_service_real_concurrent_rebuild() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
     let a=s.submit(&bundle(b"int main(){return 0;}"),0x40000,512,&exec,&auth).unwrap();
-    let b=s.submit(&bundle(b"/* TC120 */int/**/main(){// service source\nreturn (1||0&&0)*42;}"),0x40000,WORK,&exec,&auth).unwrap();
+    let b=s.submit(&bundle(b"/* TC120 */int helper(){return 42;}int/**/main(){// service source\nreturn (1||0&&0)*helper();}"),0x40000,WORK,&exec,&auth).unwrap();
     let aj=s.jobs[a.slot].as_ref().unwrap();let ap=aj.process;let old=aj.old;
     let aheap=s.kernel.fabric.diagnostic_heap_extents(old.0);
     let astack=stack(&s,ap);let bp=s.jobs[b.slot].as_ref().unwrap().process;let bstack=stack(&s,bp);
@@ -97,12 +97,32 @@ fn c5_service_real_concurrent_rebuild() {
     }
     assert!(s.kernel.fabric.authenticate_heap_token(old.0,old.1,old.2).is_err());
     eprintln!("C5 ordinary service: concurrent B/C, A exhaustion, same backing reuse, stale aliases, receipts and exits 42/70 passed");
+    // TC123: real ABI-2 modules with a library before main in either link order.
+    let library=s.submit(&bundle(b"int library(){return 40;}"),0x40000,WORK,&exec,&auth).unwrap();
+    let application=s.submit(&bundle(b"int library();int decoy(){return 99;}int main(){return library()+2;}"),
+        0x40000,WORK,&exec,&auth).unwrap();
+    let start=std::time::Instant::now();let mut modules=[None,None];
+    while modules.iter().any(Option::is_none) {
+        assert!(start.elapsed().as_secs()<1200,"TC123 service module timeout");
+        for (i,h) in [library,application].into_iter().enumerate() {
+            if modules[i].is_none() {modules[i]=s.poll(h,&exec,&auth).unwrap();}
+        }
+    }
+    let [library,application]=modules.map(Option::unwrap);
+    for order in [[library,application],[application,library]] {
+        let linked=s.link(&order,&exec,&auth).unwrap();
+        assert!(s.kernel.linked_compiler_receipt(linked).unwrap().image.entry>0);
+        for _ in 0..2 {
+            assert_eq!(s.run(linked,&exec,|bytes|{assert!(bytes.is_empty());Ok(())}).unwrap(),ProcessResult::Exited(42));
+        }
+    }
+    eprintln!("TC123: real ABI-2 service compilation, both module orders and repeated callable execution passed");
 }
 
 #[test]
 fn c5_http_source_places_main_before_helpers() {
-    // Fixture guard: declarations may precede main, definitions may not.
-    // The real guest-link witness checks the emitted entry contract.
+    // Preserve the historical HTTP fixture layout. TC123 permits helpers before
+    // main; this fixture need not be reordered to exercise that separate gate.
     let source=include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/services/net/httpd_protected.c"));
     let first_definition=source.lines().find(|line|line.contains('{')).unwrap();
     assert_eq!(first_definition.trim(),"int main() {");
@@ -115,7 +135,8 @@ fn c5_http_source_places_main_before_helpers() {
 #[test]
 fn c5_http_read_loop_uses_supported_scalar_conjunction() {
     let source=include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/services/net/httpd_protected.c"));
-    // CC2 has bitwise &, not C short-circuit &&. Keep both comparisons
+    // Preserve the accepted HTTP source. CC2 now supports short-circuit logic,
+    // but this fixture intentionally retains bitwise &. Keep both comparisons
     // parenthesized so & receives scalar 0/1 results, never an address.
     assert!(source.contains("while ((used<1024) & (done==0))"));
     assert!(!source.contains("&&") && !source.contains("||"));

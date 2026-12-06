@@ -288,3 +288,29 @@ fn c35_capture_charges_and_retains_the_exact_typed_trailer() {
     assert!(!AomModule::parse(output.bytes()).unwrap().interface.is_empty());
     drop(output);assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
 }
+
+
+/// Two protected functions: a decoy at zero, main at 32. Test-only AOM fixture.
+pub(crate) fn tc123_nonzero_main_aom()->Vec<u8> {
+    let mut a=Asm64::new();
+    for (index,value) in [(0,99),(1,42)] {
+        a.pframe(index);a.nop();a.movi(0,value);a.nop();
+        a.punframe();a.nop();a.ret();a.nop();
+    }
+    let code=a.to_bytes();let code_size=code.len()as u64;
+    let metadata:Vec<u8>=[1345400887u64,2,code_size,2,0,32,16,0,32,64,16,0]
+        .into_iter().flat_map(u64::to_le_bytes).collect();
+    let rodata=AOM_HEADER_SIZE+code_size;let symbol_start=rodata+metadata.len()as u64;
+    let total=symbol_start+2*AOM_SYMBOL_SIZE;
+    let mut bytes=AOM_MAGIC.to_vec();
+    for word in [1,AOM_HEADER_SIZE,total,AOM_HEADER_SIZE,code_size,8,rodata,metadata.len()as u64,
+        8,symbol_start,2,total,0] {bytes.extend(word.to_le_bytes());}
+    bytes.extend(code);bytes.extend(metadata);
+    for (name,entry) in [(b"fake",0u64),(b"main",32u64)] {
+        bytes.extend(4u64.to_le_bytes());bytes.extend(name);bytes.extend([0;60]);
+        for word in [AOM_BINDING_EXPORT,AOM_SYMBOL_FUNCTION,AOM_SECTION_CODE,entry,0,1,0,0,0,0,0] {
+            bytes.extend(word.to_le_bytes());
+        }
+    }
+    ValidatedPointerModule::from_aom(&bytes).unwrap();bytes
+}

@@ -15,9 +15,16 @@ both compiler paths implement `&&`/`||`; 53 Python/native checks and 53 positive
 53 explicit hostile Kleis results passed. The final laptop run also passed 17
 focused Rust tests, real guest/fixed-point/workspace/service checks and the full
 release suite (2,218 passed, zero failed, 22 ignored; 310.82s). TC-2 is accepted;
-merge is not yet recorded. The repairs reduce recursive frame usage, add explicit
+merge to main is confirmed by the developer. The repairs reduce recursive frame usage, add explicit
 bounded registry configuration and correct standalone probe exits. No installed
 hosted runtime is replaced.
+TC123 implements source/module-order-independent application entry in the common
+linker and runners used by both compiler paths. It has passed formal/native
+checks and all focused Rust gates, including both compiler paths, service,
+storage and restart. The full release suite passed 2,226 tests, zero failed,
+22 ignored (311.79s). TC-3 is accepted; merge is not yet recorded.
+Source definitions and linked code stay
+in their original order; the selected `main` offset is retained and checked.
 Compiler construction is a build operation; running the compiler as a guest after
 system boot is an ordinary application launch.
 

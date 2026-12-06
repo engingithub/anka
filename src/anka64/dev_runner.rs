@@ -290,6 +290,7 @@ fn validate_artifact_geometry(
         .ok_or(DevelopmentRunError::Artifact(DevelopmentShellError::ArtifactObjectMissing))?;
 
     if object.size != artifact.logical_size
+        || artifact.entry >= artifact.code_size || artifact.entry % 4 != 0
         || artifact.code_size == 0
         || artifact.code_size > artifact.logical_size
     {
@@ -611,9 +612,14 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     let mut kernel = Kernel::new(owned_fabric);
     kernel.next_phys = kernel_phys_base;
 
-    if callable_entry && (artifact.lit_start!=artifact.code_size ||
+    let entry_selection = if callable_entry {
         kernel.select_callable_application_entry(artifact.key.object,artifact.key.generation,
-            artifact.code_size,artifact.logical_size).is_err()) {
+            artifact.code_size,artifact.logical_size,artifact.entry)
+    } else if artifact.entry != 0 {
+        kernel.select_direct_application_entry(artifact.key.object,artifact.key.generation,
+            artifact.code_size,artifact.logical_size,artifact.lit_start,artifact.entry)
+    } else { Ok(()) };
+    if (callable_entry && artifact.lit_start!=artifact.code_size) || entry_selection.is_err() {
         teardown_sealed_transient(&mut kernel.fabric,placement,control_obj);
         teardown_sealed_transient(&mut kernel.fabric,placement,supervisor_obj);
         *fabric=kernel.into_fabric();

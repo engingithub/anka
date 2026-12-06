@@ -91,3 +91,17 @@ fn rr110_shared_launch_cannot_substitute_a_different_read_lane(){
     assert!(view.launch_shared(&lane,0,DevelopmentRunConfig::default()).is_err());
     assert_eq!(charge(&k),before);assert_eq!(k.stored_launch_revision(),0);
 }
+
+
+#[test]
+fn tc123_restart_accepts_bound_nonzero_bootstrap_without_compiler_receipts() {
+    let(k,_,_t,mut store,p)=super::launch::tc123_returning();drop(k);
+    let bytes=Arc::new(p.bytes);let manifest=p.manifest;
+    let lane=Arc::new(Mutex::new(Authority::new(BootPolicy::new(manifest,bytes.clone(),manifest,bytes))));
+    let mut head=initial(manifest.artifact);let r=request(&head.state,72);
+    lane.lock().unwrap().reserve(&mut head,r).unwrap();
+    let mut guest=RestartGuest::open(&mut head,r,&mut store,manifest,caller(),read_limits(),lane.clone()).unwrap();
+    assert_eq!(guest.identity().bootstrap,manifest);
+    assert_eq!(guest.test_kernel().compiler_publication_epoch(),0);
+    assert_eq!(guest.launch_revision(),0);
+}

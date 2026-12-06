@@ -84,7 +84,7 @@ impl Kernel {
         let image=record.image.as_ref().ok_or(CompilerLinkError::Binding)?;
         let profile=record.profile;
         let limit=match profile {ApplicationLinkProfile::Standard=>0x100000,ApplicationLinkProfile::Large=>0x200000};
-        if image.entry!=0 || image.code_size==0 || image.lit_start!=image.code_size
+        if image.entry>=image.code_size || image.entry%8!=0 || image.code_size==0 || image.lit_start!=image.code_size
             || image.lit_start>=image.bytes.len() as u64 || image.bytes.len() as u64>limit {
             return Err(CompilerLinkError::Binding);
         }

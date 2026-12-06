@@ -148,10 +148,16 @@ entry mismatch: the raw runner had no caller for `main` to return to. The new
 standalone probes now use explicit exit syscalls on every path. The final laptop
 run passed all 17 focused Rust tests, real fixed-point/guest/workspace/service
 checks and the full release library suite: **2,218 passed, zero failed, 22 ignored**
-in 310.82s. TC-2 is accepted; merge is not yet recorded. The installed hosted
+in 310.82s. TC-2 is accepted; merge to main is confirmed by the developer. The installed hosted
 runtime and boot permission are unchanged.
-The [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) retains TC-3 through
-TC-6 and the later library/storage work. Binary distribution and
+[TC123 / TC-3 entry selection](DESIGN_NOTES.md#compiler-main-entry):
+helpers may precede `main`, and its module may occur later in link order. The
+checked entry survives publication, stored-image retrieval and startup. Formal
+and native checks, both real compiler paths, fixed point, service, storage and
+restart gates passed on the laptop. The full release suite passed **2,226 tests,
+zero failed, 22 ignored** (311.79s). TC-3 is accepted; merge is not yet recorded.
+Next is TC-4 array subscripting. The [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) retains
+TC-4 through TC-6 and the later library/storage work. Binary distribution and
 provider service management should make the hosted user workflow simpler. File
 CRUD, threads/SMP, remote TLS storage and native FPGA boot retain separate
 contracts and validation work. See [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).

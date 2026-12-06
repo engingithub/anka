@@ -7,6 +7,9 @@ fn returning()->(Kernel,u64,Temp,ArtifactStore,ReadPolicy) {returning_with_paddi
 fn returning_with_padding(slots:usize)->(Kernel,u64,Temp,ArtifactStore,ReadPolicy) {
     let mut bytes=aom(false,slots);let mut asm=crate::anka64::isa::Asm64::new();asm.movi(0,42);asm.nop();
     bytes[120..128].copy_from_slice(&asm.to_bytes());
+    returning_bytes(bytes)
+}
+fn returning_bytes(bytes:Vec<u8>)->(Kernel,u64,Temp,ArtifactStore,ReadPolicy) {
     let(mut k,m)=fixture_bytes(bytes);
     let epoch=link(&mut k,m).publish(m,Some(&RebuildPublicationAuthority::provision())).unwrap();
     let(t,mut s)=store();k.persist_linked_compiler_publication(epoch,&mut s,caller(),91,7,&mut Policy::default()).unwrap();
@@ -133,4 +136,29 @@ fn sr110_live_kernel_run_timeout_keeps_consumed_challenge_and_allows_fresh_c() {
     let view=k.retrieve_stored_compiler_image(&mut s,p.manifest,caller(),read_limits(),&mut p).unwrap();
     let run=view.launch(&policy,1,config()).unwrap();assert_eq!(run.execution().child_result,ProcessResult::Exited(42));drop(run);
     assert_eq!(k.stored_launch_revision(),2);assert_eq!(charge(&k),before);
+}
+
+
+pub(super) fn tc123_returning()->(Kernel,u64,Temp,ArtifactStore,ReadPolicy) {
+    returning_bytes(crate::anka64::os::compiler_retry::capture::tests::tc123_nonzero_main_aom())
+}
+#[test]
+fn tc123_nonzero_main_survives_publication_storage_reopen_and_fresh_launch() {
+    let(mut k,e,t,s,mut p)=tc123_returning();
+    assert_eq!(k.linked_compiler_receipt(e).unwrap().image.entry,32);
+    let bytes=fs::read(t.0.join("artifact.bytes")).unwrap();
+    assert_eq!(word(&bytes,9),32);drop(s);
+    let mut s=ArtifactStore::open(&t.0,10,20,2,limits()).unwrap();
+    let before=charge(&k);
+    let policy=Mutex::new(ExecutePolicy::new(p.manifest,p.bytes.clone(),7));
+    for revision in 0..2 {
+        policy.lock().unwrap().challenge=7+revision;
+        let view=k.retrieve_stored_compiler_image(&mut s,p.manifest,caller(),read_limits(),&mut p).unwrap();
+        assert_eq!(view.envelope().unwrap().entry(),32);
+        let run=view.launch(&policy,revision,config()).unwrap();
+        assert_eq!(run.execution().child_result,ProcessResult::Exited(42));drop(run);
+        assert_eq!(charge(&k),before);
+    }
+    assert_eq!(fs::read(t.0.join("artifact.bytes")).unwrap(),bytes);
+    assert_eq!(k.compiler_publication_epoch(),e);
 }

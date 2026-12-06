@@ -173,7 +173,7 @@ impl<P:RestartEvidence+'static> RestartGuest<P> {
         let mut view=view;
         let e=view.envelope().map_err(err)?;
         let limit=if manifest.profile==1{0x100000}else{0x200000};
-        if e.entry()!=0 || e.code_size()!=e.literal_start() || e.literal_start()>=e.image().len()as u64 || e.image().len()>limit {
+        if e.entry()>=e.code_size() || e.entry()%8!=0 || e.code_size()!=e.literal_start() || e.literal_start()>=e.image().len()as u64 || e.image().len()>limit {
             return Err("bootstrap executable geometry".into())
         }
         // Move charged immutable custody, never a compiler publication receipt.

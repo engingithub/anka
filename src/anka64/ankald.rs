@@ -585,7 +585,8 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
 
     let (code_size, metadata_size, frame_count) = protected_geometry(inputs, profile)?;
     let reject = || AnkaldError::InvalidProtectedResult;
-    if image.code_size != code_size || image.lit_start != code_size || image.entry != 0
+    if image.code_size != code_size || image.lit_start != code_size || image.entry >= code_size || image.entry % 8 != 0
+        || (profile == LinkProfile::CompilerAbi2 && image.entry != 0)
         || image.bytes.len() as u64 != code_size + metadata_size || image.process_slots_observed != 1 {
         return Err(reject());
     }
@@ -605,7 +606,7 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
         }
         base += input.module().code.len() as u64;
     }
-    let entry = exports_at.get(&0).ok_or_else(reject)?;
+    let entry = exports_at.get(&image.entry).ok_or_else(reject)?;
     if entry.name != "main" || entry.return_type != 1 || entry.parameter_types != profile.entry_parameters() {
         return Err(reject());
     }

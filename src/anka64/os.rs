@@ -1063,7 +1063,7 @@ impl DeviceRegistry {
 
 pub struct Kernel {
     socket_endpoint: Option<typed_socket::Endpoint>,
-    callable_application_entry: Option<application_entry::CallableApplicationEntry>,
+    application_entry_binding: Option<application_entry::ApplicationEntry>,
     compiler_jobs: compiler_retry::jobs::CompilerJobs,
     compiler_admission: Option<compiler_retry::admission::CompilerAdmission>,
     compiler_inputs: compiler_retry::inputs::CompilerInputs,
@@ -1121,7 +1121,7 @@ impl Kernel {
     pub fn new(fabric: Fabric) -> Self {
         Self {
             socket_endpoint: None,
-            callable_application_entry: None,
+            application_entry_binding: None,
             compiler_jobs: Default::default(),
             compiler_admission: None,
             compiler_inputs: Default::default(),
@@ -1333,7 +1333,7 @@ impl Kernel {
         layout: &ProcessLayout,
         initial_maps: &[InitialMap],
     ) -> ProcessKey {
-        let startup=self.callable_application_startup(desc,layout);
+        let startup=self.selected_application_startup(desc,layout);
         // --- Stack: alloc extent (recycled or bump), create object ---
         let stack_extent = self.alloc_stack_extent(layout.stack_size);
         let stack_obj = self.fabric.alloc_object(
@@ -1349,7 +1349,7 @@ impl Kernel {
 
         let mut handler = Asm64::new();
         handler.halt();
-        if let Ok(Some((_,bytes)))=&startup {
+        if let Ok(Some((_,Some(bytes))))=&startup {
             // Trap vector remains HALT. The separately selected C entry starts
             // at +16 and mints return authority by executing an ordinary CALL.
             handler.nop();handler.nop();handler.nop();
@@ -1401,9 +1401,13 @@ impl Kernel {
                 self.fabric.register_agent(agent,AgentKind::Cpu(CoreId(agent.0)),dom);
                 core.admit_pointer_program(&mut self.fabric,program,layout.code_vaddr,
                     layout.stack_vaddr,layout.stack_vaddr+layout.stack_size).map_err(|_| ())?;
-                if let Ok(Some((pc,_)))=&startup {core.pc=*pc;}
-            } else if startup.as_ref().ok().is_some_and(|s|s.is_some()) {
-                return Err(());
+                if let Ok(Some((pc,launcher)))=&startup {
+                    if launcher.is_some() {core.pc=*pc;}
+                    else {core.select_pointer_process_entry(&self.fabric,*pc).map_err(|_|())?;}
+                }
+            } else if let Ok(Some((pc,launcher)))=&startup {
+                if launcher.is_some() { return Err(()); }
+                core.pc=*pc;
             }
             Ok(())
         })();
