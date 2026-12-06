@@ -90,3 +90,12 @@ constitute whole-machine boot acceptance.
 The current hosted boot integration and remaining acceptance are tracked in
 [the complete boot path](../../SETUP.md#hosted-boot-critical-path);
 this directory does not supply enrollment or boot authority.
+
+### Process exit versus function return
+
+The boot/restart references to **exit 42** describe a process status. Hosted
+C-application launches use a validated CALL-to-main launcher that invokes
+`SYS_EXIT` with main's returned value. Raw process-entry probes have no caller;
+use `syscall(0, status, 0, 0)` to finish them. A bare `return 42` at raw entry
+would attempt RET without return authority. Called helper functions retain
+ordinary C returns. Compiler acceptance must test the selected entry contract.

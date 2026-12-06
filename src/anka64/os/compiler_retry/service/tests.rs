@@ -63,7 +63,7 @@ fn c5_service_real_concurrent_rebuild() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
     let a=s.submit(&bundle(b"int main(){return 0;}"),0x40000,512,&exec,&auth).unwrap();
-    let b=s.submit(&bundle(b"/* TC120 */int/**/main(){// service source\nreturn 42;}"),0x40000,WORK,&exec,&auth).unwrap();
+    let b=s.submit(&bundle(b"/* TC120 */int/**/main(){// service source\nreturn (1||0&&0)*42;}"),0x40000,WORK,&exec,&auth).unwrap();
     let aj=s.jobs[a.slot].as_ref().unwrap();let ap=aj.process;let old=aj.old;
     let aheap=s.kernel.fabric.diagnostic_heap_extents(old.0);
     let astack=stack(&s,ap);let bp=s.jobs[b.slot].as_ref().unwrap().process;let bstack=stack(&s,bp);
@@ -261,4 +261,17 @@ fn s2_real_socket_http() {
         assert!(s.kernel.linked_compiler_receipt(linked).is_ok());
     }
     eprintln!("S2 passed: protected CC2 HTTP, split header before FIN, exact wire response across short sends, truncated FIN and full prefix");
+}
+
+#[test]
+fn tc122_service_registry_configuration_is_charged_before_admission() {
+    let (default, _, _) = realm().unwrap();
+    let registry = CompilerRegistryConfig::new(40960,8192,536870912).unwrap();
+    let (larger, _, _) = realm_with_registry(registry).unwrap();
+    assert!(larger.fabric.scoped_pointers.fixed_metadata_bytes()
+        > default.fabric.scoped_pointers.fixed_metadata_bytes());
+    assert!(larger.fabric.scoped_pointers.total_reserved_bytes()
+        >= 70*1024*1024 + larger.fabric.scoped_pointers.fixed_metadata_bytes());
+    assert!(realm_with_registry(CompilerRegistryConfig::application()).is_err());
+    assert!(realm_with_registry(CompilerRegistryConfig::new(40960,8192,1).unwrap()).is_err());
 }

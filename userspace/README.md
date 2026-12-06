@@ -4,11 +4,20 @@
 
 CF119 is accepted and merged. TC120 block/line comments passed laptop acceptance,
 including the real fixed point and full release suite (2,206 passed, zero failed,
-22 ignored); its merge is not recorded. Current work is
+22 ignored) and is merged. Accepted and merged
+compiler construction uses
 [BT121 compiler-build table capacity](../DESIGN_NOTES.md#compiler-bootstrap-capacity),
 with no active legacy layout fallback. Laptop formal/native, fixed-point and
 protected-service acceptance passed, with 33 focused Rust tests and a full suite
-of 2,213 passed, zero failed and 22 ignored. BT121 merge is not yet recorded. No installed hosted runtime is replaced.
+of 2,213 passed, zero failed and 22 ignored. The developer confirmed TC120 and
+BT121 merged. [TC122 short-circuit logic](../DESIGN_NOTES.md#compiler-short-circuit):
+both compiler paths implement `&&`/`||`; 53 Python/native checks and 53 positive /
+53 explicit hostile Kleis results passed. The final laptop run also passed 17
+focused Rust tests, real guest/fixed-point/workspace/service checks and the full
+release suite (2,218 passed, zero failed, 22 ignored; 310.82s). TC-2 is accepted;
+merge is not yet recorded. The repairs reduce recursive frame usage, add explicit
+bounded registry configuration and correct standalone probe exits. No installed
+hosted runtime is replaced.
 Compiler construction is a build operation; running the compiler as a guest after
 system boot is an ordinary application launch.
 
@@ -111,6 +120,11 @@ SU115–HB117 now connects live enrollment and the ordinary hosted boot command.
 The implementation is merged after laptop regression acceptance; the real public
 boot, fresh-process restart and revocation run is the immediate completion gate.
 [Current evidence](../docs/ACCEPTANCE.md#hb117-live-accepted) records the distinction.
+
+An exit status of 42 is the acceptance probe's result. The hosted callable-entry
+launcher supplies a protected CALL to `main` and converts its return value to
+`SYS_EXIT`. Direct process-entry probes instead use an explicit exit syscall;
+ordinary helper functions still return to their callers.
 
 The initial selected guest must exit 42 after a precompiled bootstrap downloads
 it through the real typed-socket/NIC/TCP/file path into Kernel-accounted storage.

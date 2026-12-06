@@ -48,15 +48,19 @@ impl Fabric {
     /// Explicit software application profile. Runtime/loader objects live outside
     /// this pool; physical_high_watermark also includes it. Policy, not a C limit.
     pub(crate) fn with_application_heap(mem_size: usize) -> Result<Self, HeapError> {
+        Self::with_application_heap_registry(mem_size, RegistryLimits {
+            slots: 4096, scopes: 4096, owners: 64, cleanup: 512,
+            global_bytes: 64 * 1024 * 1024,
+        })
+    }
+    /// Trusted caller selects a bounded registry before any heap or frame exists.
+    /// The existing allocator validates and charges actual retained capacities.
+    pub(crate) fn with_application_heap_registry(mem_size: usize, registry: RegistryLimits)
+        -> Result<Self, HeapError>
+    {
         Self::with_private_heap_cpu_work(
             mem_size,
-            RegistryLimits {
-                slots: 4096,
-                scopes: 4096,
-                owners: 64,
-                cleanup: 512,
-                global_bytes: 64 * 1024 * 1024,
-            },
+            registry,
             HeapPlacementLimits {
                 physical_pool: PhysicalExtent {
                     base: 0x800000,

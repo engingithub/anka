@@ -7,13 +7,16 @@ use super::publication::{PublicationInputs,publication_profile};
 use crate::anka64::{ankald,cc2_fixed_point,compiler_adapter,dev_runner,source_bundle};
 use crate::anka64::compiler_adapter::resources::{CompilerResourceBindings,CompilerReplyContext,OutputGrowthSupport,OutputRetryPolicy};
 use crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory;
-use crate::anka64::scoped_pointers::heap::{RegistryLimits,HeapPlacementLimits,HostStorageReservation};
+use crate::anka64::scoped_pointers::heap::{HeapPlacementLimits,HostStorageReservation};
+#[cfg(test)]
+use crate::anka64::scoped_pointers::heap::RegistryLimits;
 use crate::anka64::placement::{PhysicalExtent,VirtualExtent};
 use crate::anka64::fabric::HeapWorkLimits;
 use crate::anka64::dev_runner::DeveloperExecutionAuthority;
 use crate::anka64::compiler_adapter::RebuildPublicationAuthority;
 use crate::anka64::ankald::LinkedArtifactKey;
 fn error(e:impl std::fmt::Debug)->String {format!("{e:?}")}
+use super::registry_config::CompilerRegistryConfig;
 const POOL_START:u64=0x400000;
 const POOL_END:u64=0x1000000;
 const MAX_OBJECTS:u32=256;
@@ -37,9 +40,17 @@ pub(crate) struct RebuildService {
 impl RebuildService {
     pub(crate) fn new(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority)->Result<Self,String> {
+        let registry = CompilerRegistryConfig::service();
+        #[cfg(test)]
+        let registry = registry.with_test_overrides("ANKA_SERVICE_REGISTRY")?;
+        Self::new_with_registry(lineage, authority, registry)
+    }
+    pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+        authority: &DeveloperExecutionAuthority, registry: CompilerRegistryConfig) -> Result<Self, String> {
+        let registry = registry.validate_service()?;
         let image=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
-        let (mut k,storage,identity)=realm()?;
+        let (mut k,storage,identity)=realm_with_registry(registry)?;
         let compiler=k.configure_compiler_admission(&image,0x10000,2,Some(authority)).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
         let mut cursor=POOL_START;let mut objects=0;
@@ -182,12 +193,16 @@ impl RebuildService {
 }
 // Fresh accounted custodian only; no compiler, linker, or guest code runs here.
 pub(crate) fn realm()->Result<(Kernel,HostStorageReservation,u64),String> {
+    realm_with_registry(CompilerRegistryConfig::service())
+}
+pub(crate) fn realm_with_registry(registry: CompilerRegistryConfig)
+    -> Result<(Kernel,HostStorageReservation,u64),String> {
+        let registry = registry.validate_service()?;
         let fabric=Fabric::with_private_heap_cpu_work(0x4000000,
             // Two CPU-only jobs each have a bounded local-frame allowance.
             // Heap identities retain 4096 slots of headroom. with_limits charges
             // the actual retained table capacities before either job is admitted.
-            RegistryLimits{slots:2*super::admission::COMPILER_LOCAL_LIMIT+4096,
-                scopes:4096,owners:64,cleanup:512,global_bytes:0x20000000},
+            registry.limits(),
             HeapPlacementLimits{physical_pool:PhysicalExtent{base:0x1000000,size:0x2000000},physical_claims:512,
                 virtual_window:VirtualExtent{base:0x40000000,size:0x2000000},per_owner_claims:128},
             1,HeapWorkLimits{tickets:16,requests:16}).map_err(error)?;

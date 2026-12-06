@@ -1,13 +1,27 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot and CF119 merged; TC120 laptop accepted; BT121 laptop accepted, merge not recorded.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic passed laptop acceptance; merge is not yet recorded.**
 CF119 provides accepted executable models for checked layout, protected-value
 copying and ABI compatibility. TC120 comments passed focused and full laptop
-acceptance (2,206 passed, zero failed, 22 ignored); its merge is not recorded.
+acceptance (2,206 passed, zero failed, 22 ignored) and is merged.
 BT121 replaces the active compiler-build table layout with explicit bounded
 storage. Its laptop gate passed 33 focused Rust tests, including the real fixed
 point and protected service; the full suite passed 2,213 tests (zero failed,
-22 ignored).
+22 ignored). The developer confirmed TC120 and BT121 merged to main.
+TC122 adds adjacent `&&`/`||` tokens and checked conditional branches to both
+compiler paths. Scalar/pointer truth becomes integer 0/1; the right operand is
+compiled and type-checked but executes only when required. Protected pointer
+truth inspects both lanes without dereferencing or granting authority. Existing
+bitwise operations stay eager. The first laptop run reached the fixed point but exhausted registry slots
+in the recursive compiler. The repair reduces that parser frame and exposes
+bounded registry slots/scopes/storage configuration before realm creation.
+The second laptop run passed the registry/configuration checks and compiled the
+logical probe, then exposed a direct-entry test using RET without a caller. The
+fixture now uses explicit SYS_EXIT. The final laptop run passed all 17 focused
+Rust checks and the full release suite: 2,218 passed, zero failed, 22 ignored
+(310.82s). TC-2 is accepted within this profile; merge is not yet recorded. Hosted C-application launchers separately provide a protected
+CALL-to-main/return-to-exit path, so their accepted exit-42 results remain valid. See the
+[TC122 contract](DESIGN_NOTES.md#compiler-short-circuit).
 No installed runtime is replaced. See the
 [compiler evolution plan](DESIGN_NOTES.md#compiler-evolution-plan).
 The observation-repair candidate passed all laptop Python suites, 2,202 release
@@ -329,7 +343,7 @@ Multiple CPU cores and DMA agents share the capability fabric.  The consistency 
 
 ### Stage 15 — Guest compiler (Phase 6A–6B.4)
 
-The host compiler compiled user programs to machine code entirely within Anka64.  `int main() { return 42; }` was compiled and executed as a guest process.  The compiler grew through variables, if/else, while, user-defined functions, parameter ABI, recursion, and factorial.
+The host compiler compiled user programs to machine code entirely within Anka64.  `int main() { return 42; }` was compiled and executed as a guest process.  The compiler grew through variables, if/else, while, user-defined functions, parameter ABI, recursion, and factorial. This is historical compiler/launcher evidence; the current raw process-entry runner requires an explicit exit syscall. Callable C-application runners supply their own protected CALL-to-main and exit launcher.
 
 ### Stage 16 — Canonical compiler source (Phase 6B.5.0)
 
@@ -4767,9 +4781,11 @@ compilation. The protected application entry contract still requires exported
 `int main()` at code offset zero: the HTTP source declares helpers, defines main
 first, then defines helpers. The subsequent local run compiled in 22.47 seconds and passed linking. HTTP
 execution subsequently passed after correcting its read-loop condition
-to the supported scalar bitwise conjunction of parenthesized comparisons. CC2
-does not yet implement C short-circuit logical operators; native C execution
-alone cannot validate source compatibility with this subset. Neither source
+to the supported scalar bitwise conjunction of parenthesized comparisons. At
+that checkpoint CC2 did not implement C short-circuit logical operators.
+[TC122](DESIGN_NOTES.md#compiler-short-circuit) now implements them, with laptop
+acceptance passed on 2026-12-06; the accepted HTTP source remains unchanged. Native C
+execution alone cannot validate source compatibility with this subset. Neither source
 correction relaxes linker, memory, input authority or resource validation.
 
 

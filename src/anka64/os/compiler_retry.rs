@@ -287,6 +287,7 @@ pub(crate) mod publication;
 pub(crate) mod flow;
 pub(crate) mod jobs;
 pub(crate) mod service;
+pub(crate) mod registry_config;
 pub(crate) mod preprocess;
 pub(crate) mod admission;
 

@@ -106,6 +106,23 @@ class GateChecks(unittest.TestCase):
                 f'Assertion unknown\n0/{count} examples passed ({count} failed)','')
         self.assertEqual(self.run_gate(reply,arguments=['--only-bootstrap-tables'])[0],1)
 
+    def test_short_circuit_selector_is_exact_exclusive_and_registered(self):
+        result,calls=self.run_gate(arguments=['--only-short-circuit'])
+        expected=[name+suffix+'.kleis' for name in gate.SHORT_CIRCUIT_PAIRS
+                  for suffix in ('','_false_witnesses')]
+        self.assertEqual(result,0);self.assertEqual(calls,expected)
+        result,calls=self.run_gate(arguments=[],stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result,0)
+        for name in expected:self.assertEqual(calls.count(name),1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-short-circuit','--only-bootstrap-tables'])
+
+    def test_short_circuit_unknown_cannot_pass(self):
+        def reply(argv,count,hostile):
+            if not hostile:return subprocess.CompletedProcess(argv,0,f'✅ {count} examples passed','')
+            return subprocess.CompletedProcess(argv,1,f'Assertion unknown\n0/{count} examples passed ({count} failed)','')
+        self.assertEqual(self.run_gate(reply,arguments=['--only-short-circuit'])[0],1)
+
     def test_unknown_is_not_a_hostile_disproof(self):
         def reply(argv, count, hostile):
             return subprocess.CompletedProcess(argv, 1,

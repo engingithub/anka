@@ -2,6 +2,8 @@
 //! Guest preprocessing, compilation and linking precede exact sealed publication.
 #[cfg(test)]
 mod malloc_tests;
+#[cfg(test)]
+mod short_circuit_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};
@@ -299,6 +301,7 @@ mod tests {
         assert!(report.byte_output.is_empty());
         eprintln!("protected local initialization: fresh/reused bytes, typed nulls and nested arguments passed");
         super::malloc_tests::check_malloc_free(&producer, &authority, &publication);
+        super::short_circuit_tests::check_short_circuit(&producer, &authority, &publication);
         let source = include_bytes!("../../userspace/bin/pointer_probe.c");
         let mut application = rebuild_application(&producer, &bundle(source), Some(&authority)).unwrap();
         assert_eq!(application.effective_source(), source);

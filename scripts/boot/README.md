@@ -394,3 +394,13 @@ preparing a new installation; preserve instance 02’s pinned executable.
 include `--exercise-revocation` for the denial case. Use the runbook's complete
 arguments and operator prerequisites. The provider-checkpoint gate remains a
 prerequisite regression entry point; its passing result alone is not real boot.
+
+### What the exit-42 acceptance result means
+
+The recorded HB117 result is a process exit status of 42. Its callable-entry
+launcher performs a protected CALL to `main`, then exits with main's result.
+This accepted path supports a C return from main. A standalone image started
+with the direct process-entry runner has no such caller and must use `SYS_EXIT`.
+TC122's new direct-runner tests mistakenly used a bare main return; their repair
+uses explicit exit syscalls. This fixture repair does not rebuild installed boot
+images or invalidate the earlier hosted-boot acceptance.

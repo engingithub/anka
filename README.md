@@ -25,6 +25,13 @@ opens no browser, administers no Keycloak realm, and invokes no compiler.
 - A fresh host process executed it to **exit 42** using a separate consumed attempt.
 - After explicit revocation, boot was denied without additional consumption.
 
+Here **42 is the expected process exit status of the acceptance probe**. The
+hosted C-application launcher calls `main` with protected return authority, then
+passes its result to `SYS_EXIT`. A raw standalone process entry has no caller;
+it must exit explicitly, for example `syscall(0, 42, 0, 0)`. These are different
+entry contracts; a bare `return 42` is not sufficient for the raw-entry runner.
+
+
 The observation-expiry repair passed all laptop Python suites, **2,202 release
 library tests (zero failures, 22 ignored)**, the candidate build and seven CLI
 checks. The existing hosted-boot Kleis gate passed 35 positive witnesses and 35
@@ -122,16 +129,28 @@ Python checks. Those abstract layout/copy/ABI models still require runtime refin
 [TC120 / TC-1 C comments](DESIGN_NOTES.md#compiler-comments) passed laptop acceptance:
 48 positive laws and 48 hostile disproofs, 15 native checks, 13 gate checks,
 22 focused Rust checks and the full release suite (2,206 passed, zero failed,
-22 ignored). TC-1 is closed within its documented profile; merge is not yet recorded.
-Current work is [BT121 compiler-build table capacity](DESIGN_NOTES.md#compiler-bootstrap-capacity):
+22 ignored). TC-1 is closed within its documented profile and merged.
+[BT121 compiler-build table capacity](DESIGN_NOTES.md#compiler-bootstrap-capacity):
 a mandatory bounded descriptor replaces the active 64-function layout, with no
 legacy fallback. Its default reservation is 128 functions and 1,024 deferred
 calls. Laptop acceptance passed: 40 Python/native checks, 35 positive and 35
 explicit hostile Kleis results, 33 focused Rust tests and the full release suite
 (2,213 passed, zero failed, 22 ignored). The real fixed point, protected workspace
-growth and concurrent service passed. BT121 merge is not yet recorded.
-The installed hosted runtime and boot permission are unchanged. The
-[compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) retains TC-2 through
+growth and concurrent service passed. TC120 and BT121 are now merged to main by
+developer confirmation (2026-12-06).
+The latest accepted compiler milestone is [TC122 / TC-2 short-circuit logic](DESIGN_NOTES.md#compiler-short-circuit):
+`&&` and `||` in both compiler paths, with left-to-right evaluation, skipped right
+operands and normalized scalar/pointer truth. The delivery gate passed 53
+Python/native checks and 53 positive / 53 explicit hostile Kleis results.
+The second laptop run passed 14 focused Rust tests and compiled the logical
+probe twice under the default registry limit. It then exposed a test-fixture
+entry mismatch: the raw runner had no caller for `main` to return to. The new
+standalone probes now use explicit exit syscalls on every path. The final laptop
+run passed all 17 focused Rust tests, real fixed-point/guest/workspace/service
+checks and the full release library suite: **2,218 passed, zero failed, 22 ignored**
+in 310.82s. TC-2 is accepted; merge is not yet recorded. The installed hosted
+runtime and boot permission are unchanged.
+The [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) retains TC-3 through
 TC-6 and the later library/storage work. Binary distribution and
 provider service management should make the hosted user workflow simpler. File
 CRUD, threads/SMP, remote TLS storage and native FPGA boot retain separate

@@ -46,6 +46,9 @@ int q43(int **cx,int g,int d);
 int q44(int **cx,int g,int m);
 int q45(int **cx,int vi);
 int q46(int **cx,int s,int d);
+int qbooltruth(int **cx,int d);
+int qboolpatch(int **cx,int packed,int target);
+int qbinary(int **cx,int left,int right);
 int q47(int **cx,int bu);
 int q48(int **cx);
 int q49(int **cx,int bv);
@@ -580,9 +583,9 @@ j=10;
 if((n==42)){
 j=11;
 }
-if((n==38)){
-j=12;
-}
+if(n==38){
+q2(cx);j=12;if(q1(cx)==38){q2(cx);j=44;}
+*qptr(cx,49184)=j;return 0;}
 if((n==91)){
 j=13;
 }
@@ -598,9 +601,9 @@ q2(cx);
 if(q1(cx)==62){q2(cx);*qptr(cx,49184)=39;return 0;}
 *qptr(cx,49184)=22;return 0;
 }
-if((n==124)){
-j=33;
-}
+if(n==124){
+q2(cx);j=33;if(q1(cx)==124){q2(cx);j=45;}
+*qptr(cx,49184)=j;return 0;}
 if((n==61)){
 q2(cx);
 if((q1(cx)==61)){
@@ -1548,75 +1551,43 @@ return q61(cx,(4|(s<<8)),d);
 q35(cx,q32((33+((d==2)*4)),4,13,s));
 return 0;
 }
-int q47(int **cx,int bu){
-int o=0;
-int s=0;
+int qbooltruth(int **cx,int d){
+if(*qptr(cx,49176)!=0){return 0;}
+if((d!=1)&(d!=2)&((65536<=d)==0)){q3(cx,9);return 0;}
+if(65536<=d){
+q35(cx,q33(4,12,4,5));q35(cx,q32(21,0,12,0));
+}else{q35(cx,q32(21,0,4,0));}
+q35(cx,q32(22,4,0,0));
+q35(cx,(48<<26)|4);
+q35(cx,q32(22,4,0,1));
+if(*qptr(cx,49176)!=0){return 0;}
+return 1;
+}
+int qboolpatch(int **cx,int packed,int target){
+int c=packed&4294967295;
+int cond=packed>>32;
+int end=*qptr(cx,49224);
+int v=0;
+if(*qptr(cx,49176)!=0){return 0;}
+if((end<8)|((256<<16)<end)|(c<0)|((c&7)!=0)|((cond!=0)&(cond!=1))){q3(cx,4);return 0;}
+if((end-8<c)|(target<c+8)|(end<target)|((target&7)!=0)){q3(cx,4);return 0;}
+v=(target-c)>>2;
+if(((1<<19)-1)<v){q3(cx,4);return 0;}
+*qptr(cx,qdir(cx,32)+c)=((48<<26)|(cond<<22)|v)|((63<<26)<<32);
+return 1;
+}
+int qbinary(int **cx,int left,int right){
+int o=left&4294967295;
+int u=(left>>32)&255;
+int lz=left>>40;
+int am=right&4294967295;
+int rz=right>>32;
 int sz=0;
 int at=0;
-int u=0;
-int z=0;
-int am=0;
 int ax=0;
-int nz=0;
-int lz=0;
 int handled=0;
-int packed=0;
-o=0;
-s=0;
-sz=0;
-at=0;
-u=0;
-z=0;
-am=0;
-ax=0;
-nz=0;
-lz=0;
-handled=0;
-packed=0;
-packed=q63(cx);
-o=(packed&4294967295);
-nz=(packed>>32);
-while(((*qptr(cx,49176)==0)&(*qptr(cx,49176)==0))){
-u=*qptr(cx,49184);
-z=0;
-if((u==33)){
-z=1;
-}
-if((u==12)){
-z=2;
-}
-if(((u==29)|(u==30))){
-z=3;
-}
-if(((u==27)|(u==28))){
-z=4;
-}
-if(((u==31)|(u==32))){
-z=5;
-}
-if(((u==21)|(u==22))){
-z=6;
-}
-if((u==11)){
-z=7;
-}
-if((z<bu)){
-*qptr(cx,49368)=nz;
-*qptr(cx,49320)=o;
-return o;
-}
-s=0;
+if(*qptr(cx,49176)!=0){return 0;}
 {
-s=q60(cx,o,1);
-q61(cx,(4|(s<<8)),o);
-}
-q14(cx);
-lz=nz;
-nz=0;
-handled=0;
-am=q47(cx,(z+1));
-{
-q62(cx,(6|(s<<8)),o);
 if((((u==29)|(u==30))&(((65536<=(o))==1)|((65536<=(am))==1)))){
 if(((65536<=(o))==0)){
 if(((o!=1)|(lz!=1))){
@@ -1626,7 +1597,7 @@ return 0;
 q35(cx,q32(22,7,0,0));
 }
 if(((65536<=(am))==0)){
-if(((am!=1)|(*qptr(cx,49368)!=1))){
+if(((am!=1)|(rz!=1))){
 q3(cx,9);
 return 0;
 }
@@ -1745,6 +1716,87 @@ q35(cx,(((48<<26)|(ax<<22))|4));
 q35(cx,q32(22,4,0,1));
 }
 o=1;
+}
+return o;
+}
+int q47(int **cx,int bu){
+int o=0;
+int s=0;
+int u=0;
+int z=0;
+int am=0;
+int nz=0;
+int lz=0;
+int packed=0;
+int cp=0;
+o=0;
+s=0;
+u=0;
+z=0;
+am=0;
+nz=0;
+lz=0;
+packed=0;
+packed=q63(cx);
+o=(packed&4294967295);
+nz=(packed>>32);
+while(((*qptr(cx,49176)==0)&(*qptr(cx,49176)==0))){
+u=*qptr(cx,49184);
+z=0;
+if(u==45){z=1;}
+if(u==44){z=2;}
+if((u==33)){
+z=3;
+}
+if((u==12)){
+z=4;
+}
+if(((u==29)|(u==30))){
+z=5;
+}
+if(((u==27)|(u==28))){
+z=6;
+}
+if(((u==31)|(u==32))){
+z=7;
+}
+if(((u==21)|(u==22))){
+z=8;
+}
+if((u==11)){
+z=9;
+}
+if((z<bu)){
+*qptr(cx,49368)=nz;
+*qptr(cx,49320)=o;
+return o;
+}
+if((u==44)|(u==45)){
+if(qbooltruth(cx,o)==0){return 0;}
+q35(cx,q32(21,0,4,0));
+cp=*qptr(cx,49224);
+q35(cx,(48<<26)|((u==45)<<22));
+q14(cx);
+am=q47(cx,z+1);
+if(qbooltruth(cx,am)==0){return 0;}
+if(qboolpatch(cx,cp|((u==45)<<32),*qptr(cx,49224))==0){return 0;}
+o=1;nz=0;
+}else{
+s=0;
+{
+s=q60(cx,o,1);
+q61(cx,(4|(s<<8)),o);
+}
+q14(cx);
+lz=nz;
+nz=0;
+am=q47(cx,(z+1));
+{
+q62(cx,(6|(s<<8)),o);
+packed=o|(u<<32)|(lz<<40);
+o=qbinary(cx,packed,am|(*qptr(cx,49368)<<32));
+if(o==0){return 0;}
+}
 }
 }
 *qptr(cx,49368)=nz;
@@ -2940,7 +2992,7 @@ o=(65536+d);
 else {
 if((j==11)){
 q14(cx);
-dt=q47(cx,8);
+dt=q47(cx,10);
 if(((65536<=(dt))==1)){
 dt=(dt-65536);
 }

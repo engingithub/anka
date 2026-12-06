@@ -1,9 +1,12 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-06: hosted boot and CF119 merged; TC120 laptop accepted; BT121 compiler-build tables laptop accepted, merge not recorded.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic passed laptop acceptance; merge is not yet recorded.**
 See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
-formal scope and the complete enhancement roadmap. TC-1 is accepted; TC-2 through
-TC-6 remain open. No TC120 or BT121 merge is claimed.
+formal scope and the complete enhancement roadmap. TC-1 is accepted and merged;
+[TC-2 / TC122](#compiler-short-circuit) is laptop accepted: 53 Python/native,
+53/53 formal, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored).
+Its merge is not yet recorded. TC-3 through TC-6 remain unimplemented.
+The developer confirmed TC120 and BT121 merged to main.
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
 The explicit successor migration committed at version 4. The public acceptance
@@ -13453,7 +13456,7 @@ It then fails the response assertion with empty output (94.99s overall). The
 assertion ran inside the output callback before checking the child's result,
 so the supplied log did not expose its exit status.
 
-The concrete source bug is `while (used<1024 && done==0)`. CC2's current lexer
+The concrete source bug was `while (used<1024 && done==0)`. CC2's lexer at that checkpoint
 recognizes single `&`, not the C short-circuit `&&` token. The expression was
 accepted as bitwise `&` followed by unary address-of: the right comparison tests
 `&done==0`. The address is nonnull, so the first loop condition is false and
@@ -13461,7 +13464,9 @@ accepted as bitwise `&` followed by unary address-of: the right comparison tests
 This is a source/subset mismatch and also exposes a compiler diagnostic gap:
 unsupported adjacent logical operators should eventually be rejected as whole
 tokens, or implemented with true C short-circuit semantics; they must not be
-advertised as supported C. This patch does not implement that language extension.
+advertised as supported C. That HTTP repair did not implement the extension.
+TC122 now implements it; [current status](#compiler-short-circuit) records passed
+laptop acceptance on 2026-12-06. The accepted HTTP source and images remain unchanged.
 
 The source now uses `while ((used<1024) & (done==0))`. Each comparison yields
 scalar 0 or 1 and has no side effects, so eager bitwise conjunction has the
@@ -13522,15 +13527,17 @@ in 289.36s**.
 
 Track these items here rather than in a separate Markdown file. Historical
 failure notes may link here; this checklist owns current status and acceptance.
-TC-1 is **accepted** within the TC120 lexical profile. Its laptop checks include
-the real fixed point, protected producer, service and full suite. TC-2 through
-TC-6 remain unimplemented. BT121 capacity acceptance has passed; the next
-language slice can proceed after review and merge. A probe workaround is not feature support.
+TC-1 is **accepted and merged** within the TC120 lexical profile. Its laptop checks
+include the real fixed point, protected producer, service and full suite. BT121
+capacity is also accepted and merged. TC-2 is implemented and laptop accepted as
+TC122; formal/native, fixed-point/guest/workspace/service and full-suite checks
+passed. TC122 merge is not yet recorded. TC-3 through TC-6 remain
+unimplemented. A probe workaround is not feature support.
 
 | ID | Gap | Completion evidence |
 | --- | --- | --- |
 | TC-1 | C comments | TC120 laptop accepted: 48/48 formal, 15 native, 13 gate checks, 22 focused Rust and 2,206 full-suite passes (22 ignored). [Details](#compiler-comments). |
-| TC-2 | `&&` / `||` | True short-circuit lowering, precedence and normalized results, with skipped side effects and faults. |
+| TC-2 | `&&` / `||` | [TC122 laptop accepted](#compiler-short-circuit): 53/53 formal, 53 Python/native, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored). Both compiler paths, real fixed point, workspace retry and service passed; merge is not yet recorded. |
 | TC-3 | `main` placement | Entry selected by symbol or validated startup trampoline, independent of function and module order. |
 | TC-4 | Array subscripting expressions | Typed `a[i]` reads and assignments with element scaling, evaluation order and protected bounds/lifetime checks. Array declarations alone do not establish expression support. |
 | TC-5 | Unary minus | Typed unary negation with correct precedence and defined integer-width/overflow behavior; reject pointer negation. |
@@ -13550,14 +13557,14 @@ or silently widen its accepted language profile.
   are not rebuilt by this compiler-source delivery.
 
 
-- **TC-2 — Logical operators:** the current lexer splits adjacent `&&` into binary
-  `&` and unary address-of. Unsupported compound tokens must be rejected as
-  whole tokens before broader application ports rely on them. Proper `&&`/`||`
-  support requires a formal lowering contract for precedence, left-to-right
-  evaluation, scalar/pointer truth testing, normalized 0/1 results and skipped
-  right-hand side effects/faults. Test both compiler profiles and fixed-point
-  parity; preserve valid spaced `x & &y` tokenization where type-correct.
-  HTTP currently uses parenthesized, side-effect-free comparisons with `&`.
+- **TC-2 — Logical operators:** TC122 recognizes adjacent `&&` and `||` and lowers
+  them with checked forward branches. Operands are evaluated left-to-right and
+  at most once; selected scalar/pointer truth is normalized to 0/1. A skipped
+  right operand still requires valid syntax/types and compilation resources.
+  Whitespace/comments cannot join separate `&` or `|` tokens. Existing bitwise
+  operators remain eager. Formal/native, real fixed-point, both-profile execution,
+  workspace/service and full-suite laptop acceptance passed.
+  HTTP's existing side-effect-free `&` workarounds are unchanged.
 - **TC-3 — Entry placement:** source-order-dependent `main` at code offset zero is a
   current compiler/linker profile restriction, not a C language requirement.
   Define and prove symbol-selected entry or a validated startup trampoline
@@ -13842,8 +13849,9 @@ their documented profiles.
 
 This gate covers the emulator's bounded virtual NIC and single-connection
 service. It does not establish requester identity/authorization, general TCP or
-host-network deployment. Metal/FPGA, true short-circuit logical operators and
-source-order-independent entry selection remain separate work. Phase 10.9
+host-network deployment. Metal/FPGA and source-order-independent entry selection
+remain separate work. Short-circuit logic is now implemented by TC122 with
+laptop acceptance passed; it does not widen this earlier networking gate. Phase 10.9
 addresses identity/authority and the remaining supply-chain/hostile audit.
 This documentation update did not rerun or extend the accepted gates.
 
@@ -19519,9 +19527,10 @@ remote TLS. Keycloak remains externally administered; Anka64 neither inspects it
 internal policy nor requires runtime administrator credentials.
 
 **After the boot milestone:** use real guest application needs to prioritize the
-six open [compiler compatibility items](#toolchain-compatibility-backlog): comments,
-short-circuit logical operators, source-order-independent `main`, subscripting,
-unary minus and `>`/`>=`. Improve diagnostics, explicit headers and reusable guest
+[compiler compatibility items](#toolchain-compatibility-backlog). Comments are
+accepted and merged; TC122 short-circuit logic passed laptop acceptance on 2026-12-06.
+Source-order-independent `main`, subscripting, unary minus and `>`/`>=` remain
+unimplemented. Improve diagnostics, explicit headers and reusable guest
 libraries alongside that work. No complete ISO C/libc or Unix ABI is implied.
 Every change must preserve CC2 fixed-point closure, protected pointer/lifetime and
 module evidence, publication/execute separation, and finite resource accounting.
@@ -20597,7 +20606,7 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 |---|---|---|
 | CF119 foundation | Checked layout, protected-value transport/persistence boundary and ABI compatibility models | Positive laws pass and every hostile assertion is explicitly disproved. Runtime refinement remains open. |
 | BT121 compiler construction | Mandatory bounded function/fixup/frame storage, no active legacy fallback | Laptop formal/native, real fixed point, protected producer and service passed; full suite 2,213 passed, zero failed, 22 ignored. |
-| Language usability | TC-1 accepted; close TC-2 through TC-6, with comments, short-circuit logic and indexing early; remove source/link-order `main` restrictions before larger applications | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
+| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merge not yet recorded; TC-3 through TC-6 remain open, including source/link-order `main` and indexing | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
 | Diagnostics | Preserve filename, line/column and include origin through preprocessing; report offending token, expected/actual type, resource failure and link provenance | Errors point to original sources, including nested includes; bounded diagnostics expose no unauthorized source or data. |
 | Small reusable libraries | Explicit headers/modules for bytes/strings, integer conversion, bounded output, typed I/O, encoding and storage | Separately compile/link a real guest client; test rights, lifetimes, bounds, failures and quotas. No complete libc claim. |
 | Preprocessing | Named constants, conditional inclusion and header guards; later function-like macros if application needs justify them | Specify token expansion, recursion/work limits, source mapping and dependency identity. Retain explicit bundles and no ambient host search. |
@@ -20606,8 +20615,9 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 | Mutable data CRUD | Names, identities, create/update/version conflicts, deletion and reclamation under explicit rights | Real persistent application plus conflicting writers, uncertain replies, stale handles, quotas and restart. See the existing CRUD plan. |
 
 These are dependency milestones, not a promise to implement every row in one patch.
-TC120 supplies the first accepted bounded TC implementation. BT121 capacity
-acceptance has now passed, removing that prerequisite before further TC work. Keep the storage client as the growing workload so syntax work serves
+TC120 supplies the first accepted bounded TC implementation. TC120 and BT121
+capacity are now accepted and merged. TC122 implements the next language slice;
+its real guest and full-suite acceptance passed, with merge not yet recorded. Keep the storage client as the growing workload so syntax work serves
 actual applications. Audit existing support before labeling a proposed feature new.
 
 ### Future features whose contracts must remain possible
@@ -20694,7 +20704,7 @@ confirmed by the developer (2026-12-06). TC120 below subsequently passed laptop 
 ## TC120 — TC-1 C comments (2026-12-06)
 
 **Status:** laptop accepted on 2026-12-06, including focused real guest and full
-release-suite checks. CF119 is merged; TC120 merge is not yet recorded. TC-1 is
+release-suite checks. CF119 and TC120 are merged by developer confirmation. TC-1 is
 closed within the lexical profile below. This packet does not change TC-2 through TC-6,
 C widths, value-copy policy, AOM/ABI layout, storage APIs or installed selections.
 
@@ -20791,8 +20801,8 @@ passed. The full release library suite passed **2,213 tests, zero failed,
 22 ignored in 300.55s**. The real fixed point, protected workspace growth and
 concurrent service passed. The supplied archive matches the repaired source.
 The initial seed-literal and Apple Clang harness failures are retained in the
-[acceptance history](docs/ACCEPTANCE.md#bootstrap-tables). BT121 merge is not yet
-recorded; accepted hosted runtime and installation state remain unchanged.
+[acceptance history](docs/ACCEPTANCE.md#bootstrap-tables). The developer confirmed
+BT121 merged to main; accepted hosted runtime and installation state remain unchanged.
 
 ### Compiler construction and system boot are separate
 
@@ -20847,7 +20857,8 @@ An explicitly larger reservation is a separate invocation, never a hidden retry.
 
 The protected ABI-2 compiler already has checked workspace/table growth. BT121
 changes the preceding construction edges and retains that protected protocol.
-Extracting TC120's common comment transition yields **66 Stage-3 definitions and
+At the BT121 checkpoint, extracting TC120's common comment transition yielded
+**66 Stage-3 definitions and
 65 protected-producer definitions**, requiring real builds beyond the old limit.
 The constructor source-size/function-count guard checks the seed's finite storage.
 The repair also checks numeric-token representability: the seed admits decimal
@@ -20908,5 +20919,235 @@ CARGO_TARGET_DIR="$PWD/target/compiler-capacity-build" \
 The script always selects `target/compiler-capacity-build`. Preserve the pinned
 runtime executables, instance-02 identities/provider journals and all installed/
 retired selections. No provider/issuer terminal, Keycloak administration,
-enrollment, permission grant or hosted boot is involved. TC-2 through TC-6,
-library decomposition and durable compiler binary packaging remain later work.
+enrollment, permission grant or hosted boot is involved. TC122 below implements
+TC-2 with laptop acceptance passed. TC-3 through TC-6, library decomposition
+and durable compiler binary packaging remain later work.
+
+<a id="compiler-short-circuit"></a>
+## TC122 — TC-2 short-circuit logical operators (2026-12-06)
+
+**Status:** implementation delivered after developer-confirmed TC120/BT121 merge.
+The Kleis contract was added first: **53 positive witnesses and 53/53 explicit
+hostile disproofs passed**. The delivery gate passed **53 Python/native checks**.
+The final developer laptop run passed **17 focused Rust tests**, CC2 fixed-point
+parity, real protected guest/workspace/service execution and the full release
+suite: **2,218 passed, zero failed, 22 ignored in 310.82s**. TC-2 is accepted within
+this profile; merge is not yet recorded. Image sizes below are laptop evidence,
+not inferred from the host C diagnostic.
+
+### Language and execution contract
+
+Both direct lexers recognize adjacent `&&` and `||` as distinct tokens. Spaces
+or comments between the two characters keep separate tokens; `a/**/&&b` still
+contains a logical operator, while `a&/**/&b` does not. Preprocessing continues
+to mask comments without changing their boundaries.
+
+Precedence, weakest to strongest, is `||`, `&&`, bitwise `|`, bitwise `&`,
+equality, relational comparisons, shifts, addition/subtraction, multiplication,
+and existing unary/primary operations. Both operators associate left-to-right.
+Each evaluated operand executes once. `a && b` evaluates `b` only when `a` is
+nonzero; `a || b` evaluates `b` only when `a` is zero. The result is an integer
+**0 or 1**, including when an operand is a nonzero 64-bit value or a pointer.
+Existing `&` and `|` remain eager bitwise operations.
+
+Accepted operand types are the existing integer, character and pointer types.
+Void and aggregate values reject with type diagnostic 9. Protected pointer truth
+compares the OR of its two representation lanes to zero; it neither dereferences
+nor authenticates the pointer. Nonzero does not mean live, in bounds or authorized.
+If a selected right operand dereferences a pointer, the existing protected access
+checks still apply. No authority, receipt or execution grant is created here.
+
+Skipped runtime evaluation does not skip compilation: right operands must still
+parse, resolve and type-check, and their emitted code consumes the existing
+output/work budget. `0 && missing()` and `1 || <invalid syntax>` reject. Compiler
+failure cannot seal or publish an output artifact. Side effects or faults in a
+valid but skipped right operand do not execute.
+
+### Lowering and resource bounds
+
+The existing precedence parser handles the two new levels. It normalizes the
+left value in R4, reserves a conditional branch, emits and normalizes the right
+value, and patches the branch to the next instruction. The false `&&` path or
+true `||` path keeps the already normalized left value. No stack spill is needed
+for a left value that will be discarded when the right operand executes.
+
+Two helpers per compiler perform scalar truth emission and checked forward
+branch patching. The repair also separates protected eager binary emission into
+`qbinary`, so that its temporary frame is not retained during recursive parsing. Stage-3 now has **68 definitions** and protected ABI-2 **68**,
+within the mandatory BT121 reservation. Branch patching validates an already
+emitted, 8-byte-aligned slot, an aligned forward target within emitted output,
+and the signed 20-bit instruction displacement. Invalid geometry or excessive
+span rejects with diagnostic 4. Existing emission bounds remain authoritative;
+this does not increase the output reservation or add a new instruction format.
+The protected helper packs its offset/condition in one scalar argument so the
+context pointer plus scalar arguments fit the existing four argument lanes.
+
+The compiler's own implementation stays within the seed grammar. Compiler
+construction still checks CC2_1 == CC2_2; running that compiler later remains an
+ordinary application launch. TC122 changes no installed selections, durable
+artifact format, provider state, Keycloak configuration or boot authorization.
+
+### Evidence and remaining acceptance
+
+`anka110_short_circuit_core.kleis` defines bounded branch geometry, lexical
+adjacency, truth normalization, right-operand selection, effects/fault selection,
+scalar/syntax/output admission and the separation of pointer truth from authority.
+The positive and hostile files each contain 53 checks. Trusted typing, syntax and
+validated output are explicit model inputs; these models are not a proof of the
+whole parser, emitted code or Fabric. `--only-short-circuit` is exclusive and the
+pair also appears exactly once in the default gate sweep.
+
+The 53 Python/native checks comprise 17 gate-runner checks, 15 comment regressions,
+10 BT121 table/seed checks and 11 logical tests. The latter compile actual Stage-3
+C under bounded host memory and compare both truth/patch emitters; a small
+instruction diagnostic exercises scalar control flow and side effects. Its
+64-bit logical shifts and packed memory access explicitly adapt host C to the
+guest model. This harness is diagnostic evidence, not execution on the real VM.
+Apple Clang or another host C compiler is used only for this diagnostic harness;
+Anka's runtime and real execution tests remain Rust.
+
+Laptop tests are wired into the real Stage-3/source-bundle witness, shared p107
+fixed point, both application compiler profiles, the direct protected producer,
+and concurrent compiler service. They check precedence, normalization, call
+order, selected/skipped pointer faults, eager bitwise faults, rejected right
+operands, immutable input and fresh execution of retained images. The protected
+workspace-growth and BT121 regressions remain part of the focused gate.
+
+```bash
+cd /Users/enginatik/git/cee/anka
+bash scripts/check-anka110-short-circuit.sh --rust
+CARGO_TARGET_DIR="$PWD/target/compiler-logical-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+Without `--rust`, the gate runs only Python/native diagnostics and the actual
+Kleis solver. It uses `CC` (default `cc`), `KLEIS_BIN` (default
+`$HOME/.cargo/bin/kleis`) and `KLEIS_ROOT` (default `$HOME/git/cee/kleis`). The Rust
+path uses isolated `target/compiler-logical-build`; preserve all pinned hosted
+binaries and instance-02/migration state. No provider/issuer terminals are needed.
+TC-2 is closed within the accepted profile. TC-3 through TC-6, broader diagnostics,
+libraries and durable source/build workflows remain separate tasks.
+
+### First laptop run and frame-pressure repair
+
+The first TC122 laptop run passed 50 Python/native checks, 45/45 Kleis checks and
+10 focused Rust checks. CC2_1 and CC2_2 were byte-identical (code/backing 207,632,
+entry 204,736; CC2_0 182,264). It built the protected producer (code 429,584,
+backing 633,456), then failed inside compilation of the logical probe: PFRAME
+needed 126 registry slots but only 32 of 4,096 were free. The p107 test failed;
+subsequent workspace/service gates and the full suite were not reached.
+These sizes describe that failed candidate, not a repaired accepted build.
+
+Native Stage-3 compilation of that exact ABI-2 source reproduces its largest
+frame size, 642 locals, and shows `q47` reserving 419 locals per recursive call.
+Most of those reservations belong to eager binary emission. Moving that emission
+to a separate `qbinary` helper reduces `q47` to **118 locals**. `qbinary` uses 328
+and runs after the recursively parsed right operand returns. A native regression
+compiles the complete protected source and checks `q47` stays within a 128-local
+engineering budget. Another test checks the extracted eager emitter and packed
+null-literal flags. This 128-local test budget is not a new C or VM limit.
+
+The repair does not raise the default 4,096-slot direct fixture budget. Existing
+resource exhaustion still fails closed; there is no automatic retry with larger
+limits. The repaired runtime subsequently passed the default laptop gate; see the final
+acceptance record below.
+
+### Configurable compiler registry reservations
+
+`CompilerRegistryConfig::new(slots, scopes, global_bytes)` selects an immutable
+trusted profile before allocation. The ordinary service accepts it through
+`RebuildService::new_with_registry`; default constructors retain their previous
+values. Fabric validates and charges the actual retained table/shadow storage;
+a numerically valid profile can still fail because its byte budget is inadequate.
+No guest reply, runtime failure or environment variable changes a running realm.
+
+| Setting | Direct acceptance compiler default | Two-job service default | Allowed configuration |
+|---|---:|---:|---|
+| Registry slots | 4,096 | 36,864 | 1–262,144; service requires at least 36,864 |
+| Scope records | 4,096 | 4,096 | 1–65,536; service requires at least 257 |
+| Global accounted bytes | 67,108,864 (64 MiB) | 536,870,912 (512 MiB) | 1–4,294,967,296; actual allocations must fit |
+
+The laptop test harness accepts decimal environment overrides:
+`ANKA_COMPILER_REGISTRY_SLOTS`, `ANKA_COMPILER_REGISTRY_SCOPES`,
+`ANKA_COMPILER_REGISTRY_BYTES` for the direct protected compiler; the same suffixes
+under `ANKA_SERVICE_REGISTRY_` configure the service tests. Empty, signed,
+nondecimal, overflowing or out-of-range values reject rather than falling back.
+Production constructors take the typed profile explicitly and do not read these
+test environment variables. Selected profiles appear in the focused test output.
+
+Run the repair first with defaults. To explicitly test a larger direct profile:
+
+```bash
+ANKA_COMPILER_REGISTRY_SLOTS=16384 \
+ANKA_COMPILER_REGISTRY_SCOPES=8192 \
+ANKA_COMPILER_REGISTRY_BYTES=134217728 \
+  bash scripts/check-anka110-short-circuit.sh --rust
+```
+
+These settings govern live identity/scope reservations and their storage, not
+the number of functions in a C translation unit. BT121's function/fixup storage
+already has the separate checked `BootstrapTables::new` descriptor. The service's
+16,384-local per-process guard, call depth, stack geometry, owner/cleanup counts,
+compiler workspace policies and representation ceilings remain separate limits;
+this repair does not make every compiler or VM constant configurable.
+
+Eight additional positive/hostile Kleis cases cover registry bounds, service
+headroom and the requirement to pay for storage. The repaired delivery gate is
+**52 Python/native checks and 53 positive / 53 explicit hostile Kleis checks**.
+New Rust cases cover profile parsing/bounds, real metadata charging and service
+reservation failure. Rust acceptance was outstanding at that delivery checkpoint and subsequently
+passed on the laptop. The earlier failed run remains recorded as a failed run.
+
+### Second laptop run: compilation progresses, standalone exit fixture repaired
+
+The uploaded second log passed 52 Python/native checks, 53/53 formal checks and
+14 focused Rust checks. The Rust borrow-diagnostic repair compiled. With default
+registry slots (4,096), CC2 reached the same 182,264 → 207,632 → 207,632 fixed
+point, and the protected compiler built at code 431,808 / backing 636,576 bytes.
+It compiled the logical source twice with equal output. The subsequent execution
+failed at PC `0xf28` with ControlFlowViolation, not registry exhaustion.
+
+Native Stage-3 compilation of that exact source places `MOVI R4,42` at `0xf10`,
+result transfer at `0xf18`, PUNFRAME at `0xf20` and RET at `0xf28`. The new fixture
+used `run_registered_artifact`, whose direct-entry profile supplies no caller.
+RET correctly requires return authority. This was a fixture-entry mistake;
+raising registry limits or weakening the RET check would not address it.
+
+All success and diagnostic exits in the three new standalone logical/null-pointer
+probes now use `syscall(0, status, 0, 0)`. Their called helper still uses a normal
+function return. A native guard reads the exact Rust-embedded C fixtures, checks
+all main returns use SYS_EXIT, and compiles them under both Stage-3 profiles.
+This brings the delivery gate to **53 Python/native checks**, with the existing
+**53 positive / 53 hostile Kleis results**. No compiler, runtime authorization or
+entry policy changes in this repair; real Rust execution was pending at that
+checkpoint and subsequently passed in the final laptop run below.
+
+The README audit distinguishes this raw-entry fixture from the accepted hosted
+boot path. `run_registered_c_application_with_config` / accounted C execution
+selects the validated launcher in `os/application_entry.rs`: CALL main, move its
+result to the exit argument, then SYS_EXIT. Returning a value from main is valid
+under that explicit profile. The README references to boot/restart **exit 42**
+are historical process-status evidence, not instructions to RET from raw entry.
+Historical CC_B `return 42` examples retain their own compiler/launcher contract;
+source-order-independent entry selection remains a separate TC-3 item.
+
+### Final TC122 laptop acceptance — 2026-12-06
+
+The final uploaded log and matching source archive establish acceptance of the
+repaired TC122 revision: **53 Python/native checks** (17 + 15 + 10 + 11),
+**53 positive Kleis witnesses and 53/53 explicit hostile disproofs**, and
+**17 focused Rust tests** passed. The full release library suite passed
+**2,218 tests, zero failed, 22 ignored**, in 310.82 seconds. The focused gate
+explicitly ran the long real compiler workspace and concurrent service tests.
+
+CC2_0 code/backing is 182,264 bytes. CC2_1 and CC2_2 are byte-identical at
+207,632 bytes, entry 204,736. The protected ABI-2 compiler has code 431,808,
+backing 636,576 and entry 0. Direct compilation passed with the default
+4,096 slots / 4,096 scopes / 64 MiB profile; the concurrent service passed
+with its default 36,864 slots / 4,096 scopes / 512 MiB profile.
+
+This resolves both earlier failures without increasing default registry limits
+or weakening return authority. TC-2 is closed within its documented scalar/pointer
+profile; merge is not yet recorded. TC-3 through TC-6 remain separate work.
+All Rust evidence comes from the developer's laptop. This documentation update
+performed no Rust build, hosted boot, enrollment or permission change.

@@ -4,13 +4,99 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="compiler-short-circuit"></a>
+## TC122 / TC-2 logical operators — laptop accepted, 2026-12-06
+
+TC120 and BT121 are accepted and merged by developer confirmation (2026-12-06).
+TC122 implements `&&` and `||` in Stage-3 and protected ABI-2, with checked
+conditional branches, normalized scalar/pointer truth and left-to-right operand
+selection. Skipped right operands still require valid source and consume compiler
+resources. No installed runtime or authority state changes.
+
+| TC122 accepted laptop evidence | Result |
+|---|---|
+| Actual Kleis/Z3 | 53 positive witnesses; 53/53 explicit hostile disproofs |
+| Python gate-runner checks | 17 passed; mocked solver outputs test the runner, not the laws |
+| Native comment and BT121 regressions | 15 + 10 passed |
+| Native logical diagnostics | 11 passed: precedence/truth, side effects, skipped/selected faults, invalid RHS, token adjacency, output exhaustion, paired emitters, branch geometry, scalar eager emission, recursive-frame size and explicit standalone exits |
+| Rust compilation and focused guest tests | Passed; 17 focused tests including real workspace and concurrent service |
+| CC2 fixed point and protected producer/workspace/service | Passed with default registry profiles |
+| Full release library suite | 2,218 passed; zero failed; 22 ignored; 310.82s |
+| CC2_0 | Code/backing 182,264 bytes |
+| CC2_1 and CC2_2 | Byte-identical; code/backing 207,632 bytes; entry 204,736 |
+| Protected ABI-2 producer | Code 431,808; backing 636,576; entry 0 |
+
+No Rust builds or tests were run in the delivery environment. The host C harness
+adapts Anka's 64-bit shifts and memory access and uses a small instruction
+diagnostic; it does not replace real VM/Fabric evidence. BT121's 2,213 full-suite
+passes and recorded image sizes below belong to that earlier accepted revision.
+TC122 has 68 Stage-3 and 68 protected compiler definitions; the accepted
+image sizes are recorded above. Formal model inputs and the exact semantic boundary
+are documented in [TC122](../DESIGN_NOTES.md#compiler-short-circuit).
+
+Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
+library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
+Preserve the installed hosted binaries and earlier accepted/failed-run journals.
+TC-2 is closed within its documented profile; merge is not yet recorded.
+TC-3 through TC-6 remain unimplemented.
+
+### First TC122 laptop run: frame-pressure failure retained
+
+The uploaded log passed the initial 50 Python/native checks and 45/45 formal
+checks, compiled Rust and passed ten focused Rust tests. The real CC2 fixed point
+matched: CC2_0 182,264; CC2_1/CC2_2 207,632 bytes, entry 204,736. The protected
+producer built at code 429,584 / backing 633,456 bytes. During the logical probe's
+compilation, a frame requested 126 slots with only 32 free from a 4,096-slot
+registry. p107 failed; later service/workspace tests and the full suite did not run.
+
+The repair moves eager lowering out of recursive `q47`, reducing its native
+Stage-3-generated manifest from 419 locals to 118. Registry defaults stay unchanged.
+Explicit configuration now controls compiler/service registry slots, scopes and
+accounted bytes before realm creation. Native checks grew to 52 and the formal
+pair to 53/53; both passed in delivery. Rust repair acceptance was pending at that checkpoint
+and subsequently passed in the final run below.
+[Configuration and exact evidence](../DESIGN_NOTES.md#compiler-short-circuit).
+
+### Second TC122 laptop run: registry issue passed, exit fixture failure retained
+
+The second log passed 52 Python/native checks, 53/53 formal checks and 14 focused
+Rust tests. CC2 remained byte-identical at 207,632 bytes (CC2_0 182,264; entry
+204,736). The repaired protected producer built at code 431,808 / backing 636,576.
+Both logical compilations completed under the default 4,096-slot registry with
+matching bytes. The direct-runner guest then faulted at `0xf28`, the RET following
+the expected value 42 in the native source reproduction.
+
+The fixture expected a process exit but supplied no CALL-to-main launcher.
+Three standalone TC122 probes now explicitly invoke SYS_EXIT on every main exit;
+helper returns and the accepted hosted callable-entry policy remain unchanged.
+The extra native fixture guard passes, bringing the delivery total to 53
+Python/native checks. Rust fixture acceptance and the later service/full-suite
+runs were pending at that checkpoint and subsequently passed. No Rust was
+compiled or tested in the delivery environment.
+
+### Final TC122 laptop run: accepted
+
+The final uploaded test log passes all 53 Python/native checks, the 53 positive
+and 53 hostile Kleis checks, all 17 focused Rust tests and the full release suite
+recorded above. The accompanying source archive matches the repaired delivery.
+The direct compiler used 4,096 slots / 4,096 scopes / 64 MiB; the concurrent
+service used 36,864 slots / 4,096 scopes / 512 MiB. No increased profile was
+needed. The focused gate explicitly ran the long workspace compiler and
+concurrent service tests; the full suite's 22 ignored tests remain reported as
+ignored, not as passes.
+
+The frame-pressure and standalone-entry failures are resolved. This acceptance
+covers short-circuit behavior, selected/skipped faults, left-to-right effects,
+pointer truth and retained-image execution. It does not change the earlier
+hosted boot acceptance, installed runtime, enrollment or revoked permission.
+
 <a id="bootstrap-tables"></a>
 ## BT121 compiler-build tables — laptop accepted, 2026-12-06
 
 Active CC_B and Stage-3 now require bounded function/fixup/frame storage with no
 historical 64-slot fallback. Default policy is 128 functions and 1,024 deferred
 calls. The protected compiler's existing runtime growth protocol remains intact.
-Stage-3 has 66 definitions and the protected producer 65. Ordinary system boot
+At this checkpoint Stage-3 had 66 definitions and the protected producer 65. Ordinary system boot
 still uses precompiled images and does not construct or invoke the compiler.
 
 | BT121 accepted laptop evidence | Result |
@@ -27,7 +113,8 @@ still uses precompiled images and does not construct or invoke the compiler.
 
 The uploaded second laptop log passes the entire focused gate and full suite.
 The accompanying archive matches the repaired delivery exactly. This closes
-BT121's testing gate; a merge is not yet recorded. No Rust compilation or tests
+BT121's testing gate; the developer subsequently confirmed TC120 and BT121
+merged to main (2026-12-06). No Rust compilation or tests
 were run in the delivery environment.
 
 The 33 focused Rust passes comprise seven BT121 checks, four extended-CC_B
@@ -77,8 +164,8 @@ stops the sequence.
 
 CF119 is merged by developer confirmation. TC120 changes the Stage-3 and protected
 ABI-2 lexers and guest include preprocessor. Its laptop logs and the developer's
-confirmation close TC-1 within the documented lexical profile. TC120 merge is not
-yet recorded. The original delivery fit the old 64-function construction limit;
+confirmation close TC-1 within the documented lexical profile. TC120 is now
+merged by developer confirmation. The original delivery fit the old 64-function construction limit;
 BT121 above supersedes that implementation constraint.
 
 | TC120 evidence | Result |

@@ -370,3 +370,20 @@ fn tc120_preprocessor_malformed_comment_cannot_publish_or_cross_members() {
     assert_eq!(run_ankapp(&ankapp_image().bytes, &bundle),
         Err(AnkaPreprocessError::PreprocessorRejected(9)));
 }
+
+// TC122: actual guest Stage-3 produces AOM; skipped RHS remains mandatory source.
+#[test]
+fn tc122_stage3_logical_tokens_precedence_and_rejections() {
+    let plain=b"int main(){return 1||0&&2;}";
+    let commented=b"int main(){return 1/**/||/**/0&&2;}";
+    let a=compile_c_to_aom_stage3(&stage3_image().bytes,plain).unwrap();
+    let b=compile_c_to_aom_stage3(&stage3_image().bytes,commented).unwrap();
+    assert_eq!(a.bytes,b.bytes);
+    AomModule::parse(&a.bytes).unwrap();
+    for source in [b"int main(){return 0&&;}".as_slice(),
+        b"int main(){return 1||missing();}",b"int main(){return 1| |2;}",
+        b"int main(){return 1&/**/&2;}",
+        b"void nothing();int main(){return 0&&nothing();}void nothing(){return;}"] {
+        assert!(compile_c_to_aom_stage3(&stage3_image().bytes,source).is_err());
+    }
+}

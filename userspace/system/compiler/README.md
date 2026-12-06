@@ -78,8 +78,9 @@ mutable globals or a complete libc. Consult current compiler code and DN-71 for
 profile-specific limits instead of extrapolating Stage 1/2 limits.
 
 The [compatibility backlog](../../../DESIGN_NOTES.md#toolchain-compatibility-backlog)
-tracks six acceptance items. TC-1 comments passed TC120 laptop acceptance;
-the other five remain unimplemented: short-circuit `&&`/`||`, source-order-independent
+tracks six acceptance items. TC-1 comments are accepted and merged. TC122
+implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
+real fixed-point/guest/workspace/service and full-suite checks. Merge is not yet recorded. Four items remain unimplemented: source-order-independent
 `main`, array subscripting expressions, unary minus, and `>`/`>=`. Fixed array
 declarations do not imply subscripting support. Current probes use pointer
 arithmetic, `(0-2)` and reversed `<` comparisons; these workarounds are not
@@ -165,11 +166,14 @@ and HTTP scripts remain regression entry points.
 ## Development sequence — compiler evolution after accepted boot
 
 The trusted hosted boot milestone and CF119 are accepted and merged. TC120 / TC-1
-comments passed laptop acceptance; no TC120 merge is yet recorded. Current work is
+comments are accepted and merged. Accepted compiler construction uses
 [BT121 compiler-build tables](../../../DESIGN_NOTES.md#compiler-bootstrap-capacity),
 with laptop acceptance passed: 33 focused Rust tests, including the real fixed
 point and protected workspace/service witnesses; full suite 2,213 passed, zero
-failed, 22 ignored. BT121 merge is not yet recorded. The accepted
+failed, 22 ignored. The developer confirmed BT121 merged to main. Current work
+is [TC122 short-circuit logic](../../../DESIGN_NOTES.md#compiler-short-circuit),
+laptop accepted: 53 Python/native, 53/53 formal, 17 focused Rust and 2,218
+full-suite passes (zero failed, 22 ignored). Merge is not yet recorded. The accepted
 [CF119 foundations](../../../DESIGN_NOTES.md#compiler-evolution-plan) cover
 checked-layout, protected-copy/persistence and ABI compatibility. Close the
 remaining compatibility acceptance gates next, improve source diagnostics and explicit
@@ -204,8 +208,10 @@ explicit reservation: initially 128 functions, 1,024 deferred calls and 128 fram
 records. Diagnostic 28 means exhaustion; 29 means invalid/missing descriptor.
 There is no fallback to the former 64-slot layout. Counts are bounded at 4,096
 and allocation at 1 MiB; other compiler/work limits still apply. Protected ABI-2
-retains its existing checked workspace-growth mechanism. Its source now has 65
-definitions and Stage-3 has 66; accepted real builds crossed the old boundary.
+retains its existing checked workspace-growth mechanism. At BT121 acceptance it
+had 65 definitions and Stage-3 had 66; accepted real builds crossed the old boundary.
+TC122 adds truth/patch helpers and separates protected eager emission from the
+recursive parser (68 protected / 68 Stage-3 definitions after repair).
 The BT121 laptop run records CC2_0 code/backing 175,848 bytes, byte-identical
 CC2_1/CC2_2 code/backing 200,264 bytes (entry 197,368), and protected producer
 code 418,608 / backing 617,136 bytes (entry 0).
@@ -219,3 +225,48 @@ packaging retained compiler binaries is separate future work.
 Run `bash scripts/check-anka110-bootstrap-tables.sh --rust` from the checkout
 to reproduce acceptance, using isolated `target/compiler-capacity-build`.
 [Exact contract, geometry and limits](../../../DESIGN_NOTES.md#compiler-bootstrap-capacity).
+
+## TC122 short-circuit logic — laptop accepted, 2026-12-06
+
+Both compiler paths now recognize adjacent `&&` and `||`, with C precedence,
+left-to-right evaluation and integer 0/1 results. A right operand executes only
+when needed, but always has to parse, resolve, type-check and fit compiler budgets.
+Existing bitwise operators remain eager. Whitespace/comments cannot join separate
+operator characters. Scalar and pointer truth are supported; testing a protected
+pointer for nonzero inspects both lanes and grants no access authority.
+
+The delivery gate passed 53 Python/native checks and 53 positive / 53 explicit
+hostile Kleis results. Laptop acceptance passed 17 focused Rust tests, including
+real fixed point, guest execution, workspace retry and concurrent service. The
+full release library suite passed 2,218 tests, zero failed, 22 ignored (310.82s).
+Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
+library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
+No provider or issuer terminal is needed; no installed boot image is replaced.
+[Contract, limits and evidence](../../../DESIGN_NOTES.md#compiler-short-circuit).
+
+The first TC122 laptop run reached the fixed point but exhausted the direct
+compiler's 4,096-slot registry while compiling the probe. The repair separates
+eager lowering from recursive parsing: `q47` uses 118 locals instead of 419 in
+the native Stage-3-produced manifest. Defaults stay unchanged. Trusted runtime
+construction can now select registry slots, scopes and accounted bytes; laptop
+overrides use `ANKA_COMPILER_REGISTRY_{SLOTS,SCOPES,BYTES}` and the corresponding
+`ANKA_SERVICE_REGISTRY_` names. Values are bounded and storage remains charged.
+These are live registry limits, distinct from BT121 function/fixup capacities.
+The final laptop gate passed with these default registry limits.
+
+### Entry contract for execution probes
+
+Returning 42 from `main` and exiting with status 42 are distinct operations.
+The hosted C-application path supplies a validated CALL/return-to-exit launcher.
+`run_registered_artifact` is a direct process-entry runner and supplies no caller
+for main. TC122's three standalone probes now use `syscall(0, status, 0, 0)` for
+both success and diagnostic exits; their called `bump` helper still returns.
+The native regression compiles those exact sources in both Stage-3 profiles and
+checks all main exits. It does not replace real laptop execution.
+
+The second laptop run passed 14 focused Rust checks, rebuilt the fixed point,
+and compiled the direct ABI-2 logical probe twice under the default 4,096-slot
+registry. Execution stopped at the RET following the value 42. The corrected
+fixture subsequently passed laptop acceptance; the compiler and registry policy
+were unchanged by this fix. The full gate now has 53 Python/native checks and the
+unchanged 53/53 Kleis pair.

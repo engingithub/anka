@@ -90,7 +90,9 @@ fn machine(image: &AnkaldLinkedImage) -> (Kernel, ProcessKey) {
     // The tiny loader transport fixtures use 64 shared identity slots. A real
     // compiler also registers every live local/temporary, in addition to its
     // five heap regions. Reuse the existing bounded application profile.
-    machine_with_fabric(image, Fabric::with_application_heap(0x1000000).unwrap())
+    let config = super::registry_config::CompilerRegistryConfig::application()
+        .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap();
+    machine_with_fabric(image, Fabric::with_application_heap_registry(0x1000000, config.limits()).unwrap())
 }
 
 fn machine_with_fabric(image: &AnkaldLinkedImage, fabric: Fabric) -> (Kernel, ProcessKey) {
@@ -181,6 +183,7 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
     progress.source_length=source.len() as u64;
     assert!(collect_producer_trace(&mut k));
     for _ in 0..PRODUCER_WORK_LIMIT / PRODUCER_QUANTUM as u64 {
+        let mut capture_failure = None;
         let result = match k.run_compiler_capture_slice(&mut attempt, PRODUCER_QUANTUM,
             RebuildAdmissionRole::RelocatableModule) {
             Ok(CompilerCaptureSlice::Running) => None,
@@ -191,8 +194,18 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
             Err(CompilerCaptureError::Runtime(CompilerRuntimeError::TerminalMetadata(report))) =>
                 Some(Err(report)),
             Ok(CompilerCaptureSlice::AwaitingCleanup(_)) => panic!("adequate-output observer unexpectedly needs capacity"),
-            Err(error) => panic!("production capture/admission failed: {error:?}"),
+            Err(error) => { capture_failure = Some(error); None },
         };
+        // The capture result can own a guard borrowing Kernel. Let that result
+        // drop at the match statement boundary before reading any diagnostics.
+        if let Some(error) = capture_failure {
+            let process = &k.processes[key.slot];
+            let (frames, locals) = process.core.diagnostic_frame_usage();
+            panic!("production capture/admission failed: {error:?}; pc={:#x} frames={} live_locals={} source_cursor={:?}/{} registry={:?}",
+                process.core.pc, frames, locals, progress.source_cursor(&k), source.len(),
+                super::registry_config::CompilerRegistryConfig::application()
+                    .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap());
+        }
         progress.check(&k, key, PRODUCER_QUANTUM);
         assert!(collect_producer_trace(&mut k), "producer trace has live work or device handles");
         if let Some(result) = result {
@@ -223,6 +236,25 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
     panic!("ABI-2 producer exhausted its work budget");
 }
 
+// Test-owned capture bytes must still pass module validation, guest linking,
+// publication and explicit developer execution authority before running.
+fn execute_tc122(linker: &[u8], bytes: &[u8], authority: &DeveloperExecutionAuthority)
+    -> ProcessResult
+{
+    use crate::anka64::{ankald, dev_runner, dev_shell, placement, pointer_frames};
+    let module = pointer_frames::ValidatedPointerModule::from_aom(bytes).unwrap();
+    let image = ankald::run_protected_ankald(linker, &[module]).unwrap();
+    let mut fabric = Fabric::with_application_heap(0x1000000).unwrap();
+    let mut placement = placement::PhysicalPlacementManager::new(0x10000, 0x700000).unwrap();
+    let artifact = ankald::publish_linked_image(
+        &mut fabric, &mut placement, "logical-probe", &image).unwrap();
+    let mut registry = dev_shell::DevelopmentArtifactRegistry::new();
+    registry.register_linked_application(&fabric, &artifact).unwrap();
+    dev_runner::run_registered_artifact(
+        &registry, Some(authority), &mut fabric, &mut placement, "rebuilt-application")
+        .unwrap().child_result
+}
+
 pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
     authority: &DeveloperExecutionAuthority)
 {
@@ -233,8 +265,10 @@ pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
     let program = ValidatedPointerProgram::from_image(&image.bytes[..image.code_size as usize],
         &image.bytes[image.lit_start as usize..]).unwrap().unwrap();
     let entry = program.frames.iter().find(|frame| frame.entry == 0).unwrap();
-    eprintln!("protected CC2 frame budget: entry_locals={} largest_frame_locals={} ABI_regions=5 registry_slots=4096",
-        entry.locals.len(), program.frames.iter().map(|frame| frame.locals.len()).max().unwrap());
+    eprintln!("protected CC2 frame budget: entry_locals={} largest_frame_locals={} ABI_regions=5 registry={:?}",
+        entry.locals.len(), program.frames.iter().map(|frame| frame.locals.len()).max().unwrap(),
+        super::registry_config::CompilerRegistryConfig::application()
+            .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap());
     // TC120: direct protected lexer, not only preprocessed source. All
     // accepted bytes still pass production capture and independent retention.
     let plain = b"int main(){int x=40;return x+2;}";
@@ -253,6 +287,51 @@ pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
         b"int main(){return 4/**/2;}", 65536);
     assert!(matches!(report, CompilerReplyMetadata::SourceRejected { .. }));
     assert!(bytes.is_empty());
+
+    // TC122 direct protected compiler path, without relying on preprocessing.
+    // A standalone entry has no caller: every main exit uses SYS_EXIT.
+    // bump remains an ordinary called function and must return to its caller.
+    let (_, _, linker) = lineage.application_tools().unwrap();
+    let logical = br#"int bump(int *p);
+int main(){int x=0;int a=0;int *p=&x;char c=2;
+a=0&&bump(&x);if((a!=0)|(x!=0)){return syscall(0,1,0,0);}
+a=1||bump(&x);if((a!=1)|(x!=0)){return syscall(0,2,0,0);}
+a=bump(&x)&&(x==1);if((a!=1)|(x!=1)){return syscall(0,3,0,0);}
+a=bump(&x)||bump(&x);if((a!=1)|(x!=2)){return syscall(0,4,0,0);}
+a=0&bump(&x);if((a!=0)|(x!=3)){return syscall(0,5,0,0);}
+if((1||0&&0)!=1){return syscall(0,6,0,0);}
+if((2|0&&4)!=1){return syscall(0,7,0,0);}
+if((18446744073709551615&&1)!=1){return syscall(0,8,0,0);}
+if((p||0)!=1){return syscall(0,9,0,0);}
+if((c&&1)!=1){return syscall(0,10,0,0);}
+return syscall(0,42,0,0);}
+int bump(int *p){*p=*p+1;return *p;}
+"#;
+    let (report,bytes)=observe("TC122 logical",&image,logical,65536);
+    assert!(matches!(report,CompilerReplyMetadata::SuccessMetadata { .. }));
+    assert!(!bytes.is_empty());
+    let (_,repeated)=observe("TC122 deterministic",&image,logical,65536);
+    assert_eq!(bytes,repeated);
+    assert_eq!(execute_tc122(&linker.bytes, &bytes, authority), ProcessResult::Exited(42));
+    assert_eq!(execute_tc122(&linker.bytes, &repeated, authority), ProcessResult::Exited(42));
+    for (expr, expected) in [
+        ("0&&*p", ProcessResult::Exited(0)), ("1||*p", ProcessResult::Exited(1)),
+        ("1||(0&&*p)", ProcessResult::Exited(1)), ("0&&(1||*p)", ProcessResult::Exited(0)),
+        ("1&&*p", ProcessResult::ProtectionFault), ("0||*p", ProcessResult::ProtectionFault),
+        ("0&*p", ProcessResult::ProtectionFault), ("1|*p", ProcessResult::ProtectionFault),
+    ] {
+        let source = format!("int main(){{char b[1];char *p=b+1;return syscall(0,{expr},0,0);}}");
+        let (report, bytes) = observe("TC122 direct fault selection", &image, source.as_bytes(), 65536);
+        assert!(matches!(report, CompilerReplyMetadata::SuccessMetadata { .. }));
+        assert_eq!(execute_tc122(&linker.bytes, &bytes, authority), expected, "ABI-2 {expr}");
+    }
+    for bad in [b"int main(){return 0&&;}".as_slice(),
+        b"void nothing();int main(){return 0&&nothing();}void nothing(){return;}",
+        b"int main(){return 1| |2;}"] {
+        let (report,bytes)=observe("TC122 rejected RHS",&image,bad,65536);
+        assert!(matches!(report,CompilerReplyMetadata::SourceRejected { .. }));
+        assert!(bytes.is_empty(),"rejected logical source cannot retain an artifact");
+    }
 
     publication_tests::check(&image,lineage,authority);
 

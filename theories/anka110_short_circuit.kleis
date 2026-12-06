@@ -1,0 +1,213 @@
+import "anka110_short_circuit_core.kleis"
+
+example "TC122-1 truth 44 0 0" {
+    assert(sc_value(sc_u(44),sc_u(0),sc_u(0))=sc_u(0))
+}
+
+example "TC122-2 truth 44 0 9" {
+    assert(sc_value(sc_u(44),sc_u(0),sc_u(9))=sc_u(0))
+}
+
+example "TC122-3 truth 44 7 0" {
+    assert(sc_value(sc_u(44),sc_u(7),sc_u(0))=sc_u(0))
+}
+
+example "TC122-4 truth 44 7 9" {
+    assert(sc_value(sc_u(44),sc_u(7),sc_u(9))=sc_u(1))
+}
+
+example "TC122-5 truth 45 0 0" {
+    assert(sc_value(sc_u(45),sc_u(0),sc_u(0))=sc_u(0))
+}
+
+example "TC122-6 truth 45 0 9" {
+    assert(sc_value(sc_u(45),sc_u(0),sc_u(9))=sc_u(1))
+}
+
+example "TC122-7 truth 45 7 0" {
+    assert(sc_value(sc_u(45),sc_u(7),sc_u(0))=sc_u(1))
+}
+
+example "TC122-8 truth 45 7 9" {
+    assert(sc_value(sc_u(45),sc_u(7),sc_u(9))=sc_u(1))
+}
+
+example "TC122-9 nonzero normalization" {
+    assert(∀(v : BitVec64). sc_norm(v)=sc_u(0) ∨ sc_norm(v)=sc_u(1))
+}
+
+example "TC122-10 AND skips zero" {
+    assert(∀(r : BitVec64). sc_value(sc_u(44),sc_u(0),r)=sc_u(0))
+}
+
+example "TC122-11 OR skips nonzero" {
+    assert(∀(l : BitVec64, r : BitVec64). l≠sc_u(0) ⇒ sc_value(sc_u(45),l,r)=sc_u(1))
+}
+
+example "TC122-12 AND right selected" {
+    assert(∀(l : BitVec64). l≠sc_u(0) ⇒ sc_rhs(sc_u(44),l))
+}
+
+example "TC122-13 OR right selected" {
+    assert(sc_rhs(sc_u(45),sc_u(0)))
+}
+
+example "TC122-14 AND skipped side effect" {
+    assert(∀(a : BitVec64, b : BitVec64). sc_effect(sc_u(44),sc_u(0),a,b)=a)
+}
+
+example "TC122-15 OR skipped side effect" {
+    assert(∀(a : BitVec64, b : BitVec64). sc_effect(sc_u(45),sc_u(42),a,b)=a)
+}
+
+example "TC122-16 right side effect once" {
+    assert(∀(a : BitVec64, b : BitVec64). sc_effect(sc_u(44),sc_u(1),a,b)=b)
+}
+
+example "TC122-17 AND skips fault" {
+    assert(¬sc_fault(sc_u(44),sc_u(0),sc_yes()))
+}
+
+example "TC122-18 OR skips fault" {
+    assert(¬sc_fault(sc_u(45),sc_u(1),sc_yes()))
+}
+
+example "TC122-19 selected fault retained" {
+    assert(sc_fault(sc_u(44),sc_u(1),sc_yes()))
+}
+
+example "TC122-20 valid source admitted" {
+    assert(sc_admit(sc_u(44),sc_yes(),sc_yes(),sc_yes(),sc_yes()))
+}
+
+example "TC122-21 left type required" {
+    assert(¬sc_admit(sc_u(45),sc_no(),sc_yes(),sc_yes(),sc_yes()))
+}
+
+example "TC122-22 right type required" {
+    assert(¬sc_admit(sc_u(45),sc_yes(),sc_no(),sc_yes(),sc_yes()))
+}
+
+example "TC122-23 right syntax required" {
+    assert(¬sc_admit(sc_u(45),sc_yes(),sc_yes(),sc_no(),sc_yes()))
+}
+
+example "TC122-24 output required" {
+    assert(¬sc_admit(sc_u(45),sc_yes(),sc_yes(),sc_yes(),sc_no()))
+}
+
+example "TC122-25 invalid operator" {
+    assert(¬sc_admit(sc_u(12),sc_yes(),sc_yes(),sc_yes(),sc_yes()))
+}
+
+example "TC122-26 null pointer false" {
+    assert(sc_pointer_truth(sc_u(0),sc_u(0))=sc_u(0))
+}
+
+example "TC122-27 both pointer lanes observed" {
+    assert(sc_pointer_truth(sc_u(0),sc_u(1))=sc_u(1))
+}
+
+example "TC122-28 pointer address truth" {
+    assert(sc_pointer_truth(sc_u(1),sc_u(0))=sc_u(1))
+}
+
+example "TC122-29 truth grants no authority" {
+    assert(∀(v : BitVec64). ¬sc_authorized(v,sc_no()))
+}
+
+example "TC122-30 adjacent 38" {
+    assert(sc_lex(sc_u(38),sc_u(38),sc_yes())=sc_u(44))
+}
+
+example "TC122-31 separated 38" {
+    assert(sc_lex(sc_u(38),sc_u(38),sc_no())=sc_u(12))
+}
+
+example "TC122-32 adjacent 124" {
+    assert(sc_lex(sc_u(124),sc_u(124),sc_yes())=sc_u(45))
+}
+
+example "TC122-33 separated 124" {
+    assert(sc_lex(sc_u(124),sc_u(124),sc_no())=sc_u(33))
+}
+
+example "TC122-34 AND binds more tightly" {
+    assert(bvult(sc_rank(sc_u(45)),sc_rank(sc_u(44))))
+}
+
+example "TC122-35 bitwise OR above logical AND" {
+    assert(bvult(sc_rank(sc_u(44)),sc_rank(sc_u(33))))
+}
+
+example "TC122-36 mixed expression precedence" {
+    assert(sc_value(sc_u(45),sc_u(1),sc_value(sc_u(44),sc_u(0),sc_u(0)))=sc_u(1))
+}
+
+example "TC122-37 nested skip decision" {
+    assert(¬sc_rhs(sc_u(44),sc_value(sc_u(45),sc_u(0),sc_u(0))))
+}
+
+example "TC122-38 valid forward patch" {
+    assert(sc_patch(sc_u(112),sc_u(144),sc_u(144)))
+}
+
+example "TC122-39 unemitted slot rejected" {
+    assert(¬sc_patch(sc_u(144),sc_u(152),sc_u(144)))
+}
+
+example "TC122-40 misaligned patch rejected" {
+    assert(¬sc_patch(sc_u(113),sc_u(144),sc_u(144)))
+}
+
+example "TC122-41 backward target rejected" {
+    assert(¬sc_patch(sc_u(112),sc_u(104),sc_u(144)))
+}
+
+example "TC122-42 outside output rejected" {
+    assert(¬sc_patch(sc_u(112),sc_u(152),sc_u(144)))
+}
+
+example "TC122-43 displacement overflow rejected" {
+    assert(¬sc_patch(sc_u(0),sc_u(2097152),sc_u(2097152)))
+}
+
+example "TC122-44 empty output rejected" {
+    assert(¬sc_patch(sc_u(0),sc_u(0),sc_u(0)))
+}
+
+example "TC122-45 full width truth" {
+    assert(sc_norm(bvnot(sc_u(0)))=sc_u(1))
+}
+
+example "TC122-46 registry default" {
+    assert(sc_registry(sc_u(4096),sc_u(4096),sc_u(67108864)))
+}
+
+example "TC122-47 registry configured" {
+    assert(sc_registry(sc_u(16384),sc_u(8192),sc_u(134217728)))
+}
+
+example "TC122-48 registry zero refused" {
+    assert(¬sc_registry(sc_u(0),sc_u(4096),sc_u(67108864)))
+}
+
+example "TC122-49 registry ceiling refused" {
+    assert(¬sc_registry(sc_u(262145),sc_u(4096),sc_u(67108864)))
+}
+
+example "TC122-50 scope ceiling refused" {
+    assert(¬sc_registry(sc_u(4096),sc_u(65537),sc_u(67108864)))
+}
+
+example "TC122-51 unpaid storage refused" {
+    assert(¬sc_registry_paid(sc_u(4096),sc_u(4096),sc_u(100),sc_u(101)))
+}
+
+example "TC122-52 service headroom" {
+    assert(sc_service_registry(sc_u(36864),sc_u(4096),sc_u(536870912)))
+}
+
+example "TC122-53 service undersized refused" {
+    assert(¬sc_service_registry(sc_u(4096),sc_u(4096),sc_u(536870912)))
+}
