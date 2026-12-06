@@ -6,8 +6,72 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="compiler-comparisons"></a>
+## TC127 / TC-6 comparisons — laptop accepted; merge not yet confirmed
+
+
+TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
+signed 64-bit `int` model and zero-extended `char` promotion produce an `int`
+rvalue of 0 or 1. Both operands are evaluated once in written left-to-right order;
+this is an Anka choice, not a general ISO C sequencing guarantee. Relational
+precedence and left associativity match `<`/`<=`; `>>` and ABI-2 `->` retain their
+existing tokenization. Pointer ordering, pointer/integer comparisons, void and
+aggregate operands remain rejected, including in a skipped short-circuit branch.
+No protected pointer metadata is converted or compared as an address.
+
+| Evidence | Status |
+|---|---|
+| Actual comparison Kleis/Z3 | Passed: 45 positive witnesses and 45/45 explicit hostile disproofs |
+| Gate-runner regression | Passed: 29 tests, including exclusive comparison selection, default registration and unknown-result rejection |
+| New native comparison diagnostics | Passed: 12 tests against the actual compiler sources; signed extremes, lexer, precedence, effects, type rejection and output exhaustion |
+| Existing native regressions | Passed: comments 15, tables 10, short circuit 11, entry 7, subscripts 13 (including bootstrap/frame checks), unary minus 10 |
+| Existing selected Kleis pairs | Passed: subscripts 40/40, trace 35/35 and unary minus 34/34 |
+| Rust production build and real fixed point | Passed; release build completed and p107 passed in 187.53s |
+| Stage-3 raw/protected and actual ABI-2 service witnesses | Passed: p107 covers Stage-3; the explicitly selected TC127 service passed in 82.79s |
+| Existing default C5 / larger-profile TC126 service regressions | Explicitly passed on this candidate: 132.92s / 92.10s |
+| Full release library suite | Passed: 2,250 passed, zero failed, 24 ignored (324.07s) |
+| Commit / PR / merge | Not yet confirmed |
+
+The native checks are host-compiled diagnostic execution, not Fabric execution.
+The Kleis predicates model scalar semantics, lexer selection, lowering, type and
+publication requirements; they do not prove the complete compiler or Rust runtime.
+The real fixtures include eight execution cases (run twice in the new service)
+and 18 invalid sources. Protected faults cover selected null dereferences,
+out-of-bounds reads and use-after-free; short-circuit cases must skip null reads.
+
+The new service witness uses a fresh default storage profile and retains receipts
+while checking transient refunds. It does not accumulate its publications into
+C5's existing service or increase its limits. No existing boot images, installed
+selection, enrollment, provider authority or Keycloak state is changed.
+
+```bash
+bash scripts/check-anka110-comparisons.sh --rust &&
+CARGO_TARGET_DIR="$PWD/target/compiler-comparison-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The gate explicitly selects the ignored TC127, C5 and TC126 real-service tests.
+A full suite without those explicit invocations would leave them ignored.
+
+### TC127 laptop acceptance evidence
+
+The supplied `test-output-anka110-comparisons.txt.zip` records the complete gate
+and full release suite. The developer confirms the tests passed. The TC127
+service ran all eight execution cases twice and rejected all 18 invalid sources.
+Its default owner ceiling remained 268,435,456 bytes, with 134,705,152 retained
+owner bytes, zero transient bytes and 212,223,184 global bytes at completion.
+The larger-profile TC126 regression retained 179,302,400 owner bytes with zero
+transient bytes (256,820,432 global bytes). No limits were raised for TC127.
+
+The full suite's ignored count rose from 23 to 24 because the new TC127 service
+witness is deliberately ignored by default. This log explicitly runs and passes
+it, C5 and TC126 before the full suite. Overlapping results are not additive;
+other ignored tests are not claimed to have run. This documentation-only update
+changes no code and runs no Rust build, enrollment or hosted-boot operation.
+
+
 <a id="compiler-storage-profiles"></a>
-## TC126 storage profiles — laptop accepted; merge not yet confirmed
+## TC126 storage profiles — laptop accepted and merged
 
 The new `anka rebuild --storage-profile FILE` interface selects finite immutable
 accounted ceilings for a fresh service. Defaults preserve existing owner/global
@@ -32,7 +96,7 @@ transient charges are refunded. The supplied
 179,269,632 retained owner bytes, zero transient bytes and 256,787,664 global bytes.
 This acceptance comes from the new TC126 run, not the prior TC125 result. Counts
 from overlapping filters are not additive; the other ignored tests were not run
-by the full-suite command. The user confirms the tests passed; merge is not yet confirmed. No installed state or live boot operation is part of this gate.
+by the full-suite command. The user confirms the tests passed; merge to main is confirmed by the developer. No installed state or live boot operation is part of this gate.
 
 ### TC126 first laptop build — module visibility repair
 
@@ -302,7 +366,7 @@ cd /Users/enginatik/git/cee/anka
 Do not interpret a future full-suite ignored-test count as rerunning the ignored
 C5 test; its explicit successful invocation is the evidence above. Overall TC124
 acceptance was still pending at this fourth-run checkpoint; the fifth run below
-closes it. Merge remains unconfirmed. This checkpoint
+closes it; the developer subsequently confirmed the TC124 merge. This historical checkpoint
 updates documentation only and runs no Rust build or test in delivery.
 
 <a id="compiler-subscript-accepted"></a>
@@ -403,7 +467,7 @@ Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
 Preserve the installed hosted binaries and earlier accepted/failed-run journals.
 TC-2 is closed within its documented profile; merge to main is confirmed by the developer.
-TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 / TC-5 is accepted and merged; TC-6 remains unimplemented.
+TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 / TC-5 is accepted and merged; TC127 / TC-6 is implemented, with formal/native and laptop Rust acceptance passed; merge is not yet confirmed.
 
 ### First TC122 laptop run: frame-pressure failure retained
 

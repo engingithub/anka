@@ -82,7 +82,7 @@ Use `anka rebuild` for the protected compiler/publication path.
 TC126 adds `--storage-profile config/compiler-storage-large.conf` for explicit
 fresh-service storage ceilings; [scope and validation](../../docs/COMPILER_STORAGE_PROFILES.md)
 distinguish this from physical pools and language limits. TC126 laptop acceptance
-passed; merge is not yet confirmed. Use `anka dev`
+passed; merge to main is confirmed by the developer. Use `anka dev`
 for legacy CC_B monitor examples. Commands and current acceptance are recorded in
 [the source-tree README](../README.md) and [DESIGN_NOTES.md](../../DESIGN_NOTES.md).
 

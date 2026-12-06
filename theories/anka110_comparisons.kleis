@@ -1,0 +1,181 @@
+import "anka110_comparisons_core.kleis"
+
+example "TC127-1 scalar types 1 1" {
+    assert(cmp_types(cmp_u(1),cmp_u(1)))
+}
+
+example "TC127-2 scalar types 1 2" {
+    assert(cmp_types(cmp_u(1),cmp_u(2)))
+}
+
+example "TC127-3 scalar types 2 1" {
+    assert(cmp_types(cmp_u(2),cmp_u(1)))
+}
+
+example "TC127-4 scalar types 2 2" {
+    assert(cmp_types(cmp_u(2),cmp_u(2)))
+}
+
+example "TC127-5 reject type 0 side 0" {
+    assert(¬cmp_types(cmp_u(0),cmp_u(1)))
+}
+
+example "TC127-6 reject type 0 side 1" {
+    assert(¬cmp_types(cmp_u(1),cmp_u(0)))
+}
+
+example "TC127-7 reject type 3 side 0" {
+    assert(¬cmp_types(cmp_u(3),cmp_u(1)))
+}
+
+example "TC127-8 reject type 3 side 1" {
+    assert(¬cmp_types(cmp_u(1),cmp_u(3)))
+}
+
+example "TC127-9 reject type 100 side 0" {
+    assert(¬cmp_types(cmp_u(100),cmp_u(1)))
+}
+
+example "TC127-10 reject type 100 side 1" {
+    assert(¬cmp_types(cmp_u(1),cmp_u(100)))
+}
+
+example "TC127-11 reject type 65537 side 0" {
+    assert(¬cmp_types(cmp_u(65537),cmp_u(1)))
+}
+
+example "TC127-12 reject type 65537 side 1" {
+    assert(¬cmp_types(cmp_u(1),cmp_u(65537)))
+}
+
+example "TC127-13 normalized result type 46" {
+    assert(cmp_result(cmp_u(46),cmp_u(2),cmp_u(1))=cmp_u(1))
+}
+
+example "TC127-14 normalized word 46" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . (cmp_word(cmp_u(46),a,b)=cmp_u(0) ∨ cmp_word(cmp_u(46),a,b)=cmp_u(1)))
+}
+
+example "TC127-15 branch refinement 46" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . cmp_emit(cmp_u(46),a,b)=cmp_word(cmp_u(46),a,b))
+}
+
+example "TC127-16 normalized result type 47" {
+    assert(cmp_result(cmp_u(47),cmp_u(2),cmp_u(1))=cmp_u(1))
+}
+
+example "TC127-17 normalized word 47" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . (cmp_word(cmp_u(47),a,b)=cmp_u(0) ∨ cmp_word(cmp_u(47),a,b)=cmp_u(1)))
+}
+
+example "TC127-18 branch refinement 47" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . cmp_emit(cmp_u(47),a,b)=cmp_word(cmp_u(47),a,b))
+}
+
+example "TC127-19 word boundary 46 1 0" {
+    assert(cmp_word(cmp_u(46),cmp_u(1),cmp_u(0))=cmp_u(1))
+}
+
+example "TC127-20 word boundary 46 0 1" {
+    assert(cmp_word(cmp_u(46),cmp_u(0),cmp_u(1))=cmp_u(0))
+}
+
+example "TC127-21 word boundary 46 7 7" {
+    assert(cmp_word(cmp_u(46),cmp_u(7),cmp_u(7))=cmp_u(0))
+}
+
+example "TC127-22 word boundary 47 7 7" {
+    assert(cmp_word(cmp_u(47),cmp_u(7),cmp_u(7))=cmp_u(1))
+}
+
+example "TC127-23 word boundary 47 0 1" {
+    assert(cmp_word(cmp_u(47),cmp_u(0),cmp_u(1))=cmp_u(0))
+}
+
+example "TC127-24 word boundary 47 1 0" {
+    assert(cmp_word(cmp_u(47),cmp_u(1),cmp_u(0))=cmp_u(1))
+}
+
+example "TC127-25 word boundary 46 18446744073709551615 0" {
+    assert(cmp_word(cmp_u(46),bvnot(cmp_u(0)),cmp_u(0))=cmp_u(0))
+}
+
+example "TC127-26 word boundary 47 0 18446744073709551615" {
+    assert(cmp_word(cmp_u(47),cmp_u(0),bvnot(cmp_u(0)))=cmp_u(1))
+}
+
+example "TC127-27 word boundary 46 9223372036854775807 9223372036854775808" {
+    assert(cmp_word(cmp_u(46),cmp_u(9223372036854775807),bvnot(cmp_u(9223372036854775807)))=cmp_u(1))
+}
+
+example "TC127-28 word boundary 47 9223372036854775808 9223372036854775807" {
+    assert(cmp_word(cmp_u(47),bvnot(cmp_u(9223372036854775807)),cmp_u(9223372036854775807))=cmp_u(0))
+}
+
+example "TC127-29 strict reverse law" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . (cmp_word(cmp_u(46),a,b)=cmp_u(1) ↔ bvslt(b,a)))
+}
+
+example "TC127-30 inclusive reverse law" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . (cmp_word(cmp_u(47),a,b)=cmp_u(1) ↔ bvsle(b,a)))
+}
+
+example "TC127-31 adjacent token 62" {
+    assert(cmp_token(cmp_u(62))=cmp_u(32))
+}
+
+example "TC127-32 adjacent token 61" {
+    assert(cmp_token(cmp_u(61))=cmp_u(47))
+}
+
+example "TC127-33 adjacent token 32" {
+    assert(cmp_token(cmp_u(32))=cmp_u(46))
+}
+
+example "TC127-34 adjacent token 47" {
+    assert(cmp_token(cmp_u(47))=cmp_u(46))
+}
+
+example "TC127-35 adjacent token 0" {
+    assert(cmp_token(cmp_u(0))=cmp_u(46))
+}
+
+example "TC127-36 relational level" {
+    assert(cmp_precedence()=cmp_u(6))
+}
+
+example "TC127-37 shifts bind tighter" {
+    assert(bvugt(cmp_u(7),cmp_precedence()))
+}
+
+example "TC127-38 equality binds looser" {
+    assert(bvult(cmp_u(5),cmp_precedence()))
+}
+
+example "TC127-39 written order once" {
+    assert(cmp_once(cmp_u(1),cmp_u(1),(cmp_u(0)=cmp_u(0))))
+}
+
+example "TC127-40 no duplicated RHS" {
+    assert(¬cmp_once(cmp_u(1),cmp_u(2),(cmp_u(0)=cmp_u(0))))
+}
+
+example "TC127-41 no swapped effects" {
+    assert(¬cmp_once(cmp_u(1),cmp_u(1),(cmp_u(0)=cmp_u(1))))
+}
+
+example "TC127-42 publication true true true" {
+    assert(cmp_publish((cmp_u(0)=cmp_u(0)),(cmp_u(0)=cmp_u(0)),(cmp_u(0)=cmp_u(0))))
+}
+
+example "TC127-43 publication false true true" {
+    assert(¬cmp_publish((cmp_u(0)=cmp_u(1)),(cmp_u(0)=cmp_u(0)),(cmp_u(0)=cmp_u(0))))
+}
+
+example "TC127-44 publication true false true" {
+    assert(¬cmp_publish((cmp_u(0)=cmp_u(0)),(cmp_u(0)=cmp_u(1)),(cmp_u(0)=cmp_u(0))))
+}
+
+example "TC127-45 publication true true false" {
+    assert(¬cmp_publish((cmp_u(0)=cmp_u(0)),(cmp_u(0)=cmp_u(0)),(cmp_u(0)=cmp_u(1))))
+}

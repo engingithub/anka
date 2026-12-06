@@ -54,6 +54,7 @@ PROVIDER_CHECKPOINT_PAIRS = ('anka110_provider_checkpoint',)
 HOSTED_BOOT_PAIRS = ('anka110_hosted_boot',)
 RUNTIME_MIGRATION_PAIRS = ('anka110_runtime_migration',)
 COMPILER_TRACE_PAIRS = ('anka110_compiler_trace',)
+COMPARISON_PAIRS = ('anka110_comparisons',)
 STORAGE_PROFILE_PAIRS = ('anka110_storage_profiles',)
 UNARY_MINUS_PAIRS = ('anka110_unary_minus',)
 SUBSCRIPT_PAIRS = ('anka110_subscript',)
@@ -106,6 +107,7 @@ def main():
     selection.add_argument('--only-enrollment-provider', action='store_true', help='independent enrollment provider authority, durable fencing, atomic CAS and read-only outcomes; no boot authority')
     selection.add_argument('--only-setup-enrollment', action='store_true', help='live login, local permission, exact machine credential issuance and one-use candidate handoff; no boot authority')
     selection.add_argument('--only-compiler-trace', action='store_true', help='bounded compiler trace configuration and provenance retirement')
+    selection.add_argument('--only-comparisons', action='store_true', help='TC127 signed scalar greater-than comparisons')
     selection.add_argument('--only-storage-profiles', action='store_true', help='TC126 immutable storage profiles and atomic quota admission/refund')
     selection.add_argument('--only-unary-minus', action='store_true', help='TC125 scalar unary negation and protected operand rejection')
     selection.add_argument('--only-subscript', action='store_true', help='TC124 typed array subscripting and lvalue access')
@@ -162,6 +164,7 @@ def main():
              ENROLLMENT_PROVIDER_PAIRS if args.only_enrollment_provider else
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
              COMPILER_TRACE_PAIRS if args.only_compiler_trace else
+             COMPARISON_PAIRS if args.only_comparisons else
              STORAGE_PROFILE_PAIRS if args.only_storage_profiles else
              UNARY_MINUS_PAIRS if args.only_unary_minus else
              SUBSCRIPT_PAIRS if args.only_subscript else
@@ -175,7 +178,7 @@ def main():
              BOOT_IDENTITY_PAIRS if args.only_boot_identity else
              PROVIDER_CHECKPOINT_PAIRS if args.only_provider_checkpoint else
              SETUP_HANDOFF_PAIRS if args.only_setup_handoff else
-             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS)
+             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS)
     for stem in pairs:
         for hostile in (False, True):
             path = root / 'theories' / (stem + ('_false_witnesses' if hostile else '') + '.kleis')

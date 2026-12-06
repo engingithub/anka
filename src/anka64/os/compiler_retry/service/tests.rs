@@ -409,3 +409,22 @@ fn tc126_storage_profile_real_service() {
     assert_eq!(usage.transient_used,0);assert!(usage.owner_used<=usage.owner_limit);
     eprintln!("TC126: explicit larger profile retained both language suites in one service: {usage:?}");
 }
+
+#[test]
+#[ignore="TC127 actual ABI-2 greater-than comparisons under the default storage profile"]
+fn tc127_comparisons_real_service() {
+    use crate::anka64::userspace_rebuild::comparison_tests as cmp;
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    let mut s=RebuildService::new_with_storage(&lineage,&exec,CompilerStorageProfile::default()).unwrap();
+    let identity=s.identity;
+    service_language_cases(&mut s,&exec,&auth,"TC127",cmp::PROBE,0,cmp::PROTECTED_CASES,cmp::INVALID);
+    let (_,account)=s.kernel.compiler_candidate_account().unwrap();
+    let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
+    assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,256<<20);
+    assert_eq!(usage.transient_used,0);assert!(s.jobs.iter().all(Option::is_none));
+    eprintln!("TC127: real ABI-2 comparisons passed with preserved receipts and refunded transients: {usage:?}");
+}

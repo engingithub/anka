@@ -4,8 +4,10 @@ Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI o
 [TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is accepted and
 merged after p107, repaired C5 and full-suite laptop acceptance.
 [TC126 storage profiles](COMPILER_STORAGE_PROFILES.md) are implemented with
-formal and laptop Rust acceptance passed; merge is not yet confirmed. This is part of the
+formal and laptop Rust acceptance passed; merge to main is confirmed by the developer. This is part of the
 [compiler enhancement plan](../DESIGN_NOTES.md#compiler-evolution-plan).
+TC127 scalar `>`/`>=` has passed formal/native and laptop Rust acceptance in both
+compiler paths. [Acceptance evidence](ACCEPTANCE.md#compiler-comparisons); merge is not yet confirmed.
 
 ## Direction and precedence
 
@@ -65,7 +67,7 @@ traceable requirements during the first milestone.
 | CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Complete translation phases, escapes, character sets, literals and required diagnostics are not established. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
 | CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted bundle inclusion exists. | Token-based expansion and rescan rules, predefined macros and standard-header resolution within authorized bundles; bounded work and precise dependencies. |
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
-| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC-6 `>`/`>=` remains missing. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
+| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
 | CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
 | CCG-06 | Arrays and initialization | Partial: fixed local arrays and subscript expressions. Multidimensional declarations, variable-length arrays and multiple-element protected pointer arrays are unsupported. General aggregate/designated initialization remains incomplete. | Layout, decay, parameter adjustment, initialization and protected element handling; determine edition-specific mandatory versus conditional forms. Subscripts alone do not close this row. |
 | CCG-07 | Objects, aliasing and copying | Design decision: CF119 typed-value model and plain-data-only byte-copy model exist; complete object-representation semantics do not. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
@@ -145,13 +147,13 @@ compatibility layer only where it can truthfully implement the promised C behavi
 
 These milestones extend the existing roadmap; they are not an instruction to
 implement all features immediately. TC125 / TC-5 is accepted and merged. TC126
-storage profiles have passed laptop acceptance and are ready for commit/PR;
-TC-6 is the next language task. See the
+storage profiles are accepted and merged. TC127 implements TC-6 scalar comparisons;
+formal/native and laptop Rust acceptance passed; merge is not yet confirmed. See the
 [storage profile interface and boundaries](COMPILER_STORAGE_PROFILES.md).
 
 | Stage | Planned work | Completion evidence |
 |---|---|---|
-| 1 — Inventory and immediate expressions | Refine CCG rows by selected edition/environment; implement TC-5/TC-6 in separate Kleis-first slices. | Requirement/test mapping, both compiler paths, exact semantics and accepted guest regressions. |
+| 1 — Inventory and immediate expressions | Refine CCG rows by selected edition/environment. TC-5 is accepted and merged; TC127 implements TC-6 scalar comparisons, with laptop Rust acceptance passed; merge is not yet confirmed. | Requirement/test mapping, both compiler paths, exact semantics and accepted guest regressions. |
 | 2 — Type and protection contracts | Set concrete data model; audit object/copy behavior, declarations and ABI; open explicit conflict records. | Positive/hostile contracts, implementation-defined choices documented, protected alternatives scoped before coding. |
 | 3 — Core language and preprocessing | Conversions, declarations, initialization, storage, remaining expressions/statements and full required preprocessing. | Independent feature tests, valid/invalid programs and required diagnostics; source provenance retained. |
 | 4 — Protected libraries and calls | Typed byte/value/container APIs, explicit errors, aggregate transport, callbacks and variadics as their contracts permit. | Real reusable guest clients; bounds, lifetime, quota, failure and authority tests; compatibility departures published. |
@@ -198,7 +200,7 @@ The broader roadmap still includes durable storage, debugging, optimization,
 service packaging and native/FPGA execution. These improve Anka but are not all
 ISO C requirements. The roadmap changes no installed boot selection, identity, authority or runtime.
 TC125 has passed laptop acceptance and is merged. TC126 has passed its separately
-recorded laptop Rust acceptance; commit/PR/merge are not yet confirmed. The
+recorded laptop Rust acceptance; merge to main is confirmed by the developer. The
 acceptance is based on the supplied test log, not this documentation update.
 
 ## References and source boundaries

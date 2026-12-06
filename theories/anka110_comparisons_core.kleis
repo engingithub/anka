@@ -1,0 +1,23 @@
+// TC127 / TC-6: signed scalar > and >= in the existing Anka word profile.
+// No axioms. Token/parser correspondence, effect execution, authentic protected
+// loads and emission capacity require implementation witnesses.
+define cmp_u(n : ℕ) = bvconst(n,64)
+define cmp_scalar(t : BitVec64) = t=cmp_u(1) ∨ t=cmp_u(2)
+define cmp_types(left : BitVec64, right : BitVec64) = cmp_scalar(left) ∧ cmp_scalar(right)
+define cmp_word(op : BitVec64, left : BitVec64, right : BitVec64) =
+    if op=cmp_u(46) then (if bvsgt(left,right) then cmp_u(1) else cmp_u(0))
+    else (if bvsge(left,right) then cmp_u(1) else cmp_u(0))
+define cmp_operator(op : BitVec64) = op=cmp_u(46) ∨ op=cmp_u(47)
+define cmp_result(op : BitVec64, left_type : BitVec64, right_type : BitVec64) =
+    if cmp_operator(op) ∧ cmp_types(left_type,right_type) then cmp_u(1) else cmp_u(0)
+// q14 is already positioned on >; maximal munch considers the next adjacent byte.
+define cmp_token(next : BitVec64) = if next=cmp_u(62) then cmp_u(32) else (if next=cmp_u(61) then cmp_u(47) else cmp_u(46))
+// Existing false-result branches: condition 4 is signed <=; condition 2 is signed <.
+define cmp_skip(op : BitVec64, left : BitVec64, right : BitVec64) =
+    if op=cmp_u(46) then bvsle(left,right) else bvslt(left,right)
+define cmp_emit(op : BitVec64, left : BitVec64, right : BitVec64) =
+    if cmp_skip(op,left,right) then cmp_u(0) else cmp_u(1)
+define cmp_precedence() = cmp_u(6)
+define cmp_once(left_count : BitVec64, right_count : BitVec64, left_before_right : Bool) =
+    left_count=cmp_u(1) ∧ right_count=cmp_u(1) ∧ left_before_right
+define cmp_publish(syntax : Bool, types : Bool, capacity : Bool) = syntax ∧ types ∧ capacity

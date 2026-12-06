@@ -3,7 +3,7 @@
 Status, 2026-12-06: laptop accepted; 39 positive Kleis witnesses, 39 explicit hostile
 disproofs and 27 gate-runner regression tests passed. The production CLI build,
 focused Rust checks, both real-service witnesses and the full release suite passed:
-2,250 passed, zero failed, 23 ignored (320.07s). Commit/PR/merge remain to be completed. TC125 unary minus is accepted and merged. This delivery does not
+2,250 passed, zero failed, 23 ignored (320.07s). Merge to main is confirmed by the developer. TC125 unary minus is accepted and merged. This delivery does not
 install a runtime or change any existing enrollment, boot grant or selection.
 
 ## Select a profile
@@ -108,7 +108,7 @@ launch/restart realm construction keeps its existing configuration. This patch
 does not introduce a boot-profile migration or change an installed binary.
 Retained-artifact retirement, durable build-cache policy and coherent stack/frame/
 local profiles remain separate Kleis-first tasks. Unlimited publication retention
-is not solved by a larger quota. TC-6 `>`/`>=` remains the next language feature.
+is not solved by a larger quota. TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed.
 
 ## Validation on the laptop
 

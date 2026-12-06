@@ -82,7 +82,7 @@ tracks six acceptance items. TC-1 comments are accepted and merged. TC122
 implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
 real fixed-point/guest/workspace/service and full-suite checks. Merge to main is confirmed by the developer. TC123 now implements source/module-order-independent `main` and is laptop
 accepted and merged by developer confirmation. TC124 implements TC-4 array
-subscripting, accepted and merged. TC125 unary minus is accepted and merged; `>`/`>=` remains unimplemented. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
+subscripting, accepted and merged. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; formal/native and laptop Rust acceptance passed; merge is not yet confirmed. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
 TC125 acceptance is tracked separately. Array-expression support does not add new declaration forms or remove
 protected pointer-array allocation restrictions.
 
@@ -117,10 +117,10 @@ provides a 512 MiB custodian ceiling under a 1 GiB global ceiling, with retained
 and transient sublimits. The physical pool, source, image, stack, frame and
 registry-slot bounds remain separate. TC126 formal, production-build, focused Rust
 and both real-service gates passed on the laptop. The full release suite passed
-2,250 tests, zero failed, 23 ignored (320.07s). Merge is not yet confirmed. Reproduce with
+2,250 tests, zero failed, 23 ignored (320.07s). Merge to main is confirmed by the developer. Reproduce with
 `bash scripts/check-anka110-storage-profiles.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-storage-build"`.
-TC-6 `>`/`>=` remains the next language gap. General constant expressions and the
+TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed. General constant expressions and the
 complete integer conversion model are separate tasks.
 
 ## Source bundles and preprocessing
@@ -471,3 +471,32 @@ trace Kleis pairs. Laptop Rust trace-repair and ABI-2 service acceptance now pas
 at 4,096, and the fifth run completes overall TC124 laptop acceptance with all
 remaining focused checks and the full release suite. Merge to main is confirmed by the developer. The optional 8,192 end-to-end service run is not claimed by these logs.
 See [acceptance evidence](../../../docs/ACCEPTANCE.md#compiler-subscript).
+
+## TC127 / TC-6 greater-than comparisons
+
+TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
+signed 64-bit `int` model and zero-extended `char` promotion produce an `int`
+rvalue of 0 or 1. Both operands are evaluated once in written left-to-right order;
+this is an Anka choice, not a general ISO C sequencing guarantee. Relational
+precedence and left associativity match `<`/`<=`; `>>` and ABI-2 `->` retain their
+existing tokenization. Pointer ordering, pointer/integer comparisons, void and
+aggregate operands remain rejected, including in a skipped short-circuit branch.
+No protected pointer metadata is converted or compared as an address.
+
+The lexer selects tokens 46 (`>`) and 47 (`>=`), preserving token 32 (`>>`).
+Lowering compares the original left operand with the right operand and skips the
+true result on signed `<=` for `>`, or signed `<` for `>=`. It does not subtract
+operands, which would mishandle signed extremes. Comparison results are not
+lvalues or literal null-pointer constants.
+
+Removing a duplicated error-state read in ABI-2's recursive parser keeps its
+measured `q47` manifest at 128 locals. There are still 70 ABI-2 functions; this
+feature adds no capacity or storage-profile increase. These are diagnostic
+measurements, not substitutes for the real fixed-point witness.
+
+Run `bash scripts/check-anka110-comparisons.sh` for native and Kleis checks;
+append `--rust` on the laptop for the build, real fixed point, protected guest,
+fresh default-profile TC127 service and existing C5/TC126 service regressions.
+Then run the full release library suite using `target/compiler-comparison-build`.
+Formal/native and laptop Rust checks passed: p107, TC127/C5/TC126 real services and
+the full release suite (2,250 passed, zero failed, 24 ignored). Merge is not yet confirmed.

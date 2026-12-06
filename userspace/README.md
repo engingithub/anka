@@ -47,7 +47,7 @@ Both real compiler paths and the full release library suite passed (2,236/0/22).
 [TC126 storage profiles](../docs/COMPILER_STORAGE_PROFILES.md) now let the operator
 choose immutable owner, retained, transient and global byte ceilings for a fresh
 rebuild service. TC126 laptop acceptance passed, including both real-service
-witnesses and the full release suite (2,250/0/23). Merge is not yet confirmed. Storage configuration preserves protection and explicit retention lifetimes.
+witnesses and the full release suite (2,250/0/23). Merge to main is confirmed by the developer. Storage configuration preserves protection and explicit retention lifetimes.
 The [C compatibility and protected-library roadmap](../docs/C_COMPILER_CONVERGENCE.md)
 tracks eventual coverage while preserving protected-data restrictions. Rust library
 patterns inform alternatives where standard behavior conflicts with those rules.
@@ -171,3 +171,17 @@ After actual hosted execution passes, improve language coverage, diagnostics,
 explicit headers/libraries and initial services. General file CRUD and threads/SMP
 retain their separate OS contracts. Linux/macOS are hosted targets; native/FPGA
 boot requires equivalent trusted suppliers and separate execution evidence.
+
+## TC127 scalar comparisons
+
+TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
+signed 64-bit `int` model and zero-extended `char` promotion produce an `int`
+rvalue of 0 or 1. Both operands are evaluated once in written left-to-right order;
+this is an Anka choice, not a general ISO C sequencing guarantee. Relational
+precedence and left associativity match `<`/`<=`; `>>` and ABI-2 `->` retain their
+existing tokenization. Pointer ordering, pointer/integer comparisons, void and
+aggregate operands remain rejected, including in a skipped short-circuit branch.
+No protected pointer metadata is converted or compared as an address.
+
+Formal/native and laptop Rust acceptance passed; merge is not yet confirmed. See
+[the acceptance gate](../docs/ACCEPTANCE.md#compiler-comparisons).

@@ -1,11 +1,11 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles passed laptop acceptance; commit/PR/merge remain to be completed.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge is not yet confirmed.**
 See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
 formal scope and the complete enhancement roadmap. TC-1 is accepted and merged;
 [TC-2 / TC122](#compiler-short-circuit) is laptop accepted: 53 Python/native,
 53/53 formal, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored).
-Its merge to main is confirmed by the developer. TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged by developer confirmation. TC125 / TC-5 is accepted and merged; TC-6 remains unimplemented.
+Its merge to main is confirmed by the developer. TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged by developer confirmation. TC125 / TC-5 is accepted and merged; TC127 / TC-6 is implemented, with formal/native and laptop Rust acceptance passed; merge is not yet confirmed.
 The developer confirmed TC120 and BT121 merged to main.
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
@@ -13541,7 +13541,7 @@ include the real fixed point, protected producer, service and full suite. BT121
 capacity is also accepted and merged. TC-2 is implemented and laptop accepted as
 TC122; formal/native, fixed-point/guest/workspace/service and full-suite checks
 passed and the developer confirmed merge to main. TC123 implements TC-3, with
-laptop acceptance recorded on 2026-12-06 and merge confirmed by the developer. TC124 / TC-4 is accepted and merged by developer confirmation. TC125 / TC-5 is accepted and merged; TC-6 remains unimplemented. A probe workaround is not feature support.
+laptop acceptance recorded on 2026-12-06 and merge confirmed by the developer. TC124 / TC-4 is accepted and merged by developer confirmation. TC125 / TC-5 is accepted and merged; TC127 / TC-6 is implemented, with formal/native and laptop Rust acceptance passed; merge is not yet confirmed. A probe workaround is not feature support.
 
 | ID | Gap | Completion evidence |
 | --- | --- | --- |
@@ -13550,7 +13550,7 @@ laptop acceptance recorded on 2026-12-06 and merge confirmed by the developer. T
 | TC-3 | `main` placement | [TC123 laptop accepted](#compiler-main-entry): checked symbol-selected entry survives source/module order, publication and launch. 62 Python/native, 51 positive / 51 hostile formal results, all focused Rust gates and 2,226 full-suite passes (zero failed, 22 ignored). Merge to main is confirmed by the developer. |
 | TC-4 | Array subscripting expressions | [TC124 laptop accepted](#compiler-subscript): both compiler paths, reads/writes/address-taking, postfix chains, typed scaling and protected faults; formal/native, real service and full suite passed (2,236/0/22). Trace repair validated at 4,096; merge to main confirmed by the developer. |
 | TC-5 | Unary minus | [TC125 accepted and merged](#compiler-unary-minus): current scalar profile, precedence, exactly-once evaluation and pointer rejection; native/formal, p107, repaired C5 and full-suite laptop acceptance passed. |
-| TC-6 | `>` / `>=` comparisons | Lexical distinction from `>>`, relational precedence, scalar type/width semantics and exactly-once evaluation in both compiler paths; positive and hostile lowering witnesses. |
+| TC-6 | `>` / `>=` comparisons | [TC127 implemented](#compiler-comparisons): both compiler paths, signed scalar lowering, precedence and once-only evaluation. 45 positive / 45 explicit hostile disproofs and 12 native comparison checks passed; laptop Rust acceptance passed; merge is not yet confirmed. Pointer ordering remains rejected. |
 
 Before implementing each item, assess and extend the affected Kleis lexical,
 CC2 lowering, module/linking, entry/receipt and pointer contracts as applicable.
@@ -13598,7 +13598,7 @@ or silently widen its accepted language profile.
 
 The typed-socket/private-buffer and protected NIC-to-HTTP closure work that
 originally preceded this backlog is complete within Phase 10.8's accepted scope.
-TC-1 through TC-5 are accepted and merged; TC-6 remains open. Hosted boot is accepted and merged;
+TC-1 through TC-5 are accepted and merged; TC127 / TC-6 is implemented; laptop Rust acceptance passed; merge is not yet confirmed. Hosted boot is accepted and merged;
 [compiler evolution](#compiler-evolution-plan) begins with CF119 foundation models
 and then bounded TC implementation. This does not reopen Phase 10.8.
 Metal/FPGA implementation remains a separate target-dependent effort.
@@ -16458,7 +16458,8 @@ permission, storage invariant or Kleis predicate changes. The log's 20 dead-code
 warnings did not cause this rejection; warning cleanup remains separate work.
 
 The subsequent passing real witness recorded above accepts this fixture repair.
-General greater-than support remains TC-6; acceptance does not close that gap.
+This historical GA110 acceptance did not establish language support. TC127 now implements
+scalar greater-than operators separately; its laptop Rust acceptance passed; merge is not yet confirmed.
 
 
 **GA110 drained-driver trace correction (accepted follow-up):** the earlier real guest run passed the
@@ -19545,7 +19546,7 @@ internal policy nor requires runtime administrator credentials.
 [compiler compatibility items](#toolchain-compatibility-backlog). Comments are
 accepted and merged; TC122 short-circuit logic passed laptop acceptance on 2026-12-06.
 TC123 source-order-independent `main` is accepted and merged. TC124 subscripting
-is accepted and merged. TC125 unary minus is accepted and merged; `>`/`>=` remains unimplemented. Improve diagnostics, explicit headers and reusable guest
+is accepted and merged. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; formal/native and laptop Rust acceptance passed; merge is not yet confirmed. Improve diagnostics, explicit headers and reusable guest
 libraries alongside that work. No complete ISO C/libc or Unix ABI is implied.
 Every change must preserve CC2 fixed-point closure, protected pointer/lifetime and
 module evidence, publication/execute separation, and finite resource accounting.
@@ -20558,7 +20559,7 @@ alternatives informed by Rust library patterns. A missing mandatory operation
 still prevents an unqualified ISO claim. The matrix distinguishes missing,
 partial and audit-needed areas; typed views, containers and explicit errors are
 planned abstractions, not implemented Rust features or a protection bypass.
-TC-5 then TC-6 remain the immediate language sequence, followed by concrete data
+TC-5 is accepted and merged; TC127 implements TC-6, with laptop Rust acceptance passed; merge is not yet confirmed. The following work concerns concrete data
 model and protected-copy decisions. No blanket promise of full conformance is made.
 
 ### Goal and acceptance workload
@@ -20635,7 +20636,7 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 |---|---|---|
 | CF119 foundation | Checked layout, protected-value transport/persistence boundary and ABI compatibility models | Positive laws pass and every hostile assertion is explicitly disproved. Runtime refinement remains open. |
 | BT121 compiler construction | Mandatory bounded function/fixup/frame storage, no active legacy fallback | Laptop formal/native, real fixed point, protected producer and service passed; full suite 2,213 passed, zero failed, 22 ignored. |
-| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merged to main by developer confirmation; TC123 entry selection accepted and merged; TC124 subscripting accepted and merged; TC125 unary minus accepted and merged; TC126 storage profiles laptop accepted, merge not yet confirmed; TC-6 open | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
+| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merged to main by developer confirmation; TC123 entry selection accepted and merged; TC124 subscripting accepted and merged; TC125 unary minus accepted and merged; TC126 storage profiles accepted and merged; TC127 / TC-6 implemented, laptop Rust accepted; merge not yet confirmed | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
 | ISO compatibility and protected libraries | Maintain the [gap matrix](docs/C_COMPILER_CONVERGENCE.md), concrete data model and explicit departures; preserve protection, use Rust-inspired alternatives for demonstrated conflicts | Required behavior, optional facilities and intentional restrictions are tracked separately. No conformance claim from a subset or alternative library. |
 | Diagnostics | Preserve filename, line/column and include origin through preprocessing; report offending token, expected/actual type, resource failure and link provenance | Errors point to original sources, including nested includes; bounded diagnostics expose no unauthorized source or data. |
 | Small reusable libraries | Explicit headers/modules for bytes/strings, integer conversion, bounded output, typed I/O, encoding and storage | Separately compile/link a real guest client; test rights, lifetimes, bounds, failures and quotas. No complete libc claim. |
@@ -20950,8 +20951,9 @@ The script always selects `target/compiler-capacity-build`. Preserve the pinned
 runtime executables, instance-02 identities/provider journals and all installed/
 retired selections. No provider/issuer terminal, Keycloak administration,
 enrollment, permission grant or hosted boot is involved. TC122 below implements
-TC-2 with laptop acceptance passed; TC123 below now accepts TC-3. TC-4 through TC-6, library decomposition
-and durable compiler binary packaging remain later work.
+TC-2 with laptop acceptance passed; TC123 through TC125 subsequently accepted TC-3
+through TC-5. TC127 implements TC-6, with laptop Rust acceptance passed; merge is not yet confirmed. Library
+decomposition and durable compiler binary packaging remain later work.
 
 <a id="compiler-short-circuit"></a>
 ## TC122 — TC-2 short-circuit logical operators (2026-12-06)
@@ -21055,8 +21057,9 @@ Kleis solver. It uses `CC` (default `cc`), `KLEIS_BIN` (default
 `$HOME/.cargo/bin/kleis`) and `KLEIS_ROOT` (default `$HOME/git/cee/kleis`). The Rust
 path uses isolated `target/compiler-logical-build`; preserve all pinned hosted
 binaries and instance-02/migration state. No provider/issuer terminals are needed.
-TC-2 is closed within the accepted profile; TC123 below now accepts TC-3. TC-4 through TC-6, broader diagnostics,
-libraries and durable source/build workflows remain separate tasks.
+TC-2 is closed within the accepted profile; TC123 through TC125 subsequently
+accepted TC-3 through TC-5. TC127 implements TC-6, with laptop Rust acceptance passed; merge is not yet confirmed.
+Broader diagnostics, libraries and durable source/build workflows remain separate tasks.
 
 ### First laptop run and frame-pressure repair
 
@@ -21179,7 +21182,7 @@ with its default 36,864 slots / 4,096 scopes / 512 MiB profile.
 
 This resolves both earlier failures without increasing default registry limits
 or weakening return authority. TC-2 is closed within its documented scalar/pointer
-profile; merge to main is confirmed by the developer. TC123 below now accepts TC-3; TC-4 through TC-6 remain separate work.
+profile; merge to main is confirmed by the developer. TC123 through TC125 subsequently accepted TC-3 through TC-5; TC127 implements TC-6, with laptop Rust acceptance passed; merge is not yet confirmed.
 All Rust evidence comes from the developer's laptop. This documentation update
 performed no Rust build, hosted boot, enrollment or permission change.
 
@@ -21365,7 +21368,7 @@ own. The TC124 trace repair below implements one part of this work: immutable,
 prepaid trace-record capacity. Stack, call-depth, live-local and bootstrap-local
 configuration remain planned. [TC126](#compiler-storage-profiles) implements
 the storage-ceiling slice; it does not configure those other resources. TC-5 is
-accepted and merged; TC-6 `>`/`>=` remains the next language item.
+accepted and merged; TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed.
 
 <a id="compiler-subscript-byte-repair"></a>
 ### TC124 first laptop run — repair the older byte-pointer assertion
@@ -21531,9 +21534,9 @@ checkpoints and are superseded by this record.
 
 No further implementation change accompanied that acceptance update. The developer
 subsequently confirmed TC-4 and TC-5 merged to main after their respective laptop
-acceptance runs. TC-6 `>`/`>=`,
-broader resource profiles, library work and durable source/build workflows remain
-separate tasks. No existing runtime selection, identity or hosted-boot state was
+acceptance runs. Subsequent TC126 storage profiles are accepted and merged; TC127
+implements scalar `>`/`>=`, with laptop Rust acceptance passed; merge is not yet confirmed. Broader stack/frame
+profiles, library work and durable source/build workflows remain separate tasks. No existing runtime selection, identity or hosted-boot state was
 changed, and no Rust compilation/tests ran during documentation preparation.
 
 <a id="compiler-unary-minus"></a>
@@ -21610,7 +21613,7 @@ laptop; see the current [TC125 acceptance record](docs/ACCEPTANCE.md#compiler-un
 
 **Original TC125 follow-up plan, now implemented as [TC126](#compiler-storage-profiles):
 configurable compiler/application storage profiles**, ahead of further syntax
-expansion. TC-6 `>`/`>=` remains the next language item. Before TC126 the
+expansion. TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed. Before TC126 the
 service owner ceiling was fixed at 256 MiB, separately from configurable global
 registry capacity. Larger programs and retained builds need an explicit validated
 profile rather than successive hardcoded increases. Define independently:
@@ -21644,7 +21647,7 @@ separate future work.
 Status: laptop accepted; 39 positive / 39 explicit hostile Kleis witnesses and 27
 runner regressions passed. The production build, all focused Rust checks, default
 C5 (131.96s), larger-profile combined service (91.05s), and full release suite
-(2,250 passed, zero failed, 23 ignored; 320.07s) passed. Merge is not yet confirmed. TC125's repaired C5 and full suite passed and its merge is confirmed.
+(2,250 passed, zero failed, 23 ignored; 320.07s) passed. Merge to main is confirmed by the developer. TC125's repaired C5 and full suite passed and its merge is confirmed.
 See [operator configuration, accounting and test commands](docs/COMPILER_STORAGE_PROFILES.md).
 
 `CompilerStorageProfile` validates the versioned operator file before rebuild
@@ -21688,3 +21691,72 @@ The default-profile C5 witness also passed explicitly; both expensive witnesses
 remain ignored in the ordinary full-suite command. Their counts are not added
 to the full-suite total. The initial E0624 failure was repaired with parent-module
 visibility only; the successful rerun supersedes that build failure.
+
+<a id="compiler-comparisons"></a>
+## TC127 — TC-6 scalar greater-than comparisons (2026-12-06)
+
+**Status:** laptop accepted after the developer confirmed TC126 merged to main.
+Kleis/native, production Rust build, real fixed point, protected execution, all
+three selected service witnesses and full release suite passed. TC127 merge is
+not yet confirmed.
+
+TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
+signed 64-bit `int` model and zero-extended `char` promotion produce an `int`
+rvalue of 0 or 1. Both operands are evaluated once in written left-to-right order;
+this is an Anka choice, not a general ISO C sequencing guarantee. Relational
+precedence and left associativity match `<`/`<=`; `>>` and ABI-2 `->` retain their
+existing tokenization. Pointer ordering, pointer/integer comparisons, void and
+aggregate operands remain rejected, including in a skipped short-circuit branch.
+No protected pointer metadata is converted or compared as an address.
+
+The contracts were written first in `anka110_comparisons_core.kleis`, with a
+positive and hostile witness pair. All 45 positives and 45 explicit disproofs
+passed. Bit-vector signed comparisons cover minimum/maximum values, normalization
+and complementary false branches; the model is intentionally narrower than full
+C semantics and is not an implementation proof.
+
+Both lexers distinguish `>`, `>=` and `>>` by maximal munch. Both relational parser
+paths retain precedence 6, below shifts and above equality. Emitters preserve
+operand order and use signed false branches (`<=` for `>`, `<` for `>=`) after CMP.
+There is no overflowing subtraction or operand reversal, no pointer-ordering
+exception, and no literal-zero provenance or assignability on the scalar result.
+Existing historical reversed-`<` probes remain unchanged.
+
+The first native manifest check exposed 132 locals in recursive ABI-2 `q47`.
+Removing its duplicated error-state poll restored the existing 128-local manifest;
+the function count remains 70. The feature adds no table, frame or storage quota.
+All 107 Python/native checks passed (29 runner, 66 existing native, 12 new native).
+Selected regression formal pairs also passed: subscript 40/40, trace 35/35 and
+unary minus 34/34. The final native rerun includes all 18 invalid Rust fixtures.
+
+Stage-3 raw/protected checks extend the existing p107 real witness. A separately
+selected `tc127_comparisons_real_service` uses actual ABI-2 in a fresh default
+storage realm: eight execution cases twice, 18 invalid sources, receipt validity,
+transient refunds and unchanged identity. This isolates retained publication
+accounting from the existing suites; C5 and the larger-profile TC126 composition
+are still explicitly rerun by the laptop gate. Native execution cannot establish
+these protected runtime results.
+
+See [TC127 acceptance](docs/ACCEPTANCE.md#compiler-comparisons) and run
+`bash scripts/check-anka110-comparisons.sh --rust`, then the full release library
+suite. No Rust tests were run during delivery preparation. The complete C data
+model, protected object/copy decisions, additional conversions, library support
+and wider resource profiles remain separate roadmap work.
+
+
+### TC127 laptop acceptance — 2026-12-06
+
+The supplied comparison log records all 107 Python/native checks, the 45 positive
+and 45 explicit hostile Kleis disproofs, and the production release build passing.
+The real p107 witness passed in 187.53s, the new TC127 ABI-2 service in 82.79s,
+C5 in 132.92s, and the larger-profile TC126 combined service in 92.10s. The full
+release library suite passed **2,250 tests, zero failed, 24 ignored** in 324.07s.
+The three ignored service witnesses were explicitly selected and passed before
+that full-suite invocation; no other ignored-test execution is inferred.
+
+TC127's default-profile service retained 134,705,152 owner bytes and refunded all
+transient storage (zero remaining), with 212,223,184 global bytes. All eight
+execution cases ran twice; all 18 invalid sources were rejected. This establishes
+laptop acceptance of the bounded signed-scalar comparison profile, not ISO C
+conformance or protected-pointer ordering. Existing boot/enrollment state remains
+unchanged. Commit, PR and merge have not yet been confirmed.
