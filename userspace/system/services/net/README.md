@@ -15,7 +15,8 @@ administration and compilation are not ordinary boot actions.
 Boot permission is deliberately revoked after acceptance. Preserve the three
 runtime executables, instance-02 state, earlier failed reports, and
 `target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
-were previously merged; commit/PR/merge of the observation repair remains pending.
+were previously merged; the observation repair and evidence update are also
+merged by developer confirmation (2026-12-06).
 See [accepted evidence](../../../../docs/ACCEPTANCE.md#hb117-live-accepted) and
 [post-acceptance operation](../../../../SETUP.md#hosted-boot-accepted).
 Binary distribution/service packaging, stronger provider rollback protection,

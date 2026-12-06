@@ -15,7 +15,8 @@ administration and compilation are not ordinary boot actions.
 Boot permission is deliberately revoked after acceptance. Preserve the three
 runtime executables, instance-02 state, earlier failed reports, and
 `target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
-were previously merged; commit/PR/merge of the observation repair remains pending.
+were previously merged; the observation repair and evidence update are also
+merged by developer confirmation (2026-12-06).
 See [accepted evidence](../../../docs/ACCEPTANCE.md#hb117-live-accepted) and
 [post-acceptance operation](../../../SETUP.md#hosted-boot-accepted).
 Binary distribution/service packaging, stronger provider rollback protection,
@@ -159,20 +160,26 @@ passed. See [current evidence](../../../docs/ACCEPTANCE.md#hb117-live-accepted).
 These host-side changes add no guest compiler language features. Existing rebuild
 and HTTP scripts remain regression entry points.
 
-## Development sequence — boot first, then compiler enrichment
+## Development sequence — compiler evolution after accepted boot
 
-The user confirmed this priority after LK110 merge (2026-11-28). Complete the
-trusted boot milestone before broad compiler work; bootstrap verification and
-credential access cannot depend on compiling or admitting the target workload.
-Then close the six compatibility gaps above, improve diagnostics and explicit
-headers/reusable libraries, and use measured guest workloads to improve generated
-code. Preserve the real CC2 fixed point and both compiler profiles' protected ABI,
+The trusted hosted boot milestone is accepted and merged. Current work is
+[CF119 compiler foundations](../../../DESIGN_NOTES.md#compiler-evolution-plan):
+checked-layout, protected-copy/persistence and ABI-compatibility Kleis models.
+Close the six compatibility gaps next, improve source diagnostics and explicit
+headers/reusable libraries, and grow a storage-backed guest application.
+Bootstrap verification and credential access remain independent of compiling or
+admitting that workload. Use measured guest workloads for code-generation changes.
+Preserve the real CC2 fixed point and both compiler profiles' protected ABI,
 pointer/lifetime, module evidence and resource accounting. Extend the affected
 Kleis contracts before semantic changes and run the corresponding hostile and
 service witnesses. See [the canonical plan](../../../DESIGN_NOTES.md#boot-then-compiler-plan).
 General file CRUD and thread APIs also need separately implemented OS support.
 
-The immediate task is the [real hosted boot gate](../../../SETUP.md#hosted-boot-runbook),
-using precompiled selected images. Normal boot does not bootstrap CC2 or admit a
-compiler producer. The passing full library suite does not substitute for the
-actual public boot run. This compiler source tree supplies no enrollment authority.
+CF119 is formal-only: 107 positive witnesses, 107 explicit hostile disproofs and
+11 Python gate checks passed both in delivery and on the developer laptop
+(2026-12-06). Formal acceptance is confirmed; runtime refinement remains open.
+Run `--only-compiler-foundations` in
+`check-anka109-gates.py`; [commands and exact scope](../../../DESIGN_NOTES.md#compiler-evolution-plan).
+No compiler/runtime feature is enabled and no pinned binary needs rebuilding.
+Normal boot uses precompiled images and does not admit a compiler producer.
+This compiler source tree supplies no enrollment authority.

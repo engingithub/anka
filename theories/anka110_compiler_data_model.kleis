@@ -1,0 +1,151 @@
+// CF119 data_model: positive examples and quantified laws.
+// Imports definitions only; no duplicate semantic snapshot. No runtime claim.
+import "anka110_compiler_foundations_core.kleis"
+
+example "CF119-data_model-1: power of two alignment 1" {
+    assert(cf_alignment(cf_u(1)))
+}
+
+example "CF119-data_model-2: power of two alignment 2" {
+    assert(cf_alignment(cf_u(2)))
+}
+
+example "CF119-data_model-3: power of two alignment 8" {
+    assert(cf_alignment(cf_u(8)))
+}
+
+example "CF119-data_model-4: power of two alignment 16" {
+    assert(cf_alignment(cf_u(16)))
+}
+
+example "CF119-data_model-5: power of two alignment 256" {
+    assert(cf_alignment(cf_u(256)))
+}
+
+example "CF119-data_model-6: invalid alignment 0" {
+    assert(¬cf_alignment(cf_u(0)))
+}
+
+example "CF119-data_model-7: invalid alignment 3" {
+    assert(¬cf_alignment(cf_u(3)))
+}
+
+example "CF119-data_model-8: invalid alignment 7" {
+    assert(¬cf_alignment(cf_u(7)))
+}
+
+example "CF119-data_model-9: padding aligns a byte then protected pair" {
+    assert(cf_start(cf_u(1),cf_u(16))=cf_u(16))
+}
+
+example "CF119-data_model-10: already aligned adds no padding" {
+    assert(cf_start(cf_u(16),cf_u(16))=cf_u(16))
+}
+
+example "CF119-data_model-11: exact tail fits" {
+    assert(cf_layout(cf_u(1),cf_u(16),cf_u(16),cf_u(32),cf_yes()))
+}
+
+example "CF119-data_model-12: padding plus object exceeds quota" {
+    assert(¬cf_layout(cf_u(1),cf_u(16),cf_u(16),cf_u(31),cf_yes()))
+}
+
+example "CF119-data_model-13: incomplete object rejected" {
+    assert(¬cf_layout(cf_u(0),cf_u(8),cf_u(8),cf_u(32),cf_no()))
+}
+
+example "CF119-data_model-14: zero sized object rejected" {
+    assert(¬cf_layout(cf_u(0),cf_u(0),cf_u(8),cf_u(32),cf_yes()))
+}
+
+example "CF119-data_model-15: offset above limit rejected" {
+    assert(¬cf_layout(cf_u(33),cf_u(1),cf_u(1),cf_u(32),cf_yes()))
+}
+
+example "CF119-data_model-16: alignment wrap rejected" {
+    assert(¬cf_layout(cf_max(),cf_u(1),cf_u(8),cf_max(),cf_yes()))
+}
+
+example "CF119-data_model-17: addition wrap rejected" {
+    assert(¬cf_layout(bvsub(cf_max(),cf_u(1)),cf_u(2),cf_u(1),cf_max(),cf_yes()))
+}
+
+example "CF119-data_model-18: last representable extent fits" {
+    assert(cf_layout(bvsub(cf_max(),cf_u(1)),cf_u(1),cf_u(1),cf_max(),cf_yes()))
+}
+
+example "CF119-data_model-19: array exact budget" {
+    assert(cf_array(cf_u(4),cf_u(16),cf_u(64)))
+}
+
+example "CF119-data_model-20: array multiplication overflow refused" {
+    assert(¬cf_array(cf_max(),cf_u(2),cf_max()))
+}
+
+example "CF119-data_model-21: zero element stride refused" {
+    assert(¬cf_array(cf_u(1),cf_u(0),cf_u(64)))
+}
+
+example "CF119-data_model-22: zero count outside initial profile" {
+    assert(¬cf_array(cf_u(0),cf_u(8),cf_u(64)))
+}
+
+example "CF119-data_model-23: array over budget refused" {
+    assert(¬cf_array(cf_u(5),cf_u(16),cf_u(64)))
+}
+
+example "CF119-data_model-24: last byte readable" {
+    assert(cf_span(cf_u(31),cf_u(1),cf_u(32)))
+}
+
+example "CF119-data_model-25: one past cannot be read" {
+    assert(¬cf_span(cf_u(32),cf_u(1),cf_u(32)))
+}
+
+example "CF119-data_model-26: span arithmetic wrap refused" {
+    assert(¬cf_span(cf_max(),cf_u(2),cf_u(32)))
+}
+
+example "CF119-data_model-27: profile is an exact full width identity" {
+    assert(cf_profile(cf_id(1),cf_id(1),cf_yes()))
+}
+
+example "CF119-data_model-28: high profile bit cannot be truncated" {
+    assert(¬cf_profile(cf_id(1),bvor(cf_id(1),bvshl(cf_id(1),cf_id(255))),cf_yes()))
+}
+
+example "CF119-data_model-29: unverified equal profile is rejected" {
+    assert(¬cf_profile(cf_id(1),cf_id(1),cf_no()))
+}
+
+example "CF119-data_model-30: zero profile is not a default" {
+    assert(¬cf_profile(cf_id(0),cf_id(0),cf_yes()))
+}
+
+example "CF119-data_model-31: known supported subset allowed" {
+    assert(cf_feature(cf_u(3),cf_u(7),cf_u(15)))
+}
+
+example "CF119-data_model-32: unknown even if supported rejects" {
+    assert(¬cf_feature(cf_u(16),cf_u(31),cf_u(15)))
+}
+
+example "CF119-data_model-33: known but unsupported rejects" {
+    assert(¬cf_feature(cf_u(8),cf_u(7),cf_u(15)))
+}
+
+example "CF119-data_model-34: law bounded span never exceeds extent" {
+    assert(∀(p : BitVec64). ∀(w : BitVec64). ∀(e : BitVec64). (cf_span(p,w,e) → bvule(bvadd(p,w),e)))
+}
+
+example "CF119-data_model-35: law one past denies any nonempty access" {
+    assert(∀(e : BitVec64). ∀(w : BitVec64). (¬cf_span(e,w,e)))
+}
+
+example "CF119-data_model-36: law accepted aligned field never wraps" {
+    assert(∀(o : BitVec64). ∀(s : BitVec64). ∀(a : BitVec64). ∀(l : BitVec64). (cf_layout(o,s,a,l,cf_yes()) → (bvuge(cf_start(o,a),o) ∧ bvuge(cf_end(o,s,a),cf_start(o,a)) ∧ bvule(cf_end(o,s,a),l))))
+}
+
+example "CF119-data_model-37: law accepted field start is aligned" {
+    assert(∀(o : BitVec64). ∀(s : BitVec64). ∀(a : BitVec64). ∀(l : BitVec64). (cf_layout(o,s,a,l,cf_yes()) → bvand(cf_start(o,a),bvsub(a,cf_u(1)))=cf_u(0)))
+}

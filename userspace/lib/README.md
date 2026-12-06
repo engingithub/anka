@@ -15,7 +15,8 @@ administration and compilation are not ordinary boot actions.
 Boot permission is deliberately revoked after acceptance. Preserve the three
 runtime executables, instance-02 state, earlier failed reports, and
 `target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
-were previously merged; commit/PR/merge of the observation repair remains pending.
+were previously merged; the observation repair and evidence update are also
+merged by developer confirmation (2026-12-06).
 See [accepted evidence](../../docs/ACCEPTANCE.md#hb117-live-accepted) and
 [post-acceptance operation](../../SETUP.md#hosted-boot-accepted).
 Binary distribution/service packaging, stronger provider rollback protection,
@@ -35,11 +36,12 @@ protected rebuild service. Their interfaces must satisfy the supported scalar/
 protected-pointer and module type-evidence ABI. Mutable globals and arbitrary
 host ABI assumptions are not introduced by putting a source in this directory.
 
-The [agreed sequence](../../DESIGN_NOTES.md#boot-then-compiler-plan) completes boot
-before broad guest compiler enrichment. Explicit headers and reusable guest
-libraries are part of that later work; no new library/API or ambient include
-search behavior is introduced by the plan. File CRUD and thread interfaces depend
-on separately specified and implemented OS services.
+Hosted boot is accepted and merged. The [compiler evolution plan](../../DESIGN_NOTES.md#compiler-evolution-plan)
+now starts with CF119 formal foundations, then language usability, diagnostics,
+explicit headers/libraries and supported storage interfaces. General byte copying
+of protected values, asynchronous buffer lifetimes, CRUD and thread APIs require
+their own runtime refinements. This delivery adds no library/API or ambient include
+search and requires no rebuild of the selected runtime.
 
 Current setup/boot acceptance is maintained in [the central checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
 constitute whole-machine boot acceptance.

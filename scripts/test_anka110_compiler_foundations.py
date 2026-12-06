@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""CF119 gate wiring/fail-closed checks. Mocked output is not Kleis evidence.
+
+Run the real --only-compiler-foundations gate separately to verify the theories.
+These tests create no installation state and invoke no compiler or live service.
+"""
+import contextlib
+import importlib.util
+import io
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+RUNNER = Path(__file__).with_name('check-anka109-gates.py')
+spec = importlib.util.spec_from_file_location('compiler_gate', RUNNER)
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+
+
+class GateChecks(unittest.TestCase):
+    def run_gate(self, response=None, arguments=None, stub_source=None):
+        calls = []
+
+        def execute(argv, **kwargs):
+            path = Path(argv[-1])
+            calls.append(path.name)
+            count = len(re.findall(r'^example\s+"([^"]+)"', path.read_text(), re.M))
+            hostile = path.stem.endswith('_false_witnesses')
+            if response:
+                return response(argv, count, hostile)
+            if hostile:
+                return subprocess.CompletedProcess(argv, 1,
+                    'Assertion disproved by Z3.\n' * count +
+                    f'0/{count} examples passed ({count} failed)', '')
+            return subprocess.CompletedProcess(argv, 0, f'✅ {count} examples passed', '')
+
+        args = arguments if arguments is not None else ['--only-compiler-foundations']
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(patch.object(sys, 'argv', [str(RUNNER)] + args))
+            stack.enter_context(patch.dict(gate.os.environ, {'KLEIS_ROOT': ''}))
+            stack.enter_context(patch.object(gate.subprocess, 'run', side_effect=execute))
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            stack.enter_context(contextlib.redirect_stderr(io.StringIO()))
+            if stub_source is not None:
+                stack.enter_context(patch.object(Path, 'read_text', return_value=stub_source))
+            result = gate.main()
+        return result, calls
+
+    def test_selects_exactly_three_positive_hostile_pairs(self):
+        result, calls = self.run_gate()
+        expected = [name + suffix + '.kleis'
+                    for name in gate.COMPILER_FOUNDATION_PAIRS
+                    for suffix in ('', '_false_witnesses')]
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+
+    def test_default_sweep_includes_new_pairs_once(self):
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for stem in gate.COMPILER_FOUNDATION_PAIRS:
+            self.assertEqual(calls.count(stem + '.kleis'), 1)
+            self.assertEqual(calls.count(stem + '_false_witnesses.kleis'), 1)
+
+    def test_unknown_is_not_a_hostile_disproof(self):
+        def reply(argv, count, hostile):
+            return subprocess.CompletedProcess(argv, 1,
+                f'Assertion unknown\n0/{count} examples passed ({count} failed)', '')
+        self.assertEqual(self.run_gate(reply)[0], 1)
+
+    def test_generic_failure_is_not_a_hostile_disproof(self):
+        self.assertEqual(self.run_gate(lambda argv, count, hostile:
+            subprocess.CompletedProcess(argv, 1, '', 'solver crashed'))[0], 1)
+
+    def test_missing_disproof_is_rejected(self):
+        def reply(argv, count, hostile):
+            if not hostile:
+                return subprocess.CompletedProcess(argv, 0, f'✅ {count} examples passed', '')
+            return subprocess.CompletedProcess(argv, 1,
+                'Assertion disproved by Z3.\n' * (count - 1) +
+                f'0/{count} examples passed ({count} failed)', '')
+        self.assertEqual(self.run_gate(reply)[0], 1)
+
+    def test_import_error_cannot_hide_behind_success_summary(self):
+        def reply(argv, count, hostile):
+            return subprocess.CompletedProcess(argv, 0,
+                f'✅ {count} examples passed', 'import error')
+        self.assertEqual(self.run_gate(reply)[0], 1)
+
+    def test_positive_exit_zero_requires_all_examples(self):
+        self.assertEqual(self.run_gate(lambda argv, count, hostile:
+            subprocess.CompletedProcess(argv, 0, f'✅ {count - 1} examples passed', ''))[0], 1)
+
+    def test_timeout_fails_closed(self):
+        def timeout(argv, count, hostile):
+            raise subprocess.TimeoutExpired(argv, 1)
+        self.assertEqual(self.run_gate(timeout)[0], 1)
+
+    def test_missing_solver_fails_closed(self):
+        def missing(argv, count, hostile):
+            raise FileNotFoundError('missing solver')
+        self.assertEqual(self.run_gate(missing)[0], 1)
+
+    def test_duplicate_or_empty_witness_set_rejected_before_solver(self):
+        for source in ('', 'example "dup" {}\nexample "dup" {}'):
+            with self.subTest(source=source):
+                result, calls = self.run_gate(stub_source=source)
+                self.assertEqual(result, 1)
+                self.assertEqual(calls, [])
+
+    def test_selector_is_exclusive(self):
+        with self.assertRaises(SystemExit) as error:
+            self.run_gate(arguments=['--only-compiler-foundations', '--only-hosted-boot'])
+        self.assertEqual(error.exception.code, 2)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

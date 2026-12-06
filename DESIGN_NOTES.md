@@ -1,6 +1,8 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-05: real HB117 hosted boot acceptance passed.**
+**Current checkpoint, 2026-12-06: hosted boot accepted and merged; CF119 compiler foundations started.**
+See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
+formal scope and the complete enhancement roadmap. All six TC language gaps remain open.
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
 The explicit successor migration committed at version 4. The public acceptance
@@ -10,9 +12,9 @@ process with another consumed attempt, and denied boot after revocation.
 Enrollment, selected durable images and prior attempt history were retained.
 Boot permission is deliberately revoked now. Preserve all three executables,
 instance-02 state, the earlier failed runs and `target/hosted-runtime-04/acceptance`.
-The earlier runtime/operator/RM118 work is merged; commit/PR/merge of the observation
-repair remains pending. No new compilation or runtime tests were performed for
-this documentation update. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
+The earlier runtime/operator/RM118 work and the observation repair/evidence update
+are merged by developer confirmation (2026-12-06). The new CF119 compiler-foundation
+models are formal-only; they do not change this accepted runtime or installation. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
 and [post-acceptance operation](SETUP.md#hosted-boot-accepted).
 
 This closes the live HB117 boot/restart/revocation gate, not the broader production
@@ -33,7 +35,7 @@ the project's purpose and development entry points. Architectural decisions
 and future directions belong in these documents rather than separate root notes.
 
 For current work, start with [DN-72: authority and persistence status](#dn72-status)
-and the [boot-then-compiler plan](#boot-then-compiler-plan). The real hosted
+and the [compiler evolution plan](#compiler-evolution-plan). The real hosted
 credential chain is [accepted and merged](#keycloak-guest-acceptance). Accepted
 restart evidence remains in [RR110](#stored-restart-runtime). For the closed rebuild, see the
 [DN-71 status table](#dn71-status) and [final 10.8 evidence](#phase-108-final-evidence).
@@ -50,9 +52,9 @@ explicit installed selection, preserved runtime succession, two independent
 successful public guest boots, then denial after revocation. Preserve all evidence;
 revocation intentionally leaves this installation unable to boot under the old grant.
 
-Next, commit/review the observation-expiry fix and these acceptance records. The
-agreed development priority then turns to the guest compiler, explicit libraries
-and initial services. Packaging a prebuilt runtime/image bundle and a managed
+The observation-expiry fix and acceptance records are now merged. The agreed
+development priority turns to [compiler evolution](#compiler-evolution-plan),
+explicit libraries and initial services. CF119 starts its formal foundations. Packaging a prebuilt runtime/image bundle and a managed
 provider service remains a separate usability task; neither requires compilation
 during ordinary boot. The issuer is an enrollment service, not a boot dependency.
 
@@ -13578,8 +13580,9 @@ or silently widen its accepted language profile.
 
 The typed-socket/private-buffer and protected NIC-to-HTTP closure work that
 originally preceded this backlog is complete within Phase 10.8's accepted scope.
-The six compiler gaps remain open. The updated priority is [boot completion first,
-then compiler enrichment](#boot-then-compiler-plan); this does not reopen Phase 10.8.
+The six compiler gaps remain open. Hosted boot is now accepted and merged;
+[compiler evolution](#compiler-evolution-plan) begins with CF119 foundation models
+and then bounded TC implementation. This does not reopen Phase 10.8.
 Metal/FPGA implementation remains a separate target-dependent effort.
 
 ### S1 — Typed socket ingress and egress (2026-11-02)
@@ -13858,7 +13861,7 @@ failures and 22 ignored, plus Python, focused Rust, build and CLI gates. The
 operator connection and RM118 are merged; reviewed installation, enrollment and
 two runtime migrations completed. Real guest boot, fresh-process restart and
 revoked-run denial passed. The grant is now revoked. Commit/review/merge of the
-observation repair is next. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
+observation repair is complete by developer confirmation. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
 and [post-acceptance operation](SETUP.md#hosted-boot-accepted). Earlier entries retain their dated scope.
 The protected virtual-NIC service can answer `/alive`. The persistence binder
 below governs a different service: accepting E8 does not authenticate HTTP
@@ -13880,7 +13883,7 @@ requesters or authorize boot.
 | Stored retrieval / live launch | SL110 foundation: 49 positive / 56 hostile explicitly disproved. [SR110 refinement](#stored-retrieval-launch): 92 positive / 78 hostile explicitly disproved locally. SR110 R1 accepted: 20 focused Rust tests passed in 7.20s. [AR110 read protocol](#artifact-read-protocol) formal gate passed: 117 positive / 98 hostile. AR110 Rust read codec/client and host TCP path accepted: 23 focused + 24 compatibility tests passed. [GD110 guest download](#guest-artifact-download) formal gate: 174 positive / 149 hostile explicitly disproved. GD110 retrieval and SR110 R2 fresh live admission are accepted and merged to main (user confirmation, 2026-11-18): 11 focused live-admission tests and the real witness passed (84.35s); full library suite: 1,935 passed, 0 failed, 19 ignored (307.91s). The subsequent bounded restart acceptance is recorded below. |
 | RR110 independent restart | [Composition gate](#stored-restart-contract): 234 positive / 192 explicitly disproved hostile witnesses. [Runtime acceptance](#stored-restart-runtime): 14 focused tests passed in 4.21s; real CC2/socket/NIC/file restart witness passed in 92.13s. Service-only, guest-only and combined restart cases launch the retained target to exit 42 without recompilation. |
 | SC110 full release library regression (historical) | SC110 laptop log reviewed 2026-11-22: **1,964 passed, 0 failed, 20 ignored, 0 measured, 0 filtered out in 267.06s**. All 15 focused cases and the separately selected real GD110/SR110/RR110 witnesses also passed (70.30s/69.50s/69.53s). Ignored tests are not all claimed as executed. |
-| Integration status | SU115–HB117 and the operator connection/live workflow are merged. Latest laptop Python and Linux Kleis gates passed; reviewed installation and public enrollment completed. The earlier runtime gate passed 2198 release library tests, 0 failed, 22 ignored, plus focused Rust/build/CLI checks. Two reviewed migrations preserved the earlier failed attempts. The observation-repair candidate passed 2202 library tests, and real boot/restart/revocation acceptance passed; [current evidence](docs/ACCEPTANCE.md#hb117-live-accepted) records provenance. The repair awaits commit/review/merge. |
+| Integration status | SU115–HB117 and the operator connection/live workflow are merged. Latest laptop Python and Linux Kleis gates passed; reviewed installation and public enrollment completed. The earlier runtime gate passed 2198 release library tests, 0 failed, 22 ignored, plus focused Rust/build/CLI checks. Two reviewed migrations preserved the earlier failed attempts. The observation-repair candidate passed 2202 library tests, and real boot/restart/revocation acceptance passed; [current evidence](docs/ACCEPTANCE.md#hb117-live-accepted) records provenance. The repair/evidence update is now merged by developer confirmation. |
 
 E7/E8 are merged to main. The 148-test E10 run includes E8’s tests; it is a
 persistence reference result, not a whole-system regression.
@@ -19482,7 +19485,7 @@ See [case results, evidence filename and acceptance limits](docs/ACCEPTANCE.md#l
 compiler the next major development focus. **Current state (2026-12-05):** real
 public boot, fresh-process restart and revoked-run denial passed with the selected
 observation-repair runtime. Enrollment and runtime succession preserved identity
-and attempt history. The repair's commit/PR review is next; richer guest compiler,
+and attempt history. The repair/evidence update is now merged; richer guest compiler,
 libraries and services follow the agreed priority. No native execution or new
 language support is established by this gate. [Accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
 and [post-acceptance operation](SETUP.md#hosted-boot-accepted) define its scope.
@@ -20503,5 +20506,180 @@ passed real target execution, fresh-process restart and revoked-run denial.
 Consumed serial 2 stays consumed; its failed report is not a retry token. The
 accepted run leaves boot permission revoked. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
 and [post-acceptance operation](SETUP.md#hosted-boot-accepted). Commit/review/merge
-of this repair is next; no whole-provider rollback protection or new enrollment
+of this repair are complete by developer confirmation; no whole-provider rollback protection or new enrollment
 authority is implied.
+
+<a id="compiler-evolution-plan"></a>
+## CF119 — guest C evolution and persistent applications (2026-12-06)
+
+**User direction:** document the compiler-enhancement discussion and begin with
+Kleis contracts. Real HB117 boot/restart/revocation passed; the observation repair
+and its evidence update are now merged by developer confirmation. The next focus
+is useful guest C applications built on the accepted platform. This delivery is
+formal models, gate wiring and documentation only: it implements no new C syntax,
+library, storage API, loader ABI or runtime migration. The six TC items remain open.
+
+### Goal and acceptance workload
+
+The proposed milestone is **develop a persistent application in guest C**:
+
+1. Read a selected durable source revision and explicitly selected headers.
+2. Run guest preprocessing, compilation and linking under existing resource rules.
+3. Publish the exact executable and dependency manifest durably.
+4. Launch it through separately checked current execution authority.
+5. Save application data, exit, and verify that data from a fresh process.
+
+Guest artifact upload/read/restart witnesses are foundations, not an existing
+general file API or a complete in-guest development environment. Hosting a compiler
+as an admitted workload is separate from boot: ordinary boot keeps using durable
+precompiled images. No host C compiler/linker may silently replace guest tools.
+
+Use four growing acceptance applications: a persistent key/value program, a
+storage-backed compiler driver, a network service with callbacks, and eventually a
+small numerical program. Begin with the first two. These are proposed development
+witnesses, not implementations or new accepted results.
+
+### Contracts to settle before broad language expansion
+
+| Area | Decision and implementation obligation | Status in this delivery |
+|---|---|---|
+| C profile and data model | Specify widths, signedness, promotions, conversions, alignment, layout, `size_t`/`ptrdiff_t`, overflow and evaluation rules in a versioned profile. Preserve supported C semantics and diagnose unsupported forms. | CF119 models checked byte-layout arithmetic and exact profile identity. It does **not** choose new concrete widths or prove integer-language semantics. |
+| Protected values and copying | Define typed assignment, aggregate copies, byte copies, unions, pointer casts and overlap separately. Preserve all pointer metadata where copying is supported; forbid forged authority. | CF119 gives an exact tagged-value copy model and a conservative plain-data-only byte-copy profile. General `memcpy` semantics remain open. |
+| Persistent representation | Encode values and explicit durable references, never resurrect saved pointers, permissions or process state. Define endian, version and padding-independent formats. | CF119 denies pointer serialization and requires independently authorized current resolution. No encoder or reference resolver is implemented. |
+| Module and call ABI | Specify scalar/pointer/aggregate arguments and returns, stack placement, alignment, indirect calls, signature matching and artifact compatibility. | CF119 requires exact verified language/layout/call/pointer profiles and known supported features. It adds no AOM fields or calling convention. |
+| Lifetime and concurrency | Define ownership of asynchronous buffers, shared objects, cancellation, thread lifetime, synchronization and resource refunds. | Planned service/runtime contracts; no threads or asynchronous API is added. |
+| Compiler correctness and evolution | Maintain both compiler profiles, exact source/tool provenance, fixed-point evidence and protection/resource semantics through lowering and optimization. | Existing obligations retained; this is not a proof of compiler correctness. |
+
+Historical Stage-2 widths and four-register call limits are checkpoint facts, not
+a newly chosen ABI. Before runtime implementation, inventory the current protected
+compiler, linker and loader together. Do not replace protected pointer pairs with
+host-sized integers, or assume that `int`, pointer and machine-word sizes coincide.
+Concrete ABI IDs must describe canonical content, not arbitrary version labels.
+The model's digest equality assumes that correspondence; it does not prove hashes.
+CF119 uses 64-bit bounded byte offsets/work counters and 256-bit identities; these
+model widths do not redefine every C integer or optional exact-width typedef.
+
+Define arithmetic deliberately: unsigned modular operations, signed overflow policy,
+integer promotions, shifts, narrowing and comparison semantics need their own
+contracts. The model's nonwrapping *layout* arithmetic is not a decision to trap all
+C integer overflow. Pointer/integer conversions and optional `intptr_t`/`uintptr_t`
+must not advertise authority-preserving round trips without a sound implementation.
+
+### Copying, storage and authority
+
+For `struct item { int length; char *data; }`, assignment between live objects,
+representation copying in memory, and saving/reloading after restart are distinct.
+Typed assignment must preserve each supported pointer's identity, generation,
+bounds, position and rights. Transporting a stale pointer does not refresh it;
+use must still check the current allocation and authority. Cross-domain transfer
+requires a separate delegation contract, not merely the local-copy rule.
+
+The first model accepts byte copying only between plain-data cells. It rejects a
+pointer source or destination before changing the destination or work balance.
+This is a conservative **model profile**, not a claim about all existing runtime
+byte operations or a complete implementation of standard `memcpy`. Before naming
+a general routine `memcpy`, refine whole-object/partial copies, overlap (`memmove`),
+alignment, tag preservation/invalidation, unions, padding and every nested field.
+Do not implement an unsafe byte loop and infer capability safety from its spelling.
+
+A durable reference is data naming an object/version. A resolver must independently
+bind it to a current authenticated object and rights. Restoring bytes or a cache
+entry cannot create a live pointer. Formats should have explicit field encodings,
+versions and bounds; raw C struct dumps are not a persistence or networking ABI.
+
+### Implementation sequence
+
+| Step | Deliverable | Acceptance boundary |
+|---|---|---|
+| CF119 foundation | Checked layout, protected-value transport/persistence boundary and ABI compatibility models | Positive laws pass and every hostile assertion is explicitly disproved. Runtime refinement remains open. |
+| Language usability | Close TC-1 through TC-6, with comments, short-circuit logic and indexing early; remove source/link-order `main` restrictions before larger applications | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
+| Diagnostics | Preserve filename, line/column and include origin through preprocessing; report offending token, expected/actual type, resource failure and link provenance | Errors point to original sources, including nested includes; bounded diagnostics expose no unauthorized source or data. |
+| Small reusable libraries | Explicit headers/modules for bytes/strings, integer conversion, bounded output, typed I/O, encoding and storage | Separately compile/link a real guest client; test rights, lifetimes, bounds, failures and quotas. No complete libc claim. |
+| Preprocessing | Named constants, conditional inclusion and header guards; later function-like macros if application needs justify them | Specify token expansion, recursion/work limits, source mapping and dependency identity. Retain explicit bundles and no ambient host search. |
+| Supported C storage interface | Wrap accepted artifact operations with stable results and explicit authority | Actual guest upload/read/outcome-query path, denied operations and fresh-process reopen. Wrappers must not mint provider evidence. |
+| Durable source/build workflow | Frozen source/header/tool/options/dependency manifest, guest compile/link, durable output, separate launch | Reopen source/output after service/process restart; cache hits preserve exact content and still require fresh execute authorization. |
+| Mutable data CRUD | Names, identities, create/update/version conflicts, deletion and reclamation under explicit rights | Real persistent application plus conflicting writers, uncertain replies, stale handles, quotas and restart. See the existing CRUD plan. |
+
+These are dependency milestones, not a promise to implement every row in one patch.
+The first runtime work should be a bounded TC item with diagnostics and real guest
+evidence. Keep the storage client as the growing workload so syntax work serves
+actual applications. Audit existing support before labeling a proposed feature new.
+
+### Future features whose contracts must remain possible
+
+| Capability | Design ahead now; implement when justified |
+|---|---|
+| Aggregate initialization and by-value calls | Define layout, protected-field copies, temporary lifetime, hidden return storage and accounted call frames. Existing struct-pointer linking does not imply aggregate-by-value support. |
+| `const`, enums, `switch` and richer declarations | Audit current support first; extend exact supported forms, conversions and diagnostics. Preserve immutable-data versus executable-storage separation. |
+| Global/static storage | Start with immutable scalar/array/string tables, then structured initializers and per-instance mutable globals. Pointer initializers require authorized loader construction. Fresh process initialization is separate from durable application restore. |
+| Function pointers/callbacks | Preserve signature, admitted executable identity, lifetime, indirect-call and return authority. Code addresses are not call capabilities. Function/data-pointer conversions require an explicit rule. |
+| Variadic functions | Specify typed argument transport and protected values before conventional `printf`/`va_arg`. Bounded typed formatting can precede variadics. |
+| Shared libraries/dynamic loading | Keep static linking first. Reserve versioned dependency and relocation rules; any later loading/unloading must preserve custody, W⊕X, authority and stale callback rejection. |
+| Async/event-driven I/O | Specify partial progress, EOF, would-block, deadline, cancellation, revocation, conflict and uncertain completion. Choose copied/borrowed/transferred buffer lifetime explicitly; never retain an expired stack pointer. A blocking wrapper can sit over a bounded completion mechanism. |
+| Threads, atomics and shared memory | Existing machine consistency/atomic primitives do not supply a C memory model or thread API. Specify synchronization, joins, TLS, cancellation, sharing and charges. Begin conservatively; optimizations must honor the selected ordering. |
+| Device I/O and `volatile` | Define device ordering and DMA ownership explicitly. A qualifier alone cannot authorize MMIO, synchronize threads or establish DMA custody. |
+| Nonlocal control flow | `setjmp`/`longjmp`, signals and unwinding need explicit protected-return, scope retirement and cleanup behavior. Keep unsupported until these obligations are settled. |
+| Numerical computing | Plan float/double types and ABI, rounding, NaNs/infinities, conversions and exception policy; later software/hardware backends and bounded math libraries. Specify reproducibility before SIMD/vector/accelerator paths. |
+| Debugging | Carry source maps, symbol/frame metadata and protection-fault context. Debug access itself needs an authority policy; debug metadata must bind to exact code. |
+| Optimization and compiler structure | Assess a typed intermediate representation before a rewrite. Preserve evaluation order, observable effects, pointer lifetimes, required current-authority checks and resource-accounting semantics. Select optimizations from measured guest workloads. |
+| Portability | Keep language semantics separate from hosted adapters and hardware lowering. Native/FPGA targets supply explicit clocks, storage, crypto, reset and calling/representation contracts; host C ABI assumptions must not leak into artifacts. |
+
+### Versioned durable builds
+
+A retained artifact needs an exact language profile, layout/call/pointer ABI,
+required features, authenticated content and dependency closure. The build identity
+also binds frozen source/header bytes, tools and semantic options. A compiler
+version string alone is insufficient. Define whether an old artifact is accepted,
+rejected or rebuilt under an explicit compatibility profile; numeric version order
+does not establish compatibility. Never silently reinterpret a retained artifact.
+
+Cache reuse returns validated content, not authority. A compatible cached build
+still needs current custody, dependency validation, execution permission and
+resources. Runtime upgrades remain separate operator actions. Preserve installed
+and retired selections, the three pinned laptop executables and all existing
+identity/authority state; development uses a new target or checkout when Rust work
+eventually begins. This formal-only delivery needs no build or migration.
+
+### CF119 executable contract scope and assumptions
+
+Definitions live in `theories/anka110_compiler_foundations_core.kleis`; all three
+positive/hostile pairs import that same definition-only file. No new axioms or
+duplicated model snapshots are introduced.
+
+| Pair | Model establishes | Still requires implementation/refinement |
+|---|---|---|
+| `anka110_compiler_data_model` | Nonzero power-of-two alignment, checked padding/end, bounded array extent, nonempty access bounds, exact full-width profile and known-supported feature checks | Concrete C types, promotion/overflow semantics, complete struct/union layout, real parser and descriptor encoding |
+| `anka110_compiler_value_copy` | Exact typed-value transport, atomic denied copies, finite successful-copy charge, restricted byte copying, no pointer reconstruction from raw bytes, current checks on use and reference resolution | Real memory regions/aliasing, null pointer and subobject details, field-by-field aggregate traversal, overlap, cross-domain delegation, actual storage encoding and resolver authentication |
+| `anka110_compiler_abi_compatibility` | Exact profile matching, no implicit newer-version acceptance, cache content/input binding, execution still gated by current permission/custody/resources | Canonical verified descriptor construction, real linker/loader integration, all-module dependency checks, artifact signatures, ABI adaptation and migration |
+
+Trusted Boolean inputs represent independently established read/write rights,
+layout/custody, authenticity, current permission and complete dependency validation.
+They are proof assumptions to discharge at runtime boundaries, never values a guest
+may self-assert. Digests abstract exact verified records; the model proves no
+cryptography. Closed tagged values abstract one cell, not a complete heap.
+Successful local copies spend an already reserved positive cost; denied local
+copies preserve state. Correct cost derivation/reservation is a caller obligation;
+a caller-supplied small number is not evidence that a real copy is fully charged. This is not a model of remote I/O retries or their charges.
+
+The hostile files negate the matching concrete checks and quantified laws; every
+assertion must receive an explicit Z3 disproof. A parser error, unknown, timeout,
+missing witness or arbitrary nonzero exit fails the gate. These establish the
+stated abstract boundaries, not ISO C conformance, whole-program safety or a newly
+usable library. A future implementation must prove its connection to them.
+
+Run only this new gate on the laptop:
+
+```bash
+python3 scripts/test_anka110_compiler_foundations.py
+python3 scripts/check-anka109-gates.py \
+  --kleis "$HOME/.cargo/bin/kleis" \
+  --kleis-root "$HOME/git/cee/kleis" \
+  --only-compiler-foundations --timeout 180
+```
+
+The default formal sweep also includes the three new pairs. No Rust build/test,
+CC2 rebuild, live service, enrollment or boot action is required for this packet.
+Delivery and developer laptop verification both passed: **107 positive examples/laws,
+107/107 explicit hostile disproofs and 11 Python gate checks** (laptop runner: 0.016s).
+CF119 formal acceptance is confirmed on 2026-12-06. Runtime refinement remains open;
+no compiler feature or ABI change is implemented and merge of CF119 is not yet claimed. See [the acceptance record](docs/ACCEPTANCE.md#compiler-foundations).

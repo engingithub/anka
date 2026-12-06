@@ -1,0 +1,119 @@
+// CF119 abi_compatibility: every assertion below must be explicitly disproved by Z3.
+// Imports definitions only; no duplicate semantic snapshot. No runtime claim.
+import "anka110_compiler_foundations_core.kleis"
+
+example "FALSE-CF119-abi_compatibility-1: exact selected contract supports required features" {
+    assert(¬(ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-2: language change rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(9),cf_id(2),cf_id(3),cf_id(4),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-3: layout change rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(9),cf_id(3),cf_id(4),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-4: calling convention change rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(9),cf_id(4),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-5: pointer model change rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(9),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-6: missing required feature rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(1),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-7: unknown required feature rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(7),cf_u(1),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-8: unverified manifest rejects module" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(7),cf_u(15),cf_no())))
+}
+
+example "FALSE-CF119-abi_compatibility-9: numerically newer ABI is not compatible" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(4),cf_id(4),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-10: high ABI identity bit is significant" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),bvor(cf_id(3),bvshl(cf_id(1),cf_id(255))),cf_id(4),cf_u(7),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-11: loader support cannot legalize unknown feature" {
+    assert(¬(¬ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(16),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(31),cf_u(15),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-12: unchanged build manifest and content reusable" {
+    assert(¬(ca_reuse(cf_id(1),cf_id(1),cf_id(5),cf_id(5),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-13: changed source or tool manifest misses cache" {
+    assert(¬(¬ca_reuse(cf_id(2),cf_id(1),cf_id(5),cf_id(5),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-14: substituted cached content refuses" {
+    assert(¬(¬ca_reuse(cf_id(1),cf_id(1),cf_id(9),cf_id(5),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-15: unverified cache entry refuses" {
+    assert(¬(¬ca_reuse(cf_id(1),cf_id(1),cf_id(5),cf_id(5),cf_no())))
+}
+
+example "FALSE-CF119-abi_compatibility-16: zero build identity is not a wildcard" {
+    assert(¬(¬ca_reuse(cf_id(0),cf_id(0),cf_id(5),cf_id(5),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-17: current admitted exact artifact may execute" {
+    assert(¬(ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(6),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-18: incompatible artifact blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_no(),cf_id(5),cf_id(6),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-19: content substitution blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(9),cf_id(6),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-20: dependency substitution blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(9),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-21: lost custody blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(6),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-22: unvalidated dependency closure blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(6),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-23: revoked permission blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(6),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-24: missing execute authority blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(6),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-25: insufficient resources blocks execution" {
+    assert(¬(¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_yes(),cf_id(5),cf_id(6),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "FALSE-CF119-abi_compatibility-26: compatible cached artifact does not restore permission" {
+    assert(¬(ca_reuse(cf_id(1),cf_id(1),cf_id(5),cf_id(5),cf_yes()) ∧ ¬ca_execute(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),ca_compatible(CAModule(cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(3),cf_id(5),cf_id(6)),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_u(7),cf_u(15),cf_yes()),cf_id(5),cf_id(6),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-abi_compatibility-27: law successful compatibility requires exact pointer profile" {
+    assert(¬(∀(m : CAModule). ∀(p : BitVec(256)). (ca_compatible(m,cf_id(1),cf_id(2),cf_id(3),p,cf_u(7),cf_u(15),cf_yes()) → ca_pointers(m)=p)))
+}
+
+example "FALSE-CF119-abi_compatibility-28: law no current permission means no execution" {
+    assert(¬(∀(m : CAModule). ∀(b : BitVec(256)). ∀(d : BitVec(256)). (¬ca_execute(m,cf_yes(),b,d,cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))))
+}
+
+example "FALSE-CF119-abi_compatibility-29: law absent resources cannot be bypassed by compatibility" {
+    assert(¬(∀(m : CAModule). ∀(b : BitVec(256)). ∀(d : BitVec(256)). (¬ca_execute(m,cf_yes(),b,d,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))))
+}

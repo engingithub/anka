@@ -1,0 +1,132 @@
+// CF119: initial compiler-evolution contracts. No axioms, no runtime change.
+// These are bounded semantic models, NOT an ISO C or compiler-correctness proof.
+// Bool evidence comes from trusted validators/current authority, never guest
+// assertions. Identity fields remain full-width. Concrete C widths, wire IDs,
+// pointer byte-copy policy and ABI migrations require separate refinements.
+
+define cf_u(n : ℕ) = bvconst(n,64)
+define cf_id(n : ℕ) = bvconst(n,256)
+define cf_yes() = cf_u(0)=cf_u(0)
+define cf_no() = cf_u(0)≠cf_u(0)
+define cf_max() = bvnot(cf_u(0))
+
+// DATA MODEL: checked object layout in a selected byte-addressed profile.
+// These sizes are parameters, not a new definition of int/long/pointer layout.
+// Alignment is a nonzero power of two. Zero-size and incomplete objects are
+// deliberately excluded from this initial layout profile.
+define cf_alignment(a : BitVec64) =
+    a≠cf_u(0) ∧ bvand(a,bvsub(a,cf_u(1)))=cf_u(0)
+define cf_padding(offset : BitVec64, align : BitVec64) =
+    bvand(bvsub(cf_u(0),offset),bvsub(align,cf_u(1)))
+define cf_layout(offset : BitVec64, size : BitVec64, align : BitVec64,
+    limit : BitVec64, complete : Bool) =
+    complete ∧ cf_alignment(align) ∧ size≠cf_u(0) ∧ bvule(offset,limit) ∧
+    bvule(cf_padding(offset,align),bvsub(limit,offset)) ∧
+    bvule(size,bvsub(bvsub(limit,offset),cf_padding(offset,align)))
+define cf_start(offset : BitVec64, align : BitVec64) =
+    bvadd(offset,cf_padding(offset,align))
+define cf_end(offset : BitVec64, size : BitVec64, align : BitVec64) =
+    bvadd(cf_start(offset,align),size)
+define cf_array(count : BitVec64, stride : BitVec64, limit : BitVec64) =
+    count≠cf_u(0) ∧ stride≠cf_u(0) ∧ bvule(count,bvudiv(limit,stride))
+// A one-past position may be represented, but a nonempty access must fit.
+define cf_span(position : BitVec64, width : BitVec64, extent : BitVec64) =
+    width≠cf_u(0) ∧ bvule(position,extent) ∧ bvule(width,bvsub(extent,position))
+define cf_feature(required : BitVec64, supported : BitVec64, known : BitVec64) =
+    bvand(required,bvnot(known))=cf_u(0) ∧
+    bvand(required,bvnot(supported))=cf_u(0)
+// Digest equality represents an already verified canonical profile descriptor.
+// It does not validate descriptor bytes or prove collision resistance.
+define cf_profile(selected : BitVec(256), actual : BitVec(256), verified : Bool) =
+    verified ∧ selected≠cf_id(0) ∧ selected=actual
+
+// VALUE COPY: closed tagged values, not an actual aggregate memory layout.
+// CPBytes contains plain data only; its bits cannot construct CPPointer.
+// A future general memcpy/union/aggregate refinement must classify every field
+// and preserve tags atomically or reject before any destination modification.
+data CPValue = CPBytes(bits : BitVec(256)) |
+    CPPointer(object : BitVec(256), generation : BitVec64, lo : BitVec64,
+        hi : BitVec64, position : BitVec64, rights : BitVec64) |
+    CPReference(key : BitVec(256), version : BitVec64)
+data CPCell = CPCell(value : CPValue, work : BitVec64)
+define cp_value(s : CPCell) = match s { CPCell(v,w) => v }
+define cp_work(s : CPCell) = match s { CPCell(v,w) => w }
+define cp_plain(v : CPValue) = match v {
+    CPBytes(b) => cf_yes() | CPPointer(i,g,l,h,p,r) => cf_no() |
+    CPReference(k,n) => cf_no()
+}
+define cp_pointer(v : CPValue) = match v {
+    CPBytes(b) => cf_no() | CPPointer(i,g,l,h,p,r) => cf_yes() |
+    CPReference(k,n) => cf_no()
+}
+// Successful local copies spend their reserved finite cost. Denial is atomic.
+// 'custody' means one validated source snapshot and serialized destination.
+// This is an exact typed copy, not delegation between protection domains.
+define cp_copy(src : CPValue, dst : CPCell, cost : BitVec64,
+    read : Bool, write : Bool, layout : Bool, custody : Bool) =
+    if read ∧ write ∧ layout ∧ custody ∧ cost≠cf_u(0) ∧ bvule(cost,cp_work(dst))
+    then CPCell(src,bvsub(cp_work(dst),cost)) else dst
+define cp_byte_copy(src : CPValue, dst : CPCell, cost : BitVec64,
+    read : Bool, write : Bool, custody : Bool) =
+    if cp_plain(src) ∧ cp_plain(cp_value(dst))
+    then cp_copy(src,dst,cost,read,write,cf_yes(),custody) else dst
+// Encoding is only for data and explicit durable references. Live pointers,
+// including pointers inside future aggregates, must not be serialized as grants.
+define cp_encodable(v : CPValue) = ¬cp_pointer(v)
+define cp_decode_bytes(bits : BitVec(256)) = CPBytes(bits)
+define cp_live(v : CPValue, object : BitVec(256), generation : BitVec64,
+    extent : BitVec64, width : BitVec64, requested : BitVec64,
+    current : Bool, authentic : Bool) = match v {
+    CPBytes(b) => cf_no() |
+    CPReference(k,n) => cf_no() |
+    CPPointer(i,g,l,h,p,r) => current ∧ authentic ∧ i≠cf_id(0) ∧ g≠cf_u(0) ∧
+        i=object ∧ g=generation ∧ bvule(l,p) ∧ bvule(p,h) ∧ bvule(h,extent) ∧
+        cf_span(p,width,h) ∧ requested≠cf_u(0) ∧
+        bvand(requested,bvnot(cf_u(3)))=cf_u(0) ∧
+        bvand(r,bvnot(cf_u(3)))=cf_u(0) ∧ bvand(requested,r)=requested
+}
+// A resolver needs exact current key/version AND an independently validated
+// live pointer. Returning a reference is not resolution and cannot grant access.
+define cp_resolve(ref : CPValue, key : BitVec(256), version : BitVec64,
+    candidate : CPValue, object : BitVec(256), generation : BitVec64,
+    extent : BitVec64, width : BitVec64, requested : BitVec64,
+    binding : Bool, current : Bool, authentic : Bool) = match ref {
+    CPBytes(b) => cf_no() | CPPointer(i,g,l,h,p,r) => cf_no() |
+    CPReference(k,n) => binding ∧ k≠cf_id(0) ∧ k=key ∧ n=version ∧
+        cp_live(candidate,object,generation,extent,width,requested,current,authentic)
+}
+
+// ABI COMPATIBILITY: exact profile selection, not numeric-version ordering.
+// IDs abstract verified canonical descriptions; feature masks are model fields,
+// not newly allocated AOM bits. All-module dependency validation is an assumption
+// to discharge in the future loader/linker refinement.
+data CAModule = CAModule(language : BitVec(256), layout : BitVec(256),
+    calls : BitVec(256), pointers : BitVec(256), features : BitVec64,
+    content : BitVec(256), dependencies : BitVec(256))
+define ca_language(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => l }
+define ca_layout(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => d }
+define ca_calls(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => c }
+define ca_pointers(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => p }
+define ca_features(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => f }
+define ca_content(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => b }
+define ca_dependencies(m : CAModule) = match m { CAModule(l,d,c,p,f,b,r) => r }
+define ca_compatible(m : CAModule, language : BitVec(256), layout : BitVec(256),
+    calls : BitVec(256), pointers : BitVec(256), supported : BitVec64,
+    known : BitVec64, verified : Bool) =
+    cf_profile(language,ca_language(m),verified) ∧
+    cf_profile(layout,ca_layout(m),verified) ∧
+    cf_profile(calls,ca_calls(m),verified) ∧
+    cf_profile(pointers,ca_pointers(m),verified) ∧
+    cf_feature(ca_features(m),supported,known)
+// Cache reuse returns content only. The inputs bind the frozen source/header/
+// tool/options/dependency manifest, not ambient paths or compiler version text.
+define ca_reuse(inputs : BitVec(256), cached : BitVec(256),
+    content : BitVec(256), recorded : BitVec(256), verified : Bool) =
+    inputs≠cf_id(0) ∧ content≠cf_id(0) ∧ verified ∧ inputs=cached ∧ content=recorded
+// Artifact compatibility/publication is deliberately insufficient to execute.
+define ca_execute(m : CAModule, compatible : Bool, content : BitVec(256),
+    dependencies : BitVec(256), custody : Bool, closure : Bool,
+    current : Bool, execute : Bool, resources : Bool) =
+    compatible ∧ custody ∧ closure ∧ current ∧ execute ∧ resources ∧
+    content≠cf_id(0) ∧ dependencies≠cf_id(0) ∧
+    ca_content(m)=content ∧ ca_dependencies(m)=dependencies

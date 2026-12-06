@@ -1,0 +1,167 @@
+// CF119 value_copy: every assertion below must be explicitly disproved by Z3.
+// Imports definitions only; no duplicate semantic snapshot. No runtime claim.
+import "anka110_compiler_foundations_core.kleis"
+
+example "FALSE-CF119-value_copy-1: typed copy preserves every protected field" {
+    assert(¬(cp_value(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3))))
+}
+
+example "FALSE-CF119-value_copy-2: typed copy spends exact reserved cost" {
+    assert(¬(cp_work(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=cf_u(7)))
+}
+
+example "FALSE-CF119-value_copy-3: missing read right preserves entire destination" {
+    assert(¬(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_no(),cf_yes(),cf_yes(),cf_yes())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-4: missing write right preserves entire destination" {
+    assert(¬(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_yes(),cf_no(),cf_yes(),cf_yes())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-5: missing layout validation preserves entire destination" {
+    assert(¬(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_yes(),cf_yes(),cf_no(),cf_yes())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-6: missing snapshot custody preserves entire destination" {
+    assert(¬(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_no())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-7: exhaustion preserves destination and budget" {
+    assert(¬(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(11),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-8: zero cost cannot bypass accounting" {
+    assert(¬(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-9: exact budget can be consumed" {
+    assert(¬(cp_work(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(10),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=cf_u(0)))
+}
+
+example "FALSE-CF119-value_copy-10: byte copy of plain payload preserves bits" {
+    assert(¬(cp_value(cp_byte_copy(CPBytes(cf_id(17)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(1),cf_yes(),cf_yes(),cf_yes()))=CPBytes(cf_id(17))))
+}
+
+example "FALSE-CF119-value_copy-11: byte copy cannot extract pointer representation" {
+    assert(¬(cp_byte_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(1),cf_yes(),cf_yes(),cf_yes())=CPCell(CPBytes(cf_id(9)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-12: byte copy cannot partially overwrite pointer cell" {
+    assert(¬(cp_byte_copy(CPBytes(cf_id(17)),CPCell(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_u(10)),cf_u(1),cf_yes(),cf_yes(),cf_yes())=CPCell(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_u(10))))
+}
+
+example "FALSE-CF119-value_copy-13: raw data can be encoded" {
+    assert(¬(cp_encodable(CPBytes(cf_id(17)))))
+}
+
+example "FALSE-CF119-value_copy-14: durable reference can be encoded" {
+    assert(¬(cp_encodable(CPReference(cf_id(17),cf_u(3)))))
+}
+
+example "FALSE-CF119-value_copy-15: live pointer cannot be encoded" {
+    assert(¬(¬cp_encodable(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)))))
+}
+
+example "FALSE-CF119-value_copy-16: all ones decoded is still plain data" {
+    assert(¬(¬cp_pointer(cp_decode_bytes(bvnot(cf_id(0))))))
+}
+
+example "FALSE-CF119-value_copy-17: current valid pointer can read" {
+    assert(¬(cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-18: wrong object cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(8),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-19: reused generation cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(3),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-20: narrower actual allocation cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(16),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-21: out of bounds width cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(25),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-22: unknown right cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(4),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-23: empty right cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(0),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-24: revoked cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_no(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-25: forged cannot access" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_no())))
+}
+
+example "FALSE-CF119-value_copy-26: read only pointer cannot write" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(1)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(2),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-27: unknown source rights cannot write" {
+    assert(¬(¬cp_live(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(7)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(2),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-28: copying stale pointer does not revive it" {
+    assert(¬(¬cp_live(cp_value(cp_copy(CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),CPCell(CPBytes(cf_id(9)),cf_u(10)),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_id(7),cf_u(3),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-29: matching durable reference is not live pointer" {
+    assert(¬(¬cp_live(CPReference(cf_id(7),cf_u(2)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-30: independently authorized exact resolution" {
+    assert(¬(cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(5),cf_u(4),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-31: different reference key rejects resolution" {
+    assert(¬(¬cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(6),cf_u(4),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-32: different stored version rejects resolution" {
+    assert(¬(¬cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(5),cf_u(5),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-33: stale candidate generation rejects resolution" {
+    assert(¬(¬cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(5),cf_u(4),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(3),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-34: no binding evidence rejects resolution" {
+    assert(¬(¬cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(5),cf_u(4),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-35: revoked resolution rejects resolution" {
+    assert(¬(¬cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(5),cf_u(4),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "FALSE-CF119-value_copy-36: unauthenticated pointer rejects resolution" {
+    assert(¬(¬cp_resolve(CPReference(cf_id(5),cf_u(4)),cf_id(5),cf_u(4),CPPointer(cf_id(7),cf_u(2),cf_u(0),cf_u(32),cf_u(8),cf_u(3)),cf_id(7),cf_u(2),cf_u(32),cf_u(8),cf_u(1),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "FALSE-CF119-value_copy-37: law decoded bytes never mint pointer" {
+    assert(¬(∀(b : BitVec(256)). (¬cp_pointer(cp_decode_bytes(b)))))
+}
+
+example "FALSE-CF119-value_copy-38: law no serialization of any live pointer" {
+    assert(¬(∀(i : BitVec(256)). ∀(g : BitVec64). ∀(l : BitVec64). ∀(h : BitVec64). ∀(p : BitVec64). ∀(r : BitVec64). (¬cp_encodable(CPPointer(i,g,l,h,p,r)))))
+}
+
+example "FALSE-CF119-value_copy-39: law failed copy preserves full state" {
+    assert(¬(∀(v : CPValue). ∀(s : CPCell). ∀(c : BitVec64). (cp_copy(v,s,c,cf_yes(),cf_no(),cf_yes(),cf_yes())=s)))
+}
+
+example "FALSE-CF119-value_copy-40: law copy never replenishes work" {
+    assert(¬(∀(v : CPValue). ∀(s : CPCell). ∀(c : BitVec64). (bvule(cp_work(cp_copy(v,s,c,cf_yes(),cf_yes(),cf_yes(),cf_yes())),cp_work(s)))))
+}
+
+example "FALSE-CF119-value_copy-41: law byte copies cannot construct protected values" {
+    assert(¬(∀(v : CPValue). ∀(s : CPCell). ∀(c : BitVec64). (cp_plain(cp_value(s)) → ¬cp_pointer(cp_value(cp_byte_copy(v,s,c,cf_yes(),cf_yes(),cf_yes()))))))
+}

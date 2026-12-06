@@ -10,7 +10,7 @@ are merged. The observation-expiry repair passed laptop Python, focused Rust,
 A second reviewed runtime migration preserved enrollment and failed-attempt
 history. Real public guest boot to exit 42, fresh-process restart and revoked-run
 denial all passed; the grant is deliberately revoked. The repair and this evidence
-update await commit/review/merge. See [accepted evidence](../ACCEPTANCE.md#hb117-live-accepted).
+update were subsequently confirmed merged on December 6. See [accepted evidence](../ACCEPTANCE.md#hb117-live-accepted).
 The earlier serial 2 failure remains recorded; its generic log does not establish
 the expiry race as its only possible cause. This addendum establishes bounded
 hosted target execution, not performance, sustained interactive services or FPGA

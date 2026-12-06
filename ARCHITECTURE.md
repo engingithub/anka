@@ -1,6 +1,9 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-05: real HB117 hosted boot acceptance passed.**
+**Current checkpoint, 2026-12-06: hosted boot accepted and merged; compiler foundations started.**
+CF119 adds executable models for checked layout, protected-value copying and ABI
+compatibility, not a runtime ABI or new C semantics. See the
+[compiler evolution plan](DESIGN_NOTES.md#compiler-evolution-plan).
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
 The explicit successor migration committed at version 4. The public acceptance
@@ -10,9 +13,9 @@ process with another consumed attempt, and denied boot after revocation.
 Enrollment, selected durable images and prior attempt history were retained.
 Boot permission is deliberately revoked now. Preserve all three executables,
 instance-02 state, the earlier failed runs and `target/hosted-runtime-04/acceptance`.
-The earlier runtime/operator/RM118 work is merged; commit/PR/merge of the observation
-repair remains pending. No new compilation or runtime tests were performed for
-this documentation update. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
+The earlier runtime/operator/RM118 work and the observation repair/evidence update
+are merged by developer confirmation (2026-12-06). The new CF119 compiler-foundation
+models are formal-only; they do not change this accepted runtime or installation. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
 and [post-acceptance operation](SETUP.md#hosted-boot-accepted).
 
 This closes the live HB117 boot/restart/revocation gate, not the broader production
@@ -1720,8 +1723,8 @@ Both are exactly the class of bugs that self-hosting is designed to find: code p
 
 Real public hosted boot, fresh-process restart and revoked-run denial passed on
 the laptop after explicit runtime succession. The latest full library gate is
-2,202 passed / zero failed / 22 ignored. The observation-expiry repair still awaits
-commit/PR/merge; earlier runtime/operator/RM118 work is merged. See
+2,202 passed / zero failed / 22 ignored. The observation-expiry repair/evidence update and earlier runtime/operator/RM118
+work are merged by developer confirmation. See
 [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted). Historical checkpoints
 below retain their named revision and scope.
 
@@ -1795,7 +1798,7 @@ acceptance. Older dated counts below are historical, not additional current pass
 | CC_A (bootstrap seed) | 45 functions, frozen at Phase 7.3 semantics |
 | Current CC2 witness | Accepted lineage witness: CC2_0 = 168840 bytes; exact CC2_1 = CC2_2 = 191576 bytes; entry 188888 (confirmed again by the RR110 witness). Protected producer images are separate artifacts. |
 | CC2 source | `userspace/system/compiler/ankacc2_stage3.c` and protected producer `ankacc2_abi2.c` |
-| Regression evidence | Latest reported full suite: 2202 passed, 0 failed, 22 ignored in 255.21s for the observation-repair candidate; real public boot/restart/revocation acceptance passed. Repair commit/PR/merge remains pending. Earlier HB117 checkpoint: 2198/0/22 in 271.53s. Historical IE110 suite: 2128/0/22 in 270.84s. LK110 ten-case real witness passed separately and is merged. Historical SC110: 1,964 passed, 0 failed, 20 ignored in 267.06s; 15 focused cases and separately selected real GD110/SR110/RR110 witnesses passed (70.30s/69.50s/69.53s). Historical RR110 real witness: 92.13s. Historical final 10.8 acceptance: 1628 ordinary library tests passed, 15 ignored guest witnesses explicitly passed, complete Cargo suite passed; formal sweep: 48 pairs, 4467 positive witnesses and 3664 explicit hostile disproofs. See DN-71 for scope and input digest. |
+| Regression evidence | Latest reported full suite: 2202 passed, 0 failed, 22 ignored in 255.21s for the observation-repair candidate; real public boot/restart/revocation acceptance passed. Repair/evidence merge was confirmed by the developer on 2026-12-06. Earlier HB117 checkpoint: 2198/0/22 in 271.53s. Historical IE110 suite: 2128/0/22 in 270.84s. LK110 ten-case real witness passed separately and is merged. Historical SC110: 1,964 passed, 0 failed, 20 ignored in 267.06s; 15 focused cases and separately selected real GD110/SR110/RR110 witnesses passed (70.30s/69.50s/69.53s). Historical RR110 real witness: 92.13s. Historical final 10.8 acceptance: 1628 ordinary library tests passed, 15 ignored guest witnesses explicitly passed, complete Cargo suite passed; formal sweep: 48 pairs, 4467 positive witnesses and 3664 explicit hostile disproofs. See DN-71 for scope and input digest. |
 | Protected modules | Typed separate compilation, exact interface evidence, guest linking, ordered dependency receipts and separately authorized protected execution accepted, including heap-list and stale/bounds denial witnesses. |
 | Module formal gate | Included in the final 48-pair sweep; per-theory counts and development history are retained in DN-65 through DN-71. |
 | Shared allocation and compiler resources | Shared protected allocation/free, C malloc/free, post-malloc review and R1 local initialization accepted. C1–C5 resource growth, charged preprocessing/link/run storage, retained publication and concurrent compiler/rebuild jobs accepted within configured profiles. |
@@ -6784,5 +6787,21 @@ passed real target execution, fresh-process restart and revoked-run denial.
 Consumed serial 2 stays consumed; its failed report is not a retry token. The
 accepted run leaves boot permission revoked. See [accepted evidence](docs/ACCEPTANCE.md#hb117-live-accepted)
 and [post-acceptance operation](SETUP.md#hosted-boot-accepted). Commit/review/merge
-of this repair is next; no whole-provider rollback protection or new enrollment
+of this repair are complete by developer confirmation; no whole-provider rollback protection or new enrollment
 authority is implied.
+
+### CF119: compiler evolution foundation (2026-12-06)
+
+The initial formal models establish overflow-safe layout/access checks, exact
+tagged-value transport with finite local-copy accounting, the separation of live
+pointers from persistent references, and exact artifact profile/feature selection.
+Artifact/cache compatibility remains separate from current execution authority.
+They preserve full-width identities and add no axioms. They do not freeze new C
+type widths, implement a general memcpy or CRUD API, change AOM, or prove runtime
+refinement. The six TC compatibility gaps remain open.
+
+Trusted snapshot, layout, current-authority and dependency-closure inputs are
+explicit assumptions to discharge in later compiler/library/loader work. The
+existing pointer, typed-module and execution contracts remain authoritative.
+See the [complete roadmap and model boundaries](DESIGN_NOTES.md#compiler-evolution-plan)
+and [CF119 evidence](docs/ACCEPTANCE.md#compiler-foundations).

@@ -4,6 +4,52 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="compiler-foundations"></a>
+## CF119 compiler evolution foundations — laptop accepted, 2026-12-06
+
+The developer confirmed the preceding observation-expiry repair/evidence update
+merged to main. This new delivery documents the compiler roadmap and starts its
+Kleis contracts. It changes no Rust or guest C code, runtime selection, installed
+identity, provider state or boot permission. All six TC language gaps remain open.
+
+| Contract pair | Positive examples/laws | Explicit hostile disproofs |
+|---|---|---|
+| `anka110_compiler_data_model` | 37 | 37/37 |
+| `anka110_compiler_value_copy` | 41 | 41/41 |
+| `anka110_compiler_abi_compatibility` | 29 | 29/29 |
+| Total | **107** | **107/107** |
+
+The actual Kleis/Z3 gate passed in the Linux delivery environment, using the
+previously supplied `kleis-linux-x86_64(4)` executable and the BR110-r2 bundled
+standard library. All six files ran through `--only-compiler-foundations`; hostile
+failure counted only with an explicit Z3 disproof for every named assertion.
+The three pairs import one shared definition-only core; no new axioms or duplicate
+semantic snapshots are introduced. No Kleis/Rust binary was compiled in delivery.
+
+Eleven Python gate checks passed separately. They exercise exact pair selection,
+default-sweep registration, exclusive selection and rejection of unknown, generic
+failure, missing disproofs, import errors, missing positive witnesses, timeout,
+missing solver and empty/duplicate witness sets. These mock solver output to test
+the runner; they are not the formal proof evidence above.
+
+The models cover layout overflow/bounds, exact protected-value copying, finite
+local copy work, persistent-data versus live-authority separation, exact ABI
+identity/feature checks and execution authority after cache reuse. Trusted Boolean
+validators, canonical digest identities and complete dependency validation are
+assumptions, not proofs of runtime enforcement or cryptography. No new language
+semantics, complete C data model, general memcpy, CRUD service or loader ABI is
+implemented. The conservative byte-copy model is not a claim of full ISO C behavior.
+
+The developer laptop subsequently passed all three pairs: **37/37, 41/41 and
+29/29 positive/hostile checks**, totaling **107 positive witnesses and 107 explicit
+hostile disproofs**. All **11 Python gate checks passed in 0.016s**. CF119 formal
+acceptance is confirmed on 2026-12-06; runtime refinement remains open and CF119
+merge is not yet claimed. The reported extra blank line at the end of
+`DESIGN_NOTES.md` was removed in this documentation-only correction.
+No new CC2 fixed-point, guest execution or Rust result belongs to this packet.
+Use the [roadmap, commands and exact exclusions](../DESIGN_NOTES.md#compiler-evolution-plan).
+Keep the accepted runtime and all installation state unchanged while running it.
+
 <a id="hb117-live-accepted"></a>
 ## Real HB117 hosted boot, fresh-process restart and revocation accepted — 2026-12-05
 
@@ -81,8 +127,8 @@ acceptance or remove its started marker. Further execution requires separately
 reviewed current boot authorization.
 
 The earlier implementation/operator/RM118 work is merged by developer confirmation.
-Commit/PR/merge of the observation-expiry repair and this final evidence update is
-next and is not yet claimed. Binary installation/service packaging, richer guest
+The developer subsequently confirmed the observation-expiry repair and final
+evidence update merged to main on 2026-12-06. Binary installation/service packaging, richer guest
 compiler/libraries/services, remote storage, independent provider rollback defense
 and native/FPGA boot retain their own scope. Keycloak backup integrity passed;
 the full PostgreSQL/Keycloak restore drill remains untested. See
@@ -526,7 +572,7 @@ The latest merged operator-connection and SU116/HB117 status is above; older row
 
 | Milestone | Established evidence | Remaining boundary |
 |---|---|---|
-| HB117 live acceptance with observation repair | Laptop initial guest exit 42, fresh-process exit 42 with separate consumption, and revoked-run denial all passed. Candidate gate: 2,202 Rust tests, build, seven CLI checks and all Python suites passed. | Repair/evidence commit and PR review next. Boot grant deliberately revoked. Binary packaging, native boot, provider rollback protection and backup restore are separate. |
+| HB117 live acceptance with observation repair | Laptop initial guest exit 42, fresh-process exit 42 with separate consumption, and revoked-run denial all passed. Candidate gate: 2,202 Rust tests, build, seven CLI checks and all Python suites passed. | Repair/evidence merge confirmed by the developer on 2026-12-06. Boot grant deliberately revoked. Binary packaging, native boot, provider rollback protection and backup restore are separate. |
 | Operator connection/live workflow | Merged at `4587867`; reviewed selection installed with prior tree retained; real public enrollment committed. Existing formal and Python gates passed. | Original failed runs remain retained; live boot gate subsequently passed as above. No identity recreation or routine re-enrollment is needed. |
 | RM118 runtime migration | Merged; two explicit runtime successions preserved the original enrollment and prior attempt history. Latest migration committed at version 4 before successful acceptance. | Credential/issuer rotation and automatic uncertain-outcome recovery remain separate. |
 | SU116/HB117 original runtime revision | Historical merged checkpoint: 43 Python, 23 focused Rust, 2198 full release library tests, build and seven CLI checks passed. | Latest repaired candidate and real execution evidence above supersede the earlier live-acceptance gap. |
@@ -1547,4 +1593,3 @@ real SU116/HB117 enrollment and public boot acceptance subsequently passed
 ([accepted evidence](#hb117-live-accepted)).
 [Runbook](../SETUP.md#provider-checkpoint) and
 [remaining end-to-end acceptance](../SETUP.md#hosted-boot-critical-path).
-

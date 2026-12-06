@@ -39,8 +39,8 @@ state. Do not repeat acceptance or rebuild a selected executable in place.
 [Post-acceptance operation](SETUP.md#hosted-boot-accepted) explains this checkpoint.
 
 SU116/HB117, the operator connection and RM118 were merged previously. The
-observation-expiry fix and this evidence update are ready for commit/PR review;
-their merge is not yet claimed. Keycloak upgrade and backup integrity passed;
+observation-expiry fix and its evidence update are also merged by developer
+confirmation (December 6). Keycloak upgrade and backup integrity passed;
 the full restore drill remains untested.
 
 A binary distribution and managed provider service remain packaging work. Normal
@@ -116,9 +116,14 @@ and the real LK110 guest/file bridge. The new public boot acceptance now
 adds its own execution evidence to these foundations. Broad Phase 10.9 authority/supply-chain
 closure and 10.10 deployment/retention work are not declared complete by this delivery.
 
-The immediate task is to commit and review the observation-expiry repair and
-accepted evidence. The user's agreed development direction remains richer guest
-compiler support, explicit libraries and initial services. Binary distribution and
+Current work is [CF119 compiler foundations and persistent applications](DESIGN_NOTES.md#compiler-evolution-plan):
+a documented enhancement roadmap and three executable Kleis contract pairs for
+checked layouts, protected copying/persistence and ABI compatibility. Delivery
+and developer laptop gates passed 107 positive laws/examples, 107 explicit hostile
+disproofs and 11 Python checks. CF119 formal acceptance is confirmed; runtime
+refinement remains open. This adds no C feature or runtime ABI, and CF119 merge
+is not yet claimed. Guest compiler usability, libraries and
+initial services follow this foundation. Binary distribution and
 provider service management should make the hosted user workflow simpler. File
 CRUD, threads/SMP, remote TLS storage and native FPGA boot retain separate
 contracts and validation work. See [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).

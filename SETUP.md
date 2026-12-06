@@ -42,9 +42,11 @@ is needed to complete this acceptance gate.
 
 ### What comes next
 
-Commit/review the observation-expiry fix and these acceptance records. This update
-changes documentation only and requires no rebuild or test rerun. The existing
-candidate and its successful evidence remain valid. Use a separate checkout or
+The observation-expiry fix and acceptance records are now merged by developer
+confirmation (2026-12-06). Current work is the formal-only
+[compiler evolution foundation](DESIGN_NOTES.md#compiler-evolution-plan); its
+Kleis/Python checks need no Rust rebuild, service or boot action. The existing
+candidate and successful live evidence remain preserved. Use a separate checkout or
 fresh Cargo target for future runtime work; do not overwrite a selected executable.
 
 The agreed development direction after hosted boot is richer guest compiler
