@@ -156,7 +156,7 @@ checked entry survives publication, stored-image retrieval and startup. Formal
 and native checks, both real compiler paths, fixed point, service, storage and
 restart gates passed on the laptop. The full release suite passed **2,226 tests,
 zero failed, 22 ignored** (311.79s). TC-3 is accepted and merged by developer confirmation.
-Current work is [TC124 / TC-4 array subscripting](DESIGN_NOTES.md#compiler-subscript):
+The latest merged language slice is [TC124 / TC-4 array subscripting](DESIGN_NOTES.md#compiler-subscript):
 both compiler paths implement typed reads, writes and address-taking, preserving
 protected pointer checks. The second laptop run passed 77 Python/native checks,
 40 positive / 40 explicit hostile Kleis results, and the complete repaired p107
@@ -171,10 +171,17 @@ and prepaid (default remains 4,096). Repair gates pass 79 Python/native checks a
 real ABI-2 service test (83.31s). All 11 execution cases passed twice and all nine
 invalid-source cases were rejected. The fifth laptop run passed the remaining
 entry/storage/restart checks and the full release suite: **2,236 passed, zero
-failed, 22 ignored** (320.51s). TC124 is laptop accepted and ready for commit/PR;
-merge is not yet confirmed. [Acceptance record](docs/ACCEPTANCE.md#compiler-subscript-accepted).
-The [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan)
-retains TC-5/TC-6 and the later library/storage work. A separate
+failed, 22 ignored** (320.51s). TC124 is laptop accepted and merged to main by developer confirmation. [Acceptance record](docs/ACCEPTANCE.md#compiler-subscript-accepted).
+Current development is [TC125 unary minus](DESIGN_NOTES.md#compiler-unary-minus):
+both compiler paths implemented; native/formal and laptop p107 Stage-3 checks
+passed. C5 compiled/linked the TC125 probe but launch hit the retained owner storage
+ceiling. The test-isolation repair and full suite await laptop acceptance.
+Configurable storage profiles are the next system task; TC-6 `>`/`>=` remains the
+next language task. The
+[compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) now includes the
+[C compatibility gaps and protected-library plan](docs/C_COMPILER_CONVERGENCE.md).
+Protection takes precedence over ISO compatibility; demonstrated conflicts get
+explicit departures and protected alternatives informed by Rust library patterns. A separate
 [resource-profile follow-up](DESIGN_NOTES.md#compiler-resource-profiles) covers
 configurable compiler execution quotas; the parser's 128-local regression budget
 is not an OS-wide local-variable limit. Binary distribution and

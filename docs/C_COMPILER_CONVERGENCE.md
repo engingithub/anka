@@ -1,0 +1,213 @@
+# Guest C compatibility and protected-library roadmap
+
+Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI or protection changes. The accompanying
+[TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is implemented
+with native/formal and laptop p107 Stage-3 checks passed. Actual ABI-2 execution
+and full-suite acceptance remain pending after a service test storage-limit failure. This is part of the
+[compiler enhancement plan](../DESIGN_NOTES.md#compiler-evolution-plan).
+
+## Direction and precedence
+
+The goal is to converge toward ISO C language and library behavior while keeping
+Anka64's protected-data restrictions intact. **Protection takes precedence over
+compatibility.** We will not weaken pointer authenticity, bounds, lifetime,
+rights, custody, authority checks or protected storage separation to accommodate
+an otherwise unsupported C operation.
+
+Where both requirements can be satisfied, implement standard behavior. Where
+there is a demonstrated conflict, retain the restriction, document the exact
+compatibility departure and provide an explicitly named protected alternative.
+Rust standard-library patterns are a design reference for these alternatives.
+This does not commit to porting Rust's library, adding Rust syntax, importing its
+ABI, implementing a borrow checker, or providing an `unsafe` protection bypass.
+
+A required ISO operation that remains unsupported is a conformance gap even when
+its rejection is intentional. Do not rename such a gap “implementation-defined,”
+or claim full ISO conformance because an alternative API exists. Equally, do not
+assume every protected-pointer representation conflicts with C. Establish each
+conflict against a specific requirement and a concrete program first.
+
+The published reference target is **C23, ISO/IEC 9899:2024**. Use earlier editions
+for comparison and incremental milestones, not as an unannounced final target.
+A C17 staging profile remains a possible decision, not an already selected mode.
+Track later WG14 revisions separately; draft proposals do not silently change the
+target. Freestanding is the first environment to assess. It reduces environment
+and library obligations; it does not excuse an arbitrary core-language subset.
+Hosted-library coverage is a later track. Anka's “hosted boot” is not evidence of
+an ISO C hosted implementation.
+
+## What the accepted work establishes
+
+TC-1 comments, TC-2 short-circuit logic, TC-3 checked `main` selection and TC-4
+subscripting are accepted and merged by developer confirmation. TC124 includes
+both compiler paths and the configurable compiler-trace repair. Its laptop
+release library suite passed **2,236 tests, zero failures, 22 ignored**; the
+explicit C5 integration test passed separately. See the
+[acceptance record](ACCEPTANCE.md#compiler-subscript-accepted).
+
+Self-hosting, fixed points, protected compilation/linking, durable artifacts and
+real guest execution are substantial infrastructure. None measures the fraction
+of ISO C implemented. Kleis witnesses establish the stated model properties;
+they do not prove the whole compiler conforms. No conformance percentage or
+freestanding/hosted conformance claim is made.
+
+## Gap inventory
+
+This is an initial engineering inventory, not a completed normative clause audit.
+“Partial” means named supported forms exist; “missing” means an identified absent
+feature; “audit” means coverage or exact semantics remain to be checked. Planned
+alternatives are not implemented support. Split these rows into individually
+traceable requirements during the first milestone.
+
+| ID | Area | Current evidence and gap | Required next work |
+|---|---|---|---|
+| CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Complete translation phases, escapes, character sets, literals and required diagnostics are not established. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
+| CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted bundle inclusion exists. | Token-based expansion and rescan rules, predefined macros and standard-header resolution within authorized bundles; bounded work and precise dependencies. |
+| CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
+| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is implemented with laptop acceptance pending; TC-6 `>`/`>=` remains missing. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
+| CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
+| CCG-06 | Arrays and initialization | Partial: fixed local arrays and subscript expressions. Multidimensional declarations, variable-length arrays and multiple-element protected pointer arrays are unsupported. General aggregate/designated initialization remains incomplete. | Layout, decay, parameter adjustment, initialization and protected element handling; determine edition-specific mandatory versus conditional forms. Subscripts alone do not close this row. |
+| CCG-07 | Objects, aliasing and copying | Design decision: CF119 typed-value model and plain-data-only byte-copy model exist; complete object-representation semantics do not. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
+| CCG-08 | Storage duration and linkage | Partial: local allocation/lifetime, supported heap and separate modules. General global/static objects and initialization are absent. | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
+| CCG-09 | Calls and control flow | Partial: checked functions/prototypes and selected entry. Aggregate arguments/results, function pointers and variadics remain gaps; other statement forms need audit. | Complete statement matrix, compatible calls, indirect-call authority, aggregate transport, variadic protocol and return behavior. |
+| CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
+| CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
+| CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |
+| CCG-13 | Atomics, threads and special environments | Audit/planned: machine primitives are not a C memory model or library. | Determine mandatory/conditional facilities for the pinned edition; specify ordering, TLS, sharing, `volatile`, nonlocal control and any supported signals. Do not make POSIX a prerequisite. |
+| CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; broader execution profiles remain planned. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
+| CCG-15 | C23 differences | Audit: the current subset has no complete edition-specific inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
+
+Examples requiring special attention include general pointer-array storage,
+aggregate transport and representations of objects containing pointers. Their
+absence today is not a decision that they can never be supported safely.
+
+## Protected object semantics: decision procedure
+
+For each operation, record the following before choosing an implementation:
+
+1. Pin the edition, requirement and smallest example. Separate defined behavior,
+   implementation-defined choices, unspecified behavior and undefined behavior.
+2. Identify the protected invariant involved. Determine whether metadata-aware
+   execution can preserve both the C result and that invariant.
+3. If compatible, specify and verify that implementation. A different pointer
+   representation or extra internal checks do not by themselves imply a departure.
+4. If incompatible, retain protection, specify deterministic rejection and a
+   protected alternative, and record the lost source compatibility. Do not silently
+   provide different behavior under a standard API name.
+5. Add positive and hostile Kleis witnesses, guest implementation tests and the
+   exact diagnostic or runtime-fault expectation before closing the item.
+
+Classify a restriction as an intentional departure only after this analysis.
+Rejecting an operation for which C defines no behavior does not by itself create
+a conformance gap. Rejecting required defined behavior does. A library substitute
+cannot cure a core-language incompatibility.
+
+| Operation | Protected requirement | Candidate design, not implemented |
+|---|---|---|
+| Typed pointer/aggregate assignment | Preserve identity, generation, bounds and rights; never refresh expired authority. | Metadata-aware typed copy, with distinct ownership-transfer rules where needed. Copying a usable reference is not necessarily duplicating ownership. |
+| Byte access or copying involving protected values | Never expose or reconstruct protected metadata through ordinary untrusted byte operations. | Plain-data byte spans plus typed copy/clone/move operations. Audit required C representation behavior; record restrictions rather than claiming general `memcpy` equivalence. |
+| Pointer/integer conversion or union reinterpretation | No fabricated pointer, widened rights or forged executable identity. | Supported conversions only where the protected model permits them; explicit opaque handles otherwise. Do not promise optional integer-pointer round trips that cannot be provided. |
+| Container relocation | No stale alias use, double ownership or partially published relocated state. | Typed relocation with a defined borrow/lifetime rule and atomic publication or specified failure state. |
+| Persistent serialization | Stored bytes cannot resurrect a live pointer, permission or execution state. | Explicit data codecs and durable references resolved against current authority. |
+| Indirect calls | Signature, executable identity and call/return authority remain checked. | Typed callable handles if conventional function-pointer operations cannot meet the rules. |
+
+The existing conservative CF119 copy model remains unchanged. This document does
+not authorize a raw-memory escape hatch or choose a new pointer ABI. Safe ordinary
+C constructs should still be implemented where possible; Rust-inspired alternatives
+are for genuine conflicts or useful additional APIs, not a reason to omit easy gaps.
+
+## Rust-inspired library track
+
+Use Rust's standard library as a reference for abstraction design, not as a
+blanket safety endorsement. Its safe APIs operate with language/compiler rules,
+and it also exposes unsafe raw-pointer operations. C wrappers cannot manufacture
+Rust's static ownership guarantees. Anka contracts must identify what is checked
+by the compiler, runtime/Fabric, library state and API admission. No operation,
+including any trusted implementation helper, may bypass the protected-data rules.
+
+| Pattern to study | Proposed Anka direction | Contract that must precede implementation |
+|---|---|---|
+| Slices and checked indexing | Typed bounded views; separate plain byte views from protected-value collections. | Element type, extent, rights, lifetime and index overflow; no view may widen access. |
+| `Vec` and owned containers | Explicitly owned, quota-aware typed storage with fallible growth. | Initialization, relocation, alias invalidation, cleanup and failure atomicity; capacity is charged. |
+| `Option` / `Result` | Explicit presence and success/error outcomes in C-facing APIs. | Discriminant and payload validity, documented output state on failure, no fabricated successful handle. |
+| `Copy` / `Clone` / move distinction | Distinguish permitted duplication, resource-producing clone and transfer. | Type eligibility and ownership rules; copying bytes cannot duplicate unique ownership or mint authority. |
+| I/O abstractions | Explicitly authorized reader/writer and durable-object handles. | Partial progress, EOF, revocation, cancellation and uncertain outcomes; no ambient filesystem authority. |
+| Ownership and borrowing patterns | Controlled owned/shared/mutable access with auditable lifetime boundaries. | Enforcement design, stale-borrow rejection and cleanup; full static borrow checking is not yet planned or claimed. |
+
+These are conceptual patterns, not adopted Rust types, generics, traits or concrete
+C function signatures. Start with explicit typed C APIs and opaque objects where
+appropriate. Before introducing a naming convention or descriptor, inspect the
+existing Anka library and ABI and specify its enforcement. Retain a separate
+compatibility layer only where it can truthfully implement the promised C behavior.
+
+## Staged enhancement plan
+
+These milestones extend the existing roadmap; they are not an instruction to
+implement all features immediately. TC125 implements TC-5 with overall acceptance pending. Configurable storage
+profiles are the next system task before further syntax work; TC-6 is the next
+language task. See the [profile plan](../DESIGN_NOTES.md#compiler-unary-minus).
+
+| Stage | Planned work | Completion evidence |
+|---|---|---|
+| 1 — Inventory and immediate expressions | Refine CCG rows by selected edition/environment; implement TC-5/TC-6 in separate Kleis-first slices. | Requirement/test mapping, both compiler paths, exact semantics and accepted guest regressions. |
+| 2 — Type and protection contracts | Set concrete data model; audit object/copy behavior, declarations and ABI; open explicit conflict records. | Positive/hostile contracts, implementation-defined choices documented, protected alternatives scoped before coding. |
+| 3 — Core language and preprocessing | Conversions, declarations, initialization, storage, remaining expressions/statements and full required preprocessing. | Independent feature tests, valid/invalid programs and required diagnostics; source provenance retained. |
+| 4 — Protected libraries and calls | Typed byte/value/container APIs, explicit errors, aggregate transport, callbacks and variadics as their contracts permit. | Real reusable guest clients; bounds, lifetime, quota, failure and authority tests; compatibility departures published. |
+| 5 — Freestanding assessment | Required selected-edition core/header facilities, floating support, limits and C23 coverage. | Clause-level review with all unresolved gaps and deviations visible. Claim only the profile actually supported. |
+| 6 — Broader applications and hosted coverage | Durable development workflow and application libraries; assess additional hosted C obligations separately. | Persistent application witnesses plus environment/library tests. No implication that files, threads, POSIX or shared libraries are already implemented. |
+
+Stages overlap where dependencies permit. A milestone can deliver useful protected
+C without qualifying for ISO conformance. If an intentional restriction conflicts
+with a mandatory requirement, retain an explicitly documented Anka C profile rather
+than weakening protection to close the checklist. No legacy 64-slot fallback or
+old compiler mode is reinstated by this plan.
+
+## Evidence, limits and maintenance
+
+Each detailed requirement needs: ID, edition/clause, environment, mandatory or
+conditional status, current implementation, exact gap, protection decision,
+contract/tests, dependencies and acceptance evidence. Keep unsupported, audit-needed,
+implementation-defined, intentional departure and implemented states distinct.
+Update this inventory with every compiler enhancement; preserve historical results
+without treating old tests as evidence for a changed implementation.
+
+Use Kleis laws and hostile witnesses alongside independently derived language
+tests, required diagnostic tests, real Stage-3 and ABI-2 compilation/execution,
+fixed-point and affected publication/storage/restart gates. Differential tests
+against other compilers are useful only with matched data models and defined
+behavior; agreement alone is not a specification. Record external suite provenance
+and license before adoption. Neither raw test counts nor self-compilation support
+a percentage-complete claim.
+
+Resource configuration must be explicit and charged before use. The fixed
+256 MiB service owner allowance is a current gap: the next profile task separates
+retained artifact/provenance, transient compile/link/run and aggregate service
+capacity. Increasing a profile does not replace explicit artifact retirement.
+This profile work is planned; the TC125 test-isolation repair changes no limits. The parser's
+128-local self-source regression budget is not a standard-wide source-variable
+limit. The compiler trace's 4,096-record default and supported configurable range
+are execution policies, not ISO translation-limit units. Review each relevant
+compiler, preprocessor, linker and service limit against the chosen edition;
+retain controlled failure when resources are exhausted. See
+[resource profiles](../DESIGN_NOTES.md#compiler-resource-profiles).
+
+The broader roadmap still includes durable storage, debugging, optimization,
+service packaging and native/FPGA execution. These improve Anka but are not all
+ISO C requirements. The roadmap changes no installed boot selection, identity, authority or runtime.
+The accompanying TC125 code requires the separately documented laptop Rust
+acceptance before merge; documentation review alone does not accept that code.
+
+## References and source boundaries
+
+Reviewed 2026-12-06:
+
+- [ISO/IEC 9899:2024 publication](https://www.iso.org/standard/82075.html): published C23 target. The public catalog is not the complete normative text.
+- [WG14 project/revision table](https://www.open-std.org/jtc1/sc22/wg14/www/projects.html): distinguishes published editions and working drafts. It labels N3220 an early C2y draft, not the exact published C23 text.
+- [WG14 N1570, C11 committee draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf): useful earlier-edition navigation for conformance, environment, core language and library obligations. Do not transfer its clause numbers or conditional-feature rules to C23 without checking.
+- [Rust standard-library overview](https://doc.rust-lang.org/std/index.html): library design reference, not Anka implementation evidence.
+- [Rust Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html): reference for owned collection, capacity and element-access design.
+- [Rust copy_nonoverlapping](https://doc.rust-lang.org/std/ptr/fn.copy_nonoverlapping.html): explicitly unsafe, with caller obligations; its presence does not justify an Anka raw-copy bypass.
+
+The detailed normative audit remains open. No claim is made that the full
+published ISO text, every C23 change, or an independent conformance suite has
+already been reviewed.

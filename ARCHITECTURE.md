@@ -1,6 +1,6 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are laptop accepted; commit/PR/merge remain pending.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is implemented; laptop Rust acceptance is pending.**
 TC123 removes the application entry-zero restriction without rearranging code.
 Both compiler paths already emit function symbols; guest `ankald` selects `main`
 and the host checks that the selected address names the unique correctly typed
@@ -35,8 +35,14 @@ raised. The fourth laptop run passed the trace repair at the default 4,096:
 acceptance. All 11 execution/fault cases passed twice, and nine invalid sources
 were rejected. The fifth run passed entry/storage/restart checks and the full
 release suite: 2,236 passed, zero failed, 22 ignored (320.51s). TC124 is laptop
-accepted; commit/PR/merge remain pending. See the
+accepted and merged to main by developer confirmation. See the
 [trace repair](DESIGN_NOTES.md#compiler-subscript-trace-repair).
+[TC125 unary minus](DESIGN_NOTES.md#compiler-unary-minus) adds scalar negation
+without relaxing protected operand checks. Laptop p107 Stage-3 passed; C5 hit
+its retained owner storage ceiling before TC125 execution. The test-lifetime
+repair and full suite remain pending.
+The [C compatibility roadmap](docs/C_COMPILER_CONVERGENCE.md) keeps protection
+mandatory and records explicit standards gaps and Rust-inspired library alternatives.
 See [TC124](DESIGN_NOTES.md#compiler-subscript) and the planned
 [compiler resource profiles](DESIGN_NOTES.md#compiler-resource-profiles).
 

@@ -8,6 +8,8 @@ mod short_circuit_tests;
 mod main_entry_tests;
 #[cfg(test)]
 pub(crate) mod subscript_tests;
+#[cfg(test)]
+pub(crate) mod unary_minus_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};
@@ -307,6 +309,7 @@ mod tests {
         super::short_circuit_tests::check_short_circuit(&producer, &authority, &publication);
         super::main_entry_tests::check_main_entry(&producer, &authority, &publication);
         super::subscript_tests::check_subscript(&producer, &authority, &publication);
+        super::unary_minus_tests::check_unary_minus(&producer, &authority, &publication);
         let source = include_bytes!("../../userspace/bin/pointer_probe.c");
         let mut application = rebuild_application(&producer, &bundle(source), Some(&authority)).unwrap();
         assert_eq!(application.effective_source(), source);

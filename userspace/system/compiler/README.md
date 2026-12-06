@@ -82,10 +82,38 @@ tracks six acceptance items. TC-1 comments are accepted and merged. TC122
 implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
 real fixed-point/guest/workspace/service and full-suite checks. Merge to main is confirmed by the developer. TC123 now implements source/module-order-independent `main` and is laptop
 accepted and merged by developer confirmation. TC124 implements TC-4 array
-subscripting, now laptop accepted with merge pending. Unary minus and `>`/`>=` remain
-unimplemented. Their existing `(0-2)` and reversed `<` workarounds do not establish
-support. Array-expression support does not add new declaration forms or remove
+subscripting, accepted and merged. TC125 adds unary minus with laptop Rust acceptance pending; `>`/`>=` remains unimplemented. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
+TC125 acceptance is tracked separately. Array-expression support does not add new declaration forms or remove
 protected pointer-array allocation restrictions.
+
+## Compatibility direction and current TC125 work
+
+The [C compatibility gap matrix](../../../docs/C_COMPILER_CONVERGENCE.md) is part
+of the compiler enhancement plan. C23 is the published reference; the compiler
+remains a subset. Protection is mandatory. Document any required-behavior conflicts
+as departures, with explicit protected alternatives informed by Rust library
+patterns. Such alternatives do not establish ISO conformance or Rust ownership
+checking. Full preprocessing, data-model semantics, object copying, declarations,
+standard headers and library coverage remain tracked work.
+
+[TC125](../../../DESIGN_NOTES.md#compiler-unary-minus) implements unary `-` on
+existing `int`/`char` values, producing an `int` rvalue. It evaluates the operand
+once, binds above multiplication, preserves postfix access and literal-zero
+provenance, and rejects pointer/aggregate/void operands. Dereferencing before
+negation retains the protected load. Existing 64-bit wrapping SUB behavior is
+retained, including signed minimum; this is not an ISO signed-overflow guarantee.
+`--` is unsupported decrement and rejects; `- -x` is nested negation. ABI-2 `->`
+is unchanged. No slot/frame limit, protection rule or installed artifact changes.
+
+Native/formal and laptop p107 Stage-3 checks passed. C5 compiled/linked TC125
+case 0, but launch hit the retained owner storage ceiling. Its test harness now
+starts TC125 in a fresh accounted service after finishing TC124, retaining the same
+lineage and resource configuration. **Repaired C5 and full-suite acceptance are
+pending**. Configurable storage profiles are the next system task; this repair
+does not implement them or raise quotas. Run `bash scripts/check-anka110-unary-minus.sh --rust`, then the full
+library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-unary-build"`.
+TC-6 `>`/`>=` remains the next language gap. General constant expressions and the
+complete integer conversion model are separate tasks.
 
 ## Source bundles and preprocessing
 
@@ -305,7 +333,7 @@ CC2_1 and CC2_2 remain byte-identical at 207,632 bytes (entry 204,736).
 The protected ABI-2 producer remains 431,808 code / 636,576 backing bytes
 (entry zero). These are build/test results; installed hosted images are unchanged.
 
-## TC124 array subscripting — laptop accepted, merge pending
+## TC124 array subscripting — accepted and merged
 
 Both compiler sources accept `a[i]` and `i[a]` when exactly one operand is a
 pointer and the other is an `int`/`char` index, with a complete element type.
@@ -315,7 +343,8 @@ supports `*p[i]`, `(*p)[i]`, calls returning pointers and parenthesized bases.
 Protected profiles also support `(p+1)[i]` through existing pointer arithmetic.
 Reads, assignments and `&a[i]` retain distinct value/address behavior. Pointer
 cells use PLOAD/PSTORE; scalar cells retain byte/word widths. Negative indexes
-use existing signed pointer displacement (write `0-1` until TC-5 is implemented).
+use existing signed pointer displacement. TC125 now adds `-1` syntax; its laptop
+Rust acceptance is pending. The accepted TC124 fixtures retain their original `0-1`.
 ABI-2's existing struct-field paths compose with subscripts.
 
 Malformed or ill-typed subscripts, unsupported declarations and exhausted output
@@ -431,6 +460,5 @@ configuration remain separate planned work. The C sources are unchanged by this
 repair. Delivery passed 79 Python/native checks and the 40/40 subscript plus 35/35
 trace Kleis pairs. Laptop Rust trace-repair and ABI-2 service acceptance now pass
 at 4,096, and the fifth run completes overall TC124 laptop acceptance with all
-remaining focused checks and the full release suite. Commit/PR/merge remain
-pending. The optional 8,192 end-to-end service run is not claimed by these logs.
+remaining focused checks and the full release suite. Merge to main is confirmed by the developer. The optional 8,192 end-to-end service run is not claimed by these logs.
 See [acceptance evidence](../../../docs/ACCEPTANCE.md#compiler-subscript).

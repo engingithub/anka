@@ -37,10 +37,19 @@ trace capacity is explicitly configurable and charged before admission, with the
 regressions and real ABI-2 service test: 11 execution cases each ran twice and nine
 invalid sources were rejected. The fifth run passed the remaining integration
 checks and full suite: 2,236 passed, zero failed, 22 ignored (320.51s). TC124 is
-laptop accepted; merge is not yet confirmed. Existing declaration restrictions remain:
+laptop accepted and merged to main by developer confirmation. Existing declaration restrictions remain:
 no variable-length or multidimensional arrays, and protected local arrays with
 multiple pointer elements are still rejected. See
 [scope and validation](../DESIGN_NOTES.md#compiler-subscript).
+
+[TC125 unary minus](../DESIGN_NOTES.md#compiler-unary-minus) is implemented in both
+compiler paths with native/formal checks and passed laptop p107 Stage-3 execution.
+C5 hit its retained owner storage ceiling before the first TC125 execution; the
+test-isolation repair and full suite await laptop acceptance. Configurable storage
+profiles are planned next, preserving protection and explicit retention lifetimes.
+The [C compatibility and protected-library roadmap](../docs/C_COMPILER_CONVERGENCE.md)
+tracks eventual coverage while preserving protected-data restrictions. Rust library
+patterns inform alternatives where standard behavior conflicts with those rules.
 
 Compiler construction is a build operation; running the compiler as a guest after
 system boot is an ordinary application launch.

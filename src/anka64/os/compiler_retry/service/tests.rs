@@ -117,7 +117,7 @@ fn c5_service_real_concurrent_rebuild() {
         }
     }
     eprintln!("TC123: real ABI-2 service compilation, both module orders and repeated callable execution passed");
-    tc124_service_subscripts(&mut s,&exec,&auth);
+    service_language_regressions(s,&lineage,&exec,&auth);
 
 }
 
@@ -299,49 +299,75 @@ fn tc122_service_registry_configuration_is_charged_before_admission() {
     assert!(realm_with_registry(CompilerRegistryConfig::new(40960,8192,1).unwrap()).is_err());
 }
 
-// Exercise the actual ABI-2 compiler, not Stage-3's protected-output profile.
-fn tc124_service_subscripts(s:&mut RebuildService,exec:&DeveloperExecutionAuthority,
+// Share only the fixed-point lineage across independent language workloads.
+// Publications retain their charges for receipt validation. The preceding C5,
+// TC123 and TC124 workload is intentionally finite; do not make its owner fund
+// every subsequent language suite as well. This is an unconditional test boundary,
+// never a catch-and-retry path or a change to production resource policy.
+fn service_language_regressions(mut s:RebuildService,
+    lineage:&cc2_fixed_point::Cc2FixedPointWitness,exec:&DeveloperExecutionAuthority,
     auth:&RebuildPublicationAuthority) {
-    use crate::anka64::userspace_rebuild::subscript_tests::{PROBE,PROTECTED_CASES,INVALID};
-    for (case,(source,want)) in std::iter::once((PROBE,ProcessResult::Exited(42)))
-        .chain(PROTECTED_CASES.iter().map(|(source,want)|(*source,want.clone()))).enumerate() {
-        eprintln!("TC124 ABI-2 case {case}: compiling {} bytes, expected {want:?}\n{}",
+    use crate::anka64::userspace_rebuild::{subscript_tests as ix,unary_minus_tests as neg};
+    service_language_cases(&mut s,exec,auth,"TC124",ix::PROBE,42,ix::PROTECTED_CASES,ix::INVALID);
+    assert!(s.jobs.iter().all(Option::is_none));
+    let completed_realm=s.identity;
+    drop(s); // Destroy retained test payloads before constructing the next realm.
+    let mut fresh=RebuildService::new(lineage,exec).unwrap();
+    assert_ne!(fresh.identity,completed_realm);
+    assert!(fresh.jobs.iter().all(Option::is_none));
+    eprintln!("TC125: fresh accounted service realm; same lineage and unchanged resource configuration");
+    service_language_cases(&mut fresh,exec,auth,"TC125",neg::PROBE,0,neg::PROTECTED_CASES,neg::INVALID);
+}
+
+// Exercise the actual ABI-2 compiler, not Stage-3's protected-output profile.
+fn service_language_cases(s:&mut RebuildService,exec:&DeveloperExecutionAuthority,
+    auth:&RebuildPublicationAuthority,label:&str,probe:&[u8],success:u64,
+    cases:&[(&[u8],ProcessResult)],invalid:&[&[u8]]) {
+    for (case,(source,want)) in std::iter::once((probe,ProcessResult::Exited(success)))
+        .chain(cases.iter().map(|(source,want)|(*source,want.clone()))).enumerate() {
+        eprintln!("{label} ABI-2 case {case}: compiling {} bytes, expected {want:?}\n{}",
             source.len(),String::from_utf8_lossy(source));
         let handle=s.submit(&bundle(source),0x40000,WORK,exec,auth).unwrap();
         let start=std::time::Instant::now();
         let epoch=loop {
-            assert!(start.elapsed().as_secs()<1200,"TC124 ABI-2 compilation timeout");
+            assert!(start.elapsed().as_secs()<1200,"{label} ABI-2 compilation timeout");
             match s.poll(handle,exec,auth) {
                 Ok(Some(epoch))=>break epoch,
                 Ok(None)=>{},
-                Err(error)=>panic!("TC124 ABI-2 case {case}: compilation failed after {:?}: {error}",start.elapsed()),
+                Err(error)=>panic!("{label} ABI-2 case {case}: compilation failed after {:?}: {error}",start.elapsed()),
             }
         };
-        eprintln!("TC124 ABI-2 case {case}: published epoch {epoch}; linking and running twice");
+        eprintln!("{label} ABI-2 case {case}: published epoch {epoch}; linking and running twice");
         let linked=s.link(&[epoch],exec,auth).unwrap();
-        for _ in 0..2 {
-            assert_eq!(s.run(linked,exec,|bytes|{assert!(bytes.is_empty());Ok(())}).unwrap(),want,
-                "TC124 ABI-2 {}",String::from_utf8_lossy(source));
+        let retained=s.kernel.fabric.scoped_pointers.total_reserved_bytes();
+        for execution in 0..2 {
+            assert_eq!(s.run(linked,exec,|bytes|{assert!(bytes.is_empty());Ok(())})
+                .unwrap_or_else(|error|panic!("{label} ABI-2 case {case}, execution {execution}: {error}; retained charge={retained}")),want,
+                "{label} ABI-2 {}",String::from_utf8_lossy(source));
+            assert_eq!(s.kernel.fabric.scoped_pointers.total_reserved_bytes(),retained,
+                "{label} ABI-2 case {case}: temporary run/report storage must be refunded");
+            assert!(s.kernel.linked_compiler_receipt(linked).is_ok(),
+                "{label} ABI-2 case {case}: repeated execution must preserve the retained receipt");
         }
-        eprintln!("TC124 ABI-2 case {case}: passed both executions");
+        eprintln!("{label} ABI-2 case {case}: passed both executions");
     }
-    for (case,source) in INVALID.iter().enumerate() {
-        eprintln!("TC124 ABI-2 invalid case {case}: compiling for rejection\n{}",String::from_utf8_lossy(source));
+    for (case,source) in invalid.iter().enumerate() {
+        eprintln!("{label} ABI-2 invalid case {case}: compiling for rejection\n{}",String::from_utf8_lossy(source));
         let handle=s.submit(&bundle(source),0x40000,WORK,exec,auth).unwrap();
         let start=std::time::Instant::now();
         loop {
-            assert!(start.elapsed().as_secs()<1200,"TC124 ABI-2 rejection timeout");
+            assert!(start.elapsed().as_secs()<1200,"{label} ABI-2 rejection timeout");
             match s.poll(handle,exec,auth) {
                 Ok(None)=>{},
-                Ok(Some(_))=>panic!("TC124 invalid source published: {}",String::from_utf8_lossy(source)),
+                Ok(Some(_))=>panic!("{label} invalid source published: {}",String::from_utf8_lossy(source)),
                 Err(error)=>{
                     assert!(error.contains("TerminalMetadata(SourceRejected"),
-                        "TC124 invalid case {case} requires a compiler syntax/type rejection, not an unrelated failure: {error}");
+                        "{label} invalid case {case} requires a compiler syntax/type rejection, not an unrelated failure: {error}");
                     break;
                 },
             }
         }
         assert!(s.poll(handle,exec,auth).is_err());
     }
-    eprintln!("TC124: real ABI-2 service subscripting, pointer cells, bounds, lifetime and invalid-source rejection passed");
+    eprintln!("{label}: real ABI-2 service execution and invalid-source rejection passed");
 }

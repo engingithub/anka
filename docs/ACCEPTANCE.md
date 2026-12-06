@@ -4,6 +4,86 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="compiler-unary-minus"></a>
+## TC125 unary minus — implementation delivered; laptop acceptance pending
+
+TC124 merge to main is confirmed by the developer. TC125 changes both guest C
+compiler sources and adds shared Stage-3/actual ABI-2 fixtures for scalar negation,
+char promotion, precedence, once-only effects, rejected operands and protected faults.
+
+| Evidence | Status |
+|---|---|
+| Unary-minus Kleis contracts | 34 positive witnesses passed; 34/34 hostile assertions explicitly disproved |
+| Unary-minus native diagnostics | 10 passed; actual C sources and raw emitted execution, not Fabric execution |
+| Compiler gate-runner regression | 25 passed; mocked solver responses test gating, not formal truth |
+| Existing native compiler regressions | Comments 15, bootstrap tables 10, short circuit 11, main entry 7, subscripting 13 passed |
+| Subscript/trace formal regression | 40/40 and 35/35 positive/hostile pairs passed |
+| Native self-source and parser-frame checks | Passed within the existing subscript regression suite |
+| Laptop Rust build and p107 fixed-point/Stage-3 execution | Passed: 1 test, zero failures, 187.53s; TC125 raw/protected output, invalid sources and protected faults passed |
+| Actual ABI-2 C5 service | Failed after 91.45s: TC125 case 0 compiled and linked, then launch reservation refused with `Heap(Capacity(OwnerBytes))`; repair awaits laptop rerun |
+| Full release library suite for TC125 | Not reached because the focused command failed; TC124's 2,236/0/22 is prior-revision evidence |
+
+The [roadmap](C_COMPILER_CONVERGENCE.md) records ISO gaps and the protection-first
+library direction; that planning work implements no additional language/library
+facilities. No installed selection, identity, grant, runtime or boot image changed.
+
+```bash
+bash scripts/check-anka110-unary-minus.sh --rust &&
+CARGO_TARGET_DIR="$PWD/target/compiler-unary-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The focused gate explicitly runs C5 because the full suite ignores that expensive
+integration witness. The supplied laptop log confirms p107 passed; C5 and the full
+suite still require successful reruns after the repair below.
+[Implementation scope](../DESIGN_NOTES.md#compiler-unary-minus).
+
+### TC125 first laptop run — retained service storage boundary
+
+The supplied `test-output-anka110-cnary-minus.txt` confirms all 91 Python/native
+checks and 34/34 unary, 40/40 subscript and 35/35 trace formal results. Rust compiled.
+The p107 test passed in 187.53s, including the TC125 Stage-3 success/rejection and
+protected-fault witnesses. The fixed point reached identical CC2_1/CC2_2 code
+sizes of 222,648 bytes with entry 219,688.
+
+C5 passed the original concurrent-service checks, TC123 module orders and every
+TC124 case, including repeated execution and invalid-source rejection. TC125's
+694-byte probe then compiled and published at epoch 31 and linked. Its first
+`run` returned `Heap(Capacity(OwnerBytes))`; the overall test failed in 91.45s.
+There is no successful ABI-2 TC125 execution in this log. The command used `&&`,
+so the full release suite did not start. Expected fault messages from hostile
+cases are not additional unexpected test failures.
+
+Source inspection shows that the service retains module/link payloads and their
+charges for receipt validation. The test accumulated C5/TC123/TC124 publications
+in one service before TC125. The custodian owner ceiling is 256 MiB; each run
+also needs a temporary charged machine (96 MiB plus an image-dependent allowance)
+and output report. These are conservative accounted capacities, not measured RSS.
+The transcript does not provide the exact remaining owner balance at failure.
+
+The repair changes only the service test harness: after TC124 and its rejection
+checks finish, assert no jobs remain, destroy that test service, and construct a
+fresh fully accounted service from the same fixed-point lineage for TC125. Assert
+a distinct realm identity. This boundary is unconditional, not an automatic retry
+after quota failure. Each case still runs the same retained image twice; new
+assertions require temporary run/report charges to return to their pre-run value
+while the linked receipt remains valid. Production quotas, compiler sources,
+Kleis contracts and installed state are unchanged.
+
+Native unary-minus diagnostics and gate-runner checks passed again on the attached
+source. No Rust compiler or tests were run while preparing this repair. Rerun the
+failed integration test and then the complete suite on the laptop:
+
+```bash
+CARGO_TARGET_DIR="$PWD/target/compiler-unary-build" \
+  cargo test --release --lib c5_service_real_concurrent_rebuild -- --ignored --nocapture --test-threads=1 &&
+CARGO_TARGET_DIR="$PWD/target/compiler-unary-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The complete suite also reruns p107; there is no need to rebuild a separate target
+or change a live runtime selection. TC125 acceptance and merge remain pending.
+
 <a id="compiler-subscript"></a>
 ## TC124 / TC-4 subscripting — laptop accepted, 2026-12-06
 
@@ -29,7 +109,7 @@ both compiler sources. It retains existing declaration and allocation limits.
 
 The supplied laptop logs collectively pass the focused gates and full release
 suite with `CARGO_TARGET_DIR="$PWD/target/compiler-subscript-build"`. TC124 is
-laptop accepted and ready for commit/PR; merge is not yet confirmed. For a fresh
+laptop accepted and merged to main by developer confirmation. For a fresh
 focused rerun, use `bash scripts/check-anka110-subscript.sh --rust`. No Rust build
 or test was run in delivery. Native execution of compiler source is diagnostic;
 it does not establish guest VM/Fabric acceptance. The 2,226-pass result below
@@ -198,8 +278,8 @@ suite and must not be summed into a distinct-test count.
 TC124 array subscripting and the configurable trace repair are laptop accepted
 at the original 4,096-record setting. The optional 8,192-record end-to-end run is
 not claimed; configured-capacity unit coverage passed. No code changed in this
-final documentation update. Commit, push, PR and merge are still separate actions;
-merge to main is not yet confirmed. Earlier failed/pending entries above are
+final acceptance documentation update. The developer subsequently confirmed merge
+to main. Earlier failed/pending entries above are
 historical and superseded by this acceptance record.
 
 <a id="compiler-main-entry"></a>
@@ -273,7 +353,7 @@ Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
 Preserve the installed hosted binaries and earlier accepted/failed-run journals.
 TC-2 is closed within its documented profile; merge to main is confirmed by the developer.
-TC-3 is accepted and merged by developer confirmation. TC124 accepts TC-4 on the laptop, with merge pending; TC-5 and TC-6 remain unimplemented.
+TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 implements TC-5 with laptop Rust acceptance pending; TC-6 remains unimplemented.
 
 ### First TC122 laptop run: frame-pressure failure retained
 

@@ -1,0 +1,137 @@
+import "anka110_unary_minus_core.kleis"
+
+example "TC125-1 int accepted" {
+    assert(¬(neg_scalar(neg_u(1))))
+}
+
+example "TC125-2 char promotes" {
+    assert(¬(neg_result(neg_u(2))=neg_u(1)))
+}
+
+example "TC125-3 int result" {
+    assert(¬(neg_result(neg_u(1))=neg_u(1)))
+}
+
+example "TC125-4 reject type 0" {
+    assert(¬(¬neg_scalar(neg_u(0))))
+}
+
+example "TC125-5 reject type 3" {
+    assert(¬(¬neg_scalar(neg_u(3))))
+}
+
+example "TC125-6 reject type 100" {
+    assert(¬(¬neg_scalar(neg_u(100))))
+}
+
+example "TC125-7 reject type 1001" {
+    assert(¬(¬neg_scalar(neg_u(1001))))
+}
+
+example "TC125-8 reject type 65537" {
+    assert(¬(¬neg_scalar(neg_u(65537))))
+}
+
+example "TC125-9 reject type 65538" {
+    assert(¬(¬neg_scalar(neg_u(65538))))
+}
+
+example "TC125-10 reject type 131073" {
+    assert(¬(¬neg_scalar(neg_u(131073))))
+}
+
+example "TC125-11 negate 0" {
+    assert(¬(neg_word(neg_u(0))=neg_u(0)))
+}
+
+example "TC125-12 negate 1" {
+    assert(¬(neg_word(neg_u(1))=bvnot(neg_u(0))))
+}
+
+example "TC125-13 negate 2" {
+    assert(¬(neg_word(neg_u(2))=bvnot(neg_u(1))))
+}
+
+example "TC125-14 negate 255" {
+    assert(¬(neg_word(neg_u(255))=bvnot(neg_u(254))))
+}
+
+example "TC125-15 negate 9223372036854775807" {
+    assert(¬(neg_word(neg_u(9223372036854775807))=bvnot(neg_u(9223372036854775806))))
+}
+
+example "TC125-16 negate 9223372036854775808" {
+    assert(¬(neg_word(bvnot(neg_u(9223372036854775807)))=bvnot(neg_u(9223372036854775807))))
+}
+
+example "TC125-17 negate 18446744073709551615" {
+    assert(¬(neg_word(bvnot(neg_u(0)))=neg_u(1)))
+}
+
+example "TC125-18 double negation" {
+    assert(¬(∀ x : BitVec64 . neg_word(neg_word(x))=x))
+}
+
+example "TC125-19 sum zero" {
+    assert(¬(∀ x : BitVec64 . bvadd(x,neg_word(x))=neg_u(0)))
+}
+
+example "TC125-20 operand once" {
+    assert(¬(neg_once(neg_u(1))))
+}
+
+example "TC125-21 no skipped operand" {
+    assert(¬(¬neg_once(neg_u(0))))
+}
+
+example "TC125-22 no duplicate operand" {
+    assert(¬(¬neg_once(neg_u(2))))
+}
+
+example "TC125-23 prefix before multiply" {
+    assert(¬(neg_prefix(neg_u(10),neg_u(9))))
+}
+
+example "TC125-24 not binary precedence" {
+    assert(¬(¬neg_prefix(neg_u(8),neg_u(9))))
+}
+
+example "TC125-25 spaced minus" {
+    assert(¬(neg_lex((neg_u(0)=neg_u(1)))))
+}
+
+example "TC125-26 decrement refused" {
+    assert(¬(¬neg_lex((neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-27 zero preserved" {
+    assert(¬(neg_zero(neg_u(1),(neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-28 char zero promoted" {
+    assert(¬(neg_zero(neg_u(2),(neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-29 no invented zero" {
+    assert(¬(¬neg_zero(neg_u(1),(neg_u(0)=neg_u(1)))))
+}
+
+example "TC125-30 no pointer zero" {
+    assert(¬(¬neg_zero(neg_u(65537),(neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-31 valid output" {
+    assert(¬(neg_publish((neg_u(0)=neg_u(0)),(neg_u(0)=neg_u(0)),(neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-32 syntax refuses output" {
+    assert(¬(¬neg_publish((neg_u(0)=neg_u(1)),(neg_u(0)=neg_u(0)),(neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-33 type refuses output" {
+    assert(¬(¬neg_publish((neg_u(0)=neg_u(0)),(neg_u(0)=neg_u(1)),(neg_u(0)=neg_u(0)))))
+}
+
+example "TC125-34 capacity refuses output" {
+    assert(¬(¬neg_publish((neg_u(0)=neg_u(0)),(neg_u(0)=neg_u(0)),(neg_u(0)=neg_u(1)))))
+}

@@ -1,0 +1,13 @@
+// TC125: current scalar profile, unary precedence and emitted SUB semantics.
+// No axioms. Parser correspondence, instruction execution, authentic operand
+// loads and resource admission require implementation tests; they are not proved here.
+define neg_u(n : ℕ) = bvconst(n,64)
+define neg_scalar(t : BitVec64) = t=neg_u(1) ∨ t=neg_u(2)
+define neg_result(t : BitVec64) = if neg_scalar(t) then neg_u(1) else neg_u(0)
+define neg_word(value : BitVec64) = bvsub(neg_u(0),value)
+define neg_once(count : BitVec64) = count=neg_u(1)
+define neg_prefix(minimum : BitVec64, binary : BitVec64) = bvugt(minimum,binary)
+define neg_lex(adjacent_minus : Bool) = ¬adjacent_minus
+// Literal-zero provenance is retained only through successful scalar negation.
+define neg_zero(t : BitVec64, literal_zero : Bool) = neg_scalar(t) ∧ literal_zero
+define neg_publish(syntax : Bool, types : Bool, capacity : Bool) = syntax ∧ types ∧ capacity

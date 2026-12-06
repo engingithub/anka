@@ -600,6 +600,7 @@ j=21;
 if((n==46)){j=40;}
 if((n==45)){
 q2(cx);
+if(q1(cx)==45){q3(cx,4);*qptr(cx,49184)=0;return 0;}
 if(q1(cx)==62){q2(cx);*qptr(cx,49184)=39;return 0;}
 *qptr(cx,49184)=22;return 0;
 }
@@ -2765,7 +2766,14 @@ int ns=0;
 int nl=0;
 int vi=0;
 int value=0;
-if(j==4){
+if(j==22){
+q14(cx);o=q47(cx,10);
+if(*qptr(cx,49176)!=0){return 0;}
+if((o!=1)&(o!=2)){q3(cx,9);return 0;}
+nz=*qptr(cx,49368);
+q35(cx,q32(22,5,0,0));q35(cx,q33(2,4,5,4));o=1;
+}
+else if(j==4){
 value=*qptr(cx,49192);q14(cx);q37(cx,value);
 if(value==0){q35(cx,q32(22,5,0,0));nz=1;}
 o=1;
