@@ -117,6 +117,8 @@ fn c5_service_real_concurrent_rebuild() {
         }
     }
     eprintln!("TC123: real ABI-2 service compilation, both module orders and repeated callable execution passed");
+    tc124_service_subscripts(&mut s,&exec,&auth);
+
 }
 
 #[test]
@@ -295,4 +297,51 @@ fn tc122_service_registry_configuration_is_charged_before_admission() {
         >= 70*1024*1024 + larger.fabric.scoped_pointers.fixed_metadata_bytes());
     assert!(realm_with_registry(CompilerRegistryConfig::application()).is_err());
     assert!(realm_with_registry(CompilerRegistryConfig::new(40960,8192,1).unwrap()).is_err());
+}
+
+// Exercise the actual ABI-2 compiler, not Stage-3's protected-output profile.
+fn tc124_service_subscripts(s:&mut RebuildService,exec:&DeveloperExecutionAuthority,
+    auth:&RebuildPublicationAuthority) {
+    use crate::anka64::userspace_rebuild::subscript_tests::{PROBE,PROTECTED_CASES,INVALID};
+    for (case,(source,want)) in std::iter::once((PROBE,ProcessResult::Exited(42)))
+        .chain(PROTECTED_CASES.iter().map(|(source,want)|(*source,want.clone()))).enumerate() {
+        eprintln!("TC124 ABI-2 case {case}: compiling {} bytes, expected {want:?}\n{}",
+            source.len(),String::from_utf8_lossy(source));
+        let handle=s.submit(&bundle(source),0x40000,WORK,exec,auth).unwrap();
+        let start=std::time::Instant::now();
+        let epoch=loop {
+            assert!(start.elapsed().as_secs()<1200,"TC124 ABI-2 compilation timeout");
+            match s.poll(handle,exec,auth) {
+                Ok(Some(epoch))=>break epoch,
+                Ok(None)=>{},
+                Err(error)=>panic!("TC124 ABI-2 case {case}: compilation failed after {:?}: {error}",start.elapsed()),
+            }
+        };
+        eprintln!("TC124 ABI-2 case {case}: published epoch {epoch}; linking and running twice");
+        let linked=s.link(&[epoch],exec,auth).unwrap();
+        for _ in 0..2 {
+            assert_eq!(s.run(linked,exec,|bytes|{assert!(bytes.is_empty());Ok(())}).unwrap(),want,
+                "TC124 ABI-2 {}",String::from_utf8_lossy(source));
+        }
+        eprintln!("TC124 ABI-2 case {case}: passed both executions");
+    }
+    for (case,source) in INVALID.iter().enumerate() {
+        eprintln!("TC124 ABI-2 invalid case {case}: compiling for rejection\n{}",String::from_utf8_lossy(source));
+        let handle=s.submit(&bundle(source),0x40000,WORK,exec,auth).unwrap();
+        let start=std::time::Instant::now();
+        loop {
+            assert!(start.elapsed().as_secs()<1200,"TC124 ABI-2 rejection timeout");
+            match s.poll(handle,exec,auth) {
+                Ok(None)=>{},
+                Ok(Some(_))=>panic!("TC124 invalid source published: {}",String::from_utf8_lossy(source)),
+                Err(error)=>{
+                    assert!(error.contains("TerminalMetadata(SourceRejected"),
+                        "TC124 invalid case {case} requires a compiler syntax/type rejection, not an unrelated failure: {error}");
+                    break;
+                },
+            }
+        }
+        assert!(s.poll(handle,exec,auth).is_err());
+    }
+    eprintln!("TC124: real ABI-2 service subscripting, pointer cells, bounds, lifetime and invalid-source rejection passed");
 }

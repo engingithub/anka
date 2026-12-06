@@ -510,6 +510,30 @@ impl Anka64Core {
             (s.active.len(),s.active.iter().map(|f|f.locals.len()).sum()))
     }
 
+    #[cfg(test)]
+    pub(crate) fn diagnostic_compiler_frames(&self) {
+        let (frames,locals)=self.diagnostic_frame_usage();
+        eprintln!("compiler diagnostic: pc={:#x} frames={frames} live_locals={locals} returns={} events={} saved_events={}",
+            self.pc,self.return_stack.len(),self.event_frames.len(),self.saved_event_contexts.len());
+        if let Some(s)=&self.pointer_frames {
+            let instruction=self.pc.checked_sub(s.code_base)
+                .and_then(|offset|usize::try_from(offset).ok())
+                .and_then(|offset|offset.checked_add(4).and_then(|end|s.program.code.get(offset..end)))
+                .map(|bytes|u32::from_le_bytes(bytes.try_into().unwrap()));
+            eprintln!("compiler diagnostic: instruction at pc={instruction:?}");
+            let pending=s.pending_entry.and_then(|pc|pc.checked_sub(s.code_base))
+                .and_then(|entry|s.program.frames.iter().find(|f|f.entry==entry))
+                .map(|f|(f.entry,f.locals.len()));
+            eprintln!("compiler diagnostic: code_base={:#x} stack=[{:#x},{:#x}) cursor={:#x} pending_entry={:?} pending_manifest(entry,locals)={pending:?}",
+                s.code_base,s.stack_low,s.stack_high,s.cursor,s.pending_entry);
+            // Last eight callers suffice to locate recursion without flooding logs.
+            for f in s.active.iter().rev().take(8) {
+                let entry=s.program.frames.get(f.manifest).map(|m|m.entry);
+                eprintln!("compiler diagnostic: frame entry={entry:?} locals={} call_depth={}",f.locals.len(),f.call_depth);
+            }
+        }
+    }
+
     pub(crate) fn compiler_entry_ready(&self, fabric: &Fabric) -> bool {
         self.event_frames.is_empty() && self.return_stack.is_empty() && !self.halted
             && self.frame_current(fabric).is_ok_and(|s| s.active.is_empty()

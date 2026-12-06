@@ -22,9 +22,26 @@ TC123 implements source/module-order-independent application entry in the common
 linker and runners used by both compiler paths. It has passed formal/native
 checks and all focused Rust gates, including both compiler paths, service,
 storage and restart. The full release suite passed 2,226 tests, zero failed,
-22 ignored (311.79s). TC-3 is accepted; merge is not yet recorded.
+22 ignored (311.79s). TC-3 is accepted and merged by developer confirmation.
 Source definitions and linked code stay
 in their original order; the selected `main` offset is retained and checked.
+TC124 now implements array subscripting in both compiler paths: scalar and
+pointer-valued reads/writes, `&a[i]`, chained subscripts, parenthesized bases and
+exactly-once operand evaluation. Native/formal diagnostics, both real compiler
+paths, affected integration checks and the full release suite now pass. The second laptop run passed the complete
+repaired p107 Stage-3 test, then failed during actual ABI-2 service compilation
+with `ExecutionFailure`. The third run identified setup trace accumulation before
+case 0 executed. Completed provenance reads now retire their own records; compiler
+trace capacity is explicitly configurable and charged before admission, with the
+4,096 default retained. The fourth laptop run passed the trace/admission/publication
+regressions and real ABI-2 service test: 11 execution cases each ran twice and nine
+invalid sources were rejected. The fifth run passed the remaining integration
+checks and full suite: 2,236 passed, zero failed, 22 ignored (320.51s). TC124 is
+laptop accepted; merge is not yet confirmed. Existing declaration restrictions remain:
+no variable-length or multidimensional arrays, and protected local arrays with
+multiple pointer elements are still rejected. See
+[scope and validation](../DESIGN_NOTES.md#compiler-subscript).
+
 Compiler construction is a build operation; running the compiler as a guest after
 system boot is an ordinary application launch.
 

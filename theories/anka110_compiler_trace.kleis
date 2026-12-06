@@ -1,0 +1,36 @@
+import "anka110_compiler_trace_core.kleis"
+example "configured 4096" { assert(tr_config(tr_u(4096))) }
+example "configured 8192" { assert(tr_config(tr_u(8192))) }
+example "configured 5000" { assert(tr_config(tr_u(5000))) }
+example "configured 262144" { assert(tr_config(tr_u(262144))) }
+example "configuration rejects 0" { assert(¬(tr_config(tr_u(0)))) }
+example "configuration rejects 4095" { assert(¬(tr_config(tr_u(4095)))) }
+example "configuration rejects 262145" { assert(¬(tr_config(tr_u(262145)))) }
+example "exact charge" { assert(tr_charge(tr_u(4096),tr_u(256),tr_u(8192),tr_u(1056768))) }
+example "undercharge" { assert(¬(tr_charge(tr_u(4096),tr_u(256),tr_u(8192),tr_u(1056767)))) }
+example "charge overflow" { assert(¬(tr_charge(tr_u(4096),bvnot(tr_u(0)),tr_u(8192),tr_u(0)))) }
+example "zero stride" { assert(¬(tr_charge(tr_u(4096),tr_u(0),tr_u(8192),tr_u(8192)))) }
+example "paid initial install" { assert(tr_install(tr_u(4096),tr_u(4096),tr_true(),tr_true(),tr_true())) }
+example "unpaid" { assert(¬(tr_install(tr_u(4096),tr_u(4096),tr_false(),tr_true(),tr_true()))) }
+example "existing evidence" { assert(¬(tr_install(tr_u(4096),tr_u(4096),tr_true(),tr_false(),tr_true()))) }
+example "already installed" { assert(¬(tr_install(tr_u(4096),tr_u(4096),tr_true(),tr_true(),tr_false()))) }
+example "allocator excess" { assert(¬(tr_install(tr_u(4096),tr_u(8192),tr_true(),tr_true(),tr_true()))) }
+example "one free slot" { assert(tr_room(tr_u(4096),tr_u(4096),tr_u(4095))) }
+example "full prefix refused" { assert(¬(tr_room(tr_u(4096),tr_u(4096),tr_u(4096)))) }
+example "oversized capacity refused" { assert(¬(tr_room(tr_u(4096),tr_u(8192),tr_u(0)))) }
+example "bounded source read" { assert(tr_read(tr_u(4096),tr_true(),tr_true(),tr_true(),tr_true(),tr_true())) }
+example "read size 0" { assert(¬(tr_read(tr_u(0),tr_true(),tr_true(),tr_true(),tr_true(),tr_true()))) }
+example "read size 4097" { assert(¬(tr_read(tr_u(4097),tr_true(),tr_true(),tr_true(),tr_true(),tr_true()))) }
+example "fetch is not provenance read" { assert(¬(tr_read(tr_u(8),tr_false(),tr_true(),tr_true(),tr_true(),tr_true()))) }
+example "non CPU" { assert(¬(tr_read(tr_u(8),tr_true(),tr_false(),tr_true(),tr_true(),tr_true()))) }
+example "live transaction" { assert(¬(tr_read(tr_u(8),tr_true(),tr_true(),tr_false(),tr_true(),tr_true()))) }
+example "stale generation" { assert(¬(tr_read(tr_u(8),tr_true(),tr_true(),tr_true(),tr_false(),tr_true()))) }
+example "missing permission" { assert(¬(tr_read(tr_u(8),tr_true(),tr_true(),tr_true(),tr_true(),tr_false()))) }
+example "retire own tail" { assert(tr_retire(tr_u(37),tr_u(38),tr_u(37),tr_true(),tr_true(),tr_true())) }
+example "never retire earlier evidence" { assert(¬(tr_retire(tr_u(37),tr_u(38),tr_u(36),tr_true(),tr_true(),tr_true()))) }
+example "nonterminal tail" { assert(¬(tr_retire(tr_u(37),tr_u(38),tr_u(37),tr_false(),tr_true(),tr_true()))) }
+example "exposed index" { assert(¬(tr_retire(tr_u(37),tr_u(38),tr_u(37),tr_true(),tr_false(),tr_true()))) }
+example "fetch tail" { assert(¬(tr_retire(tr_u(37),tr_u(38),tr_u(37),tr_true(),tr_true(),tr_false()))) }
+example "monotonic transaction id" { assert(tr_id(tr_u(6688),tr_u(6689))) }
+example "no id reset after retirement" { assert(¬(tr_id(tr_u(6688),tr_u(0)))) }
+example "no id wrap" { assert(¬(tr_id(bvnot(tr_u(0)),tr_u(0)))) }

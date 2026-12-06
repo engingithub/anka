@@ -155,9 +155,29 @@ helpers may precede `main`, and its module may occur later in link order. The
 checked entry survives publication, stored-image retrieval and startup. Formal
 and native checks, both real compiler paths, fixed point, service, storage and
 restart gates passed on the laptop. The full release suite passed **2,226 tests,
-zero failed, 22 ignored** (311.79s). TC-3 is accepted; merge is not yet recorded.
-Next is TC-4 array subscripting. The [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) retains
-TC-4 through TC-6 and the later library/storage work. Binary distribution and
+zero failed, 22 ignored** (311.79s). TC-3 is accepted and merged by developer confirmation.
+Current work is [TC124 / TC-4 array subscripting](DESIGN_NOTES.md#compiler-subscript):
+both compiler paths implement typed reads, writes and address-taking, preserving
+protected pointer checks. The second laptop run passed 77 Python/native checks,
+40 positive / 40 explicit hostile Kleis results, and the complete repaired p107
+Stage-3 test. Actual ABI-2 service compilation then stopped with
+`ExecutionFailure`. The third laptop run identified a pre-entry trace-capacity
+failure: 6,688 completed records, capacity 8,192, configured bound 4,096, PC zero.
+The [trace repair](DESIGN_NOTES.md#compiler-subscript-trace-repair) retires only
+completed provenance-read records and makes trace capacity explicitly configurable
+and prepaid (default remains 4,096). Repair gates pass 79 Python/native checks and
+40 + 35 positive/hostile Kleis pairs. The fourth laptop run passed the repair at
+4,096 records: 10 trace tests, eight admission tests, 11 publication tests and the
+real ABI-2 service test (83.31s). All 11 execution cases passed twice and all nine
+invalid-source cases were rejected. The fifth laptop run passed the remaining
+entry/storage/restart checks and the full release suite: **2,236 passed, zero
+failed, 22 ignored** (320.51s). TC124 is laptop accepted and ready for commit/PR;
+merge is not yet confirmed. [Acceptance record](docs/ACCEPTANCE.md#compiler-subscript-accepted).
+The [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan)
+retains TC-5/TC-6 and the later library/storage work. A separate
+[resource-profile follow-up](DESIGN_NOTES.md#compiler-resource-profiles) covers
+configurable compiler execution quotas; the parser's 128-local regression budget
+is not an OS-wide local-variable limit. Binary distribution and
 provider service management should make the hosted user workflow simpler. File
 CRUD, threads/SMP, remote TLS storage and native FPGA boot retain separate
 contracts and validation work. See [the boot-to-compiler plan](DESIGN_NOTES.md#boot-then-compiler-plan).

@@ -1,0 +1,162 @@
+import "anka110_subscript_core.kleis"
+
+example "TC124-1 types 65537 1" {
+    assert(ix_types(ix_u(65537),ix_u(1),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-2 types 1 65537" {
+    assert(ix_types(ix_u(1),ix_u(65537),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-3 types 65538 2" {
+    assert(ix_types(ix_u(65538),ix_u(2),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-4 types 2 65538" {
+    assert(ix_types(ix_u(2),ix_u(65538),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-5 types 131073 1" {
+    assert(ix_types(ix_u(131073),ix_u(1),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-6 types 1 1" {
+    assert(¬(ix_types(ix_u(1),ix_u(1),ix_u(0)=ix_u(0))))
+}
+
+example "TC124-7 types 65537 65537" {
+    assert(¬(ix_types(ix_u(65537),ix_u(65537),ix_u(0)=ix_u(0))))
+}
+
+example "TC124-8 types 3 65537" {
+    assert(¬(ix_types(ix_u(3),ix_u(65537),ix_u(0)=ix_u(0))))
+}
+
+example "TC124-9 types 65539 1" {
+    assert(¬(ix_types(ix_u(65539),ix_u(1),ix_u(0)=ix_u(1))))
+}
+
+example "TC124-10 scale 1" {
+    assert(ix_scale(ix_u(3),ix_u(1),ix_u(3)))
+}
+
+example "TC124-11 wrong scale 1" {
+    assert(¬ix_scale(ix_u(3),ix_u(1),ix_u(4)))
+}
+
+example "TC124-12 scale 8" {
+    assert(ix_scale(ix_u(3),ix_u(8),ix_u(24)))
+}
+
+example "TC124-13 wrong scale 8" {
+    assert(¬ix_scale(ix_u(3),ix_u(8),ix_u(25)))
+}
+
+example "TC124-14 scale 16" {
+    assert(ix_scale(ix_u(3),ix_u(16),ix_u(48)))
+}
+
+example "TC124-15 wrong scale 16" {
+    assert(¬ix_scale(ix_u(3),ix_u(16),ix_u(49)))
+}
+
+example "TC124-16 no zero size" {
+    assert(¬ix_scale(ix_u(0),ix_u(0),ix_u(0)))
+}
+
+example "TC124-17 overflow" {
+    assert(¬ix_scale(ix_u(9223372036854775807),ix_u(8),bvnot(ix_u(7))))
+}
+
+example "TC124-18 interior" {
+    assert(ix_address(ix_u(8),ix_u(32),ix_u(8),ix_u(0)≠ix_u(0)))
+}
+
+example "TC124-19 one past" {
+    assert(ix_address(ix_u(8),ix_u(32),ix_u(24),ix_u(0)≠ix_u(0)))
+}
+
+example "TC124-20 past" {
+    assert(¬(ix_address(ix_u(8),ix_u(32),ix_u(25),ix_u(0)≠ix_u(0))))
+}
+
+example "TC124-21 negative interior" {
+    assert(ix_address(ix_u(8),ix_u(32),ix_u(8),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-22 negative before" {
+    assert(¬(ix_address(ix_u(8),ix_u(32),ix_u(9),ix_u(0)=ix_u(0))))
+}
+
+example "TC124-23 one past is not load" {
+    assert(¬ix_access(ix_u(32),ix_u(32),ix_u(1),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-24 access needs current" {
+    assert(¬ix_access(ix_u(0),ix_u(32),ix_u(8),ix_u(0)≠ix_u(0),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-25 access needs permission" {
+    assert(¬ix_access(ix_u(0),ix_u(32),ix_u(8),ix_u(0)=ix_u(0),ix_u(0)≠ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-26 access needs alignment" {
+    assert(¬ix_access(ix_u(0),ix_u(32),ix_u(8),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)≠ix_u(0)))
+}
+
+example "TC124-27 valid access" {
+    assert(ix_access(ix_u(8),ix_u(32),ix_u(8),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-28 address formation avoids load" {
+    assert(∀(r : Bool). ¬ix_load(r,ix_u(0)≠ix_u(0)))
+}
+
+example "TC124-29 value of reference loads" {
+    assert(ix_load(ix_u(0)=ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-30 store needs reference" {
+    assert(∀(a : Bool, b : Bool). ¬ix_store(ix_u(0)≠ix_u(0),a,b))
+}
+
+example "TC124-31 array not assignable" {
+    assert(¬ix_store(ix_u(0)=ix_u(0),ix_u(0)≠ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-32 rhs type required" {
+    assert(¬ix_store(ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)≠ix_u(0)))
+}
+
+example "TC124-33 valid store" {
+    assert(ix_store(ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-34 seal needs syntax" {
+    assert(¬ix_seal(ix_u(0)≠ix_u(0),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-35 seal needs types" {
+    assert(¬ix_seal(ix_u(0)=ix_u(0),ix_u(0)≠ix_u(0),ix_u(0)=ix_u(0)))
+}
+
+example "TC124-36 seal needs capacity" {
+    assert(¬ix_seal(ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)≠ix_u(0)))
+}
+
+example "TC124-37 single evaluation" {
+    assert(ix_once(ix_u(1),ix_u(1)))
+}
+
+example "TC124-38 no duplicated base" {
+    assert(¬ix_once(ix_u(2),ix_u(1)))
+}
+
+example "TC124-39 no duplicated index" {
+    assert(¬ix_once(ix_u(1),ix_u(2)))
+}
+
+example "TC124-40 address never implies access" {
+    assert(¬(∀(o : BitVec64, n : BitVec64). ix_address(o,n,ix_u(0),ix_u(0)≠ix_u(0)) ⇒ ix_access(o,n,ix_u(1),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0),ix_u(0)=ix_u(0))))
+}
+

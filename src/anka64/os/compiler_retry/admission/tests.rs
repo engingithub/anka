@@ -106,3 +106,34 @@ fn c2_admission_owner_cleanup_must_finish_before_stack_reuse() {
     assert!(k.fabric.compiler_heap_owner_released(attempt.owner));
     k.retire_admitted_compiler(p).unwrap();
 }
+
+#[test]
+fn tc124_compiler_trace_charge_is_selected_before_arena_install() {
+    let auth=DeveloperExecutionAuthority::provision();
+    let mut small=kernel(0x3000000);let mut large=kernel(0x3000000);
+    let a=CompilerTraceConfig::default();let b=CompilerTraceConfig::new(8192).unwrap();
+    small.configure_compiler_admission_with_trace(&image(),0x10000,1,Some(&auth),a).unwrap();
+    large.configure_compiler_admission_with_trace(&image(),0x10000,1,Some(&auth),b).unwrap();
+    assert_eq!(large.compiler_admission.as_ref().unwrap().charge-small.compiler_admission.as_ref().unwrap().charge,
+        b.storage_charge().unwrap()-a.storage_charge().unwrap());
+    assert!(large.fabric.scoped_pointers.total_reserved_bytes()>small.fabric.scoped_pointers.total_reserved_bytes());
+    let p=large.admit_compiler_process(Some(&auth)).unwrap();
+    let held=large.fabric.scoped_pointers.total_reserved_bytes();
+    large.finish_process(p.slot,ProcessResult::Exited(0));large.retire_admitted_compiler(p).unwrap();
+    assert_eq!(large.fabric.scoped_pointers.total_reserved_bytes(),held);
+    assert!(matches!(large.configure_compiler_admission_with_trace(&image(),0x10000,1,Some(&auth),a),
+        Err(CompilerAdmissionError::Configured)));
+}
+
+#[test]
+fn tc124_compiler_trace_unpaid_capacity_fails_before_object_allocation() {
+    let mut k=kernel(0x100000);let count=k.fabric.objects.len();
+    let trace=CompilerTraceConfig::new(262144).unwrap();
+    let (_,_) = k.compiler_candidate_account().unwrap();
+    let held=k.fabric.scoped_pointers.total_reserved_bytes();
+    assert!(matches!(k.configure_compiler_admission_with_trace(&image(),0x10000,1,
+        Some(&DeveloperExecutionAuthority::provision()),trace),Err(CompilerAdmissionError::Heap(_))));
+    assert_eq!(k.fabric.objects.len(),count);
+    assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
+    assert!(k.compiler_admission.is_none());
+}

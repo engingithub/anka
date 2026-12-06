@@ -1947,6 +1947,16 @@ impl Kernel {
     /// Transition a process to Zombie with a definitive ProcessResult.
     /// Then depth-first terminate any orphaned descendants.
     pub(crate) fn finish_process(&mut self, slot: usize, result: ProcessResult) {
+        // Observe before heap closure/frame retirement, which erase the fault
+        // context. Test-only, restricted to admitted compiler failures.
+        #[cfg(test)]
+        if result != ProcessResult::Exited(0) && self.compiler_admission_contains(ProcessKey {
+            slot, generation:self.processes[slot].generation,
+        }) {
+            eprintln!("compiler diagnostic: terminating slot={slot} result={result:?}");
+            self.processes[slot].core.diagnostic_compiler_frames();
+            self.fabric.diagnostic_compiler_trace();
+        }
         self.close_process_heap(slot);
         self.input_streams.remove(&slot);
         self.processes[slot].core.retire_all_pointer_frames(&mut self.fabric);
@@ -2474,10 +2484,14 @@ impl Kernel {
             }
 
             if self.application_run.is_some() && !self.application_run_step_ok(idx) {
+                #[cfg(test)]
+                if admission {eprintln!("compiler diagnostic: application-run guard refused");}
                 self.finish_process(idx,ProcessResult::ProtectionFault);return false;
             }
 
             if admission && !self.processes[idx].core.protected_execution_depth_ok(compiler_retry::admission::COMPILER_LOCAL_LIMIT) {
+                #[cfg(test)]
+                eprintln!("compiler diagnostic: execution-depth guard refused; live-local limit={}",compiler_retry::admission::COMPILER_LOCAL_LIMIT);
                 self.finish_process(idx,ProcessResult::ProtectionFault);return false;
             }
 

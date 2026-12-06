@@ -1,11 +1,11 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is laptop accepted; merge is not yet recorded.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are laptop accepted; commit/PR/merge remain pending.**
 See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
 formal scope and the complete enhancement roadmap. TC-1 is accepted and merged;
 [TC-2 / TC122](#compiler-short-circuit) is laptop accepted: 53 Python/native,
 53/53 formal, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored).
-Its merge to main is confirmed by the developer. TC-3 is laptop accepted by TC123; TC-4 through TC-6 remain unimplemented.
+Its merge to main is confirmed by the developer. TC-3 is accepted and merged by developer confirmation. TC124 accepts TC-4 on the laptop; its merge is pending. TC-5 and TC-6 remain unimplemented.
 The developer confirmed TC120 and BT121 merged to main.
 The observation-repair candidate passed all laptop Python suites, 2,202 release
 library tests (zero failed, 22 ignored), its build and seven compiled CLI checks.
@@ -5212,8 +5212,10 @@ build `userspace/bin/byte_pointer_probe.c`. It checks the exact published code f
 byte pointer load/store opcodes and absence of widened pointer accesses, then
 expects exit 365: unsigned/truncated pointer value 255, sentinel locals 17 and 51,
 and a narrowed local value 42. Those sentinel locals are separate stack slots;
-physical adjacent-byte preservation is established by the existing CPU substrate
-tests, not by claiming the local slots are packed. Negative sources test mismatched
+physical adjacent-byte preservation was established by the CPU substrate
+tests at this checkpoint, not by claiming the local slots are packed. The
+[TC124 byte-probe repair](#compiler-subscript-byte-repair) later adds an actual
+adjacent-byte fixture and removes obsolete whole-image register-pattern bans. Negative sources test mismatched
 pointer types and void-pointer dereference, in addition to existing raw-address,
 producer-identity and explicit-authority checks. The changed compiler source goes
 through the complete fixed-point chain before the application is built.
@@ -13534,14 +13536,14 @@ include the real fixed point, protected producer, service and full suite. BT121
 capacity is also accepted and merged. TC-2 is implemented and laptop accepted as
 TC122; formal/native, fixed-point/guest/workspace/service and full-suite checks
 passed and the developer confirmed merge to main. TC123 implements TC-3, with
-laptop acceptance recorded on 2026-12-06. TC-4 through TC-6 remain unimplemented. A probe workaround is not feature support.
+laptop acceptance recorded on 2026-12-06 and merge confirmed by the developer. TC124 accepts TC-4 on the laptop; its merge is pending. TC-5 and TC-6 remain unimplemented. A probe workaround is not feature support.
 
 | ID | Gap | Completion evidence |
 | --- | --- | --- |
 | TC-1 | C comments | TC120 laptop accepted: 48/48 formal, 15 native, 13 gate checks, 22 focused Rust and 2,206 full-suite passes (22 ignored). [Details](#compiler-comments). |
 | TC-2 | `&&` / `||` | [TC122 laptop accepted](#compiler-short-circuit): 53/53 formal, 53 Python/native, 17 focused Rust and 2,218 full-suite passes (zero failed, 22 ignored). Both compiler paths, real fixed point, workspace retry and service passed; merge to main is confirmed by the developer. |
-| TC-3 | `main` placement | [TC123 laptop accepted](#compiler-main-entry): checked symbol-selected entry survives source/module order, publication and launch. 62 Python/native, 51 positive / 51 hostile formal results, all focused Rust gates and 2,226 full-suite passes (zero failed, 22 ignored). Merge is not yet recorded. |
-| TC-4 | Array subscripting expressions | Typed `a[i]` reads and assignments with element scaling, evaluation order and protected bounds/lifetime checks. Array declarations alone do not establish expression support. |
+| TC-3 | `main` placement | [TC123 laptop accepted](#compiler-main-entry): checked symbol-selected entry survives source/module order, publication and launch. 62 Python/native, 51 positive / 51 hostile formal results, all focused Rust gates and 2,226 full-suite passes (zero failed, 22 ignored). Merge to main is confirmed by the developer. |
+| TC-4 | Array subscripting expressions | [TC124 laptop accepted](#compiler-subscript): both compiler paths, reads/writes/address-taking, postfix chains, typed scaling and protected faults; formal/native, real service and full suite passed (2,236/0/22). Trace repair validated at 4,096; merge pending. |
 | TC-5 | Unary minus | Typed unary negation with correct precedence and defined integer-width/overflow behavior; reject pointer negation. |
 | TC-6 | `>` / `>=` comparisons | Lexical distinction from `>>`, relational precedence, scalar type/width semantics and exactly-once evaluation in both compiler paths; positive and hostile lowering witnesses. |
 
@@ -13577,10 +13579,10 @@ or silently widen its accepted language profile.
 - **TC-4 — Subscripting:** the guest Select run rejected its first
   `request[i]=0` at effective-source cursor 124 with diagnostic 10. The probe
   now uses `*(request+i)` and `*(reply+i)`, preserving typed byte accesses.
-  Implement indexing as typed lowering equivalent to pointer addition and
-  dereference, with exactly-once operand evaluation, correct element size,
-  nested/pointer-valued elements, and stale/out-of-bounds rejection. Test reads
-  and assignments separately; parsing an array declaration is insufficient.
+  TC124 now implements typed reads, writes and address-taking with exactly-once
+  operand evaluation and protected pointer operations. Native/formal checks,
+  both real compiler paths, bounds/lifetime witnesses and full suite passed. See
+  [TC124](#compiler-subscript). Existing installed probes/images are preserved.
 
 - **TC-5 — Unary minus:** the guest Select probe reached cursor 532 and
   rejected `n!=-2` (diagnostic 4). Its send/receive loops now use `n!=(0-2)`,
@@ -19530,7 +19532,8 @@ internal policy nor requires runtime administrator credentials.
 **After the boot milestone:** use real guest application needs to prioritize the
 [compiler compatibility items](#toolchain-compatibility-backlog). Comments are
 accepted and merged; TC122 short-circuit logic passed laptop acceptance on 2026-12-06.
-Source-order-independent `main`, subscripting, unary minus and `>`/`>=` remain
+TC123 source-order-independent `main` is accepted and merged. TC124 subscripting
+is laptop accepted, with merge pending; unary minus and `>`/`>=` remain
 unimplemented. Improve diagnostics, explicit headers and reusable guest
 libraries alongside that work. No complete ISO C/libc or Unix ABI is implied.
 Every change must preserve CC2 fixed-point closure, protected pointer/lifetime and
@@ -20607,7 +20610,7 @@ versions and bounds; raw C struct dumps are not a persistence or networking ABI.
 |---|---|---|
 | CF119 foundation | Checked layout, protected-value transport/persistence boundary and ABI compatibility models | Positive laws pass and every hostile assertion is explicitly disproved. Runtime refinement remains open. |
 | BT121 compiler construction | Mandatory bounded function/fixup/frame storage, no active legacy fallback | Laptop formal/native, real fixed point, protected producer and service passed; full suite 2,213 passed, zero failed, 22 ignored. |
-| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merged to main by developer confirmation; TC123 entry selection laptop accepted; TC-4 through TC-6 remain open | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
+| Language usability | TC-1 accepted and merged; TC122 short-circuit logic laptop accepted, merged to main by developer confirmation; TC123 entry selection accepted and merged; TC124 subscripting laptop accepted, merge pending; TC-5/TC-6 remain open | Each semantic change gets its own lexical/lowering/entry/pointer refinement, both compiler paths, real fixed point and affected service witness. |
 | Diagnostics | Preserve filename, line/column and include origin through preprocessing; report offending token, expected/actual type, resource failure and link provenance | Errors point to original sources, including nested includes; bounded diagnostics expose no unauthorized source or data. |
 | Small reusable libraries | Explicit headers/modules for bytes/strings, integer conversion, bounded output, typed I/O, encoding and storage | Separately compile/link a real guest client; test rights, lifetimes, bounds, failures and quotas. No complete libc claim. |
 | Preprocessing | Named constants, conditional inclusion and header guards; later function-like macros if application needs justify them | Specify token expansion, recursion/work limits, source mapping and dependency identity. Retain explicit bundles and no ambient host search. |
@@ -21158,7 +21161,7 @@ performed no Rust build, hosted boot, enrollment or permission change.
 <a id="compiler-main-entry"></a>
 ## TC123 — TC-3 source/module-order-independent main (2026-12-06)
 
-**Status:** laptop accepted on 2026-12-06; merge is not yet recorded. Actual Kleis/Z3 passed **51 positive witnesses
+**Status:** laptop accepted on 2026-12-06; merge to main is confirmed by the developer. Actual Kleis/Z3 passed **51 positive witnesses
 and 51/51 explicit hostile disproofs**. **62 Python/native checks** passed
 (19 runner, 15 comments, 10 tables, 11 logical, 7 entry/link diagnostics).
 Rust compilation and all focused guest/fixed-point/service/storage/restart gates
@@ -21225,6 +21228,282 @@ CARGO_TARGET_DIR="$PWD/target/compiler-entry-build" \
 
 Without `--rust`, the script runs only Python/native diagnostics and the actual
 Kleis gate. The supplied laptop log confirms both commands passed. TC-3 is
-accepted. TC-4 subscripting is next;
+accepted and merged. TC124 below implements TC-4 subscripting;
 unary minus, `>`/`>=`, richer diagnostics, library decomposition and durable
 source/build workflows retain their own contracts and acceptance work.
+
+<a id="compiler-subscript"></a>
+## TC124 — TC-4 typed array subscripting (2026-12-06)
+
+**Status:** laptop accepted on 2026-12-06; commit/PR/merge pending. Both compiler
+paths, protected bounds/lifetime and invalid-source cases, trace repair at 4,096,
+entry/storage/restart gates and the full release suite passed (2,236 passed,
+zero failed, 22 ignored; 320.51s). TC123 is accepted and merged by developer
+confirmation. The original TC124 delivery passed 76 Python/native
+checks (21 runner, 15 comments, 10 bootstrap tables, 11 logical, 7 entry, 12
+subscript) and actual Kleis/Z3: 40 positive witnesses and 40/40 explicitly
+disproved hostile assertions. No Rust compilation or tests were run in delivery.
+
+The shared language contract is `a[i]` as typed pointer addition followed by an
+lvalue, with exactly one pointer operand and one `int`/`char` operand. `i[a]` is
+also accepted. The compiler evaluates the written left operand first, spills it
+across the index expression, and evaluates each once. This implementation choice
+does not change C's general sequencing rules. Protected integer/byte/pointer
+strides are 8/1/16 bytes. Existing complete ABI-2 struct types can participate in
+index/field chains; Stage-3 does not acquire general struct-field syntax.
+
+A private packed parser result preserves type, null-literal status and reference
+category (bit 33); it is not a wire ABI or serialized capability. A value consumer
+materializes the reference with PLD/PLOAD; assignment saves the address before
+RHS evaluation and then uses PST/PSTORE. `&a[i]` suppresses the element load.
+Parentheses preserve the category; binary operations produce values. Simple local
+assignments retain their direct local-store path to avoid inflating compiler
+frames. The ABI-2 recursive parser still meets the existing 128-local regression
+budget. Both sources fit the existing configurable BT121 function-table profile;
+no quota or fixed limit was raised.
+
+Protected indexing emits checked PTR_ADD steps by the element width rather than
+an unchecked scaled integer offset. Each step retains the pointer's identity,
+bounds and lifetime. Scalar/pointer access still runs the existing Fabric checks.
+Forming one-past does not read memory; dereferencing it must fault. A negative
+index is allowed if its result stays inside the original live object. Runtime
+bounds, revoked/freed pointers and oversized displacements are covered by laptop
+fault witnesses. The raw development profile has raw-address semantics and does
+not receive protected safety guarantees.
+
+Native diagnostics execute both actual compiler C sources, inspect emitted
+access instructions, and run small raw-code probes in a diagnostic interpreter.
+They cover reads/writes, address-taking, precedence, one-element arrays, pointer
+cells and chains, commuted operands, calls/effects, malformed input, output
+exhaustion and ABI-2 struct fields. Internal field-array markers distinguish
+one-element arrays from scalars; exported layout counts remain unchanged.
+The Kleis model separates type eligibility, checked displacement, address
+formation, current access, value categories, single evaluation and output sealing.
+It assumes checked parser/authentication inputs; it does not prove the C parser
+or establish refinement to every emitted instruction.
+
+The p107 witness reuses the actual CC2 fixed point and runs Stage-3 raw and
+protected output. The concurrent service separately executes the actual ABI-2
+compiler against the same fixtures. Both test successful retained-image runs,
+invalid source rejection, one-past reads/writes, negative/huge indexes, null and
+freed pointers, and skipped logical operands. Generic service failures are not
+accepted as syntax/type rejection. TC123 entry and storage/restart gates are
+retained. The full release suite is required before acceptance.
+
+```bash
+cd /Users/enginatik/git/cee/anka
+bash scripts/check-anka110-subscript.sh --rust
+CARGO_TARGET_DIR="$PWD/target/compiler-subscript-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+Scope exclusions remain explicit: variable-length and multidimensional arrays,
+pointer-to-array declarators, aggregate assignment, and allocation of protected
+local pointer arrays with more than one element. Subscript access to an existing
+pointer-to-pointer value or a one-element pointer array is supported. This work
+does not install runtime images, contact services, administer Keycloak, recreate
+identities, grant boot permission or mutate retained migration state.
+
+<a id="compiler-resource-profiles"></a>
+## Follow-up — coherent compiler execution resource profiles
+
+The parser's **128-local threshold is a regression-test budget**, not an OS-wide
+limit on C locals. It measures the generated manifest of recursive `q47`, including
+compiler temporaries. The compiler service separately permits **16,384 live local
+identities per process** and currently uses a 1 MiB stack. BT121's function/fixup
+tables and TC122's registry configuration already provide bounded configuration
+at their respective layers; they do not configure every runtime resource.
+Stage-3/CC_B also retain a separate **32 named-local slots per function** limit,
+including parameters; this is different from generated protected temporaries.
+TC124 retains it and adds a native Stage-3 self-source compilation check to catch
+bootstrap regressions before the laptop's real fixed-point test.
+
+The follow-up should begin with Kleis contracts and define one explicit admitted
+compiler resource profile covering stack bytes, active frames/call depth, live
+locals, registry slots/scopes, and the corresponding backing/metadata charges.
+The profile must be immutable during an attempt, finite, checked for arithmetic
+overflow and cross-field consistency, and charged before use. Increasing a limit
+requires an explicit new configuration/admission, never an automatic regrant or
+budget reset. Work fuel, output/workspace retries and concurrent-job headroom must
+remain consistent with that profile. Bring the bootstrap named-local table under
+an explicit checked workspace descriptor as a related compiler-build task; a
+runtime stack setting alone cannot resize that table. Diagnostics should name the exhausted
+resource and its configured bound.
+
+Keep representational ceilings separate: instruction fields, slot encodings and
+ABI widths cannot be enlarged with an environment variable. Keep parser-growth
+regressions visible even when an operator chooses larger execution quotas.
+Reducing unnecessary generated temporaries and reusing non-overlapping storage
+are complementary compiler optimizations, with lifetime/aliasing proofs of their
+own. The TC124 trace repair below implements one part of this work: immutable,
+prepaid trace-record capacity. Stack, call-depth, live-local and bootstrap-local
+configuration remain planned. TC-5 unary minus and
+TC-6 `>`/`>=` remain the next language items; resolve profile sizing alongside their
+planning rather than repeatedly raising isolated constants.
+
+<a id="compiler-subscript-byte-repair"></a>
+### TC124 first laptop run — repair the older byte-pointer assertion
+
+The 2026-12-06 laptop run passed the 76 Python/native checks, 40 positive Kleis
+witnesses and 40 explicit hostile disproofs. Real fixed-point construction,
+protected producer construction and the newly added Stage-3 TC124 witnesses also
+passed. The enclosing p107 test later stopped on a pre-TC124 assertion forbidding
+all `LD r4,[r4]` instructions in the byte-pointer probe. The category-aware parser
+now legitimately uses that instruction to load the pointer itself. Register
+numbers cannot identify whether a load accesses a pointer local or its char target.
+
+Keep the actual published-code LDB/STB presence checks, then execute the probe.
+Its target is now `&bytes[1]` in a three-byte array, with adjacent 17/51 sentinels;
+writing 511 must narrow to 255, and the scalar-local narrowing remains 298 to 42.
+The result must be 365. A widened target load/store must either fault or produce
+the wrong result. The native diagnostic checks that behavior using the exact
+probe and deliberately mutated byte-to-word access instructions. It permits word
+loads of pointer values and does not silently drop byte-access coverage.
+
+This repair changes only tests, the acceptance probe and documentation. Both C
+compiler sources and all runtime quotas remain unchanged. The repaired delivery
+gate passed 77 Python/native checks and 40 positive / 40 explicit hostile Kleis
+results. The first laptop failure prevented ABI-2 service acceptance, the later
+focused gates and the full suite from running. The second laptop run below
+supersedes the pending repaired-p107 status. Overall acceptance was still open
+at that checkpoint; the fifth laptop run below closes it.
+
+<a id="compiler-subscript-abi-diagnostics"></a>
+### TC124 second laptop run — observe the ABI-2 compiler failure
+
+On 2026-12-06 the second supplied laptop log passed 77 Python/native checks,
+40 positive / 40 explicit hostile Kleis results, and the complete repaired p107
+Stage-3 test (183.90s). The following C5 integration test passed its concurrent
+service checks and TC123 module-order cases, then failed during TC124 compiler
+polling with `Flow(Capture(Runtime(ExecutionFailure)))` (73.61s). The old output
+contains neither the source-case label nor the failing execution boundary.
+
+The next step is a test-only diagnostic patch, not a quota increase or speculative
+compiler change. Case labels distinguish compilation, publication and execution.
+Before process retirement, observations record PC/instruction, live frame/local
+counts, pending frame manifest, stack cursor and bounded frame/fault tails. Trace
+collection reports capacity/nonterminal failures before clearing its evidence.
+The driver records a pre-slice workspace snapshot through the original loader
+capability; it never reconstructs a token from a scalar register. A snapshot can
+lag a failure by at most that instruction slice and is labelled accordingly.
+Exit-image and depth-guard failures receive distinct labels. Expected work-budget
+exhaustion in the earlier C5 fixture may also print termination diagnostics.
+
+All observations are `cfg(test)` or test-module code; production behavior and
+limits are unchanged. Existing TC124 contracts apply without a new semantic
+witness pair. Rechecked native/formal gates pass; no Rust compilation or test was
+run during diagnostic preparation. Run only `c5_service_real_concurrent_rebuild`
+with `--ignored --nocapture --test-threads=1` and the existing
+`target/compiler-subscript-build` target to collect the missing evidence. Later
+focused gates and the full suite remain pending. Configurable resource profiles
+were still a separate planned task at this diagnostic checkpoint; the generic
+error alone did not identify a resource. The third laptop run and trace repair
+below supersede that uncertainty.
+
+<a id="compiler-subscript-trace-repair"></a>
+### TC124 third laptop run — bounded provenance reads and configurable traces
+
+The diagnostic patch compiled on the laptop. The targeted C5 run again passed its
+concurrent-service and TC123 checks, then identified TC124 case 0 (878-byte PROBE).
+It failed before the first instruction: PC 0, zero frames/locals, admission Ok,
+6,688 terminal transactions, Vec capacity 8,192 versus the 4,096 bound. There
+were no Fabric faults or live transactions. The compilation poll failed in about
+4 ms; the complete integration run took 72.09s. The 128-local parser regression
+budget and 16,384-live-local runtime guard were not responsible for this failure.
+
+`publication::read_chunk` used `execute_read` for every frozen-input snapshot and
+provenance recheck. Link/run consumers recheck those same sealed inputs repeatedly.
+Each read completed but left its record in the shared execution trace. The next
+compiler slice discarded the terminal records, but Vec::clear retained the grown
+capacity and admission correctly refused it. Raising a number alone would only
+postpone this accumulation failure.
+
+The repair uses a dedicated synchronous provenance-read path. It checks a bounded
+READ request, CPU caller, quiescence, record headroom and transaction-ID headroom,
+then follows ordinary authorize/translate/commit. Only its own terminal tail is
+removed after returning an owned observation or fault. No vector index is exposed.
+Earlier transaction records, including FETCH evidence and faults, survive; live
+transactions prevent the read, and IDs never reset. Sealed generation/permissions
+and source/tool binding checks still run at every publication/recheck boundary.
+There is no bulk clearing to conceal a compiler-output FETCH or uncertain work.
+
+At the developer's request, `CompilerTraceConfig` now selects 4,096..262,144
+records, default 4,096. The selected directory and fixed 128-entry fault log are
+allocated exactly after reserving their storage charge with the compiler arena.
+The reservation includes transaction/fault descriptors, bounded CPU payload and
+one provenance-read scratch pair. Checked arithmetic and actual Vec capacities
+must match the profile. No setting may change in an installed arena, and retiring
+a job does not refund storage the arena still retains. The minimum retains
+headroom for the existing 256-instruction slice; this patch does not configure
+slice size, stack, frame count or live-local bounds.
+
+Production callers use `RebuildService::new_with_resources` or
+`configure_compiler_admission_with_trace` with a validated typed value. The laptop
+harness alone accepts `ANKA_SERVICE_TRACE_RECORDS`; malformed/out-of-range values
+fail rather than reverting to a default. A larger value is an explicit fresh
+service configuration and must fit existing owner/global quota. It does not add
+heap, work budget, identity, permission or boot authority.
+
+Kleis-first work: new `anka110_compiler_trace` contracts passed 35 positive and
+35 explicit hostile cases before implementation. They cover bounded configuration,
+checked charging, initial installation, room checks, bounded authorized reads,
+own-tail retirement and monotonic IDs; their ownership/authorization premises are
+implemented checks, not inferred authority. The full native/formal delivery gate
+passes 79 Python/native checks, 40/40 subscript pairs and 35/35 trace pairs.
+
+Added laptop Rust regressions cover 10,000 repeated reads with earlier FETCH/fault
+records preserved, live-work refusal, full-capacity refusal without growth,
+configured capacity enforcement, strict configuration parsing, charge retention,
+quota denial before object allocation, and 8,192 provenance rechecks before a fresh
+execution boundary. These tests and the real C5 rerun were not run in delivery;
+the fourth supplied laptop log below now confirms they passed.
+Run `scripts/check-anka110-compiler-trace.sh --rust` at the default first; then finish
+the TC124 focused gate and full library suite. Existing installed images, identities
+and hosted-boot records are unaffected. TC124 was not yet accepted at this
+repair-delivery checkpoint; the fifth run below records final laptop acceptance.
+
+### TC124 fourth laptop run — trace repair validated at the original default
+
+The supplied `test-output-anka110-compiler-subscript-4.txt` confirms successful
+Rust compilation and the complete trace-repair gate at
+`ANKA_SERVICE_TRACE_RECORDS=4096`: 23 Python checks, 35 positive / 35 explicit
+hostile Kleis results, ten trace Rust tests, eight admission tests, 11 publication
+tests, and the real C5 integration test (83.31s). No failure is reported.
+
+All ABI-2 cases 0..10 compiled, published, linked and executed twice, with exact
+success or expected protection-fault results. All nine invalid-source fixtures
+were rejected. The deliberate work-budget exhaustion earlier in C5 remained an
+expected passing case. The capacity setting did not need to increase: the observed
+trace charge was 1,068,032 bytes on the laptop; runtime metadata sizes make that a
+platform observation rather than an ABI constant.
+
+This closes the reported pre-entry trace failure and validates the real ABI-2
+subscripting path. The previously repaired p107 Stage-3 test had already passed.
+The remaining entry/storage/restart filters and full release suite have not yet
+been supplied at that checkpoint. The fifth run below now supplies them and
+closes laptop acceptance; merge remains pending.
+The [remaining commands](docs/ACCEPTANCE.md#compiler-subscript-remaining) are retained for reproducibility.
+This checkpoint changes documentation only; no Rust build/test was run in delivery,
+and no installed runtime, identity or hosted-boot state was changed.
+
+### TC124 fifth laptop run — full acceptance completed
+
+The supplied `test-output-anka110-compiler-subscript-5.txt` records all remaining
+focused checks passing: `tc123_` eight; `ankald_tests` 27 with one ignored;
+`application_entry` nine; `sr110_live_kernel` seven; `rr110_boot` six. The full
+release library suite then passed **2,236 tests, zero failed, 22 ignored** in
+**320.51s**, using `target/compiler-subscript-build` and the 4,096-record trace
+setting. The repaired p107 Stage-3 witness passed again in that full suite.
+
+The full suite deliberately ignores C5; the preceding fourth laptop run explicitly
+ran and passed it in 83.31s, with all 11 ABI-2 execution cases twice and all nine
+invalid sources rejected. Together with the 40/40 subscript and 35/35 trace Kleis
+evidence, these results establish TC124 laptop acceptance. Counts from overlapping
+filters are not additive. Historical pending/failure entries above describe earlier
+checkpoints and are superseded by this record.
+
+No further implementation change accompanies this acceptance update. TC-4 is ready
+for commit and PR; merge to main is not claimed. TC-5 unary minus and TC-6 `>`/`>=`,
+broader resource profiles, library work and durable source/build workflows remain
+separate tasks. No existing runtime selection, identity or hosted-boot state was
+changed, and no Rust compilation/tests ran during documentation preparation.

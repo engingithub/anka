@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""TC124 actual guest compiler diagnostics; native adapters are not Fabric evidence."""
+import ctypes
+import os
+from pathlib import Path
+import re
+import shlex
+import struct
+import subprocess
+import tempfile
+import unittest
+import test_anka110_short_circuit as logic
+from test_anka110_bootstrap_tables import header, BASE
+
+ROOT=Path(__file__).resolve().parents[1]
+
+class AbiCompiler:
+    """Run the actual ABI-2 C parser/emitter using native pointers for its workspace."""
+    def __init__(self):
+        self.temp=tempfile.TemporaryDirectory(prefix='anka-tc124-abi-')
+        raw=(ROOT/'userspace/system/compiler/ankacc2_abi2.c').read_text()
+        raw=raw.replace('int main(', 'int abi_main(').replace('syscall(', 'tc_syscall(')
+        raw=re.sub(r'\bword\b','encoded_word',raw)
+        # Parenthesize dereferenced function results before adapting guest shifts.
+        starts=[m.start() for m in re.finditer(r'\*qptr\(',raw)]
+        for start in reversed(starts):
+            end=raw.index('(',start)+1;depth=1
+            while depth:
+                depth+=(raw[end]=='(')-(raw[end]==')');end+=1
+            raw=raw[:start]+'('+raw[start:end]+')'+raw[end:]
+        raw=logic.native_shifts(raw)
+        raw=re.sub(r'\bint\b','word',raw)
+        raw=re.sub(r'\b(\d+)\b',r'\1ULL',raw)
+        # Use signed 64-bit literal values, as the guest compiler does.
+        raw=re.sub(r'\b(\d+)ULL\b',r'((word)\1ULL)',raw)
+        pre=r'''
+#include <stdint.h>
+#include <string.h>
+#include <assert.h>
+typedef int64_t word;
+word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
+word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
+word tc_syscall(word a,word b,word c,word d){(void)a;(void)b;(void)c;(void)d;return 0;}
+static word input[131072], workspace[131072], output[131072], header[128], reply[16];
+static word *context[35];
+'''
+        post=r'''
+word compile(const char *source,word n,word capacity){
+    assert(n>=0 && n<=1048568 && capacity>=4096 && capacity<=1048576 && capacity%4096==0);
+    memset(input,0,sizeof(input));memset(workspace,0,sizeof(workspace));
+    memset(output,0,sizeof(output));memset(header,0,sizeof(header));memset(reply,0,sizeof(reply));
+    memcpy(input,source,n);memset(context,0,sizeof(context));
+    context[10]=input;context[18]=workspace;context[26]=output;context[34]=header;
+    header[0]=1094930994;header[1]=2;header[2]=128;header[11]=5;
+    header[12]=128;header[14]=128;header[15]=1;header[13]=1024;header[70]=1024;
+    header[16]=1;header[17]=1;header[32]=2;header[33]=3;
+    header[48]=3;header[49]=3;header[64]=15;header[65]=1;header[80]=16;header[81]=3;
+    word strides[8]={80,16,40,24,48,40,24,64};
+    word counts[8]={128,128,256,128,128,256,1024,128};word extent=24576;
+    for(int i=0;i<8;i++){header[96+i*4]=extent;header[97+i*4]=counts[i];
+      header[98+i*4]=strides[i];extent+=counts[i]*strides[i];}
+    header[38]=(extent+4095)&~4095;header[23]=n;header[22]=(n+15)&~7;
+    header[54]=capacity;header[86]=128;
+    abi_main(context,reply);return reply[9]?reply[9]:reply[4];
+}
+word length(void){return reply[7];}
+void copy(char *p,word n){assert(n>=0 && n<=1048576);memcpy(p,output,n);}
+'''
+        p=Path(self.temp.name);(p/'abi.c').write_text(pre+raw+post)
+        result=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'abi.c'),'-o',str(p/'abi.so')],capture_output=True,text=True)
+        if result.returncode:raise AssertionError(result.stderr[-8000:])
+        self.lib=ctypes.CDLL(str(p/'abi.so'));w=ctypes.c_int64
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('copy',[ctypes.c_void_p,w])]:
+            f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
+
+    def compile(self,source,capacity=1048576):
+        data=source.encode();error=self.lib.compile(data,len(data),capacity)
+        n=self.lib.length()
+        if error:
+            assert n==0
+            return error,b''
+        assert n>112
+        buf=ctypes.create_string_buffer(n);self.lib.copy(buf,n)
+        return 0,buf.raw
+
+    def close(self):self.temp.cleanup()
+
+
+def code_of(image):
+    off,size=struct.unpack_from('<QQ',image,32)
+    return image[off:off+size]
+
+class SubscriptChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        logic.NativeLogic.setUpClass();cls.addClassCleanup(logic.NativeLogic.doClassCleanups)
+        cls.stage=logic.NativeLogic('test_truth_tables_precedence_and_normalization')
+        cls.abi=AbiCompiler();cls.addClassCleanup(cls.abi.close)
+
+    def compile(self,source,profile,capacity=1048576):
+        if profile=='abi2':
+            error,image=self.abi.compile(source,capacity)
+            return error,code_of(image) if not error else b''
+        return self.stage.compile(source,capacity,protected=profile=='protected')
+
+    def check_ok(self,source,profiles=('raw','protected','abi2')):
+        result=[]
+        for profile in profiles:
+            error,code=self.compile(source,profile)
+            self.assertEqual(error,0,(profile,source));result.append(code)
+        return result
+
+    def test_reads_writes_pointer_elements_and_single_element_arrays(self):
+        for source in [
+            'int main(){int a[3];a[0]=17;a[1]=25;return a[0]+a[1];}',
+            'int main(){char a[3];a[0]=17;a[1]=25;return a[0]+a[1];}',
+            'int main(){int a[1];a[0]=42;return a[0];}',
+            'int main(){int x=42;int *a[1];a[0]=&x;return a[0][0];}',
+            'int main(){int x=42;int *a[1];a[0]=&x;return *a[0];}',
+            'int main(){int a[2];int *p=&a[1];p[0]=42;return a[1];}',
+            'int main(){int a[2];1[a]=42;return 1[a];}',
+            'int main(){int a[2];(a)[1]=42;return (a)[1];}',
+            'int main(){int a[2];a[0]=20;a[1]=22;return a[0]+a[1]*2;}',
+        ]:self.check_ok(source)
+
+    def test_parenthesized_pointer_arithmetic_and_calls(self):
+        self.check_ok('int main(){int a[3];int *p=a+1;(p+1)[0]=42;return p[1];}',('protected','abi2'))
+        self.check_ok('int *base(int *p){return p;}int main(){int a[2];base(a)[1]=42;return base(a)[1];}')
+        self.check_ok('int main(){int a[2];int *p=a;int **q=&p;(*q)[1]=42;return (*q)[1];}')
+
+    def test_address_only_and_short_circuit_still_typecheck(self):
+        self.check_ok('int main(){char a[1];char *end=&a[1];return end!=0;}',('protected','abi2'))
+        self.check_ok('int main(){int *p=0;return 1||p[100];}',('protected','abi2'))
+        for source in ['int main(){int a[2];return 1||a[];}',
+                       'int main(){int a[2];return 1||a[a];}']:
+            for profile in ('raw','protected','abi2'):
+                self.assertNotEqual(self.compile(source,profile)[0],0,(profile,source))
+
+    def test_malformed_types_non_lvalues_and_unsupported_declarations(self):
+        for source in [
+            'int main(){int a[2];return a[];}',
+            'int main(){int a[2];return a[0;}',
+            'int main(){int a[2];return a[0,1];}',
+            'int main(){int a[2];return a[a];}',
+            'int main(){int a=2;return a[0];}',
+            'int main(){void *p=0;return p[0];}',
+            'int main(){int a[2];a=0;return 0;}',
+            'int main(){int a[1];a=0;return 0;}',
+            'int main(){int a[2];(a+1)=0;return 0;}',
+            'int main(){int a[2];a[0]=a;return 0;}',
+            'int main(){int a[2];return a[0][0];}',
+            'int main(){int a[2][2];return 0;}',
+            'int main(){int n=2;int a[n];return 0;}',
+        ]:
+            for profile in ('raw','protected','abi2'):
+                error,code=self.compile(source,profile)
+                self.assertNotEqual(error,0,(profile,source));self.assertEqual(code,b'')
+
+    def test_pointer_load_store_and_scalar_width_opcodes(self):
+        for profile in ('protected','abi2'):
+            for typ,load,store in [('char',42,43),('int',42,43),('int *',40,41)]:
+                source=f'int main(){{{typ} a[1];{typ} x; a[0]=x; x=a[0];return 0;}}'
+                error,code=self.compile(source,profile);self.assertEqual(error,0)
+                ops=[w[0]>>26 for w in struct.iter_unpack('<I',code)]
+                self.assertIn(39,ops);self.assertIn(load,ops);self.assertIn(store,ops)
+
+    def test_byte_probe_checks_target_width_not_pointer_local_load(self):
+        source=(ROOT/'userspace/bin/byte_pointer_probe.c').read_text()
+        code=self.check_ok(source)[0]
+        self.assertEqual(logic.execute(code),365)
+        words=[w[0] for w in struct.iter_unpack('<I',code)]
+        # TC124 loads the raw pointer value before dereferencing its char target.
+        self.assertTrue(any(w>>26==32 and (w>>22)&15==4 and (w>>18)&15==4 for w in words))
+        # Mutating byte accesses to word accesses must fail the behavioral probe.
+        # Accept only its explicit wrong result or the diagnostic alignment fault.
+        for byte_op,word_op in [(36,32),(37,33)]:
+            self.assertTrue(any(w>>26==byte_op for w in words))
+            mutant=b''.join(struct.pack('<I',(w&((1<<26)-1))|(word_op<<26)
+                if w>>26==byte_op else w) for w in words)
+            try:result=logic.execute(mutant)
+            except MemoryError:continue
+            self.assertNotEqual(result,365,('wrong-width mutant passed',byte_op))
+
+    def test_abi2_struct_field_chains(self):
+        for source in [
+            'struct S{int x;};int read(struct S *p){p[1].x=42;return p[1].x;}',
+            'struct S{int *p;};int read(struct S *s){s->p[1]=42;return s->p[1];}',
+            'struct S{int a[2];};int read(struct S *s){s->a[1]=42;return s->a[1];}',
+            'struct S{int a[1];};int read(struct S *s){s->a[0]=42;return s->a[0];}',
+        ]:self.check_ok(source,('abi2',))
+
+    def test_capacity_failure_never_reports_an_image(self):
+        source='int main(){int a[2];'+('a[0]=a[1];'*40)+'return a[0];}'
+        for profile in ('raw','protected','abi2'):
+            error,code=self.compile(source,profile,4096)
+            self.assertNotEqual(error,0,profile);self.assertEqual(code,b'')
+
+    def test_raw_emitted_execution_scaling_precedence_and_effects(self):
+        cases=[
+            ('int main(){int a[3];a[0]=20;a[1]=11;a[2]=77;return a[0]+a[1]*2;}',42),
+            ('int main(){char a[3];a[0]=20;a[1]=22;a[2]=77;return a[0]+a[1];}',42),
+            ('int main(){int a[1];int *p=&a[0];p[0]=42;return a[0];}',42),
+            ('int main(){int x=42;int *a[1];a[0]=&x;return a[0][0];}',42),
+            ('int main(){int a[2];1[a]=42;return 1[a];}',42),
+            ('int main(){int a[2];int *p=a;int **q=&p;(*q)[1]=42;return (*q)[1];}',42),
+            ('int idx(int *n){*n=*n+1;return 1;}int *base(int *p,int *n){*n=*n+10;return p;}int main(){int a[2];int n=0;base(a,&n)[idx(&n)]=31;return a[1]+n;}',42),
+            ('int main(){char a[1];a[0]=255;return a[0];}',255),
+        ]
+        # Put main first for this minimal RET-based diagnostic interpreter.
+        # Calls still resolve from the actual compiler; real entry selection is
+        # separately exercised by TC123 and the laptop VM tests.
+        for source,want in cases:
+            defs=re.findall(r'int \*?\w+\([^{}]*\)\{[^{}]*\}',source)
+            if len(defs)>1:
+                declarations=''.join(d[:d.index('{')]+';' for d in defs)
+                source=declarations+''.join(sorted(defs,key=lambda d:' main(' not in d))
+            error,code=self.compile(source,'raw');self.assertEqual(error,0,source)
+            self.assertEqual(logic.execute(code),want,source)
+
+    def test_exact_laptop_fixtures_compile_in_both_compilers(self):
+        text=(ROOT/'src/anka64/userspace_rebuild/subscript_tests.rs').read_text()
+        probe=re.search(r'const PROBE:.*?br#"(.*?)"#;',text,re.S).group(1)
+        self.check_ok(probe)
+        cases=text.split('const PROTECTED_CASES:',1)[1].split('fn bundle',1)[0]
+        for source in re.findall(r'\(b"([^"]+)"',cases):
+            self.check_ok(source,('protected','abi2'))
+
+    def test_existing_pointer_array_bound_is_not_widened(self):
+        for profile in ('protected','abi2'):
+            self.assertNotEqual(self.compile('int main(){int *a[2];return 0;}',profile)[0],0)
+
+    def test_stage3_self_source_and_bootstrap_named_locals(self):
+        # The bootstrap source cannot introduce prototypes or unresolved calls
+        # into Stage-3's self-compilation, nor exceed its 32 named-local slots.
+        self.stage.reset();words=header()
+        for i in (5,6,7):words[i]+=BASE
+        self.stage.lib.tc_put(73216,2*BASE)
+        for i,value in enumerate(words):self.stage.lib.tc_put(2*BASE+8*i,value)
+        for at,value in [(68480,1),(68472,BASE),(68488,3*BASE),(68496,131072)]:
+            self.stage.lib.tc_put(at,value)
+        source=(ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_bytes()
+        self.stage.lib.tc_compile(source,len(source))
+        self.assertEqual(self.stage.lib.tc_get(49176),0)
+        self.assertEqual(self.stage.lib.tc_sealed(),1)
+        self.assertEqual(self.stage.lib.tc_get(49152),len(source))
+
+    def test_recursive_frame_and_bootstrap_profile_stay_bounded(self):
+        frames=self.stage.producer_frames()
+        self.assertLessEqual(frames['q47'],128)
+        self.assertLessEqual(len(frames),128)
+        self.assertIn('qindex',frames);self.assertIn('qvalue',frames)
+
+if __name__=='__main__':unittest.main(verbosity=2)

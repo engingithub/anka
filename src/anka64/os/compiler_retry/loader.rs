@@ -163,6 +163,8 @@ impl Kernel {
                 reply: reply.pointer,
                 budget: Some(budget),
                 loaded_source: Some(source.pointer),
+                #[cfg(test)]
+                diagnostic_workspace: Some(workspace.pointer),
                 workspace_directory: directory,
                 publication: None,
             })

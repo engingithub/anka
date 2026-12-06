@@ -31,6 +31,11 @@ capabilities and does not imply a Unix process or library ABI.
   its client has no NIC capability. It is not yet a protected CC2 socket client.
 - `pointer_probe.c`, `byte_pointer_probe.c` and `protected_pointer_probe.c` exercise
   the successive protected pointer/lifetime contracts.
+  TC124's repaired `byte_pointer_probe.c` places a char target between adjacent
+  sentinel bytes and expects exit 365 after byte truncation. It checks target
+  access width without forbidding legitimate word loads of raw pointer locals.
+  The repaired p107 test and final TC124 full suite passed on the laptop;
+  this revised probe is validated with its exact exit 365.
 - `typed_input_probe.c` and `typed_output_probe.c` exercise typed byte I/O.
 - `malloc_probe.c` exercises supported protected C allocation/free.
 - `storage_select.c` is the protected CC2 outbound persistence probe. Its harness

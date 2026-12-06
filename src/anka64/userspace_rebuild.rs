@@ -6,6 +6,8 @@ mod malloc_tests;
 mod short_circuit_tests;
 #[cfg(test)]
 mod main_entry_tests;
+#[cfg(test)]
+pub(crate) mod subscript_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};
@@ -304,6 +306,7 @@ mod tests {
         super::malloc_tests::check_malloc_free(&producer, &authority, &publication);
         super::short_circuit_tests::check_short_circuit(&producer, &authority, &publication);
         super::main_entry_tests::check_main_entry(&producer, &authority, &publication);
+        super::subscript_tests::check_subscript(&producer, &authority, &publication);
         let source = include_bytes!("../../userspace/bin/pointer_probe.c");
         let mut application = rebuild_application(&producer, &bundle(source), Some(&authority)).unwrap();
         assert_eq!(application.effective_source(), source);
@@ -328,10 +331,12 @@ mod tests {
         use super::super::desc::Sem;
         assert!(instructions.iter().any(|i| i.desc.semantics == Sem::LoadByte && i.rd == 4 && i.rs1 == 4));
         assert!(instructions.iter().any(|i| i.desc.semantics == Sem::StoreByte && i.rd == 4 && i.rs1 == 5));
-        assert!(!instructions.iter().any(|i| i.desc.semantics == Sem::Load && i.rd == 4 && i.rs1 == 4));
-        assert!(!instructions.iter().any(|i| i.desc.semantics == Sem::Store && i.rd == 4 && i.rs1 == 5));
+        // Loading the raw pointer local legitimately uses a word load. Register
+        // numbers alone cannot distinguish that from accessing its char target.
+        // The probe puts the target between adjacent byte sentinels at an
+        // unaligned address; executing it checks actual access width/truncation.
         let byte_report = byte_application.run(Some(&authority)).unwrap();
-        // 255 (unsigned/truncated pointer) + 17 + 51 (neighbors) + 42 (local truncation).
+        // 255 (unsigned/truncated target) + 17 + 51 (adjacent sentinels) + 42 (local truncation).
         assert_eq!(byte_report.child_result, ProcessResult::Exited(365));
         assert!(matches!(rebuild_application(&producer, &bundle(b"int main(){char x=1;int *p=&x;return 0;}"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         assert!(matches!(rebuild_application(&producer, &bundle(b"typedef void *VP;int main(){VP p;return *p;}"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));

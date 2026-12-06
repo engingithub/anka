@@ -11,7 +11,7 @@ use crate::anka64::scoped_pointers::heap::{HeapPlacementLimits,HostStorageReserv
 #[cfg(test)]
 use crate::anka64::scoped_pointers::heap::RegistryLimits;
 use crate::anka64::placement::{PhysicalExtent,VirtualExtent};
-use crate::anka64::fabric::HeapWorkLimits;
+use crate::anka64::fabric::{HeapWorkLimits,CompilerTraceConfig};
 use crate::anka64::dev_runner::DeveloperExecutionAuthority;
 use crate::anka64::compiler_adapter::RebuildPublicationAuthority;
 use crate::anka64::ankald::LinkedArtifactKey;
@@ -43,15 +43,25 @@ impl RebuildService {
         let registry = CompilerRegistryConfig::service();
         #[cfg(test)]
         let registry = registry.with_test_overrides("ANKA_SERVICE_REGISTRY")?;
-        Self::new_with_registry(lineage, authority, registry)
+        let trace=CompilerTraceConfig::default();
+        #[cfg(test)]
+        let trace=trace.with_test_override()?;
+        Self::new_with_resources(lineage, authority, registry, trace)
     }
     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
         authority: &DeveloperExecutionAuthority, registry: CompilerRegistryConfig) -> Result<Self, String> {
+        Self::new_with_resources(lineage,authority,registry,CompilerTraceConfig::default())
+    }
+    pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+        authority:&DeveloperExecutionAuthority,registry:CompilerRegistryConfig,trace:CompilerTraceConfig)
+        ->Result<Self,String> {
         let registry = registry.validate_service()?;
+        #[cfg(test)]
+        eprintln!("compiler service trace profile: records={} charge={:?}",trace.records(),trace.storage_charge());
         let image=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
         let (mut k,storage,identity)=realm_with_registry(registry)?;
-        let compiler=k.configure_compiler_admission(&image,0x10000,2,Some(authority)).map_err(error)?;
+        let compiler=k.configure_compiler_admission_with_trace(&image,0x10000,2,Some(authority),trace).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
         let mut cursor=POOL_START;let mut objects=0;
         let preprocessor=seal(&mut k,&mut cursor,&mut objects,&pp.bytes)?;

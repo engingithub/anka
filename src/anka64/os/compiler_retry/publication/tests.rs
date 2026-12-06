@@ -243,3 +243,15 @@ fn c35_publication_preserves_typed_evidence_through_cleanup_and_sealing() {
     assert_eq!(crate::anka64::aom::AomModule::parse(&actual).unwrap().interface,
         crate::anka64::aom::AomModule::parse(&bytes).unwrap().interface);
 }
+
+#[test]
+fn tc124_compiler_trace_repeated_provenance_rechecks_leave_execution_headroom() {
+    let mut k=machine();let(mut attempt,inputs,_)=setup(&mut k);
+    let job=freeze(&mut k,&mut attempt,&inputs);
+    for _ in 0..8192 {k.recheck_compiler_job_pin(job,None).unwrap();}
+    // The previous execute_read path retained all 9+ input reads per recheck,
+    // grew the Vec beyond 4096 and caused the first guest slice to be refused.
+    assert!(k.fabric.collect_admitted_compiler_trace());
+    assert_eq!(k.compiler_publication_epoch(),0);
+    k.cancel_compiler_publication(job).unwrap();
+}

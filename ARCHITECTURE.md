@@ -1,6 +1,6 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is laptop accepted; merge is not yet recorded.**
+**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are laptop accepted; commit/PR/merge remain pending.**
 TC123 removes the application entry-zero restriction without rearranging code.
 Both compiler paths already emit function symbols; guest `ankald` selects `main`
 and the host checks that the selected address names the unique correctly typed
@@ -13,6 +13,32 @@ tool ABI remains pinned to its two-pointer entry contract. See
 [TC123](DESIGN_NOTES.md#compiler-main-entry) for the accepted gate: 62 Python/native checks, 51 positive / 51 hostile
 Kleis results, all focused Rust gates and 2,226 full-suite passes (zero failed,
 22 ignored).
+
+TC124 adds typed postfix `a[i]` to both guest compiler sources. Expression results
+carry an internal value/reference category until an operator or value consumer
+requires a load. An indexed assignment preserves the address across RHS
+execution and stores through the existing scalar or pointer-cell instruction.
+Protected indexing uses element-sized sequences of checked PTR_ADD instructions,
+not wrapping integer multiplication of a capability. `&a[i]` does not read the
+element; later access still needs current bounds, alignment, permission and
+lifetime. The second laptop run passed native/formal checks and the complete
+repaired p107 Stage-3 test, including the byte-pointer probe. Actual ABI-2 service
+compilation then failed with `ExecutionFailure`. The diagnostic rerun located
+retained provenance-read history exhausting the trace bound before case 0 entered
+(PC zero; no active frames/locals). The repair removes only each synchronous
+provenance read's own completed record, preserving earlier evidence and monotonic
+transaction IDs. Trace capacity is now a typed, prepaid, immutable configuration:
+4,096 records by default, selectable through 262,144 before admission. The fault
+log retains its separate 128-record bound. No parser or execution-depth quota is
+raised. The fourth laptop run passed the trace repair at the default 4,096:
+10 trace tests, eight admission tests, 11 publication tests and real ABI-2 service
+acceptance. All 11 execution/fault cases passed twice, and nine invalid sources
+were rejected. The fifth run passed entry/storage/restart checks and the full
+release suite: 2,236 passed, zero failed, 22 ignored (320.51s). TC124 is laptop
+accepted; commit/PR/merge remain pending. See the
+[trace repair](DESIGN_NOTES.md#compiler-subscript-trace-repair).
+See [TC124](DESIGN_NOTES.md#compiler-subscript) and the planned
+[compiler resource profiles](DESIGN_NOTES.md#compiler-resource-profiles).
 
 CF119 provides accepted executable models for checked layout, protected-value
 copying and ABI compatibility. TC120 comments passed focused and full laptop

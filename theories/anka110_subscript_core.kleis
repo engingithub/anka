@@ -1,0 +1,28 @@
+// TC124: typed subscript addresses, value categories and current access checks.
+// No axioms. Pointer authentication, parser/type results and actual instruction
+// correspondence are checked inputs, not conclusions of this abstract model.
+define ix_u(n : ℕ) = bvconst(n,64)
+define ix_scalar(t : BitVec64) = t=ix_u(1) ∨ t=ix_u(2)
+define ix_pointer(t : BitVec64) = bvuge(t,ix_u(65536))
+define ix_types(a : BitVec64, b : BitVec64, complete : Bool) =
+    complete ∧ ((ix_pointer(a) ∧ ix_scalar(b)) ∨ (ix_scalar(a) ∧ ix_pointer(b)))
+// Magnitude is unsigned; negative is tracked separately, including INT64_MIN.
+// Division is avoided by requiring an exact checked product supplied by lowering.
+define ix_scale(index : BitVec64, width : BitVec64, bytes : BitVec64) =
+    bvugt(width,ix_u(0)) ∧ bvule(width,ix_u(16)) ∧
+    bvule(index,bvudiv(ix_u(9223372036854775807),width)) ∧ bytes=bvmul(index,width)
+define ix_address(offset : BitVec64, extent : BitVec64, bytes : BitVec64, negative : Bool) =
+    bvule(offset,extent) ∧
+    (if negative then bvule(bytes,offset) else bvule(bytes,bvsub(extent,offset)))
+define ix_access(offset : BitVec64, extent : BitVec64, width : BitVec64,
+                 current : Bool, permission : Bool, aligned : Bool) =
+    current ∧ permission ∧ aligned ∧ bvugt(width,ix_u(0)) ∧
+    bvule(offset,extent) ∧ bvule(width,bvsub(extent,offset))
+define ix_load(reference : Bool, need_value : Bool) = reference ∧ need_value
+define ix_store(reference : Bool, assignable : Bool, rhs_matches : Bool) =
+    reference ∧ assignable ∧ rhs_matches
+define ix_seal(syntax : Bool, types : Bool, resources : Bool) = syntax ∧ types ∧ resources
+// The implementation evaluates the written base then index once, spilling the
+// first value across index evaluation; C does not require this order generally.
+define ix_once(base_evaluations : BitVec64, index_evaluations : BitVec64) =
+    base_evaluations=ix_u(1) ∧ index_evaluations=ix_u(1)

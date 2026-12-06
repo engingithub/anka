@@ -1,0 +1,24 @@
+// TC124 repair: bounded compiler trace configuration and synchronous provenance reads.
+// The implementation must establish ownership, terminality and exclusive access;
+// Boolean evidence here is a premise, not a proof of the Rust call site.
+define tr_u(n : ℕ) = bvconst(n,64)
+define tr_true() = tr_u(1)=tr_u(1)
+define tr_false() = tr_u(1)=tr_u(0)
+define tr_config(records : BitVec64) = bvuge(records,tr_u(4096)) ∧ bvule(records,tr_u(262144))
+// Reservation precedes vector allocation. Stride includes transaction metadata
+// plus bounded per-record payload; overhead includes fault records and read scratch.
+define tr_charge(records : BitVec64,stride : BitVec64,overhead : BitVec64,total : BitVec64) =
+    tr_config(records) ∧ bvugt(stride,tr_u(0)) ∧
+    bvule(records,bvudiv(bvsub(bvnot(tr_u(0)),overhead),stride)) ∧
+    total=bvadd(bvmul(records,stride),overhead)
+define tr_install(records : BitVec64,capacity : BitVec64,charged : Bool,empty : Bool,unused : Bool) =
+    tr_config(records) ∧ capacity=records ∧ charged ∧ empty ∧ unused
+define tr_room(records : BitVec64,capacity : BitVec64,length : BitVec64) =
+    tr_config(records) ∧ bvule(length,capacity) ∧ bvule(capacity,records) ∧ bvult(length,records)
+define tr_read(length : BitVec64,read_only : Bool,cpu : Bool,quiescent : Bool,current : Bool,authorized : Bool) =
+    bvugt(length,tr_u(0)) ∧ bvule(length,tr_u(4096)) ∧ read_only ∧ cpu ∧ quiescent ∧ current ∧ authorized
+// Only the single synchronous read's terminal tail is removed. No caller was
+// given its vector index; all older records (including FETCH evidence) survive.
+define tr_retire(prefix : BitVec64,after : BitVec64,index : BitVec64,terminal : Bool,private_index : Bool,read_only : Bool) =
+    bvult(prefix,bvnot(tr_u(0))) ∧ after=bvadd(prefix,tr_u(1)) ∧ index=prefix ∧ terminal ∧ private_index ∧ read_only
+define tr_id(before : BitVec64,after : BitVec64) = bvult(before,bvnot(tr_u(0))) ∧ after=bvadd(before,tr_u(1))

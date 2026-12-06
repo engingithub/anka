@@ -81,11 +81,11 @@ The [compatibility backlog](../../../DESIGN_NOTES.md#toolchain-compatibility-bac
 tracks six acceptance items. TC-1 comments are accepted and merged. TC122
 implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
 real fixed-point/guest/workspace/service and full-suite checks. Merge to main is confirmed by the developer. TC123 now implements source/module-order-independent `main` and is laptop
-accepted; merge is not yet recorded. Three items remain unimplemented: array subscripting expressions,
-unary minus, and `>`/`>=`. Fixed array
-declarations do not imply subscripting support. Current probes use pointer
-arithmetic, `(0-2)` and reversed `<` comparisons; these workarounds are not
-implementation of the missing language features.
+accepted and merged by developer confirmation. TC124 implements TC-4 array
+subscripting, now laptop accepted with merge pending. Unary minus and `>`/`>=` remain
+unimplemented. Their existing `(0-2)` and reversed `<` workarounds do not establish
+support. Array-expression support does not add new declaration forms or remove
+protected pointer-array allocation restrictions.
 
 ## Source bundles and preprocessing
 
@@ -304,3 +304,133 @@ fixed point, service, storage and restart passed. CC2_0 remains 182,264 bytes;
 CC2_1 and CC2_2 remain byte-identical at 207,632 bytes (entry 204,736).
 The protected ABI-2 producer remains 431,808 code / 636,576 backing bytes
 (entry zero). These are build/test results; installed hosted images are unchanged.
+
+## TC124 array subscripting — laptop accepted, merge pending
+
+Both compiler sources accept `a[i]` and `i[a]` when exactly one operand is a
+pointer and the other is an `int`/`char` index, with a complete element type.
+The written left operand is evaluated before the index, once each; this is the
+compiler's chosen order, not a general C sequencing guarantee. Postfix precedence
+supports `*p[i]`, `(*p)[i]`, calls returning pointers and parenthesized bases.
+Protected profiles also support `(p+1)[i]` through existing pointer arithmetic.
+Reads, assignments and `&a[i]` retain distinct value/address behavior. Pointer
+cells use PLOAD/PSTORE; scalar cells retain byte/word widths. Negative indexes
+use existing signed pointer displacement (write `0-1` until TC-5 is implemented).
+ABI-2's existing struct-field paths compose with subscripts.
+
+Malformed or ill-typed subscripts, unsupported declarations and exhausted output
+fail before reporting an image. A skipped logical operand still gets parsed and
+typechecked. One-past address formation does not imply permission to read/write.
+No VLA, multidimensional declaration, pointer-to-array declarator, aggregate
+assignment or multi-element protected pointer-array allocation is introduced.
+The raw development profile retains its existing unprotected memory semantics;
+protected bounds/lifetime claims apply to protected execution only.
+
+The delivery gate passed **76 Python/native checks** and **40 positive / 40
+explicit hostile Kleis results**. The native ABI-2 adapter executes the actual C
+parser/emitter; it is not evidence of VM/Fabric execution. The laptop gate extends
+the existing p107 and concurrent-service witnesses with matching source fixtures,
+real bounds/lifetime faults and repeated execution. Both real paths now pass,
+along with trace repair, entry/storage/restart checks and the full release suite:
+2,236 passed, zero failed, 22 ignored (320.51s). No Rust build/test was run
+in delivery. Existing compiler sizes above belong to earlier accepted revisions.
+
+```bash
+bash scripts/check-anka110-subscript.sh --rust
+CARGO_TARGET_DIR="$PWD/target/compiler-subscript-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The recursive parser's **128-local test budget** remains a regression check,
+not a C or OS-wide limit. The native-emitted `q47` manifest currently uses 128
+locals. A [separate resource-profile task](../../../DESIGN_NOTES.md#compiler-resource-profiles)
+will cover configurable stack, frame, live-local and registry quotas together.
+
+### TC124 byte-probe repair after the first laptop run
+
+The new Stage-3 TC124 execution/fault fixtures and real fixed point passed. The
+p107 test then failed an older prohibition of `LD r4,[r4]` anywhere in the byte
+probe. Loading a raw pointer local legitimately uses that instruction. The repair
+keeps byte-opcode checks and executes an unaligned char target between adjacent
+sentinel bytes, with exact exit 365. Native checks also reject deliberate widened
+load/store mutations. Both compiler sources are unchanged by this repair.
+
+Repair delivery: 77 Python/native checks and 40 positive / 40 hostile Kleis
+results passed. That first failed laptop run did not reach the actual ABI-2 service
+gate or full suite. The second run passed the repaired p107 test completely, then
+stopped during ABI-2 service compilation with `ExecutionFailure`. Overall TC124
+acceptance is still pending.
+
+### TC124 second laptop run — ABI-2 diagnostic checkpoint
+
+The C5 concurrent-service and TC123 module-order portions passed before a TC124
+compilation failed. The old log does not identify which fixture or execution
+boundary failed. Case labels and test-only pre-retirement diagnostics now report
+PC/instruction, active and pending frames, stack state, trace capacity/faults and
+the last pre-slice workspace cursor/error/token snapshot. The workspace is read
+through its loader-issued token, before a fault can close its heap. These are
+observations, not a retry or resource-policy change. Existing TC124 Kleis contracts
+still apply; compiler sources and all quotas are unchanged.
+
+Run only the failed integration test to collect the missing evidence:
+
+```bash
+CARGO_TARGET_DIR="$PWD/target/compiler-subscript-build" \
+  cargo test --release --lib c5_service_real_concurrent_rebuild \
+  -- --ignored --nocapture --test-threads=1
+```
+
+The third laptop run compiled these diagnostics and located the failure before
+case 0 entered: 6,688 completed trace records had grown capacity to 8,192, above
+the 4,096 bound. The following repair addresses that accumulation. The fourth
+laptop run passed the repaired real ABI-2 service at the default capacity.
+
+<a id="compiler-trace-configuration"></a>
+### Compiler trace configuration and provenance-read repair
+
+Repeated source/tool provenance checks now retire only their own synchronous
+READ record. Earlier FETCH/fault evidence, live work and monotonic transaction
+IDs are preserved. Raising capacity is not required to fix this accumulation.
+
+| Setting | Policy |
+|---|---|
+| Transaction records | Default 4,096; validated range 4,096..262,144 |
+| Fault records | Fixed at 128 in this profile |
+| Production selection | `CompilerTraceConfig::new(records)` passed to `RebuildService::new_with_resources` or `configure_compiler_admission_with_trace` |
+| Laptop test selection | `ANKA_SERVICE_TRACE_RECORDS`; strict unsigned decimal, no silent fallback |
+| Storage | Charged before exact allocation; retained until the arena is destroyed |
+| Changes | A fresh arena is required; no in-place growth or automatic quota increase |
+
+The fourth laptop run passed this command at the unchanged default:
+
+```bash
+ANKA_SERVICE_TRACE_RECORDS=4096 bash scripts/check-anka110-compiler-trace.sh --rust
+```
+
+The successful run passed 23 gate-runner checks, 35 positive / 35 hostile Kleis
+witnesses, ten trace Rust tests, eight admission tests, 11 publication tests and
+the real C5 integration test (83.31s). All 11 ABI-2 execution cases ran twice;
+all nine invalid-source cases were rejected. Expected bounds/null/stale faults
+are passing negative cases, not failures.
+
+The fifth laptop run also passed the remaining integration checks and full
+suite (2,236/0/22; 320.51s). The [finishing commands](../../../docs/ACCEPTANCE.md#compiler-subscript-remaining)
+are retained for reproducibility. The trace script alone does not run them. The complete
+`scripts/check-anka110-subscript.sh --rust` gate remains available for a fresh
+end-to-end focused run; all scripts share `target/compiler-subscript-build`.
+
+An optional separate profile check uses:
+
+```bash
+ANKA_SERVICE_TRACE_RECORDS=8192 bash scripts/check-anka110-compiler-trace.sh --rust
+```
+
+A larger setting must fit the existing owner/global storage quota. It grants no
+extra compiler work, heap identities or boot authority. Stack, frame and live-local
+configuration remain separate planned work. The C sources are unchanged by this
+repair. Delivery passed 79 Python/native checks and the 40/40 subscript plus 35/35
+trace Kleis pairs. Laptop Rust trace-repair and ABI-2 service acceptance now pass
+at 4,096, and the fifth run completes overall TC124 laptop acceptance with all
+remaining focused checks and the full release suite. Commit/PR/merge remain
+pending. The optional 8,192 end-to-end service run is not claimed by these logs.
+See [acceptance evidence](../../../docs/ACCEPTANCE.md#compiler-subscript).

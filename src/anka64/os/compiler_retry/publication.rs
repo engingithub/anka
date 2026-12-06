@@ -120,7 +120,7 @@ fn read_chunk(f: &mut Fabric, owner: AllocationOwner, agent: AgentId,
     if count == 0 || count > 4096 || offset.checked_add(count).is_none_or(|n| n > length) {
         return Err(PublicationError::Binding);
     }
-    let bytes = f.execute_read(MemoryRequest {
+    let bytes = f.read_compiler_provenance_chunk(MemoryRequest {
         context: AccessContext { agent, domain: owner.domain, privilege: Privilege::User },
         object: key.object, offset, width: Width::Byte, length: count, kind: AccessKind::Read,
     }).map_err(|_| PublicationError::Binding)?;

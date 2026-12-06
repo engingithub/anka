@@ -4,6 +4,204 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="compiler-subscript"></a>
+## TC124 / TC-4 subscripting — laptop accepted, 2026-12-06
+
+TC123 is accepted and merged by developer confirmation. TC124 adds typed postfix
+subscripting, read/write/address categories and pointer-preserving lowering to
+both compiler sources. It retains existing declaration and allocation limits.
+
+| TC124 delivery evidence | Result |
+|---|---|
+| Actual Kleis/Z3 | 40 positive witnesses; 40/40 explicit hostile disproofs |
+| Python gate-runner checks | 23 passed after trace-selector additions; mocked replies validate only the runner |
+| Native comment/table/logical/entry regressions | 15 + 10 + 11 + 7 passed |
+| Subscript diagnostics using actual Stage-3 and ABI-2 C sources | 12 passed in original delivery/laptop run; 13 passed after byte-probe repair |
+| Recursive ABI-2 parser frame, native-emitted manifest | 128 locals; existing regression budget retained |
+| Real fixed point and repaired p107 Stage-3 integration | Second laptop run: 1 passed, 0 failed, 2,247 filtered out; 183.90s |
+| Actual ABI-2 service subscripting | Fourth laptop run passed at 4,096 records: one C5 integration test, 83.31s; all 11 execution cases ran twice, nine invalid sources rejected |
+| Compiler trace contracts | 35 positive witnesses and 35/35 explicit hostile disproofs |
+| Trace repair Rust regressions | Fourth laptop run: 10 passed; zero failed |
+| Admission/publication regressions | Fourth laptop run: eight admission and 11 publication tests passed; zero failed |
+| Real Stage-3 TC124 bounds/lifetime faults | Passed in the first laptop run |
+| Entry/storage/restart gates | Fifth laptop run: `tc123_` eight; linker 27 (one ignored); application entry nine; stored launch seven; restart six; zero failures |
+| Full release library suite for TC124 | Fifth laptop run: **2,236 passed, zero failed, 22 ignored; 320.51s** |
+
+The supplied laptop logs collectively pass the focused gates and full release
+suite with `CARGO_TARGET_DIR="$PWD/target/compiler-subscript-build"`. TC124 is
+laptop accepted and ready for commit/PR; merge is not yet confirmed. For a fresh
+focused rerun, use `bash scripts/check-anka110-subscript.sh --rust`. No Rust build
+or test was run in delivery. Native execution of compiler source is diagnostic;
+it does not establish guest VM/Fabric acceptance. The 2,226-pass result below
+belongs to TC123, not this changed compiler. Installed hosted images and grants
+remain untouched. [Design and scope](../DESIGN_NOTES.md#compiler-subscript);
+[planned resource profiles](../DESIGN_NOTES.md#compiler-resource-profiles).
+
+### TC124 first laptop run and byte-probe repair
+
+The supplied 2026-12-06 laptop log passed all 76 Python/native checks and 40/40
+Kleis gates. CC2 fixed-point construction and the new Stage-3 TC124 fixtures
+passed, including retained-image execution, single evaluation and bounds/lifetime
+faults. The enclosing p107 test then failed at `userspace_rebuild.rs:334` because
+it prohibited every `LD r4,[r4]` in the byte-pointer probe. TC124 legitimately
+uses this word load to materialize a raw pointer local before its byte access.
+This is an obsolete register-pattern assertion, not evidence that the char target
+was loaded as a word.
+
+The repair retains positive byte-opcode checks and replaces the two whole-image
+word-opcode bans with execution against an unaligned char target between adjacent
+byte sentinels. Expected exit remains 365. The native diagnostic executes the
+exact revised probe and confirms deliberate byte-to-word load/store mutations
+cannot pass it. Compiler sources, resource limits and production code are unchanged.
+The repair gate passed **77 Python/native checks** and **40 positive / 40 explicit
+hostile Kleis results**. No Rust tests were run during repair.
+
+The failed laptop run recorded CC2_0 code/backing 181,656 bytes, byte-identical
+CC2_1/CC2_2 code/backing 221,128 bytes (entry 218,168), and the protected producer
+at 431,032 code / 632,536 backing bytes (entry zero). These are observations from
+that partial run, not full TC124 acceptance. The gate stopped before the ABI-2
+service and subsequent focused invocations; the chained full suite did not run.
+The second laptop run below supersedes the pending repaired-p107 status.
+
+
+### TC124 second laptop run and ABI-2 diagnostics
+
+The supplied `test-output-anka110-compiler-subscript-2.txt` confirms all **77
+Python/native checks**, **40 positive / 40 explicit hostile Kleis results**, and
+**the entire repaired p107 test passed**. The byte-probe repair is validated.
+
+The next invocation, `c5_service_real_concurrent_rebuild`, passed its C5
+concurrency/exhaustion checks and TC123 compilation/module-order checks, then
+failed at `service/tests.rs:312` while polling a TC124 compiler job:
+`Flow(Capture(Runtime(ExecutionFailure)))`. This is a compiler-process failure,
+not an observed exit of the compiled test program. The old log has no fixture
+label and cannot establish the exact case or cause. Later focused gates and the
+chained full suite were not reached.
+
+The diagnostic patch adds case labels and read-only, test-only observations before
+fault cleanup and trace clearing. It distinguishes execution-depth and trace
+refusals, stopped processes and invalid exit images; records PC/instruction,
+active/pending frames and stack state; and retains a pre-slice workspace snapshot
+using the trusted loader token. No compiler semantics, resource bounds, authority
+or installed laptop state are changed. Existing Kleis contracts cover this
+observation-only change; the native/formal gate was rechecked at this checkpoint.
+Rust compilation and this diagnostic rerun remain for the laptop.
+
+Run the targeted service command in the [compiler README](../userspace/system/compiler/README.md#tc124-second-laptop-run--abi-2-diagnostic-checkpoint).
+That diagnostic patch collected missing evidence; the next checkpoint records
+the identified cause and implementation repair. TC124 was still unaccepted at
+that intermediate checkpoint; the fifth run below supersedes it.
+
+### TC124 third laptop run — trace accumulation identified and repaired
+
+The supplied diagnostic log confirms successful Rust compilation of the diagnostic
+patch and a 72.09s C5 integration run. TC124 case 0 was refused at PC zero:
+6,688 terminal records, capacity 8,192, no faults, no active frames/locals, and
+valid compiler admission. The existing 4,096-record bound was exceeded by
+provenance-read history, before the compiler parsed this source.
+
+The implementation now retires only each synchronous provenance read's own
+completed record. Earlier evidence and transaction IDs remain intact. A typed,
+prepaid trace configuration accepts 4,096..262,144 records, keeps 4,096 as default,
+and cannot change during the arena lifetime. The fixed fault-log limit is 128;
+parser/local/frame limits are unchanged. This is an implementation correction
+with laptop acceptance pending at that checkpoint. The fourth run below now
+confirms the repaired real ABI-2 service passed.
+
+Delivery validation: **79 Python/native tests**, **40 positive / 40 hostile
+subscript witnesses**, and **35 positive / 35 hostile trace witnesses** passed.
+At delivery, the new ten Rust regressions, existing admission/publication checks
+and real C5 acceptance remained for the laptop; no Rust build/test ran in delivery.
+The fourth supplied laptop log below passes each of those checks.
+
+```bash
+ANKA_SERVICE_TRACE_RECORDS=4096 bash scripts/check-anka110-compiler-trace.sh --rust
+```
+
+After that passes, run the complete TC124 focused gate and release library suite.
+See the [trace design](../DESIGN_NOTES.md#compiler-subscript-trace-repair) and
+[configuration instructions](../userspace/system/compiler/README.md#compiler-trace-configuration).
+
+<a id="compiler-subscript-remaining"></a>
+### TC124 fourth laptop run — trace repair and ABI-2 service passed
+
+`test-output-anka110-compiler-subscript-4.txt` records the complete
+`ANKA_SERVICE_TRACE_RECORDS=4096 bash scripts/check-anka110-compiler-trace.sh --rust`
+run on 2026-12-06. This is the original default trace capacity, not the larger
+optional profile.
+
+| Check | Observed result |
+|---|---|
+| Python gate runner | 23 passed |
+| Trace Kleis contracts | 35 positive; 35/35 hostile assertions explicitly disproved |
+| `tc124_compiler_trace` Rust regressions | 10 passed, zero failed; 0.03s |
+| `c2_admission` Rust regressions | Eight passed, zero failed; 0.01s |
+| `c25_publication` Rust regressions | 11 passed, zero failed; 0.00s |
+| `c5_service_real_concurrent_rebuild` | One passed, zero failed; 83.31s |
+
+C5 retains its existing concurrency, work-exhaustion, slot-reuse and TC123
+module-order checks. TC124 cases 0..10 all compiled, published, linked and ran
+twice with their exact expected result. Bounds/null/stale-pointer faults are
+expected successful rejection witnesses. All nine invalid-source fixtures were
+rejected by the compiler. The earlier deliberate C5 work-budget exhaustion is
+also expected; its diagnostic ProtectionFault does not indicate a failed test.
+
+The selected trace profile reported 4,096 records with a 1,068,032-byte charge on
+this laptop. This is the trace reservation, not total compiler memory; its byte
+count includes platform-sized Rust metadata and is not a portable ABI constant.
+The run used CC2_0 code/backing 181,656 bytes and byte-identical CC2_1/CC2_2
+code/backing 221,128 bytes (entry 218,168).
+
+This confirms the trace fix and actual ABI-2 subscripting. It does not establish
+the remaining integration or full-suite results, a merge, or an installed-image
+upgrade. The earlier repaired p107 Stage-3 pass remains recorded separately.
+Continue with the checks not yet completed, then the full suite:
+
+```bash
+cd /Users/enginatik/git/cee/anka
+(
+  export CARGO_TARGET_DIR="$PWD/target/compiler-subscript-build"
+  export ANKA_SERVICE_TRACE_RECORDS=4096
+  for filter in tc123_ ankald_tests application_entry sr110_live_kernel rr110_boot; do
+    cargo test --release --lib "$filter" -- --test-threads=1 || exit "$?"
+  done
+  cargo test --release --lib -- --test-threads=1
+)
+```
+
+Do not interpret a future full-suite ignored-test count as rerunning the ignored
+C5 test; its explicit successful invocation is the evidence above. Overall TC124
+acceptance was still pending at this fourth-run checkpoint; the fifth run below
+closes it. Merge remains unconfirmed. This checkpoint
+updates documentation only and runs no Rust build or test in delivery.
+
+<a id="compiler-subscript-accepted"></a>
+### TC124 fifth laptop run — focused and full-suite acceptance passed
+
+The supplied `test-output-anka110-compiler-subscript-5.txt` confirms the finishing
+script completed on 2026-12-06:
+
+| Check | Result |
+|---|---|
+| `tc123_` | Eight passed; zero failed; 2.24s |
+| `ankald_tests` | 27 passed; zero failed; one ignored; 9.92s |
+| `application_entry` | Nine passed; zero failed; 0.00s |
+| `sr110_live_kernel` | Seven passed; zero failed; 2.71s |
+| `rr110_boot` | Six passed; zero failed; 3.81s |
+| Full release library suite | **2,236 passed; zero failed; 22 ignored; 320.51s** |
+
+The full suite reran and passed the repaired p107 witness. Its 22 ignored tests
+include C5, whose explicit successful 83.31s fourth-run invocation is recorded
+above; no ignored test is counted as a pass. Focused filters overlap the full
+suite and must not be summed into a distinct-test count.
+
+TC124 array subscripting and the configurable trace repair are laptop accepted
+at the original 4,096-record setting. The optional 8,192-record end-to-end run is
+not claimed; configured-capacity unit coverage passed. No code changed in this
+final documentation update. Commit, push, PR and merge are still separate actions;
+merge to main is not yet confirmed. Earlier failed/pending entries above are
+historical and superseded by this acceptance record.
+
 <a id="compiler-main-entry"></a>
 ## TC123 / TC-3 main entry — laptop accepted, 2026-12-06
 
@@ -26,7 +224,7 @@ The supplied laptop log confirms `bash scripts/check-anka110-main-entry.sh --rus
 and the full release library suite with
 `CARGO_TARGET_DIR="$PWD/target/compiler-entry-build"` passed. No Rust build or
 test was run in the delivery environment. Native diagnostics and real VM/Fabric
-execution are separate evidence; both passed. Merge is not yet recorded.
+execution are separate evidence; both passed. Merge to main is confirmed by the developer.
 
 CC2_0 remains 182,264 code/backing bytes. CC2_1 and CC2_2 remain byte-identical
 at 207,632 code/backing bytes with entry 204,736. The protected ABI-2 producer
@@ -75,7 +273,7 @@ Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
 Preserve the installed hosted binaries and earlier accepted/failed-run journals.
 TC-2 is closed within its documented profile; merge to main is confirmed by the developer.
-TC-3 is laptop accepted by TC123; TC-4 through TC-6 remain unimplemented.
+TC-3 is accepted and merged by developer confirmation. TC124 accepts TC-4 on the laptop, with merge pending; TC-5 and TC-6 remain unimplemented.
 
 ### First TC122 laptop run: frame-pressure failure retained
 

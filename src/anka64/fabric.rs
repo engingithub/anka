@@ -14,6 +14,8 @@ use std::collections::BTreeMap;
 use super::state::*;
 mod heap;
 mod local_frames;
+mod compiler_trace;
+pub(crate) use compiler_trace::CompilerTraceConfig;
 pub(crate) use heap::{HeapInitialization, HeapCleanupSnapshot};
 pub(crate) use heap::{HeapWorkLimits, HeapWorkTicket};
 
@@ -94,6 +96,7 @@ pub struct Fabric {
     private_heap: Option<heap::HeapFabric>,
     pub fault_log: Vec<FaultRecord>,
     transactions: Vec<Transaction>,
+    compiler_trace_config: Option<CompilerTraceConfig>,
     next_object_id: u64,
     next_domain_id: u64,
     next_tx_id: u64,
@@ -135,6 +138,7 @@ impl Fabric {
             private_heap,
             fault_log: Vec::new(),
             transactions: Vec::new(),
+            compiler_trace_config: None,
             next_object_id: 0,
             next_domain_id: 0,
             next_tx_id: 0,
@@ -1627,10 +1631,26 @@ impl Fabric {
     /// Reserve a terminal CPU-only trace directory before accounted execution.
     /// The caller separately excludes devices and bounds instructions per slice.
     pub(crate) fn collect_admitted_compiler_trace(&mut self)->bool {
+        #[cfg(test)]
+        if self.transactions.iter().any(|tx|!tx.state.is_terminal())
+            || self.transactions.capacity()>self.compiler_trace_records() || self.fault_log.capacity()>CompilerTraceConfig::FAULTS {
+            self.diagnostic_compiler_trace();
+        }
         if !self.discard_completed_compiler_trace() {return false;}
         // Caller excludes devices/non-CPU agents: no controller retains indices.
         self.fault_log.clear();
-        self.transactions.capacity()<=4096 && self.fault_log.capacity()<=128
+        self.transactions.capacity()<=self.compiler_trace_records() && self.fault_log.capacity()<=CompilerTraceConfig::FAULTS
+    }
+
+    #[cfg(test)]
+    pub(crate) fn diagnostic_compiler_trace(&self) {
+        eprintln!("compiler diagnostic: transactions len={} capacity={} nonterminal={} faults len={} capacity={} configured_records={}",
+            self.transactions.len(),self.transactions.capacity(),
+            self.transactions.iter().filter(|tx|!tx.state.is_terminal()).count(),
+            self.fault_log.len(),self.fault_log.capacity(),self.compiler_trace_records());
+        for fault in self.fault_log.iter().rev().take(8) {
+            eprintln!("compiler diagnostic: fabric fault {fault:?}");
+        }
     }
 
     pub(crate) fn application_run_storage_ok(&self)->bool {

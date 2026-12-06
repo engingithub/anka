@@ -74,11 +74,12 @@ def execute(code,limit=100000):
         elif op in (9,21):
             right=signed(b) if op==9 else imm
             cmp=(signed(a)>right)-(signed(a)<right)
-        elif op in (32,33):
-            at=(a+imm)&MASK
-            if not (0x70000<=at<0x90000 and at%8==0):raise MemoryError(at)
-            if op==32:reg[rd]=mem.get(at,0)
-            else:mem[at]=reg[rd]
+        elif op in (32,33,36,37):
+            at=(a+imm)&MASK;size=1 if op in (36,37) else 8
+            if not (0x70000<=at and at+size<=0x90000 and at%size==0):raise MemoryError(at)
+            if op in (32,36):reg[rd]=sum(mem.get(at+i,0)<<(8*i) for i in range(size))
+            else:
+                for i in range(size):mem[at+i]=(reg[rd]>>(8*i))&255
         elif op==48:
             yes={0:cmp==0,1:cmp!=0,2:cmp<0,3:cmp>=0,4:cmp<=0,5:cmp>0,15:True}[rd]
             if yes:nxt=pc+jump
@@ -86,6 +87,9 @@ def execute(code,limit=100000):
         elif op==56:
             if reg[14]==MASK:return signed(reg[0])
             nxt=reg[14]
+        elif op==57:
+            assert reg[0]==0,('unsupported diagnostic syscall',reg[0])
+            return signed(reg[1])
         else:raise AssertionError(('unsupported diagnostic opcode',op,pc))
         pc=nxt
     raise AssertionError('diagnostic step budget exhausted')
@@ -206,7 +210,7 @@ word tc_sealed(void){return sealed;}
         # Eager lowering has no recursive parse call and need not stay live.
         self.assertLessEqual(frames['q47'],128)
         self.assertLess(frames['q47'],frames['qbinary'])
-        self.assertEqual(len(frames),68)
+        self.assertEqual(len(frames),70)  # TC124 adds qvalue and qindex.
 
     def test_eager_binary_helper_keeps_scalar_ops_and_type_rejections(self):
         for op,want in [(11,21),(21,10),(22,4),(31,56),(32,0),(12,3),(33,7),

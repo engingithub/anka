@@ -6,6 +6,7 @@ use crate::anka64::ankald::{AnkaldLinkedImage,LinkedArtifactKey};
 use crate::anka64::dev_runner::DeveloperExecutionAuthority;
 use crate::anka64::pointer_frames::ValidatedPointerProgram;
 use crate::anka64::scoped_pointers::heap::HostStorageReservation;
+use crate::anka64::fabric::CompilerTraceConfig;
 pub(crate) const COMPILER_LOCAL_LIMIT:usize=16384;
 const STACK:u64=0x100000;
 const STACK_VA:u64=0x1000000;
@@ -24,6 +25,11 @@ impl Kernel {
     pub(crate) fn configure_compiler_admission(&mut self,image:&AnkaldLinkedImage,
         base:u64,slots:usize,authority:Option<&DeveloperExecutionAuthority>)
         ->Result<LinkedArtifactKey,CompilerAdmissionError> {
+        self.configure_compiler_admission_with_trace(image,base,slots,authority,CompilerTraceConfig::default())
+    }
+    pub(crate) fn configure_compiler_admission_with_trace(&mut self,image:&AnkaldLinkedImage,
+        base:u64,slots:usize,authority:Option<&DeveloperExecutionAuthority>,trace:CompilerTraceConfig)
+        ->Result<LinkedArtifactKey,CompilerAdmissionError> {
         authority.ok_or(CompilerAdmissionError::Authority)?;
         if self.compiler_admission.is_some() {return Err(CompilerAdmissionError::Configured);}
         if slots==0 || slots>8 || base%4096!=0 || image.entry!=0
@@ -39,7 +45,9 @@ impl Kernel {
         // Payload plus conservative bounded parser/program/core metadata. This
         // is service quota, not an allocator RSS measurement. Retained arena
         // capacity remains charged even when all process slots are idle.
-        let charge=(end-base)+(slots as u64+1)*(8*image.bytes.len() as u64+0x200000);
+        let arena_charge=(end-base)+(slots as u64+1)*(8*image.bytes.len() as u64+0x200000);
+        let charge=trace.storage_charge().and_then(|n|arena_charge.checked_add(n))
+            .ok_or(CompilerAdmissionError::Storage)?;
         let (owner,account)=self.compiler_candidate_account()?;
         let reservation=self.fabric.scoped_pointers.reserve_host_storage(account,charge,
             self.fabric.scoped_pointers.revision())?;
@@ -70,10 +78,14 @@ impl Kernel {
             self.fabric.grant(owner.domain,object,0,code_size,Permissions::READ)
                 .ok_or(CompilerAdmissionError::Storage)?;
             let code=LinkedArtifactKey{object,generation:self.fabric.objects[&object].generation};
-            Ok(CompilerAdmission{reservation,owner,charge,code,code_size,program,slots:arena_slots})
+            let trace_storage=self.fabric.prepare_compiler_trace(trace).map_err(|_|CompilerAdmissionError::Storage)?;
+            Ok((CompilerAdmission{reservation,owner,charge,code,code_size,program,slots:arena_slots},trace_storage))
         })();
         match build {
-            Ok(arena)=>{let code=arena.code;self.compiler_admission=Some(arena);Ok(code)},
+            Ok((arena,trace_storage))=>{
+                self.fabric.install_compiler_trace(trace_storage);
+                let code=arena.code;self.compiler_admission=Some(arena);Ok(code)
+            },
             Err(error)=>{
                 // No runnable process or exported authority exists on failure.
                 for object in objects {self.fabric.destroy_object(object);}

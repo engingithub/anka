@@ -48,6 +48,9 @@ pub(crate) struct CompilerOutputAttempt {
     reply: ScopedPointer,
     budget: Option<OutputRetryBudget>,
     loaded_source: Option<ScopedPointer>,
+    // Trusted loader token, used only for read-only failure diagnostics in tests.
+    #[cfg(test)]
+    diagnostic_workspace: Option<ScopedPointer>,
     workspace_directory: Option<crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory>,
     publication: Option<publication::PublicationKey>,
 }
@@ -143,6 +146,8 @@ impl Kernel {
             reply,
             budget: Some(budget),
             loaded_source: None,
+            #[cfg(test)]
+            diagnostic_workspace: None,
             workspace_directory: None,
             publication: None,
         })
@@ -214,16 +219,36 @@ impl Kernel {
         let admitted=self.compiler_admission_contains(key);
         if admitted && (quantum==0 || quantum>256 || self.check_compiler_admission().is_err()
             || !self.fabric.collect_admitted_compiler_trace()) {
+            #[cfg(test)]
+            eprintln!("compiler diagnostic: pre-slice refusal quantum={quantum} admission={:?}",
+                self.check_compiler_admission());
             attempt.budget=None;self.finish_process(key.slot,ProcessResult::ProtectionFault);
             return Err(CompilerRuntimeError::ExecutionFailure);
         }
+        // Snapshot before execution: finish_process closes the heap and retires
+        // frames on faults. No guessed register or raw host address is read.
+        #[cfg(test)]
+        let before = {
+            let workspace = attempt.diagnostic_workspace.and_then(|pointer| {
+                let mut bytes=[0u8;40];
+                self.fabric.read_heap_bytes(attempt.owner,attempt.agent,pointer,&mut bytes).ok()?;
+                Some(std::array::from_fn::<_,5,_>(|i|
+                    u64::from_le_bytes(bytes[i*8..i*8+8].try_into().unwrap())))
+            });
+            (self.processes[key.slot].core.pc, workspace)
+        };
         let at_exit = self.run_process_with_exit_stop(key.slot, quantum, true);
         if admitted && !self.fabric.collect_admitted_compiler_trace() {
+            #[cfg(test)]
+            eprintln!("compiler diagnostic: post-slice trace refusal; pre-slice (pc, workspace [cursor,length,word2,error,token])={before:?}");
             attempt.budget=None;self.finish_process(key.slot,ProcessResult::ProtectionFault);
             return Err(CompilerRuntimeError::ExecutionFailure);
         }
         if !at_exit {
             if self.processes[key.slot].state != ProcessState::Running {
+                #[cfg(test)]
+                eprintln!("compiler diagnostic: stopped during slice result={:?}; pre-slice (pc, workspace [cursor,length,word2,error,token])={before:?}",
+                    self.processes[key.slot].result);
                 attempt.budget = None;
                 return Err(CompilerRuntimeError::ExecutionFailure);
             }
@@ -234,10 +259,15 @@ impl Kernel {
             .take()
             .ok_or(CompilerRuntimeError::Completed)?;
         let Some((words, kinds)) = self.processes[key.slot].core.protected_syscall_image() else {
+            #[cfg(test)]
+            eprintln!("compiler diagnostic: missing protected exit image; pre-slice={before:?}");
             self.finish_process(key.slot, ProcessResult::ProtectionFault);
             return Err(CompilerRuntimeError::ExecutionFailure);
         };
         if words[0] != SYS_EXIT || words[1] != 0 || kinds[0].is_some() {
+            #[cfg(test)]
+            eprintln!("compiler diagnostic: refused exit syscall={} status={} tagged_syscall={}; pre-slice={before:?}",
+                words[0],words[1],kinds[0].is_some());
             self.finish_process(key.slot, ProcessResult::ProtectionFault);
             return Err(CompilerRuntimeError::ExecutionFailure);
         }
