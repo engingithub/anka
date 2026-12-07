@@ -183,5 +183,15 @@ existing tokenization. Pointer ordering, pointer/integer comparisons, void and
 aggregate operands remain rejected, including in a skipped short-circuit branch.
 No protected pointer metadata is converted or compared as an address.
 
-Formal/native and laptop Rust acceptance passed; merge is not yet confirmed. See
+Formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer. See
 [the acceptance gate](../docs/ACCEPTANCE.md#compiler-comparisons).
+
+## OF128 ordinary files: host backend before guest binding
+
+[The durable-storage review and file contracts](../docs/ORDINARY_FILES.md) define the proposed
+minimal protected file operations. Existing upload/download probes transfer
+compiler artifacts; they are not a general file API. Ordinary contents are plain
+bytes, while metadata and protected live handles remain separate. No new C header or
+library function is supplied. OF128-R1 now implements a separate host-side Rust
+backend and lifecycle witness; it has not yet passed laptop Rust acceptance.
+The next guest binding must enforce protected buffers and anchor-derived authority.

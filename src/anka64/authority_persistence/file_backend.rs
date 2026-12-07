@@ -47,7 +47,9 @@ pub(super) fn lock_file(path:&Path,create:bool)->Result<File,Error> {
     Ok(f) // fd lifetime holds lock; close also releases it after process death.
 }
 pub(super) fn checksum(bytes:&[u8])->u64 {
-    let mut crc=0u64;
+    checksum_extend(0,bytes)
+}
+pub(super) fn checksum_extend(mut crc:u64,bytes:&[u8])->u64 {
     for &byte in bytes {
         crc^=(byte as u64)<<56;
         for _ in 0..8 {crc=if crc&(1<<63)!=0 {(crc<<1)^0x42f0_e1eb_a9ea_3693} else {crc<<1};}

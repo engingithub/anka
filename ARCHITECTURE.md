@@ -1,7 +1,14 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-06: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge is not yet confirmed.**
+**Current checkpoint, 2026-12-07: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
 
+
+OF128 formal checks passed on the laptop. OF128-R1 adds a host-side Rust ordinary-file
+backend and lifecycle witness on the durable compiler-output foundation. Plain
+payloads, canonical head metadata and opaque live handles remain separate.
+[The contracts, runtime scope and Zanzibar comparison](docs/ORDINARY_FILES.md)
+distinguish this single-file backend from the still-unimplemented guest C binding.
+Rust compilation and runtime acceptance remain pending on the laptop.
 
 TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
 signed 64-bit `int` model and zero-extended `char` promotion produce an `int`
@@ -13,7 +20,7 @@ aggregate operands remain rejected, including in a skipped short-circuit branch.
 No protected pointer metadata is converted or compared as an address.
 
 See [TC127 acceptance](docs/ACCEPTANCE.md#compiler-comparisons): formal/native checks passed;
-Rust build, real guest/service and full-suite acceptance passed on the laptop; merge is not yet confirmed.
+Rust build, real guest/service and full-suite acceptance passed on the laptop; merge to main is confirmed by the developer.
 TC123 removes the application entry-zero restriction without rearranging code.
 Both compiler paths already emit function symbols; guest `ankald` selects `main`
 and the host checks that the selected address names the unique correctly typed

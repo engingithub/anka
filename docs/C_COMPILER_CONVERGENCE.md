@@ -7,7 +7,7 @@ merged after p107, repaired C5 and full-suite laptop acceptance.
 formal and laptop Rust acceptance passed; merge to main is confirmed by the developer. This is part of the
 [compiler enhancement plan](../DESIGN_NOTES.md#compiler-evolution-plan).
 TC127 scalar `>`/`>=` has passed formal/native and laptop Rust acceptance in both
-compiler paths. [Acceptance evidence](ACCEPTANCE.md#compiler-comparisons); merge is not yet confirmed.
+compiler paths. [Acceptance evidence](ACCEPTANCE.md#compiler-comparisons); merge to main is confirmed by the developer.
 
 ## Direction and precedence
 
@@ -67,7 +67,7 @@ traceable requirements during the first milestone.
 | CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Complete translation phases, escapes, character sets, literals and required diagnostics are not established. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
 | CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted bundle inclusion exists. | Token-based expansion and rescan rules, predefined macros and standard-header resolution within authorized bundles; bounded work and precise dependencies. |
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
-| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
+| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
 | CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
 | CCG-06 | Arrays and initialization | Partial: fixed local arrays and subscript expressions. Multidimensional declarations, variable-length arrays and multiple-element protected pointer arrays are unsupported. General aggregate/designated initialization remains incomplete. | Layout, decay, parameter adjustment, initialization and protected element handling; determine edition-specific mandatory versus conditional forms. Subscripts alone do not close this row. |
 | CCG-07 | Objects, aliasing and copying | Design decision: CF119 typed-value model and plain-data-only byte-copy model exist; complete object-representation semantics do not. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
@@ -148,12 +148,12 @@ compatibility layer only where it can truthfully implement the promised C behavi
 These milestones extend the existing roadmap; they are not an instruction to
 implement all features immediately. TC125 / TC-5 is accepted and merged. TC126
 storage profiles are accepted and merged. TC127 implements TC-6 scalar comparisons;
-formal/native and laptop Rust acceptance passed; merge is not yet confirmed. See the
+formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer. See the
 [storage profile interface and boundaries](COMPILER_STORAGE_PROFILES.md).
 
 | Stage | Planned work | Completion evidence |
 |---|---|---|
-| 1 — Inventory and immediate expressions | Refine CCG rows by selected edition/environment. TC-5 is accepted and merged; TC127 implements TC-6 scalar comparisons, with laptop Rust acceptance passed; merge is not yet confirmed. | Requirement/test mapping, both compiler paths, exact semantics and accepted guest regressions. |
+| 1 — Inventory and immediate expressions | Refine CCG rows by selected edition/environment. TC-5 is accepted and merged; TC127 implements TC-6 scalar comparisons, with laptop Rust acceptance passed; merge to main is confirmed by the developer. | Requirement/test mapping, both compiler paths, exact semantics and accepted guest regressions. |
 | 2 — Type and protection contracts | Set concrete data model; audit object/copy behavior, declarations and ABI; open explicit conflict records. | Positive/hostile contracts, implementation-defined choices documented, protected alternatives scoped before coding. |
 | 3 — Core language and preprocessing | Conversions, declarations, initialization, storage, remaining expressions/statements and full required preprocessing. | Independent feature tests, valid/invalid programs and required diagnostics; source provenance retained. |
 | 4 — Protected libraries and calls | Typed byte/value/container APIs, explicit errors, aggregate transport, callbacks and variadics as their contracts permit. | Real reusable guest clients; bounds, lifetime, quota, failure and authority tests; compatibility departures published. |
@@ -217,3 +217,14 @@ Reviewed 2026-12-06:
 The detailed normative audit remains open. No claim is made that the full
 published ISO text, every C23 change, or an independent conformance suite has
 already been reviewed.
+
+## Ordinary-file prerequisite for larger userspace programs
+
+[OF128](ORDINARY_FILES.md) specifies a minimal protected ordinary-file service and
+records the reuse/gap review of durable compiler outputs. OF128-R1 adds a host-side
+Rust backend and lifecycle witness; laptop Rust acceptance is pending. No `stdio`,
+`FILE *`, POSIX descriptors, guest C header or guest file calls are implemented.
+Plain-byte file contents are separate from metadata and live handles.
+A small read/write/create/open/seek/sync/close interface should precede elaborate
+shell syntax. Truncation and unlink require explicit authority and retained-storage
+accounting; full library compatibility remains separate work.

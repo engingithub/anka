@@ -108,7 +108,7 @@ launch/restart realm construction keeps its existing configuration. This patch
 does not introduce a boot-profile migration or change an installed binary.
 Retained-artifact retirement, durable build-cache policy and coherent stack/frame/
 local profiles remain separate Kleis-first tasks. Unlimited publication retention
-is not solved by a larger quota. TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed.
+is not solved by a larger quota. TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer.
 
 ## Validation on the laptop
 

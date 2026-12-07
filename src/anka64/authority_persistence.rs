@@ -197,3 +197,6 @@ pub(crate) mod artifact;
 /// Full-width hosted boot vocabulary and durable format; no legacy ID conversion.
 #[cfg(any(target_os="linux", target_os="macos"))]
 pub(crate) mod boot;
+
+// OF128-R1 trusted host ordinary-byte service; guest binding is separate.
+pub(crate) mod ordinary_file;

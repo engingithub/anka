@@ -55,6 +55,10 @@ fn main() {
         process::exit(anka::anka64::rebuild::command(&args[2..]));
     }
 
+    if args.get(1).is_some_and(|s| s == "ordinary-files-demo") {
+        process::exit(anka::anka64::ordinary_files_demo::command(&args[2..]));
+    }
+
     // Subcommand: anka asm
     if args.len() > 1 && args[1] == "asm" {
         run_asm(&args[2..]);

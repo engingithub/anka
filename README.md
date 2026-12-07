@@ -177,12 +177,17 @@ failed, 22 ignored** (320.51s). TC124 is laptop accepted and merged to main by d
 [TC125 unary minus](DESIGN_NOTES.md#compiler-unary-minus) is accepted and merged:
 p107, the repaired C5 witness and the full release suite passed (2,236 passed,
 zero failed, 22 ignored).
-Current development is [TC127 / TC-6 scalar comparisons](docs/ACCEPTANCE.md#compiler-comparisons).
+[TC127 / TC-6 scalar comparisons](docs/ACCEPTANCE.md#compiler-comparisons) are accepted and merged.
+[OF128 ordinary byte files](docs/ORDINARY_FILES.md) passed the laptop formal gate.
+OF128-R1 now supplies a host-side Rust service and create/write/close/reopen/read
+witness, including a second-process read. Rust acceptance awaits the laptop run;
+guest C bindings remain unimplemented. The document also compares these boundaries
+with Google Zanzibar.
 The preceding [TC126 configurable storage profiles](docs/COMPILER_STORAGE_PROFILES.md) are accepted and merged.
 `anka rebuild --storage-profile FILE` pins finite storage ceilings for a new
 service. Laptop acceptance passed: 39/39 formal, 27 runner checks, the production
 build, focused Rust checks, both real-service witnesses and the full release suite
-(**2,250 passed, zero failed, 23 ignored**). TC126 merge to main is confirmed by the developer. TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed. The
+(**2,250 passed, zero failed, 23 ignored**). TC126 merge to main is confirmed by the developer. TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. The
 [compiler roadmap](DESIGN_NOTES.md#compiler-evolution-plan) now includes the
 [C compatibility gaps and protected-library plan](docs/C_COMPILER_CONVERGENCE.md).
 Protection takes precedence over ISO compatibility; demonstrated conflicts get

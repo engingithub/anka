@@ -82,7 +82,7 @@ tracks six acceptance items. TC-1 comments are accepted and merged. TC122
 implements TC-2 short-circuit `&&`/`||`, now laptop accepted after formal/native,
 real fixed-point/guest/workspace/service and full-suite checks. Merge to main is confirmed by the developer. TC123 now implements source/module-order-independent `main` and is laptop
 accepted and merged by developer confirmation. TC124 implements TC-4 array
-subscripting, accepted and merged. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; formal/native and laptop Rust acceptance passed; merge is not yet confirmed. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
+subscripting, accepted and merged. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer. Existing `(0-2)` and reversed `<` workarounds are retained in historical probes;
 TC125 acceptance is tracked separately. Array-expression support does not add new declaration forms or remove
 protected pointer-array allocation restrictions.
 
@@ -120,7 +120,7 @@ and both real-service gates passed on the laptop. The full release suite passed
 2,250 tests, zero failed, 23 ignored (320.07s). Merge to main is confirmed by the developer. Reproduce with
 `bash scripts/check-anka110-storage-profiles.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-storage-build"`.
-TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge is not yet confirmed. General constant expressions and the
+TC127 implements TC-6 scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. General constant expressions and the
 complete integer conversion model are separate tasks.
 
 ## Source bundles and preprocessing
@@ -499,4 +499,14 @@ append `--rust` on the laptop for the build, real fixed point, protected guest,
 fresh default-profile TC127 service and existing C5/TC126 service regressions.
 Then run the full release library suite using `target/compiler-comparison-build`.
 Formal/native and laptop Rust checks passed: p107, TC127/C5/TC126 real services and
-the full release suite (2,250 passed, zero failed, 24 ignored). Merge is not yet confirmed.
+the full release suite (2,250 passed, zero failed, 24 ignored). Merge to main is confirmed by the developer.
+
+## OF128 ordinary files: host backend before guest binding
+
+[The durable-storage review and file contracts](../../../docs/ORDINARY_FILES.md) define the proposed
+minimal protected file operations. Existing upload/download probes transfer
+compiler artifacts; they are not a general file API. Ordinary contents are plain
+bytes, while metadata and protected live handles remain separate. No new C header or
+library function is supplied. OF128-R1 now implements a separate host-side Rust
+backend and lifecycle witness; it has not yet passed laptop Rust acceptance.
+The next guest binding must enforce protected buffers and anchor-derived authority.

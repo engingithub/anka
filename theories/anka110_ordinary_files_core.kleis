@@ -1,0 +1,257 @@
+// OF128: ordinary byte files composed with existing durability, accounting and
+// protected-memory contracts. No axioms; no runtime/codec/C ABI implementation.
+// One namespace entry and handle slot; peer identity is an arbitrary frame.
+// Evidence, component validation, byte verification, serialized custody and
+// physical reclamation are TRUSTED implementation observations, not guest flags.
+import "anka110_durable_record.kleis"
+import "anka110_storage_profiles_core.kleis"
+import "anka110_compiler_foundations_core.kleis"
+define of_u(n : ℕ) = bvconst(n,64)
+define of_yes() = of_u(0)=of_u(0)
+define of_no() = of_u(0)≠of_u(0)
+define of_max() = bvnot(of_u(0))
+define of_nz(n : BitVec64) = n≠of_u(0)
+define of_subset(want : BitVec64, have : BitVec64) = bvand(want,have)=want
+
+data OFFile = OFFile(kind : BitVec64, anchor : BitVec64, installation : BitVec64, directory : BitVec64, name : BitVec64, id : BitVec64, generation : BitVec64, revision : BitVec64, length : BitVec64, content : BitVec64, policy : BitVec64, linked : Bool)
+define of_f_kind(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => kind }
+define of_f_anchor(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => anchor }
+define of_f_installation(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => installation }
+define of_f_directory(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => directory }
+define of_f_name(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => name }
+define of_f_id(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => id }
+define of_f_generation(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => generation }
+define of_f_revision(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => revision }
+define of_f_length(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => length }
+define of_f_content(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => content }
+define of_f_policy(v : OFFile) : BitVec64 = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => policy }
+define of_f_linked(v : OFFile) : Bool = match v { OFFile(kind,anchor,installation,directory,name,id,generation,revision,length,content,policy,linked) => linked }
+data OFHandle = OFHandle(slot : BitVec64, epoch : BitVec64, id : BitVec64, generation : BitVec64, owner : BitVec64, incarnation : BitVec64, boot : BitVec64, rights : BitVec64, position : BitVec64, seen : BitVec64, live : Bool)
+define of_h_slot(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => slot }
+define of_h_epoch(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => epoch }
+define of_h_id(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => id }
+define of_h_generation(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => generation }
+define of_h_owner(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => owner }
+define of_h_incarnation(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => incarnation }
+define of_h_boot(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => boot }
+define of_h_rights(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => rights }
+define of_h_position(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => position }
+define of_h_seen(v : OFHandle) : BitVec64 = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => seen }
+define of_h_live(v : OFHandle) : Bool = match v { OFHandle(slot,epoch,id,generation,owner,incarnation,boot,rights,position,seen,live) => live }
+data OFContext = OFContext(anchor : BitVec64, installation : BitVec64, directory : BitVec64, owner : BitVec64, incarnation : BitVec64, boot : BitVec64, policy : BitVec64, rights : BitVec64, now : BitVec64, until : BitVec64, verdict : A109Verdict)
+define of_c_anchor(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => anchor }
+define of_c_installation(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => installation }
+define of_c_directory(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => directory }
+define of_c_owner(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => owner }
+define of_c_incarnation(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => incarnation }
+define of_c_boot(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => boot }
+define of_c_policy(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => policy }
+define of_c_rights(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => rights }
+define of_c_now(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => now }
+define of_c_until(v : OFContext) : BitVec64 = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => until }
+define of_c_verdict(v : OFContext) : A109Verdict = match v { OFContext(anchor,installation,directory,owner,incarnation,boot,policy,rights,now,until,verdict) => verdict }
+data OFToken = OFToken(slot : BitVec64, epoch : BitVec64, rights : BitVec64)
+define of_t_slot(v : OFToken) : BitVec64 = match v { OFToken(slot,epoch,rights) => slot }
+define of_t_epoch(v : OFToken) : BitVec64 = match v { OFToken(slot,epoch,rights) => epoch }
+define of_t_rights(v : OFToken) : BitVec64 = match v { OFToken(slot,epoch,rights) => rights }
+data OFLimits = OFLimits(window : BitVec64, maximum : BitVec64, metadata : BitVec64, owner : BitVec64, global : BitVec64)
+define of_l_window(v : OFLimits) : BitVec64 = match v { OFLimits(window,maximum,metadata,owner,global) => window }
+define of_l_maximum(v : OFLimits) : BitVec64 = match v { OFLimits(window,maximum,metadata,owner,global) => maximum }
+define of_l_metadata(v : OFLimits) : BitVec64 = match v { OFLimits(window,maximum,metadata,owner,global) => metadata }
+define of_l_owner(v : OFLimits) : BitVec64 = match v { OFLimits(window,maximum,metadata,owner,global) => owner }
+define of_l_global(v : OFLimits) : BitVec64 = match v { OFLimits(window,maximum,metadata,owner,global) => global }
+data OFBuffer = OFBuffer(pointer : CPValue, object : BitVec(256), generation : BitVec64, extent : BitVec64, plain : Bool)
+define of_b_pointer(v : OFBuffer) : CPValue = match v { OFBuffer(pointer,object,generation,extent,plain) => pointer }
+define of_b_object(v : OFBuffer) : BitVec(256) = match v { OFBuffer(pointer,object,generation,extent,plain) => object }
+define of_b_generation(v : OFBuffer) : BitVec64 = match v { OFBuffer(pointer,object,generation,extent,plain) => generation }
+define of_b_extent(v : OFBuffer) : BitVec64 = match v { OFBuffer(pointer,object,generation,extent,plain) => extent }
+define of_b_plain(v : OFBuffer) : Bool = match v { OFBuffer(pointer,object,generation,extent,plain) => plain }
+data OFState = OFState(file : OFFile, handle : OFHandle, used : BitVec64, total : BitVec64, held : BitVec64, work : BitVec64, poison : Bool, peer : BitVec(256))
+define of_s_file(v : OFState) : OFFile = match v { OFState(file,handle,used,total,held,work,poison,peer) => file }
+define of_s_handle(v : OFState) : OFHandle = match v { OFState(file,handle,used,total,held,work,poison,peer) => handle }
+define of_s_used(v : OFState) : BitVec64 = match v { OFState(file,handle,used,total,held,work,poison,peer) => used }
+define of_s_total(v : OFState) : BitVec64 = match v { OFState(file,handle,used,total,held,work,poison,peer) => total }
+define of_s_held(v : OFState) : BitVec64 = match v { OFState(file,handle,used,total,held,work,poison,peer) => held }
+define of_s_work(v : OFState) : BitVec64 = match v { OFState(file,handle,used,total,held,work,poison,peer) => work }
+define of_s_poison(v : OFState) : Bool = match v { OFState(file,handle,used,total,held,work,poison,peer) => poison }
+define of_s_peer(v : OFState) : BitVec(256) = match v { OFState(file,handle,used,total,held,work,poison,peer) => peer }
+data OFRead = OFRead(state : OFState, count : BitVec64, eof : Bool, ok : Bool)
+define of_r_state(v : OFRead) : OFState = match v { OFRead(state,count,eof,ok) => state }
+define of_r_count(v : OFRead) : BitVec64 = match v { OFRead(state,count,eof,ok) => count }
+define of_r_eof(v : OFRead) : Bool = match v { OFRead(state,count,eof,ok) => eof }
+define of_r_ok(v : OFRead) : Bool = match v { OFRead(state,count,eof,ok) => ok }
+
+define of_same(a : OFState,b : OFState) : Bool = a=b
+
+// Context is a current validated grant scoped to this exact namespace/policy.
+define of_context(f : OFFile, c : OFContext) =
+    of_c_verdict(c)=A109Valid ∧ of_nz(of_c_anchor(c)) ∧ of_nz(of_c_installation(c)) ∧
+    of_nz(of_c_directory(c)) ∧ of_nz(of_c_owner(c)) ∧ of_nz(of_c_incarnation(c)) ∧
+    of_nz(of_c_boot(c)) ∧ of_nz(of_c_policy(c)) ∧ bvult(of_c_now(c),of_c_until(c)) ∧
+    of_c_anchor(c)=of_f_anchor(f) ∧ of_c_installation(c)=of_f_installation(f) ∧
+    of_c_directory(c)=of_f_directory(f) ∧ of_c_policy(c)=of_f_policy(f) ∧
+    bvand(of_c_rights(c),bvnot(of_u(63)))=of_u(0)
+define of_regular(f : OFFile) = of_f_kind(f)=of_u(0) ∧ of_f_linked(f) ∧
+    of_nz(of_f_id(f)) ∧ of_nz(of_f_generation(f)) ∧ of_nz(of_f_revision(f)) ∧ of_nz(of_f_content(f))
+define of_limits(l : OFLimits) = of_nz(of_l_window(l)) ∧ of_nz(of_l_maximum(l)) ∧
+    bvule(of_l_window(l),of_l_maximum(l)) ∧ of_nz(of_l_metadata(l)) ∧
+    bvule(of_l_maximum(l),bvsub(of_u(9223372036854771712),of_l_metadata(l))) ∧
+    bvule(of_l_metadata(l),of_u(9223372036854771712)) ∧
+    sp_page(of_l_owner(l)) ∧ sp_page(of_l_global(l)) ∧ bvule(of_l_owner(l),of_l_global(l))
+define of_charge(length : BitVec64,l : OFLimits) = sp_round(bvadd(length,of_l_metadata(l)))
+define of_room(s : OFState,l : OFLimits,charge : BitVec64) =
+    of_limits(l) ∧ sp_fit(of_s_used(s),of_l_owner(l),charge) ∧
+    sp_fit(of_s_total(s),of_l_global(l),charge) ∧ bvule(of_s_held(s),of_s_used(s)) ∧
+    bvule(of_s_used(s),of_s_total(s)) ∧ of_nz(of_s_work(s)) ∧ ¬of_s_poison(s)
+// Full handle binding; token numbers alone are never authority.
+define of_owned(s : OFState,c : OFContext,t : OFToken,authentic : Bool) =
+    authentic ∧ of_h_live(of_s_handle(s)) ∧ of_nz(of_h_slot(of_s_handle(s))) ∧
+    of_nz(of_h_epoch(of_s_handle(s))) ∧ of_t_slot(t)=of_h_slot(of_s_handle(s)) ∧
+    of_t_epoch(t)=of_h_epoch(of_s_handle(s)) ∧ of_nz(of_t_rights(t)) ∧
+    of_subset(of_t_rights(t),of_h_rights(of_s_handle(s))) ∧
+    of_c_owner(c)=of_h_owner(of_s_handle(s)) ∧ of_c_incarnation(c)=of_h_incarnation(of_s_handle(s)) ∧
+    of_c_boot(c)=of_h_boot(of_s_handle(s))
+define of_live(s : OFState,c : OFContext,t : OFToken,authentic : Bool) =
+    of_owned(s,c,t,authentic) ∧ of_context(of_s_file(s),c) ∧ of_regular(of_s_file(s)) ∧
+    ¬of_s_poison(s) ∧ of_h_id(of_s_handle(s))=of_f_id(of_s_file(s)) ∧
+    of_h_generation(of_s_handle(s))=of_f_generation(of_s_file(s)) ∧
+    of_h_seen(of_s_handle(s))=of_f_revision(of_s_file(s)) ∧
+    bvule(of_h_position(of_s_handle(s)),of_f_length(of_s_file(s))) ∧
+    of_subset(of_t_rights(t),of_c_rights(c))
+define of_lookup(f : OFFile,c : OFContext,name : BitVec64,component_checked : Bool) =
+    of_context(f,c) ∧ of_subset(of_u(8),of_c_rights(c)) ∧ of_regular(f) ∧ component_checked ∧ of_nz(name) ∧ name=of_f_name(f)
+define of_can_open(s : OFState,c : OFContext,name : BitVec64,rights : BitVec64,component_checked : Bool) =
+    of_lookup(of_s_file(s),c,name,component_checked) ∧ ¬of_s_poison(s) ∧
+    ¬of_h_live(of_s_handle(s)) ∧ of_nz(of_h_slot(of_s_handle(s))) ∧
+    bvult(of_h_epoch(of_s_handle(s)),of_max()) ∧ of_nz(rights) ∧
+    of_subset(rights,of_u(7)) ∧ of_subset(rights,of_c_rights(c)) ∧ of_nz(of_s_work(s))
+
+define of_open(s : OFState,c : OFContext,name : BitVec64,rights : BitVec64,component_checked : Bool) =
+ if of_can_open(s,c,name,rights,component_checked) then OFState(of_s_file(s),OFHandle(of_h_slot(of_s_handle(s)),bvadd(of_h_epoch(of_s_handle(s)),of_u(1)),of_f_id(of_s_file(s)),of_f_generation(of_s_file(s)),of_c_owner(c),of_c_incarnation(c),of_c_boot(c),rights,of_u(0),of_f_revision(of_s_file(s)),of_yes()),of_s_used(s),of_s_total(s),of_s_held(s),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s)) else s
+define of_close(s : OFState,c : OFContext,t : OFToken,authentic : Bool) =
+ if of_owned(s,c,t,authentic) then OFState(of_s_file(s),OFHandle(of_h_slot(of_s_handle(s)),of_h_epoch(of_s_handle(s)),of_h_id(of_s_handle(s)),of_h_generation(of_s_handle(s)),of_h_owner(of_s_handle(s)),of_h_incarnation(of_s_handle(s)),of_h_boot(of_s_handle(s)),of_h_rights(of_s_handle(s)),of_h_position(of_s_handle(s)),of_h_seen(of_s_handle(s)),of_no()),of_s_used(s),of_s_total(s),of_s_held(s),of_s_work(s),of_s_poison(s),of_s_peer(s)) else s
+
+// Closing releases the live handle only, never durable content. Cleanup remains
+// possible after grant expiry/revocation/poison; no grant check is bypassed for IO.
+define of_seek(s : OFState,c : OFContext,t : OFToken,authentic : Bool,position : BitVec64) =
+ if of_live(s,c,t,authentic) ∧ of_nz(of_s_work(s)) ∧ bvule(position,of_f_length(of_s_file(s))) then
+OFState(of_s_file(s),OFHandle(of_h_slot(of_s_handle(s)),of_h_epoch(of_s_handle(s)),of_h_id(of_s_handle(s)),of_h_generation(of_s_handle(s)),of_h_owner(of_s_handle(s)),of_h_incarnation(of_s_handle(s)),of_h_boot(of_s_handle(s)),of_h_rights(of_s_handle(s)),position,of_h_seen(of_s_handle(s)),of_h_live(of_s_handle(s))),of_s_used(s),of_s_total(s),of_s_held(s),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s)) else s
+
+define of_buffer(b : OFBuffer,n : BitVec64,rights : BitVec64,custody : Bool) =
+    of_b_plain(b) ∧ cp_live(of_b_pointer(b),of_b_object(b),of_b_generation(b),of_b_extent(b),n,rights,custody,custody)
+define of_min(a : BitVec64,b : BitVec64) = if bvule(a,b) then a else b
+define of_count(s : OFState,requested : BitVec64) =
+    of_min(requested,bvsub(of_f_length(of_s_file(s)),of_h_position(of_s_handle(s))))
+define of_can_read(s : OFState,c : OFContext,t : OFToken,b : OFBuffer,n : BitVec64,l : OFLimits,
+    authentic : Bool,custody : Bool,verified : Bool) =
+    of_live(s,c,t,authentic) ∧ of_subset(of_u(1),of_t_rights(t)) ∧ of_limits(l) ∧
+    bvule(n,of_l_window(l)) ∧ of_nz(of_s_work(s)) ∧ verified ∧
+    (of_count(s,n)=of_u(0) ∨ of_buffer(b,of_count(s,n),of_u(2),custody))
+
+define of_read(s : OFState,c : OFContext,t : OFToken,b : OFBuffer,n : BitVec64,l : OFLimits,
+    authentic : Bool,custody : Bool,verified : Bool) =
+ if of_can_read(s,c,t,b,n,l,authentic,custody,verified) then OFRead(OFState(of_s_file(s),OFHandle(of_h_slot(of_s_handle(s)),of_h_epoch(of_s_handle(s)),of_h_id(of_s_handle(s)),of_h_generation(of_s_handle(s)),of_h_owner(of_s_handle(s)),of_h_incarnation(of_s_handle(s)),of_h_boot(of_s_handle(s)),of_h_rights(of_s_handle(s)),bvadd(of_h_position(of_s_handle(s)),of_count(s,n)),of_h_seen(of_s_handle(s)),of_h_live(of_s_handle(s))),of_s_used(s),of_s_total(s),of_s_held(s),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s)),of_count(s,n),of_nz(n) ∧ of_count(s,n)=of_u(0),of_yes())
+ else OFRead(s,of_u(0),of_no(),of_no())
+// Successful mutation is bounded copy-on-write, not in-place artifact editing.
+// op=1 write (nonzero bounded chunk); op=2 truncate/shrink; op=3 unlink.
+// No sparse writes, append mode, rename, hard links or multi-entry transactions.
+define of_new_length(s : OFState,op : BitVec64,arg : BitVec64) =
+ if op=of_u(1) then (if bvult(of_f_length(of_s_file(s)),bvadd(of_h_position(of_s_handle(s)),arg))
+ then bvadd(of_h_position(of_s_handle(s)),arg) else of_f_length(of_s_file(s))) else arg
+define of_mutation_charge(s : OFState,op : BitVec64,arg : BitVec64,l : OFLimits) =
+ if op=of_u(3) then of_charge(of_u(0),l) else of_charge(of_new_length(s,op,arg),l)
+define of_can_mutate(s : OFState,c : OFContext,t : OFToken,b : OFBuffer,op : BitVec64,arg : BitVec64,
+    content : BitVec64,expected : BitVec64,l : OFLimits,authentic : Bool,custody : Bool,verified : Bool) =
+    of_limits(l) ∧ of_regular(of_s_file(s)) ∧ bvule(of_f_length(of_s_file(s)),of_l_maximum(l)) ∧
+    expected=of_f_revision(of_s_file(s)) ∧ bvult(expected,of_max()) ∧ of_nz(content) ∧
+    content≠of_f_content(of_s_file(s)) ∧ verified ∧ custody ∧
+    sp_fit(of_s_held(s),of_s_used(s),of_charge(of_f_length(of_s_file(s)),l)) ∧
+    of_room(s,l,of_mutation_charge(s,op,arg,l)) ∧
+    ((op=of_u(1) ∧ of_live(s,c,t,authentic) ∧ of_subset(of_u(2),of_t_rights(t)) ∧
+      of_nz(arg) ∧ bvule(arg,of_l_window(l)) ∧
+      bvule(of_h_position(of_s_handle(s)),of_l_maximum(l)) ∧
+      bvule(arg,bvsub(of_l_maximum(l),of_h_position(of_s_handle(s)))) ∧ of_buffer(b,arg,of_u(1),custody)) ∨
+     (op=of_u(2) ∧ of_live(s,c,t,authentic) ∧ of_subset(of_u(4),of_t_rights(t)) ∧
+      bvule(arg,of_f_length(of_s_file(s)))) ∨
+     (op=of_u(3) ∧ of_context(of_s_file(s),c) ∧ of_subset(of_u(32),of_c_rights(c)) ∧
+      ¬of_h_live(of_s_handle(s)) ∧ arg=of_u(0)))
+
+define of_candidate(s : OFState,op : BitVec64,arg : BitVec64,content : BitVec64,l : OFLimits) =
+OFState(OFFile(of_f_kind(of_s_file(s)),of_f_anchor(of_s_file(s)),of_f_installation(of_s_file(s)),of_f_directory(of_s_file(s)),of_f_name(of_s_file(s)),of_f_id(of_s_file(s)),of_f_generation(of_s_file(s)),bvadd(of_f_revision(of_s_file(s)),of_u(1)),of_new_length(s,op,arg),content,of_f_policy(of_s_file(s)),op≠of_u(3)),OFHandle(of_h_slot(of_s_handle(s)),of_h_epoch(of_s_handle(s)),of_h_id(of_s_handle(s)),of_h_generation(of_s_handle(s)),of_h_owner(of_s_handle(s)),of_h_incarnation(of_s_handle(s)),of_h_boot(of_s_handle(s)),of_h_rights(of_s_handle(s)),if op=of_u(1) then bvadd(of_h_position(of_s_handle(s)),arg) else of_min(of_h_position(of_s_handle(s)),arg),bvadd(of_f_revision(of_s_file(s)),of_u(1)),of_h_live(of_s_handle(s))),bvadd(of_s_used(s),of_mutation_charge(s,op,arg,l)),bvadd(of_s_total(s),of_mutation_charge(s,op,arg,l)),bvadd(of_s_held(s),of_charge(of_f_length(of_s_file(s)),l)),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s))
+// BEFORE constructing any candidate, callers must establish of_can_mutate.
+// The old-head recovery branch still owns the staged candidate's reservation.
+define of_staged(s : OFState,op : BitVec64,arg : BitVec64,l : OFLimits) =
+OFState(of_s_file(s),of_s_handle(s),bvadd(of_s_used(s),of_mutation_charge(s,op,arg,l)),bvadd(of_s_total(s),of_mutation_charge(s,op,arg,l)),bvadd(of_s_held(s),of_mutation_charge(s,op,arg,l)),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s))
+define of_mutate(s : OFState,c : OFContext,t : OFToken,b : OFBuffer,op : BitVec64,arg : BitVec64,
+    content : BitVec64,expected : BitVec64,l : OFLimits,authentic : Bool,custody : Bool,verified : Bool) =
+ if of_can_mutate(s,c,t,b,op,arg,content,expected,l,authentic,custody,verified)
+ then of_candidate(s,op,arg,content,l) else s
+// This is the logical candidate, not an acknowledgement. Successful disclosure
+// additionally requires durable completion AND fresh scoped current evidence.
+define of_ack(s : OFState,c : OFContext,phase : BitVec8,poison : Bool) =
+    d110_ack(phase,poison) ∧ ¬of_s_poison(s) ∧ of_context(of_s_file(s),c)
+define of_reopened(s : OFState) =
+ OFState(of_s_file(s),OFHandle(of_h_slot(of_s_handle(s)),of_h_epoch(of_s_handle(s)),of_h_id(of_s_handle(s)),of_h_generation(of_s_handle(s)),of_h_owner(of_s_handle(s)),of_h_incarnation(of_s_handle(s)),of_h_boot(of_s_handle(s)),of_h_rights(of_s_handle(s)),of_h_position(of_s_handle(s)),of_h_seen(of_s_handle(s)),of_no()),of_s_used(s),of_s_total(s),of_s_held(s),of_s_work(s),of_no(),of_s_peer(s))
+define of_recovery(old : OFState,candidate : OFState,phase : BitVec8,new : Bool,valid : Bool,settled : Bool,recovered : OFState) =
+    valid ∧ settled ∧ d110_choice(phase,new) ∧ (if new then of_same(recovered,of_reopened(candidate)) else of_same(recovered,of_reopened(old)))
+define of_poison(s : OFState) =
+OFState(of_s_file(s),of_s_handle(s),of_s_used(s),of_s_total(s),of_s_held(s),of_s_work(s),of_yes(),of_s_peer(s))
+// Exact retry is an observation, never another candidate construction. The
+// request record must bind the complete before/after state and mutation inputs.
+data OFRequest = OFRequest(serial : BitVec64,owner : BitVec64,incarnation : BitVec64,boot : BitVec64,
+    slot : BitVec64,epoch : BitVec64,op : BitVec64,argument : BitVec64,content : BitVec64,before : OFState,after : OFState)
+define of_request_serial(q : OFRequest) = match q { OFRequest(a,b,c,d,e,f,g,h,i,j,k) => a }
+define of_retry(recorded : OFRequest,requested : OFRequest,current : Bool,durable : Bool) =
+    of_nz(of_request_serial(recorded)) ∧ recorded=requested ∧ current ∧ durable
+// A refund is for an exact retired/staged object, never the selected payload.
+// Checked custody includes no aliases/pins/IO and durably completed deletion.
+define of_reclaim(s : OFState,n : BitVec64,exact : Bool,deleted : Bool,unselected : Bool) =
+ if ¬of_s_poison(s) ∧ exact ∧ deleted ∧ unselected ∧ of_nz(n) ∧
+    bvule(n,of_s_held(s)) ∧ bvule(n,of_s_used(s)) ∧ bvule(n,of_s_total(s)) then
+OFState(of_s_file(s),of_s_handle(s),bvsub(of_s_used(s),n),bvsub(of_s_total(s),n),bvsub(of_s_held(s),n),of_s_work(s),of_s_poison(s),of_s_peer(s)) else s
+
+// Exclusive create starts with an unlinked name slot/tombstone. The incarnation
+// advances rather than reusing the old identity; empty content is a valid file.
+define of_can_create(s : OFState,c : OFContext,name : BitVec64,content : BitVec64,l : OFLimits,component_checked : Bool,directory_expected : Bool) =
+    of_context(of_s_file(s),c) ∧ of_f_kind(of_s_file(s))=of_u(0) ∧
+    of_subset(of_u(16),of_c_rights(c)) ∧ ¬of_f_linked(of_s_file(s)) ∧
+    ¬of_h_live(of_s_handle(s)) ∧ of_nz(of_f_id(of_s_file(s))) ∧
+    bvult(of_f_generation(of_s_file(s)),of_max()) ∧ bvult(of_f_revision(of_s_file(s)),of_max()) ∧
+    of_nz(name) ∧ name=of_f_name(of_s_file(s)) ∧ of_nz(content) ∧ component_checked ∧ directory_expected ∧
+    of_room(s,l,of_charge(of_u(0),l)) ∧ bvule(of_f_length(of_s_file(s)),of_l_maximum(l)) ∧
+    sp_fit(of_s_held(s),of_s_used(s),if of_f_revision(of_s_file(s))=of_u(0) then of_u(0) else of_charge(of_f_length(of_s_file(s)),l))
+
+define of_old_charge(s : OFState,l : OFLimits) = if of_f_revision(of_s_file(s))=of_u(0) then of_u(0) else of_charge(of_f_length(of_s_file(s)),l)
+define of_create(s : OFState,c : OFContext,name : BitVec64,content : BitVec64,l : OFLimits,component_checked : Bool,directory_expected : Bool) =
+ if of_can_create(s,c,name,content,l,component_checked,directory_expected) then
+OFState(OFFile(of_f_kind(of_s_file(s)),of_f_anchor(of_s_file(s)),of_f_installation(of_s_file(s)),of_f_directory(of_s_file(s)),of_f_name(of_s_file(s)),of_f_id(of_s_file(s)),bvadd(of_f_generation(of_s_file(s)),of_u(1)),bvadd(of_f_revision(of_s_file(s)),of_u(1)),of_u(0),content,of_f_policy(of_s_file(s)),of_yes()),of_s_handle(s),bvadd(of_s_used(s),of_charge(of_u(0),l)),bvadd(of_s_total(s),of_charge(of_u(0),l)),bvadd(of_s_held(s),of_old_charge(s,l)),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s)) else s
+// Sync has no flush work in this initial durably-acknowledged-write profile.
+// It validates current authority and a settled head; close does not imply sync.
+define of_can_sync(s : OFState,c : OFContext,t : OFToken,authentic : Bool,phase : BitVec8) =
+    of_live(s,c,t,authentic) ∧ of_nz(of_s_work(s)) ∧ d110_ack(phase,of_s_poison(s))
+// Pointwise byte laws. IO refinement must show concrete bytes implement these,
+// not merely trust an identifier or a guest-supplied checksum.
+define of_splice_byte(at : BitVec64,offset : BitVec64,n : BitVec64,old : BitVec8,input : BitVec8) =
+    if bvule(offset,at) ∧ bvult(bvsub(at,offset),n) then input else old
+define of_read_byte(source : BitVec8) = source
+// Encoding plain bytes never constructs a live file handle or protected pointer.
+define of_decode(bits : BitVec(256)) = cp_decode_bytes(bits)
+
+
+define of_sync(s : OFState,c : OFContext,t : OFToken,authentic : Bool,phase : BitVec8) =
+ if of_can_sync(s,c,t,authentic,phase) then OFState(of_s_file(s),of_s_handle(s),of_s_used(s),of_s_total(s),of_s_held(s),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s)) else s
+
+// Scoped recovery wrapper excludes arbitrary unadmitted candidate transitions.
+define of_recover_mutation(s : OFState,c : OFContext,t : OFToken,b : OFBuffer,op : BitVec64,arg : BitVec64,
+    content : BitVec64,expected : BitVec64,l : OFLimits,authentic : Bool,custody : Bool,verified : Bool,
+    phase : BitVec8,new : Bool,valid : Bool,settled : Bool,recovered : OFState) =
+    of_can_mutate(s,c,t,b,op,arg,content,expected,l,authentic,custody,verified) ∧
+    of_recovery(of_staged(s,op,arg,l),of_candidate(s,op,arg,content,l),phase,new,valid,settled,recovered)
+
+// Creation uses the same reservation-preserving crash boundary as replacement.
+define of_create_staged(s : OFState,l : OFLimits) =
+OFState(of_s_file(s),of_s_handle(s),bvadd(of_s_used(s),of_charge(of_u(0),l)),bvadd(of_s_total(s),of_charge(of_u(0),l)),bvadd(of_s_held(s),of_charge(of_u(0),l)),bvsub(of_s_work(s),of_u(1)),of_s_poison(s),of_s_peer(s))
+define of_recover_create(s : OFState,c : OFContext,name : BitVec64,content : BitVec64,l : OFLimits,
+    component_checked : Bool,directory_expected : Bool,phase : BitVec8,new : Bool,valid : Bool,settled : Bool,recovered : OFState) =
+    of_can_create(s,c,name,content,l,component_checked,directory_expected) ∧
+    of_recovery(of_create_staged(s,l),of_create(s,c,name,content,l,component_checked,directory_expected),phase,new,valid,settled,recovered)

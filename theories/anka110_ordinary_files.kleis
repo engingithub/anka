@@ -1,0 +1,711 @@
+// OF128 positive witnesses and quantified laws.
+import "anka110_ordinary_files_core.kleis"
+
+example "OF128-1: live bound handle" {
+    assert(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes()))
+}
+
+example "OF128-2: token rejects slot of_u(2)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(2),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-3: token rejects epoch of_u(1)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(1),of_u(7)),of_yes())))
+}
+
+example "OF128-4: token rejects rights of_u(8)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(8)),of_yes())))
+}
+
+example "OF128-5: token rejects rights of_u(0)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(0)),of_yes())))
+}
+
+example "OF128-6: context rejects anchor of_u(99)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(99),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-7: context rejects installation of_u(99)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(99),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-8: context rejects directory of_u(99)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(99),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-9: context rejects owner of_u(99)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(99),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-10: context rejects incarnation of_u(99)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(99),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-11: context rejects boot of_u(13)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(13),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-12: context rejects policy of_u(10)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(10),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-13: context rejects now of_u(30)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(30),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-14: context rejects rights of_u(1)" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(1),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-15: context rejects verdict A109Unknown" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Unknown),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-16: context rejects verdict A109Invalid" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-17: handle rejects id" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(50),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-18: handle rejects generation" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(5),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-19: handle rejects seen" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(6),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-20: handle rejects position" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(11),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-21: handle rejects live" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-22: forged fields do not confer authority" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_no())))
+}
+
+example "OF128-23: poison blocks ordinary IO" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_yes(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-24: file rejects {'kind': 'of_u(1)'}" {
+    assert(¬(of_live(OFState(OFFile(of_u(1),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-25: file rejects {'linked': 'of_no()'}" {
+    assert(¬(of_live(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-26: exact component lookup" {
+    assert(of_lookup(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_yes()))
+}
+
+example "OF128-27: wrong name cannot resolve" {
+    assert(¬(of_lookup(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_yes())))
+}
+
+example "OF128-28: unchecked path cannot resolve" {
+    assert(¬(of_lookup(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_no())))
+}
+
+example "OF128-29: open advances slot epoch" {
+    assert(of_h_epoch(of_s_handle(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes())))=of_u(3))
+}
+
+example "OF128-30: open attenuates rights" {
+    assert(of_h_rights(of_s_handle(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes())))=of_u(1))
+}
+
+example "OF128-31: open does not alter durable file" {
+    assert(of_s_file(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes()))=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()))
+}
+
+example "OF128-32: open cannot overwrite live handle" {
+    assert(of_same(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-33: open cannot broaden current grant" {
+    assert(of_same(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(1),of_u(20),of_u(30),A109Valid),of_u(4),of_u(3),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-34: handle generation exhaustion refuses reopen" {
+    assert(of_same(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_max(),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_max(),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-35: close leaves file and accounting" {
+    assert(of_same(of_close(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-36: closed token cannot read" {
+    assert(¬(of_live(of_close(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-37: old epoch cannot access reopened slot" {
+    assert(¬(of_live(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(1)),of_yes())))
+}
+
+example "OF128-38: new epoch can access reopened slot" {
+    assert(of_live(of_open(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(1),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(3),of_u(1)),of_yes()))
+}
+
+example "OF128-39: revocation does not prevent safe close" {
+    assert(of_same(of_close(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-40: seek 0" {
+    assert(of_h_position(of_s_handle(of_seek(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes(),of_u(0))))=of_u(0))
+}
+
+example "OF128-41: seek 10" {
+    assert(of_h_position(of_s_handle(of_seek(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes(),of_u(10))))=of_u(10))
+}
+
+example "OF128-42: seek 11" {
+    assert(of_h_position(of_s_handle(of_seek(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes(),of_u(11))))=of_u(0))
+}
+
+example "OF128-43: read accepted" {
+    assert(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+
+example "OF128-44: read exact count" {
+    assert(of_r_count(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=of_u(4))
+}
+
+example "OF128-45: read advances exact offset" {
+    assert(of_h_position(of_s_handle(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))=of_u(4))
+}
+
+example "OF128-46: read preserves file" {
+    assert(of_s_file(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()))
+}
+
+example "OF128-47: short read at end" {
+    assert(of_r_count(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(8),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(8),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=of_u(2))
+}
+
+example "OF128-48: short read is not EOF zero" {
+    assert(¬(of_r_eof(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(8),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(8),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-49: EOF needs no buffer access" {
+    assert(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(10),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPBytes(cf_id(0)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+
+example "OF128-50: positive request at end signals EOF" {
+    assert(of_r_eof(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(10),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPBytes(cf_id(0)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+
+example "OF128-51: zero read succeeds without dereference" {
+    assert(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPBytes(cf_id(0)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(0),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+
+example "OF128-52: zero read is not EOF observation" {
+    assert(¬(of_r_eof(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPBytes(cf_id(0)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(0),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-53: read rejection authentic 52" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_no(),of_yes(),of_yes()))))
+}
+
+example "OF128-54: read denial is atomic 53" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_no(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-55: read rejection custody 54" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_no(),of_yes()))))
+}
+
+example "OF128-56: read denial is atomic 55" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_no(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-57: read rejection verified 56" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_no()))))
+}
+
+example "OF128-58: read denial is atomic 57" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_no())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-59: read rejection n 58" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(17),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-60: read denial is atomic 59" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(17),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-61: read rejection s 60" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(0),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-62: read denial is atomic 61" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(0),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(0),of_no(),cf_id(77))))
+}
+
+example "OF128-63: read rejection t 62" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(2)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-64: read denial is atomic 63" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(2)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-65: read rejection b 64" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(1)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-66: read denial is atomic 65" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(1)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-67: read rejection b 66" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(3),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-68: read denial is atomic 67" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(3),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-69: read rejection b 68" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(2),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-70: read denial is atomic 69" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(2),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-71: read rejection b 70" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPBytes(cf_id(20)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-72: read denial is atomic 71" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPBytes(cf_id(20)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-73: read rejection b 72" {
+    assert(¬(of_r_ok(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_no()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))))
+}
+
+example "OF128-74: read denial is atomic 73" {
+    assert(of_same(of_r_state(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_no()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-75: write allowed" {
+    assert(of_can_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))
+}
+
+example "OF128-76: write revision increments" {
+    assert(of_f_revision(of_s_file(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(8))
+}
+
+example "OF128-77: overwrite keeps length" {
+    assert(of_f_length(of_s_file(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(10))
+}
+
+example "OF128-78: write advances position" {
+    assert(of_h_position(of_s_handle(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(3))
+}
+
+example "OF128-79: COW reserves entire new version" {
+    assert(of_s_used(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=of_u(16384))
+}
+
+example "OF128-80: old version remains charged" {
+    assert(of_s_held(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=of_u(8192))
+}
+
+example "OF128-81: other-object frame preserved" {
+    assert(of_s_peer(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=cf_id(77))
+}
+
+example "OF128-82: write at EOF grows" {
+    assert(of_f_length(of_s_file(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(10),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(4),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(14))
+}
+
+example "OF128-83: write denial expected 82" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(6),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-84: write denial content 83" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(8),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-85: write denial op 84" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(9),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-86: write denial arg 85" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-87: write denial arg 86" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(17),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-88: write denial s 87" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(11),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(11),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-89: write denial s 88" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_max(),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_max(),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_max(),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_max(),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-90: write denial s 89" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(0),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(0),of_no(),cf_id(77))))
+}
+
+example "OF128-91: write denial s 90" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_yes(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_yes(),cf_id(77))))
+}
+
+example "OF128-92: write denial s 91" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(1),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(1),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-93: write denial l 92" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(8192),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-94: write denial l 93" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(16384)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-95: write denial b 94" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(2)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-96: write denial b 95" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_no()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-97: write denial custody 96" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_no(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-98: write denial verified 97" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_no()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-99: write denial authentic 98" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_no(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-100: write denial t 99" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(1)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-101: truncate allows empty payload" {
+    assert(of_f_length(of_s_file(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(2),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "OF128-102: truncate clamps position" {
+    assert(of_h_position(of_s_handle(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(2),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "OF128-103: truncate retains old bytes until reclaimed" {
+    assert(of_s_used(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(2),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=of_u(12288))
+}
+
+example "OF128-104: truncate cannot extend" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(2),of_u(11),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-105: write right alone cannot truncate" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(2)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(2),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-106: unlink removes name binding" {
+    assert(¬(of_f_linked(of_s_file(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(3),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))))
+}
+
+example "OF128-107: unlink retains old data charge" {
+    assert(of_s_held(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(3),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))=of_u(8192))
+}
+
+example "OF128-108: unlink while open refused" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(3),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-109: unlink without namespace right refused" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(7),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(3),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-110: create makes empty file" {
+    assert(of_f_length(of_s_file(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes())))=of_u(0))
+}
+
+example "OF128-111: empty file has metadata charge" {
+    assert(of_s_used(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()))=of_u(4096))
+}
+
+example "OF128-112: create advances incarnation" {
+    assert(of_f_generation(of_s_file(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes())))=of_u(1))
+}
+
+example "OF128-113: create is not implicit open" {
+    assert(¬(of_h_live(of_s_handle(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes())))))
+}
+
+example "OF128-114: exclusive create denial s 113" {
+    assert(of_same(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-115: exclusive create denial c 114" {
+    assert(of_same(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(7),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-116: exclusive create denial name 115" {
+    assert(of_same(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-117: exclusive create denial component_checked 116" {
+    assert(of_same(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_no(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-118: exclusive create denial directory_expected 117" {
+    assert(of_same(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_no()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-119: exclusive create denial s 118" {
+    assert(of_same(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_max(),of_u(7),of_u(10),of_u(8),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_max(),of_u(7),of_u(10),of_u(8),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-120: recovery phase 0 new False" {
+    assert(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(0,8),of_no(),of_yes(),of_yes(),of_reopened(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-121: recovery phase 0 new True" {
+    assert(¬(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(0,8),of_yes(),of_yes(),of_yes(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))))
+}
+
+example "OF128-122: ack boundary phase 0" {
+    assert(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),bvconst(0,8),of_no())=of_no())
+}
+
+example "OF128-123: recovery phase 1 new False" {
+    assert(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(1,8),of_no(),of_yes(),of_yes(),of_reopened(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-124: recovery phase 1 new True" {
+    assert(¬(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(1,8),of_yes(),of_yes(),of_yes(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))))
+}
+
+example "OF128-125: ack boundary phase 1" {
+    assert(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),bvconst(1,8),of_no())=of_no())
+}
+
+example "OF128-126: recovery phase 2 new False" {
+    assert(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(2,8),of_no(),of_yes(),of_yes(),of_reopened(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-127: recovery phase 2 new True" {
+    assert(¬(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(2,8),of_yes(),of_yes(),of_yes(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))))
+}
+
+example "OF128-128: ack boundary phase 2" {
+    assert(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),bvconst(2,8),of_no())=of_no())
+}
+
+example "OF128-129: recovery phase 3 new False" {
+    assert(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(3,8),of_no(),of_yes(),of_yes(),of_reopened(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-130: recovery phase 3 new True" {
+    assert(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(3,8),of_yes(),of_yes(),of_yes(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-131: ack boundary phase 3" {
+    assert(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),bvconst(3,8),of_no())=of_no())
+}
+
+example "OF128-132: recovery phase 4 new False" {
+    assert(¬(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(4,8),of_no(),of_yes(),of_yes(),of_reopened(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))))
+}
+
+example "OF128-133: recovery phase 4 new True" {
+    assert(of_recover_mutation(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes(),bvconst(4,8),of_yes(),of_yes(),of_yes(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-134: ack boundary phase 4" {
+    assert(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),bvconst(4,8),of_no())=of_yes())
+}
+
+example "OF128-135: recovery old branch retains candidate reservation" {
+    assert(of_s_used(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))=of_u(16384))
+}
+
+example "OF128-136: recovery old branch retains stage for cleanup" {
+    assert(of_s_held(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))=of_u(8192))
+}
+
+example "OF128-137: recovery invalidates old live capability" {
+    assert(¬(of_live(of_reopened(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes())))
+}
+
+example "OF128-138: revocation blocks disclosure after commit" {
+    assert(¬(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),bvconst(4,8),of_no())))
+}
+
+example "OF128-139: committed file remains despite denied acknowledgement" {
+    assert(of_f_revision(of_s_file(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))=of_u(8))
+}
+
+example "OF128-140: poison prevents success disclosure" {
+    assert(¬(of_ack(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),bvconst(4,8),of_yes())))
+}
+
+example "OF128-141: invalid head cannot be recovered" {
+    assert(¬(of_recovery(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))),of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))),bvconst(4,8),of_yes(),of_no(),of_yes(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))))
+}
+
+example "OF128-142: unsettled head cannot be recovered" {
+    assert(¬(of_recovery(of_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))),of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))),bvconst(4,8),of_yes(),of_yes(),of_no(),of_reopened(of_candidate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_u(1),of_u(3),of_u(88),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))))
+}
+
+example "OF128-143: refund gate of_yes()of_yes()of_yes()" {
+    assert(of_s_used(of_reclaim(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),of_u(8192),of_yes(),of_yes(),of_yes()))=of_u(8192))
+}
+
+example "OF128-144: refund gate of_no()of_yes()of_yes()" {
+    assert(of_s_used(of_reclaim(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),of_u(8192),of_no(),of_yes(),of_yes()))=of_u(16384))
+}
+
+example "OF128-145: refund gate of_yes()of_no()of_yes()" {
+    assert(of_s_used(of_reclaim(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),of_u(8192),of_yes(),of_no(),of_yes()))=of_u(16384))
+}
+
+example "OF128-146: refund gate of_yes()of_yes()of_no()" {
+    assert(of_s_used(of_reclaim(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),of_u(8192),of_yes(),of_yes(),of_no()))=of_u(16384))
+}
+
+example "OF128-147: close never refunds retained file" {
+    assert(of_s_used(of_close(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes()))=of_u(16384))
+}
+
+example "OF128-148: exact durable retry observes recorded outcome" {
+    assert(of_retry(OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),of_yes(),of_yes()))
+}
+
+example "OF128-149: changed request cannot replay" {
+    assert(¬(of_retry(OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFRequest(of_u(2),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),of_yes(),of_yes())))
+}
+
+example "OF128-150: revoked retry cannot disclose" {
+    assert(¬(of_retry(OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),of_no(),of_yes())))
+}
+
+example "OF128-151: uncertain retry is not success" {
+    assert(¬(of_retry(OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),OFRequest(of_u(1),of_u(10),of_u(11),of_u(12),of_u(1),of_u(2),of_u(1),of_u(3),of_u(88),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(3),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())),of_yes(),of_no())))
+}
+
+example "OF128-152: sync validates settled current head" {
+    assert(of_can_sync(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes(),bvconst(4,8)))
+}
+
+example "OF128-153: sync cannot bless unsettled rename" {
+    assert(¬(of_can_sync(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes(),bvconst(3,8))))
+}
+
+example "OF128-154: sync spends bounded work" {
+    assert(of_s_work(of_sync(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),of_yes(),bvconst(4,8)))=of_u(99))
+}
+
+example "OF128-155: decoded bytes have no pointer authority" {
+    assert(cp_plain(of_decode(cf_id(123))))
+}
+
+example "OF128-156: durable reference is not a live buffer" {
+    assert(¬(of_buffer(OFBuffer(CPReference(cf_id(20),of_u(1)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(1),of_yes())))
+}
+
+example "OF128-157: splice byte 0" {
+    assert(of_splice_byte(of_u(0),of_u(2),of_u(3),bvconst(1,8),bvconst(9,8))=bvconst(1,8))
+}
+
+example "OF128-158: splice byte 2" {
+    assert(of_splice_byte(of_u(2),of_u(2),of_u(3),bvconst(1,8),bvconst(9,8))=bvconst(9,8))
+}
+
+example "OF128-159: splice byte 4" {
+    assert(of_splice_byte(of_u(4),of_u(2),of_u(3),bvconst(1,8),bvconst(9,8))=bvconst(9,8))
+}
+
+example "OF128-160: splice byte 5" {
+    assert(of_splice_byte(of_u(5),of_u(2),of_u(3),bvconst(1,8),bvconst(9,8))=bvconst(1,8))
+}
+
+example "OF128-161: quantified read preserves every byte" {
+    assert(∀ (b : BitVec8) . of_read_byte(b)=b)
+}
+
+example "OF128-162: quantified splice leaves prefix unchanged" {
+    assert(∀ (p : BitVec64) . ∀ (o : BitVec64) . ∀ (n : BitVec64) . ∀ (a : BitVec8) . ∀ (b : BitVec8) . bvult(p,o) → of_splice_byte(p,o,n,a,b)=a)
+}
+
+example "OF128-163: quantified invalid authority denies live handle" {
+    assert(∀ (s : OFState) . ∀ (c : OFContext) . ∀ (t : OFToken) . ¬of_live(s,c,t,of_no()))
+}
+
+example "OF128-164: quantified close preserves durable file" {
+    assert(∀ (s : OFState) . ∀ (c : OFContext) . ∀ (t : OFToken) . of_s_file(of_close(s,c,t,of_yes()))=of_s_file(s))
+}
+
+example "OF128-165: quantified mutation preserves unrelated peer" {
+    assert(∀ (s : OFState) . ∀ (op : BitVec64) . ∀ (n : BitVec64) . ∀ (v : BitVec64) . ∀ (l : OFLimits) . of_s_peer(of_candidate(s,op,n,v,l))=of_s_peer(s))
+}
+
+example "OF128-166: namespace without lookup right hides binding" {
+    assert(¬(of_lookup(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(0),of_u(20),of_u(30),A109Valid),of_u(4),of_yes())))
+}
+
+example "OF128-167: create alone does not disclose existing binding" {
+    assert(¬(of_lookup(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(16),of_u(20),of_u(30),A109Valid),of_u(4),of_yes())))
+}
+
+example "OF128-168: truncate requires serialized custody" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(2),of_u(0),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_no(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(10),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-169: write cannot exceed configured maximum" {
+    assert(of_same(of_mutate(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(127),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(127),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(1),of_u(2),of_u(88),of_u(7),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()),OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(127),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(127),of_u(7),of_yes()),of_u(8192),of_u(12288),of_u(0),of_u(100),of_no(),cf_id(77))))
+}
+
+example "OF128-170: metadata arithmetic cannot wrap" {
+    assert(¬(of_limits(OFLimits(of_u(16),of_u(128),of_max(),of_u(65536),of_u(131072)))))
+}
+
+example "OF128-171: zero transfer window is invalid" {
+    assert(¬(of_limits(OFLimits(of_u(0),of_u(128),of_u(4096),of_u(65536),of_u(131072)))))
+}
+
+example "OF128-172: empty ordinary file produces EOF" {
+    assert(of_r_eof(of_read(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(7),of_u(0),of_u(8),of_u(9),of_yes()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_yes()),of_u(4096),of_u(8192),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),OFToken(of_u(1),of_u(2),of_u(7)),OFBuffer(CPPointer(cf_id(20),of_u(1),of_u(0),of_u(32),of_u(0),of_u(3)),cf_id(20),of_u(1),of_u(32),of_yes()),of_u(4),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+
+example "OF128-173: create recovery phase 0 new False" {
+    assert(of_recover_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),bvconst(0,8),of_no(),of_yes(),of_yes(),of_reopened(of_create_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-174: create recovery phase 3 new False" {
+    assert(of_recover_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),bvconst(3,8),of_no(),of_yes(),of_yes(),of_reopened(of_create_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))))
+}
+
+example "OF128-175: create recovery phase 3 new True" {
+    assert(of_recover_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),bvconst(3,8),of_yes(),of_yes(),of_yes(),of_reopened(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()))))
+}
+
+example "OF128-176: create recovery phase 4 new True" {
+    assert(of_recover_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),bvconst(4,8),of_yes(),of_yes(),of_yes(),of_reopened(of_create(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(4),of_u(90),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes()))))
+}
+
+example "OF128-177: failed create retains stage metadata reservation" {
+    assert(of_s_held(of_create_staged(OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(0),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(1),of_u(2),of_u(5),of_u(6),of_u(10),of_u(11),of_u(12),of_u(7),of_u(0),of_u(7),of_no()),of_u(0),of_u(4096),of_u(0),of_u(100),of_no(),cf_id(77)),OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072))))=of_u(4096))
+}
+

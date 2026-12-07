@@ -15,7 +15,7 @@ Merge to main is confirmed by the developer.
 
 The TC127 follow-up reviewed the current TC-6 and TC126 merge-status references
 throughout the Markdown documents, including directory READMEs. TC126 is merged;
-TC127 has passed formal/native and laptop Rust acceptance; merge is not yet confirmed. Historical test counts
+TC127 has passed formal/native and laptop Rust acceptance; merge to main is confirmed by the developer. Historical test counts
 retain their original scope.
 
 ## Corrections
@@ -24,7 +24,7 @@ retain their original scope.
 |---|---|
 | Root `README.md`, `ARCHITECTURE.md`, `DESIGN_NOTES.md` | TC125 is accepted and merged. Repaired C5 passed in 112.94s; full release suite passed 2,236/0/22 in 290.08s. TC126 storage profiles have now passed laptop Rust acceptance; merge to main is confirmed by the developer. |
 | `docs/ACCEPTANCE.md` | Current TC125 table records the successful rerun and merge. The initial owner-limit failure remains a historical diagnostic record. TC126 has a separate delivery/acceptance table. |
-| `docs/C_COMPILER_CONVERGENCE.md`, `userspace/README.md`, `userspace/system/compiler/README.md` | Unary minus is accepted; storage configuration is implemented, not merely the next proposed task. TC127 now implements scalar TC-6 comparisons, with laptop Rust acceptance passed; merge is not yet confirmed. Broader stack/frame/local configuration remains open. |
+| `docs/C_COMPILER_CONVERGENCE.md`, `userspace/README.md`, `userspace/system/compiler/README.md` | Unary minus is accepted; storage configuration is implemented, not merely the next proposed task. TC127 now implements scalar TC-6 comparisons, with laptop Rust acceptance passed; merge to main is confirmed by the developer. Broader stack/frame/local configuration remains open. |
 | `KEYCLOAK_DEPLOYMENT.md` | Removed the stale claim that actual public enrollment/boot remained untested after the lab upgrade. Subsequent SU116/HB117 passed; instance-02 must not be enrolled again. |
 | Historical architecture/design sections | Marked old pointer-ABI, local-frame initialization, AR110 launch/restart and TC124 diagnostic/merge claims as superseded by their later accepted refinements. Distinguished reference hosted boot from production registration and native boot. |
 | `PERFORMANCE.md` | Functional HB117 acceptance has passed; connected-boot profiling still lacks new measurements. Functional test duration is not boot latency. |
@@ -34,7 +34,7 @@ retain their original scope.
 
 | Item | Why its pending/unimplemented status remains |
 |---|---|
-| TC127 / TC-6 commit, PR and merge | Formal/native, real guest/service and full suite (2,250/0/24) passed. Merge has not yet been confirmed. |
+| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with Rust acceptance pending. Guest C binding, truncate/unlink and published-version reclamation remain open. |
 | Complete C data model, standard library and ISO convergence | Scalar comparisons do not close these language/library gaps. Protected-data restrictions remain mandatory; pointer ordering is still unsupported. |
 | Coherent stack, call-depth, live-local and bootstrap-local profiles | TC126 only configures accounted storage. Trace/registry settings already exist but do not configure every resource. |
 | Explicit retained-artifact retirement and durable build-cache lifecycle | Larger ceilings are finite. TC126 does not evict receipts or add a retirement policy. |
@@ -68,3 +68,13 @@ executables, instance-02 enrollment/provider/issuer/Keycloak state, retired
 selections and failed/successful run journals remain preserved. Documentation
 changes do not authorize another enrollment, an uncertain retry or an installed
 runtime replacement. Keycloak administration remains an external operator task.
+
+## 2026-12-07 follow-up
+
+TC127 is now merged by developer confirmation. [OF128](ORDINARY_FILES.md) adds
+ordinary-file Kleis contracts and a durable compiler-output reuse/gap review.
+Its 177 positive and 177 hostile checks passed, along with 31 gate-runner checks
+and selected existing-contract regressions; the developer confirmed the formal
+gate passed on the laptop. OF128-R1 now supplies a host Rust backend and separate-process
+lifecycle witness, with Rust acceptance pending. Guest C file APIs, shell file
+workflows and trust-anchor-authenticated remote sessions remain unimplemented.

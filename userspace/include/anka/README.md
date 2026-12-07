@@ -49,3 +49,13 @@ constitute whole-machine boot acceptance.
 The current hosted boot integration and remaining acceptance are tracked in
 [the complete boot path](../../../SETUP.md#hosted-boot-critical-path);
 this directory does not supply enrollment or boot authority.
+
+## OF128 ordinary files: host backend before guest binding
+
+[The durable-storage review and file contracts](../../../docs/ORDINARY_FILES.md) define the proposed
+minimal protected file operations. Existing upload/download probes transfer
+compiler artifacts; they are not a general file API. Ordinary contents are plain
+bytes, while metadata and protected live handles remain separate. No new C header or
+library function is supplied. OF128-R1 now implements a separate host-side Rust
+backend and lifecycle witness; it has not yet passed laptop Rust acceptance.
+The next guest binding must enforce protected buffers and anchor-derived authority.

@@ -6,8 +6,56 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="ordinary-files"></a>
+## OF128 ordinary files — formal accepted; R1 host runtime awaits laptop acceptance
+
+The developer confirmed TC127 merged to main. The new [review and specification](ORDINARY_FILES.md)
+traces durable compiler output through AS110/CS110/AR110/SR110 and identifies the
+ordinary-file additions. Existing immutable compiler publication and separate
+execution admission are unchanged.
+
+| Evidence | Result |
+|---|---|
+| Actual OF128 Kleis/Z3 | 177 positive witnesses passed; 177/177 hostile assertions explicitly disproved |
+| Gate-runner regressions | 31 passed; exclusive selector, exact default registration and rejection of unknown/incomplete proof output |
+| Scope | Create, scoped lookup/open, read/EOF, bounded write, seek, shrink/truncate, sync, close, unlink, accounting/reclaim, exact retry and recovery in a single-entry/single-handle model |
+| Reused-contract regressions | D110 51 positives / 45 hostile disproofs; TC126 39/39; CF119 data model 37/37, value copy 41/41 and ABI 29/29 all passed |
+| OF128-R1 host Rust implementation | Codec, private durable backend, opaque handles, COW writes, recovery and lifecycle command supplied; not compiled or executed here |
+| R1 regression coverage supplied | 18 focused unit tests and four real-binary subprocess checks; laptop execution pending |
+| Guest C binding / production evidence adapter | Unimplemented; lab witness explicitly uses synthetic authority |
+| Installed identities, selections and boot state | Untouched |
+
+The gate uses an existing supplied Kleis executable; no Rust compiler was run.
+The newer supplied executable handled the nested records (SHA-256
+`1c4af4ced450f5df7a71e43d5d1bba707a40680def583e05250e7eadf74bef0a`). An older local executable
+could not verify them; its unknown/error output was correctly rejected, not counted
+as a hostile disproof. This is a model-level result, not verification of a future
+codec, backend, guest ABI, cryptographic provider or concurrent filesystem.
+Trusted evidence/custody/byte-validation/physical-deletion inputs are explicit
+refinement obligations described in the review.
+
+```bash
+bash scripts/check-anka110-ordinary-files.sh
+```
+
+The script runs Python gate checks and `--only-ordinary-files`; it has no `--rust`
+mode and contacts no service. The developer subsequently reported this formal gate
+passed on the laptop. R1 adds a separate runtime gate:
+
+```bash
+bash scripts/check-anka110-ordinary-files-runtime.sh --rust &&
+CARGO_TARGET_DIR="$PWD/target/ordinary-files-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+R1 preparation reran the 177 positive / 177 hostile Kleis pair and all 31 Python gate regressions and checked shell/Python syntax,
+parsed all changed Rust sources with a syntax parser, and checked patch whitespace. Rust builds/tests and the real-binary witness were not run.
+The failure-point tests model interruptions; they are not a physical power-loss
+experiment. No full OF128-to-Rust refinement proof is claimed. Prior TC127 Rust
+acceptance is not R1 evidence. OF128 commit/PR/merge have not been confirmed.
+
 <a id="compiler-comparisons"></a>
-## TC127 / TC-6 comparisons — laptop accepted; merge not yet confirmed
+## TC127 / TC-6 comparisons — laptop accepted; merged to main by developer confirmation
 
 
 TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
@@ -30,7 +78,7 @@ No protected pointer metadata is converted or compared as an address.
 | Stage-3 raw/protected and actual ABI-2 service witnesses | Passed: p107 covers Stage-3; the explicitly selected TC127 service passed in 82.79s |
 | Existing default C5 / larger-profile TC126 service regressions | Explicitly passed on this candidate: 132.92s / 92.10s |
 | Full release library suite | Passed: 2,250 passed, zero failed, 24 ignored (324.07s) |
-| Commit / PR / merge | Not yet confirmed |
+| Commit / PR / merge | Developer confirmed TC127 merged to main |
 
 The native checks are host-compiled diagnostic execution, not Fabric execution.
 The Kleis predicates model scalar semantics, lexer selection, lowering, type and
@@ -467,7 +515,7 @@ Run `bash scripts/check-anka110-short-circuit.sh --rust`, then the full release
 library suite with `CARGO_TARGET_DIR="$PWD/target/compiler-logical-build"`.
 Preserve the installed hosted binaries and earlier accepted/failed-run journals.
 TC-2 is closed within its documented profile; merge to main is confirmed by the developer.
-TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 / TC-5 is accepted and merged; TC127 / TC-6 is implemented, with formal/native and laptop Rust acceptance passed; merge is not yet confirmed.
+TC-3 is accepted and merged by developer confirmation. TC124 / TC-4 is accepted and merged. TC125 / TC-5 is accepted and merged; TC127 / TC-6 is implemented, with formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.
 
 ### First TC122 laptop run: frame-pressure failure retained
 
