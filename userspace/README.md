@@ -193,5 +193,12 @@ minimal protected file operations. Existing upload/download probes transfer
 compiler artifacts; they are not a general file API. Ordinary contents are plain
 bytes, while metadata and protected live handles remain separate. No new C header or
 library function is supplied. OF128-R1 now implements a separate host-side Rust
-backend and lifecycle witness; it has not yet passed laptop Rust acceptance.
+backend and lifecycle witness; laptop Rust acceptance and the retained
+fresh-process demonstration passed. OF128 merge to main is confirmed by the developer.
 The next guest binding must enforce protected buffers and anchor-derived authority.
+
+[The ordinary-file roadmap](../docs/ORDINARY_FILES_ROADMAP.md) prioritizes concurrency
+and lifetime contracts, the protected guest file interface and shared bounded
+reader/writer helpers. Initial clients are `cat`, `wc`, literal-search `grep`,
+`head` and `tail`. File following and thread sharing need separate explicit
+semantics; no tool, guest C binding or thread support is implemented by this note.

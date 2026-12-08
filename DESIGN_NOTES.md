@@ -21806,7 +21806,11 @@ Rust backend, canonical durable metadata, immutable plain-byte payload versions,
 current-evidence checks and live opaque handles. A command demonstrates exclusive
 create, write, close, reopen and read; a second command invocation reads the same
 file in a fresh process. This is explicit synthetic lab authority, not guest C
-execution or an installed trust-anchor integration. Rust acceptance is pending.
+execution or an installed trust-anchor integration. Laptop Rust acceptance passed:
+18 focused tests, 16 D110 regressions, four subprocess checks and 2,268 full-suite
+passes (zero failures, 24 ignored). The retained lifecycle demo and fresh-process
+read passed with revision 2, 36 bytes and 53,248 charged owner bytes. Merge to main is
+confirmed by the developer.
 
 Mutation reservations are durable before payload creation. Publication switches
 the settled head. Recovery deletes an unselected private stage before durably
@@ -21819,3 +21823,30 @@ See [implementation, test commands and Zanzibar comparison](docs/ORDINARY_FILES.
 The comparison identifies a future authorization-provider boundary, not a new
 dependency: distributed policy freshness would need its own Kleis refinement and
 content-version binding. It cannot replace Fabric capability checks.
+
+
+## Ordinary-file priorities: concurrent clients, tools and future threads (2026-12-07)
+
+OF128-R1 is accepted and merged by developer confirmation. The next task is a
+Kleis packet for multiple handles, independent cursors/positioned reads, stable
+snapshot readers, serialized expected-revision publication, explicit delegation,
+close/cancellation with in-flight I/O, and charged pin/reclamation lifetimes.
+The current runtime remains exclusive and host-local; its fresh-process witness
+was sequential. Fat pointers and generations do not themselves provide race-free
+cursors, conflict resolution or transaction isolation.
+
+[The prioritized roadmap](docs/ORDINARY_FILES_ROADMAP.md) specifies the next
+acceptance gates. Implement bounded concurrency and reclamation before the guest
+C bridge; then use small file tools to drive practical library behavior. Ordinary
+search reads a snapshot; a follower requires distinct version-change semantics.
+An append must select EOF atomically with publication. Thread identities and
+protected I/O custody are contract concerns now; a thread runtime is separate work.
+
+Whole-file copying/checksumming, per-operation durable accounting and retained old
+versions are explicit R1 scaling costs. Measure them before page/extent storage,
+caching or batching. Preserve durability, revocation and quota semantics during
+optimization. Transactions and remote storage need additional contracts; no
+database, distributed filesystem or SSH implementation is selected by this plan.
+
+This change documents discussion and priorities only. It runs no Rust builds or
+tests and changes no identities, provider state, installed selection or boot grant.

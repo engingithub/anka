@@ -8,7 +8,15 @@ backend and lifecycle witness on the durable compiler-output foundation. Plain
 payloads, canonical head metadata and opaque live handles remain separate.
 [The contracts, runtime scope and Zanzibar comparison](docs/ORDINARY_FILES.md)
 distinguish this single-file backend from the still-unimplemented guest C binding.
-Rust compilation and runtime acceptance remain pending on the laptop.
+Laptop acceptance passed: 18 R1 tests, 16 D110 backend regressions, four real-binary
+checks and the full release suite (2,268 passed, zero failed, 24 ignored). The
+retained lifecycle and fresh-process read also passed. OF128 merge to main is confirmed by the developer.
+
+The [ordinary-file roadmap](docs/ORDINARY_FILES_ROADMAP.md) separates authority,
+synchronization and lifetime. Proposed snapshot readers retain content versions,
+not revoked authority. Multiple handles, in-flight I/O, future thread delegation
+and pin-aware reclamation require new Kleis contracts; none is implied by R1's
+single-owner backend. Small guest tools will drive the following C interface.
 
 TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
 signed 64-bit `int` model and zero-extended `char` promotion produce an `int`

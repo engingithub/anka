@@ -1,0 +1,233 @@
+# Ordinary files: concurrency, guest tools and development priorities
+
+Recorded 2026-12-07 after the developer confirmed OF128 merged to main.
+This document records the discussion and orders future work. It changes no runtime,
+ABI, authority, installed selection or on-disk format. All milestones below are
+planned; their contracts and implementations have not yet passed acceptance.
+
+## Accepted starting point
+
+[OF128-R1](ORDINARY_FILES.md) is a host-local Rust ordinary-byte service with one
+backend owner, one file and one open handle. A second backend opener receives
+`BackendBusy`; a second handle receives `Conflict`. The lifecycle and fresh-process
+read were sequential, not concurrent. Ordinary-file networking and guest C file
+bindings are not implemented. The demo uses explicit synthetic lab authority.
+
+Laptop evidence: 177 positive / 177 hostile Kleis checks, 31 gate-runner tests,
+18 R1 unit tests, 16 D110 backend regressions, four subprocess checks, and a full
+release suite with 2,268 passed, zero failed and 24 ignored. The retained lifecycle
+and fresh-process read returned the same identity, revision 2, 36 bytes and 53,248
+charged owner bytes. These overlapping counts are not additive. See
+[acceptance](ACCEPTANCE.md#ordinary-files).
+
+R1 copies the previous payload for each write, scans the selected payload for
+checksum verification on reads, durably updates work accounting, and retains old
+published versions. It is a correctness foundation, not a database-throughput
+result. Increasing an allowance does not solve repeated copying or reclamation.
+
+## Priority order and completion gates
+
+Priority numbers identify the order of work in this roadmap, not new accepted
+phase numbers. Extend Kleis first, then implement and obtain laptop evidence.
+Performance baselines begin with the early milestones; optimization follows
+measurements and does not defer correctness requirements.
+
+| Priority | Deliverable | Why now / completion gate |
+|---|---|---|
+| 0 — next task | Kleis contracts for multiple handles, execution contexts, snapshot pins, position-independent reads, serialized publication, close/in-flight I/O and reclamation | Removes the single-handle assumption without leaving thread sharing implicit. Positive and hostile cases must cover the invariants listed below. No runtime or threads in this packet. |
+| 1 | Bounded local service implementing those contracts: independent handles, snapshot readers, one publication lane and safe retired-version reclamation | Two clients can read while a writer publishes; stale writes conflict; old bytes remain available only to authorized pinned readers; reclamation waits for pins and I/O. Show exact recovery and accounting. The service retains exclusive ownership of backend files. |
+| 2 | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | Run the lifecycle in actual guest C, then multiple guest clients. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
+| 3 | Small guest tools: `cat`, `wc`, literal-search `grep`, then `head` and `tail` | Exercise real file capabilities, bounded scanning, EOF, cancellation and output backpressure. Use a named, tested behavior subset; no implicit POSIX or full regular-expression claim. |
+| 4 | Useful namespace/editing workflow: multiple files, scoped lookup/create/stat/enumeration, explicit truncation/unlink, atomic append, change observation and source-revision freezing | Enables logs, editing and compiler/shell workflows. `tail -f` requires append/rewrite/replacement semantics and bounded observation. Freezing source must preserve the identity of earlier compiled artifacts. Split into smaller contract-led slices. |
+| 5 | Measured storage scaling: page/extent versions, integrity-aware caching, bounded batching and durable accounting reservations | Small operations should not require whole-file copies/scans or an unbounded queue. Demonstrate crash safety, revocation and quota preservation before reporting performance gains. Revisit format migration explicitly. |
+| 6 | Database prerequisites: multi-page atomic transactions, recovery log or equivalent publication, isolation and conflict policy | Individual file writes are not a transaction. Demonstrate atomic data/index updates, rollback/recovery and conflicting transactions before claiming database readiness. No database port is selected. |
+| 7 | Remote file/session integration and distributed policy freshness | Choose storage placement and protocol only after local semantics are stable. Require trust-anchor identity, authenticated scoped requests, replay/uncertain-result handling, consistency and network backpressure. SSH is a separate transport/session integration. |
+
+Thread-aware semantics are a priority-0 requirement. A thread scheduler, memory
+model and runtime thread implementation remain separate system work. Local guest
+requests can first be processed through a serialized service loop. No milestone
+requires introducing unsynchronized access to the backend files.
+
+The first tool wave can operate on explicitly supplied single-file capabilities;
+multiple directories, recursive search and sophisticated shell syntax are not
+prerequisites. Implement only compiler/library prerequisites shown to be necessary
+by those small programs. The broader C data-model/conformance roadmap remains open.
+
+## Concurrency semantics to specify first
+
+These are proposed defaults for the next Kleis contracts, not current R1 behavior.
+
+| Operation or race | Proposed contract |
+|---|---|
+| Independent opens | Each handle has its own rights, cursor and pinned content version. |
+| Reader versus publication | Existing reader retains a consistent snapshot; a later open selects the new head. Refresh/reopen is explicit. |
+| Two writers starting at revision 10 | At most one publishes revision 11 under the expected-head check. The other receives a conflict; no silent merge, automatic overwrite or blind retry. |
+| Position-independent read | Read an explicit bounded range of the selected version without modifying a shared cursor. `read_at` is an interface concept, not a frozen C signature. |
+| Shared sequential cursor | If explicit handle sharing is supported, serialize each sequential operation through its progress commit; advance by actual successful transfer. Otherwise reject unsupported sharing. |
+| Close versus admitted I/O | Closing invalidates that handle for new admissions. Previously admitted work retains its pins/buffer obligations until completed or cancelled under explicit authority rules. Close is not evidence of payload deletion or a quota refund. |
+| Revocation versus read/commit | Specify check, publication and disclosure ordering. A snapshot does not freeze authorization. Already disclosed bytes cannot be recalled. |
+| Refresh versus an operation | Change the handle's selected version only at a defined boundary; never splice bytes from two revisions into one read. |
+| Crash/restart | Invalidate old live handles/operation tokens, preserve committed heads and charged obligations, and recover uncertain writes by exact outcome observation. |
+| Retired-version deletion | Require an unselected retired version with no snapshot pins, admitted I/O or other retained references; refund once, only after confirmed physical deletion. |
+
+A read of one file revision is not a snapshot transaction across several files.
+Similarly, `write_at` would remove a cursor race but would not resolve overlapping
+writes or expected-revision conflicts. Disjoint writes do not automatically merge.
+
+Keep one authoritative backend owner. Multiple clients should call that service;
+they must not bypass it by opening the physical payload files independently. A host
+advisory lock is an implementation aid under the existing trusted-host assumptions,
+not the guest's access-control mechanism or a distributed locking protocol.
+
+## Threads: authority, synchronization and lifetime
+
+A process may eventually host several execution contexts issuing operations at
+once. Shared address space does not establish identical delegated rights. Model
+these identities and lifetimes separately before choosing concrete ABI fields:
+
+- Trust-anchor principal and owning process incarnation.
+- Issuing execution context, including a future thread incarnation.
+- Service session, live handle generation and any explicitly shared open state.
+- Selected object incarnation, content revision and retained snapshot pin.
+- Admitted operation identity, buffer custody and cancellation/completion state.
+
+Fat pointers and generation epochs enforce important access and lifetime rules;
+they do not alone serialize updates, prevent lost updates or provide transaction
+isolation. The file service must also define operation ordering and publication.
+
+Prefer independent handles or explicit-offset I/O initially. If duplication or
+sharing is later supported, specify whether cursors are shared, which rights may
+be attenuated, who can close each handle, and which final reference triggers
+cleanup. Do not infer these answers from a Unix descriptor analogy.
+
+Every outstanding I/O operation needs protected buffer custody. Prevent conflicting
+mutation/reclamation of source bytes during a write and conflicting use of a read
+destination during transfer. A generation check at admission alone is insufficient
+if another execution context can mutate or free memory before completion. The
+contract must define borrowing, pinning or an equivalent enforced exclusion rule.
+
+The proposed close policy does not grant admitted operations unconditional
+permission to disclose or commit. They remain subject to the chosen revocation
+ordering. Cancellation must distinguish no effect, committed effect and uncertain
+outcome. A cancelled or lost reply does not authorize resubmitting a write. Process
+exit must retain cleanup obligations until operations and pins are actually settled.
+
+## Tools as file-API clients
+
+Tools receive explicit input-file capabilities, output capabilities and resource
+allowances. A pathname is a name-resolution request within an authorized namespace,
+not access authority. Standard input/output, redirection and pipes need explicit
+bindings; none should become an ambient filesystem or execution grant.
+
+| Tool | Initial behavior to implement | Boundary cases for acceptance |
+|---|---|---|
+| `cat` | Stream a stable version in bounded chunks | Empty/binary files, short reads, partial output, denied read, cancellation and downstream blockage |
+| `wc` | Initially report byte and newline counts over a stable version; define any later word/text mode separately | Embedded NUL, chunk boundaries, missing final newline and large inputs without whole-file allocation |
+| `grep` | Literal byte-pattern search over a stable version, with explicit bounded pattern/output policy | Matches spanning chunks, long lines, final unterminated line, binary bytes, no matches and output errors |
+| `head` | Stop after the selected byte/line prefix and release the handle | Zero count, early EOF, very long lines and prompt cleanup |
+| `tail` | Pin a version, obtain its length and read its final bytes/lines | Empty/short files, backward chunk boundaries and no implicit change to another reader's cursor |
+| `tail -f` | Later: observe changes with a bounded wait/subscription and explicit follow policy | Append, rewrite, truncation, rebinding, missed events, disconnect, revocation and slow consumers |
+
+Provide reusable protected byte-reader, byte-writer and incremental line-scanner
+helpers. A line may exceed the I/O window; do not assume one read equals one line
+or that a file is NUL-terminated text. Long-line reporting must have a bounded,
+documented streaming/spooling/error policy. Storage bytes have no mandatory
+encoding; Unicode, locale behavior and full regex syntax are separate features.
+
+`grep` should search one revision by default and may report that revision with
+results. It must not accidentally combine old and new content. A `tail` interface
+may support positioned reads before the backend can make them efficient: today's
+whole-payload checksum scan would still cost O(file length). State this limitation
+until page integrity and caching are implemented and measured.
+
+### Following a changing file
+
+EOF is an observation about a particular version, not a permanent end of a stream.
+A follower needs a way to observe new publications without an unbounded polling
+loop. Notifications are hints unless the protocol guarantees otherwise; correlate
+with durable revision information and detect gaps.
+
+Following the object keeps the original identity. Following the name can encounter
+a different object after replacement and requires fresh name-resolution and access
+authorization. These are different modes, not interchangeable implementation details.
+On truncation or rewrite, select and document whether to restart, notify or stop.
+Do not claim append merely because the new file is longer: old prefix bytes might
+have changed. Explicit atomic append can provide provenance for that decision;
+otherwise validate the prefix or conservatively report a rewrite/gap.
+
+Atomic append must select EOF and publish under the same serialization contract;
+`seek(EOF)` followed by `write` is not sufficient. Specify all-or-fail behavior for
+a bounded append record and how exact outcomes are observed after lost replies.
+A slow follower cannot pin every old version forever. Charge retained versions and
+buffers, bound its backlog, and provide explicit gap/backpressure/termination
+behavior rather than silently dropping bytes or exhausting another owner's quota.
+
+## Performance, databases and network placement
+
+Measure bytes read/copied/written, bytes scanned for integrity, metadata commits,
+durability barriers, retained/staged bytes, cache hit rate, queue depth and operation
+latency. Measure these across file sizes, update sizes, reader counts, long-lived
+snapshots and revocation/recovery cases. Remote stages additionally measure round
+trips and wire bytes. No throughput figures have been established by R1 acceptance.
+
+An eventual extent/page design can share unchanged content across versions. That
+requires exact reference accounting, integrity bindings and recovery; it is not
+merely replacing a copy loop. Reclamation must respect snapshots and in-flight I/O.
+Caching must bind file incarnation and revision and still enforce current access
+on new disclosure. No raw protected-pointer values belong in persisted payloads.
+
+Batching/group commit may amortize persistence costs, but durable success remains
+conditional on the required barriers. Work-accounting optimizations may pre-reserve
+bounded batches durably; restart must conservatively retain or account for their
+consumption rather than refill a budget. Do not remove durable accounting simply
+to make reads faster. Queue, cache, pin and I/O allowances need explicit admission
+and fair backpressure; larger static limits alone do not prevent saturation.
+
+Keep database transaction semantics above the byte-file contract. Updating an index
+and its data must be atomic at the chosen transaction level, not merely a sequence
+of separately durable file writes. Later contracts must address isolation, write
+conflicts, logging/checkpointing or an equivalent commit mechanism, and recovery.
+
+Networking is a placement decision, not a requirement that each byte operation
+becomes a remote call. A database service near its storage could receive queries
+or transactions instead of exporting every page access. Remote file access remains
+a distinct useful interface with its own consistency and failure contracts. Neither
+is implemented by R1, and neither permits unlimited buffering or automatic retries.
+
+Distributed authorization freshness, service/storage placement and login remain
+separate concerns. A Zanzibar-style provider could support policy decisions, but
+must not replace Fabric enforcement. Any cached authority or lease needs an explicit
+revocation/partition contract; immediate revocation cannot simply be assumed during
+loss of communication. Remote sessions authenticate through the configured trust
+anchor. Independent SSH keys, paths or relation tuples do not establish Anka identity.
+
+## Next Kleis packet: required witnesses
+
+The next deliverable is formal specification, gate registration and documentation
+for priority 0, not another host-only success demo or a thread implementation.
+Start with a bounded model of one file, two handles and two execution contexts,
+with a bounded admitted-operation set and one serialized publication lane. This
+is enough to expose the first sharing races without claiming a concurrent
+multi-file filesystem. Include positive cases and explicit hostile disproofs for:
+
+1. Independent handles/cursors and consistent snapshots across a head publication.
+2. Exact owner, execution-context delegation, service epoch and generation binding.
+3. Conflicting writers: one publication wins, the losing request cannot overwrite.
+4. Bounded positioned reads and protected plain-byte buffer custody through completion.
+5. Close, cancellation, process exit and revocation at admission/commit/disclosure cuts.
+6. Snapshot pin accounting; exhaustion from slow readers; no reclamation while pinned.
+7. Deletion/refund interruption, restart fencing and no budget/identifier reuse.
+8. No authority from names, content versions, cached bytes or guessed handle selectors.
+9. Framing of unrelated file/owner state and bounded admission/backpressure.
+
+Use the accepted R1 contracts as a baseline. Do not silently reinterpret their
+single-handle proof as a multi-client proof. Define explicit linearization points
+and the supported ordering model; select fairness/liveness claims only with their
+necessary scheduler assumptions. Future thread memory-ordering requirements need
+their own refinement beyond an abstract interleaving model.
+
+Rust builds and runtime tests remain laptop-run. Subsequent implementation must
+supply adversarial interleaving/recovery tests and actual guest evidence. Existing
+identities, installation selections, provider journals and accepted boot state
+remain preserved. This roadmap authorizes no live enrollment, boot or Keycloak
+administration operation.

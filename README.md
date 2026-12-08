@@ -180,9 +180,16 @@ zero failed, 22 ignored).
 [TC127 / TC-6 scalar comparisons](docs/ACCEPTANCE.md#compiler-comparisons) are accepted and merged.
 [OF128 ordinary byte files](docs/ORDINARY_FILES.md) passed the laptop formal gate.
 OF128-R1 now supplies a host-side Rust service and create/write/close/reopen/read
-witness, including a second-process read. Rust acceptance awaits the laptop run;
-guest C bindings remain unimplemented. The document also compares these boundaries
+witness, including a second-process read. Laptop acceptance passed: 18 focused
+tests, 16 D110 regressions, four subprocess checks and the full suite (2,268 passed,
+zero failed, 24 ignored). The retained lifecycle demo passed as well. OF128 merge
+to main is confirmed by the developer; guest C bindings remain unimplemented. The document also compares these boundaries
 with Google Zanzibar.
+The [ordinary-file priorities](docs/ORDINARY_FILES_ROADMAP.md) now place concurrency
+and lifetime contracts first, then multiple handles/reclamation, protected guest
+C access and small tools (`cat`, `wc`, literal-search `grep`, `head`, `tail`).
+Thread-aware semantics are planned before a thread runtime; database and remote
+file semantics remain later milestones.
 The preceding [TC126 configurable storage profiles](docs/COMPILER_STORAGE_PROFILES.md) are accepted and merged.
 `anka rebuild --storage-profile FILE` pins finite storage ceilings for a new
 service. Laptop acceptance passed: 39/39 formal, 27 runner checks, the production

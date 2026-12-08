@@ -7,7 +7,7 @@ Historical counts describe their named source revision and run; overlapping chec
 are not additive. A documentation update does not rerun tests or establish a merge.
 
 <a id="ordinary-files"></a>
-## OF128 ordinary files — formal accepted; R1 host runtime awaits laptop acceptance
+## OF128 ordinary files — R1 laptop accepted and merged
 
 The developer confirmed TC127 merged to main. The new [review and specification](ORDINARY_FILES.md)
 traces durable compiler output through AS110/CS110/AR110/SR110 and identifies the
@@ -20,12 +20,16 @@ execution admission are unchanged.
 | Gate-runner regressions | 31 passed; exclusive selector, exact default registration and rejection of unknown/incomplete proof output |
 | Scope | Create, scoped lookup/open, read/EOF, bounded write, seek, shrink/truncate, sync, close, unlink, accounting/reclaim, exact retry and recovery in a single-entry/single-handle model |
 | Reused-contract regressions | D110 51 positives / 45 hostile disproofs; TC126 39/39; CF119 data model 37/37, value copy 41/41 and ABI 29/29 all passed |
-| OF128-R1 host Rust implementation | Codec, private durable backend, opaque handles, COW writes, recovery and lifecycle command supplied; not compiled or executed here |
-| R1 regression coverage supplied | 18 focused unit tests and four real-binary subprocess checks; laptop execution pending |
+| OF128-R1 host Rust implementation | Release production build and focused runtime acceptance passed on the laptop |
+| Focused R1 unit tests | 18 passed, zero failed (2.69s) |
+| Existing D110 file backend regressions | 16 passed, zero failed (0.45s) |
+| Real-binary subprocess checks | Four passed (0.521s): lifecycle/fresh process, explicit lab authority, corruption refusal and help |
+| Full release library suite | 2,268 passed, zero failed, 24 ignored (312.56s) |
+| Retained demonstration | create/write/close/reopen/read and second-process read passed; revision 2, 36 bytes, owner charge 53,248 bytes |
 | Guest C binding / production evidence adapter | Unimplemented; lab witness explicitly uses synthetic authority |
 | Installed identities, selections and boot state | Untouched |
 
-The gate uses an existing supplied Kleis executable; no Rust compiler was run.
+The formal gate uses an existing supplied Kleis executable; it does not compile Rust.
 The newer supplied executable handled the nested records (SHA-256
 `1c4af4ced450f5df7a71e43d5d1bba707a40680def583e05250e7eadf74bef0a`). An older local executable
 could not verify them; its unknown/error output was correctly rejected, not counted
@@ -49,10 +53,21 @@ CARGO_TARGET_DIR="$PWD/target/ordinary-files-build" \
 ```
 
 R1 preparation reran the 177 positive / 177 hostile Kleis pair and all 31 Python gate regressions and checked shell/Python syntax,
-parsed all changed Rust sources with a syntax parser, and checked patch whitespace. Rust builds/tests and the real-binary witness were not run.
+parsed all changed Rust sources with a syntax parser, and checked patch whitespace.
+Rust builds/tests were subsequently run by the developer on the laptop. The
+attached `test-output-ordinary-files-runtime.txt.zip` records the successful
+focused gate, production build, full suite and retained demonstration summarized
+above. Compiler warnings remain; the log contains no failing tests. These counts
+overlap and must not be added together; 24 ignored tests were not exercised by
+the full-suite invocation.
 The failure-point tests model interruptions; they are not a physical power-loss
 experiment. No full OF128-to-Rust refinement proof is claimed. Prior TC127 Rust
-acceptance is not R1 evidence. OF128 commit/PR/merge have not been confirmed.
+acceptance is not R1 evidence. The developer subsequently confirmed OF128 merged to main.
+
+The subsequent [ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) records proposed
+process/thread concurrency, guest tools and storage priorities. It is documentation
+only: no new Kleis/runtime tests were run and no roadmap milestone is accepted by
+these R1 results. In particular, the separate-process demo was sequential.
 
 <a id="compiler-comparisons"></a>
 ## TC127 / TC-6 comparisons — laptop accepted; merged to main by developer confirmation

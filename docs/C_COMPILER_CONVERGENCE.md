@@ -222,9 +222,18 @@ already been reviewed.
 
 [OF128](ORDINARY_FILES.md) specifies a minimal protected ordinary-file service and
 records the reuse/gap review of durable compiler outputs. OF128-R1 adds a host-side
-Rust backend and lifecycle witness; laptop Rust acceptance is pending. No `stdio`,
+Rust backend and lifecycle witness; laptop Rust acceptance passed, including the
+full suite and retained fresh-process demonstration. OF128 merge to main is confirmed by the developer. No `stdio`,
 `FILE *`, POSIX descriptors, guest C header or guest file calls are implemented.
 Plain-byte file contents are separate from metadata and live handles.
 A small read/write/create/open/seek/sync/close interface should precede elaborate
 shell syntax. Truncation and unlink require explicit authority and retained-storage
 accounting; full library compatibility remains separate work.
+
+The [ordinary-file priority plan](ORDINARY_FILES_ROADMAP.md) uses small real guest
+programs to drive the protected C interface: `cat` and byte/newline `wc`, then
+literal-search `grep`, `head` and `tail`. Shared byte-reader/writer and line-scanner
+helpers must handle bounded chunks, partial progress and arbitrary file bytes.
+Full `stdio`, POSIX compatibility, regex syntax and thread support are separate
+features. The first prerequisite is the new file concurrency/lifetime contract;
+this documentation does not implement it or change the compiler.

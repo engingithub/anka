@@ -34,7 +34,7 @@ retain their original scope.
 
 | Item | Why its pending/unimplemented status remains |
 |---|---|
-| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with Rust acceptance pending. Guest C binding, truncate/unlink and published-version reclamation remain open. |
+| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. Guest C binding, truncate/unlink and published-version reclamation remain open. |
 | Complete C data model, standard library and ISO convergence | Scalar comparisons do not close these language/library gaps. Protected-data restrictions remain mandatory; pointer ordering is still unsupported. |
 | Coherent stack, call-depth, live-local and bootstrap-local profiles | TC126 only configures accounted storage. Trace/registry settings already exist but do not configure every resource. |
 | Explicit retained-artifact retirement and durable build-cache lifecycle | Larger ceilings are finite. TC126 does not evict receipts or add a retirement policy. |
@@ -76,5 +76,15 @@ ordinary-file Kleis contracts and a durable compiler-output reuse/gap review.
 Its 177 positive and 177 hostile checks passed, along with 31 gate-runner checks
 and selected existing-contract regressions; the developer confirmed the formal
 gate passed on the laptop. OF128-R1 now supplies a host Rust backend and separate-process
-lifecycle witness, with Rust acceptance pending. Guest C file APIs, shell file
+lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. Guest C file APIs, shell file
 workflows and trust-anchor-authenticated remote sessions remain unimplemented.
+
+## Ordinary-file planning update, 2026-12-07
+
+OF128-R1 is laptop accepted and merged by developer confirmation. The
+[priority roadmap](ORDINARY_FILES_ROADMAP.md) records newly discussed work:
+multiple handles, snapshot readers, serialized writers, pins/reclamation, guest C
+helpers/tools, thread-aware I/O lifetimes, append/follow, scaling and transactions.
+All roadmap milestones remain planned. No concurrency, guest file API, thread
+runtime, ordinary-file network protocol or database acceptance is added by this
+documentation update.

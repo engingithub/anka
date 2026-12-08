@@ -2,9 +2,16 @@
 
 Status, 2026-12-07: OF128 formal checks passed on the laptop (177 positive,
 177 hostile disproofs, 31 runner tests). OF128-R1 now supplies a host-side Rust
-ordinary-file service and lifecycle witness; Rust compilation and runtime
-acceptance await the laptop run. Guest C bindings and an SSH endpoint remain
+ordinary-file service and lifecycle witness; laptop compilation, focused checks,
+full-suite acceptance and the retained lifecycle demonstration passed. OF128 merge
+to main is confirmed by the developer. Guest C bindings and an SSH endpoint remain
 unimplemented. TC127 is accepted and merged by developer confirmation.
+
+The next work is ordered in [the ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md):
+concurrency/lifetime contracts, multiple handles and reclamation, protected guest
+C access, small tools, then broader namespace/logging and scaling work. It records
+process/thread races, snapshot versus follow behavior, and database/network boundaries.
+These are planned extensions, not additional R1 acceptance.
 
 ## Answer: metadata needs structure; file contents do not
 
@@ -283,8 +290,9 @@ target/ordinary-files-build/release/anka ordinary-files-demo read \
 Expected output includes `PASS create empty ordinary file`, `PASS write committed
 bytes`, `PASS close`, `PASS reopen and read exact bytes, then EOF`, followed in the
 second process by `PASS fresh-process reopen and read exact bytes, then EOF`.
-Each prints a JSON result with `guest_c:false`, `lab_authority:true`, revision 2 and
-36 bytes. This is expected output, not a recorded successful Rust run. Repeating
+The supplied laptop log records both commands passing. Each JSON result has
+`guest_c:false`, `lab_authority:true`, revision 2, 36 bytes and 53,248 charged owner
+bytes; file identity and charge remain the same across the second process. Repeating
 `exercise` against the existing directory refuses; `read` reopens existing state.
 Preserve a failed directory for diagnosis rather than rerunning a mutation.
 

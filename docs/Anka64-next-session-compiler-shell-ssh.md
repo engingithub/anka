@@ -43,3 +43,33 @@ Open a development session, edit a small program, build and run it, disconnect, 
 ## Working agreement
 
 Elaborate in the next session; no implementation requested tonight. Continue Kleis-first development, changed-files ZIP delivery and laptop-run Rust compilation/tests. Treat this note as a discussion starting point, not a commitment to every proposed feature or ordering.
+
+## Follow-up checkpoint, 2026-12-07
+
+The next-session discussion has now advanced to ordinary files. OF128 Kleis
+contracts passed, and OF128-R1's host-side Rust service passed laptop acceptance:
+create/write/close/reopen/read, a fresh-process read, focused regressions and the
+full release suite (2,268 passed, zero failed, 24 ignored). OF128 merge to main is confirmed by the developer. See [ordinary-file scope and remaining work](ORDINARY_FILES.md).
+
+Guest C file bindings, trust-anchor authorization integration, truncate/unlink,
+published-version reclamation and shell file workflows remain open. R1's explicit
+lab authority is not production login. Remote access must authenticate through the
+configured trust anchor; accepting an independent SSH key must not establish Anka
+identity. A Zanzibar-style policy provider could complement this architecture,
+but does not replace protected handles, Fabric checks or trust-anchor login.
+
+The original proposed sequence above remains a discussion seed, not a fixed
+implementation order; the accepted ordinary-file work is the current checkpoint.
+
+## Current ordinary-file priorities, 2026-12-07
+
+The [ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) supersedes the earlier
+proposed ordering for this part of the project. Start with process/thread-aware
+concurrency and lifetime contracts, implement bounded multiple handles with
+snapshot readers and safe reclamation, then connect protected guest C access.
+Use `cat`, `wc`, literal-search `grep`, `head` and `tail` as initial clients.
+
+File following needs explicit append/truncate/replacement semantics; thread
+sharing needs cursor, delegation and in-flight buffer rules. Neither threads nor
+remote storage are prerequisites for the first tools. Efficient page storage,
+database transactions and remote sessions remain later distinct milestones.
