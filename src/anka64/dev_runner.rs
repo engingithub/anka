@@ -206,6 +206,16 @@ pub(crate) fn run_registered_c_application_with_config(
     execute_prepared_run(fabric,placement,prepared,config,None,true,false)
 }
 
+/// Explicit file delegation to the exact new protected child before its first instruction.
+pub(crate) fn run_c_application_with_files(registry:&DevelopmentArtifactRegistry,
+    authority:Option<&DeveloperExecutionAuthority>,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
+    binding:super::os::guest_files::Binding)->Result<DevelopmentRunReport,DevelopmentRunError> {
+    let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
+    let config=DevelopmentRunConfig::default();
+    let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(binding))
+}
+
 /// Shared-service runner, selected only after parent-ledger admission.
 pub(crate) fn run_accounted_c_application(
     registry:&DevelopmentArtifactRegistry,authority:&DeveloperExecutionAuthority,
@@ -560,7 +570,7 @@ fn execute_prepared_run_transport(fabric:&mut Fabric,placement:&mut PhysicalPlac
     bounded:bool,stream:Option<OrderedStream<'_>>,
     select:Option<super::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>)
     ->Result<DevelopmentRunReport,DevelopmentRunError> {
-    execute_prepared_run_gated(fabric,placement,prepared,config,input,callable_entry,bounded,stream,select,None)
+    execute_prepared_run_gated(fabric,placement,prepared,config,input,callable_entry,bounded,stream,select,None,None)
 }
 
 /// The stored-image caller supplies current execution admission. No developer
@@ -571,7 +581,7 @@ pub(crate) fn run_accounted_stored_application(
     config:DevelopmentRunConfig,admit:&mut dyn FnMut()->bool,
 )->Result<DevelopmentRunReport,DevelopmentRunError> {
     let prepared=prepare_run_geometry(registry,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,Some(admit))
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,Some(admit),None)
 }
 /// RR110 bootstrap pump: current boot admission precedes the first child
 /// instruction, then the ordinary typed socket/NIC adapter runs that child.
@@ -581,13 +591,14 @@ pub(crate) fn run_accounted_stored_application_with_select(
     admit:&mut dyn FnMut()->bool,
 )->Result<DevelopmentRunReport,DevelopmentRunError> {
     let prepared=prepare_run_geometry(registry,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,Some(select),Some(admit))
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,Some(select),Some(admit),None)
 }
 fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
     prepared:PreparedRun,config:DevelopmentRunConfig,input:Option<&[u8]>,callable_entry:bool,
     bounded:bool,stream:Option<OrderedStream<'_>>,
     mut select:Option<super::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>,
-    mut admit:Option<&mut dyn FnMut()->bool>)
+    mut admit:Option<&mut dyn FnMut()->bool>,
+    mut files:Option<super::os::guest_files::Binding>)
     ->Result<DevelopmentRunReport,DevelopmentRunError> {
     let gated=admit.is_some();
     let outbound=select.is_some();
@@ -651,7 +662,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     }
     let mut input_rounds=0usize;
     let mut bridge=stream.map(socket_stream::Bridge::new);
-    if input.is_some() || bridge.is_some() || outbound || gated {
+    if input.is_some() || bridge.is_some() || outbound || gated || files.is_some() {
         // One-instruction rounds until ordinary SYS_SPAWN publishes the child.
         // The scheduler captures its process range before running the parent;
         // a newly created child cannot execute in its birth round.
@@ -693,6 +704,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
                 super::os::typed_socket::select::download::scrub(&mut kernel.byte_output);
                 std::panic::resume_unwind(payload)
             }}
+        } else if files.is_some() {target.is_some_and(|key|kernel.bind_guest_files(key,files.take().unwrap()).is_ok())
         } else if gated { true } else {target.is_some_and(|key|match (&mut bridge,input) {
             (Some(b),None)=>b.attach(&mut kernel,key).is_ok(),
             (None,Some(bytes))=>kernel.provision_process_input(key,bytes).is_ok(),

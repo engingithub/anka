@@ -210,7 +210,8 @@ word tc_sealed(void){return sealed;}
         # Eager lowering has no recursive parse call and need not stay live.
         self.assertLessEqual(frames['q47'],128)
         self.assertLess(frames['q47'],frames['qbinary'])
-        self.assertEqual(len(frames),70)  # TC124 adds qvalue and qindex.
+        self.assertEqual(len(frames),73)  # GF130 adds file parsing and nonrecursive emission helpers.
+        self.assertLessEqual(frames['qfile'],128)
 
     def test_eager_binary_helper_keeps_scalar_ops_and_type_rejections(self):
         for op,want in [(11,21),(21,10),(22,4),(31,56),(32,0),(12,3),(33,7),

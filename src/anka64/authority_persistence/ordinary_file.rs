@@ -7,6 +7,7 @@ use super::{Error, Verdict};
 use super::file_backend::{checksum, checksum_extend, dir_barrier, file_barrier, io_error, lock_file};
 use std::{fs::{self, DirBuilder, File, OpenOptions}, io::{Read, Seek, SeekFrom, Write}, path::{Path, PathBuf}};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
+pub(crate) mod snapshots;
 mod codec;
 mod backend;
 #[cfg(test)] mod tests;
@@ -92,7 +93,9 @@ pub(crate) struct OrdinaryFileStore {
     dir:PathBuf,_lock:File,binding:std::sync::Arc<()>,state:Snapshot,opened:Option<OpenHandle>,handle_high:u64,poisoned:bool,
     #[cfg(test)] cut:Option<Cut>,
 }
-fn component(name:&str)->bool {
+// Shared syntax check for the trusted guest binder and durable file services.
+// This validates one component only; it does not authorize a file operation.
+pub(crate) fn component(name:&str)->bool {
     !name.is_empty() && name.len()<=NAME_MAX && name!="." && name!=".."
         && name.bytes().all(|c|c.is_ascii_alphanumeric() || matches!(c,b'.'|b'_'|b'-'))
 }

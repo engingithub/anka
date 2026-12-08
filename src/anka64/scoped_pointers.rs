@@ -3,6 +3,7 @@
 //! no guest heap pointer is issued here.
 
 pub(crate) mod heap;
+mod opaque;
 use heap::RegistryLimits;
 
 use super::state::{Generation, ObjectId};
@@ -71,6 +72,7 @@ enum Record {
     Empty,
     Local(LocalAllocation),
     Heap(heap::HeapRecord),
+    Opaque(heap::AllocationOwner),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

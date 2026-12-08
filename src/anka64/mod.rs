@@ -92,3 +92,5 @@ pub(crate) mod hosted_boot;
 
 /// Explicit host-side ordinary-file acceptance witness, not guest execution.
 pub mod ordinary_files_demo;
+pub mod file_snapshots_demo;
+pub mod guest_files_demo;

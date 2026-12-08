@@ -64,12 +64,66 @@ implementation order; the accepted ordinary-file work is the current checkpoint.
 ## Current ordinary-file priorities, 2026-12-07
 
 The [ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) supersedes the earlier
-proposed ordering for this part of the project. Start with process/thread-aware
-concurrency and lifetime contracts, implement bounded multiple handles with
-snapshot readers and safe reclamation, then connect protected guest C access.
-Use `cat`, `wc`, literal-search `grep`, `head` and `tail` as initial clients.
+proposed ordering for this part of the project. [FS129](FILE_SNAPSHOTS.md) now
+supplies the bounded process/executor-aware concurrency and lifetime contracts,
+with laptop formal checks passed. The [FS129-R1 local service](FILE_SNAPSHOTS_RUNTIME.md)
+has passed laptop runtime acceptance. [GF130](GUEST_FILE_INTERFACE.md) now
+formalizes the guest interface and has passed the laptop formal gate.
+[GF130-R1](GUEST_FILE_RUNTIME.md) now delivers the minimal C bindings and real
+guest lifecycle, pending laptop Rust acceptance. The next sequence is: `cat`/`wc`
+with supplied file capabilities; general
+directories; then shell navigation, broader tools and redirection. Literal-search
+`grep`, `head` and `tail` follow as bounded clients; `tail -f` needs additional
+change-observation contracts.
 
 File following needs explicit append/truncate/replacement semantics; thread
 sharing needs cursor, delegation and in-flight buffer rules. Neither threads nor
 remote storage are prerequisites for the first tools. Efficient page storage,
 database transactions and remote sessions remain later distinct milestones.
+
+## Future browser console — discussion recorded, analysis deferred
+
+Engin proposed a browser-based terminal as a development path after ordinary
+files and general directories. A browser could render the console without
+requiring monitor/GPU drivers inside Anka64. This is a planning note only:
+no implementation, transport selection, frontend selection or security acceptance
+is authorized by this entry. Further analysis is deferred to a later session.
+The current file-binding tests and immediate file/tool/directory sequence continue.
+
+Candidate browser frontends include xterm.js, wterm and hterm. They supply terminal
+presentation; Anka64 still needs an authorized session service, guest process I/O
+and explicit terminal behavior. The existing bounded HTTP application is a
+foundation, not an already implemented interactive console. HTTPS/WebSocket and
+HTTP streaming with separate input requests are transport candidates to evaluate,
+not selected designs. Asset hosting and any host-side development bridge also
+remain undecided.
+
+Preserve these design requirements during later analysis:
+
+- Login must use the configured trust anchor. A browser connection or independent
+  SSH key must not establish Anka identity or unrestricted authority.
+- A session must bind the authenticated principal, installation and fresh session
+  incarnation to an explicitly authorized guest process and selected capabilities.
+  Viewing output and controlling input need deliberate permission rules.
+- Browser-visible session references must not serialize or mint protected guest
+  pointers. File/directory operations remain subject to Anka64 capability checks.
+- Define bounded input/output queues, ordering, flow control, replay handling,
+  disconnect/reconnect, expiry, revocation, child lifetime and cleanup. Reconnection
+  must not silently replay commands or revive grants.
+- Treat terminal output as untrusted. Review escape sequences, clipboard and link
+  behavior, origin isolation, cross-site requests, frontend dependencies and the
+  separation of guest-writable files from executable terminal-page assets.
+- Protected guest memory does not protect against a compromised browser issuing
+  commands within a legitimately delegated session. Record that trust boundary.
+
+When this work is scheduled, start with Kleis session/authority/lifetime contracts,
+then consider a local guest console service and an authenticated browser frontend.
+Richer terminal editing, resize/cancellation and job control follow explicit
+semantics. Browser access and future SSH should share the session authority model;
+no Bash/Zsh port, Unix PTY compatibility or remote-file protocol is selected.
+
+References for that later review:
+[xterm.js](https://github.com/xtermjs/xterm.js),
+[its security guidance](https://xtermjs.org/docs/guides/security/),
+[flow control](https://xtermjs.org/docs/guides/flowcontrol/), and
+[wterm](https://github.com/vercel-labs/wterm).

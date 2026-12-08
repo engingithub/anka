@@ -1,0 +1,52 @@
+// GF130 concrete fixtures; no runtime grant constructors.
+import "anka110_guest_files_core.kleis"
+import "anka110_file_snapshots_fixtures.kleis"
+define g_actor() : FSActor = FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes())
+
+define g_entry() : GFEntry = GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(1),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(3),of_yes())
+
+define g_memory() : GFMemory = GFMemory(of_u(1762990295541293585),of_yes())
+
+define g_read() : GFRequest = GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1))
+
+define g_write() : GFRequest = GFRequest(of_u(1),of_u(1),g_entry(),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1))
+
+define g_idle() : GFState = GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(100),of_u(8),of_no(),cf_id(999))
+
+define g_reading() : GFState = GFState(g_entry(),of_u(1),g_read(),GFRead,of_u(1),of_u(99),of_u(8),of_yes(),cf_id(999))
+
+define g_writing() : GFState = GFState(g_entry(),of_u(1),g_write(),GFWrite,of_u(1),of_u(99),of_u(8),of_yes(),cf_id(999))
+
+define g_read_done() : GFState = GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(1),of_u(99),of_u(8),of_no(),cf_id(999))
+
+define g_write_done() : GFState = GFState(g_entry(),of_u(1),g_write(),GFIdle,of_u(1),of_u(99),of_u(8),of_no(),cf_id(999))
+
+define g_read_receipt() : GFReceipt = GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes())
+
+define g_write_receipt() : GFReceipt = GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(2),of_u(1762990295541293585),of_yes(),of_yes())
+
+define g_closed() : GFState = GFState(GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(1),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(3),of_no()),of_u(1),g_read(),GFRead,of_u(1),of_u(99),of_u(8),of_yes(),cf_id(999))
+
+define g_unsettled() : GFState = GFState(g_entry(),of_u(1),g_write(),GFUnsettled,of_u(1),of_u(99),of_u(8),of_yes(),cf_id(999))
+
+define g_released() : GFState = GFState(g_entry(),of_u(1),g_write(),GFUnsettled,of_u(1),of_u(99),of_u(8),of_no(),cf_id(999))
+
+define g_before_install() : GFState = GFState(GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(0),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(0),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(3),of_no()),of_u(0),g_read(),GFIdle,of_u(0),of_u(100),of_u(8),of_no(),cf_id(999))
+
+define g_installed() : GFState = GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(99),of_u(8),of_no(),cf_id(999))
+
+define g_zero() : GFRequest = GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_u(10),of_u(0),of_u(10),of_u(1),of_u(1))
+
+define g_zero_pending() : GFState = GFState(g_entry(),of_u(1),g_zero(),GFRead,of_u(1),of_u(99),of_u(8),of_no(),cf_id(999))
+
+define g_eof() : GFRequest = GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_u(10),of_u(4),of_u(10),of_u(1),of_u(1))
+
+define g_eof_pending() : GFState = GFState(g_entry(),of_u(1),g_eof(),GFRead,of_u(1),of_u(99),of_u(8),of_no(),cf_id(999))
+
+define g_backend_read() : FSState = FSState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FSVersion(of_u(1),of_u(1),of_u(10),of_u(8192),of_u(1)),FSVersion(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0)),FSHandle(of_u(1),of_u(10),of_u(11),of_u(20),of_u(1),of_u(12),of_u(3),of_u(1),of_u(0),of_yes()),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),FSFlight(of_u(1),FSHandle(of_u(1),of_u(10),of_u(11),of_u(20),of_u(1),of_u(12),of_u(3),of_u(1),of_u(0),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_u(4),of_no(),of_yes()),FSFlight(of_u(0),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_u(0),of_no(),of_no()),FSWrite(of_u(0),of_u(0),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_u(0),of_u(0),bvconst(0,8),of_no(),of_u(0)),FSProfile(OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_u(2),of_u(2),of_u(2),of_u(4096)),of_u(12),of_u(1),of_u(1),of_u(12288),of_u(16384),of_u(98),of_no(),cf_id(999))
+
+define g_backend_write() : FSState = FSState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FSVersion(of_u(1),of_u(1),of_u(10),of_u(8192),of_u(1)),FSVersion(of_u(2),of_u(2),of_u(10),of_u(8192),of_u(2)),FSHandle(of_u(1),of_u(10),of_u(11),of_u(20),of_u(1),of_u(12),of_u(3),of_u(1),of_u(0),of_yes()),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),FSFlight(of_u(0),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_u(0),of_no(),of_no()),FSFlight(of_u(0),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_u(0),of_no(),of_no()),FSWrite(of_u(1),of_u(0),FSHandle(of_u(1),of_u(10),of_u(11),of_u(20),of_u(1),of_u(12),of_u(3),of_u(1),of_u(0),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(1),of_u(2),of_u(0),of_u(4),bvconst(0,8),of_yes(),of_u(0)),FSProfile(OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_u(2),of_u(2),of_u(2),of_u(4096)),of_u(12),of_u(1),of_u(2),of_u(20480),of_u(24576),of_u(98),of_no(),cf_id(999))
+
+define g_backend_published() : FSState = FSState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(2),of_u(10),of_u(2),of_u(9),of_yes()),FSVersion(of_u(1),of_u(1),of_u(10),of_u(8192),of_u(1)),FSVersion(of_u(2),of_u(2),of_u(10),of_u(8192),of_u(1)),FSHandle(of_u(1),of_u(10),of_u(11),of_u(20),of_u(1),of_u(12),of_u(3),of_u(2),of_u(4),of_yes()),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),FSFlight(of_u(0),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_u(0),of_no(),of_no()),FSFlight(of_u(0),FSHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_u(0),of_no(),of_no()),FSWrite(of_u(1),of_u(0),FSHandle(of_u(1),of_u(10),of_u(11),of_u(20),of_u(1),of_u(12),of_u(3),of_u(1),of_u(0),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(1),of_u(2),of_u(0),of_u(4),bvconst(4,8),of_no(),of_u(1)),FSProfile(OFLimits(of_u(16),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_u(2),of_u(2),of_u(2),of_u(4096)),of_u(12),of_u(1),of_u(2),of_u(20480),of_u(24576),of_u(98),of_no(),cf_id(999))
+
+define g_create_before() : OFState = OFState(OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(6),of_u(0),of_u(0),of_u(0),of_u(9),of_no()),OFHandle(of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_no()),of_u(4096),of_u(8192),of_u(0),of_u(100),of_no(),cf_id(999))

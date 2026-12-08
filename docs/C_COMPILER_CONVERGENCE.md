@@ -65,7 +65,7 @@ traceable requirements during the first milestone.
 | ID | Area | Current evidence and gap | Required next work |
 |---|---|---|---|
 | CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Complete translation phases, escapes, character sets, literals and required diagnostics are not established. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
-| CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted bundle inclusion exists. | Token-based expansion and rescan rules, predefined macros and standard-header resolution within authorized bundles; bounded work and precise dependencies. |
+| CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted exact-member bundle inclusion exists; angle includes and header search paths are not implemented. | Token-based expansion/rescan, predefined macros, both include forms and configurable header search within authorized bundles/directories; bounded work and precise dependencies. |
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
 | CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
 | CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
@@ -79,6 +79,24 @@ traceable requirements during the first milestone.
 | CCG-13 | Atomics, threads and special environments | Audit/planned: machine primitives are not a C memory model or library. | Determine mandatory/conditional facilities for the pinned edition; specify ordering, TLS, sharing, `volatile`, nonlocal control and any supported signals. Do not make POSIX a prerequisite. |
 | CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; TC126 adds immutable storage ceilings (laptop accepted). Stack/frame/live-local profiles remain planned. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
 | CCG-15 | C23 differences | Audit: the current subset has no complete edition-specific inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
+
+### Authorized header resolution
+
+Requested direction, 2026-12-08: support both `#include "..."` and
+`#include <...>`, with configurable include search paths. The GF130 repair uses
+the currently supported exact quoted names, such as `"/include/anka/file.h"`;
+that workaround does not remove the broader preprocessing item from the roadmap.
+
+Start with Kleis contracts for resolution within explicitly supplied source
+bundles and, once available, delegated directory capabilities. Define search
+order separately for the two forms, including the quoted form's referring-file
+location, authorized system-header roots, duplicate/shadowed names and missing
+members. Pin the selected header version/content to the build's dependencies;
+bound expansion depth and work. The spelling of a header is not an access grant:
+no implicit host-filesystem lookup or fallback outside the authorized search set.
+Cover resolution and refusal through the actual guest preprocessor in acceptance.
+This is planned work; general directories and standard library conformance remain
+separate milestones.
 
 Examples requiring special attention include general pointer-array storage,
 aggregate transport and representations of objects containing pointers. Their
@@ -235,5 +253,12 @@ programs to drive the protected C interface: `cat` and byte/newline `wc`, then
 literal-search `grep`, `head` and `tail`. Shared byte-reader/writer and line-scanner
 helpers must handle bounded chunks, partial progress and arbitrary file bytes.
 Full `stdio`, POSIX compatibility, regex syntax and thread support are separate
-features. The first prerequisite is the new file concurrency/lifetime contract;
-this documentation does not implement it or change the compiler.
+features. [FS129](FILE_SNAPSHOTS.md) now supplies the bounded file concurrency and
+lifetime contracts, with laptop formal acceptance confirmed. The
+[local Rust service](FILE_SNAPSHOTS_RUNTIME.md) passed laptop runtime acceptance.
+[GF130](GUEST_FILE_INTERFACE.md) defines the laptop-accepted guest boundary
+contracts. [GF130-R1](GUEST_FILE_RUNTIME.md) adds protected file intrinsics to
+both compiler profiles and a minimal C header; its real guest lifecycle is
+delivered, pending laptop Rust acceptance. The ordinary call ABI and protected
+data restrictions remain intact. Supplied-capability `cat`/`wc`, general
+directories and shell navigation/redirection follow.

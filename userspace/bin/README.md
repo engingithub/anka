@@ -108,3 +108,12 @@ C-application launches use a validated CALL-to-main launcher that invokes
 use `syscall(0, status, 0, 0)` to finish them. A bare `return 42` at raw entry
 would attempt RET without return authority. Called helper functions retain
 ordinary C returns. Compiler acceptance must test the selected entry contract.
+
+## GF130-R1 guest file witnesses
+
+`file_lifecycle.c` performs create → write → close → reopen → read using an
+explicitly supplied protected file scope. `file_readback.c` reads the same retained
+bytes from a fresh process. Both use `anka/file.h`, bounded byte buffers and
+ordinary `main` return. They grant no ambient pathname or directory authority.
+[Runner and laptop gate](../../docs/GUEST_FILE_RUNTIME.md); implementation is
+delivered, Rust/guest acceptance pending. `cat` and `wc` are the next tool slice.

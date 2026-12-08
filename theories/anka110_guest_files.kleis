@@ -1,0 +1,611 @@
+// GF130 positive witnesses and selected quantified laws.
+import "anka110_guest_files_fixtures.kleis"
+
+example "GF130-1: authorized backend open installs one opaque carrier" {
+    assert(gf_install(g_before_install(),g_entry(),sf_reader_a(),g_actor(),of_yes())=g_installed())
+}
+
+example "GF130-2: install rejects old carrier epoch" {
+    assert(gf_install(g_before_install(),GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(0),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(0),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(3),of_yes()),sf_reader_a(),g_actor(),of_yes())=g_before_install())
+}
+
+example "GF130-3: install rejects wrong carrier object" {
+    assert(gf_install(g_before_install(),GFEntry(OFBuffer(CPPointer(cf_id(501),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(501),of_u(1),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(3),of_yes()),sf_reader_a(),g_actor(),of_yes())=g_before_install())
+}
+
+example "GF130-4: install rejects authority amplification" {
+    assert(gf_install(g_before_install(),GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(1),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(7),of_yes()),sf_reader_a(),g_actor(),of_yes())=g_before_install())
+}
+
+example "GF130-5: install rejects unlinked backend token" {
+    assert(gf_install(g_before_install(),GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(1),of_u(16),of_no()),sf_s_file(sf_reader_a()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(3),of_yes()),sf_reader_a(),g_actor(),of_yes())=g_before_install())
+}
+
+example "GF130-6: install rejects wrong file generation" {
+    assert(gf_install(g_before_install(),GFEntry(OFBuffer(CPPointer(cf_id(500),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1)),cf_id(500),of_u(1),of_u(16),of_no()),OFFile(of_u(0),of_u(1),of_u(2),of_u(3),of_u(4),of_u(5),of_u(7),of_u(1),of_u(10),of_u(1),of_u(9),of_yes()),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(3),of_yes()),sf_reader_a(),g_actor(),of_yes())=g_before_install())
+}
+
+example "GF130-7: live slot is never silently replaced" {
+    assert(gf_install(g_idle(),g_entry(),sf_reader_a(),g_actor(),of_yes())=g_idle())
+}
+
+example "GF130-8: read admission captures the exact request" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_reading()))
+}
+
+example "GF130-9: write admission captures source custody" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_write(),of_yes(),of_yes(),of_yes()),g_writing()))
+}
+
+example "GF130-10: admission rejects unknown grant" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Unknown),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-11: admission rejects revoked grant" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-12: admission rejects expired grant" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(30),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-13: admission rejects wrong owner" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(99),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-14: admission rejects wrong process incarnation" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(99),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-15: admission rejects wrong executor" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(99),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-16: admission rejects wrong execution incarnation" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(99),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-17: admission rejects missing delegation" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_no()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-18: admission rejects wrong service epoch" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(99),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-19: admission rejects wrong anchor" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(99),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-20: admission rejects wrong installation" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(99),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-21: admission rejects wrong directory scope" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(99),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-22: admission rejects wrong policy" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(99),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-23: admission rejects missing read right" {
+    assert(gf_same(gf_admit(g_idle(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(2),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-24: admission rejects scalar selector" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFScalar(of_u(500)),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-25: admission rejects raw pointer bytes" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(CPBytes(cf_id(500))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-26: admission rejects durable reference" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(CPReference(cf_id(500),of_u(1))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-27: admission rejects forged kind" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_no(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-28: admission rejects lost custody" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_no(),of_yes()),g_idle()))
+}
+
+example "GF130-29: admission rejects unaccepted backend request" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_no()),g_idle()))
+}
+
+example "GF130-30: interior carrier cannot identify a live handle" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(CPPointer(cf_id(500),of_u(1),of_u(0),of_u(16),of_u(1),of_u(1))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-31: stale carrier generation cannot identify a live handle" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(CPPointer(cf_id(500),of_u(2),of_u(0),of_u(16),of_u(0),of_u(1))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-32: different carrier object cannot identify a live handle" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(CPPointer(cf_id(501),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1))),g_read(),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-33: request rejects zero serial" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(0),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-34: request rejects replayed serial" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(2),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-35: request rejects zero service request" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(0),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-36: request rejects unknown operation" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(9),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-37: request rejects negative count bit pattern" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_max(),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-38: request rejects window overflow" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(9),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-39: request rejects offset beyond EOF" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(11),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-40: request rejects zero version" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(0),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-41: request rejects zero revision" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(0)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-42: request rejects read-only destination" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(1)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-43: request rejects stale allocation" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-44: request rejects pointer cells" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-45: request rejects scalar destination" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPBytes(cf_id(100)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-46: request rejects short allocation" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(3),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(3),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-47: request rejects invalid pointer rights" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(7)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-48: request rejects typed destination memory" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),GFMemory(of_u(1762990295541293585),of_no()),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-49: bridge rejects zero work" {
+    assert(gf_same(gf_admit(GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(0),of_u(8),of_no(),cf_id(999)),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(0),of_u(8),of_no(),cf_id(999))))
+}
+
+example "GF130-50: bridge rejects sequence overflow" {
+    assert(gf_same(gf_admit(GFState(g_entry(),of_u(1),g_read(),GFIdle,of_max(),of_u(100),of_u(8),of_no(),cf_id(999)),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),GFState(g_entry(),of_u(1),g_read(),GFIdle,of_max(),of_u(100),of_u(8),of_no(),cf_id(999))))
+}
+
+example "GF130-51: bridge rejects zero configured window" {
+    assert(gf_same(gf_admit(GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(100),of_u(0),of_no(),cf_id(999)),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(100),of_u(0),of_no(),cf_id(999))))
+}
+
+example "GF130-52: bridge rejects unsupported proof window" {
+    assert(gf_same(gf_admit(GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(100),of_u(9),of_no(),cf_id(999)),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),GFState(g_entry(),of_u(1),g_read(),GFIdle,of_u(0),of_u(100),of_u(9),of_no(),cf_id(999))))
+}
+
+example "GF130-53: bridge rejects registry epoch mismatch" {
+    assert(gf_same(gf_admit(GFState(g_entry(),of_u(2),g_read(),GFIdle,of_u(0),of_u(100),of_u(8),of_no(),cf_id(999)),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),GFState(g_entry(),of_u(2),g_read(),GFIdle,of_u(0),of_u(100),of_u(8),of_no(),cf_id(999))))
+}
+
+example "GF130-54: empty write is refused" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(0),of_u(10),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-55: write revision overflow is refused" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_max()),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-56: write address overflow is refused" {
+    assert(gf_same(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFRequest(of_u(1),of_u(1),g_entry(),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_max(),of_u(4),of_max(),of_u(1),of_u(1)),of_yes(),of_yes(),of_yes()),g_idle()))
+}
+
+example "GF130-57: busy request cannot be overwritten" {
+    assert(gf_same(gf_admit(g_reading(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_write(),of_yes(),of_yes(),of_yes()),g_reading()))
+}
+
+example "GF130-58: read completion copies only actual prefix" {
+    assert(gf_completion_same(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()),GFCompletion(g_read_done(),GFReply(of_u(1),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1)),GFMemory(of_u(1762990297261526237),of_yes()))))
+}
+
+example "GF130-59: prefix copy preserves suffix for 0 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(0))=of_u(1762990295541293585))
+}
+
+example "GF130-60: prefix copy preserves suffix for 1 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(1))=of_u(1762990295541293704))
+}
+
+example "GF130-61: prefix copy preserves suffix for 2 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(2))=of_u(1762990295541324168))
+}
+
+example "GF130-62: prefix copy preserves suffix for 3 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(3))=of_u(1762990295549122952))
+}
+
+example "GF130-63: prefix copy preserves suffix for 4 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(4))=of_u(1762990297545611656))
+}
+
+example "GF130-64: prefix copy preserves suffix for 5 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(5))=of_u(1762990808646719880))
+}
+
+example "GF130-65: prefix copy preserves suffix for 6 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(6))=of_u(1763121650530425224))
+}
+
+example "GF130-66: prefix copy preserves suffix for 7 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(7))=of_u(1796617172758993288))
+}
+
+example "GF130-67: prefix copy preserves suffix for 8 bytes" {
+    assert(gf_merge(of_u(1762990295541293585),of_u(9218549358665570696),of_u(8))=of_u(9218549358665570696))
+}
+
+example "GF130-68: completion rejects wrong serial" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(2),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(2),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(2),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-69: completion rejects wrong service request" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(2),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(2),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(2),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-70: completion rejects wrong captured range" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(1),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(1),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_u(1),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-71: completion rejects wrong captured buffer" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(GFRequest(of_u(1),of_u(1),g_entry(),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_u(0),of_u(4),of_u(10),of_u(1),of_u(1)),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-72: completion rejects oversized count" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(5),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(5),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(5),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-73: completion rejects short unexplained count" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(3),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(3),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(3),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-74: completion rejects false EOF" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_yes(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_yes(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_yes(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-75: completion rejects wrong version" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(2),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(2),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(2),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-76: completion rejects wrong revision" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(2),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(2),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(2),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-77: completion rejects false mutation effect" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-78: completion rejects I/O not quiescent" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),GFReceipt(g_read(),of_u(12),GFOK,GFNoEffect,of_u(4),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-79: unverified receipt preserves request and buffer" {
+    assert(gx_state(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_no()))=g_reading() ∧ gx_memory(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_no()))=g_memory())
+}
+
+example "GF130-80: foreign executor cannot consume a completion" {
+    assert(gx_state(gf_complete(g_reading(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(99),of_u(1),of_yes()),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_reading())
+}
+
+example "GF130-81: revoked disclosure exposes no bytes" {
+    assert(gx_memory(gf_complete(g_reading(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_status(gx_reply(gf_complete(g_reading(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFAuthority ∧ gr_count(gx_reply(gf_complete(g_reading(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-82: lost buffer custody exposes no bytes" {
+    assert(gx_memory(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_no(),of_yes()))=g_memory() ∧ gr_status(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_no(),of_yes())))=GFAuthority ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_no(),of_yes())))=of_u(0))
+}
+
+example "GF130-83: substituted allocation exposes no bytes" {
+    assert(gx_memory(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_status(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFAuthority ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-84: stale destination generation exposes no bytes" {
+    assert(gx_memory(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory() ∧ gr_status(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFAuthority ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-85: destination prefix mutated exposes no bytes" {
+    assert(gx_memory(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),GFMemory(of_u(1762990295541293586),of_yes()),of_yes(),of_yes()))=GFMemory(of_u(1762990295541293586),of_yes()) ∧ gr_status(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),GFMemory(of_u(1762990295541293586),of_yes()),of_yes(),of_yes())))=GFAuthority ∧ gr_count(gx_reply(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),GFMemory(of_u(1762990295541293586),of_yes()),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-86: unborrowed suffix may change independently" {
+    assert(gm_bytes(gx_memory(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),GFMemory(of_u(1234605616147931665),of_yes()),of_yes(),of_yes())))=of_u(1234605617868164317))
+}
+
+example "GF130-87: completion cannot be replayed into the buffer" {
+    assert(gx_state(gf_complete(g_read_done(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_read_done() ∧ gx_memory(gf_complete(g_read_done(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory())
+}
+
+example "GF130-88: close preserves admitted request and custody" {
+    assert(gf_close(g_reading(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),of_yes())=g_closed())
+}
+
+example "GF130-89: revocation does not prevent close" {
+    assert(gf_close(g_reading(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),of_yes())=g_closed())
+}
+
+example "GF130-90: closed handle cannot admit new work" {
+    assert(gf_same(gf_admit(g_closed(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_read(),of_yes(),of_yes(),of_yes()),g_closed()))
+}
+
+example "GF130-91: fresh authorized completion after close stays closed" {
+    assert(¬ge_live(gs_entry(gx_state(gf_complete(g_closed(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))) ∧ gr_status(gx_reply(gf_complete(g_closed(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFOK)
+}
+
+example "GF130-92: close does not establish quiescence" {
+    assert(gs_held(g_closed()))
+}
+
+example "GF130-93: read cancellation requires quiescence" {
+    assert(gf_same(gf_cancel_read(g_closed(),g_actor(),of_no()),g_closed()))
+}
+
+example "GF130-94: wrong executor cannot cancel" {
+    assert(gf_same(gf_cancel_read(g_reading(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(99),of_u(1),of_yes()),of_yes()),g_reading()))
+}
+
+example "GF130-95: revoked quiescent cancellation releases buffer" {
+    assert(gs_phase(gf_cancel_read(g_closed(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),of_yes()))=GFIdle ∧ ¬gs_held(gf_cancel_read(g_closed(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),of_yes())))
+}
+
+example "GF130-96: write cannot use read cancellation" {
+    assert(gf_same(gf_cancel_read(g_writing(),g_actor(),of_yes()),g_writing()))
+}
+
+example "GF130-97: timeout retains read custody" {
+    assert(gs_phase(gf_timeout(g_reading()))=GFUnsettled ∧ gs_held(gf_timeout(g_reading())))
+}
+
+example "GF130-98: write timeout preserves outcome obligation" {
+    assert(gf_timeout(g_writing())=g_unsettled())
+}
+
+example "GF130-99: uncertain write prevents new admission" {
+    assert(gf_same(gf_admit(g_unsettled(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_write(),of_yes(),of_yes(),of_yes()),g_unsettled()))
+}
+
+example "GF130-100: exit without quiescence retains read pin" {
+    assert(gs_phase(gf_exit(g_reading(),of_no()))=GFUnsettled ∧ gs_held(gf_exit(g_reading(),of_no())))
+}
+
+example "GF130-101: quiescent read exit closes and releases" {
+    assert(gs_phase(gf_exit(g_reading(),of_yes()))=GFIdle ∧ ¬ge_live(gs_entry(gf_exit(g_reading(),of_yes()))) ∧ ¬gs_held(gf_exit(g_reading(),of_yes())))
+}
+
+example "GF130-102: write exit keeps result obligation after buffer release" {
+    assert(gs_phase(gf_exit(g_writing(),of_yes()))=GFUnsettled ∧ ¬gs_held(gf_exit(g_writing(),of_yes())))
+}
+
+example "GF130-103: service fence invalidates opaque aliases" {
+    assert(¬gf_owned(gs_entry(gf_fence(g_idle())),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),of_yes()))
+}
+
+example "GF130-104: source custody permits publication" {
+    assert(gf_write_ready(g_writing(),g_actor(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes()))
+}
+
+example "GF130-105: lost borrow prevents write publication" {
+    assert(¬(gf_write_ready(g_writing(),g_actor(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_no())))
+}
+
+example "GF130-106: mutated source prevents write publication" {
+    assert(¬(gf_write_ready(g_writing(),g_actor(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),GFMemory(of_u(1762990295541293586),of_yes()),of_yes())))
+}
+
+example "GF130-107: substituted source prevents write publication" {
+    assert(¬(gf_write_ready(g_writing(),g_actor(),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),g_memory(),of_yes())))
+}
+
+example "GF130-108: revoked commit prevents write publication" {
+    assert(¬(gf_write_ready(g_writing(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes())))
+}
+
+example "GF130-109: durable full write reports committed without modifying source" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFCommitted ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(4) ∧ gx_memory(gf_complete(g_writing(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_memory())
+}
+
+example "GF130-110: write rejects early success" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(2),of_u(1762990295541293585),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_writing() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(2),of_u(1762990295541293585),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFUnknown)
+}
+
+example "GF130-111: write rejects partial success" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(3),of_no(),of_u(2),of_u(2),of_u(1762990295541293585),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_writing() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(3),of_no(),of_u(2),of_u(2),of_u(1762990295541293585),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFUnknown)
+}
+
+example "GF130-112: write rejects old head" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(1),of_u(2),of_u(1762990295541293585),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_writing() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(1),of_u(2),of_u(1762990295541293585),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFUnknown)
+}
+
+example "GF130-113: write rejects skipped revision" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(3),of_u(1762990295541293585),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_writing() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(3),of_u(1762990295541293585),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFUnknown)
+}
+
+example "GF130-114: write rejects wrong source snapshot" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(2),of_u(1762990295541293586),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_writing() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFOK,GFCommitted,of_u(4),of_no(),of_u(2),of_u(2),of_u(1762990295541293586),of_yes(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFUnknown)
+}
+
+example "GF130-115: revoked reply is not proof of no write effect" {
+    assert(gx_state(gf_complete(g_writing(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_released() ∧ gr_status(gx_reply(gf_complete(g_writing(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFAuthority ∧ gr_effect(gx_reply(gf_complete(g_writing(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFUnknown)
+}
+
+example "GF130-116: uncertain unquiesced reply retains source" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFUncertain,GFUnknown,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_no()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_unsettled())
+}
+
+example "GF130-117: quiesced uncertainty releases only buffer" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFUncertain,GFUnknown,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_released())
+}
+
+example "GF130-118: exact outcome observation needs no released source buffer" {
+    assert(gx_state(gf_complete(g_released(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),GFMemory(of_u(0),of_no()),of_no(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_released(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),GFMemory(of_u(0),of_no()),of_no(),of_yes())))=GFCommitted ∧ gx_memory(gf_complete(g_released(),g_actor(),g_write_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),GFMemory(of_u(0),of_no()),of_no(),of_yes()))=GFMemory(of_u(0),of_no()))
+}
+
+example "GF130-119: GFAuthority with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFAuthority,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFAuthority,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFAuthority,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-120: GFRange with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFRange,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFRange,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFRange,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-121: GFBusy with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFBusy,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFBusy,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFBusy,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-122: GFConflict with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFConflict,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFConflict,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFConflict,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-123: GFCapacity with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFCapacity,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFCapacity,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFCapacity,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-124: GFBackend with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-125: GFCancelled with verified no-effect settlement clears request" {
+    assert(gx_state(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFCancelled,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes()))=g_write_done() ∧ gr_effect(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFCancelled,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=GFNoEffect ∧ gr_count(gx_reply(gf_complete(g_writing(),g_actor(),GFReceipt(g_write(),of_u(12),GFCancelled,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=of_u(0))
+}
+
+example "GF130-126: error payload is malformed" {
+    assert(¬(gf_receipt_shape(GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(99),of_no(),of_yes()))))
+}
+
+example "GF130-127: error count is malformed" {
+    assert(¬(gf_receipt_shape(GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(1),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()))))
+}
+
+example "GF130-128: error EOF is malformed" {
+    assert(¬(gf_receipt_shape(GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(0),of_yes(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()))))
+}
+
+example "GF130-129: unsettled error is malformed" {
+    assert(¬(gf_receipt_shape(GFReceipt(g_write(),of_u(12),GFBackend,GFNoEffect,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_no()))))
+}
+
+example "GF130-130: committed error mislabel is malformed" {
+    assert(¬(gf_receipt_shape(GFReceipt(g_write(),of_u(12),GFBackend,GFCommitted,of_u(0),of_no(),of_u(0),of_u(0),of_u(0),of_no(),of_yes()))))
+}
+
+example "GF130-131: zero admission needs no dereference" {
+    assert(gs_phase(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_zero(),of_yes(),of_no(),of_yes()))=GFRead)
+}
+
+example "GF130-132: zero completion preserves destination" {
+    assert(gx_memory(gf_complete(g_zero_pending(),g_actor(),GFReceipt(g_zero(),of_u(12),GFOK,GFNoEffect,of_u(0),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_no(),of_yes()))=g_memory() ∧ gr_status(gx_reply(gf_complete(g_zero_pending(),g_actor(),GFReceipt(g_zero(),of_u(12),GFOK,GFNoEffect,of_u(0),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_no(),of_yes())))=GFOK ∧ gr_eof(gx_reply(gf_complete(g_zero_pending(),g_actor(),GFReceipt(g_zero(),of_u(12),GFOK,GFNoEffect,of_u(0),of_no(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_no(),of_yes())))=of_no())
+}
+
+example "GF130-133: eof admission needs no dereference" {
+    assert(gs_phase(gf_admit(g_idle(),g_actor(),GFOpaque(of_b_pointer(ge_carrier(g_entry()))),g_eof(),of_yes(),of_no(),of_yes()))=GFRead)
+}
+
+example "GF130-134: eof completion preserves destination" {
+    assert(gx_memory(gf_complete(g_eof_pending(),g_actor(),GFReceipt(g_eof(),of_u(12),GFOK,GFNoEffect,of_u(0),of_yes(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_no(),of_yes()))=g_memory() ∧ gr_status(gx_reply(gf_complete(g_eof_pending(),g_actor(),GFReceipt(g_eof(),of_u(12),GFOK,GFNoEffect,of_u(0),of_yes(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_no(),of_yes())))=GFOK ∧ gr_eof(gx_reply(gf_complete(g_eof_pending(),g_actor(),GFReceipt(g_eof(),of_u(12),GFOK,GFNoEffect,of_u(0),of_yes(),of_u(1),of_u(1),of_u(2864434397),of_no(),of_yes()),OFBuffer(CPBytes(cf_id(0)),cf_id(100),of_u(1),of_u(64),of_no()),g_memory(),of_no(),of_yes())))=of_yes())
+}
+
+example "GF130-135: opaque value cannot be byte-serialized" {
+    assert(¬gf_byte_encodable(GFOpaque(of_b_pointer(ge_carrier(g_entry())))))
+}
+
+example "GF130-136: typed assignment retains the same alias" {
+    assert(gf_typed_copy(GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFScalar(of_u(500)),of_yes(),of_yes())=GFOpaque(of_b_pointer(ge_carrier(g_entry()))))
+}
+
+example "GF130-137: untyped assignment cannot synthesize handle" {
+    assert(gf_typed_copy(GFOpaque(of_b_pointer(ge_carrier(g_entry()))),GFScalar(of_u(500)),of_no(),of_yes())=GFScalar(of_u(500)))
+}
+
+example "GF130-138: all scalar patterns remain non-handles" {
+    assert(∀ bits : BitVec64 . ¬gf_is_handle(gf_decode(bits)))
+}
+
+example "GF130-139: unrelated bridge peer is framed" {
+    assert(gs_peer(gx_state(gf_complete(g_reading(),g_actor(),g_read_receipt(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes())))=gs_peer(g_reading()))
+}
+
+example "GF130-140: read admission is exact FS129 transition" {
+    assert(gf_read_admission(g_read(),sf_reader_a(),g_backend_read(),g_actor(),of_yes()))
+}
+
+example "GF130-141: unchanged backend is not read admission" {
+    assert(¬(gf_read_admission(g_read(),sf_reader_a(),sf_reader_a(),g_actor(),of_yes())))
+}
+
+example "GF130-142: read receipt derives from FS129 completion" {
+    assert(gf_read_service_receipt(g_read(),g_backend_read(),g_actor(),g_read_receipt(),of_yes(),of_yes()))
+}
+
+example "GF130-143: write admission is exact FS129 transition" {
+    assert(gf_write_admission(g_write(),sf_reader_a(),g_backend_write(),g_actor(),of_u(1),of_yes()))
+}
+
+example "GF130-144: write publication composes custody and durable boundary" {
+    assert(gf_write_publication(g_writing(),g_backend_write(),g_backend_published(),g_actor(),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),g_memory(),of_yes(),of_yes(),bvconst(4,8)))
+}
+
+example "GF130-145: write outcome receipt derives from retained FS129 result" {
+    assert(gf_write_service_receipt(g_write(),g_backend_published(),g_actor(),g_write_receipt(),of_yes()))
+}
+
+example "GF130-146: unpublished backend cannot certify write success" {
+    assert(¬(gf_write_service_receipt(g_write(),g_backend_write(),g_actor(),g_write_receipt(),of_yes())))
+}
+
+example "GF130-147: explicit scoped exclusive create guard" {
+    assert(gf_create_admission(g_before_install(),g_actor(),g_create_before(),of_u(4),of_u(1),OFLimits(of_u(8),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes()))
+}
+
+example "GF130-148: create rejects no registered namespace" {
+    assert(¬(gf_create_admission(g_before_install(),g_actor(),g_create_before(),of_u(4),of_u(1),OFLimits(of_u(8),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_no())))
+}
+
+example "GF130-149: create rejects unchecked component" {
+    assert(¬(gf_create_admission(g_before_install(),g_actor(),g_create_before(),of_u(4),of_u(1),OFLimits(of_u(8),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_no(),of_yes(),of_yes())))
+}
+
+example "GF130-150: create rejects existing name" {
+    assert(¬(gf_create_admission(g_before_install(),g_actor(),g_create_before(),of_u(4),of_u(1),OFLimits(of_u(8),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_no(),of_yes())))
+}
+
+example "GF130-151: create rejects other name" {
+    assert(¬(gf_create_admission(g_before_install(),g_actor(),g_create_before(),of_u(99),of_u(1),OFLimits(of_u(8),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+
+example "GF130-152: create rejects missing create right" {
+    assert(¬(gf_create_admission(g_before_install(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(3),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),g_create_before(),of_u(4),of_u(1),OFLimits(of_u(8),of_u(128),of_u(4096),of_u(65536),of_u(131072)),of_yes(),of_yes(),of_yes())))
+}
+

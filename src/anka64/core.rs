@@ -403,6 +403,16 @@ impl Anka64Core {
         Ok(backing)
     }
 
+    pub(crate) fn commit_file_reference(&mut self, words:[u64;16], kinds:[Option<super::scoped_pointers::ScopedPointer>;6],
+        pointer:Option<super::scoped_pointers::ScopedPointer>)->Result<(),()> {
+        if words[0]!=26 || self.protected_syscall_image()!=Some((words,kinds)) {return Err(())}
+        let saved=self.saved_event_contexts.last_mut().ok_or(())?;
+        if saved.result_consumed || saved.scalar_results.iter().any(Option::is_some) {return Err(())}
+        let image=saved.image.as_mut().ok_or(())?;let payload=pointer.map(|p|p.words()).unwrap_or([0,0]);
+        image.words[0]=payload[0];image.words[1]=payload[1];image.kinds[0]=pointer;
+        saved.result_consumed=true;Ok(())
+    }
+
     /// Explicit scalar syscall result, distinct from handler scratch registers.
     /// Interrupt frames never export result lanes. No call can mint pointer kind.
     pub(crate) fn write_syscall_result(&mut self, register: usize, value: u64) {

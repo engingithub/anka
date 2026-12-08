@@ -1,0 +1,830 @@
+// FS129 hostile claims: each assertion must be explicitly disproved.
+import "anka110_file_snapshots_fixtures.kleis"
+
+example "FS129-1: first open acquires its own snapshot" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(3),of_yes()),sf_reader_a())))
+}
+
+example "FS129-2: second open is independent" {
+    assert(¬(sf_same(sf_open(sf_reader_a(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),of_u(1),of_u(4),of_u(3),of_yes()),sf_two_handles())))
+}
+
+example "FS129-3: two handle pins are derived" {
+    assert(¬(sf_pins(sf_two_handles(),of_u(1))=of_u(2)))
+}
+
+example "FS129-4: initial state is well formed" {
+    assert(¬(sf_invariant(sf_initial())))
+}
+
+example "FS129-5: two handles state is well formed" {
+    assert(¬(sf_invariant(sf_two_handles())))
+}
+
+example "FS129-6: open rejects unknown grant" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Unknown),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-7: open rejects revoked grant" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-8: open rejects expired grant" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(30),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-9: open rejects wrong namespace" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(99),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-10: open rejects zero executor" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(0),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-11: open rejects zero execution incarnation" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(0),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-12: open rejects missing lookup" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(3),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-13: open rejects wrong service epoch" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(11),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-14: open rejects invalid slot" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(2),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-15: open rejects wrong name" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(99),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-16: open rejects unsupported rights" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(4),of_yes()),sf_initial())))
+}
+
+example "FS129-17: open rejects zero rights" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(0),of_yes()),sf_initial())))
+}
+
+example "FS129-18: open rejects unchecked component" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_no()),sf_initial())))
+}
+
+example "FS129-19: live slot cannot be replaced" {
+    assert(¬(sf_same(sf_open(sf_reader_a(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_reader_a())))
+}
+
+example "FS129-20: access rejects forged token" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_no())))
+}
+
+example "FS129-21: access rejects wrong owner" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-22: access rejects wrong thread" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(21),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-23: access rejects reused thread id" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(2),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-24: access rejects wrong process incarnation" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(99),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-25: access rejects stale handle" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(0),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-26: access rejects stale session" {
+    assert(¬(¬sf_access(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(11)),of_u(1),of_yes())))
+}
+
+example "FS129-27: configured one handle rejects slot one" {
+    assert(¬(sf_same(sf_open(sf_cap_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),of_u(1),of_u(4),of_u(1),of_yes()),sf_cap_handles())))
+}
+
+example "FS129-28: read exhaustion work" {
+    assert(¬(sf_same(sf_read_begin(sf_exhaust_work(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_exhaust_work())))
+}
+
+example "FS129-29: read exhaustion requests" {
+    assert(¬(sf_same(sf_read_begin(sf_exhaust_requests(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_exhaust_requests())))
+}
+
+example "FS129-30: handle epochs never wrap" {
+    assert(¬(sf_same(sf_open(sf_epoch_exhausted(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_epoch_exhausted())))
+}
+
+example "FS129-31: admit snapshot read and pin buffer" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_read_inflight())))
+}
+
+example "FS129-32: inflight read adds distinct pin" {
+    assert(¬(sf_pins(sf_read_inflight(),of_u(1))=of_u(3)))
+}
+
+example "FS129-33: shared sequential cursor rejects overlapping admission" {
+    assert(¬(sf_same(sf_read_begin(sf_read_inflight(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_read_inflight())))
+}
+
+example "FS129-34: bounded operation capacity blocks second operation" {
+    assert(¬(sf_same(sf_read_begin(sf_operation_full(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_operation_full())))
+}
+
+example "FS129-35: write reservation coexists with snapshot read" {
+    assert(¬(sf_same(sf_write_begin(sf_read_inflight(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_reserved())))
+}
+
+example "FS129-36: reservation charged before publication" {
+    assert(¬(sf_s_used(sf_reserved())=of_u(20480)))
+}
+
+example "FS129-37: writer holds source pin" {
+    assert(¬(sf_pins(sf_reserved(),of_u(1))=of_u(4)))
+}
+
+example "FS129-38: reserved state is well formed" {
+    assert(¬(sf_invariant(sf_reserved())))
+}
+
+example "FS129-39: durable publication changes head not old reader" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes(),bvconst(4,8)),sf_published_fixture())))
+}
+
+example "FS129-40: publication retains old snapshot" {
+    assert(¬(sf_h_version(sf_s_h0(sf_published_fixture()))=of_u(1)))
+}
+
+example "FS129-41: publication keeps old bytes charged" {
+    assert(¬(sf_s_used(sf_published_fixture())=of_u(20480)))
+}
+
+example "FS129-42: published state is well formed" {
+    assert(¬(sf_invariant(sf_published_fixture())))
+}
+
+example "FS129-43: read completion returns its captured snapshot" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes())),sf_read_completed())))
+}
+
+example "FS129-44: read reports old version despite new head" {
+    assert(¬(sf_r_version(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))=of_u(1)))
+}
+
+example "FS129-45: read counts exact bytes" {
+    assert(¬(sf_r_count(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))=of_u(4)))
+}
+
+example "FS129-46: other cursor is unchanged" {
+    assert(¬(sf_h_position(sf_s_h1(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))=of_u(3)))
+}
+
+example "FS129-47: read at tail clips to remaining bytes" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(7),of_u(8),of_yes(),of_yes(),of_yes()),sf_positioned())))
+}
+
+example "FS129-48: positioned read leaves cursor" {
+    assert(¬(sf_h_position(sf_s_h0(sf_r_state(sf_read_finish(sf_positioned(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))=of_u(0)))
+}
+
+example "FS129-49: read rejects past EOF" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(11),of_u(1),of_yes(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-50: read rejects over window" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(17),of_no(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-51: read rejects sequential cursor mismatch" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(1),of_u(1),of_no(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-52: no disclosure on revocation" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))
+}
+
+example "FS129-53: denied completion preserves pins on revocation" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes())),sf_published_fixture())))
+}
+
+example "FS129-54: no disclosure on wrong executor" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(21),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))
+}
+
+example "FS129-55: denied completion preserves pins on wrong executor" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(21),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes())),sf_published_fixture())))
+}
+
+example "FS129-56: no disclosure on wrong operation" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(2),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))
+}
+
+example "FS129-57: denied completion preserves pins on wrong operation" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(2),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes())),sf_published_fixture())))
+}
+
+example "FS129-58: no disclosure on lost buffer custody" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_no(),of_yes()))))
+}
+
+example "FS129-59: denied completion preserves pins on lost buffer custody" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_no(),of_yes())),sf_published_fixture())))
+}
+
+example "FS129-60: no disclosure on unverified bytes" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_no()))))
+}
+
+example "FS129-61: denied completion preserves pins on unverified bytes" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_no())),sf_published_fixture())))
+}
+
+example "FS129-62: close drops handle only" {
+    assert(¬(sf_same(sf_close(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_yes()),sf_closed_inflight())))
+}
+
+example "FS129-63: close preserves inflight pin" {
+    assert(¬(sf_pins(sf_closed_inflight(),of_u(1))=of_u(1)))
+}
+
+example "FS129-64: cannot reuse slot during unfinished read" {
+    assert(¬(sf_same(sf_open(sf_closed_inflight(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_closed_inflight())))
+}
+
+example "FS129-65: cannot delete pinned retired version" {
+    assert(¬(sf_same(sf_delete_begin(sf_closed_inflight(),of_u(1)),sf_closed_inflight())))
+}
+
+example "FS129-66: unconfirmed cancellation retains obligations" {
+    assert(¬(sf_same(sf_cancel(sf_closed_inflight(),of_u(0),of_u(1),of_no()),sf_closed_inflight())))
+}
+
+example "FS129-67: wrong cancellation serial retains obligations" {
+    assert(¬(sf_same(sf_cancel(sf_closed_inflight(),of_u(0),of_u(2),of_yes()),sf_closed_inflight())))
+}
+
+example "FS129-68: quiesced cancellation releases IO pin" {
+    assert(¬(sf_same(sf_cancel(sf_closed_inflight(),of_u(0),of_u(1),of_yes()),sf_unpinned())))
+}
+
+example "FS129-69: admitted read may finish after close under current authority" {
+    assert(¬(sf_same(sf_r_state(sf_read_finish(sf_closed_inflight(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes())),sf_unpinned())))
+}
+
+example "FS129-70: old version is unpinned after cleanup" {
+    assert(¬(sf_pins(sf_unpinned(),of_u(1))=of_u(0)))
+}
+
+example "FS129-71: new reader selects new revision" {
+    assert(¬(sf_same(sf_open(sf_unpinned(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(50),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(60),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_reader_c())))
+}
+
+example "FS129-72: stale token cannot address reused slot" {
+    assert(¬(¬sf_access(sf_reader_c(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-73: begin deletion only after last pin" {
+    assert(¬(sf_same(sf_delete_begin(sf_reader_c(),of_u(1)),sf_deleting())))
+}
+
+example "FS129-74: physical deletion confirmation retains charge" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(6),of_u(1),of_u(8192),of_u(12),of_yes(),of_yes())),sf_deleted_fixture())))
+}
+
+example "FS129-75: deletion alone never refunds" {
+    assert(¬(sf_s_used(sf_deleted_fixture())=of_u(20480)))
+}
+
+example "FS129-76: durable refund releases exact old charge" {
+    assert(¬(sf_same(sf_refund(sf_deleted_fixture(),of_u(1),bvconst(4,8)),sf_refunded_fixture())))
+}
+
+example "FS129-77: duplicate refund is a no-op" {
+    assert(¬(sf_same(sf_refund(sf_refunded_fixture(),of_u(1),bvconst(4,8)),sf_refunded_fixture())))
+}
+
+example "FS129-78: reclaimed state is well formed" {
+    assert(¬(sf_invariant(sf_refunded_fixture())))
+}
+
+example "FS129-79: unrelated owner charge preserved" {
+    assert(¬(bvsub(sf_s_total(sf_refunded_fixture()),sf_s_used(sf_refunded_fixture()))=of_u(4096)))
+}
+
+example "FS129-80: peer identity unchanged" {
+    assert(¬(sf_s_peer(sf_refunded_fixture())=cf_id(999)))
+}
+
+example "FS129-81: deletion refuses selected payload" {
+    assert(¬(sf_same(sf_delete_begin(sf_reader_c(),of_u(2)),sf_reader_c())))
+}
+
+example "FS129-82: deletion refuses live snapshot" {
+    assert(¬(sf_same(sf_delete_begin(sf_read_completed(),of_u(1)),sf_read_completed())))
+}
+
+example "FS129-83: deletion refuses inflight read" {
+    assert(¬(sf_same(sf_delete_begin(sf_closed_inflight(),of_u(1)),sf_closed_inflight())))
+}
+
+example "FS129-84: deletion refuses staged target" {
+    assert(¬(sf_same(sf_delete_begin(sf_reserved(),of_u(2)),sf_reserved())))
+}
+
+example "FS129-85: deletion receipt rejects wrong object" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(99),of_u(6),of_u(1),of_u(8192),of_u(12),of_yes(),of_yes())),sf_deleting())))
+}
+
+example "FS129-86: deletion receipt rejects wrong generation" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(99),of_u(1),of_u(8192),of_u(12),of_yes(),of_yes())),sf_deleting())))
+}
+
+example "FS129-87: deletion receipt rejects wrong charge" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(6),of_u(1),of_u(4096),of_u(12),of_yes(),of_yes())),sf_deleting())))
+}
+
+example "FS129-88: deletion receipt rejects stale session" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(6),of_u(1),of_u(8192),of_u(11),of_yes(),of_yes())),sf_deleting())))
+}
+
+example "FS129-89: deletion receipt rejects not deleted" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(6),of_u(1),of_u(8192),of_u(12),of_no(),of_yes())),sf_deleting())))
+}
+
+example "FS129-90: deletion receipt rejects directory not settled" {
+    assert(¬(sf_same(sf_delete_confirm(sf_deleting(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(6),of_u(1),of_u(8192),of_u(12),of_yes(),of_no())),sf_deleting())))
+}
+
+example "FS129-91: refund waits for durable phase 0" {
+    assert(¬(sf_same(sf_refund(sf_deleted_fixture(),of_u(1),bvconst(0,8)),sf_deleted_fixture())))
+}
+
+example "FS129-92: refund waits for durable phase 1" {
+    assert(¬(sf_same(sf_refund(sf_deleted_fixture(),of_u(1),bvconst(1,8)),sf_deleted_fixture())))
+}
+
+example "FS129-93: refund waits for durable phase 2" {
+    assert(¬(sf_same(sf_refund(sf_deleted_fixture(),of_u(1),bvconst(2,8)),sf_deleted_fixture())))
+}
+
+example "FS129-94: refund waits for durable phase 3" {
+    assert(¬(sf_same(sf_refund(sf_deleted_fixture(),of_u(1),bvconst(3,8)),sf_deleted_fixture())))
+}
+
+example "FS129-95: cannot refund an unconfirmed deletion" {
+    assert(¬(sf_same(sf_refund(sf_deleting(),of_u(1),bvconst(4,8)),sf_deleting())))
+}
+
+example "FS129-96: publication refuses revocation" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes(),bvconst(4,8)),sf_reserved())))
+}
+
+example "FS129-97: publication refuses wrong actor" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes(),bvconst(4,8)),sf_reserved())))
+}
+
+example "FS129-98: publication refuses lost source borrow" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_no(),of_yes(),bvconst(4,8)),sf_reserved())))
+}
+
+example "FS129-99: publication refuses unverified payload" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_no(),bvconst(4,8)),sf_reserved())))
+}
+
+example "FS129-100: publication refuses pre-rename" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes(),bvconst(2,8)),sf_reserved())))
+}
+
+example "FS129-101: publication refuses unsettled rename" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes(),bvconst(3,8)),sf_reserved())))
+}
+
+example "FS129-102: active writer serializes other publication requests" {
+    assert(¬(sf_same(sf_write_begin(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(2),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_reserved())))
+}
+
+example "FS129-103: stale writer cannot publish against current head" {
+    assert(¬(sf_same(sf_write_begin(sf_read_completed(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(0),of_u(2),of_u(4),of_u(2),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_read_completed())))
+}
+
+example "FS129-104: retained versions impose backpressure" {
+    assert(¬(sf_same(sf_write_begin(sf_read_completed(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(0),of_u(2),of_u(3),of_u(2),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_read_completed())))
+}
+
+example "FS129-105: write watermark never wraps versions" {
+    assert(¬(sf_same(sf_write_begin(sf_write_exhaust_versions(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_write_exhaust_versions())))
+}
+
+example "FS129-106: write watermark never wraps requests" {
+    assert(¬(sf_same(sf_write_begin(sf_write_exhaust_requests(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_write_exhaust_requests())))
+}
+
+example "FS129-107: owner quota rejects stage before mutation" {
+    assert(¬(sf_same(sf_write_begin(sf_owner_capacity(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_owner_capacity())))
+}
+
+example "FS129-108: global quota rejects stage before mutation" {
+    assert(¬(sf_same(sf_write_begin(sf_global_capacity(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_global_capacity())))
+}
+
+example "FS129-109: uncertain write phase 0" {
+    assert(¬(sf_same(sf_uncertain(sf_reserved(),bvconst(0,8)),sf_uncertain_0())))
+}
+
+example "FS129-110: poisoned operation cannot reclassify its crash cut 0" {
+    assert(¬(sf_same(sf_uncertain(sf_uncertain_0(),bvconst(0,8)),sf_uncertain_0())))
+}
+
+example "FS129-111: recovery selects permitted head 0 False" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_0(),of_no(),of_yes(),of_yes(),of_yes()),sf_recovered_0_0())))
+}
+
+example "FS129-112: recovery invariant 0 False" {
+    assert(¬(sf_invariant(sf_recovered_0_0())))
+}
+
+example "FS129-113: recovery retains candidate charge 0 False" {
+    assert(¬(sf_s_used(sf_recovered_0_0())=of_u(20480)))
+}
+
+example "FS129-114: recovery rejects impossible head 0 True" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_0(),of_yes(),of_yes(),of_yes(),of_yes()),sf_uncertain_0())))
+}
+
+example "FS129-115: uncertain write phase 1" {
+    assert(¬(sf_same(sf_uncertain(sf_reserved(),bvconst(1,8)),sf_uncertain_1())))
+}
+
+example "FS129-116: poisoned operation cannot reclassify its crash cut 1" {
+    assert(¬(sf_same(sf_uncertain(sf_uncertain_1(),bvconst(0,8)),sf_uncertain_1())))
+}
+
+example "FS129-117: recovery selects permitted head 1 False" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_1(),of_no(),of_yes(),of_yes(),of_yes()),sf_recovered_1_0())))
+}
+
+example "FS129-118: recovery invariant 1 False" {
+    assert(¬(sf_invariant(sf_recovered_1_0())))
+}
+
+example "FS129-119: recovery retains candidate charge 1 False" {
+    assert(¬(sf_s_used(sf_recovered_1_0())=of_u(20480)))
+}
+
+example "FS129-120: recovery rejects impossible head 1 True" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_1(),of_yes(),of_yes(),of_yes(),of_yes()),sf_uncertain_1())))
+}
+
+example "FS129-121: uncertain write phase 2" {
+    assert(¬(sf_same(sf_uncertain(sf_reserved(),bvconst(2,8)),sf_uncertain_2())))
+}
+
+example "FS129-122: poisoned operation cannot reclassify its crash cut 2" {
+    assert(¬(sf_same(sf_uncertain(sf_uncertain_2(),bvconst(0,8)),sf_uncertain_2())))
+}
+
+example "FS129-123: recovery selects permitted head 2 False" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_2(),of_no(),of_yes(),of_yes(),of_yes()),sf_recovered_2_0())))
+}
+
+example "FS129-124: recovery invariant 2 False" {
+    assert(¬(sf_invariant(sf_recovered_2_0())))
+}
+
+example "FS129-125: recovery retains candidate charge 2 False" {
+    assert(¬(sf_s_used(sf_recovered_2_0())=of_u(20480)))
+}
+
+example "FS129-126: recovery rejects impossible head 2 True" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_2(),of_yes(),of_yes(),of_yes(),of_yes()),sf_uncertain_2())))
+}
+
+example "FS129-127: uncertain write phase 3" {
+    assert(¬(sf_same(sf_uncertain(sf_reserved(),bvconst(3,8)),sf_uncertain_3())))
+}
+
+example "FS129-128: poisoned operation cannot reclassify its crash cut 3" {
+    assert(¬(sf_same(sf_uncertain(sf_uncertain_3(),bvconst(0,8)),sf_uncertain_3())))
+}
+
+example "FS129-129: recovery selects permitted head 3 False" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_3(),of_no(),of_yes(),of_yes(),of_yes()),sf_recovered_3_0())))
+}
+
+example "FS129-130: recovery invariant 3 False" {
+    assert(¬(sf_invariant(sf_recovered_3_0())))
+}
+
+example "FS129-131: recovery retains candidate charge 3 False" {
+    assert(¬(sf_s_used(sf_recovered_3_0())=of_u(20480)))
+}
+
+example "FS129-132: recovery selects permitted head 3 True" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_3(),of_yes(),of_yes(),of_yes(),of_yes()),sf_recovered_3_1())))
+}
+
+example "FS129-133: recovery invariant 3 True" {
+    assert(¬(sf_invariant(sf_recovered_3_1())))
+}
+
+example "FS129-134: recovery retains candidate charge 3 True" {
+    assert(¬(sf_s_used(sf_recovered_3_1())=of_u(20480)))
+}
+
+example "FS129-135: uncertain write phase 4" {
+    assert(¬(sf_same(sf_uncertain(sf_reserved(),bvconst(4,8)),sf_uncertain_4())))
+}
+
+example "FS129-136: poisoned operation cannot reclassify its crash cut 4" {
+    assert(¬(sf_same(sf_uncertain(sf_uncertain_4(),bvconst(0,8)),sf_uncertain_4())))
+}
+
+example "FS129-137: recovery rejects impossible head 4 False" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_4(),of_no(),of_yes(),of_yes(),of_yes()),sf_uncertain_4())))
+}
+
+example "FS129-138: recovery selects permitted head 4 True" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_4(),of_yes(),of_yes(),of_yes(),of_yes()),sf_recovered_4_1())))
+}
+
+example "FS129-139: recovery invariant 4 True" {
+    assert(¬(sf_invariant(sf_recovered_4_1())))
+}
+
+example "FS129-140: recovery retains candidate charge 4 True" {
+    assert(¬(sf_s_used(sf_recovered_4_1())=of_u(20480)))
+}
+
+example "FS129-141: recovery requires invalid head" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_3(),of_yes(),of_no(),of_yes(),of_yes()),sf_uncertain_3())))
+}
+
+example "FS129-142: recovery requires unsettled head" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_3(),of_yes(),of_yes(),of_no(),of_yes()),sf_uncertain_3())))
+}
+
+example "FS129-143: recovery requires IO not fenced" {
+    assert(¬(sf_same(sf_recover(sf_uncertain_3(),of_yes(),of_yes(),of_yes(),of_no()),sf_uncertain_3())))
+}
+
+example "FS129-144: recovered old outcome reports aborted" {
+    assert(¬(sf_w_outcome(sf_s_writer(sf_recovered_3_0()))=of_u(2)))
+}
+
+example "FS129-145: recovered new outcome reports committed" {
+    assert(¬(sf_w_outcome(sf_s_writer(sf_recovered_3_1()))=of_u(1)))
+}
+
+example "FS129-146: recovery preserves operation watermark" {
+    assert(¬(sf_s_requests(sf_recovered_3_0())=of_u(2)))
+}
+
+example "FS129-147: recovery preserves version watermark" {
+    assert(¬(sf_s_versions(sf_recovered_3_0())=of_u(2)))
+}
+
+example "FS129-148: recovery never refills work" {
+    assert(¬(sf_s_work(sf_recovered_3_0())=of_u(96)))
+}
+
+example "FS129-149: old epoch token never revives" {
+    assert(¬(¬sf_access(sf_recovered_3_1(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(13),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_yes())))
+}
+
+example "FS129-150: exact current outcome query is allowed" {
+    assert(¬(sf_outcome(sf_recovered_3_1(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(13),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),of_u(2))))
+}
+
+example "FS129-151: wrong outcome query rejected" {
+    assert(¬(¬sf_outcome(sf_recovered_3_1(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(13),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),of_u(1))))
+}
+
+example "FS129-152: revoked outcome query rejected" {
+    assert(¬(¬sf_outcome(sf_recovered_3_1(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(13),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(40),of_u(1),of_yes()),of_u(2))))
+}
+
+example "FS129-153: restart does not manufacture deletion refund" {
+    assert(¬(sf_same(sf_restart(sf_deleted_fixture(),of_yes(),of_yes(),of_yes()),sf_deleted_restart())))
+}
+
+example "FS129-154: restart retains deleted bytes charge" {
+    assert(¬(sf_s_used(sf_deleted_restart())=of_u(20480)))
+}
+
+example "FS129-155: refund crash chooses exact ledger 0 False" {
+    assert(¬(sf_refund_recovery(sf_deleted_fixture(),of_u(1),bvconst(0,8),of_no(),of_yes(),of_yes(),of_yes(),sf_refund_recovery_0_0())))
+}
+
+example "FS129-156: refund crash chooses exact ledger 2 False" {
+    assert(¬(sf_refund_recovery(sf_deleted_fixture(),of_u(1),bvconst(2,8),of_no(),of_yes(),of_yes(),of_yes(),sf_refund_recovery_2_0())))
+}
+
+example "FS129-157: refund crash chooses exact ledger 3 False" {
+    assert(¬(sf_refund_recovery(sf_deleted_fixture(),of_u(1),bvconst(3,8),of_no(),of_yes(),of_yes(),of_yes(),sf_refund_recovery_3_0())))
+}
+
+example "FS129-158: refund crash chooses exact ledger 3 True" {
+    assert(¬(sf_refund_recovery(sf_deleted_fixture(),of_u(1),bvconst(3,8),of_yes(),of_yes(),of_yes(),of_yes(),sf_refund_recovery_3_1())))
+}
+
+example "FS129-159: refund crash chooses exact ledger 4 True" {
+    assert(¬(sf_refund_recovery(sf_deleted_fixture(),of_u(1),bvconst(4,8),of_yes(),of_yes(),of_yes(),of_yes(),sf_refund_recovery_4_1())))
+}
+
+example "FS129-160: refund crash cannot choose new ledger before rename" {
+    assert(¬(¬sf_refund_recovery(sf_deleted_fixture(),of_u(1),bvconst(2,8),of_yes(),of_yes(),of_yes(),of_yes(),sf_refund_recovery_3_1())))
+}
+
+example "FS129-161: every permitted deletion excludes selected head" {
+    assert(¬(∀(s : FSState,id : BitVec64). sf_can_delete(s,id) → id≠of_f_content(sf_s_file(s))))
+}
+
+example "FS129-162: every permitted deletion excludes computed pins" {
+    assert(¬(∀(s : FSState,id : BitVec64). sf_can_delete(s,id) → sf_pins(s,id)=of_u(0)))
+}
+
+example "FS129-163: positioned read never changes the cursor" {
+    assert(¬(∀(h : FSHandle,q : FSFlight). sf_q_positioned(q) → sf_h_position(sf_read_done_handle(h,q))=sf_h_position(h)))
+}
+
+example "FS129-164: closed handle is not reopened by read completion" {
+    assert(¬(∀(h : FSHandle,q : FSFlight). ¬sf_h_live(h) → ¬sf_h_live(sf_read_done_handle(h,q))))
+}
+
+example "FS129-165: full byte transfer remains plain scalar data" {
+    assert(¬(of_decode(cf_id(123))=CPBytes(cf_id(123))))
+}
+
+example "FS129-166: open rejects executor lacks delegation" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_no()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-167: open rejects wrong anchor" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(99),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-168: open rejects wrong installation" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(99),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-169: open rejects wrong policy epoch" {
+    assert(¬(sf_same(sf_open(sf_initial(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(99),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(4),of_u(1),of_yes()),sf_initial())))
+}
+
+example "FS129-170: lost executor delegation forbids disclosure" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_no()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))
+}
+
+example "FS129-171: write rejects stale expected revision" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(0),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-172: write rejects zero write" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(0),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-173: write rejects oversized write" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(17),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-174: write rejects wrong cursor" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(1),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-175: write rejects no source custody" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_no()),sf_two_handles())))
+}
+
+example "FS129-176: first competing writer reserves lane" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_writer_only())))
+}
+
+example "FS129-177: other idle handle cannot enter occupied writer lane" {
+    assert(¬(sf_same(sf_write_begin(sf_writer_only(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_writer_only())))
+}
+
+example "FS129-178: read buffer rejects raw bytes" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPBytes(cf_id(100)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-179: write buffer rejects raw bytes" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPBytes(cf_id(100)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-180: read buffer rejects pointer-bearing region" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_no()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-181: write buffer rejects pointer-bearing region" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_no()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-182: read buffer rejects wrong allocation generation" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-183: write buffer rejects wrong allocation generation" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(2),of_u(64),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-184: read buffer rejects short allocation" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(2),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(2),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-185: write buffer rejects short allocation" {
+    assert(¬(sf_same(sf_write_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(1),of_u(1),of_u(0),of_u(3),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(2),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(2),of_yes()),of_yes(),of_yes()),sf_two_handles())))
+}
+
+example "FS129-186: valid but substituted destination cannot complete old IO" {
+    assert(¬(¬sf_r_ok(sf_read_finish(sf_published_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()))))
+}
+
+example "FS129-187: valid but substituted source cannot publish" {
+    assert(¬(sf_same(sf_publish(sf_reserved(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),of_yes(),of_yes(),bvconst(4,8)),sf_reserved())))
+}
+
+example "FS129-188: zero request admission does not require buffer custody" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(0),of_yes(),of_yes(),of_no()),sf_zero_request())))
+}
+
+example "FS129-189: zero request completion has exact EOF status" {
+    assert(¬(sf_r_ok(sf_read_finish(sf_zero_request(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),of_no(),of_yes())) ∧ sf_r_eof(sf_read_finish(sf_zero_request(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),of_no(),of_yes()))=of_no()))
+}
+
+example "FS129-190: positive EOF admission does not require buffer custody" {
+    assert(¬(sf_same(sf_read_begin(sf_two_handles(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(10),of_u(1),of_yes(),of_yes(),of_no()),sf_positive_EOF())))
+}
+
+example "FS129-191: positive EOF completion has exact EOF status" {
+    assert(¬(sf_r_ok(sf_read_finish(sf_positive_EOF(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),of_no(),of_yes())) ∧ sf_r_eof(sf_read_finish(sf_positive_EOF(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),of_u(0),of_u(1),OFBuffer(CPPointer(cf_id(101),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(101),of_u(1),of_u(64),of_yes()),of_no(),of_yes()))=of_yes()))
+}
+
+example "FS129-192: corrupt accounting cannot admit read" {
+    assert(¬(sf_same(sf_read_begin(sf_bad_ledger(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_u(0),of_u(4),of_no(),of_yes(),of_yes()),sf_bad_ledger())))
+}
+
+example "FS129-193: recovery never wraps service epoch" {
+    assert(¬(sf_same(sf_recover(sf_session_exhausted(),of_no(),of_yes(),of_yes(),of_yes()),sf_session_exhausted())))
+}
+
+example "FS129-194: freed version slot receives fresh monotone identity" {
+    assert(¬(sf_same(sf_write_begin(sf_refunded_fixture(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(30),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(40),of_u(1),of_yes()),FSToken(of_u(1),of_u(1),of_u(12)),of_u(0),of_u(2),of_u(3),of_u(2),OFBuffer(CPPointer(cf_id(100),of_u(1),of_u(0),of_u(64),of_u(0),of_u(3)),cf_id(100),of_u(1),of_u(64),of_yes()),of_yes(),of_yes()),sf_reused_slot())))
+}
+
+example "FS129-195: old content identity no longer resolves" {
+    assert(¬(¬sf_has(sf_reused_slot(),of_u(1))))
+}
+
+example "FS129-196: old deletion receipt cannot delete reused slot" {
+    assert(¬(sf_same(sf_delete_confirm(sf_reused_slot(),FSDeletion(of_u(1),of_u(2),of_u(5),of_u(6),of_u(1),of_u(8192),of_u(12),of_yes(),of_yes())),sf_reused_slot())))
+}
+
+example "FS129-197: complete structural invariant initial" {
+    assert(¬(sf_well_formed(sf_initial())))
+}
+
+example "FS129-198: complete structural invariant handles" {
+    assert(¬(sf_well_formed(sf_two_handles())))
+}
+
+example "FS129-199: complete structural invariant flight" {
+    assert(¬(sf_well_formed(sf_read_inflight())))
+}
+
+example "FS129-200: complete structural invariant reservation" {
+    assert(¬(sf_well_formed(sf_reserved())))
+}
+
+example "FS129-201: complete structural invariant publication" {
+    assert(¬(sf_well_formed(sf_published_fixture())))
+}
+
+example "FS129-202: complete structural invariant closed flight" {
+    assert(¬(sf_well_formed(sf_closed_inflight())))
+}
+
+example "FS129-203: complete structural invariant unpinned" {
+    assert(¬(sf_well_formed(sf_unpinned())))
+}
+
+example "FS129-204: complete structural invariant deleting" {
+    assert(¬(sf_well_formed(sf_deleting())))
+}
+
+example "FS129-205: complete structural invariant deleted" {
+    assert(¬(sf_well_formed(sf_deleted_fixture())))
+}
+
+example "FS129-206: complete structural invariant refunded" {
+    assert(¬(sf_well_formed(sf_refunded_fixture())))
+}
+
+example "FS129-207: complete structural invariant reused slot" {
+    assert(¬(sf_well_formed(sf_reused_slot())))
+}

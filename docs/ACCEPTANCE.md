@@ -6,6 +6,153 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="guest-file-interface"></a>
+## GF130 guest file interface — laptop formal acceptance confirmed
+
+2026-12-07 (America/Chicago). [Contract and limits](GUEST_FILE_INTERFACE.md).
+This packet follows the laptop-accepted FS129-R1 local service. It formalizes the
+guest boundary and does not implement C bindings, guest IPC or a directory service.
+
+| Evidence | Result |
+|---|---|
+| Supplied prebuilt Kleis/Z3 positive suite | 152 positive witnesses passed |
+| Supplied prebuilt Kleis/Z3 hostile suite | 152/152 assertions explicitly disproved; no unknown/import/parse errors accepted |
+| Python gate-runner regression suite | 35 passed; exclusive GF130 selector and exactly-once default registration included |
+| Static and package checks | Bash/Python syntax, paired witness identities, changed paths, documentation links, whitespace and apply-script checks |
+| Laptop GF130 gate | Confirmed in supplied log: 35 runner tests, 152 positives, 152/152 explicit hostile disproofs |
+| Rust compilation / guest lifecycle | Not run; no Rust or guest C source changes in this packet |
+
+Witnesses cover protected carrier registration and aliases, rejection of scalar
+forgeries and stale metadata, current actor/scope checks, protected plain-byte
+buffers, exact prefix delivery, zero/EOF, finite work/ranges, exact FS129 admission
+and outcome correlation, durable full writes, unknown effects, close/cancellation,
+process exit and session fencing. A scoped create guard composes OF128; its concrete
+create/open bridge is supplied by the separate GF130-R1 implementation below.
+
+The one-lane/eight-byte finite model and selected quantified laws do not prove a
+production VM implementation or arbitrary capacity. Payload verification,
+quiescence and current authority are trusted internal observations; no guest may
+assert them. No live identity, provider, selection, file store or boot is changed.
+
+```bash
+bash scripts/check-anka110-guest-files.sh
+```
+
+Next: validate [GF130-R1](GUEST_FILE_RUNTIME.md), then supplied-capability
+`cat`/`wc`, general directories and shell navigation/redirection. See
+[the agreed sequence](ORDINARY_FILES_ROADMAP.md#agreed-immediate-sequence).
+
+<a id="guest-file-runtime"></a>
+## GF130-R1 protected guest runtime — delivered; laptop acceptance pending
+
+The implementation supplies non-addressable protected carriers, a synchronous
+FS129 bridge, Stage-3/ABI-2 compiler intrinsics, a C header and real guest lifecycle
+and fresh-process readback commands. [Scope and commands](GUEST_FILE_RUNTIME.md).
+
+| Evidence | Status |
+|---|---|
+| Native compiler checks | Six checks passed, including actual guest preprocessing before both protected compiler profiles, unavailable/unsupported include rejection, and the Stage-3 seed-syntax guard |
+| Compiler regressions | Comment, bootstrap table, short-circuit, subscript and comparison native checks passed; self-compilation and recursive frame bounds checked |
+| Python formal-runner regressions | 35 passed; the existing GF130 theories were not changed |
+| First laptop GF130-R1 attempt | Formal 152 positive / 152 hostile and all 100 Python/native checks passed; Rust compilation stopped with E0603 because the shared `component` validator was private |
+| Second laptop GF130-R1 attempt | Rust compilation succeeded; 9 focused tests ran: 1 passed, 8 failed. The guest witness hit unsupported seed prototype syntax; seven fixtures replaced the cleanup worker agent and failed worker authentication |
+| Third laptop GF130-R1 attempt | Rust compilation and CC2 fixed point succeeded; 9 focused tests ran: 7 passed, 2 failed. Demo angle includes were rejected; heap pointer-cell bytes were incorrectly accepted for file output |
+| Fourth laptop GF130-R1 attempt | Formal 152 positive / 152 hostile and all 102 Python/native checks passed. Rust compiled; 12 focused tests ran: 11 passed, including all buffer-boundary regressions; the real guest hit `ProtectionFault` because the bounded runner omitted file syscalls from its dispatch allowlist |
+| Current repair | Admit file syscalls only for the exact current guest binding; keep socket realms and unbound guests excluded. Add an outer-dispatch Rust regression and clearer lifecycle assertion context. 35 Python gate-runner plus 6 native checks passed in delivery; updated Rust/guest acceptance remains pending |
+| Later runtime acceptance | FS129/C5 regressions, binary subprocess checks and full suite were not reached by the failed focused gate |
+| Full release suite | Pending for this changed tree; prior 2,291-pass result belongs to FS129-R1 |
+| Production trust-anchor integration, multi-client guest concurrency | Not implemented by this synthetic-authority local witness |
+
+```bash
+bash scripts/check-anka110-guest-files-runtime.sh --rust &&
+CARGO_TARGET_DIR="$PWD/target/guest-files-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+<a id="file-snapshots-runtime"></a>
+## FS129-R1 local snapshot service — laptop runtime acceptance confirmed
+
+The implementation adds a separate local service and `ANKAFS02` catalog with
+configurable handle, operation, version and byte capacities. It preserves existing
+OF128 stores. [Runtime scope, recovery and commands](FILE_SNAPSHOTS_RUNTIME.md).
+The developer reported success and supplied `test-output-oanka110-file-snapshots-runtime.txt.zip`.
+The results below supersede the delivery-time outstanding labels; merge is not inferred.
+
+| Evidence | Status |
+|---|---|
+| FS129 formal laptop gate | Confirmed: 33 runner tests, 207 positive witnesses, 207/207 explicit hostile disproofs |
+| Delivery Python gate regressions | 33 passed again; mocked gate behavior, not Rust evidence |
+| Delivery static checks | Python syntax, Bash syntax, changed-file paths, links and whitespace checked |
+| New Rust tests | 23 passed on laptop (4.84s) |
+| Real binary subprocess tests | Four passed on laptop (0.910s), including fresh-process reads |
+| OF128 / D110 regression gates | 18 OF128 passed (2.64s); 16 D110 passed (0.48s) |
+| Full release library suite | 2,291 passed, zero failed, 24 ignored (330.18s) |
+| Binary build / guest C / production trust anchor | FS129 binary build passed; GF130-R1 subsequently supplies the guest bridge, pending its own laptop acceptance; production authority adapter remains open |
+
+The tests cover old/new snapshot visibility, position-independent reads, independent
+cursors, close with admitted I/O, revoked completion, cancellation, exact actor and
+instance binding, conflicting writers, larger/configured capacities, live-version
+capacity reuse, exact refunds, interrupted publication/deletion/refund/recovery,
+restart fencing, resource exhaustion, strict profiles and corrupted/symlinked data.
+The binary witness also reopens in a fresh process and checks persistent accounting.
+These are host-client interleavings under one serialized custodian; no concurrent
+guest-process, thread-runtime, power-loss or distributed acceptance is claimed.
+
+```bash
+bash scripts/check-anka110-file-snapshots-runtime.sh --rust
+CARGO_TARGET_DIR="$PWD/target/file-snapshots-build" \
+  cargo test --release --lib -- --test-threads=1
+```
+
+The existing identity/selection/provider/boot state is outside this packet. The
+runtime demonstration uses a new private directory and explicit synthetic lab
+authority. Directory trees, enumeration, guest file CRUD and networking remain
+separate milestones. FS129 formal acceptance alone does not establish general
+Rust refinement or arbitrary-capacity safety.
+
+<a id="file-snapshots"></a>
+## FS129 snapshot handles — laptop formal acceptance confirmed
+
+2026-12-07 (America/Chicago). [Specification and model limits](FILE_SNAPSHOTS.md).
+This implements priority 0 of the ordinary-file roadmap. The previously accepted
+OF128-R1 runtime remains single-handle and host-local; its acceptance below is
+unchanged. The developer subsequently supplied the passing laptop log: 33 runner
+tests, 207 positive witnesses and 207 explicit hostile disproofs. Merge status is
+not inferred. The FS129-R1 runtime delivery is recorded above.
+
+| Evidence | Result |
+|---|---|
+| Actual supplied prebuilt Kleis/Z3, positive file | 207 witnesses passed |
+| Actual supplied prebuilt Kleis/Z3, hostile file | 207/207 assertions explicitly disproved; expected exit 1; no unknown/import/parse errors |
+| Python gate-runner regressions | 33 passed; includes exclusive FS129 selector and exact once-only default registration |
+| Static delivery checks | Shell syntax, unique paired witness names, documentation links and `git diff --check` passed |
+| Rust compilation/tests | Not run; no Rust source changes |
+| Runtime / guest C / threads | No multi-handle runtime, guest binding or thread implementation in this packet |
+
+The model covers independent handles/cursors, positioned reads, old-version reads
+across publication, exact execution/custody binding, revocation at disclosure and
+commit, close with admitted I/O, confirmed cancellation, serialized stale-head
+conflicts, quota/work exhaustion, derived pins, deletion confirmation and exact
+refunds. Recovery witnesses exercise the D110 old/new cuts, session fencing and
+nonreuse of operation/content watermarks. A free slot gets a new content ID;
+a stale deletion receipt cannot refund its replacement.
+
+These are concrete positive/hostile interleaving witnesses and selected quantified
+laws over a bounded model, not an inductive proof of all reachable states, a
+performance result, or a Kleis-to-Rust refinement proof. Negated hostile assertions
+are solver disproofs, not runtime fuzzing. Trusted physical/custody observations
+must be enforced by the future implementation, never accepted as guest claims.
+The 33 runner checks use mocked solver output; they are not additional Kleis proofs.
+
+```bash
+bash scripts/check-anka110-file-snapshots.sh
+```
+
+The formal gate invokes only Python and Kleis. The subsequent FS129-R1 delivery
+adds the bounded local multi-handle service; its laptop runtime acceptance passed.
+Rust builds and tests remain laptop-run; no live identity or boot action is part
+of either packet.
+
 <a id="ordinary-files"></a>
 ## OF128 ordinary files — R1 laptop accepted and merged
 
@@ -64,10 +211,11 @@ The failure-point tests model interruptions; they are not a physical power-loss
 experiment. No full OF128-to-Rust refinement proof is claimed. Prior TC127 Rust
 acceptance is not R1 evidence. The developer subsequently confirmed OF128 merged to main.
 
-The subsequent [ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) records proposed
-process/thread concurrency, guest tools and storage priorities. It is documentation
-only: no new Kleis/runtime tests were run and no roadmap milestone is accepted by
-these R1 results. In particular, the separate-process demo was sequential.
+The subsequent [ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) initially recorded
+process/thread concurrency, guest tools and storage priorities as documentation
+only. FS129 formal delivery evidence is now recorded above. Neither these R1
+results nor FS129 establish runtime concurrency; the R1 separate-process demo
+was sequential.
 
 <a id="compiler-comparisons"></a>
 ## TC127 / TC-6 comparisons — laptop accepted; merged to main by developer confirmation

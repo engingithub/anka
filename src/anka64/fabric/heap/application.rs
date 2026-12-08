@@ -145,6 +145,26 @@ impl Fabric {
         }
         Ok(())
     }
+    /// File transport accepts plain bytes, never an overlap with protected kind.
+    /// Keep scalar VM loads/stores separate: their tag-erasure semantics are not
+    /// permission to serialize a pointer or overwrite one through file input.
+    pub(crate) fn check_heap_file_buffer(
+        &self,
+        owner: AllocationOwner,
+        agent: AgentId,
+        pointer: ScopedPointer,
+        length: u64,
+        write: bool,
+    ) -> Result<(), HeapError> {
+        self.check_heap_application_span(owner, agent, pointer, length, write)?;
+        let live = self.checked_live_heap(owner, agent, pointer)?;
+        let span = self.checked_heap_span(&live, length, false)?;
+        let heap = self.private_heap.as_ref().ok_or(HeapError::Configuration)?;
+        if heap.shadow[span.shadow].iter().any(Option::is_some) {
+            return Err(HeapError::Pointer(crate::anka64::scoped_pointers::PointerError::Rights));
+        }
+        Ok(())
+    }
     pub(crate) fn read_heap_bytes(
         &self,
         owner: AllocationOwner,

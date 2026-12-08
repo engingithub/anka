@@ -4,14 +4,21 @@ Status, 2026-12-07: OF128 formal checks passed on the laptop (177 positive,
 177 hostile disproofs, 31 runner tests). OF128-R1 now supplies a host-side Rust
 ordinary-file service and lifecycle witness; laptop compilation, focused checks,
 full-suite acceptance and the retained lifecycle demonstration passed. OF128 merge
-to main is confirmed by the developer. Guest C bindings and an SSH endpoint remain
-unimplemented. TC127 is accepted and merged by developer confirmation.
+to main is confirmed by the developer. GF130-R1 now delivers minimal guest C
+bindings, pending laptop acceptance; an SSH endpoint remains unimplemented. TC127 is accepted and merged by developer confirmation.
 
-The next work is ordered in [the ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md):
-concurrency/lifetime contracts, multiple handles and reclamation, protected guest
-C access, small tools, then broader namespace/logging and scaling work. It records
-process/thread races, snapshot versus follow behavior, and database/network boundaries.
-These are planned extensions, not additional R1 acceptance.
+[FS129](FILE_SNAPSHOTS.md) now formalizes the bounded multiple-handle, snapshot
+and reclamation extension; its laptop formal gate passed. The separate
+[FS129-R1 service](FILE_SNAPSHOTS_RUNTIME.md) is now delivered with configurable
+capacities, snapshot reads and reclamation; laptop runtime acceptance passed,
+including 2,291 passing release library tests (zero failed, 24 ignored). OF128-R1
+and its stored format remain unchanged. [GF130](GUEST_FILE_INTERFACE.md) adds the
+guest boundary contracts, with laptop formal acceptance confirmed.
+[GF130-R1](GUEST_FILE_RUNTIME.md) now delivers the protected C binding and guest
+lifecycle witness, pending laptop Rust acceptance. The
+[ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) next orders supplied-capability `cat`/`wc`,
+general directories and shell workflows, with namespace/logging and scaling
+expanded in later slices. Thread runtime, databases and remote-file protocols remain separate.
 
 ## Answer: metadata needs structure; file contents do not
 
@@ -112,7 +119,8 @@ Seek and sync require a live handle but confer no additional rights.
 
 There is no automatic retargeting of a stale handle after another head revision.
 A mismatching observed revision fails closed; close/reopen is explicit. Future
-snapshot readers or concurrent append semantics require additional contracts.
+snapshot readers are specified separately in [FS129](FILE_SNAPSHOTS.md); concurrent
+append still requires additional contracts. Neither is implemented by R1.
 
 Ordinary payload transfer uses CF119's `cp_live` checks and plain-byte-region
 classification. A file buffer cannot serialize protected-pointer cells or overwrite

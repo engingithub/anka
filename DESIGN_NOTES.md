@@ -21850,3 +21850,199 @@ database, distributed filesystem or SSH implementation is selected by this plan.
 
 This change documents discussion and priorities only. It runs no Rust builds or
 tests and changes no identities, provider state, installed selection or boot grant.
+
+## FS129: snapshot handles and reclamation contracts (2026-12-07)
+
+This supersedes the previous entry's pending formal packet. The
+[FS129 specification](docs/FILE_SNAPSHOTS.md) defines two independent handles,
+two immutable version slots, bounded admitted operations and a serialized writer.
+Those are model bounds; the future implementation must validate configurable
+capacities rather than inherit a hard-coded two-client production limit.
+
+Pins are derived from live handles, captured read operations and the active
+writer's source. Close prevents new admission without erasing in-flight work.
+Disclosure and publication require fresh scoped authority, delegated execution
+identity and continued custody of the exact protected buffer. Cleanup after
+revocation is permitted without disclosing data or granting authority.
+
+The version lifecycle separates publication, deletion admission, confirmed
+physical deletion and durable accounting refund. A selected or pinned version
+cannot be deleted; a deleted-but-unrefunded version remains charged. Recovery
+fences old sessions and preserves watermarks and obligations. Finite budget
+exhaustion fails closed; eventual cleanup and fairness are not claimed.
+
+Delivery formal verification is recorded in [acceptance](docs/ACCEPTANCE.md#file-snapshots).
+This is a contract packet, not a Rust refinement proof or thread implementation.
+R1 remains unchanged; laptop formal confirmation is outstanding. Next implement
+the bounded local service and exercise actual multi-client/recovery behavior.
+
+## FS129-R1: local service implementation (2026-12-07)
+
+Historical delivery checkpoint. Laptop runtime acceptance subsequently passed;
+see the GF130 entry below and [the acceptance record](docs/ACCEPTANCE.md#file-snapshots-runtime).
+
+The developer's laptop confirmed the FS129 formal gate: 33 runner tests,
+207 positive witnesses and 207 explicit hostile disproofs. This supersedes the
+preceding entry's outstanding laptop formal confirmation.
+
+[FS129-R1](docs/FILE_SNAPSHOTS_RUNTIME.md) now implements the local service with
+configurable handle, I/O and version capacities. One backend custodian serializes
+mutable access; independent host clients retain immutable versions. Rust read
+tickets borrow the exact destination through completion/cancellation. Close does
+not erase admitted I/O pins; stale writers conflict. Synchronous writes can run
+between read admission and completion without retargeting the reader.
+
+Safe reclamation requires a durable catalog distinguishing selected, retained,
+private and deletion-pending payloads. The new ANKAFS02 format records the exact
+profile and charged obligations. Deletion intent precedes physical removal;
+confirmed directory settlement precedes the durable exact refund. Recovery fences
+sessions and preserves work and identifier watermarks. Existing OF128-R1 stores
+are not converted or reset. The new service requires explicit provisioning in a
+new private directory.
+
+The packet supplies 23 Rust tests and four real-binary subprocess checks. Rust
+compilation and runtime acceptance remain for the laptop; no success is inferred
+from the accepted finite Kleis witnesses. There is no general dynamic-capacity
+refinement proof, guest file ABI, thread scheduler or network service here.
+
+Directory scope is currently a numeric namespace identity plus one component
+name. General directories, enumeration and traversal are needed for later source
+organization and shell navigation. They should use capability-relative lookup
+and bounded enumeration, not ambient pathname authority. Initial guest tools can
+work with explicit single-file capabilities first.
+
+## GF130: guest file boundary contracts (2026-12-07)
+
+The supplied laptop log confirms FS129-R1 acceptance: 23 FS129 Rust tests, 18 OF128
+regressions, 16 D110 checks and four real-binary subprocess checks passed. The full
+release library suite passed **2,291/0/24**. This supersedes the previous entry's
+outstanding runtime acceptance; no merge is inferred.
+
+[GF130](docs/GUEST_FILE_INTERFACE.md) implements the next formal step. Opaque
+protected carriers bind registry epochs, actor identity and existing backend
+opens. Typed local copies are aliases; byte reconstruction cannot produce a
+handle. Read destinations and write sources retain exact protected-byte custody.
+Completion status is separate from durable effect: an uncertain write cannot be
+reissued as fresh work, and releasing a quiescent buffer does not erase its outcome
+obligation. Close, revocation, process exit and restart preserve that distinction.
+
+The definitions compose FS129 admission, publication and outcome observations.
+Exclusive creation retains OF128's scoped guard and durability contract; concrete
+create-result-to-FS129 registration remains an adapter refinement. No new axioms,
+Rust, guest ABI or C bindings are introduced. The one-lane, eight-byte window is a
+finite model, not a production capacity ceiling. Verified observation flags are
+trusted adapter results, never guest-supplied authority.
+
+The agreed next order is minimal C bindings and a real guest lifecycle, supplied-
+capability `cat`/`wc`, general directories, then shell navigation, broader tools and
+redirection. Directory/index/cache optimization follows measured workloads while
+preserving snapshot, authority and accounting contracts. The namespace scope ID
+alone remains insufficient for directory traversal or ambient file access.
+
+## GF130-R1 — minimal protected C file bridge (2026-12-07)
+
+The developer supplied a successful GF130 laptop log: 35 runner tests, 152
+positive witnesses and 152/152 explicit hostile disproofs. This supersedes the
+formal delivery's awaiting-laptop label; it does not claim runtime acceptance.
+
+The new [runtime implementation](docs/GUEST_FILE_RUNTIME.md) binds one selected
+FS129 file to the exact new guest child. Non-addressable opaque registry records
+carry authentic generation and process/context/domain identity. Typed assignment
+preserves aliases, scalar bits cannot mint them, and close retires all aliases.
+Reads and writes reuse Fabric plain-byte range/cell checks and FS129 evidence,
+snapshots, durable publication and outcome history. Exclusive synchronous Kernel
+custody keeps captured buffers stable. Cleanup destroys staging and binding
+custody before returning its charged storage; uncertain mutations remain durable.
+
+Stage-3 and ABI-2 gain protected reference/I/O intrinsics without widening ordinary
+function calls. ABI-2 uses separate parser and nonrecursive emission helpers
+within the recursive frame bound. The subsequent repair below removes a forward
+declaration that the CC_B seed could not parse.
+The minimal header, real C lifecycle and second-process C reader exercise the
+public application CALL/main-return path. Explicit synthetic lab authority
+is required. Production trust-anchor delegation and general directories are
+separate work; existing setup identities and stores are never migrated implicitly.
+
+Native compiler, bootstrap/self-source and runner checks passed. No Rust was
+compiled or executed for this delivery. The new Rust unit/guest tests, binary
+subprocess checks and full suite must pass on the laptop before acceptance.
+After that, implement supplied-capability cat/wc, then directories and shell flows.
+
+## GF130-R1 bootstrap and fixture repair (2026-12-08)
+
+The second laptop attempt compiled Rust, then reported one passing opaque-registry
+test and eight failures. Seven bridge tests never reached file operations: the
+fixture registered guest agent 100 over the existing cleanup worker agent 100,
+so exact worker authentication correctly returned `Worker`. The fixture now
+reserves a fresh identity from `Kernel::next_agent` and asserts that it is unused.
+No production worker authentication rule is relaxed.
+
+The real guest witness stopped before lifecycle execution. CC_B rejected the
+prototype-only declaration `int q47(int bu);` at source position 14572. Native
+Stage-3 self-compilation accepted that syntax, which is why the earlier checks
+missed the seed mismatch. Stage-3 now parses file arguments within its existing
+q47 function, retaining nonrecursive pointer/emission helpers; no forward
+prototype is needed. ABI-2 retains its separate parser and its accepted syntax.
+A new Python check forbids prototype-only declarations in the actual Stage-3 seed
+source. Resource ceilings, protected pointer rules and file semantics are unchanged.
+
+Delivery validation: 101 Python/native checks passed, including exact Stage-3
+self-source compilation, ABI-2 manifest frame bounds, both protected file emitter
+profiles and the seed guard. Rust compilation/tests remain laptop-only. The
+repaired focused gate and subsequent runtime/full-suite acceptance are pending.
+
+## GF130-R1 include and plain-buffer repair (2026-12-08)
+
+The third laptop run completed Rust compilation and CC2 fixed-point bootstrap;
+seven of nine focused GF130 tests passed. The guest lifecycle stopped at
+preprocessor error 8 because angle includes are not yet supported. The negative
+heap-cell test also found that file writes accepted tagged pointer bytes. These
+are separate defects: native header text substitution hid the first, and reusing
+general scalar buffer bounds without a kind-overlap check caused the second.
+
+The demos now use exact quoted source-bundle member names. Native checks execute
+the actual guest preprocessor bodies before either compiler profile and reject
+missing/unsupported includes. Future support for both include forms and configurable
+authorized search paths is recorded in the compiler convergence roadmap.
+
+File input/output now adds a read-only tag census after ownership/range admission
+and before staging or backend I/O. Heap shadow cells and local protected cells
+must not overlap the actual transferred prefix, even partially or with stale kind.
+The exclusive kernel borrow keeps this preflight valid through completion. Scalar
+VM loads/stores retain their existing semantics; file input must not clear pointer
+kind implicitly. Zero/EOF reads remain buffer-free, and tagged cells outside a
+short read's actual prefix do not prevent that read.
+
+Added Rust regressions check partial overlaps, unchanged bytes/kind and file
+revision/request/cursor on refusal, adjacent plain ranges, stale cells and local
+cell boundaries. Delivery validation: 102 Python/native checks passed. Rust and
+real guest acceptance remain pending on the laptop; no compilation or Rust tests
+were run here. The existing GF130 Kleis contracts are unchanged.
+
+## GF130-R1 bounded-runner dispatch repair (2026-12-08)
+
+The fourth laptop attempt passed the formal gate, all 102 Python/native checks,
+and 11 of 12 focused Rust tests. The new heap/local tag-overlap tests passed.
+The guest lifecycle compiled successfully but ended with `ProtectionFault`.
+The outer bounded-runner allowlist still recognized only exit, ordinary byte I/O
+and heap allocation; it rejected file syscalls before reaching the file bridge.
+Earlier bridge tests called the handler directly and did not cover this gate.
+
+The runner now admits file reference, I/O and result dispatch only when the exact
+guest file binding remains current. It reuses the bridge's slot/generation,
+context/domain, scope and storage-reservation checks. It adds no blanket file
+permission to ordinary guests or socket realms. The bridge's per-operation
+authority, opaque-carrier, buffer and evidence checks still apply, including
+denied reopen after revocation and permitted close for cleanup.
+
+A new laptop regression uses a validated protected program and the actual outer
+syscall dispatcher. It checks supplied-scope return, create/result/close, revoked
+reopen, missing or mismatched bindings, retired scope, socket-profile exclusion
+and unrelated forbidden syscalls. The real guest assertions now identify lifecycle
+versus fresh-runner readback failures. The original end-to-end witness remains
+required; unit dispatch success cannot replace guest execution acceptance.
+
+Delivery validation: 35 Python gate-runner and six native compiler/preprocessor
+checks passed; whitespace checks passed. No Rust compilation or tests were run
+here. Updated focused, subprocess, regression and full-suite laptop acceptance
+remain pending. GF130 Kleis contracts and compiler sources are unchanged.

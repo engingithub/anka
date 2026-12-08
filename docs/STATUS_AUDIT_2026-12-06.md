@@ -34,7 +34,7 @@ retain their original scope.
 
 | Item | Why its pending/unimplemented status remains |
 |---|---|
-| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. Guest C binding, truncate/unlink and published-version reclamation remain open. |
+| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. GF130-R1 subsequently adds the guest binding (laptop acceptance pending); FS129-R1 adds safe version reclamation. Truncate/unlink remain open. |
 | Complete C data model, standard library and ISO convergence | Scalar comparisons do not close these language/library gaps. Protected-data restrictions remain mandatory; pointer ordering is still unsupported. |
 | Coherent stack, call-depth, live-local and bootstrap-local profiles | TC126 only configures accounted storage. Trace/registry settings already exist but do not configure every resource. |
 | Explicit retained-artifact retirement and durable build-cache lifecycle | Larger ceilings are finite. TC126 does not evict receipts or add a retirement policy. |
@@ -85,6 +85,14 @@ OF128-R1 is laptop accepted and merged by developer confirmation. The
 [priority roadmap](ORDINARY_FILES_ROADMAP.md) records newly discussed work:
 multiple handles, snapshot readers, serialized writers, pins/reclamation, guest C
 helpers/tools, thread-aware I/O lifetimes, append/follow, scaling and transactions.
-All roadmap milestones remain planned. No concurrency, guest file API, thread
-runtime, ordinary-file network protocol or database acceptance is added by this
-documentation update.
+Priority 0 now has the [FS129 formal packet](FILE_SNAPSHOTS.md): delivery Kleis
+checks passed on the laptop. [Priority 1, FS129-R1](FILE_SNAPSHOTS_RUNTIME.md), now
+has a laptop-accepted local Rust multi-handle implementation: 23 FS129, 18 OF128,
+16 D110 and four subprocess checks; the full release library suite passed
+2,291/0/24. [GF130](GUEST_FILE_INTERFACE.md) now supplies priority 2
+contracts with laptop formal acceptance confirmed. [GF130-R1](GUEST_FILE_RUNTIME.md)
+now delivers the minimal guest runtime API and lifecycle, pending laptop Rust
+acceptance. Next after acceptance: supplied-capability `cat`/`wc`, general directories,
+then shell navigation/redirection. Thread runtime, ordinary-file network protocol
+and database acceptance are not claimed. Historical pending entries
+above retain their checkpoint scope.

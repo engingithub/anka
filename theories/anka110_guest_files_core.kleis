@@ -1,0 +1,176 @@
+// GF130: guest file boundary; no axioms, ABI numbers or runtime implementation.
+// Registry entries, current authority, authentic tags, custody and verified
+// service receipts are trusted observations, never guest-supplied flags.
+import "anka110_file_snapshots_core.kleis"
+data GFValue = GFScalar(bits : BitVec64) | GFOpaque(pointer : CPValue)
+data GFStatus = GFOK | GFAuthority | GFRange | GFBusy | GFConflict | GFCapacity | GFBackend | GFUncertain | GFCancelled
+data GFEffect = GFNoEffect | GFCommitted | GFUnknown
+data GFPhase = GFIdle | GFRead | GFWrite | GFUnsettled
+data GFMemory = GFMemory(bytes : BitVec64, plain : Bool)
+define gm_bytes(x : GFMemory) : BitVec64 = match x { GFMemory(bytes,plain) => bytes }
+define gm_plain(x : GFMemory) : Bool = match x { GFMemory(bytes,plain) => plain }
+data GFEntry = GFEntry(carrier : OFBuffer, file : OFFile, actor : FSActor, token : FSToken, rights : BitVec64, live : Bool)
+define ge_carrier(x : GFEntry) : OFBuffer = match x { GFEntry(carrier,file,actor,token,rights,live) => carrier }
+define ge_file(x : GFEntry) : OFFile = match x { GFEntry(carrier,file,actor,token,rights,live) => file }
+define ge_actor(x : GFEntry) : FSActor = match x { GFEntry(carrier,file,actor,token,rights,live) => actor }
+define ge_token(x : GFEntry) : FSToken = match x { GFEntry(carrier,file,actor,token,rights,live) => token }
+define ge_rights(x : GFEntry) : BitVec64 = match x { GFEntry(carrier,file,actor,token,rights,live) => rights }
+define ge_live(x : GFEntry) : Bool = match x { GFEntry(carrier,file,actor,token,rights,live) => live }
+data GFRequest = GFRequest(serial : BitVec64, service_request : BitVec64, entry : GFEntry, op : BitVec64, buffer : OFBuffer, memory : GFMemory, offset : BitVec64, count : BitVec64, length : BitVec64, version : BitVec64, revision : BitVec64)
+define gq_serial(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => serial }
+define gq_service_request(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => service_request }
+define gq_entry(x : GFRequest) : GFEntry = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => entry }
+define gq_op(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => op }
+define gq_buffer(x : GFRequest) : OFBuffer = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => buffer }
+define gq_memory(x : GFRequest) : GFMemory = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => memory }
+define gq_offset(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => offset }
+define gq_count(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => count }
+define gq_length(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => length }
+define gq_version(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => version }
+define gq_revision(x : GFRequest) : BitVec64 = match x { GFRequest(serial,service_request,entry,op,buffer,memory,offset,count,length,version,revision) => revision }
+data GFState = GFState(entry : GFEntry, seal_high : BitVec64, request : GFRequest, phase : GFPhase, high : BitVec64, work : BitVec64, window : BitVec64, held : Bool, peer : BitVec(256))
+define gs_entry(x : GFState) : GFEntry = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => entry }
+define gs_seal_high(x : GFState) : BitVec64 = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => seal_high }
+define gs_request(x : GFState) : GFRequest = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => request }
+define gs_phase(x : GFState) : GFPhase = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => phase }
+define gs_high(x : GFState) : BitVec64 = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => high }
+define gs_work(x : GFState) : BitVec64 = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => work }
+define gs_window(x : GFState) : BitVec64 = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => window }
+define gs_held(x : GFState) : Bool = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => held }
+define gs_peer(x : GFState) : BitVec(256) = match x { GFState(entry,seal_high,request,phase,high,work,window,held,peer) => peer }
+data GFReceipt = GFReceipt(request : GFRequest, session : BitVec64, status : GFStatus, effect : GFEffect, count : BitVec64, eof : Bool, version : BitVec64, revision : BitVec64, payload : BitVec64, durable : Bool, quiesced : Bool)
+define gc_request(x : GFReceipt) : GFRequest = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => request }
+define gc_session(x : GFReceipt) : BitVec64 = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => session }
+define gc_status(x : GFReceipt) : GFStatus = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => status }
+define gc_effect(x : GFReceipt) : GFEffect = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => effect }
+define gc_count(x : GFReceipt) : BitVec64 = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => count }
+define gc_eof(x : GFReceipt) : Bool = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => eof }
+define gc_version(x : GFReceipt) : BitVec64 = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => version }
+define gc_revision(x : GFReceipt) : BitVec64 = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => revision }
+define gc_payload(x : GFReceipt) : BitVec64 = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => payload }
+define gc_durable(x : GFReceipt) : Bool = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => durable }
+define gc_quiesced(x : GFReceipt) : Bool = match x { GFReceipt(request,session,status,effect,count,eof,version,revision,payload,durable,quiesced) => quiesced }
+data GFReply = GFReply(serial : BitVec64, status : GFStatus, effect : GFEffect, count : BitVec64, eof : Bool, version : BitVec64, revision : BitVec64)
+define gr_serial(x : GFReply) : BitVec64 = match x { GFReply(serial,status,effect,count,eof,version,revision) => serial }
+define gr_status(x : GFReply) : GFStatus = match x { GFReply(serial,status,effect,count,eof,version,revision) => status }
+define gr_effect(x : GFReply) : GFEffect = match x { GFReply(serial,status,effect,count,eof,version,revision) => effect }
+define gr_count(x : GFReply) : BitVec64 = match x { GFReply(serial,status,effect,count,eof,version,revision) => count }
+define gr_eof(x : GFReply) : Bool = match x { GFReply(serial,status,effect,count,eof,version,revision) => eof }
+define gr_version(x : GFReply) : BitVec64 = match x { GFReply(serial,status,effect,count,eof,version,revision) => version }
+define gr_revision(x : GFReply) : BitVec64 = match x { GFReply(serial,status,effect,count,eof,version,revision) => revision }
+data GFCompletion = GFCompletion(state : GFState, reply : GFReply, memory : GFMemory)
+define gx_state(x : GFCompletion) : GFState = match x { GFCompletion(state,reply,memory) => state }
+define gx_reply(x : GFCompletion) : GFReply = match x { GFCompletion(state,reply,memory) => reply }
+define gx_memory(x : GFCompletion) : GFMemory = match x { GFCompletion(state,reply,memory) => memory }
+
+// Model operation codes only: 1 sequential read, 2 positioned read, 3 write.
+define gf_read_op(q : GFRequest) : Bool = gq_op(q)=of_u(1) ∨ gq_op(q)=of_u(2)
+define gf_write_op(q : GFRequest) : Bool = gq_op(q)=of_u(3)
+define gf_right(q : GFRequest) : BitVec64 = if gf_write_op(q) then of_u(2) else of_u(1)
+define gf_transfer(q : GFRequest) : BitVec64 = if gf_write_op(q) then gq_count(q) else of_min(gq_count(q),bvsub(gq_length(q),gq_offset(q)))
+define gf_actor(a : FSActor,b : FSActor) : Bool =
+    of_c_owner(sf_a_context(a))=of_c_owner(sf_a_context(b)) ∧ of_c_incarnation(sf_a_context(a))=of_c_incarnation(sf_a_context(b)) ∧ sf_a_executor(a)=sf_a_executor(b) ∧ sf_a_execution(a)=sf_a_execution(b)
+define gf_identity(a : OFFile,b : OFFile) : Bool =
+    of_f_anchor(a)=of_f_anchor(b) ∧ of_f_installation(a)=of_f_installation(b) ∧ of_f_directory(a)=of_f_directory(b) ∧ of_f_id(a)=of_f_id(b) ∧ of_f_generation(a)=of_f_generation(b) ∧ of_f_policy(a)=of_f_policy(b) ∧ of_f_name(a)=of_f_name(b)
+define gf_root(p : CPValue) : Bool = match p {
+    CPBytes(b) => of_no() | CPReference(k,v) => of_no() |
+    CPPointer(i,g,l,h,pos,r) => l=of_u(0) ∧ h=of_u(16) ∧ pos=of_u(0) ∧ r=of_u(1)
+}
+define gf_carrier(e : GFEntry,authentic : Bool) : Bool =
+    ¬of_b_plain(ge_carrier(e)) ∧ of_b_extent(ge_carrier(e))=of_u(16) ∧ gf_root(of_b_pointer(ge_carrier(e))) ∧ cp_live(of_b_pointer(ge_carrier(e)),of_b_object(ge_carrier(e)),of_b_generation(ge_carrier(e)),of_b_extent(ge_carrier(e)),of_u(16),of_u(1),authentic,authentic)
+define gf_owned(e : GFEntry,a : FSActor,v : GFValue,authentic : Bool) : Bool = match v {
+    GFScalar(bits) => of_no() |
+    GFOpaque(p) => ge_live(e) ∧ p=of_b_pointer(ge_carrier(e)) ∧ gf_carrier(e,authentic) ∧ gf_actor(ge_actor(e),a) ∧ of_c_boot(sf_a_context(a))=sf_t_session(ge_token(e))
+}
+define gf_current(e : GFEntry,a : FSActor,session : BitVec64,rights : BitVec64) : Bool =
+    gf_actor(ge_actor(e),a) ∧ sf_a_delegated(a) ∧ of_context(ge_file(e),sf_a_context(a)) ∧ of_c_boot(sf_a_context(a))=session ∧ of_nz(rights) ∧ of_subset(rights,ge_rights(e)) ∧ of_subset(rights,of_c_rights(sf_a_context(a)))
+define gf_decode(bits : BitVec64) : GFValue = GFScalar(bits)
+define gf_is_handle(v : GFValue) : Bool = match v { GFScalar(b) => of_no() | GFOpaque(p) => of_yes() }
+define gf_byte_encodable(v : GFValue) : Bool = ¬gf_is_handle(v)
+// Typed local assignment preserves the same alias; it never creates a new open.
+define gf_typed_copy(v : GFValue,old : GFValue,typed : Bool,custody : Bool) : GFValue = if typed ∧ custody then v else old
+// Registry installation observes an existing authorized backend open; it does
+// not grant backend authority. Same protected carrier object gets a fresh epoch.
+define gf_linked(e : GFEntry,s : FSState,a : FSActor,authentic : Bool) : Bool =
+    sf_well_formed(s) ∧ gf_identity(ge_file(e),sf_s_file(s)) ∧ gf_actor(ge_actor(e),a) ∧ ge_live(e) ∧ of_nz(ge_rights(e)) ∧ of_subset(ge_rights(e),of_u(3)) ∧ sf_access(s,a,ge_token(e),ge_rights(e),authentic)
+define gf_can_install(s : GFState,e : GFEntry,service : FSState,a : FSActor,authentic : Bool) : Bool =
+    gs_phase(s)=GFIdle ∧ ¬ge_live(gs_entry(s)) ∧ ¬gs_held(s) ∧ of_nz(gs_work(s)) ∧ bvult(gs_seal_high(s),of_max()) ∧ gf_identity(ge_file(e),ge_file(gs_entry(s))) ∧ gf_actor(ge_actor(e),ge_actor(gs_entry(s))) ∧ of_b_object(ge_carrier(e))=of_b_object(ge_carrier(gs_entry(s))) ∧ of_b_generation(ge_carrier(e))=bvadd(gs_seal_high(s),of_u(1)) ∧ gf_carrier(e,authentic) ∧ gf_linked(e,service,a,authentic)
+define gf_install(s : GFState,e : GFEntry,service : FSState,a : FSActor,authentic : Bool) : GFState =
+    if gf_can_install(s,e,service,a,authentic) then GFState(e,bvadd(gs_seal_high(s),of_u(1)),gs_request(s),GFIdle,gs_high(s),bvsub(gs_work(s),of_u(1)),gs_window(s),of_no(),gs_peer(s)) else s
+// The modeled data window is at most eight bytes. This is not an ABI/runtime cap.
+define gf_buffer(q : GFRequest,b : OFBuffer,m : GFMemory,custody : Bool) : Bool =
+    b=gq_buffer(q) ∧ (gf_transfer(q)=of_u(0) ∨ (gm_plain(m) ∧ gm_plain(gq_memory(q)) ∧ bvand(gm_bytes(m),gf_mask(gf_transfer(q)))=bvand(gm_bytes(gq_memory(q)),gf_mask(gf_transfer(q))) ∧ of_buffer(b,gf_transfer(q),if gf_write_op(q) then of_u(1) else of_u(2),custody)))
+define gf_request_shape(q : GFRequest,window : BitVec64) : Bool =
+    of_nz(window) ∧ bvule(window,of_u(8)) ∧ (gf_read_op(q) ∨ gf_write_op(q)) ∧ of_nz(gq_service_request(q)) ∧ of_nz(gq_version(q)) ∧ of_nz(gq_revision(q)) ∧ bvule(gq_offset(q),gq_length(q)) ∧ bvule(gq_count(q),window) ∧ (¬gf_write_op(q) ∨ (of_nz(gq_count(q)) ∧ bvule(gq_count(q),bvsub(of_max(),gq_offset(q))) ∧ bvult(gq_revision(q),of_max())))
+define gf_can_admit(s : GFState,a : FSActor,v : GFValue,q : GFRequest,authentic : Bool,custody : Bool,accepted : Bool) : Bool =
+    gs_phase(s)=GFIdle ∧ ¬gs_held(s) ∧ of_nz(gs_work(s)) ∧ bvult(gs_high(s),of_max()) ∧ gq_serial(q)=bvadd(gs_high(s),of_u(1)) ∧ gq_entry(q)=gs_entry(s) ∧ of_b_generation(ge_carrier(gs_entry(s)))=gs_seal_high(s) ∧ gf_request_shape(q,gs_window(s)) ∧ gf_owned(gs_entry(s),a,v,authentic) ∧ gf_current(gs_entry(s),a,sf_t_session(ge_token(gs_entry(s))),gf_right(q)) ∧ gf_buffer(q,gq_buffer(q),gq_memory(q),custody) ∧ accepted
+define gf_admitted_phase(q : GFRequest) : GFPhase = if gf_write_op(q) then GFWrite else GFRead
+define gf_admit(s : GFState,a : FSActor,v : GFValue,q : GFRequest,authentic : Bool,custody : Bool,accepted : Bool) : GFState =
+    if gf_can_admit(s,a,v,q,authentic,custody,accepted) then GFState(gs_entry(s),gs_seal_high(s),q,gf_admitted_phase(q),gq_serial(q),bvsub(gs_work(s),of_u(1)),gs_window(s),of_nz(gf_transfer(q)),gs_peer(s)) else s
+// Exact backend admission observations. A production bridge must derive these,
+// not accept the `accepted` argument from a guest or an unrelated service reply.
+define gf_read_admission(q : GFRequest,before : FSState,after : FSState,a : FSActor,custody : Bool) : Bool =
+    gf_read_op(q) ∧ gf_linked(gq_entry(q),before,a,of_yes()) ∧ gq_version(q)=sf_h_version(sf_h(before,sf_t_slot(ge_token(gq_entry(q))))) ∧ gq_revision(q)=sf_v_revision(sf_v(before,gq_version(q))) ∧ gq_length(q)=sf_v_length(sf_v(before,gq_version(q))) ∧ gq_service_request(q)=bvadd(sf_s_requests(before),of_u(1)) ∧ sf_can_read(before,a,ge_token(gq_entry(q)),gq_buffer(q),gq_offset(q),gq_count(q),gq_op(q)=of_u(2),of_yes(),custody) ∧ sf_same(after,sf_read_begin(before,a,ge_token(gq_entry(q)),gq_buffer(q),gq_offset(q),gq_count(q),gq_op(q)=of_u(2),of_yes(),custody))
+define gf_write_admission(q : GFRequest,before : FSState,after : FSState,a : FSActor,slot : BitVec64,custody : Bool) : Bool =
+    gf_write_op(q) ∧ gf_linked(gq_entry(q),before,a,of_yes()) ∧ gq_version(q)=of_f_content(sf_s_file(before)) ∧ gq_length(q)=of_f_length(sf_s_file(before)) ∧ gq_service_request(q)=bvadd(sf_s_requests(before),of_u(1)) ∧ sf_can_write(before,a,ge_token(gq_entry(q)),slot,gq_revision(q),gq_offset(q),gq_count(q),gq_buffer(q),of_yes(),custody) ∧ sf_same(after,sf_write_begin(before,a,ge_token(gq_entry(q)),slot,gq_revision(q),gq_offset(q),gq_count(q),gq_buffer(q),of_yes(),custody))
+// Minimal create is scoped by an explicitly supplied namespace grant. It is not
+// arbitrary pathname traversal or implicit directory authority.
+define gf_create_admission(s : GFState,a : FSActor,before : OFState,name : BitVec64,content : BitVec64,limits : OFLimits,component : Bool,absent : Bool,registered : Bool) : Bool =
+    gs_phase(s)=GFIdle ∧ ¬ge_live(gs_entry(s)) ∧ registered ∧ gf_actor(ge_actor(gs_entry(s)),a) ∧ sf_a_delegated(a) ∧ gf_identity(ge_file(gs_entry(s)),of_s_file(before)) ∧ of_can_create(before,sf_a_context(a),name,content,limits,component,absent)
+// Close is local cleanup even after revocation; it does not discharge a request.
+define gf_closed(e : GFEntry) : GFEntry = GFEntry(ge_carrier(e),ge_file(e),ge_actor(e),ge_token(e),ge_rights(e),of_no())
+define gf_close(s : GFState,a : FSActor,v : GFValue,authentic : Bool) : GFState =
+    if gf_owned(gs_entry(s),a,v,authentic) then GFState(gf_closed(gs_entry(s)),gs_seal_high(s),gs_request(s),gs_phase(s),gs_high(s),gs_work(s),gs_window(s),gs_held(s),gs_peer(s)) else s
+// A write outcome observation does not reread a source buffer. Source custody
+// is checked at publication; after quiescence it can be released while the exact
+// result remains outstanding. Recovery must settle the existing write, not repeat it.
+define gf_write_ready(s : GFState,a : FSActor,b : OFBuffer,m : GFMemory,custody : Bool) : Bool =
+    (gs_phase(s)=GFWrite ∨ gs_phase(s)=GFUnsettled) ∧ gf_write_op(gs_request(s)) ∧ gs_held(s) ∧ gf_current(gq_entry(gs_request(s)),a,sf_t_session(ge_token(gq_entry(gs_request(s)))),of_u(2)) ∧ gf_buffer(gs_request(s),b,m,custody)
+define gf_write_publication(s : GFState,before : FSState,after : FSState,a : FSActor,b : OFBuffer,m : GFMemory,custody : Bool,verified : Bool,phase : BitVec8) : Bool =
+    gf_write_ready(s,a,b,m,custody) ∧ gf_identity(ge_file(gq_entry(gs_request(s))),sf_s_file(before)) ∧ sf_w_serial(sf_s_writer(before))=gq_service_request(gs_request(s)) ∧ sf_w_expected(sf_s_writer(before))=gq_revision(gs_request(s)) ∧ sf_well_formed(before) ∧ sf_can_publish(before,a,b,custody,verified,phase) ∧ sf_same(after,sf_publish(before,a,b,custody,verified,phase))
+// Completion status is paired with an effect disposition. An error does not
+// establish NoEffect for a submitted write; Unknown blocks fresh admission.
+define gf_error(status : GFStatus) : Bool = status=GFAuthority ∨ status=GFRange ∨ status=GFBusy ∨ status=GFConflict ∨ status=GFCapacity ∨ status=GFBackend ∨ status=GFCancelled
+// Failure fields cannot smuggle payload/count/version through an error result.
+define gf_zero_result(r : GFReceipt) : Bool = gc_count(r)=of_u(0) ∧ ¬gc_eof(r) ∧ gc_version(r)=of_u(0) ∧ gc_revision(r)=of_u(0) ∧ gc_payload(r)=of_u(0)
+define gf_receipt_shape(r : GFReceipt) : Bool =
+    of_nz(gc_session(r)) ∧ (if gc_status(r)=GFOK then gc_quiesced(r) ∧
+        (if gf_read_op(gc_request(r)) then gc_effect(r)=GFNoEffect ∧ gc_count(r)=gf_transfer(gc_request(r)) ∧ gc_eof(r)=(of_nz(gq_count(gc_request(r))) ∧ gc_count(r)=of_u(0)) ∧ gc_version(r)=gq_version(gc_request(r)) ∧ gc_revision(r)=gq_revision(gc_request(r))
+         else gf_write_op(gc_request(r)) ∧ gc_effect(r)=GFCommitted ∧ gc_durable(r) ∧ gc_count(r)=gq_count(gc_request(r)) ∧ ¬gc_eof(r) ∧ of_nz(gc_version(r)) ∧ gc_version(r)≠gq_version(gc_request(r)) ∧ gc_revision(r)=bvadd(gq_revision(gc_request(r)),of_u(1)) ∧ gc_payload(r)=gm_bytes(gq_memory(gc_request(r))))
+      else gf_zero_result(r) ∧ ((gc_status(r)=GFUncertain ∧ gc_effect(r)=GFUnknown) ∨ (gf_error(gc_status(r)) ∧ gc_effect(r)=GFNoEffect ∧ gc_quiesced(r))))
+define gf_receipt_bound(s : GFState,r : GFReceipt,verified : Bool) : Bool =
+    gs_phase(s)≠GFIdle ∧ (gs_phase(s)≠GFRead ∨ gf_read_op(gs_request(s))) ∧ (gs_phase(s)≠GFWrite ∨ gf_write_op(gs_request(s))) ∧ gc_request(r)=gs_request(s) ∧ gq_serial(gc_request(r))=gs_high(s) ∧ verified ∧ gf_request_shape(gc_request(r),gs_window(s)) ∧ gf_receipt_shape(r)
+define gf_mask(n : BitVec64) : BitVec64 = bvlshr(of_max(),bvmul(bvsub(of_u(8),n),of_u(8)))
+define gf_merge(old : BitVec64,data : BitVec64,n : BitVec64) : BitVec64 = bvor(bvand(old,bvnot(gf_mask(n))),bvand(data,gf_mask(n)))
+define gf_reply(q : GFRequest,status : GFStatus,effect : GFEffect) : GFReply = GFReply(gq_serial(q),status,effect,of_u(0),of_no(),of_u(0),of_u(0))
+define gf_phase(s : GFState,p : GFPhase,held : Bool) : GFState = GFState(gs_entry(s),gs_seal_high(s),gs_request(s),p,gs_high(s),gs_work(s),gs_window(s),held,gs_peer(s))
+define gf_disclose(s : GFState,a : FSActor,r : GFReceipt,b : OFBuffer,m : GFMemory,custody : Bool) : Bool =
+    gf_current(gq_entry(gs_request(s)),a,gc_session(r),gf_right(gs_request(s))) ∧ (gc_status(r)≠GFOK ∨ gf_write_op(gs_request(s)) ∨ ((gf_transfer(gs_request(s))=of_u(0) ∨ gs_held(s)) ∧ gf_buffer(gs_request(s),b,m,custody)))
+define gf_read_memory(s : GFState,r : GFReceipt,m : GFMemory) : GFMemory =
+    if gc_status(r)=GFOK ∧ gf_read_op(gs_request(s)) ∧ of_nz(gc_count(r)) then GFMemory(gf_merge(gm_bytes(m),gc_payload(r),gc_count(r)),gm_plain(m)) else m
+define gf_delivered(s : GFState,r : GFReceipt,m : GFMemory) : GFCompletion =
+    GFCompletion(gf_phase(s,GFIdle,of_no()),GFReply(gq_serial(gs_request(s)),gc_status(r),gc_effect(r),gc_count(r),gc_eof(r),gc_version(r),gc_revision(r)),gf_read_memory(s,r,m))
+define gf_complete(s : GFState,a : FSActor,r : GFReceipt,b : OFBuffer,m : GFMemory,custody : Bool,verified : Bool) : GFCompletion =
+    if ¬gf_actor(ge_actor(gq_entry(gs_request(s))),a) ∨ ¬gf_receipt_bound(s,r,verified) then GFCompletion(s,gf_reply(gs_request(s),GFBackend,if gf_write_op(gs_request(s)) then GFUnknown else GFNoEffect),m)
+    else if gc_status(r)=GFUncertain then GFCompletion(gf_phase(s,GFUnsettled,gs_held(s) ∧ ¬gc_quiesced(r)),gf_reply(gs_request(s),GFUncertain,GFUnknown),m)
+    else if ¬gf_disclose(s,a,r,b,m,custody) then GFCompletion(gf_phase(s,if gf_write_op(gs_request(s)) then GFUnsettled else GFIdle,of_no()),gf_reply(gs_request(s),GFAuthority,if gf_write_op(gs_request(s)) then GFUnknown else GFNoEffect),m)
+    else gf_delivered(s,r,m)
+define gf_timeout(s : GFState) : GFState = if gs_phase(s)≠GFIdle then gf_phase(s,GFUnsettled,gs_held(s)) else s
+// Read cancellation requires exact issuing identity and observed I/O quiescence.
+// Write cancellation must use a bound NoEffect service receipt, never this path.
+define gf_cancel_read(s : GFState,a : FSActor,quiesced : Bool) : GFState =
+    if gs_phase(s)≠GFIdle ∧ gf_read_op(gs_request(s)) ∧ gf_actor(ge_actor(gq_entry(gs_request(s))),a) ∧ quiesced then gf_phase(s,GFIdle,of_no()) else s
+// Trusted process-exit handler; an uncertain write keeps its outcome obligation.
+define gf_exit(s : GFState,quiesced : Bool) : GFState =
+    GFState(gf_closed(gs_entry(s)),gs_seal_high(s),gs_request(s),if gs_phase(s)=GFIdle ∨ (gf_read_op(gs_request(s)) ∧ quiesced) then GFIdle else GFUnsettled,gs_high(s),gs_work(s),gs_window(s),gs_held(s) ∧ ¬quiesced,gs_peer(s))
+// Service session changes invalidate all live guest handles. Outstanding results
+// require separately authenticated correlation and current same-actor authority.
+define gf_fence(s : GFState) : GFState = gf_exit(s,of_no())
+define gf_same(a : GFState,b : GFState) : Bool = a=b
+define gf_completion_same(a : GFCompletion,b : GFCompletion) : Bool = a=b
+// Exact FS129 completion/outcome correlation. Byte verification is an imported
+// observation; the backend model contains content identities, not payload arrays.
+define gf_read_service_receipt(q : GFRequest,s : FSState,a : FSActor,r : GFReceipt,verified : Bool,custody : Bool) : Bool =
+    gf_read_op(q) ∧ gf_identity(ge_file(gq_entry(q)),sf_s_file(s)) ∧ gc_request(r)=q ∧ gc_session(r)=sf_s_session(s) ∧ gc_status(r)=GFOK ∧ gf_receipt_shape(r) ∧ sf_well_formed(s) ∧ sf_ix(sf_t_slot(ge_token(gq_entry(q)))) ∧ sf_q_serial(sf_q(s,sf_t_slot(ge_token(gq_entry(q)))))=gq_service_request(q) ∧ sf_h_epoch(sf_q_handle(sf_q(s,sf_t_slot(ge_token(gq_entry(q))))))=sf_t_epoch(ge_token(gq_entry(q))) ∧ sf_q_buffer(sf_q(s,sf_t_slot(ge_token(gq_entry(q)))))=gq_buffer(q) ∧ sf_q_offset(sf_q(s,sf_t_slot(ge_token(gq_entry(q)))))=gq_offset(q) ∧ sf_q_requested(sf_q(s,sf_t_slot(ge_token(gq_entry(q)))))=gq_count(q) ∧ sf_h_version(sf_q_handle(sf_q(s,sf_t_slot(ge_token(gq_entry(q))))))=gq_version(q) ∧ sf_can_finish(s,a,sf_t_slot(ge_token(gq_entry(q))),gq_service_request(q),gq_buffer(q),custody,verified) ∧ gc_count(r)=sf_q_count(sf_q(s,sf_t_slot(ge_token(gq_entry(q))))) ∧ gc_eof(r)=(of_nz(sf_q_requested(sf_q(s,sf_t_slot(ge_token(gq_entry(q)))))) ∧ sf_q_count(sf_q(s,sf_t_slot(ge_token(gq_entry(q)))))=of_u(0))
+define gf_write_service_receipt(q : GFRequest,s : FSState,a : FSActor,r : GFReceipt,verified : Bool) : Bool =
+    verified ∧ gf_write_op(q) ∧ gf_identity(ge_file(gq_entry(q)),sf_s_file(s)) ∧ gc_request(r)=q ∧ gc_session(r)=sf_s_session(s) ∧ gf_receipt_shape(r) ∧ sf_well_formed(s) ∧ sf_outcome(s,a,gq_service_request(q)) ∧ sf_w_expected(sf_s_writer(s))=gq_revision(q) ∧ sf_w_offset(sf_s_writer(s))=gq_offset(q) ∧ sf_w_count(sf_s_writer(s))=gq_count(q) ∧ sf_w_buffer(sf_s_writer(s))=gq_buffer(q) ∧ (if sf_w_outcome(sf_s_writer(s))=of_u(1) then gc_status(r)=GFOK ∧ gc_version(r)=of_f_content(sf_s_file(s)) ∧ gc_revision(r)=of_f_revision(sf_s_file(s)) else sf_w_outcome(sf_s_writer(s))=of_u(2) ∧ gc_status(r)=GFBackend ∧ gc_effect(r)=GFNoEffect)

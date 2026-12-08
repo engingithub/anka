@@ -156,7 +156,9 @@ impl Fabric {
         agent: AgentId,
         pointer: ScopedPointer,
     ) -> Result<(), HeapError> {
-        if self.scoped_pointers.is_heap_pointer(pointer) {
+        if self.scoped_pointers.is_opaque(pointer) {
+            if self.scoped_pointers.opaque_owner(pointer)!=Some(owner) {return Err(HeapError::Owner)}
+        } else if self.scoped_pointers.is_heap_pointer(pointer) {
             // Transport accepts the point at logical end, but no dereference.
             self.checked_live_heap(owner, agent, pointer)?;
         } else {

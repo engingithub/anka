@@ -1,17 +1,23 @@
 # Ordinary files: concurrency, guest tools and development priorities
 
 Recorded 2026-12-07 after the developer confirmed OF128 merged to main.
-This document records the discussion and orders future work. It changes no runtime,
-ABI, authority, installed selection or on-disk format. All milestones below are
-planned; their contracts and implementations have not yet passed acceptance.
+This document records the discussion and orders future work. FS129 now supplies
+[priority-0 Kleis contracts](FILE_SNAPSHOTS.md) with confirmed laptop acceptance.
+[Priority 1 implementation](FILE_SNAPSHOTS_RUNTIME.md) passed laptop runtime
+acceptance, including the full release library suite (2,291/0/24).
+[GF130](GUEST_FILE_INTERFACE.md) supplies priority 2 contracts; its
+formal gate passed on the laptop. [GF130-R1](GUEST_FILE_RUNTIME.md) delivers the
+minimal guest implementation, pending laptop acceptance; broader priority 2
+integration and priorities 3–7 remain outstanding. Existing OF128
+stores and installed authority/boot state remain unchanged.
 
 ## Accepted starting point
 
 [OF128-R1](ORDINARY_FILES.md) is a host-local Rust ordinary-byte service with one
 backend owner, one file and one open handle. A second backend opener receives
 `BackendBusy`; a second handle receives `Conflict`. The lifecycle and fresh-process
-read were sequential, not concurrent. Ordinary-file networking and guest C file
-bindings are not implemented. The demo uses explicit synthetic lab authority.
+read were sequential, not concurrent. Ordinary-file networking is not implemented. GF130-R1 adds the minimal guest
+C binding over FS129 separately; it does not change the OF128 backend. The demo uses explicit synthetic lab authority.
 
 Laptop evidence: 177 positive / 177 hostile Kleis checks, 31 gate-runner tests,
 18 R1 unit tests, 16 D110 backend regressions, four subprocess checks, and a full
@@ -34,9 +40,9 @@ measurements and does not defer correctness requirements.
 
 | Priority | Deliverable | Why now / completion gate |
 |---|---|---|
-| 0 — next task | Kleis contracts for multiple handles, execution contexts, snapshot pins, position-independent reads, serialized publication, close/in-flight I/O and reclamation | Removes the single-handle assumption without leaving thread sharing implicit. Positive and hostile cases must cover the invariants listed below. No runtime or threads in this packet. |
-| 1 | Bounded local service implementing those contracts: independent handles, snapshot readers, one publication lane and safe retired-version reclamation | Two clients can read while a writer publishes; stale writes conflict; old bytes remain available only to authorized pinned readers; reclamation waits for pins and I/O. Show exact recovery and accounting. The service retains exclusive ownership of backend files. |
-| 2 | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | Run the lifecycle in actual guest C, then multiple guest clients. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
+| 0 — laptop formal accepted | Kleis contracts for multiple handles, execution contexts, snapshot pins, position-independent reads, serialized publication, close/in-flight I/O and reclamation | [FS129](FILE_SNAPSHOTS.md): bounded state transitions, snapshot pins, protected I/O custody, recovery and exact refunds. 207 positive / 207 hostile checks and 33 runner tests passed on the laptop; see [acceptance](ACCEPTANCE.md#file-snapshots). No runtime or threads in this packet. |
+| 1 — laptop runtime accepted | Bounded local service implementing those contracts: independent handles, snapshot readers, one publication lane and safe retired-version reclamation | Two clients can read while a writer publishes; stale writes conflict; old bytes remain available only to authorized pinned readers; reclamation waits for pins and I/O. Show exact recovery and accounting. The service retains exclusive ownership of backend files. [FS129-R1](FILE_SNAPSHOTS_RUNTIME.md) supplies the implementation and tests; laptop runtime acceptance passed. |
+| 2 — GF130 formally accepted; GF130-R1 delivered, runtime acceptance pending | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | [GF130](GUEST_FILE_INTERFACE.md) covers opaque handles, protected buffers, exact completion effects and cleanup. [GF130-R1](GUEST_FILE_RUNTIME.md) implements the single-guest lifecycle. Validate it on the laptop, then build bounded tool helpers; multiple guest clients and production authority follow. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
 | 3 | Small guest tools: `cat`, `wc`, literal-search `grep`, then `head` and `tail` | Exercise real file capabilities, bounded scanning, EOF, cancellation and output backpressure. Use a named, tested behavior subset; no implicit POSIX or full regular-expression claim. |
 | 4 | Useful namespace/editing workflow: multiple files, scoped lookup/create/stat/enumeration, explicit truncation/unlink, atomic append, change observation and source-revision freezing | Enables logs, editing and compiler/shell workflows. `tail -f` requires append/rewrite/replacement semantics and bounded observation. Freezing source must preserve the identity of earlier compiled artifacts. Split into smaller contract-led slices. |
 | 5 | Measured storage scaling: page/extent versions, integrity-aware caching, bounded batching and durable accounting reservations | Small operations should not require whole-file copies/scans or an unbounded queue. Demonstrate crash safety, revocation and quota preservation before reporting performance gains. Revisit format migration explicitly. |
@@ -53,9 +59,37 @@ multiple directories, recursive search and sophisticated shell syntax are not
 prerequisites. Implement only compiler/library prerequisites shown to be necessary
 by those small programs. The broader C data-model/conformance roadmap remains open.
 
+## Agreed immediate sequence
+
+1. **GF130 Kleis guest boundary contracts** (laptop accepted): opaque handles,
+   protected buffers, completion/error effects and cleanup.
+2. **Minimal C bindings and a real guest lifecycle** (GF130-R1 delivered; laptop
+   acceptance pending): create → write → close →
+   reopen → read, using an explicitly supplied scoped grant and protected results.
+3. **Small `cat` and `wc`** using supplied file capabilities and bounded buffers.
+4. **General directories**: capability-relative lookup/create, bounded enumeration
+   and atomic name updates. A directory is a distinct authorized namespace object;
+   the existing numeric scope ID is not an implementation of one.
+5. **Shell navigation, broader tools and redirection**, with explicit capability
+   delegation to each child and no ambient host path fallback.
+
+A browser-based development console is also recorded as a future path after
+files and general directories. Its frontend, transport and detailed security
+analysis remain deferred; it does not change the immediate sequence above.
+See [the discussion note](Anka64-next-session-compiler-shell-ssh.md#future-browser-console--discussion-recorded-analysis-deferred).
+Trust-anchor login and explicit session/capability delegation remain required.
+
+Performance work will follow measured costs: lookup steps, bytes copied, integrity
+checks, durable barriers, reclaimed bytes and latency under contention. Establish
+correctness and workload baselines before changing indexes, caching or storage
+layout; every optimization must preserve authority, snapshots and exact accounting.
+
 ## Concurrency semantics to specify first
 
-These are proposed defaults for the next Kleis contracts, not current R1 behavior.
+The following requirements guide the roadmap. [FS129](FILE_SNAPSHOTS.md) now
+formalizes the initial bounded subset: independent handles, positioned reads,
+serialized writes, close/cancellation, recovery and reclamation. Refresh uses
+close/reopen; shared-handle duplication remains unsupported. None changes R1 behavior.
 
 | Operation or race | Proposed contract |
 |---|---|
@@ -201,14 +235,15 @@ revocation/partition contract; immediate revocation cannot simply be assumed dur
 loss of communication. Remote sessions authenticate through the configured trust
 anchor. Independent SSH keys, paths or relation tuples do not establish Anka identity.
 
-## Next Kleis packet: required witnesses
+## Priority-0 formal packet and runtime handoff
 
-The next deliverable is formal specification, gate registration and documentation
-for priority 0, not another host-only success demo or a thread implementation.
-Start with a bounded model of one file, two handles and two execution contexts,
-with a bounded admitted-operation set and one serialized publication lane. This
-is enough to expose the first sharing races without claiming a concurrent
-multi-file filesystem. Include positive cases and explicit hostile disproofs for:
+[FS129](FILE_SNAPSHOTS.md) delivers definitions, positive/hostile witnesses, gate
+registration and documentation. Its bounded model has one file, two handles and
+two execution contexts, at most two admitted operations and one publication lane.
+These are proof-model bounds, not production capacity limits. The packet covers
+concrete interleavings and selected quantified laws; it does not claim induction
+over all reachable states or a concurrent multi-file implementation. The witness
+requirements carried forward into runtime acceptance are:
 
 1. Independent handles/cursors and consistent snapshots across a head publication.
 2. Exact owner, execution-context delegation, service epoch and generation binding.

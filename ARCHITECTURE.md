@@ -7,16 +7,31 @@ OF128 formal checks passed on the laptop. OF128-R1 adds a host-side Rust ordinar
 backend and lifecycle witness on the durable compiler-output foundation. Plain
 payloads, canonical head metadata and opaque live handles remain separate.
 [The contracts, runtime scope and Zanzibar comparison](docs/ORDINARY_FILES.md)
-distinguish this single-file backend from the still-unimplemented guest C binding.
+distinguish that host backend from the new GF130-R1 protected guest bridge.
 Laptop acceptance passed: 18 R1 tests, 16 D110 backend regressions, four real-binary
 checks and the full release suite (2,268 passed, zero failed, 24 ignored). The
 retained lifecycle and fresh-process read also passed. OF128 merge to main is confirmed by the developer.
 
-The [ordinary-file roadmap](docs/ORDINARY_FILES_ROADMAP.md) separates authority,
-synchronization and lifetime. Proposed snapshot readers retain content versions,
-not revoked authority. Multiple handles, in-flight I/O, future thread delegation
-and pin-aware reclamation require new Kleis contracts; none is implied by R1's
-single-owner backend. Small guest tools will drive the following C interface.
+The [FS129 contracts](docs/FILE_SNAPSHOTS.md) separate authority, synchronization
+and lifetime. Snapshot readers retain immutable versions while every disclosure
+requires current authority and protected-buffer custody. Pins derive from live
+handles, admitted reads and the active writer source. Reclamation requires an
+unselected, unpinned version, confirmed deletion and a durable exact refund.
+The bounded formal model passed on the laptop. [FS129-R1](docs/FILE_SNAPSHOTS_RUNTIME.md)
+now implements a configurable local multi-handle service with a separate durable
+version catalog; laptop runtime acceptance passed, including the full release
+library suite (2,291 passed, zero failed, 24 ignored). Existing OF128-R1 stores
+remain single-handle and are not automatically converted. [GF130](docs/GUEST_FILE_INTERFACE.md)
+adds guest boundary contracts: registered protected handles, exact byte-buffer
+custody, separately reported status/effect, and cleanup that retains uncertain
+operations. Its laptop formal gate passed (35 runner tests; 152 positive and
+152/152 hostile checks). [GF130-R1](docs/GUEST_FILE_RUNTIME.md) now delivers the
+minimal protected C ABI and real guest lifecycle, with laptop Rust/guest acceptance
+pending. Opaque registry records have no addressable backing; exact child
+delegation and synchronous kernel custody preserve handle and buffer authority.
+The [roadmap](docs/ORDINARY_FILES_ROADMAP.md) next calls for supplied-capability
+`cat`/`wc`, general directories and shell workflows. The namespace directory ID
+still identifies scope, not a general directory service.
 
 TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
 signed 64-bit `int` model and zero-extended `char` promotion produce an `int`

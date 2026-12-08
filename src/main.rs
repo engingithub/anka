@@ -55,6 +55,12 @@ fn main() {
         process::exit(anka::anka64::rebuild::command(&args[2..]));
     }
 
+    if args.get(1).is_some_and(|s| s == "guest-files-demo") {
+        process::exit(anka::anka64::guest_files_demo::command(&args[2..]));
+    }
+    if args.get(1).is_some_and(|s| s == "file-snapshots-demo") {
+        process::exit(anka::anka64::file_snapshots_demo::command(&args[2..]));
+    }
     if args.get(1).is_some_and(|s| s == "ordinary-files-demo") {
         process::exit(anka::anka64::ordinary_files_demo::command(&args[2..]));
     }

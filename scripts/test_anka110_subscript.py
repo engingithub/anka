@@ -230,8 +230,8 @@ class SubscriptChecks(unittest.TestCase):
             self.assertNotEqual(self.compile('int main(){int *a[2];return 0;}',profile)[0],0)
 
     def test_stage3_self_source_and_bootstrap_named_locals(self):
-        # The bootstrap source cannot introduce prototypes or unresolved calls
-        # into Stage-3's self-compilation, nor exceed its 32 named-local slots.
+        # Exact-source bootstrap must resolve declarations/calls in Stage-3's
+        # self-compilation and remain within its 32 named-local slots.
         self.stage.reset();words=header()
         for i in (5,6,7):words[i]+=BASE
         self.stage.lib.tc_put(73216,2*BASE)

@@ -183,13 +183,22 @@ OF128-R1 now supplies a host-side Rust service and create/write/close/reopen/rea
 witness, including a second-process read. Laptop acceptance passed: 18 focused
 tests, 16 D110 regressions, four subprocess checks and the full suite (2,268 passed,
 zero failed, 24 ignored). The retained lifecycle demo passed as well. OF128 merge
-to main is confirmed by the developer; guest C bindings remain unimplemented. The document also compares these boundaries
+to main is confirmed by the developer; the minimal guest binding is now delivered as GF130-R1 (laptop acceptance pending). The document also compares these boundaries
 with Google Zanzibar.
-The [ordinary-file priorities](docs/ORDINARY_FILES_ROADMAP.md) now place concurrency
-and lifetime contracts first, then multiple handles/reclamation, protected guest
-C access and small tools (`cat`, `wc`, literal-search `grep`, `head`, `tail`).
-Thread-aware semantics are planned before a thread runtime; database and remote
-file semantics remain later milestones.
+[FS129](docs/FILE_SNAPSHOTS.md) now formalizes multiple handles, snapshot readers,
+protected in-flight I/O, serialized publication and safe version reclamation.
+The formal gate passed on the laptop. [FS129-R1](docs/FILE_SNAPSHOTS_RUNTIME.md) now
+supplies the local multi-handle Rust service, configurable capacities, protected
+host read tickets and durable reclamation. The laptop runtime gate and full release
+library suite passed: **2,291 passed, zero failed, 24 ignored**. Existing OF128
+stores are unchanged. [GF130 guest interface contracts](docs/GUEST_FILE_INTERFACE.md)
+now specify opaque handles, protected byte buffers, completion effects and cleanup.
+The GF130 formal gate passed on the laptop: 35 runner tests and 152/152 positive/hostile checks.
+[GF130-R1](docs/GUEST_FILE_RUNTIME.md) now delivers minimal protected C bindings and
+a real guest lifecycle/readback witness; Rust and guest acceptance are pending.
+The [next steps](docs/ORDINARY_FILES_ROADMAP.md) after acceptance are `cat`/`wc` using supplied capabilities, general directories,
+and shell navigation/redirection. Thread runtime, databases and remote-file
+semantics remain later work.
 The preceding [TC126 configurable storage profiles](docs/COMPILER_STORAGE_PROFILES.md) are accepted and merged.
 `anka rebuild --storage-profile FILE` pins finite storage ceilings for a new
 service. Laptop acceptance passed: 39/39 formal, 27 runner checks, the production

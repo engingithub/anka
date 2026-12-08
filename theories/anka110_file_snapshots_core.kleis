@@ -1,0 +1,316 @@
+// FS129: bounded multi-handle snapshots and charged reclamation; no axioms.
+// Extends OF128, not its Rust implementation. Two slots are model geometry,
+// not a runtime limit. All transitions are atomic serialized service steps.
+// Trusted custody, scoped current evidence, byte verification, durable receipts
+// and quiescence are refinement obligations; none is a guest-supplied flag.
+import "anka110_ordinary_files_core.kleis"
+
+data FSActor = FSActor(context : OFContext, executor : BitVec64, execution : BitVec64, delegated : Bool)
+define sf_a_context(x : FSActor) : OFContext = match x { FSActor(context,executor,execution,delegated) => context }
+define sf_a_executor(x : FSActor) : BitVec64 = match x { FSActor(context,executor,execution,delegated) => executor }
+define sf_a_execution(x : FSActor) : BitVec64 = match x { FSActor(context,executor,execution,delegated) => execution }
+define sf_a_delegated(x : FSActor) : Bool = match x { FSActor(context,executor,execution,delegated) => delegated }
+data FSVersion = FSVersion(id : BitVec64, revision : BitVec64, length : BitVec64, charge : BitVec64, phase : BitVec64)
+define sf_v_id(x : FSVersion) : BitVec64 = match x { FSVersion(id,revision,length,charge,phase) => id }
+define sf_v_revision(x : FSVersion) : BitVec64 = match x { FSVersion(id,revision,length,charge,phase) => revision }
+define sf_v_length(x : FSVersion) : BitVec64 = match x { FSVersion(id,revision,length,charge,phase) => length }
+define sf_v_charge(x : FSVersion) : BitVec64 = match x { FSVersion(id,revision,length,charge,phase) => charge }
+define sf_v_phase(x : FSVersion) : BitVec64 = match x { FSVersion(id,revision,length,charge,phase) => phase }
+data FSHandle = FSHandle(epoch : BitVec64, owner : BitVec64, incarnation : BitVec64, executor : BitVec64, execution : BitVec64, session : BitVec64, rights : BitVec64, version : BitVec64, position : BitVec64, live : Bool)
+define sf_h_epoch(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => epoch }
+define sf_h_owner(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => owner }
+define sf_h_incarnation(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => incarnation }
+define sf_h_executor(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => executor }
+define sf_h_execution(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => execution }
+define sf_h_session(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => session }
+define sf_h_rights(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => rights }
+define sf_h_version(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => version }
+define sf_h_position(x : FSHandle) : BitVec64 = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => position }
+define sf_h_live(x : FSHandle) : Bool = match x { FSHandle(epoch,owner,incarnation,executor,execution,session,rights,version,position,live) => live }
+data FSToken = FSToken(slot : BitVec64, epoch : BitVec64, session : BitVec64)
+define sf_t_slot(x : FSToken) : BitVec64 = match x { FSToken(slot,epoch,session) => slot }
+define sf_t_epoch(x : FSToken) : BitVec64 = match x { FSToken(slot,epoch,session) => epoch }
+define sf_t_session(x : FSToken) : BitVec64 = match x { FSToken(slot,epoch,session) => session }
+data FSFlight = FSFlight(serial : BitVec64, handle : FSHandle, buffer : OFBuffer, offset : BitVec64, count : BitVec64, requested : BitVec64, positioned : Bool, live : Bool)
+define sf_q_serial(x : FSFlight) : BitVec64 = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => serial }
+define sf_q_handle(x : FSFlight) : FSHandle = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => handle }
+define sf_q_buffer(x : FSFlight) : OFBuffer = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => buffer }
+define sf_q_offset(x : FSFlight) : BitVec64 = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => offset }
+define sf_q_count(x : FSFlight) : BitVec64 = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => count }
+define sf_q_requested(x : FSFlight) : BitVec64 = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => requested }
+define sf_q_positioned(x : FSFlight) : Bool = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => positioned }
+define sf_q_live(x : FSFlight) : Bool = match x { FSFlight(serial,handle,buffer,offset,count,requested,positioned,live) => live }
+data FSWrite = FSWrite(serial : BitVec64, slot : BitVec64, handle : FSHandle, buffer : OFBuffer, expected : BitVec64, target : BitVec64, offset : BitVec64, count : BitVec64, phase : BitVec8, active : Bool, outcome : BitVec64)
+define sf_w_serial(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => serial }
+define sf_w_slot(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => slot }
+define sf_w_handle(x : FSWrite) : FSHandle = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => handle }
+define sf_w_buffer(x : FSWrite) : OFBuffer = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => buffer }
+define sf_w_expected(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => expected }
+define sf_w_target(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => target }
+define sf_w_offset(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => offset }
+define sf_w_count(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => count }
+define sf_w_phase(x : FSWrite) : BitVec8 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => phase }
+define sf_w_active(x : FSWrite) : Bool = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => active }
+define sf_w_outcome(x : FSWrite) : BitVec64 = match x { FSWrite(serial,slot,handle,buffer,expected,target,offset,count,phase,active,outcome) => outcome }
+data FSProfile = FSProfile(limits : OFLimits, handles : BitVec64, operations : BitVec64, versions : BitVec64, service : BitVec64)
+define sf_p_limits(x : FSProfile) : OFLimits = match x { FSProfile(limits,handles,operations,versions,service) => limits }
+define sf_p_handles(x : FSProfile) : BitVec64 = match x { FSProfile(limits,handles,operations,versions,service) => handles }
+define sf_p_operations(x : FSProfile) : BitVec64 = match x { FSProfile(limits,handles,operations,versions,service) => operations }
+define sf_p_versions(x : FSProfile) : BitVec64 = match x { FSProfile(limits,handles,operations,versions,service) => versions }
+define sf_p_service(x : FSProfile) : BitVec64 = match x { FSProfile(limits,handles,operations,versions,service) => service }
+data FSState = FSState(file : OFFile, v0 : FSVersion, v1 : FSVersion, h0 : FSHandle, h1 : FSHandle, q0 : FSFlight, q1 : FSFlight, writer : FSWrite, profile : FSProfile, session : BitVec64, requests : BitVec64, versions : BitVec64, used : BitVec64, total : BitVec64, work : BitVec64, poison : Bool, peer : BitVec(256))
+define sf_s_file(x : FSState) : OFFile = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => file }
+define sf_s_v0(x : FSState) : FSVersion = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => v0 }
+define sf_s_v1(x : FSState) : FSVersion = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => v1 }
+define sf_s_h0(x : FSState) : FSHandle = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => h0 }
+define sf_s_h1(x : FSState) : FSHandle = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => h1 }
+define sf_s_q0(x : FSState) : FSFlight = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => q0 }
+define sf_s_q1(x : FSState) : FSFlight = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => q1 }
+define sf_s_writer(x : FSState) : FSWrite = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => writer }
+define sf_s_profile(x : FSState) : FSProfile = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => profile }
+define sf_s_session(x : FSState) : BitVec64 = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => session }
+define sf_s_requests(x : FSState) : BitVec64 = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => requests }
+define sf_s_versions(x : FSState) : BitVec64 = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => versions }
+define sf_s_used(x : FSState) : BitVec64 = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => used }
+define sf_s_total(x : FSState) : BitVec64 = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => total }
+define sf_s_work(x : FSState) : BitVec64 = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => work }
+define sf_s_poison(x : FSState) : Bool = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => poison }
+define sf_s_peer(x : FSState) : BitVec(256) = match x { FSState(file,v0,v1,h0,h1,q0,q1,writer,profile,session,requests,versions,used,total,work,poison,peer) => peer }
+data FSRead = FSRead(state : FSState, version : BitVec64, count : BitVec64, eof : Bool, ok : Bool)
+define sf_r_state(x : FSRead) : FSState = match x { FSRead(state,version,count,eof,ok) => state }
+define sf_r_version(x : FSRead) : BitVec64 = match x { FSRead(state,version,count,eof,ok) => version }
+define sf_r_count(x : FSRead) : BitVec64 = match x { FSRead(state,version,count,eof,ok) => count }
+define sf_r_eof(x : FSRead) : Bool = match x { FSRead(state,version,count,eof,ok) => eof }
+define sf_r_ok(x : FSRead) : Bool = match x { FSRead(state,version,count,eof,ok) => ok }
+data FSDeletion = FSDeletion(anchor : BitVec64, installation : BitVec64, object : BitVec64, generation : BitVec64, version : BitVec64, charge : BitVec64, session : BitVec64, deleted : Bool, settled : Bool)
+define sf_d_anchor(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => anchor }
+define sf_d_installation(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => installation }
+define sf_d_object(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => object }
+define sf_d_generation(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => generation }
+define sf_d_version(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => version }
+define sf_d_charge(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => charge }
+define sf_d_session(x : FSDeletion) : BitVec64 = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => session }
+define sf_d_deleted(x : FSDeletion) : Bool = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => deleted }
+define sf_d_settled(x : FSDeletion) : Bool = match x { FSDeletion(anchor,installation,object,generation,version,charge,session,deleted,settled) => settled }
+
+define sf_same(a : FSState,b : FSState) : Bool =
+    a=b
+
+define sf_ix(i : BitVec64) =
+    bvult(i,of_u(2))
+
+define sf_h(s : FSState,i : BitVec64) : FSHandle =
+    if i=of_u(0) then sf_s_h0(s) else sf_s_h1(s)
+
+define sf_q(s : FSState,i : BitVec64) : FSFlight =
+    if i=of_u(0) then sf_s_q0(s) else sf_s_q1(s)
+
+define sf_vslot(s : FSState,i : BitVec64) : FSVersion =
+    if i=of_u(0) then sf_s_v0(s) else sf_s_v1(s)
+
+define sf_has(s : FSState,id : BitVec64) =
+    of_nz(id) ∧ ((sf_v_id(sf_s_v0(s))=id ∧ of_nz(sf_v_phase(sf_s_v0(s)))) ∨ (sf_v_id(sf_s_v1(s))=id ∧ of_nz(sf_v_phase(sf_s_v1(s)))))
+
+define sf_v(s : FSState,id : BitVec64) : FSVersion =
+    if sf_v_id(sf_s_v0(s))=id then sf_s_v0(s) else sf_s_v1(s)
+
+define sf_public(s : FSState,id : BitVec64) =
+    sf_has(s,id) ∧ sf_v_phase(sf_v(s,id))=of_u(1)
+
+define sf_bit(b : Bool) : BitVec64 =
+    if b then of_u(1) else of_u(0)
+
+define sf_operations(s : FSState) =
+    bvadd(bvadd(sf_bit(sf_q_live(sf_s_q0(s))),sf_bit(sf_q_live(sf_s_q1(s)))),sf_bit(sf_w_active(sf_s_writer(s))))
+
+define sf_pin_h(h : FSHandle,id : BitVec64) =
+    sf_bit(sf_h_live(h) ∧ sf_h_version(h)=id)
+
+define sf_pin_q(q : FSFlight,id : BitVec64) =
+    sf_bit(sf_q_live(q) ∧ sf_h_version(sf_q_handle(q))=id)
+
+define sf_pins(s : FSState,id : BitVec64) =
+    bvadd(bvadd(sf_pin_h(sf_s_h0(s),id),sf_pin_h(sf_s_h1(s),id)),bvadd(bvadd(sf_pin_q(sf_s_q0(s),id),sf_pin_q(sf_s_q1(s),id)),sf_bit(sf_w_active(sf_s_writer(s)) ∧ sf_h_version(sf_w_handle(sf_s_writer(s)))=id)))
+
+define sf_profile(p : FSProfile) =
+    of_limits(sf_p_limits(p)) ∧ of_nz(sf_p_handles(p)) ∧ bvule(sf_p_handles(p),of_u(2)) ∧ of_nz(sf_p_operations(p)) ∧ bvule(sf_p_operations(p),of_u(2)) ∧ of_nz(sf_p_versions(p)) ∧ bvule(sf_p_versions(p),of_u(2)) ∧ sp_page(sf_p_service(p)) ∧ bvule(of_u(4096),sf_p_service(p)) ∧ bvule(sf_p_service(p),of_l_owner(sf_p_limits(p)))
+
+define sf_charge(v : FSVersion) =
+    if sf_v_phase(v)=of_u(0) then of_u(0) else sf_v_charge(v)
+
+define sf_budget(s : FSState) =
+    sf_profile(sf_s_profile(s)) ∧ sp_fit(sf_p_service(sf_s_profile(s)),of_l_owner(sf_p_limits(sf_s_profile(s))),sf_charge(sf_s_v0(s))) ∧ sp_fit(bvadd(sf_p_service(sf_s_profile(s)),sf_charge(sf_s_v0(s))),of_l_owner(sf_p_limits(sf_s_profile(s))),sf_charge(sf_s_v1(s))) ∧ sf_s_used(s)=bvadd(sf_p_service(sf_s_profile(s)),bvadd(sf_charge(sf_s_v0(s)),sf_charge(sf_s_v1(s)))) ∧ bvule(sf_s_used(s),sf_s_total(s)) ∧ bvule(sf_s_total(s),of_l_global(sf_p_limits(sf_s_profile(s))))
+
+define sf_ready(s : FSState) =
+    sf_budget(s) ∧ of_regular(sf_s_file(s)) ∧ of_nz(sf_s_session(s)) ∧ ¬sf_s_poison(s)
+
+define sf_current(s : FSState,a : FSActor) =
+    sf_a_delegated(a) ∧ of_context(sf_s_file(s),sf_a_context(a)) ∧ of_c_boot(sf_a_context(a))=sf_s_session(s) ∧ of_nz(sf_a_executor(a)) ∧ of_nz(sf_a_execution(a))
+
+define sf_actor(h : FSHandle,a : FSActor) =
+    sf_h_owner(h)=of_c_owner(sf_a_context(a)) ∧ sf_h_incarnation(h)=of_c_incarnation(sf_a_context(a)) ∧ sf_h_executor(h)=sf_a_executor(a) ∧ sf_h_execution(h)=sf_a_execution(a)
+
+define sf_owned(s : FSState,a : FSActor,t : FSToken,authentic : Bool) =
+    authentic ∧ sf_ix(sf_t_slot(t)) ∧ sf_h_live(sf_h(s,sf_t_slot(t))) ∧ sf_actor(sf_h(s,sf_t_slot(t)),a) ∧ sf_t_epoch(t)=sf_h_epoch(sf_h(s,sf_t_slot(t))) ∧ of_nz(sf_t_epoch(t)) ∧ sf_t_session(t)=sf_s_session(s) ∧ sf_h_session(sf_h(s,sf_t_slot(t)))=sf_s_session(s) ∧ of_c_boot(sf_a_context(a))=sf_s_session(s)
+
+define sf_access(s : FSState,a : FSActor,t : FSToken,rights : BitVec64,authentic : Bool) =
+    sf_ready(s) ∧ sf_current(s,a) ∧ sf_owned(s,a,t,authentic) ∧ of_subset(rights,sf_h_rights(sf_h(s,sf_t_slot(t)))) ∧ of_subset(rights,of_c_rights(sf_a_context(a))) ∧ sf_public(s,sf_h_version(sf_h(s,sf_t_slot(t))))
+
+define sf_busy(s : FSState,i : BitVec64) =
+    sf_q_live(sf_q(s,i)) ∨ (sf_w_active(sf_s_writer(s)) ∧ sf_w_slot(sf_s_writer(s))=i)
+
+define sf_set_h(s : FSState,i : BitVec64,h : FSHandle) : FSState =
+    FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),if i=of_u(0) then h else sf_s_h0(s),if i=of_u(1) then h else sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_set_q(s : FSState,i : BitVec64,q : FSFlight) : FSState =
+    FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),sf_s_h0(s),sf_s_h1(s),if i=of_u(0) then q else sf_s_q0(s),if i=of_u(1) then q else sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_set_v(s : FSState,i : BitVec64,v : FSVersion) : FSState =
+    FSState(sf_s_file(s),if i=of_u(0) then v else sf_s_v0(s),if i=of_u(1) then v else sf_s_v1(s),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_spend(s : FSState) : FSState =
+    FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),bvsub(sf_s_work(s),of_u(1)),sf_s_poison(s),sf_s_peer(s))
+
+define sf_can_open(s : FSState,a : FSActor,i : BitVec64,name : BitVec64,rights : BitVec64,component : Bool) =
+    sf_ready(s) ∧ sf_current(s,a) ∧ of_lookup(sf_s_file(s),sf_a_context(a),name,component) ∧ sf_ix(i) ∧ bvult(i,sf_p_handles(sf_s_profile(s))) ∧ ¬sf_h_live(sf_h(s,i)) ∧ ¬sf_busy(s,i) ∧ bvult(sf_h_epoch(sf_h(s,i)),of_max()) ∧ of_nz(rights) ∧ of_subset(rights,of_u(3)) ∧ of_subset(rights,of_c_rights(sf_a_context(a))) ∧ sf_public(s,of_f_content(sf_s_file(s))) ∧ of_nz(sf_s_work(s))
+
+define sf_open(s : FSState,a : FSActor,i : BitVec64,name : BitVec64,rights : BitVec64,component : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_can_open(s,a,i,name,rights,component) then sf_set_h(sf_spend(s),i,FSHandle(bvadd(sf_h_epoch(sf_h(s,i)),of_u(1)),of_c_owner(sf_a_context(a)),of_c_incarnation(sf_a_context(a)),sf_a_executor(a),sf_a_execution(a),sf_s_session(s),rights,of_f_content(sf_s_file(s)),of_u(0),of_yes())) else s
+
+define sf_close(s : FSState,a : FSActor,t : FSToken,authentic : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_owned(s,a,t,authentic) then sf_set_h(s,sf_t_slot(t),FSHandle(sf_h_epoch(sf_h(s,sf_t_slot(t))),sf_h_owner(sf_h(s,sf_t_slot(t))),sf_h_incarnation(sf_h(s,sf_t_slot(t))),sf_h_executor(sf_h(s,sf_t_slot(t))),sf_h_execution(sf_h(s,sf_t_slot(t))),sf_h_session(sf_h(s,sf_t_slot(t))),sf_h_rights(sf_h(s,sf_t_slot(t))),sf_h_version(sf_h(s,sf_t_slot(t))),sf_h_position(sf_h(s,sf_t_slot(t))),of_no())) else s
+
+define sf_count(s : FSState,i : BitVec64,offset : BitVec64,n : BitVec64) =
+    of_min(n,bvsub(sf_v_length(sf_v(s,sf_h_version(sf_h(s,i)))),offset))
+
+define sf_can_read(s : FSState,a : FSActor,t : FSToken,b : OFBuffer,offset : BitVec64,n : BitVec64,positioned : Bool,authentic : Bool,borrowed : Bool) =
+    sf_access(s,a,t,of_u(1),authentic) ∧ ¬sf_busy(s,sf_t_slot(t)) ∧ bvult(sf_operations(s),sf_p_operations(sf_s_profile(s))) ∧ bvult(sf_s_requests(s),of_max()) ∧ of_nz(sf_s_work(s)) ∧ bvule(n,of_l_window(sf_p_limits(sf_s_profile(s)))) ∧ bvule(offset,sf_v_length(sf_v(s,sf_h_version(sf_h(s,sf_t_slot(t)))))) ∧ (positioned ∨ offset=sf_h_position(sf_h(s,sf_t_slot(t)))) ∧ (sf_count(s,sf_t_slot(t),offset,n)=of_u(0) ∨ of_buffer(b,sf_count(s,sf_t_slot(t),offset,n),of_u(2),borrowed))
+
+define sf_read_reserved(s : FSState) : FSState =
+    FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),bvadd(sf_s_requests(s),of_u(1)),sf_s_versions(s),sf_s_used(s),sf_s_total(s),bvsub(sf_s_work(s),of_u(1)),sf_s_poison(s),sf_s_peer(s))
+
+define sf_read_begin(s : FSState,a : FSActor,t : FSToken,b : OFBuffer,offset : BitVec64,n : BitVec64,positioned : Bool,authentic : Bool,borrowed : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_can_read(s,a,t,b,offset,n,positioned,authentic,borrowed) then sf_set_q(sf_read_reserved(s),sf_t_slot(t),FSFlight(bvadd(sf_s_requests(s),of_u(1)),sf_h(s,sf_t_slot(t)),b,offset,sf_count(s,sf_t_slot(t),offset,n),n,positioned,of_yes())) else s
+
+define sf_can_finish(s : FSState,a : FSActor,i : BitVec64,serial : BitVec64,b : OFBuffer,borrowed : Bool,verified : Bool) =
+    sf_ready(s) ∧ sf_current(s,a) ∧ sf_ix(i) ∧ sf_q_live(sf_q(s,i)) ∧ sf_q_serial(sf_q(s,i))=serial ∧ of_nz(serial) ∧ sf_actor(sf_q_handle(sf_q(s,i)),a) ∧ sf_h_session(sf_q_handle(sf_q(s,i)))=sf_s_session(s) ∧ of_subset(of_u(1),of_c_rights(sf_a_context(a))) ∧ sf_public(s,sf_h_version(sf_q_handle(sf_q(s,i)))) ∧ verified ∧ (sf_q_count(sf_q(s,i))=of_u(0) ∨ (b=sf_q_buffer(sf_q(s,i)) ∧ of_buffer(b,sf_q_count(sf_q(s,i)),of_u(2),borrowed)))
+
+define sf_read_done_handle(h : FSHandle,q : FSFlight) : FSHandle =
+    if sf_h_live(h) ∧ sf_h_epoch(h)=sf_h_epoch(sf_q_handle(q)) ∧ ¬sf_q_positioned(q) then FSHandle(sf_h_epoch(h),sf_h_owner(h),sf_h_incarnation(h),sf_h_executor(h),sf_h_execution(h),sf_h_session(h),sf_h_rights(h),sf_h_version(h),bvadd(sf_q_offset(q),sf_q_count(q)),sf_h_live(h)) else h
+
+define sf_read_finished(s : FSState,i : BitVec64) : FSState =
+    sf_set_q(sf_set_h(s,i,sf_read_done_handle(sf_h(s,i),sf_q(s,i))),i,FSFlight(sf_q_serial(sf_q(s,i)),sf_q_handle(sf_q(s,i)),sf_q_buffer(sf_q(s,i)),sf_q_offset(sf_q(s,i)),sf_q_count(sf_q(s,i)),sf_q_requested(sf_q(s,i)),sf_q_positioned(sf_q(s,i)),of_no()))
+
+define sf_read_finish(s : FSState,a : FSActor,i : BitVec64,serial : BitVec64,b : OFBuffer,borrowed : Bool,verified : Bool) : FSRead =
+    if sf_well_formed(s) ∧ sf_can_finish(s,a,i,serial,b,borrowed,verified) then FSRead(sf_read_finished(s,i),sf_h_version(sf_q_handle(sf_q(s,i))),sf_q_count(sf_q(s,i)),of_nz(sf_q_requested(sf_q(s,i))) ∧ sf_q_count(sf_q(s,i))=of_u(0),of_yes()) else FSRead(s,of_u(0),of_u(0),of_no(),of_no())
+
+define sf_cancel(s : FSState,i : BitVec64,serial : BitVec64,quiesced : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_ix(i) ∧ sf_q_live(sf_q(s,i)) ∧ sf_q_serial(sf_q(s,i))=serial ∧ quiesced then sf_set_q(s,i,FSFlight(sf_q_serial(sf_q(s,i)),sf_q_handle(sf_q(s,i)),sf_q_buffer(sf_q(s,i)),sf_q_offset(sf_q(s,i)),sf_q_count(sf_q(s,i)),sf_q_requested(sf_q(s,i)),sf_q_positioned(sf_q(s,i)),of_no())) else s
+
+define sf_new_length(s : FSState,offset : BitVec64,n : BitVec64) =
+    if bvult(of_f_length(sf_s_file(s)),bvadd(offset,n)) then bvadd(offset,n) else of_f_length(sf_s_file(s))
+
+define sf_can_write(s : FSState,a : FSActor,t : FSToken,j : BitVec64,expected : BitVec64,offset : BitVec64,n : BitVec64,b : OFBuffer,authentic : Bool,borrowed : Bool) =
+    sf_access(s,a,t,of_u(2),authentic) ∧ ¬sf_busy(s,sf_t_slot(t)) ∧ ¬sf_w_active(sf_s_writer(s)) ∧ bvult(sf_operations(s),sf_p_operations(sf_s_profile(s))) ∧ sf_h_version(sf_h(s,sf_t_slot(t)))=of_f_content(sf_s_file(s)) ∧ expected=of_f_revision(sf_s_file(s)) ∧ bvult(expected,of_max()) ∧ sf_ix(j) ∧ bvult(j,sf_p_versions(sf_s_profile(s))) ∧ sf_v_phase(sf_vslot(s,j))=of_u(0) ∧ bvult(sf_s_versions(s),of_max()) ∧ bvult(sf_s_requests(s),of_max()) ∧ of_nz(sf_s_work(s)) ∧ of_nz(n) ∧ bvule(n,of_l_window(sf_p_limits(sf_s_profile(s)))) ∧ offset=sf_h_position(sf_h(s,sf_t_slot(t))) ∧ bvule(offset,of_f_length(sf_s_file(s))) ∧ bvule(offset,of_l_maximum(sf_p_limits(sf_s_profile(s)))) ∧ bvule(n,bvsub(of_l_maximum(sf_p_limits(sf_s_profile(s))),offset)) ∧ of_buffer(b,n,of_u(1),borrowed) ∧ sp_fit(sf_s_used(s),of_l_owner(sf_p_limits(sf_s_profile(s))),of_charge(sf_new_length(s,offset,n),sf_p_limits(sf_s_profile(s)))) ∧ sp_fit(sf_s_total(s),of_l_global(sf_p_limits(sf_s_profile(s))),of_charge(sf_new_length(s,offset,n),sf_p_limits(sf_s_profile(s))))
+
+define sf_reservation(s : FSState,i : BitVec64,expected : BitVec64,offset : BitVec64,n : BitVec64,b : OFBuffer) : FSState =
+    FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),FSWrite(bvadd(sf_s_requests(s),of_u(1)),i,sf_h(s,i),b,expected,bvadd(sf_s_versions(s),of_u(1)),offset,n,bvconst(0,8),of_yes(),of_u(0)),sf_s_profile(s),sf_s_session(s),bvadd(sf_s_requests(s),of_u(1)),bvadd(sf_s_versions(s),of_u(1)),bvadd(sf_s_used(s),of_charge(sf_new_length(s,offset,n),sf_p_limits(sf_s_profile(s)))),bvadd(sf_s_total(s),of_charge(sf_new_length(s,offset,n),sf_p_limits(sf_s_profile(s)))),bvsub(sf_s_work(s),of_u(1)),sf_s_poison(s),sf_s_peer(s))
+
+define sf_write_begin(s : FSState,a : FSActor,t : FSToken,j : BitVec64,expected : BitVec64,offset : BitVec64,n : BitVec64,b : OFBuffer,authentic : Bool,borrowed : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_can_write(s,a,t,j,expected,offset,n,b,authentic,borrowed) then sf_set_v(sf_reservation(s,sf_t_slot(t),expected,offset,n,b),j,FSVersion(bvadd(sf_s_versions(s),of_u(1)),bvadd(expected,of_u(1)),sf_new_length(s,offset,n),of_charge(sf_new_length(s,offset,n),sf_p_limits(sf_s_profile(s))),of_u(2))) else s
+
+define sf_head(f : OFFile,v : FSVersion) : OFFile =
+    OFFile(of_f_kind(f),of_f_anchor(f),of_f_installation(f),of_f_directory(f),of_f_name(f),of_f_id(f),of_f_generation(f),sf_v_revision(v),sf_v_length(v),sf_v_id(v),of_f_policy(f),of_f_linked(f))
+
+define sf_can_publish(s : FSState,a : FSActor,b : OFBuffer,borrowed : Bool,verified : Bool,phase : BitVec8) =
+    sf_ready(s) ∧ sf_current(s,a) ∧ sf_w_active(sf_s_writer(s)) ∧ sf_actor(sf_w_handle(sf_s_writer(s)),a) ∧ sf_h_session(sf_w_handle(sf_s_writer(s)))=sf_s_session(s) ∧ of_subset(of_u(2),of_c_rights(sf_a_context(a))) ∧ sf_w_expected(sf_s_writer(s))=of_f_revision(sf_s_file(s)) ∧ sf_h_version(sf_w_handle(sf_s_writer(s)))=of_f_content(sf_s_file(s)) ∧ sf_has(s,sf_w_target(sf_s_writer(s))) ∧ sf_v_phase(sf_v(s,sf_w_target(sf_s_writer(s))))=of_u(2) ∧ b=sf_w_buffer(sf_s_writer(s)) ∧ of_buffer(b,sf_w_count(sf_s_writer(s)),of_u(1),borrowed) ∧ verified ∧ d110_ack(phase,sf_s_poison(s))
+
+define sf_public_version(v : FSVersion,w : FSWrite) : FSVersion =
+    if sf_v_id(v)=sf_w_target(w) then FSVersion(sf_v_id(v),sf_v_revision(v),sf_v_length(v),sf_v_charge(v),of_u(1)) else v
+
+define sf_writer_handle(h : FSHandle,w : FSWrite) : FSHandle =
+    if sf_h_live(h) ∧ sf_h_epoch(h)=sf_h_epoch(sf_w_handle(w)) then FSHandle(sf_h_epoch(h),sf_h_owner(h),sf_h_incarnation(h),sf_h_executor(h),sf_h_execution(h),sf_h_session(h),sf_h_rights(h),sf_w_target(w),bvadd(sf_w_offset(w),sf_w_count(w)),sf_h_live(h)) else h
+
+define sf_published(s : FSState) : FSState =
+    FSState(sf_head(sf_s_file(s),sf_v(s,sf_w_target(sf_s_writer(s)))),sf_public_version(sf_s_v0(s),sf_s_writer(s)),sf_public_version(sf_s_v1(s),sf_s_writer(s)),if sf_w_slot(sf_s_writer(s))=of_u(0) then sf_writer_handle(sf_s_h0(s),sf_s_writer(s)) else sf_s_h0(s),if sf_w_slot(sf_s_writer(s))=of_u(1) then sf_writer_handle(sf_s_h1(s),sf_s_writer(s)) else sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),FSWrite(sf_w_serial(sf_s_writer(s)),sf_w_slot(sf_s_writer(s)),sf_w_handle(sf_s_writer(s)),sf_w_buffer(sf_s_writer(s)),sf_w_expected(sf_s_writer(s)),sf_w_target(sf_s_writer(s)),sf_w_offset(sf_s_writer(s)),sf_w_count(sf_s_writer(s)),bvconst(4,8),of_no(),of_u(1)),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_publish(s : FSState,a : FSActor,b : OFBuffer,borrowed : Bool,verified : Bool,phase : BitVec8) : FSState =
+    if sf_well_formed(s) ∧ sf_can_publish(s,a,b,borrowed,verified,phase) then sf_published(s) else s
+
+define sf_outcome(s : FSState,a : FSActor,serial : BitVec64) =
+    sf_ready(s) ∧ sf_current(s,a) ∧ ¬sf_w_active(sf_s_writer(s)) ∧ of_nz(serial) ∧ serial=sf_w_serial(sf_s_writer(s)) ∧ of_nz(sf_w_outcome(sf_s_writer(s))) ∧ sf_actor(sf_w_handle(sf_s_writer(s)),a) ∧ of_subset(of_u(2),of_c_rights(sf_a_context(a)))
+
+define sf_uncertain(s : FSState,phase : BitVec8) : FSState =
+    if sf_well_formed(s) ∧ ¬sf_s_poison(s) ∧ sf_w_active(sf_s_writer(s)) ∧ d110_phase(phase) then FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),FSWrite(sf_w_serial(sf_s_writer(s)),sf_w_slot(sf_s_writer(s)),sf_w_handle(sf_s_writer(s)),sf_w_buffer(sf_s_writer(s)),sf_w_expected(sf_s_writer(s)),sf_w_target(sf_s_writer(s)),sf_w_offset(sf_s_writer(s)),sf_w_count(sf_s_writer(s)),phase,sf_w_active(sf_s_writer(s)),sf_w_outcome(sf_s_writer(s))),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),of_yes(),sf_s_peer(s)) else s
+
+define sf_fenced(s : FSState) : FSState =
+    FSState(sf_s_file(s),sf_s_v0(s),sf_s_v1(s),FSHandle(sf_h_epoch(sf_s_h0(s)),sf_h_owner(sf_s_h0(s)),sf_h_incarnation(sf_s_h0(s)),sf_h_executor(sf_s_h0(s)),sf_h_execution(sf_s_h0(s)),sf_h_session(sf_s_h0(s)),sf_h_rights(sf_s_h0(s)),sf_h_version(sf_s_h0(s)),sf_h_position(sf_s_h0(s)),of_no()),FSHandle(sf_h_epoch(sf_s_h1(s)),sf_h_owner(sf_s_h1(s)),sf_h_incarnation(sf_s_h1(s)),sf_h_executor(sf_s_h1(s)),sf_h_execution(sf_s_h1(s)),sf_h_session(sf_s_h1(s)),sf_h_rights(sf_s_h1(s)),sf_h_version(sf_s_h1(s)),sf_h_position(sf_s_h1(s)),of_no()),FSFlight(sf_q_serial(sf_s_q0(s)),sf_q_handle(sf_s_q0(s)),sf_q_buffer(sf_s_q0(s)),sf_q_offset(sf_s_q0(s)),sf_q_count(sf_s_q0(s)),sf_q_requested(sf_s_q0(s)),sf_q_positioned(sf_s_q0(s)),of_no()),FSFlight(sf_q_serial(sf_s_q1(s)),sf_q_handle(sf_s_q1(s)),sf_q_buffer(sf_s_q1(s)),sf_q_offset(sf_s_q1(s)),sf_q_count(sf_s_q1(s)),sf_q_requested(sf_s_q1(s)),sf_q_positioned(sf_s_q1(s)),of_no()),sf_s_writer(s),sf_s_profile(s),bvadd(sf_s_session(s),of_u(1)),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),of_no(),sf_s_peer(s))
+
+define sf_aborted(s : FSState) : FSState =
+    FSState(sf_s_file(s),sf_public_version(sf_s_v0(s),sf_s_writer(s)),sf_public_version(sf_s_v1(s),sf_s_writer(s)),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),FSWrite(sf_w_serial(sf_s_writer(s)),sf_w_slot(sf_s_writer(s)),sf_w_handle(sf_s_writer(s)),sf_w_buffer(sf_s_writer(s)),sf_w_expected(sf_s_writer(s)),sf_w_target(sf_s_writer(s)),sf_w_offset(sf_s_writer(s)),sf_w_count(sf_s_writer(s)),sf_w_phase(sf_s_writer(s)),of_no(),of_u(2)),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_can_recover(s : FSState,new : Bool,valid : Bool,settled : Bool,quiesced : Bool) =
+    sf_s_poison(s) ∧ sf_w_active(sf_s_writer(s)) ∧ sf_budget(s) ∧ d110_choice(sf_w_phase(sf_s_writer(s)),new) ∧ valid ∧ settled ∧ quiesced ∧ bvult(sf_s_session(s),of_max())
+
+define sf_recover(s : FSState,new : Bool,valid : Bool,settled : Bool,quiesced : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_can_recover(s,new,valid,settled,quiesced) then sf_fenced(if new then sf_published(s) else sf_aborted(s)) else s
+
+define sf_restart(s : FSState,valid : Bool,settled : Bool,quiesced : Bool) : FSState =
+    if sf_well_formed(s) ∧ sf_ready(s) ∧ ¬sf_w_active(sf_s_writer(s)) ∧ valid ∧ settled ∧ quiesced ∧ bvult(sf_s_session(s),of_max()) then sf_fenced(s) else s
+
+define sf_can_delete(s : FSState,id : BitVec64) =
+    sf_ready(s) ∧ sf_public(s,id) ∧ id≠of_f_content(sf_s_file(s)) ∧ sf_pins(s,id)=of_u(0) ∧ of_nz(sf_s_work(s))
+
+define sf_phase_version(v : FSVersion,id : BitVec64,phase : BitVec64) : FSVersion =
+    if sf_v_id(v)=id then FSVersion(sf_v_id(v),sf_v_revision(v),sf_v_length(v),sf_v_charge(v),phase) else v
+
+define sf_phase(s : FSState,id : BitVec64,phase : BitVec64) : FSState =
+    FSState(sf_s_file(s),sf_phase_version(sf_s_v0(s),id,phase),sf_phase_version(sf_s_v1(s),id,phase),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),sf_s_used(s),sf_s_total(s),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_delete_begin(s : FSState,id : BitVec64) : FSState =
+    if sf_well_formed(s) ∧ sf_can_delete(s,id) then sf_phase(sf_spend(s),id,of_u(3)) else s
+
+define sf_deleted(s : FSState,d : FSDeletion) =
+    sf_ready(s) ∧ sf_has(s,sf_d_version(d)) ∧ sf_v_phase(sf_v(s,sf_d_version(d)))=of_u(3) ∧ sf_d_version(d)≠of_f_content(sf_s_file(s)) ∧ sf_pins(s,sf_d_version(d))=of_u(0) ∧ sf_d_anchor(d)=of_f_anchor(sf_s_file(s)) ∧ sf_d_installation(d)=of_f_installation(sf_s_file(s)) ∧ sf_d_object(d)=of_f_id(sf_s_file(s)) ∧ sf_d_generation(d)=of_f_generation(sf_s_file(s)) ∧ sf_d_charge(d)=sf_v_charge(sf_v(s,sf_d_version(d))) ∧ sf_d_session(d)=sf_s_session(s) ∧ sf_d_deleted(d) ∧ sf_d_settled(d)
+
+define sf_delete_confirm(s : FSState,d : FSDeletion) : FSState =
+    if sf_well_formed(s) ∧ sf_deleted(s,d) then sf_phase(s,sf_d_version(d),of_u(4)) else s
+
+define sf_can_refund(s : FSState,id : BitVec64,phase : BitVec8) =
+    sf_ready(s) ∧ sf_has(s,id) ∧ sf_v_phase(sf_v(s,id))=of_u(4) ∧ id≠of_f_content(sf_s_file(s)) ∧ sf_pins(s,id)=of_u(0) ∧ bvule(sf_v_charge(sf_v(s,id)),sf_s_used(s)) ∧ bvule(sf_v_charge(sf_v(s,id)),sf_s_total(s)) ∧ d110_ack(phase,sf_s_poison(s))
+
+define sf_refunded(s : FSState,id : BitVec64) : FSState =
+    FSState(sf_s_file(s),sf_phase_version(sf_s_v0(s),id,of_u(0)),sf_phase_version(sf_s_v1(s),id,of_u(0)),sf_s_h0(s),sf_s_h1(s),sf_s_q0(s),sf_s_q1(s),sf_s_writer(s),sf_s_profile(s),sf_s_session(s),sf_s_requests(s),sf_s_versions(s),bvsub(sf_s_used(s),sf_v_charge(sf_v(s,id))),bvsub(sf_s_total(s),sf_v_charge(sf_v(s,id))),sf_s_work(s),sf_s_poison(s),sf_s_peer(s))
+
+define sf_refund(s : FSState,id : BitVec64,phase : BitVec8) : FSState =
+    if sf_well_formed(s) ∧ sf_can_refund(s,id,phase) then sf_refunded(s,id) else s
+
+define sf_refund_recovery(s : FSState,id : BitVec64,phase : BitVec8,new : Bool,valid : Bool,settled : Bool,quiesced : Bool,recovered : FSState) =
+    sf_can_refund(s,id,bvconst(4,8)) ∧ d110_choice(phase,new) ∧ valid ∧ settled ∧ quiesced ∧ bvult(sf_s_session(s),of_max()) ∧ sf_same(recovered,sf_fenced(if new then sf_refunded(s,id) else s))
+
+define sf_version_valid(s : FSState,v : FSVersion) =
+    bvule(sf_v_phase(v),of_u(4)) ∧ (sf_v_phase(v)=of_u(0) ∨ (of_nz(sf_v_id(v)) ∧ bvule(sf_v_id(v),sf_s_versions(s)) ∧ of_nz(sf_v_revision(v)) ∧ bvule(sf_v_length(v),of_l_maximum(sf_p_limits(sf_s_profile(s)))) ∧ sf_v_charge(v)=of_charge(sf_v_length(v),sf_p_limits(sf_s_profile(s)))))
+
+define sf_handle_valid(s : FSState,h : FSHandle) =
+    ¬sf_h_live(h) ∨ (of_nz(sf_h_epoch(h)) ∧ of_nz(sf_h_owner(h)) ∧ of_nz(sf_h_incarnation(h)) ∧ of_nz(sf_h_executor(h)) ∧ of_nz(sf_h_execution(h)) ∧ sf_h_session(h)=sf_s_session(s) ∧ of_nz(sf_h_rights(h)) ∧ of_subset(sf_h_rights(h),of_u(3)) ∧ sf_public(s,sf_h_version(h)) ∧ bvule(sf_h_position(h),sf_v_length(sf_v(s,sf_h_version(h)))))
+
+define sf_flight_valid(s : FSState,q : FSFlight) =
+    ¬sf_q_live(q) ∨ (of_nz(sf_q_serial(q)) ∧ bvule(sf_q_serial(q),sf_s_requests(s)) ∧ sf_h_session(sf_q_handle(q))=sf_s_session(s) ∧ sf_public(s,sf_h_version(sf_q_handle(q))) ∧ bvule(sf_q_offset(q),sf_v_length(sf_v(s,sf_h_version(sf_q_handle(q))))) ∧ bvule(sf_q_count(q),bvsub(sf_v_length(sf_v(s,sf_h_version(sf_q_handle(q)))),sf_q_offset(q))) ∧ bvule(sf_q_count(q),sf_q_requested(q)))
+
+define sf_invariant(s : FSState) =
+    sf_budget(s) ∧ of_regular(sf_s_file(s)) ∧ of_nz(sf_s_session(s)) ∧ sf_public(s,of_f_content(sf_s_file(s))) ∧ of_f_revision(sf_s_file(s))=sf_v_revision(sf_v(s,of_f_content(sf_s_file(s)))) ∧ of_f_length(sf_s_file(s))=sf_v_length(sf_v(s,of_f_content(sf_s_file(s)))) ∧ sf_version_valid(s,sf_s_v0(s)) ∧ sf_version_valid(s,sf_s_v1(s)) ∧ (sf_v_phase(sf_s_v0(s))=of_u(0) ∨ sf_v_phase(sf_s_v1(s))=of_u(0) ∨ sf_v_id(sf_s_v0(s))≠sf_v_id(sf_s_v1(s))) ∧ sf_handle_valid(s,sf_s_h0(s)) ∧ sf_handle_valid(s,sf_s_h1(s)) ∧ sf_flight_valid(s,sf_s_q0(s)) ∧ sf_flight_valid(s,sf_s_q1(s)) ∧ bvule(sf_operations(s),sf_p_operations(sf_s_profile(s))) ∧ (sf_p_handles(sf_s_profile(s))=of_u(2) ∨ ¬sf_h_live(sf_s_h1(s))) ∧ (sf_p_versions(sf_s_profile(s))=of_u(2) ∨ sf_v_phase(sf_s_v1(s))=of_u(0)) ∧ (¬sf_w_active(sf_s_writer(s)) ∨ (of_nz(sf_w_serial(sf_s_writer(s))) ∧ bvule(sf_w_serial(sf_s_writer(s)),sf_s_requests(s)) ∧ sf_public(s,sf_h_version(sf_w_handle(sf_s_writer(s)))) ∧ sf_has(s,sf_w_target(sf_s_writer(s))) ∧ sf_v_phase(sf_v(s,sf_w_target(sf_s_writer(s))))=of_u(2) ∧ sf_w_expected(sf_s_writer(s))=of_f_revision(sf_s_file(s))))
+
+define sf_handle_held(current : FSHandle,captured : FSHandle) : Bool =
+    FSHandle(sf_h_epoch(captured),sf_h_owner(captured),sf_h_incarnation(captured),sf_h_executor(captured),sf_h_execution(captured),sf_h_session(captured),sf_h_rights(captured),sf_h_version(captured),sf_h_position(captured),sf_h_live(current))=current
+
+define sf_writer_valid(s : FSState) =
+    bvule(sf_w_outcome(sf_s_writer(s)),of_u(2)) ∧ (¬sf_w_active(sf_s_writer(s)) ∨ (sf_ix(sf_w_slot(sf_s_writer(s))) ∧ bvult(sf_w_slot(sf_s_writer(s)),sf_p_handles(sf_s_profile(s))) ∧ sf_handle_held(sf_h(s,sf_w_slot(sf_s_writer(s))),sf_w_handle(sf_s_writer(s))) ∧ sf_handle_valid(s,sf_w_handle(sf_s_writer(s))) ∧ sf_w_outcome(sf_s_writer(s))=of_u(0) ∧ d110_phase(sf_w_phase(sf_s_writer(s))) ∧ sf_w_target(sf_s_writer(s))=sf_s_versions(s) ∧ sf_w_expected(sf_s_writer(s))=of_f_revision(sf_s_file(s)) ∧ sf_h_version(sf_w_handle(sf_s_writer(s)))=of_f_content(sf_s_file(s)) ∧ bvult(sf_w_expected(sf_s_writer(s)),of_max()) ∧ sf_v_revision(sf_v(s,sf_w_target(sf_s_writer(s))))=bvadd(sf_w_expected(sf_s_writer(s)),of_u(1)) ∧ of_nz(sf_w_count(sf_s_writer(s))) ∧ bvule(sf_w_count(sf_s_writer(s)),of_l_window(sf_p_limits(sf_s_profile(s)))) ∧ sf_w_offset(sf_s_writer(s))=sf_h_position(sf_w_handle(sf_s_writer(s))) ∧ bvule(sf_w_offset(sf_s_writer(s)),of_l_maximum(sf_p_limits(sf_s_profile(s)))) ∧ bvule(sf_w_count(sf_s_writer(s)),bvsub(of_l_maximum(sf_p_limits(sf_s_profile(s))),sf_w_offset(sf_s_writer(s)))) ∧ sf_v_length(sf_v(s,sf_w_target(sf_s_writer(s))))=sf_new_length(s,sf_w_offset(sf_s_writer(s)),sf_w_count(sf_s_writer(s))) ∧ ¬sf_q_live(sf_q(s,sf_w_slot(sf_s_writer(s))))))
+
+define sf_candidate_bound(s : FSState,v : FSVersion) =
+    sf_v_phase(v)≠of_u(2) ∨ (sf_w_active(sf_s_writer(s)) ∧ sf_v_id(v)=sf_w_target(sf_s_writer(s)))
+
+define sf_flight_bound(s : FSState,i : BitVec64) =
+    ¬sf_q_live(sf_q(s,i)) ∨ (sf_handle_held(sf_h(s,i),sf_q_handle(sf_q(s,i))) ∧ sf_handle_valid(s,sf_q_handle(sf_q(s,i))) ∧ bvule(sf_q_requested(sf_q(s,i)),of_l_window(sf_p_limits(sf_s_profile(s)))) ∧ sf_q_count(sf_q(s,i))=of_min(sf_q_requested(sf_q(s,i)),bvsub(sf_v_length(sf_v(s,sf_h_version(sf_q_handle(sf_q(s,i))))),sf_q_offset(sf_q(s,i)))) ∧ (sf_q_positioned(sf_q(s,i)) ∨ sf_q_offset(sf_q(s,i))=sf_h_position(sf_q_handle(sf_q(s,i)))))
+
+define sf_well_formed(s : FSState) =
+    sf_invariant(s) ∧ sf_writer_valid(s) ∧ sf_candidate_bound(s,sf_s_v0(s)) ∧ sf_candidate_bound(s,sf_s_v1(s)) ∧ sf_flight_bound(s,of_u(0)) ∧ sf_flight_bound(s,of_u(1)) ∧ (¬sf_q_live(sf_s_q0(s)) ∨ ¬sf_q_live(sf_s_q1(s)) ∨ sf_q_serial(sf_s_q0(s))≠sf_q_serial(sf_s_q1(s))) ∧ (¬sf_w_active(sf_s_writer(s)) ∨ ((¬sf_q_live(sf_s_q0(s)) ∨ sf_w_serial(sf_s_writer(s))≠sf_q_serial(sf_s_q0(s))) ∧ (¬sf_q_live(sf_s_q1(s)) ∨ sf_w_serial(sf_s_writer(s))≠sf_q_serial(sf_s_q1(s)))))

@@ -317,6 +317,12 @@ fn service_language_regressions(mut s:RebuildService,
     assert!(fresh.jobs.iter().all(Option::is_none));
     eprintln!("TC125: fresh accounted service realm; same lineage and unchanged resource configuration");
     service_language_cases(&mut fresh,exec,auth,"TC125",neg::PROBE,0,neg::PROTECTED_CASES,neg::INVALID);
+    drop(fresh);
+    let mut files=RebuildService::new(lineage,exec).unwrap();
+    // ABI-2 emits the protected file traps but receives no ambient file binding.
+    // This workload has its own ordinary, unchanged storage allowance.
+    service_language_cases(&mut files,exec,auth,"GF130",
+        b"int main(){void *s=anka_file_ref(0,0);if(s!=0){return 1;}if(anka_file_io(4,0,0,0)!=-1){return 2;}return 0;}",0,&[],&[]);
 }
 
 // Exercise the actual ABI-2 compiler, not Stage-3's protected-output profile.

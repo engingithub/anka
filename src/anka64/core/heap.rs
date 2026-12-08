@@ -78,7 +78,11 @@ impl Anka64Core {
         fabric: &Fabric,
         pointer: ScopedPointer,
     ) -> Result<(), PointerMachineError> {
-        if fabric.scoped_pointers.is_heap_pointer(pointer) {
+        if fabric.scoped_pointers.is_opaque(pointer) {
+            if fabric.scoped_pointers.opaque_owner(pointer)==Some(self.heap_owner().map_err(PointerMachineError::Heap)?) {
+                Ok(())
+            } else {Err(PointerMachineError::MissingKind)}
+        } else if fabric.scoped_pointers.is_heap_pointer(pointer) {
             fabric
                 .authenticate_heap_token(
                     self.heap_owner().map_err(PointerMachineError::Heap)?,
@@ -98,7 +102,9 @@ impl Anka64Core {
         pointer: ScopedPointer,
         delta: i64,
     ) -> Result<ScopedPointer, PointerMachineError> {
-        if fabric.scoped_pointers.is_heap_pointer(pointer) {
+        if fabric.scoped_pointers.is_opaque(pointer) {
+            Err(PointerMachineError::MissingKind)
+        } else if fabric.scoped_pointers.is_heap_pointer(pointer) {
             fabric
                 .scoped_pointers
                 .add_heap_pointer(

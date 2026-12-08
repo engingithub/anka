@@ -42,7 +42,11 @@ impl Kernel {
                         || (w[0]==SYS_READ_BYTES && self.application_artifact_input(idx))
                         || (w[0]==SYS_WRITE && self.application_download_output(idx,w[4]))
                         || (w[0]==SYS_EXIT && self.socket_exit_drained(idx))
-                } else {matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE)});
+                } else {
+                    matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE)
+                        || (matches!(w[0],SYS_FILE_REF|SYS_FILE_IO|SYS_FILE_RESULT)
+                            && self.guest_file_binding_current(idx))
+                });
         }
         if idx!=0 {return false;}
         match self.processes[idx].core.r[R0 as usize] {

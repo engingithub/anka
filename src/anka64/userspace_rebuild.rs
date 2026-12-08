@@ -45,6 +45,10 @@ pub struct RebuiltApplication {
     compiler_artifacts: Option<RebuildArtifactStore>,
 }
 impl RebuiltApplication {
+    pub(crate) fn run_with_files(&mut self,authority:Option<&DeveloperExecutionAuthority>,
+        binding:super::os::guest_files::Binding)->Result<DevelopmentRunReport,DevelopmentRunError> {
+        super::dev_runner::run_c_application_with_files(&self.registry,authority,&mut self.fabric,&mut self.placement,binding)
+    }
     pub fn key(&self) -> LinkedArtifactKey { self.key }
     pub fn effective_source(&self) -> &[u8] { &self.effective_source }
     pub fn rebuild_receipt(&self) -> Option<&RebuildReceipt> {

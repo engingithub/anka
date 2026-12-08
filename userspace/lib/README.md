@@ -55,14 +55,28 @@ this directory does not supply enrollment or boot authority.
 [The durable-storage review and file contracts](../../docs/ORDINARY_FILES.md) define the proposed
 minimal protected file operations. Existing upload/download probes transfer
 compiler artifacts; they are not a general file API. Ordinary contents are plain
-bytes, while metadata and protected live handles remain separate. No new C header or
-library function is supplied. OF128-R1 now implements a separate host-side Rust
+bytes, while metadata and protected live handles remain separate. OF128 itself supplied no C header; GF130-R1 now adds the minimal protected
+`anka/file.h` interface. OF128-R1 now implements a separate host-side Rust
 backend and lifecycle witness; laptop Rust acceptance and the retained
 fresh-process demonstration passed. OF128 merge to main is confirmed by the developer.
-The next guest binding must enforce protected buffers and anchor-derived authority.
+GF130-R1 enforces protected buffers in the local development runner; its synthetic
+lab verifier still needs a production trust-anchor adapter.
 
 [The ordinary-file roadmap](../../docs/ORDINARY_FILES_ROADMAP.md) prioritizes concurrency
 and lifetime contracts, the protected guest file interface and shared bounded
 reader/writer helpers. Initial clients are `cat`, `wc`, literal-search `grep`,
 `head` and `tail`. File following and thread sharing need separate explicit
 semantics; no tool, guest C binding or thread support is implemented by this note.
+
+[FS129](../../docs/FILE_SNAPSHOTS.md) now specifies independent handles, snapshot
+reads, in-flight buffer custody and deletion/refund ordering; laptop formal checks
+passed. [FS129-R1](../../docs/FILE_SNAPSHOTS_RUNTIME.md) now supplies a configurable
+local multi-handle Rust service with laptop runtime acceptance passed (2,291
+release library tests passed, zero failed, 24 ignored). It uses host Rust borrows.
+[GF130](../../docs/GUEST_FILE_INTERFACE.md) adds opaque-handle, protected-buffer,
+completion and cleanup contracts, with laptop formal acceptance confirmed.
+[GF130-R1](../../docs/GUEST_FILE_RUNTIME.md) now adds minimal protected C bindings
+and actual guest lifecycle/readback programs. Laptop Rust acceptance is pending.
+Supplied-capability `cat`/`wc`, general directories and shell workflows follow.
+The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
+the extra pointer lanes without exposing scalar file descriptors.

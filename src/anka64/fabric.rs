@@ -1553,6 +1553,23 @@ impl Fabric {
         }))
     }
 
+    /// Additional file-transport check after authenticating a nonheap span.
+    /// Compare physical ranges so aliases cannot hide an overlapping pointer
+    /// cell. Inspect kind even when the pointer held in that cell is stale.
+    /// This is a predicate, not an access grant; caller retains exclusive custody.
+    pub(crate) fn file_buffer_has_no_pointer_cells(&self, object: ObjectId,
+        offset: u64, length: u64) -> bool {
+        if length == 0 { return false; }
+        let Some(base) = self.translate(object, offset) else { return false; };
+        let Some(end) = base.checked_add(length).filter(|&n| n <= self.memory.len() as u64)
+            else { return false; };
+        self.pointer_cells.keys().all(|(object, _, offset)| {
+            let Some(cell) = self.translate(*object, *offset) else { return false; };
+            let Some(cell_end) = cell.checked_add(16) else { return false; };
+            end <= cell || cell_end <= base
+        })
+    }
+
     /// All successful byte writers, including DMA/atomic/bootstrap, share this barrier.
     fn clear_pointer_cells_physical(&mut self, base: u64, length: u64) {
         if length == 0 { return; }
@@ -1570,7 +1587,9 @@ impl Fabric {
     pub(crate) fn store_pointer_cell(&mut self, request: MemoryRequest,
         pointer: Option<super::scoped_pointers::ScopedPointer>) -> Result<(), FaultRecord> {
         if let Some(pointer) = pointer {
-            self.scoped_pointer_backing(pointer, request.context.domain).map_err(|_| self.pointer_cell_fault(&request, FaultReason::NoCapability))?;
+            if !self.scoped_pointers.opaque_owner(pointer).is_some_and(|o|o.domain==request.context.domain) {
+                self.scoped_pointer_backing(pointer, request.context.domain).map_err(|_| self.pointer_cell_fault(&request, FaultReason::NoCapability))?;
+            }
         }
         let key = self.checked_pointer_cell(&request, AccessKind::Write)?;
         let words = pointer.map(|p| p.words()).unwrap_or([0, 0]);
@@ -1807,6 +1826,32 @@ mod tests {
     // ═══════════════════════════════════════════════════════════
     // Basic operations
     // ═══════════════════════════════════════════════════════════
+
+    #[test]
+    fn gf130_local_file_buffer_check_covers_partial_and_stale_cells() {
+        let (mut f, object, domain) = setup_basic();
+        f.register_agent(CPU0, AgentKind::Cpu(CoreId(0)), domain);
+        assert!(f.protect_pointer_stack(object,7,domain));
+        let mut req = read_req(CPU0, domain, object, 0); req.length = 16;
+        let (scope, locals) = f.issue_pointer_frame(7, req.clone(), 0x8000,
+            vec![(req.clone(), 0x8000, true)]).unwrap();
+        let mut cell = req.clone(); cell.offset = 16; cell.kind = AccessKind::Write;
+        f.store_pointer_cell(cell.clone(), Some(locals[0])).unwrap();
+        let tags = f.pointer_cells.clone();let bytes = f.read_physical(0x4000, 48).to_vec();
+        for (offset,length) in [(15,2),(16,16),(17,1),(31,1)] {
+            assert!(!f.file_buffer_has_no_pointer_cells(object,offset,length));
+        }
+        assert!(f.file_buffer_has_no_pointer_cells(object,0,16));
+        assert!(f.file_buffer_has_no_pointer_cells(object,32,16));
+        assert!(!f.file_buffer_has_no_pointer_cells(object,u64::MAX,2));
+        assert_eq!(f.pointer_cells,tags);assert_eq!(f.read_physical(0x4000,48),bytes);
+        // The cell is outside the retiring local's storage; its stale kind
+        // remains protected from file transport until an ordinary store clears it.
+        f.retire_pointer_frame(scope,&locals).unwrap();
+        assert!(!f.file_buffer_has_no_pointer_cells(object,16,1));
+        f.execute_write(cell,vec![0;16]).unwrap();
+        assert!(f.file_buffer_has_no_pointer_cells(object,16,16));
+    }
 
     #[test]
     fn a21_frame_preflight_rejection_preserves_identity_backing_tags_and_payload() {
