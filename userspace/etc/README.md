@@ -49,5 +49,5 @@ a guest JSON file or restore saved Kernel capabilities.
 The real public hosted boot/restart/revocation run passed; its grant is now revoked. See
 [the current evidence](../../docs/ACCEPTANCE.md#hb117-live-accepted) and
 [the operational runbook](../../SETUP.md#hosted-boot-runbook). This directory remains
-reserved configuration payload space; file CRUD and native/FPGA bootstrap suppliers
-are separate work.
+reserved configuration payload space; it is not wired into the accepted GF130/DR132
+file and directory services. Native/FPGA bootstrap suppliers remain separate work.

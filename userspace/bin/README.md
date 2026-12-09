@@ -124,7 +124,7 @@ accepted and merged.
 Both call `anka/file_tools.h`, use one 256-byte reader buffer and close their
 handle on failure or success. The existing runner now has `cat`/`wc` modes;
 [commands and runtime gate](../../docs/FILE_TOOLS_RUNTIME.md). FT131 formal
-acceptance passed; laptop guest runtime acceptance is pending.
+acceptance passed; focused laptop guest runtime acceptance passed and FT131 is merged.
 
 ## Directory lifecycle witness
 
@@ -132,4 +132,5 @@ acceptance passed; laptop guest runtime acceptance is pending.
 protected directory bridge, moves a subtree, rejects a cycle and nonempty rmdir,
 and tests enumeration and a retained read after unlink. `directories-demo cat|wc`
 runs the unchanged tools on the explicitly resolved `left/right/note` file.
-[DR132-R1 acceptance](../../docs/DIRECTORIES_RUNTIME.md) is pending on the laptop.
+[DR132-R1 acceptance](../../docs/ACCEPTANCE.md#directories-runtime-accepted) passed on the laptop.
+No new full-library run or DR132 merge is established by that log.

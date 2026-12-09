@@ -2,7 +2,8 @@
 
 Formal specification, 2026-12-08; now laptop accepted (186 positive / 186 hostile).
 [FT131-R1](FILE_TOOLS_RUNTIME.md) implements the guest C clients against these
-contracts. Runtime acceptance is separate and pending.
+contracts. The separate [FT131-R1 runtime](FILE_TOOLS_RUNTIME.md) passed its focused
+laptop acceptance gate and is merged by developer confirmation.
 
 ## Behavior selected for the first tools
 
@@ -172,4 +173,5 @@ pair exactly once in its default sweep, selected alone with `--only-file-tools`.
 See [acceptance evidence](ACCEPTANCE.md#file-tools) for observed delivery checks
 and the separate laptop gate. The bounded reader/output helper and two guest
 C clients are now supplied by [FT131-R1](FILE_TOOLS_RUNTIME.md).
-General directories and shell navigation/redirection remain the following steps.
+[DR132-R1 directories](DIRECTORIES_RUNTIME.md) subsequently passed focused laptop
+acceptance; shell navigation/redirection remain open.

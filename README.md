@@ -1,6 +1,6 @@
 # Anka64
 
-Documentation status review: [current versus historical gaps](docs/STATUS_AUDIT_2026-12-06.md).
+Documentation status review: [current versus historical gaps](docs/STATUS_AUDIT_2026-12-08.md).
 
 **A computer architecture built around explicit authority, an inspectable
 toolchain, and executable security contracts.**
@@ -11,14 +11,17 @@ stack, and a self-hosting C-subset toolchain. It is a serious systems engineerin
 project aimed at a deployable secure computing platform, with server and
 data-center workloads as a long-term objective.
 
-## Directory trees: runtime ready for laptop acceptance
+## Directory trees: laptop runtime acceptance passed
 
 DR132 formal acceptance passed (197 positive / 197 hostile). The
 [DR132-R1 runtime](docs/DIRECTORIES_RUNTIME.md) now implements bounded directory
 trees, atomic subtree moves with cycle prevention, revision-based contention,
 protected guest lookup/create/list/remove, and durable recovery over FS129 files.
-The real guest witness and unchanged cat/wc on a resolved nested file are included;
-Rust and guest execution acceptance remain pending. Run
+The real guest witness and unchanged cat/wc on a resolved nested file passed.
+[Acceptance](docs/ACCEPTANCE.md#directories-runtime-accepted): 47 Python/compiler checks,
+25 DR132 Rust tests, 38 existing file regressions, release build and three subprocess
+methods passed. This focused gate does not establish a new full-library pass or a
+DR132 merge. To repeat it, run
 `bash scripts/check-anka110-directories-runtime.sh --rust`.
 
 ## Installation and boot
@@ -209,8 +212,9 @@ The final laptop gate passed, including 13 GF130 Rust tests, three subprocess
 checks and the full release suite (2,304 passed, zero failed, 24 ignored).
 The developer confirmed merge to main. [FT131](docs/FILE_TOOLS.md) passed its laptop formal gate (186 positive / 186 hostile).
 [FT131-R1](docs/FILE_TOOLS_RUNTIME.md) adds executable guest `cat` and byte/newline
-`wc`, sharing a bounded reader and the existing GF130 runner. Laptop runtime
-acceptance is pending. The [next steps](docs/ORDINARY_FILES_ROADMAP.md) are general directories,
+`wc`, sharing a bounded reader and the existing GF130 runner. Focused laptop runtime
+acceptance passed and FT131 is merged. DR132 directory runtime acceptance also passed.
+The [remaining work](docs/ORDINARY_FILES_ROADMAP.md) includes the nano compiler target
 and shell navigation/redirection. Thread runtime, databases and remote-file
 semantics remain later work.
 The preceding [TC126 configurable storage profiles](docs/COMPILER_STORAGE_PROFILES.md) are accepted and merged.
@@ -335,9 +339,10 @@ Dated assessments and earlier checkpoint records retain their historical scope.
 ### DR132 directory-tree contracts
 
 FT131 guest cat/wc passed its focused laptop runtime gate and is merged to main.
-[DR132](docs/DIRECTORIES.md) formalizes the next task: real directory identities,
+[DR132](docs/DIRECTORIES.md) formalizes the implemented directory baseline: real directory identities,
 capability-relative lookup/create, metadata, bounded enumeration, subtree rename,
-unlink/rmdir, contention, uncertain publication and restart. The packet adds no
-runtime or automatic store migration. Run `bash scripts/check-anka110-directories.sh`.
+unlink/rmdir, contention, uncertain publication and restart. The separate
+[DR132-R1 runtime](docs/DIRECTORIES_RUNTIME.md) passed laptop acceptance; existing
+stores are not automatically migrated. Repeat the formal gate with `bash scripts/check-anka110-directories.sh`.
 [Nano 9.3](docs/NANO_COMPILER_TARGET.md) is the concrete compiler target after
-directory implementation; unsupported ordinary C is not automatically a gate conflict.
+the accepted directory baseline; unsupported ordinary C is not automatically a gate conflict.

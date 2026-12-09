@@ -12,45 +12,42 @@ confirmation (2,304/0/24 full release suite). [FT131](FILE_TOOLS.md) now supplie
 priority-3 `cat`/byte-newline `wc` contracts with laptop formal acceptance.
 [FT131-R1](FILE_TOOLS_RUNTIME.md) implements both guest tools; its focused laptop
 runtime gate passed and the developer confirmed merge to main. Broader priority 2
-integration, remaining tools and priorities 4 through 7 remain outstanding. Existing OF128
+integration and remaining tools are outstanding. DR132 closes the bounded directory
+part of priority 4; editing/append integration and priorities 5 through 7 remain open. Existing OF128
 stores and installed authority/boot state remain unchanged.
 
-## Current decision: directories first, nano as the compiler target
+## Current decision: directory baseline accepted, nano as the compiler target
 
 The developer confirmed FT131 cat/wc merged to main after its focused runtime
 gate passed: 14 native/compiler checks, two FT131 Rust tests, 13 GF130 regressions,
 a release binary build and five subprocess tests. This does not claim a new full
 library-suite run.
 
-The next implementation task is general directory functionality, following the
-existing Kleis-first workflow. More small utilities do not take precedence.
-The concrete compiler target after that is the supplied GNU nano 9.3 source,
+The directory prerequisite has passed formal and focused runtime acceptance.
+The concrete next compiler target is the supplied GNU nano 9.3 source,
 with individually justified protection exceptions; see
 [NANO_COMPILER_TARGET.md](NANO_COMPILER_TARGET.md).
 
 [DR132](DIRECTORIES.md) now supplies the formal directory-tree packet and
 `check-anka110-directories.sh`; laptop formal acceptance passed.
 [DR132-R1](DIRECTORIES_RUNTIME.md) now delivers the namespace service and protected
-guest operations, with Rust/runtime laptop acceptance pending. It includes competing mutations and revision-bound enumeration.
+guest operations, with the complete focused Rust/runtime laptop gate passed.
+It includes competing mutations and revision-bound enumeration. No new full-library
+pass or DR132 merge is inferred; see [evidence](ACCEPTANCE.md#directories-runtime-accepted).
 
-Directory work must turn the current numeric namespace scope into real durable,
-authorized objects and named entries. Start with contracts for directory/file
-identity, bounded names, capability-relative lookup and creation, metadata and
-bounded enumeration. Specify hierarchy, entry-update ordering, revocation and
-handle lifetime before exposing guest calls. Rename/unlink must distinguish name
-removal from file destruction: open snapshots retain their existing obligations.
-Reuse FS129 snapshot and GF130 protected-buffer/handle semantics where applicable;
-the current one-name store is not already a multi-file directory service. Any
-backend-format transition needs explicit preservation/recovery rules.
+DR132 implements durable directory objects and named entries under explicit
+capabilities: lookup/create, metadata, bounded enumeration, hierarchy, atomic
+no-replace subtree moves and unlink/rmdir. It composes FS129 snapshots and GF130
+protected buffers rather than reinterpreting the old numeric scope as a tree.
+Open snapshots retain their authority and accounting obligations after unlink.
+Existing OF128/FS129 stores remain unchanged; migration is a separate operation.
 
-The directory acceptance target is a guest that creates multiple named files
-under a supplied directory capability, enumerates them in bounded pages, opens
-the selected file through scoped lookup and reads it with the existing tools.
-Include stale cursors, concurrent name changes, denied metadata disclosure,
-namespace escape, quotas, restart and retained open-file behavior. Host path
-joining or implicit current-working-directory authority cannot implement this
-boundary. General path syntax, shell navigation and editor integration follow
-these operations; their spelling does not grant access.
+The accepted guest creates named files in nested directories, enumerates bounded
+records, resolves a selected file and runs unchanged cat/wc. Focused tests cover
+stale cursors, competing changes, denied disclosure, namespace escape, cycles,
+quotas, recovery and retained snapshots. General path syntax, shell navigation,
+editor save replacement and production authority integration remain open; their
+spelling cannot grant access.
 
 ## Accepted starting point
 
@@ -83,9 +80,9 @@ measurements and does not defer correctness requirements.
 |---|---|---|
 | 0 — laptop formal accepted | Kleis contracts for multiple handles, execution contexts, snapshot pins, position-independent reads, serialized publication, close/in-flight I/O and reclamation | [FS129](FILE_SNAPSHOTS.md): bounded state transitions, snapshot pins, protected I/O custody, recovery and exact refunds. 207 positive / 207 hostile checks and 33 runner tests passed on the laptop; see [acceptance](ACCEPTANCE.md#file-snapshots). No runtime or threads in this packet. |
 | 1 — laptop runtime accepted | Bounded local service implementing those contracts: independent handles, snapshot readers, one publication lane and safe retired-version reclamation | Two clients can read while a writer publishes; stale writes conflict; old bytes remain available only to authorized pinned readers; reclamation waits for pins and I/O. Show exact recovery and accounting. The service retains exclusive ownership of backend files. [FS129-R1](FILE_SNAPSHOTS_RUNTIME.md) supplies the implementation and tests; laptop runtime acceptance passed. |
-| 2 — minimal GF130-R1 runtime accepted and merged | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | [GF130](GUEST_FILE_INTERFACE.md) covers opaque handles, protected buffers, exact completion effects and cleanup. [GF130-R1](GUEST_FILE_RUNTIME.md) implements the single-guest lifecycle. Build the FT131 bounded tool helpers next; multiple guest clients and production authority follow. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
-| 3 — FT131 formal accepted; cat/wc implemented, runtime acceptance pending | Small guest tools: `cat`, `wc`, literal-search `grep`, then `head` and `tail` | Exercise real file capabilities, bounded scanning, EOF, cancellation and output backpressure. [FT131](FILE_TOOLS.md) selects single-file exact-byte `cat` and `<newlines> <bytes>\n` `wc`, with bounded buffers, checked counts, output progress and cleanup. No implicit POSIX or full regular-expression claim. |
-| 4 | Useful namespace/editing workflow: multiple files, scoped lookup/create/stat/enumeration, explicit truncation/unlink, atomic append, change observation and source-revision freezing | Enables logs, editing and compiler/shell workflows. `tail -f` requires append/rewrite/replacement semantics and bounded observation. Freezing source must preserve the identity of earlier compiled artifacts. Split into smaller contract-led slices. |
+| 2 — minimal GF130-R1 runtime accepted and merged | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | [GF130](GUEST_FILE_INTERFACE.md) covers opaque handles, protected buffers, exact completion effects and cleanup. [GF130-R1](GUEST_FILE_RUNTIME.md) implements the single-guest lifecycle. FT131 bounded helpers are accepted; multiple guest clients and production authority remain open. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
+| 3 — cat/wc formal/runtime accepted and merged; other tools open | Small guest tools: `cat`, `wc`, literal-search `grep`, then `head` and `tail` | Exercise real file capabilities, bounded scanning, EOF, cancellation and output backpressure. [FT131](FILE_TOOLS.md) selects single-file exact-byte `cat` and `<newlines> <bytes>\n` `wc`, with bounded buffers, checked counts, output progress and cleanup. No implicit POSIX or full regular-expression claim. |
+| 4 — DR132 directory baseline runtime accepted; editing integration open | Useful namespace/editing workflow: multiple files, scoped lookup/create/stat/enumeration, explicit truncation/unlink, atomic append, change observation and source-revision freezing | DR132 supplies named files, scoped lookup/create/stat/enumeration, atomic no-replace moves and unlink/rmdir. Truncation, save replacement, append, observation and compiler/shell integration remain open. `tail -f` requires append/rewrite/replacement semantics and bounded observation. Freezing source must preserve the identity of earlier compiled artifacts. Split into smaller contract-led slices. |
 | 5 | Measured storage scaling: page/extent versions, integrity-aware caching, bounded batching and durable accounting reservations | Small operations should not require whole-file copies/scans or an unbounded queue. Demonstrate crash safety, revocation and quota preservation before reporting performance gains. Revisit format migration explicitly. |
 | 6 | Database prerequisites: multi-page atomic transactions, recovery log or equivalent publication, isolation and conflict policy | Individual file writes are not a transaction. Demonstrate atomic data/index updates, rollback/recovery and conflicting transactions before claiming database readiness. No database port is selected. |
 | 7 | Remote file/session integration and distributed policy freshness | Choose storage placement and protocol only after local semantics are stable. Require trust-anchor identity, authenticated scoped requests, replay/uncertain-result handling, consistency and network backpressure. SSH is a separate transport/session integration. |
@@ -110,8 +107,8 @@ by those small programs. The broader C data-model/conformance roadmap remains op
 3. **Small `cat` and `wc`** using supplied file capabilities and bounded buffers.
    [FT131 formal contracts](FILE_TOOLS.md) are laptop accepted.
    [FT131-R1](FILE_TOOLS_RUNTIME.md) supplies the shared helper and guest clients;
-   run the runtime gate next.
-4. **General directories**: capability-relative lookup/create, bounded enumeration
+   the focused runtime gate passed and merge to main is confirmed.
+4. **General directories** (DR132 formal and focused runtime accepted): capability-relative lookup/create, bounded enumeration
    and atomic name updates. A directory is a distinct authorized namespace object;
    the existing numeric scope ID is not an implementation of one.
 5. **Shell navigation, broader tools and redirection**, with explicit capability
@@ -305,8 +302,10 @@ and the supported ordering model; select fairness/liveness claims only with thei
 necessary scheduler assumptions. Future thread memory-ordering requirements need
 their own refinement beyond an abstract interleaving model.
 
-Rust builds and runtime tests remain laptop-run. Subsequent implementation must
-supply adversarial interleaving/recovery tests and actual guest evidence. Existing
+Rust builds and runtime tests remain laptop-run. FS129 and DR132 now supply
+adversarial interleaving/recovery tests, and GF130/FT131/DR132 have actual protected
+guest evidence within their bounded scopes. Thread/SMP execution and production
+concurrency need separate refinement and acceptance. Existing
 identities, installation selections, provider journals and accepted boot state
 remain preserved. This roadmap authorizes no live enrollment, boot or Keycloak
 administration operation.

@@ -8,8 +8,9 @@ Do not replace the target with a small editor written for the present compiler.
 Do not silently discard a feature because its C constructs are unsupported.
 A reduced build can help isolate failures; it is not the final target.
 
-Implement directory functionality first, following Kleis contracts and laptop
-runtime acceptance. This is the current priority in ORDINARY_FILES_ROADMAP.md.
+The directory prerequisite has passed Kleis and focused laptop runtime acceptance
+in [DR132-R1](DIRECTORIES_RUNTIME.md). The nano compiler campaign is the next
+compiler target in [the roadmap](ORDINARY_FILES_ROADMAP.md); nano has not been compiled.
 The previously proposed browser/HTTP terminal remains the interactive direction;
 no monitor/GPU rendering prerequisite is introduced by choosing nano.
 
@@ -41,7 +42,7 @@ and unauthorized lookup must still fail. Where standard semantics can be support
 without violating these invariants, extend the implementation. Where they cannot,
 record the smallest concrete conflict and a named protected replacement.
 
-## Acceptance approach after directories
+## Acceptance approach following the accepted directory baseline
 
 1. Pin the archive and an explicit configuration, including every enabled or
    disabled feature. Keep the full source inventory visible.

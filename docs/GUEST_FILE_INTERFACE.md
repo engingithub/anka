@@ -8,7 +8,8 @@ GF130 added definitions, fixtures, paired positive/hostile witnesses and a stric
 formal gate. The developer confirmed 35 runner tests, 152 positives and 152/152
 hostile disproofs. That formal packet added no Rust or concrete ABI.
 [GF130-R1](GUEST_FILE_RUNTIME.md) now supplies the minimal protected C binding and
-real guest lifecycle implementation; laptop Rust acceptance remains pending.
+real guest lifecycle implementation; laptop runtime acceptance passed and merge
+to main is confirmed. See [accepted evidence](ACCEPTANCE.md#guest-files-runtime-accepted).
 
 ## Boundary and inherited behavior
 
@@ -169,14 +170,15 @@ validation from the subsequently confirmed laptop formal run.
 
 [GF130-R1](GUEST_FILE_RUNTIME.md) delivers the minimal protected guest binding and
 **create → write → close → reopen → read** in real guest C. Its laptop gate is
-still required. The intended coverage includes byte/scalar handle forgery,
+passed and merge to main is confirmed. Its coverage includes byte/scalar handle forgery,
 stale epochs, revoked completion, pointer-cell buffers, zero/EOF, count/range
 limits, unknown outcomes and cleanup. Timed asynchronous I/O remains outside the
 synchronous R1 slice. Real guest tests must establish the
 Fabric/registry refinement that this finite model leaves open.
 
-Then add `cat` and `wc` with explicit file capabilities and bounded buffers. General
-directories follow with capability-relative lookup/create, bounded enumeration and
-name updates; shell navigation, broader tools and redirection follow directories.
+FT131 cat/wc with explicit file capabilities and bounded buffers are accepted and
+merged. DR132 directories with scoped lookup/create, bounded enumeration and name
+updates have passed focused runtime acceptance. Shell navigation, broader tools
+and redirection remain open.
 No requirement here relaxes Anka64's protected data restrictions to match stdio or
 POSIX behavior. Trust-anchor-authenticated remote sessions remain separate work.

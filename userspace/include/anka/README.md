@@ -76,8 +76,10 @@ release library tests passed, zero failed, 24 ignored). It uses host Rust borrow
 [GF130](../../../docs/GUEST_FILE_INTERFACE.md) adds opaque-handle, protected-buffer,
 completion and cleanup contracts, with laptop formal acceptance confirmed.
 [GF130-R1](../../../docs/GUEST_FILE_RUNTIME.md) now adds minimal protected C bindings
-and actual guest lifecycle/readback programs. Laptop Rust acceptance is pending.
-Supplied-capability `cat`/`wc`, general directories and shell workflows follow.
+and actual guest lifecycle/readback programs. Laptop runtime acceptance passed;
+GF130-R1 is merged by developer confirmation.
+FT131 supplied-capability `cat`/`wc` are accepted and merged; DR132 directory
+runtime acceptance passed. Shell workflows remain open.
 The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
 the extra pointer lanes without exposing scalar file descriptors.
 
@@ -89,7 +91,7 @@ FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
 `userspace/include/anka/file_tools.h`: bounded snapshot reading, exact byte output,
 LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
 file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
-[Runtime gate and usage](../../../docs/FILE_TOOLS_RUNTIME.md); laptop guest execution acceptance is pending.
+[Runtime gate and usage](../../../docs/FILE_TOOLS_RUNTIME.md); focused laptop guest execution acceptance passed; FT131 is merged by developer confirmation.
 
 ## DR132-R1 directory interface
 
@@ -98,4 +100,4 @@ helpers over the existing protected file intrinsics. Include `file.h` first;
 refresh the revision before each mutation. Metadata records are plain 168-byte
 records and grant no authority. Opaque file scopes work with existing file I/O.
 [Exact interface and runtime gate](../../../docs/DIRECTORIES_RUNTIME.md). Both
-compiler profiles pass delivery checks; Rust/guest acceptance remains pending.
+compiler profiles pass native checks; Rust/guest laptop acceptance passed.

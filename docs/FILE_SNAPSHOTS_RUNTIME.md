@@ -171,20 +171,16 @@ an uncertain `exercise`; preserve the directory for inspection.
 
 ## Directory boundary and follow-up
 
-`Namespace.directory` identifies a scope; it is not yet a stored directory object.
-The service binds one validated component name to one file. There is no directory
-tree, list/enumeration, relative traversal, rename or recursive lookup. Existing
-file operations also do not imply complete guest CRUD: guest C bindings, truncate
-and unlink remain separate work.
+Within FS129, `Namespace.directory` remains a scope identifier and the service
+binds one validated component name to one file. The separate
+[DR132-R1 custodian](DIRECTORIES_RUNTIME.md) composes these stores into durable
+directory trees with capability-relative lookup/create, bounded enumeration,
+atomic no-replace subtree moves and unlink/rmdir. Its focused laptop runtime gate
+passed; no existing FS129 store is automatically migrated. A pathname alone never
+establishes authority.
 
-A future directory service should provide capability-relative lookup/create and
-bounded enumeration, bind names to stable object incarnations, and define atomic
-name updates. A pathname alone must never establish authority. Initial guest tools
-can operate on supplied file capabilities before general directories exist.
-
-[GF130](GUEST_FILE_INTERFACE.md) now formalizes the protected guest file interface.
-Its laptop formal gate passed. [GF130-R1](GUEST_FILE_RUNTIME.md) now delivers
-minimal C bindings and the guest lifecycle witness; laptop Rust and guest execution
-acceptance are pending. Small `cat` and `wc` programs using supplied capabilities follow. Directory operations,
-append/follow, efficient extents/caching, database transactions, network access and
-thread scheduling remain separate contract-led milestones.
+[GF130-R1](GUEST_FILE_RUNTIME.md) supplies accepted and merged protected C bindings.
+[FT131-R1](FILE_TOOLS_RUNTIME.md) supplies accepted and merged bounded cat/wc clients;
+DR132 also exercises them on a resolved nested file. Explicit truncation, atomic
+save replacement, append/follow, efficient extents/caching, database transactions,
+remote ordinary-file access and thread scheduling remain separate milestones.

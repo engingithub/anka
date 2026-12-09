@@ -44,9 +44,10 @@ an ISO C hosted implementation.
 The developer selected compilation of the supplied nano 9.3 source as a concrete
 compiler target, except where a construct has a demonstrated conflict with
 Anka's protection gates. Small witnesses remain regression tests; they must not
-define the ceiling of supported C. Directory functionality is the next
-implementation priority, before this compiler campaign.
-[DR132](DIRECTORIES.md) now supplies its formal tree/namespace contracts.
+define the ceiling of supported C. The prerequisite directory baseline now has
+accepted [DR132 contracts](DIRECTORIES.md) and focused
+[laptop runtime acceptance](DIRECTORIES_RUNTIME.md). The nano campaign remains
+the next compiler target; it has not yet compiled.
 
 See [the source review and acceptance target](NANO_COMPILER_TARGET.md). Preserve
 upstream source where possible. Record a precise source location, violated
@@ -256,12 +257,13 @@ already been reviewed.
 [OF128](ORDINARY_FILES.md) specifies a minimal protected ordinary-file service and
 records the reuse/gap review of durable compiler outputs. OF128-R1 adds a host-side
 Rust backend and lifecycle witness; laptop Rust acceptance passed, including the
-full suite and retained fresh-process demonstration. OF128 merge to main is confirmed by the developer. No `stdio`,
-`FILE *`, POSIX descriptors, guest C header or guest file calls are implemented.
+full suite and retained fresh-process demonstration. OF128 merge to main is confirmed by the developer. Full `stdio`,
+`FILE *` and POSIX descriptors remain open. GF130-R1 subsequently implemented the
+protected guest C header and file calls, with laptop acceptance and merge confirmed.
 Plain-byte file contents are separate from metadata and live handles.
-A small read/write/create/open/seek/sync/close interface should precede elaborate
-shell syntax. Truncation and unlink require explicit authority and retained-storage
-accounting; full library compatibility remains separate work.
+The small read/write/create/open/seek/sync/close interface is implemented; DR132
+adds authorized namespace unlink with retained-storage accounting. Explicit
+truncation, elaborate shell syntax and full library compatibility remain open.
 
 The [ordinary-file priority plan](ORDINARY_FILES_ROADMAP.md) uses small real guest
 programs to drive the protected C interface: `cat` and byte/newline `wc`, then
@@ -279,8 +281,9 @@ is laptop formally accepted. [FT131-R1](FILE_TOOLS_RUNTIME.md) implements both
 guest clients and one bounded helper without changing either compiler. Decimal
 formatting uses fixed places and subtraction because division/remainder remain
 unsupported. Both protected and ABI-2 parser/emitter checks pass; real guest
-runtime acceptance is pending. The ordinary call ABI and protected data rules
-remain intact. General directories and shell navigation/redirection follow.
+runtime acceptance passed and FT131 is merged. The ordinary call ABI and protected
+data rules remain intact. DR132 directories are also runtime accepted; shell
+navigation/redirection remain open.
 
 ## DR132-R1 guest directory integration
 
@@ -288,7 +291,7 @@ FT131 focused runtime acceptance passed and the developer confirmed merge to mai
 DR132 formal acceptance also passed. [Directory runtime](DIRECTORIES_RUNTIME.md)
 now supplies protected guest tree operations using the existing file intrinsics;
 no compiler changes are required. The actual directory lifecycle source and
-unchanged cat/wc pass both protected compiler adapters. Rust/guest acceptance is
-pending. String literals are still unsupported, so witness names use initialized
+unchanged cat/wc pass both protected compiler adapters. The complete focused
+Rust/guest laptop gate passed; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). String literals are still unsupported, so witness names use initialized
 byte arrays. Division and remainder remain needed to replace subtraction-based
 decimal formatting and advance the nano 9.3 source target.

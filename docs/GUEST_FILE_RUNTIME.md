@@ -6,7 +6,8 @@ gate passed, and the developer confirmed merge to main on 2026-12-08.** Evidence
 and 23 FS129 Rust tests; three subprocess checks; full release suite 2,304 passed,
 zero failed, 24 ignored. The separately selected ABI-2 service regression was
 ignored, not executed. [Final acceptance](ACCEPTANCE.md#guest-files-runtime-accepted).
-[FT131](FILE_TOOLS.md) formalizes the next `cat`/`wc` tool slice.
+[FT131-R1](FILE_TOOLS_RUNTIME.md) now provides accepted and merged cat/wc clients;
+[DR132-R1](DIRECTORIES_RUNTIME.md) adds runtime-accepted directory operations.
 
 ## Historical delivery and repair notes
 
@@ -225,8 +226,8 @@ the real guest exits successfully and returns exactly seven expected bytes.
 Repeated `exercise` refuses an existing directory. Preserve a failed store and
 logs; do not restart an uncertain mutation as a new exercise.
 
-Next after laptop acceptance: small supplied-capability `cat` and byte/newline
-`wc`, then general directories, then shell navigation and redirection.
+Supplied-capability cat/wc and the directory baseline have subsequently passed
+focused runtime acceptance. Shell navigation and redirection remain open.
 
 
 ## FT131-R1 clients of this bridge
@@ -245,4 +246,5 @@ existing single-file bindings keep their semantics. Directory lookup supplies an
 opaque file scope which existing open/read/write/close and unchanged cat/wc can use.
 Only one file or directory binding may be attached to a guest. Exact process
 admission, buffer-kind checks, uncertain outcomes and teardown are preserved.
-The new Rust/runtime acceptance is pending on the laptop.
+DR132 Rust/runtime acceptance passed on the laptop; see
+[the complete focused results](ACCEPTANCE.md#directories-runtime-accepted).

@@ -1,5 +1,11 @@
 # Documentation status audit — 2026-12-06
 
+**Historical audit, with later follow-ups.** The current complete review is
+[STATUS_AUDIT_2026-12-08.md](STATUS_AUDIT_2026-12-08.md). Counts and findings below
+refer to their named checkpoints; current file/directory acceptance is recorded
+in [ACCEPTANCE.md](ACCEPTANCE.md#directories-runtime-accepted).
+
+
 The supplied merged-TC125 baseline contains 25 documentation files, including
 14 `README.md` files. All were searched case-insensitively for `pending` and
 `unimplemented`; surrounding status statements and nearby `await`/`untested`
@@ -34,14 +40,14 @@ retain their original scope.
 
 | Item | Why its pending/unimplemented status remains |
 |---|---|
-| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. GF130-R1 subsequently adds the guest binding (laptop acceptance pending); FS129-R1 adds safe version reclamation. Truncate/unlink remain open. |
+| OF128 ordinary-file runtime and guest C API | Formal checks passed on the laptop. R1 supplies a host Rust backend and lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. GF130-R1 subsequently adds the accepted and merged guest binding; FS129-R1 adds safe version reclamation. DR132 now implements namespace unlink/rmdir with runtime acceptance. Truncation remains open. |
 | Complete C data model, standard library and ISO convergence | Scalar comparisons do not close these language/library gaps. Protected-data restrictions remain mandatory; pointer ordering is still unsupported. |
 | Coherent stack, call-depth, live-local and bootstrap-local profiles | TC126 only configures accounted storage. Trace/registry settings already exist but do not configure every resource. |
 | Explicit retained-artifact retirement and durable build-cache lifecycle | Larger ceilings are finite. TC126 does not evict receipts or add a retirement policy. |
 | Separate EP110 three-holder existing-Keycloak/compiled-Rust acceptance | SU116/HB117 is a different accepted composition, not evidence that this named gate ran. |
 | Production provider registration, independent rollback/epoch retention and deployment recovery | Hosted reference SQLite/mTLS acceptance does not establish production registration or resistance to whole-host rollback. |
 | Full PostgreSQL/Keycloak restore drill | Backup completion and file-integrity verification passed; restoration has not been demonstrated. |
-| Binary distribution/managed service packaging, native/FPGA boot, threads/SMP, general guest file CRUD and remote TLS storage | These remain separately scoped implementation/validation work, not consequences of the bounded hosted acceptance. |
+| Binary distribution/managed service packaging, native/FPGA boot, threads/SMP, production file/directory delegation and remote ordinary-file TLS storage | These remain separately scoped implementation/validation work, not consequences of the bounded hosted acceptance. |
 | Profiling templates and unmeasured results | Template placeholders are intentional; no measurements were fabricated. |
 
 ## Reviewed text retained without changing its meaning
@@ -76,8 +82,9 @@ ordinary-file Kleis contracts and a durable compiler-output reuse/gap review.
 Its 177 positive and 177 hostile checks passed, along with 31 gate-runner checks
 and selected existing-contract regressions; the developer confirmed the formal
 gate passed on the laptop. OF128-R1 now supplies a host Rust backend and separate-process
-lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. Guest C file APIs, shell file
-workflows and trust-anchor-authenticated remote sessions remain unimplemented.
+lifecycle witness, with laptop Rust acceptance passed and merge to main confirmed by the developer. At that OF128 checkpoint guest C file APIs were not implemented; GF130-R1 now
+supplies them with acceptance and merge confirmed. Shell file workflows and
+trust-anchor-authenticated remote sessions remain open.
 
 ## Ordinary-file planning update, 2026-12-07
 
@@ -91,8 +98,8 @@ has a laptop-accepted local Rust multi-handle implementation: 23 FS129, 18 OF128
 16 D110 and four subprocess checks; the full release library suite passed
 2,291/0/24. [GF130](GUEST_FILE_INTERFACE.md) now supplies priority 2
 contracts with laptop formal acceptance confirmed. [GF130-R1](GUEST_FILE_RUNTIME.md)
-now delivers the minimal guest runtime API and lifecycle, pending laptop Rust
-acceptance. Next after acceptance: supplied-capability `cat`/`wc`, general directories,
-then shell navigation/redirection. Thread runtime, ordinary-file network protocol
+now delivers the accepted and merged minimal guest runtime API and lifecycle.
+FT131 cat/wc are accepted and merged; DR132 directory runtime acceptance passed.
+Shell navigation/redirection remain open. Thread runtime, ordinary-file network protocol
 and database acceptance are not claimed. Historical pending entries
 above retain their checkpoint scope.

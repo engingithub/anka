@@ -2,7 +2,12 @@
 
 The FT131 formal gate passed on the developer's laptop: 37 runner tests,
 186 positive witnesses, and 186/186 hostile assertions explicitly disproved.
-This packet implements the guest clients. Laptop Rust/runtime acceptance is pending.
+This packet implements the guest clients. Focused laptop Rust/runtime acceptance
+passed and FT131 is merged by developer confirmation.
+[Evidence](ACCEPTANCE.md#file-tools-runtime-accepted): 14 native/compiler checks,
+two FT131 Rust tests, 13 GF130 regressions, release build and five subprocess tests.
+The later DR132 gate also passed both FT131 Rust tests and nested-file cat/wc.
+Neither focused gate establishes a new full-library pass or ABI-2 guest execution.
 
 `userspace/bin/cat.c` and `wc.c` call the shared helper in
 `userspace/include/anka/file_tools.h`. They use existing GF130 scope/open/read/
@@ -83,6 +88,7 @@ C application through the existing guest compiler before execution. This is the
 explicit synthetic-authority development path, not installed shell commands or
 production trust-anchor integration.
 
-After runtime acceptance, general directories and shell navigation/redirection
-remain the next agreed steps. See [contracts](FILE_TOOLS.md) and
+[DR132-R1](DIRECTORIES_RUNTIME.md) now provides accepted directory operations and
+runs these unchanged tools on a capability-resolved nested file. Shell navigation
+and redirection remain open. See [contracts](FILE_TOOLS.md) and
 [roadmap](ORDINARY_FILES_ROADMAP.md).

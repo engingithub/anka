@@ -1,6 +1,6 @@
 # Acceptance records
 
-Documentation status review: [current versus historical gaps](STATUS_AUDIT_2026-12-06.md).
+Documentation status review: [current versus historical gaps](STATUS_AUDIT_2026-12-08.md).
 
 This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
@@ -38,16 +38,17 @@ assert them. No live identity, provider, selection, file store or boot is change
 bash scripts/check-anka110-guest-files.sh
 ```
 
-Next: validate [GF130-R1](GUEST_FILE_RUNTIME.md), then supplied-capability
-`cat`/`wc`, general directories and shell navigation/redirection. See
+GF130-R1 and FT131 cat/wc are accepted and merged. DR132 directories have passed
+focused runtime acceptance; shell navigation/redirection remain open. See
 [the agreed sequence](ORDINARY_FILES_ROADMAP.md#agreed-immediate-sequence).
 
 <a id="guest-file-runtime"></a>
-## GF130-R1 protected guest runtime — delivered; laptop acceptance pending
+## GF130-R1 protected guest runtime — historical delivery and repairs
 
 The implementation supplies non-addressable protected carriers, a synchronous
 FS129 bridge, Stage-3/ABI-2 compiler intrinsics, a C header and real guest lifecycle
 and fresh-process readback commands. [Scope and commands](GUEST_FILE_RUNTIME.md).
+The repair chronology below is superseded by [final laptop acceptance and merge](#guest-files-runtime-accepted).
 
 | Evidence | Status |
 |---|---|
@@ -58,9 +59,9 @@ and fresh-process readback commands. [Scope and commands](GUEST_FILE_RUNTIME.md)
 | Second laptop GF130-R1 attempt | Rust compilation succeeded; 9 focused tests ran: 1 passed, 8 failed. The guest witness hit unsupported seed prototype syntax; seven fixtures replaced the cleanup worker agent and failed worker authentication |
 | Third laptop GF130-R1 attempt | Rust compilation and CC2 fixed point succeeded; 9 focused tests ran: 7 passed, 2 failed. Demo angle includes were rejected; heap pointer-cell bytes were incorrectly accepted for file output |
 | Fourth laptop GF130-R1 attempt | Formal 152 positive / 152 hostile and all 102 Python/native checks passed. Rust compiled; 12 focused tests ran: 11 passed, including all buffer-boundary regressions; the real guest hit `ProtectionFault` because the bounded runner omitted file syscalls from its dispatch allowlist |
-| Current repair | Admit file syscalls only for the exact current guest binding; keep socket realms and unbound guests excluded. Add an outer-dispatch Rust regression and clearer lifecycle assertion context. 35 Python gate-runner plus 6 native checks passed in delivery; updated Rust/guest acceptance remains pending |
+| Fourth-run repair (historical) | Admit file syscalls only for the exact current guest binding; keep socket realms and unbound guests excluded. Add an outer-dispatch Rust regression and clearer lifecycle assertion context. 35 Python gate-runner plus 6 native checks passed in delivery; Rust/guest acceptance was pending at delivery and subsequently passed |
 | Later runtime acceptance | FS129/C5 regressions, binary subprocess checks and full suite were not reached by the failed focused gate |
-| Full release suite | Pending for this changed tree; prior 2,291-pass result belongs to FS129-R1 |
+| Full release suite | At repair delivery this had not run; final GF130 acceptance subsequently passed 2,304 tests, zero failed, 24 ignored. The prior 2,291-pass result belongs to FS129-R1 |
 | Production trust-anchor integration, multi-client guest concurrency | Not implemented by this synthetic-authority local witness |
 
 ```bash
@@ -87,7 +88,7 @@ The results below supersede the delivery-time outstanding labels; merge is not i
 | Real binary subprocess tests | Four passed on laptop (0.910s), including fresh-process reads |
 | OF128 / D110 regression gates | 18 OF128 passed (2.64s); 16 D110 passed (0.48s) |
 | Full release library suite | 2,291 passed, zero failed, 24 ignored (330.18s) |
-| Binary build / guest C / production trust anchor | FS129 binary build passed; GF130-R1 subsequently supplies the guest bridge, pending its own laptop acceptance; production authority adapter remains open |
+| Binary build / guest C / production trust anchor | FS129 binary build passed; GF130-R1 subsequently supplies the accepted and merged guest bridge; production authority adapter remains open |
 
 The tests cover old/new snapshot visibility, position-independent reads, independent
 cursors, close with admitted I/O, revoked completion, cancellation, exact actor and
@@ -173,7 +174,7 @@ execution admission are unchanged.
 | Real-binary subprocess checks | Four passed (0.521s): lifecycle/fresh process, explicit lab authority, corruption refusal and help |
 | Full release library suite | 2,268 passed, zero failed, 24 ignored (312.56s) |
 | Retained demonstration | create/write/close/reopen/read and second-process read passed; revision 2, 36 bytes, owner charge 53,248 bytes |
-| Guest C binding / production evidence adapter | Unimplemented; lab witness explicitly uses synthetic authority |
+| Guest C binding / production evidence adapter | GF130-R1 subsequently implements the accepted guest binding; production evidence adapter remains open. The OF128 lab witness uses synthetic authority |
 | Installed identities, selections and boot state | Untouched |
 
 The formal gate uses an existing supplied Kleis executable; it does not compile Rust.
@@ -831,7 +832,10 @@ boot evidence belongs to its pinned executable, not these changed compiler sourc
 The developer confirmed the preceding observation-expiry repair/evidence update
 merged to main. This new delivery documents the compiler roadmap and starts its
 Kleis contracts. It changes no Rust or guest C code, runtime selection, installed
-identity, provider state or boot permission. All six TC language gaps remain open.
+identity, provider state or boot permission. All six TC language gaps were open
+at that delivery checkpoint; TC120 and TC122–TC127 subsequently closed those six
+items with laptop acceptance and confirmed merges. Broader CF119 refinement
+and full C compatibility remain open.
 
 | Contract pair | Positive examples/laws | Explicit hostile disproofs |
 |---|---|---|
@@ -1350,8 +1354,9 @@ in [the accepted live checkpoint](#hb117-live-accepted).
 ## SU116 / HB117 merged implementation and laptop validation — 2026-12-05
 
 The developer confirmed merge to `main` after the final laptop gate passed.
-This is acceptance of the implementation and regression suite. **The real public
-hosted boot/restart/revocation run has not yet been reported.**
+This records acceptance of the implementation and regression suite at that
+checkpoint. The real public hosted boot/restart/revocation run subsequently
+passed; see [accepted live evidence](#hb117-live-accepted).
 
 | Validation | Result and provenance |
 |---|---|
@@ -2151,8 +2156,9 @@ The original and SC110 comparison sessions have been reviewed; see
 
 The runtime consumes trusted evidence. Earlier persistence tests use deterministic
 fixtures; LK110 now supplies real token and holder verification through the hosted
-adapter. Production provider registration, external nonrollback boot freshness,
-installation/enrollment and whole-machine reboot integration remain open.
+adapter. Hosted installation/enrollment subsequently passed through SU116/HB117.
+Production provider registration, external nonrollback boot freshness and native
+whole-machine reboot integration remain open.
 This does not provide general guest file CRUD, arbitrary process migration,
 concurrent peer application progress or a standalone deployed storage server.
 The [SC110 scalar payload contract](../DESIGN_NOTES.md#scalar-read-contract) passes
@@ -2465,8 +2471,8 @@ Separate developer laptop gate:
 bash scripts/check-anka110-file-tools.sh
 ```
 
-After laptop formal acceptance, implement shared bounded reader/output helpers
-and the real guest C clients. Runtime acceptance must cover empty/binary input,
+The subsequent FT131-R1 implementation and focused laptop acceptance completed
+the shared bounded helpers and real guest clients. Its runtime obligations cover empty/binary input,
 multiple chunks, final short reads, explicit EOF, missing/revoked capabilities,
 pointer-cell refusal, exact output and `wc` counts, output exhaustion and cleanup.
 Exercise both supported compiler paths as separately reported evidence; do not
@@ -2489,7 +2495,7 @@ were run here. The focused Rust test covers exact binary output, empty/exact/
 short/multiple chunks, missing/read-denied/revoked input, output exhaustion and
 fresh runners. Subprocess tests also retain the previous lifecycle/read behavior.
 
-Laptop acceptance pending:
+The subsequent focused laptop gate passed; see [accepted FT131 results](#file-tools-runtime-accepted). Repeat with:
 
 ```bash
 bash scripts/check-anka110-file-tools-runtime.sh --rust
@@ -2513,7 +2519,7 @@ read, 1 for failed open, and 4 for output exhaustion. Exact output assertions
 remain unchanged. Its temporary-store prefix is also distinct from the other
 FT131 test module, preventing collisions when the full suite runs in parallel.
 No guest implementation or authority behavior changed. Rust tests were not rerun
-in the delivery workspace; rerun the existing runtime gate on the laptop.
+in the delivery workspace. The subsequent laptop rerun passed; see below.
 
 
 <a id="directories"></a>
@@ -2557,8 +2563,9 @@ Delivery verification: 39 shared runner tests, two new directory compiler tests
 and six existing guest-file compiler tests passed. Both protected compiler profiles
 accepted the actual preprocessed directory guest and unchanged cat/wc. Shell syntax
 and Python syntax checks passed. **No Rust build or Rust/runtime test was run.**
-The 25 new DR132 Rust tests, existing file regressions, binary and subprocess checks
-are supplied for laptop acceptance, not reported as passed.
+At that delivery checkpoint the 25 DR132 Rust tests, file regressions, build and
+subprocess checks were supplied but not yet run. The complete focused laptop gate
+subsequently passed; see [accepted results](#directories-runtime-accepted).
 
 ```bash
 bash scripts/check-anka110-directories-runtime.sh --rust
@@ -2580,8 +2587,59 @@ the `backend` child module. No Rust tests, release binary or subprocess checks r
 Those three helpers now use `pub(super)`, limiting access to the enclosing
 directory module and its children. The new unused test import was removed.
 No operation, authority, accounting, persistence or guest ABI behavior changed.
-Rust compilation and runtime acceptance remain pending; rerun:
+At that repair-delivery checkpoint Rust/runtime acceptance was still pending.
+The subsequent complete laptop run passed; see
+[accepted DR132 evidence](ACCEPTANCE.md#directories-runtime-accepted). To repeat:
 
 ```bash
 bash scripts/check-anka110-directories-runtime.sh --rust
 ```
+
+
+<a id="file-tools-runtime-accepted"></a>
+## FT131-R1 focused laptop acceptance and merge
+
+The supplied `test-output-anka110-file-tools-test-fix.txt.zip` confirms the repaired
+focused gate passed: 14 native/compiler checks, two FT131 Rust tests, 13 GF130
+regressions, a release binary build and five subprocess tests. The developer
+confirmed merge to main. This supersedes the first-run revoked-read expectation
+failure and delivery-only status above. It is not a new full-library run or
+ABI-2 guest execution acceptance.
+
+<a id="directories-runtime-accepted"></a>
+## DR132-R1 complete focused laptop acceptance (2026-12-08)
+
+Evidence: `test-output-anka110-fdirectories-runtime-1.txt.zip`, paired with
+`Archive(20261209-025257).zip`. The log ends with
+`DR132-R1 directory runtime checks passed.` This supersedes the initial E0624
+visibility failure and the repair-delivery status above. The date here uses
+America/Chicago; the archive name retains its supplied timestamp.
+
+| Check | Observed result |
+|---|---|
+| Shared Python gate-runner tests | 39 passed |
+| Directory compiler tests | 2 passed |
+| Existing guest-file compiler tests | 6 passed |
+| DR132 Rust tests | 25 passed, zero failed, zero ignored |
+| GF130 Rust regressions | 13 passed, zero failed, zero ignored |
+| FS129 Rust regressions | 23 passed, zero failed, zero ignored |
+| FT131 Rust regressions | 2 passed, zero failed, zero ignored |
+| Release binary build | Passed |
+| Real-binary subprocess test methods | 3 passed |
+| Full release library suite | Not run by this gate; filtered test counts are not passes |
+| DR132 merge to main | Not confirmed in the supplied conversation/log |
+
+The subprocess methods cover the actual protected guest tree lifecycle,
+fresh-process cat/wc on the resolved nested file, corruption and second-owner
+refusal, preservation of an existing single-file layout, and missing store/
+authority/help behavior. The focused Rust suite includes cycles, opposing moves,
+revision contention, recovery and retained snapshots. These are bounded reference
+runtime tests, not hardware power-loss or multithreaded/SMP acceptance.
+
+Both compiler profiles were checked through native adapters. Actual protected
+guest execution uses the Stage-3 path; ABI-2 runtime execution is not inferred.
+Production hosted-boot directory delegation, existing-store migration, arbitrary
+path parsing, shell navigation and editor replacement remain separate work.
+The DR132 formal gate was separately confirmed: 39 runner checks, 197 positive
+witnesses and 197/197 explicit hostile disproofs. These overlapping results must
+not be combined into a claimed new full-suite total.

@@ -220,5 +220,5 @@ The [FS129-R1 runtime packet](FILE_SNAPSHOTS_RUNTIME.md) now supplies the bounde
 local service with configurable capacities and explicit recovery. Laptop host-client
 interleaving and recovery acceptance passed. [GF130](GUEST_FILE_INTERFACE.md) adds
 the guest boundary contracts, now laptop accepted. [GF130-R1](GUEST_FILE_RUNTIME.md)
-delivers the minimal C binding and guest lifecycle, pending laptop Rust acceptance.
+delivers the minimal C binding and guest lifecycle, now laptop accepted and merged.
 Neither packet implements threads or the larger filesystem roadmap.

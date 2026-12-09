@@ -2,13 +2,15 @@
 
 **Laptop formal acceptance passed:** 39 runner checks, 197 positive witnesses,
 197/197 hostile assertions explicitly disproved. [DR132-R1 runtime](DIRECTORIES_RUNTIME.md)
-is now delivered for laptop compilation/execution acceptance. The rest of this
+has passed laptop compilation/execution acceptance; see
+[the focused results](ACCEPTANCE.md#directories-runtime-accepted). The rest of this
 page records the accepted formal specification.
 
 Formal packet following the accepted and merged FT131 guest tools. This specifies
 real directory objects and parent/child entries, not a reinterpretation of the
-existing numeric scope ID as a working directory service. No Rust implementation,
-guest ABI, disk-format migration or installed-state operation is included.
+existing numeric scope ID as a working directory service. This formal packet itself
+contains no runtime; DR132-R1 separately implements the service and guest ABI.
+Neither packet migrates existing stores or operates on installed state.
 
 ## Namespace and tree semantics
 
@@ -203,7 +205,7 @@ uncertain outcomes, restart and snapshot retention/refunds. Selected quantified
 word laws supplement the finite examples. They are not full trace induction,
 disk-crash refinement, unbounded tree proofs or runtime acceptance.
 
-## Run and next implementation
+## Formal gate and accepted implementation
 
 ```bash
 bash scripts/check-anka110-directories.sh
@@ -214,10 +216,10 @@ pair. Unknown, imports, missing witnesses and generic failures fail closed.
 `KLEIS_BIN` and `KLEIS_ROOT` can select the existing installation. No Rust build,
 provider operation, file-store migration or live identity change occurs.
 
-After laptop formal acceptance, implement the durable namespace owner and guest
-binding, then demonstrate multiple named files, nested directories, bounded
-listing, existing cat/wc on a looked-up file, concurrent-name conflicts, subtree
-moves, restart and retained open snapshots. Extend the file format only through
-an explicit preservation/recovery plan. Nano 9.3 remains the subsequent compiler
-target; see [roadmap](ORDINARY_FILES_ROADMAP.md) and
+The separate DR132-R1 runtime has passed laptop acceptance for the durable namespace
+owner and guest binding: multiple named files, nested directories, bounded listing,
+existing cat/wc on a looked-up file, competing name conflicts, subtree moves,
+restart and retained open snapshots. Existing-store migration remains separate
+work requiring an explicit preservation/recovery plan. Nano 9.3 remains the next
+compiler target; see [roadmap](ORDINARY_FILES_ROADMAP.md) and
 [nano target](NANO_COMPILER_TARGET.md).

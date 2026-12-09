@@ -1,6 +1,13 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-07: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
+**Current checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
+
+**File/directory update:** GF130 protected guest files and FT131 cat/wc are laptop
+accepted and merged. DR132 directory formal and focused runtime gates passed;
+its merge and a new full-library run have not been confirmed. See the
+[current documentation audit](docs/STATUS_AUDIT_2026-12-08.md) and
+[DR132 results](docs/ACCEPTANCE.md#directories-runtime-accepted).
+
 
 
 OF128 formal checks passed on the laptop. OF128-R1 adds a host-side Rust ordinary-file
@@ -29,9 +36,10 @@ operations. Its laptop formal gate passed (35 runner tests; 152 positive and
 minimal protected C ABI and real guest lifecycle, now laptop accepted and merged. Opaque registry records have no addressable backing; exact child
 delegation and synchronous kernel custody preserve handle and buffer authority.
 [FT131-R1](docs/FILE_TOOLS_RUNTIME.md) now supplies bounded guest `cat`/`wc`
-(runtime acceptance pending); the [roadmap](docs/ORDINARY_FILES_ROADMAP.md)
-continues with general directories and shell workflows. The namespace directory ID
-still identifies scope, not a general directory service.
+(focused runtime accepted and merged). [DR132-R1](docs/DIRECTORIES_RUNTIME.md)
+now supplies an accepted directory service composed over FS129. The numeric
+directory ID inside an individual FS129 store remains a scope identifier. The
+[roadmap](docs/ORDINARY_FILES_ROADMAP.md) retains compiler and shell integration.
 
 TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
 signed 64-bit `int` model and zero-extended `char` promotion produce an `int`
@@ -5172,8 +5180,9 @@ have acceptance, followed by RR110's independent bounded guest/service restarts.
 RR110 adds boot admission and reconstructs a retained precompiled pump without
 CC2 after restart. GA110's earlier file-service recreation remains outcome-recovery
 evidence only. The later SU116/HB117 path adds accepted machine-authenticated
-hosted boot/restart. Production registration, native whole-machine reboot and
-general-purpose guest object storage remain unimplemented.
+hosted boot/restart. Production registration and native whole-machine reboot
+remain unimplemented. Later GF130/DR132 add accepted local guest byte-file and
+directory operations; general distributed object storage is not established.
 New storage transitions require Kleis gates before Rust implementation; the
 existing stored-launch gate is not a proof of blob storage or publication.
 See [DN-72 durable artifact storage plan](DESIGN_NOTES.md#durable-artifact-storage-plan)
@@ -7002,9 +7011,10 @@ be converted into success by cleanup.
 The formal gate is now laptop accepted. [FT131-R1](docs/FILE_TOOLS_RUNTIME.md)
 implements the two guest C clients with a shared 256-byte reader, fixed decimal
 scratch and existing atomic `write_bytes`. The GF130 runner supplies a read-only
-file binding and emits exact tool output. Laptop runtime acceptance remains
-pending; no terminal or stream syscall is added. General directories and shell navigation/redirection remain next in the
-recorded roadmap; the browser-console proposal is unchanged.
+file binding and emits exact tool output. Focused laptop runtime acceptance passed
+and FT131 is merged; no terminal or stream syscall was added. DR132 directory
+runtime acceptance also passed. Shell navigation/redirection and the recorded
+browser-console proposal remain open.
 
 
 ### DR132: directory trees and serialized namespace publication
@@ -7021,7 +7031,7 @@ atomic candidate. Enumeration is bounded and revision-bound. Uncertain publicati
 retains reservations and blocks new namespace operations until exact recovery.
 Unlink does not destroy an independently authorized open file snapshot; physical
 teardown and quiescence precede metadata refund. This is a finite formal model,
-not arbitrary-depth tree verification or implemented directory storage.
+not arbitrary-depth tree verification. DR132-R1 below separately implements storage.
 
 ## DR132-R1 durable directory namespace
 
@@ -7035,5 +7045,5 @@ unlink. The parent ledger reserves each child file's whole configured budget.
 The protected guest bridge reuses typed file traps and Fabric byte-buffer checks.
 It provides bounded opaque scopes, lookup, creation, stat, enumeration, moves and
 removal, plus existing file I/O. No new compiler opcode or disk migration is added.
-[Implementation, ABI and acceptance](docs/DIRECTORIES_RUNTIME.md). Rust/runtime
-acceptance is pending; production hosted-boot delegation remains separate.
+[Implementation, ABI and acceptance](docs/DIRECTORIES_RUNTIME.md). Focused Rust/runtime
+acceptance passed; production hosted-boot delegation remains separate.

@@ -1,6 +1,13 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-07: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
+**Current checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
+
+**File/directory update:** GF130 protected guest files and FT131 cat/wc are laptop
+accepted and merged. DR132 directory formal and focused runtime gates passed;
+its merge and a new full-library run have not been confirmed. See the
+[current documentation audit](docs/STATUS_AUDIT_2026-12-08.md) and
+[DR132 results](docs/ACCEPTANCE.md#directories-runtime-accepted).
+
 See the [compiler evolution plan](#compiler-evolution-plan) for the next work, its
 formal scope and the complete enhancement roadmap. TC-1 is accepted and merged;
 [TC-2 / TC122](#compiler-short-circuit) is laptop accepted: 53 Python/native,
@@ -21989,7 +21996,9 @@ source. Resource ceilings, protected pointer rules and file semantics are unchan
 Delivery validation: 101 Python/native checks passed, including exact Stage-3
 self-source compilation, ABI-2 manifest frame bounds, both protected file emitter
 profiles and the seed guard. Rust compilation/tests remain laptop-only. The
-repaired focused gate and subsequent runtime/full-suite acceptance are pending.
+repaired focused gate and runtime/full-suite acceptance were pending at this
+checkpoint; final GF130 acceptance subsequently passed
+([evidence](docs/ACCEPTANCE.md#guest-files-runtime-accepted)).
 
 ## GF130-R1 include and plain-buffer repair (2026-12-08)
 
@@ -22016,8 +22025,8 @@ short read's actual prefix do not prevent that read.
 Added Rust regressions check partial overlaps, unchanged bytes/kind and file
 revision/request/cursor on refusal, adjacent plain ranges, stale cells and local
 cell boundaries. Delivery validation: 102 Python/native checks passed. Rust and
-real guest acceptance remain pending on the laptop; no compilation or Rust tests
-were run here. The existing GF130 Kleis contracts are unchanged.
+real guest acceptance were pending at this delivery checkpoint; they subsequently
+passed in the final GF130 gate. No Rust compilation/tests were run here. The existing GF130 Kleis contracts are unchanged.
 
 ## GF130-R1 bounded-runner dispatch repair (2026-12-08)
 
@@ -22044,8 +22053,8 @@ required; unit dispatch success cannot replace guest execution acceptance.
 
 Delivery validation: 35 Python gate-runner and six native compiler/preprocessor
 checks passed; whitespace checks passed. No Rust compilation or tests were run
-here. Updated focused, subprocess, regression and full-suite laptop acceptance
-remain pending. GF130 Kleis contracts and compiler sources are unchanged.
+here. Focused, subprocess, regression and full-suite laptop acceptance were
+pending at delivery; the final GF130 run subsequently passed. GF130 Kleis contracts and compiler sources are unchanged.
 
 
 ## FT131 — formalize the first supplied-capability file tools (2026-12-08)
@@ -22094,9 +22103,9 @@ The existing compilers do not accept division/remainder; bounded decimal output
 uses ten fixed places and at most nine subtractions per place. A 256-byte input
 window and finite read count keep scratch and work bounded. Output capture still
 has its existing 65,536-byte limit. [Runtime details and tests](docs/FILE_TOOLS_RUNTIME.md).
-Eight native behavior tests and six compiler test methods passed here; real guest
-Rust/subprocess acceptance remains for the laptop. General directories and shell
-flows remain next.
+Eight native behavior tests and six compiler test methods passed at delivery.
+The focused laptop Rust/subprocess gate subsequently passed and FT131 is merged.
+DR132 directory runtime acceptance also passed; shell flows remain open.
 
 
 ## DR132 — directory trees before the nano compiler campaign
@@ -22135,6 +22144,7 @@ deletion intent, verifies removal and only then refunds. General guest deletion
 cannot bypass this path. Existing installed stores are not migrated.
 
 [DR132-R1](docs/DIRECTORIES_RUNTIME.md) contains the guest interface, tests and
-explicit limits. Delivery's 47 Python/native checks passed; Rust and actual guest
-execution are reserved for the laptop. Integer division/remainder and C string
+explicit limits. Delivery's 47 Python/native checks passed. The subsequent laptop
+gate passed all 25 DR132 Rust tests, 38 file regressions, release build and three
+subprocess methods; [evidence](docs/ACCEPTANCE.md#directories-runtime-accepted). Integer division/remainder and C string
 literals remain concrete compiler priorities for the nano 9.3 target.

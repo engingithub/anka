@@ -527,7 +527,9 @@ release library tests passed, zero failed, 24 ignored). It uses host Rust borrow
 [GF130](../../../docs/GUEST_FILE_INTERFACE.md) adds opaque-handle, protected-buffer,
 completion and cleanup contracts, with laptop formal acceptance confirmed.
 [GF130-R1](../../../docs/GUEST_FILE_RUNTIME.md) now adds minimal protected C bindings
-and actual guest lifecycle/readback programs. Laptop Rust acceptance is pending.
-Supplied-capability `cat`/`wc`, general directories and shell workflows follow.
+and actual guest lifecycle/readback programs. Laptop runtime acceptance passed;
+GF130-R1 is merged by developer confirmation.
+FT131 supplied-capability `cat`/`wc` are accepted and merged; DR132 directory
+runtime acceptance passed. Shell workflows remain open.
 The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
 the extra pointer lanes without exposing scalar file descriptors.

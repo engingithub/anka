@@ -5,7 +5,7 @@ Status, 2026-12-07: OF128 formal checks passed on the laptop (177 positive,
 ordinary-file service and lifecycle witness; laptop compilation, focused checks,
 full-suite acceptance and the retained lifecycle demonstration passed. OF128 merge
 to main is confirmed by the developer. GF130-R1 now delivers minimal guest C
-bindings, pending laptop acceptance; an SSH endpoint remains unimplemented. TC127 is accepted and merged by developer confirmation.
+bindings, now laptop accepted and merged; an SSH endpoint remains unimplemented. TC127 is accepted and merged by developer confirmation.
 
 [FS129](FILE_SNAPSHOTS.md) now formalizes the bounded multiple-handle, snapshot
 and reclamation extension; its laptop formal gate passed. The separate
@@ -15,10 +15,10 @@ including 2,291 passing release library tests (zero failed, 24 ignored). OF128-R
 and its stored format remain unchanged. [GF130](GUEST_FILE_INTERFACE.md) adds the
 guest boundary contracts, with laptop formal acceptance confirmed.
 [GF130-R1](GUEST_FILE_RUNTIME.md) now delivers the protected C binding and guest
-lifecycle witness, pending laptop Rust acceptance. The
-[ordinary-file roadmap](ORDINARY_FILES_ROADMAP.md) next orders supplied-capability `cat`/`wc`,
-general directories and shell workflows, with namespace/logging and scaling
-expanded in later slices. Thread runtime, databases and remote-file protocols remain separate.
+lifecycle witness, now laptop accepted and merged. Supplied-capability `cat`/`wc`
+(FT131) are also accepted and merged, and [DR132 directory runtime](DIRECTORIES_RUNTIME.md)
+has passed laptop acceptance. The [roadmap](ORDINARY_FILES_ROADMAP.md) retains
+compiler/editor integration, shell workflows, logging and scaling as further work. Thread runtime, databases and remote-file protocols remain separate.
 
 ## Answer: metadata needs structure; file contents do not
 
@@ -31,8 +31,9 @@ user-visible byte stream. It is not a guest-writable C structure carrying rights
 
 A live file handle is a separate protected object. It is neither a serialized
 fat pointer nor an integer file ID that becomes authority when guessed. The
-concrete protected-handle ABI remains to be designed; OF128's tokens are abstract
-selectors authenticated against trusted custody, not a proposed numeric C ABI.
+concrete protected-handle ABI is supplied by [GF130-R1](GUEST_FILE_RUNTIME.md).
+OF128's own tokens remain abstract selectors authenticated against trusted custody,
+not a proposed numeric C ABI.
 
 ## Review of existing theories and implementation
 
@@ -168,9 +169,9 @@ consistency.
 ## C API and implementation follow-up
 
 No `FILE *`, POSIX descriptor number, syscall number or final C signature is chosen
-by this packet. The next implementation should map these operations onto the
-existing protected-call and durable-storage machinery, using an opaque handle
-representation compatible with Anka's protected ABI. Result values must distinguish
+by the formal OF128 packet. The later [GF130-R1 binding](GUEST_FILE_RUNTIME.md)
+maps the bounded guest file operations onto existing protected calls and FS129
+using an opaque protected handle. Its result values distinguish
 EOF, invalid/stale handle, denied authority, revision conflict, allowance exhaustion,
 I/O error and uncertain commit. A denied preflight preserves state; an uncertain
 backend operation retains its reservations and requires recovery.
@@ -252,8 +253,10 @@ bookkeeping, two I/O windows and all retained/staged payload allocations. Each
 payload charge rounds length plus metadata overhead to 4 KiB. These are conservative
 ledger charges, not host RSS measurements or physical pool reservations. R1 uses
 an explicitly configured reservation for other accounts, not a multi-tenant quota
-coordinator. Published-version garbage collection remains unimplemented, so
-repeated writes eventually exhaust the configured allowance or mutation slots.
+coordinator. Published-version garbage collection is not implemented in this
+original OF128-R1 backend, so repeated writes eventually exhaust its allowance
+or mutation slots. FS129-R1 separately implements safe retired-version reclamation;
+DR132 composes FS129 and adds charged whole-object retirement.
 
 `Evidence` defaults to Unknown/deny. A trusted adapter receives the exact namespace,
 caller, operation, revision, range and rights. It must validate current anchor-derived
@@ -267,7 +270,10 @@ synthetic and restricted to `hello.txt`; no production credential adapter is sup
 R1 implements create/open/read/write/seek/sync/close and recovery/outcome observation.
 It intentionally does not implement the entire OF128 contract: truncate, unlink,
 published-version reclamation, multiple files/handles, guest buffers, C wrappers,
-source-file compilation and remote authorization are further slices. Rust slice
+source-file compilation and remote authorization were further slices at OF128
+delivery. FS129/GF130 now provide multiple handles, reclamation and protected guest
+I/O, and DR132 provides multiple named files and unlink. Truncate, source-file
+compilation integration and production remote authorization remain open. Rust slice
 borrows in this host backend do not demonstrate CF119 guest-pointer enforcement.
 No ordinary-file read grants executable publication or launch authority.
 

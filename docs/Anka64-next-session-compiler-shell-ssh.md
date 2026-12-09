@@ -42,7 +42,7 @@ Open a development session, edit a small program, build and run it, disconnect, 
 
 ## Working agreement
 
-Elaborate in the next session; no implementation requested tonight. Continue Kleis-first development, changed-files ZIP delivery and laptop-run Rust compilation/tests. Treat this note as a discussion starting point, not a commitment to every proposed feature or ordering.
+At the original December 6 discussion, implementation was deferred to a later session. Continue Kleis-first development, changed-files ZIP delivery and laptop-run Rust compilation/tests. Treat this note as a discussion starting point, not a commitment to every proposed feature or ordering.
 
 ## Follow-up checkpoint, 2026-12-07
 
@@ -51,8 +51,9 @@ contracts passed, and OF128-R1's host-side Rust service passed laptop acceptance
 create/write/close/reopen/read, a fresh-process read, focused regressions and the
 full release suite (2,268 passed, zero failed, 24 ignored). OF128 merge to main is confirmed by the developer. See [ordinary-file scope and remaining work](ORDINARY_FILES.md).
 
-Guest C file bindings, trust-anchor authorization integration, truncate/unlink,
-published-version reclamation and shell file workflows remain open. R1's explicit
+At that OF128 checkpoint, guest C bindings, unlink and published-version reclamation
+were still open; GF130, DR132 and FS129 now implement them respectively. Production
+trust-anchor integration, explicit truncation and shell workflows remain open. R1's explicit
 lab authority is not production login. Remote access must authenticate through the
 configured trust anchor; accepting an independent SSH key must not establish Anka
 identity. A Zanzibar-style policy provider could complement this architecture,
@@ -73,8 +74,9 @@ formalizes the guest interface and has passed the laptop formal gate.
 guest lifecycle, now laptop accepted and merged by developer confirmation.
 [FT131](FILE_TOOLS.md) is laptop formally accepted.
 [FT131-R1](FILE_TOOLS_RUNTIME.md) now supplies guest `cat`/`wc` using supplied file
-capabilities; laptop runtime acceptance is next. The sequence continues: general
-directories; then shell navigation, broader tools and redirection. Literal-search
+capabilities; focused laptop runtime acceptance passed and FT131 is merged. DR132
+directory runtime acceptance also passed. Shell navigation, broader tools and
+redirection remain open. Literal-search
 `grep`, `head` and `tail` follow as bounded clients; `tail -f` needs additional
 change-observation contracts.
 
@@ -134,8 +136,8 @@ References for that later review:
 
 The directory Kleis gate passed on the laptop. [Runtime implementation](DIRECTORIES_RUNTIME.md)
 now includes protected guest tree operations, cycle/contention checks, durable
-namespace recovery and named FS129 files. Run the new directory runtime gate next;
-Rust and actual guest acceptance are pending. The existing HTTP-terminal proposal
+namespace recovery and named FS129 files. The complete focused directory runtime
+gate passed on the laptop; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). The existing HTTP-terminal proposal
 remains the session/UI direction. This packet adds no terminal/rendering subsystem.
 Nano 9.3 is the subsequent compiler target; division/remainder and string literals
 are concrete gaps exposed by the file/directory guest programs.

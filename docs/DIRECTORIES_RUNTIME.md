@@ -2,9 +2,11 @@
 
 DR132 formal acceptance passed on the laptop: 39 runner checks, 197 positive
 witnesses and 197/197 explicit hostile disproofs. This packet implements the
-runtime and supplies laptop acceptance. **Rust compilation and execution have
-not been run in delivery.** Delivery checks passed: 39 shared runner tests, two
-new directory compiler tests and six existing guest-file compiler tests. The
+runtime. **The complete focused laptop runtime gate passed after the visibility
+repair:** 47 Python/compiler checks, 25 DR132 Rust tests, 13 GF130, 23 FS129 and two
+FT131 regressions, release build and three subprocess methods.
+[Accepted evidence](ACCEPTANCE.md#directories-runtime-accepted). No new full-library
+run or DR132 merge is established by this log. The
 compiler checks execute the actual preprocessor and both protected C compiler
 profiles through their native adapters; they are not Fabric execution evidence.
 
@@ -198,7 +200,9 @@ the `backend` child module. No Rust tests, release binary or subprocess checks r
 Those three helpers now use `pub(super)`, limiting access to the enclosing
 directory module and its children. The new unused test import was removed.
 No operation, authority, accounting, persistence or guest ABI behavior changed.
-Rust compilation and runtime acceptance remain pending; rerun:
+At that repair-delivery checkpoint Rust/runtime acceptance was still pending.
+The subsequent complete laptop run passed; see
+[accepted DR132 evidence](ACCEPTANCE.md#directories-runtime-accepted). To repeat:
 
 ```bash
 bash scripts/check-anka110-directories-runtime.sh --rust
