@@ -22046,3 +22046,54 @@ Delivery validation: 35 Python gate-runner and six native compiler/preprocessor
 checks passed; whitespace checks passed. No Rust compilation or tests were run
 here. Updated focused, subprocess, regression and full-suite laptop acceptance
 remain pending. GF130 Kleis contracts and compiler sources are unchanged.
+
+
+## FT131 — formalize the first supplied-capability file tools (2026-12-08)
+
+The developer confirmed the final GF130-R1 laptop tests passed and merged the
+snapshot/guest-file work to main. The complete release suite passed 2,304 tests
+with zero failures and 24 ignored. This supersedes the preceding GF130 delivery's
+pending labels; the separately selected ABI-2 service witness was ignored.
+
+The requested next slice is formalization of `cat` and byte/newline `wc`.
+[FT131](docs/FILE_TOOLS.md) composes the existing GF130/FS129 boundary and typed
+output path. It grants no new file authority and introduces no directory, file
+backend, handle representation, allocator or output syscall. Each invocation
+uses one read-only snapshot and one bounded scratch window.
+
+Decisions: exact arbitrary-byte `cat`; `wc` reports ASCII `<newlines> <bytes>\n`,
+where only LF is a newline. No word/character/locale counting or command-line
+compatibility is claimed. A short read must be consumed and followed by another
+positive read; only explicit EOF can finish the scan. `cat` drains output before
+reading again. Counter overflow, exhausted work, substituted identities, replay,
+uncertain output and failed reads produce non-success. A known blocked output
+spends finite work; the current atomic output call can instead fail without
+partial effect. Bounded partial-output behavior is a client contract, not a new
+network stream implementation.
+
+Closing the exact owned handle and scrubbing/releasing scratch precede success.
+Cleanup remains allowed after revocation and work exhaustion; admitted lower-layer
+I/O must first become quiescent. The core includes finite lifecycle witnesses and
+selected quantified byte/arithmetic laws with explicitly false companions. It is
+not an arbitrary-trace induction or a proof of code not yet written.
+
+Run `bash scripts/check-anka110-file-tools.sh` on the laptop. This packet runs no
+Rust builds or guest clients. Formal evidence and next runtime obligations are
+recorded in [acceptance](docs/ACCEPTANCE.md#file-tools).
+
+
+## FT131-R1 — execute the bounded file tools
+
+The developer accepted FT131 on the laptop: 37 runner tests, 186 positive
+witnesses and 186/186 hostile disproofs. The requested implementation is now
+`cat.c`, `wc.c` and one shared `anka/file_tools.h` helper. Reuse GF130/FS129 and
+atomic typed output; extend `guest-files-demo` with `cat`/`wc` modes over the
+existing selected file. No compiler changes or new I/O layer were needed.
+
+The existing compilers do not accept division/remainder; bounded decimal output
+uses ten fixed places and at most nine subtractions per place. A 256-byte input
+window and finite read count keep scratch and work bounded. Output capture still
+has its existing 65,536-byte limit. [Runtime details and tests](docs/FILE_TOOLS_RUNTIME.md).
+Eight native behavior tests and six compiler test methods passed here; real guest
+Rust/subprocess acceptance remains for the laptop. General directories and shell
+flows remain next.

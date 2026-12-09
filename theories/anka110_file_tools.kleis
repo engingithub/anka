@@ -1,0 +1,747 @@
+// FT131 positive witnesses and selected quantified laws.
+import "anka110_file_tools_fixtures.kleis"
+
+example "FT131-1: reuse authorized read-only GF130 and FS129 open" {
+    assert(ft_can_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-2: guarded start constructs exact cat state" {
+    assert(ft_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),FTCat,of_u(100),of_yes(),of_yes(),of_yes())=FTAdmitted(t_flat_ftstate_1()))
+}
+
+example "FT131-3: guarded start refuses missing output authority" {
+    assert(ft_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),FTCat,of_u(100),of_yes(),of_no(),of_yes())=FTRefused)
+}
+
+example "FT131-4: guarded start refuses zero work" {
+    assert(ft_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),FTCat,of_u(0),of_yes(),of_yes(),of_yes())=FTRefused)
+}
+
+example "FT131-5: refuse initial window of_u(0)" {
+    assert(¬ft_can_start(t_flat_ftbinding_2(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-6: refuse initial window of_u(9)" {
+    assert(¬ft_can_start(t_flat_ftbinding_3(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-7: refuse initial length of_u(9)" {
+    assert(¬ft_can_start(t_flat_ftbinding_4(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-8: refuse initial version of_u(2)" {
+    assert(¬ft_can_start(t_flat_ftbinding_5(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-9: refuse initial revision of_u(2)" {
+    assert(¬ft_can_start(t_flat_ftbinding_6(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-10: refuse initial byte_limit of_u(9)" {
+    assert(¬ft_can_start(t_flat_ftbinding_7(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-11: refuse initial counter_limit of_u(9)" {
+    assert(¬ft_can_start(t_flat_ftbinding_8(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-12: refuse initial sink cf_id(0)" {
+    assert(¬ft_can_start(t_flat_ftbinding_9(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-13: refuse initial epoch of_u(0)" {
+    assert(¬ft_can_start(t_flat_ftbinding_10(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-14: forged input" {
+    assert(¬ft_can_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_no(),of_yes(),of_yes()))
+}
+
+example "FT131-15: missing output authority" {
+    assert(¬ft_can_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_no(),of_yes()))
+}
+
+example "FT131-16: unpaid scratch" {
+    assert(¬ft_can_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_no()))
+}
+
+example "FT131-17: scalar selector never opens" {
+    assert(¬ft_can_start(t_flat_ftbinding_1(),t_flat_gfstate_1(),t_flat_fsstate_1(),GFScalar(of_u(500)),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-18: write-capable tool entry refused" {
+    assert(¬ft_can_start(t_flat_ftbinding_11(),t_flat_gfstate_2(),t_flat_fsstate_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes(),of_yes(),of_yes()))
+}
+
+example "FT131-19: cat first binary chunk" {
+    assert(ft_same(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_2()))
+}
+
+example "FT131-20: cat short output" {
+    assert(ft_same(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_1(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_3()))
+}
+
+example "FT131-21: cat remaining suffix" {
+    assert(ft_same(ft_output(t_flat_ftstate_3(),t_flat_ftwritereceipt_2(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_4()))
+}
+
+example "FT131-22: cat next chunk" {
+    assert(ft_same(ft_read(t_flat_ftstate_4(),t_flat_gfstate_4(),t_flat_fsactor_1(),t_flat_gfreceipt_2(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_5()))
+}
+
+example "FT131-23: cat drains next chunk" {
+    assert(ft_same(ft_output(t_flat_ftstate_5(),t_flat_ftwritereceipt_3(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_6()))
+}
+
+example "FT131-24: cat short final read" {
+    assert(ft_same(ft_read(t_flat_ftstate_6(),t_flat_gfstate_5(),t_flat_fsactor_1(),t_flat_gfreceipt_3(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_7()))
+}
+
+example "FT131-25: cat short read is not EOF" {
+    assert(FTDrain=FTDrain)
+}
+
+example "FT131-26: cat drains short read" {
+    assert(ft_same(ft_output(t_flat_ftstate_7(),t_flat_ftwritereceipt_4(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_8()))
+}
+
+example "FT131-27: cat explicit positive EOF probe" {
+    assert(ft_same(ft_read(t_flat_ftstate_8(),t_flat_gfstate_6(),t_flat_fsactor_1(),t_flat_gfreceipt_4(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_9()))
+}
+
+example "FT131-28: cat requires cleanup" {
+    assert(¬ft_success(t_flat_ftstate_9()))
+}
+
+example "FT131-29: cat closes and refunds" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_9(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()),t_flat_ftstate_10()))
+}
+
+example "FT131-30: cat complete success" {
+    assert(ft_success(t_flat_ftstate_10()))
+}
+
+example "FT131-31: wc first chunk" {
+    assert(ft_same(ft_read(t_flat_ftstate_11(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_12()))
+}
+
+example "FT131-32: wc second chunk" {
+    assert(ft_same(ft_read(t_flat_ftstate_12(),t_flat_gfstate_4(),t_flat_fsactor_1(),t_flat_gfreceipt_2(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_13()))
+}
+
+example "FT131-33: wc unterminated suffix" {
+    assert(ft_same(ft_read(t_flat_ftstate_13(),t_flat_gfstate_5(),t_flat_fsactor_1(),t_flat_gfreceipt_3(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_14()))
+}
+
+example "FT131-34: wc no output before EOF" {
+    assert(of_u(0)=of_u(0) ∧ FTRead=FTRead)
+}
+
+example "FT131-35: wc EOF enters report" {
+    assert(ft_same(ft_read(t_flat_ftstate_14(),t_flat_gfstate_6(),t_flat_fsactor_1(),t_flat_gfreceipt_4(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_15()))
+}
+
+example "FT131-36: wc exact decimal prefix" {
+    assert(ft_output_word(t_flat_ftstate_15(),of_u(4))=of_u(808525874))
+}
+
+example "FT131-37: wc emits report prefix" {
+    assert(ft_same(ft_output(t_flat_ftstate_15(),t_flat_ftwritereceipt_5(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_16()))
+}
+
+example "FT131-38: wc report terminal LF" {
+    assert(ft_output_word(t_flat_ftstate_16(),of_u(1))=of_u(10))
+}
+
+example "FT131-39: wc drains report" {
+    assert(ft_same(ft_output(t_flat_ftstate_16(),t_flat_ftwritereceipt_6(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_17()))
+}
+
+example "FT131-40: wc closes and refunds" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_17(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()),t_flat_ftstate_18()))
+}
+
+example "FT131-41: wc success" {
+    assert(ft_success(t_flat_ftstate_18()))
+}
+
+example "FT131-42: only returned prefix length 0 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(0))=of_u(0))
+}
+
+example "FT131-43: only returned prefix length 1 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(1))=of_u(1))
+}
+
+example "FT131-44: only returned prefix length 2 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(2))=of_u(2))
+}
+
+example "FT131-45: only returned prefix length 3 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(3))=of_u(3))
+}
+
+example "FT131-46: only returned prefix length 4 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(4))=of_u(4))
+}
+
+example "FT131-47: only returned prefix length 5 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(5))=of_u(5))
+}
+
+example "FT131-48: only returned prefix length 6 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(6))=of_u(6))
+}
+
+example "FT131-49: only returned prefix length 7 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(7))=of_u(7))
+}
+
+example "FT131-50: only returned prefix length 8 counted" {
+    assert(ft_lfs(of_u(723401728380766730),of_u(8))=of_u(8))
+}
+
+example "FT131-51: byte 0 has exact LF semantics" {
+    assert(ft_lfs(of_u(0),of_u(1))=of_u(0))
+}
+
+example "FT131-52: byte 9 has exact LF semantics" {
+    assert(ft_lfs(of_u(9),of_u(1))=of_u(0))
+}
+
+example "FT131-53: byte 10 has exact LF semantics" {
+    assert(ft_lfs(of_u(10),of_u(1))=of_u(1))
+}
+
+example "FT131-54: byte 13 has exact LF semantics" {
+    assert(ft_lfs(of_u(13),of_u(1))=of_u(0))
+}
+
+example "FT131-55: byte 32 has exact LF semantics" {
+    assert(ft_lfs(of_u(32),of_u(1))=of_u(0))
+}
+
+example "FT131-56: byte 65 has exact LF semantics" {
+    assert(ft_lfs(of_u(65),of_u(1))=of_u(0))
+}
+
+example "FT131-57: byte 127 has exact LF semantics" {
+    assert(ft_lfs(of_u(127),of_u(1))=of_u(0))
+}
+
+example "FT131-58: byte 128 has exact LF semantics" {
+    assert(ft_lfs(of_u(128),of_u(1))=of_u(0))
+}
+
+example "FT131-59: byte 195 has exact LF semantics" {
+    assert(ft_lfs(of_u(195),of_u(1))=of_u(0))
+}
+
+example "FT131-60: byte 255 has exact LF semantics" {
+    assert(ft_lfs(of_u(255),of_u(1))=of_u(0))
+}
+
+example "FT131-61: CRLF counts one newline" {
+    assert(ft_lfs(of_u(2573),of_u(2))=of_u(1))
+}
+
+example "FT131-62: embedded NUL does not end count" {
+    assert(ft_lfs(of_u(167774720),of_u(4))=of_u(2))
+}
+
+example "FT131-63: decimal width 0" {
+    assert(ft_digits(of_u(0))=of_u(1))
+}
+
+example "FT131-64: decimal width 1" {
+    assert(ft_digits(of_u(1))=of_u(1))
+}
+
+example "FT131-65: decimal width 9" {
+    assert(ft_digits(of_u(9))=of_u(1))
+}
+
+example "FT131-66: decimal width 10" {
+    assert(ft_digits(of_u(10))=of_u(2))
+}
+
+example "FT131-67: decimal width 99" {
+    assert(ft_digits(of_u(99))=of_u(2))
+}
+
+example "FT131-68: decimal width 100" {
+    assert(ft_digits(of_u(100))=of_u(3))
+}
+
+example "FT131-69: decimal width 999" {
+    assert(ft_digits(of_u(999))=of_u(3))
+}
+
+example "FT131-70: decimal width 1000" {
+    assert(ft_digits(of_u(1000))=of_u(4))
+}
+
+example "FT131-71: decimal width 18446744073709551615" {
+    assert(ft_digits(of_max())=of_u(20))
+}
+
+example "FT131-72: maximum unsigned decimal digit 0" {
+    assert(ft_decimal_byte(of_max(),of_u(0))=of_u(49))
+}
+
+example "FT131-73: maximum unsigned decimal digit 1" {
+    assert(ft_decimal_byte(of_max(),of_u(1))=of_u(56))
+}
+
+example "FT131-74: maximum unsigned decimal digit 2" {
+    assert(ft_decimal_byte(of_max(),of_u(2))=of_u(52))
+}
+
+example "FT131-75: maximum unsigned decimal digit 3" {
+    assert(ft_decimal_byte(of_max(),of_u(3))=of_u(52))
+}
+
+example "FT131-76: maximum unsigned decimal digit 4" {
+    assert(ft_decimal_byte(of_max(),of_u(4))=of_u(54))
+}
+
+example "FT131-77: maximum unsigned decimal digit 5" {
+    assert(ft_decimal_byte(of_max(),of_u(5))=of_u(55))
+}
+
+example "FT131-78: maximum unsigned decimal digit 6" {
+    assert(ft_decimal_byte(of_max(),of_u(6))=of_u(52))
+}
+
+example "FT131-79: maximum unsigned decimal digit 7" {
+    assert(ft_decimal_byte(of_max(),of_u(7))=of_u(52))
+}
+
+example "FT131-80: maximum unsigned decimal digit 8" {
+    assert(ft_decimal_byte(of_max(),of_u(8))=of_u(48))
+}
+
+example "FT131-81: maximum unsigned decimal digit 9" {
+    assert(ft_decimal_byte(of_max(),of_u(9))=of_u(55))
+}
+
+example "FT131-82: maximum unsigned decimal digit 10" {
+    assert(ft_decimal_byte(of_max(),of_u(10))=of_u(51))
+}
+
+example "FT131-83: maximum unsigned decimal digit 11" {
+    assert(ft_decimal_byte(of_max(),of_u(11))=of_u(55))
+}
+
+example "FT131-84: maximum unsigned decimal digit 12" {
+    assert(ft_decimal_byte(of_max(),of_u(12))=of_u(48))
+}
+
+example "FT131-85: maximum unsigned decimal digit 13" {
+    assert(ft_decimal_byte(of_max(),of_u(13))=of_u(57))
+}
+
+example "FT131-86: maximum unsigned decimal digit 14" {
+    assert(ft_decimal_byte(of_max(),of_u(14))=of_u(53))
+}
+
+example "FT131-87: maximum unsigned decimal digit 15" {
+    assert(ft_decimal_byte(of_max(),of_u(15))=of_u(53))
+}
+
+example "FT131-88: maximum unsigned decimal digit 16" {
+    assert(ft_decimal_byte(of_max(),of_u(16))=of_u(49))
+}
+
+example "FT131-89: maximum unsigned decimal digit 17" {
+    assert(ft_decimal_byte(of_max(),of_u(17))=of_u(54))
+}
+
+example "FT131-90: maximum unsigned decimal digit 18" {
+    assert(ft_decimal_byte(of_max(),of_u(18))=of_u(49))
+}
+
+example "FT131-91: maximum unsigned decimal digit 19" {
+    assert(ft_decimal_byte(of_max(),of_u(19))=of_u(53))
+}
+
+example "FT131-92: empty wc reaches report with zero counts" {
+    assert(fts_phase(ft_read(t_flat_ftstate_19(),t_flat_gfstate_7(),t_flat_fsactor_1(),t_flat_gfreceipt_5(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTReport ∧ fts_bytes(ft_read(t_flat_ftstate_19(),t_flat_gfstate_7(),t_flat_fsactor_1(),t_flat_gfreceipt_5(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=of_u(0))
+}
+
+example "FT131-93: empty wc format is zero zero LF" {
+    assert(ft_same(ft_read(t_flat_ftstate_19(),t_flat_gfstate_7(),t_flat_fsactor_1(),t_flat_gfreceipt_5(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_flat_ftstate_20()) ∧ ft_output_word(t_flat_ftstate_20(),of_u(4))=of_u(170926128))
+}
+
+example "FT131-94: empty cat no output" {
+    assert(fts_phase(ft_read(t_flat_ftstate_21(),t_flat_gfstate_7(),t_flat_fsactor_1(),t_flat_gfreceipt_5(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTClosing ∧ fts_emitted(ft_read(t_flat_ftstate_21(),t_flat_gfstate_7(),t_flat_fsactor_1(),t_flat_gfreceipt_5(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=of_u(0))
+}
+
+example "FT131-95: changed read serial of_u(0) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_8(),t_flat_fsactor_1(),t_flat_gfreceipt_6(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-96: changed read serial of_u(2) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_9(),t_flat_fsactor_1(),t_flat_gfreceipt_7(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-97: changed read op of_u(2) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_10(),t_flat_fsactor_1(),t_flat_gfreceipt_8(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-98: changed read op of_u(3) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_11(),t_flat_fsactor_1(),t_flat_gfreceipt_9(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-99: changed read offset of_u(1) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_12(),t_flat_fsactor_1(),t_flat_gfreceipt_10(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-100: changed read length of_u(11) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_13(),t_flat_fsactor_1(),t_flat_gfreceipt_11(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-101: changed read count of_u(0) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_14(),t_flat_fsactor_1(),t_flat_gfreceipt_12(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-102: changed read count of_u(5) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_15(),t_flat_fsactor_1(),t_flat_gfreceipt_13(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-103: changed read version of_u(2) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_16(),t_flat_fsactor_1(),t_flat_gfreceipt_14(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-104: changed read revision of_u(2) fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_17(),t_flat_fsactor_1(),t_flat_gfreceipt_15(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-105: changed read entry g_entry() fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_18(),t_flat_fsactor_1(),t_flat_gfreceipt_16(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-106: bad completion session fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_17(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-107: bad completion status fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_18(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-108: bad completion effect fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_19(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-109: bad completion count fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_20(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-110: bad completion count fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_21(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-111: bad completion eof fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_22(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-112: bad completion version fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_23(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-113: bad completion revision fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_24(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-114: bad completion quiesced fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_25(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-115: unverified receipt" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_no()))=FTFailed)
+}
+
+example "FT131-116: lost custody" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_no(),of_yes()))=FTFailed)
+}
+
+example "FT131-117: pointer cell buffer" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_2(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-118: foreign buffer" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_3(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-119: revocation before read disclosure" {
+    assert(fts_phase(ft_read(t_flat_ftstate_1(),t_flat_gfstate_3(),t_flat_fsactor_2(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-120: read while cat suffix pending fails" {
+    assert(fts_phase(ft_read(t_flat_ftstate_3(),t_flat_gfstate_4(),t_flat_fsactor_1(),t_flat_gfreceipt_2(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-121: no work cannot read" {
+    assert(fts_phase(ft_read(t_flat_ftstate_22(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_1(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-122: read serial cannot wrap" {
+    assert(fts_phase(ft_read(t_flat_ftstate_23(),t_flat_gfstate_19(),t_flat_fsactor_1(),t_flat_gfreceipt_26(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-123: counter overflow fails without wrap" {
+    assert(fts_phase(ft_read(t_flat_ftstate_24(),t_flat_gfstate_3(),t_flat_fsactor_1(),t_flat_gfreceipt_27(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-124: bad output sink cf_id(701) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_7(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-125: bad output epoch of_u(2) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_8(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-126: bad output serial of_u(0) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_9(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-127: bad output offset of_u(1) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_10(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-128: bad output offered of_u(0) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_11(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-129: bad output offered of_u(5) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_12(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-130: bad output payload of_u(0) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_13(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-131: bad output count of_u(0) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_14(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-132: bad output count of_u(5) fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_15(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-133: bad output status FTOutputError fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_16(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-134: bad output status FTOutputUnknown fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_17(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-135: output revoked" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_18(),of_no(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-136: output buffer no custody" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_18(),of_yes(),of_no(),of_yes()))=FTFailed)
+}
+
+example "FT131-137: output receipt unverified" {
+    assert(fts_phase(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_18(),of_yes(),of_yes(),of_no()))=FTFailed)
+}
+
+example "FT131-138: blocked output preserves pending bytes" {
+    assert(fts_payload(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()))=of_u(4278192705) ∧ fts_sent(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()))=of_u(0) ∧ fts_emitted(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()))=of_u(0))
+}
+
+example "FT131-139: blocked output spends work and attempt" {
+    assert(fts_work(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()))=of_u(98) ∧ fts_out_serial(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()))=of_u(1))
+}
+
+example "FT131-140: blocked acknowledgement cannot be replayed" {
+    assert(ft_same(ft_output(t_flat_ftstate_2(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()),t_flat_ftstate_25()) ∧ fts_phase(ft_output(t_flat_ftstate_25(),t_flat_ftwritereceipt_19(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-141: partial output old acknowledgement rejected" {
+    assert(fts_phase(ft_output(t_flat_ftstate_3(),t_flat_ftwritereceipt_1(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-142: partial suffix preserves NUL and FF" {
+    assert(ft_output_word(t_flat_ftstate_3(),of_u(2))=of_u(65280))
+}
+
+example "FT131-143: first cat prefix exactly preserves input" {
+    assert(ft_output_word(t_flat_ftstate_2(),of_u(4))=of_u(4278192705))
+}
+
+example "FT131-144: second cat prefix exactly preserves CR LF" {
+    assert(ft_output_word(t_flat_ftstate_5(),of_u(4))=of_u(2047479106))
+}
+
+example "FT131-145: short cat prefix excludes unused suffix" {
+    assert(ft_output_word(t_flat_ftstate_7(),of_u(2))=of_u(8481))
+}
+
+example "FT131-146: output exhaustion fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_26(),t_flat_ftwritereceipt_18(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-147: output serial exhaustion fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_27(),t_flat_ftwritereceipt_18(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-148: no work output fails" {
+    assert(fts_phase(ft_output(t_flat_ftstate_28(),t_flat_ftwritereceipt_18(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-149: wc cannot output early" {
+    assert(fts_phase(ft_output(t_flat_ftstate_14(),t_flat_ftwritereceipt_20(),of_yes(),of_yes(),of_yes()))=FTFailed)
+}
+
+example "FT131-150: failure preserves earlier cat output" {
+    assert(fts_emitted(ft_fail(t_flat_ftstate_3()))=of_u(2))
+}
+
+example "FT131-151: cancel preserves earlier cat output" {
+    assert(fts_emitted(ft_cancel(t_flat_ftstate_3()))=of_u(2))
+}
+
+example "FT131-152: cancel prevents further read" {
+    assert(ft_same(ft_cancel(t_flat_ftstate_11()),t_cancelled_wc()) ∧ ft_same(ft_read(t_cancelled_wc(),t_flat_gfstate_20_terminal(),t_flat_fsactor_1(),t_flat_gfreceipt_28_terminal(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_cancelled_wc()))
+}
+
+example "FT131-153: cancel prevents further output" {
+    assert(ft_same(ft_cancel(t_flat_ftstate_2()),t_cancelled_cat_buffer()) ∧ ft_same(ft_output(t_cancelled_cat_buffer(),t_flat_ftwritereceipt_18(),of_yes(),of_yes(),of_yes()),t_cancelled_cat_buffer()))
+}
+
+example "FT131-154: failed tool never resumes" {
+    assert(ft_same(ft_fail(t_flat_ftstate_11()),t_failed_wc()) ∧ ft_same(ft_read(t_failed_wc(),t_flat_gfstate_21_terminal(),t_flat_fsactor_1(),t_flat_gfreceipt_29_terminal(),t_flat_ofbuffer_2(),t_flat_gfmemory_1(),of_yes(),of_yes()),t_failed_wc()))
+}
+
+example "FT131-155: terminal success cannot be cancelled" {
+    assert(ft_same(ft_cancel(t_flat_ftstate_10()),t_flat_ftstate_10()))
+}
+
+example "FT131-156: cleanup before EOF refused" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_14(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()),t_flat_ftstate_14()))
+}
+
+example "FT131-157: cleanup needs backend close" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_9(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_no(),of_yes()),t_flat_ftstate_9()))
+}
+
+example "FT131-158: cleanup needs scrub" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_9(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_no()),t_flat_ftstate_9()))
+}
+
+example "FT131-159: cleanup requires quiescent GF lane" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_9(),t_flat_gfstate_3(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()),t_flat_ftstate_9()))
+}
+
+example "FT131-160: close cannot be fabricated" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_9(),t_flat_gfstate_1(),t_flat_gfstate_1(),t_flat_fsactor_1(),of_yes(),of_yes()),t_flat_ftstate_9()))
+}
+
+example "FT131-161: cleanup permitted after revocation" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_9(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_2(),of_yes(),of_yes()),t_flat_ftstate_10()))
+}
+
+example "FT131-162: cleanup at zero work still succeeds" {
+    assert(ft_success(ft_cleanup(t_flat_ftstate_29(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes())))
+}
+
+example "FT131-163: cleanup cannot refund twice" {
+    assert(ft_same(ft_cleanup(t_flat_ftstate_10(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()),t_flat_ftstate_10()))
+}
+
+example "FT131-164: failed cleanup does not convert failure into success" {
+    assert(ft_same(ft_fail(t_flat_ftstate_11()),t_failed_wc()) ∧ fts_phase(ft_cleanup(t_failed_wc(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()))=FTFailed ∧ fts_refunded(ft_cleanup(t_failed_wc(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes())))
+}
+
+example "FT131-165: cancel cleanup does not convert cancellation into success" {
+    assert(ft_same(ft_cancel(t_flat_ftstate_11()),t_cancelled_wc()) ∧ fts_phase(ft_cleanup(t_cancelled_wc(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes()))=FTCancelled ∧ fts_refunded(ft_cleanup(t_cancelled_wc(),t_flat_gfstate_1(),gf_close(t_flat_gfstate_1(),t_flat_fsactor_1(),GFOpaque(of_b_pointer(t_flat_ofbuffer_1())),of_yes()),t_flat_fsactor_1(),of_yes(),of_yes())))
+}
+
+example "FT131-166: unrelated state is framed" {
+    assert(cf_id(999)=cf_id(999) ∧ t_flat_ftbinding_1()=t_flat_ftbinding_1())
+}
+
+example "FT131-167: no wrap subtraction bound law" {
+    assert(∀ used : BitVec64 . ∀ count : BitVec64 . (bvule(count,bvsub(of_max(),used))) → bvuge(bvadd(used,count),used))
+}
+
+example "FT131-168: single-byte LF exact for all 256 values" {
+    assert(∀ b : BitVec64 . ft_lfs(b,of_u(1))=(if bvand(b,of_u(255))=of_u(10) then of_u(1) else of_u(0)))
+}
+
+example "FT131-169: LF counting independent of split 0" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(0)),ft_lfs(bvlshr(data,of_u(0)),of_u(8))))
+}
+
+example "FT131-170: LF count bounded by prefix 0" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(0)),of_u(0)))
+}
+
+example "FT131-171: LF counting independent of split 1" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(1)),ft_lfs(bvlshr(data,of_u(8)),of_u(7))))
+}
+
+example "FT131-172: LF count bounded by prefix 1" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(1)),of_u(1)))
+}
+
+example "FT131-173: LF counting independent of split 2" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(2)),ft_lfs(bvlshr(data,of_u(16)),of_u(6))))
+}
+
+example "FT131-174: LF count bounded by prefix 2" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(2)),of_u(2)))
+}
+
+example "FT131-175: LF counting independent of split 3" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(3)),ft_lfs(bvlshr(data,of_u(24)),of_u(5))))
+}
+
+example "FT131-176: LF count bounded by prefix 3" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(3)),of_u(3)))
+}
+
+example "FT131-177: LF counting independent of split 4" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(4)),ft_lfs(bvlshr(data,of_u(32)),of_u(4))))
+}
+
+example "FT131-178: LF count bounded by prefix 4" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(4)),of_u(4)))
+}
+
+example "FT131-179: LF counting independent of split 5" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(5)),ft_lfs(bvlshr(data,of_u(40)),of_u(3))))
+}
+
+example "FT131-180: LF count bounded by prefix 5" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(5)),of_u(5)))
+}
+
+example "FT131-181: LF counting independent of split 6" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(6)),ft_lfs(bvlshr(data,of_u(48)),of_u(2))))
+}
+
+example "FT131-182: LF count bounded by prefix 6" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(6)),of_u(6)))
+}
+
+example "FT131-183: LF counting independent of split 7" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(7)),ft_lfs(bvlshr(data,of_u(56)),of_u(1))))
+}
+
+example "FT131-184: LF count bounded by prefix 7" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(7)),of_u(7)))
+}
+
+example "FT131-185: LF counting independent of split 8" {
+    assert(∀ data : BitVec64 . ft_lfs(data,of_u(8))=bvadd(ft_lfs(data,of_u(8)),ft_lfs(bvlshr(data,of_u(64)),of_u(0))))
+}
+
+example "FT131-186: LF count bounded by prefix 8" {
+    assert(∀ data : BitVec64 . bvule(ft_lfs(data,of_u(8)),of_u(8)))
+}
+

@@ -242,6 +242,23 @@ class GateChecks(unittest.TestCase):
             return subprocess.CompletedProcess(argv,1,f'Assertion unknown\n0/{count} examples passed ({count} failed)','')
         self.assertEqual(self.run_gate(reply,arguments=['--only-guest-files'])[0],1)
 
+    def test_file_tools_selector_is_exact_exclusive_and_registered(self):
+        result,calls=self.run_gate(arguments=['--only-file-tools'])
+        expected=[name+suffix+'.kleis' for name in gate.FILE_TOOL_PAIRS
+                  for suffix in ('','_false_witnesses')]
+        self.assertEqual(result,0);self.assertEqual(calls,expected)
+        result,calls=self.run_gate(arguments=[],stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result,0)
+        for name in expected:self.assertEqual(calls.count(name),1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-file-tools','--only-bootstrap-tables'])
+
+    def test_file_tools_unknown_cannot_pass(self):
+        def reply(argv,count,hostile):
+            if not hostile:return subprocess.CompletedProcess(argv,0,f'✅ {count} examples passed','')
+            return subprocess.CompletedProcess(argv,1,f'Assertion unknown\n0/{count} examples passed ({count} failed)','')
+        self.assertEqual(self.run_gate(reply,arguments=['--only-file-tools'])[0],1)
+
     def test_storage_profiles_selector_is_exact_exclusive_and_registered(self):
         result,calls=self.run_gate(arguments=['--only-storage-profiles'])
         expected=[name+suffix+'.kleis' for name in gate.STORAGE_PROFILE_PAIRS

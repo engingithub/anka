@@ -115,5 +115,13 @@ ordinary C returns. Compiler acceptance must test the selected entry contract.
 explicitly supplied protected file scope. `file_readback.c` reads the same retained
 bytes from a fresh process. Both use `anka/file.h`, bounded byte buffers and
 ordinary `main` return. They grant no ambient pathname or directory authority.
-[Runner and laptop gate](../../docs/GUEST_FILE_RUNTIME.md); implementation is
-delivered, Rust/guest acceptance pending. `cat` and `wc` are the next tool slice.
+[Runner and laptop gate](../../docs/GUEST_FILE_RUNTIME.md); GF130-R1 is laptop
+accepted and merged.
+
+## FT131-R1 file tools
+
+`cat.c` emits the exact supplied snapshot; `wc.c` emits `<newlines> <bytes>\n`.
+Both call `anka/file_tools.h`, use one 256-byte reader buffer and close their
+handle on failure or success. The existing runner now has `cat`/`wc` modes;
+[commands and runtime gate](../../docs/FILE_TOOLS_RUNTIME.md). FT131 formal
+acceptance passed; laptop guest runtime acceptance is pending.

@@ -26,11 +26,11 @@ adds guest boundary contracts: registered protected handles, exact byte-buffer
 custody, separately reported status/effect, and cleanup that retains uncertain
 operations. Its laptop formal gate passed (35 runner tests; 152 positive and
 152/152 hostile checks). [GF130-R1](docs/GUEST_FILE_RUNTIME.md) now delivers the
-minimal protected C ABI and real guest lifecycle, with laptop Rust/guest acceptance
-pending. Opaque registry records have no addressable backing; exact child
+minimal protected C ABI and real guest lifecycle, now laptop accepted and merged. Opaque registry records have no addressable backing; exact child
 delegation and synchronous kernel custody preserve handle and buffer authority.
-The [roadmap](docs/ORDINARY_FILES_ROADMAP.md) next calls for supplied-capability
-`cat`/`wc`, general directories and shell workflows. The namespace directory ID
+[FT131-R1](docs/FILE_TOOLS_RUNTIME.md) now supplies bounded guest `cat`/`wc`
+(runtime acceptance pending); the [roadmap](docs/ORDINARY_FILES_ROADMAP.md)
+continues with general directories and shell workflows. The namespace directory ID
 still identifies scope, not a general directory service.
 
 TC127 / TC-6 implements scalar `>` and `>=` in Stage-3 and ABI-2. The current
@@ -6980,3 +6980,28 @@ sources passed on the laptop. CC2_1 and CC2_2 are byte-identical at 200,264 byte
 with entry 197,368; the full suite passed 2,213 tests with no failures and 22
 ignored. The three selected long witnesses passed separately in the focused gate. See [BT121 contract and commands](DESIGN_NOTES.md#compiler-bootstrap-capacity)
 and [evidence](docs/ACCEPTANCE.md#bootstrap-tables).
+
+
+### FT131: bounded guest file tools (2026-12-08)
+
+GF130-R1's final laptop gate passed and the developer confirmed merge to main:
+2,304 release library tests passed, zero failed, 24 ignored; the actual guest
+lifecycle and fresh-process readback passed. Earlier pending-delivery labels
+are historical. [Acceptance](docs/ACCEPTANCE.md#guest-files-runtime-accepted).
+
+[FT131](docs/FILE_TOOLS.md) specifies the next clients of that existing boundary:
+single supplied-capability `cat` and byte/newline `wc`. The new theory imports
+GF130/FS129 rather than creating another handle, file service or memory allocator.
+A read-only snapshot, one bounded plain-byte window and separately authorized
+typed output suffice. `cat` drains each exact prefix before the next read; `wc`
+emits `<newlines> <bytes>\n` only after verified EOF. Counters and work are bounded;
+request/sink incarnations and output offsets prevent substitution/replay.
+Close and scrubbed scratch release precede success; errors/cancellation cannot
+be converted into success by cleanup.
+
+The formal gate is now laptop accepted. [FT131-R1](docs/FILE_TOOLS_RUNTIME.md)
+implements the two guest C clients with a shared 256-byte reader, fixed decimal
+scratch and existing atomic `write_bytes`. The GF130 runner supplies a read-only
+file binding and emits exact tool output. Laptop runtime acceptance remains
+pending; no terminal or stream syscall is added. General directories and shell navigation/redirection remain next in the
+recorded roadmap; the browser-console proposal is unchanged.

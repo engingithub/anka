@@ -259,6 +259,10 @@ lifetime contracts, with laptop formal acceptance confirmed. The
 [GF130](GUEST_FILE_INTERFACE.md) defines the laptop-accepted guest boundary
 contracts. [GF130-R1](GUEST_FILE_RUNTIME.md) adds protected file intrinsics to
 both compiler profiles and a minimal C header; its real guest lifecycle is
-delivered, pending laptop Rust acceptance. The ordinary call ABI and protected
-data restrictions remain intact. Supplied-capability `cat`/`wc`, general
-directories and shell navigation/redirection follow.
+laptop accepted and merged by developer confirmation. [FT131](FILE_TOOLS.md)
+is laptop formally accepted. [FT131-R1](FILE_TOOLS_RUNTIME.md) implements both
+guest clients and one bounded helper without changing either compiler. Decimal
+formatting uses fixed places and subtraction because division/remainder remain
+unsupported. Both protected and ABI-2 parser/emitter checks pass; real guest
+runtime acceptance is pending. The ordinary call ABI and protected data rules
+remain intact. General directories and shell navigation/redirection follow.

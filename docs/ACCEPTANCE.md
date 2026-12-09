@@ -2416,3 +2416,101 @@ real SU116/HB117 enrollment and public boot acceptance subsequently passed
 ([accepted evidence](#hb117-live-accepted)).
 [Runbook](../SETUP.md#provider-checkpoint) and
 [remaining end-to-end acceptance](../SETUP.md#hosted-boot-critical-path).
+
+
+<a id="guest-files-runtime-accepted"></a>
+## GF130-R1 final guest-file runtime acceptance and merge (2026-12-08)
+
+Source: `test-output-oanka110-guest-files-runtime-5.txt(2).zip` supplied in this
+session and the developer's explicit tests-passed and merged-to-main reports.
+This supersedes earlier GF130-R1 pending and repair checkpoints.
+
+- Python/native checks: 102 passed (35 + 6 + 15 + 10 + 11 + 13 + 12).
+- GF130 formal gate: 152 positive witnesses; 152/152 hostile assertions disproved.
+- Focused GF130 Rust tests: 13 passed. FS129 regressions: 23 passed.
+- Real-binary subprocess checks: three passed, including lifecycle/readback.
+- Full release library suite: 2,304 passed, zero failed, 24 ignored.
+- The separately selected ABI-2 service test was ignored, not executed.
+
+The archive predates this acceptance report. Historical pending labels are not a
+claim that the now-merged guest bridge is still untested. No production authority
+integration, general directories or terminal service is inferred from this gate.
+
+<a id="file-tools"></a>
+## FT131 bounded cat/wc formal packet (2026-12-08)
+
+Scope: [FILE_TOOLS.md](FILE_TOOLS.md). One supplied read-only file capability,
+one bounded byte window, exact `cat` output and decimal LF/byte counts for `wc`.
+Theories import GF130/FS129 and add no axioms or runtime code.
+
+Delivery checks observed in this workspace:
+
+- All 186 positive assertions passed; all 186 hostile assertions were explicitly
+  disproved by Z3 using the available prebuilt Kleis 1.0.0 executable.
+- Assertions were checked in temporary batches to accommodate the local evaluator.
+  Completed checks were retained only for identical assertion text and unchanged
+  core/imported definitions; changed witnesses were checked again. This is not a
+  claim that the complete laptop wrapper was run here.
+- Shared Python gate-runner tests: 37 passed, including FT131 selection,
+  registration, exclusivity and rejection of unknown proof results.
+- Shell syntax and formal-only argument handling checked.
+- No Rust build, Rust tests or guest `cat`/`wc` implementation was run or added.
+
+The separate laptop formal gate subsequently passed: the developer supplied
+37 passing runner tests, 186 positive witnesses and 186/186 explicit disproofs.
+
+Separate developer laptop gate:
+
+```bash
+bash scripts/check-anka110-file-tools.sh
+```
+
+After laptop formal acceptance, implement shared bounded reader/output helpers
+and the real guest C clients. Runtime acceptance must cover empty/binary input,
+multiple chunks, final short reads, explicit EOF, missing/revoked capabilities,
+pointer-cell refusal, exact output and `wc` counts, output exhaustion and cleanup.
+Exercise both supported compiler paths as separately reported evidence; do not
+count ignored tests as executed. Keep installed identities, selections, provider
+state, boot images and existing stores unchanged.
+
+
+<a id="file-tools-runtime"></a>
+## FT131-R1 guest cat/wc delivery
+
+[Runtime packet](FILE_TOOLS_RUNTIME.md): two C entry points, one bounded shared
+helper, and `guest-files-demo cat|wc` modes using READ|LOOKUP on the existing store.
+The formal theory is unchanged from the accepted FT131 gate.
+
+Observed here: eight native client behavior tests passed; six compiler test
+methods passed, including compilation of both new tools and the two previous
+file witnesses in protected and ABI-2 profiles. Native doubles do not establish
+Fabric enforcement. No Rust build, Rust tests or real-binary subprocess checks
+were run here. The focused Rust test covers exact binary output, empty/exact/
+short/multiple chunks, missing/read-denied/revoked input, output exhaustion and
+fresh runners. Subprocess tests also retain the previous lifecycle/read behavior.
+
+Laptop acceptance pending:
+
+```bash
+bash scripts/check-anka110-file-tools-runtime.sh --rust
+```
+
+This runs the protected Stage-3 guest path. ABI-2 runtime execution and a full
+release library regression suite are not implied by the native compiler checks.
+
+
+### FT131-R1 first laptop runtime run: test expectations corrected
+
+The supplied `test-output-oanka110-file-tools-runtime.txt` reports eight native
+behavior tests and six compiler test methods passing. The release test build
+succeeded. Of the two selected FT131 Rust tests, the comprehensive
+`guest_files_demo::file_tools_tests` test passed; `file_tools::tests` stopped on
+its revoked-read assertion (actual exit 3, stale expected exit 4). The gate stopped
+there, so GF130 regressions, binary build and subprocess checks were not reached.
+
+The latter test now uses the current helper's documented codes: 3 for denied
+read, 1 for failed open, and 4 for output exhaustion. Exact output assertions
+remain unchanged. Its temporary-store prefix is also distinct from the other
+FT131 test module, preventing collisions when the full suite runs in parallel.
+No guest implementation or authority behavior changed. Rust tests were not rerun
+in the delivery workspace; rerun the existing runtime gate on the laptop.

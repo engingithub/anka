@@ -80,3 +80,13 @@ and actual guest lifecycle/readback programs. Laptop Rust acceptance is pending.
 Supplied-capability `cat`/`wc`, general directories and shell workflows follow.
 The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
 the extra pointer lanes without exposing scalar file descriptors.
+
+
+## FT131-R1 current file tools
+
+GF130-R1 is laptop accepted and merged; older pending labels above are historical.
+FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
+`userspace/include/anka/file_tools.h`: bounded snapshot reading, exact byte output,
+LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
+file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
+[Runtime gate and usage](../../docs/FILE_TOOLS_RUNTIME.md); laptop guest execution acceptance is pending.

@@ -7,8 +7,12 @@ This document records the discussion and orders future work. FS129 now supplies
 acceptance, including the full release library suite (2,291/0/24).
 [GF130](GUEST_FILE_INTERFACE.md) supplies priority 2 contracts; its
 formal gate passed on the laptop. [GF130-R1](GUEST_FILE_RUNTIME.md) delivers the
-minimal guest implementation, pending laptop acceptance; broader priority 2
-integration and priorities 3–7 remain outstanding. Existing OF128
+minimal guest implementation, now laptop accepted and merged by developer
+confirmation (2,304/0/24 full release suite). [FT131](FILE_TOOLS.md) now supplies
+priority-3 `cat`/byte-newline `wc` contracts with laptop formal acceptance.
+[FT131-R1](FILE_TOOLS_RUNTIME.md) implements both guest tools; laptop runtime
+acceptance is pending. Broader priority 2 integration, remaining tools and
+priorities 4 through 7 remain outstanding. Existing OF128
 stores and installed authority/boot state remain unchanged.
 
 ## Accepted starting point
@@ -42,8 +46,8 @@ measurements and does not defer correctness requirements.
 |---|---|---|
 | 0 — laptop formal accepted | Kleis contracts for multiple handles, execution contexts, snapshot pins, position-independent reads, serialized publication, close/in-flight I/O and reclamation | [FS129](FILE_SNAPSHOTS.md): bounded state transitions, snapshot pins, protected I/O custody, recovery and exact refunds. 207 positive / 207 hostile checks and 33 runner tests passed on the laptop; see [acceptance](ACCEPTANCE.md#file-snapshots). No runtime or threads in this packet. |
 | 1 — laptop runtime accepted | Bounded local service implementing those contracts: independent handles, snapshot readers, one publication lane and safe retired-version reclamation | Two clients can read while a writer publishes; stale writes conflict; old bytes remain available only to authorized pinned readers; reclamation waits for pins and I/O. Show exact recovery and accounting. The service retains exclusive ownership of backend files. [FS129-R1](FILE_SNAPSHOTS_RUNTIME.md) supplies the implementation and tests; laptop runtime acceptance passed. |
-| 2 — GF130 formally accepted; GF130-R1 delivered, runtime acceptance pending | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | [GF130](GUEST_FILE_INTERFACE.md) covers opaque handles, protected buffers, exact completion effects and cleanup. [GF130-R1](GUEST_FILE_RUNTIME.md) implements the single-guest lifecycle. Validate it on the laptop, then build bounded tool helpers; multiple guest clients and production authority follow. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
-| 3 | Small guest tools: `cat`, `wc`, literal-search `grep`, then `head` and `tail` | Exercise real file capabilities, bounded scanning, EOF, cancellation and output backpressure. Use a named, tested behavior subset; no implicit POSIX or full regular-expression claim. |
+| 2 — minimal GF130-R1 runtime accepted and merged | Protected guest file interface, shared reader/writer helpers and integration with current scoped authority | [GF130](GUEST_FILE_INTERFACE.md) covers opaque handles, protected buffers, exact completion effects and cleanup. [GF130-R1](GUEST_FILE_RUNTIME.md) implements the single-guest lifecycle. Build the FT131 bounded tool helpers next; multiple guest clients and production authority follow. Enforce Fabric pointer/cell rules and exact request correlation. A host lab verifier cannot count as production trust-anchor integration. |
+| 3 — FT131 formal accepted; cat/wc implemented, runtime acceptance pending | Small guest tools: `cat`, `wc`, literal-search `grep`, then `head` and `tail` | Exercise real file capabilities, bounded scanning, EOF, cancellation and output backpressure. [FT131](FILE_TOOLS.md) selects single-file exact-byte `cat` and `<newlines> <bytes>\n` `wc`, with bounded buffers, checked counts, output progress and cleanup. No implicit POSIX or full regular-expression claim. |
 | 4 | Useful namespace/editing workflow: multiple files, scoped lookup/create/stat/enumeration, explicit truncation/unlink, atomic append, change observation and source-revision freezing | Enables logs, editing and compiler/shell workflows. `tail -f` requires append/rewrite/replacement semantics and bounded observation. Freezing source must preserve the identity of earlier compiled artifacts. Split into smaller contract-led slices. |
 | 5 | Measured storage scaling: page/extent versions, integrity-aware caching, bounded batching and durable accounting reservations | Small operations should not require whole-file copies/scans or an unbounded queue. Demonstrate crash safety, revocation and quota preservation before reporting performance gains. Revisit format migration explicitly. |
 | 6 | Database prerequisites: multi-page atomic transactions, recovery log or equivalent publication, isolation and conflict policy | Individual file writes are not a transaction. Demonstrate atomic data/index updates, rollback/recovery and conflicting transactions before claiming database readiness. No database port is selected. |
@@ -63,10 +67,13 @@ by those small programs. The broader C data-model/conformance roadmap remains op
 
 1. **GF130 Kleis guest boundary contracts** (laptop accepted): opaque handles,
    protected buffers, completion/error effects and cleanup.
-2. **Minimal C bindings and a real guest lifecycle** (GF130-R1 delivered; laptop
-   acceptance pending): create → write → close →
+2. **Minimal C bindings and a real guest lifecycle** (GF130-R1 laptop accepted
+   and merged): create → write → close →
    reopen → read, using an explicitly supplied scoped grant and protected results.
 3. **Small `cat` and `wc`** using supplied file capabilities and bounded buffers.
+   [FT131 formal contracts](FILE_TOOLS.md) are laptop accepted.
+   [FT131-R1](FILE_TOOLS_RUNTIME.md) supplies the shared helper and guest clients;
+   run the runtime gate next.
 4. **General directories**: capability-relative lookup/create, bounded enumeration
    and atomic name updates. A directory is a distinct authorized namespace object;
    the existing numeric scope ID is not an implementation of one.

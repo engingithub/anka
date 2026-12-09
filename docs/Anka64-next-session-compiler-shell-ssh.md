@@ -70,8 +70,10 @@ with laptop formal checks passed. The [FS129-R1 local service](FILE_SNAPSHOTS_RU
 has passed laptop runtime acceptance. [GF130](GUEST_FILE_INTERFACE.md) now
 formalizes the guest interface and has passed the laptop formal gate.
 [GF130-R1](GUEST_FILE_RUNTIME.md) now delivers the minimal C bindings and real
-guest lifecycle, pending laptop Rust acceptance. The next sequence is: `cat`/`wc`
-with supplied file capabilities; general
+guest lifecycle, now laptop accepted and merged by developer confirmation.
+[FT131](FILE_TOOLS.md) is laptop formally accepted.
+[FT131-R1](FILE_TOOLS_RUNTIME.md) now supplies guest `cat`/`wc` using supplied file
+capabilities; laptop runtime acceptance is next. The sequence continues: general
 directories; then shell navigation, broader tools and redirection. Literal-search
 `grep`, `head` and `tail` follow as bounded clients; `tail -f` needs additional
 change-observation contracts.

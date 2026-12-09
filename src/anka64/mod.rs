@@ -94,3 +94,4 @@ pub(crate) mod hosted_boot;
 pub mod ordinary_files_demo;
 pub mod file_snapshots_demo;
 pub mod guest_files_demo;
+pub mod file_tools;

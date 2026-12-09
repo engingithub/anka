@@ -17,7 +17,7 @@ class GuestFilesCompiler(sub.SubscriptChecks):
         # previously hid unsupported angle includes from these compiler checks.
         runner=ROOT/'src/anka64/guest_files_demo.rs'
         members=re.findall(r'SourceBundleMember::new\("([^"]+)",include_bytes!\("([^"]+)"\)',runner.read_text())
-        if len(members)!=2:raise AssertionError('expected both guest header bundle members')
+        if len(members)!=3:raise AssertionError('expected all three guest header bundle members')
         cls.members=[(name,(runner.parent/path).read_bytes()) for name,path in members]
 
     def preprocess(self,source):
@@ -27,7 +27,7 @@ class GuestFilesCompiler(sub.SubscriptChecks):
 
     # Avoid inheriting the entire unrelated subscript test suite.
     def test_guest_file_programs_compile_in_both_protected_profiles(self):
-        for name in ['file_lifecycle.c','file_readback.c']:
+        for name in ['file_lifecycle.c','file_readback.c','cat.c','wc.c']:
             src=self.preprocess((ROOT/'userspace/bin'/name).read_text())
             self.check_ok(src,('protected','abi2'))
 

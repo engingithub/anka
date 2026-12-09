@@ -183,7 +183,7 @@ OF128-R1 now supplies a host-side Rust service and create/write/close/reopen/rea
 witness, including a second-process read. Laptop acceptance passed: 18 focused
 tests, 16 D110 regressions, four subprocess checks and the full suite (2,268 passed,
 zero failed, 24 ignored). The retained lifecycle demo passed as well. OF128 merge
-to main is confirmed by the developer; the minimal guest binding is now delivered as GF130-R1 (laptop acceptance pending). The document also compares these boundaries
+to main is confirmed by the developer; the minimal guest binding is now accepted and merged as GF130-R1. The document also compares these boundaries
 with Google Zanzibar.
 [FS129](docs/FILE_SNAPSHOTS.md) now formalizes multiple handles, snapshot readers,
 protected in-flight I/O, serialized publication and safe version reclamation.
@@ -194,9 +194,13 @@ library suite passed: **2,291 passed, zero failed, 24 ignored**. Existing OF128
 stores are unchanged. [GF130 guest interface contracts](docs/GUEST_FILE_INTERFACE.md)
 now specify opaque handles, protected byte buffers, completion effects and cleanup.
 The GF130 formal gate passed on the laptop: 35 runner tests and 152/152 positive/hostile checks.
-[GF130-R1](docs/GUEST_FILE_RUNTIME.md) now delivers minimal protected C bindings and
-a real guest lifecycle/readback witness; Rust and guest acceptance are pending.
-The [next steps](docs/ORDINARY_FILES_ROADMAP.md) after acceptance are `cat`/`wc` using supplied capabilities, general directories,
+[GF130-R1](docs/GUEST_FILE_RUNTIME.md) supplies protected C bindings and the real guest lifecycle/readback witness.
+The final laptop gate passed, including 13 GF130 Rust tests, three subprocess
+checks and the full release suite (2,304 passed, zero failed, 24 ignored).
+The developer confirmed merge to main. [FT131](docs/FILE_TOOLS.md) passed its laptop formal gate (186 positive / 186 hostile).
+[FT131-R1](docs/FILE_TOOLS_RUNTIME.md) adds executable guest `cat` and byte/newline
+`wc`, sharing a bounded reader and the existing GF130 runner. Laptop runtime
+acceptance is pending. The [next steps](docs/ORDINARY_FILES_ROADMAP.md) are general directories,
 and shell navigation/redirection. Thread runtime, databases and remote-file
 semantics remain later work.
 The preceding [TC126 configurable storage profiles](docs/COMPILER_STORAGE_PROFILES.md) are accepted and merged.

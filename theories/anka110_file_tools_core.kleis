@@ -1,0 +1,161 @@
+// FT131: bounded single-file cat and byte/newline wc. No new axioms.
+// Reuses GF130 handles/completions and FS129 snapshot identities.
+// Authentic/current/verified/charged/custody are trusted adapter observations,
+// never flags supplied by a guest. Eight bytes is finite model geometry only.
+import "anka110_guest_files_core.kleis"
+data FTMode = FTCat | FTWc
+data FTPhase = FTRead | FTDrain | FTReport | FTClosing | FTDone | FTFailed | FTCancelled
+data FTWriteStatus = FTAccepted | FTBlocked | FTOutputError | FTOutputUnknown
+data FTBinding = FTBinding(entry : GFEntry, actor : FSActor, version : BitVec64, revision : BitVec64, length : BitVec64, window : BitVec64, byte_limit : BitVec64, counter_limit : BitVec64, output_limit : BitVec64, sink : BitVec(256), epoch : BitVec64)
+define ftb_entry(x : FTBinding) : GFEntry = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => entry }
+define ftb_actor(x : FTBinding) : FSActor = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => actor }
+define ftb_version(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => version }
+define ftb_revision(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => revision }
+define ftb_length(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => length }
+define ftb_window(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => window }
+define ftb_byte_limit(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => byte_limit }
+define ftb_counter_limit(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => counter_limit }
+define ftb_output_limit(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => output_limit }
+define ftb_sink(x : FTBinding) : BitVec(256) = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => sink }
+define ftb_epoch(x : FTBinding) : BitVec64 = match x { FTBinding(entry,actor,version,revision,length,window,byte_limit,counter_limit,output_limit,sink,epoch) => epoch }
+data FTState = FTState(binding : FTBinding, mode : FTMode, phase : FTPhase, serial : BitVec64, bytes : BitVec64, lines : BitVec64, payload : BitVec64, pending : BitVec64, sent : BitVec64, emitted : BitVec64, out_serial : BitVec64, work : BitVec64, closed : Bool, refunded : Bool, peer : BitVec(256))
+define fts_binding(x : FTState) : FTBinding = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => binding }
+define fts_mode(x : FTState) : FTMode = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => mode }
+define fts_phase(x : FTState) : FTPhase = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => phase }
+define fts_serial(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => serial }
+define fts_bytes(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => bytes }
+define fts_lines(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => lines }
+define fts_payload(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => payload }
+define fts_pending(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => pending }
+define fts_sent(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => sent }
+define fts_emitted(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => emitted }
+define fts_out_serial(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => out_serial }
+define fts_work(x : FTState) : BitVec64 = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => work }
+define fts_closed(x : FTState) : Bool = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => closed }
+define fts_refunded(x : FTState) : Bool = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => refunded }
+define fts_peer(x : FTState) : BitVec(256) = match x { FTState(binding,mode,phase,serial,bytes,lines,payload,pending,sent,emitted,out_serial,work,closed,refunded,peer) => peer }
+data FTWriteReceipt = FTWriteReceipt(sink : BitVec(256), epoch : BitVec64, serial : BitVec64, offset : BitVec64, offered : BitVec64, payload : BitVec64, count : BitVec64, status : FTWriteStatus)
+define ftw_sink(x : FTWriteReceipt) : BitVec(256) = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => sink }
+define ftw_epoch(x : FTWriteReceipt) : BitVec64 = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => epoch }
+define ftw_serial(x : FTWriteReceipt) : BitVec64 = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => serial }
+define ftw_offset(x : FTWriteReceipt) : BitVec64 = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => offset }
+define ftw_offered(x : FTWriteReceipt) : BitVec64 = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => offered }
+define ftw_payload(x : FTWriteReceipt) : BitVec64 = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => payload }
+define ftw_count(x : FTWriteReceipt) : BitVec64 = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => count }
+define ftw_status(x : FTWriteReceipt) : FTWriteStatus = match x { FTWriteReceipt(sink,epoch,serial,offset,offered,payload,count,status) => status }
+
+// Input is an already opened, READ-only, offset-zero snapshot; the loader owns
+// the supplied scope. Tools never create, write, reopen, seek or choose a path.
+define ft_configuration(b : FTBinding) : Bool =
+    of_nz(ftb_window(b)) ∧ bvule(ftb_window(b),of_u(8)) ∧
+    bvule(ftb_length(b),ftb_byte_limit(b)) ∧ bvule(ftb_length(b),ftb_counter_limit(b)) ∧
+    ftb_sink(b)≠cf_id(0) ∧ of_nz(ftb_epoch(b))
+define ft_can_start(b : FTBinding,g : GFState,backend : FSState,v : GFValue,authentic : Bool,output_authorized : Bool,charged : Bool) : Bool =
+    ft_configuration(b) ∧ gs_phase(g)=GFIdle ∧ ¬gs_held(g) ∧ gs_entry(g)=ftb_entry(b) ∧
+    ge_rights(ftb_entry(b))=of_u(1) ∧ gf_owned(ftb_entry(b),ftb_actor(b),v,authentic) ∧
+    gf_linked(ftb_entry(b),backend,ftb_actor(b),authentic) ∧
+    gf_current(ftb_entry(b),ftb_actor(b),sf_s_session(backend),of_u(1)) ∧
+    sf_h_position(sf_h(backend,sf_t_slot(ge_token(ftb_entry(b)))))=of_u(0) ∧
+    ftb_version(b)=sf_h_version(sf_h(backend,sf_t_slot(ge_token(ftb_entry(b))))) ∧
+    ftb_revision(b)=sf_v_revision(sf_v(backend,ftb_version(b))) ∧
+    ftb_length(b)=sf_v_length(sf_v(backend,ftb_version(b))) ∧
+    bvule(ftb_window(b),gs_window(g)) ∧ output_authorized ∧ charged
+// Call only after ft_can_start; no grant or allocation is created here.
+define ft_initial(b : FTBinding,mode : FTMode,serial : BitVec64,work : BitVec64,peer : BitVec(256)) : FTState =
+    FTState(b,mode,FTRead,serial,of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),of_u(0),work,of_no(),of_no(),peer)
+define ft_terminal(s : FTState) : Bool = fts_phase(s)=FTDone ∨ fts_phase(s)=FTFailed ∨ fts_phase(s)=FTCancelled
+define ft_finishable(s : FTState) : Bool = fts_phase(s)=FTClosing ∨ fts_phase(s)=FTFailed ∨ fts_phase(s)=FTCancelled
+define ft_fail(s : FTState) : FTState = if ft_terminal(s) then s else FTState(fts_binding(s),fts_mode(s),FTFailed,fts_serial(s),fts_bytes(s),fts_lines(s),fts_payload(s),fts_pending(s),fts_sent(s),fts_emitted(s),fts_out_serial(s),fts_work(s),fts_closed(s),fts_refunded(s),fts_peer(s))
+define ft_cancel(s : FTState) : FTState = if ft_terminal(s) then s else FTState(fts_binding(s),fts_mode(s),FTCancelled,fts_serial(s),fts_bytes(s),fts_lines(s),fts_payload(s),fts_pending(s),fts_sent(s),fts_emitted(s),fts_out_serial(s),fts_work(s),fts_closed(s),fts_refunded(s),fts_peer(s))
+
+// Low byte is first. NUL, CR and non-ASCII bytes are data. Only byte 0x0a
+// increments the newline counter; an unterminated final fragment adds none.
+define ft_byte(data : BitVec64,index : BitVec64) : BitVec64 = bvand(bvlshr(data,bvmul(index,of_u(8))),of_u(255))
+define ft_lf_at(data : BitVec64,n : BitVec64,index : BitVec64) : BitVec64 =
+    if bvult(index,n) ∧ ft_byte(data,index)=of_u(10) then of_u(1) else of_u(0)
+define ft_lfs(data : BitVec64,n : BitVec64) : BitVec64 = bvadd(bvadd(bvadd(bvadd(bvadd(bvadd(bvadd(bvadd(of_u(0),ft_lf_at(data,n,of_u(0))),ft_lf_at(data,n,of_u(1))),ft_lf_at(data,n,of_u(2))),ft_lf_at(data,n,of_u(3))),ft_lf_at(data,n,of_u(4))),ft_lf_at(data,n,of_u(5))),ft_lf_at(data,n,of_u(6))),ft_lf_at(data,n,of_u(7)))
+
+// Completion binding is checked in addition to GF130's protected receipt rules.
+// Every next read starts at the accumulated byte offset, in the same snapshot,
+// and requests the full nonzero selected window (including the EOF probe).
+define ft_request(s : FTState,g : GFState) : Bool =
+    fts_phase(s)=FTRead ∧ ¬fts_closed(s) ∧ ft_configuration(fts_binding(s)) ∧
+    of_nz(fts_work(s)) ∧ bvult(fts_serial(s),of_max()) ∧
+    gs_phase(g)=GFRead ∧ gs_entry(g)=ftb_entry(fts_binding(s)) ∧
+    gq_entry(gs_request(g))=ftb_entry(fts_binding(s)) ∧
+    gq_serial(gs_request(g))=bvadd(fts_serial(s),of_u(1)) ∧
+    gq_op(gs_request(g))=of_u(1) ∧ gq_count(gs_request(g))=ftb_window(fts_binding(s)) ∧
+    gq_offset(gs_request(g))=fts_bytes(s) ∧
+    gq_length(gs_request(g))=ftb_length(fts_binding(s)) ∧
+    gq_version(gs_request(g))=ftb_version(fts_binding(s)) ∧
+    gq_revision(gs_request(g))=ftb_revision(fts_binding(s))
+define ft_read_ok(s : FTState,g : GFState,a : FSActor,r : GFReceipt,b : OFBuffer,m : GFMemory,custody : Bool,verified : Bool) : Bool =
+    ft_request(s,g) ∧ gf_actor(ftb_actor(fts_binding(s)),a) ∧
+    gf_receipt_bound(g,r,verified) ∧ gf_disclose(g,a,r,b,m,custody) ∧
+    gc_status(r)=GFOK ∧ gc_effect(r)=GFNoEffect ∧
+    gr_status(gx_reply(gf_complete(g,a,r,b,m,custody,verified)))=GFOK ∧
+    bvule(fts_bytes(s),ftb_counter_limit(fts_binding(s))) ∧
+    bvule(gc_count(r),bvsub(ftb_counter_limit(fts_binding(s)),fts_bytes(s))) ∧
+    bvule(fts_lines(s),ftb_counter_limit(fts_binding(s))) ∧
+    bvule(ft_lfs(gc_payload(r),gc_count(r)),bvsub(ftb_counter_limit(fts_binding(s)),fts_lines(s)))
+define ft_read(s : FTState,g : GFState,a : FSActor,r : GFReceipt,b : OFBuffer,m : GFMemory,custody : Bool,verified : Bool) : FTState =
+    if ft_terminal(s) then s else if ¬ft_read_ok(s,g,a,r,b,m,custody,verified) then ft_fail(s) else FTState(fts_binding(s),fts_mode(s),if gc_eof(r) then (if fts_mode(s)=FTCat then FTClosing else FTReport) else (if fts_mode(s)=FTCat then FTDrain else FTRead),gq_serial(gs_request(g)),bvadd(fts_bytes(s),gc_count(r)),bvadd(fts_lines(s),ft_lfs(gc_payload(r),gc_count(r))),bvand(gc_payload(r),gf_mask(gc_count(r))),if fts_mode(s)=FTCat then gc_count(r) else of_u(0),of_u(0),fts_emitted(s),fts_out_serial(s),bvsub(fts_work(s),of_u(1)),fts_closed(s),fts_refunded(s),fts_peer(s))
+define ft_digits(n : BitVec64) : BitVec64 = if bvult(n,of_u(10)) then of_u(1) else (if bvult(n,of_u(100)) then of_u(2) else (if bvult(n,of_u(1000)) then of_u(3) else (if bvult(n,of_u(10000)) then of_u(4) else (if bvult(n,of_u(100000)) then of_u(5) else (if bvult(n,of_u(1000000)) then of_u(6) else (if bvult(n,of_u(10000000)) then of_u(7) else (if bvult(n,of_u(100000000)) then of_u(8) else (if bvult(n,of_u(1000000000)) then of_u(9) else (if bvult(n,of_u(10000000000)) then of_u(10) else (if bvult(n,of_u(100000000000)) then of_u(11) else (if bvult(n,of_u(1000000000000)) then of_u(12) else (if bvult(n,of_u(10000000000000)) then of_u(13) else (if bvult(n,of_u(100000000000000)) then of_u(14) else (if bvult(n,of_u(1000000000000000)) then of_u(15) else (if bvult(n,of_u(10000000000000000)) then of_u(16) else (if bvult(n,of_u(100000000000000000)) then of_u(17) else (if bvult(n,of_u(1000000000000000000)) then of_u(18) else (if bvult(n,bvadd(of_u(9223372036854775807),of_u(776627963145224193))) then of_u(19) else (of_u(20))))))))))))))))))))
+define ft_pow10(n : BitVec64) : BitVec64 = if n=of_u(0) then of_u(1) else (if n=of_u(1) then of_u(10) else (if n=of_u(2) then of_u(100) else (if n=of_u(3) then of_u(1000) else (if n=of_u(4) then of_u(10000) else (if n=of_u(5) then of_u(100000) else (if n=of_u(6) then of_u(1000000) else (if n=of_u(7) then of_u(10000000) else (if n=of_u(8) then of_u(100000000) else (if n=of_u(9) then of_u(1000000000) else (if n=of_u(10) then of_u(10000000000) else (if n=of_u(11) then of_u(100000000000) else (if n=of_u(12) then of_u(1000000000000) else (if n=of_u(13) then of_u(10000000000000) else (if n=of_u(14) then of_u(100000000000000) else (if n=of_u(15) then of_u(1000000000000000) else (if n=of_u(16) then of_u(10000000000000000) else (if n=of_u(17) then of_u(100000000000000000) else (if n=of_u(18) then of_u(1000000000000000000) else (if n=of_u(19) then bvadd(of_u(9223372036854775807),of_u(776627963145224193)) else (of_u(0)))))))))))))))))))))
+
+define ft_decimal_byte(n : BitVec64,i : BitVec64) : BitVec64 =
+    if bvult(i,ft_digits(n)) then bvadd(of_u(48),bvurem(bvudiv(n,ft_pow10(bvsub(bvsub(ft_digits(n),of_u(1)),i))),of_u(10))) else of_u(0)
+// wc emits exactly "<newlines> <bytes>\n", no filename, words or padding.
+define ft_report_length(s : FTState) : BitVec64 = bvadd(bvadd(ft_digits(fts_lines(s)),ft_digits(fts_bytes(s))),of_u(2))
+define ft_report_byte(s : FTState,i : BitVec64) : BitVec64 =
+    if bvult(i,ft_digits(fts_lines(s))) then ft_decimal_byte(fts_lines(s),i)
+    else if i=ft_digits(fts_lines(s)) then of_u(32)
+    else if bvult(i,bvsub(ft_report_length(s),of_u(1))) then ft_decimal_byte(fts_bytes(s),bvsub(bvsub(i,ft_digits(fts_lines(s))),of_u(1)))
+    else if i=bvsub(ft_report_length(s),of_u(1)) then of_u(10) else of_u(0)
+define ft_remaining(s : FTState) : BitVec64 =
+    if fts_phase(s)=FTDrain then bvsub(fts_pending(s),fts_sent(s))
+    else if fts_phase(s)=FTReport then bvsub(ft_report_length(s),fts_sent(s)) else of_u(0)
+define ft_output_byte(s : FTState,i : BitVec64) : BitVec64 =
+    if fts_phase(s)=FTDrain then ft_byte(fts_payload(s),bvadd(fts_sent(s),i))
+    else ft_report_byte(s,bvadd(fts_sent(s),i))
+define ft_output_at(s : FTState,n : BitVec64,i : BitVec64) : BitVec64 =
+    if bvult(i,n) then bvshl(ft_output_byte(s,i),bvmul(i,of_u(8))) else of_u(0)
+define ft_output_word(s : FTState,n : BitVec64) : BitVec64 = if fts_phase(s)=FTDrain then bvand(bvlshr(fts_payload(s),bvmul(fts_sent(s),of_u(8))),gf_mask(n)) else bvor(bvor(bvor(bvor(bvor(bvor(bvor(bvor(of_u(0),ft_output_at(s,n,of_u(0))),ft_output_at(s,n,of_u(1))),ft_output_at(s,n,of_u(2))),ft_output_at(s,n,of_u(3))),ft_output_at(s,n,of_u(4))),ft_output_at(s,n,of_u(5))),ft_output_at(s,n,of_u(6))),ft_output_at(s,n,of_u(7)))
+
+// Synchronous output acknowledgements, bound to sink incarnation, attempt and
+// already emitted prefix. Blocked means verified zero effect, not a lost reply.
+// Existing WRITE_BYTES refines this with full-count success or atomic failure.
+define ft_output_ok(s : FTState,r : FTWriteReceipt,authorized : Bool,custody : Bool,verified : Bool) : Bool =
+    (fts_phase(s)=FTDrain ∨ fts_phase(s)=FTReport) ∧ ¬fts_closed(s) ∧
+    of_nz(fts_work(s)) ∧ bvult(fts_out_serial(s),of_max()) ∧
+    ftw_sink(r)=ftb_sink(fts_binding(s)) ∧ ftw_epoch(r)=ftb_epoch(fts_binding(s)) ∧
+    ftw_serial(r)=bvadd(fts_out_serial(s),of_u(1)) ∧ ftw_offset(r)=fts_emitted(s) ∧
+    of_nz(ftw_offered(r)) ∧ bvule(ftw_offered(r),ftb_window(fts_binding(s))) ∧
+    bvule(ftw_offered(r),ft_remaining(s)) ∧
+    ftw_payload(r)=ft_output_word(s,ftw_offered(r)) ∧
+    bvule(fts_emitted(s),ftb_output_limit(fts_binding(s))) ∧
+    bvule(ftw_offered(r),bvsub(ftb_output_limit(fts_binding(s)),fts_emitted(s))) ∧
+    authorized ∧ custody ∧ verified ∧
+    ((ftw_status(r)=FTAccepted ∧ of_nz(ftw_count(r)) ∧ bvule(ftw_count(r),ftw_offered(r))) ∨
+     (ftw_status(r)=FTBlocked ∧ ftw_count(r)=of_u(0)))
+define ft_output(s : FTState,r : FTWriteReceipt,authorized : Bool,custody : Bool,verified : Bool) : FTState =
+    if ft_terminal(s) then s else if ¬ft_output_ok(s,r,authorized,custody,verified) then ft_fail(s) else FTState(fts_binding(s),fts_mode(s),if ftw_count(r)=ft_remaining(s) then (if fts_phase(s)=FTDrain then FTRead else FTClosing) else fts_phase(s),fts_serial(s),fts_bytes(s),fts_lines(s),fts_payload(s),fts_pending(s),bvadd(fts_sent(s),ftw_count(r)),bvadd(fts_emitted(s),ftw_count(r)),ftw_serial(r),bvsub(fts_work(s),of_u(1)),fts_closed(s),fts_refunded(s),fts_peer(s))
+
+// Exact GF close plus backend-close acknowledgement precedes scratch refund.
+// No fresh data grant or work credit is needed for cleanup. Already emitted
+// bytes cannot be retracted. Failed/cancelled tools never become successful.
+define ft_cleanup_ok(s : FTState,before : GFState,after : GFState,a : FSActor,backend_closed : Bool,scrubbed : Bool) : Bool =
+    ft_finishable(s) ∧ ¬fts_closed(s) ∧ ¬fts_refunded(s) ∧
+    gs_entry(before)=ftb_entry(fts_binding(s)) ∧ gs_phase(before)=GFIdle ∧ ¬gs_held(before) ∧
+    gf_actor(ftb_actor(fts_binding(s)),a) ∧
+    after=gf_close(before,a,GFOpaque(of_b_pointer(ge_carrier(ftb_entry(fts_binding(s))))),of_yes()) ∧
+    ¬ge_live(gs_entry(after)) ∧ gs_phase(after)=GFIdle ∧ ¬gs_held(after) ∧ backend_closed ∧ scrubbed
+define ft_cleanup(s : FTState,before : GFState,after : GFState,a : FSActor,backend_closed : Bool,scrubbed : Bool) : FTState =
+    if ft_cleanup_ok(s,before,after,a,backend_closed,scrubbed) then FTState(fts_binding(s),fts_mode(s),if fts_phase(s)=FTClosing then FTDone else fts_phase(s),fts_serial(s),fts_bytes(s),fts_lines(s),of_u(0),of_u(0),of_u(0),fts_emitted(s),fts_out_serial(s),fts_work(s),of_yes(),of_yes(),fts_peer(s)) else s
+define ft_success(s : FTState) : Bool = fts_phase(s)=FTDone ∧ fts_closed(s) ∧ fts_refunded(s)
+define ft_same(a : FTState,b : FTState) : Bool = a=b
+
+data FTAdmission = FTRefused | FTAdmitted(state : FTState)
+define ft_start(b : FTBinding,g : GFState,backend : FSState,v : GFValue,mode : FTMode,work : BitVec64,authentic : Bool,output_authorized : Bool,charged : Bool) : FTAdmission =
+    if ft_can_start(b,g,backend,v,authentic,output_authorized,charged) ∧ of_nz(work) ∧ bvult(gs_high(g),of_max())
+    then FTAdmitted(ft_initial(b,mode,gs_high(g),work,gs_peer(g))) else FTRefused

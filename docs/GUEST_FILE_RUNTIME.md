@@ -1,10 +1,17 @@
 # GF130-R1: minimal protected guest file bindings
 
-Implementation delivered 2026-12-07 (America/Chicago). **Laptop Rust and real
-guest acceptance are pending.** The developer has already confirmed the GF130
-formal gate: 35 runner tests, 152 positive witnesses and 152/152 explicit hostile
-disproofs. The existing FS129-R1 host service is laptop accepted. Those results
-do not establish acceptance of this new VM/compiler bridge.
+Implementation delivered 2026-12-07 (America/Chicago). **The final laptop runtime
+gate passed, and the developer confirmed merge to main on 2026-12-08.** Evidence:
+102 Python/native checks; 152 positive / 152 hostile GF130 witnesses; 13 GF130
+and 23 FS129 Rust tests; three subprocess checks; full release suite 2,304 passed,
+zero failed, 24 ignored. The separately selected ABI-2 service regression was
+ignored, not executed. [Final acceptance](ACCEPTANCE.md#guest-files-runtime-accepted).
+[FT131](FILE_TOOLS.md) formalizes the next `cat`/`wc` tool slice.
+
+## Historical delivery and repair notes
+
+The pending labels below describe the earlier attempts, superseded by the final
+acceptance above.
 
 The first GF130-R1 laptop run passed the formal gate and all 100 Python/native
 checks, then stopped during Rust compilation with E0603: the guest binding used
@@ -220,3 +227,12 @@ logs; do not restart an uncertain mutation as a new exercise.
 
 Next after laptop acceptance: small supplied-capability `cat` and byte/newline
 `wc`, then general directories, then shell navigation and redirection.
+
+
+## FT131-R1 clients of this bridge
+
+The original GF130-R1 lifecycle is laptop accepted and merged. The same runner
+now also compiles and executes guest `cat` and byte/newline `wc`, binding only
+READ|LOOKUP to the retained selected file. See [file tools](FILE_TOOLS_RUNTIME.md)
+for exact output behavior, bounds and the separate laptop runtime gate. The
+bridge, snapshot service and handle representation are unchanged.
