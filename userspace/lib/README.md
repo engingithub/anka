@@ -90,3 +90,10 @@ FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
 LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
 file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
 [Runtime gate and usage](../../docs/FILE_TOOLS_RUNTIME.md); laptop guest execution acceptance is pending.
+
+## DR132-R1 directory helpers
+
+Directory helpers live in `include/anka/directory.h` and use existing protected
+file intrinsics. No duplicate file-content library or new compiler opcode is
+introduced. Existing cat/wc work through an explicitly supplied nested file scope.
+[Directory runtime](../../docs/DIRECTORIES_RUNTIME.md); laptop acceptance pending.

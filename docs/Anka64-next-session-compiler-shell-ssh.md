@@ -129,3 +129,13 @@ References for that later review:
 [its security guidance](https://xtermjs.org/docs/guides/security/),
 [flow control](https://xtermjs.org/docs/guides/flowcontrol/), and
 [wterm](https://github.com/vercel-labs/wterm).
+
+## DR132-R1 current handoff
+
+The directory Kleis gate passed on the laptop. [Runtime implementation](DIRECTORIES_RUNTIME.md)
+now includes protected guest tree operations, cycle/contention checks, durable
+namespace recovery and named FS129 files. Run the new directory runtime gate next;
+Rust and actual guest acceptance are pending. The existing HTTP-terminal proposal
+remains the session/UI direction. This packet adds no terminal/rendering subsystem.
+Nano 9.3 is the subsequent compiler target; division/remainder and string literals
+are concrete gaps exposed by the file/directory guest programs.

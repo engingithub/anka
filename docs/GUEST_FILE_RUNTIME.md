@@ -236,3 +236,13 @@ now also compiles and executes guest `cat` and byte/newline `wc`, binding only
 READ|LOOKUP to the retained selected file. See [file tools](FILE_TOOLS_RUNTIME.md)
 for exact output behavior, bounds and the separate laptop runtime gate. The
 bridge, snapshot service and handle representation are unchanged.
+
+## DR132-R1 directory-backed guest files
+
+[Directory runtime](DIRECTORIES_RUNTIME.md) adds a separate explicit binding for
+namespace trees. It reuses the protected file traps and FS129 byte/version service;
+existing single-file bindings keep their semantics. Directory lookup supplies an
+opaque file scope which existing open/read/write/close and unchanged cat/wc can use.
+Only one file or directory binding may be attached to a guest. Exact process
+admission, buffer-kind checks, uncertain outcomes and teardown are preserved.
+The new Rust/runtime acceptance is pending on the laptop.

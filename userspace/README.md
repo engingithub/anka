@@ -226,3 +226,11 @@ FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
 LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
 file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
 [Runtime gate and usage](../docs/FILE_TOOLS_RUNTIME.md); laptop guest execution acceptance is pending.
+
+## DR132-R1 directories
+
+`bin/directory_lifecycle.c` exercises real protected guest tree creation, two files,
+atomic subtree move, cycle refusal, enumeration and retained reads after unlink.
+`include/anka/directory.h` supplies bounded component operations over the existing
+file intrinsics. Existing cat/wc can consume an explicitly resolved nested file.
+[Runtime gate](../docs/DIRECTORIES_RUNTIME.md); Rust/guest acceptance is pending.

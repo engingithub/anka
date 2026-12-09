@@ -22097,3 +22097,44 @@ has its existing 65,536-byte limit. [Runtime details and tests](docs/FILE_TOOLS_
 Eight native behavior tests and six compiler test methods passed here; real guest
 Rust/subprocess acceptance remains for the laptop. General directories and shell
 flows remain next.
+
+
+## DR132 — directory trees before the nano compiler campaign
+
+The developer selected nano 9.3 source compilation as the real compiler target,
+with precise protection exceptions, and directory functionality as the next
+implementation priority. Directory concurrency/contention and tree structure are
+explicit requirements. [DR132](docs/DIRECTORIES.md) supplies the formal packet.
+
+Use object identities for parent links, never string-prefix ancestry. Resolve one
+component under a supplied capability; moving a subtree preserves descendant
+identities. Begin with serialized expected-revision publication and explicit busy/
+stale refusal, not an unbounded queue. Cross-directory moves are atomic, not two
+independent publications. Global revision invalidation is conservative and may
+cause contention; it is not a scalability claim. Fair scheduling and finer-grained
+concurrency are later refinements, while race refusal belongs in this first gate.
+
+Initial rename does not replace an existing destination. Name removal, object
+retirement and payload reclamation are distinct events. Existing file capabilities
+remain governed by FS129 current evidence and pins. No runtime implementation or
+implicit migration of accepted file stores is included in this delivery.
+
+## DR132-R1 implementation after formal acceptance
+
+The developer's full laptop gate passed 197 positive and 197 hostile witnesses,
+plus 39 runner tests. Runtime work now composes a directory catalog with existing
+FS129 byte stores instead of duplicating file content/version logic. Stable IDs
+separate object authority from mutable names. One custodian, expected revisions
+and full candidate-tree validation make cross-directory moves atomic and reject
+self/descendant cycles. Recovery fences old capabilities and cursors.
+
+The initial accounting choice is conservative: reserve the entire per-file FS129
+owner budget before provisioning it. Unlink retains charged tombstones; trusted
+reclamation waits for capabilities, cursors, file handles and I/O pins, records
+deletion intent, verifies removal and only then refunds. General guest deletion
+cannot bypass this path. Existing installed stores are not migrated.
+
+[DR132-R1](docs/DIRECTORIES_RUNTIME.md) contains the guest interface, tests and
+explicit limits. Delivery's 47 Python/native checks passed; Rust and actual guest
+execution are reserved for the laptop. Integer division/remainder and C string
+literals remain concrete compiler priorities for the nano 9.3 target.

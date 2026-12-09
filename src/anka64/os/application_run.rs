@@ -45,7 +45,7 @@ impl Kernel {
                 } else {
                     matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE)
                         || (matches!(w[0],SYS_FILE_REF|SYS_FILE_IO|SYS_FILE_RESULT)
-                            && self.guest_file_binding_current(idx))
+                            && (self.guest_file_binding_current(idx) || self.guest_directory_binding_current(idx)))
                 });
         }
         if idx!=0 {return false;}

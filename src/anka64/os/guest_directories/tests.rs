@@ -1,0 +1,133 @@
+use super::*;
+use crate::anka64::directories_demo::{Lab,namespace};
+use std::sync::{Arc,atomic::{AtomicBool,AtomicU64,Ordering}};
+struct Temp(std::path::PathBuf);
+impl Temp{fn new()->Self{static N:AtomicU64=AtomicU64::new(1);Self(std::env::temp_dir().join(format!("anka-dr132-bridge-{}-{}",std::process::id(),N.fetch_add(1,Ordering::Relaxed))))}}
+impl Drop for Temp{fn drop(&mut self){let _=std::fs::remove_dir_all(&self.0);}}
+struct Policy(Arc<AtomicBool>);
+impl dr::Evidence for Policy{
+ fn authorize(&mut self,s:dr::Scope<'_>)->Verdict{if self.0.load(Ordering::SeqCst){Lab.authorize(s)}else{Verdict::Invalid}}
+ fn file(&mut self,s:ordinary_file::snapshots::Scope<'_>)->Verdict{if self.0.load(Ordering::SeqCst){Lab.file(s)}else{Verdict::Invalid}}
+}
+fn machine()->(Kernel,ProcessKey,Temp,Arc<AtomicBool>){
+ let tmp=Temp::new();let profile=dr::Profile::parse(include_str!("../../../../config/directories.conf"),ordinary_file::snapshots::Profile::parse(include_str!("../../../../config/ordinary-file-snapshots.conf")).unwrap()).unwrap();
+ let store=dr::Store::provision(&tmp.0,namespace(),profile).unwrap();let allowed=Arc::new(AtomicBool::new(true));
+ let mut binding=Binding::new(store,dr::ALL,ordinary_file::READ|ordinary_file::WRITE,Box::new(Policy(allowed.clone())),Vec::new()).unwrap();
+ let mut k=Kernel::new(Fabric::with_application_heap(0x1000000).unwrap());k.enable_heap_service(0x100000).unwrap();
+ let domain=k.fabric.create_domain();let agent=AgentId(k.next_agent);k.next_agent=k.next_agent.checked_add(1).unwrap();k.fabric.register_agent(agent,AgentKind::Cpu(CoreId(0)),domain);
+ let mut core=Anka64Core::new(agent,domain);core.enable_protected_context().unwrap();let key=k.spawn(core);let account=k.compiler_heap_account(key).unwrap();let owner=k.processes[key.slot].core.heap_owner().unwrap();
+ let actor=dr::Actor{caller:ordinary_file::Caller{owner:key.slot as u64+1,incarnation:key.generation as u64+1},executor:owner.context,execution:key.generation as u64+1};
+ let cap=binding.store.root(dr::ALL,actor,&mut binding.evidence).unwrap();let pointer=k.fabric.scoped_pointers.issue_opaque(owner).unwrap();
+ let storage=k.fabric.scoped_pointers.reserve_host_storage(account,65536,k.fabric.scoped_pointers.revision()).unwrap();
+ k.guest_directories=Some(Service{owner,actor,binding,slots:vec![Slot{pointer,resource:Resource::Scope(cap)}],root:pointer,buffer:vec![0;4096],storage,reply:Reply::empty(),staged:None,target:None,expected:None,cursor:None,uncertain:None,file_uncertain:None});
+ (k,key,tmp,allowed)
+}
+fn trap(k:&mut Kernel,key:ProcessKey,n:u64,op:u64,h:Option<ScopedPointer>,b:Option<ScopedPointer>,count:u64) {
+    let c=&mut k.processes[key.slot].core;
+    for i in 0..8 {c.write_register(i,0);}
+    c.write_register(0,n);c.write_register(1,op);c.install_pointer(2,h).unwrap();c.install_pointer(4,b).unwrap();c.write_register(6,count);
+    c.enter_event(EventFrame{return_pc:0,return_privilege:Privilege::User,interrupts_were_enabled:false,cause:EventCause::Syscall});c.halted=true;
+}
+fn call(k:&mut Kernel,key:ProcessKey,n:u64,op:u64,h:Option<ScopedPointer>,b:Option<ScopedPointer>,count:u64)->u64 {
+    trap(k,key,n,op,h,b,count);let(w,t)=k.processes[key.slot].core.protected_syscall_image().unwrap();k.handle_guest_directory(key.slot,w,t);k.processes[key.slot].core.r[0]
+}
+fn reference(k:&mut Kernel,key:ProcessKey,op:u64,p:Option<ScopedPointer>)->Option<ScopedPointer> {
+    call(k,key,26,op,p,None,0);k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap()
+}
+fn allocate(k:&mut Kernel,key:ProcessKey,n:u64)->ScopedPointer {
+    trap(k,key,21,n,None,None,0);let(w,t)=k.processes[key.slot].core.protected_syscall_image().unwrap();k.handle_malloc(key.slot,w,t);
+    k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap().unwrap()
+}
+fn seed(k:&mut Kernel,key:ProcessKey,p:ScopedPointer,b:&[u8]) {let c=&k.processes[key.slot].core;k.fabric.write_heap_bytes(c.heap_owner().unwrap(),c.agent,p,b).unwrap();}
+fn protect_runner_fixture(k:&mut Kernel,key:ProcessKey) {
+    use crate::anka64::pointer_frames::{ValidatedPointerProgram,FrameManifest};
+    let mut a=Asm64::new();a.pframe(0);a.nop();a.punframe();a.nop();a.ret();a.nop();
+    let bytes=a.to_bytes();
+    let program=ValidatedPointerProgram::validate(&bytes,vec![FrameManifest{
+        entry:0,end:bytes.len() as u64,size:16,exits:vec![8],locals:vec![]}]).unwrap();
+    let text=k.fabric.alloc_object("dr132-gate-text",4096,ObjectKind::Memory);
+    let stack=k.fabric.alloc_object("dr132-gate-stack",4096,ObjectKind::Memory);
+    assert!(k.fabric.place_object(text,0x20000));assert!(k.fabric.place_object(stack,0x30000));
+    k.fabric.write_physical(0x20000,&bytes);assert!(k.fabric.seal_object(text));
+    let c=&mut k.processes[key.slot].core;
+    k.fabric.grant(c.domain,text,0,4096,Permissions::RX);
+    k.fabric.grant(c.domain,stack,0,4096,Permissions::RW);
+    c.address_map.add(0,4096,text);c.address_map.add(0x8000,4096,stack);
+    c.admit_pointer_program(&mut k.fabric,program,0,0x8000,0x9000).unwrap();
+    k.application_run=Some(super::super::application_run::ApplicationRunEnvelope{
+        spawned:true,socket:false,last_socket:None});
+}
+fn mkdir(k:&mut Kernel,key:ProcessKey,root:ScopedPointer,name:ScopedPointer){
+    assert_eq!(call(k,key,27,19,Some(root),None,0),0);
+    assert_eq!(call(k,key,27,11,Some(root),Some(name),1),0);
+}
+#[test] fn dr132_guest_buffer_kind_checked_before_namespace_mutation(){
+    let(mut k,key,_t,_)=machine();let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);
+    assert_eq!(call(&mut k,key,27,19,Some(root),None,0),0);
+    let owner=k.processes[key.slot].core.heap_owner().unwrap();let agent=k.processes[key.slot].core.agent;
+    k.fabric.store_heap_pointer_cell(owner,agent,b,Some(root)).unwrap();
+    let before=k.guest_directories.as_ref().unwrap().binding.store.revision().unwrap();
+    assert_eq!(call(&mut k,key,27,11,Some(root),Some(b),1),u64::MAX);
+    assert_eq!(k.guest_directories.as_ref().unwrap().reply.status,1);assert_eq!(k.guest_directories.as_ref().unwrap().binding.store.revision().unwrap(),before);
+    assert_eq!(k.fabric.load_heap_pointer_cell(owner,agent,b).unwrap(),Some(root));
+}
+#[test] fn dr132_guest_lookup_kind_forgery_stale_staging_and_close(){
+    let(mut k,key,_t,_)=machine();let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);seed(&mut k,key,b,b"a");mkdir(&mut k,key,root,b);
+    assert_eq!(call(&mut k,key,27,10,Some(root),Some(b),1),0);let child=reference(&mut k,key,10,Some(root)).unwrap();
+    assert!(k.processes[key.slot].core.syscall_read_span(&k.fabric,child,1).is_err());
+    assert_eq!(call(&mut k,key,27,3,Some(child),None,0),0);assert!(k.fabric.scoped_pointers.opaque_owner(child).is_none());
+    assert_eq!(call(&mut k,key,27,19,Some(child),None,0),u64::MAX);
+    trap(&mut k,key,27,10,Some(root),Some(b),1);let c=&mut k.processes[key.slot].core;assert!(c.event_return().is_some());let words=root.words();c.write_register(2,words[0]);c.write_register(3,words[1]);
+    c.enter_event(EventFrame{return_pc:0,return_privilege:Privilege::User,interrupts_were_enabled:false,cause:EventCause::Syscall});let(w,t)=c.protected_syscall_image().unwrap();k.handle_guest_directory(key.slot,w,t);assert_eq!(k.guest_directories.as_ref().unwrap().reply.status,1);
+}
+#[test] fn dr132_guest_stale_page_denial_and_short_buffer_do_not_disclose(){
+    let(mut k,key,_t,allowed)=machine();let root=reference(&mut k,key,0,None).unwrap();let name=allocate(&mut k,key,256);seed(&mut k,key,name,b"a");mkdir(&mut k,key,root,name);
+    let small=allocate(&mut k,key,16);assert_eq!(call(&mut k,key,27,17,Some(root),None,0),0);
+    assert_eq!(call(&mut k,key,27,18,Some(root),Some(small),168),u64::MAX);
+    seed(&mut k,key,name,&[63;256]);allowed.store(false,Ordering::SeqCst);assert_eq!(call(&mut k,key,27,18,Some(root),Some(name),168),u64::MAX);
+    let c=&k.processes[key.slot].core;let mut got=[0;256];k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,name,&mut got).unwrap();assert_eq!(got,[63;256]);
+    allowed.store(true,Ordering::SeqCst);seed(&mut k,key,name,b"b");mkdir(&mut k,key,root,name);
+    seed(&mut k,key,name,&[63;256]);assert_eq!(call(&mut k,key,27,18,Some(root),Some(name),168),u64::MAX);assert_eq!(k.guest_directories.as_ref().unwrap().reply.status,4);assert_eq!(k.guest_directories.as_ref().unwrap().reply.eof,0);
+    let c=&k.processes[key.slot].core;k.fabric.read_heap_bytes(c.heap_owner().unwrap(),c.agent,name,&mut got).unwrap();assert_eq!(got,[63;256]);
+}
+#[test] fn dr132_guest_outer_dispatch_checks_exact_delegate_and_cleanup(){
+    let(mut k,key,_t,_)=machine();protect_runner_fixture(&mut k,key);
+    trap(&mut k,key,SYS_FILE_REF,0,None,None,0);k.handle_syscall(key.slot);let root=k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap().unwrap();
+    trap(&mut k,key,SYS_FILE_IO,19,Some(root),None,0);assert!(k.application_run_syscall_allowed(key.slot));
+    k.application_run.as_mut().unwrap().socket=true;assert!(!k.application_run_syscall_allowed(key.slot));k.application_run.as_mut().unwrap().socket=false;
+    let owner=k.guest_directories.as_ref().unwrap().owner;k.guest_directories.as_mut().unwrap().owner.context+=1;assert!(!k.application_run_syscall_allowed(key.slot));k.guest_directories.as_mut().unwrap().owner=owner;
+    k.discard_guest_directories_owned_by(owner);assert!(!k.application_run_syscall_allowed(key.slot));assert!(k.fabric.scoped_pointers.opaque_owner(root).is_none());
+}
+struct DenyDisclosure{calls:usize,file:bool}
+impl dr::Evidence for DenyDisclosure{
+    fn authorize(&mut self,s:dr::Scope<'_>)->Verdict{
+        if !self.file && s.action==dr::Action::Create && s.request!=0{self.calls+=1;if self.calls>=3{return Verdict::Invalid}}
+        Lab.authorize(s)
+    }
+    fn file(&mut self,s:ordinary_file::snapshots::Scope<'_>)->Verdict{
+        if self.file && s.action==ordinary_file::snapshots::Action::Write{self.calls+=1;if self.calls>=3{return Verdict::Invalid}}
+        Lab.file(s)
+    }
+}
+#[test] fn dr132_guest_uncertain_namespace_request_is_observed_not_reissued(){
+    let(mut k,key,_t,_)=machine();let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);seed(&mut k,key,b,b"a");
+    call(&mut k,key,27,19,Some(root),None,0);k.guest_directories.as_mut().unwrap().binding.evidence=EvidenceBox(Box::new(DenyDisclosure{calls:0,file:false}));
+    assert_eq!(call(&mut k,key,27,11,Some(root),Some(b),1),u64::MAX);let first=k.guest_directories.as_ref().unwrap().reply;assert_eq!((first.status,first.effect),(7,2));
+    k.guest_directories.as_mut().unwrap().binding.evidence=EvidenceBox(Box::new(Lab));
+    call(&mut k,key,27,19,Some(root),None,0);seed(&mut k,key,b,b"b");
+    assert_eq!(call(&mut k,key,27,11,Some(root),Some(b),1),u64::MAX);assert_eq!(k.guest_directories.as_ref().unwrap().reply.request,first.request);
+    assert_eq!(call(&mut k,key,27,7,Some(root),None,0),0);assert_eq!(k.guest_directories.as_ref().unwrap().reply.effect,1);
+    assert_eq!(k.guest_directories.as_ref().unwrap().binding.store.usage().unwrap().nodes,1);
+    mkdir(&mut k,key,root,b);assert_eq!(k.guest_directories.as_ref().unwrap().binding.store.usage().unwrap().nodes,2);
+}
+#[test] fn dr132_guest_uncertain_file_request_blocks_reissue_until_observed(){
+    let(mut k,key,_t,_)=machine();let root=reference(&mut k,key,0,None).unwrap();let b=allocate(&mut k,key,256);seed(&mut k,key,b,b"f");
+    call(&mut k,key,27,19,Some(root),None,0);assert_eq!(call(&mut k,key,27,12,Some(root),Some(b),1),0);
+    call(&mut k,key,27,10,Some(root),Some(b),1);let scope=reference(&mut k,key,10,Some(root)).unwrap();let file=reference(&mut k,key,2,Some(scope)).unwrap();
+    seed(&mut k,key,b,b"abc");k.guest_directories.as_mut().unwrap().binding.evidence=EvidenceBox(Box::new(DenyDisclosure{calls:0,file:true}));
+    assert_eq!(call(&mut k,key,27,5,Some(file),Some(b),3),u64::MAX);let first=k.guest_directories.as_ref().unwrap().reply;assert_eq!((first.status,first.effect),(7,2));
+    k.guest_directories.as_mut().unwrap().binding.evidence=EvidenceBox(Box::new(Lab));
+    assert_eq!(call(&mut k,key,27,5,Some(file),Some(b),3),u64::MAX);assert_eq!(k.guest_directories.as_ref().unwrap().reply.request,first.request);
+    assert_eq!(call(&mut k,key,27,7,Some(scope),None,0),3);assert_eq!(k.guest_directories.as_ref().unwrap().reply.effect,1);
+    call(&mut k,key,27,3,Some(file),None,0);let reader=reference(&mut k,key,2,Some(scope)).unwrap();assert_eq!(call(&mut k,key,27,4,Some(reader),Some(b),16),3);
+}

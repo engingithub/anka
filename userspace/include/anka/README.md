@@ -90,3 +90,12 @@ FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
 LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
 file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
 [Runtime gate and usage](../../../docs/FILE_TOOLS_RUNTIME.md); laptop guest execution acceptance is pending.
+
+## DR132-R1 directory interface
+
+`directory.h` adds bounded component lookup/create/mkdir/stat/list/move/unlink/rmdir
+helpers over the existing protected file intrinsics. Include `file.h` first;
+refresh the revision before each mutation. Metadata records are plain 168-byte
+records and grant no authority. Opaque file scopes work with existing file I/O.
+[Exact interface and runtime gate](../../../docs/DIRECTORIES_RUNTIME.md). Both
+compiler profiles pass delivery checks; Rust/guest acceptance remains pending.

@@ -1,0 +1,791 @@
+// DR132 positive directory contracts.
+import "anka110_directories_fixtures.kleis"
+
+example "DR132-1: exact bounded component 'a'" {
+    assert(dr_name(d_literal_11()))
+}
+
+example "DR132-2: exact bounded component 'docs'" {
+    assert(dr_name(d_literal_12()))
+}
+
+example "DR132-3: exact bounded component 'abcdefgh'" {
+    assert(dr_name(d_literal_13()))
+}
+
+example "DR132-4: exact bounded component 'a.b'" {
+    assert(dr_name(d_literal_14()))
+}
+
+example "DR132-5: exact bounded component b'a\\b'" {
+    assert(dr_name(d_literal_15()))
+}
+
+example "DR132-6: exact bounded component b'\xff'" {
+    assert(dr_name(d_literal_16()))
+}
+
+example "DR132-7: refuse component b''" {
+    assert(¬dr_name(d_literal_17()))
+}
+
+example "DR132-8: refuse component b'.'" {
+    assert(¬dr_name(d_literal_18()))
+}
+
+example "DR132-9: refuse component b'..'" {
+    assert(¬dr_name(d_literal_19()))
+}
+
+example "DR132-10: refuse component b'/a'" {
+    assert(¬dr_name(d_literal_20()))
+}
+
+example "DR132-11: refuse component b'a/b'" {
+    assert(¬dr_name(d_literal_21()))
+}
+
+example "DR132-12: refuse component b'a\x00b'" {
+    assert(¬dr_name(d_literal_22()))
+}
+
+example "DR132-13: refuse overlong component" {
+    assert(¬dr_name(DRName(of_u(1),of_u(9))))
+}
+
+example "DR132-14: refuse hidden suffix" {
+    assert(¬dr_name(DRName(of_u(353),of_u(1))))
+}
+
+example "DR132-15: valid namespace d_empty()" {
+    assert(dr_shape(d_empty()))
+}
+
+example "DR132-16: valid namespace d_one()" {
+    assert(dr_shape(d_one()))
+}
+
+example "DR132-17: valid namespace d_two()" {
+    assert(dr_shape(d_two()))
+}
+
+example "DR132-18: valid namespace d_full()" {
+    assert(dr_shape(d_full()))
+}
+
+example "DR132-19: duplicate name rejected" {
+    assert(¬dr_shape(d_literal_23()))
+}
+
+example "DR132-20: duplicate identity rejected" {
+    assert(¬dr_shape(d_literal_24()))
+}
+
+example "DR132-21: wrong ledger rejected" {
+    assert(¬dr_shape(d_literal_25()))
+}
+
+example "DR132-22: cycles rejected" {
+    assert(¬dr_shape(d_literal_26()))
+}
+
+example "DR132-23: valid directory capability" {
+    assert(dr_access(d_full(),d_cap(),d_actor(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-24: refuse owner" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_27(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-25: refuse incarnation" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_28(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-26: refuse executor" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_29(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-27: refuse execution" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_30(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-28: refuse session" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_31(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-29: refuse policy" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_32(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-30: refuse expired" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_33(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-31: refuse invalid evidence" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_34(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-32: refuse no delegation" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_35(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-33: refuse wrong directory" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_36(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-34: refuse no rights" {
+    assert(¬dr_access(d_full(),d_cap(),d_bad_actor_37(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-35: raw scalar refusal" {
+    assert(¬dr_access(d_full(),d_cap(),d_actor(),GFScalar(of_u(500)),of_u(1),of_yes()))
+}
+
+example "DR132-36: forged tag refusal" {
+    assert(¬dr_access(d_full(),d_cap(),d_actor(),d_value(),of_u(1),of_no()))
+}
+
+example "DR132-37: different carrier refusal" {
+    assert(¬dr_access(d_full(),d_cap(),d_actor(),GFOpaque(CPPointer(cf_id(900),of_u(1),of_u(0),of_u(16),of_u(0),of_u(1))),of_u(1),of_yes()))
+}
+
+example "DR132-38: file is not directory refusal" {
+    assert(¬dr_access(d_full(),d_file_cap(),d_actor(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-39: lookup exact first file" {
+    assert(dr_lookup(d_full(),d_cap(),d_actor(),d_value(),d_literal_39(),of_u(1),of_yes())=DRFound(d_literal_40()))
+}
+
+example "DR132-40: lookup missing component" {
+    assert(dr_lookup(d_full(),d_cap(),d_actor(),d_value(),d_literal_41(),of_u(1),of_yes())=DRMissing)
+}
+
+example "DR132-41: metadata authorized separately" {
+    assert(dr_lookup(d_full(),d_cap(),d_actor(),d_value(),d_literal_42(),of_u(5),of_yes())=DRFound(d_literal_43()))
+}
+
+example "DR132-42: lookup alone cannot stat" {
+    assert(dr_lookup(d_full(),d_lookup_only(),d_actor(),d_value(),d_literal_45(),of_u(5),of_yes())=DRDenied)
+}
+
+example "DR132-43: denied is not absence" {
+    assert(dr_lookup(d_full(),d_cap(),d_actor(),d_value(),d_literal_46(),of_u(1),of_no())=DRDenied)
+}
+
+example "DR132-44: no implicit parent resolution" {
+    assert(dr_lookup(d_full(),d_cap(),d_actor(),d_value(),d_literal_47(),of_u(1),of_yes())=DRDenied)
+}
+
+example "DR132-45: child lookup uses selected directory" {
+    assert(dr_lookup(d_full(),d_child_cap(),d_child_actor(),d_child_value(),d_literal_48(),of_u(1),of_yes())=DRFound(d_literal_49()))
+}
+
+example "DR132-46: child cannot lookup root sibling" {
+    assert(dr_lookup(d_full(),d_child_cap(),d_child_actor(),d_child_value(),d_literal_50(),of_u(1),of_yes())=DRMissing)
+}
+
+example "DR132-47: file reference cannot become directory" {
+    assert(dr_lookup(d_full(),d_file_cap2(),d_actor(),d_value(),d_literal_52(),of_u(1),of_yes())=DRDenied)
+}
+
+example "DR132-48: attenuation preserves identity" {
+    assert(dr_attenuate(d_cap(),d_lookup_only()))
+}
+
+example "DR132-49: attenuation cannot amplify" {
+    assert(¬dr_attenuate(d_lookup_only(),d_cap()))
+}
+
+example "DR132-50: descent needs current child grant" {
+    assert(dr_descend(d_full(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_53(),of_yes()))
+}
+
+example "DR132-51: descent cannot treat file as directory" {
+    assert(¬dr_descend(d_full(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_54(),of_yes()))
+}
+
+example "DR132-52: descent cannot bypass child expiry" {
+    assert(¬dr_descend(d_full(),d_cap(),d_child_cap(),d_actor(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(30),of_u(30),A109Valid),of_u(20),of_u(1),of_yes()),d_value(),d_child_value(),d_literal_55(),of_yes()))
+}
+
+example "DR132-53: create admission" {
+    assert(dr_can_mutate(d_empty(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_57(),of_yes()))
+}
+
+example "DR132-54: create exact state" {
+    assert(dr_same(dr_candidate(d_empty(),d_literal_56()),d_one()))
+}
+
+example "DR132-55: mkdir admission" {
+    assert(dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_59(),of_yes()))
+}
+
+example "DR132-56: mkdir exact state" {
+    assert(dr_same(dr_candidate(d_one(),d_literal_58()),d_two()))
+}
+
+example "DR132-57: child file creation" {
+    assert(dr_can_mutate(d_two(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_61(),of_yes()))
+}
+
+example "DR132-58: child create exact state" {
+    assert(dr_same(dr_candidate(d_two(),d_literal_60()),d_full()))
+}
+
+example "DR132-59: create rejects duplicate name" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_62(),of_yes()))
+}
+
+example "DR132-60: create rejects occupied slot" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_63(),of_yes()))
+}
+
+example "DR132-61: create rejects invalid slot" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_64(),of_yes()))
+}
+
+example "DR132-62: create rejects stale revision" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_65(),of_yes()))
+}
+
+example "DR132-63: create rejects replayed serial" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_66(),of_yes()))
+}
+
+example "DR132-64: create rejects skipped serial" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_67(),of_yes()))
+}
+
+example "DR132-65: create rejects parent substitution" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_68(),of_yes()))
+}
+
+example "DR132-66: create rejects path traversal" {
+    assert(¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_69(),of_yes()))
+}
+
+example "DR132-67: create rejects quota" {
+    assert(¬dr_can_mutate(d_literal_70(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_71(),of_yes()))
+}
+
+example "DR132-68: create rejects work" {
+    assert(¬dr_can_mutate(d_literal_72(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_73(),of_yes()))
+}
+
+example "DR132-69: create rejects request overflow" {
+    assert(¬dr_can_mutate(d_literal_74(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_75(),of_yes()))
+}
+
+example "DR132-70: create rejects identity overflow" {
+    assert(¬dr_can_mutate(d_literal_76(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_77(),of_yes()))
+}
+
+example "DR132-71: create rejects revision overflow" {
+    assert(¬dr_can_mutate(d_literal_78(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_79(),of_yes()))
+}
+
+example "DR132-72: create rejects unsettled mutation" {
+    assert(¬dr_can_mutate(d_literal_80(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_81(),of_yes()))
+}
+
+example "DR132-73: create needs creation right" {
+    assert(¬dr_can_mutate(d_empty(),d_cap(),d_lookup_only(),d_actor(),d_actor(),d_value(),d_value(),d_literal_82(),of_yes()))
+}
+
+example "DR132-74: different executor cannot supply destination authority" {
+    assert(¬dr_can_mutate(d_two(),d_cap(),d_child_cap(),d_actor(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Valid),of_u(99),of_u(1),of_yes()),d_value(),d_child_value(),d_literal_83(),of_yes()))
+}
+
+example "DR132-75: cross directory rename admission" {
+    assert(dr_can_mutate(d_full(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_86(),of_yes()))
+}
+
+example "DR132-76: rename preserves identity and charge" {
+    assert(dr_same(dr_candidate(d_full(),d_literal_84()),d_literal_85()))
+}
+
+example "DR132-77: old name absent after rename" {
+    assert(dr_lookup(d_literal_85(),d_cap(),d_actor(),d_value(),d_literal_87(),of_u(1),of_yes())=DRMissing)
+}
+
+example "DR132-78: renamed child resolves same object" {
+    assert(dr_lookup(d_literal_85(),d_child_cap(),d_child_actor(),d_child_value(),d_literal_88(),of_u(1),of_yes())=DRFound(d_literal_89()))
+}
+
+example "DR132-79: rename never overwrites existing name" {
+    assert(¬dr_can_mutate(d_full(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_90(),of_yes()))
+}
+
+example "DR132-80: rename cannot move directory beneath itself" {
+    assert(¬dr_can_mutate(d_full(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_91(),of_yes()))
+}
+
+example "DR132-81: rename needs source right" {
+    assert(¬dr_can_mutate(d_full(),d_lookup_only(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_92(),of_yes()))
+}
+
+example "DR132-82: unlink admission" {
+    assert(dr_can_mutate(d_full(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_95(),of_yes()))
+}
+
+example "DR132-83: unlink retains object metadata and charge" {
+    assert(dr_same(dr_candidate(d_full(),d_literal_93()),d_literal_94()))
+}
+
+example "DR132-84: unlinked name cannot be reopened by lookup" {
+    assert(dr_lookup(d_literal_94(),d_cap(),d_actor(),d_value(),d_literal_96(),of_u(1),of_yes())=DRMissing)
+}
+
+example "DR132-85: unlink cannot delete directory" {
+    assert(¬dr_can_mutate(d_full(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_97(),of_yes()))
+}
+
+example "DR132-86: rmdir rejects nonempty directory" {
+    assert(¬dr_can_mutate(d_full(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_98(),of_yes()))
+}
+
+example "DR132-87: rmdir accepts empty directory" {
+    assert(dr_can_mutate(d_two(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_99(),of_yes()))
+}
+
+example "DR132-88: root cannot be removed by invented slot" {
+    assert(¬dr_can_mutate(d_full(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_100(),of_yes()))
+}
+
+example "DR132-89: unlinked tombstone not reusable before retirement" {
+    assert(¬dr_can_mutate(d_literal_94(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_101(),of_yes()))
+}
+
+example "DR132-90: begin reserves exact candidate" {
+    assert(dr_begin(d_empty(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_56(),of_yes())=d_literal_103())
+}
+
+example "DR132-91: reservation remains valid" {
+    assert(dr_shape(d_literal_102()))
+}
+
+example "DR132-92: pending has no new public entry" {
+    assert(do_id(ds_n0(dr_state(d_literal_103())))=of_u(0))
+}
+
+example "DR132-93: pending lookup is blocked" {
+    assert(dr_lookup(d_literal_102(),d_cap(),d_actor(),d_value(),d_literal_104(),of_u(1),of_yes())=DRDenied)
+}
+
+example "DR132-94: pending cannot admit another mutation" {
+    assert(¬dr_can_mutate(d_literal_102(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_105(),of_yes()))
+}
+
+example "DR132-95: publication checks current authority" {
+    assert(dr_publish_gate(d_literal_103(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),of_yes()))
+}
+
+example "DR132-96: revocation before publication refuses commit" {
+    assert(¬dr_publish_gate(d_literal_103(),d_cap(),d_cap(),FSActor(OFContext(of_u(1),of_u(2),of_u(1),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),FSActor(OFContext(of_u(1),of_u(2),of_u(1),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),d_value(),d_value(),of_yes()))
+}
+
+example "DR132-97: exact durable receipt accepted" {
+    assert(dr_receipt(d_literal_103(),d_literal_106(),of_yes()))
+}
+
+example "DR132-98: settlement marks committed" {
+    assert(dj_phase(dr_settle(d_literal_103(),d_literal_106(),of_yes()))=DRCommitted)
+}
+
+example "DR132-99: committed exposes complete candidate" {
+    assert(dr_same(dr_state(d_literal_107()),d_one()))
+}
+
+example "DR132-100: no effect refunds reservation but consumes IDs and work" {
+    assert(dr_same(dr_state(d_literal_108()),d_literal_109()))
+}
+
+example "DR132-101: abort receipt settles only recorded request" {
+    assert(dj_phase(dr_settle(d_literal_103(),d_literal_110(),of_yes()))=DRAborted)
+}
+
+example "DR132-102: receipt rejects session" {
+    assert(¬dr_receipt(d_literal_103(),d_literal_111(),of_yes()))
+}
+
+example "DR132-103: receipt rejects serial" {
+    assert(¬dr_receipt(d_literal_103(),d_literal_112(),of_yes()))
+}
+
+example "DR132-104: receipt rejects request name" {
+    assert(¬dr_receipt(d_literal_103(),d_literal_113(),of_yes()))
+}
+
+example "DR132-105: receipt rejects actor" {
+    assert(¬dr_receipt(d_literal_103(),d_literal_114(),of_yes()))
+}
+
+example "DR132-106: receipt rejects candidate" {
+    assert(¬dr_receipt(d_literal_103(),d_literal_115(),of_yes()))
+}
+
+example "DR132-107: receipt rejects unknown effect" {
+    assert(¬dr_receipt(d_literal_103(),d_literal_116(),of_yes()))
+}
+
+example "DR132-108: unverified receipt cannot settle" {
+    assert(dr_journal_same(dr_settle(d_literal_103(),d_literal_106(),of_no()),d_literal_103()))
+}
+
+example "DR132-109: committed receipt cannot be replayed" {
+    assert(¬dr_receipt(d_literal_107(),d_literal_106(),of_yes()))
+}
+
+example "DR132-110: restart refused while outcome unknown" {
+    assert(dr_same(dr_restart(d_literal_102(),of_yes(),of_yes()),d_literal_102()))
+}
+
+example "DR132-111: restart preserves names identities and ledger" {
+    assert(dr_same(dr_restart(d_full(),of_yes(),of_yes()),d_literal_117()))
+}
+
+example "DR132-112: old capability fenced after restart" {
+    assert(¬dr_access(d_literal_117(),d_cap(),d_actor(),d_value(),of_u(1),of_yes()))
+}
+
+example "DR132-113: restart requires validated durable state" {
+    assert(dr_same(dr_restart(d_full(),of_no(),of_yes()),d_full()))
+}
+
+example "DR132-114: restart requires quiescence" {
+    assert(dr_same(dr_restart(d_full(),of_yes(),of_no()),d_full()))
+}
+
+example "DR132-115: enumeration returns first exact entry" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes()))=d_literal_119())
+}
+
+example "DR132-116: enumeration advances bounded cursor" {
+    assert(dc_next(de_next(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes())))=of_u(1))
+}
+
+example "DR132-117: one entry page is bounded despite large request" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(999),of_yes(),of_yes()))=d_literal_120())
+}
+
+example "DR132-118: second root entry is directory" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_121(),d_buffer(),of_u(1),of_yes(),of_yes()))=d_literal_123())
+}
+
+example "DR132-119: enum skips entries belonging to other directories" {
+    assert(de_eof(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_122(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-120: enum EOF discloses no record" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_122(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-121: enum refuses zero capacity" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(0),of_yes(),of_yes())))
+}
+
+example "DR132-122: enum refusal discloses nothing zero capacity" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(0),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-123: enum refuses stale cursor" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_124(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-124: enum refusal discloses nothing stale cursor" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_124(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-125: enum refuses wrong session" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_125(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-126: enum refusal discloses nothing wrong session" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_125(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-127: enum refuses wrong cap" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_126(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-128: enum refusal discloses nothing wrong cap" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_126(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-129: enum refuses bad index" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_127(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-130: enum refusal discloses nothing bad index" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_127(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-131: enum refuses no custody" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_no())))
+}
+
+example "DR132-132: enum refusal discloses nothing no custody" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_no()))=dr_empty())
+}
+
+example "DR132-133: enum refuses pointer cells" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_pointer_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-134: enum refusal discloses nothing pointer cells" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_pointer_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-135: enum refuses short buffer" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_short_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-136: enum refusal discloses nothing short buffer" {
+    assert(de_node(dr_page(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_short_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-137: enum refuses missing enum right" {
+    assert(¬de_ok(dr_page(d_full(),d_lookup_only(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-138: enum refusal discloses nothing missing enum right" {
+    assert(de_node(dr_page(d_full(),d_lookup_only(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-139: enum refuses revoked" {
+    assert(¬de_ok(dr_page(d_full(),d_cap(),FSActor(OFContext(of_u(1),of_u(2),of_u(1),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-140: enum refusal discloses nothing revoked" {
+    assert(de_node(dr_page(d_full(),d_cap(),FSActor(OFContext(of_u(1),of_u(2),of_u(1),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes()))=dr_empty())
+}
+
+example "DR132-141: mutation invalidates prior cursor" {
+    assert(¬de_ok(dr_page(d_literal_85(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes())))
+}
+
+example "DR132-142: read consumes one work unit" {
+    assert(ds_work(dl_state(dr_lookup_step(d_full(),d_cap(),d_actor(),d_value(),d_literal_130(),of_u(1),of_yes())))=of_u(96))
+}
+
+example "DR132-143: enum consumes one work unit" {
+    assert(ds_work(dx_state(dr_page_step(d_full(),d_cap(),d_actor(),d_value(),d_literal_118(),d_buffer(),of_u(1),of_yes(),of_yes())))=of_u(96))
+}
+
+example "DR132-144: unlink preserves an already authorized FS129 snapshot read" {
+    assert(dr_retained_read(d_literal_94(),d_literal_134(),d_backend_sf_reader_a(),d_child_actor(),FSToken(of_u(0),of_u(1),of_u(12)),of_yes()))
+}
+
+example "DR132-145: retained snapshot still needs current file authority" {
+    assert(¬dr_retained_read(d_literal_94(),d_literal_134(),d_backend_sf_reader_a(),FSActor(OFContext(of_u(1),of_u(2),of_u(3),of_u(10),of_u(11),of_u(12),of_u(9),of_u(63),of_u(20),of_u(30),A109Invalid),of_u(20),of_u(1),of_yes()),FSToken(of_u(0),of_u(1),of_u(12)),of_yes()))
+}
+
+example "DR132-146: wrong file identity cannot be substituted" {
+    assert(¬dr_retained_read(d_literal_94(),d_literal_135(),d_backend_sf_reader_a(),d_child_actor(),FSToken(of_u(0),of_u(1),of_u(12)),of_yes()))
+}
+
+example "DR132-147: file metadata retires after physical deletion and no pins" {
+    assert(dr_same(dr_retire(d_literal_94(),of_u(0),d_backend_sf_initial(),of_yes(),of_yes()),d_literal_136()))
+}
+
+example "DR132-148: live handle blocks retirement" {
+    assert(¬dr_retire_ok(d_literal_94(),of_u(0),d_backend_sf_reader_a(),of_yes(),of_yes()))
+}
+
+example "DR132-149: inflight read blocks retirement" {
+    assert(¬dr_retire_ok(d_literal_94(),of_u(0),d_backend_sf_read_inflight(),of_yes(),of_yes()))
+}
+
+example "DR132-150: missing delete receipt retains charge" {
+    assert(dr_same(dr_retire(d_literal_94(),of_u(0),d_backend_sf_initial(),of_yes(),of_no()),d_literal_94()))
+}
+
+example "DR132-151: unverified delete retains charge" {
+    assert(dr_same(dr_retire(d_literal_94(),of_u(0),d_backend_sf_initial(),of_no(),of_yes()),d_literal_94()))
+}
+
+example "DR132-152: linked file cannot be retired" {
+    assert(¬dr_retire_ok(d_full(),of_u(0),d_backend_sf_initial(),of_yes(),of_yes()))
+}
+
+example "DR132-153: metadata refund cannot happen twice" {
+    assert(dr_same(dr_retire(d_literal_136(),of_u(0),d_backend_sf_initial(),of_yes(),of_yes()),d_literal_136()))
+}
+
+example "DR132-154: retired slot can accept a fresh identity" {
+    assert(dr_can_mutate(d_literal_136(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_137(),of_yes()))
+}
+
+example "DR132-155: recreated name has a different object identity" {
+    assert(dr_same(dr_candidate(d_literal_136(),d_literal_138()),d_literal_139()))
+}
+
+example "DR132-156: rmdir tombstone preserves identity until retirement" {
+    assert(dr_same(dr_candidate(d_two(),d_literal_141()),d_literal_140()))
+}
+
+example "DR132-157: removed directory capability refuses lookup" {
+    assert(¬dr_access(d_literal_140(),d_child_cap(),d_child_actor(),d_child_value(),of_u(1),of_yes()))
+}
+
+example "DR132-158: directory metadata retirement refunds once" {
+    assert(dr_same(dr_retire_directory(d_literal_140(),of_u(1),of_u(0),of_u(0),of_yes(),of_yes()),d_literal_142()))
+}
+
+example "DR132-159: open directory reference blocks retirement" {
+    assert(dr_same(dr_retire_directory(d_literal_140(),of_u(1),of_u(1),of_u(0),of_yes(),of_yes()),d_literal_140()))
+}
+
+example "DR132-160: inflight enumeration blocks retirement" {
+    assert(dr_same(dr_retire_directory(d_literal_140(),of_u(1),of_u(0),of_u(1),of_yes(),of_yes()),d_literal_140()))
+}
+
+example "DR132-161: directory refund cannot happen twice" {
+    assert(dr_same(dr_retire_directory(d_literal_142(),of_u(1),of_u(0),of_u(0),of_yes(),of_yes()),d_literal_142()))
+}
+
+example "DR132-162: corrupt recovered ledger is rejected" {
+    assert(dr_same(dr_restart(d_literal_143(),of_yes(),of_yes()),d_literal_144()))
+}
+
+example "DR132-163: all zero length names are invalid" {
+    assert(∀ w : BitVec64 . ¬dr_name(DRName(w,of_u(0))))
+}
+
+example "DR132-164: no scalar can impersonate an opaque directory capability" {
+    assert(∀ bits : BitVec64 . ¬dr_access(d_full(),d_cap(),d_actor(),GFScalar(bits),of_u(1),of_yes()))
+}
+
+example "DR132-165: well formed after rename" {
+    assert(dr_shape(d_literal_145()))
+}
+
+example "DR132-166: well formed after unlink" {
+    assert(dr_shape(d_literal_146()))
+}
+
+example "DR132-167: well formed after file retirement" {
+    assert(dr_shape(d_literal_147()))
+}
+
+example "DR132-168: well formed after recreate" {
+    assert(dr_shape(d_literal_148()))
+}
+
+example "DR132-169: well formed after directory removal" {
+    assert(dr_shape(d_literal_149()))
+}
+
+example "DR132-170: well formed after abort" {
+    assert(dr_shape(d_literal_150()))
+}
+
+example "DR132-171: well formed after restart" {
+    assert(dr_shape(d_literal_151()))
+}
+
+example "DR132-172: corrupt namespace cannot disclose entries" {
+    assert(dr_lookup(d_literal_152(),d_cap(),d_actor(),d_value(),d_literal_153(),of_u(1),of_yes())=DRDenied)
+}
+
+example "DR132-173: aborted request number cannot be retried" {
+    assert(¬dr_can_mutate(d_literal_109(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_154(),of_yes()))
+}
+
+example "DR132-174: create after abort consumes a fresh identity" {
+    assert(dr_can_mutate(d_literal_109(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_155(),of_yes()))
+}
+
+example "DR132-175: old allocated identity not reused after abort" {
+    assert(do_id(dr_new_node(d_literal_109(),d_literal_156()))=of_u(3))
+}
+
+example "DR132-176: competing same-name creates cannot both publish" {
+    assert(dr_can_mutate(d_empty(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_157(),of_yes()) ∧ dr_can_mutate(d_empty(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_158(),of_yes()) ∧ ¬dr_can_mutate(d_one(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_159(),of_yes()))
+}
+
+example "DR132-177: even unrelated directory changes require a fresh namespace revision" {
+    assert(¬dr_can_mutate(d_full(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_160(),of_yes()))
+}
+
+example "DR132-178: rename winning makes concurrent unlink stale" {
+    assert(¬dr_can_mutate(d_literal_85(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_161(),of_yes()))
+}
+
+example "DR132-179: unlink winning makes concurrent rename stale" {
+    assert(¬dr_can_mutate(d_literal_94(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_162(),of_yes()))
+}
+
+example "DR132-180: busy admission does not add a queue entry or another reservation" {
+    assert(dr_journal_same(dr_begin(d_literal_102(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_163(),of_yes()),d_literal_164()))
+}
+
+example "DR132-181: known abort still fences stale concurrent work" {
+    assert(¬dr_can_mutate(d_literal_109(),d_cap(),d_cap(),d_actor(),d_actor(),d_value(),d_value(),d_literal_165(),of_yes()))
+}
+
+example "DR132-182: move a complete subtree under a sibling directory" {
+    assert(dr_can_mutate(d_literal_166(),d_cap(),d_left_cap(),d_actor(),d_left_actor(),d_value(),d_left_value(),d_literal_171(),of_yes()))
+}
+
+example "DR132-183: subtree move changes only its root entry" {
+    assert(dr_same(dr_candidate(d_literal_166(),d_literal_172()),d_literal_170()))
+}
+
+example "DR132-184: subtree move preserves descendant identity and parent" {
+    assert(dr_node(d_literal_170(),of_u(2))=d_literal_173())
+}
+
+example "DR132-185: moved tree remains acyclic and well formed" {
+    assert(dr_shape(d_literal_170()))
+}
+
+example "DR132-186: cannot move ancestor under its descendant" {
+    assert(¬dr_can_mutate(d_literal_170(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_174(),of_yes()))
+}
+
+example "DR132-187: existing subtree capability remains object-bound after move" {
+    assert(dr_access(d_literal_170(),d_child_cap(),d_child_actor(),d_child_value(),of_u(1),of_yes()))
+}
+
+example "DR132-188: old root path disappears after subtree move" {
+    assert(dr_lookup(d_literal_170(),d_cap(),d_actor(),d_value(),d_literal_175(),of_u(1),of_yes())=DRMissing)
+}
+
+example "DR132-189: new parent resolves moved subtree identity" {
+    assert(dr_lookup(d_literal_170(),d_left_cap(),d_left_actor(),d_left_value(),d_literal_176(),of_u(1),of_yes())=DRFound(d_literal_177()))
+}
+
+example "DR132-190: two-directory cycle rejected on recovery" {
+    assert(¬dr_shape(d_literal_178()))
+}
+
+example "DR132-191: three-directory cycle rejected on recovery" {
+    assert(¬dr_shape(d_literal_179()))
+}
+
+example "DR132-192: three-level tree is valid" {
+    assert(dr_shape(d_literal_180()))
+}
+
+example "DR132-193: cannot move ancestor under grandchild" {
+    assert(¬dr_can_mutate(d_literal_180(),d_cap(),d_deep_cap(),d_actor(),d_deep_actor(),d_value(),d_deep_value(),d_literal_184(),of_yes()))
+}
+
+example "DR132-194: opposing sibling moves individually admissible at same revision" {
+    assert(dr_can_mutate(d_literal_166(),d_cap(),d_left_cap(),d_actor(),d_left_actor(),d_value(),d_left_value(),d_literal_185(),of_yes()) ∧ dr_can_mutate(d_literal_166(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_186(),of_yes()))
+}
+
+example "DR132-195: first sibling move fences opposing stale request" {
+    assert(¬dr_can_mutate(d_literal_170(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_187(),of_yes()))
+}
+
+example "DR132-196: fresh opposing retry rejected because winner changed ancestry" {
+    assert(¬dr_can_mutate(d_literal_170(),d_cap(),d_child_cap(),d_actor(),d_child_actor(),d_value(),d_child_value(),d_literal_188(),of_yes()))
+}
+
+example "DR132-197: opposite winner also rejects fresh cycle-producing retry" {
+    assert(¬dr_can_mutate(d_literal_189(),d_cap(),d_left_cap(),d_actor(),d_left_actor(),d_value(),d_left_value(),d_literal_190(),of_yes()))
+}
+

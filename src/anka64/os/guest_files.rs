@@ -33,7 +33,7 @@ pub(super) struct Service {
 }
 impl Kernel {
     pub(crate) fn bind_guest_files(&mut self,key:ProcessKey,binding:Binding)->Result<(),HeapError> {
-        if self.guest_files.is_some() {return Err(HeapError::Busy)}
+        if self.guest_files.is_some() || self.guest_directories.is_some() {return Err(HeapError::Busy)}
         let core=&self.processes.get(key.slot).ok_or(HeapError::Owner)?.core;
         let owner=CurrentHeapProcess::from_processes(&self.processes,key).ok_or(HeapError::Owner)?.owner();
         if !core.protected_application() || core.heap_owner()?!=owner {return Err(HeapError::Owner)}

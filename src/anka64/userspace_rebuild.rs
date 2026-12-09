@@ -45,6 +45,10 @@ pub struct RebuiltApplication {
     compiler_artifacts: Option<RebuildArtifactStore>,
 }
 impl RebuiltApplication {
+    pub(crate) fn run_with_directories(&mut self,authority:Option<&DeveloperExecutionAuthority>,binding:super::os::guest_directories::Binding)->Result<DevelopmentRunReport,DevelopmentRunError>{
+        super::dev_runner::run_c_application_with_directories(&self.registry,authority,&mut self.fabric,&mut self.placement,binding)
+    }
+
     pub(crate) fn run_with_files(&mut self,authority:Option<&DeveloperExecutionAuthority>,
         binding:super::os::guest_files::Binding)->Result<DevelopmentRunReport,DevelopmentRunError> {
         super::dev_runner::run_c_application_with_files(&self.registry,authority,&mut self.fabric,&mut self.placement,binding)

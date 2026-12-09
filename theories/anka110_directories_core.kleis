@@ -1,0 +1,284 @@
+// DR132: bounded capability-relative directory namespace. No axioms.
+// Three object slots and eight-byte component names are proof geometry.
+// Import the existing opaque-carrier, actor, buffer and snapshot predicates.
+import "anka110_guest_files_core.kleis"
+data DRKind = DRFile | DRDirectory
+data DROp = DRCreateFile | DRMkdir | DRRename | DRUnlink | DRRmdir
+data DRPhase = DRRejected | DRPending | DRCommitted | DRAborted
+
+data DRName = DRName(bytes : BitVec64, length : BitVec64)
+
+define dn_bytes(x : DRName) : BitVec64 = match x { DRName(bytes,length) => bytes }
+
+define dn_length(x : DRName) : BitVec64 = match x { DRName(bytes,length) => length }
+
+data DRNode = DRNode(id : BitVec64, generation : BitVec64, parent : BitVec64, name : DRName, kind : DRKind, linked : Bool)
+
+define do_id(x : DRNode) : BitVec64 = match x { DRNode(id,generation,parent,name,kind,linked) => id }
+
+define do_generation(x : DRNode) : BitVec64 = match x { DRNode(id,generation,parent,name,kind,linked) => generation }
+
+define do_parent(x : DRNode) : BitVec64 = match x { DRNode(id,generation,parent,name,kind,linked) => parent }
+
+define do_name(x : DRNode) : DRName = match x { DRNode(id,generation,parent,name,kind,linked) => name }
+
+define do_kind(x : DRNode) : DRKind = match x { DRNode(id,generation,parent,name,kind,linked) => kind }
+
+define do_linked(x : DRNode) : Bool = match x { DRNode(id,generation,parent,name,kind,linked) => linked }
+
+data DRState = DRState(root : OFFile, n0 : DRNode, n1 : DRNode, n2 : DRNode, revision : BitVec64, session : BitVec64, high : BitVec64, serial : BitVec64, work : BitVec64, used : BitVec64, limit : BitVec64, reserved : BitVec64, blocked : Bool)
+
+define ds_root(x : DRState) : OFFile = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => root }
+
+define ds_n0(x : DRState) : DRNode = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => n0 }
+
+define ds_n1(x : DRState) : DRNode = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => n1 }
+
+define ds_n2(x : DRState) : DRNode = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => n2 }
+
+define ds_revision(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => revision }
+
+define ds_session(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => session }
+
+define ds_high(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => high }
+
+define ds_serial(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => serial }
+
+define ds_work(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => work }
+
+define ds_used(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => used }
+
+define ds_limit(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => limit }
+
+define ds_reserved(x : DRState) : BitVec64 = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => reserved }
+
+define ds_blocked(x : DRState) : Bool = match x { DRState(root,n0,n1,n2,revision,session,high,serial,work,used,limit,reserved,blocked) => blocked }
+
+data DRRequest = DRRequest(op : DROp, slot : BitVec64, parent : BitVec64, name : DRName, expected : BitVec64, serial : BitVec64)
+
+define dq_op(x : DRRequest) : DROp = match x { DRRequest(op,slot,parent,name,expected,serial) => op }
+
+define dq_slot(x : DRRequest) : BitVec64 = match x { DRRequest(op,slot,parent,name,expected,serial) => slot }
+
+define dq_parent(x : DRRequest) : BitVec64 = match x { DRRequest(op,slot,parent,name,expected,serial) => parent }
+
+define dq_name(x : DRRequest) : DRName = match x { DRRequest(op,slot,parent,name,expected,serial) => name }
+
+define dq_expected(x : DRRequest) : BitVec64 = match x { DRRequest(op,slot,parent,name,expected,serial) => expected }
+
+define dq_serial(x : DRRequest) : BitVec64 = match x { DRRequest(op,slot,parent,name,expected,serial) => serial }
+
+data DRJournal = DRJournal(old : DRState, reserved : DRState, candidate : DRState, request : DRRequest, actor : FSActor, phase : DRPhase)
+
+define dj_old(x : DRJournal) : DRState = match x { DRJournal(old,reserved,candidate,request,actor,phase) => old }
+
+define dj_reserved(x : DRJournal) : DRState = match x { DRJournal(old,reserved,candidate,request,actor,phase) => reserved }
+
+define dj_candidate(x : DRJournal) : DRState = match x { DRJournal(old,reserved,candidate,request,actor,phase) => candidate }
+
+define dj_request(x : DRJournal) : DRRequest = match x { DRJournal(old,reserved,candidate,request,actor,phase) => request }
+
+define dj_actor(x : DRJournal) : FSActor = match x { DRJournal(old,reserved,candidate,request,actor,phase) => actor }
+
+define dj_phase(x : DRJournal) : DRPhase = match x { DRJournal(old,reserved,candidate,request,actor,phase) => phase }
+
+data DRReceipt = DRReceipt(session : BitVec64, serial : BitVec64, request : DRRequest, actor : FSActor, candidate : DRState, phase : DRPhase)
+
+define dp_session(x : DRReceipt) : BitVec64 = match x { DRReceipt(session,serial,request,actor,candidate,phase) => session }
+
+define dp_serial(x : DRReceipt) : BitVec64 = match x { DRReceipt(session,serial,request,actor,candidate,phase) => serial }
+
+define dp_request(x : DRReceipt) : DRRequest = match x { DRReceipt(session,serial,request,actor,candidate,phase) => request }
+
+define dp_actor(x : DRReceipt) : FSActor = match x { DRReceipt(session,serial,request,actor,candidate,phase) => actor }
+
+define dp_candidate(x : DRReceipt) : DRState = match x { DRReceipt(session,serial,request,actor,candidate,phase) => candidate }
+
+define dp_phase(x : DRReceipt) : DRPhase = match x { DRReceipt(session,serial,request,actor,candidate,phase) => phase }
+
+data DRCursor = DRCursor(cap : GFEntry, revision : BitVec64, session : BitVec64, next : BitVec64)
+
+define dc_cap(x : DRCursor) : GFEntry = match x { DRCursor(cap,revision,session,next) => cap }
+
+define dc_revision(x : DRCursor) : BitVec64 = match x { DRCursor(cap,revision,session,next) => revision }
+
+define dc_session(x : DRCursor) : BitVec64 = match x { DRCursor(cap,revision,session,next) => session }
+
+define dc_next(x : DRCursor) : BitVec64 = match x { DRCursor(cap,revision,session,next) => next }
+
+data DRResult = DRDenied | DRMissing | DRFound(node : DRNode)
+
+data DRPage = DRPage(ok : Bool, found : Bool, node : DRNode, next : DRCursor, eof : Bool)
+
+define de_ok(x : DRPage) : Bool = match x { DRPage(ok,found,node,next,eof) => ok }
+
+define de_found(x : DRPage) : Bool = match x { DRPage(ok,found,node,next,eof) => found }
+
+define de_node(x : DRPage) : DRNode = match x { DRPage(ok,found,node,next,eof) => node }
+
+define de_next(x : DRPage) : DRCursor = match x { DRPage(ok,found,node,next,eof) => next }
+
+define de_eof(x : DRPage) : Bool = match x { DRPage(ok,found,node,next,eof) => eof }
+
+define dr_empty() : DRNode =
+    DRNode(of_u(0),of_u(0),of_u(0),DRName(of_u(0),of_u(0)),DRFile,of_no())
+
+define dr_slot(i : BitVec64) : Bool =
+    bvult(i,of_u(3))
+
+define dr_node(s : DRState,i : BitVec64) : DRNode =
+    if i=of_u(0) then ds_n0(s) else if i=of_u(1) then ds_n1(s) else if i=of_u(2) then ds_n2(s) else dr_empty()
+
+define dr_id(s : DRState,id : BitVec64) : DRNode =
+    if of_nz(id) ∧ do_id(ds_n0(s))=id then ds_n0(s) else if of_nz(id) ∧ do_id(ds_n1(s))=id then ds_n1(s) else if of_nz(id) ∧ do_id(ds_n2(s))=id then ds_n2(s) else dr_empty()
+
+define dr_byte(n : DRName,i : BitVec64) : Bool =
+    bvule(dn_length(n),i) ∨ (of_nz(bvand(bvlshr(dn_bytes(n),bvmul(i,of_u(8))),of_u(255))) ∧ bvand(bvlshr(dn_bytes(n),bvmul(i,of_u(8))),of_u(255))≠of_u(47))
+
+define dr_name(n : DRName) : Bool =
+    of_nz(dn_length(n)) ∧ bvule(dn_length(n),of_u(8)) ∧ bvand(dn_bytes(n),gf_mask(dn_length(n)))=dn_bytes(n) ∧ ¬(dn_length(n)=of_u(1) ∧ dn_bytes(n)=of_u(46)) ∧ ¬(dn_length(n)=of_u(2) ∧ dn_bytes(n)=of_u(11822)) ∧ dr_byte(n,of_u(0)) ∧ dr_byte(n,of_u(1)) ∧ dr_byte(n,of_u(2)) ∧ dr_byte(n,of_u(3)) ∧ dr_byte(n,of_u(4)) ∧ dr_byte(n,of_u(5)) ∧ dr_byte(n,of_u(6)) ∧ dr_byte(n,of_u(7))
+
+define dr_dir(s : DRState,id : BitVec64) : Bool =
+    id=of_f_id(ds_root(s)) ∨ (of_nz(id) ∧ do_id(dr_id(s,id))=id ∧ do_linked(dr_id(s,id)) ∧ do_kind(dr_id(s,id))=DRDirectory)
+
+define dr_parent(s : DRState,id : BitVec64) : BitVec64 =
+    if id=of_f_id(ds_root(s)) then of_u(0) else do_parent(dr_id(s,id))
+
+define dr_cycle(s : DRState,id : BitVec64,parent : BitVec64) : Bool =
+    id=parent ∨ id=dr_parent(s,parent) ∨ id=dr_parent(s,dr_parent(s,parent)) ∨ id=dr_parent(s,dr_parent(s,dr_parent(s,parent)))
+
+define dr_hit(n : DRNode,parent : BitVec64,name : DRName) : Bool =
+    do_linked(n) ∧ do_parent(n)=parent ∧ do_name(n)=name
+
+define dr_find(s : DRState,parent : BitVec64,name : DRName) : BitVec64 =
+    if dr_hit(ds_n0(s),parent,name) then of_u(0) else if dr_hit(ds_n1(s),parent,name) then of_u(1) else if dr_hit(ds_n2(s),parent,name) then of_u(2) else of_u(3)
+
+define dr_child(n : DRNode,parent : BitVec64) : Bool =
+    do_linked(n) ∧ do_parent(n)=parent
+
+define dr_empty_dir(s : DRState,id : BitVec64) : Bool =
+    ¬dr_child(ds_n0(s),id) ∧ ¬dr_child(ds_n1(s),id) ∧ ¬dr_child(ds_n2(s),id)
+
+define dr_count(n : DRNode) : BitVec64 =
+    if of_nz(do_id(n)) then of_u(64) else of_u(0)
+
+define dr_node_valid(s : DRState,n : DRNode) : Bool =
+    if do_id(n)=of_u(0) then n=dr_empty() else bvult(of_f_id(ds_root(s)),do_id(n)) ∧ bvule(do_id(n),ds_high(s)) ∧ do_generation(n)=of_u(1) ∧ dr_name(do_name(n)) ∧ (¬do_linked(n) ∨ (dr_dir(s,do_parent(n)) ∧ ¬dr_cycle(s,do_id(n),do_parent(n))))
+
+define dr_distinct(a : DRNode,b : DRNode) : Bool =
+    (do_id(a)=of_u(0) ∨ do_id(b)=of_u(0) ∨ do_id(a)≠do_id(b)) ∧ (¬do_linked(a) ∨ ¬do_linked(b) ∨ do_parent(a)≠do_parent(b) ∨ do_name(a)≠do_name(b))
+
+define dr_shape(s : DRState) : Bool =
+    of_f_kind(ds_root(s))=of_u(1) ∧ of_f_id(ds_root(s))=of_u(1) ∧ of_f_generation(ds_root(s))=of_u(1) ∧ of_f_linked(ds_root(s)) ∧ of_nz(ds_revision(s)) ∧ of_nz(ds_session(s)) ∧ bvule(ds_used(s),ds_limit(s)) ∧ bvule(ds_reserved(s),of_u(64)) ∧ ds_used(s)=bvadd(bvadd(dr_count(ds_n0(s)),dr_count(ds_n1(s))),bvadd(dr_count(ds_n2(s)),ds_reserved(s))) ∧ dr_node_valid(s,ds_n0(s)) ∧ dr_node_valid(s,ds_n1(s)) ∧ dr_node_valid(s,ds_n2(s)) ∧ dr_distinct(ds_n0(s),ds_n1(s)) ∧ dr_distinct(ds_n0(s),ds_n2(s)) ∧ dr_distinct(ds_n1(s),ds_n2(s))
+
+define dr_scope(s : DRState,e : GFEntry) : Bool =
+    of_f_kind(ge_file(e))=of_u(1) ∧ of_f_anchor(ge_file(e))=of_f_anchor(ds_root(s)) ∧ of_f_installation(ge_file(e))=of_f_installation(ds_root(s)) ∧ of_f_policy(ge_file(e))=of_f_policy(ds_root(s)) ∧ of_f_directory(ge_file(e))=of_f_id(ge_file(e)) ∧ dr_dir(s,of_f_id(ge_file(e))) ∧ of_f_generation(ge_file(e))=of_u(1)
+
+define dr_access(s : DRState,e : GFEntry,a : FSActor,v : GFValue,right : BitVec64,authentic : Bool) : Bool =
+    dr_shape(s) ∧ ¬ds_blocked(s) ∧ of_nz(ds_work(s)) ∧ dr_scope(s,e) ∧ gf_owned(e,a,v,authentic) ∧ gf_current(e,a,ds_session(s),right) ∧ of_subset(ge_rights(e),of_u(63))
+
+define dr_lookup(s : DRState,e : GFEntry,a : FSActor,v : GFValue,name : DRName,right : BitVec64,authentic : Bool) : DRResult =
+    if (right=of_u(1) ∨ right=of_u(5)) ∧ dr_access(s,e,a,v,right,authentic) ∧ dr_name(name) then if dr_slot(dr_find(s,of_f_id(ge_file(e)),name)) then DRFound(dr_node(s,dr_find(s,of_f_id(ge_file(e)),name))) else DRMissing else DRDenied
+
+define dr_attenuate(parent : GFEntry,child : GFEntry) : Bool =
+    gf_identity(ge_file(parent),ge_file(child)) ∧ gf_actor(ge_actor(parent),ge_actor(child)) ∧ of_nz(ge_rights(child)) ∧ of_subset(ge_rights(child),ge_rights(parent)) ∧ sf_t_session(ge_token(child))=sf_t_session(ge_token(parent))
+
+define dr_descend(s : DRState,parent : GFEntry,child : GFEntry,a : FSActor,ca : FSActor,v : GFValue,cv : GFValue,name : DRName,authentic : Bool) : Bool =
+    dr_access(s,parent,a,v,of_u(1),authentic) ∧ dr_name(name) ∧ dr_slot(dr_find(s,of_f_id(ge_file(parent)),name)) ∧ do_kind(dr_node(s,dr_find(s,of_f_id(ge_file(parent)),name)))=DRDirectory ∧ do_id(dr_node(s,dr_find(s,of_f_id(ge_file(parent)),name)))=of_f_id(ge_file(child)) ∧ gf_actor(a,ca) ∧ of_nz(ge_rights(child)) ∧ of_subset(ge_rights(child),ge_rights(parent)) ∧ dr_access(s,child,ca,cv,ge_rights(child),authentic)
+
+define dr_create(q : DRRequest) : Bool =
+    dq_op(q)=DRCreateFile ∨ dq_op(q)=DRMkdir
+
+define dr_cost(q : DRRequest) : BitVec64 =
+    if dr_create(q) then of_u(64) else of_u(0)
+
+define dr_request(s : DRState,q : DRRequest) : Bool =
+    ¬ds_blocked(s) ∧ ds_reserved(s)=of_u(0) ∧ of_nz(ds_work(s)) ∧ bvult(ds_serial(s),of_max()) ∧ dq_serial(q)=bvadd(ds_serial(s),of_u(1)) ∧ dq_expected(q)=ds_revision(s) ∧ bvult(ds_revision(s),of_max()) ∧ dr_slot(dq_slot(q)) ∧ bvule(ds_used(s),ds_limit(s)) ∧ bvule(dr_cost(q),bvsub(ds_limit(s),ds_used(s)))
+
+define dr_can_mutate(s : DRState,source : GFEntry,target : GFEntry,a : FSActor,ta : FSActor,sv : GFValue,tv : GFValue,q : DRRequest,authentic : Bool) : Bool =
+    gf_actor(a,ta) ∧ dr_shape(s) ∧ dr_request(s,q) ∧
+    (if dr_create(q) then dr_access(s,target,ta,tv,of_u(8),authentic) ∧ dq_parent(q)=of_f_id(ge_file(target)) ∧ dr_name(dq_name(q)) ∧ do_id(dr_node(s,dq_slot(q)))=of_u(0) ∧ dr_find(s,dq_parent(q),dq_name(q))=of_u(3) ∧ bvult(ds_high(s),of_max())
+    else do_linked(dr_node(s,dq_slot(q))) ∧ do_parent(dr_node(s,dq_slot(q)))=of_f_id(ge_file(source)) ∧
+      (if dq_op(q)=DRRename then dr_access(s,source,a,sv,of_u(32),authentic) ∧ dr_access(s,target,ta,tv,of_u(8),authentic) ∧ dq_parent(q)=of_f_id(ge_file(target)) ∧ dr_name(dq_name(q)) ∧ dr_find(s,dq_parent(q),dq_name(q))=of_u(3) ∧ (do_kind(dr_node(s,dq_slot(q)))=DRFile ∨ ¬dr_cycle(s,do_id(dr_node(s,dq_slot(q))),dq_parent(q)))
+      else dr_access(s,source,a,sv,of_u(16),authentic) ∧ dq_parent(q)=do_parent(dr_node(s,dq_slot(q))) ∧ dq_name(q)=do_name(dr_node(s,dq_slot(q))) ∧ ((dq_op(q)=DRUnlink ∧ do_kind(dr_node(s,dq_slot(q)))=DRFile) ∨ (dq_op(q)=DRRmdir ∧ do_kind(dr_node(s,dq_slot(q)))=DRDirectory ∧ dr_empty_dir(s,do_id(dr_node(s,dq_slot(q))))))))
+
+define dr_reserve(s : DRState,q : DRRequest) : DRState =
+    DRState(ds_root(s),ds_n0(s),ds_n1(s),ds_n2(s),ds_revision(s),ds_session(s),if dr_create(q) then bvadd(ds_high(s),of_u(1)) else ds_high(s),dq_serial(q),bvsub(ds_work(s),of_u(1)),bvadd(ds_used(s),dr_cost(q)),ds_limit(s),dr_cost(q),of_yes())
+
+define dr_new_node(s : DRState,q : DRRequest) : DRNode =
+    if dr_create(q) then DRNode(bvadd(ds_high(s),of_u(1)),of_u(1),dq_parent(q),dq_name(q),if dq_op(q)=DRMkdir then DRDirectory else DRFile,of_yes()) else DRNode(do_id(dr_node(s,dq_slot(q))),do_generation(dr_node(s,dq_slot(q))),if dq_op(q)=DRRename then dq_parent(q) else do_parent(dr_node(s,dq_slot(q))),if dq_op(q)=DRRename then dq_name(q) else do_name(dr_node(s,dq_slot(q))),do_kind(dr_node(s,dq_slot(q))),dq_op(q)=DRRename)
+
+define dr_candidate(s : DRState,q : DRRequest) : DRState =
+    DRState(ds_root(s),if dq_slot(q)=of_u(0) then dr_new_node(s,q) else ds_n0(s),if dq_slot(q)=of_u(1) then dr_new_node(s,q) else ds_n1(s),if dq_slot(q)=of_u(2) then dr_new_node(s,q) else ds_n2(s),bvadd(ds_revision(s),of_u(1)),ds_session(s),if dr_create(q) then bvadd(ds_high(s),of_u(1)) else ds_high(s),dq_serial(q),bvsub(ds_work(s),of_u(1)),bvadd(ds_used(s),dr_cost(q)),ds_limit(s),of_u(0),of_no())
+
+define dr_begin(s : DRState,source : GFEntry,target : GFEntry,a : FSActor,ta : FSActor,sv : GFValue,tv : GFValue,q : DRRequest,authentic : Bool) : DRJournal =
+    if dr_can_mutate(s,source,target,a,ta,sv,tv,q,authentic) then DRJournal(s,dr_reserve(s,q),dr_candidate(s,q),q,a,DRPending) else DRJournal(s,s,s,q,a,DRRejected)
+
+define dr_publish_gate(j : DRJournal,source : GFEntry,target : GFEntry,a : FSActor,ta : FSActor,sv : GFValue,tv : GFValue,authentic : Bool) : Bool =
+    dj_phase(j)=DRPending ∧ gf_actor(dj_actor(j),a) ∧ dr_can_mutate(dj_old(j),source,target,a,ta,sv,tv,dj_request(j),authentic)
+
+define dr_receipt(j : DRJournal,p : DRReceipt,verified : Bool) : Bool =
+    verified ∧ dj_phase(j)=DRPending ∧ dp_session(p)=ds_session(dj_old(j)) ∧ dp_serial(p)=dq_serial(dj_request(j)) ∧ dp_request(p)=dj_request(j) ∧ dp_actor(p)=dj_actor(j) ∧ dp_candidate(p)=dj_candidate(j) ∧ (dp_phase(p)=DRCommitted ∨ dp_phase(p)=DRAborted)
+
+define dr_settle(j : DRJournal,p : DRReceipt,verified : Bool) : DRJournal =
+    if dr_receipt(j,p,verified) then DRJournal(dj_old(j),dj_reserved(j),dj_candidate(j),dj_request(j),dj_actor(j),dp_phase(p)) else j
+
+define dr_abort(s : DRState) : DRState =
+    DRState(ds_root(s),ds_n0(s),ds_n1(s),ds_n2(s),ds_revision(s),ds_session(s),ds_high(s),ds_serial(s),ds_work(s),bvsub(ds_used(s),ds_reserved(s)),ds_limit(s),of_u(0),of_no())
+
+define dr_state(j : DRJournal) : DRState =
+    if dj_phase(j)=DRCommitted then dj_candidate(j) else if dj_phase(j)=DRAborted then dr_abort(dj_reserved(j)) else if dj_phase(j)=DRPending then dj_reserved(j) else dj_old(j)
+
+define dr_restart(s : DRState,verified : Bool,quiescent : Bool) : DRState =
+    if dr_shape(s) ∧ ¬ds_blocked(s) ∧ verified ∧ quiescent ∧ bvult(ds_session(s),of_max()) then DRState(ds_root(s),ds_n0(s),ds_n1(s),ds_n2(s),ds_revision(s),bvadd(ds_session(s),of_u(1)),ds_high(s),ds_serial(s),ds_work(s),ds_used(s),ds_limit(s),ds_reserved(s),ds_blocked(s)) else s
+
+define dr_spend(s : DRState) : DRState =
+    if ¬ds_blocked(s) ∧ of_nz(ds_work(s)) then DRState(ds_root(s),ds_n0(s),ds_n1(s),ds_n2(s),ds_revision(s),ds_session(s),ds_high(s),ds_serial(s),bvsub(ds_work(s),of_u(1)),ds_used(s),ds_limit(s),ds_reserved(s),ds_blocked(s)) else s
+
+define dr_next(s : DRState,parent : BitVec64,start : BitVec64) : BitVec64 =
+    if bvule(start,of_u(0)) ∧ dr_child(ds_n0(s),parent) then of_u(0) else if bvule(start,of_u(1)) ∧ dr_child(ds_n1(s),parent) then of_u(1) else if bvule(start,of_u(2)) ∧ dr_child(ds_n2(s),parent) then of_u(2) else of_u(3)
+
+define dr_page_ok(s : DRState,e : GFEntry,a : FSActor,v : GFValue,c : DRCursor,b : OFBuffer,capacity : BitVec64,authentic : Bool,custody : Bool) : Bool =
+    dr_access(s,e,a,v,of_u(2),authentic) ∧ dc_cap(c)=e ∧ dc_revision(c)=ds_revision(s) ∧ dc_session(c)=ds_session(s) ∧ bvule(dc_next(c),of_u(3)) ∧ of_nz(capacity) ∧ of_buffer(b,of_u(64),of_u(2),custody)
+
+define dr_page(s : DRState,e : GFEntry,a : FSActor,v : GFValue,c : DRCursor,b : OFBuffer,capacity : BitVec64,authentic : Bool,custody : Bool) : DRPage =
+    if dr_page_ok(s,e,a,v,c,b,capacity,authentic,custody) then DRPage(of_yes(),dr_slot(dr_next(s,of_f_id(ge_file(e)),dc_next(c))),dr_node(s,dr_next(s,of_f_id(ge_file(e)),dc_next(c))),DRCursor(e,ds_revision(s),ds_session(s),if dr_slot(dr_next(s,of_f_id(ge_file(e)),dc_next(c))) then bvadd(dr_next(s,of_f_id(ge_file(e)),dc_next(c)),of_u(1)) else of_u(3)),dr_next(s,of_f_id(ge_file(e)),dc_next(c))=of_u(3)) else DRPage(of_no(),of_no(),dr_empty(),c,of_no())
+
+data DRRead = DRRead(state : DRState, result : DRResult)
+
+define dl_state(x : DRRead) : DRState = match x { DRRead(state,result) => state }
+
+define dl_result(x : DRRead) : DRResult = match x { DRRead(state,result) => result }
+
+data DRScan = DRScan(state : DRState, page : DRPage)
+
+define dx_state(x : DRScan) : DRState = match x { DRScan(state,page) => state }
+
+define dx_page(x : DRScan) : DRPage = match x { DRScan(state,page) => page }
+
+define dr_lookup_step(s : DRState,e : GFEntry,a : FSActor,v : GFValue,name : DRName,right : BitVec64,authentic : Bool) : DRRead =
+    DRRead(dr_spend(s),dr_lookup(s,e,a,v,name,right,authentic))
+
+define dr_page_step(s : DRState,e : GFEntry,a : FSActor,v : GFValue,c : DRCursor,b : OFBuffer,capacity : BitVec64,authentic : Bool,custody : Bool) : DRScan =
+    DRScan(dr_spend(s),dr_page(s,e,a,v,c,b,capacity,authentic,custody))
+
+define dr_file_identity(s : DRState,n : DRNode,f : OFFile) : Bool =
+    of_f_kind(f)=of_u(0) ∧ do_kind(n)=DRFile ∧ of_nz(do_id(n)) ∧ do_id(n)=of_f_id(f) ∧ do_generation(n)=of_f_generation(f) ∧ of_f_anchor(f)=of_f_anchor(ds_root(s)) ∧ of_f_installation(f)=of_f_installation(ds_root(s)) ∧ of_f_policy(f)=of_f_policy(ds_root(s))
+
+define dr_retained_read(s : DRState,n : DRNode,fs : FSState,a : FSActor,t : FSToken,authentic : Bool) : Bool =
+    dr_file_identity(s,n,sf_s_file(fs)) ∧ sf_access(fs,a,t,of_u(1),authentic)
+
+define dr_retire_ok(s : DRState,i : BitVec64,fs : FSState,verified : Bool,deleted : Bool) : Bool =
+    ¬ds_blocked(s) ∧ dr_slot(i) ∧ ¬do_linked(dr_node(s,i)) ∧ dr_file_identity(s,dr_node(s,i),sf_s_file(fs)) ∧ ¬sf_h_live(sf_s_h0(fs)) ∧ ¬sf_h_live(sf_s_h1(fs)) ∧ ¬sf_q_live(sf_s_q0(fs)) ∧ ¬sf_q_live(sf_s_q1(fs)) ∧ ¬sf_w_active(sf_s_writer(fs)) ∧ ¬sf_s_poison(fs) ∧ verified ∧ deleted ∧ bvule(of_u(64),ds_used(s))
+
+define dr_retire(s : DRState,i : BitVec64,fs : FSState,verified : Bool,deleted : Bool) : DRState =
+    if dr_retire_ok(s,i,fs,verified,deleted) then DRState(ds_root(s),if i=of_u(0) then dr_empty() else ds_n0(s),if i=of_u(1) then dr_empty() else ds_n1(s),if i=of_u(2) then dr_empty() else ds_n2(s),ds_revision(s),ds_session(s),ds_high(s),ds_serial(s),ds_work(s),bvsub(ds_used(s),of_u(64)),ds_limit(s),ds_reserved(s),ds_blocked(s)) else s
+
+define dr_retire_directory(s : DRState,i : BitVec64,references : BitVec64,flights : BitVec64,verified : Bool,deleted : Bool) : DRState =
+    if ¬ds_blocked(s) ∧ dr_slot(i) ∧ of_nz(do_id(dr_node(s,i))) ∧ do_kind(dr_node(s,i))=DRDirectory ∧ ¬do_linked(dr_node(s,i)) ∧ dr_empty_dir(s,do_id(dr_node(s,i))) ∧ references=of_u(0) ∧ flights=of_u(0) ∧ verified ∧ deleted ∧ bvule(of_u(64),ds_used(s)) then DRState(ds_root(s),if i=of_u(0) then dr_empty() else ds_n0(s),if i=of_u(1) then dr_empty() else ds_n1(s),if i=of_u(2) then dr_empty() else ds_n2(s),ds_revision(s),ds_session(s),ds_high(s),ds_serial(s),ds_work(s),bvsub(ds_used(s),of_u(64)),ds_limit(s),ds_reserved(s),ds_blocked(s)) else s
+
+define dr_journal_same(a : DRJournal,b : DRJournal) : Bool =
+    a=b
+
+define dr_same(a : DRState,b : DRState) : Bool =
+    a=b

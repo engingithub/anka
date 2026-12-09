@@ -2514,3 +2514,74 @@ remain unchanged. Its temporary-store prefix is also distinct from the other
 FT131 test module, preventing collisions when the full suite runs in parallel.
 No guest implementation or authority behavior changed. Rust tests were not rerun
 in the delivery workspace; rerun the existing runtime gate on the laptop.
+
+
+<a id="directories"></a>
+## DR132 directory-tree formal packet
+
+FT131's focused laptop runtime gate passed: 14 native/compiler checks, two FT131
+Rust tests, 13 GF130 regressions, release binary build and five subprocess tests.
+The developer confirmed merge to main. A new full-library run is not inferred.
+
+[DR132 scope](DIRECTORIES.md): hierarchy, scoped lookup/create/metadata/enumeration,
+atomic subtree moves, unlink/rmdir, competing name changes, uncertain publication,
+restart fencing, retained snapshots and charged retirement. No new axioms.
+
+Delivery verification: 197 positive assertions passed and all 197 hostile
+assertions were explicitly disproved with the available prebuilt Kleis 1.0.0,
+using exact-source batches. The 39 shared Python gate-runner tests passed; shell
+syntax was checked. The complete laptop wrapper was not run here. No Rust build,
+guest execution or runtime acceptance is claimed.
+
+Laptop gate:
+
+```bash
+bash scripts/check-anka110-directories.sh
+```
+
+The finite model is not a directory implementation or a proof for arbitrary-depth
+production trees. Runtime, serialization, parent-ledger composition, scheduling
+and disk-format migration require their own refinement and laptop acceptance.
+
+
+<a id="directories-runtime"></a>
+## DR132-R1 directory runtime delivery
+
+The developer supplied successful complete laptop DR132 formal output: 39 runner
+tests, 197 positive witnesses and 197/197 explicit hostile disproofs. Formal
+acceptance is complete. [Runtime implementation](DIRECTORIES_RUNTIME.md) now adds
+bounded trees, protected guest operations, atomic moves, cycle rejection,
+serialized contention, durable recovery, independent FS129 files and reclamation.
+
+Delivery verification: 39 shared runner tests, two new directory compiler tests
+and six existing guest-file compiler tests passed. Both protected compiler profiles
+accepted the actual preprocessed directory guest and unchanged cat/wc. Shell syntax
+and Python syntax checks passed. **No Rust build or Rust/runtime test was run.**
+The 25 new DR132 Rust tests, existing file regressions, binary and subprocess checks
+are supplied for laptop acceptance, not reported as passed.
+
+```bash
+bash scripts/check-anka110-directories-runtime.sh --rust
+```
+
+No installed state is touched and no OF128/FS129 migration is performed. The new
+namespace layout is provisioned only in a new explicit directory. Hosted-boot
+production delegation and arbitrary-path shell integration are not claimed.
+
+
+## DR132-R1 first laptop run: backend visibility repair
+
+The supplied laptop log confirms all 47 Python/compiler checks passed (39 runner,
+two directory compiler and six guest-file compiler tests). Rust compilation
+stopped with eight E0624 diagnostics: the parent directory service and sibling
+tests called `commit`, `object_path` and `finish_delete`, which were private to
+the `backend` child module. No Rust tests, release binary or subprocess checks ran.
+
+Those three helpers now use `pub(super)`, limiting access to the enclosing
+directory module and its children. The new unused test import was removed.
+No operation, authority, accounting, persistence or guest ABI behavior changed.
+Rust compilation and runtime acceptance remain pending; rerun:
+
+```bash
+bash scripts/check-anka110-directories-runtime.sh --rust
+```

@@ -7005,3 +7005,35 @@ scratch and existing atomic `write_bytes`. The GF130 runner supplies a read-only
 file binding and emits exact tool output. Laptop runtime acceptance remains
 pending; no terminal or stream syscall is added. General directories and shell navigation/redirection remain next in the
 recorded roadmap; the browser-console proposal is unchanged.
+
+
+### DR132: directory trees and serialized namespace publication
+
+[Directory contracts](docs/DIRECTORIES.md) distinguish immutable object identity
+from a parent/name binding. Protected directory capabilities compose GF130 carrier
+and actor checks; data snapshots retain FS129 ownership. A subtree move changes
+one parent binding and preserves descendant identities. Cycles, implicit parent
+traversal, forged references and stale directory sessions are refused.
+
+The first concurrency policy is one authoritative namespace owner with expected
+revision checks. Cross-directory rename checks both grants and publishes one
+atomic candidate. Enumeration is bounded and revision-bound. Uncertain publication
+retains reservations and blocks new namespace operations until exact recovery.
+Unlink does not destroy an independently authorized open file snapshot; physical
+teardown and quiescence precede metadata refund. This is a finite formal model,
+not arbitrary-depth tree verification or implemented directory storage.
+
+## DR132-R1 durable directory namespace
+
+The laptop-accepted DR132 contracts now have a runtime implementation. A distinct
+namespace custodian owns a versioned atomic catalog and fixed-ID FS129 objects.
+Parent relationships and exact component bytes form bounded trees; full candidate
+validation and revision-checked publication prevent cyclic moves, including
+opposing concurrent moves. Open snapshots retain file identity across rename or
+unlink. The parent ledger reserves each child file's whole configured budget.
+
+The protected guest bridge reuses typed file traps and Fabric byte-buffer checks.
+It provides bounded opaque scopes, lookup, creation, stat, enumeration, moves and
+removal, plus existing file I/O. No new compiler opcode or disk migration is added.
+[Implementation, ABI and acceptance](docs/DIRECTORIES_RUNTIME.md). Rust/runtime
+acceptance is pending; production hosted-boot delegation remains separate.

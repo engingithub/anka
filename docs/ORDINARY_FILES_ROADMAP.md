@@ -10,10 +10,47 @@ formal gate passed on the laptop. [GF130-R1](GUEST_FILE_RUNTIME.md) delivers the
 minimal guest implementation, now laptop accepted and merged by developer
 confirmation (2,304/0/24 full release suite). [FT131](FILE_TOOLS.md) now supplies
 priority-3 `cat`/byte-newline `wc` contracts with laptop formal acceptance.
-[FT131-R1](FILE_TOOLS_RUNTIME.md) implements both guest tools; laptop runtime
-acceptance is pending. Broader priority 2 integration, remaining tools and
-priorities 4 through 7 remain outstanding. Existing OF128
+[FT131-R1](FILE_TOOLS_RUNTIME.md) implements both guest tools; its focused laptop
+runtime gate passed and the developer confirmed merge to main. Broader priority 2
+integration, remaining tools and priorities 4 through 7 remain outstanding. Existing OF128
 stores and installed authority/boot state remain unchanged.
+
+## Current decision: directories first, nano as the compiler target
+
+The developer confirmed FT131 cat/wc merged to main after its focused runtime
+gate passed: 14 native/compiler checks, two FT131 Rust tests, 13 GF130 regressions,
+a release binary build and five subprocess tests. This does not claim a new full
+library-suite run.
+
+The next implementation task is general directory functionality, following the
+existing Kleis-first workflow. More small utilities do not take precedence.
+The concrete compiler target after that is the supplied GNU nano 9.3 source,
+with individually justified protection exceptions; see
+[NANO_COMPILER_TARGET.md](NANO_COMPILER_TARGET.md).
+
+[DR132](DIRECTORIES.md) now supplies the formal directory-tree packet and
+`check-anka110-directories.sh`; laptop formal acceptance passed.
+[DR132-R1](DIRECTORIES_RUNTIME.md) now delivers the namespace service and protected
+guest operations, with Rust/runtime laptop acceptance pending. It includes competing mutations and revision-bound enumeration.
+
+Directory work must turn the current numeric namespace scope into real durable,
+authorized objects and named entries. Start with contracts for directory/file
+identity, bounded names, capability-relative lookup and creation, metadata and
+bounded enumeration. Specify hierarchy, entry-update ordering, revocation and
+handle lifetime before exposing guest calls. Rename/unlink must distinguish name
+removal from file destruction: open snapshots retain their existing obligations.
+Reuse FS129 snapshot and GF130 protected-buffer/handle semantics where applicable;
+the current one-name store is not already a multi-file directory service. Any
+backend-format transition needs explicit preservation/recovery rules.
+
+The directory acceptance target is a guest that creates multiple named files
+under a supplied directory capability, enumerates them in bounded pages, opens
+the selected file through scoped lookup and reads it with the existing tools.
+Include stale cursors, concurrent name changes, denied metadata disclosure,
+namespace escape, quotas, restart and retained open-file behavior. Host path
+joining or implicit current-working-directory authority cannot implement this
+boundary. General path syntax, shell navigation and editor integration follow
+these operations; their spelling does not grant access.
 
 ## Accepted starting point
 

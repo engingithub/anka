@@ -39,6 +39,21 @@ and library obligations; it does not excuse an arbitrary core-language subset.
 Hosted-library coverage is a later track. Anka's “hosted boot” is not evidence of
 an ISO C hosted implementation.
 
+## Concrete external target: GNU nano 9.3
+
+The developer selected compilation of the supplied nano 9.3 source as a concrete
+compiler target, except where a construct has a demonstrated conflict with
+Anka's protection gates. Small witnesses remain regression tests; they must not
+define the ceiling of supported C. Directory functionality is the next
+implementation priority, before this compiler campaign.
+[DR132](DIRECTORIES.md) now supplies its formal tree/namespace contracts.
+
+See [the source review and acceptance target](NANO_COMPILER_TARGET.md). Preserve
+upstream source where possible. Record a precise source location, violated
+invariant and protected alternative for each exception. Unsupported ordinary C
+is a compiler gap, not automatically a protection conflict. A tiny build may be
+a diagnostic checkpoint; it does not replace nano 9.3 as the agreed target.
+
 ## What the accepted work establishes
 
 TC-1 comments, TC-2 short-circuit logic, TC-3 checked `main` selection and TC-4
@@ -266,3 +281,14 @@ formatting uses fixed places and subtraction because division/remainder remain
 unsupported. Both protected and ABI-2 parser/emitter checks pass; real guest
 runtime acceptance is pending. The ordinary call ABI and protected data rules
 remain intact. General directories and shell navigation/redirection follow.
+
+## DR132-R1 guest directory integration
+
+FT131 focused runtime acceptance passed and the developer confirmed merge to main.
+DR132 formal acceptance also passed. [Directory runtime](DIRECTORIES_RUNTIME.md)
+now supplies protected guest tree operations using the existing file intrinsics;
+no compiler changes are required. The actual directory lifecycle source and
+unchanged cat/wc pass both protected compiler adapters. Rust/guest acceptance is
+pending. String literals are still unsupported, so witness names use initialized
+byte arrays. Division and remainder remain needed to replace subtraction-based
+decimal formatting and advance the nano 9.3 source target.

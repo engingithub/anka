@@ -30,7 +30,7 @@ impl Profile {
         rounded(records.checked_add(handles)?.checked_add(operations)?.checked_add((self.window as u64).checked_mul(2)?)?.checked_add(8192)?)
     }
     fn charge(self,n:u64)->Option<u64> {if n>self.max_payload {None} else {rounded(n.checked_add(VERSION_METADATA)?)}}
-    fn valid(self)->bool {
+    pub(super) fn valid(self)->bool {
         self.handles>0 && self.operations>0 && self.operations<=self.handles && self.versions>0
             && self.window>0 && self.window as u64<=self.max_payload && self.work>0
             && self.owner_bytes%PAGE==0 && self.total_bytes%PAGE==0 && self.owner_bytes<=self.total_bytes

@@ -58,6 +58,9 @@ fn main() {
     if args.get(1).is_some_and(|s| s == "file-tools") {
         process::exit(anka::anka64::file_tools::command(&args[2..]));
     }
+    if args.get(1).is_some_and(|s| s == "directories-demo") {
+        std::process::exit(anka::anka64::directories_demo::command(&args[2..]));
+    }
     if args.get(1).is_some_and(|s| s == "guest-files-demo") {
         process::exit(anka::anka64::guest_files_demo::command(&args[2..]));
     }

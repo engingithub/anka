@@ -11,6 +11,16 @@ stack, and a self-hosting C-subset toolchain. It is a serious systems engineerin
 project aimed at a deployable secure computing platform, with server and
 data-center workloads as a long-term objective.
 
+## Directory trees: runtime ready for laptop acceptance
+
+DR132 formal acceptance passed (197 positive / 197 hostile). The
+[DR132-R1 runtime](docs/DIRECTORIES_RUNTIME.md) now implements bounded directory
+trees, atomic subtree moves with cycle prevention, revision-based contention,
+protected guest lookup/create/list/remove, and durable recovery over FS129 files.
+The real guest witness and unchanged cat/wc on a resolved nested file are included;
+Rust and guest execution acceptance remain pending. Run
+`bash scripts/check-anka110-directories-runtime.sh --rust`.
+
 ## Installation and boot
 
 `anka setup` prepares a private machine identity. Operator-selected existing
@@ -320,3 +330,14 @@ including authority, synchronization, memory ordering and observable timing.
 Directory READMEs retain their local interfaces and commands. Current acceptance
 results and their provenance are centralized in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md).
 Dated assessments and earlier checkpoint records retain their historical scope.
+
+
+### DR132 directory-tree contracts
+
+FT131 guest cat/wc passed its focused laptop runtime gate and is merged to main.
+[DR132](docs/DIRECTORIES.md) formalizes the next task: real directory identities,
+capability-relative lookup/create, metadata, bounded enumeration, subtree rename,
+unlink/rmdir, contention, uncertain publication and restart. The packet adds no
+runtime or automatic store migration. Run `bash scripts/check-anka110-directories.sh`.
+[Nano 9.3](docs/NANO_COMPILER_TARGET.md) is the concrete compiler target after
+directory implementation; unsupported ordinary C is not automatically a gate conflict.

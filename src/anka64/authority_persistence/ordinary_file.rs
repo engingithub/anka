@@ -8,6 +8,7 @@ use super::file_backend::{checksum, checksum_extend, dir_barrier, file_barrier, 
 use std::{fs::{self, DirBuilder, File, OpenOptions}, io::{Read, Seek, SeekFrom, Write}, path::{Path, PathBuf}};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 pub(crate) mod snapshots;
+pub(crate) mod directories;
 mod codec;
 mod backend;
 #[cfg(test)] mod tests;

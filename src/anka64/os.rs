@@ -21,6 +21,7 @@ use super::state::*;
 
 pub(crate) mod typed_socket;
 pub(crate) mod guest_files;
+pub(crate) mod guest_directories;
 mod cleanup_workers;
 mod heap_context;
 mod heap_cleanup;
@@ -1068,6 +1069,7 @@ impl DeviceRegistry {
 pub struct Kernel {
     socket_endpoint: Option<typed_socket::Endpoint>,
     guest_files: Option<guest_files::Service>,
+    guest_directories: Option<guest_directories::Service>,
     application_entry_binding: Option<application_entry::ApplicationEntry>,
     compiler_jobs: compiler_retry::jobs::CompilerJobs,
     compiler_admission: Option<compiler_retry::admission::CompilerAdmission>,
@@ -1127,6 +1129,7 @@ impl Kernel {
         Self {
             socket_endpoint: None,
             guest_files: None,
+            guest_directories: None,
             application_entry_binding: None,
             compiler_jobs: Default::default(),
             compiler_admission: None,
@@ -2782,7 +2785,9 @@ impl Kernel {
                 SYS_EXIT if kinds[0].is_none() => {
                     self.finish_process(idx, ProcessResult::Exited(words[R1 as usize]));
                 }
-                SYS_FILE_REF | SYS_FILE_IO | SYS_FILE_RESULT => self.handle_guest_file(idx, words, kinds),
+                SYS_FILE_REF | SYS_FILE_IO | SYS_FILE_RESULT => {
+                    if self.guest_directories.is_some(){self.handle_guest_directory(idx,words,kinds)}else{self.handle_guest_file(idx,words,kinds)}
+                },
                 SYS_WRITE => self.handle_protected_buffer_write(idx, words, kinds),
                 SYS_SOCKET_RECV | SYS_SOCKET_SEND | SYS_SOCKET_SHUT_WR => self.handle_typed_socket(idx, words, kinds),
                 SYS_READ_BYTES => self.handle_protected_buffer_read(idx, words, kinds),

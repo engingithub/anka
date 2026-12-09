@@ -206,6 +206,15 @@ pub(crate) fn run_registered_c_application_with_config(
     execute_prepared_run(fabric,placement,prepared,config,None,true,false)
 }
 
+enum FilesystemBinding{File(super::os::guest_files::Binding),Directory(super::os::guest_directories::Binding)}
+pub(crate) fn run_c_application_with_directories(registry:&DevelopmentArtifactRegistry,
+    authority:Option<&DeveloperExecutionAuthority>,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
+    binding:super::os::guest_directories::Binding)->Result<DevelopmentRunReport,DevelopmentRunError>{
+    let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
+    let config=DevelopmentRunConfig::default();let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::Directory(binding)))
+}
+
 /// Explicit file delegation to the exact new protected child before its first instruction.
 pub(crate) fn run_c_application_with_files(registry:&DevelopmentArtifactRegistry,
     authority:Option<&DeveloperExecutionAuthority>,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
@@ -213,7 +222,7 @@ pub(crate) fn run_c_application_with_files(registry:&DevelopmentArtifactRegistry
     let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
     let config=DevelopmentRunConfig::default();
     let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
-    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(binding))
+    execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::File(binding)))
 }
 
 /// Shared-service runner, selected only after parent-ledger admission.
@@ -598,7 +607,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     bounded:bool,stream:Option<OrderedStream<'_>>,
     mut select:Option<super::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>,
     mut admit:Option<&mut dyn FnMut()->bool>,
-    mut files:Option<super::os::guest_files::Binding>)
+    mut files:Option<FilesystemBinding>)
     ->Result<DevelopmentRunReport,DevelopmentRunError> {
     let gated=admit.is_some();
     let outbound=select.is_some();
@@ -704,7 +713,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
                 super::os::typed_socket::select::download::scrub(&mut kernel.byte_output);
                 std::panic::resume_unwind(payload)
             }}
-        } else if files.is_some() {target.is_some_and(|key|kernel.bind_guest_files(key,files.take().unwrap()).is_ok())
+        } else if files.is_some() {target.is_some_and(|key|match files.take().unwrap(){FilesystemBinding::File(b)=>kernel.bind_guest_files(key,b).is_ok(),FilesystemBinding::Directory(b)=>kernel.bind_guest_directories(key,b).is_ok()})
         } else if gated { true } else {target.is_some_and(|key|match (&mut bridge,input) {
             (Some(b),None)=>b.attach(&mut kernel,key).is_ok(),
             (None,Some(bytes))=>kernel.provision_process_input(key,bytes).is_ok(),
