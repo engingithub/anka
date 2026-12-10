@@ -1,10 +1,20 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
+**Current compiler work: TC134 strings, one integrated PR.** TC133 division/remainder
+is accepted and merged; the reported full release suite passed 2,339 tests with
+zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
+nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
+combined delivery gate passed 536 positive / 536 hostile checks. The first
+113/113 foundation checks are laptop confirmed. Compiler/library implementation
+and guest acceptance remain in the same PR.
+
+
+**Earlier checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
 
 **File/directory update:** GF130 protected guest files and FT131 cat/wc are laptop
 accepted and merged. DR132 directory formal and focused runtime gates passed;
-its merge and a new full-library run have not been confirmed. See the
+its standalone merge was not recorded in that checkpoint. The later TC133
+full-suite result is recorded above. See the
 [current documentation audit](docs/STATUS_AUDIT_2026-12-08.md) and
 [DR132 results](docs/ACCEPTANCE.md#directories-runtime-accepted).
 
@@ -7072,7 +7082,7 @@ dispatcher tests, complete C5 concurrency/language/file regressions (246.67s),
 and TC126's retained suites in one explicit-profile service (99.51s).
 C5 uses bounded default-profile lifetimes; GF130 checks all three unbound traps
 independently; TC126 reports zero transient usage. Focused acceptance is complete.
-Full release library regression and merge remain unconfirmed.
+The subsequent developer-reported full release suite passed **2,339 tests, zero failed, 25 ignored (513.04s)**, and merge to main is confirmed.
 [Diagnosis, resume commands and FPGA contract](docs/DIVISION_REMAINDER_RUNTIME.md).
 An FPGA divider may be multi-cycle, but must preserve precise faults and commit
 only for the live issuing context. These contracts do not implement or verify RTL.
@@ -7093,3 +7103,24 @@ string token path, and specifies C-compatible literal/pointer semantics without
 silently changing the earlier text profile. See [existing evidence and the CPU
 review](docs/STRINGS_CPU_REVIEW.md). No new string implementation or acceptance
 is claimed by this documentation update.
+
+## TC134: C byte strings and protected literal views
+
+The [TC134 contract](docs/STRINGS.md) preserves Phase 7's length-based text profile
+while specifying a separate C payload pointer and trailing-zero literal layout.
+No new CPU string instruction is required by this foundation. Decoded bytes,
+object extent and first-NUL length are distinct; exact-fit character-array
+initializers may omit the implicit terminator. The compiler/lowerer remains a
+refinement obligation in both profiles.
+
+The first task adds an exact nano source inventory and 113/113 Kleis checks for
+layout, nonwrapping bounds, current lifetime, read-only literal authority and
+plain-byte spans. Protected cells remain outside untyped string copying.
+Per-access guarantees do not imply whole-call atomicity. See the contract for
+trusted runtime premises. The added [semantic contracts](docs/STRINGS_SEMANTICS.md)
+cover decoding/lowering, byte-library content, overlap direction and returned
+views, bringing delivery to 536/536 checks. `memmove` copies plain bytes within
+existing storage; it cannot transport protected cells or relocate an object.
+Read/write rights are distinct, and a later fault retains completed writes.
+Source UTF-8 validation is separate from arbitrary decoded bytes. Runtime
+refinement, synchronization and guest acceptance remain in the same strings PR.

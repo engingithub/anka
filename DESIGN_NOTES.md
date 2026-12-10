@@ -1,10 +1,20 @@
 # Design Notes
 
-**Current checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
+**Current compiler work: TC134 strings, one integrated PR.** TC133 division/remainder
+is accepted and merged; the reported full release suite passed 2,339 tests with
+zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
+nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
+combined delivery gate passed 536 positive / 536 hostile checks. The first
+113/113 foundation checks are laptop confirmed. Compiler/library implementation
+and guest acceptance remain in the same PR.
+
+
+**Earlier checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
 
 **File/directory update:** GF130 protected guest files and FT131 cat/wc are laptop
 accepted and merged. DR132 directory formal and focused runtime gates passed;
-its merge and a new full-library run have not been confirmed. See the
+its standalone merge was not recorded in that checkpoint. The later TC133
+full-suite result is recorded above. See the
 [current documentation audit](docs/STATUS_AUDIT_2026-12-08.md) and
 [DR132 results](docs/ACCEPTANCE.md#directories-runtime-accepted).
 
@@ -22175,7 +22185,7 @@ dispatcher tests, complete C5 concurrency/language/file regressions (246.67s),
 and TC126's retained suites in one explicit-profile service (99.51s).
 C5 uses bounded default-profile lifetimes; GF130 checks all three unbound traps
 independently; TC126 reports zero transient usage. Focused acceptance is complete.
-Full release library regression and merge remain unconfirmed.
+The subsequent developer-reported full release suite passed **2,339 tests, zero failed, 25 ignored (513.04s)**, and merge to main is confirmed.
 [Diagnosis, resume commands and FPGA contract](docs/DIVISION_REMAINDER_RUNTIME.md).
 An FPGA divider may be multi-cycle, but must preserve precise faults and commit
 only for the live issuing context. These contracts do not implement or verify RTL.
@@ -22204,3 +22214,33 @@ regressions. [Inventory, CPU comparison and next scope](docs/STRINGS_CPU_REVIEW.
 
 This rule selects an informed starting point; it does not import Apple's ABI or
 permit weaker bounds, authority, lifetime or metadata handling.
+
+## TC134: one strings PR, separate proof contexts (2026-12-09)
+
+The developer selected one combined strings PR after TC133 merged. The
+[first task](docs/STRINGS.md) inventories the exact supplied nano 9.3 sources and
+formalizes decoded layout and authenticated view lifetime in two small independent
+Kleis contexts. Delivery passed 46 representation and 67 lifetime witnesses and
+all 113 hostile disproofs, 45 runner tests and six scanner tests. No Rust build or
+runtime test was run here.
+
+Keep the existing Phase 7 representation and tests. C literals need payload
+pointers and a terminator; `char a[3]="abc"` can omit the implicit zero, while the
+literal itself still has four bytes. Embedded NUL does not erase later payload
+bytes. Ordinary byte strings do not inherit UTF-8 validity requirements. Every
+read/write retains current authority and object bounds, including partial overlap
+with protected metadata. The model supplies no new serialized ABI and no
+whole-function rollback promise. The [next formal packet](docs/STRINGS_SEMANTICS.md)
+adds 423/423 literal/library checks, for 536/536 combined. It specifies overlap-safe
+plain-byte moves, exact output and returned-view lifetime, authenticated tokenizer
+state, and independent duplicate allocations. UTF-8 source validation precedes
+numeric escape decoding; byte operations do not promise Unicode text semantics.
+Read/write permissions are checked independently and coupled to exact observed
+spans. The next work is compiler/library implementation in the same branch/PR.
+
+Nested UTF-8 proof expressions hit the 180-second whole-process Kleis timeout.
+Checking exact per-byte transitions resolved that cost without raising the limit.
+This does not diagnose the cost as Z3 alone: Kleis expression expansion and SMT
+translation need separate timing. Positive universal laws remain checked; all
+hostile cases require explicit solver disproof. Partitioning and diagnostic
+reproducers do not change the acceptance boundary.

@@ -1,12 +1,14 @@
 # TC133: checked CPU division/remainder and guest C
 
-Status, 2026-12-09 (America/Chicago). **Focused laptop acceptance passed.**
+Status, 2026-12-09 (America/Chicago). **Laptop acceptance passed; merged to main by developer confirmation.**
 Earlier logs establish native/formal checks, the release build, ISA/CPU tests,
 shared Stage-3 execution and the TC133 ABI-2 service test (143.06s). The final
 `test-output-division.txt.zip` confirms seven native file checks, both GF130
 dispatcher tests, complete C5/TC123/TC124/TC125/GF130 execution (246.67s), and
-TC126's explicit-profile retained-suite test (99.51s). Full release library
-regression and merge are not established by these logs.
+TC126's explicit-profile retained-suite test (99.51s). The developer subsequently
+reported the full release suite: **2,339 passed, zero failed, 25 ignored in
+513.04s**, and confirmed merge to main. This later evidence completes acceptance;
+it is separate from the focused logs.
 [Acceptance record](ACCEPTANCE.md#division-remainder-runtime).
 
 ## Instruction contract
@@ -268,11 +270,15 @@ passes; these focused runs must not be added to historical full-suite totals.
 The uploaded source archive matches the tested GF130 patch. This follow-up
 changes documentation only. The complete focused wrapper remains available for
 repeat acceptance; there is no need to repeat passed checks solely for these
-status edits. Before merge, the remaining full-library command is:
+status edits. The developer subsequently ran the full-library command:
 
 ```bash
 CARGO_TARGET_DIR="$PWD/target/compiler-division-build" \
   cargo test --release --lib -- --test-threads=1
 ```
 
-Merge and full-library results remain unconfirmed until supplied separately.
+The reported result was **2,339 passed, zero failed, 25 ignored, zero measured,
+zero filtered out, 513.04s**. The developer confirmed merge to main. This supersedes
+the earlier unconfirmed status; it does not count ignored tests as passes. The
+next work is [TC134 strings](STRINGS.md), with all implementation and formal work
+kept in one PR.

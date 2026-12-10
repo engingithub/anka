@@ -1,0 +1,466 @@
+// TC134 literals: every hostile assertion must be explicitly disproved.
+import "anka110_strings_literals_core.kleis"
+
+example "simple escape source code 39" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(39),st_no())=sl_emit(st_u(1),st_u(39),st_u(1))))
+}
+
+example "simple escape source code 34" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(34),st_no())=sl_emit(st_u(1),st_u(34),st_u(1))))
+}
+
+example "simple escape source code 63" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(63),st_no())=sl_emit(st_u(1),st_u(63),st_u(1))))
+}
+
+example "simple escape source code 92" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(92),st_no())=sl_emit(st_u(1),st_u(92),st_u(1))))
+}
+
+example "simple escape source code 97" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(97),st_no())=sl_emit(st_u(1),st_u(7),st_u(1))))
+}
+
+example "simple escape source code 98" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(98),st_no())=sl_emit(st_u(1),st_u(8),st_u(1))))
+}
+
+example "simple escape source code 102" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(102),st_no())=sl_emit(st_u(1),st_u(12),st_u(1))))
+}
+
+example "simple escape source code 110" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(110),st_no())=sl_emit(st_u(1),st_u(10),st_u(1))))
+}
+
+example "simple escape source code 114" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(114),st_no())=sl_emit(st_u(1),st_u(13),st_u(1))))
+}
+
+example "simple escape source code 116" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(116),st_no())=sl_emit(st_u(1),st_u(9),st_u(1))))
+}
+
+example "simple escape source code 118" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(118),st_no())=sl_emit(st_u(1),st_u(11),st_u(1))))
+}
+
+example "ordinary payload byte 65 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(65),st_no())=sl_emit(st_u(1),st_u(65),st_u(1))))
+}
+
+example "ordinary payload byte 47 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(47),st_no())=sl_emit(st_u(1),st_u(47),st_u(1))))
+}
+
+example "ordinary payload byte 42 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(42),st_no())=sl_emit(st_u(1),st_u(42),st_u(1))))
+}
+
+example "ordinary payload byte 9 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(9),st_no())=sl_emit(st_u(1),st_u(9),st_u(1))))
+}
+
+example "ordinary payload byte 196 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(196),st_no())=sl_emit(st_u(1),st_u(196),st_u(1))))
+}
+
+example "ordinary payload byte 176 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(176),st_no())=sl_emit(st_u(1),st_u(176),st_u(1))))
+}
+
+example "ordinary payload byte 255 preserved" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(255),st_no())=sl_emit(st_u(1),st_u(255),st_u(1))))
+}
+
+example "unescaped source control 0 rejected" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(0),st_no())=sl_fail()))
+}
+
+example "unescaped source control 10 rejected" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(10),st_no())=sl_fail()))
+}
+
+example "unescaped source control 13 rejected" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(13),st_no())=sl_fail()))
+}
+
+example "opening escape consumes no payload" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(92),st_no())=SLAction(sl_state(SLEscape),st_u(1),st_u(0),st_u(0))))
+}
+
+example "closing quote emits no payload" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(34),st_no())=SLAction(sl_state(SLClosed),st_u(1),st_u(0),st_u(0))))
+}
+
+example "EOF in SLText rejects unterminated token" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLText,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(0),st_yes())=sl_fail()))
+}
+
+example "EOF in SLEscape rejects unterminated token" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(0),st_yes())=sl_fail()))
+}
+
+example "EOF in SLHexNeed rejects unterminated token" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLHexNeed,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(0),st_yes())=sl_fail()))
+}
+
+example "unknown escape rejected" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(113),st_no())=sl_fail()))
+}
+
+example "octal zero consumes exactly one digit" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLEscape,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(48),st_no())=SLAction(SLState(SLOctal,st_u(0),st_u(1),st_u(0)),st_u(1),st_u(0),st_u(0))))
+}
+
+example "octal stops before nonoctal digit" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLOctal,st_u(0),st_u(1),st_u(0)) → sl_step(input_state,st_u(56),st_no())=sl_emit(st_u(1),st_u(0),st_u(0))))
+}
+
+example "octal three digit maximum ff" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLOctal,st_u(31),st_u(2),st_u(0)) → sl_step(input_state,st_u(55),st_no())=sl_emit(st_u(1),st_u(255),st_u(1))))
+}
+
+example "octal overflow 400 rejected" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLOctal,st_u(32),st_u(2),st_u(0)) → sl_step(input_state,st_u(48),st_no())=sl_fail()))
+}
+
+example "octal lookahead quote not consumed" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLOctal,st_u(10),st_u(2),st_u(0)) → sl_step(input_state,st_u(34),st_no())=sl_emit(st_u(1),st_u(10),st_u(0))))
+}
+
+example "hex needs at least one digit" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLHexNeed,st_u(0),st_u(0),st_u(0)) → sl_step(input_state,st_u(34),st_no())=sl_fail()))
+}
+
+example "hex greedy continuation 41f overflows" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLHex,st_u(65),st_u(1),st_u(0)) → sl_step(input_state,st_u(102),st_no())=sl_fail()))
+}
+
+example "hex adjacent token boundary terminates escape" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLHex,st_u(65),st_u(1),st_u(0)) → sl_step(input_state,st_u(34),st_no())=sl_emit(st_u(1),st_u(65),st_u(0))))
+}
+
+example "hex leading zero is retained without digit counter growth" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLHex,st_u(0),st_u(1),st_u(0)) → sl_step(input_state,st_u(48),st_no())=SLAction(SLState(SLHex,st_u(0),st_u(1),st_u(0)),st_u(1),st_u(0),st_u(0))))
+}
+
+example "nano ANSI escape stops before bracket" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLHex,st_u(27),st_u(1),st_u(0)) → sl_step(input_state,st_u(91),st_no())=sl_emit(st_u(1),st_u(27),st_u(0))))
+}
+
+example "UCN U000024 valid" {
+    assert(¬(sl_ucn(st_u(36))))
+}
+
+example "UCN U000024 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(36))=st_u(36)))
+}
+
+example "UCN U000024 byte count" {
+    assert(¬(sl_utf_count(st_u(36))=st_u(1)))
+}
+
+example "UCN U000040 valid" {
+    assert(¬(sl_ucn(st_u(64))))
+}
+
+example "UCN U000040 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(64))=st_u(64)))
+}
+
+example "UCN U000040 byte count" {
+    assert(¬(sl_utf_count(st_u(64))=st_u(1)))
+}
+
+example "UCN U000060 valid" {
+    assert(¬(sl_ucn(st_u(96))))
+}
+
+example "UCN U000060 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(96))=st_u(96)))
+}
+
+example "UCN U000060 byte count" {
+    assert(¬(sl_utf_count(st_u(96))=st_u(1)))
+}
+
+example "UCN U0000A0 valid" {
+    assert(¬(sl_ucn(st_u(160))))
+}
+
+example "UCN U0000A0 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(160))=st_u(41154)))
+}
+
+example "UCN U0000A0 byte count" {
+    assert(¬(sl_utf_count(st_u(160))=st_u(2)))
+}
+
+example "UCN U000130 valid" {
+    assert(¬(sl_ucn(st_u(304))))
+}
+
+example "UCN U000130 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(304))=st_u(45252)))
+}
+
+example "UCN U000130 byte count" {
+    assert(¬(sl_utf_count(st_u(304))=st_u(2)))
+}
+
+example "UCN U0007FF valid" {
+    assert(¬(sl_ucn(st_u(2047))))
+}
+
+example "UCN U0007FF exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(2047))=st_u(49119)))
+}
+
+example "UCN U0007FF byte count" {
+    assert(¬(sl_utf_count(st_u(2047))=st_u(2)))
+}
+
+example "UCN U000800 valid" {
+    assert(¬(sl_ucn(st_u(2048))))
+}
+
+example "UCN U000800 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(2048))=st_u(8429792)))
+}
+
+example "UCN U000800 byte count" {
+    assert(¬(sl_utf_count(st_u(2048))=st_u(3)))
+}
+
+example "UCN U00D7FF valid" {
+    assert(¬(sl_ucn(st_u(55295))))
+}
+
+example "UCN U00D7FF exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(55295))=st_u(12558317)))
+}
+
+example "UCN U00D7FF byte count" {
+    assert(¬(sl_utf_count(st_u(55295))=st_u(3)))
+}
+
+example "UCN U00E000 valid" {
+    assert(¬(sl_ucn(st_u(57344))))
+}
+
+example "UCN U00E000 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(57344))=st_u(8421614)))
+}
+
+example "UCN U00E000 byte count" {
+    assert(¬(sl_utf_count(st_u(57344))=st_u(3)))
+}
+
+example "UCN U00FFFF valid" {
+    assert(¬(sl_ucn(st_u(65535))))
+}
+
+example "UCN U00FFFF exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(65535))=st_u(12566511)))
+}
+
+example "UCN U00FFFF byte count" {
+    assert(¬(sl_utf_count(st_u(65535))=st_u(3)))
+}
+
+example "UCN U010000 valid" {
+    assert(¬(sl_ucn(st_u(65536))))
+}
+
+example "UCN U010000 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(65536))=st_u(2155909360)))
+}
+
+example "UCN U010000 byte count" {
+    assert(¬(sl_utf_count(st_u(65536))=st_u(4)))
+}
+
+example "UCN U01F642 valid" {
+    assert(¬(sl_ucn(st_u(128578))))
+}
+
+example "UCN U01F642 exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(128578))=st_u(2191106032)))
+}
+
+example "UCN U01F642 byte count" {
+    assert(¬(sl_utf_count(st_u(128578))=st_u(4)))
+}
+
+example "UCN U10FFFF valid" {
+    assert(¬(sl_ucn(st_u(1114111))))
+}
+
+example "UCN U10FFFF exact UTF8 bytes" {
+    assert(¬(sl_utf_word(st_u(1114111))=st_u(3217002484)))
+}
+
+example "UCN U10FFFF byte count" {
+    assert(¬(sl_utf_count(st_u(1114111))=st_u(4)))
+}
+
+example "UCN U000000 rejected" {
+    assert(¬(¬(sl_ucn(st_u(0)))))
+}
+
+example "UCN U000041 rejected" {
+    assert(¬(¬(sl_ucn(st_u(65)))))
+}
+
+example "UCN U00009F rejected" {
+    assert(¬(¬(sl_ucn(st_u(159)))))
+}
+
+example "UCN U00D800 rejected" {
+    assert(¬(¬(sl_ucn(st_u(55296)))))
+}
+
+example "UCN U00DFFF rejected" {
+    assert(¬(¬(sl_ucn(st_u(57343)))))
+}
+
+example "UCN U110000 rejected" {
+    assert(¬(¬(sl_ucn(st_u(1114112)))))
+}
+
+example "u0130 emits two UTF8 bytes" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLUnicode,st_u(19),st_u(3),st_u(4)) → sl_step(input_state,st_u(48),st_no())=sl_emit(st_u(2),st_u(45252),st_u(1))))
+}
+
+example "U0001F642 emits four UTF8 bytes" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLUnicode,st_u(8036),st_u(7),st_u(8)) → sl_step(input_state,st_u(50),st_no())=sl_emit(st_u(4),st_u(2191106032),st_u(1))))
+}
+
+example "incomplete UCN rejects quote" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLUnicode,st_u(1),st_u(2),st_u(4)) → sl_step(input_state,st_u(34),st_no())=sl_fail()))
+}
+
+example "UCN surrogate rejected on completion" {
+    assert(¬(∀ input_state : SLState . input_state=SLState(SLUnicode,st_u(3456),st_u(3),st_u(4)) → sl_step(input_state,st_u(48),st_no())=sl_fail()))
+}
+
+example "phase two physical splice" {
+    assert(¬(sl_splice(st_u(92),st_u(10))))
+}
+
+example "backslash n is not a physical splice" {
+    assert(¬(¬(sl_splice(st_u(92),st_u(110)))))
+}
+
+example "UTF8 emission reserves final zero" {
+    assert(¬(sl_emit_ok(sl_emit(st_u(2),st_u(45252),st_u(1)),st_u(2),st_u(5))))
+}
+
+example "no terminator room rejects emission" {
+    assert(¬(¬(sl_emit_ok(sl_emit(st_u(2),st_u(45252),st_u(1)),st_u(2),st_u(4)))))
+}
+
+example "rejected decoder cannot publish bytes" {
+    assert(¬(¬(sl_emit_ok(sl_fail(),st_u(0),st_u(8)))))
+}
+
+example "numeric accumulator cannot wrap" {
+    assert(¬(∀ a : BitVec64 . ∀ base : BitVec64 . ∀ d : BitVec64 . ∀ lim : BitVec64 . sl_accumulate_ok(a,base,d,lim) → bvule(sl_accumulate(a,base,d),lim)))
+}
+
+example "decoder state invariant" {
+    assert(¬(∀ s : SLState . ∀ c : BitVec64 . sl_valid(s) → sl_valid(sl_next(sl_step(s,c,st_no())))))
+}
+
+example "decoder consumes at most one source byte" {
+    assert(¬(∀ s : SLState . ∀ c : BitVec64 . bvule(sl_used(sl_step(s,c,st_no())),st_u(1))))
+}
+
+example "decoder emits at most four UTF8 bytes" {
+    assert(¬(∀ s : SLState . ∀ c : BitVec64 . bvule(sl_count(sl_step(s,c,st_no())),st_u(4))))
+}
+
+example "error state absorbing" {
+    assert(¬(∀ c : BitVec64 . sl_step(sl_state(SLBad),c,st_no())=sl_fail()))
+}
+
+example "zero consumption emission returns to text" {
+    assert(¬(∀ s : SLState . ∀ c : BitVec64 . (sl_used(sl_step(s,c,st_no()))=st_u(0) ∧ sl_count(sl_step(s,c,st_no()))≠st_u(0)) → sl_mode(sl_next(sl_step(s,c,st_no())))=SLText))
+}
+
+example "Izmir source" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(196))=SLUtf(st_u(1),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(1),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(176))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(122))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(109))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(105))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(114))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_no()))))
+}
+
+example "four byte source" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(240))=SLUtf(st_u(3),st_u(144),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(3),st_u(144),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(159))=SLUtf(st_u(2),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(2),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(153))=SLUtf(st_u(1),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(1),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(130))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_no()))))
+}
+
+example "highest scalar" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(244))=SLUtf(st_u(3),st_u(128),st_u(143),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(3),st_u(128),st_u(143),st_no()) → sl_raw_utf(input_utf,st_u(143))=SLUtf(st_u(2),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(2),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(191))=SLUtf(st_u(1),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(1),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(191))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_no()))))
+}
+
+example "overlong two byte" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(192))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "overlong three byte" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(224))=SLUtf(st_u(2),st_u(160),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(2),st_u(160),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(159))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(191))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "overlong four byte" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(240))=SLUtf(st_u(3),st_u(144),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(3),st_u(144),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "surrogate" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(237))=SLUtf(st_u(2),st_u(128),st_u(159),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(2),st_u(128),st_u(159),st_no()) → sl_raw_utf(input_utf,st_u(160))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "above Unicode range" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(244))=SLUtf(st_u(3),st_u(128),st_u(143),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(3),st_u(128),st_u(143),st_no()) → sl_raw_utf(input_utf,st_u(144))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_yes()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "isolated continuation" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(128))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "raw ff invalid" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(255))=SLUtf(st_u(0),st_u(128),st_u(191),st_yes())) ∧ ¬sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_yes()))))
+}
+
+example "truncated sequence" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(226))=SLUtf(st_u(2),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(2),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(130))=SLUtf(st_u(1),st_u(128),st_u(191),st_no())) ∧ ¬sl_source_complete(SLUtf(st_u(1),st_u(128),st_u(191),st_no()))))
+}
+
+example "ASCII escape source remains valid" {
+    assert(¬((∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(92))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(120))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(70))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ (∀ input_utf : SLUtf . input_utf=SLUtf(st_u(0),st_u(128),st_u(191),st_no()) → sl_raw_utf(input_utf,st_u(70))=SLUtf(st_u(0),st_u(128),st_u(191),st_no())) ∧ sl_source_complete(SLUtf(st_u(0),st_u(128),st_u(191),st_no()))))
+}
+
+example "source error cannot publish a closed literal" {
+    assert(¬(¬(sl_decoding_complete(sl_utf_error(),sl_state(SLClosed)))))
+}
+
+example "valid source cannot publish an unclosed literal" {
+    assert(¬(¬(sl_decoding_complete(sl_utf_initial(),sl_state(SLText)))))
+}
+
+example "complete source and decoder publishable" {
+    assert(¬(sl_decoding_complete(sl_utf_initial(),sl_state(SLClosed))))
+}
+
+example "source error remains absorbing" {
+    assert(¬(∀ c : BitVec64 . sl_raw_utf(sl_utf_error(),c)=sl_utf_error()))
+}
+
+example "forged continuation range cannot validate source" {
+    assert(¬(¬(sl_source_complete(sl_raw_utf(SLUtf(st_u(1),st_u(0),st_u(255),st_no()),st_u(65))))))
+}
+
+example "forged completed source state rejected" {
+    assert(¬(¬(sl_source_complete(SLUtf(st_u(0),st_u(0),st_u(255),st_no())))))
+}
+
+example "raw source state invariant" {
+    assert(¬(∀ s : SLUtf . ∀ c : BitVec64 . sl_utf_valid(sl_raw_utf(s,c))))
+}

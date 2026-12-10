@@ -1,0 +1,51 @@
+// TC134-D: decoded tokens -> initialized array -> bounded literal reference.
+// This is a lowering contract, not proof of either compiler's emitted machine code.
+import "anka110_strings_representation_core.kleis"
+import "anka110_strings_bytes_core.kleis"
+import "anka110_strings_returns_core.kleis"
+data LLUse = LLDecay | LLAddress | LLSizeof | LLInitialize
+data LLProfile = LLStage3 | LLABI2 | LLHistoricalText
+define ll_profile(p : LLProfile) : Bool = p=LLStage3 ∨ p=LLABI2
+// Only ordinary (unprefixed) C byte literals in this profile. Wide/u8 prefixes
+// need their own element types and are explicitly rejected, never silently erased.
+define ll_prefix(prefix : BitVec64) : Bool = prefix=st_u(0)
+define ll_concat_byte(a : SBBytes, na : BitVec64, b : SBBytes, nb : BitVec64, q : BitVec64) : BitVec64 =
+    if bvult(q,na) then sb_at(a,q)
+    else if bvult(bvsub(q,na),nb) then sb_at(b,bvsub(q,na)) else st_u(0)
+define ll_concat(a : SBBytes, na : BitVec64, b : SBBytes, nb : BitVec64,
+    result : SBBytes, limit : BitVec64) : Bool =
+    sb_extent(a,na) ∧ sb_extent(b,nb) ∧ st_concat_fits(na,nb,limit) ∧
+    sb_extent(result,st_concat_extent(na,nb)) ∧
+    (∀ q : BitVec64 . bvult(q,st_concat_extent(na,nb)) → sb_at(result,q)=ll_concat_byte(a,na,b,nb,q))
+define ll_initialize(src : SBBytes, payload : BitVec64, before : SBBytes, after : SBBytes,
+    capacity : BitVec64, backing : BitVec64, limit : BitVec64) : Bool =
+    sb_extent(src,payload) ∧ sb_extent(before,backing) ∧ sb_extent(after,backing) ∧
+    bvule(capacity,backing) ∧ st_array_fits(payload,capacity,limit) ∧
+    (∀ q : BitVec64 . bvult(q,backing) → sb_at(after,q)=
+        (if bvuge(q,capacity) then sb_at(before,q)
+         else if bvult(q,payload) then sb_at(src,q) else st_u(0)))
+define ll_sizeof(payload : BitVec64) : BitVec64 = st_literal_extent(payload)
+define ll_stride(use : LLUse, payload : BitVec64) : BitVec64 = if use=LLAddress then ll_sizeof(payload) else st_u(1)
+define ll_decays(use : LLUse) : Bool = use=LLDecay
+// Relocation is an object-relative offset into admitted read-only literal backing.
+// A successful result narrows to this literal; it cannot expose an adjacent token.
+define ll_relocation_ok(section : STView, id : STIdentity, backing : BitVec64,
+    offset : BitVec64, payload : BitVec64, authentic : Bool, live : Bool,
+    read : Bool, plain : Bool, owner_bound : Bool, sealed : Bool, profile : LLProfile) : Bool =
+    ll_profile(profile) ∧ st_literal_fits(payload,st_limit()) ∧
+    st_current(section,id,backing,authentic,live) ∧ st_readonly(section) ∧
+    bvuge(offset,st_begin(section)) ∧ st_span(offset,st_literal_extent(payload),st_end(section)) ∧
+    read ∧ plain ∧ owner_bound ∧ sealed
+define ll_relocate(section : STView, id : STIdentity, backing : BitVec64,
+    offset : BitVec64, payload : BitVec64, authentic : Bool, live : Bool,
+    read : Bool, plain : Bool, owner_bound : Bool, sealed : Bool, profile : LLProfile) : SRReturn =
+    if ll_relocation_ok(section,id,backing,offset,payload,authentic,live,read,plain,owner_bound,sealed,profile)
+    then SRPointer(STView(st_identity(section),offset,bvadd(offset,st_literal_extent(payload)),offset,st_yes()))
+    else SRFault
+// Both code and literal geometry are checked relative to authenticated backing.
+define ll_code_separate(same_backing : Bool, code : BitVec64, code_size : BitVec64,
+    literal : BitVec64, literal_size : BitVec64) : Bool =
+    ¬same_backing ∨ ¬st_overlap(code,code_size,literal,literal_size)
+// Parsing all operands precedes publication, including rejected skipped branches.
+define ll_publish(decoded : Bool, closed : Bool, typed : Bool, relocated : Bool,
+    capacity : Bool, sealed : Bool) : Bool = decoded ∧ closed ∧ typed ∧ relocated ∧ capacity ∧ sealed

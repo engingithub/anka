@@ -7,8 +7,9 @@ hostile disproofs. Stage-3 and ABI-2 now emit checked CPU `DIV` and `REM`
 instructions. [Implementation and runtime gate](DIVISION_REMAINDER_RUNTIME.md):
 native/formal checks, including the 127-pair CPU refinement, release build,
 ISA/CPU tests, Stage-3/ABI-2 execution and the complete focused C5/GF130/TC126
-regressions passed on the laptop. Full release library regression and merge
-remain unconfirmed.
+regressions passed on the laptop. The subsequent full release suite passed
+**2,339 tests, zero failed, 25 ignored (513.04s)**. The developer confirmed merge
+to main. [TC134 strings](STRINGS.md) is the next compiler work.
 
 ## Scope and decisions
 

@@ -1,0 +1,8823 @@
+{
+  "functions": {
+    "advance_over": {
+      "calls": [
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 1408
+        },
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 1421
+        },
+        {
+          "column": 17,
+          "file": "src/utils.c",
+          "line": 380
+        },
+        {
+          "column": 20,
+          "file": "src/utils.c",
+          "line": 400
+        },
+        {
+          "column": 11,
+          "file": "src/utils.c",
+          "line": 418
+        },
+        {
+          "column": 11,
+          "file": "src/winio.c",
+          "line": 3146
+        },
+        {
+          "column": 11,
+          "file": "src/winio.c",
+          "line": 3157
+        },
+        {
+          "column": 20,
+          "file": "src/winio.c",
+          "line": 3171
+        }
+      ],
+      "declarations": [
+        {
+          "column": 5,
+          "file": "src/prototypes.h",
+          "line": 228
+        }
+      ],
+      "definitions": [
+        {
+          "column": 5,
+          "file": "src/chars.c",
+          "line": 314
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "asprintf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "atoi": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 415
+        },
+        {
+          "column": 12,
+          "file": "src/history.c",
+          "line": 379
+        },
+        {
+          "column": 25,
+          "file": "src/history.c",
+          "line": 438
+        },
+        {
+          "column": 27,
+          "file": "src/history.c",
+          "line": 439
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "atol": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "atoll": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "bindtextdomain": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 1870
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "calloc": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "allocation_dependency"
+    },
+    "char_length": {
+      "calls": [
+        {
+          "column": 14,
+          "file": "src/chars.c",
+          "line": 293
+        },
+        {
+          "column": 16,
+          "file": "src/chars.c",
+          "line": 304
+        },
+        {
+          "column": 14,
+          "file": "src/chars.c",
+          "line": 384
+        },
+        {
+          "column": 15,
+          "file": "src/chars.c",
+          "line": 399
+        },
+        {
+          "column": 10,
+          "file": "src/chars.c",
+          "line": 448
+        },
+        {
+          "column": 10,
+          "file": "src/chars.c",
+          "line": 449
+        },
+        {
+          "column": 16,
+          "file": "src/chars.c",
+          "line": 471
+        },
+        {
+          "column": 13,
+          "file": "src/chars.c",
+          "line": 600
+        },
+        {
+          "column": 13,
+          "file": "src/chars.c",
+          "line": 634
+        },
+        {
+          "column": 13,
+          "file": "src/chars.c",
+          "line": 644
+        },
+        {
+          "column": 17,
+          "file": "src/cut.c",
+          "line": 35
+        },
+        {
+          "column": 17,
+          "file": "src/prompt.c",
+          "line": 149
+        },
+        {
+          "column": 19,
+          "file": "src/rcfile.c",
+          "line": 1635
+        },
+        {
+          "column": 19,
+          "file": "src/rcfile.c",
+          "line": 1636
+        },
+        {
+          "column": 13,
+          "file": "src/search.c",
+          "line": 206
+        },
+        {
+          "column": 20,
+          "file": "src/search.c",
+          "line": 220
+        },
+        {
+          "column": 14,
+          "file": "src/search.c",
+          "line": 964
+        },
+        {
+          "column": 17,
+          "file": "src/search.c",
+          "line": 977
+        },
+        {
+          "column": 11,
+          "file": "src/search.c",
+          "line": 980
+        },
+        {
+          "column": 18,
+          "file": "src/search.c",
+          "line": 981
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 1012
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1162
+        },
+        {
+          "column": 15,
+          "file": "src/text.c",
+          "line": 1442
+        },
+        {
+          "column": 24,
+          "file": "src/text.c",
+          "line": 1445
+        },
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 1450
+        },
+        {
+          "column": 11,
+          "file": "src/text.c",
+          "line": 1465
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1601
+        },
+        {
+          "column": 12,
+          "file": "src/text.c",
+          "line": 1626
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1630
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1638
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1642
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1647
+        },
+        {
+          "column": 13,
+          "file": "src/winio.c",
+          "line": 1816
+        },
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 1829
+        },
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 1888
+        },
+        {
+          "column": 32,
+          "file": "src/winio.c",
+          "line": 2254
+        },
+        {
+          "column": 18,
+          "file": "src/winio.c",
+          "line": 2260
+        }
+      ],
+      "declarations": [
+        {
+          "column": 5,
+          "file": "src/prototypes.h",
+          "line": 225
+        }
+      ],
+      "definitions": [
+        {
+          "column": 5,
+          "file": "src/chars.c",
+          "line": 250
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "collect_char": {
+      "calls": [
+        {
+          "column": 16,
+          "file": "src/chars.c",
+          "line": 123
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2529
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 2532
+        },
+        {
+          "column": 14,
+          "file": "src/winio.c",
+          "line": 2748
+        }
+      ],
+      "declarations": [
+        {
+          "column": 5,
+          "file": "src/prototypes.h",
+          "line": 227
+        }
+      ],
+      "definitions": [
+        {
+          "column": 5,
+          "file": "src/chars.c",
+          "line": 302
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "copy_of": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 183
+        },
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 186
+        },
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 190
+        },
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 193
+        },
+        {
+          "column": 16,
+          "file": "src/browser.c",
+          "line": 310
+        },
+        {
+          "column": 15,
+          "file": "src/browser.c",
+          "line": 372
+        },
+        {
+          "column": 14,
+          "file": "src/browser.c",
+          "line": 623
+        },
+        {
+          "column": 19,
+          "file": "src/browser.c",
+          "line": 657
+        },
+        {
+          "column": 16,
+          "file": "src/cut.c",
+          "line": 281
+        },
+        {
+          "column": 17,
+          "file": "src/cut.c",
+          "line": 298
+        },
+        {
+          "column": 19,
+          "file": "src/cut.c",
+          "line": 378
+        },
+        {
+          "column": 19,
+          "file": "src/cut.c",
+          "line": 680
+        },
+        {
+          "column": 21,
+          "file": "src/cut.c",
+          "line": 693
+        },
+        {
+          "column": 23,
+          "file": "src/files.c",
+          "line": 67
+        },
+        {
+          "column": 28,
+          "file": "src/files.c",
+          "line": 70
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 118
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 238
+        },
+        {
+          "column": 21,
+          "file": "src/files.c",
+          "line": 239
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 345
+        },
+        {
+          "column": 9,
+          "file": "src/files.c",
+          "line": 639
+        },
+        {
+          "column": 22,
+          "file": "src/files.c",
+          "line": 780
+        },
+        {
+          "column": 16,
+          "file": "src/files.c",
+          "line": 1151
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 1436
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 1582
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 2007
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2055
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2057
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2296
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 2304
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 2319
+        },
+        {
+          "column": 18,
+          "file": "src/files.c",
+          "line": 2418
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 2431
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 2443
+        },
+        {
+          "column": 28,
+          "file": "src/files.c",
+          "line": 2474
+        },
+        {
+          "column": 30,
+          "file": "src/help.c",
+          "line": 361
+        },
+        {
+          "column": 34,
+          "file": "src/help.c",
+          "line": 403
+        },
+        {
+          "column": 25,
+          "file": "src/history.c",
+          "line": 51
+        },
+        {
+          "column": 26,
+          "file": "src/history.c",
+          "line": 56
+        },
+        {
+          "column": 26,
+          "file": "src/history.c",
+          "line": 61
+        },
+        {
+          "column": 18,
+          "file": "src/history.c",
+          "line": 142
+        },
+        {
+          "column": 17,
+          "file": "src/history.c",
+          "line": 353
+        },
+        {
+          "column": 23,
+          "file": "src/history.c",
+          "line": 437
+        },
+        {
+          "column": 20,
+          "file": "src/history.c",
+          "line": 554
+        },
+        {
+          "column": 14,
+          "file": "src/nano.c",
+          "line": 151
+        },
+        {
+          "column": 15,
+          "file": "src/nano.c",
+          "line": 334
+        },
+        {
+          "column": 15,
+          "file": "src/nano.c",
+          "line": 1432
+        },
+        {
+          "column": 17,
+          "file": "src/nano.c",
+          "line": 1445
+        },
+        {
+          "column": 11,
+          "file": "src/nano.c",
+          "line": 2344
+        },
+        {
+          "column": 14,
+          "file": "src/nano.c",
+          "line": 2346
+        },
+        {
+          "column": 14,
+          "file": "src/nano.c",
+          "line": 2348
+        },
+        {
+          "column": 18,
+          "file": "src/nano.c",
+          "line": 2372
+        },
+        {
+          "column": 19,
+          "file": "src/nano.c",
+          "line": 2379
+        },
+        {
+          "column": 17,
+          "file": "src/nano.c",
+          "line": 2387
+        },
+        {
+          "column": 17,
+          "file": "src/nano.c",
+          "line": 2393
+        },
+        {
+          "column": 13,
+          "file": "src/nano.c",
+          "line": 2400
+        },
+        {
+          "column": 16,
+          "file": "src/nano.c",
+          "line": 2404
+        },
+        {
+          "column": 21,
+          "file": "src/nano.c",
+          "line": 2541
+        },
+        {
+          "column": 21,
+          "file": "src/prompt.c",
+          "line": 176
+        },
+        {
+          "column": 22,
+          "file": "src/rcfile.c",
+          "line": 194
+        },
+        {
+          "column": 22,
+          "file": "src/rcfile.c",
+          "line": 197
+        },
+        {
+          "column": 22,
+          "file": "src/rcfile.c",
+          "line": 675
+        },
+        {
+          "column": 26,
+          "file": "src/rcfile.c",
+          "line": 676
+        },
+        {
+          "column": 25,
+          "file": "src/rcfile.c",
+          "line": 686
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 757
+        },
+        {
+          "column": 23,
+          "file": "src/rcfile.c",
+          "line": 811
+        },
+        {
+          "column": 15,
+          "file": "src/rcfile.c",
+          "line": 1439
+        },
+        {
+          "column": 25,
+          "file": "src/rcfile.c",
+          "line": 1452
+        },
+        {
+          "column": 16,
+          "file": "src/search.c",
+          "line": 90
+        },
+        {
+          "column": 19,
+          "file": "src/search.c",
+          "line": 707
+        },
+        {
+          "column": 36,
+          "file": "src/text.c",
+          "line": 409
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 563
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 717
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1025
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1030
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1077
+        },
+        {
+          "column": 52,
+          "file": "src/text.c",
+          "line": 1113
+        },
+        {
+          "column": 27,
+          "file": "src/text.c",
+          "line": 1121
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1156
+        },
+        {
+          "column": 28,
+          "file": "src/text.c",
+          "line": 1941
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 1950
+        },
+        {
+          "column": 26,
+          "file": "src/text.c",
+          "line": 2046
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 2732
+        },
+        {
+          "column": 28,
+          "file": "src/text.c",
+          "line": 2760
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 2763
+        },
+        {
+          "column": 27,
+          "file": "src/text.c",
+          "line": 2847
+        },
+        {
+          "column": 14,
+          "file": "src/utils.c",
+          "line": 50
+        },
+        {
+          "column": 14,
+          "file": "src/utils.c",
+          "line": 149
+        },
+        {
+          "column": 34,
+          "file": "src/utils.c",
+          "line": 433
+        },
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 2166
+        },
+        {
+          "column": 28,
+          "file": "src/winio.c",
+          "line": 2334
+        },
+        {
+          "column": 10,
+          "file": "src/winio.c",
+          "line": 3533
+        },
+        {
+          "column": 11,
+          "file": "src/winio.c",
+          "line": 3574
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 579
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/utils.c",
+          "line": 329
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "explicit_bzero": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "fprintf": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 339
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 341
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 863
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 1251
+        },
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 1926
+        },
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 1927
+        },
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 1972
+        },
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 1973
+        },
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 2076
+        },
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 2077
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 171
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 316
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 318
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 319
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2324
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "free": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/browser.c",
+          "line": 236
+        },
+        {
+          "column": 3,
+          "file": "src/browser.c",
+          "line": 237
+        },
+        {
+          "column": 3,
+          "file": "src/browser.c",
+          "line": 308
+        },
+        {
+          "column": 2,
+          "file": "src/browser.c",
+          "line": 317
+        },
+        {
+          "column": 4,
+          "file": "src/browser.c",
+          "line": 408
+        },
+        {
+          "column": 4,
+          "file": "src/browser.c",
+          "line": 409
+        },
+        {
+          "column": 3,
+          "file": "src/browser.c",
+          "line": 432
+        },
+        {
+          "column": 2,
+          "file": "src/browser.c",
+          "line": 666
+        },
+        {
+          "column": 3,
+          "file": "src/color.c",
+          "line": 74
+        },
+        {
+          "column": 3,
+          "file": "src/color.c",
+          "line": 171
+        },
+        {
+          "column": 2,
+          "file": "src/cut.c",
+          "line": 436
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 222
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 246
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 247
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 261
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 275
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 276
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 286
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 303
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 304
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 307
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 314
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 323
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 336
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 355
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 377
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 410
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 415
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 421
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 430
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 449
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 490
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 579
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 610
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 613
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 614
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 618
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 624
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 786
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 846
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 890
+        },
+        {
+          "column": 5,
+          "file": "src/files.c",
+          "line": 1259
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1325
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1394
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1409
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1454
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1471
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1496
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1514
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1586
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1589
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 1596
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1665
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1675
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1695
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1928
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1929
+        },
+        {
+          "column": 5,
+          "file": "src/files.c",
+          "line": 1941
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 1956
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1986
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1987
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2102
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2111
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2124
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2161
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2182
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2183
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 2215
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 2216
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 2241
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 2251
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 2258
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2326
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2367
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 2440
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 2450
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 2451
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2480
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2481
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2482
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2615
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2626
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2627
+        },
+        {
+          "column": 3,
+          "file": "src/help.c",
+          "line": 350
+        },
+        {
+          "column": 2,
+          "file": "src/help.c",
+          "line": 548
+        },
+        {
+          "column": 2,
+          "file": "src/help.c",
+          "line": 550
+        },
+        {
+          "column": 2,
+          "file": "src/help.c",
+          "line": 552
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 123
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 124
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 132
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 133
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 217
+        },
+        {
+          "column": 4,
+          "file": "src/history.c",
+          "line": 232
+        },
+        {
+          "column": 4,
+          "file": "src/history.c",
+          "line": 235
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 269
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 294
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 295
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 332
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 347
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 455
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 500
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 521
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 522
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 523
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 568
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 571
+        },
+        {
+          "column": 2,
+          "file": "src/history.c",
+          "line": 592
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 110
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 112
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 114
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 343
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 344
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 2235
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 2239
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 2249
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 2255
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 2261
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 2359
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 2624
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 244
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 374
+        },
+        {
+          "column": 4,
+          "file": "src/prompt.c",
+          "line": 447
+        },
+        {
+          "column": 3,
+          "file": "src/prompt.c",
+          "line": 578
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 620
+        },
+        {
+          "column": 4,
+          "file": "src/rcfile.c",
+          "line": 489
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 630
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 633
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 870
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 871
+        },
+        {
+          "column": 2,
+          "file": "src/rcfile.c",
+          "line": 956
+        },
+        {
+          "column": 2,
+          "file": "src/rcfile.c",
+          "line": 995
+        },
+        {
+          "column": 5,
+          "file": "src/rcfile.c",
+          "line": 1191
+        },
+        {
+          "column": 5,
+          "file": "src/rcfile.c",
+          "line": 1201
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 1238
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 1241
+        },
+        {
+          "column": 5,
+          "file": "src/rcfile.c",
+          "line": 1445
+        },
+        {
+          "column": 2,
+          "file": "src/rcfile.c",
+          "line": 1685
+        },
+        {
+          "column": 2,
+          "file": "src/rcfile.c",
+          "line": 1710
+        },
+        {
+          "column": 2,
+          "file": "src/rcfile.c",
+          "line": 1747
+        },
+        {
+          "column": 3,
+          "file": "src/search.c",
+          "line": 46
+        },
+        {
+          "column": 3,
+          "file": "src/search.c",
+          "line": 88
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 166
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 417
+        },
+        {
+          "column": 4,
+          "file": "src/search.c",
+          "line": 666
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 715
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 77
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 156
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 261
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 547
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 709
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 934
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 940
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 943
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1366
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 1741
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1953
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1954
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 2180
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 2184
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2189
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2525
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 2572
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2584
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2598
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2599
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2600
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 2744
+        },
+        {
+          "column": 5,
+          "file": "src/text.c",
+          "line": 2772
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2780
+        },
+        {
+          "column": 5,
+          "file": "src/text.c",
+          "line": 2838
+        },
+        {
+          "column": 6,
+          "file": "src/text.c",
+          "line": 2866
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2988
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 3092
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 3143
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 3144
+        },
+        {
+          "column": 5,
+          "file": "src/text.c",
+          "line": 3234
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 3261
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 3285
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 154
+        },
+        {
+          "column": 3,
+          "file": "src/utils.c",
+          "line": 193
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 195
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 337
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 95
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 100
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 374
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 375
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 1474
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 1579
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2099
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2117
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2123
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2187
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2209
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2219
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2270
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2292
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2293
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2325
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2354
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2393
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2394
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2849
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2901
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 3545
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 3584
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "allocation_dependency"
+    },
+    "free_and_assign": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/browser.c",
+          "line": 398
+        },
+        {
+          "column": 11,
+          "file": "src/browser.c",
+          "line": 567
+        },
+        {
+          "column": 10,
+          "file": "src/browser.c",
+          "line": 685
+        },
+        {
+          "column": 11,
+          "file": "src/browser.c",
+          "line": 688
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 580
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/utils.c",
+          "line": 335
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "fscanf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "gettext": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "has_blank_char": {
+      "calls": [
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1624
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1642
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1647
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 244
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 631
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_alnum_char": {
+      "calls": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 115
+        }
+      ],
+      "declarations": [],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 49
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_alpha_char": {
+      "calls": [
+        {
+          "column": 29,
+          "file": "src/utils.c",
+          "line": 207
+        },
+        {
+          "column": 26,
+          "file": "src/utils.c",
+          "line": 208
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 215
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 33
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_blank_char": {
+      "calls": [
+        {
+          "column": 21,
+          "file": "src/chars.c",
+          "line": 633
+        },
+        {
+          "column": 21,
+          "file": "src/chars.c",
+          "line": 643
+        },
+        {
+          "column": 8,
+          "file": "src/text.c",
+          "line": 1298
+        },
+        {
+          "column": 10,
+          "file": "src/text.c",
+          "line": 1324
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 1337
+        },
+        {
+          "column": 21,
+          "file": "src/text.c",
+          "line": 1407
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 1413
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 1439
+        },
+        {
+          "column": 21,
+          "file": "src/text.c",
+          "line": 1448
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 1464
+        },
+        {
+          "column": 48,
+          "file": "src/text.c",
+          "line": 1509
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 1625
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 1629
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1637
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1641
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 1646
+        },
+        {
+          "column": 25,
+          "file": "src/text.c",
+          "line": 1807
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 1818
+        },
+        {
+          "column": 27,
+          "file": "src/winio.c",
+          "line": 3151
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 216
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 64
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_cntrl_char": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/winio.c",
+          "line": 1812
+        },
+        {
+          "column": 7,
+          "file": "src/winio.c",
+          "line": 1885
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 217
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 82
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_doublewidth": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 1820
+        },
+        {
+          "column": 7,
+          "file": "src/winio.c",
+          "line": 1945
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 222
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 213
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_punct_char": {
+      "calls": [
+        {
+          "column": 21,
+          "file": "src/chars.c",
+          "line": 118
+        }
+      ],
+      "declarations": [],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 94
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_word_char": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/move.c",
+          "line": 351
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 378
+        },
+        {
+          "column": 8,
+          "file": "src/move.c",
+          "line": 404
+        },
+        {
+          "column": 9,
+          "file": "src/move.c",
+          "line": 423
+        },
+        {
+          "column": 7,
+          "file": "src/prompt.c",
+          "line": 53
+        },
+        {
+          "column": 21,
+          "file": "src/prompt.c",
+          "line": 74
+        },
+        {
+          "column": 8,
+          "file": "src/prompt.c",
+          "line": 85
+        },
+        {
+          "column": 9,
+          "file": "src/prompt.c",
+          "line": 101
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 3104
+        },
+        {
+          "column": 8,
+          "file": "src/text.c",
+          "line": 3169
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 3213
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 3217
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 218
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 110
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "is_zerowidth": {
+      "calls": [
+        {
+          "column": 5,
+          "file": "src/cut.c",
+          "line": 130
+        },
+        {
+          "column": 14,
+          "file": "src/move.c",
+          "line": 358
+        },
+        {
+          "column": 13,
+          "file": "src/move.c",
+          "line": 408
+        },
+        {
+          "column": 8,
+          "file": "src/move.c",
+          "line": 417
+        },
+        {
+          "column": 6,
+          "file": "src/move.c",
+          "line": 655
+        },
+        {
+          "column": 6,
+          "file": "src/move.c",
+          "line": 675
+        },
+        {
+          "column": 12,
+          "file": "src/prompt.c",
+          "line": 56
+        },
+        {
+          "column": 13,
+          "file": "src/prompt.c",
+          "line": 88
+        },
+        {
+          "column": 8,
+          "file": "src/prompt.c",
+          "line": 95
+        },
+        {
+          "column": 26,
+          "file": "src/prompt.c",
+          "line": 116
+        },
+        {
+          "column": 30,
+          "file": "src/prompt.c",
+          "line": 128
+        },
+        {
+          "column": 7,
+          "file": "src/prompt.c",
+          "line": 154
+        },
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 1942
+        },
+        {
+          "column": 8,
+          "file": "src/winio.c",
+          "line": 2256
+        },
+        {
+          "column": 9,
+          "file": "src/winio.c",
+          "line": 2262
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 223
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 228
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "isalnum": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 59
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isalpha": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 43
+        },
+        {
+          "column": 11,
+          "file": "src/nano.c",
+          "line": 2527
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isascii": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isblank": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 77
+        },
+        {
+          "column": 18,
+          "file": "src/rcfile.c",
+          "line": 537
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 546
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 575
+        },
+        {
+          "column": 45,
+          "file": "src/rcfile.c",
+          "line": 595
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 611
+        },
+        {
+          "column": 10,
+          "file": "src/rcfile.c",
+          "line": 1407
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "iscntrl": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isdigit": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isgraph": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "islower": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isprint": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "ispunct": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 104
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isspace": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "isupper": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "iswalnum": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 57
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswalpha": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 41
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswblank": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 75
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswcntrl": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswdigit": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswgraph": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswlower": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswprint": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswpunct": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 102
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswspace": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswupper": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "iswxdigit": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "isxdigit": {
+      "calls": [
+        {
+          "column": 20,
+          "file": "src/winio.c",
+          "line": 1459
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "localeconv": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "malloc": {
+      "calls": [
+        {
+          "column": 18,
+          "file": "src/utils.c",
+          "line": 285
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "allocation_dependency"
+    },
+    "mallocstrcpy": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 220
+        },
+        {
+          "column": 17,
+          "file": "src/browser.c",
+          "line": 328
+        },
+        {
+          "column": 17,
+          "file": "src/browser.c",
+          "line": 345
+        },
+        {
+          "column": 10,
+          "file": "src/browser.c",
+          "line": 413
+        },
+        {
+          "column": 18,
+          "file": "src/browser.c",
+          "line": 414
+        },
+        {
+          "column": 17,
+          "file": "src/browser.c",
+          "line": 439
+        },
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 580
+        },
+        {
+          "column": 11,
+          "file": "src/browser.c",
+          "line": 633
+        },
+        {
+          "column": 10,
+          "file": "src/browser.c",
+          "line": 702
+        },
+        {
+          "column": 15,
+          "file": "src/color.c",
+          "line": 165
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 478
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 843
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 1166
+        },
+        {
+          "column": 18,
+          "file": "src/files.c",
+          "line": 1200
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 1221
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 1247
+        },
+        {
+          "column": 25,
+          "file": "src/files.c",
+          "line": 1947
+        },
+        {
+          "column": 18,
+          "file": "src/files.c",
+          "line": 2084
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 2089
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 2115
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 2317
+        },
+        {
+          "column": 29,
+          "file": "src/help.c",
+          "line": 326
+        },
+        {
+          "column": 18,
+          "file": "src/history.c",
+          "line": 139
+        },
+        {
+          "column": 10,
+          "file": "src/history.c",
+          "line": 181
+        },
+        {
+          "column": 10,
+          "file": "src/history.c",
+          "line": 192
+        },
+        {
+          "column": 18,
+          "file": "src/nano.c",
+          "line": 1892
+        },
+        {
+          "column": 16,
+          "file": "src/nano.c",
+          "line": 1960
+        },
+        {
+          "column": 18,
+          "file": "src/nano.c",
+          "line": 1989
+        },
+        {
+          "column": 17,
+          "file": "src/nano.c",
+          "line": 1994
+        },
+        {
+          "column": 21,
+          "file": "src/nano.c",
+          "line": 2023
+        },
+        {
+          "column": 21,
+          "file": "src/nano.c",
+          "line": 2062
+        },
+        {
+          "column": 19,
+          "file": "src/nano.c",
+          "line": 2087
+        },
+        {
+          "column": 21,
+          "file": "src/prompt.c",
+          "line": 511
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 516
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 523
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 529
+        },
+        {
+          "column": 17,
+          "file": "src/prompt.c",
+          "line": 556
+        },
+        {
+          "column": 12,
+          "file": "src/prompt.c",
+          "line": 605
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1324
+        },
+        {
+          "column": 20,
+          "file": "src/rcfile.c",
+          "line": 1611
+        },
+        {
+          "column": 21,
+          "file": "src/rcfile.c",
+          "line": 1629
+        },
+        {
+          "column": 18,
+          "file": "src/rcfile.c",
+          "line": 1634
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1645
+        },
+        {
+          "column": 16,
+          "file": "src/rcfile.c",
+          "line": 1650
+        },
+        {
+          "column": 15,
+          "file": "src/rcfile.c",
+          "line": 1652
+        },
+        {
+          "column": 18,
+          "file": "src/rcfile.c",
+          "line": 1657
+        },
+        {
+          "column": 17,
+          "file": "src/rcfile.c",
+          "line": 1662
+        },
+        {
+          "column": 17,
+          "file": "src/rcfile.c",
+          "line": 1664
+        },
+        {
+          "column": 19,
+          "file": "src/search.c",
+          "line": 121
+        },
+        {
+          "column": 17,
+          "file": "src/search.c",
+          "line": 372
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 133
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 577
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/utils.c",
+          "line": 306
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mblen": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbrevstrcasestr": {
+      "calls": [
+        {
+          "column": 10,
+          "file": "src/utils.c",
+          "line": 277
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 235
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 523
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbrevstrpbrk": {
+      "calls": [
+        {
+          "column": 20,
+          "file": "src/search.c",
+          "line": 905
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 241
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 608
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbrlen": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbrtowc": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbsinit": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbsrtowcs": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbstowcs": {
+      "calls": [
+        {
+          "column": 21,
+          "file": "src/rcfile.c",
+          "line": 1577
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbstrcasecmp": {
+      "calls": [
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 2347
+        }
+      ],
+      "declarations": [
+        {
+          "column": 5,
+          "file": "src/prototypes.h",
+          "line": 231
+        }
+      ],
+      "definitions": [
+        {
+          "column": 5,
+          "file": "src/chars.c",
+          "line": 403
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbstrcasestr": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/browser.c",
+          "line": 279
+        },
+        {
+          "column": 10,
+          "file": "src/utils.c",
+          "line": 279
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 233
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 461
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbstrchr": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 597
+        },
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 617
+        },
+        {
+          "column": 7,
+          "file": "src/search.c",
+          "line": 955
+        },
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 1631
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1634
+        }
+      ],
+      "declarations": [
+        {
+          "column": 13,
+          "file": "src/prototypes.h",
+          "line": 237
+        }
+      ],
+      "definitions": [
+        {
+          "column": 13,
+          "file": "src/chars.c",
+          "line": 554
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbstrlen": {
+      "calls": [
+        {
+          "column": 23,
+          "file": "src/chars.c",
+          "line": 465
+        },
+        {
+          "column": 23,
+          "file": "src/chars.c",
+          "line": 528
+        },
+        {
+          "column": 21,
+          "file": "src/chars.c",
+          "line": 529
+        },
+        {
+          "column": 23,
+          "file": "src/nano.c",
+          "line": 1517
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1626
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1631
+        },
+        {
+          "column": 25,
+          "file": "src/search.c",
+          "line": 665
+        },
+        {
+          "column": 45,
+          "file": "src/search.c",
+          "line": 665
+        },
+        {
+          "column": 21,
+          "file": "src/search.c",
+          "line": 948
+        },
+        {
+          "column": 12,
+          "file": "src/text.c",
+          "line": 3013
+        },
+        {
+          "column": 46,
+          "file": "src/text.c",
+          "line": 3013
+        },
+        {
+          "column": 12,
+          "file": "src/utils.c",
+          "line": 526
+        }
+      ],
+      "declarations": [
+        {
+          "column": 8,
+          "file": "src/prototypes.h",
+          "line": 226
+        }
+      ],
+      "definitions": [
+        {
+          "column": 8,
+          "file": "src/chars.c",
+          "line": 288
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbstrncasecmp": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 405
+        },
+        {
+          "column": 8,
+          "file": "src/chars.c",
+          "line": 468
+        },
+        {
+          "column": 8,
+          "file": "src/chars.c",
+          "line": 538
+        }
+      ],
+      "declarations": [
+        {
+          "column": 5,
+          "file": "src/prototypes.h",
+          "line": 232
+        }
+      ],
+      "definitions": [
+        {
+          "column": 5,
+          "file": "src/chars.c",
+          "line": 409
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbstrpbrk": {
+      "calls": [
+        {
+          "column": 20,
+          "file": "src/search.c",
+          "line": 914
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 240
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 594
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "mbtowc": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "mbtowide": {
+      "calls": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 38
+        },
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 54
+        },
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 72
+        },
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 99
+        },
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 221
+        },
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 236
+        },
+        {
+          "column": 18,
+          "file": "src/chars.c",
+          "line": 324
+        },
+        {
+          "column": 17,
+          "file": "src/chars.c",
+          "line": 432
+        },
+        {
+          "column": 17,
+          "file": "src/chars.c",
+          "line": 433
+        },
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 561
+        },
+        {
+          "column": 17,
+          "file": "src/chars.c",
+          "line": 567
+        },
+        {
+          "column": 16,
+          "file": "src/winio.c",
+          "line": 1898
+        },
+        {
+          "column": 26,
+          "file": "src/winio.c",
+          "line": 2244
+        },
+        {
+          "column": 35,
+          "file": "src/winio.c",
+          "line": 2256
+        },
+        {
+          "column": 36,
+          "file": "src/winio.c",
+          "line": 2262
+        }
+      ],
+      "declarations": [
+        {
+          "column": 5,
+          "file": "src/prototypes.h",
+          "line": 221
+        }
+      ],
+      "definitions": [
+        {
+          "column": 5,
+          "file": "src/chars.c",
+          "line": 167
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "measured_copy": {
+      "calls": [
+        {
+          "column": 17,
+          "file": "src/cut.c",
+          "line": 275
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 2309
+        },
+        {
+          "column": 10,
+          "file": "src/help.c",
+          "line": 452
+        },
+        {
+          "column": 50,
+          "file": "src/history.c",
+          "line": 440
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 256
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1014
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1730
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 1834
+        },
+        {
+          "column": 9,
+          "file": "src/utils.c",
+          "line": 331
+        },
+        {
+          "column": 17,
+          "file": "src/winio.c",
+          "line": 377
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 578
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/utils.c",
+          "line": 318
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "memccpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "memchr": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "memcmp": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "memcpy": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/help.c",
+          "line": 411
+        },
+        {
+          "column": 2,
+          "file": "src/help.c",
+          "line": 533
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 2209
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 97
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2492
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 2522
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 322
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "memmem": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "memmove": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/chars.c",
+          "line": 654
+        },
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 49
+        },
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 276
+        },
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 396
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 123
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 1372
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 1496
+        },
+        {
+          "column": 3,
+          "file": "src/prompt.c",
+          "line": 141
+        },
+        {
+          "column": 3,
+          "file": "src/prompt.c",
+          "line": 151
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 187
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 225
+        },
+        {
+          "column": 3,
+          "file": "src/prompt.c",
+          "line": 400
+        },
+        {
+          "column": 3,
+          "file": "src/prompt.c",
+          "line": 405
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 96
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 225
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 322
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 323
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 325
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 348
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 520
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 725
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 1173
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1360
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 1923
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 1928
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 336
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "mempcpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "memrchr": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "memset": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 190
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 72
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 138
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "memset_explicit": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_memory"
+    },
+    "ngettext": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "nl_langinfo": {
+      "calls": [
+        {
+          "column": 38,
+          "file": "src/nano.c",
+          "line": 1863
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "nmalloc": {
+      "calls": [
+        {
+          "column": 13,
+          "file": "src/browser.c",
+          "line": 82
+        },
+        {
+          "column": 21,
+          "file": "src/browser.c",
+          "line": 89
+        },
+        {
+          "column": 11,
+          "file": "src/browser.c",
+          "line": 198
+        },
+        {
+          "column": 16,
+          "file": "src/browser.c",
+          "line": 304
+        },
+        {
+          "column": 22,
+          "file": "src/color.c",
+          "line": 307
+        },
+        {
+          "column": 28,
+          "file": "src/files.c",
+          "line": 43
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 189
+        },
+        {
+          "column": 23,
+          "file": "src/files.c",
+          "line": 241
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 265
+        },
+        {
+          "column": 15,
+          "file": "src/files.c",
+          "line": 288
+        },
+        {
+          "column": 15,
+          "file": "src/files.c",
+          "line": 301
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 333
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 660
+        },
+        {
+          "column": 8,
+          "file": "src/files.c",
+          "line": 907
+        },
+        {
+          "column": 16,
+          "file": "src/files.c",
+          "line": 1569
+        },
+        {
+          "column": 16,
+          "file": "src/files.c",
+          "line": 1584
+        },
+        {
+          "column": 16,
+          "file": "src/files.c",
+          "line": 1681
+        },
+        {
+          "column": 22,
+          "file": "src/files.c",
+          "line": 2209
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 2323
+        },
+        {
+          "column": 28,
+          "file": "src/files.c",
+          "line": 2389
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 2544
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2553
+        },
+        {
+          "column": 18,
+          "file": "src/global.c",
+          "line": 348
+        },
+        {
+          "column": 18,
+          "file": "src/global.c",
+          "line": 440
+        },
+        {
+          "column": 14,
+          "file": "src/help.c",
+          "line": 248
+        },
+        {
+          "column": 14,
+          "file": "src/help.c",
+          "line": 341
+        },
+        {
+          "column": 14,
+          "file": "src/help.c",
+          "line": 346
+        },
+        {
+          "column": 13,
+          "file": "src/history.c",
+          "line": 436
+        },
+        {
+          "column": 20,
+          "file": "src/history.c",
+          "line": 488
+        },
+        {
+          "column": 10,
+          "file": "src/history.c",
+          "line": 553
+        },
+        {
+          "column": 24,
+          "file": "src/nano.c",
+          "line": 69
+        },
+        {
+          "column": 20,
+          "file": "src/nano.c",
+          "line": 149
+        },
+        {
+          "column": 15,
+          "file": "src/nano.c",
+          "line": 331
+        },
+        {
+          "column": 14,
+          "file": "src/nano.c",
+          "line": 1628
+        },
+        {
+          "column": 19,
+          "file": "src/nano.c",
+          "line": 2354
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 271
+        },
+        {
+          "column": 11,
+          "file": "src/prompt.c",
+          "line": 610
+        },
+        {
+          "column": 16,
+          "file": "src/rcfile.c",
+          "line": 207
+        },
+        {
+          "column": 17,
+          "file": "src/rcfile.c",
+          "line": 217
+        },
+        {
+          "column": 22,
+          "file": "src/rcfile.c",
+          "line": 621
+        },
+        {
+          "column": 19,
+          "file": "src/rcfile.c",
+          "line": 626
+        },
+        {
+          "column": 16,
+          "file": "src/rcfile.c",
+          "line": 674
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 809
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1207
+        },
+        {
+          "column": 20,
+          "file": "src/rcfile.c",
+          "line": 1235
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1288
+        },
+        {
+          "column": 15,
+          "file": "src/rcfile.c",
+          "line": 1450
+        },
+        {
+          "column": 15,
+          "file": "src/search.c",
+          "line": 42
+        },
+        {
+          "column": 16,
+          "file": "src/search.c",
+          "line": 85
+        },
+        {
+          "column": 9,
+          "file": "src/search.c",
+          "line": 504
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 69
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 129
+        },
+        {
+          "column": 10,
+          "file": "src/text.c",
+          "line": 543
+        },
+        {
+          "column": 10,
+          "file": "src/text.c",
+          "line": 705
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 875
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 957
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 1115
+        },
+        {
+          "column": 24,
+          "file": "src/text.c",
+          "line": 1120
+        },
+        {
+          "column": 25,
+          "file": "src/text.c",
+          "line": 1684
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 1846
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 2467
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 2702
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 2757
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 2831
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 3108
+        },
+        {
+          "column": 10,
+          "file": "src/text.c",
+          "line": 3182
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 3239
+        },
+        {
+          "column": 17,
+          "file": "src/utils.c",
+          "line": 69
+        },
+        {
+          "column": 18,
+          "file": "src/utils.c",
+          "line": 320
+        },
+        {
+          "column": 10,
+          "file": "src/winio.c",
+          "line": 1455
+        },
+        {
+          "column": 16,
+          "file": "src/winio.c",
+          "line": 1521
+        },
+        {
+          "column": 20,
+          "file": "src/winio.c",
+          "line": 1792
+        },
+        {
+          "column": 14,
+          "file": "src/winio.c",
+          "line": 2048
+        },
+        {
+          "column": 19,
+          "file": "src/winio.c",
+          "line": 2156
+        },
+        {
+          "column": 27,
+          "file": "src/winio.c",
+          "line": 2197
+        },
+        {
+          "column": 19,
+          "file": "src/winio.c",
+          "line": 2214
+        },
+        {
+          "column": 23,
+          "file": "src/winio.c",
+          "line": 2231
+        },
+        {
+          "column": 13,
+          "file": "src/winio.c",
+          "line": 2317
+        },
+        {
+          "column": 22,
+          "file": "src/winio.c",
+          "line": 2587
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 575
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/utils.c",
+          "line": 283
+        }
+      ],
+      "family": "allocation_dependency"
+    },
+    "nrealloc": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/browser.c",
+          "line": 571
+        },
+        {
+          "column": 29,
+          "file": "src/cut.c",
+          "line": 89
+        },
+        {
+          "column": 15,
+          "file": "src/cut.c",
+          "line": 306
+        },
+        {
+          "column": 21,
+          "file": "src/cut.c",
+          "line": 328
+        },
+        {
+          "column": 16,
+          "file": "src/cut.c",
+          "line": 395
+        },
+        {
+          "column": 19,
+          "file": "src/cut.c",
+          "line": 417
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 122
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 730
+        },
+        {
+          "column": 15,
+          "file": "src/files.c",
+          "line": 1371
+        },
+        {
+          "column": 13,
+          "file": "src/files.c",
+          "line": 1383
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 1390
+        },
+        {
+          "column": 18,
+          "file": "src/files.c",
+          "line": 1443
+        },
+        {
+          "column": 18,
+          "file": "src/files.c",
+          "line": 1472
+        },
+        {
+          "column": 15,
+          "file": "src/files.c",
+          "line": 1515
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 2388
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 2437
+        },
+        {
+          "column": 15,
+          "file": "src/files.c",
+          "line": 2463
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 2473
+        },
+        {
+          "column": 12,
+          "file": "src/files.c",
+          "line": 2561
+        },
+        {
+          "column": 13,
+          "file": "src/history.c",
+          "line": 360
+        },
+        {
+          "column": 12,
+          "file": "src/nano.c",
+          "line": 1056
+        },
+        {
+          "column": 17,
+          "file": "src/nano.c",
+          "line": 1439
+        },
+        {
+          "column": 19,
+          "file": "src/nano.c",
+          "line": 1495
+        },
+        {
+          "column": 14,
+          "file": "src/nano.c",
+          "line": 1626
+        },
+        {
+          "column": 12,
+          "file": "src/nano.c",
+          "line": 2441
+        },
+        {
+          "column": 11,
+          "file": "src/prompt.c",
+          "line": 186
+        },
+        {
+          "column": 11,
+          "file": "src/prompt.c",
+          "line": 224
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 269
+        },
+        {
+          "column": 12,
+          "file": "src/prompt.c",
+          "line": 404
+        },
+        {
+          "column": 15,
+          "file": "src/text.c",
+          "line": 95
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 321
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 531
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 738
+        },
+        {
+          "column": 31,
+          "file": "src/text.c",
+          "line": 1111
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1150
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1166
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1172
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1302
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1358
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1583
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 1588
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1927
+        },
+        {
+          "column": 16,
+          "file": "src/text.c",
+          "line": 2051
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 2473
+        },
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 2709
+        },
+        {
+          "column": 9,
+          "file": "src/utils.c",
+          "line": 310
+        },
+        {
+          "column": 17,
+          "file": "src/winio.c",
+          "line": 114
+        },
+        {
+          "column": 15,
+          "file": "src/winio.c",
+          "line": 146
+        },
+        {
+          "column": 16,
+          "file": "src/winio.c",
+          "line": 1917
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 576
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/utils.c",
+          "line": 294
+        }
+      ],
+      "family": "allocation_dependency"
+    },
+    "printf": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 234
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 478
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 480
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 482
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 484
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 486
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 492
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 496
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 498
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 655
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 657
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 661
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 663
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 666
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 668
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 671
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 674
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 677
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 680
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 683
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 686
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 689
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 692
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 695
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 698
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 701
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 704
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 707
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 710
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 713
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 716
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 720
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 723
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 726
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 729
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 732
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 735
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 738
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 741
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 744
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 747
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 750
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 753
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 756
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 759
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 762
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 765
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 768
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 771
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 774
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 779
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 782
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 785
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 787
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 789
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 798
+        },
+        {
+          "column": 4,
+          "file": "src/nano.c",
+          "line": 802
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 805
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 809
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 974
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 977
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 1235
+        },
+        {
+          "column": 5,
+          "file": "src/nano.c",
+          "line": 2151
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 1534
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 1557
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "realloc": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/utils.c",
+          "line": 296
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "allocation_dependency"
+    },
+    "revstrcasestr": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 549
+        }
+      ],
+      "declarations": [],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 503
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "revstrstr": {
+      "calls": [
+        {
+          "column": 26,
+          "file": "src/files.c",
+          "line": 2520
+        },
+        {
+          "column": 15,
+          "file": "src/history.c",
+          "line": 424
+        },
+        {
+          "column": 13,
+          "file": "src/history.c",
+          "line": 427
+        },
+        {
+          "column": 11,
+          "file": "src/utils.c",
+          "line": 271
+        }
+      ],
+      "declarations": [
+        {
+          "column": 7,
+          "file": "src/prototypes.h",
+          "line": 234
+        }
+      ],
+      "definitions": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 483
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "scanf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "setlocale": {
+      "calls": [
+        {
+          "column": 6,
+          "file": "src/nano.c",
+          "line": 1863
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 1866
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "snprintf": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 210
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 244
+        },
+        {
+          "column": 4,
+          "file": "src/help.c",
+          "line": 343
+        },
+        {
+          "column": 4,
+          "file": "src/help.c",
+          "line": 347
+        },
+        {
+          "column": 4,
+          "file": "src/rcfile.c",
+          "line": 193
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 201
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "sprintf": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/browser.c",
+          "line": 90
+        },
+        {
+          "column": 5,
+          "file": "src/browser.c",
+          "line": 216
+        },
+        {
+          "column": 3,
+          "file": "src/browser.c",
+          "line": 306
+        },
+        {
+          "column": 5,
+          "file": "src/browser.c",
+          "line": 572
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 289
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 302
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 908
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 920
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1570
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1585
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1682
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 2211
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2324
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2390
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2438
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 2464
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2554
+        },
+        {
+          "column": 6,
+          "file": "src/help.c",
+          "line": 273
+        },
+        {
+          "column": 6,
+          "file": "src/help.c",
+          "line": 277
+        },
+        {
+          "column": 11,
+          "file": "src/help.c",
+          "line": 285
+        },
+        {
+          "column": 10,
+          "file": "src/help.c",
+          "line": 290
+        },
+        {
+          "column": 11,
+          "file": "src/help.c",
+          "line": 293
+        },
+        {
+          "column": 13,
+          "file": "src/help.c",
+          "line": 302
+        },
+        {
+          "column": 14,
+          "file": "src/help.c",
+          "line": 306
+        },
+        {
+          "column": 4,
+          "file": "src/history.c",
+          "line": 359
+        },
+        {
+          "column": 3,
+          "file": "src/history.c",
+          "line": 489
+        },
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 332
+        },
+        {
+          "column": 4,
+          "file": "src/prompt.c",
+          "line": 691
+        },
+        {
+          "column": 2,
+          "file": "src/rcfile.c",
+          "line": 208
+        },
+        {
+          "column": 3,
+          "file": "src/search.c",
+          "line": 87
+        },
+        {
+          "column": 5,
+          "file": "src/text.c",
+          "line": 2834
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 1417
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2049
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2190
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2200
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2202
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2216
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2237
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2240
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2243
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2245
+        },
+        {
+          "column": 4,
+          "file": "src/winio.c",
+          "line": 2248
+        },
+        {
+          "column": 5,
+          "file": "src/winio.c",
+          "line": 2257
+        },
+        {
+          "column": 6,
+          "file": "src/winio.c",
+          "line": 2263
+        },
+        {
+          "column": 3,
+          "file": "src/winio.c",
+          "line": 2285
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "sscanf": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1066
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "step_left": {
+      "calls": [
+        {
+          "column": 25,
+          "file": "src/chars.c",
+          "line": 544
+        },
+        {
+          "column": 20,
+          "file": "src/chars.c",
+          "line": 613
+        },
+        {
+          "column": 20,
+          "file": "src/chars.c",
+          "line": 624
+        },
+        {
+          "column": 25,
+          "file": "src/cut.c",
+          "line": 147
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 349
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 652
+        },
+        {
+          "column": 26,
+          "file": "src/move.c",
+          "line": 656
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 51
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 114
+        },
+        {
+          "column": 15,
+          "file": "src/prompt.c",
+          "line": 117
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 140
+        },
+        {
+          "column": 25,
+          "file": "src/search.c",
+          "line": 203
+        },
+        {
+          "column": 27,
+          "file": "src/search.c",
+          "line": 902
+        },
+        {
+          "column": 32,
+          "file": "src/search.c",
+          "line": 975
+        },
+        {
+          "column": 34,
+          "file": "src/text.c",
+          "line": 1298
+        },
+        {
+          "column": 19,
+          "file": "src/text.c",
+          "line": 1333
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 1334
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1340
+        },
+        {
+          "column": 10,
+          "file": "src/text.c",
+          "line": 1431
+        },
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 1808
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 3167
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 3218
+        },
+        {
+          "column": 30,
+          "file": "src/utils.c",
+          "line": 204
+        },
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 1941
+        }
+      ],
+      "declarations": [
+        {
+          "column": 8,
+          "file": "src/prototypes.h",
+          "line": 229
+        }
+      ],
+      "definitions": [
+        {
+          "column": 8,
+          "file": "src/chars.c",
+          "line": 358
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "step_right": {
+      "calls": [
+        {
+          "column": 15,
+          "file": "src/color.c",
+          "line": 340
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 370
+        },
+        {
+          "column": 26,
+          "file": "src/move.c",
+          "line": 397
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 672
+        },
+        {
+          "column": 26,
+          "file": "src/move.c",
+          "line": 676
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 68
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 80
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 126
+        },
+        {
+          "column": 15,
+          "file": "src/prompt.c",
+          "line": 129
+        },
+        {
+          "column": 26,
+          "file": "src/search.c",
+          "line": 912
+        },
+        {
+          "column": 24,
+          "file": "src/text.c",
+          "line": 1269
+        },
+        {
+          "column": 12,
+          "file": "src/text.c",
+          "line": 1819
+        },
+        {
+          "column": 12,
+          "file": "src/text.c",
+          "line": 3105
+        },
+        {
+          "column": 17,
+          "file": "src/utils.c",
+          "line": 244
+        },
+        {
+          "column": 15,
+          "file": "src/winio.c",
+          "line": 2627
+        },
+        {
+          "column": 15,
+          "file": "src/winio.c",
+          "line": 2721
+        }
+      ],
+      "declarations": [
+        {
+          "column": 8,
+          "file": "src/prototypes.h",
+          "line": 230
+        }
+      ],
+      "definitions": [
+        {
+          "column": 8,
+          "file": "src/chars.c",
+          "line": 397
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "stpcpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "stpncpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strcasecmp": {
+      "calls": [
+        {
+          "column": 14,
+          "file": "src/global.c",
+          "line": 380
+        },
+        {
+          "column": 7,
+          "file": "src/global.c",
+          "line": 391
+        },
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 393
+        },
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 395
+        },
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 397
+        },
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 399
+        },
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 401
+        },
+        {
+          "column": 12,
+          "file": "src/global.c",
+          "line": 403
+        },
+        {
+          "column": 13,
+          "file": "src/global.c",
+          "line": 419
+        },
+        {
+          "column": 11,
+          "file": "src/global.c",
+          "line": 421
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strcasestr": {
+      "calls": [
+        {
+          "column": 17,
+          "file": "src/chars.c",
+          "line": 478
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strcat": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 91
+        },
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 330
+        },
+        {
+          "column": 4,
+          "file": "src/files.c",
+          "line": 1384
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 1391
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1444
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 1445
+        },
+        {
+          "column": 3,
+          "file": "src/help.c",
+          "line": 253
+        },
+        {
+          "column": 3,
+          "file": "src/help.c",
+          "line": 255
+        },
+        {
+          "column": 4,
+          "file": "src/history.c",
+          "line": 361
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 516
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 533
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 739
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1589
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strchr": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 587
+        },
+        {
+          "column": 20,
+          "file": "src/files.c",
+          "line": 1440
+        },
+        {
+          "column": 26,
+          "file": "src/files.c",
+          "line": 2502
+        },
+        {
+          "column": 16,
+          "file": "src/history.c",
+          "line": 376
+        },
+        {
+          "column": 12,
+          "file": "src/history.c",
+          "line": 417
+        },
+        {
+          "column": 46,
+          "file": "src/nano.c",
+          "line": 2576
+        },
+        {
+          "column": 12,
+          "file": "src/nano.c",
+          "line": 2587
+        },
+        {
+          "column": 7,
+          "file": "src/prompt.c",
+          "line": 756
+        },
+        {
+          "column": 12,
+          "file": "src/prompt.c",
+          "line": 758
+        },
+        {
+          "column": 23,
+          "file": "src/prompt.c",
+          "line": 760
+        },
+        {
+          "column": 10,
+          "file": "src/rcfile.c",
+          "line": 1114
+        },
+        {
+          "column": 25,
+          "file": "src/text.c",
+          "line": 307
+        },
+        {
+          "column": 25,
+          "file": "src/winio.c",
+          "line": 359
+        },
+        {
+          "column": 25,
+          "file": "src/winio.c",
+          "line": 390
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strcmp": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/browser.c",
+          "line": 86
+        },
+        {
+          "column": 37,
+          "file": "src/browser.c",
+          "line": 115
+        },
+        {
+          "column": 8,
+          "file": "src/browser.c",
+          "line": 188
+        },
+        {
+          "column": 9,
+          "file": "src/browser.c",
+          "line": 591
+        },
+        {
+          "column": 8,
+          "file": "src/browser.c",
+          "line": 600
+        },
+        {
+          "column": 8,
+          "file": "src/browser.c",
+          "line": 629
+        },
+        {
+          "column": 7,
+          "file": "src/color.c",
+          "line": 148
+        },
+        {
+          "column": 8,
+          "file": "src/color.c",
+          "line": 152
+        },
+        {
+          "column": 8,
+          "file": "src/color.c",
+          "line": 220
+        },
+        {
+          "column": 6,
+          "file": "src/files.c",
+          "line": 351
+        },
+        {
+          "column": 7,
+          "file": "src/files.c",
+          "line": 1937
+        },
+        {
+          "column": 8,
+          "file": "src/files.c",
+          "line": 2140
+        },
+        {
+          "column": 7,
+          "file": "src/files.c",
+          "line": 2153
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 2178
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 2180
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 2313
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2351
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2461
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2462
+        },
+        {
+          "column": 17,
+          "file": "src/history.c",
+          "line": 176
+        },
+        {
+          "column": 17,
+          "file": "src/history.c",
+          "line": 187
+        },
+        {
+          "column": 8,
+          "file": "src/history.c",
+          "line": 546
+        },
+        {
+          "column": 17,
+          "file": "src/history.c",
+          "line": 589
+        },
+        {
+          "column": 31,
+          "file": "src/nano.c",
+          "line": 1863
+        },
+        {
+          "column": 7,
+          "file": "src/nano.c",
+          "line": 2560
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 223
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 226
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 229
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 231
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 233
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 235
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 237
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 239
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 241
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 243
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 245
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 247
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 249
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 251
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 253
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 256
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 258
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 260
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 262
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 266
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 267
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 271
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 275
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 278
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 280
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 283
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 285
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 287
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 289
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 293
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 297
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 301
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 303
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 305
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 307
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 309
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 311
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 313
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 315
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 317
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 319
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 321
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 323
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 325
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 327
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 330
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 331
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 333
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 334
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 336
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 337
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 339
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 340
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 343
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 345
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 349
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 351
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 354
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 356
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 358
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 360
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 362
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 364
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 367
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 369
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 371
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 373
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 376
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 377
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 379
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 380
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 382
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 384
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 387
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 389
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 392
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 394
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 396
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 398
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 400
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 402
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 404
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 406
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 408
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 410
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 413
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 415
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 419
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 421
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 423
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 425
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 427
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 429
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 431
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 435
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 439
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 440
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 442
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 444
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 446
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 452
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 454
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 456
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 458
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 461
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 464
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 467
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 470
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 472
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 474
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 477
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 480
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 483
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 514
+        },
+        {
+          "column": 6,
+          "file": "src/rcfile.c",
+          "line": 668
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 699
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1071
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1257
+        },
+        {
+          "column": 6,
+          "file": "src/rcfile.c",
+          "line": 1330
+        },
+        {
+          "column": 11,
+          "file": "src/rcfile.c",
+          "line": 1332
+        },
+        {
+          "column": 11,
+          "file": "src/rcfile.c",
+          "line": 1334
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1338
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1340
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1343
+        },
+        {
+          "column": 23,
+          "file": "src/rcfile.c",
+          "line": 1420
+        },
+        {
+          "column": 10,
+          "file": "src/rcfile.c",
+          "line": 1430
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1444
+        },
+        {
+          "column": 42,
+          "file": "src/rcfile.c",
+          "line": 1444
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1470
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1476
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1479
+        },
+        {
+          "column": 30,
+          "file": "src/rcfile.c",
+          "line": 1484
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1485
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1486
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1487
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1488
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1489
+        },
+        {
+          "column": 30,
+          "file": "src/rcfile.c",
+          "line": 1494
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1495
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1496
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1497
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1498
+        },
+        {
+          "column": 9,
+          "file": "src/rcfile.c",
+          "line": 1499
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1507
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1511
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1513
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1515
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1517
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1541
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1583
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1585
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1587
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1589
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1591
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1593
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1595
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1597
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1599
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1601
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1603
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1605
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1610
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1615
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1623
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1630
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1641
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1646
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1651
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1656
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1661
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1663
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 1665
+        },
+        {
+          "column": 14,
+          "file": "src/rcfile.c",
+          "line": 1670
+        },
+        {
+          "column": 5,
+          "file": "src/text.c",
+          "line": 342
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 2312
+        },
+        {
+          "column": 11,
+          "file": "src/text.c",
+          "line": 2851
+        },
+        {
+          "column": 24,
+          "file": "src/text.c",
+          "line": 3229
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strcoll": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "strcpy": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 307
+        },
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 418
+        },
+        {
+          "column": 2,
+          "file": "src/help.c",
+          "line": 251
+        },
+        {
+          "column": 3,
+          "file": "src/search.c",
+          "line": 513
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 545
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 546
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 707
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 708
+        },
+        {
+          "column": 2,
+          "file": "src/text.c",
+          "line": 876
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1686
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 71
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 72
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strcspn": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strdup": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strerror": {
+      "calls": [
+        {
+          "column": 53,
+          "file": "src/browser.c",
+          "line": 404
+        },
+        {
+          "column": 29,
+          "file": "src/browser.c",
+          "line": 617
+        },
+        {
+          "column": 53,
+          "file": "src/color.c",
+          "line": 196
+        },
+        {
+          "column": 72,
+          "file": "src/files.c",
+          "line": 134
+        },
+        {
+          "column": 58,
+          "file": "src/files.c",
+          "line": 167
+        },
+        {
+          "column": 71,
+          "file": "src/files.c",
+          "line": 183
+        },
+        {
+          "column": 71,
+          "file": "src/files.c",
+          "line": 225
+        },
+        {
+          "column": 73,
+          "file": "src/files.c",
+          "line": 260
+        },
+        {
+          "column": 53,
+          "file": "src/files.c",
+          "line": 365
+        },
+        {
+          "column": 27,
+          "file": "src/files.c",
+          "line": 767
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 877
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 883
+        },
+        {
+          "column": 53,
+          "file": "src/files.c",
+          "line": 994
+        },
+        {
+          "column": 46,
+          "file": "src/files.c",
+          "line": 1035
+        },
+        {
+          "column": 47,
+          "file": "src/files.c",
+          "line": 1079
+        },
+        {
+          "column": 51,
+          "file": "src/files.c",
+          "line": 1103
+        },
+        {
+          "column": 25,
+          "file": "src/files.c",
+          "line": 1693
+        },
+        {
+          "column": 48,
+          "file": "src/files.c",
+          "line": 1706
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1767
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1779
+        },
+        {
+          "column": 56,
+          "file": "src/files.c",
+          "line": 1783
+        },
+        {
+          "column": 60,
+          "file": "src/files.c",
+          "line": 1819
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1830
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1851
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1871
+        },
+        {
+          "column": 56,
+          "file": "src/files.c",
+          "line": 1890
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1894
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1905
+        },
+        {
+          "column": 58,
+          "file": "src/files.c",
+          "line": 1912
+        },
+        {
+          "column": 19,
+          "file": "src/history.c",
+          "line": 241
+        },
+        {
+          "column": 54,
+          "file": "src/history.c",
+          "line": 264
+        },
+        {
+          "column": 54,
+          "file": "src/history.c",
+          "line": 292
+        },
+        {
+          "column": 54,
+          "file": "src/history.c",
+          "line": 331
+        },
+        {
+          "column": 68,
+          "file": "src/history.c",
+          "line": 338
+        },
+        {
+          "column": 54,
+          "file": "src/history.c",
+          "line": 342
+        },
+        {
+          "column": 54,
+          "file": "src/history.c",
+          "line": 345
+        },
+        {
+          "column": 55,
+          "file": "src/history.c",
+          "line": 399
+        },
+        {
+          "column": 55,
+          "file": "src/history.c",
+          "line": 453
+        },
+        {
+          "column": 55,
+          "file": "src/history.c",
+          "line": 470
+        },
+        {
+          "column": 69,
+          "file": "src/history.c",
+          "line": 476
+        },
+        {
+          "column": 56,
+          "file": "src/history.c",
+          "line": 484
+        },
+        {
+          "column": 56,
+          "file": "src/history.c",
+          "line": 498
+        },
+        {
+          "column": 55,
+          "file": "src/history.c",
+          "line": 504
+        },
+        {
+          "column": 52,
+          "file": "src/nano.c",
+          "line": 872
+        },
+        {
+          "column": 47,
+          "file": "src/rcfile.c",
+          "line": 916
+        },
+        {
+          "column": 52,
+          "file": "src/rcfile.c",
+          "line": 992
+        },
+        {
+          "column": 49,
+          "file": "src/rcfile.c",
+          "line": 1701
+        },
+        {
+          "column": 46,
+          "file": "src/text.c",
+          "line": 2179
+        },
+        {
+          "column": 53,
+          "file": "src/text.c",
+          "line": 2365
+        },
+        {
+          "column": 46,
+          "file": "src/text.c",
+          "line": 2445
+        },
+        {
+          "column": 50,
+          "file": "src/text.c",
+          "line": 2540
+        },
+        {
+          "column": 55,
+          "file": "src/text.c",
+          "line": 2570
+        },
+        {
+          "column": 53,
+          "file": "src/text.c",
+          "line": 2648
+        },
+        {
+          "column": 46,
+          "file": "src/text.c",
+          "line": 2683
+        },
+        {
+          "column": 50,
+          "file": "src/text.c",
+          "line": 2791
+        },
+        {
+          "column": 55,
+          "file": "src/text.c",
+          "line": 2983
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "strerror_l": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "strerror_r": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "strip_leading_blanks_from": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/nano.c",
+          "line": 2264
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 1342
+        },
+        {
+          "column": 3,
+          "file": "src/rcfile.c",
+          "line": 1345
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 248
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 651
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "strlcat": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strlcpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strlen": {
+      "calls": [
+        {
+          "column": 20,
+          "file": "src/browser.c",
+          "line": 50
+        },
+        {
+          "column": 40,
+          "file": "src/browser.c",
+          "line": 89
+        },
+        {
+          "column": 24,
+          "file": "src/browser.c",
+          "line": 304
+        },
+        {
+          "column": 27,
+          "file": "src/browser.c",
+          "line": 571
+        },
+        {
+          "column": 50,
+          "file": "src/browser.c",
+          "line": 571
+        },
+        {
+          "column": 11,
+          "file": "src/browser.c",
+          "line": 585
+        },
+        {
+          "column": 36,
+          "file": "src/browser.c",
+          "line": 585
+        },
+        {
+          "column": 10,
+          "file": "src/browser.c",
+          "line": 586
+        },
+        {
+          "column": 22,
+          "file": "src/chars.c",
+          "line": 486
+        },
+        {
+          "column": 20,
+          "file": "src/chars.c",
+          "line": 487
+        },
+        {
+          "column": 22,
+          "file": "src/chars.c",
+          "line": 506
+        },
+        {
+          "column": 20,
+          "file": "src/chars.c",
+          "line": 507
+        },
+        {
+          "column": 31,
+          "file": "src/chars.c",
+          "line": 654
+        },
+        {
+          "column": 21,
+          "file": "src/cut.c",
+          "line": 36
+        },
+        {
+          "column": 5,
+          "file": "src/cut.c",
+          "line": 90
+        },
+        {
+          "column": 39,
+          "file": "src/cut.c",
+          "line": 90
+        },
+        {
+          "column": 27,
+          "file": "src/cut.c",
+          "line": 205
+        },
+        {
+          "column": 26,
+          "file": "src/cut.c",
+          "line": 211
+        },
+        {
+          "column": 49,
+          "file": "src/cut.c",
+          "line": 276
+        },
+        {
+          "column": 43,
+          "file": "src/cut.c",
+          "line": 306
+        },
+        {
+          "column": 8,
+          "file": "src/cut.c",
+          "line": 329
+        },
+        {
+          "column": 34,
+          "file": "src/cut.c",
+          "line": 329
+        },
+        {
+          "column": 18,
+          "file": "src/cut.c",
+          "line": 375
+        },
+        {
+          "column": 20,
+          "file": "src/cut.c",
+          "line": 376
+        },
+        {
+          "column": 12,
+          "file": "src/cut.c",
+          "line": 415
+        },
+        {
+          "column": 14,
+          "file": "src/cut.c",
+          "line": 416
+        },
+        {
+          "column": 38,
+          "file": "src/cut.c",
+          "line": 500
+        },
+        {
+          "column": 53,
+          "file": "src/cut.c",
+          "line": 509
+        },
+        {
+          "column": 35,
+          "file": "src/cut.c",
+          "line": 522
+        },
+        {
+          "column": 25,
+          "file": "src/cut.c",
+          "line": 716
+        },
+        {
+          "column": 30,
+          "file": "src/files.c",
+          "line": 122
+        },
+        {
+          "column": 32,
+          "file": "src/files.c",
+          "line": 123
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 240
+        },
+        {
+          "column": 43,
+          "file": "src/files.c",
+          "line": 240
+        },
+        {
+          "column": 68,
+          "file": "src/files.c",
+          "line": 240
+        },
+        {
+          "column": 23,
+          "file": "src/files.c",
+          "line": 301
+        },
+        {
+          "column": 47,
+          "file": "src/files.c",
+          "line": 301
+        },
+        {
+          "column": 35,
+          "file": "src/files.c",
+          "line": 428
+        },
+        {
+          "column": 23,
+          "file": "src/files.c",
+          "line": 901
+        },
+        {
+          "column": 38,
+          "file": "src/files.c",
+          "line": 901
+        },
+        {
+          "column": 34,
+          "file": "src/files.c",
+          "line": 1371
+        },
+        {
+          "column": 36,
+          "file": "src/files.c",
+          "line": 1372
+        },
+        {
+          "column": 30,
+          "file": "src/files.c",
+          "line": 1383
+        },
+        {
+          "column": 47,
+          "file": "src/files.c",
+          "line": 1383
+        },
+        {
+          "column": 29,
+          "file": "src/files.c",
+          "line": 1390
+        },
+        {
+          "column": 16,
+          "file": "src/files.c",
+          "line": 1408
+        },
+        {
+          "column": 36,
+          "file": "src/files.c",
+          "line": 1441
+        },
+        {
+          "column": 36,
+          "file": "src/files.c",
+          "line": 1443
+        },
+        {
+          "column": 59,
+          "file": "src/files.c",
+          "line": 1443
+        },
+        {
+          "column": 39,
+          "file": "src/files.c",
+          "line": 1447
+        },
+        {
+          "column": 35,
+          "file": "src/files.c",
+          "line": 1472
+        },
+        {
+          "column": 31,
+          "file": "src/files.c",
+          "line": 1511
+        },
+        {
+          "column": 32,
+          "file": "src/files.c",
+          "line": 1515
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 1569
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 1584
+        },
+        {
+          "column": 45,
+          "file": "src/files.c",
+          "line": 1584
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 1681
+        },
+        {
+          "column": 42,
+          "file": "src/files.c",
+          "line": 1681
+        },
+        {
+          "column": 30,
+          "file": "src/files.c",
+          "line": 2209
+        },
+        {
+          "column": 49,
+          "file": "src/files.c",
+          "line": 2209
+        },
+        {
+          "column": 19,
+          "file": "src/files.c",
+          "line": 2323
+        },
+        {
+          "column": 36,
+          "file": "src/files.c",
+          "line": 2323
+        },
+        {
+          "column": 36,
+          "file": "src/files.c",
+          "line": 2389
+        },
+        {
+          "column": 32,
+          "file": "src/files.c",
+          "line": 2437
+        },
+        {
+          "column": 55,
+          "file": "src/files.c",
+          "line": 2437
+        },
+        {
+          "column": 16,
+          "file": "src/files.c",
+          "line": 2455
+        },
+        {
+          "column": 34,
+          "file": "src/files.c",
+          "line": 2463
+        },
+        {
+          "column": 52,
+          "file": "src/files.c",
+          "line": 2463
+        },
+        {
+          "column": 18,
+          "file": "src/files.c",
+          "line": 2553
+        },
+        {
+          "column": 15,
+          "file": "src/help.c",
+          "line": 221
+        },
+        {
+          "column": 16,
+          "file": "src/help.c",
+          "line": 223
+        },
+        {
+          "column": 16,
+          "file": "src/help.c",
+          "line": 225
+        },
+        {
+          "column": 17,
+          "file": "src/help.c",
+          "line": 232
+        },
+        {
+          "column": 22,
+          "file": "src/help.c",
+          "line": 239
+        },
+        {
+          "column": 18,
+          "file": "src/help.c",
+          "line": 243
+        },
+        {
+          "column": 29,
+          "file": "src/help.c",
+          "line": 258
+        },
+        {
+          "column": 10,
+          "file": "src/help.c",
+          "line": 376
+        },
+        {
+          "column": 16,
+          "file": "src/help.c",
+          "line": 524
+        },
+        {
+          "column": 30,
+          "file": "src/history.c",
+          "line": 360
+        },
+        {
+          "column": 47,
+          "file": "src/history.c",
+          "line": 360
+        },
+        {
+          "column": 49,
+          "file": "src/history.c",
+          "line": 480
+        },
+        {
+          "column": 28,
+          "file": "src/history.c",
+          "line": 488
+        },
+        {
+          "column": 39,
+          "file": "src/move.c",
+          "line": 40
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 281
+        },
+        {
+          "column": 26,
+          "file": "src/move.c",
+          "line": 345
+        },
+        {
+          "column": 20,
+          "file": "src/move.c",
+          "line": 522
+        },
+        {
+          "column": 25,
+          "file": "src/move.c",
+          "line": 660
+        },
+        {
+          "column": 19,
+          "file": "src/nano.c",
+          "line": 1468
+        },
+        {
+          "column": 29,
+          "file": "src/nano.c",
+          "line": 2578
+        },
+        {
+          "column": 13,
+          "file": "src/prompt.c",
+          "line": 40
+        },
+        {
+          "column": 46,
+          "file": "src/prompt.c",
+          "line": 141
+        },
+        {
+          "column": 7,
+          "file": "src/prompt.c",
+          "line": 152
+        },
+        {
+          "column": 20,
+          "file": "src/prompt.c",
+          "line": 184
+        },
+        {
+          "column": 28,
+          "file": "src/prompt.c",
+          "line": 186
+        },
+        {
+          "column": 59,
+          "file": "src/prompt.c",
+          "line": 187
+        },
+        {
+          "column": 28,
+          "file": "src/prompt.c",
+          "line": 224
+        },
+        {
+          "column": 56,
+          "file": "src/prompt.c",
+          "line": 225
+        },
+        {
+          "column": 31,
+          "file": "src/prompt.c",
+          "line": 400
+        },
+        {
+          "column": 29,
+          "file": "src/prompt.c",
+          "line": 404
+        },
+        {
+          "column": 31,
+          "file": "src/prompt.c",
+          "line": 405
+        },
+        {
+          "column": 17,
+          "file": "src/prompt.c",
+          "line": 433
+        },
+        {
+          "column": 14,
+          "file": "src/prompt.c",
+          "line": 434
+        },
+        {
+          "column": 24,
+          "file": "src/prompt.c",
+          "line": 490
+        },
+        {
+          "column": 17,
+          "file": "src/prompt.c",
+          "line": 494
+        },
+        {
+          "column": 16,
+          "file": "src/prompt.c",
+          "line": 517
+        },
+        {
+          "column": 16,
+          "file": "src/prompt.c",
+          "line": 524
+        },
+        {
+          "column": 16,
+          "file": "src/prompt.c",
+          "line": 530
+        },
+        {
+          "column": 38,
+          "file": "src/rcfile.c",
+          "line": 656
+        },
+        {
+          "column": 11,
+          "file": "src/rcfile.c",
+          "line": 664
+        },
+        {
+          "column": 6,
+          "file": "src/rcfile.c",
+          "line": 977
+        },
+        {
+          "column": 29,
+          "file": "src/rcfile.c",
+          "line": 1058
+        },
+        {
+          "column": 22,
+          "file": "src/rcfile.c",
+          "line": 1311
+        },
+        {
+          "column": 24,
+          "file": "src/search.c",
+          "line": 85
+        },
+        {
+          "column": 21,
+          "file": "src/search.c",
+          "line": 176
+        },
+        {
+          "column": 12,
+          "file": "src/search.c",
+          "line": 270
+        },
+        {
+          "column": 20,
+          "file": "src/search.c",
+          "line": 491
+        },
+        {
+          "column": 15,
+          "file": "src/search.c",
+          "line": 500
+        },
+        {
+          "column": 15,
+          "file": "src/search.c",
+          "line": 501
+        },
+        {
+          "column": 20,
+          "file": "src/search.c",
+          "line": 621
+        },
+        {
+          "column": 38,
+          "file": "src/search.c",
+          "line": 621
+        },
+        {
+          "column": 27,
+          "file": "src/search.c",
+          "line": 900
+        },
+        {
+          "column": 27,
+          "file": "src/search.c",
+          "line": 909
+        },
+        {
+          "column": 39,
+          "file": "src/text.c",
+          "line": 64
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 87
+        },
+        {
+          "column": 22,
+          "file": "src/text.c",
+          "line": 88
+        },
+        {
+          "column": 22,
+          "file": "src/text.c",
+          "line": 172
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 218
+        },
+        {
+          "column": 26,
+          "file": "src/text.c",
+          "line": 287
+        },
+        {
+          "column": 27,
+          "file": "src/text.c",
+          "line": 306
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 313
+        },
+        {
+          "column": 60,
+          "file": "src/text.c",
+          "line": 520
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 521
+        },
+        {
+          "column": 40,
+          "file": "src/text.c",
+          "line": 521
+        },
+        {
+          "column": 37,
+          "file": "src/text.c",
+          "line": 531
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 532
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 543
+        },
+        {
+          "column": 39,
+          "file": "src/text.c",
+          "line": 543
+        },
+        {
+          "column": 28,
+          "file": "src/text.c",
+          "line": 546
+        },
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 705
+        },
+        {
+          "column": 39,
+          "file": "src/text.c",
+          "line": 705
+        },
+        {
+          "column": 28,
+          "file": "src/text.c",
+          "line": 708
+        },
+        {
+          "column": 60,
+          "file": "src/text.c",
+          "line": 725
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 726
+        },
+        {
+          "column": 40,
+          "file": "src/text.c",
+          "line": 726
+        },
+        {
+          "column": 37,
+          "file": "src/text.c",
+          "line": 738
+        },
+        {
+          "column": 58,
+          "file": "src/text.c",
+          "line": 738
+        },
+        {
+          "column": 26,
+          "file": "src/text.c",
+          "line": 875
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 1163
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1208
+        },
+        {
+          "column": 17,
+          "file": "src/text.c",
+          "line": 1212
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 1241
+        },
+        {
+          "column": 14,
+          "file": "src/text.c",
+          "line": 1357
+        },
+        {
+          "column": 26,
+          "file": "src/text.c",
+          "line": 1575
+        },
+        {
+          "column": 21,
+          "file": "src/text.c",
+          "line": 1578
+        },
+        {
+          "column": 21,
+          "file": "src/text.c",
+          "line": 1667
+        },
+        {
+          "column": 26,
+          "file": "src/text.c",
+          "line": 1876
+        },
+        {
+          "column": 12,
+          "file": "src/text.c",
+          "line": 1903
+        },
+        {
+          "column": 21,
+          "file": "src/text.c",
+          "line": 1919
+        },
+        {
+          "column": 42,
+          "file": "src/text.c",
+          "line": 2224
+        },
+        {
+          "column": 25,
+          "file": "src/text.c",
+          "line": 2225
+        },
+        {
+          "column": 32,
+          "file": "src/text.c",
+          "line": 2831
+        },
+        {
+          "column": 11,
+          "file": "src/text.c",
+          "line": 3018
+        },
+        {
+          "column": 23,
+          "file": "src/text.c",
+          "line": 3191
+        },
+        {
+          "column": 38,
+          "file": "src/text.c",
+          "line": 3249
+        },
+        {
+          "column": 19,
+          "file": "src/utils.c",
+          "line": 68
+        },
+        {
+          "column": 35,
+          "file": "src/utils.c",
+          "line": 69
+        },
+        {
+          "column": 14,
+          "file": "src/utils.c",
+          "line": 228
+        },
+        {
+          "column": 25,
+          "file": "src/utils.c",
+          "line": 262
+        },
+        {
+          "column": 17,
+          "file": "src/utils.c",
+          "line": 308
+        },
+        {
+          "column": 31,
+          "file": "src/utils.c",
+          "line": 331
+        },
+        {
+          "column": 13,
+          "file": "src/winio.c",
+          "line": 398
+        },
+        {
+          "column": 15,
+          "file": "src/winio.c",
+          "line": 2191
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strncasecmp": {
+      "calls": [
+        {
+          "column": 9,
+          "file": "src/chars.c",
+          "line": 457
+        },
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 513
+        },
+        {
+          "column": 13,
+          "file": "src/global.c",
+          "line": 408
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strncat": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strncmp": {
+      "calls": [
+        {
+          "column": 7,
+          "file": "src/chars.c",
+          "line": 493
+        },
+        {
+          "column": 7,
+          "file": "src/files.c",
+          "line": 2382
+        },
+        {
+          "column": 7,
+          "file": "src/files.c",
+          "line": 2460
+        },
+        {
+          "column": 24,
+          "file": "src/files.c",
+          "line": 2534
+        },
+        {
+          "column": 7,
+          "file": "src/history.c",
+          "line": 86
+        },
+        {
+          "column": 6,
+          "file": "src/rcfile.c",
+          "line": 1044
+        },
+        {
+          "column": 13,
+          "file": "src/rcfile.c",
+          "line": 1049
+        },
+        {
+          "column": 6,
+          "file": "src/rcfile.c",
+          "line": 1094
+        },
+        {
+          "column": 6,
+          "file": "src/rcfile.c",
+          "line": 1103
+        },
+        {
+          "column": 7,
+          "file": "src/rcfile.c",
+          "line": 1175
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1188
+        },
+        {
+          "column": 15,
+          "file": "src/search.c",
+          "line": 990
+        },
+        {
+          "column": 6,
+          "file": "src/text.c",
+          "line": 341
+        },
+        {
+          "column": 7,
+          "file": "src/text.c",
+          "line": 1319
+        },
+        {
+          "column": 6,
+          "file": "src/text.c",
+          "line": 1514
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strncpy": {
+      "calls": [
+        {
+          "column": 3,
+          "file": "src/cut.c",
+          "line": 397
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 215
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 216
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 217
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 280
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 284
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2546
+        },
+        {
+          "column": 2,
+          "file": "src/files.c",
+          "line": 2547
+        },
+        {
+          "column": 3,
+          "file": "src/files.c",
+          "line": 2562
+        },
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 1499
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 188
+        },
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 226
+        },
+        {
+          "column": 5,
+          "file": "src/search.c",
+          "line": 469
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 507
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 984
+        },
+        {
+          "column": 2,
+          "file": "src/search.c",
+          "line": 985
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 544
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 706
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 887
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1151
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 1167
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 1174
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1361
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1685
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1848
+        },
+        {
+          "column": 3,
+          "file": "src/text.c",
+          "line": 1849
+        },
+        {
+          "column": 4,
+          "file": "src/text.c",
+          "line": 1929
+        },
+        {
+          "column": 2,
+          "file": "src/utils.c",
+          "line": 311
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strndup": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strnlen": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strpbrk": {
+      "calls": [
+        {
+          "column": 10,
+          "file": "src/utils.c",
+          "line": 139
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strrchr": {
+      "calls": [
+        {
+          "column": 21,
+          "file": "src/browser.c",
+          "line": 373
+        },
+        {
+          "column": 11,
+          "file": "src/files.c",
+          "line": 1367
+        },
+        {
+          "column": 14,
+          "file": "src/files.c",
+          "line": 1438
+        },
+        {
+          "column": 10,
+          "file": "src/files.c",
+          "line": 2427
+        },
+        {
+          "column": 22,
+          "file": "src/utils.c",
+          "line": 57
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strsep": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strspn": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strstr": {
+      "calls": [
+        {
+          "column": 11,
+          "file": "src/chars.c",
+          "line": 126
+        },
+        {
+          "column": 8,
+          "file": "src/files.c",
+          "line": 1122
+        },
+        {
+          "column": 8,
+          "file": "src/files.c",
+          "line": 1123
+        },
+        {
+          "column": 15,
+          "file": "src/files.c",
+          "line": 1493
+        },
+        {
+          "column": 29,
+          "file": "src/files.c",
+          "line": 1494
+        },
+        {
+          "column": 14,
+          "file": "src/help.c",
+          "line": 275
+        },
+        {
+          "column": 14,
+          "file": "src/help.c",
+          "line": 278
+        },
+        {
+          "column": 7,
+          "file": "src/prompt.c",
+          "line": 748
+        },
+        {
+          "column": 12,
+          "file": "src/prompt.c",
+          "line": 750
+        },
+        {
+          "column": 23,
+          "file": "src/prompt.c",
+          "line": 752
+        },
+        {
+          "column": 8,
+          "file": "src/rcfile.c",
+          "line": 1502
+        },
+        {
+          "column": 20,
+          "file": "src/text.c",
+          "line": 2733
+        },
+        {
+          "column": 11,
+          "file": "src/utils.c",
+          "line": 273
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strtod": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtof": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtoimax": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtok": {
+      "calls": [
+        {
+          "column": 18,
+          "file": "src/text.c",
+          "line": 2047
+        },
+        {
+          "column": 13,
+          "file": "src/text.c",
+          "line": 2053
+        },
+        {
+          "column": 21,
+          "file": "src/text.c",
+          "line": 2737
+        },
+        {
+          "column": 24,
+          "file": "src/text.c",
+          "line": 2738
+        },
+        {
+          "column": 24,
+          "file": "src/text.c",
+          "line": 2739
+        },
+        {
+          "column": 9,
+          "file": "src/text.c",
+          "line": 2751
+        },
+        {
+          "column": 26,
+          "file": "src/text.c",
+          "line": 2752
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "byte_strings"
+    },
+    "strtok_r": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "extensions"
+    },
+    "strtol": {
+      "calls": [
+        {
+          "column": 29,
+          "file": "src/text.c",
+          "line": 2740
+        },
+        {
+          "column": 28,
+          "file": "src/text.c",
+          "line": 2741
+        },
+        {
+          "column": 22,
+          "file": "src/text.c",
+          "line": 2753
+        },
+        {
+          "column": 19,
+          "file": "src/utils.c",
+          "line": 117
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtold": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtoll": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtoul": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtoull": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strtoumax": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "strxfrm": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "textdomain": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 1871
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "locale_errors"
+    },
+    "tolower": {
+      "calls": [
+        {
+          "column": 11,
+          "file": "src/global.c",
+          "line": 547
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "toupper": {
+      "calls": [
+        {
+          "column": 51,
+          "file": "src/nano.c",
+          "line": 1315
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "character_classification"
+    },
+    "towlower": {
+      "calls": [
+        {
+          "column": 22,
+          "file": "src/chars.c",
+          "line": 442
+        },
+        {
+          "column": 38,
+          "file": "src/chars.c",
+          "line": 442
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "towupper": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "vasprintf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vfprintf": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/nano.c",
+          "line": 367
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vfscanf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vprintf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vscanf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vsnprintf": {
+      "calls": [
+        {
+          "column": 2,
+          "file": "src/prompt.c",
+          "line": 612
+        },
+        {
+          "column": 12,
+          "file": "src/rcfile.c",
+          "line": 204
+        },
+        {
+          "column": 2,
+          "file": "src/winio.c",
+          "line": 2319
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vsprintf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "vsscanf": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "formatting_conversion"
+    },
+    "wcrtomb": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcscat": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcschr": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcscmp": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcscpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcscspn": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcslen": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsncat": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsncmp": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsncpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsnlen": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcspbrk": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsrchr": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsrtombs": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsspn": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcsstr": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcstok": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcstombs": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcswidth": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wctomb": {
+      "calls": [
+        {
+          "column": 12,
+          "file": "src/winio.c",
+          "line": 1492
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wcwidth": {
+      "calls": [
+        {
+          "column": 10,
+          "file": "src/chars.c",
+          "line": 224
+        },
+        {
+          "column": 10,
+          "file": "src/chars.c",
+          "line": 245
+        },
+        {
+          "column": 16,
+          "file": "src/chars.c",
+          "line": 331
+        },
+        {
+          "column": 15,
+          "file": "src/winio.c",
+          "line": 1911
+        }
+      ],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "white_string": {
+      "calls": [
+        {
+          "column": 14,
+          "file": "src/move.c",
+          "line": 299
+        },
+        {
+          "column": 46,
+          "file": "src/move.c",
+          "line": 304
+        },
+        {
+          "column": 18,
+          "file": "src/move.c",
+          "line": 315
+        },
+        {
+          "column": 14,
+          "file": "src/move.c",
+          "line": 321
+        },
+        {
+          "column": 11,
+          "file": "src/text.c",
+          "line": 392
+        }
+      ],
+      "declarations": [
+        {
+          "column": 6,
+          "file": "src/prototypes.h",
+          "line": 246
+        }
+      ],
+      "definitions": [
+        {
+          "column": 6,
+          "file": "src/chars.c",
+          "line": 641
+        }
+      ],
+      "family": "nano_helpers"
+    },
+    "wmemchr": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wmemcmp": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wmemcpy": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wmemmove": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    },
+    "wmemset": {
+      "calls": [],
+      "declarations": [],
+      "definitions": [],
+      "family": "multibyte_wide"
+    }
+  },
+  "limitations": [
+    "lexical inventory, not a configured build or call graph",
+    "macro bodies, macro expansion and indirect calls are not enumerated",
+    "bundled lib/ support and external dependencies need separate build selection"
+  ],
+  "schema": 1,
+  "scope": "unpreprocessed src/*.c and src/*.h; all conditional branches",
+  "source_files": {
+    "src/browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+    "src/chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+    "src/color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+    "src/cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+    "src/definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+    "src/files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+    "src/global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+    "src/help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+    "src/history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+    "src/move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+    "src/nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+    "src/prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+    "src/prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+    "src/rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+    "src/search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+    "src/text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+    "src/utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+    "src/winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+  },
+  "source_tree_sha256": "d3e98cb5c23e9db7f2f3513077253d61e1ae203e27307f3bcf14b284f3369d41"
+}

@@ -1,0 +1,30 @@
+// TC134 semantic bytes: arbitrary immutable snapshots plus small concrete fixtures.
+// No axioms. SBStore is an uninterpreted byte observation, NOT guest authority.
+// SBWord is only a compact eight-byte test fixture, never a production limit.
+import "anka110_strings_core.kleis"
+operation sb_store_byte : BitVec64 × BitVec64 → BitVec64
+data SBBytes = SBWord(bits : BitVec64) | SBStore(snapshot : BitVec64)
+define sb_at(s : SBBytes, i : BitVec64) : BitVec64 = bvand(
+    match s { SBWord(w) => bvlshr(w,bvmul(i,st_u(8))) | SBStore(k) => sb_store_byte(k,i) },st_u(255))
+define sb_extent(s : SBBytes, e : BitVec64) : Bool =
+    bvule(e,st_limit()) ∧ (match s { SBWord(w) => bvule(e,st_u(8)) | SBStore(k) => st_yes() })
+define sb_before_zero(s : SBBytes, start : BitVec64, n : BitVec64) : Bool =
+    ∀ i : BitVec64 . bvult(i,n) → sb_at(s,bvadd(start,i))≠st_u(0)
+define sb_length(s : SBBytes, e : BitVec64, n : BitVec64) : Bool =
+    sb_extent(s,e) ∧ bvult(n,e) ∧ sb_at(s,n)=st_u(0) ∧ sb_before_zero(s,st_u(0),n)
+// strnlen / strndup / strncpy do not require a terminator if the count stops first.
+define sb_bounded_length(s : SBBytes, e : BitVec64, bound : BitVec64, n : BitVec64) : Bool =
+    sb_extent(s,e) ∧ bvule(bound,st_limit()) ∧ bvule(n,bound) ∧ bvule(n,e) ∧
+    sb_before_zero(s,st_u(0),n) ∧ (n=bound ∨ (bvult(n,e) ∧ sb_at(s,n)=st_u(0)))
+define sb_equal_prefix(a : SBBytes, b : SBBytes, n : BitVec64) : Bool =
+    ∀ i : BitVec64 . bvult(i,n) → sb_at(a,i)=sb_at(b,i)
+define sb_unsigned_sign(a : BitVec64, b : BitVec64) : BitVec64 =
+    if bvult(bvand(a,st_u(255)),bvand(b,st_u(255))) then st_max()
+    else if bvugt(bvand(a,st_u(255)),bvand(b,st_u(255))) then st_u(1) else st_u(0)
+define sb_min(a : BitVec64, b : BitVec64) : BitVec64 = if bvule(a,b) then a else b
+// Pointwise output relation: arbitrary extent, no fixed-size content truncation.
+define sb_effect(before : SBBytes, after : SBBytes, e : BitVec64,
+    dst : BitVec64, n : BitVec64, src : SBBytes, from : BitVec64) : Bool =
+    ∀ q : BitVec64 . bvult(q,e) → sb_at(after,q)=
+        (if bvuge(q,dst) ∧ bvult(bvsub(q,dst),n)
+         then sb_at(src,bvadd(from,bvsub(q,dst))) else sb_at(before,q))

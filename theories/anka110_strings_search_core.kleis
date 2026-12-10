@@ -1,0 +1,48 @@
+// TC134-F: first/last character, substring and character-set search semantics.
+import "anka110_strings_scanning_core.kleis"
+define sx_key(c : BitVec64) : BitVec64 = bvand(c,st_u(255))
+define sx_memchr(s : SBBytes, e : BitVec64, bound : BitVec64, c : BitVec64,
+    k : BitVec64, found : Bool) : Bool =
+    sb_extent(s,e) ∧ bvule(bound,st_limit()) ∧ bvule(k,bound) ∧ bvule(k,e) ∧
+    (∀ i : BitVec64 . bvult(i,k) → sb_at(s,i)≠sx_key(c)) ∧
+    (if found then bvult(k,bound) ∧ bvult(k,e) ∧ sb_at(s,k)=sx_key(c) else k=bound)
+define sx_strchr(s : SBBytes, e : BitVec64, c : BitVec64, k : BitVec64, found : Bool) : Bool =
+    sb_extent(s,e) ∧ bvult(k,e) ∧
+    (∀ i : BitVec64 . bvult(i,k) → (sb_at(s,i)≠st_u(0) ∧ sb_at(s,i)≠sx_key(c))) ∧
+    (if found then sb_at(s,k)=sx_key(c) else sb_at(s,k)=st_u(0) ∧ sx_key(c)≠st_u(0))
+define sx_strrchr(s : SBBytes, e : BitVec64, length : BitVec64, c : BitVec64,
+    k : BitVec64, found : Bool) : Bool =
+    sb_length(s,e,length) ∧
+    (if found then bvule(k,length) ∧ sb_at(s,k)=sx_key(c) ∧
+        (∀ i : BitVec64 . (bvugt(i,k) ∧ bvule(i,length)) → sb_at(s,i)≠sx_key(c))
+     else (∀ i : BitVec64 . bvule(i,length) → sb_at(s,i)≠sx_key(c)))
+define sx_member(set : SBBytes, length : BitVec64, c : BitVec64) : Bool =
+    ∃ i : BitVec64 . bvult(i,length) ∧ sb_at(set,i)=sx_key(c)
+define sx_span(s : SBBytes, e : BitVec64, length : BitVec64,
+    set : SBBytes, se : BitVec64, sl : BitVec64, k : BitVec64, accept : Bool) : Bool =
+    sb_length(s,e,length) ∧ sb_length(set,se,sl) ∧ bvule(k,length) ∧
+    (∀ i : BitVec64 . bvult(i,k) → sx_member(set,sl,sb_at(s,i))=accept) ∧
+    (k=length ∨ sx_member(set,sl,sb_at(s,k))≠accept)
+define sx_pbrk(s : SBBytes, e : BitVec64, length : BitVec64,
+    set : SBBytes, se : BitVec64, sl : BitVec64, k : BitVec64, found : Bool) : Bool =
+    sx_span(s,e,length,set,se,sl,k,st_no()) ∧ found=bvult(k,length)
+define sx_match(h : SBBytes, he : BitVec64, needle : SBBytes, nl : BitVec64,
+    at : BitVec64, folded : Bool) : Bool =
+    st_span(at,nl,he) ∧ (∀ j : BitVec64 . bvult(j,nl) →
+        (if folded then ss_fold(sb_at(h,bvadd(at,j)))=ss_fold(sb_at(needle,j))
+         else sb_at(h,bvadd(at,j))=sb_at(needle,j)))
+// An empty needle returns the original view with no haystack read. For a failed
+// nonempty search, end is the observed first NUL. For success, only the prefix
+// through the first match is required; no synthetic zero beyond backing is used.
+define sx_substring(h : SBBytes, he : BitVec64, needle : SBBytes, ne : BitVec64,
+    nl : BitVec64, k : BitVec64, found : Bool, folded : Bool, c_locale : Bool) : Bool =
+    sb_extent(h,he) ∧ sb_length(needle,ne,nl) ∧ (¬folded ∨ c_locale) ∧
+    (if nl=st_u(0) then found ∧ k=st_u(0)
+     else bvult(k,he) ∧ sb_before_zero(h,st_u(0),k) ∧
+        (∀ i : BitVec64 . bvult(i,k) → ¬sx_match(h,he,needle,nl,i,folded)) ∧
+        (if found then sx_match(h,he,needle,nl,k,folded)
+         else sb_at(h,k)=st_u(0) ∧ ¬sx_match(h,he,needle,nl,k,folded)))
+// UTF-8 editing boundary predicate, meaningful only when the containing text
+// has independently passed UTF-8 validation. Byte libraries do not require it.
+define sx_utf8_boundary(s : SBBytes, e : BitVec64, i : BitVec64) : Bool =
+    bvule(i,e) ∧ (i=st_u(0) ∨ i=e ∨ bvand(sb_at(s,i),st_u(192))≠st_u(128))

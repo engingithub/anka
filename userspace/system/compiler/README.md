@@ -548,6 +548,20 @@ pass, including compiler self-source diagnostics. The ABI-2 producer remains at
 73 functions; its recursive parser uses 127 locals within the existing 128-local
 bound. [Focused real guest/Rust acceptance passed](../../../docs/DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance):
 ISA/CPU, shared Stage-3, TC133 ABI-2, both GF130 dispatcher tests, complete C5
-regressions and TC126 retained-suite execution. Full release library regression
-and merge remain unconfirmed. The `check-anka110-division-remainder-runtime.sh --rust`
-wrapper remains the command for repeating focused acceptance. String literals remain next in the [nano gap list](../../../docs/NANO_COMPILER_TARGET.md#short-list-of-c-gaps).
+regressions and TC126 retained-suite execution. The developer subsequently
+reported the full release suite (2,339 passed, zero failed, 25 ignored; 513.04s)
+and confirmed merge to main. The `check-anka110-division-remainder-runtime.sh --rust`
+wrapper remains the command for repeating focused acceptance.
+
+## TC134 strings: one integrated PR
+
+[TC134 scope and foundations](../../../docs/STRINGS.md) retain the implemented
+Phase 7 strings while extending C literal and library support into both compiler
+paths. The [nano inventory](../../../docs/NANO_STRING_INVENTORY.md) and
+[literal/library semantics](../../../docs/STRINGS_SEMANTICS.md) are delivered.
+All 536 positive / 536 hostile Kleis checks passed; the first 113/113 foundation
+checks are laptop confirmed. Run `bash scripts/check-anka110-strings.sh` for the
+complete formal gate. The next task implements ordinary C literal decoding,
+concatenation, initialization and protected lowering in both compiler paths,
+plus the named byte libraries and their guest acceptance. Keep Phase 7's separate
+length-based text profile and all of this work in the same strings PR.

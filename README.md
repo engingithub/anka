@@ -32,10 +32,16 @@ implemented slice: Stage-3 and ABI-2 emit checked CPU `DIV`/`REM` instructions.
 The laptop passed native/formal checks, ISA/CPU tests, Stage-3 guest execution and
 TC133 ABI-2 test, complete C5 language/file regressions and TC126 storage-profile
 acceptance. [Focused runtime acceptance is complete](docs/DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance);
-full release library regression and merge remain unconfirmed. The next selected
-language work extends the existing Phase 7 strings into the
-protected C compiler; [existing tests and the Apple/CPU review](docs/STRINGS_CPU_REVIEW.md)
-define that starting point. CPU-facing work follows the
+the subsequent full release suite passed **2,339 tests, zero failed, 25 ignored
+(513.04s)**, and the developer confirmed merge to main.
+
+[TC134 strings](docs/STRINGS.md) keeps the formalization, compiler/library work and
+acceptance in **one PR**. The [nano dependency inventory](docs/NANO_STRING_INVENTORY.md)
+and [literal/library semantic contracts](docs/STRINGS_SEMANTICS.md) are delivered:
+536 positive / 536 hostile Kleis checks passed, including the 113/113 foundation
+checks already confirmed on the laptop. Run `bash scripts/check-anka110-strings.sh`.
+Compiler/library implementation and guest acceptance remain. Retain the
+existing Phase 7 tests and [Apple/CPU review](docs/STRINGS_CPU_REVIEW.md). CPU-facing work follows the
 [Apple-first review rule](DESIGN_NOTES.md#apple-first-operation-review). Later
 priorities come from actual nano source. The HTTP terminal remains the UI direction.
 

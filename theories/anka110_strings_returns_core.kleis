@@ -1,0 +1,30 @@
+// TC134 returned pointers: no integer result is reinterpreted as authority.
+import "anka110_strings_lifetime_core.kleis"
+data SRReturn = SRNull | SRPointer(view : STView) | SRFault
+define sr_object(i : STIdentity) : BitVec64 = match i { STIdentity(o,g,p,c) => o }
+define sr_generation(i : STIdentity) : BitVec64 = match i { STIdentity(o,g,p,c) => g }
+define sr_process(i : STIdentity) : BitVec64 = match i { STIdentity(o,g,p,c) => p }
+define sr_context(i : STIdentity) : BitVec64 = match i { STIdentity(o,g,p,c) => c }
+// Backing identity, not virtual/physical address or permission-context equality.
+define sr_same_storage(a : STView, b : STView) : Bool =
+    sr_object(st_identity(a))=sr_object(st_identity(b)) ∧
+    sr_generation(st_identity(a))=sr_generation(st_identity(b))
+define sr_overlap(a : STView, an : BitVec64, b : STView, bn : BitVec64) : Bool =
+    sr_same_storage(a,b) ∧ st_overlap(st_position(a),an,st_position(b),bn)
+// 'answer' is the checked semantic result, not a guest-provided offset claim.
+// A legal one-past result (memccpy) can be returned but not read nonemptily.
+define sr_result(v : STView, id : STIdentity, e : BitVec64, delta : BitVec64,
+    found : Bool, answer : Bool, authentic : Bool, live : Bool) : SRReturn =
+    if ¬answer ∨ ¬st_current(v,id,e,authentic,live) then SRFault
+    else if ¬found then SRNull
+    else if st_advance_fits(v,delta) then SRPointer(st_advance(v,delta)) else SRFault
+define sr_can_access(r : SRReturn, id : STIdentity, e : BitVec64, n : BitVec64,
+    authentic : Bool, live : Bool, permission : Bool, plain : Bool, write : Bool) : Bool = match r {
+    SRPointer(v) => st_access(v,id,e,n,authentic,live,permission,plain,write) |
+    SRNull => st_no() | SRFault => st_no()
+}
+define sr_preserves(r : SRReturn, v : STView) : Bool = match r {
+    SRPointer(w) => st_identity(w)=st_identity(v) ∧ st_begin(w)=st_begin(v) ∧
+        st_end(w)=st_end(v) ∧ st_readonly(w)=st_readonly(v) |
+    SRNull => st_yes() | SRFault => st_yes()
+}

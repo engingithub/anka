@@ -1,0 +1,150 @@
+// TC134 search: every hostile assertion must be explicitly disproved.
+import "anka110_strings_search_core.kleis"
+
+example "memchr first occurrence" {
+    assert(¬(sx_memchr(SBWord(st_u(418279154273)),st_u(5),st_u(5),st_u(97),st_u(0),st_yes())))
+}
+
+example "memchr after embedded zero" {
+    assert(¬(sx_memchr(SBWord(st_u(6422625)),st_u(3),st_u(3),st_u(98),st_u(2),st_yes())))
+}
+
+example "memchr n zero" {
+    assert(¬(sx_memchr(SBWord(st_u(0)),st_u(0),st_u(0),st_u(0),st_u(0),st_no())))
+}
+
+example "memchr missing" {
+    assert(¬(sx_memchr(SBWord(st_u(6513249)),st_u(3),st_u(3),st_u(120),st_u(3),st_no())))
+}
+
+example "memchr early hit before oversized horizon" {
+    assert(¬(sx_memchr(SBWord(st_u(97)),st_u(1),st_u(99),st_u(97),st_u(0),st_yes())))
+}
+
+example "memchr int converted to byte" {
+    assert(¬(sx_memchr(SBWord(st_u(255)),st_u(1),st_u(1),st_u(511),st_u(0),st_yes())))
+}
+
+example "memchr cannot claim later repeated occurrence" {
+    assert(¬(¬(sx_memchr(SBWord(st_u(6382177)),st_u(3),st_u(3),st_u(97),st_u(2),st_yes()))))
+}
+
+example "missing memchr cannot invent bytes past extent" {
+    assert(¬(¬(sx_memchr(SBWord(st_u(6513249)),st_u(3),st_u(4),st_u(120),st_u(4),st_no()))))
+}
+
+example "strchr first" {
+    assert(¬(sx_strchr(SBWord(st_u(6382177)),st_u(4),st_u(97),st_u(0),st_yes())))
+}
+
+example "strchr zero locates terminator" {
+    assert(¬(sx_strchr(SBWord(st_u(6513249)),st_u(4),st_u(0),st_u(3),st_yes())))
+}
+
+example "strchr missing" {
+    assert(¬(sx_strchr(SBWord(st_u(6513249)),st_u(4),st_u(120),st_u(3),st_no())))
+}
+
+example "strchr does not pass embedded NUL" {
+    assert(¬(sx_strchr(SBWord(st_u(6422625)),st_u(4),st_u(98),st_u(1),st_no())))
+}
+
+example "strrchr last" {
+    assert(¬(sx_strrchr(SBWord(st_u(6382177)),st_u(4),st_u(3),st_u(97),st_u(2),st_yes())))
+}
+
+example "strrchr zero" {
+    assert(¬(sx_strrchr(SBWord(st_u(6382177)),st_u(4),st_u(3),st_u(0),st_u(3),st_yes())))
+}
+
+example "strrchr missing" {
+    assert(¬(sx_strrchr(SBWord(st_u(6382177)),st_u(4),st_u(3),st_u(120),st_u(0),st_no())))
+}
+
+example "strrchr cannot return first duplicate" {
+    assert(¬(¬(sx_strrchr(SBWord(st_u(6382177)),st_u(4),st_u(3),st_u(97),st_u(0),st_yes()))))
+}
+
+example "strspn maximal accepted prefix" {
+    assert(¬(sx_span(SBWord(st_u(379590959713)),st_u(6),st_u(5),SBWord(st_u(25185)),st_u(3),st_u(2),st_u(4),st_yes())))
+}
+
+example "strcspn maximal rejected prefix" {
+    assert(¬(sx_span(SBWord(st_u(478560413032)),st_u(6),st_u(5),SBWord(st_u(30828)),st_u(3),st_u(2),st_u(2),st_no())))
+}
+
+example "strspn empty set" {
+    assert(¬(sx_span(SBWord(st_u(6513249)),st_u(4),st_u(3),SBWord(st_u(0)),st_u(1),st_u(0),st_u(0),st_yes())))
+}
+
+example "strcspn empty set" {
+    assert(¬(sx_span(SBWord(st_u(6513249)),st_u(4),st_u(3),SBWord(st_u(0)),st_u(1),st_u(0),st_u(3),st_no())))
+}
+
+example "strspn empty text" {
+    assert(¬(sx_span(SBWord(st_u(0)),st_u(1),st_u(0),SBWord(st_u(25185)),st_u(3),st_u(2),st_u(0),st_yes())))
+}
+
+example "strpbrk first matching set byte" {
+    assert(¬(sx_pbrk(SBWord(st_u(478560413032)),st_u(6),st_u(5),SBWord(st_u(27759)),st_u(3),st_u(2),st_u(2),st_yes())))
+}
+
+example "strpbrk no match returns null" {
+    assert(¬(sx_pbrk(SBWord(st_u(478560413032)),st_u(6),st_u(5),SBWord(st_u(31096)),st_u(3),st_u(2),st_u(5),st_no())))
+}
+
+example "strstr first match" {
+    assert(¬(sx_substring(SBWord(st_u(418262377057)),st_u(6),SBWord(st_u(24930)),st_u(3),st_u(2),st_u(1),st_yes(),st_no(),st_yes())))
+}
+
+example "strstr absent" {
+    assert(¬(sx_substring(SBWord(st_u(6513249)),st_u(4),SBWord(st_u(100)),st_u(2),st_u(1),st_u(3),st_no(),st_no(),st_yes())))
+}
+
+example "strstr empty needle" {
+    assert(¬(sx_substring(SBWord(st_u(6513249)),st_u(4),SBWord(st_u(0)),st_u(1),st_u(0),st_u(0),st_yes(),st_no(),st_yes())))
+}
+
+example "strstr cannot match after zero" {
+    assert(¬(sx_substring(SBWord(st_u(6422625)),st_u(4),SBWord(st_u(98)),st_u(2),st_u(1),st_u(1),st_no(),st_no(),st_yes())))
+}
+
+example "strstr longer needle" {
+    assert(¬(sx_substring(SBWord(st_u(25185)),st_u(3),SBWord(st_u(6513249)),st_u(4),st_u(3),st_u(2),st_no(),st_no(),st_yes())))
+}
+
+example "strcasestr C locale" {
+    assert(¬(sx_substring(SBWord(st_u(1682129505)),st_u(5),SBWord(st_u(25442)),st_u(3),st_u(2),st_u(1),st_yes(),st_yes(),st_yes())))
+}
+
+example "strstr later duplicate rejected" {
+    assert(¬(¬(sx_substring(SBWord(st_u(418262377057)),st_u(6),SBWord(st_u(24930)),st_u(3),st_u(2),st_u(3),st_yes(),st_no(),st_yes()))))
+}
+
+example "empty needle requires no haystack byte" {
+    assert(¬(sx_substring(SBWord(st_u(0)),st_u(0),SBWord(st_u(0)),st_u(1),st_u(0),st_u(0),st_yes(),st_no(),st_yes())))
+}
+
+example "UTF8 boundary in Izmir at byte 0" {
+    assert(¬(sx_utf8_boundary(SBWord(st_u(125797133889732)),st_u(6),st_u(0))))
+}
+
+example "UTF8 boundary in Izmir at byte 1" {
+    assert(¬(¬(sx_utf8_boundary(SBWord(st_u(125797133889732)),st_u(6),st_u(1)))))
+}
+
+example "UTF8 boundary in Izmir at byte 2" {
+    assert(¬(sx_utf8_boundary(SBWord(st_u(125797133889732)),st_u(6),st_u(2))))
+}
+
+example "UTF8 boundary in Izmir at byte 6" {
+    assert(¬(sx_utf8_boundary(SBWord(st_u(125797133889732)),st_u(6),st_u(6))))
+}
+
+example "memchr hit is in count and backing" {
+    assert(¬(∀ s : SBBytes . ∀ e : BitVec64 . ∀ n : BitVec64 . ∀ c : BitVec64 . ∀ k : BitVec64 . sx_memchr(s,e,n,c,k,st_yes()) → (bvult(k,n) ∧ bvult(k,e) ∧ sb_at(s,k)=sx_key(c))))
+}
+
+example "strchr zero cannot report not found" {
+    assert(¬(∀ s : SBBytes . ∀ e : BitVec64 . ∀ k : BitVec64 . ¬sx_strchr(s,e,st_u(0),k,st_no())))
+}

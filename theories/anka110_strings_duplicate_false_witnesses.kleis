@@ -1,0 +1,94 @@
+// TC134 duplicate: every hostile assertion must be explicitly disproved.
+import "anka110_strings_duplicate_core.kleis"
+
+example "strdup exact independent bytes" {
+    assert(¬(sd_bytes(SBWord(st_u(6513249)),st_u(4),st_u(8),st_u(3),st_no(),SBWord(st_u(6513249)),st_u(4))))
+}
+
+example "strdup stops at first NUL" {
+    assert(¬(sd_bytes(SBWord(st_u(6422625)),st_u(3),st_u(8),st_u(1),st_no(),SBWord(st_u(97)),st_u(2))))
+}
+
+example "strndup exact nonterminated bound" {
+    assert(¬(sd_bytes(SBWord(st_u(6513249)),st_u(3),st_u(2),st_u(2),st_yes(),SBWord(st_u(25185)),st_u(3))))
+}
+
+example "strndup shorter string" {
+    assert(¬(sd_bytes(SBWord(st_u(97)),st_u(2),st_u(8),st_u(1),st_yes(),SBWord(st_u(97)),st_u(2))))
+}
+
+example "strndup zero still allocates terminator" {
+    assert(¬(sd_bytes(SBWord(st_u(0)),st_u(0),st_u(0),st_u(0),st_yes(),SBWord(st_u(0)),st_u(1))))
+}
+
+example "duplicate missing terminator rejected" {
+    assert(¬(¬(sd_bytes(SBWord(st_u(6513249)),st_u(3),st_u(2),st_u(2),st_yes(),SBWord(st_u(5792353)),st_u(3)))))
+}
+
+example "strdup absent source terminator rejected" {
+    assert(¬(¬(sd_bytes(SBWord(st_u(6513249)),st_u(3),st_u(8),st_u(3),st_no(),SBWord(st_u(6513249)),st_u(4)))))
+}
+
+example "owned copy publishes fresh writable view" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()))))
+}
+
+example "allocation failure returns null" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "invalid source cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "unpaid backing cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "uninitialized backing cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes())=SRFault))
+}
+
+example "forged allocation cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes())=SRFault))
+}
+
+example "expired allocation cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no())=SRFault))
+}
+
+example "wrong owner cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(12),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "wrong context cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(14),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "wrong admitted size cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(3),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "alias of original storage cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "readonly allocation cannot publish copy" {
+    assert(¬(sd_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_yes()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(4),st_u(11),st_u(13),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "failed retired allocation refunded" {
+    assert(¬(sd_refund(st_no(),st_yes(),st_yes(),st_yes())))
+}
+
+example "live allocation cannot refund" {
+    assert(¬(¬(sd_refund(st_no(),st_yes(),st_no(),st_yes()))))
+}
+
+example "published owned copy cannot refund early" {
+    assert(¬(¬(sd_refund(st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "inflight allocation cannot refund" {
+    assert(¬(¬(sd_refund(st_no(),st_yes(),st_yes(),st_no()))))
+}

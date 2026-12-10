@@ -1,0 +1,138 @@
+// TC134 scanning: every hostile assertion must be explicitly disproved.
+import "anka110_strings_scanning_core.kleis"
+
+example "empty" {
+    assert(¬(sb_length(SBWord(st_u(0)),st_u(1),st_u(0))))
+}
+
+example "embedded zero" {
+    assert(¬(sb_length(SBWord(st_u(6422625)),st_u(4),st_u(1))))
+}
+
+example "UTF8 byte length" {
+    assert(¬(sb_length(SBWord(st_u(125797133889732)),st_u(7),st_u(6))))
+}
+
+example "final permitted byte" {
+    assert(¬(sb_length(SBWord(st_u(29104508263162465)),st_u(8),st_u(7))))
+}
+
+example "fixture tail cannot invent a terminator" {
+    assert(¬(¬(sb_length(SBWord(st_u(6513249)),st_u(3),st_u(3)))))
+}
+
+example "strnlen exact nonterminated bound" {
+    assert(¬(sb_bounded_length(SBWord(st_u(6513249)),st_u(3),st_u(3),st_u(3))))
+}
+
+example "strnlen zero bound no byte access" {
+    assert(¬(sb_bounded_length(SBWord(st_u(0)),st_u(0),st_u(0),st_u(0))))
+}
+
+example "strnlen stops before inaccessible bound" {
+    assert(¬(sb_bounded_length(SBWord(st_u(97)),st_u(2),st_u(99),st_u(1))))
+}
+
+example "strnlen missing terminator cannot cross extent" {
+    assert(¬(¬(sb_bounded_length(SBWord(st_u(6513249)),st_u(3),st_u(4),st_u(4)))))
+}
+
+example "ordinary byte advances" {
+    assert(¬(ss_scan(SSScan(st_u(0),st_no(),st_no()),st_u(65),st_u(4),st_no(),st_yes())=SSScan(st_u(1),st_no(),st_no())))
+}
+
+example "NUL completes" {
+    assert(¬(ss_scan(SSScan(st_u(2),st_no(),st_no()),st_u(0),st_u(4),st_no(),st_yes())=SSScan(st_u(2),st_yes(),st_no())))
+}
+
+example "bounded count ends without read" {
+    assert(¬(ss_scan(SSScan(st_u(3),st_no(),st_no()),st_u(77),st_u(3),st_yes(),st_no())=SSScan(st_u(3),st_yes(),st_no())))
+}
+
+example "unbounded extent ends with fault" {
+    assert(¬(ss_scan(SSScan(st_u(3),st_no(),st_no()),st_u(77),st_u(3),st_no(),st_no())=SSScan(st_u(3),st_no(),st_yes())))
+}
+
+example "revoked byte read faults in place" {
+    assert(¬(ss_scan(SSScan(st_u(2),st_no(),st_no()),st_u(65),st_u(4),st_yes(),st_no())=SSScan(st_u(2),st_no(),st_yes())))
+}
+
+example "completed scan cannot read again" {
+    assert(¬(ss_scan(SSScan(st_u(2),st_yes(),st_no()),st_u(65),st_u(4),st_no(),st_no())=SSScan(st_u(2),st_yes(),st_no())))
+}
+
+example "at bound no speculative request" {
+    assert(¬(¬(ss_reads(SSScan(st_u(3),st_no(),st_no()),st_u(3)))))
+}
+
+example "equal terminated" {
+    assert(¬(ss_compare(SBWord(st_u(6513249)),st_u(4),SBWord(st_u(6513249)),st_u(4),st_u(8),st_no(),st_u(3),st_u(0))))
+}
+
+example "first differing byte" {
+    assert(¬(ss_compare(SBWord(st_u(6513249)),st_u(4),SBWord(st_u(6578785)),st_u(4),st_u(8),st_no(),st_u(2),bvnot(st_u(0)))))
+}
+
+example "prefix sorts before longer" {
+    assert(¬(ss_compare(SBWord(st_u(25185)),st_u(3),SBWord(st_u(6513249)),st_u(4),st_u(8),st_no(),st_u(2),bvnot(st_u(0)))))
+}
+
+example "unsigned high byte ordering" {
+    assert(¬(ss_compare(SBWord(st_u(255)),st_u(2),SBWord(st_u(1)),st_u(2),st_u(8),st_no(),st_u(0),st_u(1))))
+}
+
+example "bounded equal prefix" {
+    assert(¬(ss_compare(SBWord(st_u(7889505)),st_u(3),SBWord(st_u(7955041)),st_u(3),st_u(2),st_yes(),st_u(2),st_u(0))))
+}
+
+example "zero count equal without read" {
+    assert(¬(ss_compare(SBWord(st_u(0)),st_u(0),SBWord(st_u(0)),st_u(0),st_u(0),st_yes(),st_u(0),st_u(0))))
+}
+
+example "after NUL ignored" {
+    assert(¬(ss_compare(SBWord(st_u(6422625)),st_u(3),SBWord(st_u(6488161)),st_u(3),st_u(3),st_yes(),st_u(1),st_u(0))))
+}
+
+example "memcmp includes bytes after NUL" {
+    assert(¬(ss_memcmp(SBWord(st_u(6422625)),st_u(3),SBWord(st_u(6488161)),st_u(3),st_u(3),st_u(2),st_max())))
+}
+
+example "wrong sign rejected" {
+    assert(¬(¬(ss_compare(SBWord(st_u(98)),st_u(1),SBWord(st_u(97)),st_u(1),st_u(8),st_no(),st_u(0),st_max()))))
+}
+
+example "strcasecmp C locale" {
+    assert(¬(ss_case_compare(SBWord(st_u(4416065)),st_u(4),SBWord(st_u(6505057)),st_u(4),st_u(8),st_no(),st_u(3),st_u(0),st_yes())))
+}
+
+example "strncasecmp prefix" {
+    assert(¬(ss_case_compare(SBWord(st_u(4416065)),st_u(4),SBWord(st_u(6505057)),st_u(4),st_u(2),st_yes(),st_u(2),st_u(0),st_yes())))
+}
+
+example "non-C locale not silently ASCII folded" {
+    assert(¬(¬(ss_case_compare(SBWord(st_u(65)),st_u(2),SBWord(st_u(97)),st_u(2),st_u(8),st_no(),st_u(1),st_u(0),st_no()))))
+}
+
+example "case folding preserves high byte" {
+    assert(¬(ss_fold(st_u(196))=st_u(196)))
+}
+
+example "length result unique" {
+    assert(sb_length(SBWord(st_u(6422625)),st_u(4),st_u(1)) ∧ sb_length(SBWord(st_u(6422625)),st_u(4),st_u(3)))
+}
+
+example "bounded length never exceeds count" {
+    assert(¬(∀ s : SBBytes . ∀ e : BitVec64 . ∀ n : BitVec64 . ∀ l : BitVec64 . sb_bounded_length(s,e,n,l) → bvule(l,n)))
+}
+
+example "zero bound comparison reads nothing" {
+    assert(¬(ss_compared(st_u(0),st_u(0),st_yes())=st_u(0)))
+}
+
+example "byte order sign reverses" {
+    assert(¬(∀ a : BitVec64 . ∀ b : BitVec64 . sb_unsigned_sign(a,b)=bvneg(sb_unsigned_sign(b,a))))
+}
+
+example "case folding idempotent" {
+    assert(¬(∀ c : BitVec64 . ss_fold(ss_fold(c))=ss_fold(c)))
+}

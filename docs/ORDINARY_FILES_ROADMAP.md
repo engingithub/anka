@@ -28,6 +28,12 @@ The concrete next compiler target is the supplied GNU nano 9.3 source,
 with individually justified protection exceptions; see
 [NANO_COMPILER_TARGET.md](NANO_COMPILER_TARGET.md).
 
+TC133 division/remainder subsequently passed focused and full regression
+(2,339 passed, zero failed, 25 ignored; 513.04s) and merged by developer
+confirmation. [TC134 strings](STRINGS.md) is now one integrated PR, beginning
+with the actual nano call inventory and 113/113 Kleis layout/lifetime checks.
+String lowering, libraries and guest acceptance remain within that same PR.
+
 [DR132](DIRECTORIES.md) now supplies the formal directory-tree packet and
 `check-anka110-directories.sh`; laptop formal acceptance passed.
 [DR132-R1](DIRECTORIES_RUNTIME.md) now delivers the namespace service and protected

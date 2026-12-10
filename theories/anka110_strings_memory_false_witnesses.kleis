@@ -1,0 +1,186 @@
+// TC134 memory: every hostile assertion must be explicitly disproved.
+import "anka110_strings_memory_core.kleis"
+
+example "overlap upward" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523092080560792161)),st_u(4),st_yes(),st_yes())))
+}
+
+example "overlap downward" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288241353827)),st_u(4),st_yes(),st_yes())))
+}
+
+example "self move" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),st_u(8),st_yes(),st_yes())))
+}
+
+example "zero move" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),st_u(0),st_yes(),st_yes())))
+}
+
+example "touching nonoverlap" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7233733596922733153)),st_u(4),st_yes(),st_yes())))
+}
+
+example "forward overlapping corruption rejected" {
+    assert(¬(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523089872947602017)),st_u(4),st_yes(),st_yes()))))
+}
+
+example "memcpy overlap rejected" {
+    assert(¬(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523092080560792161)),st_u(4),st_no(),st_yes()))))
+}
+
+example "memcpy disjoint ranges same backing allowed" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7233733596922733153)),st_u(4),st_no(),st_yes())))
+}
+
+example "memcpy separate object same offsets" {
+    assert(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(1145258561)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094287668691521)),st_u(4),st_no(),st_yes())))
+}
+
+example "aliases cannot claim different source snapshot" {
+    assert(¬(¬(sm_copy(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(1145258561)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523056758210781793)),st_u(4),st_yes(),st_yes()))))
+}
+
+example "protected source cell refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "protected destination cell refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "missing source read permission refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "missing destination write permission refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "read only destination refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "expired source refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "forged destination refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "source view too short refused before first byte" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(3),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes()))))
+}
+
+example "no exclusive custody no mutation" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_no()))))
+}
+
+example "metadata on untouched zero span no access" {
+    assert(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_no()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_no()),st_u(0),st_u(0),st_yes(),st_yes())))
+}
+
+example "zero count does not authenticate forged source" {
+    assert(¬(¬(sm_pair(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(0),st_yes(),st_yes()))))
+}
+
+example "backward move records completed suffix" {
+    assert(¬(sm_prefix(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523092080594477665)),st_u(4),st_u(2))))
+}
+
+example "forward move records completed prefix" {
+    assert(¬(sm_prefix(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207668323)),st_u(4),st_u(2))))
+}
+
+example "failure before first byte leaves destination" {
+    assert(¬(sm_prefix(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),st_u(4),st_u(0))))
+}
+
+example "partial effects cannot be claimed rolled back" {
+    assert(¬(¬(sm_prefix(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094288207667809)),st_u(4),st_u(2)))))
+}
+
+example "directional next read safe 0 to 2 after 0" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(0))))
+}
+
+example "directional next read safe 0 to 2 after 1" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(1))))
+}
+
+example "directional next read safe 0 to 2 after 3" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(3))))
+}
+
+example "directional next read safe 2 to 0 after 0" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(0))))
+}
+
+example "directional next read safe 2 to 0 after 1" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(1))))
+}
+
+example "directional next read safe 2 to 0 after 3" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(3))))
+}
+
+example "directional next read safe 0 to 0 after 0" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(0))))
+}
+
+example "directional next read safe 0 to 0 after 1" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(1))))
+}
+
+example "directional next read safe 0 to 0 after 3" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(3))))
+}
+
+example "directional next read safe 0 to 4 after 0" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(0))))
+}
+
+example "directional next read safe 0 to 4 after 1" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(1))))
+}
+
+example "directional next read safe 0 to 4 after 3" {
+    assert(¬(sm_step_safe(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(4),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(3))))
+}
+
+example "memset exact span and byte conversion" {
+    assert(¬(sm_set(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094290818359905)),st_u(2),st_u(511),st_yes())))
+}
+
+example "memset cannot change surrounding byte" {
+    assert(¬(¬(sm_set(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(7523094288207667809)),SBWord(st_u(7523094290818359930)),st_u(2),st_u(511),st_yes()))))
+}
+
+example "explicit fill records completed ordered writes" {
+    assert(¬(sm_explicit_complete(st_u(4),st_u(4),st_yes())))
+}
+
+example "explicit fill cannot be optimized away" {
+    assert(¬(¬(sm_explicit_complete(st_u(4),st_u(0),st_yes()))))
+}
+
+example "explicit fill requires ordered completion" {
+    assert(¬(¬(sm_explicit_complete(st_u(4),st_u(4),st_no()))))
+}
+
+example "zero explicit fill has no write obligation" {
+    assert(¬(sm_explicit_complete(st_u(0),st_u(0),st_no())))
+}
+
+example "forward direction never reads the written prefix" {
+    assert(¬(∀ s : BitVec64 . ∀ d : BitVec64 . ∀ n : BitVec64 . ∀ k : BitVec64 . ∀ e : BitVec64 . (st_span(s,n,e) ∧ st_span(d,n,e) ∧ bvule(d,s) ∧ bvult(k,n)) → ¬st_overlap(bvadd(s,k),st_u(1),d,k)))
+}
+
+example "backward direction never reads the written suffix" {
+    assert(¬(∀ s : BitVec64 . ∀ d : BitVec64 . ∀ n : BitVec64 . ∀ k : BitVec64 . ∀ e : BitVec64 . (st_span(s,n,e) ∧ st_span(d,n,e) ∧ bvugt(d,s) ∧ bvult(k,n)) → ¬st_overlap(bvadd(s,bvsub(bvsub(n,st_u(1)),k)),st_u(1),bvadd(d,bvsub(n,k)),k)))
+}
+
+example "disjoint destination above source permits forward copying" {
+    assert(¬(∀ s : BitVec64 . ∀ d : BitVec64 . ∀ n : BitVec64 . ∀ k : BitVec64 . ∀ e : BitVec64 . (st_span(s,n,e) ∧ st_span(d,n,e) ∧ bvugt(d,s) ∧ ¬st_overlap(s,n,d,n) ∧ bvult(k,n)) → ¬st_overlap(bvadd(s,k),st_u(1),d,k)))
+}

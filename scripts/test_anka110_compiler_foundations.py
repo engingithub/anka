@@ -323,6 +323,96 @@ class GateChecks(unittest.TestCase):
                 self.assertEqual(self.run_gate(reply,
                     arguments=['--only-cpu-division'])[0], 1)
 
+    def test_string_foundations_selector_is_exact_exclusive_and_registered(self):
+        result, calls = self.run_gate(arguments=['--only-string-foundations'])
+        expected = [stem + suffix + '.kleis' for stem in
+                    ('anka110_strings_representation', 'anka110_strings_lifetime')
+                    for suffix in ('', '_false_witnesses')]
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for name in expected:
+            self.assertEqual(calls.count(name), 1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-string-foundations', '--only-cpu-division'])
+
+    def test_string_foundations_refuse_incomplete_or_uncertain_evidence(self):
+        for stem in ('anka110_strings_representation', 'anka110_strings_lifetime'):
+            for bad in ('unknown', 'missing', 'import', 'timeout', 'positive'):
+                with self.subTest(stem=stem, bad=bad):
+                    def reply(argv, count, hostile):
+                        target = Path(argv[-1]).stem.removesuffix('_false_witnesses') == stem
+                        if target and bad == 'timeout':
+                            raise subprocess.TimeoutExpired(argv, 1)
+                        if target and bad == 'import':
+                            return subprocess.CompletedProcess(argv, 0,
+                                f'✅ {count} examples passed', 'import error')
+                        if not hostile:
+                            actual = count - 1 if target and bad == 'positive' else count
+                            return subprocess.CompletedProcess(argv, 0,
+                                f'✅ {actual} examples passed', '')
+                        disproofs = count - 1 if target and bad == 'missing' else count
+                        output = ('Assertion unknown' if target and bad == 'unknown' else
+                                  'Assertion disproved by Z3.\n' * disproofs)
+                        return subprocess.CompletedProcess(argv, 1,
+                            output + f'\n0/{count} examples passed ({count} failed)', '')
+                    self.assertEqual(self.run_gate(reply,
+                        arguments=['--only-string-foundations'])[0], 1)
+
+    def test_string_semantics_and_combined_selectors_are_exact(self):
+        stems = ('anka110_strings_literals', 'anka110_strings_lowering',
+                 'anka110_strings_scanning', 'anka110_strings_search',
+                 'anka110_strings_memory', 'anka110_strings_copy',
+                 'anka110_strings_tokenize', 'anka110_strings_duplicate',
+                 'anka110_strings_returns', 'anka110_strings_calls')
+        for selector, expected_stems in (
+                ('--only-string-semantics', stems),
+                ('--only-strings', ('anka110_strings_representation',
+                                   'anka110_strings_lifetime') + stems)):
+            with self.subTest(selector=selector):
+                result, calls = self.run_gate(arguments=[selector])
+                expected = [stem + suffix + '.kleis' for stem in expected_stems
+                            for suffix in ('', '_false_witnesses')]
+                self.assertEqual(result, 0)
+                self.assertEqual(calls, expected)
+                for other in ('--only-string-foundations', '--only-cpu-division'):
+                    with self.assertRaises(SystemExit):
+                        self.run_gate(arguments=[selector, other])
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-strings', '--only-string-semantics'])
+
+    def test_string_semantics_default_registration_is_once(self):
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for stem in gate.STRING_FOUNDATION_PAIRS + gate.STRING_SEMANTICS_PAIRS:
+            for suffix in ('', '_false_witnesses'):
+                self.assertEqual(calls.count(stem + suffix + '.kleis'), 1)
+
+    def test_each_string_semantic_pair_fails_closed(self):
+        for stem in gate.STRING_SEMANTICS_PAIRS:
+            for bad in ('unknown', 'missing', 'import', 'parse', 'timeout', 'positive', 'generic'):
+                with self.subTest(stem=stem, bad=bad):
+                    def reply(argv, count, hostile):
+                        target = Path(argv[-1]).stem.removesuffix('_false_witnesses') == stem
+                        if target and bad == 'timeout':
+                            raise subprocess.TimeoutExpired(argv, 1)
+                        if target and bad in ('import', 'parse'):
+                            return subprocess.CompletedProcess(argv, 0,
+                                f'✅ {count} examples passed', bad + ' error')
+                        if not hostile:
+                            actual = count - 1 if target and bad == 'positive' else count
+                            return subprocess.CompletedProcess(argv, 0,
+                                f'✅ {actual} examples passed', '')
+                        disproofs = count - 1 if target and bad == 'missing' else count
+                        output = ('Assertion unknown' if target and bad == 'unknown' else
+                                  'Assertion failed' if target and bad == 'generic' else
+                                  'Assertion disproved by Z3.\n' * disproofs)
+                        return subprocess.CompletedProcess(argv, 1,
+                            output + f'\n0/{count} examples passed ({count} failed)', '')
+                    self.assertEqual(self.run_gate(reply,
+                        arguments=['--only-string-semantics'])[0], 1)
+
     def test_directories_selector_is_exact_exclusive_and_registered(self):
         result,calls=self.run_gate(arguments=['--only-directories'])
         expected=[name+suffix+'.kleis' for name in gate.DIRECTORY_PAIRS

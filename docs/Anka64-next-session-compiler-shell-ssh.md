@@ -144,7 +144,11 @@ checked CPU instructions in both compiler paths. Laptop formal/native, ISA/CPU,
 Stage-3 and TC133 ABI-2 checks passed. The final continuation passed both GF130
 dispatcher tests, complete C5/TC123/TC124/TC125/GF130 and TC126 storage acceptance.
 [Focused runtime acceptance is complete](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
-Full release library regression and merge come next, followed by extending the
-existing Phase 7 string support into protected C. Start from [the retained string tests and CPU review](STRINGS_CPU_REVIEW.md),
-following the [Apple-first rule](../DESIGN_NOTES.md#apple-first-operation-review).
+The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main
+is confirmed. [TC134 strings](STRINGS.md) is one integrated PR. Its foundation
+113/113 checks are laptop confirmed. The [literal/library contracts](STRINGS_SEMANTICS.md)
+now cover decoding/lowering and 28 named functions; all 536 positive / 536 hostile
+checks passed in delivery. Continue with the combined compiler/library
+implementation and guest acceptance, using [nano's actual calls](NANO_STRING_INVENTORY.md). Preserve [the existing tests and CPU review](STRINGS_CPU_REVIEW.md)
+and the [Apple-first rule](../DESIGN_NOTES.md#apple-first-operation-review).
 The HTTP-terminal direction is unchanged.

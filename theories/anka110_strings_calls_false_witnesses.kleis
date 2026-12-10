@@ -1,0 +1,226 @@
+// TC134 calls: every hostile assertion must be explicitly disproved.
+import "anka110_strings_calls_core.kleis"
+
+example "two current plain read spans admitted" {
+    assert(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes(),st_yes())))
+}
+
+example "expired first input cannot influence result" {
+    assert(¬(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes(),st_yes()))))
+}
+
+example "unreadable needle cannot influence result" {
+    assert(¬(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_yes()),st_u(3),st_yes(),st_yes()))))
+}
+
+example "tagged delimiter cannot influence result" {
+    assert(¬(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_u(3),st_yes(),st_yes()))))
+}
+
+example "forged comparison input cannot influence result" {
+    assert(¬(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_no(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes(),st_yes()))))
+}
+
+example "changing snapshot cannot authorize comparison" {
+    assert(¬(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes(),st_no()))))
+}
+
+example "byte mismatch cannot be blessed by authority alone" {
+    assert(¬(¬(sg_reads(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_no(),st_yes()))))
+}
+
+example "search call returns into original haystack" {
+    assert(¬(sg_search_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_u(1),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(1),st_no()))))
+}
+
+example "inaccessible needle cannot leak a search answer" {
+    assert(¬(sg_search_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_yes()),st_u(3),st_u(1),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "empty needle returns origin without haystack read" {
+    assert(¬(sg_search_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_no()),st_u(0),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(0),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "per byte read checks current view" {
+    assert(¬(sg_read(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(7),st_u(1))))
+}
+
+example "per byte read cannot cross view" {
+    assert(¬(¬(sg_read(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(8),st_u(1)))))
+}
+
+example "per byte read cannot wrap offset" {
+    assert(¬(¬(sg_read(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_max(),st_u(1)))))
+}
+
+example "current byte transfer admitted" {
+    assert(¬(sg_next_byte(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes(),st_yes(),st_yes())))
+}
+
+example "mid operation revocation stops next byte" {
+    assert(¬(¬(sg_next_byte(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes(),st_yes(),st_yes()))))
+}
+
+example "mid operation metadata change stops next byte" {
+    assert(¬(¬(sg_next_byte(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),st_yes(),st_yes(),st_yes()))))
+}
+
+example "lost custody stops next byte" {
+    assert(¬(¬(sg_next_byte(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_yes(),st_yes(),st_no()))))
+}
+
+example "memcpy returns original destination after exact effect" {
+    assert(¬(sg_memory_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275075681)),st_u(4),st_no(),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "memcpy tagged source cannot publish success" {
+    assert(¬(sg_memory_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275075681)),st_u(4),st_no(),st_yes())=SRFault))
+}
+
+example "memcpy incorrect output cannot publish success" {
+    assert(¬(sg_memory_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275141217)),st_u(4),st_no(),st_yes())=SRFault))
+}
+
+example "memmove overlap returns original destination" {
+    assert(¬(sg_memory_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6341180860999623265)),SBWord(st_u(6341180860999623265)),SBWord(st_u(6341178653352747617)),st_u(4),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()))))
+}
+
+example "memcpy overlap cannot publish success" {
+    assert(¬(sg_memory_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6341180860999623265)),SBWord(st_u(6341180860999623265)),SBWord(st_u(6341178653352747617)),st_u(4),st_no(),st_yes())=SRFault))
+}
+
+example "memset write only destination and exact return" {
+    assert(¬(sg_set_result(SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750790143)),st_u(2),st_u(511),st_yes(),st_no(),st_u(2),st_no())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "memset explicit committed writes and exact return" {
+    assert(¬(sg_set_result(SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750724608)),st_u(2),st_u(0),st_yes(),st_yes(),st_u(2),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "memset explicit discarded writes cannot publish success" {
+    assert(¬(sg_set_result(SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750724608)),st_u(2),st_u(0),st_yes(),st_yes(),st_u(0),st_no())=SRFault))
+}
+
+example "strcpy call binds terminator and exact return" {
+    assert(¬(∀ input_operation : SGCopy . input_operation=SGStrcpy → sg_copy_result(input_operation,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275075681)),st_u(0),st_u(3),st_u(0),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "forged shorter strcpy length cannot shrink admission" {
+    assert(¬(∀ input_operation : SGCopy . input_operation=SGStrcpy → sg_copy_result(input_operation,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275075681)),st_u(0),st_u(1),st_u(0),st_yes())=SRFault))
+}
+
+example "strncpy call binds full padding span" {
+    assert(¬(∀ input_operation : SGCopy . input_operation=SGStrncpy → sg_copy_result(input_operation,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(2021130337)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208268562529)),st_u(4),st_u(1),st_u(0),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "strncat call binds additional terminator" {
+    assert(¬(∀ input_operation : SGCopy . input_operation=SGStrncat → sg_copy_result(input_operation,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(5921112)),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365934831810404961)),st_u(2),st_u(2),st_u(2),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "write only destination can receive strcpy" {
+    assert(¬(∀ input_operation : SGCopy . input_operation=SGStrcpy → sg_copy_result(input_operation,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275075681)),st_u(0),st_u(3),st_u(0),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "concat requires read authority on original prefix" {
+    assert(¬(∀ input_operation : SGCopy . input_operation=SGStrcat → sg_copy_result(input_operation,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),SBWord(st_u(99)),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365935208275075681)),st_u(0),st_u(1),st_u(2),st_yes())=SRFault))
+}
+
+example "strlen call binds observed NUL" {
+    assert(¬(sg_length_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),st_u(8),st_u(3),st_no(),st_yes())))
+}
+
+example "strlen cannot use unobservable terminator" {
+    assert(¬(¬(sg_length_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(3),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),st_u(8),st_u(3),st_no(),st_yes()))))
+}
+
+example "strnlen count zero needs no byte rights" {
+    assert(¬(sg_length_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_no()),SBWord(st_u(6513249)),st_u(0),st_u(0),st_yes(),st_yes())))
+}
+
+example "strcmp exact sign and observed spans" {
+    assert(¬(sg_compare_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6578785)),st_u(8),st_no(),st_u(2),st_max(),st_no(),st_yes(),st_yes())))
+}
+
+example "strcmp cannot disclose unauthorized second input" {
+    assert(¬(¬(sg_compare_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(6578785)),st_u(8),st_no(),st_u(2),st_max(),st_no(),st_yes(),st_yes()))))
+}
+
+example "memcmp byte data continues after zero" {
+    assert(¬(sg_memcmp_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6422625)),SBWord(st_u(6488161)),st_u(3),st_u(2),st_max(),st_yes())))
+}
+
+example "memchr call limits reads to first match" {
+    assert(¬(sg_find_result(SGMemchr,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(1),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(97)),st_u(100),st_u(0),st_u(97),st_u(0),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(1),st_u(0),st_no()))))
+}
+
+example "strchr finds protected terminator pointer" {
+    assert(¬(sg_find_result(SGStrchr,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),st_u(0),st_u(3),st_u(0),st_u(3),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(3),st_no()))))
+}
+
+example "strrchr returns last authenticated occurrence" {
+    assert(¬(sg_find_result(SGStrrchr,SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6382177)),st_u(0),st_u(3),st_u(97),st_u(2),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(2),st_no()))))
+}
+
+example "strstr couples both inputs and return lifetime" {
+    assert(¬(sg_substring_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(6),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(3),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(418262377057)),SBWord(st_u(24930)),st_u(2),st_u(1),st_yes(),st_no(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(6),st_u(1),st_no()))))
+}
+
+example "strstr rejects inaccessible needle" {
+    assert(¬(sg_substring_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(6),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(3),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),SBWord(st_u(418262377057)),SBWord(st_u(24930)),st_u(2),st_u(1),st_yes(),st_no(),st_yes(),st_yes())=SRFault))
+}
+
+example "strspn couples delimiter read authority" {
+    assert(¬(sg_span_ready(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(6),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(3),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(379590959713)),SBWord(st_u(25185)),st_u(5),st_u(2),st_u(4),st_yes(),st_yes())))
+}
+
+example "strpbrk returns into first argument" {
+    assert(¬(sg_pbrk_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(6),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(3),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(478560413032)),SBWord(st_u(27759)),st_u(5),st_u(2),st_u(2),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(6),st_u(2),st_no()))))
+}
+
+example "memccpy couples copy effect and one past result" {
+    assert(¬(sg_memccpy_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SBWord(st_u(1482184792)),SBWord(st_u(6513249)),st_u(4),st_u(0),st_u(3),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(4),st_no()))))
+}
+
+example "token call binds owner delimiter and exact mutation" {
+    assert(¬(sg_token_result(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(2),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),SBWord(st_u(63)),st_u(1),st_u(1),st_u(2),st_yes(),st_u(11),st_u(13),st_u(5),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(1),st_no()))))
+}
+
+example "token call denies unreadable delimiters" {
+    assert(¬(sg_token_result(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(2),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_yes(),st_yes()),SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),SBWord(st_u(63)),st_u(1),st_u(1),st_u(2),st_yes(),st_u(11),st_u(13),st_u(5),st_yes(),st_yes())=SRFault))
+}
+
+example "token call cannot use another owner state" {
+    assert(¬(sg_token_result(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(2),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),SBWord(st_u(63)),st_u(1),st_u(1),st_u(2),st_yes(),st_u(12),st_u(13),st_u(5),st_yes(),st_yes())=SRFault))
+}
+
+example "token call needs actual write grant for separator" {
+    assert(¬(sg_token_result(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_no(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(2),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),SBWord(st_u(63)),st_u(1),st_u(1),st_u(2),st_yes(),st_u(11),st_u(13),st_u(5),st_yes(),st_yes())=SRFault))
+}
+
+example "exhausted token call never touches expired source" {
+    assert(¬(sg_token_result(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_yes()),SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),SBWord(st_u(63)),st_u(1),st_u(1),st_u(2),st_yes(),st_u(11),st_u(13),st_u(5),st_yes(),st_yes())=SRNull))
+}
+
+example "exhausted token call still denies another owner" {
+    assert(¬(sg_token_result(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(7),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(2),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),SBWord(st_u(63)),st_u(1),st_u(1),st_u(2),st_yes(),st_u(12),st_u(13),st_u(5),st_yes(),st_yes())=SRFault))
+}
+
+example "duplicate call binds copied bytes and fresh ownership" {
+    assert(¬(sg_duplicate_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),st_u(8),st_u(3),st_no(),st_yes(),st_yes(),st_u(11),st_u(13),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()))))
+}
+
+example "duplicate allocation failure returns null" {
+    assert(¬(sg_duplicate_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),st_u(8),st_u(3),st_no(),st_no(),st_yes(),st_u(11),st_u(13),st_yes())=SRNull))
+}
+
+example "duplicate wrong initialized bytes refused" {
+    assert(¬(sg_duplicate_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6578785)),st_u(8),st_u(3),st_no(),st_yes(),st_yes(),st_u(11),st_u(13),st_yes())=SRFault))
+}
+
+example "duplicate tagged allocation refused" {
+    assert(¬(sg_duplicate_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()),SBWord(st_u(6513249)),st_u(8),st_u(3),st_no(),st_yes(),st_yes(),st_u(11),st_u(13),st_yes())=SRFault))
+}
+
+example "duplicate expired source refused" {
+    assert(¬(sg_duplicate_result(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_no(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(4),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SBWord(st_u(6513249)),st_u(8),st_u(3),st_no(),st_yes(),st_yes(),st_u(11),st_u(13),st_yes())=SRFault))
+}

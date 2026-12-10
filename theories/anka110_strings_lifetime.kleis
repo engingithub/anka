@@ -1,0 +1,270 @@
+// TC134 lifetime: boundary witnesses and quantified foundation laws.
+import "anka110_strings_lifetime_core.kleis"
+
+example "live plain byte read" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "live plain byte write" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))
+}
+
+example "unauthenticated pointer refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_no(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "expired pointer refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_no(),st_yes(),st_yes(),st_no()))
+}
+
+example "wrong object refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "old generation refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(3),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "cross process refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(12),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "cross context refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(14)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "before view start refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(1),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "beyond view end refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(11),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "reversed bounds refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(11),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "view beyond backing refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(9),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "last byte allowed" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(9),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "last byte plus one refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(9),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(2),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "exact span allowed" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "one excess byte refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(9),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "huge wrapping count refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_max(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "one past nonempty refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(10),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "one past empty allowed" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(10),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "empty read observes no permission" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(0),st_yes(),st_yes(),st_no(),st_no(),st_no()))
+}
+
+example "empty readonly write needs no write authority" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(0),st_yes(),st_yes(),st_no(),st_no(),st_yes()))
+}
+
+example "empty forged pointer still refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(0),st_no(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "empty expired pointer still refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(0),st_yes(),st_no(),st_yes(),st_yes(),st_no()))
+}
+
+example "empty out of bounds pointer still refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(11),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "read only literal readable" {
+    assert(st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "read only literal write refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))
+}
+
+example "missing permission refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_no(),st_yes(),st_no()))
+}
+
+example "tagged source byte span refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_no(),st_no()))
+}
+
+example "tagged destination byte span refused" {
+    assert(¬st_access(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(1),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))
+}
+
+example "partial protected cell overlap" {
+    assert(st_overlap(st_u(2),st_u(1),st_u(0),st_u(16)))
+}
+
+example "copy crosses into protected cell" {
+    assert(st_overlap(st_u(14),st_u(4),st_u(16),st_u(16)))
+}
+
+example "copy encloses protected cell" {
+    assert(st_overlap(st_u(0),st_u(64),st_u(16),st_u(16)))
+}
+
+example "copy within protected cell" {
+    assert(st_overlap(st_u(17),st_u(1),st_u(16),st_u(16)))
+}
+
+example "range stops before protected cell" {
+    assert(¬st_overlap(st_u(0),st_u(16),st_u(16),st_u(16)))
+}
+
+example "range begins after protected cell" {
+    assert(¬st_overlap(st_u(32),st_u(2),st_u(16),st_u(16)))
+}
+
+example "empty range touches no cell" {
+    assert(¬st_overlap(st_u(16),st_u(0),st_u(16),st_u(16)))
+}
+
+example "empty cell has no overlap" {
+    assert(¬st_overlap(st_u(16),st_u(16),st_u(16),st_u(0)))
+}
+
+example "advance to one past preserves view" {
+    assert(st_advance(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),st_u(8))=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(10),st_no()))
+}
+
+example "advance beyond view refused unchanged" {
+    assert(st_advance(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),st_u(9))=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()))
+}
+
+example "advance cannot wrap" {
+    assert(st_advance(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()),st_max())=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_no()))
+}
+
+example "literal derived pointer stays read only" {
+    assert(st_readonly(st_advance(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(2),st_u(10),st_u(2),st_yes()),st_u(1))))
+}
+
+example "complete literal publication accepted" {
+    assert(st_literal_publish(st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))
+}
+
+example "literal publication missing layout refused" {
+    assert(¬st_literal_publish(st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))
+}
+
+example "literal publication missing owner refused" {
+    assert(¬st_literal_publish(st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes()))
+}
+
+example "literal publication missing read only refused" {
+    assert(¬st_literal_publish(st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes()))
+}
+
+example "literal publication missing authentication refused" {
+    assert(¬st_literal_publish(st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes()))
+}
+
+example "literal publication missing admission refused" {
+    assert(¬st_literal_publish(st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes()))
+}
+
+example "literal publication missing sealing refused" {
+    assert(¬st_literal_publish(st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "empty operation observes no bytes" {
+    assert(st_observed_bytes(st_yes(),st_u(0))=st_u(0))
+}
+
+example "rejected operation observes no bytes" {
+    assert(∀ n : BitVec64 . st_observed_bytes(st_no(),n)=st_u(0))
+}
+
+example "failed byte access preserves arbitrary destination" {
+    assert(∀ p : BitVec64 . ∀ q : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . st_byte_effect(st_no(),p,q,src,old)=old)
+}
+
+example "successful byte access preserves other locations" {
+    assert(∀ p : BitVec64 . ∀ q : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . p≠q → st_byte_effect(st_yes(),p,q,src,old)=old)
+}
+
+example "successful byte access writes selected location" {
+    assert(∀ p : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . st_byte_effect(st_yes(),p,p,src,old)=src)
+}
+
+example "span admission forbids wrapped endpoint" {
+    assert(∀ p : BitVec64 . ∀ n : BitVec64 . ∀ e : BitVec64 . st_span(p,n,e) → (bvuge(bvadd(p,n),p) ∧ bvule(bvadd(p,n),e)))
+}
+
+example "half open overlap symmetric" {
+    assert(∀ a : BitVec64 . ∀ an : BitVec64 . ∀ b : BitVec64 . ∀ bn : BitVec64 . st_overlap(a,an,b,bn)=st_overlap(b,bn,a,an))
+}
+
+example "all derivations preserve identity" {
+    assert(∀ v : STView . ∀ d : BitVec64 . st_identity(st_advance(v,d))=st_identity(v))
+}
+
+example "all derivations preserve bounds" {
+    assert(∀ v : STView . ∀ d : BitVec64 . st_begin(st_advance(v,d))=st_begin(v) ∧ st_end(st_advance(v,d))=st_end(v))
+}
+
+example "all derivations preserve read only authority" {
+    assert(∀ v : STView . ∀ d : BitVec64 . st_readonly(st_advance(v,d))=st_readonly(v))
+}
+
+example "all admitted derivations stay within view" {
+    assert(∀ v : STView . ∀ d : BitVec64 . st_advance_fits(v,d) → (bvuge(st_position(st_advance(v,d)),st_position(v)) ∧ bvule(st_position(st_advance(v,d)),st_end(v))))
+}
+
+example "all admitted derivations preserve current lifetime" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ d : BitVec64 . (st_current(v,id,e,st_yes(),st_yes()) ∧ st_advance_fits(v,d)) → st_current(st_advance(v,d),id,e,st_yes(),st_yes()))
+}
+
+example "all admitted reads remain within view" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . st_access(v,id,e,n,st_yes(),st_yes(),st_yes(),st_yes(),st_no()) → (bvuge(st_position(v),st_begin(v)) ∧ bvule(bvadd(st_position(v),n),st_end(v)) ∧ bvuge(bvadd(st_position(v),n),st_position(v))))
+}
+
+example "all readonly nonempty writes denied" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . (st_readonly(v) ∧ n≠st_u(0)) → ¬st_access(v,id,e,n,st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))
+}
+
+example "all unauthenticated reads denied" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . ¬st_access(v,id,e,n,st_no(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "all expired writes denied" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . ¬st_access(v,id,e,n,st_yes(),st_no(),st_yes(),st_yes(),st_yes()))
+}
+
+example "all identity substitutions denied" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . st_identity(v)≠id → ¬st_access(v,id,e,n,st_yes(),st_yes(),st_yes(),st_yes(),st_no()))
+}
+
+example "all nonempty protected cell reads denied" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . n≠st_u(0) → ¬st_access(v,id,e,n,st_yes(),st_yes(),st_yes(),st_no(),st_no()))
+}
+
+example "all nonempty protected cell writes denied" {
+    assert(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ n : BitVec64 . n≠st_u(0) → ¬st_access(v,id,e,n,st_yes(),st_yes(),st_yes(),st_no(),st_yes()))
+}

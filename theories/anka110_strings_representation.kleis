@@ -1,0 +1,186 @@
+// TC134 representation: boundary witnesses and quantified foundation laws.
+import "anka110_strings_representation_core.kleis"
+
+example "literal payload 0 has one additional terminator byte" {
+    assert(st_literal_fits(st_u(0),st_limit()) ∧ st_literal_extent(st_u(0))=st_u(1))
+}
+
+example "literal payload 1 has one additional terminator byte" {
+    assert(st_literal_fits(st_u(1),st_limit()) ∧ st_literal_extent(st_u(1))=st_u(2))
+}
+
+example "literal payload 3 has one additional terminator byte" {
+    assert(st_literal_fits(st_u(3),st_limit()) ∧ st_literal_extent(st_u(3))=st_u(4))
+}
+
+example "literal payload 6 has one additional terminator byte" {
+    assert(st_literal_fits(st_u(6),st_limit()) ∧ st_literal_extent(st_u(6))=st_u(7))
+}
+
+example "literal payload 255 has one additional terminator byte" {
+    assert(st_literal_fits(st_u(255),st_limit()) ∧ st_literal_extent(st_u(255))=st_u(256))
+}
+
+example "empty array with room" {
+    assert(st_array_fits(st_u(0),st_u(1),st_limit()))
+}
+
+example "exact fit abc" {
+    assert(st_array_fits(st_u(3),st_u(3),st_limit()))
+}
+
+example "abc with terminator" {
+    assert(st_array_fits(st_u(3),st_u(4),st_limit()))
+}
+
+example "abc with padding" {
+    assert(st_array_fits(st_u(3),st_u(8),st_limit()))
+}
+
+example "insufficient capacity" {
+    assert(¬st_array_fits(st_u(3),st_u(2),st_limit()))
+}
+
+example "zero capacity extension refused" {
+    assert(¬st_array_fits(st_u(0),st_u(0),st_limit()))
+}
+
+example "exact fit array need not be terminated" {
+    assert(¬st_array_has_implicit_zero(st_u(3),st_u(3)))
+}
+
+example "array with extra room has implicit zero" {
+    assert(st_array_has_implicit_zero(st_u(3),st_u(4)))
+}
+
+example "embedded NUL copied" {
+    assert(st_array_byte(st_u(3),st_u(4),st_limit(),st_u(1),st_b(0),st_b(77))=st_b(0))
+}
+
+example "byte after embedded NUL retained" {
+    assert(st_array_byte(st_u(3),st_u(4),st_limit(),st_u(2),st_b(98),st_b(77))=st_b(98))
+}
+
+example "byte ff is not rejected as UTF8" {
+    assert(st_array_byte(st_u(1),st_u(2),st_limit(),st_u(0),st_b(255),st_b(77))=st_b(255))
+}
+
+example "literal terminator stored" {
+    assert(st_array_byte(st_u(3),st_u(4),st_limit(),st_u(3),st_b(99),st_b(77))=st_b(0))
+}
+
+example "array zero padding stored" {
+    assert(st_array_byte(st_u(3),st_u(8),st_limit(),st_u(7),st_b(99),st_b(77))=st_b(0))
+}
+
+example "exact fit final payload stored" {
+    assert(st_array_byte(st_u(3),st_u(3),st_limit(),st_u(2),st_b(99),st_b(77))=st_b(99))
+}
+
+example "outside capacity unchanged" {
+    assert(st_array_byte(st_u(3),st_u(4),st_limit(),st_u(4),st_b(99),st_b(77))=st_b(77))
+}
+
+example "invalid initializer unchanged" {
+    assert(st_array_byte(st_u(4),st_u(3),st_limit(),st_u(0),st_b(99),st_b(77))=st_b(77))
+}
+
+example "UTF8 first byte preserved" {
+    assert(st_array_byte(st_u(6),st_u(7),st_limit(),st_u(0),st_b(196),st_b(77))=st_b(196))
+}
+
+example "UTF8 continuation byte preserved" {
+    assert(st_array_byte(st_u(6),st_u(7),st_limit(),st_u(1),st_b(176),st_b(77))=st_b(176))
+}
+
+example "adjacent payloads 0 and 0 have one final zero" {
+    assert(st_concat_fits(st_u(0),st_u(0),st_limit()) ∧ st_concat_extent(st_u(0),st_u(0))=st_u(1))
+}
+
+example "adjacent payloads 0 and 3 have one final zero" {
+    assert(st_concat_fits(st_u(0),st_u(3),st_limit()) ∧ st_concat_extent(st_u(0),st_u(3))=st_u(4))
+}
+
+example "adjacent payloads 3 and 0 have one final zero" {
+    assert(st_concat_fits(st_u(3),st_u(0),st_limit()) ∧ st_concat_extent(st_u(3),st_u(0))=st_u(4))
+}
+
+example "adjacent payloads 2 and 3 have one final zero" {
+    assert(st_concat_fits(st_u(2),st_u(3),st_limit()) ∧ st_concat_extent(st_u(2),st_u(3))=st_u(6))
+}
+
+example "last admissible literal payload" {
+    assert(st_literal_fits(bvsub(st_limit(),st_u(1)),st_limit()) ∧ st_literal_extent(bvsub(st_limit(),st_u(1)))=st_limit())
+}
+
+example "literal at limit lacks terminator space" {
+    assert(¬st_literal_fits(st_limit(),st_limit()))
+}
+
+example "wrapped literal extent refused" {
+    assert(¬st_literal_fits(st_max(),st_limit()))
+}
+
+example "zero literal budget refused" {
+    assert(¬st_literal_fits(st_u(0),st_u(0)))
+}
+
+example "unsupported wider budget refused" {
+    assert(¬st_literal_fits(st_u(0),st_max()))
+}
+
+example "concatenation terminator exact budget" {
+    assert(st_concat_fits(st_u(2),st_u(3),st_u(6)))
+}
+
+example "concatenation lacks terminator room" {
+    assert(¬st_concat_fits(st_u(2),st_u(3),st_u(5)))
+}
+
+example "concatenation wrap refused" {
+    assert(¬st_concat_fits(st_u(1),st_max(),st_limit()))
+}
+
+example "literal is read only" {
+    assert(¬st_literal_writable())
+}
+
+example "mutable array copy writable" {
+    assert(st_array_copy_writable(st_yes()))
+}
+
+example "const array copy not writable" {
+    assert(¬st_array_copy_writable(st_no()))
+}
+
+example "all accepted literal extents fit without wrap" {
+    assert(∀ p : BitVec64 . ∀ lim : BitVec64 . st_literal_fits(p,lim) → (bvugt(st_literal_extent(p),p) ∧ bvule(st_literal_extent(p),lim)))
+}
+
+example "all accepted concatenations fit without wrap" {
+    assert(∀ a : BitVec64 . ∀ z : BitVec64 . ∀ lim : BitVec64 . st_concat_fits(a,z,lim) → (bvugt(st_concat_extent(a,z),a) ∧ bvugt(st_concat_extent(a,z),z) ∧ bvule(st_concat_extent(a,z),lim)))
+}
+
+example "accepted concatenation is a valid combined literal" {
+    assert(∀ a : BitVec64 . ∀ z : BitVec64 . ∀ lim : BitVec64 . st_concat_fits(a,z,lim) → st_literal_fits(bvadd(a,z),lim))
+}
+
+example "all admitted array payload bytes preserved" {
+    assert(∀ p : BitVec64 . ∀ c : BitVec64 . ∀ lim : BitVec64 . ∀ q : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . (st_array_fits(p,c,lim) ∧ bvult(q,p)) → st_array_byte(p,c,lim,q,src,old)=src)
+}
+
+example "all admitted array tail bytes zero" {
+    assert(∀ p : BitVec64 . ∀ c : BitVec64 . ∀ lim : BitVec64 . ∀ q : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . (st_array_fits(p,c,lim) ∧ bvuge(q,p) ∧ bvult(q,c)) → st_array_byte(p,c,lim,q,src,old)=st_b(0))
+}
+
+example "all out of array bytes preserved" {
+    assert(∀ p : BitVec64 . ∀ c : BitVec64 . ∀ lim : BitVec64 . ∀ q : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . bvuge(q,c) → st_array_byte(p,c,lim,q,src,old)=old)
+}
+
+example "all rejected array layouts preserve bytes" {
+    assert(∀ p : BitVec64 . ∀ c : BitVec64 . ∀ lim : BitVec64 . ∀ q : BitVec64 . ∀ src : BitVec8 . ∀ old : BitVec8 . ¬st_array_fits(p,c,lim) → st_array_byte(p,c,lim,q,src,old)=old)
+}
+
+example "accepted exact fit has only payload positions" {
+    assert(∀ p : BitVec64 . ∀ lim : BitVec64 . ∀ q : BitVec64 . (st_array_fits(p,p,lim) ∧ bvult(q,p)) → st_array_region(p,p,q)=st_u(1))
+}

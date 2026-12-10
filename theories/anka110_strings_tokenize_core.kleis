@@ -1,0 +1,54 @@
+// TC134-I: strtok / strtok_r. Explicit state, owner, lifetime, exact one-byte effect.
+import "anka110_strings_search_core.kleis"
+import "anka110_strings_memory_core.kleis"
+data TKState = TKState(source : STView, cursor : BitVec64, active : Bool,
+    process : BitVec64, context : BitVec64, slot : BitVec64)
+define tk_source(s : TKState) : STView = match s { TKState(v,c,a,p,x,k) => v }
+define tk_cursor(s : TKState) : BitVec64 = match s { TKState(v,c,a,p,x,k) => c }
+define tk_active(s : TKState) : Bool = match s { TKState(v,c,a,p,x,k) => a }
+define tk_process(s : TKState) : BitVec64 = match s { TKState(v,c,a,p,x,k) => p }
+define tk_context(s : TKState) : BitVec64 = match s { TKState(v,c,a,p,x,k) => x }
+define tk_slot(s : TKState) : BitVec64 = match s { TKState(v,c,a,p,x,k) => k }
+define tk_prefix(s : SBBytes, from : BitVec64, to : BitVec64,
+    delimiters : SBBytes, dl : BitVec64, separator : Bool) : Bool =
+    bvule(from,to) ∧ (∀ q : BitVec64 . (bvuge(q,from) ∧ bvult(q,to)) →
+        (sb_at(s,q)≠st_u(0) ∧ sx_member(delimiters,dl,sb_at(s,q))=separator))
+// Delimiters are supplied afresh each call; repeated separators yield no empty tokens.
+define tk_token(s : SBBytes, e : BitVec64, from : BitVec64, delimiters : SBBytes,
+    de : BitVec64, dl : BitVec64, begin : BitVec64, end : BitVec64, found : Bool) : Bool =
+    sb_extent(s,e) ∧ sb_length(delimiters,de,dl) ∧ bvule(from,begin) ∧ bvule(begin,end) ∧ bvult(end,e) ∧
+    tk_prefix(s,from,begin,delimiters,dl,st_yes()) ∧
+    (if found then bvult(begin,end) ∧ tk_prefix(s,begin,end,delimiters,dl,st_no()) ∧
+        (sb_at(s,end)=st_u(0) ∨ sx_member(delimiters,dl,sb_at(s,end)))
+     else begin=end ∧ sb_at(s,end)=st_u(0))
+define tk_effect(before : SBBytes, after : SBBytes, e : BitVec64, end : BitVec64, found : Bool) : Bool =
+    sb_extent(before,e) ∧ sb_extent(after,e) ∧
+    (∀ q : BitVec64 . bvult(q,e) → sb_at(after,q)=
+        (if found ∧ q=end then st_u(0) else sb_at(before,q)))
+// slot identifies protected save state. The implicit strtok slot belongs to one
+// process/execution context; strtok_r uses separately authenticated caller state.
+define tk_owned(s : TKState, process : BitVec64, context : BitVec64,
+    slot : BitVec64, authentic : Bool) : Bool =
+    authentic ∧ tk_process(s)=process ∧ tk_context(s)=context ∧ tk_slot(s)=slot
+// Once exhausted, repeated calls return NULL without touching the old source.
+// State authority is still checked; expiration cannot revive an old cursor.
+define tk_exhausted(s : TKState, process : BitVec64, context : BitVec64,
+    slot : BitVec64, authentic : Bool) : SRReturn =
+    if ¬tk_active(s) ∧ tk_owned(s,process,context,slot,authentic) then SRNull else SRFault
+define tk_resume(s : TKState, id : STIdentity, extent : BitVec64,
+    process : BitVec64, context : BitVec64, slot : BitVec64, authentic : Bool, live : Bool) : Bool =
+    tk_active(s) ∧ tk_owned(s,process,context,slot,authentic) ∧
+    st_current(tk_source(s),id,extent,authentic,live) ∧ st_advance_fits(tk_source(s),tk_cursor(s))
+define tk_update(s : TKState, end : BitVec64, separator_found : Bool, token_found : Bool) : TKState =
+    if tk_active(s) ∧ bvult(end,st_limit()) ∧ bvuge(end,tk_cursor(s)) ∧ st_advance_fits(tk_source(s),
+        if token_found ∧ separator_found then bvadd(end,st_u(1)) else end)
+    then TKState(tk_source(s),if token_found ∧ separator_found then bvadd(end,st_u(1)) else end,
+        token_found ∧ separator_found,tk_process(s),tk_context(s),tk_slot(s)) else s
+// Call only with checked tk_token/tk_effect and bounded end. Mutation and saving
+// an authenticated cursor require exclusive custody and typed state stores.
+define tk_return(s : TKState, source : SMAccess, target : SMAccess, begin : BitVec64, end : BitVec64,
+    found : Bool, separator_found : Bool, semantics : Bool, custody : Bool, state_writable : Bool) : SRReturn =
+    if ¬semantics ∨ ¬custody ∨ ¬state_writable ∨ sm_view(source)≠tk_source(s) ∨
+        ¬sm_allowed(source,bvadd(end,st_u(1)),st_no()) ∨ bvugt(begin,end) ∨ bvuge(end,st_limit()) ∨
+        (found ∧ separator_found ∧ (sm_view(target)≠tk_source(s) ∨ ¬sm_allowed(target,bvadd(end,st_u(1)),st_yes())))
+    then SRFault else if found then SRPointer(st_advance(tk_source(s),begin)) else SRNull

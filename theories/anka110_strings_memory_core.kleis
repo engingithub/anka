@@ -1,0 +1,56 @@
+// TC134-G: PLAIN BYTE copying, not object relocation or pointer-cell transport.
+import "anka110_strings_bytes_core.kleis"
+import "anka110_strings_returns_core.kleis"
+data SMAccess = SMAccess(view : STView, current : STIdentity, extent : BitVec64,
+    authentic : Bool, live : Bool, read_permission : Bool, write_permission : Bool, plain : Bool)
+define sm_view(a : SMAccess) : STView = match a { SMAccess(v,i,e,a,l,r,w,k) => v }
+define sm_identity(a : SMAccess) : STIdentity = match a { SMAccess(v,i,e,a,l,r,w,k) => i }
+define sm_extent(a : SMAccess) : BitVec64 = match a { SMAccess(v,i,e,a,l,r,w,k) => e }
+define sm_allowed(a : SMAccess, n : BitVec64, write : Bool) : Bool = match a {
+    SMAccess(v,i,e,a,l,r,w,k) => st_access(v,i,e,n,a,l,if write then w else r,k,write)
+}
+define sm_pair(src : SMAccess, dst : SMAccess, read_count : BitVec64,
+    write_count : BitVec64, overlap_allowed : Bool, custody : Bool) : Bool =
+    sm_allowed(src,read_count,st_no()) ∧ sm_allowed(dst,write_count,st_yes()) ∧
+    custody ∧ (overlap_allowed ∨ ¬sr_overlap(sm_view(src),read_count,sm_view(dst),write_count))
+// For aliases, both references MUST describe the SAME pre-operation backing.
+// This is a mathematical snapshot, not a requirement to allocate a full buffer.
+define sm_snapshots(src : SMAccess, dst : SMAccess, source : SBBytes, before : SBBytes) : Bool =
+    ¬sr_same_storage(sm_view(src),sm_view(dst)) ∨ source=before
+define sm_copy(src : SMAccess, dst : SMAccess, source : SBBytes, before : SBBytes,
+    after : SBBytes, n : BitVec64, move : Bool, custody : Bool) : Bool =
+    sm_pair(src,dst,n,n,move,custody) ∧ sm_snapshots(src,dst,source,before) ∧
+    sb_extent(source,sm_extent(src)) ∧ sb_extent(before,sm_extent(dst)) ∧ sb_extent(after,sm_extent(dst)) ∧
+    sb_effect(before,after,sm_extent(dst),st_position(sm_view(dst)),n,source,st_position(sm_view(src)))
+define sm_backward(src : STView, dst : STView, n : BitVec64) : Bool =
+    sr_overlap(src,n,dst,n) ∧ bvugt(st_position(dst),st_position(src))
+define sm_written_start(src : STView, dst : STView, n : BitVec64, completed : BitVec64) : BitVec64 =
+    if sm_backward(src,dst,n) then bvadd(st_position(dst),bvsub(n,completed)) else st_position(dst)
+// A mid-call fault preserves completed writes. Do not report them as rolled back.
+// Entry faults before the first byte, including tagged spans, leave the target intact.
+define sm_prefix(src : SMAccess, dst : SMAccess, source : SBBytes, before : SBBytes,
+    after : SBBytes, n : BitVec64, completed : BitVec64) : Bool =
+    bvule(completed,n) ∧ sm_pair(src,dst,n,n,st_yes(),st_yes()) ∧ sm_snapshots(src,dst,source,before) ∧
+    sb_extent(source,sm_extent(src)) ∧ sb_extent(before,sm_extent(dst)) ∧ sb_extent(after,sm_extent(dst)) ∧
+    st_span(st_position(sm_view(src)),n,sm_extent(src)) ∧ st_span(st_position(sm_view(dst)),n,sm_extent(dst)) ∧
+    sb_effect(before,after,sm_extent(dst),sm_written_start(sm_view(src),sm_view(dst),n,completed),completed,
+        source,if sm_backward(sm_view(src),sm_view(dst),n)
+        then bvadd(st_position(sm_view(src)),bvsub(n,completed)) else st_position(sm_view(src)))
+define sm_next_source(src : STView, dst : STView, n : BitVec64, completed : BitVec64) : BitVec64 =
+    if sm_backward(src,dst,n) then bvadd(st_position(src),bvsub(bvsub(n,st_u(1)),completed))
+    else bvadd(st_position(src),completed)
+define sm_step_safe(src : SMAccess, dst : SMAccess, n : BitVec64, completed : BitVec64) : Bool =
+    bvult(completed,n) ∧ sm_pair(src,dst,n,n,st_yes(),st_yes()) ∧
+    (¬sr_same_storage(sm_view(src),sm_view(dst)) ∨
+     ¬st_overlap(sm_next_source(sm_view(src),sm_view(dst),n,completed),st_u(1),
+          sm_written_start(sm_view(src),sm_view(dst),n,completed),completed))
+define sm_set(dst : SMAccess, before : SBBytes, after : SBBytes, n : BitVec64,
+    c : BitVec64, custody : Bool) : Bool =
+    sm_allowed(dst,n,st_yes()) ∧ custody ∧ sb_extent(before,sm_extent(dst)) ∧ sb_extent(after,sm_extent(dst)) ∧
+    (∀ q : BitVec64 . bvult(q,sm_extent(dst)) → sb_at(after,q)=
+        (if bvuge(q,st_position(sm_view(dst))) ∧ bvult(bvsub(q,st_position(sm_view(dst))),n)
+         then bvand(c,st_u(255)) else sb_at(before,q)))
+// memset_explicit shares memset's byte effect, but success requires actual ordered
+// writes; dead-store elimination cannot substitute a missing effect.
+define sm_explicit_complete(n : BitVec64, committed : BitVec64, ordered : Bool) : Bool =
+    committed=n ∧ (n=st_u(0) ∨ ordered)

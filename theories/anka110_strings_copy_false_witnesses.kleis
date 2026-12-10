@@ -1,0 +1,106 @@
+// TC134 copy: every hostile assertion must be explicitly disproved.
+import "anka110_strings_copy_core.kleis"
+
+example "strcpy copies through first zero" {
+    assert(¬(sy_strcpy(SBWord(st_u(6422625)),st_u(3),st_u(1),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750724705)),st_u(8))))
+}
+
+example "strcpy cannot copy bytes after first zero" {
+    assert(¬(¬(sy_strcpy(SBWord(st_u(6422625)),st_u(3),st_u(1),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209751380065)),st_u(8)))))
+}
+
+example "strcpy insufficient terminator capacity" {
+    assert(¬(¬(sy_strcpy(SBWord(st_u(6513249)),st_u(4),st_u(3),SBWord(st_u(5789784)),SBWord(st_u(6513249)),st_u(3)))))
+}
+
+example "strncpy pads to count" {
+    assert(¬(sy_strncpy(SBWord(st_u(7864417)),st_u(3),st_u(4),st_u(1),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208268562529)),st_u(8))))
+}
+
+example "strncpy exact fit can lack zero" {
+    assert(¬(sy_strncpy(SBWord(st_u(6513249)),st_u(3),st_u(3),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209751470689)),st_u(8))))
+}
+
+example "strncpy zero count unchanged" {
+    assert(¬(sy_strncpy(SBWord(st_u(0)),st_u(0),st_u(0),st_u(0),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750747224)),st_u(8))))
+}
+
+example "strncpy shorter bound" {
+    assert(¬(sy_strncpy(SBWord(st_u(6513249)),st_u(4),st_u(2),st_u(2),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750749793)),st_u(8))))
+}
+
+example "strncpy may not promise unconditional termination" {
+    assert(¬(¬(sy_strncpy(SBWord(st_u(6513249)),st_u(3),st_u(3),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209744982625)),st_u(8)))))
+}
+
+example "strcat overwrites old terminator and appends one" {
+    assert(¬(sy_strcat(SBWord(st_u(25699)),st_u(3),st_u(2),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365934831995675233)),st_u(8),st_u(2))))
+}
+
+example "strcat empty source preserves bytes" {
+    assert(¬(sy_strcat(SBWord(st_u(0)),st_u(1),st_u(0),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365935209744982625)),st_u(8),st_u(2))))
+}
+
+example "strcat cannot pad unrelated tail" {
+    assert(¬(¬(sy_strcat(SBWord(st_u(99)),st_u(2),st_u(1),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365934830317953633)),st_u(8),st_u(2)))))
+}
+
+example "strncat bound excludes appended zero" {
+    assert(¬(sy_strncat(SBWord(st_u(5921112)),st_u(3),st_u(2),st_u(2),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365934831810404961)),st_u(8),st_u(2))))
+}
+
+example "strncat zero count preserves existing terminator" {
+    assert(¬(sy_strncat(SBWord(st_u(0)),st_u(0),st_u(0),st_u(0),SBWord(st_u(6365935209744982625)),SBWord(st_u(6365935209744982625)),st_u(8),st_u(2))))
+}
+
+example "strncat insufficient extra terminator slot" {
+    assert(¬(¬(sy_strncat(SBWord(st_u(5921112)),st_u(3),st_u(2),st_u(2),SBWord(st_u(1476420193)),SBWord(st_u(1498964577)),st_u(4),st_u(2)))))
+}
+
+example "strncpy source read stops at NUL" {
+    assert(¬(sy_read_count(st_u(7),st_u(1))=st_u(2)))
+}
+
+example "strncpy full bound reads exactly count" {
+    assert(¬(sy_read_count(st_u(3),st_u(3))=st_u(3)))
+}
+
+example "copy returns original destination view" {
+    assert(¬(sy_return(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "string copy overlap fails protected return" {
+    assert(¬(sy_return(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_yes(),st_yes())=SRFault))
+}
+
+example "wrong byte semantics cannot return success" {
+    assert(¬(sy_return(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_u(4),st_no(),st_yes())=SRFault))
+}
+
+example "memccpy delimiter included" {
+    assert(¬(sy_memccpy(SBWord(st_u(1664770657)),st_u(4),st_u(4),st_u(58),st_u(2),st_yes(),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209748783713)),st_u(8))))
+}
+
+example "memccpy absent delimiter copies count" {
+    assert(¬(sy_memccpy(SBWord(st_u(1684234849)),st_u(4),st_u(4),st_u(58),st_u(4),st_no(),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209952797281)),st_u(8))))
+}
+
+example "memccpy zero delimiter included" {
+    assert(¬(sy_memccpy(SBWord(st_u(6513249)),st_u(4),st_u(4),st_u(0),st_u(3),st_yes(),SBWord(st_u(1482184792)),SBWord(st_u(6513249)),st_u(4))))
+}
+
+example "memccpy return is after copied delimiter" {
+    assert(¬(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(3),st_no()))))
+}
+
+example "memccpy no delimiter returns typed null" {
+    assert(¬(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(4),st_no(),st_yes(),st_yes())=SRNull))
+}
+
+example "memccpy overlap refused" {
+    assert(¬(sy_memccpy_return(SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(3),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "concatenation count cannot wrap" {
+    assert(¬(∀ dl : BitVec64 . ∀ n : BitVec64 . ∀ e : BitVec64 . sy_concat_room(dl,n,e) → (bvugt(bvadd(bvadd(dl,n),st_u(1)),dl) ∧ bvule(bvadd(bvadd(dl,n),st_u(1)),e))))
+}

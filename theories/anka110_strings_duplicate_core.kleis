@@ -1,0 +1,24 @@
+// TC134-J: owned copies; allocation identity and publication remain protected.
+import "anka110_strings_copy_core.kleis"
+import "anka110_strings_representation_core.kleis"
+define sd_bytes(src : SBBytes, se : BitVec64, n : BitVec64, length : BitVec64,
+    bounded : Bool, copy : SBBytes, capacity : BitVec64) : Bool =
+    (if bounded then sb_bounded_length(src,se,n,length) else sb_length(src,se,length)) ∧
+    st_literal_fits(length,st_limit()) ∧ capacity=bvadd(length,st_u(1)) ∧ sb_extent(copy,capacity) ∧
+    (∀ q : BitVec64 . bvult(q,capacity) → sb_at(copy,q)=
+        (if q=length then st_u(0) else sb_at(src,q)))
+// Allocation failure returns NULL with no published pointer. Success requires
+// independently owned initialized backing, exact admitted size, and a live view.
+define sd_result(src : STView, fresh : STView, id : STIdentity, backing : BitVec64,
+    size : BitVec64, process : BitVec64, context : BitVec64, source_valid : Bool,
+    allocated : Bool, charged : Bool, initialized : Bool, authentic : Bool, live : Bool) : SRReturn =
+    if ¬source_valid then SRFault
+    else if ¬allocated then SRNull
+    else if ¬charged ∨ ¬initialized ∨ ¬st_current(fresh,id,backing,authentic,live) ∨
+        sr_same_storage(src,fresh) ∨ st_readonly(fresh) ∨
+        sr_process(st_identity(fresh))≠process ∨ sr_context(st_identity(fresh))≠context ∨
+        st_position(fresh)≠st_begin(fresh) ∨ bvsub(st_end(fresh),st_begin(fresh))≠size ∨ size=st_u(0)
+    then SRFault else SRPointer(fresh)
+// Failure cleanup cannot refund backing while its private allocation is live.
+define sd_refund(published : Bool, allocated : Bool, retired : Bool, quiescent : Bool) : Bool =
+    ¬published ∧ (¬allocated ∨ (retired ∧ quiescent))

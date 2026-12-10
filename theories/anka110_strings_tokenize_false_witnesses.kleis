@@ -1,0 +1,114 @@
+// TC134 tokenize: every hostile assertion must be explicitly disproved.
+import "anka110_strings_tokenize_core.kleis"
+
+example "first token skips leading separators" {
+    assert(¬(tk_token(SBWord(st_u(108023783579967)),st_u(7),st_u(0),SBWord(st_u(63)),st_u(2),st_u(1),st_u(1),st_u(2),st_yes())))
+}
+
+example "one separator changed to zero" {
+    assert(¬(tk_effect(SBWord(st_u(108023783579967)),SBWord(st_u(108023779451199)),st_u(7),st_u(2),st_yes())))
+}
+
+example "tokenizer cannot clear every separator" {
+    assert(¬(¬(tk_effect(SBWord(st_u(108023783579967)),SBWord(st_u(107752139546880)),st_u(7),st_u(2),st_yes()))))
+}
+
+example "changed delimiters used on next call" {
+    assert(¬(tk_token(SBWord(st_u(108023779451199)),st_u(7),st_u(3),SBWord(st_u(44)),st_u(2),st_u(1),st_u(3),st_u(6),st_yes())))
+}
+
+example "repeated separators do not yield empty tokens" {
+    assert(¬(tk_token(SBWord(st_u(4144959)),st_u(4),st_u(0),SBWord(st_u(63)),st_u(2),st_u(1),st_u(3),st_u(3),st_no())))
+}
+
+example "empty delimiter yields whole remaining string" {
+    assert(¬(tk_token(SBWord(st_u(6513249)),st_u(4),st_u(0),SBWord(st_u(0)),st_u(1),st_u(0),st_u(0),st_u(3),st_yes())))
+}
+
+example "empty source no token" {
+    assert(¬(tk_token(SBWord(st_u(0)),st_u(1),st_u(0),SBWord(st_u(63)),st_u(2),st_u(1),st_u(0),st_u(0),st_no())))
+}
+
+example "empty token between separators rejected" {
+    assert(¬(¬(tk_token(SBWord(st_u(108023783579967)),st_u(7),st_u(0),SBWord(st_u(63)),st_u(2),st_u(1),st_u(0),st_u(0),st_yes()))))
+}
+
+example "unterminated token cannot pass object end" {
+    assert(¬(¬(tk_token(SBWord(st_u(6513249)),st_u(3),st_u(0),SBWord(st_u(63)),st_u(2),st_u(1),st_u(0),st_u(3),st_yes()))))
+}
+
+example "current state" {
+    assert(¬(tk_resume(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(11),st_u(13),st_u(5),st_yes(),st_yes())))
+}
+
+example "wrong process" {
+    assert(¬(¬(tk_resume(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(12),st_u(13),st_u(5),st_yes(),st_yes()))))
+}
+
+example "wrong context" {
+    assert(¬(¬(tk_resume(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(11),st_u(14),st_u(5),st_yes(),st_yes()))))
+}
+
+example "wrong save slot" {
+    assert(¬(¬(tk_resume(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(11),st_u(13),st_u(6),st_yes(),st_yes()))))
+}
+
+example "forged state" {
+    assert(¬(¬(tk_resume(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(11),st_u(13),st_u(5),st_no(),st_yes()))))
+}
+
+example "expired source" {
+    assert(¬(¬(tk_resume(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(11),st_u(13),st_u(5),st_yes(),st_no()))))
+}
+
+example "save pointer advances after replaced separator" {
+    assert(¬(tk_update(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),st_u(2),st_yes(),st_yes())=TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(3),st_yes(),st_u(11),st_u(13),st_u(5))))
+}
+
+example "final token exhausts state" {
+    assert(¬(tk_update(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),st_u(3),st_no(),st_yes())=TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(3),st_no(),st_u(11),st_u(13),st_u(5))))
+}
+
+example "exhausted state returns null" {
+    assert(¬(tk_exhausted(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5)),st_u(11),st_u(13),st_u(5),st_yes())=SRNull))
+}
+
+example "exhausted state still checks owner" {
+    assert(¬(tk_exhausted(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5)),st_u(12),st_u(13),st_u(5),st_yes())=SRFault))
+}
+
+example "exhausted state still checks authenticity" {
+    assert(¬(tk_exhausted(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5)),st_u(11),st_u(13),st_u(5),st_no())=SRFault))
+}
+
+example "exhausted state cannot revive cursor" {
+    assert(¬(tk_update(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5)),st_u(2),st_yes(),st_yes())=TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_no(),st_u(11),st_u(13),st_u(5))))
+}
+
+example "overflowed cursor update refused" {
+    assert(¬(tk_update(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),st_max(),st_yes(),st_yes())=TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5))))
+}
+
+example "token pointer retains original lifetime" {
+    assert(¬(tk_return(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(2),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(1),st_no()))))
+}
+
+example "literal delimiter mutation refused" {
+    assert(¬(tk_return(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(0),st_u(2),st_yes(),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "no separator requires no literal write" {
+    assert(¬(tk_return(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_no(),st_no(),st_yes()),st_u(0),st_u(3),st_yes(),st_no(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()))))
+}
+
+example "missing save-state authority refused" {
+    assert(¬(tk_return(TKState(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(0),st_yes(),st_u(11),st_u(13),st_u(5)),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),SMAccess(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()),st_u(1),st_u(2),st_yes(),st_yes(),st_yes(),st_yes(),st_no())=SRFault))
+}
+
+example "state update preserves source identity" {
+    assert(¬(∀ s : TKState . ∀ e : BitVec64 . tk_source(tk_update(s,e,st_yes(),st_yes()))=tk_source(s)))
+}
+
+example "state update preserves owning context" {
+    assert(¬(∀ s : TKState . ∀ e : BitVec64 . tk_context(tk_update(s,e,st_yes(),st_yes()))=tk_context(s) ∧ tk_process(tk_update(s,e,st_yes(),st_yes()))=tk_process(s)))
+}

@@ -1,0 +1,52 @@
+// TC134-H: string copying and concatenation, with exact bounded read/write counts.
+// SBBytes here are observations rebased at the supplied view position. The
+// protected observer must establish this correspondence; they are not addresses.
+import "anka110_strings_search_core.kleis"
+import "anka110_strings_memory_core.kleis"
+define sy_read_count(bound : BitVec64, length : BitVec64) : BitVec64 =
+    if length=bound then bound else bvadd(length,st_u(1))
+define sy_strcpy(src : SBBytes, se : BitVec64, length : BitVec64,
+    before : SBBytes, after : SBBytes, de : BitVec64) : Bool =
+    sb_length(src,se,length) ∧ sb_extent(before,de) ∧ sb_extent(after,de) ∧
+    st_span(st_u(0),bvadd(length,st_u(1)),de) ∧
+    sb_effect(before,after,de,st_u(0),bvadd(length,st_u(1)),src,st_u(0))
+define sy_strncpy(src : SBBytes, se : BitVec64, n : BitVec64, length : BitVec64,
+    before : SBBytes, after : SBBytes, de : BitVec64) : Bool =
+    sb_bounded_length(src,se,n,length) ∧ sb_extent(before,de) ∧ sb_extent(after,de) ∧ bvule(n,de) ∧
+    (∀ q : BitVec64 . bvult(q,de) → sb_at(after,q)=
+        (if bvuge(q,n) then sb_at(before,q) else if bvult(q,length) then sb_at(src,q) else st_u(0)))
+define sy_concat_room(dl : BitVec64, copied : BitVec64, de : BitVec64) : Bool =
+    bvule(de,st_limit()) ∧ bvult(dl,de) ∧ bvult(copied,bvsub(de,dl))
+define sy_concat_effect(src : SBBytes, copied : BitVec64, before : SBBytes,
+    after : SBBytes, de : BitVec64, dl : BitVec64) : Bool =
+    (∀ q : BitVec64 . bvult(q,de) → sb_at(after,q)=
+        (if bvult(q,dl) then sb_at(before,q)
+         else if bvult(bvsub(q,dl),copied) then sb_at(src,bvsub(q,dl))
+         else if bvsub(q,dl)=copied then st_u(0) else sb_at(before,q)))
+define sy_strcat(src : SBBytes, se : BitVec64, length : BitVec64,
+    before : SBBytes, after : SBBytes, de : BitVec64, dl : BitVec64) : Bool =
+    sb_length(src,se,length) ∧ sb_length(before,de,dl) ∧ sb_extent(after,de) ∧
+    sy_concat_room(dl,length,de) ∧ sy_concat_effect(src,length,before,after,de,dl)
+define sy_strncat(src : SBBytes, se : BitVec64, n : BitVec64, length : BitVec64,
+    before : SBBytes, after : SBBytes, de : BitVec64, dl : BitVec64) : Bool =
+    sb_bounded_length(src,se,n,length) ∧ sb_length(before,de,dl) ∧ sb_extent(after,de) ∧
+    sy_concat_room(dl,length,de) ∧ sy_concat_effect(src,length,before,after,de,dl)
+// Protect complete relevant source/destination spans before mutation. For concat,
+// destination_count includes the original prefix and new terminator, so aliasing
+// the source with the destination's original text is rejected too.
+define sy_return(src : SMAccess, dst : SMAccess, read_count : BitVec64,
+    destination_count : BitVec64, semantics : Bool, custody : Bool) : SRReturn =
+    if semantics ∧ sm_pair(src,dst,read_count,destination_count,st_no(),custody)
+    then SRPointer(sm_view(dst)) else SRFault
+// memccpy reads/copies through the first delimiter, or n bytes when absent.
+define sy_memccpy_count(n : BitVec64, k : BitVec64, found : Bool) : BitVec64 =
+    if found then bvadd(k,st_u(1)) else n
+define sy_memccpy(src : SBBytes, se : BitVec64, n : BitVec64, c : BitVec64,
+    k : BitVec64, found : Bool, before : SBBytes, after : SBBytes, de : BitVec64) : Bool =
+    sx_memchr(src,se,n,c,k,found) ∧ sb_extent(before,de) ∧ sb_extent(after,de) ∧
+    bvule(sy_memccpy_count(n,k,found),de) ∧
+    sb_effect(before,after,de,st_u(0),sy_memccpy_count(n,k,found),src,st_u(0))
+define sy_memccpy_return(src : SMAccess, dst : SMAccess, count : BitVec64,
+    found : Bool, semantics : Bool, custody : Bool) : SRReturn =
+    if ¬semantics ∨ ¬sm_pair(src,dst,count,count,st_no(),custody) then SRFault
+    else if found then SRPointer(st_advance(sm_view(dst),count)) else SRNull

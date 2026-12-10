@@ -1,0 +1,158 @@
+// TC134 lowering: every hostile assertion must be explicitly disproved.
+import "anka110_strings_lowering_core.kleis"
+
+example "adjacent ordinary tokens" {
+    assert(¬(ll_concat(SBWord(st_u(25185)),st_u(2),SBWord(st_u(25699)),st_u(2),SBWord(st_u(1684234849)),st_u(8))))
+}
+
+example "empty tokens" {
+    assert(¬(ll_concat(SBWord(st_u(0)),st_u(0),SBWord(st_u(0)),st_u(0),SBWord(st_u(0)),st_u(8))))
+}
+
+example "embedded zero retained across tokens" {
+    assert(¬(ll_concat(SBWord(st_u(6422625)),st_u(3),SBWord(st_u(99)),st_u(1),SBWord(st_u(1667367009)),st_u(8))))
+}
+
+example "hex escape ends at token boundary" {
+    assert(¬(ll_concat(SBWord(st_u(65)),st_u(1),SBWord(st_u(102)),st_u(1),SBWord(st_u(26177)),st_u(8))))
+}
+
+example "two implicit zeros are not concatenated" {
+    assert(¬(¬(ll_concat(SBWord(st_u(25185)),st_u(2),SBWord(st_u(25699)),st_u(2),SBWord(st_u(431157699169)),st_u(8)))))
+}
+
+example "concatenated terminator overflow refused" {
+    assert(¬(¬(ll_concat(SBWord(st_u(25185)),st_u(2),SBWord(st_u(25699)),st_u(2),SBWord(st_u(1684234849)),st_u(4)))))
+}
+
+example "exact array no implicit zero" {
+    assert(¬(ll_initialize(SBWord(st_u(6513249)),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209751470689)),st_u(3),st_u(8),st_u(8))))
+}
+
+example "unknown bound inferred extent" {
+    assert(¬(ll_initialize(SBWord(st_u(6513249)),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208275075681)),st_u(4),st_u(8),st_u(8))))
+}
+
+example "array remainder zero filled" {
+    assert(¬(ll_initialize(SBWord(st_u(6513249)),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6341068275344171617)),st_u(7),st_u(8),st_u(8))))
+}
+
+example "embedded NUL does not shorten initializer" {
+    assert(¬(ll_initialize(SBWord(st_u(6422625)),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935208274985057)),st_u(4),st_u(8),st_u(8))))
+}
+
+example "empty literal initializes zeros" {
+    assert(¬(ll_initialize(SBWord(st_u(0)),st_u(0),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209744957440)),st_u(3),st_u(8),st_u(8))))
+}
+
+example "array payload larger than capacity rejected" {
+    assert(¬(¬(ll_initialize(SBWord(st_u(6513249)),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935209750749793)),st_u(2),st_u(8),st_u(8)))))
+}
+
+example "initializer may not overwrite following object" {
+    assert(¬(¬(ll_initialize(SBWord(st_u(6513249)),st_u(3),SBWord(st_u(6365935209750747224)),SBWord(st_u(6365935212570042977)),st_u(4),st_u(8),st_u(8)))))
+}
+
+example "sizeof includes embedded NUL and final NUL" {
+    assert(¬(ll_sizeof(st_u(3))=st_u(4)))
+}
+
+example "expression decay only" {
+    assert(¬(ll_decays(LLDecay)))
+}
+
+example "sizeof suppresses decay" {
+    assert(¬(¬(ll_decays(LLSizeof))))
+}
+
+example "address of literal suppresses decay" {
+    assert(¬(¬(ll_decays(LLAddress))))
+}
+
+example "array initializer suppresses decay" {
+    assert(¬(¬(ll_decays(LLInitialize))))
+}
+
+example "address of literal strides an entire array" {
+    assert(¬(ll_stride(LLAddress,st_u(3))=st_u(4)))
+}
+
+example "character pointer strides a byte" {
+    assert(¬(ll_stride(LLDecay,st_u(3))=st_u(1)))
+}
+
+example "LLStage3 narrows literal payload view" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLStage3)=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(4),st_u(8),st_u(4),st_yes()))))
+}
+
+example "LLABI2 narrows literal payload view" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLABI2)=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(4),st_u(8),st_u(4),st_yes()))))
+}
+
+example "mutable backing refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_no()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "missing sealing refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),LLABI2)=SRFault))
+}
+
+example "wrong owner refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),LLABI2)=SRFault))
+}
+
+example "stale lifetime refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "forged relocation refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "wrong incarnation refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(3),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "tagged literal bytes refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "missing read rights refused" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_no(),st_yes(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "literal extent exceeds section" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(14),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLABI2)=SRFault))
+}
+
+example "historical length header not a C payload pointer" {
+    assert(¬(∀ input_section : STView . input_section=STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(16),st_u(0),st_yes()) → ll_relocate(input_section,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(16),st_u(4),st_u(3),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes(),LLHistoricalText)=SRFault))
+}
+
+example "unsupported encoding prefix 1 diagnosed" {
+    assert(¬(¬(ll_prefix(st_u(1)))))
+}
+
+example "unsupported encoding prefix 2 diagnosed" {
+    assert(¬(¬(ll_prefix(st_u(2)))))
+}
+
+example "unsupported encoding prefix 3 diagnosed" {
+    assert(¬(¬(ll_prefix(st_u(3)))))
+}
+
+example "unsupported encoding prefix 4 diagnosed" {
+    assert(¬(¬(ll_prefix(st_u(4)))))
+}
+
+example "code overlapping literal rejected" {
+    assert(¬(¬(ll_code_separate(st_yes(),st_u(0),st_u(8),st_u(7),st_u(4)))))
+}
+
+example "touching section endpoints allowed" {
+    assert(¬(ll_code_separate(st_yes(),st_u(0),st_u(8),st_u(8),st_u(4))))
+}
+
+example "bad syntax in skipped operand prevents publication" {
+    assert(¬(¬(ll_publish(st_no(),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}

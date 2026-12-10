@@ -1,0 +1,45 @@
+// TC134-B: authenticated bounded views and per-access lifetime checks.
+// Identities are abstract full-width labels, not a new serialized pointer ABI.
+// authentic/live/permission/plain are checked runtime facts, never guest claims.
+import "anka110_strings_core.kleis"
+
+data STIdentity = STIdentity(object : BitVec64, generation : BitVec64,
+    process : BitVec64, context : BitVec64)
+data STView = STView(identity : STIdentity, begin : BitVec64, end : BitVec64,
+    position : BitVec64, readonly : Bool)
+define st_identity(v : STView) = match v { STView(i,b,e,p,r) => i }
+define st_begin(v : STView) = match v { STView(i,b,e,p,r) => b }
+define st_end(v : STView) = match v { STView(i,b,e,p,r) => e }
+define st_position(v : STView) = match v { STView(i,b,e,p,r) => p }
+define st_readonly(v : STView) = match v { STView(i,b,e,p,r) => r }
+define st_current(v : STView, identity : STIdentity, extent : BitVec64,
+    authentic : Bool, live : Bool) =
+    authentic ∧ live ∧ st_identity(v)=identity ∧
+    bvule(st_begin(v),st_position(v)) ∧ bvule(st_position(v),st_end(v)) ∧
+    bvule(st_end(v),extent)
+// 'plain' certifies that the complete accessed span overlaps no protected kind
+// cell (including partial overlaps and stale tags). It must be computed by the
+// existing metadata machinery, not inferred from the bytes looking harmless.
+define st_access(v : STView, identity : STIdentity, extent : BitVec64,
+    count : BitVec64, authentic : Bool, live : Bool,
+    permission : Bool, plain : Bool, write : Bool) =
+    st_current(v,identity,extent,authentic,live) ∧
+    st_span(st_position(v),count,st_end(v)) ∧
+    (count=st_u(0) ∨ (permission ∧ plain ∧ (¬write ∨ ¬st_readonly(v))))
+// A zero-sized operation touches no bytes; it still cannot authenticate a
+// forged, expired or out-of-view pointer. It does not gain read/write authority.
+define st_observed_bytes(admitted : Bool, count : BitVec64) =
+    if admitted then count else st_u(0)
+// Derived pointers retain identity, bounds and read-only status. This model
+// handles forward offsets; signed/backward arithmetic keeps its existing gate.
+define st_advance_fits(v : STView, delta : BitVec64) =
+    bvule(st_begin(v),st_position(v)) ∧ st_span(st_position(v),delta,st_end(v))
+define st_advance(v : STView, delta : BitVec64) =
+    if st_advance_fits(v,delta) then
+        STView(st_identity(v),st_begin(v),st_end(v),bvadd(st_position(v),delta),st_readonly(v))
+    else v
+// Literal publication needs checked ownership/geometry, authentic read-only
+// construction and storage admission before exposing a guest pointer.
+define st_literal_publish(layout : Bool, owner : Bool, read_only : Bool,
+    authenticated : Bool, admitted : Bool, sealed : Bool) =
+    layout ∧ owner ∧ read_only ∧ authenticated ∧ admitted ∧ sealed

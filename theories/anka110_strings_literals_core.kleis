@@ -1,0 +1,131 @@
+// TC134-C: ordinary byte literal decoder, after source newline normalization and
+// backslash-newline splicing. No axioms. Prefix/type handling is checked separately.
+import "anka110_strings_core.kleis"
+data SLMode = SLText | SLEscape | SLOctal | SLHexNeed | SLHex | SLUnicode | SLClosed | SLBad
+data SLState = SLState(mode : SLMode, accumulator : BitVec64, digits : BitVec64, need : BitVec64)
+data SLAction = SLAction(next : SLState, consumed : BitVec64, count : BitVec64, bytes : BitVec64)
+define sl_mode(s : SLState) : SLMode = match s { SLState(m,a,d,n) => m }
+define sl_acc(s : SLState) : BitVec64 = match s { SLState(m,a,d,n) => a }
+define sl_digits(s : SLState) : BitVec64 = match s { SLState(m,a,d,n) => d }
+define sl_need(s : SLState) : BitVec64 = match s { SLState(m,a,d,n) => n }
+define sl_next(a : SLAction) : SLState = match a { SLAction(s,c,n,w) => s }
+define sl_used(a : SLAction) : BitVec64 = match a { SLAction(s,c,n,w) => c }
+define sl_count(a : SLAction) : BitVec64 = match a { SLAction(s,c,n,w) => n }
+define sl_bytes(a : SLAction) : BitVec64 = match a { SLAction(s,c,n,w) => w }
+define sl_state(m : SLMode) : SLState = SLState(m,st_u(0),st_u(0),st_u(0))
+define sl_fail() : SLAction = SLAction(sl_state(SLBad),st_u(0),st_u(0),st_u(0))
+define sl_emit(n : BitVec64, w : BitVec64, used : BitVec64) : SLAction = SLAction(sl_state(SLText),used,n,w)
+define sl_simple(c : BitVec64) : Bool =
+    c=st_u(39) ∨ c=st_u(34) ∨ c=st_u(63) ∨ c=st_u(92) ∨
+    c=st_u(97) ∨ c=st_u(98) ∨ c=st_u(102) ∨ c=st_u(110) ∨
+    c=st_u(114) ∨ c=st_u(116) ∨ c=st_u(118)
+define sl_simple_byte(c : BitVec64) : BitVec64 =
+    if c=st_u(97) then st_u(7) else if c=st_u(98) then st_u(8)
+    else if c=st_u(102) then st_u(12) else if c=st_u(110) then st_u(10)
+    else if c=st_u(114) then st_u(13) else if c=st_u(116) then st_u(9)
+    else if c=st_u(118) then st_u(11) else c
+define sl_oct(c : BitVec64) : Bool = bvuge(c,st_u(48)) ∧ bvule(c,st_u(55))
+define sl_hex(c : BitVec64) : Bool = (bvuge(c,st_u(48)) ∧ bvule(c,st_u(57))) ∨
+    (bvuge(c,st_u(65)) ∧ bvule(c,st_u(70))) ∨ (bvuge(c,st_u(97)) ∧ bvule(c,st_u(102)))
+define sl_digit(c : BitVec64) : BitVec64 = if bvule(c,st_u(57)) then bvsub(c,st_u(48))
+    else if bvule(c,st_u(70)) then bvsub(c,st_u(55)) else bvsub(c,st_u(87))
+// Valid bases are 8 and 16. Constant shifts keep the equivalent overflow proof
+// in the bit-vector fragment without symbolic division/multiplication cost.
+define sl_accumulate(a : BitVec64, base : BitVec64, d : BitVec64) : BitVec64 =
+    bvadd(bvshl(a,if base=st_u(8) then st_u(3) else st_u(4)),d)
+define sl_accumulate_ok(a : BitVec64, base : BitVec64, d : BitVec64, limit : BitVec64) : Bool =
+    (base=st_u(8) ∨ base=st_u(16)) ∧ bvult(d,base) ∧ bvule(d,limit) ∧
+    bvule(a,bvlshr(bvsub(limit,d),if base=st_u(8) then st_u(3) else st_u(4)))
+// C UCN constraints, not the looser Unicode-scalar predicate.
+define sl_ucn(c : BitVec64) : Bool = bvule(c,st_u(1114111)) ∧
+    (bvuge(c,st_u(160)) ∨ c=st_u(36) ∨ c=st_u(64) ∨ c=st_u(96)) ∧
+    ¬(bvuge(c,st_u(55296)) ∧ bvule(c,st_u(57343)))
+define sl_utf_count(c : BitVec64) : BitVec64 = if bvule(c,st_u(127)) then st_u(1)
+    else if bvule(c,st_u(2047)) then st_u(2)
+    else if bvule(c,st_u(65535)) then st_u(3) else st_u(4)
+define sl_cont(c : BitVec64) : BitVec64 = bvor(st_u(128),bvand(c,st_u(63)))
+define sl_utf_word(c : BitVec64) : BitVec64 = if bvule(c,st_u(127)) then c
+    else if bvule(c,st_u(2047)) then bvor(bvor(st_u(192),bvlshr(c,st_u(6))),bvshl(sl_cont(c),st_u(8)))
+    else if bvule(c,st_u(65535)) then bvor(bvor(st_u(224),bvlshr(c,st_u(12))),
+        bvor(bvshl(sl_cont(bvlshr(c,st_u(6))),st_u(8)),bvshl(sl_cont(c),st_u(16))))
+    else bvor(bvor(st_u(240),bvlshr(c,st_u(18))),bvor(bvshl(sl_cont(bvlshr(c,st_u(12))),st_u(8)),
+        bvor(bvshl(sl_cont(bvlshr(c,st_u(6))),st_u(16)),bvshl(sl_cont(c),st_u(24)))))
+define sl_valid(s : SLState) : Bool =
+    if sl_mode(s)=SLOctal then bvule(sl_acc(s),st_u(255)) ∧
+        (sl_digits(s)=st_u(1) ∨ sl_digits(s)=st_u(2)) ∧ sl_need(s)=st_u(0)
+    else if sl_mode(s)=SLHex then bvule(sl_acc(s),st_u(255)) ∧ sl_digits(s)=st_u(1) ∧ sl_need(s)=st_u(0)
+    else if sl_mode(s)=SLUnicode then bvule(sl_acc(s),st_u(1114111)) ∧
+        (sl_need(s)=st_u(4) ∨ sl_need(s)=st_u(8)) ∧ bvult(sl_digits(s),sl_need(s))
+    else sl_acc(s)=st_u(0) ∧ sl_digits(s)=st_u(0) ∧ sl_need(s)=st_u(0)
+define sl_step(s : SLState, c : BitVec64, eof : Bool) : SLAction =
+    if ¬sl_valid(s) ∨ sl_mode(s)=SLBad then sl_fail()
+    else if sl_mode(s)=SLClosed then SLAction(s,st_u(0),st_u(0),st_u(0))
+    else if eof ∨ bvugt(c,st_u(255)) then sl_fail()
+    else if sl_mode(s)=SLText then
+        (if c=st_u(34) then SLAction(sl_state(SLClosed),st_u(1),st_u(0),st_u(0))
+         else if c=st_u(92) then SLAction(sl_state(SLEscape),st_u(1),st_u(0),st_u(0))
+         else if c=st_u(0) ∨ c=st_u(10) ∨ c=st_u(13) then sl_fail()
+         else sl_emit(st_u(1),c,st_u(1)))
+    else if sl_mode(s)=SLEscape then
+        (if sl_simple(c) then sl_emit(st_u(1),sl_simple_byte(c),st_u(1))
+         else if sl_oct(c) then SLAction(SLState(SLOctal,sl_digit(c),st_u(1),st_u(0)),st_u(1),st_u(0),st_u(0))
+         else if c=st_u(120) then SLAction(sl_state(SLHexNeed),st_u(1),st_u(0),st_u(0))
+         else if c=st_u(117) ∨ c=st_u(85) then SLAction(SLState(SLUnicode,st_u(0),st_u(0),
+             if c=st_u(117) then st_u(4) else st_u(8)),st_u(1),st_u(0),st_u(0)) else sl_fail())
+    else if sl_mode(s)=SLOctal then
+        (if ¬sl_oct(c) then sl_emit(st_u(1),sl_acc(s),st_u(0))
+         else if ¬sl_accumulate_ok(sl_acc(s),st_u(8),sl_digit(c),st_u(255)) then sl_fail()
+         else if sl_digits(s)=st_u(2) then sl_emit(st_u(1),sl_accumulate(sl_acc(s),st_u(8),sl_digit(c)),st_u(1))
+         else SLAction(SLState(SLOctal,sl_accumulate(sl_acc(s),st_u(8),sl_digit(c)),st_u(2),st_u(0)),st_u(1),st_u(0),st_u(0)))
+    else if sl_mode(s)=SLHexNeed ∨ sl_mode(s)=SLHex then
+        (if ¬sl_hex(c) then (if sl_mode(s)=SLHexNeed then sl_fail() else sl_emit(st_u(1),sl_acc(s),st_u(0)))
+         else if ¬sl_accumulate_ok(sl_acc(s),st_u(16),sl_digit(c),st_u(255)) then sl_fail()
+         else SLAction(SLState(SLHex,sl_accumulate(sl_acc(s),st_u(16),sl_digit(c)),st_u(1),st_u(0)),st_u(1),st_u(0),st_u(0)))
+    else if sl_mode(s)=SLUnicode then
+        (if ¬sl_hex(c) ∨ ¬sl_accumulate_ok(sl_acc(s),st_u(16),sl_digit(c),st_u(1114111)) then sl_fail()
+         else if bvadd(sl_digits(s),st_u(1))=sl_need(s) then
+             (if sl_ucn(sl_accumulate(sl_acc(s),st_u(16),sl_digit(c)))
+              then sl_emit(sl_utf_count(sl_accumulate(sl_acc(s),st_u(16),sl_digit(c))),
+                  sl_utf_word(sl_accumulate(sl_acc(s),st_u(16),sl_digit(c))),st_u(1)) else sl_fail())
+         else SLAction(SLState(SLUnicode,sl_accumulate(sl_acc(s),st_u(16),sl_digit(c)),
+             bvadd(sl_digits(s),st_u(1)),sl_need(s)),st_u(1),st_u(0),st_u(0))) else sl_fail()
+// Emission consumes checked capacity, retaining space for the final literal zero.
+define sl_emit_ok(a : SLAction, used : BitVec64, capacity : BitVec64) : Bool =
+    sl_mode(sl_next(a))≠SLBad ∧ bvugt(capacity,st_u(0)) ∧ bvule(capacity,st_limit()) ∧
+    st_span(used,sl_count(a),bvsub(capacity,st_u(1)))
+define sl_source_progress(position : BitVec64, extent : BitVec64, a : SLAction) : Bool =
+    st_span(position,sl_used(a),extent) ∧ bvule(sl_used(a),st_u(1))
+// Only phase-2 backslash/newline pairs disappear. '\\n' emits a newline byte.
+define sl_splice(backslash : BitVec64, newline : BitVec64) : Bool = backslash=st_u(92) ∧ newline=st_u(10)
+
+// Raw source UTF-8 validation is BEFORE numeric escape decoding. This validator
+// must never be applied to the resulting arbitrary C execution-byte sequence.
+data SLUtf = SLUtf(remaining : BitVec64, low : BitVec64, high : BitVec64, bad : Bool)
+define sl_remaining(s : SLUtf) : BitVec64 = match s { SLUtf(r,l,h,b) => r }
+define sl_low(s : SLUtf) : BitVec64 = match s { SLUtf(r,l,h,b) => l }
+define sl_high(s : SLUtf) : BitVec64 = match s { SLUtf(r,l,h,b) => h }
+define sl_utf_bad(s : SLUtf) : Bool = match s { SLUtf(r,l,h,b) => b }
+define sl_utf_initial() : SLUtf = SLUtf(st_u(0),st_u(128),st_u(191),st_no())
+define sl_utf_error() : SLUtf = SLUtf(st_u(0),st_u(128),st_u(191),st_yes())
+define sl_utf_valid(s : SLUtf) : Bool =
+    bvule(sl_remaining(s),st_u(3)) ∧
+    ((sl_low(s)=st_u(128) ∧ sl_high(s)=st_u(191)) ∨
+     (sl_remaining(s)=st_u(2) ∧ ((sl_low(s)=st_u(160) ∧ sl_high(s)=st_u(191)) ∨ (sl_low(s)=st_u(128) ∧ sl_high(s)=st_u(159)))) ∨
+     (sl_remaining(s)=st_u(3) ∧ ((sl_low(s)=st_u(144) ∧ sl_high(s)=st_u(191)) ∨ (sl_low(s)=st_u(128) ∧ sl_high(s)=st_u(143)))))
+define sl_raw_utf(s : SLUtf, c : BitVec64) : SLUtf =
+    if ¬sl_utf_valid(s) ∨ sl_utf_bad(s) ∨ bvugt(c,st_u(255)) then sl_utf_error()
+    else if sl_remaining(s)≠st_u(0) then
+        (if bvuge(c,sl_low(s)) ∧ bvule(c,sl_high(s))
+         then SLUtf(bvsub(sl_remaining(s),st_u(1)),st_u(128),st_u(191),st_no()) else sl_utf_error())
+    else if bvult(c,st_u(128)) then sl_utf_initial()
+    else if bvuge(c,st_u(194)) ∧ bvule(c,st_u(223)) then SLUtf(st_u(1),st_u(128),st_u(191),st_no())
+    else if c=st_u(224) then SLUtf(st_u(2),st_u(160),st_u(191),st_no())
+    else if bvuge(c,st_u(225)) ∧ bvule(c,st_u(239)) then
+        SLUtf(st_u(2),st_u(128),if c=st_u(237) then st_u(159) else st_u(191),st_no())
+    else if c=st_u(240) then SLUtf(st_u(3),st_u(144),st_u(191),st_no())
+    else if bvuge(c,st_u(241)) ∧ bvule(c,st_u(244)) then
+        SLUtf(st_u(3),st_u(128),if c=st_u(244) then st_u(143) else st_u(191),st_no())
+    else sl_utf_error()
+define sl_source_complete(s : SLUtf) : Bool = sl_utf_valid(s) ∧ ¬sl_utf_bad(s) ∧ sl_remaining(s)=st_u(0)
+define sl_decoding_complete(source : SLUtf, decoder : SLState) : Bool =
+    sl_source_complete(source) ∧ sl_mode(decoder)=SLClosed ∧ sl_valid(decoder)

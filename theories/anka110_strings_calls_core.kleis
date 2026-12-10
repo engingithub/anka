@@ -1,0 +1,119 @@
+// TC134-K: compose semantic evidence with protected accesses for every argument.
+// Counts describe actual observed bytes, not the entire supplied maximum count.
+import "anka110_strings_memory_core.kleis"
+import "anka110_strings_duplicate_core.kleis"
+import "anka110_strings_tokenize_core.kleis"
+define sg_read(a : SMAccess, offset : BitVec64, n : BitVec64) : Bool = match a {
+    SMAccess(v,id,e,auth,live,read_permission,write_permission,plain) => st_advance_fits(v,offset) ∧
+        st_access(st_advance(v,offset),id,e,n,auth,live,read_permission,plain,st_no())
+}
+define sg_reads(a : SMAccess, an : BitVec64, b : SMAccess, bn : BitVec64,
+    semantics : Bool, stable_observation : Bool) : Bool =
+    semantics ∧ stable_observation ∧ sg_read(a,st_u(0),an) ∧ sg_read(b,st_u(0),bn)
+// Match indexes are never pointer bits. 'semantics' is the function-specific
+// predicate over protected observations, not an untrusted guest boolean.
+define sg_search_result(a : SMAccess, an : BitVec64, auxiliary : SMAccess, auxn : BitVec64,
+    index : BitVec64, found : Bool, semantics : Bool, stable_observation : Bool) : SRReturn =
+    if ¬sg_reads(a,an,auxiliary,auxn,semantics,stable_observation) then SRFault
+    else if ¬found then SRNull
+    else if ¬st_advance_fits(sm_view(a),index) then SRFault
+    else SRPointer(st_advance(sm_view(a),index))
+// A long operation rechecks before EACH architectural read/write. This formula
+// deliberately takes fresh admission observations, not a cached entry verdict.
+define sg_next_byte(read_now : SMAccess, write_now : SMAccess,
+    reading : Bool, writing : Bool, custody_now : Bool) : Bool =
+    custody_now ∧ (¬reading ∨ sm_allowed(read_now,st_u(1),st_no())) ∧
+    (¬writing ∨ sm_allowed(write_now,st_u(1),st_yes()))
+
+// Function-specific bindings compute counts from the same semantic witnesses.
+// SBytes observations are rebased at each argument's view position by the
+// protected observer. The observer/custody implementation is a refinement duty.
+define sg_capacity(a : SMAccess) : BitVec64 = bvsub(st_end(sm_view(a)),st_position(sm_view(a)))
+// Unlike the rebased string observations below, raw memory snapshots describe
+// complete backing objects, as required by sm_copy/sm_set for alias consistency.
+define sg_memory_result(src : SMAccess, dst : SMAccess, source : SBBytes,
+    before : SBBytes, after : SBBytes, n : BitVec64, move : Bool, custody : Bool) : SRReturn =
+    if sm_copy(src,dst,source,before,after,n,move,custody)
+    then SRPointer(sm_view(dst)) else SRFault
+define sg_set_result(dst : SMAccess, before : SBBytes, after : SBBytes,
+    n : BitVec64, c : BitVec64, custody : Bool, explicit : Bool,
+    committed : BitVec64, ordered : Bool) : SRReturn =
+    if sm_set(dst,before,after,n,c,custody) ∧
+        (¬explicit ∨ sm_explicit_complete(n,committed,ordered))
+    then SRPointer(sm_view(dst)) else SRFault
+data SGCopy = SGStrcpy | SGStrncpy | SGStrcat | SGStrncat
+define sg_copy_semantics(op : SGCopy, source : SBBytes, se : BitVec64,
+    before : SBBytes, after : SBBytes, de : BitVec64, n : BitVec64, length : BitVec64, dl : BitVec64) : Bool =
+    if op=SGStrcpy then sy_strcpy(source,se,length,before,after,de)
+    else if op=SGStrncpy then sy_strncpy(source,se,n,length,before,after,de)
+    else if op=SGStrcat then sy_strcat(source,se,length,before,after,de,dl)
+    else sy_strncat(source,se,n,length,before,after,de,dl)
+define sg_copy_reads(op : SGCopy, n : BitVec64, length : BitVec64) : BitVec64 =
+    if op=SGStrncpy ∨ op=SGStrncat then sy_read_count(n,length) else bvadd(length,st_u(1))
+define sg_copy_destination(op : SGCopy, n : BitVec64, length : BitVec64, dl : BitVec64) : BitVec64 =
+    if op=SGStrcat ∨ op=SGStrncat then bvadd(bvadd(dl,length),st_u(1))
+    else if op=SGStrncpy then n else bvadd(length,st_u(1))
+define sg_copy_result(op : SGCopy, src : SMAccess, dst : SMAccess, source : SBBytes,
+    before : SBBytes, after : SBBytes, n : BitVec64, length : BitVec64, dl : BitVec64, custody : Bool) : SRReturn =
+    if (op=SGStrcat ∨ op=SGStrncat) ∧ ¬sm_allowed(dst,bvadd(dl,st_u(1)),st_no()) then SRFault
+    else sy_return(src,dst,sg_copy_reads(op,n,length),sg_copy_destination(op,n,length,dl),
+        sg_copy_semantics(op,source,sg_capacity(src),before,after,sg_capacity(dst),n,length,dl),custody)
+define sg_length_ready(src : SMAccess, bytes : SBBytes, bound : BitVec64,
+    length : BitVec64, bounded : Bool, stable : Bool) : Bool =
+    stable ∧ (if bounded then sb_bounded_length(bytes,sg_capacity(src),bound,length)
+              else sb_length(bytes,sg_capacity(src),length)) ∧
+    sg_read(src,st_u(0),if bounded then sy_read_count(bound,length) else bvadd(length,st_u(1)))
+define sg_compare_ready(a : SMAccess, b : SMAccess, ab : SBBytes, bb : SBBytes,
+    bound : BitVec64, bounded : Bool, k : BitVec64, result : BitVec64,
+    folded : Bool, c_locale : Bool, stable : Bool) : Bool =
+    sg_reads(a,ss_compared(k,bound,bounded),b,ss_compared(k,bound,bounded),
+        if folded then ss_case_compare(ab,sg_capacity(a),bb,sg_capacity(b),bound,bounded,k,result,c_locale)
+        else ss_compare(ab,sg_capacity(a),bb,sg_capacity(b),bound,bounded,k,result),stable)
+define sg_memcmp_ready(a : SMAccess, b : SMAccess, ab : SBBytes, bb : SBBytes,
+    n : BitVec64, k : BitVec64, result : BitVec64, stable : Bool) : Bool =
+    sg_reads(a,n,b,n,ss_memcmp(ab,sg_capacity(a),bb,sg_capacity(b),n,k,result),stable)
+data SGFind = SGMemchr | SGStrchr | SGStrrchr
+define sg_find_result(op : SGFind, a : SMAccess, bytes : SBBytes, n : BitVec64,
+    length : BitVec64, c : BitVec64, k : BitVec64, found : Bool, stable : Bool) : SRReturn =
+    sg_search_result(a,
+        if op=SGMemchr then sy_memccpy_count(n,k,found)
+        else if op=SGStrchr then bvadd(k,st_u(1)) else bvadd(length,st_u(1)),a,st_u(0),k,found,
+        if op=SGMemchr then sx_memchr(bytes,sg_capacity(a),n,c,k,found)
+        else if op=SGStrchr then sx_strchr(bytes,sg_capacity(a),c,k,found)
+        else sx_strrchr(bytes,sg_capacity(a),length,c,k,found),stable)
+define sg_substring_result(h : SMAccess, needle : SMAccess, hb : SBBytes, nb : SBBytes,
+    nl : BitVec64, k : BitVec64, found : Bool, folded : Bool, c_locale : Bool, stable : Bool) : SRReturn =
+    sg_search_result(h,if nl=st_u(0) then st_u(0) else if found then bvadd(k,nl) else bvadd(k,st_u(1)),
+        needle,bvadd(nl,st_u(1)),k,found,
+        sx_substring(hb,sg_capacity(h),nb,sg_capacity(needle),nl,k,found,folded,c_locale),stable)
+define sg_span_ready(a : SMAccess, set : SMAccess, ab : SBBytes, sb : SBBytes,
+    length : BitVec64, sl : BitVec64, k : BitVec64, accept : Bool, stable : Bool) : Bool =
+    sg_reads(a,bvadd(length,st_u(1)),set,bvadd(sl,st_u(1)),
+        sx_span(ab,sg_capacity(a),length,sb,sg_capacity(set),sl,k,accept),stable)
+define sg_pbrk_result(a : SMAccess, set : SMAccess, ab : SBBytes, sb : SBBytes,
+    length : BitVec64, sl : BitVec64, k : BitVec64, found : Bool, stable : Bool) : SRReturn =
+    sg_search_result(a,bvadd(length,st_u(1)),set,bvadd(sl,st_u(1)),k,found,
+        sx_pbrk(ab,sg_capacity(a),length,sb,sg_capacity(set),sl,k,found),stable)
+define sg_memccpy_result(src : SMAccess, dst : SMAccess, source : SBBytes, before : SBBytes,
+    after : SBBytes, n : BitVec64, c : BitVec64, k : BitVec64, found : Bool, custody : Bool) : SRReturn =
+    sy_memccpy_return(src,dst,sy_memccpy_count(n,k,found),found,
+        sy_memccpy(source,sg_capacity(src),n,c,k,found,before,after,sg_capacity(dst)),custody)
+define sg_token_result(state : TKState, source : SMAccess, target : SMAccess, delimiters : SMAccess,
+    before : SBBytes, after : SBBytes, db : SBBytes, dl : BitVec64, begin : BitVec64, end : BitVec64,
+    found : Bool, process : BitVec64, context : BitVec64, slot : BitVec64,
+    state_authorized : Bool, custody : Bool) : SRReturn =
+    if ¬tk_active(state) then tk_exhausted(state,process,context,slot,state_authorized)
+    else tk_return(state,source,target,begin,end,found,found ∧ sb_at(before,end)≠st_u(0),
+        tk_token(before,sg_capacity(source),tk_cursor(state),db,sg_capacity(delimiters),dl,begin,end,found) ∧
+        tk_effect(before,after,sg_capacity(source),end,found) ∧
+        tk_resume(state,sm_identity(source),sm_extent(source),process,context,slot,state_authorized,st_yes()) ∧
+        sg_read(delimiters,st_u(0),bvadd(dl,st_u(1))) ∧
+        (¬found ∨ sb_at(before,end)=st_u(0) ∨ ¬sr_overlap(sm_view(source),bvadd(end,st_u(1)),sm_view(delimiters),bvadd(dl,st_u(1)))),
+        custody,state_authorized)
+define sg_duplicate_result(source : SMAccess, bytes : SBBytes, fresh : SMAccess, copied : SBBytes,
+    n : BitVec64, length : BitVec64, bounded : Bool, allocated : Bool, charged : Bool,
+    process : BitVec64, context : BitVec64, stable : Bool) : SRReturn =
+    sd_result(sm_view(source),sm_view(fresh),sm_identity(fresh),sm_extent(fresh),bvadd(length,st_u(1)),process,context,
+        sg_length_ready(source,bytes,n,length,bounded,stable),allocated,charged,
+        sm_allowed(fresh,bvadd(length,st_u(1)),st_yes()) ∧
+        sd_bytes(bytes,sg_capacity(source),n,length,bounded,copied,bvadd(length,st_u(1))),st_yes(),st_yes())

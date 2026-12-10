@@ -1,0 +1,47 @@
+// TC134-E: arbitrary-length scan and comparison relations; no axioms.
+// Result witnesses bind the exact bytes inspected, not an asserted success flag.
+import "anka110_strings_bytes_core.kleis"
+// Small-step strlen/strnlen scan. Bound is the current admissible byte horizon.
+data SSScan = SSScan(position : BitVec64, done : Bool, failed : Bool)
+define ss_position(s : SSScan) : BitVec64 = match s { SSScan(p,d,f) => p }
+define ss_done(s : SSScan) : Bool = match s { SSScan(p,d,f) => d }
+define ss_failed(s : SSScan) : Bool = match s { SSScan(p,d,f) => f }
+define ss_scan(s : SSScan, byte : BitVec64, bound : BitVec64,
+    bounded : Bool, allowed : Bool) : SSScan =
+    if ss_done(s) ∨ ss_failed(s) then s
+    else if bvugt(ss_position(s),bound) ∨ bvugt(bound,st_limit()) then SSScan(ss_position(s),st_no(),st_yes())
+    else if ss_position(s)=bound then SSScan(ss_position(s),bounded,¬bounded)
+    else if ¬allowed then SSScan(ss_position(s),st_no(),st_yes())
+    else if bvand(byte,st_u(255))=st_u(0) then SSScan(ss_position(s),st_yes(),st_no())
+    else SSScan(bvadd(ss_position(s),st_u(1)),st_no(),st_no())
+define ss_reads(s : SSScan, bound : BitVec64) : Bool =
+    ¬ss_done(s) ∧ ¬ss_failed(s) ∧ bvult(ss_position(s),bound) ∧ bvule(bound,st_limit())
+// k is the first mismatch/NUL, or count when the bound ends first. Return sign
+// is normalized to -1/0/+1, a permitted choice; C promises only its sign.
+define ss_compare(a : SBBytes, ae : BitVec64, b : SBBytes, be : BitVec64,
+    bound : BitVec64, bounded : Bool, k : BitVec64, result : BitVec64) : Bool =
+    sb_extent(a,ae) ∧ sb_extent(b,be) ∧ bvule(bound,st_limit()) ∧
+    bvule(k,ae) ∧ bvule(k,be) ∧ (¬bounded ∨ bvule(k,bound)) ∧
+    sb_equal_prefix(a,b,k) ∧ sb_before_zero(a,st_u(0),k) ∧
+    (if bounded ∧ k=bound then result=st_u(0)
+     else bvult(k,ae) ∧ bvult(k,be) ∧
+         (sb_at(a,k)≠sb_at(b,k) ∨ sb_at(a,k)=st_u(0)) ∧ result=sb_unsigned_sign(sb_at(a,k),sb_at(b,k)))
+define ss_compared(k : BitVec64, bound : BitVec64, bounded : Bool) : BitVec64 =
+    if bounded ∧ k=bound then k else bvadd(k,st_u(1))
+define ss_memcmp(a : SBBytes, ae : BitVec64, b : SBBytes, be : BitVec64,
+    n : BitVec64, k : BitVec64, result : BitVec64) : Bool =
+    sb_extent(a,ae) ∧ sb_extent(b,be) ∧ bvule(n,ae) ∧ bvule(n,be) ∧ bvule(k,n) ∧
+    sb_equal_prefix(a,b,k) ∧ (if k=n then result=st_u(0)
+        else sb_at(a,k)≠sb_at(b,k) ∧ result=sb_unsigned_sign(sb_at(a,k),sb_at(b,k)))
+// C/POSIX-locale byte folding only. Full Unicode case folding is not byte folding.
+define ss_fold(c : BitVec64) : BitVec64 = if bvuge(bvand(c,st_u(255)),st_u(65)) ∧ bvule(bvand(c,st_u(255)),st_u(90))
+    then bvadd(bvand(c,st_u(255)),st_u(32)) else bvand(c,st_u(255))
+define ss_case_compare(a : SBBytes, ae : BitVec64, b : SBBytes, be : BitVec64,
+    bound : BitVec64, bounded : Bool, k : BitVec64, result : BitVec64, c_locale : Bool) : Bool =
+    c_locale ∧ sb_extent(a,ae) ∧ sb_extent(b,be) ∧ bvule(bound,st_limit()) ∧
+    bvule(k,ae) ∧ bvule(k,be) ∧ (¬bounded ∨ bvule(k,bound)) ∧
+    (∀ i : BitVec64 . bvult(i,k) → (ss_fold(sb_at(a,i))=ss_fold(sb_at(b,i)) ∧ sb_at(a,i)≠st_u(0))) ∧
+    (if bounded ∧ k=bound then result=st_u(0)
+     else bvult(k,ae) ∧ bvult(k,be) ∧
+         (ss_fold(sb_at(a,k))≠ss_fold(sb_at(b,k)) ∨ sb_at(a,k)=st_u(0)) ∧
+         result=sb_unsigned_sign(ss_fold(sb_at(a,k)),ss_fold(sb_at(b,k))))

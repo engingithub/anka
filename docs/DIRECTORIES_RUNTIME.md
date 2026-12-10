@@ -190,7 +190,8 @@ remain separate integrations. Nano 9.3 remains the subsequent compiler target;
 these tools exposed division/remainder and string-literal gaps. TC133 now implements
 checked CPU division/remainder with native/formal and [focused real guest
 acceptance passed](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
-TC133 full release library regression and merge remain unconfirmed.
+TC133 subsequently passed the full release suite (2,339/0/25, 513.04s) and merged
+to main by developer confirmation. [TC134 strings](STRINGS.md) is now the compiler task.
 String literals remain open.
 
 

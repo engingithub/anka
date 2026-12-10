@@ -6,6 +6,72 @@ This is the current acceptance index and the retained BR110/LK110 evidence.
 Historical counts describe their named source revision and run; overlapping checks
 are not additive. A documentation update does not rerun tests or establish a merge.
 
+<a id="string-semantics"></a>
+## TC134 literal decoding/lowering and byte-library semantics
+
+2026-12-09 (America/Chicago). [Contracts and proof boundary](STRINGS_SEMANTICS.md).
+The named profile covers ordinary C literals and 28 byte-string/memory functions,
+including overlap, exact returned views and independent owned duplicates.
+
+| Evidence | Delivery result |
+|---|---|
+| Ten new semantic pairs, supplied Kleis 1.0.0/Z3 | 423 positive witnesses passed; all 423 hostile assertions explicitly disproved |
+| Combined twelve-pair strings gate | 536 positive witnesses passed; all 536 hostile assertions explicitly disproved |
+| Gate-runner Python checks | 48 passed; exclusive selectors, exact default registration and rejection of incomplete/uncertain evidence |
+| Inventory scanner checks | 6 passed |
+| Whole-process proof timeout | Unchanged at 180 seconds per file |
+| Foundation laptop confirmation | 113/113, 45 runner and six inventory checks; developer supplied output |
+| New semantic packet laptop confirmation | Not yet reported |
+| Compiler/library implementation and new guest acceptance | Remain in the same strings PR; not established by this formal packet |
+| Rust builds/tests | Not run here |
+
+The byte relations have arbitrary extent, with small concrete fixtures and
+universal laws; these are not 536 machine-code correctness proofs. Runtime
+metadata, stable observations and custody must be supplied by the protected
+implementation. No axioms, raw pointer transport, whole-call rollback promise or
+new CPU opcode were introduced. Unicode source validation is separate from
+arbitrary decoded bytes. Case-insensitive operations specify the C/POSIX locale;
+full nano locale/wide-text dependencies remain open and visible.
+
+```bash
+bash scripts/check-anka110-strings.sh
+```
+
+The following foundation section records the earlier packet separately.
+
+<a id="string-foundations"></a>
+## TC134 first task — string inventory and Kleis foundations
+
+2026-12-09 (America/Chicago). [Scope and proof boundary](STRINGS.md),
+[source inventory](NANO_STRING_INVENTORY.md). TC133's subsequent full-suite pass
+and developer-confirmed merge are recorded [below](#division-remainder-runtime).
+All TC134 formalization, compiler/library work and runtime acceptance belongs to
+one strings PR. This first task changes no runtime or compiler source.
+
+| Evidence | Delivery result |
+|---|---|
+| Representation pair, supplied Kleis 1.0.0/Z3 | 46 positive witnesses passed; 46/46 hostile assertions explicitly disproved |
+| Lifetime pair, supplied Kleis 1.0.0/Z3 | 67 positive witnesses passed; 67/67 hostile assertions explicitly disproved |
+| Python gate-runner checks | 45 passed, including exact exclusive selection, default registration and failure of incomplete/unknown evidence for either pair |
+| Python inventory scanner checks | 6 passed |
+| Exact supplied nano source inventory | Reproduced from the recorded archive SHA-256; 18 source files pinned; 17 direct byte-string/memory names at 532 lexical sites |
+| Laptop TC134 foundation confirmation | Developer supplied the 45 + 6 Python passes and 113 positive / 113 explicitly disproved hostile checks |
+| New string compiler lowering, library functions and guest acceptance | Not implemented or run in this first task |
+| Rust builds/tests | Not run here; remain on the developer's laptop |
+
+The 113 positive witnesses include quantified laws and boundary examples; these
+are not 113 compiler implementation proofs. Runtime authenticity, current lifetime,
+plain-byte metadata and byte observations are refinement premises. There are no
+new axioms. The model does not verify literal decoding, a first-NUL scan, an entire
+copy algorithm, concurrent mutation or a replacement pointer ABI. It states
+per-access behavior rather than whole-call rollback. The source scan includes
+conditional branches and omits macro expansion/indirect calls, so it is not a
+configured nano build or complete transitive dependency graph.
+
+```bash
+bash scripts/check-anka110-string-foundations.sh
+```
+
 <a id="guest-file-interface"></a>
 ## GF130 guest file interface — laptop formal acceptance confirmed
 
@@ -2695,7 +2761,7 @@ a separate 127-pair contract covers the machine refinement.
 | Final native file checks and GF130 dispatcher regressions | `test-output-division.txt.zip`: 7 native checks and 2 Rust tests passed, with no failures. |
 | Final complete C5 regression | Passed in 246.67s: concurrent compiler jobs, TC123 link orders, TC124/TC125 cases and rejections, GF130 normal-exit control and three independent unbound-file faults; repeated execution, receipts and storage refunds checked. |
 | TC126 explicit-profile retained suites | Passed in 99.51s; one service retained both language suites, with 182,185,984 retained owner bytes and zero transient usage. |
-| Full release library regression and merge | Not established by the supplied focused logs. Run `CARGO_TARGET_DIR="$PWD/target/compiler-division-build" cargo test --release --lib -- --test-threads=1` before merge. |
+| Full release library regression and merge | Developer subsequently reported **2,339 passed, zero failed, 25 ignored, 513.04s**, then confirmed merge to main. This is separate evidence from the focused logs. |
 | FPGA divider RTL | Not implemented or verified by this packet |
 
 The real service test executes each valid/faulting case twice, verifies retained
@@ -2721,4 +2787,4 @@ with a normal-exit control and existing receipt/refund checks. The final
 complete C5 acceptance and TC126 passed. This closes focused TC133 runtime
 acceptance across the supplied runs. The final source archive matches the tested
 patch; subsequent edits record this evidence only. See the [final results](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
-Full release library regression and merge remain unconfirmed.
+The subsequent developer-reported full release suite passed **2,339 tests, zero failed, 25 ignored (513.04s)**, and merge to main is confirmed.

@@ -1,8 +1,11 @@
 # Strings: existing support and CPU review
 
 Recorded 2026-12-09. This is an implementation inventory and design review, not
-new compiler support or a new test pass. The next task extends existing string
-work into the protected C compiler toward nano 9.3.
+new compiler support or a new runtime test pass. [TC134](STRINGS.md) now uses this
+review and the [actual nano call inventory](NANO_STRING_INVENTORY.md) for one
+integrated strings PR. Its representation/lifetime foundation is laptop confirmed;
+[literal and library contracts](STRINGS_SEMANTICS.md) now complete the named formal
+scope. The combined delivery gate passed 536/536; implementation steps remain.
 
 ## Existing Anka support
 
@@ -57,30 +60,34 @@ read before a capability's start or beyond its end, or use byte copying to
 duplicate protected pointer cells. Future FPGA acceleration must preserve these
 same observable rules, including faults and partial-completion behavior.
 
-## Next formalization: extend the existing implementation
+## Implementation following the formal contracts
 
 1. Map the retained Phase 7 tests to Stage-3 and ABI-2 requirements. Preserve the
    original text profile; replace its historical integer-offset representation
    with authenticated pointer construction when adapting it to the protected ABI.
-2. Specify ordinary C literal bytes, escapes, adjacent literal concatenation,
-   array extent and initialization. C literal arrays include a trailing zero;
+2. Implement the specified ordinary C literal bytes, escapes, adjacent literal
+   concatenation, array extent and initialization. C literal arrays include a trailing zero;
    their full extent and the first-NUL string length are different quantities.
    Keep the language's object rules distinct from UTF-8 text validation.
-3. Define how C-compatible literal arrays coexist with the existing length-based
-   text representation. A character pointer must address payload bytes, not a
+3. Implement C-compatible literal arrays alongside the existing length-based
+   text representation, following the separate payload-view contract. A character pointer must address payload bytes, not a
    length header. Literal lifetime, read-only authority, bounds and relocation
-   belong in this contract; the exact integration is still to be designed.
+   are formalized; code generation and protected construction still require implementation.
 4. Reuse the linker, loader and protected byte-access facilities. Cover empty,
    embedded-NUL, multibyte and malformed cases, terminator capacity, rejected
    writes, out-of-bounds/stale access and resource exhaustion. Report existing
    regression results separately from new compiler and real-guest acceptance.
-5. Assess `strlen`, comparison and bounded copy libraries after defining the C
-   representation. Use actual nano call sites to choose coverage. Separate plain
-   byte buffers from validated text and metadata-bearing objects.
+5. Complete the [named string/memory library families](STRINGS.md#scope-and-delivery)
+   within the same PR. The nano inventory includes 17 direct byte-string/memory
+   function names at 532 lexical sites. Preserve upstream helper implementations;
+   track locale, wide text, formatting and other dependencies explicitly. Separate
+   plain byte buffers from validated text and metadata-bearing objects.
 
 The standing [Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review)
-applies before selecting an implementation. This review adds no runtime code or
-Kleis witnesses. No Rust builds/tests were run for this documentation update.
+applies before selecting an implementation. The semantic contracts require no
+new string opcode. They distinguish CPU byte movement from object relocation,
+protected pointer transport and Unicode text operations. This review itself adds
+no runtime code. No Rust builds/tests were run for the formal/documentation packet.
 
 [apple-abi]: https://developer.apple.com/documentation/xcode/writing-arm64-code-for-apple-platforms
 [apple-macho]: https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CodeFootprint/Articles/MachOOverview.html

@@ -20,10 +20,15 @@ language/native/CPU-formal checks, ISA/CPU tests, shared Stage-3 execution and t
 TC133 ABI-2 service test passed. The final continuation also passed both GF130
 dispatcher tests, complete C5/TC123/TC124/TC125/GF130 and TC126 retained-suite
 acceptance. [Focused acceptance is complete](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance);
-full release library regression and merge remain unconfirmed.
-Next selected language slice: integrate and extend the existing Phase 7 string
-support into Stage-3/ABI-2 with C-compatible literal semantics. The earlier
-length-based text literals and their guest tests remain implemented evidence;
+the subsequent developer-reported full release suite passed **2,339 tests, zero
+failed, 25 ignored (513.04s)**, and merge to main is confirmed.
+Next work is [TC134: one integrated strings PR](STRINGS.md), extending Phase 7
+into Stage-3/ABI-2 and implementing the named byte-string/memory library scope.
+The first task's 113/113 Kleis foundation checks are laptop confirmed. The
+[literal/library contracts](STRINGS_SEMANTICS.md) extend the delivery gate to
+536 positive / 536 hostile checks and cover the named 28-function scope.
+The [nano dependency inventory](NANO_STRING_INVENTORY.md) remains the target;
+compiler/library runtime implementation remains. The earlier length-based text literals and their guest tests remain implemented evidence;
 the current protected compiler profiles lack their string token path. See the
 [implementation inventory and CPU comparison](STRINGS_CPU_REVIEW.md). Apply the
 [Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review) before
@@ -300,8 +305,8 @@ laptop accepted and merged by developer confirmation. [FT131](FILE_TOOLS.md)
 is laptop formally accepted. [FT131-R1](FILE_TOOLS_RUNTIME.md) implements both
 guest clients and one bounded helper without changing either compiler. Decimal
 formatting retains fixed places and subtraction from its accepted implementation.
-TC133 now has focused division/remainder runtime acceptance; formatter
-simplification remains a separate follow-up after full regression and merge. Both protected and ABI-2 parser/emitter checks pass; real guest
+TC133 division/remainder is now accepted and merged; formatter simplification
+remains a separate follow-up. Both protected and ABI-2 parser/emitter checks pass; real guest
 runtime acceptance passed and FT131 is merged. The ordinary call ABI and protected
 data rules remain intact. DR132 directories are also runtime accepted; shell
 navigation/redirection remain open.
@@ -314,5 +319,5 @@ now supplies protected guest tree operations using the existing file intrinsics;
 no compiler changes are required. The actual directory lifecycle source and
 unchanged cat/wc pass both protected compiler adapters. The complete focused
 Rust/guest laptop gate passed; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). String literals are still unsupported, so witness names use initialized
-byte arrays. TC133 now has native/formal and focused real guest acceptance;
-full regression and merge precede the separate decimal-formatter simplification.
+byte arrays. TC133 is accepted and merged after focused and full regression;
+decimal-formatter simplification remains a separate follow-up.

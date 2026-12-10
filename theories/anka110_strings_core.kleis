@@ -1,0 +1,23 @@
+// TC134 common string foundation. No axioms, parser, library or runtime change.
+// Counts are unsigned mathematical bit-vector quantities, admitted below the
+// current signed-int profile ceiling. This does not define a future size_t ABI.
+define st_u(n : ℕ) = bvconst(n,64)
+define st_b(n : ℕ) = bvconst(n,8)
+define st_max() = bvnot(st_u(0))
+define st_limit() = st_u(9223372036854775807)
+// Keep Boolean constants in the solver path, as in the existing TC122 models.
+define st_yes() = st_u(0)=st_u(0)
+define st_no() = st_u(0)≠st_u(0)
+// Empty spans can denote a valid one-past position; nonempty access cannot.
+define st_span(position : BitVec64, count : BitVec64, extent : BitVec64) =
+    bvule(position,extent) ∧ bvule(count,bvsub(extent,position))
+// Half-open interval overlap, using ordered subtraction rather than wrapping
+// endpoint addition. The surrounding view checks establish both valid ranges.
+define st_overlap(a : BitVec64, an : BitVec64, b : BitVec64, bn : BitVec64) =
+    an≠st_u(0) ∧ bn≠st_u(0) ∧
+    (if bvule(a,b) then bvugt(an,bvsub(b,a)) else bvugt(bn,bvsub(a,b)))
+// Pointwise byte effect. Admission and the actual byte observation must come
+// from the implementation. This does not assert whole-library-call atomicity.
+define st_byte_effect(admitted : Bool, target : BitVec64, query : BitVec64,
+    value : BitVec8, old : BitVec8) =
+    if admitted ∧ target=query then value else old

@@ -1,0 +1,36 @@
+// TC134-A: ordinary C byte-literal and character-array layout, after decoding.
+// Lexer/escape/encoding correctness and the source byte at each index remain
+// separate refinement obligations. Neither UTF-8 validity nor strlen is assumed.
+import "anka110_strings_core.kleis"
+
+define st_literal_fits(payload : BitVec64, limit : BitVec64) =
+    bvugt(limit,st_u(0)) ∧ bvule(limit,st_limit()) ∧ bvult(payload,limit)
+// Defined as a total helper; observable use requires st_literal_fits.
+define st_literal_extent(payload : BitVec64) = bvadd(payload,st_u(1))
+// Adjacent tokens contribute decoded payload only; one final zero is appended.
+define st_concat_fits(left : BitVec64, right : BitVec64, limit : BitVec64) =
+    st_literal_fits(left,limit) ∧ bvult(right,bvsub(limit,left))
+define st_concat_extent(left : BitVec64, right : BitVec64) =
+    st_literal_extent(bvadd(left,right))
+// Explicit char[N] may omit the implicit terminator when N == payload length.
+// N == 0 and insufficient payload capacity are refused in this Anka profile.
+define st_array_fits(payload : BitVec64, capacity : BitVec64, limit : BitVec64) =
+    bvugt(capacity,st_u(0)) ∧ bvule(capacity,limit) ∧
+    bvule(limit,st_limit()) ∧ bvule(payload,capacity)
+define st_array_has_implicit_zero(payload : BitVec64, capacity : BitVec64) =
+    bvult(payload,capacity)
+// Region 0: outside; 1: decoded payload; 2: implicit terminator/zero-fill.
+define st_array_region(payload : BitVec64, capacity : BitVec64, query : BitVec64) =
+    if bvuge(query,capacity) then st_u(0)
+    else if bvult(query,payload) then st_u(1) else st_u(2)
+// src is the actual decoded byte at query, not the first byte of the literal.
+// Each target byte is checked independently; this is not a scanner algorithm.
+define st_array_byte(payload : BitVec64, capacity : BitVec64, limit : BitVec64,
+    query : BitVec64, src : BitVec8, old : BitVec8) =
+    if ¬st_array_fits(payload,capacity,limit) then old
+    else if st_array_region(payload,capacity,query)=st_u(1) then src
+    else if st_array_region(payload,capacity,query)=st_u(2) then st_b(0) else old
+// Copying a literal into a named array creates independent writable storage.
+// A pointer expression to the literal retains its read-only storage identity.
+define st_literal_writable() = st_no()
+define st_array_copy_writable(array_mutable : Bool) = array_mutable

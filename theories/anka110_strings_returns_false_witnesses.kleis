@@ -1,0 +1,74 @@
+// TC134 returns: every hostile assertion must be explicitly disproved.
+import "anka110_strings_returns_core.kleis"
+
+example "search returns protected interior pointer" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(2),st_yes()))))
+}
+
+example "not found returns typed null" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_no(),st_yes(),st_yes(),st_yes())=SRNull))
+}
+
+example "empty substring returns original pointer" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(0),st_yes(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()))))
+}
+
+example "after-copy delimiter pointer may be one past" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(8),st_yes(),st_yes(),st_yes(),st_yes())=SRPointer(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(8),st_yes()))))
+}
+
+example "beyond one past rejected" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(9),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "forged source cannot return a pointer" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_no(),st_yes())=SRFault))
+}
+
+example "expired source cannot return a pointer" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_no())=SRFault))
+}
+
+example "wrong generation cannot return a pointer" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(3),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_yes())=SRFault))
+}
+
+example "incorrect semantic answer cannot return a pointer" {
+    assert(¬(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_no(),st_yes(),st_yes())=SRFault))
+}
+
+example "returned literal pointer cannot write" {
+    assert(¬(¬(sr_can_access(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_yes()))))
+}
+
+example "returned pointer current read" {
+    assert(¬(sr_can_access(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no())))
+}
+
+example "returned pointer revocation is immediate" {
+    assert(¬(¬(sr_can_access(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(1),st_yes(),st_no(),st_yes(),st_yes(),st_no()))))
+}
+
+example "returned pointer cannot refresh generation" {
+    assert(¬(¬(sr_can_access(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(2),st_yes(),st_yes(),st_yes(),st_yes()),STIdentity(st_u(7),st_u(3),st_u(11),st_u(13)),st_u(8),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "one-past pointer cannot read" {
+    assert(¬(¬(sr_can_access(sr_result(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(8),st_yes(),st_yes(),st_yes(),st_yes()),STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(1),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "null pointer is not an empty valid view" {
+    assert(¬(¬(sr_can_access(SRNull,STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(8),st_u(0),st_yes(),st_yes(),st_yes(),st_yes(),st_no()))))
+}
+
+example "all derived results preserve authority" {
+    assert(¬(∀ v : STView . ∀ id : STIdentity . ∀ e : BitVec64 . ∀ d : BitVec64 . sr_preserves(sr_result(v,id,e,d,st_yes(),st_yes(),st_yes(),st_yes()),v)))
+}
+
+example "different contexts still share backing identity" {
+    assert(¬(sr_same_storage(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),STView(STIdentity(st_u(7),st_u(2),st_u(12),st_u(14)),st_u(0),st_u(8),st_u(0),st_no()))))
+}
+
+example "different backing does not overlap at equal offsets" {
+    assert(¬(¬(sr_overlap(STView(STIdentity(st_u(7),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(4),STView(STIdentity(st_u(8),st_u(2),st_u(11),st_u(13)),st_u(0),st_u(8),st_u(0),st_no()),st_u(4)))))
+}
