@@ -16,6 +16,8 @@ define op_shl = bvconst(6, 8)
 define op_shr = bvconst(7, 8)
 define op_asr = bvconst(8, 8)
 define op_mul = bvconst(11, 8)
+define op_div = bvconst(12, 8)
+define op_rem = bvconst(13, 8)
 define op_cmp = bvconst(9, 8)
 define op_mov = bvconst(10, 8)
 define op_addi = bvconst(16, 8)
@@ -50,7 +52,7 @@ define op_halt = bvconst(62, 8)
 
 // ─── Format classification ──────────────────────────
 
-// Format R: add, sub, and, or, xor, shl, shr, asr, mul, cmp, mov, pmov, padd, pread, pwrite
+// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, pmov, padd, pread, pwrite
 // Format I: addi, subi, andi, ori, xori, cmpi, movi, ld, st, lea, xchg, ldb, stb, pload, pstore, plocal
 // Format B: b, call
 // Format S: pframe, punframe, ret, trap, eret, nop, halt
@@ -82,6 +84,8 @@ define has_no_memory_effect(op : BitVec8) =
     ∨     op = op_shr
     ∨     op = op_asr
     ∨     op = op_mul
+    ∨     op = op_div
+    ∨     op = op_rem
     ∨     op = op_cmp
     ∨     op = op_mov
     ∨     op = op_addi
@@ -149,6 +153,18 @@ define sem_ori(a : BitVec64, b : BitVec64) = bvor(a, b)
 // xori: rd ← bvxor(rs1, rs2/imm)
 define sem_xori(a : BitVec64, b : BitVec64) = bvxor(a, b)
 
+// Architectural signed 64-bit DIV/REM definitions shared with desc.generate_kleis.
+// sem_* are total internal values; instruction retirement MUST check the domain.
+// Flags are preserved. Either half of a tagged operand is rejected before arithmetic.
+define checked_division_overflow(a : BitVec64, b : BitVec64) =
+    a=bvnot(bvconst(9223372036854775807,64)) ∧ b=bvnot(bvconst(0,64))
+define checked_division_defined(a : BitVec64, b : BitVec64) =
+    b≠bvconst(0,64) ∧ ¬checked_division_overflow(a,b)
+define sem_div(a : BitVec64, b : BitVec64) =
+    if checked_division_defined(a,b) then bvsdiv(a,b) else bvconst(0,64)
+define sem_rem(a : BitVec64, b : BitVec64) =
+    if checked_division_defined(a,b) then bvsub(a,bvmul(sem_div(a,b),b)) else bvconst(0,64)
+
 // ─── Properties ─────────────────────────────────────
 
 // P1: opcode uniqueness (checked by desc.rs validation)
@@ -197,4 +213,4 @@ example "ALU and self is identity" {
     )
 }
 
-// Total instructions in table: 40
+// Total instructions in table: 42

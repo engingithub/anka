@@ -12,6 +12,8 @@ pub(crate) mod subscript_tests;
 pub(crate) mod unary_minus_tests;
 #[cfg(test)]
 pub(crate) mod comparison_tests;
+#[cfg(test)]
+pub(crate) mod division_remainder_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};
@@ -321,6 +323,7 @@ mod tests {
         super::subscript_tests::check_subscript(&producer, &authority, &publication);
         super::unary_minus_tests::check_unary_minus(&producer, &authority, &publication);
         super::comparison_tests::check_comparisons(&producer, &authority, &publication);
+        super::division_remainder_tests::check_division_remainder(&producer, &authority, &publication);
         let source = include_bytes!("../../userspace/bin/pointer_probe.c");
         let mut application = rebuild_application(&producer, &bundle(source), Some(&authority)).unwrap();
         assert_eq!(application.effective_source(), source);

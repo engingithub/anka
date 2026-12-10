@@ -1051,6 +1051,35 @@ impl Anka64Core {
                 self.update_flags(insn.desc.flags, a, b, result);
             }
 
+            // Checked arithmetic snapshots both sources before committing rd.
+            // Raw instruction authors cannot treat either lane of a tagged pair
+            // as an integer operand. Failure preserves words, kinds, flags and PC.
+            Sem::CheckedDiv | Sem::CheckedRem => {
+                let tagged = [insn.rs1,insn.rs2].into_iter()
+                    .any(|reg|reg<12 && self.pointer_pairs[reg as usize/2].is_some());
+                let result = if tagged {
+                    Err(FaultReason::ArithmeticOperandKind)
+                } else {
+                    let a=self.r[insn.rs1 as usize] as i64;
+                    let b=self.r[insn.rs2 as usize] as i64;
+                    if b==0 { Err(FaultReason::DivideByZero) }
+                    else {
+                        let value=if insn.desc.semantics==Sem::CheckedDiv {a.checked_div(b)}
+                            else {a.checked_rem(b)};
+                        value.map(|n|n as u64).ok_or(FaultReason::ArithmeticOverflow)
+                    }
+                };
+                match result {
+                    Ok(value)=>self.write_register(insn.rd as usize,value),
+                    Err(reason)=>return StepResult::Fault(FaultRecord {
+                        agent:self.agent,domain:self.domain,privilege:self.privilege,
+                        transaction:TransactionId(0),object:ObjectId(0),generation:None,
+                        offset:self.pc,width:Width::Word,length:4,kind:AccessKind::Fetch,
+                        pc:Some(self.pc),reason,
+                    }),
+                }
+            }
+
             // ─── Compare (ALU subtract, flags only) ─────────────
             Sem::Cmp => {
                 let a = self.r[insn.rs1 as usize];
@@ -1494,6 +1523,7 @@ impl Anka64Core {
 
 #[cfg(test)]
 mod tests {
+    mod division_remainder;
     use super::*;
     use super::super::fabric::Fabric;
 

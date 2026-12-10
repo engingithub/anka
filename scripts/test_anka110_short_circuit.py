@@ -16,6 +16,9 @@ ROOT=Path(__file__).resolve().parents[1]
 COMPILER=ROOT/'userspace/system/compiler'
 MASK=(1<<64)-1
 
+class ArithmeticFault(Exception):
+    pass
+
 def signed(v,bits=64):
     v &= (1<<bits)-1
     return v-(1<<bits) if v>>(bits-1) else v
@@ -71,6 +74,13 @@ def execute(code,limit=100000):
             values={1:lambda:a+b,2:lambda:a-b,3:lambda:a&b,4:lambda:a|b,5:lambda:a^b,
                     6:lambda:a<<(b&63),7:lambda:a>>(b&63),11:lambda:a*b}
             reg[rd]=values[op]()&MASK
+        elif op in (12,13):
+            left,right=signed(a),signed(b)
+            if right==0 or (left==-(1<<63) and right==-1):
+                raise ArithmeticFault('checked CPU division/remainder')
+            quotient=abs(left)//abs(right)
+            if (left<0)!=(right<0):quotient=-quotient
+            reg[rd]=(quotient if op==12 else left-quotient*right)&MASK
         elif op in (9,21):
             right=signed(b) if op==9 else imm
             cmp=(signed(a)>right)-(signed(a)<right)

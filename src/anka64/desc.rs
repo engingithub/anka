@@ -32,6 +32,9 @@ pub enum Sem {
     PointerFrame, PointerLocal, PointerUnframe,
     /// Register-register or register-immediate ALU operation.
     Alu(AluOp),
+    /// Signed 64-bit division/remainder with precise, non-writing faults.
+    CheckedDiv,
+    CheckedRem,
     /// Compare (ALU subtract, flags only, result discarded).
     Cmp,
     /// Register-to-register move.
@@ -171,6 +174,8 @@ pub const INSNS: &[InsnDesc] = &[
     InsnDesc { name: "shr",  opcode: 0x07, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::Alu(AluOp::Shr), mem: MemEffect::None, flags: FlagEffect::Logic },
     InsnDesc { name: "asr",  opcode: 0x08, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::Alu(AluOp::Asr), mem: MemEffect::None, flags: FlagEffect::Logic },
     InsnDesc { name: "mul",  opcode: 0x0B, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::Alu(AluOp::Mul), mem: MemEffect::None, flags: FlagEffect::Logic },
+    InsnDesc { name: "div",  opcode: 0x0C, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedDiv, mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "rem",  opcode: 0x0D, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedRem, mem: MemEffect::None, flags: FlagEffect::None },
 
     InsnDesc { name: "cmp",  opcode: 0x09, format: Format::R, operands: Operands::Rs1Rs2,   semantics: Sem::Cmp,              mem: MemEffect::None, flags: FlagEffect::Sub   },
     InsnDesc { name: "mov",  opcode: 0x0A, format: Format::R, operands: Operands::RdRs1,    semantics: Sem::Mov,              mem: MemEffect::None, flags: FlagEffect::None  },
@@ -337,6 +342,10 @@ pub fn generate_kleis() -> String {
         }
     }
 
+    // Shared guarded arithmetic definitions, also imported by TC133 CPU proofs.
+    out.push_str(include_str!("../../theories/anka64_checked_arithmetic.kleis"));
+    out.push_str("\n");
+
     // Key properties
     out.push_str("// ─── Properties ─────────────────────────────────────\n\n");
 
@@ -484,12 +493,21 @@ mod tests {
     }
 
     #[test]
+    fn tc133_generated_isa_theory_is_current() {
+        assert_eq!(generate_kleis(),include_str!("../../theories/anka64_isa_semantics.kleis"));
+    }
+
+    #[test]
     fn kleis_generation_succeeds() {
         let kleis = generate_kleis();
         assert!(kleis.contains("op_add"), "missing op_add");
         assert!(kleis.contains("op_mul"), "missing op_mul");
         assert!(kleis.contains("sem_add"), "missing sem_add");
         assert!(kleis.contains("sem_mul"), "missing sem_mul");
+        assert!(kleis.contains("op_div = bvconst(12, 8)"));
+        assert!(kleis.contains("op_rem = bvconst(13, 8)"));
+        assert!(kleis.contains("checked_division_defined"));
+        assert!(kleis.contains("sem_div") && kleis.contains("sem_rem"));
         assert!(kleis.contains("has_load_effect"), "missing has_load_effect");
         assert!(kleis.contains("has_store_effect"), "missing has_store_effect");
         assert!(kleis.contains("memory effects are mutually exclusive"), "missing exclusion theorem");

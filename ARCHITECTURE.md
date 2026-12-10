@@ -7047,3 +7047,49 @@ It provides bounded opaque scopes, lookup, creation, stat, enumeration, moves an
 removal, plus existing file I/O. No new compiler opcode or disk migration is added.
 [Implementation, ABI and acceptance](docs/DIRECTORIES_RUNTIME.md). Focused Rust/runtime
 acceptance passed; production hosted-boot delegation remains separate.
+
+## TC133: division/remainder toward nano 9.3 (2026-12-09)
+
+The [short compiler gap list](docs/NANO_COMPILER_TARGET.md#short-list-of-c-gaps)
+selects division/remainder first, then string literals, with further work driven by
+actual nano source. [TC133](docs/DIVISION_REMAINDER.md) formalizes signed 64-bit
+int and promoted char, truncation toward zero, dividend-signed remainder, checked
+zero/MIN-overflow faults, protected operand rejection and short-circuit suppression.
+
+Laptop language-formal acceptance confirmed 41 runner checks, 225 positive witnesses
+and 225/225 explicit hostile disproofs. The implementation adds checked R-format CPU
+`DIV` (0x0C) and `REM` (0x0D); both compilers emit them directly. The CPU captures
+scalar operands before committing the destination. Zero divisors, MIN/-1 and tagged
+operands fault without register, kind, flags or PC mutation. The kernel uses its
+existing architectural fault/cleanup path; no arithmetic syscall is introduced.
+
+The laptop passed 142 Python/native checks, the 225-pair language and 127-pair
+CPU contracts, release build, ISA/CPU tests and the shared Stage-3 guest test.
+After the first fixture-lifetime repair, the complete TC133 ABI-2 service test
+passed in 143.06s with unchanged default limits and no remaining transient charge.
+The final laptop continuation passed seven native file checks, both GF130
+dispatcher tests, complete C5 concurrency/language/file regressions (246.67s),
+and TC126's retained suites in one explicit-profile service (99.51s).
+C5 uses bounded default-profile lifetimes; GF130 checks all three unbound traps
+independently; TC126 reports zero transient usage. Focused acceptance is complete.
+Full release library regression and merge remain unconfirmed.
+[Diagnosis, resume commands and FPGA contract](docs/DIVISION_REMAINDER_RUNTIME.md).
+An FPGA divider may be multi-cycle, but must preserve precise faults and commit
+only for the live issuing context. These contracts do not implement or verify RTL.
+Installed identities, binaries and stores are unchanged.
+
+
+## Operation design review and next string work (2026-12-09)
+
+Before implementing CPU-facing operations, review Apple Silicon's approach and
+relevant alternatives, then define the protected Anka contract and FPGA
+implications. The [standing rule](DESIGN_NOTES.md#apple-first-operation-review)
+separates ISA, compiler, library and hardware decisions.
+
+Phase 7 string support remains implemented: explicit byte lengths, UTF-8
+validation in canonical CC_B, READ-only literal storage and guest-output tests.
+The next task extends that foundation into Stage-3/ABI-2, whose lexers lack a
+string token path, and specifies C-compatible literal/pointer semantics without
+silently changing the earlier text profile. See [existing evidence and the CPU
+review](docs/STRINGS_CPU_REVIEW.md). No new string implementation or acceptance
+is claimed by this documentation update.

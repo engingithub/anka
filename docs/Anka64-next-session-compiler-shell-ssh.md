@@ -139,5 +139,12 @@ now includes protected guest tree operations, cycle/contention checks, durable
 namespace recovery and named FS129 files. The complete focused directory runtime
 gate passed on the laptop; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). The existing HTTP-terminal proposal
 remains the session/UI direction. This packet adds no terminal/rendering subsystem.
-Nano 9.3 is the subsequent compiler target; division/remainder and string literals
-are concrete gaps exposed by the file/directory guest programs.
+Nano 9.3 is the compiler target. TC133 now implements division/remainder using
+checked CPU instructions in both compiler paths. Laptop formal/native, ISA/CPU,
+Stage-3 and TC133 ABI-2 checks passed. The final continuation passed both GF130
+dispatcher tests, complete C5/TC123/TC124/TC125/GF130 and TC126 storage acceptance.
+[Focused runtime acceptance is complete](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
+Full release library regression and merge come next, followed by extending the
+existing Phase 7 string support into protected C. Start from [the retained string tests and CPU review](STRINGS_CPU_REVIEW.md),
+following the [Apple-first rule](../DESIGN_NOTES.md#apple-first-operation-review).
+The HTTP-terminal direction is unchanged.

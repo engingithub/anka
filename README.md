@@ -24,6 +24,21 @@ methods passed. This focused gate does not establish a new full-library pass or 
 DR132 merge. To repeat it, run
 `bash scripts/check-anka110-directories-runtime.sh --rust`.
 
+## C compiler toward nano 9.3
+
+The [short list of missing C features](docs/NANO_COMPILER_TARGET.md#short-list-of-c-gaps)
+is documented. [TC133 division/remainder](docs/DIVISION_REMAINDER.md) is the first
+implemented slice: Stage-3 and ABI-2 emit checked CPU `DIV`/`REM` instructions.
+The laptop passed native/formal checks, ISA/CPU tests, Stage-3 guest execution and
+TC133 ABI-2 test, complete C5 language/file regressions and TC126 storage-profile
+acceptance. [Focused runtime acceptance is complete](docs/DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance);
+full release library regression and merge remain unconfirmed. The next selected
+language work extends the existing Phase 7 strings into the
+protected C compiler; [existing tests and the Apple/CPU review](docs/STRINGS_CPU_REVIEW.md)
+define that starting point. CPU-facing work follows the
+[Apple-first review rule](DESIGN_NOTES.md#apple-first-operation-review). Later
+priorities come from actual nano source. The HTTP terminal remains the UI direction.
+
 ## Installation and boot
 
 `anka setup` prepares a private machine identity. Operator-selected existing

@@ -299,30 +299,55 @@ fn tc122_service_registry_configuration_is_charged_before_admission() {
     assert!(realm_with_registry(CompilerRegistryConfig::new(40960,8192,1).unwrap()).is_err());
 }
 
-// Share only the fixed-point lineage across independent language workloads.
-// Publications retain their charges for receipt validation. The preceding C5,
-// TC123 and TC124 workload is intentionally finite; do not make its owner fund
-// every subsequent language suite as well. This is an unconditional test boundary,
-// never a catch-and-retry path or a change to production resource policy.
-fn service_language_regressions(mut s:RebuildService,
+// Finish only after all work and scoped execution/report storage are released.
+// Publications intentionally remain charged until the owned test realm is dropped.
+fn finish_service_test_realm(mut s:RebuildService,label:&str)->u64 {
+    assert!(s.jobs.iter().all(Option::is_none),"{label}: active job at test boundary");
+    let (_,account)=s.kernel.compiler_candidate_account().unwrap();
+    let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
+    assert_eq!(usage.owner_limit,256<<20,"{label}: default owner limit changed");
+    assert_eq!(usage.transient_used,0,"{label}: transient storage was not refunded");
+    let identity=s.identity;
+    drop(s);
+    identity
+}
+
+// The receipt runner has no file binding. Its outer dispatcher must reject
+// each file trap, before the bridge's null/-1 fallback can run. Keep separate
+// programs so a reference fault cannot hide missing I/O or result enforcement.
+const GF130_UNBOUND_CASES:&[(&[u8],ProcessResult)]=&[
+    (b"int main(){void *s=anka_file_ref(0,0);return s!=0;}",ProcessResult::ProtectionFault),
+    (b"int main(){return anka_file_io(4,0,0,0);}",ProcessResult::ProtectionFault),
+    (b"int main(){return syscall(28,0,0,0);}",ProcessResult::ProtectionFault),
+];
+
+// Share only the fixed-point lineage across independent default-profile suites.
+// C5/TC123 receipts must not consume TC124's execution headroom. Finish that
+// complete workload before starting subscripting, then use the same boundary
+// for TC125 and GF130. These are unconditional test lifetimes, not quota retries.
+fn service_language_regressions(s:RebuildService,
     lineage:&cc2_fixed_point::Cc2FixedPointWitness,exec:&DeveloperExecutionAuthority,
     auth:&RebuildPublicationAuthority) {
     use crate::anka64::userspace_rebuild::{subscript_tests as ix,unary_minus_tests as neg};
+    let completed_realm=finish_service_test_realm(s,"C5/TC123");
+    let mut s=RebuildService::new(lineage,exec).unwrap();
+    assert_ne!(s.identity,completed_realm);
+    eprintln!("TC124: fresh accounted service realm after completed C5/TC123 workload");
     service_language_cases(&mut s,exec,auth,"TC124",ix::PROBE,42,ix::PROTECTED_CASES,ix::INVALID);
-    assert!(s.jobs.iter().all(Option::is_none));
-    let completed_realm=s.identity;
-    drop(s); // Destroy retained test payloads before constructing the next realm.
+    let completed_realm=finish_service_test_realm(s,"TC124");
     let mut fresh=RebuildService::new(lineage,exec).unwrap();
     assert_ne!(fresh.identity,completed_realm);
     assert!(fresh.jobs.iter().all(Option::is_none));
     eprintln!("TC125: fresh accounted service realm; same lineage and unchanged resource configuration");
     service_language_cases(&mut fresh,exec,auth,"TC125",neg::PROBE,0,neg::PROTECTED_CASES,neg::INVALID);
-    drop(fresh);
+    let completed_realm=finish_service_test_realm(fresh,"TC125");
     let mut files=RebuildService::new(lineage,exec).unwrap();
-    // ABI-2 emits the protected file traps but receives no ambient file binding.
-    // This workload has its own ordinary, unchanged storage allowance.
+    assert_ne!(files.identity,completed_realm);
+    // A normal exit is the positive control; each unbound file call must fault.
+    // Successful bound file I/O remains covered by the GF130 guest lifecycle.
     service_language_cases(&mut files,exec,auth,"GF130",
-        b"int main(){void *s=anka_file_ref(0,0);if(s!=0){return 1;}if(anka_file_io(4,0,0,0)!=-1){return 2;}return 0;}",0,&[],&[]);
+        b"int main(){return 0;}",0,GF130_UNBOUND_CASES,&[]);
+    finish_service_test_realm(files,"GF130");
 }
 
 // Exercise the actual ABI-2 compiler, not Stage-3's protected-output profile.
@@ -433,4 +458,40 @@ fn tc127_comparisons_real_service() {
     assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,256<<20);
     assert_eq!(usage.transient_used,0);assert!(s.jobs.iter().all(Option::is_none));
     eprintln!("TC127: real ABI-2 comparisons passed with preserved receipts and refunded transients: {usage:?}");
+}
+
+#[test]
+#[ignore="TC133 actual ABI-2 division/remainder under the default storage profile"]
+fn tc133_division_remainder_real_service() {
+    use crate::anka64::userspace_rebuild::division_remainder_tests as cmp;
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    // Each publication intentionally retains its artifact and provenance. The
+    // application runner also reserves at least 96 MiB transiently. Keeping this
+    // suite's seventeen programs in one default 256-MiB owner exhausted it.
+    // Bound this acceptance workload before running it, as for TC124/TC125 above;
+    // do not retry quota failures, discard live receipts, or enlarge the profile.
+    const CASES_PER_REALM:usize=8;
+    let mut previous_realm=None;
+    for (batch,cases) in cmp::PROTECTED_CASES.chunks(CASES_PER_REALM).enumerate() {
+        let mut s=RebuildService::new_with_storage(&lineage,&exec,CompilerStorageProfile::default()).unwrap();
+        let identity=s.identity;
+        assert_ne!(Some(identity),previous_realm);
+        let label=format!("TC133 batch {}",batch+1);
+        // Repeat the complete arithmetic probe in each realm; run every invalid
+        // source once. Every accepted/faulting program still executes twice.
+        let invalid=if batch==0 {cmp::INVALID}else{&[]};
+        service_language_cases(&mut s,&exec,&auth,&label,cmp::PROBE,0,cases,invalid);
+        let (_,account)=s.kernel.compiler_candidate_account().unwrap();
+        let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
+        assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,256<<20);
+        assert_eq!(usage.transient_used,0);assert!(s.jobs.iter().all(Option::is_none));
+        eprintln!("{label}: receipts preserved, transients refunded, default profile unchanged: {usage:?}");
+        previous_realm=Some(identity);
+        drop(s); // Destroy the completed test realm before constructing the next.
+    }
+    eprintln!("TC133: all real ABI-2 division/remainder cases and source rejections passed");
 }

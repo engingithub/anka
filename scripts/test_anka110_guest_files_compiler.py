@@ -5,6 +5,7 @@ from pathlib import Path
 import test_anka110_subscript as sub
 import test_anka110_compiler_comments as comments
 import re
+import struct
 ROOT=Path(__file__).resolve().parents[1]
 class GuestFilesCompiler(sub.SubscriptChecks):
     @classmethod
@@ -64,6 +65,30 @@ class GuestFilesCompiler(sub.SubscriptChecks):
 
     def test_guest_file_intrinsics_refuse_raw_profile(self):
         self.assertNotEqual(self.compile('int main(){anka_file_ref(0,0);return 0;}','raw')[0],0)
+
+    def test_unbound_service_probes_emit_file_traps_in_both_profiles(self):
+        source=(ROOT/'src/anka64/os/compiler_retry/service/tests.rs').read_text()
+        block=re.search(r'const GF130_UNBOUND_CASES:[^=]*=&\[(.*?)\n\];',source,re.S)
+        self.assertIsNotNone(block)
+        cases=re.findall(r'b"([^"\n]+)"',block.group(1))
+        self.assertEqual(len(cases),3)
+        for src,number in zip(cases,(26,27,28)):
+            for profile in ('protected','abi2'):
+                status,code=self.compile(src,profile)
+                self.assertEqual(status,0,(profile,src))
+                words=[w[0] for w in struct.iter_unpack('<I',code)]
+                traps=[i for i,w in enumerate(words) if w>>26==57]
+                self.assertEqual(len(traps),1,(profile,src))
+                prefix=[w for w in words[:traps[0]] if w>>26!=63]
+                if number in (26,27):
+                    # Intrinsics set R0 immediately before the trap.
+                    self.assertEqual(prefix[-1],(22<<26)|number)
+                else:
+                    # Generic syscall evaluates its number into R4, stores it
+                    # in a scalar local, then reloads R0 before the trap.
+                    self.assertIn((22<<26)|(4<<22)|number,prefix)
+                    self.assertTrue(any(w>>26==42 and (w>>22)&15==0 for w in prefix))
+        # These are parser/emitter checks, not evidence of Fabric execution.
 # Reuse setup/helpers without rerunning inherited cases.
 for name in list(unittest.defaultTestLoader.getTestCaseNames(sub.SubscriptChecks)):
     setattr(GuestFilesCompiler,name,None)

@@ -119,6 +119,23 @@ fn gf130_bounded_runner_dispatches_file_calls_only_with_exact_live_binding() {
     trap(&mut k,key,SYS_FILE_REF,0,None,None,0);assert!(!k.application_run_syscall_allowed(key.slot));
 }
 #[test]
+fn gf130_bounded_runner_faults_each_unbound_file_syscall() {
+    for n in [SYS_FILE_REF,SYS_FILE_IO,SYS_FILE_RESULT] {
+        let(mut k,key,_tmp,_)=machine();protect_runner_fixture(&mut k,key);
+        k.discard_all_guest_files();
+        assert!(k.guest_files.is_none() && k.guest_directories.is_none());
+        trap(&mut k,key,n,if n==SYS_FILE_IO {4}else{0},None,None,0);
+        assert!(k.processes[key.slot].core.protected_syscall_image().is_some());
+        assert!(!k.application_run_syscall_allowed(key.slot));
+        // Enter through the real dispatcher: calling handle_guest_file directly
+        // would bypass this gate and return null/-1 instead of terminating.
+        k.handle_syscall(key.slot);
+        assert_eq!(k.processes[key.slot].result,Some(ProcessResult::ProtectionFault));
+        assert_eq!(k.processes[key.slot].state,ProcessState::Zombie);
+        assert!(k.byte_output.is_empty());
+    }
+}
+#[test]
 fn gf130_reference_requires_kind_exact_owner_and_cannot_be_dereferenced() {
     let(mut k,key,_tmp,_)=machine();let scope=reference(&mut k,key,0,None).unwrap();
     let c=&k.processes[key.slot].core;

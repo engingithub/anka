@@ -1,0 +1,510 @@
+// TC133 checked CPU DIV/REM refinement. Every hostile assertion must be explicitly disproved.
+import "anka110_cpu_division_core.kleis"
+
+example "CPU DIV value 0" {
+    assert(¬(sem_div(dm_u(7),dm_u(3))=dm_u(2)))
+}
+
+example "CPU REM value 0" {
+    assert(¬(sem_rem(dm_u(7),dm_u(3))=dm_u(1)))
+}
+
+example "compiler contract quotient refinement 0" {
+    assert(¬(sem_div(dm_u(7),dm_u(3))=dm_quotient(dm_u(7),dm_u(3))))
+}
+
+example "compiler contract remainder refinement 0" {
+    assert(¬(sem_rem(dm_u(7),dm_u(3))=dm_remainder(dm_u(7),dm_u(3))))
+}
+
+example "CPU DIV value 1" {
+    assert(¬(sem_div(bvnot(dm_u(6)),dm_u(3))=bvnot(dm_u(1))))
+}
+
+example "CPU REM value 1" {
+    assert(¬(sem_rem(bvnot(dm_u(6)),dm_u(3))=bvnot(dm_u(0))))
+}
+
+example "compiler contract quotient refinement 1" {
+    assert(¬(sem_div(bvnot(dm_u(6)),dm_u(3))=dm_quotient(bvnot(dm_u(6)),dm_u(3))))
+}
+
+example "compiler contract remainder refinement 1" {
+    assert(¬(sem_rem(bvnot(dm_u(6)),dm_u(3))=dm_remainder(bvnot(dm_u(6)),dm_u(3))))
+}
+
+example "CPU DIV value 2" {
+    assert(¬(sem_div(dm_u(7),bvnot(dm_u(2)))=bvnot(dm_u(1))))
+}
+
+example "CPU REM value 2" {
+    assert(¬(sem_rem(dm_u(7),bvnot(dm_u(2)))=dm_u(1)))
+}
+
+example "compiler contract quotient refinement 2" {
+    assert(¬(sem_div(dm_u(7),bvnot(dm_u(2)))=dm_quotient(dm_u(7),bvnot(dm_u(2)))))
+}
+
+example "compiler contract remainder refinement 2" {
+    assert(¬(sem_rem(dm_u(7),bvnot(dm_u(2)))=dm_remainder(dm_u(7),bvnot(dm_u(2)))))
+}
+
+example "CPU DIV value 3" {
+    assert(¬(sem_div(bvnot(dm_u(6)),bvnot(dm_u(2)))=dm_u(2)))
+}
+
+example "CPU REM value 3" {
+    assert(¬(sem_rem(bvnot(dm_u(6)),bvnot(dm_u(2)))=bvnot(dm_u(0))))
+}
+
+example "compiler contract quotient refinement 3" {
+    assert(¬(sem_div(bvnot(dm_u(6)),bvnot(dm_u(2)))=dm_quotient(bvnot(dm_u(6)),bvnot(dm_u(2)))))
+}
+
+example "compiler contract remainder refinement 3" {
+    assert(¬(sem_rem(bvnot(dm_u(6)),bvnot(dm_u(2)))=dm_remainder(bvnot(dm_u(6)),bvnot(dm_u(2)))))
+}
+
+example "CPU DIV value 4" {
+    assert(¬(sem_div(bvnot(dm_u(0)),dm_u(2))=dm_u(0)))
+}
+
+example "CPU REM value 4" {
+    assert(¬(sem_rem(bvnot(dm_u(0)),dm_u(2))=bvnot(dm_u(0))))
+}
+
+example "compiler contract quotient refinement 4" {
+    assert(¬(sem_div(bvnot(dm_u(0)),dm_u(2))=dm_quotient(bvnot(dm_u(0)),dm_u(2))))
+}
+
+example "compiler contract remainder refinement 4" {
+    assert(¬(sem_rem(bvnot(dm_u(0)),dm_u(2))=dm_remainder(bvnot(dm_u(0)),dm_u(2))))
+}
+
+example "CPU DIV value 5" {
+    assert(¬(sem_div(dm_u(0),dm_u(1))=dm_u(0)))
+}
+
+example "CPU REM value 5" {
+    assert(¬(sem_rem(dm_u(0),dm_u(1))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 5" {
+    assert(¬(sem_div(dm_u(0),dm_u(1))=dm_quotient(dm_u(0),dm_u(1))))
+}
+
+example "compiler contract remainder refinement 5" {
+    assert(¬(sem_rem(dm_u(0),dm_u(1))=dm_remainder(dm_u(0),dm_u(1))))
+}
+
+example "CPU DIV value 6" {
+    assert(¬(sem_div(dm_u(0),bvnot(dm_u(0)))=dm_u(0)))
+}
+
+example "CPU REM value 6" {
+    assert(¬(sem_rem(dm_u(0),bvnot(dm_u(0)))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 6" {
+    assert(¬(sem_div(dm_u(0),bvnot(dm_u(0)))=dm_quotient(dm_u(0),bvnot(dm_u(0)))))
+}
+
+example "compiler contract remainder refinement 6" {
+    assert(¬(sem_rem(dm_u(0),bvnot(dm_u(0)))=dm_remainder(dm_u(0),bvnot(dm_u(0)))))
+}
+
+example "CPU DIV value 7" {
+    assert(¬(sem_div(dm_u(1),dm_u(1))=dm_u(1)))
+}
+
+example "CPU REM value 7" {
+    assert(¬(sem_rem(dm_u(1),dm_u(1))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 7" {
+    assert(¬(sem_div(dm_u(1),dm_u(1))=dm_quotient(dm_u(1),dm_u(1))))
+}
+
+example "compiler contract remainder refinement 7" {
+    assert(¬(sem_rem(dm_u(1),dm_u(1))=dm_remainder(dm_u(1),dm_u(1))))
+}
+
+example "CPU DIV value 8" {
+    assert(¬(sem_div(bvnot(dm_u(0)),bvnot(dm_u(0)))=dm_u(1)))
+}
+
+example "CPU REM value 8" {
+    assert(¬(sem_rem(bvnot(dm_u(0)),bvnot(dm_u(0)))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 8" {
+    assert(¬(sem_div(bvnot(dm_u(0)),bvnot(dm_u(0)))=dm_quotient(bvnot(dm_u(0)),bvnot(dm_u(0)))))
+}
+
+example "compiler contract remainder refinement 8" {
+    assert(¬(sem_rem(bvnot(dm_u(0)),bvnot(dm_u(0)))=dm_remainder(bvnot(dm_u(0)),bvnot(dm_u(0)))))
+}
+
+example "CPU DIV value 9" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),dm_u(1))=bvnot(dm_u(9223372036854775807))))
+}
+
+example "CPU REM value 9" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),dm_u(1))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 9" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),dm_u(1))=dm_quotient(bvnot(dm_u(9223372036854775807)),dm_u(1))))
+}
+
+example "compiler contract remainder refinement 9" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),dm_u(1))=dm_remainder(bvnot(dm_u(9223372036854775807)),dm_u(1))))
+}
+
+example "CPU DIV value 10" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(9223372036854775807)))=dm_u(1)))
+}
+
+example "CPU REM value 10" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(9223372036854775807)))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 10" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(9223372036854775807)))=dm_quotient(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(9223372036854775807)))))
+}
+
+example "compiler contract remainder refinement 10" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(9223372036854775807)))=dm_remainder(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(9223372036854775807)))))
+}
+
+example "CPU DIV value 11" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),dm_u(9223372036854775807))=bvnot(dm_u(0))))
+}
+
+example "CPU REM value 11" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),dm_u(9223372036854775807))=bvnot(dm_u(0))))
+}
+
+example "compiler contract quotient refinement 11" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),dm_u(9223372036854775807))=dm_quotient(bvnot(dm_u(9223372036854775807)),dm_u(9223372036854775807))))
+}
+
+example "compiler contract remainder refinement 11" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),dm_u(9223372036854775807))=dm_remainder(bvnot(dm_u(9223372036854775807)),dm_u(9223372036854775807))))
+}
+
+example "CPU DIV value 12" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),dm_u(2))=bvnot(dm_u(4611686018427387903))))
+}
+
+example "CPU REM value 12" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),dm_u(2))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 12" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),dm_u(2))=dm_quotient(bvnot(dm_u(9223372036854775807)),dm_u(2))))
+}
+
+example "compiler contract remainder refinement 12" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),dm_u(2))=dm_remainder(bvnot(dm_u(9223372036854775807)),dm_u(2))))
+}
+
+example "CPU DIV value 13" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(1)))=dm_u(4611686018427387904)))
+}
+
+example "CPU REM value 13" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(1)))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 13" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(1)))=dm_quotient(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(1)))))
+}
+
+example "compiler contract remainder refinement 13" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(1)))=dm_remainder(bvnot(dm_u(9223372036854775807)),bvnot(dm_u(1)))))
+}
+
+example "CPU DIV value 14" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775806)),bvnot(dm_u(0)))=dm_u(9223372036854775807)))
+}
+
+example "CPU REM value 14" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775806)),bvnot(dm_u(0)))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 14" {
+    assert(¬(sem_div(bvnot(dm_u(9223372036854775806)),bvnot(dm_u(0)))=dm_quotient(bvnot(dm_u(9223372036854775806)),bvnot(dm_u(0)))))
+}
+
+example "compiler contract remainder refinement 14" {
+    assert(¬(sem_rem(bvnot(dm_u(9223372036854775806)),bvnot(dm_u(0)))=dm_remainder(bvnot(dm_u(9223372036854775806)),bvnot(dm_u(0)))))
+}
+
+example "CPU DIV value 15" {
+    assert(¬(sem_div(dm_u(9223372036854775807),dm_u(1))=dm_u(9223372036854775807)))
+}
+
+example "CPU REM value 15" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),dm_u(1))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 15" {
+    assert(¬(sem_div(dm_u(9223372036854775807),dm_u(1))=dm_quotient(dm_u(9223372036854775807),dm_u(1))))
+}
+
+example "compiler contract remainder refinement 15" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),dm_u(1))=dm_remainder(dm_u(9223372036854775807),dm_u(1))))
+}
+
+example "CPU DIV value 16" {
+    assert(¬(sem_div(dm_u(9223372036854775807),bvnot(dm_u(0)))=bvnot(dm_u(9223372036854775806))))
+}
+
+example "CPU REM value 16" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),bvnot(dm_u(0)))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 16" {
+    assert(¬(sem_div(dm_u(9223372036854775807),bvnot(dm_u(0)))=dm_quotient(dm_u(9223372036854775807),bvnot(dm_u(0)))))
+}
+
+example "compiler contract remainder refinement 16" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),bvnot(dm_u(0)))=dm_remainder(dm_u(9223372036854775807),bvnot(dm_u(0)))))
+}
+
+example "CPU DIV value 17" {
+    assert(¬(sem_div(dm_u(9223372036854775807),bvnot(dm_u(9223372036854775807)))=dm_u(0)))
+}
+
+example "CPU REM value 17" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),bvnot(dm_u(9223372036854775807)))=dm_u(9223372036854775807)))
+}
+
+example "compiler contract quotient refinement 17" {
+    assert(¬(sem_div(dm_u(9223372036854775807),bvnot(dm_u(9223372036854775807)))=dm_quotient(dm_u(9223372036854775807),bvnot(dm_u(9223372036854775807)))))
+}
+
+example "compiler contract remainder refinement 17" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),bvnot(dm_u(9223372036854775807)))=dm_remainder(dm_u(9223372036854775807),bvnot(dm_u(9223372036854775807)))))
+}
+
+example "CPU DIV value 18" {
+    assert(¬(sem_div(dm_u(9223372036854775807),dm_u(2))=dm_u(4611686018427387903)))
+}
+
+example "CPU REM value 18" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),dm_u(2))=dm_u(1)))
+}
+
+example "compiler contract quotient refinement 18" {
+    assert(¬(sem_div(dm_u(9223372036854775807),dm_u(2))=dm_quotient(dm_u(9223372036854775807),dm_u(2))))
+}
+
+example "compiler contract remainder refinement 18" {
+    assert(¬(sem_rem(dm_u(9223372036854775807),dm_u(2))=dm_remainder(dm_u(9223372036854775807),dm_u(2))))
+}
+
+example "CPU DIV value 19" {
+    assert(¬(sem_div(dm_u(255),dm_u(10))=dm_u(25)))
+}
+
+example "CPU REM value 19" {
+    assert(¬(sem_rem(dm_u(255),dm_u(10))=dm_u(5)))
+}
+
+example "compiler contract quotient refinement 19" {
+    assert(¬(sem_div(dm_u(255),dm_u(10))=dm_quotient(dm_u(255),dm_u(10))))
+}
+
+example "compiler contract remainder refinement 19" {
+    assert(¬(sem_rem(dm_u(255),dm_u(10))=dm_remainder(dm_u(255),dm_u(10))))
+}
+
+example "CPU DIV value 20" {
+    assert(¬(sem_div(dm_u(1000000000),dm_u(10))=dm_u(100000000)))
+}
+
+example "CPU REM value 20" {
+    assert(¬(sem_rem(dm_u(1000000000),dm_u(10))=dm_u(0)))
+}
+
+example "compiler contract quotient refinement 20" {
+    assert(¬(sem_div(dm_u(1000000000),dm_u(10))=dm_quotient(dm_u(1000000000),dm_u(10))))
+}
+
+example "compiler contract remainder refinement 20" {
+    assert(¬(sem_rem(dm_u(1000000000),dm_u(10))=dm_remainder(dm_u(1000000000),dm_u(10))))
+}
+
+example "arithmetic domains agree" {
+    assert(¬(∀ a : BitVec64 . ∀ b : BitVec64 . checked_division_defined(a,b)=dm_defined(a,b)))
+}
+
+example "opcode 12 canonical" {
+    assert(¬(cd_encoding(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(0))))
+}
+
+example "opcode 12 zero divisor" {
+    assert(¬(∀ a : BitVec64 . cd_status(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_no(),a,dm_u(0))=dm_u(2)))
+}
+
+example "opcode 12 MIN overflow" {
+    assert(¬(cd_status(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_no(),bvnot(dm_u(9223372036854775807)),bvnot(dm_u(0)))=dm_u(3)))
+}
+
+example "opcode 12 tagged left precedes arithmetic" {
+    assert(¬(cd_status(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_yes(),sc_no(),dm_u(7),dm_u(0))=dm_u(5)))
+}
+
+example "opcode 12 tagged right" {
+    assert(¬(cd_status(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_yes(),dm_u(7),dm_u(3))=dm_u(5)))
+}
+
+example "opcode 12 valid domain gives result" {
+    assert(¬(∀ a : BitVec64 . ∀ b : BitVec64 . checked_division_defined(a,b) → cd_status(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_no(),a,b)=dm_u(1)))
+}
+
+example "opcode 12 reserved bits 1" {
+    assert(¬(¬cd_encoding(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(1))))
+}
+
+example "opcode 12 reserved bits 8192" {
+    assert(¬(¬cd_encoding(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(8192))))
+}
+
+example "opcode 12 reserved bits 16383" {
+    assert(¬(¬cd_encoding(dm_u(12),dm_u(4),dm_u(5),dm_u(4),dm_u(16383))))
+}
+
+example "opcode 12 all register fields" {
+    assert(¬(∀ d : BitVec64 . ∀ s : BitVec64 . ∀ t : BitVec64 . cd_encoding(dm_u(12),d,s,t,dm_u(0))=(bvult(d,dm_u(16)) ∧ bvult(s,dm_u(16)) ∧ bvult(t,dm_u(16)))))
+}
+
+example "opcode 13 canonical" {
+    assert(¬(cd_encoding(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(0))))
+}
+
+example "opcode 13 zero divisor" {
+    assert(¬(∀ a : BitVec64 . cd_status(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_no(),a,dm_u(0))=dm_u(2)))
+}
+
+example "opcode 13 MIN overflow" {
+    assert(¬(cd_status(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_no(),bvnot(dm_u(9223372036854775807)),bvnot(dm_u(0)))=dm_u(3)))
+}
+
+example "opcode 13 tagged left precedes arithmetic" {
+    assert(¬(cd_status(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_yes(),sc_no(),dm_u(7),dm_u(0))=dm_u(5)))
+}
+
+example "opcode 13 tagged right" {
+    assert(¬(cd_status(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_yes(),dm_u(7),dm_u(3))=dm_u(5)))
+}
+
+example "opcode 13 valid domain gives result" {
+    assert(¬(∀ a : BitVec64 . ∀ b : BitVec64 . checked_division_defined(a,b) → cd_status(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(0),sc_no(),sc_no(),a,b)=dm_u(1)))
+}
+
+example "opcode 13 reserved bits 1" {
+    assert(¬(¬cd_encoding(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(1))))
+}
+
+example "opcode 13 reserved bits 8192" {
+    assert(¬(¬cd_encoding(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(8192))))
+}
+
+example "opcode 13 reserved bits 16383" {
+    assert(¬(¬cd_encoding(dm_u(13),dm_u(4),dm_u(5),dm_u(4),dm_u(16383))))
+}
+
+example "opcode 13 all register fields" {
+    assert(¬(∀ d : BitVec64 . ∀ s : BitVec64 . ∀ t : BitVec64 . cd_encoding(dm_u(13),d,s,t,dm_u(0))=(bvult(d,dm_u(16)) ∧ bvult(s,dm_u(16)) ∧ bvult(t,dm_u(16)))))
+}
+
+example "nondivision opcode 0" {
+    assert(¬(¬cd_encoding(dm_u(0),dm_u(4),dm_u(5),dm_u(4),dm_u(0))))
+}
+
+example "nondivision opcode 11" {
+    assert(¬(¬cd_encoding(dm_u(11),dm_u(4),dm_u(5),dm_u(4),dm_u(0))))
+}
+
+example "nondivision opcode 14" {
+    assert(¬(¬cd_encoding(dm_u(14),dm_u(4),dm_u(5),dm_u(4),dm_u(0))))
+}
+
+example "nondivision opcode 63" {
+    assert(¬(¬cd_encoding(dm_u(63),dm_u(4),dm_u(5),dm_u(4),dm_u(0))))
+}
+
+example "fault destination atomicity" {
+    assert(¬(∀ old : BitVec64 . ∀ reg : BitVec64 . ∀ d : BitVec64 . ∀ status : BitVec64 . ∀ op : BitVec64 . ∀ a : BitVec64 . ∀ b : BitVec64 . status≠dm_u(1) → cd_word(old,reg,d,status,op,a,b)=old))
+}
+
+example "other registers preserved" {
+    assert(¬(∀ old : BitVec64 . ∀ reg : BitVec64 . ∀ d : BitVec64 . ∀ status : BitVec64 . ∀ op : BitVec64 . ∀ a : BitVec64 . ∀ b : BitVec64 . reg≠d → cd_word(old,reg,d,status,op,a,b)=old))
+}
+
+example "fault PC precise" {
+    assert(¬(∀ pc : BitVec64 . ∀ status : BitVec64 . status≠dm_u(1) → cd_pc(pc,status)=pc))
+}
+
+example "success PC advances one instruction" {
+    assert(¬(∀ pc : BitVec64 . cd_pc(pc,dm_u(1))=bvadd(pc,dm_u(4))))
+}
+
+example "flags unchanged" {
+    assert(¬(∀ flags : BitVec64 . cd_flags(flags)=flags))
+}
+
+example "memory unchanged" {
+    assert(¬(∀ memory : BitVec64 . cd_memory(memory)=memory))
+}
+
+example "fault destination kind retained" {
+    assert(¬(∀ kind : BitVec64 . ∀ status : BitVec64 . status≠dm_u(1) → cd_kind((kind≠dm_u(0)),sc_yes(),status)=(kind≠dm_u(0))))
+}
+
+example "success clears destination kind" {
+    assert(¬(∀ kind : BitVec64 . cd_kind((kind≠dm_u(0)),sc_yes(),dm_u(1))=sc_no()))
+}
+
+example "unrelated kind retained" {
+    assert(¬(∀ kind : BitVec64 . ∀ status : BitVec64 . cd_kind((kind≠dm_u(0)),sc_no(),status)=(kind≠dm_u(0))))
+}
+
+example "destination aliases numerator snapshot" {
+    assert(¬(cd_word(dm_u(7),dm_u(4),dm_u(4),dm_u(1),dm_u(12),dm_u(7),dm_u(3))=dm_u(2)))
+}
+
+example "destination aliases divisor snapshot" {
+    assert(¬(cd_word(dm_u(3),dm_u(4),dm_u(4),dm_u(1),dm_u(13),dm_u(7),dm_u(3))=dm_u(1)))
+}
+
+example "future divider retirement true,false,true,false" {
+    assert(¬(cd_retire(sc_yes(),sc_no(),sc_yes(),sc_no())=sc_no()))
+}
+
+example "future divider retirement true,true,false,false" {
+    assert(¬(cd_retire(sc_yes(),sc_yes(),sc_no(),sc_no())=sc_no()))
+}
+
+example "future divider retirement true,true,true,true" {
+    assert(¬(cd_retire(sc_yes(),sc_yes(),sc_yes(),sc_yes())=sc_no()))
+}
+
+example "future divider retirement false,true,true,false" {
+    assert(¬(cd_retire(sc_no(),sc_yes(),sc_yes(),sc_no())=sc_no()))
+}
+
+example "future divider retirement true,true,true,false" {
+    assert(¬(cd_retire(sc_yes(),sc_yes(),sc_yes(),sc_no())=sc_yes()))
+}
+
+example "future divider cancellation always denies" {
+    assert(¬(∀ issued : BitVec64 . ∀ ready : BitVec64 . ∀ context : BitVec64 . cd_retire((issued≠dm_u(0)),(ready≠dm_u(0)),(context≠dm_u(0)),sc_yes())=sc_no()))
+}
+
+example "future divider busy never retires" {
+    assert(¬(∀ issued : BitVec64 . ∀ context : BitVec64 . ∀ cancelled : BitVec64 . cd_retire((issued≠dm_u(0)),sc_no(),(context≠dm_u(0)),(cancelled≠dm_u(0)))=sc_no()))
+}

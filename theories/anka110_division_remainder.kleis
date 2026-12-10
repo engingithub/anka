@@ -1,0 +1,902 @@
+// TC133 paired positive witnesses; concrete arithmetic and selected quantified laws.
+import "anka110_division_remainder_core.kleis"
+
+example "TC133-1: 7 divided by 3" {
+    assert(dm_quotient(dm_u(7),dm_u(3))=dm_u(2))
+}
+
+example "TC133-2: 7 remainder 3" {
+    assert(dm_remainder(dm_u(7),dm_u(3))=dm_u(1))
+}
+
+example "TC133-3: 7 by 3 identity magnitude and sign" {
+    assert(dm_defined(dm_u(7),dm_u(3)) ∧ bvadd(bvmul(dm_quotient(dm_u(7),dm_u(3)),dm_u(3)),dm_remainder(dm_u(7),dm_u(3)))=dm_u(7) ∧ bvult(dm_magnitude(dm_remainder(dm_u(7),dm_u(3))),dm_magnitude(dm_u(3))) ∧ (dm_remainder(dm_u(7),dm_u(3))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(7),dm_u(3)))=dm_negative(dm_u(7))))
+}
+
+example "TC133-4: 7 divided by -3" {
+    assert(dm_quotient(dm_u(7),neg_word(dm_u(3)))=neg_word(dm_u(2)))
+}
+
+example "TC133-5: 7 remainder -3" {
+    assert(dm_remainder(dm_u(7),neg_word(dm_u(3)))=dm_u(1))
+}
+
+example "TC133-6: 7 by -3 identity magnitude and sign" {
+    assert(dm_defined(dm_u(7),neg_word(dm_u(3))) ∧ bvadd(bvmul(dm_quotient(dm_u(7),neg_word(dm_u(3))),neg_word(dm_u(3))),dm_remainder(dm_u(7),neg_word(dm_u(3))))=dm_u(7) ∧ bvult(dm_magnitude(dm_remainder(dm_u(7),neg_word(dm_u(3)))),dm_magnitude(neg_word(dm_u(3)))) ∧ (dm_remainder(dm_u(7),neg_word(dm_u(3)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(7),neg_word(dm_u(3))))=dm_negative(dm_u(7))))
+}
+
+example "TC133-7: -7 divided by 3" {
+    assert(dm_quotient(neg_word(dm_u(7)),dm_u(3))=neg_word(dm_u(2)))
+}
+
+example "TC133-8: -7 remainder 3" {
+    assert(dm_remainder(neg_word(dm_u(7)),dm_u(3))=neg_word(dm_u(1)))
+}
+
+example "TC133-9: -7 by 3 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(7)),dm_u(3)) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(7)),dm_u(3)),dm_u(3)),dm_remainder(neg_word(dm_u(7)),dm_u(3)))=neg_word(dm_u(7)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(7)),dm_u(3))),dm_magnitude(dm_u(3))) ∧ (dm_remainder(neg_word(dm_u(7)),dm_u(3))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(7)),dm_u(3)))=dm_negative(neg_word(dm_u(7)))))
+}
+
+example "TC133-10: -7 divided by -3" {
+    assert(dm_quotient(neg_word(dm_u(7)),neg_word(dm_u(3)))=dm_u(2))
+}
+
+example "TC133-11: -7 remainder -3" {
+    assert(dm_remainder(neg_word(dm_u(7)),neg_word(dm_u(3)))=neg_word(dm_u(1)))
+}
+
+example "TC133-12: -7 by -3 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(7)),neg_word(dm_u(3))) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(7)),neg_word(dm_u(3))),neg_word(dm_u(3))),dm_remainder(neg_word(dm_u(7)),neg_word(dm_u(3))))=neg_word(dm_u(7)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(7)),neg_word(dm_u(3)))),dm_magnitude(neg_word(dm_u(3)))) ∧ (dm_remainder(neg_word(dm_u(7)),neg_word(dm_u(3)))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(7)),neg_word(dm_u(3))))=dm_negative(neg_word(dm_u(7)))))
+}
+
+example "TC133-13: 6 divided by 3" {
+    assert(dm_quotient(dm_u(6),dm_u(3))=dm_u(2))
+}
+
+example "TC133-14: 6 remainder 3" {
+    assert(dm_remainder(dm_u(6),dm_u(3))=dm_u(0))
+}
+
+example "TC133-15: 6 by 3 identity magnitude and sign" {
+    assert(dm_defined(dm_u(6),dm_u(3)) ∧ bvadd(bvmul(dm_quotient(dm_u(6),dm_u(3)),dm_u(3)),dm_remainder(dm_u(6),dm_u(3)))=dm_u(6) ∧ bvult(dm_magnitude(dm_remainder(dm_u(6),dm_u(3))),dm_magnitude(dm_u(3))) ∧ (dm_remainder(dm_u(6),dm_u(3))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(6),dm_u(3)))=dm_negative(dm_u(6))))
+}
+
+example "TC133-16: 6 divided by -3" {
+    assert(dm_quotient(dm_u(6),neg_word(dm_u(3)))=neg_word(dm_u(2)))
+}
+
+example "TC133-17: 6 remainder -3" {
+    assert(dm_remainder(dm_u(6),neg_word(dm_u(3)))=dm_u(0))
+}
+
+example "TC133-18: 6 by -3 identity magnitude and sign" {
+    assert(dm_defined(dm_u(6),neg_word(dm_u(3))) ∧ bvadd(bvmul(dm_quotient(dm_u(6),neg_word(dm_u(3))),neg_word(dm_u(3))),dm_remainder(dm_u(6),neg_word(dm_u(3))))=dm_u(6) ∧ bvult(dm_magnitude(dm_remainder(dm_u(6),neg_word(dm_u(3)))),dm_magnitude(neg_word(dm_u(3)))) ∧ (dm_remainder(dm_u(6),neg_word(dm_u(3)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(6),neg_word(dm_u(3))))=dm_negative(dm_u(6))))
+}
+
+example "TC133-19: -6 divided by 3" {
+    assert(dm_quotient(neg_word(dm_u(6)),dm_u(3))=neg_word(dm_u(2)))
+}
+
+example "TC133-20: -6 remainder 3" {
+    assert(dm_remainder(neg_word(dm_u(6)),dm_u(3))=dm_u(0))
+}
+
+example "TC133-21: -6 by 3 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(6)),dm_u(3)) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(6)),dm_u(3)),dm_u(3)),dm_remainder(neg_word(dm_u(6)),dm_u(3)))=neg_word(dm_u(6)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(6)),dm_u(3))),dm_magnitude(dm_u(3))) ∧ (dm_remainder(neg_word(dm_u(6)),dm_u(3))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(6)),dm_u(3)))=dm_negative(neg_word(dm_u(6)))))
+}
+
+example "TC133-22: -6 divided by -3" {
+    assert(dm_quotient(neg_word(dm_u(6)),neg_word(dm_u(3)))=dm_u(2))
+}
+
+example "TC133-23: -6 remainder -3" {
+    assert(dm_remainder(neg_word(dm_u(6)),neg_word(dm_u(3)))=dm_u(0))
+}
+
+example "TC133-24: -6 by -3 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(6)),neg_word(dm_u(3))) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(6)),neg_word(dm_u(3))),neg_word(dm_u(3))),dm_remainder(neg_word(dm_u(6)),neg_word(dm_u(3))))=neg_word(dm_u(6)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(6)),neg_word(dm_u(3)))),dm_magnitude(neg_word(dm_u(3)))) ∧ (dm_remainder(neg_word(dm_u(6)),neg_word(dm_u(3)))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(6)),neg_word(dm_u(3))))=dm_negative(neg_word(dm_u(6)))))
+}
+
+example "TC133-25: 1 divided by 2" {
+    assert(dm_quotient(dm_u(1),dm_u(2))=dm_u(0))
+}
+
+example "TC133-26: 1 remainder 2" {
+    assert(dm_remainder(dm_u(1),dm_u(2))=dm_u(1))
+}
+
+example "TC133-27: 1 by 2 identity magnitude and sign" {
+    assert(dm_defined(dm_u(1),dm_u(2)) ∧ bvadd(bvmul(dm_quotient(dm_u(1),dm_u(2)),dm_u(2)),dm_remainder(dm_u(1),dm_u(2)))=dm_u(1) ∧ bvult(dm_magnitude(dm_remainder(dm_u(1),dm_u(2))),dm_magnitude(dm_u(2))) ∧ (dm_remainder(dm_u(1),dm_u(2))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(1),dm_u(2)))=dm_negative(dm_u(1))))
+}
+
+example "TC133-28: -1 divided by 2" {
+    assert(dm_quotient(neg_word(dm_u(1)),dm_u(2))=dm_u(0))
+}
+
+example "TC133-29: -1 remainder 2" {
+    assert(dm_remainder(neg_word(dm_u(1)),dm_u(2))=neg_word(dm_u(1)))
+}
+
+example "TC133-30: -1 by 2 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(1)),dm_u(2)) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(1)),dm_u(2)),dm_u(2)),dm_remainder(neg_word(dm_u(1)),dm_u(2)))=neg_word(dm_u(1)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(1)),dm_u(2))),dm_magnitude(dm_u(2))) ∧ (dm_remainder(neg_word(dm_u(1)),dm_u(2))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(1)),dm_u(2)))=dm_negative(neg_word(dm_u(1)))))
+}
+
+example "TC133-31: 1 divided by -2" {
+    assert(dm_quotient(dm_u(1),neg_word(dm_u(2)))=dm_u(0))
+}
+
+example "TC133-32: 1 remainder -2" {
+    assert(dm_remainder(dm_u(1),neg_word(dm_u(2)))=dm_u(1))
+}
+
+example "TC133-33: 1 by -2 identity magnitude and sign" {
+    assert(dm_defined(dm_u(1),neg_word(dm_u(2))) ∧ bvadd(bvmul(dm_quotient(dm_u(1),neg_word(dm_u(2))),neg_word(dm_u(2))),dm_remainder(dm_u(1),neg_word(dm_u(2))))=dm_u(1) ∧ bvult(dm_magnitude(dm_remainder(dm_u(1),neg_word(dm_u(2)))),dm_magnitude(neg_word(dm_u(2)))) ∧ (dm_remainder(dm_u(1),neg_word(dm_u(2)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(1),neg_word(dm_u(2))))=dm_negative(dm_u(1))))
+}
+
+example "TC133-34: -1 divided by -2" {
+    assert(dm_quotient(neg_word(dm_u(1)),neg_word(dm_u(2)))=dm_u(0))
+}
+
+example "TC133-35: -1 remainder -2" {
+    assert(dm_remainder(neg_word(dm_u(1)),neg_word(dm_u(2)))=neg_word(dm_u(1)))
+}
+
+example "TC133-36: -1 by -2 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(1)),neg_word(dm_u(2))) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(1)),neg_word(dm_u(2))),neg_word(dm_u(2))),dm_remainder(neg_word(dm_u(1)),neg_word(dm_u(2))))=neg_word(dm_u(1)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(1)),neg_word(dm_u(2)))),dm_magnitude(neg_word(dm_u(2)))) ∧ (dm_remainder(neg_word(dm_u(1)),neg_word(dm_u(2)))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(1)),neg_word(dm_u(2))))=dm_negative(neg_word(dm_u(1)))))
+}
+
+example "TC133-37: 0 divided by 1" {
+    assert(dm_quotient(dm_u(0),dm_u(1))=dm_u(0))
+}
+
+example "TC133-38: 0 remainder 1" {
+    assert(dm_remainder(dm_u(0),dm_u(1))=dm_u(0))
+}
+
+example "TC133-39: 0 by 1 identity magnitude and sign" {
+    assert(dm_defined(dm_u(0),dm_u(1)) ∧ bvadd(bvmul(dm_quotient(dm_u(0),dm_u(1)),dm_u(1)),dm_remainder(dm_u(0),dm_u(1)))=dm_u(0) ∧ bvult(dm_magnitude(dm_remainder(dm_u(0),dm_u(1))),dm_magnitude(dm_u(1))) ∧ (dm_remainder(dm_u(0),dm_u(1))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(0),dm_u(1)))=dm_negative(dm_u(0))))
+}
+
+example "TC133-40: 0 divided by -1" {
+    assert(dm_quotient(dm_u(0),neg_word(dm_u(1)))=dm_u(0))
+}
+
+example "TC133-41: 0 remainder -1" {
+    assert(dm_remainder(dm_u(0),neg_word(dm_u(1)))=dm_u(0))
+}
+
+example "TC133-42: 0 by -1 identity magnitude and sign" {
+    assert(dm_defined(dm_u(0),neg_word(dm_u(1))) ∧ bvadd(bvmul(dm_quotient(dm_u(0),neg_word(dm_u(1))),neg_word(dm_u(1))),dm_remainder(dm_u(0),neg_word(dm_u(1))))=dm_u(0) ∧ bvult(dm_magnitude(dm_remainder(dm_u(0),neg_word(dm_u(1)))),dm_magnitude(neg_word(dm_u(1)))) ∧ (dm_remainder(dm_u(0),neg_word(dm_u(1)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(0),neg_word(dm_u(1))))=dm_negative(dm_u(0))))
+}
+
+example "TC133-43: -9223372036854775808 divided by 1" {
+    assert(dm_quotient(dm_min(),dm_u(1))=dm_min())
+}
+
+example "TC133-44: -9223372036854775808 remainder 1" {
+    assert(dm_remainder(dm_min(),dm_u(1))=dm_u(0))
+}
+
+example "TC133-45: -9223372036854775808 by 1 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),dm_u(1)) ∧ bvadd(bvmul(dm_quotient(dm_min(),dm_u(1)),dm_u(1)),dm_remainder(dm_min(),dm_u(1)))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),dm_u(1))),dm_magnitude(dm_u(1))) ∧ (dm_remainder(dm_min(),dm_u(1))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),dm_u(1)))=dm_negative(dm_min())))
+}
+
+example "TC133-46: -9223372036854775808 divided by 2" {
+    assert(dm_quotient(dm_min(),dm_u(2))=neg_word(dm_u(4611686018427387904)))
+}
+
+example "TC133-47: -9223372036854775808 remainder 2" {
+    assert(dm_remainder(dm_min(),dm_u(2))=dm_u(0))
+}
+
+example "TC133-48: -9223372036854775808 by 2 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),dm_u(2)) ∧ bvadd(bvmul(dm_quotient(dm_min(),dm_u(2)),dm_u(2)),dm_remainder(dm_min(),dm_u(2)))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),dm_u(2))),dm_magnitude(dm_u(2))) ∧ (dm_remainder(dm_min(),dm_u(2))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),dm_u(2)))=dm_negative(dm_min())))
+}
+
+example "TC133-49: -9223372036854775808 divided by -2" {
+    assert(dm_quotient(dm_min(),neg_word(dm_u(2)))=dm_u(4611686018427387904))
+}
+
+example "TC133-50: -9223372036854775808 remainder -2" {
+    assert(dm_remainder(dm_min(),neg_word(dm_u(2)))=dm_u(0))
+}
+
+example "TC133-51: -9223372036854775808 by -2 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),neg_word(dm_u(2))) ∧ bvadd(bvmul(dm_quotient(dm_min(),neg_word(dm_u(2))),neg_word(dm_u(2))),dm_remainder(dm_min(),neg_word(dm_u(2))))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),neg_word(dm_u(2)))),dm_magnitude(neg_word(dm_u(2)))) ∧ (dm_remainder(dm_min(),neg_word(dm_u(2)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),neg_word(dm_u(2))))=dm_negative(dm_min())))
+}
+
+example "TC133-52: -9223372036854775808 divided by -9223372036854775808" {
+    assert(dm_quotient(dm_min(),dm_min())=dm_u(1))
+}
+
+example "TC133-53: -9223372036854775808 remainder -9223372036854775808" {
+    assert(dm_remainder(dm_min(),dm_min())=dm_u(0))
+}
+
+example "TC133-54: -9223372036854775808 by -9223372036854775808 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),dm_min()) ∧ bvadd(bvmul(dm_quotient(dm_min(),dm_min()),dm_min()),dm_remainder(dm_min(),dm_min()))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),dm_min())),dm_magnitude(dm_min())) ∧ (dm_remainder(dm_min(),dm_min())=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),dm_min()))=dm_negative(dm_min())))
+}
+
+example "TC133-55: 9223372036854775807 divided by 1" {
+    assert(dm_quotient(dm_u(9223372036854775807),dm_u(1))=dm_u(9223372036854775807))
+}
+
+example "TC133-56: 9223372036854775807 remainder 1" {
+    assert(dm_remainder(dm_u(9223372036854775807),dm_u(1))=dm_u(0))
+}
+
+example "TC133-57: 9223372036854775807 by 1 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775807),dm_u(1)) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775807),dm_u(1)),dm_u(1)),dm_remainder(dm_u(9223372036854775807),dm_u(1)))=dm_u(9223372036854775807) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775807),dm_u(1))),dm_magnitude(dm_u(1))) ∧ (dm_remainder(dm_u(9223372036854775807),dm_u(1))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775807),dm_u(1)))=dm_negative(dm_u(9223372036854775807))))
+}
+
+example "TC133-58: 9223372036854775807 divided by -1" {
+    assert(dm_quotient(dm_u(9223372036854775807),neg_word(dm_u(1)))=neg_word(dm_u(9223372036854775807)))
+}
+
+example "TC133-59: 9223372036854775807 remainder -1" {
+    assert(dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(1)))=dm_u(0))
+}
+
+example "TC133-60: 9223372036854775807 by -1 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775807),neg_word(dm_u(1))) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775807),neg_word(dm_u(1))),neg_word(dm_u(1))),dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(1))))=dm_u(9223372036854775807) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(1)))),dm_magnitude(neg_word(dm_u(1)))) ∧ (dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(1)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(1))))=dm_negative(dm_u(9223372036854775807))))
+}
+
+example "TC133-61: 9223372036854775807 divided by 2" {
+    assert(dm_quotient(dm_u(9223372036854775807),dm_u(2))=dm_u(4611686018427387903))
+}
+
+example "TC133-62: 9223372036854775807 remainder 2" {
+    assert(dm_remainder(dm_u(9223372036854775807),dm_u(2))=dm_u(1))
+}
+
+example "TC133-63: 9223372036854775807 by 2 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775807),dm_u(2)) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775807),dm_u(2)),dm_u(2)),dm_remainder(dm_u(9223372036854775807),dm_u(2)))=dm_u(9223372036854775807) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775807),dm_u(2))),dm_magnitude(dm_u(2))) ∧ (dm_remainder(dm_u(9223372036854775807),dm_u(2))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775807),dm_u(2)))=dm_negative(dm_u(9223372036854775807))))
+}
+
+example "TC133-64: 9223372036854775807 divided by -2" {
+    assert(dm_quotient(dm_u(9223372036854775807),neg_word(dm_u(2)))=neg_word(dm_u(4611686018427387903)))
+}
+
+example "TC133-65: 9223372036854775807 remainder -2" {
+    assert(dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(2)))=dm_u(1))
+}
+
+example "TC133-66: 9223372036854775807 by -2 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775807),neg_word(dm_u(2))) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775807),neg_word(dm_u(2))),neg_word(dm_u(2))),dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(2))))=dm_u(9223372036854775807) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(2)))),dm_magnitude(neg_word(dm_u(2)))) ∧ (dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(2)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775807),neg_word(dm_u(2))))=dm_negative(dm_u(9223372036854775807))))
+}
+
+example "TC133-67: 9223372036854775807 divided by -9223372036854775808" {
+    assert(dm_quotient(dm_u(9223372036854775807),dm_min())=dm_u(0))
+}
+
+example "TC133-68: 9223372036854775807 remainder -9223372036854775808" {
+    assert(dm_remainder(dm_u(9223372036854775807),dm_min())=dm_u(9223372036854775807))
+}
+
+example "TC133-69: 9223372036854775807 by -9223372036854775808 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775807),dm_min()) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775807),dm_min()),dm_min()),dm_remainder(dm_u(9223372036854775807),dm_min()))=dm_u(9223372036854775807) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775807),dm_min())),dm_magnitude(dm_min())) ∧ (dm_remainder(dm_u(9223372036854775807),dm_min())=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775807),dm_min()))=dm_negative(dm_u(9223372036854775807))))
+}
+
+example "TC133-70: -9223372036854775808 divided by 9223372036854775807" {
+    assert(dm_quotient(dm_min(),dm_u(9223372036854775807))=neg_word(dm_u(1)))
+}
+
+example "TC133-71: -9223372036854775808 remainder 9223372036854775807" {
+    assert(dm_remainder(dm_min(),dm_u(9223372036854775807))=neg_word(dm_u(1)))
+}
+
+example "TC133-72: -9223372036854775808 by 9223372036854775807 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),dm_u(9223372036854775807)) ∧ bvadd(bvmul(dm_quotient(dm_min(),dm_u(9223372036854775807)),dm_u(9223372036854775807)),dm_remainder(dm_min(),dm_u(9223372036854775807)))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),dm_u(9223372036854775807))),dm_magnitude(dm_u(9223372036854775807))) ∧ (dm_remainder(dm_min(),dm_u(9223372036854775807))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),dm_u(9223372036854775807)))=dm_negative(dm_min())))
+}
+
+example "TC133-73: -9223372036854775807 divided by -1" {
+    assert(dm_quotient(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1)))=dm_u(9223372036854775807))
+}
+
+example "TC133-74: -9223372036854775807 remainder -1" {
+    assert(dm_remainder(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1)))=dm_u(0))
+}
+
+example "TC133-75: -9223372036854775807 by -1 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1))) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1))),neg_word(dm_u(1))),dm_remainder(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1))))=neg_word(dm_u(9223372036854775807)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1)))),dm_magnitude(neg_word(dm_u(1)))) ∧ (dm_remainder(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1)))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(9223372036854775807)),neg_word(dm_u(1))))=dm_negative(neg_word(dm_u(9223372036854775807)))))
+}
+
+example "TC133-76: -9223372036854775808 divided by 3" {
+    assert(dm_quotient(dm_min(),dm_u(3))=neg_word(dm_u(3074457345618258602)))
+}
+
+example "TC133-77: -9223372036854775808 remainder 3" {
+    assert(dm_remainder(dm_min(),dm_u(3))=neg_word(dm_u(2)))
+}
+
+example "TC133-78: -9223372036854775808 by 3 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),dm_u(3)) ∧ bvadd(bvmul(dm_quotient(dm_min(),dm_u(3)),dm_u(3)),dm_remainder(dm_min(),dm_u(3)))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),dm_u(3))),dm_magnitude(dm_u(3))) ∧ (dm_remainder(dm_min(),dm_u(3))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),dm_u(3)))=dm_negative(dm_min())))
+}
+
+example "TC133-79: -9223372036854775808 divided by -3" {
+    assert(dm_quotient(dm_min(),neg_word(dm_u(3)))=dm_u(3074457345618258602))
+}
+
+example "TC133-80: -9223372036854775808 remainder -3" {
+    assert(dm_remainder(dm_min(),neg_word(dm_u(3)))=neg_word(dm_u(2)))
+}
+
+example "TC133-81: -9223372036854775808 by -3 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),neg_word(dm_u(3))) ∧ bvadd(bvmul(dm_quotient(dm_min(),neg_word(dm_u(3))),neg_word(dm_u(3))),dm_remainder(dm_min(),neg_word(dm_u(3))))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),neg_word(dm_u(3)))),dm_magnitude(neg_word(dm_u(3)))) ∧ (dm_remainder(dm_min(),neg_word(dm_u(3)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),neg_word(dm_u(3))))=dm_negative(dm_min())))
+}
+
+example "TC133-82: 9223372036854775807 divided by 10" {
+    assert(dm_quotient(dm_u(9223372036854775807),dm_u(10))=dm_u(922337203685477580))
+}
+
+example "TC133-83: 9223372036854775807 remainder 10" {
+    assert(dm_remainder(dm_u(9223372036854775807),dm_u(10))=dm_u(7))
+}
+
+example "TC133-84: 9223372036854775807 by 10 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775807),dm_u(10)) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775807),dm_u(10)),dm_u(10)),dm_remainder(dm_u(9223372036854775807),dm_u(10)))=dm_u(9223372036854775807) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775807),dm_u(10))),dm_magnitude(dm_u(10))) ∧ (dm_remainder(dm_u(9223372036854775807),dm_u(10))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775807),dm_u(10)))=dm_negative(dm_u(9223372036854775807))))
+}
+
+example "TC133-85: -9223372036854775808 divided by 10" {
+    assert(dm_quotient(dm_min(),dm_u(10))=neg_word(dm_u(922337203685477580)))
+}
+
+example "TC133-86: -9223372036854775808 remainder 10" {
+    assert(dm_remainder(dm_min(),dm_u(10))=neg_word(dm_u(8)))
+}
+
+example "TC133-87: -9223372036854775808 by 10 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),dm_u(10)) ∧ bvadd(bvmul(dm_quotient(dm_min(),dm_u(10)),dm_u(10)),dm_remainder(dm_min(),dm_u(10)))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),dm_u(10))),dm_magnitude(dm_u(10))) ∧ (dm_remainder(dm_min(),dm_u(10))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),dm_u(10)))=dm_negative(dm_min())))
+}
+
+example "TC133-88: -9223372036854775808 divided by -10" {
+    assert(dm_quotient(dm_min(),neg_word(dm_u(10)))=dm_u(922337203685477580))
+}
+
+example "TC133-89: -9223372036854775808 remainder -10" {
+    assert(dm_remainder(dm_min(),neg_word(dm_u(10)))=neg_word(dm_u(8)))
+}
+
+example "TC133-90: -9223372036854775808 by -10 identity magnitude and sign" {
+    assert(dm_defined(dm_min(),neg_word(dm_u(10))) ∧ bvadd(bvmul(dm_quotient(dm_min(),neg_word(dm_u(10))),neg_word(dm_u(10))),dm_remainder(dm_min(),neg_word(dm_u(10))))=dm_min() ∧ bvult(dm_magnitude(dm_remainder(dm_min(),neg_word(dm_u(10)))),dm_magnitude(neg_word(dm_u(10)))) ∧ (dm_remainder(dm_min(),neg_word(dm_u(10)))=dm_u(0) ∨ dm_negative(dm_remainder(dm_min(),neg_word(dm_u(10))))=dm_negative(dm_min())))
+}
+
+example "TC133-91: 255 divided by 10" {
+    assert(dm_quotient(dm_u(255),dm_u(10))=dm_u(25))
+}
+
+example "TC133-92: 255 remainder 10" {
+    assert(dm_remainder(dm_u(255),dm_u(10))=dm_u(5))
+}
+
+example "TC133-93: 255 by 10 identity magnitude and sign" {
+    assert(dm_defined(dm_u(255),dm_u(10)) ∧ bvadd(bvmul(dm_quotient(dm_u(255),dm_u(10)),dm_u(10)),dm_remainder(dm_u(255),dm_u(10)))=dm_u(255) ∧ bvult(dm_magnitude(dm_remainder(dm_u(255),dm_u(10))),dm_magnitude(dm_u(10))) ∧ (dm_remainder(dm_u(255),dm_u(10))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(255),dm_u(10)))=dm_negative(dm_u(255))))
+}
+
+example "TC133-94: -255 divided by 10" {
+    assert(dm_quotient(neg_word(dm_u(255)),dm_u(10))=neg_word(dm_u(25)))
+}
+
+example "TC133-95: -255 remainder 10" {
+    assert(dm_remainder(neg_word(dm_u(255)),dm_u(10))=neg_word(dm_u(5)))
+}
+
+example "TC133-96: -255 by 10 identity magnitude and sign" {
+    assert(dm_defined(neg_word(dm_u(255)),dm_u(10)) ∧ bvadd(bvmul(dm_quotient(neg_word(dm_u(255)),dm_u(10)),dm_u(10)),dm_remainder(neg_word(dm_u(255)),dm_u(10)))=neg_word(dm_u(255)) ∧ bvult(dm_magnitude(dm_remainder(neg_word(dm_u(255)),dm_u(10))),dm_magnitude(dm_u(10))) ∧ (dm_remainder(neg_word(dm_u(255)),dm_u(10))=dm_u(0) ∨ dm_negative(dm_remainder(neg_word(dm_u(255)),dm_u(10)))=dm_negative(neg_word(dm_u(255)))))
+}
+
+example "TC133-97: 1000000000 divided by 10" {
+    assert(dm_quotient(dm_u(1000000000),dm_u(10))=dm_u(100000000))
+}
+
+example "TC133-98: 1000000000 remainder 10" {
+    assert(dm_remainder(dm_u(1000000000),dm_u(10))=dm_u(0))
+}
+
+example "TC133-99: 1000000000 by 10 identity magnitude and sign" {
+    assert(dm_defined(dm_u(1000000000),dm_u(10)) ∧ bvadd(bvmul(dm_quotient(dm_u(1000000000),dm_u(10)),dm_u(10)),dm_remainder(dm_u(1000000000),dm_u(10)))=dm_u(1000000000) ∧ bvult(dm_magnitude(dm_remainder(dm_u(1000000000),dm_u(10))),dm_magnitude(dm_u(10))) ∧ (dm_remainder(dm_u(1000000000),dm_u(10))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(1000000000),dm_u(10)))=dm_negative(dm_u(1000000000))))
+}
+
+example "TC133-100: 9223372036854775800 divided by 10" {
+    assert(dm_quotient(dm_u(9223372036854775800),dm_u(10))=dm_u(922337203685477580))
+}
+
+example "TC133-101: 9223372036854775800 remainder 10" {
+    assert(dm_remainder(dm_u(9223372036854775800),dm_u(10))=dm_u(0))
+}
+
+example "TC133-102: 9223372036854775800 by 10 identity magnitude and sign" {
+    assert(dm_defined(dm_u(9223372036854775800),dm_u(10)) ∧ bvadd(bvmul(dm_quotient(dm_u(9223372036854775800),dm_u(10)),dm_u(10)),dm_remainder(dm_u(9223372036854775800),dm_u(10)))=dm_u(9223372036854775800) ∧ bvult(dm_magnitude(dm_remainder(dm_u(9223372036854775800),dm_u(10))),dm_magnitude(dm_u(10))) ∧ (dm_remainder(dm_u(9223372036854775800),dm_u(10))=dm_u(0) ∨ dm_negative(dm_remainder(dm_u(9223372036854775800),dm_u(10)))=dm_negative(dm_u(9223372036854775800))))
+}
+
+example "TC133-103: 47 scalar types 1 1" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(1))=dm_u(1))
+}
+
+example "TC133-104: 47 scalar types 1 2" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(2))=dm_u(1))
+}
+
+example "TC133-105: 47 scalar types 2 1" {
+    assert(dm_result_type(dm_u(47),dm_u(2),dm_u(1))=dm_u(1))
+}
+
+example "TC133-106: 47 scalar types 2 2" {
+    assert(dm_result_type(dm_u(47),dm_u(2),dm_u(2))=dm_u(1))
+}
+
+example "TC133-107: 47 refuses type 0 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(0),dm_u(1))=dm_u(0))
+}
+
+example "TC133-108: 47 refuses type 0 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(0))=dm_u(0))
+}
+
+example "TC133-109: 47 refuses type 3 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(3),dm_u(1))=dm_u(0))
+}
+
+example "TC133-110: 47 refuses type 3 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(3))=dm_u(0))
+}
+
+example "TC133-111: 47 refuses type 100 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(100),dm_u(1))=dm_u(0))
+}
+
+example "TC133-112: 47 refuses type 100 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(100))=dm_u(0))
+}
+
+example "TC133-113: 47 refuses type 1001 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(1001),dm_u(1))=dm_u(0))
+}
+
+example "TC133-114: 47 refuses type 1001 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(1001))=dm_u(0))
+}
+
+example "TC133-115: 47 refuses type 65537 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(65537),dm_u(1))=dm_u(0))
+}
+
+example "TC133-116: 47 refuses type 65537 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(65537))=dm_u(0))
+}
+
+example "TC133-117: 47 refuses type 65538 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(65538),dm_u(1))=dm_u(0))
+}
+
+example "TC133-118: 47 refuses type 65538 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(65538))=dm_u(0))
+}
+
+example "TC133-119: 47 refuses type 131073 on left" {
+    assert(dm_result_type(dm_u(47),dm_u(131073),dm_u(1))=dm_u(0))
+}
+
+example "TC133-120: 47 refuses type 131073 on right" {
+    assert(dm_result_type(dm_u(47),dm_u(1),dm_u(131073))=dm_u(0))
+}
+
+example "TC133-121: 47 status for 0 by 0" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(0),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-122: 47 exception preserves destination 0 by 0" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_u(0),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-123: 47 status for 7 by 0" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-124: 47 exception preserves destination 7 by 0" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-125: 47 status for -9223372036854775808 by 0" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-126: 47 exception preserves destination -9223372036854775808 by 0" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-127: 47 status for -9223372036854775808 by -1" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(3))
+}
+
+example "TC133-128: 47 exception preserves destination -9223372036854775808 by -1" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-129: 47 status for -9223372036854775808 by 1" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_u(1),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(1))
+}
+
+example "TC133-130: 47 status for 7 by 3" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(3),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(1))
+}
+
+example "TC133-131: 47 promoted chars 2 1" {
+    assert(dm_destination(dm_u(99),dm_u(47),dm_u(2),dm_u(1),dm_u(255),dm_u(10),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(25))
+}
+
+example "TC133-132: 47 promoted chars 1 2" {
+    assert(dm_destination(dm_u(99),dm_u(47),dm_u(1),dm_u(2),neg_word(dm_u(7)),dm_u(255),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-133: 47 promoted chars 2 2" {
+    assert(dm_destination(dm_u(99),dm_u(47),dm_u(2),dm_u(2),dm_u(255),dm_u(2),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(127))
+}
+
+example "TC133-134: 47 skipped" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_no(),sc_no(),sc_no())=dm_u(0))
+}
+
+example "TC133-135: 47 skipped preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_no(),sc_no(),sc_no())=old)
+}
+
+example "TC133-136: 47 operand fault" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_no(),sc_yes())=dm_u(4))
+}
+
+example "TC133-137: 47 operand fault preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_no(),sc_yes())=old)
+}
+
+example "TC133-138: 47 work exhausted" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_yes(),sc_no())=dm_u(6))
+}
+
+example "TC133-139: 47 work exhausted preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_yes(),sc_no())=old)
+}
+
+example "TC133-140: 47 syntax refused even if skipped" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_no(),sc_no(),sc_yes(),sc_yes())=dm_u(5))
+}
+
+example "TC133-141: 47 syntax refused even if skipped preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(47),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_no(),sc_no(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-142: 47 under 44 lhs 0 exceptional RHS 2" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(44),dm_u(0)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-143: 47 under 44 lhs 0 exceptional RHS 3" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(44),dm_u(0)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-144: 47 under 45 lhs 1 exceptional RHS 2" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(45),dm_u(1)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-145: 47 under 45 lhs 1 exceptional RHS 3" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(45),dm_u(1)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-146: 47 under 44 lhs 1 exceptional RHS 2" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(44),dm_u(1)),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-147: 47 under 44 lhs 1 exceptional RHS 3" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(44),dm_u(1)),sc_yes(),sc_yes())=dm_u(3))
+}
+
+example "TC133-148: 47 under 45 lhs 0 exceptional RHS 2" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(45),dm_u(0)),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-149: 47 under 45 lhs 0 exceptional RHS 3" {
+    assert(dm_status(dm_u(47),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(45),dm_u(0)),sc_yes(),sc_yes())=dm_u(3))
+}
+
+example "TC133-150: 47 skipped pointer expression still rejected" {
+    assert(dm_status(dm_u(47),dm_u(65537),dm_u(1),dm_u(0),dm_u(1),sc_yes(),sc_no(),sc_no(),sc_no())=dm_u(5))
+}
+
+example "TC133-151: 37 scalar types 1 1" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(1))=dm_u(1))
+}
+
+example "TC133-152: 37 scalar types 1 2" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(2))=dm_u(1))
+}
+
+example "TC133-153: 37 scalar types 2 1" {
+    assert(dm_result_type(dm_u(37),dm_u(2),dm_u(1))=dm_u(1))
+}
+
+example "TC133-154: 37 scalar types 2 2" {
+    assert(dm_result_type(dm_u(37),dm_u(2),dm_u(2))=dm_u(1))
+}
+
+example "TC133-155: 37 refuses type 0 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(0),dm_u(1))=dm_u(0))
+}
+
+example "TC133-156: 37 refuses type 0 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(0))=dm_u(0))
+}
+
+example "TC133-157: 37 refuses type 3 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(3),dm_u(1))=dm_u(0))
+}
+
+example "TC133-158: 37 refuses type 3 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(3))=dm_u(0))
+}
+
+example "TC133-159: 37 refuses type 100 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(100),dm_u(1))=dm_u(0))
+}
+
+example "TC133-160: 37 refuses type 100 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(100))=dm_u(0))
+}
+
+example "TC133-161: 37 refuses type 1001 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(1001),dm_u(1))=dm_u(0))
+}
+
+example "TC133-162: 37 refuses type 1001 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(1001))=dm_u(0))
+}
+
+example "TC133-163: 37 refuses type 65537 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(65537),dm_u(1))=dm_u(0))
+}
+
+example "TC133-164: 37 refuses type 65537 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(65537))=dm_u(0))
+}
+
+example "TC133-165: 37 refuses type 65538 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(65538),dm_u(1))=dm_u(0))
+}
+
+example "TC133-166: 37 refuses type 65538 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(65538))=dm_u(0))
+}
+
+example "TC133-167: 37 refuses type 131073 on left" {
+    assert(dm_result_type(dm_u(37),dm_u(131073),dm_u(1))=dm_u(0))
+}
+
+example "TC133-168: 37 refuses type 131073 on right" {
+    assert(dm_result_type(dm_u(37),dm_u(1),dm_u(131073))=dm_u(0))
+}
+
+example "TC133-169: 37 status for 0 by 0" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(0),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-170: 37 exception preserves destination 0 by 0" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_u(0),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-171: 37 status for 7 by 0" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-172: 37 exception preserves destination 7 by 0" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-173: 37 status for -9223372036854775808 by 0" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-174: 37 exception preserves destination -9223372036854775808 by 0" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_u(0),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-175: 37 status for -9223372036854775808 by -1" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(3))
+}
+
+example "TC133-176: 37 exception preserves destination -9223372036854775808 by -1" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_yes(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-177: 37 status for -9223372036854775808 by 1" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_u(1),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(1))
+}
+
+example "TC133-178: 37 status for 7 by 3" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(3),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(1))
+}
+
+example "TC133-179: 37 promoted chars 2 1" {
+    assert(dm_destination(dm_u(99),dm_u(37),dm_u(2),dm_u(1),dm_u(255),dm_u(10),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(5))
+}
+
+example "TC133-180: 37 promoted chars 1 2" {
+    assert(dm_destination(dm_u(99),dm_u(37),dm_u(1),dm_u(2),neg_word(dm_u(7)),dm_u(255),sc_yes(),sc_yes(),sc_yes(),sc_yes())=neg_word(dm_u(7)))
+}
+
+example "TC133-181: 37 promoted chars 2 2" {
+    assert(dm_destination(dm_u(99),dm_u(37),dm_u(2),dm_u(2),dm_u(255),dm_u(2),sc_yes(),sc_yes(),sc_yes(),sc_yes())=dm_u(1))
+}
+
+example "TC133-182: 37 skipped" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_no(),sc_no(),sc_no())=dm_u(0))
+}
+
+example "TC133-183: 37 skipped preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_no(),sc_no(),sc_no())=old)
+}
+
+example "TC133-184: 37 operand fault" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_no(),sc_yes())=dm_u(4))
+}
+
+example "TC133-185: 37 operand fault preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_no(),sc_yes())=old)
+}
+
+example "TC133-186: 37 work exhausted" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_yes(),sc_no())=dm_u(6))
+}
+
+example "TC133-187: 37 work exhausted preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_yes(),sc_yes(),sc_yes(),sc_no())=old)
+}
+
+example "TC133-188: 37 syntax refused even if skipped" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_no(),sc_no(),sc_yes(),sc_yes())=dm_u(5))
+}
+
+example "TC133-189: 37 syntax refused even if skipped preserves destination" {
+    assert(∀ old : BitVec64 . dm_destination(old,dm_u(37),dm_u(1),dm_u(1),dm_min(),dm_minus_one(),sc_no(),sc_no(),sc_yes(),sc_yes())=old)
+}
+
+example "TC133-190: 37 under 44 lhs 0 exceptional RHS 2" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(44),dm_u(0)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-191: 37 under 44 lhs 0 exceptional RHS 3" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(44),dm_u(0)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-192: 37 under 45 lhs 1 exceptional RHS 2" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(45),dm_u(1)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-193: 37 under 45 lhs 1 exceptional RHS 3" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(45),dm_u(1)),sc_yes(),sc_yes())=dm_u(0))
+}
+
+example "TC133-194: 37 under 44 lhs 1 exceptional RHS 2" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(44),dm_u(1)),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-195: 37 under 44 lhs 1 exceptional RHS 3" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(44),dm_u(1)),sc_yes(),sc_yes())=dm_u(3))
+}
+
+example "TC133-196: 37 under 45 lhs 0 exceptional RHS 2" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_u(7),dm_u(0),sc_yes(),sc_rhs(dm_u(45),dm_u(0)),sc_yes(),sc_yes())=dm_u(2))
+}
+
+example "TC133-197: 37 under 45 lhs 0 exceptional RHS 3" {
+    assert(dm_status(dm_u(37),dm_u(1),dm_u(1),dm_min(),neg_word(dm_u(1)),sc_yes(),sc_rhs(dm_u(45),dm_u(0)),sc_yes(),sc_yes())=dm_u(3))
+}
+
+example "TC133-198: 37 skipped pointer expression still rejected" {
+    assert(dm_status(dm_u(37),dm_u(65537),dm_u(1),dm_u(0),dm_u(1),sc_yes(),sc_no(),sc_no(),sc_no())=dm_u(5))
+}
+
+example "TC133-199: zero divisor universally denied" {
+    assert(∀ a : BitVec64 . ¬dm_defined(a,dm_u(0)))
+}
+
+example "TC133-200: only signed overflow pair" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . dm_overflow(a,b) ↔ (a=dm_min() ∧ b=dm_minus_one()))
+}
+
+example "TC133-201: int promotion unchanged" {
+    assert(∀ a : BitVec64 . dm_promote(dm_u(1),a)=a)
+}
+
+example "TC133-202: char promotion bounded" {
+    assert(∀ a : BitVec64 . bvule(dm_promote(dm_u(2),a),dm_u(255)))
+}
+
+example "TC133-203: char 255 is positive" {
+    assert(dm_promote(dm_u(2),dm_minus_one())=dm_u(255))
+}
+
+example "TC133-204: MIN unsigned magnitude is 2 to 63" {
+    assert(dm_magnitude(dm_min())=dm_min())
+}
+
+example "TC133-205: magnitude is unsigned even at MIN" {
+    assert(bvugt(dm_magnitude(dm_min()),dm_u(9223372036854775807)))
+}
+
+example "TC133-206: successful evaluation is once in order" {
+    assert(dm_once(dm_u(1),dm_u(1),sc_yes()))
+}
+
+example "TC133-207: evaluation refuses 0 1 True" {
+    assert(¬dm_once(dm_u(0),dm_u(1),sc_yes()))
+}
+
+example "TC133-208: evaluation refuses 1 0 True" {
+    assert(¬dm_once(dm_u(1),dm_u(0),sc_yes()))
+}
+
+example "TC133-209: evaluation refuses 2 1 True" {
+    assert(¬dm_once(dm_u(2),dm_u(1),sc_yes()))
+}
+
+example "TC133-210: evaluation refuses 1 2 True" {
+    assert(¬dm_once(dm_u(1),dm_u(2),sc_yes()))
+}
+
+example "TC133-211: evaluation refuses 1 1 False" {
+    assert(¬dm_once(dm_u(1),dm_u(1),sc_no()))
+}
+
+example "TC133-212: publication requires (True, True, True, True)" {
+    assert(dm_publish(sc_yes(),sc_yes(),sc_yes(),sc_yes()))
+}
+
+example "TC133-213: publication requires (False, True, True, True)" {
+    assert(¬dm_publish(sc_no(),sc_yes(),sc_yes(),sc_yes()))
+}
+
+example "TC133-214: publication requires (True, False, True, True)" {
+    assert(¬dm_publish(sc_yes(),sc_no(),sc_yes(),sc_yes()))
+}
+
+example "TC133-215: publication requires (True, True, False, True)" {
+    assert(¬dm_publish(sc_yes(),sc_yes(),sc_no(),sc_yes()))
+}
+
+example "TC133-216: publication requires (True, True, True, False)" {
+    assert(¬dm_publish(sc_yes(),sc_yes(),sc_yes(),sc_no()))
+}
+
+example "TC133-217: arithmetic zero does not gain literal null provenance" {
+    assert(¬dm_literal_zero())
+}
+
+example "TC133-218: unknown operator 0 rejected" {
+    assert(dm_result_type(dm_u(0),dm_u(1),dm_u(1))=dm_u(0))
+}
+
+example "TC133-219: unknown operator 42 rejected" {
+    assert(dm_result_type(dm_u(42),dm_u(1),dm_u(1))=dm_u(0))
+}
+
+example "TC133-220: unknown operator 48 rejected" {
+    assert(dm_result_type(dm_u(48),dm_u(1),dm_u(1))=dm_u(0))
+}
+
+example "TC133-221: left association 20 over 3 over 2" {
+    assert(dm_quotient(dm_quotient(dm_u(20),dm_u(3)),dm_u(2))=dm_u(3))
+}
+
+example "TC133-222: parenthesized right division differs" {
+    assert(dm_quotient(dm_u(20),dm_quotient(dm_u(3),dm_u(2)))=dm_u(20))
+}
+
+example "TC133-223: mixed multiplication left association" {
+    assert(bvmul(dm_quotient(dm_u(20),dm_u(3)),dm_u(2))=dm_u(12))
+}
+
+example "TC133-224: division before addition" {
+    assert(bvadd(dm_u(2),dm_quotient(dm_u(9),dm_u(2)))=dm_u(6))
+}
+
+example "TC133-225: modulo left association" {
+    assert(dm_remainder(dm_remainder(dm_u(20),dm_u(6)),dm_u(4))=dm_u(2))
+}

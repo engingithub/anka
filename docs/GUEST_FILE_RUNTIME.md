@@ -92,6 +92,19 @@ backend evidence. An unbound guest and a socket-profile guest do not inherit fil
 dispatch merely because the kernel supports it. Close remains available after
 backend authority revocation so delegated resources can be released.
 
+Without a current file or directory binding, syscalls 26/27/28 terminate the
+bounded guest with `ProtectionFault` before bridge dispatch. The bridge's null/-1
+fallback is not the bounded runner's contract. A TC133 follow-up laptop run on
+2026-12-09 reached the previously ignored ABI-2 service probe and exposed its
+stale normal-return expectation. The corrected probe tests all three unbound
+calls independently, with a normal-exit control, repeated execution and storage
+refund checks. A focused Rust test traverses the outer dispatcher for each call.
+The final `test-output-division.txt.zip` confirms seven native checks, both
+bounded-runner Rust tests, and complete ABI-2 C5 execution passed. All three
+unbound calls faulted as required on both executions, while the normal-exit
+control succeeded. [Final evidence](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
+The accepted bound-file lifecycle and dispatch policy are unchanged.
+
 ## Minimal C interface
 
 Include `"/include/anka/file.h"` from the explicitly supplied source bundle;

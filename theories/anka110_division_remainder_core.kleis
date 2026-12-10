@@ -1,0 +1,60 @@
+// TC133: signed int64 / and %, with char promotion. No new axioms.
+// Mathematical word specification, not a new ISA opcode or proof of lowering.
+import "anka110_unary_minus_core.kleis"
+import "anka110_short_circuit_core.kleis"
+
+define dm_u(n : ℕ) = bvconst(n,64)
+define dm_min() = bvnot(dm_u(9223372036854775807))
+define dm_minus_one() = bvnot(dm_u(0))
+define dm_negative(x : BitVec64) = bvslt(x,dm_u(0))
+// Unsigned magnitude handles MIN without a signed abs(MIN) intermediate.
+define dm_magnitude(x : BitVec64) = if dm_negative(x) then neg_word(x) else x
+// 47 and 37 are specification labels for source '/' and '%', not ISA/token IDs.
+define dm_operator(op : BitVec64) = op=dm_u(47) ∨ op=dm_u(37)
+define dm_types(left : BitVec64, right : BitVec64) = neg_scalar(left) ∧ neg_scalar(right)
+define dm_result_type(op : BitVec64, left : BitVec64, right : BitVec64) =
+    if dm_operator(op) ∧ dm_types(left,right) then dm_u(1) else dm_u(0)
+define dm_promote(t : BitVec64, x : BitVec64) = if t=dm_u(2) then bvand(x,dm_u(255)) else x
+// Same exception domain for both operators, even though MIN % -1 could be zero.
+define dm_overflow(a : BitVec64, b : BitVec64) = a=dm_min() ∧ b=dm_minus_one()
+define dm_defined(a : BitVec64, b : BitVec64) = b≠dm_u(0) ∧ ¬dm_overflow(a,b)
+// Total internal functions return a placeholder outside the domain; it MUST NOT
+// become an observable arithmetic result. dm_status/dm_destination guard use.
+define dm_quotient(a : BitVec64, b : BitVec64) =
+    if dm_defined(a,b) then
+        if dm_negative(a)≠dm_negative(b) then neg_word(bvudiv(dm_magnitude(a),dm_magnitude(b)))
+        else bvudiv(dm_magnitude(a),dm_magnitude(b))
+    else dm_u(0)
+define dm_remainder(a : BitVec64, b : BitVec64) =
+    if dm_defined(a,b) then
+        if dm_negative(a) then neg_word(bvurem(dm_magnitude(a),dm_magnitude(b)))
+        else bvurem(dm_magnitude(a),dm_magnitude(b))
+    else dm_u(0)
+define dm_value(op : BitVec64, a : BitVec64, b : BitVec64) =
+    if op=dm_u(47) then dm_quotient(a,b) else dm_remainder(a,b)
+// Status labels: 0 skipped, 1 result, 2 zero divisor, 3 signed overflow,
+// 4 operand fault, 5 static rejection, 6 work exhaustion. Not a public ABI.
+// Syntax/type checking applies even to an unevaluated short-circuit RHS.
+define dm_status(op : BitVec64, lt : BitVec64, rt : BitVec64,
+                 a : BitVec64, b : BitVec64, syntax : Bool, evaluated : Bool,
+                 loaded : Bool, work : Bool) =
+    if ¬syntax ∨ ¬dm_operator(op) ∨ ¬dm_types(lt,rt) then dm_u(5)
+    else if ¬evaluated then dm_u(0)
+    else if ¬loaded then dm_u(4)
+    else if ¬work then dm_u(6)
+    else if dm_promote(rt,b)=dm_u(0) then dm_u(2)
+    else if dm_overflow(dm_promote(lt,a),dm_promote(rt,b)) then dm_u(3)
+    else dm_u(1)
+define dm_destination(old : BitVec64, op : BitVec64, lt : BitVec64, rt : BitVec64,
+                      a : BitVec64, b : BitVec64, syntax : Bool, evaluated : Bool,
+                      loaded : Bool, work : Bool) =
+    if dm_status(op,lt,rt,a,b,syntax,evaluated,loaded,work)=dm_u(1)
+    then dm_value(op,dm_promote(lt,a),dm_promote(rt,b)) else old
+// Operand execution/custody and resource observations require runtime refinement.
+// On successful evaluation each operand runs once, left then right in this profile.
+define dm_once(left : BitVec64, right : BitVec64, ordered : Bool) =
+    left=dm_u(1) ∧ right=dm_u(1) ∧ ordered
+define dm_publish(syntax : Bool, types : Bool, capacity : Bool, sealed : Bool) =
+    syntax ∧ types ∧ capacity ∧ sealed
+// Arithmetic zero has no literal-null provenance and never confers authority.
+define dm_literal_zero() = sc_no()

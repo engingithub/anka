@@ -113,6 +113,7 @@ impl DecodedInsn {
         let pair=|v:u8| v<=10 && v%2==0;
         let func=self.raw & 0x3fff;
         match self.desc.semantics {
+            Sem::CheckedDiv | Sem::CheckedRem => func != 0,
             Sem::PointerMove => !pair(self.rd)||!pair(self.rs1)||self.rs2!=0||func!=0,
             Sem::PointerAdd => !pair(self.rd)||!pair(self.rs1)||self.rs2>12||func!=0,
             Sem::PointerLoad|Sem::PointerStore => !pair(self.rd)||!pair(self.rs1),
@@ -311,6 +312,14 @@ impl Asm64 {
     pub fn mov(&mut self, rd: u8, rs: u8)         { self.emit_r_named("mov", rd, rs, 0); }
     pub fn mul(&mut self, rd: u8, a: u8, b: u8)   { self.emit_r_named("mul", rd, a, b); }
 
+    /// Checked signed arithmetic. All operands are ordinary scalar registers.
+    pub fn div(&mut self, rd:u8, a:u8, b:u8) {
+        assert!(rd<16 && a<16 && b<16);self.emit_r_named("div",rd,a,b);
+    }
+    pub fn rem(&mut self, rd:u8, a:u8, b:u8) {
+        assert!(rd<16 && a<16 && b<16);self.emit_r_named("rem",rd,a,b);
+    }
+
     // I-format
     pub fn addi(&mut self, rd: u8, a: u8, i: i32) { self.emit_i_named("addi", rd, a, i); }
     pub fn subi(&mut self, rd: u8, a: u8, i: i32) { self.emit_i_named("subi", rd, a, i); }
@@ -429,6 +438,25 @@ mod tests {
         roundtrip_r("cmp", 0, R5, R6);
         roundtrip_r("mov", R7, R14, 0);
         roundtrip_r("mul", R3, R4, R5);
+        roundtrip_r("div", R4, R5, R4);
+        roundtrip_r("rem", R4, R5, R4);
+    }
+
+    #[test]
+    fn tc133_cpu_division_encoding_and_reserved_bits() {
+        for (name,opcode,sem) in [("div",0x0c,Sem::CheckedDiv),("rem",0x0d,Sem::CheckedRem)] {
+            let d=desc::by_name(name).unwrap();
+            assert_eq!(d.opcode,opcode);assert_eq!(d.semantics,sem);
+            assert_eq!(d.flags,desc::FlagEffect::None);assert_eq!(d.mem,desc::MemEffect::None);
+            for rd in 0..16 {for rs in 0..16 {for rt in 0..16 {
+                let w=encode_r(opcode,rd,rs,rt);let decoded=decode(w);
+                assert!(!decoded.is_illegal());assert_eq!((decoded.rd,decoded.rs1,decoded.rs2),(rd,rs,rt));
+            }}}
+            for reserved in 1..16384 {assert!(decode(encode_r(opcode,4,5,4)|reserved).is_illegal());}
+            let mut a=Asm64::new();if name=="div" {a.div(4,5,4)}else{a.rem(4,5,4)};
+            assert_eq!(a.words[0],encode_r(opcode,4,5,4));
+            assert_eq!(disassemble(&decode(a.words[0])),format!("{name} r4, r5, r4"));
+        }
     }
 
     #[test]

@@ -259,6 +259,70 @@ class GateChecks(unittest.TestCase):
             return subprocess.CompletedProcess(argv,1,f'Assertion unknown\n0/{count} examples passed ({count} failed)','')
         self.assertEqual(self.run_gate(reply,arguments=['--only-file-tools'])[0],1)
 
+    def test_division_remainder_selector_is_exact_exclusive_and_registered(self):
+        result, calls = self.run_gate(arguments=['--only-division-remainder'])
+        expected = ['anka110_division_remainder.kleis',
+                    'anka110_division_remainder_false_witnesses.kleis']
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for name in expected:
+            self.assertEqual(calls.count(name), 1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-division-remainder', '--only-comparisons'])
+
+    def test_division_remainder_refuses_incomplete_or_uncertain_evidence(self):
+        for bad in ('unknown', 'missing', 'import', 'timeout'):
+            with self.subTest(bad=bad):
+                def reply(argv, count, hostile):
+                    if bad == 'timeout':
+                        raise subprocess.TimeoutExpired(argv, 1)
+                    if bad == 'import':
+                        return subprocess.CompletedProcess(argv, 0,
+                            f'✅ {count} examples passed', 'import error')
+                    if not hostile:
+                        return subprocess.CompletedProcess(argv, 0,
+                            f'✅ {count} examples passed', '')
+                    output = ('Assertion unknown' if bad == 'unknown' else
+                              'Assertion disproved by Z3.\n' * (count - 1))
+                    return subprocess.CompletedProcess(argv, 1,
+                        output + f'\n0/{count} examples passed ({count} failed)', '')
+                self.assertEqual(self.run_gate(reply,
+                    arguments=['--only-division-remainder'])[0], 1)
+
+    def test_cpu_division_selector_is_exact_exclusive_and_registered(self):
+        result, calls = self.run_gate(arguments=['--only-cpu-division'])
+        expected = ['anka110_cpu_division.kleis',
+                    'anka110_cpu_division_false_witnesses.kleis']
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for name in expected:
+            self.assertEqual(calls.count(name), 1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-cpu-division', '--only-comparisons'])
+
+    def test_cpu_division_refuses_incomplete_or_uncertain_evidence(self):
+        for bad in ('unknown', 'missing', 'import', 'timeout'):
+            with self.subTest(bad=bad):
+                def reply(argv, count, hostile):
+                    if bad == 'timeout':
+                        raise subprocess.TimeoutExpired(argv, 1)
+                    if bad == 'import':
+                        return subprocess.CompletedProcess(argv, 0,
+                            f'✅ {count} examples passed', 'import error')
+                    if not hostile:
+                        return subprocess.CompletedProcess(argv, 0,
+                            f'✅ {count} examples passed', '')
+                    output = ('Assertion unknown' if bad == 'unknown' else
+                              'Assertion disproved by Z3.\n' * (count - 1))
+                    return subprocess.CompletedProcess(argv, 1,
+                        output + f'\n0/{count} examples passed ({count} failed)', '')
+                self.assertEqual(self.run_gate(reply,
+                    arguments=['--only-cpu-division'])[0], 1)
+
     def test_directories_selector_is_exact_exclusive_and_registered(self):
         result,calls=self.run_gate(arguments=['--only-directories'])
         expected=[name+suffix+'.kleis' for name in gate.DIRECTORY_PAIRS

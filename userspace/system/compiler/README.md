@@ -533,3 +533,21 @@ FT131 supplied-capability `cat`/`wc` are accepted and merged; DR132 directory
 runtime acceptance passed. Shell workflows remain open.
 The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
 the extra pointer lanes without exposing scalar file descriptors.
+
+## TC133 checked CPU division/remainder
+
+Both compiler paths now implement binary `/` and `%` with signed 64-bit int and
+char promotion. Tokens 51/52 share multiplicative precedence and emit one CPU
+`DIV`/`REM` instruction plus the existing padding NOP. Zero and MIN/-1 fault in
+the CPU; there is no software division loop or arithmetic syscall. The CPU also
+rejects tagged source lanes and preserves destination/flags/PC on faults.
+Compound `/=` and `%=` remain unsupported.
+
+The language formal gate is laptop accepted. Local native and CPU-formal checks
+pass, including compiler self-source diagnostics. The ABI-2 producer remains at
+73 functions; its recursive parser uses 127 locals within the existing 128-local
+bound. [Focused real guest/Rust acceptance passed](../../../docs/DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance):
+ISA/CPU, shared Stage-3, TC133 ABI-2, both GF130 dispatcher tests, complete C5
+regressions and TC126 retained-suite execution. Full release library regression
+and merge remain unconfirmed. The `check-anka110-division-remainder-runtime.sh --rust`
+wrapper remains the command for repeating focused acceptance. String literals remain next in the [nano gap list](../../../docs/NANO_COMPILER_TARGET.md#short-list-of-c-gaps).

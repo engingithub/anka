@@ -1,0 +1,31 @@
+// TC133 CPU refinement. No axioms, no syscall, no software division loop.
+import "anka110_division_remainder_core.kleis"
+import "anka64_checked_arithmetic.kleis"
+
+define cd_encoding(op : BitVec64, d : BitVec64, s : BitVec64, t : BitVec64, f : BitVec64) =
+    (op=dm_u(12) ∨ op=dm_u(13)) ∧ bvult(d,dm_u(16)) ∧ bvult(s,dm_u(16)) ∧ bvult(t,dm_u(16)) ∧ f=dm_u(0)
+// Status: result=1, divide-zero=2, overflow=3, illegal=4, tagged operand=5.
+// Encoding and kind validation precede arithmetic. Both source values are snapshots.
+define cd_status(op : BitVec64, d : BitVec64, s : BitVec64, t : BitVec64, f : BitVec64,
+                 left_tagged : Bool, right_tagged : Bool, a : BitVec64, b : BitVec64) =
+    if ¬cd_encoding(op,d,s,t,f) then dm_u(4)
+    else if left_tagged ∨ right_tagged then dm_u(5)
+    else if b=dm_u(0) then dm_u(2)
+    else if checked_division_overflow(a,b) then dm_u(3)
+    else dm_u(1)
+define cd_value(op : BitVec64, a : BitVec64, b : BitVec64) =
+    if op=dm_u(12) then sem_div(a,b) else sem_rem(a,b)
+define cd_word(old : BitVec64, reg : BitVec64, d : BitVec64, status : BitVec64,
+               op : BitVec64, a : BitVec64, b : BitVec64) =
+    if status=dm_u(1) ∧ reg=d then cd_value(op,a,b) else old
+define cd_pc(old : BitVec64, status : BitVec64) =
+    if status=dm_u(1) then bvadd(old,dm_u(4)) else old
+// Only the destination pair loses its kind, following ordinary write_register.
+define cd_kind(old : Bool, destination_pair : Bool, status : BitVec64) =
+    if status=dm_u(1) ∧ destination_pair then sc_no() else old
+define cd_flags(old : BitVec64) = old
+define cd_memory(old : BitVec64) = old
+// A future multi-cycle divider may complete only for its live issue context.
+// This is a hardware refinement obligation, not an implemented RTL interface.
+define cd_retire(issued : Bool, ready : Bool, same_context : Bool, cancelled : Bool) =
+    issued ∧ ready ∧ same_context ∧ ¬cancelled

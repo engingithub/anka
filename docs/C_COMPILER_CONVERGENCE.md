@@ -9,6 +9,26 @@ formal and laptop Rust acceptance passed; merge to main is confirmed by the deve
 TC127 scalar `>`/`>=` has passed formal/native and laptop Rust acceptance in both
 compiler paths. [Acceptance evidence](ACCEPTANCE.md#compiler-comparisons); merge to main is confirmed by the developer.
 
+## Current compiler slice, 2026-12-09
+
+The [nano gap short list](NANO_COMPILER_TARGET.md#short-list-of-c-gaps) records
+arithmetic, strings, aggregates, globals, types, callbacks/variadics and preprocessing.
+[TC133 division/remainder](DIVISION_REMAINDER.md) implements the first slice in
+Stage-3 and ABI-2 using checked CPU `DIV`/`REM`: signed 64-bit int, char promotion,
+truncation toward zero, checked exceptions and short-circuit behavior. Laptop
+language/native/CPU-formal checks, ISA/CPU tests, shared Stage-3 execution and the
+TC133 ABI-2 service test passed. The final continuation also passed both GF130
+dispatcher tests, complete C5/TC123/TC124/TC125/GF130 and TC126 retained-suite
+acceptance. [Focused acceptance is complete](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance);
+full release library regression and merge remain unconfirmed.
+Next selected language slice: integrate and extend the existing Phase 7 string
+support into Stage-3/ABI-2 with C-compatible literal semantics. The earlier
+length-based text literals and their guest tests remain implemented evidence;
+the current protected compiler profiles lack their string token path. See the
+[implementation inventory and CPU comparison](STRINGS_CPU_REVIEW.md). Apply the
+[Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review) before
+choosing CPU-facing mechanisms.
+
 ## Direction and precedence
 
 The goal is to converge toward ISO C language and library behavior while keeping
@@ -80,7 +100,7 @@ traceable requirements during the first milestone.
 
 | ID | Area | Current evidence and gap | Required next work |
 |---|---|---|---|
-| CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Complete translation phases, escapes, character sets, literals and required diagnostics are not established. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
+| CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Phase 7 has length-based UTF-8 literals and tests, but Stage-3/ABI-2 lack a string token path. Complete C translation phases, escapes, character sets, literals and diagnostics remain incomplete. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
 | CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted exact-member bundle inclusion exists; angle includes and header search paths are not implemented. | Token-based expansion/rescan, predefined macros, both include forms and configurable header search within authorized bundles/directories; bounded work and precise dependencies. |
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
 | CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
@@ -279,8 +299,9 @@ both compiler profiles and a minimal C header; its real guest lifecycle is
 laptop accepted and merged by developer confirmation. [FT131](FILE_TOOLS.md)
 is laptop formally accepted. [FT131-R1](FILE_TOOLS_RUNTIME.md) implements both
 guest clients and one bounded helper without changing either compiler. Decimal
-formatting uses fixed places and subtraction because division/remainder remain
-unsupported. Both protected and ABI-2 parser/emitter checks pass; real guest
+formatting retains fixed places and subtraction from its accepted implementation.
+TC133 now has focused division/remainder runtime acceptance; formatter
+simplification remains a separate follow-up after full regression and merge. Both protected and ABI-2 parser/emitter checks pass; real guest
 runtime acceptance passed and FT131 is merged. The ordinary call ABI and protected
 data rules remain intact. DR132 directories are also runtime accepted; shell
 navigation/redirection remain open.
@@ -293,5 +314,5 @@ now supplies protected guest tree operations using the existing file intrinsics;
 no compiler changes are required. The actual directory lifecycle source and
 unchanged cat/wc pass both protected compiler adapters. The complete focused
 Rust/guest laptop gate passed; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). String literals are still unsupported, so witness names use initialized
-byte arrays. Division and remainder remain needed to replace subtraction-based
-decimal formatting and advance the nano 9.3 source target.
+byte arrays. TC133 now has native/formal and focused real guest acceptance;
+full regression and merge precede the separate decimal-formatter simplification.

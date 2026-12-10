@@ -22099,8 +22099,9 @@ witnesses and 186/186 hostile disproofs. The requested implementation is now
 atomic typed output; extend `guest-files-demo` with `cat`/`wc` modes over the
 existing selected file. No compiler changes or new I/O layer were needed.
 
-The existing compilers do not accept division/remainder; bounded decimal output
-uses ten fixed places and at most nine subtractions per place. A 256-byte input
+At FT131 implementation the compilers did not accept division/remainder. Its
+bounded decimal output still uses ten fixed places and at most nine subtractions
+per place; simplification follows TC133 runtime acceptance. A 256-byte input
 window and finite read count keep scratch and work bounded. Output capture still
 has its existing 65,536-byte limit. [Runtime details and tests](docs/FILE_TOOLS_RUNTIME.md).
 Eight native behavior tests and six compiler test methods passed at delivery.
@@ -22146,5 +22147,60 @@ cannot bypass this path. Existing installed stores are not migrated.
 [DR132-R1](docs/DIRECTORIES_RUNTIME.md) contains the guest interface, tests and
 explicit limits. Delivery's 47 Python/native checks passed. The subsequent laptop
 gate passed all 25 DR132 Rust tests, 38 file regressions, release build and three
-subprocess methods; [evidence](docs/ACCEPTANCE.md#directories-runtime-accepted). Integer division/remainder and C string
-literals remain concrete compiler priorities for the nano 9.3 target.
+subprocess methods; [evidence](docs/ACCEPTANCE.md#directories-runtime-accepted). TC133 subsequently completed focused
+integer division/remainder acceptance; C string integration remains the next
+compiler priority for the nano 9.3 target.
+
+## TC133: division/remainder toward nano 9.3 (2026-12-09)
+
+The [short compiler gap list](docs/NANO_COMPILER_TARGET.md#short-list-of-c-gaps)
+selects division/remainder first, then string literals, with further work driven by
+actual nano source. [TC133](docs/DIVISION_REMAINDER.md) formalizes signed 64-bit
+int and promoted char, truncation toward zero, dividend-signed remainder, checked
+zero/MIN-overflow faults, protected operand rejection and short-circuit suppression.
+
+Laptop language-formal acceptance confirmed 41 runner checks, 225 positive witnesses
+and 225/225 explicit hostile disproofs. The implementation adds checked R-format CPU
+`DIV` (0x0C) and `REM` (0x0D); both compilers emit them directly. The CPU captures
+scalar operands before committing the destination. Zero divisors, MIN/-1 and tagged
+operands fault without register, kind, flags or PC mutation. The kernel uses its
+existing architectural fault/cleanup path; no arithmetic syscall is introduced.
+
+The laptop passed 142 Python/native checks, the 225-pair language and 127-pair
+CPU contracts, release build, ISA/CPU tests and the shared Stage-3 guest test.
+After the first fixture-lifetime repair, the complete TC133 ABI-2 service test
+passed in 143.06s with unchanged default limits and no remaining transient charge.
+The final laptop continuation passed seven native file checks, both GF130
+dispatcher tests, complete C5 concurrency/language/file regressions (246.67s),
+and TC126's retained suites in one explicit-profile service (99.51s).
+C5 uses bounded default-profile lifetimes; GF130 checks all three unbound traps
+independently; TC126 reports zero transient usage. Focused acceptance is complete.
+Full release library regression and merge remain unconfirmed.
+[Diagnosis, resume commands and FPGA contract](docs/DIVISION_REMAINDER_RUNTIME.md).
+An FPGA divider may be multi-cycle, but must preserve precise faults and commit
+only for the live issuing context. These contracts do not implement or verify RTL.
+Installed identities, binaries and stores are unchanged.
+
+
+<a id="apple-first-operation-review"></a>
+
+## Apple-first review before implementing operations (2026-12-09)
+
+Developer rule: before implementing arithmetic, memory/string primitives, floating
+point or other CPU-facing operations, check how Apple Silicon handles the task.
+Use primary Apple/Arm documentation and, where needed, actual compiler output or
+runtime source. Distinguish the ISA operation, compiler lowering, library
+algorithm and hardware execution. Verify optional features for a named chip
+before attributing them to Apple. Compare other CPUs when they offer relevant
+alternatives, then record Anka's protection requirements and FPGA implications.
+Kleis contracts precede implementation; the review does not replace them.
+
+Inspect existing Anka code and tests first as well. The next string task extends
+Phase 7's implemented tokenization, explicit lengths, UTF-8 validation, read-only
+literal storage and guest output. Stage-3/ABI-2 lack the corresponding string
+token path; C-compatible termination, escapes and character-pointer semantics
+need an explicit integration contract. Preserve the existing text semantics and
+regressions. [Inventory, CPU comparison and next scope](docs/STRINGS_CPU_REVIEW.md).
+
+This rule selects an informed starting point; it does not import Apple's ABI or
+permit weaker bounds, authority, lifetime or metadata handling.

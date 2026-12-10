@@ -14,6 +14,38 @@ compiler target in [the roadmap](ORDINARY_FILES_ROADMAP.md); nano has not been c
 The previously proposed browser/HTTP terminal remains the interactive direction;
 no monitor/GPU rendering prerequisite is introduced by choosing nano.
 
+## Short list of C gaps
+
+Recorded 2026-12-09. This is the current short working list, not an exhaustive
+language audit or a claim that every form in a partial area is unsupported.
+
+| Area | Missing or incomplete work |
+|---|---|
+| Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. Full release regression and merge remain unconfirmed. Compound `/=` and `%=` remain separate work. |
+| C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. Extend that foundation into Stage-3/ABI-2, whose string token path is absent; specify C escapes, termination, initialization and protected pointer/lifetime semantics. [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
+| Struct objects and aggregates | Local struct objects, aggregate initialization/assignment and pointer-preserving copies. A standalone struct declaration parses; the audited local-object probe was rejected. |
+| Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
+| Types and expressions | Complete widths/ranks/conversions, qualifiers, casts, `sizeof` and remaining operator coverage; distinguish supported forms from gaps with a precise audit. |
+| Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
+| Preprocessor | Object/function macros and conditional compilation for upstream headers/configuration; existing include handling alone is insufficient. |
+
+Division/remainder focused acceptance is complete. Finish its full release
+regression and merge, then continue with **C string integration**.
+Strings are not starting from zero: preserve the existing Phase 7 regression
+coverage while extending the current protected compiler. Apply the
+[Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review) before
+choosing CPU-facing implementations. Use real nano translation units to determine
+subsequent blockers, retaining minimal regressions from those failures. Each slice
+follows Kleis contracts, implementation and separate laptop runtime acceptance. Ordinary unsupported C is a compiler gap unless a
+specific protected-data conflict is demonstrated.
+
+Library/runtime work is separate: byte strings/memory/formatting, suitable
+allocation/reallocation, file/directory adapters and terminal/curses integration.
+Existing GF130/DR132 storage operations provide a foundation, not a completed
+nano compatibility layer. Keep the documented HTTP-terminal direction. Broader
+floating-point, threading and full C23 conformance remain in the
+[C convergence roadmap](C_COMPILER_CONVERGENCE.md); this short list does not close them.
+
 ## Evidence inspected
 
 Source: the developer-supplied `nano-9.3.tar.xz`.

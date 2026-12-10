@@ -435,6 +435,10 @@ pub enum FaultReason {
     /// unknown opcode with R0 == 42 in user mode would be silently
     /// reported as "normal exit 42" instead of a fault.
     IllegalInstruction,
+    /// Checked DIV/REM exceptions. No destination, kind, flags or PC write occurs.
+    DivideByZero,
+    ArithmeticOverflow,
+    ArithmeticOperandKind,
     /// Declared transaction span does not match provided data length.
     ///
     /// Protection boundary: length mismatch implies zero memory mutation.
@@ -459,6 +463,9 @@ impl fmt::Display for FaultReason {
             Self::AlignmentFault => write!(f, "AlignmentFault"),
             Self::ControlFlowViolation => write!(f, "ControlFlowViolation"),
             Self::IllegalInstruction => write!(f, "IllegalInstruction"),
+            Self::DivideByZero => write!(f, "DivideByZero"),
+            Self::ArithmeticOverflow => write!(f, "ArithmeticOverflow"),
+            Self::ArithmeticOperandKind => write!(f, "ArithmeticOperandKind"),
             Self::LengthMismatch => write!(f, "LengthMismatch"),
             Self::InvalidSpan => write!(f, "InvalidSpan"),
         }

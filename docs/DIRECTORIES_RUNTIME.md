@@ -110,8 +110,10 @@ the guest witness intentionally leaves its unlinked file for inspection/recovery
 and `anka_file_io` intrinsics. No compiler or machine instruction change is needed.
 Include `file.h` before it. `file_tools.h` already includes `file.h`.
 Names in these helpers are bounded NUL-terminated component buffers; the trap
-uses explicit byte lengths. The current compiler does not accept string literals,
-so the guest witness initializes name arrays explicitly.
+uses explicit byte lengths. The Stage-3 and ABI-2 compiler profiles used here lack
+a string token path, so the guest witness initializes name arrays explicitly.
+The earlier Phase 7 compiler already has length-based literals and guest tests;
+[extending that support into protected C](STRINGS_CPU_REVIEW.md) is the next slice.
 
 | Call / operation | Meaning |
 |---|---|
@@ -185,8 +187,11 @@ migrated. This is an explicit lab-authority runner plus runtime service, not a
 production hosted-boot delegation adapter. Full-path shell navigation, editor save
 replacement, production grants, scalable locking and migration of existing files
 remain separate integrations. Nano 9.3 remains the subsequent compiler target;
-integer division/remainder and string literals are concrete compiler gaps exposed
-by these real guest tools.
+these tools exposed division/remainder and string-literal gaps. TC133 now implements
+checked CPU division/remainder with native/formal and [focused real guest
+acceptance passed](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
+TC133 full release library regression and merge remain unconfirmed.
+String literals remain open.
 
 
 ## DR132-R1 first laptop run: backend visibility repair

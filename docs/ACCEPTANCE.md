@@ -2643,3 +2643,82 @@ path parsing, shell navigation and editor replacement remain separate work.
 The DR132 formal gate was separately confirmed: 39 runner checks, 197 positive
 witnesses and 197/197 explicit hostile disproofs. These overlapping results must
 not be combined into a claimed new full-suite total.
+
+<a id="division-remainder"></a>
+## TC133 division/remainder formal delivery and laptop confirmation (2026-12-09)
+
+[Contract and implementation handoff](DIVISION_REMAINDER.md),
+[nano compiler gap list](NANO_COMPILER_TARGET.md#short-list-of-c-gaps).
+The original formal packet changed only documentation, Kleis definitions/witnesses
+and formal-gate wiring. Subsequent CPU/compiler implementation is recorded below.
+
+| Delivery check | Observed result |
+|---|---|
+| Complete `check-anka110-division-remainder.sh` wrapper | Passed using the previously supplied Linux Kleis 1.0.0 executable and supplied stdlib |
+| Shared Python gate-runner checks | 41 passed; new selector exact/exclusive, default registration once, incomplete/unknown/import/timeout rejection |
+| Positive Kleis file | 225 witnesses passed |
+| Hostile Kleis file | 225/225 explicitly disproved by Z3; no generic failure or unknown counted |
+| Shell syntax and formal-only argument rejection | Checked |
+| Rust build/tests, guest compiler/runtime implementation | Not run or changed |
+| Laptop formal confirmation | Confirmed by supplied log: 41 tests, 225 positives and 225/225 hostile disproofs; merge not reported |
+
+The arithmetic model uses 64-bit unsigned magnitudes to specify signed quotient
+and remainder, guarded against zero divisor and MIN/-1 for both operators. It
+reuses existing scalar and short-circuit definitions and adds no axioms. Concrete
+full-width arithmetic witnesses and selected quantified guard/promotion laws do
+not establish a universally verified lowering algorithm or parser/runtime refinement.
+
+```bash
+bash scripts/check-anka110-division-remainder.sh
+```
+
+No new full-library result, actual guest division execution or nano compilation
+is implied by this formal delivery. Keep the current subtraction-based file-tool
+formatter until implementation and runtime acceptance justify replacing it.
+
+
+<a id="division-remainder-runtime"></a>
+## TC133 CPU/compiler focused runtime acceptance passed (2026-12-09)
+
+[Implementation and gate](DIVISION_REMAINDER_RUNTIME.md). Both compilers now emit
+CPU `DIV`/`REM` directly. The accepted 225-pair language contract is unchanged;
+a separate 127-pair contract covers the machine refinement.
+
+| Check | Delivery and subsequent laptop evidence |
+|---|---|
+| Combined native/formal runtime wrapper without `--rust` | Passed: 142 Python/C checks; original 225 positive and 225 hostile witnesses; CPU 127 positive and 127 hostile witnesses |
+| Emission and diagnostic execution | Both compiler outputs checked against an independent integer oracle on 589 boundary/random operand pairs per operator/profile, including fault pairs; exactly one arithmetic instruction and no helper loop |
+| Actual source parsing, short-circuit, effects, capacity, type refusal | Passed native checks; protected parsing is not protected execution evidence |
+| Native compiler self-source and frame checks | Passed; ABI-2 diagnostic image 681,736 bytes; Stage-3-produced ABI-2 has 73 functions, q47 127 locals (limit 128), maximum frame 580 locals |
+| CPU register/flag/PC/kind preservation and encoding tests | Laptop passed 7 description tests, 12 ISA tests and the 6-test CPU filter; the latter repeats one ISA test, so these counts are not additive. |
+| Real Stage-3 raw/protected and ABI-2 service execution | Shared p107 test passed (208.09s). After the first fixture repair, the complete TC133 ABI-2 test passed (143.06s), with both batches retaining the default owner limit and refunding all transient storage. |
+| Final native file checks and GF130 dispatcher regressions | `test-output-division.txt.zip`: 7 native checks and 2 Rust tests passed, with no failures. |
+| Final complete C5 regression | Passed in 246.67s: concurrent compiler jobs, TC123 link orders, TC124/TC125 cases and rejections, GF130 normal-exit control and three independent unbound-file faults; repeated execution, receipts and storage refunds checked. |
+| TC126 explicit-profile retained suites | Passed in 99.51s; one service retained both language suites, with 182,185,984 retained owner bytes and zero transient usage. |
+| Full release library regression and merge | Not established by the supplied focused logs. Run `CARGO_TARGET_DIR="$PWD/target/compiler-division-build" cargo test --release --lib -- --test-threads=1` before merge. |
+| FPGA divider RTL | Not implemented or verified by this packet |
+
+The real service test executes each valid/faulting case twice, verifies retained
+receipts and temporary-storage refunds, and requires invalid sources to fail
+before publication. CPU tests distinguish zero-divisor, overflow and tagged-operand
+faults; the existing kernel maps architectural faults to `ProtectionFault` and
+ordinary cleanup. The failed run is recorded in
+`test-output-anka110-division-remainder-cpu-1.txt.zip`. The new test partitions the
+independent programs into two default-profile service lifetimes; it retains every
+case, repeat-execution and refund check. No CPU/compiler or production quota
+change is part of the repair. The second log,
+`test-output-anka110-division-remainder-cpu-2.txt.zip`, confirms that complete TC133
+test passed. Its C5 continuation then failed before executing TC124 case 10,
+whose owner still retained the completed C5/TC123 workload. The new fixture
+finishes that realm before TC124 and checks cleanup at each later suite boundary.
+The fourth supplied log, `test-output-anka110-division-remainder-cpu-4.txt.zip`,
+confirms that lifetime repair: concurrency/TC123/TC124/TC125 passed. GF130 then
+exposed a stale test expectation for an unbound file call. The existing runner
+contract requires `ProtectionFault`; its dispatcher policy is unchanged. The
+corrected test covers reference, I/O and result calls separately, twice each,
+with a normal-exit control and existing receipt/refund checks. The final
+`test-output-division.txt.zip` confirms seven native checks, both dispatcher tests,
+complete C5 acceptance and TC126 passed. This closes focused TC133 runtime
+acceptance across the supplied runs. The final source archive matches the tested
+patch; subsequent edits record this evidence only. See the [final results](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance).
+Full release library regression and merge remain unconfirmed.
