@@ -1,0 +1,183 @@
+# Anka64 milestone: upstream nano 9.3
+
+Decision recorded 2026-12-12 after the developer confirmed the TC135 integration
+and current-request correction merged into `main`. The inspected main revision is
+`1c8bb092216e6f264cb2b8ad358ba21728242d33`. This document records the next sequence;
+it does not claim a configured nano build, new compiler support or new runtime
+acceptance.
+
+## Goal and starting point
+
+Build the supplied upstream nano 9.3 through Anka's guest preprocessing, compiler
+and linker, then run an interactive editor that opens, edits, saves, closes and
+reopens files through delegated file/directory authority. Use the documented
+browser/HTTP-terminal direction. A replacement toy editor, host-built executable
+or compile-only result does not complete this milestone.
+
+The supplied source is already pinned in [the target review](NANO_COMPILER_TARGET.md):
+`nano-9.3.tar.xz`, SHA-256
+`a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d`.
+Reuse the [existing source/string inventory](NANO_STRING_INVENTORY.md); its lexical
+scan is not a configured dependency graph or successful compilation.
+
+The accepted foundation includes checked division/remainder, protected C strings
+and byte operations, file saving, directories, and TC135 structures. TC135 already
+supports local/nested structures, fixed arrays of structures or pointers, typed
+copying, protected member views, nested/designated initialization, and
+structure/array `sizeof`. General static storage, callbacks and variadic transport
+remain open. [Exact structures scope](STRUCTURES_RUNTIME.md) and
+[final integration acceptance](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance)
+remain authoritative over older gap lists.
+
+## Ordered work and exit evidence
+
+These are planning stages, not new TC identifiers or a requirement for a PR per
+operator. Group related contracts, compiler paths, runtime changes and acceptance
+into coherent features. Actual source blockers may refine the order; record the
+reason and retain the complete target rather than silently reducing its scope.
+
+| Stage | Work | Evidence required to close it |
+|---|---|---|
+| 1. Configured nano baseline | Pin source, feature configuration, generated headers, dependencies and selected compiler/resource profiles. Attempt each selected upstream translation unit through the available Anka path. | A reproducible build manifest and per-unit results showing the first meaningful blocker and the stage reached. Known dependencies beyond that first blocker remain visible. No claim that the whole build succeeds. |
+| 2. Preprocessing and required declarations | Implement the macros, conditional compilation and authorized header lookup required by that build. Audit actual uses of typedefs, enums, qualifiers, declarators, conversions, operators and block declarations. | Real nano headers/source advance through the guest path; extracted positive and hostile cases cover expansion, declaration semantics and resource refusal. Existing include support, `sizeof` and initializer forms are reused. |
+| 3. Globals and static storage | Add per-instance objects, initialization, linkage and lifetime. Reuse TC135 layouts, typed initialization and protected pointer cells. | Nano-derived global/static declarations work across modules. Separate instances remain isolated; initialization failure publishes no usable partial instance; retired-instance pointers remain invalid. |
+| 4. Callbacks and variadic calls | Add authenticated function pointers and indirect calls, then the typed variadic transport required by formatting. | Nano key/function records and comparator calls retain valid execution authority and signatures. Invalid/stale call targets and argument mismatches are rejected. Formatting exercises real guest calls and bounded output. |
+| 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the browser/HTTP terminal and its selected curses interface. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
+
+The immediate task is stage 1, followed by the blockers it establishes.
+**Globals/static storage is the next major protected-storage feature.** Its
+design can proceed alongside the preprocessing audit; complete nano translation
+units still require their preprocessing and declaration dependencies.
+
+## Build manifest and blocker ledger
+
+Record the exact archive/content identity, Anka revision, compiler profiles,
+configuration flags, enabled/disabled nano features, header versions, dependency
+selection, entry point and repeatable commands. Do not infer host properties as
+Anka target properties. A reduced configuration is a diagnostic checkpoint;
+disabled functionality remains visible and is not silently accepted as the final
+target.
+
+For each selected translation unit, record:
+
+- Source location and diagnostic, with the preprocessing, compilation, linking
+  or execution stage reached.
+- Classification: ordinary language support, library/runtime dependency,
+  operational resource bound, or demonstrated protection conflict.
+- Required behavior, relevant existing implementation, minimal extracted
+  regression, and the full-source attempt that will demonstrate progress.
+- Selected budgets and measured use where available; distinguish deliberate
+  exhaustion from unsupported syntax or invalid source.
+
+Keep an adaptation ledger for every modified upstream site: original behavior,
+specific invariant or runtime-interface requirement, replacement, and retained
+functionality. Unsupported ordinary C is a compiler gap until a concrete
+protection conflict is demonstrated. Host preprocessing and native adapters may
+help diagnosis, but their results are reported separately from guest acceptance.
+Report Stage-3 and ABI-2 coverage separately.
+
+## Globals and static storage contract scope
+
+Cover file-scope objects, function-local static objects, internal/external linkage,
+declarations versus definitions, and cross-module symbol resolution. Define
+zero/null initialization and supported constant initializers for scalars, arrays,
+structures and pointer-bearing objects. A block-scoped static object's lifetime
+belongs to its program instance rather than its calling frame.
+
+Initialization and relocation must establish protected references to the correct
+loaded instance; copying serialized integer bytes must not mint pointer or call
+authority. Validate layouts, symbols, rights and complete reservations before
+publishing usable state. Define read-only versus mutable objects explicitly.
+Static initialization is separate from restoring durable file contents.
+
+Acceptance includes two simultaneous instances with independent mutable state,
+shared declarations resolving consistently within one instance, static values
+persisting across calls, clean initialization of a fresh instance, stale reference
+rejection after retirement, and failure without partial publication. Preserve
+bootstrap dependency order and bind any changed storage/ABI policy through
+producer, loader, linker, runtime and retained artifacts.
+
+## Calls, libraries and terminal work
+
+Function pointers must carry authenticated execution authority, compatible call
+type evidence and the appropriate image lifetime. Storing/copying them in nano's
+command structures must preserve those properties. Signature or lifetime failure
+must refuse the indirect call. Do not assume a raw code address is sufficient.
+Variadic calls need explicit type/width/pointer transport and argument validation;
+parsing `...` alone does not supply `printf`/`vsnprintf` behavior. Audit aggregate
+arguments/results against the selected source before choosing their priority.
+
+Reuse upstream nano helpers where their operations are supported. In particular:
+
+- Classify each `nrealloc` allocation as plain bytes or pointer-bearing storage;
+  define relocation, alias lifetime and preservation of the old allocation on
+  failure. Sorting pointer-bearing elements must preserve their protected kinds.
+- Map nano file operations to existing file saving and directory capabilities.
+  Audit required metadata, replacement and error behavior against those APIs;
+  implement only demonstrated gaps. No ambient host-filesystem fallback.
+- Keep UTF-8 decoding, character classification, case handling and display width
+  distinct from byte-string operations. Editing tests must cover multibyte text;
+  byte counts are not terminal column counts.
+- Choose the required curses/terminal integration from nano's configured call
+  inventory. Supply key input, output, screen updates and resize behavior through
+  an authorized browser session. The existing HTTP application is a foundation,
+  not an already implemented terminal. Frontend and transport choices remain
+  part of that design; session references must not expose protected pointers.
+
+Monitor modes, scan rates and GPU rendering are not prerequisites for this
+browser-terminal milestone. GPU use remains a separate architectural direction.
+
+## Resource and verification discipline
+
+Before implementation, trace selected limits and peak simultaneous use through
+preprocessing, compiler tables, source/output buffers, linker, loader, frames,
+local identities, heap, metadata, trace retention and runtime scheduling. Make
+operational budgets configurable and propagate the selected values consistently.
+Finite ISA/wire representation bounds remain explicit invariants; configuration
+cannot override them. Boundary refusal must be diagnostic and preserve accounting
+and previously valid state. Do not shrink the real workload to fit an unexplained
+limit or treat a larger timeout as a correctness fix.
+
+Each semantic feature follows Kleis contracts, implementation and separate native
+and guest acceptance. Positive witnesses and explicit hostile disproofs are both
+required; Unknown, timeout and evaluator errors are not proofs. Preserve the
+[Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review) before
+choosing CPU-facing mechanisms. Use existing ISA/fabric enforcement where it
+already supplies the required semantics.
+
+Use focused checks to establish the changed boundary before expensive end-to-end
+runs. Preserve full diagnostic logs and bounded progress reporting; routine output
+should make the active phase, first failure and final result easy to find.
+Successful cases do not need unconditional assembly dumps. Reuse accepted
+unchanged prerequisites and cached build artifacts with explicit scope reporting.
+Run the complete relevant regressions for acceptance; overlapping test selections
+are not additive counts. Rust builds and guest tests remain laptop-run in the
+current workflow.
+
+Kleis investigation does not block source inventory and design work. Formal
+acceptance must use a build that passes the relevant gates; record its identity
+and keep tool regressions separate from Anka language/runtime failures.
+
+## Nano milestone acceptance
+
+The milestone is complete when the pinned configured upstream source is guest
+preprocessed, compiled, linked, loaded and executed, and an authorized interactive
+session opens a file through delegated authority, edits it, saves it through the
+existing durable storage path, closes it and reopens the exact saved contents.
+Cover ordinary and multibyte text, required terminal input/resize behavior, and
+failure paths that preserve authority and existing file data. Confirm required
+state isolation and reference lifetime checks remain enforced.
+
+Record all remaining adaptations, disabled features and unsupported requirements.
+A stubbed runtime, host-assisted build or diagnostic reduced configuration must
+not be reported as completing this acceptance. Full C23 conformance, unrelated
+floating-point/threading work and a permanent ISA freeze are not prerequisites;
+any such facility actually required by the selected nano build remains a visible
+dependency.
+
+Begin [LLVM work](LLVM_FUTURE_WORK.md) after this milestone. Broad userspace
+modernization retains its [existing checkpoint](STRINGS.md#userspace-modernization-checkpoint):
+strings, the core type model, aggregates and static storage working together with
+a stable protected calling/storage ABI. That cleanup need not wait for all of C
+or working nano. New and already-changing programs may use new capabilities
+earlier; bootstrap and primitive regression sources retain the forms they need.

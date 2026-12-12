@@ -48,9 +48,11 @@ also includes related functions absent from this particular source scan; see
 
 `memmove` occurs in editing paths as well as character helpers. Its overlap
 semantics are now [formalized](STRINGS_SEMANTICS.md), with plain-byte and protected
-lifetime restrictions; implementation acceptance remains. `strncpy` has specified
-padding/nontermination rules. Search results retain the original view's authority
-and lifetime. These contracts and the upcoming implementation share one strings PR.
+lifetime restrictions; TC134 implementation is accepted and merged. `strncpy`
+has specified padding/nontermination rules. Search results retain the original
+view's authority and lifetime. Reuse this inventory in the
+[configured nano build baseline](NANO_MILESTONE_ROADMAP.md#build-manifest-and-blocker-ledger);
+byte-library acceptance does not close the remaining dependencies below.
 
 ## Dependencies that must remain visible
 

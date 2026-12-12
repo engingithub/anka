@@ -1,14 +1,21 @@
 # Guest C compatibility and protected-library roadmap
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-## Active slice: TC135 structures, 2026-12-12
+## Active target: configured nano 9.3 build, 2026-12-12
 
-TC134 is accepted and merged. [TC135 implementation](STRUCTURES_RUNTIME.md)
-extends existing C3.3–C3.5 with local/nested aggregates, initialization, typed
-copying, member lifetime and Stage-3 parity. The formal gate is laptop-confirmed;
-native diagnostics and both focused guest paths pass. The integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review. Struct-pointer
-module support still does not enable aggregate arguments/results by value.
+TC134, TC135 and the structures integration/current-request correction are
+accepted and merged. The [nano milestone roadmap](NANO_MILESTONE_ROADMAP.md)
+now drives the next work: configured upstream build and blocker inventory;
+required preprocessing/declarations; globals/static storage; callbacks/variadics;
+and runtime plus interactive browser-terminal integration. Each stage has explicit
+exit evidence. Actual source blockers refine the implementation order.
+
+Reuse TC135's local/nested aggregates, fixed pointer/structure arrays, typed
+copying, nested/designated initialization, structure/array `sizeof` and protected
+member lifetime. Globals/static storage is the next major storage feature.
+Aggregate calls by value remain a separate gap whose nano priority needs source
+evidence. The broader C23 inventory below remains in force.
 
 Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI or protection changes. The accompanying
 [TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is accepted and
@@ -132,15 +139,15 @@ traceable requirements during the first milestone.
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
 | CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
 | CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
-| CCG-06 | Arrays and initialization | Partial: fixed local arrays and subscript expressions. Multidimensional declarations, variable-length arrays and multiple-element protected pointer arrays are unsupported. General aggregate/designated initialization remains incomplete. | Layout, decay, parameter adjustment, initialization and protected element handling; determine edition-specific mandatory versus conditional forms. Subscripts alone do not close this row. |
-| CCG-07 | Objects, aliasing and copying | Design decision: CF119 typed-value model and plain-data-only byte-copy model exist; complete object-representation semantics do not. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
+| CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers, nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. Multidimensional declarations, variable-length arrays, general pointer-to-array forms, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
+| CCG-07 | Objects, aliasing and copying | Partial: CF119 models, TC134 plain-byte operations and TC135 metadata-preserving typed aggregate copies/member lifetime are implemented within their accepted scopes. Complete object-representation semantics remain open. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
 | CCG-08 | Storage duration and linkage | Partial: local allocation/lifetime, supported heap and separate modules. General global/static objects and initialization are absent. | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
 | CCG-09 | Calls and control flow | Partial: checked functions/prototypes and selected entry. Aggregate arguments/results, function pointers and variadics remain gaps; other statement forms need audit. | Complete statement matrix, compatible calls, indirect-call authority, aggregate transport, variadic protocol and return behavior. |
 | CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
 | CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
 | CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |
 | CCG-13 | Atomics, threads and special environments | Audit/planned: machine primitives are not a C memory model or library. | Determine mandatory/conditional facilities for the pinned edition; specify ordering, TLS, sharing, `volatile`, nonlocal control and any supported signals. Do not make POSIX a prerequisite. |
-| CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; TC126 adds immutable storage ceilings (laptop accepted). Stack/frame/live-local profiles remain planned. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
+| CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; TC126 adds immutable storage ceilings (laptop accepted). TC135 now binds configurable stack/frame/live-local and tracking/scratch profiles across the execution path. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
 | CCG-15 | C23 differences | Audit: the current subset has no complete edition-specific inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
 
 ### Authorized header resolution

@@ -1,13 +1,20 @@
 # Anka Project and Anka64 Architectural Principles
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
+follow-up are merged. Establish the configured nano build and blocker inventory,
+then complete required preprocessing/declarations, globals/static storage,
+callbacks/variadics and runtime/browser-terminal integration. Reuse accepted
+structures and file saving; completion requires guest-built interactive
+open/edit/save/close/reopen. LLVM follows working nano.
+
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 **Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests, followed by 73/73 integration
 witnesses. Both structures guest paths and 23 focused Rust checks passed on
-the laptop. TC135 is merged; the integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review.
+the laptop. TC135 is merged; the integration/current-request correction passed full laptop acceptance and is merged into `main`.
 
 **Earlier compiler milestone: TC134 strings, merged in one PR.** TC133 division/remainder
 is accepted and merged; the reported full release suite passed 2,339 tests with

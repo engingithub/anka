@@ -1,6 +1,6 @@
 # Acceptance records
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 ## TC135 integration and current request — laptop acceptance passed, 2026-12-12
 
@@ -17,8 +17,10 @@ did not repeat that prefix. Ten of the 29 ignored tests ran explicitly; 19 remai
 outside this acceptance scope. [Detailed results, durations and transcript
 identity](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance).
 
-The baseline TC135 feature is merged. The integration/current-request follow-up
-is ready for commit and PR review; a merge for this follow-up is not yet recorded.
+The developer confirmed both the baseline TC135 feature and this integration/
+current-request follow-up merged into `main`. The inspected main revision is
+`1c8bb092216e6f264cb2b8ad358ba21728242d33`. The
+[nano milestone roadmap](NANO_MILESTONE_ROADMAP.md) defines subsequent work.
 The following entries preserve earlier checkpoints and do not override this result.
 
 ## TC135 full-suite corrections — focused rerun passed, 2026-12-12

@@ -1,6 +1,6 @@
 # Ordinary files: concurrency, guest tools and development priorities
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Recorded 2026-12-07 after the developer confirmed OF128 merged to main.
 This document records the discussion and orders future work. FS129 now supplies
@@ -28,18 +28,20 @@ library-suite run.
 The directory prerequisite has passed formal and focused runtime acceptance.
 The concrete next compiler target is the supplied GNU nano 9.3 source,
 with individually justified protection exceptions; see
-[NANO_COMPILER_TARGET.md](NANO_COMPILER_TARGET.md).
+[NANO_COMPILER_TARGET.md](NANO_COMPILER_TARGET.md) and the
+[ordered milestone/exit criteria](NANO_MILESTONE_ROADMAP.md).
 
 TC133 division/remainder subsequently passed focused and full regression
 (2,339 passed, zero failed, 25 ignored; 513.04s) and merged by developer
 confirmation. [TC134 strings](STRINGS.md) subsequently passed focused and full
 runtime acceptance and merged as [PR #80](https://github.com/engingithub/anka/pull/80).
-[TC135 structures](STRUCTURES_RUNTIME.md) now supplies local aggregates and typed
-operations on the existing struct foundation. The 167/167 formal gate is laptop-
-confirmed; native diagnostics and both focused guest paths pass. Full regressions
-and integration review remain before merge. Broad
-userspace cleanup waits for the documented capability checkpoint rather than each
-C feature.
+[TC135 structures](STRUCTURES_RUNTIME.md) and the integration/current-request
+follow-up are accepted and merged. The next task is the configured nano build
+and blocker inventory, followed by required preprocessing/declarations, protected
+global/static state, callbacks/variadics and runtime/terminal integration. Nano
+file adapters reuse accepted saving and directory operations; actual API gaps
+remain visible. Broad userspace cleanup waits for the documented capability
+checkpoint rather than each C feature.
 
 [DR132](DIRECTORIES.md) now supplies the formal directory-tree packet and
 `check-anka110-directories.sh`; laptop formal acceptance passed.

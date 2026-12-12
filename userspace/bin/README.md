@@ -1,11 +1,11 @@
 # /bin
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](../../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](../../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 TC135 adds `userspace/bin/structure_probe.c` as the complete local/nested structure,
 initialization and typed-copy guest probe. Native compilation/linking pass in both
 profiles, and the probe passed both protected guest paths on the laptop.
-TC135 is merged; the integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review. See
+TC135 is merged; the integration/current-request correction passed full laptop acceptance and is merged into `main`. See
 [structures runtime](../../docs/STRUCTURES_RUNTIME.md).
 
 TC134 implementation update (2026-12-11): protected C literals and the 28-function

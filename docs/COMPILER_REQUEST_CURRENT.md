@@ -2,8 +2,8 @@
 
 Decision and correction: 2026-12-12, based on `Archive(20261212-220256).zip`.
 Status: implemented and accepted. Revised Kleis, native, watchdog, full-library
-and all selected guest checks passed. Ready for commit and PR review; the
-follow-up commit/push/merge is not yet confirmed.
+and all selected guest checks passed. The developer confirmed merge into `main`
+at the inspected revision `1c8bb092216e6f264cb2b8ad358ba21728242d33`.
 
 ## Decision
 
@@ -139,6 +139,6 @@ and 73 positive / 73 hostile integration results provide the successful prefix.
 No new runtime change was needed after the six test argument conversions.
 
 See [the final evidence and scope](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance).
-The current-only request migration is ready for commit and PR review. Obsolete
+The current-only request migration is accepted and merged. Obsolete
 formats remain rejection cases; no compatibility path or production quota
 increase is introduced.

@@ -21,7 +21,8 @@ can continue after that milestone.
 
 ## What working nano means
 
-Use the [existing nano target and acceptance approach](NANO_COMPILER_TARGET.md).
+Use the [nano milestone sequence and exit criteria](NANO_MILESTONE_ROADMAP.md)
+and [source target/compatibility rules](NANO_COMPILER_TARGET.md).
 The milestone includes:
 
 1. Pin the supplied nano 9.3 source and build configuration. Record each upstream

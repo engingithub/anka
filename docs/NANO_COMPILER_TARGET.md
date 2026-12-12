@@ -1,6 +1,6 @@
 # GNU nano 9.3 as the protected C compiler target
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 ## Decision and order
 
@@ -17,23 +17,44 @@ Do not silently discard a feature because its C constructs are unsupported.
 A reduced build can help isolate failures; it is not the final target.
 
 The directory prerequisite has passed Kleis and focused laptop runtime acceptance
-in [DR132-R1](DIRECTORIES_RUNTIME.md). The nano compiler campaign is the next
-compiler target in [the roadmap](ORDINARY_FILES_ROADMAP.md); nano has not been compiled.
+in [DR132-R1](DIRECTORIES_RUNTIME.md). TC135 and its integration/current-request
+follow-up are now merged. The [nano milestone roadmap](NANO_MILESTONE_ROADMAP.md)
+sets the current sequence and exit criteria; a configured nano build has not yet
+been established and nano has not been compiled.
 The previously proposed browser/HTTP terminal remains the interactive direction;
 no monitor/GPU rendering prerequisite is introduced by choosing nano.
 
+## Milestone sequence
+
+The [detailed roadmap](NANO_MILESTONE_ROADMAP.md#ordered-work-and-exit-evidence)
+records the agreed order:
+
+1. Pin the configured upstream build and attempt every selected translation unit;
+   retain a reproducible blocker ledger.
+2. Add required preprocessing and declarations, guided by actual nano source.
+3. Implement globals/static storage with per-instance initialization, linkage and
+   protected lifetime. This is the next major protected-storage feature.
+4. Implement authenticated callbacks and typed variadic calls.
+5. Complete required library/file adapters and the browser-terminal/curses path,
+   then demonstrate protected open/edit/save/close/reopen acceptance.
+
+Reuse accepted compiler and storage support. Source blockers may refine the
+order without hiding required functionality. Each semantic feature keeps Kleis,
+implementation and guest acceptance distinct; operational limits and complete
+pipeline accounting are part of its design.
+
 ## Short list of C gaps
 
-Updated 2026-12-12 after TC134 merge and TC135 implementation delivery. This is the current short working list, not an exhaustive
+Updated 2026-12-12 after TC135 integration merged. This is the current short working list, not an exhaustive
 language audit or a claim that every form in a partial area is unsupported.
 
 | Area | Missing or incomplete work |
 |---|---|
 | Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. Compound `/=` and `%=` remain separate work. |
 | C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
-| Struct objects and aggregates | [TC135 implementation](STRUCTURES_RUNTIME.md) extends existing struct support with local/nested objects, initialization, typed assignment, protected member views and Stage-3 parity. Native checks and both focused laptop guest paths pass; full regressions and integration review remain. Aggregate arguments/results by value remain separate work. |
+| Struct objects and aggregates | [TC135 implementation](STRUCTURES_RUNTIME.md) extends existing struct support with local/nested objects, initialization, typed assignment, protected member views and Stage-3 parity. TC135 and its integration follow-up passed complete acceptance and are merged. Fixed arrays of pointers/structures, nested/designated initialization and structure/array `sizeof` are supported. Aggregate arguments/results by value remain separate work. |
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
-| Types and expressions | Complete widths/ranks/conversions, qualifiers, casts, `sizeof` and remaining operator coverage; distinguish supported forms from gaps with a precise audit. |
+| Types and expressions | Audit required widths/ranks/conversions, qualifiers, casts, declarators, block declarations and remaining operators against nano. Retain existing scalar/structure/array `sizeof` support; do not classify all forms as missing. |
 | Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
 | Preprocessor | Object/function macros and conditional compilation for upstream headers/configuration; existing include handling alone is insufficient. |
 
@@ -45,10 +66,11 @@ The [nano inventory](NANO_STRING_INVENTORY.md),
 [runtime ledger](STRINGS_RUNTIME.md) remain the string baseline. Locale/C23 and
 terminal dependencies are still open.
 
-The active slice is **TC135 protected structures**. The developer confirmed
-167 positive / 167 hostile formal checks. Implementation and native checks are
-supplied; [laptop runtime acceptance](STRUCTURES_RUNTIME.md) is next. Existing
-C3.3–C3.5 behavior remains a regression requirement.
+The active task is the **configured nano build baseline and blocker inventory**.
+TC135 is accepted and merged, including its integration/current-request follow-up.
+[Recorded acceptance](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance) includes
+2,400 library passes and all ten selected guest tests. Existing C3.3–C3.5 behavior
+remains a regression requirement; it is not a new structures task.
 
 Apply the [Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review)
 before choosing CPU-facing implementations. Use real nano translation units to

@@ -1,14 +1,14 @@
 # Anka64 next-session note: compiler, development shell and remote sessions
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
 ## Current checkpoint, updated 2026-12-12
 
 TC134 strings and the TC135 structures baseline are accepted and merged. The
-TC135 integration/current-request follow-up now passes formal, native and complete
-laptop runtime acceptance and is ready for commit and PR review.
+TC135 integration/current-request follow-up passed formal, native and complete
+laptop runtime acceptance and is now merged into `main`.
 [Final results](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance): 2,400 library
 tests, zero failures, and all ten selected guest tests; both structures paths
 exercise 13 shared cases. Local objects, nested initialization, typed copies,
@@ -20,6 +20,22 @@ modernization checkpoint are unchanged.
 work toward a running nano 9.3 with protected open/edit/save/reopen acceptance.
 Begin LLVM work after nano works. [LLVM future work](LLVM_FUTURE_WORK.md) retains
 the integration questions without selecting a target ABI or starting a backend.
+
+## Next task: nano build baseline
+
+Follow [the milestone roadmap](NANO_MILESTONE_ROADMAP.md): pin the actual nano 9.3
+configuration and dependencies, attempt every selected translation unit and record
+its first meaningful blocker. Then progress through required preprocessing and
+declarations, globals/static storage, callbacks/variadic transport, and runtime
+plus browser-terminal integration. Globals/static storage is the next major
+protected-storage feature; existing TC135 support is the starting point.
+
+Record compiler stages and profiles separately, keep full upstream functionality
+visible, extract regressions from real source, and audit selected resource limits
+through every producer/consumer before implementation. Completion means guest-built
+nano can open, edit, save, close and reopen exact contents through delegated
+file/directory authority. Existing file saving is reused. No monitor/GPU rendering
+prerequisite or LLVM implementation is introduced.
 
 The following discussion is the retained original planning context.
 

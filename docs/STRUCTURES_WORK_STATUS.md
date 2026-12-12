@@ -2,8 +2,10 @@
 
 Updated 2026-12-12 against `Archive(20261212-230730).zip` and
 `test-output-anka110-current-request-type-fix.txt`. The TC135 baseline is already
-merged. This integration/current-request follow-up is **accepted for commit and
-PR review**; its commit, push and merge have not yet been confirmed.
+merged. The developer also confirmed the integration/current-request follow-up
+merged into `main`; the inspected revision is
+`1c8bb092216e6f264cb2b8ad358ba21728242d33`. The next work follows the
+[nano milestone roadmap](NANO_MILESTONE_ROADMAP.md).
 
 ## Final laptop acceptance
 
@@ -47,6 +49,24 @@ structures theory pairs retain their earlier developer-confirmed 167/167 result.
 
 ## New Kleis build verification
 
+### Latest supplied build: both regressions resolved
+
+The subsequent `kleis-linux-x86_64(7)` build reports `kleis 1.0.0`, SHA-256
+`fe1aebfd8b905cdfe9578a3f06006673ffe4589c5acf7040ad32a7642a481039`.
+All nine unchanged structures theory pairs pass: **240 positive witnesses** and
+**240 explicitly disproved hostile witnesses**, including the three transport
+assertions that returned Unknown in the preceding build. The 53 gate-runner
+checks also pass.
+
+The unchanged two-byte example-let, six-byte example-let (including `s4`) and
+six-byte quantified-let controls pass. Both deliberately false arithmetic/UTF-8
+controls are explicitly disproved. This verifies these regressions and the
+structures suite; it is not a proof of all Kleis behavior. No Anka model, assertion,
+runtime code or budget changed. No Rust build/test was run for this tool check.
+[Captured results](KLEIS_STRUCTURES_VERIFICATION_2026-12-12.log).
+
+### Previous supplied build: retained regression record
+
 The supplied `kleis-linux-x86_64(6)` build reports `kleis 1.0.0`, SHA-256
 `8fe670e15344b4cb9560b45a2d9ac658b69e631dab24e973a3d22e07834e95ed`.
 It passes the unchanged two-byte and six-byte example-level let controls and the
@@ -61,7 +81,8 @@ The unchanged integration models passed all 73/73 pairs with the previous build,
 SHA-256 `b5d6047fda3b86870418e061146137ebf934f846e418010c8214b9b02ffd3d0c`,
 as well as in the earlier laptop run. Anka's runtime acceptance above remains
 valid. No Anka assertion was weakened or rewritten to accommodate the new Kleis
-regression; the new tool build needs a separate correction and rerun.
+regression. At that checkpoint the tool needed correction and a rerun; the
+subsequent build above now passes both regressions and the full structures gate.
 
 ## Runtime and output observations
 

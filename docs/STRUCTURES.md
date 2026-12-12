@@ -1,6 +1,6 @@
 # TC135: protected C structures
 
-> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Formalization and implementation delivery, 2026-12-12. Baseline: TC134 accepted
 head `125bd3d15b2671a3fb922e8fb7b6696dc93326b5`, merged in
@@ -8,7 +8,7 @@ head `125bd3d15b2671a3fb922e8fb7b6696dc93326b5`, merged in
 TC135 formal gate (167 positive / 167 hostile, 52 runner tests).
 [Compiler/runtime implementation, limits and laptop commands](STRUCTURES_RUNTIME.md)
 are now supplied. Stage-3, ABI-2 and the linker correction passed focused
-laptop acceptance. The integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review.
+laptop acceptance. The integration/current-request correction passed full laptop acceptance and is merged into `main`.
 
 ## Existing work that remains authoritative
 
