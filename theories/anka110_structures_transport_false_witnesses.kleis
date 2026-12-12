@@ -1,0 +1,134 @@
+// TC135 integration: every assertion must be explicitly DISPROVED.
+import "anka110_structures_transport_core.kleis"
+
+example "profile two complete request" {
+    assert(¬(sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "legacy profile 0 retains its own size" {
+    assert(¬(sgt_accept(sgt_request(cf_u(0)),cf_u(0),cf_u(768),sgi_default(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "legacy profile 0 cannot claim selected policy extension" {
+    assert(¬(¬sgt_accept(sgt_request(cf_u(0)),cf_u(0),cf_u(768),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "legacy profile 1 retains its own size" {
+    assert(¬(sgt_accept(sgt_request(cf_u(1)),cf_u(1),cf_u(1024),sgi_default(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "legacy profile 1 cannot claim selected policy extension" {
+    assert(¬(¬sgt_accept(sgt_request(cf_u(1)),cf_u(1),cf_u(1024),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "unknown version" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(3),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "truncated declared size" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1024),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "short allocation" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1024),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "oversized allocation" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1096),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "old self length" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1024),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "extension included in directory" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(320),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "short directory" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(248),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "nonzero reserved bytes" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(1,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "producer 1088 consumer 1024 regression" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(1),cf_u(1024),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "profile two with old consumer length" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1024),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "unauthenticated request denied" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "invalid directory denied" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "larger selected policy transported" {
+    assert(¬(sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64))),cf_u(2),cf_u(1088),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64)),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "changed policy denied" {
+    assert(¬(¬sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64))),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "profile chain complete" {
+    assert(¬(sgi_policy_chain(sgi_default(),sgi_default(),sgi_default(),sgi_default(),sgi_default())))
+}
+
+example "bootstrap policy mismatch denied" {
+    assert(¬(¬sgi_policy_chain(sgi_default(),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64)),sgi_default(),sgi_default(),sgi_default())))
+}
+
+example "request policy mismatch denied" {
+    assert(¬(¬sgi_policy_chain(sgi_default(),sgi_default(),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64)),sgi_default(),sgi_default())))
+}
+
+example "runtime policy mismatch denied" {
+    assert(¬(¬sgi_policy_chain(sgi_default(),sgi_default(),sgi_default(),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64)),sgi_default())))
+}
+
+example "receipt policy mismatch denied" {
+    assert(¬(¬sgi_policy_chain(sgi_default(),sgi_default(),sgi_default(),sgi_default(),SGPolicy(cf_u(2097152),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64)))))
+}
+
+example "object zero budget denied" {
+    assert(¬(¬sgi_policy(SGPolicy(cf_u(0),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64)))))
+}
+
+example "frame zero budget denied" {
+    assert(¬(¬sgi_policy(SGPolicy(cf_u(1048576),cf_u(0),cf_u(4095),cf_u(2048),cf_u(64)))))
+}
+
+example "array zero budget denied" {
+    assert(¬(¬sgi_policy(SGPolicy(cf_u(1048576),cf_u(131056),cf_u(0),cf_u(2048),cf_u(64)))))
+}
+
+example "shape zero budget denied" {
+    assert(¬(¬sgi_policy(SGPolicy(cf_u(1048576),cf_u(131056),cf_u(4095),cf_u(0),cf_u(64)))))
+}
+
+example "nesting zero budget denied" {
+    assert(¬(¬sgi_policy(SGPolicy(cf_u(1048576),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(0)))))
+}
+
+example "valid publication preserves supplied kinds" {
+    assert(¬(sgt_publish(SGPublication(cf_id(17),cf_id(19),cf_no()),SGPublication(cf_id(23),cf_id(29),cf_yes()),SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes())=SGPublication(cf_id(23),cf_id(29),cf_yes())))
+}
+
+example "old consumer preserves destination and kinds" {
+    assert(¬(sgt_publish(SGPublication(cf_id(17),cf_id(19),cf_no()),SGPublication(cf_id(23),cf_id(29),cf_yes()),SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(1),cf_u(1024),sgi_default(),cf_yes(),cf_yes())=SGPublication(cf_id(17),cf_id(19),cf_no())))
+}
+
+example "reserved tail denial preserves destination" {
+    assert(¬(sgt_publish(SGPublication(cf_id(17),cf_id(19),cf_no()),SGPublication(cf_id(23),cf_id(29),cf_yes()),SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(1,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes())=SGPublication(cf_id(17),cf_id(19),cf_no())))
+}
+
+example "all unauthenticated publications are unchanged" {
+    assert(¬(∀ old : SGPublication . ∀ candidate : SGPublication . ∀ r : SGRequest . sgt_publish(old,candidate,r,cf_u(2),cf_u(1088),sgi_default(),cf_no(),cf_yes())=old))
+}

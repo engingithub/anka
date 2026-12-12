@@ -4,7 +4,7 @@ use super::*;
 use crate::anka64::fabric::HeapInitialization;
 use crate::anka64::scoped_pointers::heap::OwnerAccount;
 
-use crate::anka64::compiler_adapter::resources::growth::workspace::{WorkspaceDirectory,WORKSPACE_REQUEST_BYTES};
+use crate::anka64::compiler_adapter::resources::growth::workspace::{WorkspaceDirectory, STRUCTURES_REQUEST_BYTES};
 
 const WORKSPACE: u64 = 0x6000;
 const REQUEST: u64 = 768;
@@ -79,7 +79,7 @@ impl Kernel {
         };
         budget.bind_workspace(directory)?;
         let workspace_bytes=directory.map_or(WORKSPACE,|d|d.capacity());
-        let request_bytes=if directory.is_some() {WORKSPACE_REQUEST_BYTES as u64} else {REQUEST};
+        let request_bytes=if directory.is_some() {STRUCTURES_REQUEST_BYTES as u64} else {REQUEST};
         let owner = self.compiler_owner(key)?;
         let core = &self.processes[key.slot].core;
         if !core.compiler_entry_ready(&self.fabric)
@@ -121,7 +121,7 @@ impl Kernel {
                 .fabric
                 .describe_compiler_region(&current, q, 15, request_bytes)?;
             let regions = [source, workspace, output, request, reply];
-            let mut bytes = [0u8; WORKSPACE_REQUEST_BYTES];
+            let mut bytes = [0u8; STRUCTURES_REQUEST_BYTES];
             for (word, dest) in budget
                 .context()
                 .request_header(account.serial())
@@ -141,7 +141,10 @@ impl Kernel {
             }
             if let Some(d)=directory {
                 bytes[13*8..14*8].copy_from_slice(&request_bytes.to_le_bytes());
-                bytes[15*8..16*8].copy_from_slice(&1u64.to_le_bytes());
+                bytes[15*8..16*8].copy_from_slice(&2u64.to_le_bytes());
+                for (i,value) in self.fabric.structure_limits.compiler_words().into_iter().enumerate() {
+                    bytes[(128+i)*8..(129+i)*8].copy_from_slice(&value.to_le_bytes());
+                }
                 bytes[768..1024].copy_from_slice(&d.bytes());
             }
             let cells =

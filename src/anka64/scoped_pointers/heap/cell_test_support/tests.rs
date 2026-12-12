@@ -101,3 +101,18 @@ fn a233_registry_rejects_partial_publication_and_stale_slot_generation() {
         );
     }
 }
+
+#[test]
+fn tc135_heap_member_views_retain_bounds_and_cannot_release_the_parent() {
+    let (t,owner,_,r,p)=setup();
+    let member=p.narrow(0,8).unwrap();
+    assert_eq!(member.words(),p.words()); // protected bounds are not ABI integers
+    assert_eq!(t.prepare_heap_pointer(member,owner).unwrap().available(),8);
+    assert!(t.heap_free_reservation(member,owner).is_err());
+    assert_eq!(t.heap_free_reservation(p,owner).unwrap(),r);
+    assert!(t.add_heap_pointer(member,owner,-1).is_err());
+    assert!(t.add_heap_pointer(member,owner,9).is_err());
+    let end=t.add_heap_pointer(member,owner,8).unwrap();
+    assert_eq!(t.prepare_heap_pointer(end,owner).unwrap().available(),0);
+    assert!(end.narrow(0,1).is_err());
+}

@@ -1,17 +1,18 @@
 # Anka64 next-session note: compiler, development shell and remote sessions
 
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
 ## Current checkpoint, updated 2026-12-12
 
-TC134 strings are accepted and merged in PR #80. The current task is
-[TC135 protected structures](STRUCTURES.md): six formal families passed 167
-positive / 167 hostile checks and 52 Python gate tests in the delivery environment.
-Implementation is next. Preserve C3.3–C3.5's recursive pointers, module type checks
-and heap lists; add local objects and typed aggregate operations, including the
-profile parity gaps and resource audit documented there. No Rust/guest acceptance
-is claimed for TC135. The nano target, HTTP terminal direction and deferred broad
-userspace modernization decision remain unchanged.
+TC134 strings are accepted and merged in PR #80. The current task is accepting
+[TC135's implementation](STRUCTURES_RUNTIME.md): local objects, nested initialization,
+typed copies, protected member views and Stage-3 parity build on C3.3–C3.5.
+The developer confirmed all 167/167 formal checks and 52 runner tests. Native
+compiler diagnostics pass; run the supplied laptop runtime gate next. Aggregate
+calls by value remain deferred. The nano target, HTTP terminal direction and
+userspace modernization checkpoint are unchanged.
 
 The following discussion is the retained original planning context.
 

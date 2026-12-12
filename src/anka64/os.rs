@@ -22,6 +22,7 @@ use super::state::*;
 pub(crate) mod typed_socket;
 pub(crate) mod guest_files;
 mod strings;
+mod structures;
 pub(crate) mod guest_directories;
 mod cleanup_workers;
 mod heap_context;
@@ -70,6 +71,7 @@ pub const SYS_LITERAL:u64=29;
 pub const SYS_BYTE_CHECK:u64=30;
 pub const SYS_BYTE_PAIR:u64=31;
 pub const SYS_STRING_STATE:u64=32;
+pub const SYS_AGGREGATE:u64=33;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -2795,6 +2797,7 @@ impl Kernel {
                         self.finish_process(idx,ProcessResult::ProtectionFault);
                     } else {self.resume_from_trap(idx);}
                 },
+                SYS_AGGREGATE => self.handle_guest_aggregate(idx,words,kinds),
                 SYS_BYTE_CHECK | SYS_BYTE_PAIR | SYS_STRING_STATE => self.handle_guest_string(idx,words,kinds),
                 SYS_FILE_REF | SYS_FILE_IO | SYS_FILE_RESULT => {
                     if self.guest_directories.is_some(){self.handle_guest_directory(idx,words,kinds)}else{self.handle_guest_file(idx,words,kinds)}

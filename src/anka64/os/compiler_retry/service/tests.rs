@@ -540,3 +540,26 @@ fn tc134_strings_real_service() {
         finish_service_test_realm(s,"TC134 strings");
     }
 }
+
+#[test]
+#[ignore="TC135 actual ABI-2 structures and guest lifetime/failure checks"]
+fn tc135_structures_real_service() {
+    use crate::anka64::userspace_rebuild::structures_tests as structures;
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    for cases in structures::CASES.chunks(4) {
+        let mut s=RebuildService::new(&lineage,&exec).unwrap();
+        for (label,source,want) in cases {
+            eprintln!("TC135 ABI-2: {label}: compile");
+            let handle=s.submit(&structures::bundle(source),0x40000,WORK,&exec,&auth).unwrap();
+            let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
+            let linked=s.link(&[epoch],&exec,&auth).unwrap();
+            eprintln!("TC135 ABI-2: {label}: execute");
+            for _ in 0..2 {assert_eq!(&s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),want,"{label}");}
+        }
+        finish_service_test_realm(s,"TC135 structures");
+    }
+}

@@ -8,13 +8,13 @@ use crate::anka64::pointer_frames::ValidatedPointerProgram;
 use crate::anka64::scoped_pointers::heap::HostStorageReservation;
 use crate::anka64::fabric::CompilerTraceConfig;
 pub(crate) const COMPILER_LOCAL_LIMIT:usize=16384;
-const STACK:u64=0x100000;
 const STACK_VA:u64=0x1000000;
 #[derive(Debug)]
 pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
 impl From<HeapError> for CompilerAdmissionError {fn from(e:HeapError)->Self {Self::Heap(e)}}
 struct Slot {object:Option<ObjectId>,base:u64,process:Option<ProcessKey>}
 pub(crate) struct CompilerAdmission {
+    stack_size:u64,
     reservation:HostStorageReservation,owner:AllocationOwner,charge:u64,
     code:LinkedArtifactKey,code_size:u64,program:ValidatedPointerProgram,slots:Vec<Slot>,
 }
@@ -39,8 +39,9 @@ impl Kernel {
             || self.fabric.agents.values().any(|a|!matches!(a.kind,AgentKind::Cpu(_))) {
             return Err(CompilerAdmissionError::Geometry);
         }
+        let stack_size=self.fabric.structure_limits.compiler_stack_bytes as u64;
         let code_size=(image.code_size+16+4095)&!4095;
-        let end=base.checked_add(code_size).and_then(|b|b.checked_add(STACK*slots as u64))
+        let end=base.checked_add(code_size).and_then(|b|b.checked_add(stack_size*slots as u64))
             .filter(|&n|n<=self.fabric.mem_size() as u64).ok_or(CompilerAdmissionError::Geometry)?;
         // Payload plus conservative bounded parser/program/core metadata. This
         // is service quota, not an allocator RSS measurement. Retained arena
@@ -59,8 +60,8 @@ impl Kernel {
             let mut arena_slots=Vec::new();
             arena_slots.try_reserve_exact(slots).map_err(|_|CompilerAdmissionError::Storage)?;
             for i in 0..=slots {
-                let size=if i==0 {code_size}else{STACK};
-                let at=if i==0 {base}else{base+code_size+(i-1)as u64*STACK};
+                let size=if i==0 {code_size}else{stack_size};
+                let at=if i==0 {base}else{base+code_size+(i-1)as u64*stack_size};
                 let object=self.fabric.try_alloc_object("compiler-admission",size,ObjectKind::Memory)
                     .ok_or(CompilerAdmissionError::Storage)?;
                 objects.push(object);
@@ -79,7 +80,7 @@ impl Kernel {
                 .ok_or(CompilerAdmissionError::Storage)?;
             let code=LinkedArtifactKey{object,generation:self.fabric.objects[&object].generation};
             let trace_storage=self.fabric.prepare_compiler_trace(trace).map_err(|_|CompilerAdmissionError::Storage)?;
-            Ok((CompilerAdmission{reservation,owner,charge,code,code_size,program,slots:arena_slots},trace_storage))
+            Ok((CompilerAdmission{stack_size,reservation,owner,charge,code,code_size,program,slots:arena_slots},trace_storage))
         })();
         match build {
             Ok((arena,trace_storage))=>{
@@ -124,12 +125,12 @@ impl Kernel {
         self.fabric.register_agent(agent,AgentKind::Cpu(CoreId(0)),domain);
         let result=(|| {
             self.fabric.grant(domain,code.object,0,size,Permissions::RX).ok_or(CompilerAdmissionError::Storage)?;
-            self.fabric.grant(domain,stack,0,STACK,Permissions::RW).ok_or(CompilerAdmissionError::Storage)?;
+            self.fabric.grant(domain,stack,0,self.compiler_admission.as_ref().unwrap().stack_size,Permissions::RW).ok_or(CompilerAdmissionError::Storage)?;
             let mut core=Anka64Core::new(agent,domain);
             core.address_map.add(0,size,code.object);core.trap_vector=size-16;
-            core.address_map.add(STACK_VA,STACK,stack);
+            core.address_map.add(STACK_VA,self.compiler_admission.as_ref().unwrap().stack_size,stack);
             let program=self.compiler_admission.as_ref().unwrap().program.clone();
-            core.admit_pointer_program(&mut self.fabric,program,0,STACK_VA,STACK_VA+STACK)
+            core.admit_pointer_program(&mut self.fabric,program,0,STACK_VA,STACK_VA+self.compiler_admission.as_ref().unwrap().stack_size)
                 .map_err(|_|CompilerAdmissionError::Geometry)?;
             Ok(core)
         })();
@@ -161,7 +162,7 @@ impl Kernel {
         self.fabric.destroy_object(object);
         let slot=&mut self.compiler_admission.as_mut().unwrap().slots[index];
         slot.object=None; // on any later failure this slot stays quarantined
-        let fresh=self.fabric.try_alloc_object("compiler-admission-stack",STACK,ObjectKind::Memory)
+        let fresh=self.fabric.try_alloc_object("compiler-admission-stack",self.compiler_admission.as_ref().unwrap().stack_size,ObjectKind::Memory)
             .ok_or(CompilerAdmissionError::Storage)?;
         if !self.fabric.place_object(fresh,base) || !self.fabric.zero_object_extent(fresh) {
             self.fabric.destroy_object(fresh);return Err(CompilerAdmissionError::Storage);

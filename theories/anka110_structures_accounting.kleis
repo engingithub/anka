@@ -1,0 +1,78 @@
+// TC135 integration: positive witnesses and symbolic laws.
+import "anka110_structures_accounting_core.kleis"
+
+example "complete scratch peak fits" {
+    assert(sga_scratch(cf_u(73),cf_u(48),cf_u(32),cf_u(48),cf_u(256),cf_u(457)))
+}
+
+example "payload only budget is insufficient" {
+    assert(¬sga_scratch(cf_u(73),cf_u(48),cf_u(32),cf_u(48),cf_u(256),cf_u(32)))
+}
+
+example "descriptor allocation cannot be omitted" {
+    assert(¬sga_scratch(cf_u(73),cf_u(48),cf_u(32),cf_u(48),cf_u(256),cf_u(384)))
+}
+
+example "decoded leaves cannot be omitted" {
+    assert(¬sga_scratch(cf_u(73),cf_u(48),cf_u(32),cf_u(48),cf_u(256),cf_u(409)))
+}
+
+example "replacement map cannot be omitted" {
+    assert(¬sga_scratch(cf_u(73),cf_u(48),cf_u(32),cf_u(48),cf_u(256),cf_u(201)))
+}
+
+example "exact scratch boundary denied at first excess" {
+    assert(¬sga_scratch(cf_u(73),cf_u(48),cf_u(32),cf_u(48),cf_u(256),cf_u(456)))
+}
+
+example "scratch sum cannot wrap" {
+    assert(¬sga_scratch(cf_max(),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_max()))
+}
+
+example "global retention plus two jobs fits" {
+    assert(sga_peak(cf_u(100),cf_u(457),cf_u(2),cf_u(1014)))
+}
+
+example "unreserved second job denied" {
+    assert(¬sga_peak(cf_u(100),cf_u(457),cf_u(2),cf_u(557)))
+}
+
+example "zero jobs denied" {
+    assert(¬sga_peak(cf_u(100),cf_u(457),cf_u(0),cf_u(1014)))
+}
+
+example "reserve full peak before allocation" {
+    assert(sga_reserve(SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)),cf_id(7),cf_u(457))=SGAccount(cf_id(7),cf_u(557),cf_u(1000),cf_u(457)))
+}
+
+example "insufficient headroom preserves account" {
+    assert(sga_reserve(SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)),cf_id(7),cf_u(901))=SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)))
+}
+
+example "foreign owner cannot reserve" {
+    assert(sga_reserve(SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)),cf_id(8),cf_u(457))=SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)))
+}
+
+example "held reservation cannot be overwritten" {
+    assert(sga_reserve(SGAccount(cf_id(7),cf_u(557),cf_u(1000),cf_u(457)),cf_id(7),cf_u(1))=SGAccount(cf_id(7),cf_u(557),cf_u(1000),cf_u(457)))
+}
+
+example "release exact temporary peak" {
+    assert(sga_release(SGAccount(cf_id(7),cf_u(557),cf_u(1000),cf_u(457)),cf_id(7))=SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)))
+}
+
+example "foreign release changes nothing" {
+    assert(sga_release(SGAccount(cf_id(7),cf_u(557),cf_u(1000),cf_u(457)),cf_id(8))=SGAccount(cf_id(7),cf_u(557),cf_u(1000),cf_u(457)))
+}
+
+example "repeated release cannot refund retained bytes" {
+    assert(sga_release(SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)),cf_id(7))=SGAccount(cf_id(7),cf_u(100),cf_u(1000),cf_u(0)))
+}
+
+example "all wrong-owner reservations preserve state" {
+    assert(∀ used : BitVec64 . ∀ limit : BitVec64 . ∀ held : BitVec64 . ∀ cost : BitVec64 . sga_reserve(SGAccount(cf_id(7),used,limit,held),cf_id(8),cost)=SGAccount(cf_id(7),used,limit,held))
+}
+
+example "release is idempotent" {
+    assert(∀ a : SGAccount . ∀ who : BitVec(256) . (let once = sga_release(a,who) in sga_release(once,who)=once))
+}

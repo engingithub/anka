@@ -23,6 +23,7 @@ pub mod fabric;
 pub mod placement;
 pub mod dev_shell;
 pub mod dev_compiler;
+mod compiler_run_config;
 pub mod aom;
 pub mod ankald;
 pub mod source_bundle;
@@ -70,6 +71,7 @@ pub mod nic;
 pub mod host_net;
 
 pub mod scoped_pointers;
+pub mod structures;
 
 pub mod pointer_frames;
 

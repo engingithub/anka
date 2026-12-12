@@ -1,0 +1,214 @@
+test_bootstrap_table_selector_is_exact_and_registered_once (__main__.GateChecks.test_bootstrap_table_selector_is_exact_and_registered_once) ... ok
+test_bootstrap_table_unknown_is_not_accepted (__main__.GateChecks.test_bootstrap_table_unknown_is_not_accepted) ... ok
+test_comment_selector_and_default_sweep_include_exact_pair (__main__.GateChecks.test_comment_selector_and_default_sweep_include_exact_pair) ... ok
+test_comment_selector_rejects_incomplete_or_unknown_proof (__main__.GateChecks.test_comment_selector_rejects_incomplete_or_unknown_proof) ... ok
+test_comparisons_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_comparisons_selector_is_exact_exclusive_and_registered) ... ok
+test_comparisons_unknown_cannot_pass (__main__.GateChecks.test_comparisons_unknown_cannot_pass) ... ok
+test_compiler_trace_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_compiler_trace_selector_is_exact_exclusive_and_registered) ... ok
+test_compiler_trace_unknown_cannot_pass (__main__.GateChecks.test_compiler_trace_unknown_cannot_pass) ... ok
+test_cpu_division_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_cpu_division_refuses_incomplete_or_uncertain_evidence) ... ok
+test_cpu_division_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_cpu_division_selector_is_exact_exclusive_and_registered) ... ok
+test_default_sweep_includes_new_pairs_once (__main__.GateChecks.test_default_sweep_includes_new_pairs_once) ... ok
+test_directories_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_directories_selector_is_exact_exclusive_and_registered) ... ok
+test_directories_unknown_cannot_pass (__main__.GateChecks.test_directories_unknown_cannot_pass) ... ok
+test_division_remainder_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_division_remainder_refuses_incomplete_or_uncertain_evidence) ... ok
+test_division_remainder_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_division_remainder_selector_is_exact_exclusive_and_registered) ... ok
+test_duplicate_or_empty_witness_set_rejected_before_solver (__main__.GateChecks.test_duplicate_or_empty_witness_set_rejected_before_solver) ... ok
+test_each_string_semantic_pair_fails_closed (__main__.GateChecks.test_each_string_semantic_pair_fails_closed) ... ok
+test_each_structure_pair_fails_closed (__main__.GateChecks.test_each_structure_pair_fails_closed) ... ok
+test_file_snapshots_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_snapshots_selector_is_exact_exclusive_and_registered) ... ok
+test_file_snapshots_unknown_cannot_pass (__main__.GateChecks.test_file_snapshots_unknown_cannot_pass) ... ok
+test_file_tools_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_tools_selector_is_exact_exclusive_and_registered) ... ok
+test_file_tools_unknown_cannot_pass (__main__.GateChecks.test_file_tools_unknown_cannot_pass) ... ok
+test_generic_failure_is_not_a_hostile_disproof (__main__.GateChecks.test_generic_failure_is_not_a_hostile_disproof) ... ok
+test_guest_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_guest_files_selector_is_exact_exclusive_and_registered) ... ok
+test_guest_files_unknown_cannot_pass (__main__.GateChecks.test_guest_files_unknown_cannot_pass) ... ok
+test_import_error_cannot_hide_behind_success_summary (__main__.GateChecks.test_import_error_cannot_hide_behind_success_summary) ... ok
+test_main_entry_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_main_entry_selector_is_exact_exclusive_and_registered) ... ok
+test_main_entry_unknown_cannot_pass (__main__.GateChecks.test_main_entry_unknown_cannot_pass) ... ok
+test_missing_disproof_is_rejected (__main__.GateChecks.test_missing_disproof_is_rejected) ... ok
+test_missing_solver_fails_closed (__main__.GateChecks.test_missing_solver_fails_closed) ... ok
+test_ordinary_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_ordinary_files_selector_is_exact_exclusive_and_registered) ... ok
+test_ordinary_files_unknown_cannot_pass (__main__.GateChecks.test_ordinary_files_unknown_cannot_pass) ... ok
+test_positive_exit_zero_requires_all_examples (__main__.GateChecks.test_positive_exit_zero_requires_all_examples) ... ok
+test_selector_is_exclusive (__main__.GateChecks.test_selector_is_exclusive) ... ok
+test_selects_exactly_three_positive_hostile_pairs (__main__.GateChecks.test_selects_exactly_three_positive_hostile_pairs) ... ok
+test_short_circuit_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_short_circuit_selector_is_exact_exclusive_and_registered) ... ok
+test_short_circuit_unknown_cannot_pass (__main__.GateChecks.test_short_circuit_unknown_cannot_pass) ... ok
+test_storage_profiles_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_storage_profiles_selector_is_exact_exclusive_and_registered) ... ok
+test_storage_profiles_unknown_cannot_pass (__main__.GateChecks.test_storage_profiles_unknown_cannot_pass) ... ok
+test_string_foundations_refuse_incomplete_or_uncertain_evidence (__main__.GateChecks.test_string_foundations_refuse_incomplete_or_uncertain_evidence) ... ok
+test_string_foundations_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_string_foundations_selector_is_exact_exclusive_and_registered) ... ok
+test_string_semantics_and_combined_selectors_are_exact (__main__.GateChecks.test_string_semantics_and_combined_selectors_are_exact) ... ok
+test_string_semantics_default_registration_is_once (__main__.GateChecks.test_string_semantics_default_registration_is_once) ... ok
+test_structure_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_structure_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_structures_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_structures_selector_is_exact_exclusive_and_registered_once) ... ok
+test_subscript_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_subscript_selector_is_exact_exclusive_and_registered) ... ok
+test_subscript_unknown_cannot_pass (__main__.GateChecks.test_subscript_unknown_cannot_pass) ... ok
+test_timeout_fails_closed (__main__.GateChecks.test_timeout_fails_closed) ... ok
+test_unary_minus_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_unary_minus_selector_is_exact_exclusive_and_registered) ... ok
+test_unary_minus_unknown_cannot_pass (__main__.GateChecks.test_unary_minus_unknown_cannot_pass) ... ok
+test_unknown_is_not_a_hostile_disproof (__main__.GateChecks.test_unknown_is_not_a_hostile_disproof) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.825s
+
+OK
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Structures.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Structures.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Structures.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Structures.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Structures.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Structures.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Structures.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Structures.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Structures.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.844s
+
+OK
+test_abi2_control_flow_exhaustion_does_not_patch_past_output (__main__.OutputBounds.test_abi2_control_flow_exhaustion_does_not_patch_past_output) ... ok
+test_abi2_producer_fits_its_construction_input_and_publication_bounds (__main__.OutputBounds.test_abi2_producer_fits_its_construction_input_and_publication_bounds) ... ok
+test_exact_self_source_requires_33_named_local_slots (__main__.OutputBounds.test_exact_self_source_requires_33_named_local_slots) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.775s
+
+OK
+test_65_functions_fit_and_configured_exhaustion_is_atomic (__main__.NativeTables.test_65_functions_fit_and_configured_exhaustion_is_atomic) ... ok
+test_capacity_initializer_and_both_compiler_sources_are_integrated (__main__.NativeTables.test_capacity_initializer_and_both_compiler_sources_are_integrated) ... ok
+test_deferred_calls_keep_indices_and_cannot_overrun_frames (__main__.NativeTables.test_deferred_calls_keep_indices_and_cannot_overrun_frames) ... ok
+test_malformed_header_has_no_partial_directory_install (__main__.NativeTables.test_malformed_header_has_no_partial_directory_install) ... ok
+test_old_or_missing_descriptor_never_selects_64_slots (__main__.NativeTables.test_old_or_missing_descriptor_never_selects_64_slots) ... ok
+test_repeated_declaration_is_stable_duplicate_definition_rejects (__main__.NativeTables.test_repeated_declaration_is_stable_duplicate_definition_rejects) ... ok
+test_selected_boundaries_and_frame_geometry (__main__.NativeTables.test_selected_boundaries_and_frame_geometry) ... ok
+test_signature_mismatch_precedes_existing_record_mutation (__main__.NativeTables.test_signature_mismatch_precedes_existing_record_mutation) ... ok
+test_seed_literal_guard_rejects_original_failure_and_other_wide_constants (__main__.SeedSourceChecks.test_seed_literal_guard_rejects_original_failure_and_other_wide_constants) ... ok
+test_shared_initializer_fits_seed_numeric_tokens (__main__.SeedSourceChecks.test_shared_initializer_fits_seed_numeric_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.101s
+
+OK
+test_duplicate_keeps_record_and_count (__main__.BootstrapSymbols.test_duplicate_keeps_record_and_count) ... ok
+test_exact_selected_capacity_lookup_and_first_overflow (__main__.BootstrapSymbols.test_exact_selected_capacity_lookup_and_first_overflow) ... ok
+test_legacy_profile_preserves_32_slot_storage (__main__.BootstrapSymbols.test_legacy_profile_preserves_32_slot_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.143s
+
+OK
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.456s
+
+OK
+test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes (__main__.NativeLogic.test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes) ... ok
+test_comments_cannot_join_logical_tokens (__main__.NativeLogic.test_comments_cannot_join_logical_tokens) ... ok
+test_eager_binary_helper_keeps_scalar_ops_and_type_rejections (__main__.NativeLogic.test_eager_binary_helper_keeps_scalar_ops_and_type_rejections) ... ok
+test_left_to_right_effects_and_calls_execute_once (__main__.NativeLogic.test_left_to_right_effects_and_calls_execute_once) ... ok
+test_output_exhaustion_never_seals (__main__.NativeLogic.test_output_exhaustion_never_seals) ... ok
+test_patch_checks_unemitted_misaligned_and_overflow_slots (__main__.NativeLogic.test_patch_checks_unemitted_misaligned_and_overflow_slots) ... ok
+test_recursive_parser_frame_stays_small (__main__.NativeLogic.test_recursive_parser_frame_stays_small) ... ok
+test_short_circuit_skips_fault_but_selected_and_bitwise_do_not (__main__.NativeLogic.test_short_circuit_skips_fault_but_selected_and_bitwise_do_not) ... ok
+test_skipped_rhs_still_requires_syntax_and_types (__main__.NativeLogic.test_skipped_rhs_still_requires_syntax_and_types) ... ok
+test_standalone_rust_probes_exit_instead_of_returning_from_entry (__main__.NativeLogic.test_standalone_rust_probes_exit_instead_of_returning_from_entry) ... ok
+test_truth_tables_precedence_and_normalization (__main__.NativeLogic.test_truth_tables_precedence_and_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.298s
+
+OK
+test_abi2_struct_field_chains (__main__.SubscriptChecks.test_abi2_struct_field_chains) ... ok
+test_address_only_and_short_circuit_still_typecheck (__main__.SubscriptChecks.test_address_only_and_short_circuit_still_typecheck) ... ok
+test_byte_probe_checks_target_width_not_pointer_local_load (__main__.SubscriptChecks.test_byte_probe_checks_target_width_not_pointer_local_load) ... ok
+test_capacity_failure_never_reports_an_image (__main__.SubscriptChecks.test_capacity_failure_never_reports_an_image) ... ok
+test_exact_laptop_fixtures_compile_in_both_compilers (__main__.SubscriptChecks.test_exact_laptop_fixtures_compile_in_both_compilers) ... ok
+test_malformed_types_non_lvalues_and_unsupported_declarations (__main__.SubscriptChecks.test_malformed_types_non_lvalues_and_unsupported_declarations) ... ok
+test_parenthesized_pointer_arithmetic_and_calls (__main__.SubscriptChecks.test_parenthesized_pointer_arithmetic_and_calls) ... ok
+test_pointer_load_store_and_scalar_width_opcodes (__main__.SubscriptChecks.test_pointer_load_store_and_scalar_width_opcodes) ... ok
+test_raw_emitted_execution_scaling_precedence_and_effects (__main__.SubscriptChecks.test_raw_emitted_execution_scaling_precedence_and_effects) ... ok
+test_reads_writes_pointer_elements_and_single_element_arrays (__main__.SubscriptChecks.test_reads_writes_pointer_elements_and_single_element_arrays) ... ok
+test_recursive_frame_and_bootstrap_profile_stay_bounded (__main__.SubscriptChecks.test_recursive_frame_and_bootstrap_profile_stay_bounded) ... ok
+test_stage3_self_source_and_bootstrap_named_locals (__main__.SubscriptChecks.test_stage3_self_source_and_bootstrap_named_locals) ... ok
+test_tc135_pointer_arrays_are_typed_aggregate_storage (__main__.SubscriptChecks.test_tc135_pointer_arrays_are_typed_aggregate_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.627s
+
+OK
+test_abi2_self_source_and_parser_frame_bound (__main__.DivisionRemainder.test_abi2_self_source_and_parser_frame_bound) ... ok
+test_char_promotion_and_scalar_loads (__main__.DivisionRemainder.test_char_promotion_and_scalar_loads) ... ok
+test_comments_and_malformed_tokens (__main__.DivisionRemainder.test_comments_and_malformed_tokens) ... ok
+test_cpu_opcode_contract_matches_both_emitters (__main__.DivisionRemainder.test_cpu_opcode_contract_matches_both_emitters) ... ok
+test_direct_instructions_match_oracle_and_have_no_loop (__main__.DivisionRemainder.test_direct_instructions_match_oracle_and_have_no_loop) ... ok
+test_exact_laptop_fixtures (__main__.DivisionRemainder.test_exact_laptop_fixtures) ... ok
+test_exhaustion_never_seals_partial_arithmetic (__main__.DivisionRemainder.test_exhaustion_never_seals_partial_arithmetic) ... ok
+test_faults_and_short_circuit (__main__.DivisionRemainder.test_faults_and_short_circuit) ... ok
+test_once_left_to_right_operands_and_live_values (__main__.DivisionRemainder.test_once_left_to_right_operands_and_live_values) ... ok
+test_parser_signed_boundaries_in_all_profiles (__main__.DivisionRemainder.test_parser_signed_boundaries_in_all_profiles) ... ok
+test_precedence_associativity_parentheses_and_nested_calls (__main__.DivisionRemainder.test_precedence_associativity_parentheses_and_nested_calls) ... ok
+test_reject_nonscalars_including_skipped_operands (__main__.DivisionRemainder.test_reject_nonscalars_including_skipped_operands) ... ok
+test_rvalue_and_null_provenance (__main__.DivisionRemainder.test_rvalue_and_null_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.818s
+
+OK
+test_all_library_functions_compile_and_link_with_six_argument_lanes (__main__.StringCompilerChecks.test_all_library_functions_compile_and_link_with_six_argument_lanes) ... ok
+test_decoding_exact_payload_and_one_terminator (__main__.StringCompilerChecks.test_decoding_exact_payload_and_one_terminator) ... ok
+test_diagnostics_and_no_partial_publication (__main__.StringCompilerChecks.test_diagnostics_and_no_partial_publication) ... ok
+test_linker_rejects_malformed_or_redirected_literal_records (__main__.StringCompilerChecks.test_linker_rejects_malformed_or_redirected_literal_records) ... ok
+test_literal_relocations_follow_module_permutation (__main__.StringCompilerChecks.test_literal_relocations_follow_module_permutation) ... ok
+test_real_guest_acceptance_sources_compile_in_both_producers (__main__.StringCompilerChecks.test_real_guest_acceptance_sources_compile_in_both_producers) ... ok
+test_sizeof_does_not_require_or_relocate_unevaluated_external_calls (__main__.StringCompilerChecks.test_sizeof_does_not_require_or_relocate_unevaluated_external_calls) ... ok
+test_sizeof_initialization_and_address_of_array (__main__.StringCompilerChecks.test_sizeof_initialization_and_address_of_array) ... ok
+test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile (__main__.StringCompilerChecks.test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.796s
+
+OK
+test_complete_string_probe_uses_the_same_live_call_measurement (__main__.CompilerRegistryChecks.test_complete_string_probe_uses_the_same_live_call_measurement) ... TC134 native producer locals for complete string probe: 5364
+ok
+test_nested_tc122_expression_completes_and_repeated_calls_release_locals (__main__.CompilerRegistryChecks.test_nested_tc122_expression_completes_and_repeated_calls_release_locals) ... TC134 native producer locals: flat=4062, nested=4431; five ABI region identities are additional; repeated calls return to zero
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.181s
+
+OK
+test_guest_bundle_refuses_unsupported_or_missing_includes (__main__.GuestFilesCompiler.test_guest_bundle_refuses_unsupported_or_missing_includes) ... ok
+test_guest_file_bad_types_and_arity_rejected (__main__.GuestFilesCompiler.test_guest_file_bad_types_and_arity_rejected) ... ok
+test_guest_file_intrinsics_refuse_raw_profile (__main__.GuestFilesCompiler.test_guest_file_intrinsics_refuse_raw_profile) ... ok
+test_guest_file_programs_compile_in_both_protected_profiles (__main__.GuestFilesCompiler.test_guest_file_programs_compile_in_both_protected_profiles) ... ok
+test_guest_negative_witnesses_are_well_typed (__main__.GuestFilesCompiler.test_guest_negative_witnesses_are_well_typed) ... ok
+test_stage3_seed_source_has_no_forward_declarations (__main__.GuestFilesCompiler.test_stage3_seed_source_has_no_forward_declarations) ... ok
+test_unbound_service_probes_emit_file_traps_in_both_profiles (__main__.GuestFilesCompiler.test_unbound_service_probes_emit_file_traps_in_both_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.711s
+
+OK
+test_directory_guest_and_existing_tools_compile (__main__.DirectoryCompiler.test_directory_guest_and_existing_tools_compile) ... ok
+test_directory_header_stat_and_remove_compile (__main__.DirectoryCompiler.test_directory_header_stat_and_remove_compile) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.721s
+
+OK
+TC135 native diagnostics passed. Run --rust for protected guest acceptance; Kleis evidence is the separate structures gate.

@@ -17,6 +17,7 @@ use super::state::*;
 use std::sync::atomic::{AtomicU64, Ordering};
 mod heap;
 mod strings;
+mod structures;
 pub(crate) use heap::HeapEventPermit;
 
 // Trusted execution-context identities are independent of physical CPU agents.
@@ -1567,6 +1568,7 @@ impl Anka64Core {
 mod tests {
     mod division_remainder;
     mod strings;
+    mod structures;
     use super::*;
     use super::super::fabric::Fabric;
 

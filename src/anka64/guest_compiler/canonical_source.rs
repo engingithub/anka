@@ -904,13 +904,25 @@ pub(crate) fn bootstrap_table_source() -> &'static str {
     // CC_A's scanner accepts decimal tokens only through 131071. The shared
     // initializer composes larger constants using shifts of admitted tokens.
     include_str!("../../../userspace/system/compiler/ankacc2_stage3.c")
-        .split_once("int q0(").expect("Stage-3 starts with BT121 initializer").0
+        .split_once("int qsglimit(").expect("Stage-3 starts with BT121 initializer").0
+}
+
+// TC135: reuse the frozen symbol algorithms with the admitted BT121 base
+// and count. CC_B's 24-byte records fit the reserved 40-byte local records;
+// CC_B and Stage-3 are separate invocations, never concurrent table users.
+fn extended_symbol_source() -> String {
+    format!("{}{}", canonical_addsymbol(), canonical_lookupsymbol())
+        .replace(&format!("{} + ", WS_SYM_TABLE), "*73264 + ")
+        .replace("if (32 <= cnt)", "if (*73272 <= cnt)")
 }
 
 pub(crate) fn extended_compiler_source() -> String {
     let mut source = format!("{}{}{}{}{}", bootstrap_table_source(),
         extended_stmt_prelude(), canonical_compilefuncdef(),
         canonical_findmain(), extended_compilermain());
+    let symbols=format!("{}{}",canonical_addsymbol(),canonical_lookupsymbol());
+    assert_eq!(source.matches(&symbols).count(),1);
+    source=source.replace(&symbols,&extended_symbol_source());
     for index in ["i", "cnt"] {
         source = source.replace(&format!("{} + {index} * 32", WS_FUNC_TABLE),
             &format!("*73224 + {index} * 80"));
@@ -1439,6 +1451,32 @@ mod extended_call_fixup_tests {
     }
 
     #[test]
+    fn tc135_ccb_exact_stage3_source() {
+        // Stage-3 accepting its own source does not establish that CC_B can
+        // construct the first generation. Check the preceding guest edge on
+        // the entire checked-in source before the expensive fixed-point run.
+        let source = include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
+            "/userspace/system/compiler/ankacc2_stage3.c"));
+        let image = compile_c_with_extended_ccb(extended_ccb(), source)
+            .expect("extended CC_B must compile the complete current Stage-3 source");
+        assert!(image.code_size > 0);
+        assert_eq!(image.process_slots_observed, 2);
+        assert_eq!(image.lit_start, 0);
+    }
+
+    #[test]
+    fn tc135_ccb_named_locals_use_the_selected_bootstrap_storage() {
+        for count in [32,33,64] {
+            let mut source=String::from("int main(){");
+            for i in 0..count {source.push_str(&format!("int v{i}={i};"));}
+            source.push_str(&format!("return v{};}}",count-1));
+            let image=compile_c_with_extended_ccb(extended_ccb(),source.as_bytes())
+                .expect("extended CC_B must use configured named-local storage");
+            assert!(image.code_size>0);assert_eq!(image.process_slots_observed,2);
+        }
+    }
+
+    #[test]
     fn extended_ccb_accepts_more_than_512_backward_calls() {
         let mut source = String::from("int leaf(){return 7;}int main(){int v=0;");
         for _ in 0..513 { source.push_str("v=leaf();"); }
@@ -1502,6 +1540,10 @@ mod table_profile_tests {
         assert!(!source.contains("if (64 <= cnt)"));
         assert!(source.contains("if (*73232 <= cnt)"));
         assert!(source.contains("if (*73248 <= cnt)"));
+        assert!(source.contains("if (*73272 <= cnt)"));
+        assert!(!source.contains("if (32 <= cnt)"));
+        assert!(!source.contains(&format!("base = {} +",WS_SYM_TABLE)));
+        assert!(source.contains("base = *73264 +"));
         assert!(bootstrap_table_source().starts_with("int btinit()"));
     }
 }

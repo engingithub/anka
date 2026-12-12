@@ -14,6 +14,7 @@ use std::mem::size_of;
 mod application;
 mod initialization;
 mod cells;
+mod structures;
 mod closure;
 mod workers;
 mod work;

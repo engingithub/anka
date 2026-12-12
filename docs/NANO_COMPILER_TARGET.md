@@ -1,5 +1,7 @@
 # GNU nano 9.3 as the protected C compiler target
 
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+
 ## Decision and order
 
 Compile the supplied upstream nano 9.3 code, with explicit adaptations only where
@@ -16,14 +18,14 @@ no monitor/GPU rendering prerequisite is introduced by choosing nano.
 
 ## Short list of C gaps
 
-Updated 2026-12-12 after TC134 merge and TC135 formalization. This is the current short working list, not an exhaustive
+Updated 2026-12-12 after TC134 merge and TC135 implementation delivery. This is the current short working list, not an exhaustive
 language audit or a claim that every form in a partial area is unsupported.
 
 | Area | Missing or incomplete work |
 |---|---|
 | Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. Compound `/=` and `%=` remain separate work. |
 | C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
-| Struct objects and aggregates | [TC135 contracts and actual profile audit](STRUCTURES.md) now cover local/nested objects, initialization, typed copies, lifetime and budgets. ABI-2 already handles recursive struct pointers, heap members and typed modules; Stage-3 has additional gaps. Local objects and aggregate assignment still reject in both profiles. Implement the contracts next. |
+| Struct objects and aggregates | [TC135 implementation](STRUCTURES_RUNTIME.md) extends existing struct support with local/nested objects, initialization, typed assignment, protected member views and Stage-3 parity. Native checks and both focused laptop guest paths pass; full regressions and integration review remain. Aggregate arguments/results by value remain separate work. |
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
 | Types and expressions | Complete widths/ranks/conversions, qualifiers, casts, `sizeof` and remaining operator coverage; distinguish supported forms from gaps with a precise audit. |
 | Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
@@ -37,12 +39,10 @@ The [nano inventory](NANO_STRING_INVENTORY.md),
 [runtime ledger](STRINGS_RUNTIME.md) remain the string baseline. Locale/C23 and
 terminal dependencies are still open.
 
-The active slice is **TC135 protected structures**. Its six Kleis families pass
-167 positive / 167 hostile checks in the delivery environment. Next implement
-local objects, initialization and typed copies while preserving the existing
-C3.3–C3.5 functionality and closing the documented Stage-3/ABI-2 differences.
-[The resource preflight](STRUCTURES.md#resource-audit-before-implementation)
-traces compiler, metadata, consumer and runtime bounds before long tests.
+The active slice is **TC135 protected structures**. The developer confirmed
+167 positive / 167 hostile formal checks. Implementation and native checks are
+supplied; [laptop runtime acceptance](STRUCTURES_RUNTIME.md) is next. Existing
+C3.3–C3.5 behavior remains a regression requirement.
 
 Apply the [Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review)
 before choosing CPU-facing implementations. Use real nano translation units to

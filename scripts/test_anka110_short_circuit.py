@@ -118,10 +118,10 @@ class NativeLogic(unittest.TestCase):
         # Anka integers are 64 bits, including constants used in instruction assembly.
         bodies=re.sub(r'\b(\d+)\b',r'\1LL',bodies).replace(';',';\n')
         abi=(COMPILER/'ankacc2_abi2.c').read_text()
-        abodies='\n'.join(function(abi,n) for n in ('qpatch','q35','q24','q42','q37','qbooltruth','qboolpatch','qbinary'))
+        abodies='\n'.join(function(abi,n) for n in ('qpatch','q35','q24','q42','q37','qsgscale','qbooltruth','qboolpatch','qbinary'))
         abodies=re.sub(r'\bint\b','word',native_shifts(abodies))
         abodies=re.sub(r'\b(\d+)\b',r'\1LL',abodies)
-        for n in ('qpatch','q35','q24','q42','q37','qbooltruth','qboolpatch','qbinary','q3'):abodies=re.sub(r'\b'+n+r'\b','abi_'+n,abodies)
+        for n in ('qpatch','q35','q24','q42','q37','qsgscale','qbooltruth','qboolpatch','qbinary','q3'):abodies=re.sub(r'\b'+n+r'\b','abi_'+n,abodies)
         pre=r'''
 #include <stdint.h>
 #include <string.h>
@@ -169,16 +169,16 @@ word tc_sealed(void){return sealed;}
         self.lib.tc_reset()
         for i,v in enumerate(header()):self.lib.tc_put(BASE+8*i,v)
 
-    def compile(self,s,capacity=262144,protected=False):
+    def compile(self,s,capacity=262144,protected=False,structures=None,counts=(256,2048,1024)):
         self.reset();s=s.encode() if isinstance(s,str) else s;self.lib.tc_put(68472,capacity)
         # Output is based at 73728. A 1-MiB output arena crosses the original
         # BT121 table base; backwards frame/literal records use its far end.
         # Keep these independent regions disjoint just as the real loader does.
-        if 73728+capacity>BASE:
-            words=header()
-            for i in (5,6,7):words[i]+=BASE
-            self.lib.tc_put(73216,2*BASE)
-            for i,v in enumerate(words):self.lib.tc_put(2*BASE+8*i,v)
+        words=header(structures=structures,counts=counts)
+        tables_at=BASE if 73728+capacity<=BASE else 2*BASE
+        for i in (5,6,7):words[i]+=tables_at-BASE
+        self.lib.tc_put(73216,tables_at)
+        for i,v in enumerate(words):self.lib.tc_put(tables_at+8*i,v)
         self.lib.tc_put(68480,2 if protected else 0)
         self.lib.tc_compile(s,len(s));error=self.lib.tc_get(49176)
         if error:
@@ -229,7 +229,7 @@ word tc_sealed(void){return sealed;}
         # Eager lowering has no recursive parse call and need not stay live.
         self.assertLessEqual(frames['q47'],128)
         self.assertLess(frames['q47'],frames['qbinary'])
-        self.assertEqual(len(frames),86)  # TC134 includes the checked output patch helper.
+        self.assertEqual(len(frames),99)  # TC135 includes aggregate helpers and checked scaled offsets.
         self.assertLessEqual(frames['qfile'],128)
 
     def test_eager_binary_helper_keeps_scalar_ops_and_type_rejections(self):
@@ -314,14 +314,14 @@ word tc_sealed(void){return sealed;}
 
     def test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes(self):
         for protected in (False,True):
-            for typ in (1,2,1001):
+            for typ in (1,2,65537):
                 self.reset();self.lib.tc_put(68480,2 if protected else 0)
                 self.assertEqual(self.lib.qbooltruth(typ),1)
                 n=self.lib.tc_get(49224);b=ctypes.create_string_buffer(n);self.lib.tc_copy(b,n);first=b.raw
-                if protected or typ<1000:
-                    self.reset();self.assertEqual(self.lib.abi_qbooltruth(None,65537 if typ==1001 else typ),1)
+                if protected or typ<65536:
+                    self.reset();self.assertEqual(self.lib.abi_qbooltruth(None,65537 if typ==65537 else typ),1)
                     n=self.lib.tc_get(49224);b=ctypes.create_string_buffer(n);self.lib.tc_copy(b,n);self.assertEqual(b.raw,first)
-                if typ==1001 and protected:
+                if typ==65537 and protected:
                     word=struct.unpack_from('<I',first)[0]
                     self.assertEqual((word>>26,(word>>18)&15,(word>>14)&15),(4,4,5))
         for typ in (0,3,100):

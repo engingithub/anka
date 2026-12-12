@@ -1,17 +1,45 @@
 # Acceptance records
 
-## TC135 structures — formal delivery only, 2026-12-12
+> **TC135 update, 2026-12-12:** both structures guest paths and the focused full-suite corrections have passed laptop acceptance. The latest rerun passes all 19 selected Rust tests, including P107 (124.61s). Full release-library acceptance, separate guest regressions and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
 
-[Contracts, baseline audit and implementation obligations](STRUCTURES.md).
-`bash scripts/check-anka110-structures.sh` passed in the delivery environment:
-52 Python runner tests; layout 30/30, initialization 25/25, copy 26/26, lifetime
-25/25, modules 27/27 and resources 34/34 (positive/explicit hostile disproofs).
-Total: **167 positive, 167 explicitly disproved**. No unknowns were accepted.
-The supplied November 24 Linux Kleis binary was used; no Rust build/test was run.
-Laptops have not yet confirmed this new gate. The 22 native compiler probes
-(11 sources × two profiles) are diagnostics of the existing accepted sources,
-not new implementation acceptance. Local struct objects/copies and Stage-3
-member/forward-declaration parity remain work. [Exact probe evidence](STRUCTURES_BASELINE_PROBES.json).
+## TC135 full-suite corrections — focused rerun passed, 2026-12-12
+
+The latest supplied log passes 11 AOM tests, 6 producer-entry/trace tests, the
+new two-process trace regression and the complete P107 integration test:
+**19 selected Rust tests, zero failures**. P107 completes in 124.61s; its real
+concurrent B/C malloc completion phase takes 0.085s. All four watchdog commands
+exit zero. Native bootstrap 4, linker 11 and watchdog 14 also pass.
+
+The source archive matches all ten files in the correction package. Earlier
+focused structures acceptance remains below. This rerun fixes the three
+previously failing assertions and completes the previously interrupted P107
+path, but does not establish full-library or separate ignored-test acceptance.
+[Exact evidence and remaining checks](STRUCTURES_WORK_STATUS.md).
+
+## TC135 structures — focused guest acceptance passed, 2026-12-12
+
+[Runtime scope and commands](STRUCTURES_RUNTIME.md) extend the existing struct
+implementation. Native compiler/linker diagnostics pass, including exact guest
+sources, both profiles, layout descriptors and configurable resource boundaries.
+The preceding focused laptop log passes 23 Rust checks (6.24s), including
+all six new execution-policy regressions, and the ABI-2 service test (187.24s):
+11 cases, each executed twice with the expected result. It also passes 4 native
+bootstrap checks, 10 native linker checks and 14 host-watchdog tests. The previous
+run passed all 11 Stage-3 cases; that guest suite was skipped in this ABI-2 rerun.
+The earlier full native gate passed 154 checks here. These are separate,
+overlapping results, not a full-library total. No Rust was run here.
+
+The two ignored tests in the focused Rust filter were the expensive Stage-3 and
+ABI-2 guests. ABI-2 was subsequently run explicitly in the same log; Stage-3
+acceptance comes from its earlier explicit run. Full release-library and retained
+TC134/C3.3–C3.5 regression results, plus integration conformance review, remain
+required before declaring merge readiness.
+
+The developer confirmed the formal gate: 52 runner tests; layout 30/30,
+initialization 25/25, copy 26/26, lifetime 25/25, modules 27/27 and resources 34/34
+(positive/explicit hostile disproofs). Total: **167 positive, 167 explicitly
+disproved**. The prior [baseline audit](STRUCTURES_BASELINE_PROBES.json) is
+historical evidence of gaps before this implementation, not current acceptance.
 
 Documentation status review: [current versus historical gaps](STATUS_AUDIT_2026-12-08.md).
 

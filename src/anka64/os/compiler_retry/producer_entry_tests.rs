@@ -8,15 +8,20 @@ use crate::anka64::placement::{PhysicalExtent, VirtualExtent};
 use crate::anka64::scoped_pointers::{PointerError, heap::{HeapPlacementLimits, RegistryLimits}};
 
 fn former_small_fabric() -> Fabric {
+    // Deliberately exhaust 64 identities at PFRAME, not the host storage used
+    // to construct the heap's protected-cell shadow. That storage follows the
+    // existing compiler profile, including ANKA_COMPILER_REGISTRY overrides.
+    let global_bytes = compiler_registry().limits().global_bytes;
     Fabric::with_private_heap_cpu_work(0x1000000,
         RegistryLimits { slots: 64, scopes: 32, owners: 16, cleanup: 32,
-            global_bytes: 0x1000000 },
+            global_bytes },
         HeapPlacementLimits {
             physical_pool: PhysicalExtent { base: 0x800000, size: 0x600000 },
             physical_claims: 32,
             virtual_window: VirtualExtent { base: 0x40000000, size: 0x600000 },
             per_owner_claims: 16,
-        }, 1, HeapWorkLimits { tickets: 8, requests: 8 }).unwrap()
+        }, 1, HeapWorkLimits { tickets: 8, requests: 8 }).unwrap_or_else(|error|
+            panic!("64-slot exhaustion fixture setup: {error:?}; global_bytes={global_bytes}; policy=ANKA_COMPILER_REGISTRY_BYTES"))
 }
 
 #[test]

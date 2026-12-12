@@ -1,0 +1,176 @@
+# TC135 structures: compiler and protected runtime
+
+> **TC135 update, 2026-12-12:** both structures guest paths and the focused full-suite corrections have passed laptop acceptance. The latest rerun passes all 19 selected Rust tests, including P107 (124.61s). Full release-library acceptance, separate guest regressions and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+
+Implementation delivery, 2026-12-12. The developer confirmed 167 positive
+witnesses and 167 explicit hostile disproofs for the original structures gate,
+then 73/73 integration witnesses and 53 runner tests. Native compiler/linker
+diagnostics pass. The complete Stage-3 guest suite, launcher correction, linker
+work correction and ABI-2 service suite passed on the laptop. Exact evidence
+and remaining merge requirements are recorded in the linked status document.
+
+## What extends the existing implementation
+
+TC135 keeps C3.3–C3.5's layouts, recursive pointer declarations, workspace
+directories, canonical module types and heap-member machinery. It adds local
+objects, nested positional/designated initialization, typed assignment and
+bounded member views. Stage-3 now uses the existing ABI-2 private type encoding
+and canonical type trailer. Struct-pointer interfaces link across both profiles.
+No new CPU instruction or aggregate-by-value call ABI is introduced.
+
+Both protected compiler paths admit complete local/nested structures, fixed
+arrays of structures or pointers, `.`/`->`, member addresses, structure and array
+`sizeof`, shallow compatible assignment, exact self-assignment and initialization
+from another compatible object. Initializers support explicit nested braces,
+`.member` and literal `[index]` designators, omitted zero/null leaves and character
+array literals. Array extents survive unevaluated `sizeof` operands; decay still
+occurs for ordinary value expressions. Pointer scaling emits a checked multiply
+and quotient consistency check, followed by one `PADD`; code size does not grow
+with the structure's byte size.
+
+The existing restrictions remain: no declarations inside nested statement blocks
+in the protected profile, brace elision, arbitrary constant-expression designators,
+multidimensional declarators, general pointers to arrays, unions, bit-fields,
+flexible/anonymous members, global/static aggregate storage or aggregate parameters
+and results by value. Existing byte-array address forms retain TC134 support.
+This is a protected C subset, not complete ISO C or nano acceptance.
+
+## Runtime behavior
+
+Compiler-generated syscall 33 has four operations: register an automatic root,
+derive a member view, initialize semantic leaves to zero/null, and copy typed
+leaves. Layout descriptors use the existing immutable literal metadata: magic
+135, object size, count, then `(offset, length, kind)` records and a final NUL.
+Descriptors describe bytes and pointer cells; they grant no authority.
+
+A member view retains the parent's slot, generation, scope and permissions and
+narrows protected bounds. There is no backing allocation or registry slot per
+member. The two public pointer payload words are unchanged; bounds reside only
+in protected kind metadata and cannot be reconstructed from integers. Bounds are
+checked by local and heap arithmetic, access, strings and file-buffer admission.
+A first-member view cannot be used to free its containing heap allocation.
+
+The Fabric authenticates the complete source and destination, rejects partial
+overlap, validates every semantic leaf and existing tag, stages source bytes and
+tags, and reserves bounded scratch before mutation. Commit occurs under its
+exclusive borrow. Failed preflight preserves the destination and tags; successful
+writes invalidate overlapping alias tags. Padding is left untouched. Exact
+self-assignment is permitted after the same checks. This is emulator service
+serialization, not a promise of atomic concurrent C assignment or an FPGA design.
+
+Copying a pointer preserves its original bounds and lifetime, including stale
+state. It neither clones the pointee nor revives it. Reading a pointer member
+that refers to an external object preserves that external lifetime; a pointer to
+a local member expires with its containing frame. TC134 byte-copy restrictions
+continue to reject protected cells.
+
+Automatic aggregate roots have bounded semantic initialization tracking. Storage
+zero-fill alone does not initialize them. Explicit writes mark the affected bytes;
+brace initialization first supplies omitted zero/null leaves. Typed assignment
+rejects any uninitialized semantic source leaf. Retiring a frame releases its
+tracking records. This does not introduce general scalar uninitialized-read
+checking or persistent initialization state for arbitrary hand-written assembly.
+
+## Resource policy and representation
+
+`ANKA_STRUCTURES_CONFIG` selects a strict `config/structures.conf` file. Invalid
+explicit selections fail; there is no silent fallback or automatic budget growth.
+The compiler's five geometry values travel in version 2 of BT121's 128-byte
+header and in ABI-2 request profile 2 (1,088 bytes). Legacy request/header profiles
+remain supported. The selected values are part of the Stage-3 publication profile.
+
+| Policy key | Default | Consumer / boundary |
+|---|---:|---|
+| `object_bytes` | 1,048,576 | Complete compiler layouts and runtime aggregate spans; configurable above 1 MiB. Signed layout arithmetic admits at most `2^51-16`, keeping a 12-bit count product plus a prior extent nonwrapping. Physical allocation remains a separate bound. |
+| `frame_bytes` | 131,056 | Complete rounded frame including its 16-byte header; constrained by the current signed instruction immediate. |
+| `array_elements` | 4,095 | Packed 12-bit array count. |
+| `shape_records` | 2,048 | Compiler and runtime leaf descriptors; maximum 2,729 under the existing 65,535-byte literal format. |
+| `nesting` | 64 | Layout depth, initializer recursion and descriptor traversal; maximum 4,096 in the current profile. |
+| `tracked_objects` | 4,096 | Simultaneously retained automatic aggregate roots. |
+| `tracked_bytes` | 16,777,216 | Retained initialization vectors, released on frame retirement. |
+| `scratch_bytes` | 4,194,304 | Copy staging, typed leaves and conservative replacement-tag-map allowance. |
+| `compiler_stack_bytes` | 1,048,576 | Actual compiler stack placement, spawn layout and ABI-2 admission; page aligned, bounded by the bootstrap's 16 MiB virtual window and available layout. |
+
+Tracking and copy scratch are separately bounded host-emulator allocations; they
+are not yet charged as guest heap payload. The sparse-map estimate is a policy
+allowance, not an exact allocator RSS promise. Existing heap payload and metadata
+remain in the existing accounting system. Enlarged `ScopedPointer` metadata is
+charged by its existing `size_of`-based heap-shadow accounting.
+
+The shared BT121 initializer also supplies extended CC_B with the selected
+named-local base/count; native bootstrap fixtures use the same version-2 profile.
+The frozen seed keeps its original symbol-table behavior.
+
+BT121 struct/field/named-local table capacities are independent constructor
+arguments to `BootstrapTables::with_structures`; defaults are 256/2,048/1,024.
+ABI-2 continues to use the selected `WorkspaceDirectory` counts. They are not
+silently inferred from type ordinals. Both paths retain their existing independent
+source, output, function, fixup, registry and total owner budgets. The native
+preflight compiles the complete Stage-3 self-source and ABI-2 producer, checks
+full artifact bounds, and exercises success with larger configured layouts and
+failure at exact policy boundaries.
+
+`ANKA_APPLICATION_RUN_CONFIG` additionally accepts optional page-aligned
+`virtual_limit`, `supervisor_stack_size` and `child_stack_size`. Omitting them
+preserves the accepted defaults (2 MiB / 16 KiB / 16 KiB). Increasing a compiler
+frame allowance does not automatically grow an application's actual stack.
+Dispatch policy, producer deadlines and debug/watchdog settings remain explicit.
+
+## Compiler and linker execution budgets
+
+`ANKA_COMPILER_RUN_CONFIG` selects `config/compiler-run.conf` for the host
+compiler-construction and linker bridges. `quantum` defaults to 100,000,
+`compile_dispatches` to 1 billion and `link_dispatches` to 4 billion scheduler
+allowance units per invocation. These are operational policy, independent of
+application execution, artifact sizes and memory quotas. The last partial
+quantum is charged exactly; no hidden 10,000-round cap remains in either bridge.
+Restricted linker transport retains its existing 256-step slices and spends the
+same total budget. Invalid explicit configuration fails before machine creation.
+
+`ExecutionBudgetExhausted` reports the selected setting, allowance spent and
+final PC(s). Debug output prints the effective profile at phase start and on
+its existing heartbeat. Wall-time/watchdog settings remain separate. See the
+[measured failure, native comparison and override semantics](STRUCTURES_WORK_STATUS.md).
+
+## Acceptance commands and evidence
+
+```bash
+# Native compiler/linker and gate-runner diagnostics; no Rust or real solver.
+bash scripts/check-anka110-structures-runtime.sh
+
+# Laptop: diagnostics, focused Rust checks, then both real guest paths.
+bash scripts/check-anka110-structures-runtime.sh --rust
+
+# Targeted reruns reuse the build cache and retain watchdog logging.
+bash scripts/check-anka110-structures-runtime.sh --guest-only
+bash scripts/check-anka110-structures-runtime.sh --stage3-only
+bash scripts/check-anka110-structures-runtime.sh --abi2-only
+
+# Formal contract gate (already passed on the laptop).
+bash scripts/check-anka110-structures.sh
+```
+
+Every selected runtime path first compiles the complete checked-in Stage-3
+source with native CC_B parser/emitter bodies. This checks the predecessor's
+language, which Stage-3 self-compilation alone cannot validate. The focused Rust
+filter also tests that complete source through the actual guest CC_B bootstrap.
+
+The native suite compiles every exact guest case in both profiles and links it;
+it also checks descriptor leaves/padding, module permutation, larger table and
+object policies, array sizes, bounded pointer-scaling emission, and rejection
+without partial publication. Native adapters execute the actual C compiler and
+linker sources; they do not emulate Fabric protection.
+
+Small Rust tests cover view bounds, heap free restrictions, malformed descriptors,
+stale tokens, initialization, overlap, late-leaf failure atomicity, and policy
+validation. The Stage-3 and ordinary ABI-2 service tests rebuild the complete
+`userspace/bin/structure_probe.c` and ten hostile/lifetime cases. They run each
+linked application twice through the bounded guest entry/return path. Progress
+labels precede rebuild and execution; the existing debug runner retains logs and
+configurable phase/silence deadlines. No timeout increase establishes correctness.
+
+Before merge, retain TC134 string guest acceptance, C3.3–C3.5 module/heap regressions,
+and the full release library suite, and complete the integration conformance
+review. Focused guest acceptance does not establish merge readiness or full
+nano compilation. Broad userspace modernization still
+waits for the agreed type/aggregate/static-storage checkpoint.

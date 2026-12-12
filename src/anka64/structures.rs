@@ -1,0 +1,78 @@
+//! TC135 operator policy, separate from literal/frame representation limits.
+use std::io::Read;
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StructureLimits {
+    pub object_bytes: usize,
+    pub compiler_stack_bytes: usize,
+    pub frame_bytes: usize,
+    pub array_elements: usize,
+    pub shape_records: usize,
+    pub nesting: usize,
+    pub tracked_objects: usize,
+    pub tracked_bytes: usize,
+    pub scratch_bytes: usize,
+}
+impl Default for StructureLimits {
+    fn default() -> Self { Self::parse(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/config/structures.conf"))).expect("checked structures policy") }
+}
+impl StructureLimits {
+    pub fn parse(text: &str) -> Result<Self, String> {
+        let names=["version","object_bytes","frame_bytes","array_elements","shape_records","nesting","tracked_objects","tracked_bytes","scratch_bytes","compiler_stack_bytes"];
+        let mut v=[None;10];
+        if text.len()>4096 { return Err("structures policy exceeds 4096 bytes".into()); }
+        for line in text.lines().filter(|s|!s.is_empty() && !s.starts_with('#')) {
+            let (key,value)=line.split_once('=').ok_or("structures policy: expected key=value")?;
+            let i=names.iter().position(|k|*k==key).ok_or("structures policy: unknown key")?;
+            if v[i].is_some() || value.is_empty() || !value.bytes().all(|b|b.is_ascii_digit()) { return Err(format!("structures policy: invalid or repeated {key}")); }
+            v[i]=Some(value.parse::<usize>().map_err(|_|format!("structures policy: {key} overflow"))?);
+        }
+        if v.iter().any(Option::is_none) { return Err("structures policy: missing key".into()); }
+        let [version,object_bytes,frame_bytes,array_elements,shape_records,nesting,tracked_objects,tracked_bytes,scratch_bytes,compiler_stack_bytes]=v.map(Option::unwrap);
+        if version!=1 || [object_bytes,frame_bytes,array_elements,shape_records,nesting,tracked_objects,tracked_bytes,scratch_bytes].contains(&0)
+            || object_bytes>((i64::MAX as usize >> 12)-15) || frame_bytes>131056 || array_elements>4095
+            || shape_records>(65535-25)/24 || nesting>4096 || frame_bytes%16!=0
+            || compiler_stack_bytes<4096 || compiler_stack_bytes>0x1000000 || compiler_stack_bytes%4096!=0
+            || tracked_bytes<object_bytes || scratch_bytes<object_bytes
+            || tracked_objects.checked_mul(std::mem::size_of::<usize>()*16).and_then(|n|n.checked_add(tracked_bytes)).is_none() {
+            return Err("structures policy: invalid budget or unencodable frame/array/literal geometry".into());
+        }
+        Ok(Self {object_bytes,compiler_stack_bytes,frame_bytes,array_elements,shape_records,nesting,tracked_objects,tracked_bytes,scratch_bytes})
+    }
+    pub fn from_environment() -> Result<Self,String> {
+        let Some(path)=std::env::var_os("ANKA_STRUCTURES_CONFIG") else {return Ok(Self::default());};
+        if path.is_empty(){return Err("ANKA_STRUCTURES_CONFIG must name a policy file".into());}
+        let mut text=String::new();
+        std::fs::File::open(path).map_err(|e|e.to_string())?.take(4097).read_to_string(&mut text).map_err(|e|e.to_string())?;
+        Self::parse(&text)
+    }
+    pub fn compiler_words(self)->[u64;5] {
+        [self.object_bytes as u64,self.frame_bytes as u64,self.array_elements as u64,self.shape_records as u64,self.nesting as u64]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const PROFILE:&str=include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/config/structures.conf"));
+    #[test]
+    fn tc135_policy_is_strict_and_shared_with_compiler_headers() {
+        let p=StructureLimits::parse(PROFILE).unwrap();
+        assert_eq!(p.compiler_words(),[1048576,131056,4095,2048,64]);
+        for text in [PROFILE.replace("version=1","version=2"),PROFILE.replace("version=1",""),
+            PROFILE.replace("object_bytes=1048576","object_bytes=0"),
+            PROFILE.replace("frame_bytes=131056","frame_bytes=131072"),
+            PROFILE.replace("array_elements=4095","array_elements=4096"),
+            PROFILE.replace("shape_records=2048","shape_records=2730"),
+            PROFILE.replace("compiler_stack_bytes=1048576","compiler_stack_bytes=4097"),
+            PROFILE.replace("tracked_bytes=16777216","tracked_bytes=1"),
+            PROFILE.replace("scratch_bytes=4194304","scratch_bytes=1"),
+            format!("{PROFILE}\nobject_bytes=32\n"),format!("{PROFILE}\nunknown=1\n"),
+            PROFILE.replace("object_bytes=1048576",&format!("object_bytes={}",usize::MAX)),"#".repeat(4097)] {
+            assert!(StructureLimits::parse(&text).is_err(),"{text}");
+        }
+        let larger=PROFILE.replace("object_bytes=1048576","object_bytes=2097152")
+            .replace("compiler_stack_bytes=1048576","compiler_stack_bytes=2097152");
+        let p=StructureLimits::parse(&larger).unwrap();
+        assert_eq!(p.object_bytes,2097152);assert_eq!(p.compiler_stack_bytes,2097152);
+    }
+}

@@ -11,6 +11,7 @@ pub(crate) struct HeapPointerPlan {
     writable: bool,
     extents: HeapExtents,
     position: u64,
+    view_end: u64,
 }
 
 impl HeapPointerPlan {
@@ -32,6 +33,7 @@ impl HeapPointerPlan {
     pub(crate) fn extents(self) -> HeapExtents {
         self.extents
     }
+    pub(crate) fn available(self) -> u64 { self.logical.min(self.view_end) - self.position }
     pub(crate) fn position(self) -> u64 {
         self.position
     }
@@ -99,7 +101,7 @@ impl ScopedPointers {
         }
         // One-past is valid for transport only. Each cell/byte access checks
         // its own nonempty logical span separately, before shadow indexing.
-        if pointer.position > record.logical {
+        if pointer.position > record.logical || !pointer.contains(pointer.position, 0) {
             return Err(HeapError::Pointer(PointerError::Bounds));
         }
         // Ordinary data access neither spends nor needs a fresh ledger revision.
@@ -110,6 +112,7 @@ impl ScopedPointers {
             logical: record.logical,
             extents,
             position: pointer.position,
+            view_end: pointer.view_end,
             writable: record.writable,
         })
     }

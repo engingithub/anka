@@ -143,6 +143,17 @@ pub fn fits_imm18(v: i64) -> bool {
     v >= IMM18_MIN as i64 && v <= IMM18_MAX as i64
 }
 
+// B-format offsets are signed word displacements from the current PC.
+// Share the field width with encoding, decoding and launch admission.
+pub const OFF22_BITS: u32 = 22;
+pub const OFF22_MIN: i32 = -(1 << (OFF22_BITS - 1));
+pub const OFF22_MAX: i32 = (1 << (OFF22_BITS - 1)) - 1;
+const OFF22_MASK: u32 = (1 << OFF22_BITS) - 1;
+
+pub fn fits_off22(v: i64) -> bool {
+    v >= OFF22_MIN as i64 && v <= OFF22_MAX as i64
+}
+
 // ───────────────────────────────────────────────────────────────────
 // Encoding helpers (format-level, shared by assembler and tests)
 // ───────────────────────────────────────────────────────────────────
@@ -164,7 +175,7 @@ fn encode_i(opcode: u8, rd: u8, rs1: u8, imm: i32) -> u32 {
 fn encode_b(opcode: u8, cond: u8, offset: i32) -> u32 {
     ((opcode as u32) << 26)
         | ((cond as u32 & 0xF) << 22)
-        | (offset as u32 & 0x3FFFFF)
+        | (offset as u32 & OFF22_MASK)
 }
 
 fn encode_s(opcode: u8, imm: u32) -> u32 {
@@ -186,7 +197,7 @@ pub fn decode(word: u32) -> DecodedInsn {
     let rs1    = ((word >> 18) & 0xF) as u8;
     let rs2    = ((word >> 14) & 0xF) as u8;
     let imm18  = sign_extend(word & 0x3FFFF, 18);
-    let off22  = sign_extend(word & 0x3FFFFF, 22);
+    let off22  = sign_extend(word & OFF22_MASK, OFF22_BITS);
     let imm26  = (word & 0x3FFFFFF) as i64;
 
     match desc::by_opcode(opcode) {
@@ -394,6 +405,22 @@ impl Asm64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tc135_call_offset_range_matches_encoding() {
+        for offset in [OFF22_MIN as i64, -1, 0, 1 << 19, 572_150, OFF22_MAX as i64] {
+            assert!(fits_off22(offset));
+            let mut asm = Asm64::new();
+            asm.call(offset as i32);
+            let bytes = asm.to_bytes();
+            let decoded = decode(u32::from_le_bytes(bytes[..4].try_into().unwrap()));
+            assert_eq!(decoded.desc.name, "call");
+            assert_eq!(decoded.imm, offset);
+        }
+        for offset in [i64::MIN, OFF22_MIN as i64 - 1, OFF22_MAX as i64 + 1, i64::MAX] {
+            assert!(!fits_off22(offset));
+        }
+    }
 
     /// Encode via assembler, decode, check description matches.
     fn roundtrip_r(name: &str, rd: u8, rs1: u8, rs2: u8) {

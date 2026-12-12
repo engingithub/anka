@@ -1,0 +1,31 @@
+import "anka110_structures_integration_core.kleis"
+// Byte amounts below are measured/reserved capacities, including allocator
+// overhead where applicable. Binding them to actual allocations is an explicit
+// implementation obligation; this does not claim to predict allocator RSS.
+define sga_sum(a : BitVec64,b : BitVec64,c : BitVec64,
+    d : BitVec64,e : BitVec64) : BitVec64 = bvadd(bvadd(bvadd(bvadd(a,b),c),d),e)
+define sga_scratch(descriptor : BitVec64, leaves : BitVec64, payload : BitVec64,
+    tags : BitVec64, replacement_map : BitVec64, limit : BitVec64) : Bool =
+    sg_room(cf_u(0),descriptor,limit) ∧ sg_room(descriptor,leaves,limit) ∧
+    sg_room(bvadd(descriptor,leaves),payload,limit) ∧
+    sg_room(bvadd(bvadd(descriptor,leaves),payload),tags,limit) ∧
+    sg_room(bvadd(bvadd(bvadd(descriptor,leaves),payload),tags),replacement_map,limit)
+// Live heap/frame reservations, retained tracking and temporary scratch all
+// coexist. job_scratch is a per-job peak; retained is already global.
+define sga_peak(retained : BitVec64, job_scratch : BitVec64,
+    jobs : BitVec64, limit : BitVec64) : Bool =
+    bvule(retained,limit) ∧ cf_array(jobs,job_scratch,bvsub(limit,retained))
+data SGAccount = SGAccount(owner : BitVec(256), used : BitVec64,
+    limit : BitVec64, held : BitVec64)
+// One outstanding operation reservation per account model. Existing used bytes
+// remain charged; a second operation cannot overwrite the reservation token.
+define sga_reserve(a : SGAccount, who : BitVec(256), cost : BitVec64) : SGAccount = match a {
+    SGAccount(owner,used,limit,held) =>
+        if owner≠cf_id(0) ∧ who=owner ∧ held=cf_u(0) ∧ cost≠cf_u(0) ∧ sg_room(used,cost,limit)
+        then SGAccount(owner,bvadd(used,cost),limit,cost) else a
+}
+define sga_release(a : SGAccount, who : BitVec(256)) : SGAccount = match a {
+    SGAccount(owner,used,limit,held) =>
+        if owner≠cf_id(0) ∧ who=owner ∧ held≠cf_u(0) ∧ bvule(used,limit) ∧ bvule(held,used)
+        then SGAccount(owner,bvsub(used,held),limit,cf_u(0)) else a
+}

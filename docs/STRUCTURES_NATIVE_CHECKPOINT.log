@@ -1,0 +1,99 @@
+test_bootstrap_table_selector_is_exact_and_registered_once (__main__.GateChecks.test_bootstrap_table_selector_is_exact_and_registered_once) ... ok
+test_bootstrap_table_unknown_is_not_accepted (__main__.GateChecks.test_bootstrap_table_unknown_is_not_accepted) ... ok
+test_comment_selector_and_default_sweep_include_exact_pair (__main__.GateChecks.test_comment_selector_and_default_sweep_include_exact_pair) ... ok
+test_comment_selector_rejects_incomplete_or_unknown_proof (__main__.GateChecks.test_comment_selector_rejects_incomplete_or_unknown_proof) ... ok
+test_comparisons_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_comparisons_selector_is_exact_exclusive_and_registered) ... ok
+test_comparisons_unknown_cannot_pass (__main__.GateChecks.test_comparisons_unknown_cannot_pass) ... ok
+test_compiler_trace_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_compiler_trace_selector_is_exact_exclusive_and_registered) ... ok
+test_compiler_trace_unknown_cannot_pass (__main__.GateChecks.test_compiler_trace_unknown_cannot_pass) ... ok
+test_cpu_division_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_cpu_division_refuses_incomplete_or_uncertain_evidence) ... ok
+test_cpu_division_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_cpu_division_selector_is_exact_exclusive_and_registered) ... ok
+test_default_sweep_includes_new_pairs_once (__main__.GateChecks.test_default_sweep_includes_new_pairs_once) ... ok
+test_directories_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_directories_selector_is_exact_exclusive_and_registered) ... ok
+test_directories_unknown_cannot_pass (__main__.GateChecks.test_directories_unknown_cannot_pass) ... ok
+test_division_remainder_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_division_remainder_refuses_incomplete_or_uncertain_evidence) ... ok
+test_division_remainder_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_division_remainder_selector_is_exact_exclusive_and_registered) ... ok
+test_duplicate_or_empty_witness_set_rejected_before_solver (__main__.GateChecks.test_duplicate_or_empty_witness_set_rejected_before_solver) ... ok
+test_each_string_semantic_pair_fails_closed (__main__.GateChecks.test_each_string_semantic_pair_fails_closed) ... ok
+test_each_structure_pair_fails_closed (__main__.GateChecks.test_each_structure_pair_fails_closed) ... ok
+test_file_snapshots_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_snapshots_selector_is_exact_exclusive_and_registered) ... ok
+test_file_snapshots_unknown_cannot_pass (__main__.GateChecks.test_file_snapshots_unknown_cannot_pass) ... ok
+test_file_tools_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_tools_selector_is_exact_exclusive_and_registered) ... ok
+test_file_tools_unknown_cannot_pass (__main__.GateChecks.test_file_tools_unknown_cannot_pass) ... ok
+test_generic_failure_is_not_a_hostile_disproof (__main__.GateChecks.test_generic_failure_is_not_a_hostile_disproof) ... ok
+test_guest_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_guest_files_selector_is_exact_exclusive_and_registered) ... ok
+test_guest_files_unknown_cannot_pass (__main__.GateChecks.test_guest_files_unknown_cannot_pass) ... ok
+test_import_error_cannot_hide_behind_success_summary (__main__.GateChecks.test_import_error_cannot_hide_behind_success_summary) ... ok
+test_main_entry_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_main_entry_selector_is_exact_exclusive_and_registered) ... ok
+test_main_entry_unknown_cannot_pass (__main__.GateChecks.test_main_entry_unknown_cannot_pass) ... ok
+test_missing_disproof_is_rejected (__main__.GateChecks.test_missing_disproof_is_rejected) ... ok
+test_missing_solver_fails_closed (__main__.GateChecks.test_missing_solver_fails_closed) ... ok
+test_ordinary_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_ordinary_files_selector_is_exact_exclusive_and_registered) ... ok
+test_ordinary_files_unknown_cannot_pass (__main__.GateChecks.test_ordinary_files_unknown_cannot_pass) ... ok
+test_positive_exit_zero_requires_all_examples (__main__.GateChecks.test_positive_exit_zero_requires_all_examples) ... ok
+test_selector_is_exclusive (__main__.GateChecks.test_selector_is_exclusive) ... ok
+test_selects_exactly_three_positive_hostile_pairs (__main__.GateChecks.test_selects_exactly_three_positive_hostile_pairs) ... ok
+test_short_circuit_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_short_circuit_selector_is_exact_exclusive_and_registered) ... ok
+test_short_circuit_unknown_cannot_pass (__main__.GateChecks.test_short_circuit_unknown_cannot_pass) ... ok
+test_storage_profiles_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_storage_profiles_selector_is_exact_exclusive_and_registered) ... ok
+test_storage_profiles_unknown_cannot_pass (__main__.GateChecks.test_storage_profiles_unknown_cannot_pass) ... ok
+test_string_foundations_refuse_incomplete_or_uncertain_evidence (__main__.GateChecks.test_string_foundations_refuse_incomplete_or_uncertain_evidence) ... ok
+test_string_foundations_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_string_foundations_selector_is_exact_exclusive_and_registered) ... ok
+test_string_semantics_and_combined_selectors_are_exact (__main__.GateChecks.test_string_semantics_and_combined_selectors_are_exact) ... ok
+test_string_semantics_default_registration_is_once (__main__.GateChecks.test_string_semantics_default_registration_is_once) ... ok
+test_structure_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_structure_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_structures_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_structures_selector_is_exact_exclusive_and_registered_once) ... ok
+test_subscript_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_subscript_selector_is_exact_exclusive_and_registered) ... ok
+test_subscript_unknown_cannot_pass (__main__.GateChecks.test_subscript_unknown_cannot_pass) ... ok
+test_timeout_fails_closed (__main__.GateChecks.test_timeout_fails_closed) ... ok
+test_unary_minus_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_unary_minus_selector_is_exact_exclusive_and_registered) ... ok
+test_unary_minus_unknown_cannot_pass (__main__.GateChecks.test_unary_minus_unknown_cannot_pass) ... ok
+test_unknown_is_not_a_hostile_disproof (__main__.GateChecks.test_unknown_is_not_a_hostile_disproof) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.845s
+
+OK
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Structures.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Structures.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Structures.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Structures.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Structures.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Structures.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Structures.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Structures.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Structures.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.848s
+
+OK
+test_abi2_control_flow_exhaustion_does_not_patch_past_output (__main__.OutputBounds.test_abi2_control_flow_exhaustion_does_not_patch_past_output) ... ok
+test_abi2_producer_fits_its_construction_input_and_publication_bounds (__main__.OutputBounds.test_abi2_producer_fits_its_construction_input_and_publication_bounds) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... FAIL
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... FAIL
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+======================================================================
+FAIL: test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/853e8b799f66/structures-runtime-current/scripts/test_anka110_compiler_output_bounds.py", line 61, in test_exhausted_self_compile_preserves_adjacent_source_and_first_error
+    self.assertEqual(used, APPLICATION_CAPACITY)
+AssertionError: 187992 != 262144
+
+======================================================================
+FAIL: test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/853e8b799f66/structures-runtime-current/scripts/test_anka110_compiler_output_bounds.py", line 66, in test_self_compile_fits_explicit_bootstrap_reservation
+    self.assertEqual(error, 0)
+AssertionError: 8 != 0
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.738s
+
+FAILED (failures=2)

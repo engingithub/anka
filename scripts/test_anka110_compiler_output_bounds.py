@@ -33,14 +33,14 @@ class OutputBounds(unittest.TestCase):
         return b''.join(struct.pack('<Q', self.stage.lib.tc_get(p) & ((1<<64)-1))
                         for p in range(at, at+size, 8))[:size]
 
-    def self_compile(self, capacity):
+    def self_compile(self, capacity, named_locals=1024):
         source = (ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_bytes()
         # Mirror the critical real layout: the read-only source immediately
         # follows the finite output arena. Tables follow the aligned source.
         source_at = OUT+capacity
         tables_at = (source_at+len(source)+8+4095)&~4095
         self.stage.reset()
-        words = header()
+        words = header(structures=(1048576,131056,4095,2048,64), counts=(256,2048,named_locals))
         for index in (5, 6, 7):
             words[index] += tables_at-BASE
         self.stage.lib.tc_put(73216, tables_at)
@@ -69,6 +69,16 @@ class OutputBounds(unittest.TestCase):
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
         image = self.read_stage(OUT, used)
         self.assertEqual(struct.unpack_from('<Q', image, 24)[0], used)
+
+    def test_exact_self_source_requires_33_named_local_slots(self):
+        error, used = self.self_compile(BOOTSTRAP_CAPACITY, 32)
+        self.assertEqual(error, 8)
+        self.assertLess(used, APPLICATION_CAPACITY)
+        self.assertEqual(self.stage.lib.tc_sealed(), 0)
+        error, used = self.self_compile(BOOTSTRAP_CAPACITY, 33)
+        self.assertEqual(error, 0)
+        self.assertGreater(used, APPLICATION_CAPACITY)
+        self.assertEqual(self.stage.lib.tc_sealed(), 1)
 
     def test_patch_writes_require_an_emitted_aligned_slot(self):
         lib = self.stage.lib

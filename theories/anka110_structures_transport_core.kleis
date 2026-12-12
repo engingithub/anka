@@ -1,0 +1,40 @@
+import "anka110_structures_integration_core.kleis"
+data SGRequest = SGRequest(profile : BitVec64, declared : BitVec64,
+    allocated : BitVec64, self_length : BitVec64, directory_bytes : BitVec64,
+    reserved : BitVec(192), policy : SGPolicy)
+define sgt_size(v : BitVec64) : BitVec64 =
+    if v=cf_u(0) then cf_u(768) else
+    if v=cf_u(1) then cf_u(1024) else
+    if v=cf_u(2) then cf_u(1088) else cf_u(0)
+// Consumer parameters are the profile/size it ACTUALLY validates. A producer
+// changing its version cannot silently upgrade that independent consumer.
+// Legacy structure support remains valid under its old frozen limits. The
+// extension flag requires selected-policy transport, not every struct operation.
+// authenticated and directory_valid are trusted checks, not guest assertions.
+define sgt_accept(r : SGRequest, consumer_profile : BitVec64,
+    consumer_size : BitVec64, selected : SGPolicy, requires_policy_extension : Bool,
+    authenticated : Bool, directory_valid : Bool) : Bool = match r {
+    SGRequest(v,d,a,s,n,z,p) => authenticated ∧ bvule(v,cf_u(2)) ∧
+        consumer_profile=v ∧ consumer_size=sgt_size(v) ∧
+        d=sgt_size(v) ∧ a=d ∧ s=d ∧
+        (¬requires_policy_extension ∨ v=cf_u(2)) ∧
+        ((v=cf_u(0) ∧ n=cf_u(0)) ∨
+         (v≠cf_u(0) ∧ n=cf_u(256) ∧ directory_valid)) ∧
+        (v≠cf_u(2) ∨ (sgi_policy(selected) ∧ p=selected ∧ z=bvconst(0,192)))
+}
+data SGPublication = SGPublication(bytes : BitVec(256), kinds : BitVec(256), live : Bool)
+define sgt_live(candidate : SGPublication) : SGPublication = match candidate {
+    SGPublication(b,k,live) => SGPublication(b,k,cf_yes())
+}
+// bytes/kinds are abstract observations. No integer payload creates authority;
+// authenticated publication supplies the candidate kinds independently.
+define sgt_publish(old : SGPublication, candidate : SGPublication,
+    r : SGRequest, v : BitVec64, size : BitVec64, selected : SGPolicy,
+    authenticated : Bool, directory_valid : Bool) : SGPublication = match old {
+    SGPublication(b,k,live) =>
+        if ¬live ∧ sgt_accept(r,v,size,selected,cf_yes(),authenticated,directory_valid)
+        then sgt_live(candidate) else old
+}
+define sgt_request(v : BitVec64) : SGRequest =
+    SGRequest(v,sgt_size(v),sgt_size(v),sgt_size(v),
+        if v=cf_u(0) then cf_u(0) else cf_u(256),bvconst(0,192),sgi_default())

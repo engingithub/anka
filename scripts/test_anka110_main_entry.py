@@ -29,6 +29,10 @@ class EntryChecks(unittest.TestCase):
         cls.temp=tempfile.TemporaryDirectory(prefix='anka-tc123-');cls.addClassCleanup(cls.temp.cleanup)
         raw=(ROOT/'userspace/system/compiler/ankald.c').read_text().replace('int main()','int link_main()')
         raw=re.sub(r'\bword\b','encoded_word',raw)
+        # Keep guest function names out of the host's dynamic symbol namespace
+        # (in particular libc tfind has a different signature).
+        names=set(re.findall(r'int (\w+)\([^;{}]*\)\s*\{',raw))-{'link_main'}
+        for name in names:raw=re.sub(r'\b'+name+r'\b','anka_link_'+name,raw)
         raw=re.sub(r'\*(\w+\([^()]*\))',r'*(\1)',raw)
         prototypes='\n'.join(m[0].rsplit('{',1)[0]+';' for m in re.finditer(r'int \w+\([^;{}]*\)\s*\{',raw))
         raw=re.sub(r'(\*\([^()]*\))(?=\s*(?:<<|>>))',r'(\1)',raw)
@@ -39,12 +43,13 @@ class EntryChecks(unittest.TestCase):
 #include <string.h>
 #include <assert.h>
 typedef int64_t word;
-static word memory[1048576];
+static word memory[1048576];static word accesses;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
-static word *cell(word a){assert(a>=0 && a<=8388600 && a%8==0);return &memory[a/8];}
+static word *cell(word a){assert(a>=0 && a<=8388600 && a%8==0);accesses++;return &memory[a/8];}
 #define M(a) (*cell(a))
-void reset(void){memset(memory,0,sizeof(memory));}
+void reset(void){memset(memory,0,sizeof(memory));accesses=0;}
+word memory_accesses(void){return accesses;}
 void put(word a,word v){M(a)=v;}
 word get(word a){return M(a);}
 void load(word a,const char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy((char*)memory+a,p,n);}
@@ -55,8 +60,8 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
         cp=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'link.c'),'-o',str(p/'link.so')],capture_output=True,text=True)
         if cp.returncode:raise AssertionError(cp.stderr[-6000:])
         cls.linker=ctypes.CDLL(str(p/'link.so'));w=ctypes.c_int64
-        for n,args in [('reset',[]),('put',[w,w]),('get',[w]),('load',[w,ctypes.c_char_p,w]),('copy',[w,ctypes.c_void_p,w]),('link_main',[])]:
-            f=getattr(cls.linker,n);f.argtypes=args;f.restype=w if n in ('get','link_main') else None
+        for n,args in [('reset',[]),('put',[w,w]),('get',[w]),('load',[w,ctypes.c_char_p,w]),('copy',[w,ctypes.c_void_p,w]),('link_main',[]),('memory_accesses',[])]:
+            f=getattr(cls.linker,n);f.argtypes=args;f.restype=w if n in ('get','link_main','memory_accesses') else None
 
     def compile(self,source,protected=True):
         error,_=self.compiler.compile(source,protected=protected)
@@ -100,6 +105,32 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
                 first=modules[0];start=word(first,32)
                 self.assertEqual(image[8:16],first[start+8:start+16])
 
+    def test_public_struct_interface_requires_canonical_evidence(self):
+        # Exact sources in the P103 guest regression: local ordinal changes are
+        # harmless, but a different named type cannot stand in for struct item.
+        provider='struct item{int x;};int expose(struct item *p){return 0;}'
+        consumer='struct padding{int x;};struct item{int x;};int expose(struct item *p);int use(struct item *p){return expose(p);}int main(){return 0;}'
+        wrong_tag='struct other{int x;};int expose(struct other *p);int use(struct other *p){return expose(p);}int main(){return 0;}'
+        for protected in (False,True):
+            with self.subTest(protected=protected):
+                supplied=self.compile(provider,protected)
+                caller=self.compile(consumer,protected)
+                hostile=self.compile(wrong_tag,protected)
+                self.assertEqual(word(supplied,8),2)
+                at=word(supplied,96)+word(supplied,104)*48
+                self.assertEqual(supplied[at:at+8],b'ANKATY1\0')
+                profile=3 if protected else 0
+                self.assertEqual(self.link([supplied,caller],profile)[0],0)
+                for modules in [[supplied,hostile]]:
+                    status,_,_,image=self.link(modules,profile)
+                    self.assertNotEqual(status,0);self.assertEqual(image,b'')
+                corrupt=bytearray(supplied);corrupt[at]^=1
+                stripped=bytearray(supplied[:at]);struct.pack_into('<Q',stripped,24,len(stripped))
+                downgraded=bytearray(supplied);struct.pack_into('<Q',downgraded,8,1)
+                for malformed in (corrupt,stripped,downgraded):
+                    status,_,_,image=self.link([bytes(malformed),caller],profile)
+                    self.assertNotEqual(status,0);self.assertEqual(image,b'')
+
     def test_missing_duplicate_and_bad_signature_main_rejected_before_output(self):
         helper=self.compile('int helper(){return 1;}')
         main=self.compile('int main(){return 0;}')
@@ -134,5 +165,56 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
                           ('int main(){return 0;}',False)]:
             status,_,_,_=self.link([self.compile(source)],profile=2)
             self.assertEqual(status==0,ok)
+
+    def test_tc135_complete_producer_links_without_repeated_frame_prefix_scans(self):
+        # Compile the complete checked-in producer through the existing native
+        # Stage-3 harness. This checks real emitter/linker bodies, not VM timing.
+        frames=self.compiler.producer_frames()
+        n=self.compiler.lib.tc_get(49224)
+        data=ctypes.create_string_buffer(n);self.compiler.lib.tc_copy(data,n)
+        aom=data.raw
+        status,entry,code,image=self.link([aom],profile=2)
+        self.assertEqual(status,0);self.assertEqual(entry,0)
+        self.assertEqual(code,word(aom,40))
+        self.assertEqual(image[:code],aom[word(aom,32):word(aom,32)+code])
+        self.assertEqual(word(image,code+24),len(frames))
+        # Deterministic diagnostic cost, not an admission limit. The former
+        # nested prefix walks took 13,832,720 accesses for this 914,752-byte AOM;
+        # a sequential frame walk takes 2,654,300. Leave room for source growth.
+        accesses=self.linker.memory_accesses()
+        self.assertLess(accesses,10*len(aom))
+        print(f'TC135 native producer link: aom={len(aom)} image={len(image)} frames={len(frames)} memory_accesses={accesses}')
+
+    def test_tc135_frame_walk_scaling(self):
+        costs=[]
+        for count in (32,64):
+            source='int f0(){return 1;}'
+            source+=''.join(f'int f{i}(){{return f{i-1}()+f0();}}' for i in range(1,count))
+            source+=f'int main(){{return f{count-1}();}}'
+            status,_,_,_=self.link([self.compile(source)])
+            self.assertEqual(status,0);costs.append(self.linker.memory_accesses())
+        # Pairwise overlap/call checks are quadratic. A fresh prefix traversal
+        # inside each check adds an unnecessary cubic term.
+        self.assertLess(costs[1],5*costs[0],costs)
+
+    def test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection(self):
+        aom=self.compile('int first(){return 1;}int second(){return first();}int main(){return second();}')
+        code_start,code_size=word(aom,32),word(aom,40)
+        call=next(pc for pc in range(0,code_size,8) if (word(aom,code_start+pc)&0xffffffff)>>26==50)
+        changes=[]
+        for target in (8,code_size):
+            changed=bytearray(aom)
+            encoded=(50<<26)|(((target-call)//4)&((1<<22)-1))
+            struct.pack_into('<I',changed,code_start+call,encoded)
+            changes.append(changed)
+        first=word(aom,56)+32
+        second=first+32+word(aom,first+24)*32
+        # Extend the first frame into the second and duplicate a frame start.
+        for at,value in ((first+8,word(aom,second+8)),(second,word(aom,first))):
+            changed=bytearray(aom);struct.pack_into('<Q',changed,at,value);changes.append(changed)
+        for changed in changes:
+            status,_,_,image=self.link([bytes(changed)])
+            self.assertNotEqual(status,0);self.assertEqual(image,b'')
+            self.assertEqual(self.linker.get(0x400000),0)
 
 if __name__=='__main__':unittest.main(verbosity=2)

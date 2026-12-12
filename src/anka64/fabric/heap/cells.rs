@@ -98,6 +98,7 @@ impl Fabric {
         length: u64,
         cell: bool,
     ) -> Result<HeapSpan, HeapError> {
+        if length > live.pointer.available() { return Err(HeapError::Pointer(PointerError::Bounds)); }
         self.checked_heap_backing_span(
             live.row.logical,
             live.row.extents,
@@ -198,6 +199,7 @@ impl Fabric {
         let bytes = pointer_bytes(source);
         // No allocation, logging or fallible check beyond this point. Payload
         // and protected kind change together; the old cell survives rejection.
+        self.mark_aggregate_initialized(span.bytes.start as u64, span.bytes.len() as u64);
         self.memory[span.bytes].copy_from_slice(&bytes);
         self.private_heap.as_mut().unwrap().shadow[span.shadow.start] = source;
         Ok(())
@@ -240,6 +242,7 @@ impl Fabric {
         }
         let length = u64::try_from(bytes.len()).map_err(|_| HeapError::Size)?;
         let span = self.checked_heap_span(&live, length, false)?;
+        self.mark_aggregate_initialized(span.bytes.start as u64, span.bytes.len() as u64);
         self.memory[span.bytes].copy_from_slice(bytes);
         self.private_heap.as_mut().unwrap().shadow[span.shadow].fill(None);
         Ok(())

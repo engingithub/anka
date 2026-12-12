@@ -1,10 +1,13 @@
 # Design Notes
 
-**Current formal work: [TC135 protected structures](docs/STRUCTURES.md).**
-Six Kleis pairs cover layout, initialization, typed copying, member/pointee
-lifetime, module/ABI admission and configurable resources. The delivery gate
-passed 167 positive witnesses, 167 explicit hostile disproofs and 52 Python
-runner tests. Compiler implementation and laptop guest acceptance are next.
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](docs/STRUCTURES_WORK_STATUS.md).
+
+**Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
+Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
+member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
+hostile formal witnesses plus 52 gate tests, followed by 73/73 integration
+witnesses. Both structures guest paths and 23 focused Rust checks passed on
+the laptop. Full regressions and integration review remain before merge.
 
 **Latest accepted compiler feature: TC134 strings, merged in one PR.** TC133 division/remainder
 is accepted and merged; the reported full release suite passed 2,339 tests with

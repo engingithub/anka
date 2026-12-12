@@ -17,6 +17,7 @@ pub struct BootstrapTables {
     functions: u64,
     fixups: u64,
     capacity: u64,
+    structures: Option<(crate::anka64::structures::StructureLimits,[u64;3])>,
 }
 impl BootstrapTables {
     pub fn new(functions: u64, fixups: u64, byte_limit: u64)
@@ -30,12 +31,23 @@ impl BootstrapTables {
             .and_then(|v| v.checked_add(TABLE_HEADER)).ok_or_else(error)?;
         let capacity = used.checked_add(4095).ok_or_else(error)? & !4095;
         if capacity > byte_limit { return Err(error()); }
-        Ok(Self { functions, fixups, capacity })
+        Ok(Self { functions, fixups, capacity, structures: None })
     }
     pub fn compiler() -> Self {
         Self::new(DEFAULT_FUNCTIONS, DEFAULT_FIXUPS, TABLE_LIMIT)
-            .expect("BT121 compiler reservation is bounded")
+            .and_then(|t|t.with_structures(crate::anka64::structures::StructureLimits::from_environment()
+                .map_err(|_|DevelopmentCompileError::InvalidBootstrapTables)?, [256,2048,1024]))
+            .expect("invalid compiler structures/table policy")
     }
+    pub fn with_structures(mut self, policy:crate::anka64::structures::StructureLimits, counts:[u64;3])
+        ->Result<Self,DevelopmentCompileError> {
+        if counts.iter().any(|&n|n==0 || n>COUNT_LIMIT) {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
+        let used=TABLE_HEADER+self.functions*144+self.fixups*32+counts[0]*48+counts[1]*40+counts[2]*40;
+        let capacity=(used+4095)&!4095;
+        if capacity>TABLE_LIMIT {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
+        self.capacity=capacity;self.structures=Some((policy,counts));Ok(self)
+    }
+    pub fn stack_bytes(self)->u64 { self.structures.map_or(0x4000,|s|s.0.compiler_stack_bytes as u64) }
     pub fn functions(self) -> u64 { self.functions }
     pub fn fixups(self) -> u64 { self.fixups }
     pub fn capacity(self) -> u64 { self.capacity }
@@ -47,8 +59,11 @@ impl BootstrapTables {
         let functions = base + TABLE_HEADER;
         let fixups = functions + self.functions * 80;
         let frames = fixups + self.fixups * 32;
-        let words = [TABLE_MAGIC, TABLE_VERSION, self.capacity, self.functions,
+        let mut words = [TABLE_MAGIC, TABLE_VERSION, self.capacity, self.functions,
             self.fixups, functions, fixups, frames, 0,0,0,0,0,0,0,0];
+        if let Some((policy,counts))=self.structures {
+            words[1]=2;words[8..13].copy_from_slice(&policy.compiler_words());words[13..16].copy_from_slice(&counts);
+        }
         let mut bytes = [0;128];
         for (word, out) in words.into_iter().zip(bytes.chunks_exact_mut(8)) {
             out.copy_from_slice(&word.to_le_bytes());
@@ -86,6 +101,6 @@ mod tests {
         for base in [0,1,0x100001,VIRTUAL_LIMIT-4096,VIRTUAL_LIMIT,u64::MAX] {
             assert!(p.header(base).is_err());
         }
-        assert_eq!(p.capacity(),53248);
+        assert_eq!(p.capacity(),188416);
     }
 }

@@ -13,6 +13,7 @@ use super::ankad::build_ankad_code_with_tables;
 pub mod bootstrap_tables;
 use bootstrap_tables::{BootstrapTables, TABLE_HEADER, TABLE_CONTROL};
 use super::fabric::Fabric;
+use super::compiler_run_config::CompilerRunConfig;
 use super::cc;
 use super::guest_compiler::{
     build_6b4_compiler, CCB_MODE_COMPILE_ONLY,
@@ -49,8 +50,6 @@ const _: () = assert!(BOOTSTRAP_COMPILER_OUTPUT_SIZE % PLACEMENT_PAGE_SIZE == 0)
 // Stage-3 bootstrap language-profile control word, checked by q47/q50.
 // It changes parsing admission only; Fabric still authorizes every word access.
 const WS_AC2_BOOTSTRAP_WORD_DEREF: u64 = 68480;
-const COMPILER_QUANTUM: usize = 100_000;
-const COMPILER_MAX_ROUNDS: usize = 10_000;
 
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -79,6 +78,8 @@ pub struct CompiledCImage {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum DevelopmentCompileError {
+    InvalidRunConfig(String),
+    ExecutionBudgetExhausted(String),
     #[cfg(test)]
     ExecutionDiagnostic(String),
     InvalidBootstrapTables,
@@ -369,9 +370,22 @@ fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, sou
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables, source_limit: u64)
     -> Result<CompilerRun, DevelopmentCompileError> {
+    let config = CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?;
+    run_compiler_with_config(compiler_image, seed_at_zero, source, output_limit, linked,
+        compiler_profile, strict_adapter, tables, source_limit, config)
+}
+
+fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+    output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
+    compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables, source_limit: u64,
+    config: CompilerRunConfig) -> Result<CompilerRun, DevelopmentCompileError> {
+    let mut work = config.compile();
     #[cfg(test)]
     let mut debug = super::execution_debug::ExecutionDebug::new("compile")
         .map_err(DevelopmentCompileError::ExecutionDiagnostic)?;
+    #[cfg(test)]
+    if debug.enabled() { eprintln!("[DEBUG guest] phase=compile {} source_bytes={} output_capacity={output_limit}",
+        work.detail("compile"), source.len()); }
     if compiler_image.is_empty() {
         return Err(DevelopmentCompileError::EmptyCompilerImage);
     }
@@ -524,26 +538,12 @@ fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, sou
         }
     }
     let ankad_code = if let Some(image) = linked {
-        // AOM main is an ordinary function: CALL must mint its return authority.
-        // Keep the launcher in its own object, outside the compared artifacts.
-        let mut launcher = super::isa::Asm64::new();
-        let target = layout.child_code.checked_add(image.entry)
-            .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
-        let word_offset = i32::try_from(target / 4)
-            .map_err(|_| DevelopmentCompileError::InvalidOutputGeometry)?;
-        if target % 8 != 0 || word_offset >= (1 << 19) {
-            return Err(DevelopmentCompileError::InvalidOutputGeometry);
-        }
-        launcher.call(word_offset);
-        launcher.mov(super::isa::R1, super::isa::R0);
-        launcher.movi(super::isa::R0, super::os::SYS_EXIT as i32);
-        launcher.trap(0);
-        launcher.to_bytes()
+        linked_compiler_launcher(layout.child_code, image.entry)?
     } else {
         build_ankad_code_with_tables(
             compiler_image.len(), layout.parent_code, layout.child_code,
             output_limit, layout.child_stack, layout.child_trap, layout.source_base,source_size,
-            Some((layout.tables_base,tables.capacity())),
+            Some((layout.tables_base,tables.capacity())), layout.child_stack_size,
         )
     };
     if ankad_code.len() as u64 > ANKAD_OBJECT_SIZE
@@ -639,7 +639,7 @@ fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, sou
             if map.obj == compiler_obj { map.vaddr = layout.child_code; }
         }
         info.stack_vaddr = layout.child_stack;
-        info.stack_size = STACK_SIZE as u64;
+        info.stack_size = layout.child_stack_size;
         info.trap_vaddr = layout.child_trap;
     }
 
@@ -661,14 +661,14 @@ fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, sou
     };
     // Compiler machines have no devices or asynchronous transaction handles.
     // Bound retained diagnostic history without changing transaction execution.
-    for _round in 0..COMPILER_MAX_ROUNDS {
-        kernel.run(COMPILER_QUANTUM,1);
+    while let Some(quantum) = work.take() {
+        kernel.run(quantum,1);
         #[cfg(test)]
-        debug.check(&kernel, _round + 1, || {
+        debug.check(&kernel, work.rounds(), || {
             let word = |offset: u64| u64::from_le_bytes(kernel.fabric
                 .read_physical(workspace_phys + offset, 8).try_into().unwrap());
-            format!("quantum={} source_cursor={}/{} output_cursor={}/{} functions={} error={}",
-                COMPILER_QUANTUM, word(0), source.len(), word((WS_OUT_POS - LAYOUT_WS) as u64),
+            format!("{} source_cursor={}/{} output_cursor={}/{} functions={} error={}",
+                work.detail("compile"), word(0), source.len(), word((WS_OUT_POS - LAYOUT_WS) as u64),
                 output_limit, word((WS_FUNC_COUNT - LAYOUT_WS) as u64), word(0x18))
         }).map_err(DevelopmentCompileError::ExecutionDiagnostic)?;
         if strict_adapter && !kernel.fabric.compiler_trace_safe(output_obj) {
@@ -681,7 +681,8 @@ fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, sou
     let init = kernel.processes.get(0)
         .ok_or(DevelopmentCompileError::SupervisorDidNotExit)?;
     if !init.exited() {
-        return Err(DevelopmentCompileError::SupervisorDidNotExit);
+        return Err(DevelopmentCompileError::ExecutionBudgetExhausted(format!("{} last_pcs={:?}",
+            work.detail("compile"), kernel.processes.iter().map(|p| p.core.pc).collect::<Vec<_>>())));
     }
 
     if linked.is_some() && !matches!(init.result, Some(super::os::ProcessResult::Exited(_))) {
@@ -832,6 +833,26 @@ fn allocate_placed(
     Ok(object)
 }
 
+// This launcher is mapped at zero. AOM main is an ordinary function, so CALL
+// must mint return authority. Its signed B-format range comes from the ISA;
+// compiler-entry alignment remains the stricter existing eight-byte contract.
+fn linked_compiler_launcher(code_base: u64, entry: u64)
+    -> Result<Vec<u8>, DevelopmentCompileError> {
+    let target = code_base.checked_add(entry)
+        .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
+    let word_offset = i32::try_from(target / 4)
+        .map_err(|_| DevelopmentCompileError::InvalidOutputGeometry)?;
+    if target % 8 != 0 || !super::isa::fits_off22(word_offset as i64) {
+        return Err(DevelopmentCompileError::InvalidOutputGeometry);
+    }
+    let mut launcher = super::isa::Asm64::new();
+    launcher.call(word_offset);
+    launcher.mov(super::isa::R1, super::isa::R0);
+    launcher.movi(super::isa::R0, super::os::SYS_EXIT as i32);
+    launcher.trap(0);
+    Ok(launcher.to_bytes())
+}
+
 #[derive(Debug)]
 struct CompilerVirtualLayout {
     tables_base: u64,
@@ -841,6 +862,7 @@ struct CompilerVirtualLayout {
     parent_trap: u64,
     child_code: u64,
     child_stack: u64,
+    child_stack_size: u64,
     child_trap: u64,
 }
 
@@ -889,17 +911,95 @@ fn compiler_virtual_layout_with_tables(compiler_len:usize,seed_at_zero:bool,outp
         child.reserve(compiler_len as u64)
             .map_err(DevelopmentCompileError::Placement)?.base
     };
-    let child_stack = child.reserve(STACK_SIZE as u64)
+    let child_stack = child.reserve(tables.stack_bytes())
         .map_err(DevelopmentCompileError::Placement)?.base;
     let child_trap = child.reserve(CHILD_TRAP_SIZE)
         .map_err(DevelopmentCompileError::Placement)?.base;
     Ok(CompilerVirtualLayout { tables_base,source_base,parent_code, parent_stack, parent_trap,
-        child_code, child_stack, child_trap })
+        child_code, child_stack, child_stack_size:tables.stack_bytes(), child_trap })
 }
 
 #[cfg(test)]
 mod virtual_layout_tests {
     use super::*;
+
+    #[test]
+    fn tc135_linked_compiler_honors_selected_work_before_publication() {
+        use super::super::isa::{Asm64, R0, R1, R2, R3};
+        let mut asm = Asm64::new();
+        asm.movi(R1, (LAYOUT_OUT / 2) as i32); asm.add(R1, R1, R1);
+        asm.movi(R2, 42); asm.st(R2, R1, 0);
+        asm.movi(R3, (WS_OUT_POS / 2) as i32); asm.add(R3, R3, R3);
+        asm.movi(R2, 8); asm.st(R2, R3, 0);
+        asm.movi(R0, super::super::os::SYS_SEAL as i32); asm.trap(0);
+        asm.movi(R0, 0); asm.ret();
+        let bytes = asm.to_bytes();
+        let image = super::super::ankald::AnkaldLinkedImage {
+            code_size: bytes.len() as u64, bytes, lit_start: 0, entry: 0, process_slots_observed: 1,
+        };
+        let run = |limit| run_compiler_with_config(&image.bytes, false, b"probe",
+            DEVELOPMENT_COMPILER_OUTPUT_SIZE, Some(&image), 2, false, BootstrapTables::compiler(),
+            DEVELOPMENT_COMPILER_SOURCE_SIZE,
+            CompilerRunConfig { quantum: 7, compile_dispatches: limit, link_dispatches: 1 });
+        match run(3) {
+            Err(DevelopmentCompileError::ExecutionBudgetExhausted(detail)) => {
+                assert!(detail.contains("compile_dispatches=3/3"), "{detail}");
+                assert!(detail.contains("scheduler_rounds=1"), "{detail}");
+            }
+            _ => panic!("short compiler allowance must refuse before returning output"),
+        }
+        assert_eq!(run(256).unwrap().image.bytes, 42u64.to_le_bytes());
+    }
+
+    #[test]
+    fn tc135_linked_launcher_checks_actual_call_range_and_alignment() {
+        use super::super::isa::{decode, OFF22_MAX};
+        let last_aligned = (OFF22_MAX as u64 * 4) & !7;
+        for target in [0, (1 << 21) - 8, 1 << 21, 2_288_600, last_aligned] {
+            let bytes = linked_compiler_launcher(target, 0).unwrap();
+            let call = decode(u32::from_le_bytes(bytes[..4].try_into().unwrap()));
+            assert_eq!(call.desc.name, "call");
+            assert_eq!(call.imm * 4, target as i64);
+        }
+        for target in [1, 4, (1 << 21) + 4, last_aligned + 8, u64::MAX - 7] {
+            assert!(matches!(linked_compiler_launcher(target, 0),
+                Err(DevelopmentCompileError::InvalidOutputGeometry)), "target={target}");
+        }
+        assert!(matches!(linked_compiler_launcher(u64::MAX - 7, 8),
+            Err(DevelopmentCompileError::InvalidOutputGeometry)));
+    }
+
+    #[test]
+    fn tc135_linked_producer_launcher_executes_beyond_two_mebibytes() {
+        use super::super::isa::{Asm64, R0, R1, R2, R3};
+        // Replay the failed construction geometry with a tiny compiler stub.
+        // The real source is transported unchanged, but this stub only writes
+        // a sentinel, seals output and returns through minted CALL authority.
+        let mut asm = Asm64::new();
+        asm.movi(R1, (LAYOUT_OUT / 2) as i32); asm.add(R1, R1, R1);
+        asm.movi(R2, 42); asm.st(R2, R1, 0);
+        asm.movi(R3, (WS_OUT_POS / 2) as i32); asm.add(R3, R3, R3);
+        asm.movi(R2, 8); asm.st(R2, R3, 0);
+        asm.movi(R0, super::super::os::SYS_SEAL as i32); asm.trap(0);
+        asm.movi(R0, 0); asm.ret();
+        let entry = 375_768;
+        let mut bytes = vec![0; entry as usize];
+        bytes.extend_from_slice(&asm.to_bytes());
+        let image = super::super::ankald::AnkaldLinkedImage {
+            code_size: bytes.len() as u64, bytes, lit_start: 0,
+            entry, process_slots_observed: 1,
+        };
+        let source = super::super::compiler_adapter::producer::SOURCE;
+        let source_size = (source.len() as u64 + 8 + 4095) & !4095;
+        let layout = compiler_virtual_layout_with_tables(image.bytes.len(), false,
+            0x180000, source_size, BootstrapTables::compiler()).unwrap();
+        assert!(layout.child_code + image.entry >= 1 << 21);
+        let authority = super::super::dev_runner::DeveloperExecutionAuthority::provision();
+        let result = compile_protected_producer_aom(&image, source, &authority).unwrap();
+        assert_eq!(result.bytes, 42u64.to_le_bytes());
+        assert_eq!(result.process_slots_observed, 1);
+    }
+
     #[test]
     fn tc134_producer_input_limit_preserves_application_admission() {
         let source = vec![b' '; DEVELOPMENT_COMPILER_SOURCE_SIZE as usize];

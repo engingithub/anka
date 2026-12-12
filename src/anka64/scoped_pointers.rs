@@ -28,10 +28,31 @@ pub struct ScopedPointer {
     slot: usize,
     generation: u32,
     position: u64,
+    // Protected metadata, never reconstructed from the two ABI payload words.
+    // Root tokens use the full registry bounds; member views can only narrow.
+    view_start: u64,
+    view_end: u64,
 }
 
 impl ScopedPointer {
     /// ABI payload only. Reconstructing these integers does not reconstruct kind.
+    pub(crate) fn contains(self, position: u64, length: u64) -> bool {
+        position >= self.view_start && position <= self.view_end
+            && length <= self.view_end - position
+    }
+
+    pub(crate) fn is_root_view(self) -> bool {
+        self.view_start == 0 && self.view_end == u64::MAX
+    }
+
+    /// The caller authenticates the parent and its complete requested span.
+    pub(crate) fn narrow(self, offset: u64, length: u64) -> Result<Self, PointerError> {
+        let start = self.position.checked_add(offset).ok_or(PointerError::Bounds)?;
+        if length == 0 || !self.contains(start, length) { return Err(PointerError::Bounds); }
+        let end = start.checked_add(length).ok_or(PointerError::Bounds)?;
+        Ok(Self { position: start, view_start: start, view_end: end, ..self })
+    }
+
     pub fn words(self) -> [u64; 2] {
         [
             ((self.generation as u64) << 32) | (self.slot as u64 + 1),
@@ -256,7 +277,7 @@ impl ScopedPointers {
         Ok(ScopedPointer {
             slot,
             generation,
-            position: 0,
+            position: 0, view_start: 0, view_end: u64::MAX
         })
     }
 
@@ -291,7 +312,7 @@ impl ScopedPointers {
             .position
             .checked_add_signed(delta)
             .ok_or(PointerError::Bounds)?;
-        if position > a.length {
+        if position > a.length || !pointer.contains(position, 0) {
             return Err(PointerError::Bounds);
         }
         Ok(ScopedPointer {
@@ -316,7 +337,7 @@ impl ScopedPointers {
             .position
             .checked_add(width)
             .ok_or(PointerError::Bounds)?;
-        if width == 0 || end > a.length {
+        if width == 0 || end > a.length || !pointer.contains(pointer.position, width) {
             return Err(PointerError::Bounds);
         }
         a.base
@@ -335,7 +356,8 @@ impl ScopedPointers {
         if self.scope_owner(a.scope) != Some(owner) {
             return Err(PointerError::InvalidScope);
         }
-        if pointer.position > a.length || length > a.length - pointer.position {
+        if pointer.position > a.length || length > a.length - pointer.position
+            || !pointer.contains(pointer.position, length) {
             return Err(PointerError::Bounds);
         }
         a.base

@@ -39,7 +39,12 @@ const PROFILE_WORDS: [u64; 7] = [2, 2, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
     super::dev_compiler::bootstrap_tables::DEFAULT_FIXUPS,
     super::dev_compiler::bootstrap_tables::TABLE_LIMIT];
 pub(crate) fn profile_bytes() -> Vec<u8> {
-    PROFILE_WORDS.iter().flat_map(|word| word.to_le_bytes()).collect()
+    let mut bytes:Vec<u8>=PROFILE_WORDS.iter().flat_map(|word| word.to_le_bytes()).collect();
+    let policy=super::structures::StructureLimits::from_environment().expect("invalid structures profile");
+    bytes.extend(2u64.to_le_bytes());
+    bytes.extend(policy.compiler_words().into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend((policy.compiler_stack_bytes as u64).to_le_bytes());
+    bytes.extend([256u64,2048,1024].into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
 /// Provisioned by explicit developer policy, independently of execution rights.
@@ -511,7 +516,7 @@ mod tests {
         assert!(![arena_key.object, workspace, receipt.source_key.object, receipt.compiler_key.object,
             receipt.profile_key.object].contains(&receipt.artifact_key.object));
         let record = &store.records[&1];
-        let profile: Vec<u8> = PROFILE_WORDS.iter().flat_map(|word| word.to_le_bytes()).collect();
+        let profile=profile_bytes();
         assert_eq!(sealed_bytes(&record.fabric, &record.placement, receipt.profile_key), Some(profile.as_slice()));
         for domain in record.fabric.domains.keys() {
             for permission in [Permissions::WRITE, Permissions::EXECUTE, Permissions::SEAL] {

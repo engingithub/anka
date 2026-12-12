@@ -1,10 +1,13 @@
 # Anka64
 
-**Current formal work: [TC135 protected structures](docs/STRUCTURES.md).**
-Six Kleis pairs cover layout, initialization, typed copying, member/pointee
-lifetime, module/ABI admission and configurable resources. The delivery gate
-passed 167 positive witnesses, 167 explicit hostile disproofs and 52 Python
-runner tests. Compiler implementation and laptop guest acceptance are next.
+> **TC135 update, 2026-12-12:** both structures guest paths and the focused full-suite corrections have passed laptop acceptance. The latest rerun passes all 19 selected Rust tests, including P107 (124.61s). Full release-library acceptance, separate guest regressions and integration review remain before merge. [Current acceptance evidence](docs/STRUCTURES_WORK_STATUS.md).
+
+**Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
+Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
+member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
+hostile formal witnesses plus 52 gate tests; the later integration gate added
+73/73 witnesses and one runner test. Both Stage-3 and ABI-2 focused guest
+acceptance passed. Full regressions and integration review remain before merge.
 
 TC134 acceptance update (2026-12-12): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.

@@ -68,7 +68,8 @@ STRING_SEMANTICS_PAIRS = ('anka110_strings_literals', 'anka110_strings_lowering'
                           'anka110_strings_memory', 'anka110_strings_copy',
                           'anka110_strings_tokenize', 'anka110_strings_duplicate',
                           'anka110_strings_returns', 'anka110_strings_calls')
-STRUCTURE_PAIRS = ('anka110_structures_layout', 'anka110_structures_initialization', 'anka110_structures_copy', 'anka110_structures_lifetime', 'anka110_structures_modules', 'anka110_structures_resources')
+STRUCTURE_INTEGRATION_PAIRS = ('anka110_structures_transport', 'anka110_structures_bootstrap', 'anka110_structures_accounting')
+STRUCTURE_PAIRS = ('anka110_structures_layout', 'anka110_structures_initialization', 'anka110_structures_copy', 'anka110_structures_lifetime', 'anka110_structures_modules', 'anka110_structures_resources') + STRUCTURE_INTEGRATION_PAIRS
 COMPARISON_PAIRS = ('anka110_comparisons',)
 STORAGE_PROFILE_PAIRS = ('anka110_storage_profiles',)
 UNARY_MINUS_PAIRS = ('anka110_unary_minus',)
@@ -125,6 +126,7 @@ def main():
     selection.add_argument('--only-cpu-division', action='store_true', help='TC133 checked CPU DIV/REM instruction refinement; formal only')
     selection.add_argument('--only-string-foundations', action='store_true', help='TC134 C byte-literal layout and authenticated bounded lifetime; formal only')
     selection.add_argument('--only-string-semantics', action='store_true', help='TC134 literal decoder/lowering and byte-string library semantics; formal only')
+    selection.add_argument('--only-structures-integration', action='store_true', help='TC135 concrete request, bootstrap propagation and complete scratch reservations; formal only')
     selection.add_argument('--only-structures', action='store_true', help='TC135 layouts, initialization, protected copies, lifetime, modules and resource policy; formal only')
     selection.add_argument('--only-strings', action='store_true', help='all TC134 string foundations and semantics; formal only')
     selection.add_argument('--only-division-remainder', action='store_true', help='TC133 signed int64 division/remainder, exception and evaluation contracts; formal only')
@@ -191,6 +193,7 @@ def main():
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
              COMPILER_TRACE_PAIRS if args.only_compiler_trace else
              CPU_DIVISION_PAIRS if args.only_cpu_division else
+             STRUCTURE_INTEGRATION_PAIRS if args.only_structures_integration else
              STRUCTURE_PAIRS if args.only_structures else
              STRING_FOUNDATION_PAIRS if args.only_string_foundations else
              STRING_SEMANTICS_PAIRS if args.only_string_semantics else

@@ -15,6 +15,7 @@
 //! relocations, merge manifests, or repair output bytes.
 
 use super::fabric::Fabric;
+use super::compiler_run_config::CompilerRunConfig;
 use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
 use super::os::{BootError, BootGrant, BootImage, BootInfo, BootMap, Kernel};
 use super::placement::{
@@ -30,10 +31,10 @@ const ANKALD_PM_BASE: u64 = 0x10000;
 const ANKALD_PM_SIZE: u64 = 0x700000;
 const ANKALD_STACK_SIZE: u64 = 0x4000;
 const ANKALD_TRAP_SIZE: u64 = PLACEMENT_PAGE_SIZE;
-const ANKALD_QUANTUM: usize = 100_000;
-const ANKALD_MAX_ROUNDS: usize = 10_000;
 mod storage;
 pub(crate) use storage::linker_storage_charge;
+#[cfg(test)]
+mod run_config_tests;
 
 const CTRL_MODULE_COUNT: usize = 0;
 const CTRL_DESCRIPTOR_VADDR: usize = 8;
@@ -128,6 +129,8 @@ pub struct LinkedArtifact {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum AnkaldError {
+    InvalidRunConfig(String),
+    ExecutionBudgetExhausted(String),
     #[cfg(test)]
     ExecutionDiagnostic(String),
     EmptyLinkerImage,
@@ -230,9 +233,19 @@ fn run_ankald_process(linker_image: &[u8], inputs: &[&[u8]], entry_name: &str, a
 
 fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&str,
     application_heap:bool, profile:LinkProfile, bounded:bool)->Result<AnkaldOutput,AnkaldError> {
+    let config = CompilerRunConfig::from_environment().map_err(AnkaldError::InvalidRunConfig)?;
+    run_ankald_process_with_config(linker_image, inputs, entry_name, application_heap, profile, bounded, config)
+}
+
+fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_name:&str,
+    application_heap:bool, profile:LinkProfile, bounded:bool, config:CompilerRunConfig)->Result<AnkaldOutput,AnkaldError> {
+    let mut work = config.link();
     #[cfg(test)]
     let mut debug = super::execution_debug::ExecutionDebug::new("link")
         .map_err(AnkaldError::ExecutionDiagnostic)?;
+    #[cfg(test)]
+    if debug.enabled() { eprintln!("[DEBUG guest] phase=link {} modules={} input_bytes={:?}",
+        work.detail("link"), inputs.len(), inputs.iter().map(|m| m.len()).collect::<Vec<_>>()); }
     if bounded && (application_heap || inputs.len()>4096) {
         return Err(AnkaldError::InitializationRejected);
     }
@@ -451,21 +464,21 @@ fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&s
     if bounded {
         kernel.prepare_preprocessor_transport().map_err(|_|AnkaldError::LinkerStateChanged)?;
     }
-    for _round in 0..ANKALD_MAX_ROUNDS {
+    while let Some(quantum) = work.take() {
         if bounded {
-            // Same finite total work as the legacy path; splitting a round
+            // Same selected total work as the ordinary path; splitting a round
             // never grants a fresh budget. Exit-only scalar transport prevents
             // guest syscalls from growing process/object/output tables.
-            let mut remaining=ANKALD_QUANTUM;
+            let mut remaining=quantum;
             while remaining>0 && !kernel.processes[0].exited() {
                 let slice=remaining.min(super::os::preprocessor_transport::PREPROCESS_SLICE);
                 kernel.run_preprocessor_slice(slice).map_err(|_|AnkaldError::LinkerStateChanged)?;
                 remaining-=slice;
             }
-        } else {kernel.run(ANKALD_QUANTUM,1);}
+        } else {kernel.run(quantum,1);}
         #[cfg(test)]
-        debug.check(&kernel, _round + 1, || format!("quantum={} modules={} entry={entry_name}",
-            ANKALD_QUANTUM, inputs.len())).map_err(AnkaldError::ExecutionDiagnostic)?;
+        debug.check(&kernel, work.rounds(), || format!("{} modules={} entry={entry_name}",
+            work.detail("link"), inputs.len())).map_err(AnkaldError::ExecutionDiagnostic)?;
         if !kernel.fabric.compiler_trace_safe(scratch_obj) {
             return Err(AnkaldError::LinkerStateChanged);
         }
@@ -475,7 +488,8 @@ fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&s
 
     let init = kernel.processes.get(0).ok_or(AnkaldError::LinkerDidNotExit)?;
     if !init.exited() {
-        return Err(AnkaldError::LinkerDidNotExit);
+        return Err(AnkaldError::ExecutionBudgetExhausted(format!("{} last_pc={:#x}",
+            work.detail("link"), init.core.pc)));
     }
     if kernel.processes.len() != 1 || owner.2 == 0
         || owner != (init.pid, init.generation, init.core.context_identity(), init.core.domain)

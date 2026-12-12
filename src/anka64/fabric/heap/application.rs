@@ -140,7 +140,7 @@ impl Fabric {
         if write && live.row.planned_rights != Permissions::RW {
             return Err(HeapError::Pointer(crate::anka64::scoped_pointers::PointerError::Rights));
         }
-        if length > 4096 || length > live.row.logical - live.pointer.position() {
+        if length > 4096 || length > live.pointer.available() {
             return Err(HeapError::Size);
         }
         Ok(())
@@ -172,7 +172,7 @@ impl Fabric {
         pointer: ScopedPointer, length: u64, write: bool) -> Result<(ObjectId,u64),HeapError> {
         let live=self.checked_live_heap(owner,agent,pointer)?;
         let position=live.pointer.position();
-        if length>i64::MAX as u64 || position>live.row.logical || length>live.row.logical-position {
+        if length>i64::MAX as u64 || position>live.row.logical || length>live.pointer.available() {
             return Err(HeapError::Size);
         }
         if length!=0 && write && live.row.planned_rights!=Permissions::RW {

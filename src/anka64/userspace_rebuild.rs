@@ -16,6 +16,8 @@ pub(crate) mod comparison_tests;
 pub(crate) mod division_remainder_tests;
 #[cfg(test)]
 pub(crate) mod strings_tests;
+#[cfg(test)]
+pub(crate) mod structures_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};

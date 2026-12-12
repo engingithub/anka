@@ -1,4 +1,4 @@
-//! Phase 10.3 executable witnesses for AOM v1 object emission.
+//! Phase 10.3 object emission witnesses, including TC135 canonical AOM v2 types.
 //!
 //! AnkaCC2 stage 3 is still bootstrapped by the real CC_B compiler, but its
 //! compile-only output is now an Anka Object Module rather than a runnable
@@ -14,13 +14,12 @@ use super::aom::{
 use super::dev_compiler::{
     bootstrap_extended_ccb, compile_c_to_aom_stage3, compile_c_with_extended_ccb,
     CompiledAomModule, CompiledCImage, DevelopmentCompileError,
-    DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+    BOOTSTRAP_COMPILER_OUTPUT_SIZE,
 };
 
 
 
 const ERR_AOM: u64 = 15;
-const ERR_AOM_SIGNATURE: u64 = 16;
 
 fn stage3_source() -> &'static [u8] {
     include_bytes!(concat!(
@@ -53,7 +52,7 @@ fn module(source: &str) -> AomModule {
     let object = compile_aom(source).expect("AC2 translation unit must emit AOM");
     assert_eq!(object.process_slots_observed, 2,
         "AOM emission is compile-only and must not execute produced bytes");
-    AomModule::parse(&object.bytes).expect("AnkaCC2 must emit structurally valid AOM v1")
+    AomModule::parse(&object.bytes).expect("AnkaCC2 must emit structurally valid AOM")
 }
 
 #[test]
@@ -64,11 +63,13 @@ fn p103_ccb_builds_real_ankacc2_stage3() {
     let source_headroom_bytes = source_payload_limit
         .checked_sub(source_bytes)
         .expect("stage-3 compiler source must fit in CC_B's length-prefixed source arena");
-    let output_limit = DEVELOPMENT_COMPILER_OUTPUT_SIZE;
+    // stage3_image selects the compiler-construction profile, independently of
+    // the smaller ordinary application-output arena.
+    let output_limit = BOOTSTRAP_COMPILER_OUTPUT_SIZE;
 
     assert!(image.code_size > 0);
     assert!(image.code_size <= output_limit,
-        "stage-3 compiler code must fit in the derived development compiler arena");
+        "stage-3 compiler code must fit in the selected bootstrap compiler arena");
     assert_eq!(image.lit_start, 0,
         "stage-3 compiler bootstrap artifact remains code-only");
     let free_gap_bytes = output_limit - image.code_size;
@@ -171,13 +172,37 @@ fn p103_prototype_only_module_with_no_code_is_rejected() {
 }
 
 #[test]
-fn p103_public_signature_rejects_translation_unit_local_struct_identity() {
-    assert_eq!(
-        compile_aom(
-            "struct item{int x;};int expose(struct item *p){return 0;}"
-        ),
-        Err(DevelopmentCompileError::CompilerRejected(ERR_AOM_SIGNATURE)),
+fn p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal() {
+    use super::compiler_adapter::interfaces::{validate_link_modules, TypeError};
+    let object = compile_aom(
+        "struct item{int x;};int expose(struct item *p){return 0;}"
+    ).expect("TC135 permits public structure pointers with canonical evidence");
+    assert_eq!(u64::from_le_bytes(object.bytes[8..16].try_into().unwrap()), 2);
+    let provider = AomModule::parse(&object.bytes).unwrap();
+    assert_eq!(provider.symbol("expose").unwrap().parameter_types, vec![1004]);
+    assert!(!provider.interface.is_empty());
+    // The same tag has a different local ordinal in this translation unit.
+    let consumer = module(
+        "struct padding{int x;};struct item{int x;};int expose(struct item *p);int use(struct item *p){return expose(p);}int main(){return 0;}"
     );
+    assert_eq!(validate_link_modules(&[&provider, &consumer]), Ok(()));
+    // Equal local ordinals and layouts cannot equate different named types.
+    let wrong_tag = module(
+        "struct other{int x;};int expose(struct other *p);int use(struct other *p){return expose(p);}int main(){return 0;}"
+    );
+    assert_eq!(
+        validate_link_modules(&[&provider, &wrong_tag]), Err(TypeError::Signature),
+    );
+    let interface_at = object.bytes.len() - provider.interface.len();
+    let mut corrupt = object.bytes.clone();
+    corrupt[interface_at] ^= 1;
+    assert_eq!(AomModule::parse(&corrupt), Err(AomError::BadInterface));
+    let mut stripped = object.bytes[..interface_at].to_vec();
+    stripped[24..32].copy_from_slice(&(interface_at as u64).to_le_bytes());
+    assert_eq!(AomModule::parse(&stripped), Err(AomError::BadInterface));
+    let mut downgraded = object.bytes;
+    downgraded[8..16].copy_from_slice(&1u64.to_le_bytes());
+    assert!(AomModule::parse(&downgraded).is_err(), "typed evidence cannot be downgraded to legacy AOM");
 }
 
 #[test]

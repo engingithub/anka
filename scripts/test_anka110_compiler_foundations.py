@@ -416,7 +416,9 @@ class GateChecks(unittest.TestCase):
     def test_structures_selector_is_exact_exclusive_and_registered_once(self):
         stems = ('anka110_structures_layout', 'anka110_structures_initialization',
                  'anka110_structures_copy', 'anka110_structures_lifetime',
-                 'anka110_structures_modules', 'anka110_structures_resources')
+                 'anka110_structures_modules', 'anka110_structures_resources',
+                 'anka110_structures_transport', 'anka110_structures_bootstrap',
+                 'anka110_structures_accounting')
         expected = [stem + suffix + '.kleis' for stem in stems
                     for suffix in ('', '_false_witnesses')]
         result, calls = self.run_gate(arguments=['--only-structures'])
@@ -428,6 +430,15 @@ class GateChecks(unittest.TestCase):
             self.assertEqual(calls.count(name), 1)
         with self.assertRaises(SystemExit):
             self.run_gate(arguments=['--only-structures', '--only-strings'])
+
+    def test_structures_integration_selector_is_exact_and_exclusive(self):
+        expected = [stem + suffix + '.kleis' for stem in gate.STRUCTURE_INTEGRATION_PAIRS
+                    for suffix in ('', '_false_witnesses')]
+        result, calls = self.run_gate(arguments=['--only-structures-integration'])
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-structures-integration', '--only-structures'])
 
     def test_each_structure_pair_fails_closed(self):
         for stem in gate.STRUCTURE_PAIRS:

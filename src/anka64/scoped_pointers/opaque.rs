@@ -7,7 +7,7 @@ impl ScopedPointers {
         let generation=self.slots[slot].generation.checked_add(1).ok_or(PointerError::Exhausted)?;
         self.slots[slot]=Slot{generation,state:SlotState::Live,record:Record::Opaque(owner)};
         self.active_slots_end=self.active_slots_end.max(slot+1);self.heap.advance();
-        Ok(ScopedPointer{slot,generation,position:0})
+        Ok(ScopedPointer{slot,generation,position:0, view_start: 0, view_end: u64::MAX})
     }
     pub(crate) fn is_opaque(&self,p:ScopedPointer)->bool {
         self.slots.get(p.slot).is_some_and(|s|matches!(s.record,Record::Opaque(_)))

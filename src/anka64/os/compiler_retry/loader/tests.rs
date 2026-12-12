@@ -470,10 +470,12 @@ fn c31_loader_installs_read_only_directory_and_charges_full_workspace() {
     let mut k=machine();let key=client(&mut k,10,1,4096);
     let directory=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
     let mut a=k.load_compiler_request_with_workspace(key,budget(10,4096,3),b"abc",directory).unwrap();
-    let q=request(&k,key);let image=bytes(&k,&a,q,1024);
+    let q=request(&k,key);let image=bytes(&k,&a,q,1088);
     let word=|i:usize|u64::from_le_bytes(image[i*8..i*8+8].try_into().unwrap());
-    assert_eq!((word(13),word(15),word(38),word(70)),(1024,1,directory.capacity(),1024));
-    assert_eq!(&image[768..],directory.bytes().as_slice());
+    assert_eq!((word(13),word(15),word(38),word(70)),(1088,2,directory.capacity(),1088));
+    assert_eq!(&image[768..1024],directory.bytes().as_slice());
+    assert_eq!((128..133).map(word).collect::<Vec<_>>(),k.fabric.structure_limits.compiler_words());
+    assert_eq!(&image[1064..1088],&[0;24]);
     assert_eq!(a.workspace_directory,Some(directory));
     let table=k.fabric.scoped_pointers.add_heap_pointer(q,a.owner,768).unwrap();
     assert!(k.fabric.write_heap_bytes(a.owner,a.agent,table,&[1]).is_err());

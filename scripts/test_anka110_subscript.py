@@ -41,8 +41,10 @@ typedef int64_t word;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 word tc_syscall(word a,word b,word c,word d){(void)a;(void)b;(void)c;(void)d;return 0;}
-static word input[131072], workspace[131072], output[196608], header[128], reply[16];
+static word input[131072], workspace[131072], output[196608], header[136], reply[16];
 static word *context[35];
+static word structure_policy[5];
+void set_structures(word a,word b,word c,word d,word e){structure_policy[0]=a;structure_policy[1]=b;structure_policy[2]=c;structure_policy[3]=d;structure_policy[4]=e;}
 '''
         post=r'''
 word compile(const char *source,word n,word capacity){
@@ -61,6 +63,8 @@ word compile(const char *source,word n,word capacity){
       header[98+i*4]=strides[i];extent+=counts[i]*strides[i];}
     header[38]=(extent+4095)&~4095;header[23]=n;header[22]=(n+15)&~7;
     header[54]=capacity;header[86]=128;
+    if(structure_policy[0]){header[15]=2;header[13]=1088;header[70]=1088;
+      for(int i=0;i<5;i++){header[128+i]=structure_policy[i];}}
     abi_main(context,reply);return reply[9]?reply[9]:reply[4];
 }
 word length(void){return reply[7];}
@@ -72,7 +76,7 @@ void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
         result=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'abi.c'),'-o',str(p/'abi.so')],capture_output=True,text=True)
         if result.returncode:raise AssertionError(result.stderr[-8000:])
         self.lib=ctypes.CDLL(str(p/'abi.so'));w=ctypes.c_int64
-        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w])]:
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
 
     def compile(self,source,capacity=1048576):
@@ -227,14 +231,14 @@ class SubscriptChecks(unittest.TestCase):
         for source in re.findall(r'\(b"([^"]+)"',cases):
             self.check_ok(source,('protected','abi2'))
 
-    def test_existing_pointer_array_bound_is_not_widened(self):
+    def test_tc135_pointer_arrays_are_typed_aggregate_storage(self):
         for profile in ('protected','abi2'):
-            self.assertNotEqual(self.compile('int main(){int *a[2];return 0;}',profile)[0],0)
+            self.assertEqual(self.compile('int main(){int *a[2];return 0;}',profile)[0],0)
 
     def test_stage3_self_source_and_bootstrap_named_locals(self):
         # Exact-source bootstrap must resolve declarations/calls in Stage-3's
-        # self-compilation and remain within its 32 named-local slots.
-        self.stage.reset();words=header()
+        # self-compilation using the active configured named-local reservation.
+        self.stage.reset();words=header(structures=(1048576,131056,4095,2048,64))
         for i in (5,6,7):words[i]+=BASE
         self.stage.lib.tc_put(73216,2*BASE)
         for i,value in enumerate(words):self.stage.lib.tc_put(2*BASE+8*i,value)

@@ -1,0 +1,36 @@
+import "anka110_structures_integration_core.kleis"
+import "anka110_bootstrap_tables_core.kleis"
+// Extend BT121's existing geometry. Counts are bounded before multiplication;
+// all five 4096-entry maxima plus alignment fit without uint64 wrap.
+define sgb_used(f : BitVec64, x : BitVec64, tags : BitVec64,
+    fields : BitVec64, names : BitVec64) : BitVec64 =
+    bvadd(bt_used(f,x),bvadd(bvmul(tags,cf_u(48)),
+        bvadd(bvmul(fields,cf_u(40)),bvmul(names,cf_u(40)))))
+define sgb_capacity(f : BitVec64, x : BitVec64, tags : BitVec64,
+    fields : BitVec64, names : BitVec64) : BitVec64 =
+    bvand(bvadd(sgb_used(f,x,tags,fields,names),cf_u(4095)),bvnot(cf_u(4095)))
+define sgb_plan(f : BitVec64, x : BitVec64, tags : BitVec64,
+    fields : BitVec64, names : BitVec64, caller_limit : BitVec64,
+    representation_limit : BitVec64) : Bool =
+    bt_count(f) ∧ bt_count(x) ∧ bt_count(tags) ∧ bt_count(fields) ∧ bt_count(names) ∧
+    bvule(sgb_capacity(f,x,tags,fields,names),caller_limit) ∧
+    bvule(caller_limit,representation_limit)
+// The consumer must use the selected region/count; fitting some other region
+// or raising an unrelated quota does not satisfy this contract.
+define sgb_names(selected_base : BitVec64, selected_count : BitVec64,
+    actual_base : BitVec64, actual_count : BitVec64, required : BitVec64,
+    region_bytes : BitVec64) : Bool =
+    selected_base≠cf_u(0) ∧ bvand(selected_base,cf_u(7))=cf_u(0) ∧
+    actual_base=selected_base ∧ actual_count=selected_count ∧ bt_count(selected_count) ∧
+    required≠cf_u(0) ∧ bvule(required,selected_count) ∧
+    sg_room(selected_base,region_bytes,cf_max()) ∧
+    cf_array(selected_count,cf_u(40),region_bytes)
+// Frame bytes and live identity counts are distinct resource classes. The
+// actual placed stack must equal the selection; account for ALL active frames.
+define sgb_stack(live_bytes : BitVec64, next_bytes : BitVec64,
+    selected_stack : BitVec64, placed_stack : BitVec64,
+    live_locals : BitVec64, next_locals : BitVec64, local_limit : BitVec64,
+    live_depth : BitVec64, depth_limit : BitVec64) : Bool =
+    selected_stack≠cf_u(0) ∧ placed_stack=selected_stack ∧ next_bytes≠cf_u(0) ∧
+    sg_room(live_bytes,next_bytes,selected_stack) ∧
+    sg_room(live_locals,next_locals,local_limit) ∧ sg_room(live_depth,cf_u(1),depth_limit)

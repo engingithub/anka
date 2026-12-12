@@ -511,7 +511,7 @@ impl ScopedPointers {
             return Err(HeapError::Closed);
         }
         let slot = self.slots.get(pointer.slot).ok_or(HeapError::InvalidFree)?;
-        if pointer.position != 0
+        if pointer.position != 0 || !pointer.is_root_view()
             || slot.generation != pointer.generation
             || slot.state != SlotState::Live
         {

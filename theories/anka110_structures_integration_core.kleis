@@ -1,0 +1,20 @@
+import "anka110_structures_resources_core.kleis"
+// TC135 integration refinement. No axioms and no new execution authority.
+// These are decoded semantic fields, not a proof of the Rust/C byte decoders.
+data SGPolicy = SGPolicy(object_bytes : BitVec64, frame_bytes : BitVec64,
+    array_elements : BitVec64, shape_records : BitVec64, nesting : BitVec64)
+define sgi_policy(p : SGPolicy) : Bool = match p {
+    SGPolicy(o,f,a,s,n) =>
+        sg_capacity(o,cf_u(2251799813685232),cf_u(2251799813685232)) ∧
+        sg_capacity(f,cf_u(131056),cf_u(131056)) ∧ bvand(f,cf_u(15))=cf_u(0) ∧
+        sg_capacity(a,cf_u(4095),cf_u(4095)) ∧
+        sg_capacity(s,cf_u(2729),cf_u(2729)) ∧ sg_capacity(n,cf_u(4096),cf_u(4096))
+}
+// The selected descriptor is frozen once. Receipt equality covers the actual
+// descriptor, not merely a legacy constant naming the ABI family.
+define sgi_policy_chain(selected : SGPolicy, bootstrap : SGPolicy,
+    request : SGPolicy, runtime : SGPolicy, receipt : SGPolicy) : Bool =
+    sgi_policy(selected) ∧ selected=bootstrap ∧ selected=request ∧
+    selected=runtime ∧ selected=receipt
+define sgi_default() : SGPolicy =
+    SGPolicy(cf_u(1048576),cf_u(131056),cf_u(4095),cf_u(2048),cf_u(64))

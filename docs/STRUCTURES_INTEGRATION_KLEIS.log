@@ -1,0 +1,6 @@
+PASS: anka110_structures_transport.kleis: 33 positive witnesses
+PASS: anka110_structures_transport_false_witnesses.kleis: 33/33 explicitly disproved
+PASS: anka110_structures_bootstrap.kleis: 21 positive witnesses
+PASS: anka110_structures_bootstrap_false_witnesses.kleis: 21/21 explicitly disproved
+PASS: anka110_structures_accounting.kleis: 19 positive witnesses
+PASS: anka110_structures_accounting_false_witnesses.kleis: 19/19 explicitly disproved

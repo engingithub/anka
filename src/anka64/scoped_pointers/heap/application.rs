@@ -52,7 +52,7 @@ impl ScopedPointers {
         pointer: ScopedPointer,
         owner: AllocationOwner,
     ) -> Result<HeapReservation, HeapError> {
-        if pointer.position != 0 {
+        if pointer.position != 0 || !pointer.is_root_view() {
             return Err(HeapError::InvalidFree);
         }
         Ok(self.prepare_heap_pointer(pointer, owner)?.reservation())
@@ -67,7 +67,7 @@ impl ScopedPointers {
         let position = pointer
             .position
             .checked_add_signed(delta)
-            .filter(|p| *p <= plan.logical())
+            .filter(|p| *p <= plan.logical() && pointer.contains(*p, 0))
             .ok_or(HeapError::Pointer(super::super::PointerError::Bounds))?;
         Ok(ScopedPointer {
             position,

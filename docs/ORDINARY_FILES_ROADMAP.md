@@ -1,5 +1,7 @@
 # Ordinary files: concurrency, guest tools and development priorities
 
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+
 Recorded 2026-12-07 after the developer confirmed OF128 merged to main.
 This document records the discussion and orders future work. FS129 now supplies
 [priority-0 Kleis contracts](FILE_SNAPSHOTS.md) with confirmed laptop acceptance.
@@ -32,9 +34,10 @@ TC133 division/remainder subsequently passed focused and full regression
 (2,339 passed, zero failed, 25 ignored; 513.04s) and merged by developer
 confirmation. [TC134 strings](STRINGS.md) subsequently passed focused and full
 runtime acceptance and merged as [PR #80](https://github.com/engingithub/anka/pull/80).
-[TC135 structures](STRUCTURES.md) is now formalized (167 positive / 167 hostile
-checks); compiler implementation and laptop acceptance follow. Existing recursive
-struct pointers, typed modules and heap lists are the starting point. Broad
+[TC135 structures](STRUCTURES_RUNTIME.md) now supplies local aggregates and typed
+operations on the existing struct foundation. The 167/167 formal gate is laptop-
+confirmed; native diagnostics and both focused guest paths pass. Full regressions
+and integration review remain before merge. Broad
 userspace cleanup waits for the documented capability checkpoint rather than each
 C feature.
 

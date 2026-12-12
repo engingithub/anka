@@ -14,6 +14,8 @@ use std::collections::BTreeMap;
 use super::state::*;
 mod heap;
 mod local_frames;
+mod structures;
+pub(crate) use structures::{AggregateRegion, AggregateShape};
 mod compiler_trace;
 pub(crate) use compiler_trace::CompilerTraceConfig;
 pub(crate) use heap::{HeapInitialization, HeapCleanupSnapshot};
@@ -86,6 +88,8 @@ impl FabricTimer {
 pub struct Fabric {
     pub(crate) scoped_pointers: super::scoped_pointers::ScopedPointers,
     pointer_stack_objects: BTreeMap<ObjectId,(u64,DomainId)>,
+    aggregate_init: Vec<structures::AggregateInitialization>,
+    pub(crate) structure_limits: super::structures::StructureLimits,
     pointer_cells: BTreeMap<(ObjectId, Generation, u64), super::scoped_pointers::ScopedPointer>,
     pub objects: BTreeMap<ObjectId, Object>,
     pub domains: BTreeMap<DomainId, DomainState>,
@@ -129,6 +133,8 @@ impl Fabric {
         Self {
             scoped_pointers,
             pointer_stack_objects: Default::default(),
+            aggregate_init: Vec::new(),
+            structure_limits: super::structures::StructureLimits::from_environment().expect("invalid structures policy"),
             pointer_cells: BTreeMap::new(),
             objects: BTreeMap::new(),
             domains: BTreeMap::new(),
@@ -1466,6 +1472,7 @@ impl Fabric {
     pub(crate) fn retire_pointer_frame(&mut self, scope:super::scoped_pointers::Scope,
         locals:&[super::scoped_pointers::ScopedPointer]) -> Result<(),super::core::PointerMachineError> {
         self.scoped_pointers.leave_scope(scope).map_err(super::core::PointerMachineError::Pointer)?;
+        self.prune_aggregate_initialization();
         // Escaped register/cell tokens remain opaque but lifetime authentication
         // rejects them. Remove kind only in cells belonging to retiring storage.
         for pointer in locals {
@@ -1579,6 +1586,7 @@ impl Fabric {
     fn clear_pointer_cells_physical(&mut self, base: u64, length: u64) {
         if length == 0 { return; }
         let end = base.checked_add(length).expect("validated physical span");
+        self.mark_aggregate_initialized(base, length);
         let placement = &self.placement;
         self.pointer_cells.retain(|(object, _, offset), _| {
             let Some(cell) = placement.get(object).and_then(|p| p.checked_add(*offset)) else { return false; };

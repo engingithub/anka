@@ -169,7 +169,7 @@ class DivisionRemainder(unittest.TestCase):
         self.assertEqual(error,0);self.assertGreater(len(image),112)
         frames=self.stage.producer_frames()
         self.assertLessEqual(frames['q47'],128)
-        self.assertEqual(len(frames),86)
+        self.assertEqual(len(frames),99)
         self.assertNotIn('qdivrem',frames)
 
     def test_cpu_opcode_contract_matches_both_emitters(self):

@@ -2,6 +2,98 @@
 //! never guest-writable; malloc's existing zero/RW reply path is unchanged.
 use super::*;
 use crate::anka64::os::CurrentHeapProcess;
+use crate::anka64::compiler_adapter::resources::growth::workspace::{
+    WorkspaceDirectory, WORKSPACE_REQUEST_BYTES, STRUCTURES_REQUEST_BYTES,
+};
+
+fn validate_request_profile(payload: &[u8], logical: u64, policy: [u64; 5]) -> Result<(), HeapError> {
+    let profile = match payload.len() {
+        768 => return Ok(()), // Unchanged legacy request profile.
+        WORKSPACE_REQUEST_BYTES => 1,
+        STRUCTURES_REQUEST_BYTES => 2,
+        _ => return Err(HeapError::Configuration),
+    };
+    let word = |i: usize| u64::from_le_bytes(payload[i * 8..i * 8 + 8].try_into().unwrap());
+    let size = payload.len() as u64;
+    if word(13) != size || word(15) != profile || word(70) != size || logical != size
+        || WorkspaceDirectory::decode(&payload[768..WORKSPACE_REQUEST_BYTES], word(38)).is_err()
+        || (profile == 2 && (policy.iter().enumerate().any(|(i, &value)| word(128 + i) != value)
+            || payload[133 * 8..].iter().any(|&byte| byte != 0)))
+    {
+        return Err(HeapError::Configuration);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod request_profile_tests {
+    use super::*;
+
+    fn put(image: &mut [u8], index: usize, value: u64) {
+        image[index * 8..index * 8 + 8].copy_from_slice(&value.to_le_bytes());
+    }
+
+    fn image(profile: u64, policy: [u64; 5]) -> Vec<u8> {
+        let directory = WorkspaceDirectory::new([128, 256, 64, 64, 16, 128, 128], 1 << 20).unwrap();
+        let size = if profile == 1 { WORKSPACE_REQUEST_BYTES } else { STRUCTURES_REQUEST_BYTES };
+        let mut bytes = vec![0; size];
+        for (index, value) in [(13, size as u64), (15, profile), (38, directory.capacity()), (70, size as u64)] {
+            put(&mut bytes, index, value);
+        }
+        bytes[768..WORKSPACE_REQUEST_BYTES].copy_from_slice(&directory.bytes());
+        if profile == 2 {
+            for (index, value) in policy.into_iter().enumerate() { put(&mut bytes, 128 + index, value); }
+        }
+        bytes
+    }
+
+    #[test]
+    fn tc135_request_profiles_accept_legacy_directory_and_selected_structure_policy() {
+        let policy = crate::anka64::structures::StructureLimits::default().compiler_words();
+        assert!(validate_request_profile(&[0; 768], 768, policy).is_ok());
+        for profile in [1, 2] {
+            let bytes = image(profile, policy);
+            assert!(validate_request_profile(&bytes, bytes.len() as u64, policy).is_ok());
+        }
+        let mut larger = policy;
+        larger[0] *= 2;
+        let bytes = image(2, larger);
+        assert!(validate_request_profile(&bytes, bytes.len() as u64, larger).is_ok());
+        assert!(validate_request_profile(&bytes, bytes.len() as u64, policy).is_err());
+    }
+
+    #[test]
+    fn tc135_request_profiles_reject_wrong_geometry_and_malformed_directory() {
+        let policy = crate::anka64::structures::StructureLimits::default().compiler_words();
+        for size in [0, 767, 769, 1023, 1025, 1087, 1089] {
+            assert!(validate_request_profile(&vec![0; size], size as u64, policy).is_err());
+        }
+        for profile in [1, 2] {
+            let valid = image(profile, policy);
+            for index in [13, 15, 38, 70, 96, 97, 98, 99] {
+                let mut bad = valid.clone();
+                let original = u64::from_le_bytes(bad[index * 8..index * 8 + 8].try_into().unwrap());
+                put(&mut bad, index, original ^ 1);
+                assert!(validate_request_profile(&bad, bad.len() as u64, policy).is_err(), "profile={profile} word={index}");
+            }
+            for logical in [valid.len() as u64 - 1, valid.len() as u64 + 1] {
+                assert!(validate_request_profile(&valid, logical, policy).is_err());
+            }
+        }
+    }
+
+    #[test]
+    fn tc135_request_profile_rejects_changed_policy_and_nonzero_reserved_tail() {
+        let policy = crate::anka64::structures::StructureLimits::default().compiler_words();
+        let valid = image(2, policy);
+        for index in 128..136 {
+            let mut bad = valid.clone();
+            let original = u64::from_le_bytes(bad[index * 8..index * 8 + 8].try_into().unwrap());
+            put(&mut bad, index, original + 1);
+            assert!(validate_request_profile(&bad, bad.len() as u64, policy).is_err(), "word={index}");
+        }
+    }
+}
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct CompilerHeapRegion {
@@ -84,7 +176,7 @@ impl Fabric {
         if payload.len() > crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT
             || cells.len() > 5
             || (role != 15 && !cells.is_empty())
-            || (role == 15 && (!matches!(payload.len(),768|1024) || cells.len() != 5))
+            || (role == 15 && cells.len() != 5)
             || (matches!(role, 2 | 3 | 16) && !payload.is_empty())
             || !self.agents.get(&current.agent()).is_some_and(|a| {
                 a.domain == owner.domain
@@ -93,13 +185,8 @@ impl Fabric {
         {
             return Err(HeapError::Configuration);
         }
-        if role==15 && payload.len()==1024 {
-            let word=|i:usize| u64::from_le_bytes(payload[i*8..i*8+8].try_into().unwrap());
-            if word(13)!=1024 || word(15)!=1 || word(70)!=1024 || plan.row.logical!=1024
-                || crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::decode(
-                    &payload[768..],word(38)).is_err() {
-                return Err(HeapError::Configuration);
-            }
+        if role == 15 {
+            validate_request_profile(payload, plan.row.logical, self.structure_limits.compiler_words())?;
         }
         let closure = self
             .scoped_pointers

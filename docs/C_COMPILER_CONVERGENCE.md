@@ -1,14 +1,15 @@
 # Guest C compatibility and protected-library roadmap
 
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+
 ## Active slice: TC135 structures, 2026-12-12
 
-TC134 is accepted and merged. [TC135](STRUCTURES.md) now refines CF119 and the
-existing C3.3–C3.5 struct/type foundations with six formal families. Its delivery
-gate passes 167 positive / 167 hostile checks and 52 runner tests. Local objects,
-nested aggregate initialization/assignment, protected member lifetime and resource
-admission are specified; compiler lowering and runtime acceptance remain open.
-The baseline audit distinguishes ABI-2 successes from Stage-3 gaps. Existing
-module-pointer support does not establish an aggregate-by-value ABI.
+TC134 is accepted and merged. [TC135 implementation](STRUCTURES_RUNTIME.md)
+extends existing C3.3–C3.5 with local/nested aggregates, initialization, typed
+copying, member lifetime and Stage-3 parity. The formal gate is laptop-confirmed;
+native diagnostics and both focused guest paths pass. Full regressions and
+integration review remain. Struct-pointer
+module support still does not enable aggregate arguments/results by value.
 
 Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI or protection changes. The accompanying
 [TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is accepted and

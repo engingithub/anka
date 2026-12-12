@@ -17,7 +17,7 @@ use std::time::{Duration, Instant};
 const PRODUCER_QUANTUM: usize = 256;
 const PRODUCER_WORK_LIMIT: u64 = 1_000_000_000;
 
-fn collect_producer_trace(k: &mut Kernel) -> bool {
+pub(crate) fn collect_producer_trace(k: &mut Kernel) -> bool {
     // This helper is test-only and restricted to the synchronous CPU fixture.
     // A controller may retain terminal vector indices: never collect its trace.
     if !k.device_registry.devices.is_empty()

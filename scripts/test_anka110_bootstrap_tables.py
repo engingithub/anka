@@ -55,10 +55,12 @@ def native_memory(source):
     return sequence(tokens)
 
 
-def header(functions=128,fixups=1024):
+def header(functions=128,fixups=1024,structures=None,counts=(256,2048,1024)):
     cap=(128+functions*144+fixups*32+4095)&~4095
-    return [MAGIC,1,cap,functions,fixups,BASE+128,
-            BASE+128+functions*80,BASE+128+functions*80+fixups*32]+[0]*8
+    if structures is not None:
+        cap=(128+functions*144+fixups*32+counts[0]*48+counts[1]*40+counts[2]*40+4095)&~4095
+    return [MAGIC,2 if structures is not None else 1,cap,functions,fixups,BASE+128,
+            BASE+128+functions*80,BASE+128+functions*80+fixups*32]+(list(structures)+list(counts) if structures is not None else [0]*8)
 
 
 class NativeTables(unittest.TestCase):
@@ -68,6 +70,7 @@ class NativeTables(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         source=SOURCE.read_text()
         bodies='\n'.join(native_memory(function(source,n)) for n in ('btinit','q38','q39','q40','q41'))
+        bodies=re.sub(r'\b(\d+)\b',r'\1LL',bodies)
         code=r'''
 #include <stdint.h>
 #include <string.h>
@@ -125,10 +128,10 @@ word get(word a){return M(a);}
                     (3,0),(3,4097),(3,-1),(4,0),(4,4097),(4,-1),
                     (5,BASE),(6,BASE+128),(7,BASE+128),*[(i,1) for i in range(8,16)]]:
             w=header();w[i]=v;self.load(w)
-            for a in (73224,73232,73240,73248,73256):self.lib.put(a,777)
+            for a in (73224,73232,73240,73248,73256,73264,73272):self.lib.put(a,777)
             self.assertEqual(self.lib.btinit(),0,(i,v))
             self.assertEqual(self.lib.get(49176),29)
-            self.assertEqual([self.lib.get(a) for a in (73224,73232,73240,73248,73256)],[777]*5)
+            self.assertEqual([self.lib.get(a) for a in (73224,73232,73240,73248,73256,73264,73272)],[777]*7)
 
     def test_65_functions_fit_and_configured_exhaustion_is_atomic(self):
         for count in (63,64,65,128,129):

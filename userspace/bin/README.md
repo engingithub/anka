@@ -1,5 +1,13 @@
 # /bin
 
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](../../docs/STRUCTURES_WORK_STATUS.md).
+
+TC135 adds `userspace/bin/structure_probe.c` as the complete local/nested structure,
+initialization and typed-copy guest probe. Native compilation/linking pass in both
+profiles, and the probe passed both protected guest paths on the laptop.
+Full regressions and integration review remain before merge. See
+[structures runtime](../../docs/STRUCTURES_RUNTIME.md).
+
 TC134 implementation update (2026-12-11): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.
 [Scope, limits and acceptance commands](../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance is pending.

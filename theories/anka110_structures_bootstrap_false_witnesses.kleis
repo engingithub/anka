@@ -1,0 +1,86 @@
+// TC135 integration: every assertion must be explicitly DISPROVED.
+import "anka110_structures_bootstrap_core.kleis"
+
+example "default capacity exact" {
+    assert(¬(sgb_capacity(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(1024))=cf_u(188416)))
+}
+
+example "default plan fits" {
+    assert(¬(sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(1024),cf_u(1048576),cf_u(1048576))))
+}
+
+example "full extension preserves caller limit" {
+    assert(¬(¬sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(1024),cf_u(53248),cf_u(1048576))))
+}
+
+example "exact reservation accepted" {
+    assert(¬(sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(1024),cf_u(188416),cf_u(1048576))))
+}
+
+example "first byte beyond reservation denied" {
+    assert(¬(¬sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(1024),cf_u(188415),cf_u(1048576))))
+}
+
+example "representation ceiling respected" {
+    assert(¬(¬sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(1024),cf_u(1048577),cf_u(1048576))))
+}
+
+example "zero table count refused" {
+    assert(¬(¬sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(0),cf_u(1048576),cf_u(1048576))))
+}
+
+example "oversized table count refused" {
+    assert(¬(¬sgb_plan(cf_u(128),cf_u(1024),cf_u(256),cf_u(2048),cf_u(4097),cf_u(1048576),cf_u(1048576))))
+}
+
+example "configured names reach consumer" {
+    assert(¬(sgb_names(cf_u(131072),cf_u(1024),cf_u(131072),cf_u(1024),cf_u(33),cf_u(40960))))
+}
+
+example "33 names cannot enter legacy 32 consumer" {
+    assert(¬(¬sgb_names(cf_u(131072),cf_u(1024),cf_u(131072),cf_u(32),cf_u(33),cf_u(40960))))
+}
+
+example "wrong symbol base denied" {
+    assert(¬(¬sgb_names(cf_u(131072),cf_u(1024),cf_u(49256),cf_u(1024),cf_u(33),cf_u(40960))))
+}
+
+example "32 selected names deny 33 required" {
+    assert(¬(¬sgb_names(cf_u(131072),cf_u(32),cf_u(131072),cf_u(32),cf_u(33),cf_u(40960))))
+}
+
+example "33 selected names admit 33 required" {
+    assert(¬(sgb_names(cf_u(131072),cf_u(33),cf_u(131072),cf_u(33),cf_u(33),cf_u(1320))))
+}
+
+example "last name record must fit" {
+    assert(¬(¬sgb_names(cf_u(131072),cf_u(33),cf_u(131072),cf_u(33),cf_u(33),cf_u(1319))))
+}
+
+example "large count still fits selected region" {
+    assert(¬(sgb_names(cf_u(131072),cf_u(4096),cf_u(131072),cf_u(4096),cf_u(4096),cf_u(163840))))
+}
+
+example "sum of live frames fits" {
+    assert(¬(sgb_stack(cf_u(16384),cf_u(16384),cf_u(32768),cf_u(32768),cf_u(1000),cf_u(1000),cf_u(4096),cf_u(2),cf_u(128))))
+}
+
+example "largest frame alone is insufficient" {
+    assert(¬(¬sgb_stack(cf_u(16384),cf_u(16384),cf_u(16384),cf_u(16384),cf_u(1000),cf_u(1000),cf_u(4096),cf_u(2),cf_u(128))))
+}
+
+example "unpropagated placed stack denied" {
+    assert(¬(¬sgb_stack(cf_u(16384),cf_u(16384),cf_u(32768),cf_u(16384),cf_u(1000),cf_u(1000),cf_u(4096),cf_u(2),cf_u(128))))
+}
+
+example "live locals independent of byte headroom" {
+    assert(¬(¬sgb_stack(cf_u(16384),cf_u(16384),cf_u(32768),cf_u(32768),cf_u(4000),cf_u(1000),cf_u(4096),cf_u(2),cf_u(128))))
+}
+
+example "depth independently charged" {
+    assert(¬(¬sgb_stack(cf_u(16384),cf_u(16384),cf_u(32768),cf_u(32768),cf_u(1000),cf_u(1000),cf_u(4096),cf_u(128),cf_u(128))))
+}
+
+example "byte sum cannot wrap" {
+    assert(¬(¬sgb_stack(cf_max(),cf_u(1),cf_max(),cf_max(),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(1))))
+}

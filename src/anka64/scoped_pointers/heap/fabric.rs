@@ -18,7 +18,7 @@ pub(crate) struct HeapAttachmentPlan {
 impl HeapAttachmentPlan {
     /// Payload for a reserved row, not usable authority until publication.
     pub(crate) fn pointer(&self) -> ScopedPointer {
-        ScopedPointer { slot: self.reservation.slot, generation: self.reservation.generation, position: 0 }
+        ScopedPointer { slot: self.reservation.slot, generation: self.reservation.generation, position: 0 , view_start: 0, view_end: u64::MAX}
     }
     pub(crate) fn slot(&self) -> usize {
         self.reservation.slot
@@ -174,6 +174,6 @@ impl ScopedPointers {
         record.writable = writable;
         slot.state = SlotState::Live;
         self.heap.advance();
-        ScopedPointer { slot: plan.reservation.slot, generation: plan.reservation.generation, position: 0 }
+        ScopedPointer { slot: plan.reservation.slot, generation: plan.reservation.generation, position: 0 , view_start: 0, view_end: u64::MAX}
     }
 }

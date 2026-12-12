@@ -1,11 +1,14 @@
 # TC135: protected C structures
 
-Formalization delivery, 2026-12-12. Baseline: TC134 accepted head
-`125bd3d15b2671a3fb922e8fb7b6696dc93326b5`, merged by
-[PR #80](https://github.com/engingithub/anka/pull/80).
-This package adds contracts and gate wiring. It does not implement local struct
-objects, change either compiler, allocate an ABI feature bit, or establish guest
-runtime acceptance. TC134 remains the latest accepted implementation.
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+
+Formalization and implementation delivery, 2026-12-12. Baseline: TC134 accepted
+head `125bd3d15b2671a3fb922e8fb7b6696dc93326b5`, merged in
+[PR #80](https://github.com/engingithub/anka/pull/80). The developer confirmed the
+TC135 formal gate (167 positive / 167 hostile, 52 runner tests).
+[Compiler/runtime implementation, limits and laptop commands](STRUCTURES_RUNTIME.md)
+are now supplied. Stage-3, ABI-2 and the linker correction passed focused
+laptop acceptance. Full regression acceptance and integration review remain.
 
 ## Existing work that remains authoritative
 
@@ -25,7 +28,7 @@ The old module model's four argument lanes do not redefine TC134's current call
 transport. Likewise, private compiler type ordinals are not public AOM type IDs.
 TC135 preserves those distinctions.
 
-## Actual compiler audit
+## Historical compiler baseline audit
 
 Both exact compiler sources were run through the existing native adapters at the
 accepted baseline. These are parser/emitter diagnostics, **not Fabric execution**.
@@ -55,8 +58,13 @@ not inventory every nano declaration or prove that all aggregate arguments fail.
 
 ## Contract families
 
-Run `bash scripts/check-anka110-structures.sh`. The six positive/hostile pairs are
-also selected by `--only-structures` and included once in the default gate sweep.
+Run `bash scripts/check-anka110-structures.sh`. The original six positive/hostile
+pairs below and three integration pairs are selected by `--only-structures`,
+and included once in the default gate sweep. The integration addendum has
+73 positive witnesses and 73 explicit hostile disproofs checked locally, plus
+53 gate-runner tests. See [concrete integration contracts](STRUCTURES_INTEGRATION.md)
+and [audit checkpoint](STRUCTURES_AUDIT_CHECKPOINT_2026-12-12.md). The original
+167/167 evidence remains separate from runtime acceptance.
 
 | Theory suffix | Contract |
 |---|---|
@@ -179,8 +187,8 @@ are explicit refinements, not claims that C prescribes protected pointers.
 ## Validation and next implementation
 
 The delivery check passed **167 positive witnesses and 167 explicit hostile
-disproofs**, across six pairs, plus **52 Python gate-wiring tests**. Laptop
-confirmation of this new formal gate is pending. Unknown,
+disproofs**, across six pairs, plus **52 Python gate-wiring tests**, confirmed on
+the laptop by the developer. Unknown,
 timeout, import/parse error, missing solver, incomplete output and duplicate/empty
 witness sets fail closed. The Python tests mock solver output and are not proof
 evidence. Run the real gate to verify the contracts.
@@ -206,15 +214,11 @@ KLEIS_ROOT="$HOME/git/cee/kleis" \
 KLEIS_TIMEOUT_SECS=120 bash scripts/check-anka110-structures.sh
 ```
 
-Before long guest tests, implement and check a small real object/member/copy path
-in both compiler profiles. Include a pointer-bearing nested struct and array,
-return across a frame boundary, stale/wrong-scope pointers, a bad later field,
-self/partial overlap, exact-budget success, one-over-budget failure, and a larger
-valid configured profile. Verify emitted frame/type metadata and entry/return
-through the actual consumer, then run fixed points and guest acceptance on the
-laptop. Preserve C3.3–C3.5, P107 and TC134 regressions. Rust builds/tests have not
-been run for this formal-only package.
-
+The implementation and native preflight are now supplied in
+[STRUCTURES_RUNTIME.md](STRUCTURES_RUNTIME.md). The table above remains the
+recorded pre-implementation baseline. Run the supplied Rust and real guest tests
+on the laptop before recording runtime acceptance. Aggregate-by-value call
+transport remains deferred.
 Keep the nano 9.3 target and the existing userspace modernization checkpoint.
 Do not broadly rewrite userspace until types, aggregates and static storage have
 stabilized alongside strings. New or already-changing programs can adopt accepted

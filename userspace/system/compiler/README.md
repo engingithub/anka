@@ -1,5 +1,7 @@
 # Anka64 guest toolchain
 
+> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](../../../docs/STRUCTURES_WORK_STATUS.md).
+
 ## Current integration status (2026-12-06)
 
 The explicit `anka boot-image` command uses the existing CC2 fixed-point/rebuild path ahead of boot and retains artifact and dependency bytes. Normal `anka boot` requires those selected images and does not invoke the compiler.
@@ -60,27 +62,23 @@ links in argument order. It accepts up to eight roots and 256 bundle members;
 canonical bundle size is at most 1 MiB. These and the finite work/quota limits
 are stated service policies. Resource growth is checked, not unlimited.
 
-## TC135 structures: formal contracts before implementation
+## TC135 structures implementation
 
-[Scope and source audit](../../../docs/STRUCTURES.md) build on CF119 and existing
-C3.3–C3.5 rather than replacing them. Six pairs passed 167 positive / 167 hostile
-checks and 52 gate tests in the delivery environment. Local aggregate objects,
-initialization, assignment and complete profile parity remain unimplemented.
-Aggregate argument/result admission requires an explicitly negotiated call
-profile; existing struct-pointer calls do not enable it. The resource audit
-includes legacy array/layout/frame caps, packed representations, the full AOM
-output and total live runtime objects. Run
-`bash scripts/check-anka110-structures.sh` for formal evidence; guest acceptance
-will be separate. No compiler C source changes are included in this packet.
+[Runtime scope and acceptance](../../../docs/STRUCTURES_RUNTIME.md) extend existing
+C3.3–C3.5. Both protected compilers now lower local/nested structures, explicit
+initializers, typed assignment and bounded member views. Stage-3 uses the existing
+wide private type encoding and canonical module evidence. Struct-pointer calls
+remain distinct from deferred aggregate-by-value calls. Geometry and compiler
+stack policy are selected through `ANKA_STRUCTURES_CONFIG`; native preflight
+passes. Both structures guest paths and 23 focused Rust checks passed on the
+laptop. Full regressions and integration review remain before merge.
 
 ## Supported language and module boundary
 
 The protected toolchain includes functions/prototypes, scalar types, protected
-pointers, fixed local arrays, typed byte I/O and supported `malloc/free`. ABI-2
-also supports forward/self/mutual struct-pointer declarations and typed member
-operations. Stage-3 supports a smaller struct surface: the TC135 baseline probes
-accept self-pointer and nested declarations but reject explicit forward
-declarations and the audited member-access forms. Protected pointer pairs carry authenticated kind/lifetime state;
+pointers, fixed local arrays, typed byte I/O and supported `malloc/free`. TC135
+brings forward/self/mutual struct-pointer declarations and typed member operations
+to both protected paths, with local aggregate objects and typed assignment. Protected pointer pairs carry authenticated kind/lifetime state;
 integer bit patterns cannot mint them. Frame and heap retirement reject stale
 aliases. No host-native C ABI is assumed.
 

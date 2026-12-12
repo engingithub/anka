@@ -1,9 +1,12 @@
 //! Reuse the existing CC2 fixed-point witness: no second bootstrap per suite.
 use super::*;
 use crate::anka64::core::Anka64Core;
+use crate::anka64::dev_runner::DevelopmentRunConfig;
+use crate::anka64::execution_debug::ExecutionDebug;
 use crate::anka64::fabric::HeapWorkLimits;
 use crate::anka64::isa::Asm64;
 use crate::anka64::os::{Kernel, ProcessResult, ProcessState};
+use crate::anka64::os::compiler_retry::producer_tests::collect_producer_trace;
 use crate::anka64::placement::{PhysicalExtent, VirtualExtent};
 use crate::anka64::pointer_frames::ValidatedPointerProgram;
 use crate::anka64::scoped_pointers::heap::{AllocationOwner, HeapPlacementLimits, RegistryLimits};
@@ -238,14 +241,8 @@ fn owner(k: &Kernel, key: ProcessKey) -> AllocationOwner {
     k.processes[key.slot].core.heap_owner().unwrap()
 }
 
-fn check_concurrent_c_clients(
-    producer: &Cc2FixedPointWitness,
-    execution: &DeveloperExecutionAuthority,
-) {
-    let a_image=compile(producer,execution,b"int main(){char *p=malloc(8192);char *q=0;int i=0;if(p==0){return syscall(0,1,0,0);}*p=99;*(p+8191)=77;q=malloc(1);if(q!=0){return syscall(0,2,0,0);}while(i<80){i=i+1;}return syscall(0,0,0,0);}");
-    let b_image=compile(producer,execution,b"int main(){char *p=malloc(4096);int i=0;if(p==0){return syscall(0,1,0,0);}*p=65;*(p+4095)=255;while(i<1200){i=i+1;}if((*p!=65)|(*(p+4095)!=255)){return syscall(0,2,0,0);}free(p);return syscall(0,0,0,0);}");
-    let c_image=compile(producer,execution,b"int main(){char *p=malloc(8192);int i=0;if(p==0){return syscall(0,1,0,0);}while(i<8192){if(*(p+i)!=0){return syscall(0,2,0,0);}i=i+1;}*p=42;free(p);return syscall(0,0,0,0);}");
-    let fabric = Fabric::with_private_heap_cpu_work(
+fn concurrent_fabric() -> Fabric {
+    Fabric::with_private_heap_cpu_work(
         0x1000000,
         RegistryLimits {
             slots: 1024,
@@ -272,43 +269,147 @@ fn check_concurrent_c_clients(
             requests: 4,
         },
     )
-    .unwrap();
-    let mut k = Kernel::new(fabric);
+    .unwrap()
+}
+
+// The 32-step interleaving and 512-step completion slices are fixture scheduling
+// choices, preserving A/B overlap and C's extent observation. The total work is
+// selected by the existing application policy (quantum * max_rounds); no old
+// 2,000/20,000-round ceiling overrides that selection. Units are per-process
+// scheduler allowances, not a count of all instructions across every client.
+fn run_clients_until(
+    k: &mut Kernel,
+    phase: &'static str,
+    config: DevelopmentRunConfig,
+    slice: usize,
+    mut done: impl FnMut(&Kernel) -> bool,
+) {
+    let limit = config.dispatch_budget().unwrap();
+    let mut remaining = limit;
+    let mut rounds = 0;
+    let mut peak_trace = 0;
+    let mut debug = ExecutionDebug::new(phase).unwrap();
+    assert!(slice > 0);
+    assert!(collect_producer_trace(k), "{phase}: live work or device handles");
+    eprintln!("P107 {phase}: begin slice={slice} dispatch_allowance={limit} policy=ANKA_APPLICATION_RUN_CONFIG");
+    while !done(k) {
+        assert!(remaining > 0, "P107 {phase}: exhausted selected dispatch_allowance={limit}; policy=ANKA_APPLICATION_RUN_CONFIG");
+        let quantum = slice.min(remaining);
+        k.run(quantum, 1);
+        remaining -= quantum;
+        rounds += 1;
+        peak_trace = peak_trace.max(k.fabric.diagnostic_transaction_counts().0);
+        // Same CPU-only, no-live-transaction guard used by producer fixtures.
+        // Do not discard faults, reset transaction IDs or touch heap work.
+        assert!(collect_producer_trace(k), "{phase}: live work or device handles");
+        debug.check(k, rounds, || format!(
+            "dispatch_allowance={}/{} slice={slice} peak_round_trace={peak_trace} reserved_bytes={}",
+            limit - remaining, limit, k.fabric.scoped_pointers.total_reserved_bytes(),
+        )).unwrap();
+    }
+    eprintln!("P107 {phase}: reached phase boundary rounds={rounds} dispatch_allowance={}/{} peak_round_trace={peak_trace}", limit - remaining, limit);
+}
+
+fn drain_client_cleanup(k: &mut Kernel, phase: &'static str, config: DevelopmentRunConfig) {
+    let mut debug = ExecutionDebug::new(phase).unwrap();
+    for round in 0..config.max_rounds {
+        let progressed = k.advance_heap_cleanup();
+        assert!(collect_producer_trace(k), "{phase}: live work or device handles");
+        debug.check(k, round + 1, || format!("cleanup_round_limit={} policy=ANKA_APPLICATION_RUN_CONFIG", config.max_rounds)).unwrap();
+        if !progressed {
+            eprintln!("P107 {phase}: cleanup idle after {} polls", round + 1);
+            return;
+        }
+    }
+    panic!("P107 {phase}: cleanup exhausted max_rounds={}; policy=ANKA_APPLICATION_RUN_CONFIG", config.max_rounds);
+}
+
+#[test]
+fn p107_concurrent_fixture_bounds_trace_with_increasing_work() {
+    use crate::anka64::ankald::AnkaldLinkedImage;
+    use crate::anka64::isa::{Cond, R0, R1, R4};
+    // Cheap harness regression, not compiler/guest-source acceptance. Exercise
+    // the real two-process scheduler and the same driver used by A/B/C below.
+    let config = DevelopmentRunConfig::from_environment().unwrap();
+    let mut observations = Vec::new();
+    for iterations in [128, 4096] {
+        let mut a = Asm64::new();
+        a.pframe(0); a.nop(); a.movi(R4, iterations); a.nop();
+        let again = a.here();
+        a.subi(R4, R4, 1); a.nop(); a.cmpi(R4, 0); a.nop();
+        a.bcc(Cond::Ne, again - a.here()); a.nop();
+        // Direct process entry has no CALL return authority. Exit via the real
+        // syscall, retaining the required (unreached) manifest RET epilogue.
+        a.movi(R0, 0); a.nop(); a.movi(R1, 42); a.nop(); a.trap(0); a.nop();
+        a.punframe(); a.nop(); a.ret(); a.nop();
+        let mut bytes = a.to_bytes();
+        let code_size = bytes.len() as u64;
+        bytes.extend([1345400887u64, 2, code_size, 1, 0, code_size, 16, 0]
+            .into_iter().flat_map(u64::to_le_bytes));
+        let image = AnkaldLinkedImage { bytes, code_size, lit_start: code_size,
+            entry: 0, process_slots_observed: 0 };
+        let mut k = Kernel::new(concurrent_fabric());
+        k.enable_heap_service(8192).unwrap();
+        let left = spawn(&mut k, &image, 0);
+        let right = spawn(&mut k, &image, 1);
+        let before = k.fabric.diagnostic_transaction_counts().1;
+        run_clients_until(&mut k, "malloc-trace-regression", config, 32, |k|
+            k.processes[left.slot].result.is_some() && k.processes[right.slot].result.is_some());
+        for key in [left, right] {
+            assert_eq!(k.processes[key.slot].result, Some(ProcessResult::Exited(42)));
+            assert_eq!(k.processes[key.slot].core.r[R4 as usize], 0);
+        }
+        let (retained, next_id) = k.fabric.diagnostic_transaction_counts();
+        assert_eq!(retained, 0, "completed work must not accumulate as history");
+        observations.push(next_id - before);
+        drain_client_cleanup(&mut k, "malloc-trace-cleanup", config);
+        assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),
+            k.fabric.scoped_pointers.fixed_metadata_bytes());
+    }
+    assert!(observations[1] > observations[0], "more actual work with monotonic IDs");
+}
+
+fn check_concurrent_c_clients(
+    producer: &Cc2FixedPointWitness,
+    execution: &DeveloperExecutionAuthority,
+) {
+    let config = DevelopmentRunConfig::from_environment().unwrap();
+    config.dispatch_budget().unwrap();
+    eprintln!("P107 concurrent malloc clients: building A/B/C; policy={config:?}");
+    let a_image=compile(producer,execution,b"int main(){char *p=malloc(8192);char *q=0;int i=0;if(p==0){return syscall(0,1,0,0);}*p=99;*(p+8191)=77;q=malloc(1);if(q!=0){return syscall(0,2,0,0);}while(i<80){i=i+1;}return syscall(0,0,0,0);}");
+    let b_image=compile(producer,execution,b"int main(){char *p=malloc(4096);int i=0;if(p==0){return syscall(0,1,0,0);}*p=65;*(p+4095)=255;while(i<1200){i=i+1;}if((*p!=65)|(*(p+4095)!=255)){return syscall(0,2,0,0);}free(p);return syscall(0,0,0,0);}");
+    let c_image=compile(producer,execution,b"int main(){char *p=malloc(8192);int i=0;if(p==0){return syscall(0,1,0,0);}while(i<8192){if(*(p+i)!=0){return syscall(0,2,0,0);}i=i+1;}*p=42;free(p);return syscall(0,0,0,0);}");
+    let mut k = Kernel::new(concurrent_fabric());
     k.enable_heap_service(8192).unwrap();
     let a = spawn(&mut k, &a_image, 0);
     let b = spawn(&mut k, &b_image, 1);
     let mut a_extent = None;
-    for _ in 0..20000 {
-        k.run(32, 1);
-        if let Some(extent) = k.fabric.diagnostic_heap_extents(owner(&k, a)).first() {
+    run_clients_until(&mut k, "malloc-A-B", config, 32, |k| {
+        if let Some(extent) = k.fabric.diagnostic_heap_extents(owner(k, a)).first() {
             a_extent = Some(*extent);
         }
-        if k.processes[a.slot].state != ProcessState::Running {
-            break;
-        }
-    }
+        k.processes[a.slot].state != ProcessState::Running
+    });
     assert_eq!(k.processes[a.slot].result, Some(ProcessResult::Exited(0)));
     assert_eq!(k.processes[b.slot].state, ProcessState::Running);
     let b_extents = k.fabric.diagnostic_heap_extents(owner(&k, b));
     assert_eq!(b_extents.len(), 1);
-    while k.advance_heap_cleanup() {}
+    drain_client_cleanup(&mut k, "malloc-A-cleanup", config);
     assert!(k.fabric.diagnostic_heap_extents(owner(&k, a)).is_empty());
     let c = spawn(&mut k, &c_image, 2);
-    for _ in 0..2000 {
-        k.run(32, 1);
-        if !k.fabric.diagnostic_heap_extents(owner(&k, c)).is_empty() {
-            break;
-        }
-    }
+    run_clients_until(&mut k, "malloc-C-allocation", config, 32, |k|
+        !k.fabric.diagnostic_heap_extents(owner(k, c)).is_empty()
+            || k.processes[c.slot].result.is_some());
     assert_eq!(
         k.fabric.diagnostic_heap_extents(owner(&k, c)),
         vec![a_extent.expect("A acquired backing")]
     );
     assert_eq!(k.fabric.diagnostic_heap_extents(owner(&k, b)), b_extents);
-    k.run(512, 20000);
+    run_clients_until(&mut k, "malloc-B-C-completion", config, 512, |k|
+        k.processes[b.slot].result.is_some() && k.processes[c.slot].result.is_some());
     assert_eq!(k.processes[b.slot].result, Some(ProcessResult::Exited(0)));
     assert_eq!(k.processes[c.slot].result, Some(ProcessResult::Exited(0)));
-    while k.advance_heap_cleanup() {}
+    drain_client_cleanup(&mut k, "malloc-final-cleanup", config);
     assert_eq!(
         k.fabric.scoped_pointers.total_reserved_bytes(),
         k.fabric.scoped_pointers.fixed_metadata_bytes()

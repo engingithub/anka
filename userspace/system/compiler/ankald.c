@@ -446,9 +446,10 @@ if(((end-q-32)>>5)<n){return 0;}
 if((start<0)|(stop<=start)|(cs<stop)|((start&7)!=0)|((stop&7)!=0)){return 0;}
 if(*(b+112+start)!=((44<<26)|i|((63<<26)<<32))){return 0;}
 int j=0;
+int other=h+32;
 while(j<i){
-int other=pframe(m,j);
 if((start<*(other+8))&(*other<stop)){return 0;}
+other=other+32+*(other+24)*32;
 j=j+1;
 }
 covered=covered+stop-start;
@@ -503,7 +504,8 @@ if((1<<21)<=disp){disp=disp-(1<<22);}
 int target=pc+disp*4;
 int matches=0;
 i=0;
-while(i<count){if(*pframe(m,i)==target){matches=matches+1;}i=i+1;}
+q=h+32;
+while(i<count){if(*q==target){matches=matches+1;}q=q+32+*(q+24)*32;i=i+1;}
 if(matches!=1){return 0;}
 }
 }
