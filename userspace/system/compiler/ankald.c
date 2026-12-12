@@ -144,7 +144,7 @@ else{if(trefok(b,r)==0){return 0;}
 if((*(r+8)==0)&((*r==4)|((0<j)&(*r==3)))){return 0;}
 wire=*(r+8)*1000+*r;want=*(sym+112);if(j!=0){want=*(sym+120+j*8);}
 if(wire!=want){return 0;}
-if(j!=0){if(*(r+8)!=0){lane=alignup(lane,2)+2;}else{lane=lane+1;}if(4<lane){return 0;}}}
+if(j!=0){if(*(r+8)!=0){lane=alignup(lane,2)+2;}else{lane=lane+1;}if(8<lane){return 0;}}}
 j=j+1;}i=i+1;}
 return 1;}
 
@@ -394,6 +394,30 @@ r=r+1;
 return found;
 }
 
+int plstart(int m){return pframe(m,*(pmeta(m)+24));}
+int plcount(int m){if(*(pmeta(m)+8)==3){return *plstart(m);}return 0;}
+int pltotal(){int i=0;int total=0;while(i<*(131000+72)){total=total+plcount(i);i=i+1;}return total;}
+int plbytes(int m){return *(modbase(m)+64)-32-(plcount(m)!=0)*8;}
+int plvalid(int m,int q){
+int b=modbase(m);int end=pmeta(m)+*(b+64);int n=0;int i=0;int start=0;
+int site=0;int length=0;int padded=0;int prior=0;int j=0;
+if(*(pmeta(m)+8)==2){return q==end;}
+if(end-q<8){return 0;}n=*q;q=q+8;start=q;
+if((n<=0)|(4096<n)){return 0;}
+while(i<n){
+if(end-q<16){return 0;}site=*q;length=*(q+8);
+if((site<8)|((site&7)!=0)|(*(b+40)-8<site)|(length<=0)|(65535<length)){return 0;}
+if(*(b+112+site)!=((57<<26)|((63<<26)<<32))){return 0;}
+if(*(b+112+site-8)!=((22<<26)|29|((63<<26)<<32))){return 0;}
+prior=start;j=0;while(j<i){if(*prior==site){return 0;}prior=prior+16+alignup(*(prior+8),8);j=j+1;}
+padded=alignup(length,8);if(end-q-16<padded){return 0;}
+if(rb(q+16+length-1)!=0){return 0;}
+j=length;while(j<padded){if(rb(q+16+j)!=0){return 0;}j=j+1;}
+q=q+16+padded;i=i+1;
+}
+return q==end;
+}
+
 int pvalid(int m){
 int b=modbase(m);
 int cs=*(b+40);
@@ -405,7 +429,7 @@ if((limit<*(b+24))|(rs<64)){return 0;}
 if(*(b+56)!=112+cs){return 0;}
 if(*(b+80)!=*(b+56)+rs){return 0;}
 int h=pmeta(m);
-if((*h!=(12343|(20529<<16)))|(*(h+8)!=2)|(*(h+16)!=cs)){return 0;}
+if((*h!=(12343|(20529<<16)))|((*(h+8)!=2)&(*(h+8)!=3))|(*(h+16)!=cs)){return 0;}
 int count=*(h+24);
 if((count<=0)|(4096<count)){return 0;}
 int end=h+rs;
@@ -432,7 +456,7 @@ if(cs<covered){return 0;}
 q=q+32+n*32;
 i=i+1;
 }
-if((q!=end)|(covered!=cs)){return 0;}
+if((plvalid(m,q)==0)|(covered!=cs)){return 0;}
 int s=0;
 int f=0;
 while(s<*(b+88)){
@@ -443,7 +467,7 @@ while(p<*(sym+120)){
 if(1000<=*(sym+128+p*8)){lane=alignup(lane,2)+2;}else{lane=lane+1;}
 p=p+1;
 }
-if(4<lane){return 0;}
+if(8<lane){return 0;}
 if(*(sym+72)==1){
 if(count<=f){return 0;}
 if(*(sym+96)!=*pframe(m,f)){return 0;}
@@ -503,7 +527,7 @@ if(mode==1){
 if(pvalid(m)==0){return 0-1;}
 int b=modbase(m);
 int cs=*(b+40);
-int rs=*(b+64)-32;
+int rs=plbytes(m);
 int fc=*(pmeta(m)+24);
 if((code&(*(b+48)-1))!=0){return 0-1;}
 if(((limit-code)<cs)|((limit-metadata)<rs)|((4096-frames)<fc)){return 0-1;}
@@ -511,7 +535,8 @@ code=code+cs;metadata=metadata+rs;frames=frames+fc;
 }
 m=m+1;
 }
-if(limit-code<metadata){return 0-1;}
+if(pltotal()!=0){metadata=metadata+8;}
+if((4096<pltotal())|(limit-code<metadata)){return 0-1;}
 return frames;
 }
 
@@ -575,9 +600,9 @@ int cur=codesize();
 if(cur<0){return 0-1;}
 if(pmode(0)==1){
 if(want==0){return cur;}
-cur=cur+32;
+cur=cur+32+(pltotal()!=0)*8;
 int index=0;
-while(index<mc){int b0=modbase(index);cur=cur+*(b0+64)-32;index=index+1;}
+while(index<mc){cur=cur+plbytes(index);index=index+1;}
 return cur;
 }
 int lit=0;
@@ -695,20 +720,21 @@ return 0;
 }
 
 int pmerge(int frames){
+int count=0;int src=0;int i=0;int size=0;
 int out=*(131000+88);
 int cs=codesize();
 int dest=out+cs;
-*dest=12343|(20529<<16);*(dest+8)=2;*(dest+16)=cs;*(dest+24)=frames;
+*dest=12343|(20529<<16);*(dest+8)=2+(pltotal()!=0);*(dest+16)=cs;*(dest+24)=frames;
 dest=dest+32;
 int prefix=0;
 int m=0;
 while(m<*(131000+72)){
 int base=codebase(m);
-int count=*(pmeta(m)+24);
-int i=0;
+count=*(pmeta(m)+24);
+i=0;
 while(i<count){
-int src=pframe(m,i);
-int size=32+*(src+24)*32;
+src=pframe(m,i);
+size=32+*(src+24)*32;
 *dest=*src+base;*(dest+8)=*(src+8)+base;
 int p=16;
 while(p<size){*(dest+p)=*(src+p);p=p+8;}
@@ -718,6 +744,19 @@ i=i+1;
 }
 prefix=prefix+count;
 m=m+1;
+}
+if(pltotal()!=0){
+*dest=pltotal();dest=dest+8;m=0;
+while(m<*(131000+72)){
+count=plcount(m);src=plstart(m)+8;i=0;
+while(i<count){
+int length=*(src+8);size=alignup(length,8);int j=0;
+*dest=*src+codebase(m);*(dest+8)=length;
+while(j<size){*(dest+16+j)=*(src+16+j);j=j+8;}
+dest=dest+16+size;src=src+16+size;i=i+1;
+}
+m=m+1;
+}
 }
 return 0;
 }

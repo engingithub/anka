@@ -495,3 +495,48 @@ fn tc133_division_remainder_real_service() {
     }
     eprintln!("TC133: all real ABI-2 division/remainder cases and source rejections passed");
 }
+
+// Each realm retains its library and application receipts. Bound the workload
+// up front so the 256-MiB default owner quota is not consumed cumulatively.
+#[test]
+#[ignore="TC134 actual ABI-2 compiler, separate string module, relocation and guest faults"]
+fn tc134_strings_real_service() {
+    use crate::anka64::userspace_rebuild::strings_tests as strings;
+    let config=dev_runner::DevelopmentRunConfig::from_environment().unwrap();
+    eprintln!("TC134 ABI-2 run configuration: {config:?}");
+    fn compile(s:&mut RebuildService,input:&SourceBundle,exec:&DeveloperExecutionAuthority,
+        auth:&RebuildPublicationAuthority)->u64 {
+        let handle=s.submit(input,0x40000,WORK,exec,auth).unwrap();
+        let start=std::time::Instant::now();
+        loop {
+            assert!(start.elapsed().as_secs()<1200,"TC134 ABI-2 compilation timeout");
+            if let Some(epoch)=s.poll(handle,exec,auth).unwrap() {return epoch;}
+        }
+    }
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    for cases in strings::CASES.chunks(4) {
+        let mut s=RebuildService::new(&lineage,&exec).unwrap();
+        assert_eq!(s.run_config,config);
+        let lib=compile(&mut s,&bundle(strings::LIBRARY),&exec,&auth);
+        for (case,(label,source,want)) in std::iter::once(("complete probe",strings::PROBE,ProcessResult::Exited(0)))
+            .chain(cases.iter().map(|(label,source,want)|(*label,*source,want.clone()))).enumerate() {
+            eprintln!("TC134 ABI-2: {label}");
+            let epoch=compile(&mut s,&strings::bundle(source,false),&exec,&auth);
+            // Exercise the actual guest linker with both module orders.
+            let order=if case%2==0 {[epoch,lib]}else{[lib,epoch]};
+            let linked=s.link(&order,&exec,&auth).unwrap();
+            let retained=s.kernel.fabric.scoped_pointers.total_reserved_bytes();
+            for _ in 0..2 {
+                assert_eq!(s.run(linked,&exec,|bytes|{assert!(bytes.is_empty());Ok(())}).unwrap(),want,
+                    "TC134 ABI-2: {label}");
+                assert_eq!(s.kernel.fabric.scoped_pointers.total_reserved_bytes(),retained);
+                assert!(s.kernel.linked_compiler_receipt(linked).is_ok());
+            }
+        }
+        finish_service_test_realm(s,"TC134 strings");
+    }
+}

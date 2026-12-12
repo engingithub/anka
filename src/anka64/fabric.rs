@@ -1443,7 +1443,7 @@ impl Fabric {
     }
 
 
-    pub(crate) fn protect_pointer_stack(&mut self, object:ObjectId,owner:u64,domain:DomainId) -> bool {
+    pub(crate) fn can_protect_pointer_stack(&self, object:ObjectId,owner:u64,domain:DomainId) -> bool {
         if self.pointer_stack_objects.get(&object).is_some_and(|&binding|binding!=(owner,domain)) {return false;}
         if self.domains.values().any(|d|d.id!=domain&&d.capabilities.iter().any(|e|e.cap.object()==object)) {return false;}
         // Existing exported/device authority cannot be retroactively declared drained.
@@ -1454,6 +1454,11 @@ impl Fabric {
         }
         if self.domains.values().any(|d| d.capabilities.iter().any(|e|
             e.cap.object()==object && !self.agents.values().any(|a| a.domain==d.id && matches!(a.kind,AgentKind::Cpu(_))))) { return false; }
+        true
+    }
+
+    pub(crate) fn protect_pointer_stack(&mut self, object:ObjectId,owner:u64,domain:DomainId) -> bool {
+        if !self.can_protect_pointer_stack(object,owner,domain) {return false;}
         self.pointer_stack_objects.insert(object,(owner,domain));
         true
     }
@@ -1670,6 +1675,11 @@ impl Fabric {
         for fault in self.fault_log.iter().rev().take(8) {
             eprintln!("compiler diagnostic: fabric fault {fault:?}");
         }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn diagnostic_transaction_counts(&self)->(usize,u64) {
+        (self.transactions.len(),self.next_tx_id)
     }
 
     pub(crate) fn application_run_storage_ok(&self)->bool {

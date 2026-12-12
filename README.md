@@ -1,5 +1,17 @@
 # Anka64
 
+TC134 acceptance update (2026-12-12): protected C literals and the 28-function
+`string.c` library are supplied with native diagnostics and laptop guest tests.
+[Scope, limits and acceptance commands](docs/STRINGS_RUNTIME.md). The laptop now
+passes both complete string guest suites, 23 small TC134 Rust checks and 297
+bootstrap regressions. The seventh run accepts the configurable compiler-registry
+repair and completes P107, C5, division/remainder and storage-profile regressions.
+The eighth run passes the full release library suite: **2,364 passed, zero failed,
+27 ignored, 586.26s**. Runtime acceptance is complete; the implementation and
+formalization remain in the single strings PR, with merge not yet recorded.
+The diagnostic runner has phase/PC debug output, configurable deadlines and
+saved logs; see [execution diagnostics](docs/STRINGS_RUNTIME.md#interrupted-stage-3-rerun-execution-diagnostics).
+
 Documentation status review: [current versus historical gaps](docs/STATUS_AUDIT_2026-12-08.md).
 
 **A computer architecture built around explicit authority, an inspectable
@@ -40,7 +52,8 @@ acceptance in **one PR**. The [nano dependency inventory](docs/NANO_STRING_INVEN
 and [literal/library semantic contracts](docs/STRINGS_SEMANTICS.md) are delivered:
 536 positive / 536 hostile Kleis checks passed, including the 113/113 foundation
 checks already confirmed on the laptop. Run `bash scripts/check-anka110-strings.sh`.
-Compiler/library implementation and guest acceptance remain. Retain the
+The [compiler/library implementation](docs/STRINGS_RUNTIME.md) and native checks
+are supplied; laptop Rust/guest acceptance remains. Retain the
 existing Phase 7 tests and [Apple/CPU review](docs/STRINGS_CPU_REVIEW.md). CPU-facing work follows the
 [Apple-first review rule](DESIGN_NOTES.md#apple-first-operation-review). Later
 priorities come from actual nano source. The HTTP terminal remains the UI direction.

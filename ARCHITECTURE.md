@@ -4,9 +4,17 @@
 is accepted and merged; the reported full release suite passed 2,339 tests with
 zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
 nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
-combined delivery gate passed 536 positive / 536 hostile checks. The first
-113/113 foundation checks are laptop confirmed. Compiler/library implementation
-and guest acceptance remain in the same PR.
+combined formal gate passed 536 positive / 536 hostile checks on the laptop.
+The [runtime implementation](docs/STRINGS_RUNTIME.md) now supplies protected
+literal decoding/lowering and all 28 guest functions. Native diagnostics and both
+compiler fixed points pass. The sixth laptop run passes both complete string
+guest suites, 23 small Rust checks and 297 bootstrap regressions. The seventh
+accepts the compiler-registry repair and completes P107, C5, TC133 and TC126.
+The single-job profile reserves the existing compiler local allowance plus heap
+headroom, with explicit slot/scope/byte overrides and retained-storage charging.
+The eighth run passes the full release library suite: **2,364 passed, zero failed,
+27 ignored, 586.26s**. Runtime acceptance is complete; the single strings PR
+has not been recorded as merged.
 
 
 **Earlier checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
@@ -7098,9 +7106,9 @@ separates ISA, compiler, library and hardware decisions.
 
 Phase 7 string support remains implemented: explicit byte lengths, UTF-8
 validation in canonical CC_B, READ-only literal storage and guest-output tests.
-The next task extends that foundation into Stage-3/ABI-2, whose lexers lack a
-string token path, and specifies C-compatible literal/pointer semantics without
-silently changing the earlier text profile. See [existing evidence and the CPU
+TC134 extends that foundation into protected Stage-3/ABI-2 with a new C
+token path and C-compatible literal/pointer semantics while preserving the
+earlier text profile. Runtime implementation is supplied for laptop validation. See [existing evidence and the CPU
 review](docs/STRINGS_CPU_REVIEW.md). No new string implementation or acceptance
 is claimed by this documentation update.
 
@@ -7124,3 +7132,18 @@ existing storage; it cannot transport protected cells or relocate an object.
 Read/write rights are distinct, and a later fault retains completed writes.
 Source UTF-8 validation is separate from arbitrary decoded bytes. Runtime
 refinement, synchronization and guest acceptance remain in the same strings PR.
+
+
+## TC134 runtime implementation checkpoint (2026-12-11)
+
+The [runtime ledger](docs/STRINGS_RUNTIME.md) records protected C literal decoding,
+initialization and `sizeof`, guest implementation of all 28 functions, version-3
+literal manifests and independent linker/admission validation. Literal views are
+read-only and process scoped; automatic arrays and owned duplicates retain their
+existing lifetimes. Calls transport up to eight scalar lanes/four logical
+parameters, preserving aligned pointer pairs. Three narrow byte/state services
+revalidate protected spans and perform byte accesses atomically with their checks.
+No string CPU opcode, object relocation or bytewise pointer copy was added.
+
+Native diagnostics pass. Rust and real guest acceptance are pending on the
+laptop. This checkpoint does not change the previously accepted TC133 result.

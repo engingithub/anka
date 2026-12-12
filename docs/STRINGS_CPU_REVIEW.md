@@ -5,7 +5,9 @@ new compiler support or a new runtime test pass. [TC134](STRINGS.md) now uses th
 review and the [actual nano call inventory](NANO_STRING_INVENTORY.md) for one
 integrated strings PR. Its representation/lifetime foundation is laptop confirmed;
 [literal and library contracts](STRINGS_SEMANTICS.md) now complete the named formal
-scope. The combined delivery gate passed 536/536; implementation steps remain.
+scope. The combined formal gate passed 536/536. The subsequent
+[runtime implementation](STRINGS_RUNTIME.md) follows this review; native diagnostics
+pass and laptop Rust/guest acceptance is pending.
 
 ## Existing Anka support
 
@@ -31,13 +33,14 @@ length header, accept embedded NUL and do not append a terminator; its historica
 `*"hello"` reads the length header. That is not C `char *` dereference semantics.
 
 The current [Stage-3](../userspace/system/compiler/ankacc2_stage3.c) and
-[ABI-2](../userspace/system/compiler/ankacc2_abi2.c) `q14` lexers have no string
-token path. Their gap does not invalidate the earlier implementation. Protected
+[ABI-2](../userspace/system/compiler/ankacc2_abi2.c) lexers originally lacked a
+C string-token path. TC134 now implements it in both protected output profiles. Protected
 module execution also already presents READ-only literal backing in
 [protected_modules.rs](../src/anka64/compiler_adapter/protected_modules.rs), and
 [ankald.rs](../src/anka64/ankald.rs) retains literal geometry and permissions.
-This infrastructure does not yet establish C literal expressions or per-literal
-protected pointer construction in those compiler profiles.
+TC134 extends this infrastructure with C literal expressions, validated manifest
+records and process-lifetime read-only pointer construction. See the runtime
+ledger for the distinction between implemented code and completed acceptance.
 
 ## Apple first, then other CPUs
 
@@ -72,7 +75,7 @@ same observable rules, including faults and partial-completion behavior.
 3. Implement C-compatible literal arrays alongside the existing length-based
    text representation, following the separate payload-view contract. A character pointer must address payload bytes, not a
    length header. Literal lifetime, read-only authority, bounds and relocation
-   are formalized; code generation and protected construction still require implementation.
+   are formalized; code generation and protected construction are supplied for laptop validation.
 4. Reuse the linker, loader and protected byte-access facilities. Cover empty,
    embedded-NUL, multibyte and malformed cases, terminator capacity, rejected
    writes, out-of-bounds/stale access and resource exhaustion. Report existing

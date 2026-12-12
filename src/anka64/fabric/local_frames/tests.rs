@@ -279,3 +279,25 @@ fn c5_http_frame_two_compilers_exceed_old_pool_retire_and_reuse() {
     assert!(f.scoped_pointer_backing(b,owners[1].0).is_ok());
     assert_eq!(f.scoped_pointers.total_reserved_bytes(),held);
 }
+
+#[test]
+fn tc134_literal_scope_preflights_every_view_without_scrubbing_bytes() {
+    let (mut f,mut r)=fixture();
+    // Use an independent sealed object; stack contents are unrelated.
+    let object=f.alloc_object("literal",32,ObjectKind::Memory);
+    assert!(f.place_object(object,0x2000));f.write_physical(0x2000,b"abc\0xyz\0");
+    assert!(f.seal_object(object));f.grant(r.context.domain,object,0,32,Permissions::READ).unwrap();
+    r.object=object;r.offset=0;r.length=4;
+    let mut bad=r;bad.offset=31;
+    let before=snapshot(&f);
+    assert!(f.issue_literal_scope(7,vec![(r,0x9000),(bad,0x901f)]).is_err());
+    assert_eq!(snapshot(&f),before);
+    let (scope,pointers)=f.issue_literal_scope(7,vec![(r,0x9000)]).unwrap();
+    assert_eq!(f.read_physical(0x2000,8),b"abc\0xyz\0");
+    assert!(f.scoped_pointers.write_span(pointers[0],r.context.domain.0,7,1).is_err());
+    assert!(f.scoped_pointers.read_span(pointers[0],r.context.domain.0,7,5).is_err());
+    assert!(f.scoped_pointers.read_span(pointers[0],r.context.domain.0,8,1).is_err());
+    f.retire_pointer_frame(scope,&pointers).unwrap();
+    assert!(f.scoped_pointers.read_span(pointers[0],r.context.domain.0,7,0).is_err());
+    assert_eq!(f.read_physical(0x2000,8),b"abc\0xyz\0");
+}

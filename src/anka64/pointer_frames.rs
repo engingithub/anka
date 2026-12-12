@@ -24,23 +24,35 @@ pub struct FrameManifest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FrameError { Geometry, Manifest, Context, Control, Capacity }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct LiteralDescriptor {
+    pub(crate) site: u64,
+    /// Byte offset within the metadata segment, never a guest address.
+    pub(crate) offset: u64,
+    pub(crate) bytes: Vec<u8>,
+}
+
 /// Construction validates complete code and manifest structure. Binding to a
 /// current sealed Fabric object and process mapping happens at trusted admission.
 #[derive(Debug, Clone)]
 pub struct ValidatedPointerProgram {
     pub(crate) code: Vec<u8>,
     pub(crate) frames: Vec<FrameManifest>,
+    pub(crate) literals: Vec<LiteralDescriptor>,
 }
 impl ValidatedPointerProgram {
-    /// Canonical linked literal manifest, version 2. Exact consumption only.
+    /// Canonical linked frame/literal manifest, versions 2 and 3. Exact consumption only.
     /// Returns None for legacy bytes; protected opcodes still cannot execute
     /// without successful trusted admission.
     pub(crate) fn from_image(code:&[u8],metadata:&[u8]) -> Result<Option<Self>,FrameError> {
         if code.len()<4 || super::isa::decode(u32::from_le_bytes(code[..4].try_into().unwrap())).desc.semantics!=super::desc::Sem::PointerFrame {return Ok(None);}
-        Self::validate(code, Self::parse_manifest(code, metadata)?).map(Some)
+        let (frames,literals)=Self::parse_manifest(code,metadata)?;
+        let mut program=Self::validate(code,frames)?;
+        program.literals=literals;
+        Ok(Some(program))
     }
 
-    fn parse_manifest(code: &[u8], metadata: &[u8]) -> Result<Vec<FrameManifest>, FrameError> {
+    fn parse_manifest(code: &[u8], metadata: &[u8]) -> Result<(Vec<FrameManifest>,Vec<LiteralDescriptor>), FrameError> {
         fn word(bytes:&[u8],at:&mut usize) -> Result<u64,FrameError> {
             let end=at.checked_add(8).ok_or(FrameError::Geometry)?;
             let value=u64::from_le_bytes(bytes.get(*at..end).ok_or(FrameError::Geometry)?.try_into().unwrap());
@@ -48,7 +60,8 @@ impl ValidatedPointerProgram {
         }
         if metadata.len()<8 || u64::from_le_bytes(metadata[..8].try_into().unwrap())!=1345400887 {return Err(FrameError::Manifest);}
         let mut at=8;
-        if word(metadata,&mut at)?!=2 || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
+        let version=word(metadata,&mut at)?;
+        if !matches!(version,2|3) || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
         let count=word(metadata,&mut at)?;
         if count==0||count>4096 {return Err(FrameError::Capacity);}
         let mut frames=Vec::new();
@@ -66,14 +79,42 @@ impl ValidatedPointerProgram {
             let exits=(entry..end).step_by(4).filter(|&pc| super::isa::decode(u32::from_le_bytes(code[pc as usize..pc as usize+4].try_into().unwrap())).desc.semantics==super::desc::Sem::PointerUnframe).collect();
             frames.push(FrameManifest{entry,end,size,exits,locals});
         }
+        let mut literals=Vec::new();
+        let mut sites=BTreeSet::new();
+        if version==3 {
+            let count=word(metadata,&mut at)?;
+            if count==0 || count>4096 {return Err(FrameError::Capacity);}
+            for _ in 0..count {
+                let site=word(metadata,&mut at)?;
+                let length=word(metadata,&mut at)?;
+                if length==0 || length>65535 || site%8!=0 || site<8 || !sites.insert(site)
+                    || !frames.iter().any(|f|f.entry<site && site.checked_add(8).is_some_and(|end|end<=f.end)) {
+                    return Err(FrameError::Manifest);
+                }
+                let pc=usize::try_from(site).map_err(|_|FrameError::Geometry)?;
+                if code.get(pc..pc+4)!=Some(&(57u32<<26).to_le_bytes()[..])
+                    || code.get(pc-8..pc-4)!=Some(&((22u32<<26)|29).to_le_bytes()[..]) {
+                    return Err(FrameError::Manifest);
+                }
+                let end=at.checked_add(length as usize).ok_or(FrameError::Geometry)?;
+                let bytes=metadata.get(at..end).ok_or(FrameError::Geometry)?;
+                if bytes.last()!=Some(&0) {return Err(FrameError::Manifest);}
+                literals.push(LiteralDescriptor{site,offset:at as u64,bytes:bytes.to_vec()});
+                let padded=end.checked_add(7).ok_or(FrameError::Geometry)? & !7;
+                if metadata.get(end..padded).ok_or(FrameError::Geometry)?.iter().any(|&b|b!=0) {
+                    return Err(FrameError::Manifest);
+                }
+                at=padded;
+            }
+        }
         if at!=metadata.len() {return Err(FrameError::Geometry);}
-        Ok(frames)
+        Ok((frames,literals))
     }
 
     pub fn validate(code: &[u8], frames: Vec<FrameManifest>) -> Result<Self, FrameError> {
         // Executable admission never permits unresolved calls.
         Self::validate_structure(code, &frames, &BTreeSet::new())?;
-        Ok(Self { code: code.to_vec(), frames })
+        Ok(Self { code: code.to_vec(), frames, literals:Vec::new() })
     }
 
     // Only the module constructor supplies import sites, after checking each
@@ -165,12 +206,14 @@ pub(crate) struct ValidatedPointerModule {
     bytes: Vec<u8>,
     module: AomModule,
     frames: Vec<FrameManifest>,
+    literals: Vec<LiteralDescriptor>,
 }
 
 impl ValidatedPointerModule {
     pub(crate) fn bytes(&self) -> &[u8] { &self.bytes }
     pub(crate) fn module(&self) -> &AomModule { &self.module }
     pub(crate) fn frames(&self) -> &[FrameManifest] { &self.frames }
+    pub(crate) fn literals(&self) -> &[LiteralDescriptor] { &self.literals }
 
     pub(crate) fn from_aom(bytes: &[u8]) -> Result<Self, PointerModuleError> {
         Self::from_aom_with_limit(bytes, super::dev_compiler::DEVELOPMENT_COMPILER_OUTPUT_SIZE)
@@ -195,12 +238,12 @@ impl ValidatedPointerModule {
             return Err(PointerModuleError::Capacity);
         }
         let module = AomModule::parse(bytes).map_err(PointerModuleError::Aom)?;
-        // This compiler profile has no literal pool or inter-section payload.
+        // Code, frame metadata and the optional v3 byte pool are contiguous.
         if module.header.rodata_offset != AOM_HEADER_SIZE + module.header.code_size
             || module.header.symbol_offset != module.header.rodata_offset + module.header.rodata_size {
             return Err(PointerModuleError::Geometry);
         }
-        let frames = ValidatedPointerProgram::parse_manifest(&module.code, &module.rodata)
+        let (frames,literals) = ValidatedPointerProgram::parse_manifest(&module.code, &module.rodata)
             .map_err(PointerModuleError::Frames)?;
         if frames.iter().any(|frame| frame.entry % 8 != 0 || frame.end % 8 != 0) {
             return Err(PointerModuleError::Geometry);
@@ -230,7 +273,7 @@ impl ValidatedPointerModule {
                     lane += 1;
                 }
             }
-            if lane > 4 { return Err(PointerModuleError::Symbol); }
+            if lane > 8 { return Err(PointerModuleError::Symbol); }
         }
 
         let mut imports = BTreeSet::new();
@@ -246,7 +289,7 @@ impl ValidatedPointerModule {
         }
         ValidatedPointerProgram::validate_structure(&module.code, &frames, &imports)
             .map_err(PointerModuleError::Frames)?;
-        Ok(Self { bytes: bytes.to_vec(), module, frames })
+        Ok(Self { bytes: bytes.to_vec(), module, frames, literals })
     }
 }
 #[derive(Debug, Clone)]
@@ -299,6 +342,36 @@ mod tests {
         // Ordinary literals do not opt a legacy image into a protected profile.
         let mut legacy=Asm64::new();legacy.nop();
         assert!(matches!(ValidatedPointerProgram::from_image(&legacy.to_bytes(),&bytes),Ok(None)));
+    }
+
+    #[test]
+    fn tc134_literal_manifest_requires_exact_sites_lengths_terminators_and_tail() {
+        use crate::anka64::isa::R0;
+        let mut a=Asm64::new();a.pframe(0);a.nop();a.movi(R0,29);a.nop();
+        a.trap(0);a.nop();a.punframe();a.nop();a.ret();a.nop();
+        let code=a.to_bytes();assert_eq!(code.len(),40);
+        let words=[1345400887u64,3,40,1,0,40,16,0,1,16,4];
+        let mut meta:Vec<_>=words.iter().flat_map(|w|w.to_le_bytes()).collect();
+        meta.extend_from_slice(b"abc\0\0\0\0\0");
+        let program=ValidatedPointerProgram::from_image(&code,&meta).unwrap().unwrap();
+        assert_eq!(program.literals[0].bytes,b"abc\0");
+        assert_eq!(program.literals[0].offset,88);
+        for n in 0..meta.len() {assert!(ValidatedPointerProgram::from_image(&code,&meta[..n]).is_err());}
+        for (field,value) in [(1,4u64),(8,0),(8,4097),(9,0),(9,u64::MAX-7),(10,0),(10,65536)] {
+            let mut bad=meta.clone();bad[field*8..field*8+8].copy_from_slice(&value.to_le_bytes());
+            assert!(ValidatedPointerProgram::from_image(&code,&bad).is_err());
+        }
+        for byte in [91,92] {
+            let mut bad=meta.clone();bad[byte]=1;
+            assert!(ValidatedPointerProgram::from_image(&code,&bad).is_err());
+        }
+        let mut dup=meta.clone();dup[64..72].copy_from_slice(&2u64.to_le_bytes());
+        dup.extend_from_slice(&meta[72..]);
+        assert!(ValidatedPointerProgram::from_image(&code,&dup).is_err());
+        let mut wrong=code.clone();wrong[8..12].copy_from_slice(&((22u32<<26)|30).to_le_bytes());
+        assert!(ValidatedPointerProgram::from_image(&wrong,&meta).is_err());
+        let mut tail=meta.clone();tail.extend_from_slice(&[0;8]);
+        assert!(ValidatedPointerProgram::from_image(&code,&tail).is_err());
     }
 
     fn encode_module(module: &AomModule) -> Vec<u8> {
@@ -465,12 +538,13 @@ mod tests {
     fn protected_module_checks_export_and_import_argument_lanes() {
         for symbol in [1, 2] {
             for signature in [vec![], vec![1, 2, 1, 2], vec![1002, 1001],
-                vec![1, 1002], vec![1002, 1, 1], vec![1, 1, 1002]] {
+                vec![1, 1002], vec![1002, 1, 1], vec![1, 1, 1002], vec![1, 1002, 1],
+                vec![1002, 1001, 1], vec![1, 1, 1, 1002], vec![1002; 4]] {
                 let mut module = module_fixture();
                 module.symbols[symbol].parameter_types = signature;
                 assert!(ValidatedPointerModule::from_aom(&encode_module(&module)).is_ok());
             }
-            for signature in [vec![1, 1002, 1], vec![1002, 1001, 1], vec![1, 1, 1, 1002]] {
+            for signature in [vec![1002; 5], vec![1; 5]] {
                 reject_module_change(|m| m.symbols[symbol].parameter_types = signature);
             }
         }

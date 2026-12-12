@@ -813,8 +813,59 @@ pub(crate) fn canonical_compiler_source() -> String {
 // resolves calls to already-defined functions immediately, preserving the
 // first matching declaration and exact arity used by resolvefixups(). Only
 // genuinely forward calls consume the explicitly reserved deferred table.
+fn extended_nexttoken() -> String {
+    let old = format!(
+        "if (ch == 62) {{ advance(); \
+         if (peekchar() == 62) {{ advance(); *{tt} = {shr}; return 0; }} \
+         *{e} = 1; *{tt} = {eof}; return 0; }} ",
+        tt = WS_TOK_TYPE, shr = TOK_SHR, e = WS_ERROR, eof = TOK_EOF);
+    let new = format!(
+        "if (ch == 62) {{ advance(); ch = peekchar(); \
+         if (ch == 62) {{ advance(); *{tt} = {shr}; return 0; }} \
+         if (ch == 61) {{ advance(); *{tt} = {ge}; return 0; }} \
+         *{tt} = {gt}; return 0; }} ",
+        tt = WS_TOK_TYPE, shr = TOK_SHR, ge = TOK_GE, gt = TOK_GT);
+    let source = canonical_nexttoken();
+    assert_eq!(source.matches(&old).count(), 1);
+    source.replacen(&old, &new, 1)
+}
+
+fn extended_compilerel() -> String {
+    format!(
+        "int compilerel() {{ \
+         compileshift(); \
+         int op = 0; \
+         while ((*{tt} == {lt}) | (*{tt} == {le}) | \
+                (*{tt} == {gt}) | (*{tt} == {ge})) {{ \
+         op = *{tt}; nexttoken(); \
+         exprsave(); compileshift(); exprrestore(); \
+         if (op == {lt}) {{ {cmp_lt} }} \
+         else {{ if (op == {le}) {{ {cmp_le} }} \
+         else {{ if (op == {gt}) {{ {cmp_gt} }} \
+         else {{ {cmp_ge} }} }} }} }} \
+         return 0; }} ",
+        tt = WS_TOK_TYPE,
+        lt = TOK_LT, le = TOK_LE, gt = TOK_GT, ge = TOK_GE,
+        cmp_lt = cmp_emit(COND_GE), cmp_le = cmp_emit(COND_GT),
+        cmp_gt = cmp_emit(COND_LE), cmp_ge = cmp_emit(COND_LT))
+}
+
 fn extended_stmt_prelude() -> String {
-    let source = canonical_stmt_prelude();
+    let mut source = canonical_stmt_prelude();
+    // Extend the active compiler, not its frozen construction witness. The
+    // generated C itself uses only seed syntax. Parse shifts before relations,
+    // relations before equality, then bitwise AND/OR as required by C.
+    for (old, new) in [
+        (canonical_nexttoken(), extended_nexttoken()),
+        (canonical_compilerel(), extended_compilerel()),
+        (canonical_compilebitand(),
+         canonical_compilebitand().replace("compileshift();", "compileeq();")),
+        (canonical_compileexpr(),
+         canonical_compileexpr().replace("compileeq();", "compilebitor();")),
+    ] {
+        assert_eq!(source.matches(&old).count(), 1);
+        source = source.replacen(&old, &new, 1);
+    }
     let deferred = "addfixup(pos, ns, nl, argc);";
     assert_eq!(source.matches(deferred).count(), 1);
     let eager = format!(
@@ -1290,6 +1341,85 @@ mod extended_call_fixup_tests {
         assert!(extended.contains("if (*73248 <= cnt)"));
         assert!(!extended.contains("if (512 <= cnt)"));
         assert!(extended.len() + 8 <= SOURCE_SIZE as usize);
+    }
+
+    fn run_comparison_source(source: &str) {
+        use crate::anka64::os::{BootImage, BootInfo, Kernel, ProcessResult};
+        let image = compile_c_with_extended_ccb(extended_ccb(), source.as_bytes())
+            .expect("active CC_B compiles all six comparisons");
+        assert_eq!(image.process_slots_observed, 2);
+        assert_eq!(image.lit_start, 0);
+        assert!(image.code_size < 0x80000);
+        let mut fabric = Fabric::new(0x40_0000);
+        let code = fabric.alloc_object("ccb-comparison-probe", image.bytes.len() as u64,
+            ObjectKind::Memory);
+        assert!(fabric.place_object(code, 0x10000));
+        assert!(fabric.initialize_object(code, 0, &image.bytes));
+        assert!(fabric.seal_object(code));
+        let mut kernel = Kernel::new(fabric);
+        kernel.boot(&BootInfo {
+            image: BootImage { obj: code, code_offset: 0, code_size: image.code_size,
+                entry: 0, lit_start: 0 },
+            grants: vec![], maps: vec![], code_vaddr: 0,
+            stack_vaddr: 0x80000, stack_size: 0x4000, trap_vaddr: 0x90000,
+        }).expect("comparison probe boot");
+        kernel.run(200_000, 100);
+        assert_eq!(kernel.processes[0].result, Some(ProcessResult::Exited(0)));
+    }
+
+    #[test]
+    fn tc134_ccb_comparisons_signed_boundaries() {
+        // Values are assembled from the admitted seed-sized decimal tokens.
+        let values = [(i64::MIN, "(1<<63)"), (i64::MIN + 1, "((1<<63)+1)"),
+            (-255, "(0-255)"), (-1, "(0-1)"), (0, "0"), (1, "1"), (255, "255"),
+            (i64::MAX - 1, "(((0-1)>>1)-1)"), (i64::MAX, "((0-1)>>1)")];
+        let mut source = String::from(
+            "int check(int a,int b,int want){\
+             int got=(a<b)|((a<=b)<<1)|((a>b)<<2)|((a>=b)<<3)|((a==b)<<4)|((a!=b)<<5);\
+             return got==want;}int main(){");
+        for (a, left) in values {
+            for (b, right) in values {
+                let want = (a < b) as u8 | (((a <= b) as u8) << 1)
+                    | (((a > b) as u8) << 2) | (((a >= b) as u8) << 3)
+                    | (((a == b) as u8) << 4) | (((a != b) as u8) << 5);
+                source.push_str(&format!(
+                    "if(check({left},{right},{want})!=1){{return syscall(0,1,0,0);}}"));
+            }
+        }
+        source.push_str("return syscall(0,0,0,0);}");
+        run_comparison_source(&source);
+    }
+
+    #[test]
+    fn tc134_ccb_comparisons_precedence_and_single_evaluation() {
+        let mut source = String::from(
+            "int step(int p){*p=*p+1;return *p;}int main(){\
+             int p=(8<<16);int x=0;");
+        for (expression, want) in [("8>>1>3", 1), ("8>>1>=4", 1), ("1<<3>=8", 1),
+            ("3>2>1", 0), ("3>=2>=1", 1), ("3>2<2", 1), ("1==3>2", 1),
+            ("0!=3>=3", 1), ("2&3>1", 0), ("2|1==3", 2), ("1==1&2", 0),
+            ("0|1&2", 0), ("(3>2)+(2>=2)", 2), ("3>2+2", 0), ("3*2>=6", 1)] {
+            source.push_str(&format!(
+                "if(({expression})!={want}){{return syscall(0,1,0,0);}}"));
+        }
+        // The first word of this test's stack is mapped writable scratch; the
+        // shallow call frames use its far end. Each call must execute once,
+        // left before right, without swapping evaluation to implement >/>=.
+        for (op, want) in [("<", 1), ("<=", 1), (">", 0), (">=", 0), ("==", 0), ("!=", 1)] {
+            source.push_str(&format!("*p=0;x=step(p){op}step(p);\
+                if((x!={want})|(*p!=2)){{return syscall(0,2,0,0);}}"));
+        }
+        source.push_str("return syscall(0,0,0,0);}");
+        run_comparison_source(&source);
+    }
+
+    #[test]
+    fn tc134_ccb_comparisons_reject_malformed_operators() {
+        for expression in ["3> =2", "3>==2", "3>>=2", "3>>>2", "3>=", ">=3"] {
+            let source = format!("int main(){{return {expression};}}");
+            assert!(matches!(compile_c_with_extended_ccb(extended_ccb(), source.as_bytes()),
+                Err(DevelopmentCompileError::CompilerRejected(1))), "{source}");
+        }
     }
 
     #[test]

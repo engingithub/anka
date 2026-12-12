@@ -4,9 +4,39 @@
 is accepted and merged; the reported full release suite passed 2,339 tests with
 zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
 nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
-combined delivery gate passed 536 positive / 536 hostile checks. The first
-113/113 foundation checks are laptop confirmed. Compiler/library implementation
-and guest acceptance remain in the same PR.
+combined formal gate passed 536 positive / 536 hostile checks on the laptop.
+The [runtime implementation](docs/STRINGS_RUNTIME.md) now supplies protected
+literal decoding/lowering and all 28 guest functions. Native diagnostics and both
+compiler fixed points pass. The sixth laptop run passes both string guest suites,
+23 small Rust checks and 297 bootstrap regressions. The seventh accepts the
+single-job registry profile and all remaining P107/C5/TC133/TC126 regressions.
+The eighth run also passes the full release suite: **2,364 passed, zero failed,
+27 ignored, 586.26s**. Runtime acceptance is complete; merge is not yet recorded.
+See the runtime ledger for the separate runs and their evidence.
+
+**Compiler registry lesson:** largest-frame size alone does not establish that
+recursive parsing fits. Use the emitted frame manifest and live call stack;
+include ABI/heap identities. The failing nested TC122 source needed 4,328 total
+identities, exceeding the 4,096-slot application profile selected for the direct
+compiler. Select a compiler-specific reservation before execution, charge it,
+honor explicit overrides and test retirement/reuse. Do not shrink the source or
+change expression semantics to fit an incidental fixture size.
+The seventh laptop run validates this repair: the previously failing nested
+compile completes in 0.26s and all subsequent compiler regressions pass.
+
+**Execution diagnostics lesson:** repeated post-syscall PCs do not identify an
+infinite loop by themselves. Record phase, pointer offset and retained transaction
+count. Stage-3 accidentally used a history-retaining development runner, causing
+heap checks to rescan a growing prefix. It now uses the same bounded application
+realm as ABI-2. Keep this regression and record confirmed causes and evidence
+after each repair; do not replace diagnosis with a larger budget or smaller probe.
+
+**Execution-budget policy:** resource ceilings must be explicit operator policy,
+not an incidental historical test size. `ANKA_APPLICATION_RUN_CONFIG` selects
+finite quantum, round, aggregate-dispatch and network-dispatch budgets. The
+runner and shared compiler service honor the selection without an implicit
+comparison against former defaults. Keep workload coverage intact and retain
+authority, bounds, lifetime, accounting and checked-arithmetic invariants.
 
 
 **Earlier checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**
@@ -22207,9 +22237,9 @@ Kleis contracts precede implementation; the review does not replace them.
 
 Inspect existing Anka code and tests first as well. The next string task extends
 Phase 7's implemented tokenization, explicit lengths, UTF-8 validation, read-only
-literal storage and guest output. Stage-3/ABI-2 lack the corresponding string
-token path; C-compatible termination, escapes and character-pointer semantics
-need an explicit integration contract. Preserve the existing text semantics and
+literal storage and guest output. At that review, Stage-3/ABI-2 lacked the corresponding string
+token path. TC134 now supplies C-compatible termination, escapes and
+character-pointer semantics under the accepted integration contract. Preserve the existing text semantics and
 regressions. [Inventory, CPU comparison and next scope](docs/STRINGS_CPU_REVIEW.md).
 
 This rule selects an informed starting point; it does not import Apple's ABI or
@@ -22236,11 +22266,21 @@ plain-byte moves, exact output and returned-view lifetime, authenticated tokeniz
 state, and independent duplicate allocations. UTF-8 source validation precedes
 numeric escape decoding; byte operations do not promise Unicode text semantics.
 Read/write permissions are checked independently and coupled to exact observed
-spans. The next work is compiler/library implementation in the same branch/PR.
+spans. The [compiler/library implementation](docs/STRINGS_RUNTIME.md) is now
+supplied with native diagnostics; Rust/guest acceptance remains in the same PR.
 
 Nested UTF-8 proof expressions hit the 180-second whole-process Kleis timeout.
 Checking exact per-byte transitions resolved that cost without raising the limit.
-This does not diagnose the cost as Z3 alone: Kleis expression expansion and SMT
-translation need separate timing. Positive universal laws remain checked; all
+The developer subsequently traced the timeout to repeated nested argument
+expansion before Z3's final check. Sequential symbolic `let` bindings preserve
+sharing; correctness remains the priority. See the recorded diagnosis in
+[STRINGS_SEMANTICS.md](docs/STRINGS_SEMANTICS.md). Positive universal laws remain checked; all
 hostile cases require explicit solver disproof. Partitioning and diagnostic
 reproducers do not change the acceptance boundary.
+
+## Userspace modernization policy
+
+The [2026-12-09 decision](docs/STRINGS.md#userspace-modernization-checkpoint) batches
+broad cleanup after strings, types, aggregates and static storage share a stable
+protected ABI. New and already-changing programs can adopt improvements sooner.
+Bootstrap sources and primitive regression tests retain the forms they require.

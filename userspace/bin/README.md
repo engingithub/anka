@@ -1,5 +1,10 @@
 # /bin
 
+TC134 implementation update (2026-12-11): protected C literals and the 28-function
+`string.c` library are supplied with native diagnostics and laptop guest tests.
+[Scope, limits and acceptance commands](../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance is pending.
+`string_probe.c` is the complete guest acceptance probe; existing tools retain their earlier regression sources.
+
 ## Current integration status (2026-12-05)
 
 `storage_download.c` is the precompiled HB117 download bootstrap, driven through the actual typed-socket/NIC/TCP/file path before selected guest admission. Offline image building is explicit; normal boot never compiles this file.

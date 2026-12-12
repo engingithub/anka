@@ -128,6 +128,8 @@ pub struct LinkedArtifact {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum AnkaldError {
+    #[cfg(test)]
+    ExecutionDiagnostic(String),
     EmptyLinkerImage,
     LinkerImageOverlapsControl,
     EmptyInput,
@@ -228,6 +230,9 @@ fn run_ankald_process(linker_image: &[u8], inputs: &[&[u8]], entry_name: &str, a
 
 fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&str,
     application_heap:bool, profile:LinkProfile, bounded:bool)->Result<AnkaldOutput,AnkaldError> {
+    #[cfg(test)]
+    let mut debug = super::execution_debug::ExecutionDebug::new("link")
+        .map_err(AnkaldError::ExecutionDiagnostic)?;
     if bounded && (application_heap || inputs.len()>4096) {
         return Err(AnkaldError::InitializationRejected);
     }
@@ -446,7 +451,7 @@ fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&s
     if bounded {
         kernel.prepare_preprocessor_transport().map_err(|_|AnkaldError::LinkerStateChanged)?;
     }
-    for _ in 0..ANKALD_MAX_ROUNDS {
+    for _round in 0..ANKALD_MAX_ROUNDS {
         if bounded {
             // Same finite total work as the legacy path; splitting a round
             // never grants a fresh budget. Exit-only scalar transport prevents
@@ -458,6 +463,9 @@ fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&s
                 remaining-=slice;
             }
         } else {kernel.run(ANKALD_QUANTUM,1);}
+        #[cfg(test)]
+        debug.check(&kernel, _round + 1, || format!("quantum={} modules={} entry={entry_name}",
+            ANKALD_QUANTUM, inputs.len())).map_err(AnkaldError::ExecutionDiagnostic)?;
         if !kernel.fabric.compiler_trace_safe(scratch_obj) {
             return Err(AnkaldError::LinkerStateChanged);
         }
@@ -549,7 +557,9 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
     super::compiler_adapter::interfaces::validate_link_modules(&modules)
         .map_err(|_|AnkaldError::InvalidProtectedLayout)?;
     let mut code = 0u64;
-    let mut metadata = 32u64;
+    let literal_count:usize=inputs.iter().map(|i|i.literals().len()).sum();
+    if literal_count>4096 {return Err(AnkaldError::InvalidProtectedLayout);}
+    let mut metadata = 32u64 + u64::from(literal_count!=0)*8;
     let mut frames = 0usize;
     for input in inputs {
         let module = input.module();
@@ -559,7 +569,7 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
             return Err(AnkaldError::InvalidProtectedLayout);
         }
         code = code.checked_add(module.code.len() as u64).ok_or(AnkaldError::InvalidProtectedLayout)?;
-        metadata = metadata.checked_add(module.rodata.len() as u64 - 32)
+        metadata = metadata.checked_add(module.rodata.len() as u64 - 32 - u64::from(!input.literals().is_empty())*8)
             .ok_or(AnkaldError::InvalidProtectedLayout)?;
         frames = frames.checked_add(input.frames().len()).ok_or(AnkaldError::InvalidProtectedLayout)?;
         if frames > 4096 || code.checked_add(metadata).is_none_or(|n| n > profile.image_limit()) {
@@ -593,7 +603,8 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
     let (code, metadata) = image.bytes.split_at(code_size as usize);
     let program = ValidatedPointerProgram::from_image(code, metadata)
         .map_err(|_| reject())?.ok_or_else(reject)?;
-    if program.frames.len() != frame_count { return Err(reject()); }
+    if program.frames.len() != frame_count
+        || program.literals.len()!=inputs.iter().map(|i|i.literals().len()).sum::<usize>() { return Err(reject()); }
 
     let mut exports_at = BTreeMap::new();
     let mut names = BTreeSet::new();
@@ -613,6 +624,7 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
 
     let mut base = 0u64;
     let mut prefix = 0usize;
+    let mut literal_prefix=0usize;
     for input in inputs {
         let module = input.module();
         for (index, before) in input.frames().iter().enumerate() {
@@ -624,6 +636,11 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
                 return Err(reject());
             }
         }
+        for (index,before) in input.literals().iter().enumerate() {
+            let after=&program.literals[literal_prefix+index];
+            if after.site!=base+before.site || after.bytes!=before.bytes {return Err(reject());}
+        }
+        literal_prefix+=input.literals().len();
         let relocations: BTreeMap<_, _> = module.relocations.iter().map(|r| (r.offset, r)).collect();
         for (index, original) in module.code.chunks_exact(8).enumerate() {
             let offset = index as u64 * 8;

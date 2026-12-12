@@ -22,7 +22,7 @@ language audit or a claim that every form in a partial area is unsupported.
 | Area | Missing or incomplete work |
 |---|---|
 | Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. Compound `/=` and `%=` remain separate work. |
-| C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. Extend that foundation into Stage-3/ABI-2, whose string token path is absent; implement the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
+| C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
 | Struct objects and aggregates | Local struct objects, aggregate initialization/assignment and pointer-preserving copies. A standalone struct declaration parses; the audited local-object probe was rejected. |
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
 | Types and expressions | Complete widths/ranks/conversions, qualifiers, casts, `sizeof` and remaining operator coverage; distinguish supported forms from gaps with a precise audit. |
@@ -33,8 +33,9 @@ Division/remainder is accepted and merged. Continue with **C string integration*
 as [one integrated strings PR](STRINGS.md). The [actual nano inventory](NANO_STRING_INVENTORY.md)
 and [literal/library contracts](STRINGS_SEMANTICS.md) are delivered. The combined
 gate passes 536 positive / 536 hostile checks; its first 113/113 foundation checks
-are laptop confirmed. This does not yet implement C literals or library routines
-in Stage-3/ABI-2. The specified ordinary-literal and C/POSIX case-folding profiles
+are laptop confirmed. [Runtime code and acceptance tests](STRINGS_RUNTIME.md)
+now implement C literals and all 28 functions in the protected compiler paths;
+Rust/guest laptop acceptance is pending. The ordinary-literal and C/POSIX case-folding profiles
 do not close the broader C23 and nano locale dependencies.
 Strings are not starting from zero: preserve the existing Phase 7 regression
 coverage while extending the current protected compiler. Apply the
@@ -101,3 +102,10 @@ record the smallest concrete conflict and a named protected replacement.
 This review does not promise a schedule or claim nano already compiles. It replaces
 an open-ended series of hand-selected examples with an externally defined source
 target. Small tests still serve the large target and preserve its protection rules.
+
+## Userspace modernization policy
+
+The [2026-12-09 decision](STRINGS.md#userspace-modernization-checkpoint) batches
+broad cleanup after strings, types, aggregates and static storage share a stable
+protected ABI. New and already-changing programs can adopt improvements sooner.
+Bootstrap sources and primitive regression tests retain the forms they require.

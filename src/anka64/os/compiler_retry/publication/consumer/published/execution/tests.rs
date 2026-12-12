@@ -105,11 +105,20 @@ fn c4_execution_discarded_receipt_cannot_authorize_another_run() {
 #[test]
 fn c4_execution_rejects_zero_or_excess_dispatch_without_changing_receipt() {
     let(mut k,_,e)=fixture();let before=charge(&k);
-    for (quantum,max_rounds) in [(0,1),(1,0),(200001,1),(1,10001)] {
+    for (quantum,max_rounds) in [(0,1),(1,0),(200001,10000),(200000,10001),(usize::MAX,2)] {
         let c=DevelopmentRunConfig {quantum,max_rounds,..config()};
         assert!(matches!(k.run_linked_compiler_publication(e,Some(&DeveloperExecutionAuthority::provision()),c),Err(CompilerLinkError::Binding)));
     }
     assert_eq!(charge(&k),before);assert!(k.linked_compiler_receipt(e).is_ok());
+}
+
+#[test]
+fn tc134_publication_run_budget_is_operator_selected() {
+    let selected=DevelopmentRunConfig::parse(include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/config/application-run.conf"))).unwrap();
+    assert!(machine_charge(4096,selected).is_ok());
+    let larger=DevelopmentRunConfig {max_rounds:80000,dispatch_limit:4_000_000_000,..selected};
+    assert!(machine_charge(4096,larger).is_ok());
+    assert!(machine_charge(4096,DevelopmentRunConfig {dispatch_limit:1,..larger}).is_err());
 }
 #[test]
 fn c4_execution_timeout_preserves_publication_and_allows_fresh_run() {

@@ -175,8 +175,13 @@ missing witnesses and partial positive success fail the gate.
 The timeout is 180 seconds per whole `kleis test` process. Nested UTF-8 transition
 expressions exceeded this limit during development. Exact per-byte transition
 checks avoid repeated nested state expansion and retain the same source cases.
-This observation does not isolate whether the dominant cost is Kleis expansion,
-SMT translation or Z3 itself. No timeout was raised to obtain a pass.
+The developer subsequently reported an independent Kleis investigation: repeated
+unevaluated argument substitution and translation cause approximately 18-fold
+expansion per nested transition, before the final Z3 check. Sequential symbolic
+`let` bindings preserved sharing and completed the six-byte proof in 0.13 seconds.
+This diagnoses translation scalability in that case, not incorrect logical
+results. A general Kleis fix must preserve binding, scope and symbolic semantics;
+it is separate work. No timeout was raised to obtain an Anka pass.
 
 ```bash
 bash scripts/check-anka110-strings.sh
@@ -202,3 +207,6 @@ by these formal checks.
   character-array initialization and established byte-string contracts.
 - [Existing implementation and Apple/CPU review](STRINGS_CPU_REVIEW.md):
   retained evidence and the hardware boundary.
+
+Developer laptop confirmation: all 48 runner tests, six inventory tests, 536
+positive witnesses and 536 explicit hostile disproofs passed before implementation.

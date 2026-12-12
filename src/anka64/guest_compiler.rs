@@ -242,6 +242,9 @@ pub(crate) const TOK_BANG: i64  = 26;   // ! (only valid before =)
 pub(crate) const TOK_SYSCALL: i64 = 27; // syscall keyword
 pub(crate) const TOK_STRING: i64 = 28;  // string literal "..."
 pub(crate) const TOK_SYSRET: i64 = 29;  // sysret keyword (9.3e.2)
+// Active CC_B comparisons; the historical AST/canonical seed stays frozen.
+pub(crate) const TOK_GT: i64 = 30;      // >
+pub(crate) const TOK_GE: i64 = 31;      // >=
 
 
 // ─── ISA encoding constants ──────────────────────

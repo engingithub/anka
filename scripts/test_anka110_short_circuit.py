@@ -111,16 +111,17 @@ class NativeLogic(unittest.TestCase):
         cls.temp=tempfile.TemporaryDirectory(prefix='anka-tc122-');cls.addClassCleanup(cls.temp.cleanup)
         raw=(COMPILER/'ankacc2_stage3.c').read_text().replace('int main()','int tc_main()').replace('syscall(','tc_syscall(')
         # Avoid a variable named word colliding with the native typedef.
+        raw=re.sub(r'/\*.*?\*/',' ',raw,flags=re.S)
         raw=re.sub(r'\bword\b','encoded_word',raw)
         prototypes='\n'.join(m[0].rsplit('{',1)[0]+';' for m in re.finditer(r'int \w+\([^;{}]*\)\s*\{',raw))
         bodies=native_memory(native_shifts(raw))
         # Anka integers are 64 bits, including constants used in instruction assembly.
         bodies=re.sub(r'\b(\d+)\b',r'\1LL',bodies).replace(';',';\n')
         abi=(COMPILER/'ankacc2_abi2.c').read_text()
-        abodies='\n'.join(function(abi,n) for n in ('q35','q24','q42','q37','qbooltruth','qboolpatch','qbinary'))
+        abodies='\n'.join(function(abi,n) for n in ('qpatch','q35','q24','q42','q37','qbooltruth','qboolpatch','qbinary'))
         abodies=re.sub(r'\bint\b','word',native_shifts(abodies))
         abodies=re.sub(r'\b(\d+)\b',r'\1LL',abodies)
-        for n in ('q35','q24','q42','q37','qbooltruth','qboolpatch','qbinary','q3'):abodies=re.sub(r'\b'+n+r'\b','abi_'+n,abodies)
+        for n in ('qpatch','q35','q24','q42','q37','qbooltruth','qboolpatch','qbinary','q3'):abodies=re.sub(r'\b'+n+r'\b','abi_'+n,abodies)
         pre=r'''
 #include <stdint.h>
 #include <string.h>
@@ -169,7 +170,15 @@ word tc_sealed(void){return sealed;}
         for i,v in enumerate(header()):self.lib.tc_put(BASE+8*i,v)
 
     def compile(self,s,capacity=262144,protected=False):
-        self.reset();s=s.encode();self.lib.tc_put(68472,capacity)
+        self.reset();s=s.encode() if isinstance(s,str) else s;self.lib.tc_put(68472,capacity)
+        # Output is based at 73728. A 1-MiB output arena crosses the original
+        # BT121 table base; backwards frame/literal records use its far end.
+        # Keep these independent regions disjoint just as the real loader does.
+        if 73728+capacity>BASE:
+            words=header()
+            for i in (5,6,7):words[i]+=BASE
+            self.lib.tc_put(73216,2*BASE)
+            for i,v in enumerate(words):self.lib.tc_put(2*BASE+8*i,v)
         self.lib.tc_put(68480,2 if protected else 0)
         self.lib.tc_compile(s,len(s));error=self.lib.tc_get(49176)
         if error:
@@ -190,7 +199,7 @@ word tc_sealed(void){return sealed;}
         for i in (5,6,7):words[i]+=BASE
         self.lib.tc_put(73216,2*BASE)
         for i,v in enumerate(words):self.lib.tc_put(2*BASE+8*i,v)
-        for at,v in [(68480,2),(68472,BASE),(68488,3*BASE),(68496,131072)]:
+        for at,v in [(68480,2),(68472,BASE+BASE//2),(68488,3*BASE),(68496,131072)]:
             self.lib.tc_put(at,v)
         source=(COMPILER/'ankacc2_abi2.c').read_bytes()
         self.lib.tc_compile(source,len(source))
@@ -220,7 +229,7 @@ word tc_sealed(void){return sealed;}
         # Eager lowering has no recursive parse call and need not stay live.
         self.assertLessEqual(frames['q47'],128)
         self.assertLess(frames['q47'],frames['qbinary'])
-        self.assertEqual(len(frames),73)  # GF130 adds file parsing and nonrecursive emission helpers.
+        self.assertEqual(len(frames),86)  # TC134 includes the checked output patch helper.
         self.assertLessEqual(frames['qfile'],128)
 
     def test_eager_binary_helper_keeps_scalar_ops_and_type_rejections(self):
@@ -327,6 +336,10 @@ word tc_sealed(void){return sealed;}
                 (112,0,152,144,False),(112,15,144,144,False),
                 (0,0,2097144,2097144,True),(0,0,2097152,2097152,False)]:
                 self.reset();self.lib.tc_put(49224,end);self.lib.tc_put(73728+(c&~7),777)
+                # This boundary fixture declares the arena holding its claimed
+                # emitted extent; a 2-MiB branch cannot fit a 256-KiB arena.
+                arena=max(262144,(end+4095)&~4095)
+                self.lib.tc_put(68456,arena);self.lib.tc_put(68472,arena)
                 got=self.lib.abi_qboolpatch(None,c|(cond<<32),target) if abi else self.lib.qboolpatch(c,cond,target)
                 self.assertEqual(got,int(valid))
                 if not valid:self.assertEqual(self.lib.tc_get(73728+(c&~7)),777)

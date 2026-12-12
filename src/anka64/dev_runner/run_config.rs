@@ -1,0 +1,79 @@
+//! Trusted operator policy. Read once before a run/service; never guest input.
+use super::DevelopmentRunConfig;
+use std::io::Read;
+
+impl DevelopmentRunConfig {
+    pub fn dispatch_budget(self) -> Result<usize,String> {
+        if self.quantum == 0 || self.max_rounds == 0 || self.dispatch_limit == 0 || self.socket_dispatch_limit == 0 {
+            return Err("application run config: all dispatch limits must be nonzero".into());
+        }
+        self.quantum.checked_mul(self.max_rounds)
+            .filter(|n| *n <= self.dispatch_limit)
+            .ok_or_else(|| "application run config: quantum * max_rounds overflows or exceeds dispatch_limit".into())
+    }
+
+    pub fn parse(text:&str) -> Result<Self,String> {
+        if text.len()>4096 {return Err("application run config exceeds 4096 bytes".into());}
+        let names=["version","quantum","max_rounds","dispatch_limit","socket_dispatch_limit"];
+        let mut values=[None;5];
+        for line in text.lines() {
+            if line.is_empty() || line.starts_with('#') {continue;}
+            let (key,value)=line.split_once('=').ok_or("application run config: expected key=unsigned_decimal")?;
+            let index=names.iter().position(|name| *name==key).ok_or("application run config: unknown key")?;
+            if values[index].is_some() {return Err(format!("application run config: duplicate {key}"));}
+            if value.is_empty() || !value.bytes().all(|b| b.is_ascii_digit()) {
+                return Err(format!("application run config: {key} must be unsigned decimal without whitespace"));
+            }
+            values[index]=Some(value.parse::<usize>().map_err(|_|format!("application run config: {key} overflows usize"))?);
+        }
+        if values.iter().any(Option::is_none) {return Err("application run config: all five keys are required".into());}
+        let [version,quantum,max_rounds,dispatch_limit,socket_dispatch_limit]=values.map(Option::unwrap);
+        if version!=1 {return Err("application run config: unsupported version".into());}
+        let config=Self {quantum,max_rounds,dispatch_limit,socket_dispatch_limit,..Self::default()};
+        config.dispatch_budget()?;
+        Ok(config)
+    }
+
+    pub fn load(path:impl AsRef<std::path::Path>) -> Result<Self,String> {
+        let mut bytes=Vec::new();
+        std::fs::File::open(path).map_err(|e|format!("application run config: {e}"))?
+            .take(4097).read_to_end(&mut bytes).map_err(|e|format!("application run config: {e}"))?;
+        Self::parse(std::str::from_utf8(&bytes).map_err(|_|"application run config: expected UTF-8")?)
+    }
+
+    /// No environment selection uses the documented default policy. A bad
+    /// explicit selection fails; it never falls back or retries with more work.
+    pub fn from_environment() -> Result<Self,String> {
+        match std::env::var_os("ANKA_APPLICATION_RUN_CONFIG") {
+            None=>Ok(Self::default()),
+            Some(path) if path.is_empty()=>Err("ANKA_APPLICATION_RUN_CONFIG must name a policy file".into()),
+            Some(path)=>Self::load(path),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const PROFILE:&str=include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/config/application-run.conf"));
+    #[test]
+    fn tc134_run_config_is_complete_strict_and_checked() {
+        let p=DevelopmentRunConfig::parse(PROFILE).unwrap();
+        assert_eq!(p.dispatch_budget().unwrap(),DevelopmentRunConfig::default().dispatch_budget().unwrap());
+        assert_eq!(p,DevelopmentRunConfig::default());
+        for text in [PROFILE.replace("version=1","version=2"),PROFILE.replace("version=1",""),
+            PROFILE.replace("quantum=50000","quantum=0"),PROFILE.replace("max_rounds=40000","max_rounds=0"),
+            PROFILE.replace("dispatch_limit=2000000000","dispatch_limit=0"),
+            PROFILE.replace("socket_dispatch_limit=2000000","socket_dispatch_limit=0"),
+            PROFILE.replace("dispatch_limit=2000000000","dispatch_limit=1999999999"),
+            PROFILE.replace("version=1","unknown=1"),PROFILE.replace("version=1","version=+1"),
+            PROFILE.replace("version=1","version= 1"),format!("{PROFILE}\nversion=1\n"),
+            PROFILE.replace("quantum=50000",&format!("quantum={}",usize::MAX)),"#".repeat(4097)] {
+            assert!(DevelopmentRunConfig::parse(&text).is_err(),"{text}");
+        }
+        assert!(DevelopmentRunConfig::load("/anka-no-such-profile/application-run.conf").is_err());
+        let larger=PROFILE.replace("max_rounds=40000","max_rounds=80000")
+            .replace("dispatch_limit=2000000000","dispatch_limit=4000000000");
+        assert_eq!(DevelopmentRunConfig::parse(&larger).unwrap().dispatch_budget().unwrap(),4_000_000_000);
+    }
+}

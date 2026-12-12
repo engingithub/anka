@@ -110,10 +110,10 @@ the guest witness intentionally leaves its unlinked file for inspection/recovery
 and `anka_file_io` intrinsics. No compiler or machine instruction change is needed.
 Include `file.h` before it. `file_tools.h` already includes `file.h`.
 Names in these helpers are bounded NUL-terminated component buffers; the trap
-uses explicit byte lengths. The Stage-3 and ABI-2 compiler profiles used here lack
-a string token path, so the guest witness initializes name arrays explicitly.
-The earlier Phase 7 compiler already has length-based literals and guest tests;
-[extending that support into protected C](STRINGS_CPU_REVIEW.md) is the next slice.
+uses explicit byte lengths. These accepted directory witnesses predate TC134
+and retain explicit name-array initialization as regression coverage. TC134 now
+supplies [protected C literal support](STRINGS_RUNTIME.md); its runtime laptop
+acceptance remains separate from the accepted directory baseline.
 
 | Call / operation | Meaning |
 |---|---|

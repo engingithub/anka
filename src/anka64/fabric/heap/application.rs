@@ -165,6 +165,31 @@ impl Fabric {
         }
         Ok(())
     }
+    /// Strings admit the full logical span, independently of the 4096-byte I/O
+    /// transfer window. Scan existing shadow storage in bounded chunks; no copy,
+    /// allocation, tag removal or byte access occurs during admission.
+    pub(crate) fn check_heap_string_span(&self, owner: AllocationOwner, agent: AgentId,
+        pointer: ScopedPointer, length: u64, write: bool) -> Result<(ObjectId,u64),HeapError> {
+        let live=self.checked_live_heap(owner,agent,pointer)?;
+        let position=live.pointer.position();
+        if length>i64::MAX as u64 || position>live.row.logical || length>live.row.logical-position {
+            return Err(HeapError::Size);
+        }
+        if length!=0 && write && live.row.planned_rights!=Permissions::RW {
+            return Err(HeapError::Pointer(crate::anka64::scoped_pointers::PointerError::Rights));
+        }
+        let heap=self.private_heap.as_ref().ok_or(HeapError::Configuration)?;
+        let mut done=0;
+        while done<length {
+            let n=(length-done).min(4096);
+            let span=self.checked_heap_backing_span(live.row.logical,live.row.extents,position+done,n,false)?;
+            if heap.shadow[span.shadow].iter().any(Option::is_some) {
+                return Err(HeapError::Pointer(crate::anka64::scoped_pointers::PointerError::Rights));
+            }
+            done+=n;
+        }
+        Ok((live.row.object,position))
+    }
     pub(crate) fn read_heap_bytes(
         &self,
         owner: AllocationOwner,

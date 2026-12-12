@@ -113,7 +113,9 @@ not host filesystem paths. Angle includes and configurable authorized include
 search paths are [planned preprocessing work](C_COMPILER_CONVERGENCE.md#authorized-header-resolution).
 This is an Anka protected interface, not ISO `stdio` or
 a POSIX descriptor interface. The compiler recognizes two intrinsics because
-two protected pointers plus a count exceed the ordinary four-register call ABI.
+at GF130 delivery, two protected pointers plus a count exceeded the ordinary
+four-register call ABI. TC134 extends ordinary protected calls to R0–R7; the
+existing file intrinsics retain their established bridge and tests.
 Both Stage-3 protected output and ABI-2 recognize them; raw output refuses them.
 
 | C expression | Meaning |

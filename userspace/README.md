@@ -1,5 +1,9 @@
 # Anka64 userspace source tree
 
+TC134 implementation update (2026-12-11): protected C literals and the 28-function
+`string.c` library are supplied with native diagnostics and laptop guest tests.
+[Scope, limits and acceptance commands](../docs/STRINGS_RUNTIME.md). Rust/guest acceptance is pending.
+
 ## Current integration status (2026-12-06)
 
 CF119 is accepted and merged. TC120 block/line comments passed laptop acceptance,
@@ -236,3 +240,10 @@ atomic subtree move, cycle refusal, enumeration and retained reads after unlink.
 `include/anka/directory.h` supplies bounded component operations over the existing
 file intrinsics. Existing cat/wc can consume an explicitly resolved nested file.
 [Runtime gate](../docs/DIRECTORIES_RUNTIME.md); Rust/guest acceptance passed (25 DR132 tests, existing file regressions and three subprocess methods).
+
+## Userspace modernization policy
+
+The [2026-12-09 decision](../docs/STRINGS.md#userspace-modernization-checkpoint) batches
+broad cleanup after strings, types, aggregates and static storage share a stable
+protected ABI. New and already-changing programs can adopt improvements sooner.
+Bootstrap sources and primitive regression tests retain the forms they require.

@@ -7,6 +7,156 @@ Historical counts describe their named source revision and run; overlapping chec
 are not additive. A documentation update does not rerun tests or establish a merge.
 
 <a id="string-semantics"></a>
+## TC134 runtime delivery — focused and full release acceptance complete
+
+The eighth supplied laptop log confirms the final ordinary release-library suite:
+**2,364 passed, 0 failed, 27 ignored, 586.26s**. Together with the separately
+executed Stage-3/ABI-2 string guests and C5/TC133/TC126 service regressions below,
+TC134 runtime acceptance is complete. The 27 ignored tests were not executed by
+the ordinary full-suite command; only their explicitly named focused runs are
+claimed. No commit, PR review, CI result or merge is inferred.
+[Final full-suite evidence](STRINGS_RUNTIME.md#eighth-laptop-run-full-release-suite-accepted).
+
+The seventh supplied laptop log completes `--regressions-only` successfully:
+the two new registry tests, existing configuration/entry/accounting checks,
+**297 bootstrap tests, P107 (221.48s), C5 (318.90s), TC133 (192.40s) and TC126
+(126.23s) all pass**. The previously failing nested TC122 compile completes in
+0.26s under the selected 20,480-slot direct compiler profile. The native live-frame
+diagnostics also pass on the laptop. Together with the sixth run's complete
+Stage-3 and ABI-2 string guest passes, focused acceptance is complete.
+The eighth run above subsequently completes full release-library acceptance.
+[Seventh-run evidence](STRINGS_RUNTIME.md#seventh-laptop-run-compiler-regressions-accepted).
+
+### Sixth-run failure and repair
+
+The sixth full-wrapper laptop run confirms **both complete string guest suites
+passed (863.68s), 23 small TC134 checks passed, and all 297 bootstrap regressions
+passed**. P107 subsequently failed while compiling `1||(0&&*p)`: `q7` requested
+647 protected local identities with only 445 free in the direct compiler's
+4,096-slot registry. The dedicated configurable single-compiler profile is
+supplied, with native diagnosis and small Rust regressions. The seventh run
+above accepts that repair and the C5/TC133/TC126 continuation. The eighth run
+subsequently passes the final release suite.
+[Failure, repair and evidence](STRINGS_RUNTIME.md#sixth-laptop-run-direct-compiler-registry-reservation).
+
+The preceding Stage-3-only laptop log confirms **14 watchdog Python tests and 23 small
+TC134 Rust tests passed**, including callable entry and retained-history checks.
+The complete Stage-3 suite passed all **18 cases, each executed twice**, in
+118.55s including compiler construction. The full probe's two executions returned
+`Exited(0)` in **2.339s and 2.289s**. The bounded-runner correction resolved the
+observed stall while retaining every byte operation and protection assertion.
+At that checkpoint the complete wrapper regressions and final release suite
+remained separate checks; the seventh run now completes the wrapper regressions.
+[Stage-3 repair evidence and exact logs](STRINGS_RUNTIME.md#latest-laptop-acceptance-stage-3-completed).
+
+### Earlier ABI-2 acceptance and C-entry correction
+
+The fifth laptop run passed **18 small TC134 checks and the complete ABI-2 guest
+suite**, including all 28 APIs and 17 boundary/fault cases, repeated execution,
+module-order variations and retained-receipt accounting. The Stage-3 probe then
+reached its final `return 0` but faulted at `RET` (`0xecd8`): its test used direct
+process entry instead of the existing C CALL/return-to-exit launcher. The test now
+selects that C launcher, with a small assembled regression sharing the same
+runner. Stage-3 acceptance was pending at that checkpoint and subsequently
+passed as recorded above. [Fifth-run evidence](STRINGS_RUNTIME.md#fifth-laptop-run-abi-2-accepted-stage-3-launcher-correction).
+
+### Interrupted rerun and diagnostics
+
+The subsequent run was manually stopped after compiler fixed-point construction
+and the old `complete probe` label, which preceded the entire rebuild. It does
+not identify the stalled phase or establish an infinite loop. Stage-3 now has
+case/rebuild/execution timings and opt-in phase/PC/frame diagnostics, plus a
+configurable per-phase deadline and external test-process silence watchdog.
+The wrapper saves complete output in `target/compiler-strings-debug/`.
+The initial eight watchdog checks passed on Linux, but the laptop then failed
+three cleanup cases with `PermissionError` from `killpg(pgid, 0)` before Cargo ran.
+The corrected wrapper removes that probe and bounds cleanup waits; **14 Python
+checks passed on Linux**, including an injected reproduction of the macOS error
+that fails on the preceding runner. The latest laptop run now confirms the
+watchdog checks on macOS, the Rust diagnostic checks and completed Stage-3 execution.
+[Cleanup correction and evidence](STRINGS_RUNTIME.md#macos-watchdog-cleanup-correction).
+
+### Located Stage-3 execution slowdown
+
+The next supplied log reaches complete-probe execution after a 5.559s rebuild.
+The repeated PC `0x83c` maps to the return from `anka_swrite`'s byte-service trap;
+three frames and 289 locals match `main` / `memset` / `anka_swrite`. Native
+compilation confirms the mapping and the counter-preserving loop backedge.
+The Stage-3 harness selected a general runner that retains all transactions,
+while heap access repeatedly scans that history. It now selects the same
+bounded application runner already used by ABI-2. Debug output adds pointer
+offsets and transaction counts; a small Rust regression checks retained history
+against increased loop work. The latest laptop run passes that regression and
+the complete Stage-3 suite; its observed probe times are recorded above.
+[Mechanism, evidence and correction](STRINGS_RUNTIME.md#repeated-byte-write-pc-and-retained-transaction-history).
+
+### Fourth run
+
+The fourth laptop run reports **17 passed, one failed, two ignored** in 18.22s.
+Literal capture and configurable-budget admission passed. The small scheduling
+witness had an incorrect branch displacement that reset its loop counter; it
+now uses Anka's current-PC-relative offset. The existing integer diagnostic
+reproduces the old loop and verifies corrected exit 42, without modeling yields.
+The wrapper stopped before either string guest suite. Corrected Rust/guest
+acceptance is pending: [fourth-run evidence](STRINGS_RUNTIME.md#fourth-laptop-run-correction-to-the-small-scheduling-witness).
+
+The third supplied laptop log passed **150 native/Python checks**, all **536/536
+formal witnesses**, and **13 TC134 Rust tests**. Both compiler fixed points now
+complete: CC2_0 242,952 bytes; CC2_1/CC2_2 296,632 bytes, entry 293,448. The
+construction repair below is accepted. ABI-2 then rejected the literal pool at
+capture; Stage-3 exhausted the old 10,000-round runner policy. Those two failures
+and the repair are recorded in the [runtime ledger](STRINGS_RUNTIME.md#third-laptop-run-literal-capture-and-configurable-execution-budgets).
+
+The preflight now recognizes bounded v3 literal tails. Execution budgets are
+operator-configurable through `config/application-run.conf`, including the
+aggregate ceiling and network dispatch cap. Defaults allow 40,000 turns at the
+same two-billion aggregate ceiling. Five new small Rust regressions precede
+compiler construction. Seventeen focused native checks passed here; repaired
+Rust/guest acceptance remains pending. `--guest-only` reruns the focused path;
+`--rust` retains full formal/native/regression acceptance.
+
+### Earlier delivery and repair evidence
+
+The [runtime packet](STRINGS_RUNTIME.md) implements protected Stage-3/ABI-2
+literals, version-3 literal manifests, linker relocation, process-lifetime views,
+eight argument lanes and all 28 guest string/memory functions. All 115 native/Python
+checks passed: 9 string compiler, 7 string library, 48 gate-runner, 6 inventory
+and 45 bootstrap/language/file regression checks. The complete
+536/536 formal gate was previously confirmed on the laptop and is unchanged.
+
+The first supplied laptop log subsequently passed those 115 checks, all 536/536
+formal witnesses, the release build and eight TC134 protection/manifest tests.
+Both real-guest tests failed before string execution: CC_B rejected the `>` in
+Stage-3's array initializer at source position 30124. Later wrapper regressions
+were not reached.
+
+The repair extends active CC_B to all six scalar comparisons, corrects their
+precedence relative to bitwise AND/OR, and retains the initializer as written.
+The frozen construction seed and formal contracts are unchanged. **36 focused
+native checks passed**; three real CC_B comparison tests are supplied but have
+not been run here. The updated wrapper selects them along with the strings
+guest suites. [Failure, repair and evidence limits](STRINGS_RUNTIME.md#first-laptop-run-and-cc_b-comparison-repair).
+
+Run `bash scripts/check-anka110-strings-runtime.sh --rust`, then the full release
+library suite as described in the runtime document. No TC134 merge or new
+full-suite pass is claimed. Earlier formal-only entries below are historical
+delivery checkpoints.
+
+The second laptop log supersedes the comparison repair's pending status:
+**132 native/Python checks, 536/536 formal witnesses, release build and all
+11 TC134 Rust checks passed**, including the three CC_B comparison tests.
+Both actual strings guest suites then failed at Stage-3 self-compilation.
+Native reproduction showed 306,744 output bytes required against a 262,144-byte
+arena. After recording exhaustion, an unguarded branch patch attempted to write
+the adjacent source header; Fabric rejected it.
+
+The new repair checks all output patch slots, preserves the first diagnostic,
+and selects a 512-KiB arena for compiler construction. ABI-2 producer construction
+gets separate 128-KiB source admission. Application source/output limits, the
+published producer limit and the owner quota stay unchanged. **150 native/Python
+checks passed**; two new Rust checks are supplied for the laptop. The full
+strings guest acceptance remains pending. [Reproduction, limits and evidence](STRINGS_RUNTIME.md#second-laptop-run-output-bounds-and-construction-limits).
+
 ## TC134 literal decoding/lowering and byte-library semantics
 
 2026-12-09 (America/Chicago). [Contracts and proof boundary](STRINGS_SEMANTICS.md).
@@ -1470,7 +1620,7 @@ The latest merged operator-connection and SU116/HB117 status is above; older row
 | SU116/HB117 original runtime revision | Historical merged checkpoint: 43 Python, 23 focused Rust, 2198 full release library tests, build and seven CLI checks passed. | Latest repaired candidate and real execution evidence above supersede the earlier live-acceptance gap. |
 | SU112 setup issuance | Core runtime/formal slice merged; laptop 267/267 formal checks, nine Rust tests, release build and six compiled CLI checks accepted. Subsequent 125 Python checks and all nine real existing-Keycloak/issuer cases passed on 2026-12-04; [evidence](#su112-real-acceptance). | SU112 alone yields a certificate candidate. Later SU116/HB117 exercised holder-bound evidence, IE110/EP110 publication and real boot. Independent retention remains separate work. Follow-up tooling/documentation merge is confirmed by the developer. |
 | SU113 handoff | Original slice accepted and merged: 124 positive/124 hostile, 183 Python, ten Rust, release build, six CLI checks on laptop. Ordinary-client refinement accepted and merged: 214 Python, eleven Rust, release build and seven CLI checks on laptop. Private continuation accepted and merged: 229 Python, 53 focused Rust, release build and seven CLI checks on laptop. | The SU113 slice alone stopped before enrollment/boot. Later SU116/HB117 live acceptance exercised the configured continuation, BR110 inventory and authorized publication. |
-| SU114 local enrollment permit | Accepted and merged: 253 Python checks across two laptop runs, 60 focused Rust tests, release build and seven compiled CLI checks. | Focused slice evidence; later SU116/HB117 live acceptance exercised the signed local permit and boot composition. |
+| SU115 local enrollment permit | Accepted and merged: 253 Python checks across two laptop runs, 60 focused Rust tests, release build and seven compiled CLI checks. | Focused slice evidence; later SU116/HB117 live acceptance exercised the signed local permit and boot composition. |
 | SU115 provider checkpoint/journal/full-width owners | Laptop Python, Kleis, focused Rust, release build and CLI gates passed; included in the confirmed merge. | SU115 alone stops at checkpoint/journal; SU116/HB117 now implements publication/boot. Real composed enrollment/boot/restart/revocation acceptance has now passed. |
 | SU110/SU111 hosted setup | Laptop: 40 Python checks (20 preparation + 20 login), eight focused Rust tests, release build and four compiled CLI checks passed. Real positive browser login subsequently succeeded against the operator-provisioned Podman Keycloak lab. | SU111 alone supplies no local entitlement or issuance. Later SU112/SU116/HB117 supplied issuance, hosted enrollment and accepted boot; production registration remains outside this profile. |
 | EP110 provider | Formal 125 positive / 125 explicit hostile disproofs and hosted 104 Python checks accepted and merged. Supervised integration: eight Rust / four CLI checks accepted; input workflow: 20 Python checks accepted on macOS; complete Python gate: 136 delivery checks. | Real three-holder existing-Keycloak enrollment composition, independent retention and production registration remain pending. SU111 login does not satisfy these gates. |
@@ -2403,8 +2553,8 @@ authority fixtures; it does not prove the full deployed Keycloak credential chai
 LK110 above passed the combined real credential-chain acceptance on the laptop. See [LT110 scope and acceptance](../DESIGN_NOTES.md#local-transport-runtime).
 
 
-<a id="su114-local-permit"></a>
-## SU114 signed local enrollment permit — delivery validation
+<a id="su115-local-permit"></a>
+## SU115 signed local enrollment permit — delivery validation
 
 **Original delivery: 252 Python checks passed on Linux:** 229 continuation regressions and 23 local
 permit tests. Actual RSA signatures/certificates, TLS, PKCE, mTLS, issuer SQLite
@@ -2419,14 +2569,14 @@ A checked permit still closes without a provider checkpoint; no local installati
 flag, enrollment record or boot authority changes.
 
 No Rust compilation/tests were run in delivery. The laptop gate discovers seven
-new `su114_permit_` cases and the accepted 53 focused regressions (60 total), builds
+new `su115_permit_` cases and the accepted 53 focused regressions (60 total), builds
 the executable and runs seven CLI checks. Existing Kleis files are byte-identical;
 this adapter uses IE110's existing initial-permit predicate and does not add a
 publication/admission rule. No repeated long formal run is required for this slice.
 At original delivery, macOS/Rust and real-Keycloak acceptance were pending.
 The subsequent laptop acceptance and merge are recorded below; no new full suite is claimed. [Runbook and commands](../SETUP.md#local-enrollment-permit).
 
-### SU114 macOS fixture path correction
+### SU115 macOS fixture path correction
 
 The supplied laptop output passed all 229 continuation checks, then all 23 permit
 cases stopped in their shared fixture setup at `hosted.read_file`'s canonical-path
@@ -2444,13 +2594,13 @@ All 24 permit cases passed on Linux after the correction, including a run with
 an explicitly aliased `TMPDIR`. The current composed Python gate contains 253
 checks (229 existing + 24 permit). The 229 preceding checks were not rerun for
 this fixture-only repair; they passed in the supplied laptop log. The subsequent macOS rerun and Rust results below supersede those pending checks.
-That fixture repair alone did not establish deployed-Keycloak SU114 acceptance;
+That fixture repair alone did not establish deployed-Keycloak SU115 acceptance;
 the later live enrollment exercised its signed local permit.
 
-### SU114 laptop acceptance and merge
+### SU115 laptop acceptance and merge
 
 The attached repair log passed **24 permit Python tests**, **60 focused Rust tests**
-(7 SU114, 28 IE110, 8 bridge, 6 duplex, 11 setup), the release build and **7 compiled
+(7 SU115, 28 IE110, 8 bridge, 6 duplex, 11 setup), the release build and **7 compiled
 CLI checks**. Together with the preceding 229 Python checks, the two laptop logs
 cover **253 Python checks**. Test builds reported 26 warnings and the library build
 433, with no errors. The user confirmed merge to main. This is not a full-suite

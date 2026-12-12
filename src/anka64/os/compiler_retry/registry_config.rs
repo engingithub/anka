@@ -20,6 +20,12 @@ impl CompilerRegistryConfig {
     pub(crate) fn application() -> Self {
         Self::new(4096, 4096, 64 * 1024 * 1024).unwrap()
     }
+    /// A direct compiler needs the same live-local allowance as one admitted
+    /// service job, plus shared heap identities. This is a reservation selected
+    /// before execution, not a retry or an increase in application authority.
+    pub(crate) fn single_job(global_bytes: u64) -> Result<Self, String> {
+        Self::new(super::admission::COMPILER_LOCAL_LIMIT + 4096, 4096, global_bytes)
+    }
     pub(crate) fn service() -> Self {
         Self::new(2 * super::admission::COMPILER_LOCAL_LIMIT + 4096, 4096, 512 * 1024 * 1024).unwrap()
     }
@@ -103,10 +109,78 @@ mod tests {
 
     #[test]
     fn tc122_selected_laptop_profiles_are_valid() {
-        let compiler = CompilerRegistryConfig::application().with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap();
+        let compiler = CompilerRegistryConfig::single_job(64 * 1024 * 1024).unwrap()
+            .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap();
         let service = CompilerRegistryConfig::service().with_test_overrides("ANKA_SERVICE_REGISTRY")
             .unwrap().validate_service().unwrap();
         eprintln!("TC122 selected direct compiler registry: {compiler:?}");
         eprintln!("TC122 selected two-job service registry: {service:?}");
+        // Fail before CC2 construction if a persisted override cannot hold the
+        // measured TC122 nested fixture (4,323 locals plus five ABI identities).
+        ScopedPointers::with_limits(compiler.limits()).unwrap().preflight_frame(4328)
+            .expect("selected ANKA_COMPILER_REGISTRY_SLOTS cannot hold the TC122 fixture; choose a larger explicit compiler reservation");
+    }
+
+    #[test]
+    fn tc134_compiler_registry_nested_frames_fit_and_retire() {
+        use crate::anka64::scoped_pointers::PointerError;
+        // Exact active frame counts at the sixth laptop run's q7 PFRAME.
+        // The native call-trace regression derives these from the real producer.
+        let parents = [299,190,74,170,43,522,127,115,585,127,127,115,127,127,115,585,155,43];
+        assert_eq!(parents.iter().sum::<usize>(), 3646);
+        for (config, fits) in [
+            (CompilerRegistryConfig::application(), false),
+            (CompilerRegistryConfig::single_job(64 * 1024 * 1024).unwrap(), true),
+        ] {
+            let mut table = ScopedPointers::with_limits(config.limits()).unwrap();
+            for _ in 0..2 {
+                let mut scopes = Vec::new();
+                // Five ABI regions occupy identities too; use local records to
+                // reserve those identities in this registry-only witness.
+                for count in std::iter::once(5).chain(parents) {
+                    table.preflight_frame(count).unwrap();
+                    let scope = table.enter_scope().unwrap();
+                    for i in 0..count {
+                        table.register(scope, 1, i as u64 * 8, 8, true).unwrap();
+                    }
+                    scopes.push(scope);
+                }
+                let before = format!("{table:?}");
+                assert_eq!(table.preflight_frame(647), if fits { Ok(()) } else { Err(PointerError::Exhausted) });
+                assert_eq!(format!("{table:?}"), before, "preflight must not mutate the registry");
+                if fits {
+                    for count in [647, 30] { // q7, then its qptr callee
+                        table.preflight_frame(count).unwrap();
+                        let scope = table.enter_scope().unwrap();
+                        for i in 0..count {
+                            table.register(scope, 1, i as u64 * 8, 8, true).unwrap();
+                        }
+                        scopes.push(scope);
+                    }
+                }
+                for scope in scopes.into_iter().rev() { table.leave_scope(scope).unwrap(); }
+                table.preflight_frame(config.slots).expect("all local identities were returned");
+            }
+        }
+    }
+
+    #[test]
+    fn tc134_compiler_registry_reservation_is_charged_and_configurable() {
+        let default = CompilerRegistryConfig::single_job(64 * 1024 * 1024).unwrap();
+        assert_eq!(default.slots, super::super::admission::COMPILER_LOCAL_LIMIT + 4096);
+        let application = ScopedPointers::with_limits(CompilerRegistryConfig::application().limits()).unwrap();
+        let compiler = ScopedPointers::with_limits(default.limits()).unwrap();
+        assert!(compiler.fixed_metadata_bytes() > application.fixed_metadata_bytes());
+        assert!(ScopedPointers::with_limits(CompilerRegistryConfig::single_job(1).unwrap().limits()).is_err());
+        let selected = default.with_lookup("TEST", |name| Ok(match name {
+            "TEST_SLOTS" => Some("32768".into()),
+            "TEST_SCOPES" => Some("8192".into()),
+            "TEST_BYTES" => Some("134217728".into()),
+            _ => None,
+        })).unwrap();
+        assert_eq!(selected, CompilerRegistryConfig::new(32768,8192,134217728).unwrap());
+        let deliberately_small = default.with_lookup("TEST", |name|
+            Ok((name == "TEST_SLOTS").then(|| "4096".into()))).unwrap();
+        assert_eq!(deliberately_small.slots, 4096, "never silently enlarge an explicit selection");
     }
 }

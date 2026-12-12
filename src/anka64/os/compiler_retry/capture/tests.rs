@@ -40,6 +40,66 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     bytes
 }
 
+// Real v3 manifest in a small executable module: no compiler construction is
+// needed to exercise the capture and published-module admission boundary.
+pub(crate) fn literal_aom() -> Vec<u8> {
+    fn put(bytes:&mut [u8],at:usize,value:u64) {bytes[at..at+8].copy_from_slice(&value.to_le_bytes());}
+    let mut bytes=aom(false,2);
+    let metadata=u64::from_le_bytes(bytes[56..64].try_into().unwrap()) as usize;
+    let symbols=u64::from_le_bytes(bytes[80..88].try_into().unwrap());
+    let relocations=u64::from_le_bytes(bytes[96..104].try_into().unwrap());
+    bytes[120..124].copy_from_slice(&((22u32<<26)|29).to_le_bytes());
+    bytes[128..132].copy_from_slice(&(57u32<<26).to_le_bytes());
+    let mut tail:Vec<u8>=[1u64,16,4].into_iter().flat_map(u64::to_le_bytes).collect();
+    tail.extend_from_slice(b"abc\0\0\0\0\0");
+    bytes.splice(metadata+64..metadata+64,tail);
+    let total=bytes.len() as u64;
+    put(&mut bytes,24,total);put(&mut bytes,64,96);
+    put(&mut bytes,80,symbols+32);put(&mut bytes,96,relocations+32);
+    put(&mut bytes,metadata+8,3);
+    bytes
+}
+
+#[test]
+fn tc134_literal_capture_accepts_v3_and_preserves_legacy_v2() {
+    for bytes in [aom(false,2),literal_aom()] {
+        assert!(bounded_manifest(&bytes).is_some());
+        admit(&bytes,RebuildAdmissionRole::RelocatableModule,16384).unwrap();
+        let mut k=machine();
+        let mut attempt=prepared(&mut k,&bytes,report(0),0);
+        let account=k.fabric.scoped_pointers.heap_account(attempt.owner).unwrap();
+        let before=k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap();
+        let output=captured(&mut k,&mut attempt,RebuildAdmissionRole::RelocatableModule);
+        assert_eq!(output.bytes(),bytes);
+        drop(output);
+        assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
+        quiet(&mut k);assert!(k.fabric.compiler_heap_owner_released(attempt.owner));
+    }
+}
+
+#[test]
+fn tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation() {
+    let bytes=literal_aom();
+    let metadata=u64::from_le_bytes(bytes[56..64].try_into().unwrap()) as usize;
+    // Header/version, frame scan, literal count, length and exact-consumption
+    // failures are refused before parser allocation.
+    for (offset,value) in [(0,0u64),(8,2),(8,4),(16,0),(24,4097),(40,u64::MAX),
+        (56,4097),(64,0),(64,4097),(80,0),(80,65536),(80,u64::MAX)] {
+        let mut bad=bytes.clone();bad[metadata+offset..metadata+offset+8].copy_from_slice(&value.to_le_bytes());
+        assert!(bounded_manifest(&bad).is_none(),"offset={offset} value={value}");
+        assert_eq!(admit(&bad,RebuildAdmissionRole::RelocatableModule,16384),Err(CompilerCaptureError::Admission));
+    }
+    // Geometry alone is not admission: invalid site, terminator or padding.
+    for offset in [metadata+72,metadata+91,metadata+92,120] {
+        let mut bad=bytes.clone();bad[offset]^=1;
+        assert!(bounded_manifest(&bad).is_some());
+        assert_eq!(admit(&bad,RebuildAdmissionRole::RelocatableModule,16384),Err(CompilerCaptureError::Admission));
+    }
+    for end in 0..bytes.len() {
+        assert!(admit(&bytes[..end],RebuildAdmissionRole::RelocatableModule,16384).is_err());
+    }
+}
+
 pub(crate) fn report(used: u64) -> [u64; 16] {
     [COMPILER_RESOURCE_MAGIC, 2, 10, 1, 0, 0, 0, used, 73, 0, 21, 22, 23, 24, 25, 0]
 }

@@ -41,12 +41,12 @@ typedef int64_t word;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 word tc_syscall(word a,word b,word c,word d){(void)a;(void)b;(void)c;(void)d;return 0;}
-static word input[131072], workspace[131072], output[131072], header[128], reply[16];
+static word input[131072], workspace[131072], output[196608], header[128], reply[16];
 static word *context[35];
 '''
         post=r'''
 word compile(const char *source,word n,word capacity){
-    assert(n>=0 && n<=1048568 && capacity>=4096 && capacity<=1048576 && capacity%4096==0);
+    assert(n>=0 && n<=1048568 && capacity>=4096 && capacity<=1572864 && capacity%4096==0);
     memset(input,0,sizeof(input));memset(workspace,0,sizeof(workspace));
     memset(output,0,sizeof(output));memset(header,0,sizeof(header));memset(reply,0,sizeof(reply));
     memcpy(input,source,n);memset(context,0,sizeof(context));
@@ -64,17 +64,19 @@ word compile(const char *source,word n,word capacity){
     abi_main(context,reply);return reply[9]?reply[9]:reply[4];
 }
 word length(void){return reply[7];}
-void copy(char *p,word n){assert(n>=0 && n<=1048576);memcpy(p,output,n);}
+word position(void){return workspace[0];}
+word diagnostic(word index){return workspace[index];}
+void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
 '''
         p=Path(self.temp.name);(p/'abi.c').write_text(pre+raw+post)
         result=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'abi.c'),'-o',str(p/'abi.so')],capture_output=True,text=True)
         if result.returncode:raise AssertionError(result.stderr[-8000:])
         self.lib=ctypes.CDLL(str(p/'abi.so'));w=ctypes.c_int64
-        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('copy',[ctypes.c_void_p,w])]:
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
 
     def compile(self,source,capacity=1048576):
-        data=source.encode();error=self.lib.compile(data,len(data),capacity)
+        data=source.encode() if isinstance(source,str) else source;error=self.lib.compile(data,len(data),capacity)
         n=self.lib.length()
         if error:
             assert n==0

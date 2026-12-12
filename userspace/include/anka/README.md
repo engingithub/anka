@@ -1,5 +1,9 @@
 # /include/anka
 
+TC134 implementation update (2026-12-11): protected C literals and the 28-function
+`string.c` library are supplied with native diagnostics and laptop guest tests.
+[Scope, limits and acceptance commands](../../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance is pending.
+
 ## Current integration status (2026-12-05)
 
 The hosted boot integration adds no guest-visible credential or trust-override API. Existing typed interfaces remain the guest boundary; host TLS and enrollment tooling are not guest header dependencies.

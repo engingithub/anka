@@ -86,12 +86,17 @@ impl ProducerProgress {
     }
 }
 
+fn compiler_registry() -> super::registry_config::CompilerRegistryConfig {
+    super::registry_config::CompilerRegistryConfig::single_job(64 * 1024 * 1024).unwrap()
+        .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap()
+}
+
 fn machine(image: &AnkaldLinkedImage) -> (Kernel, ProcessKey) {
     // The tiny loader transport fixtures use 64 shared identity slots. A real
     // compiler also registers every live local/temporary, in addition to its
-    // five heap regions. Reuse the existing bounded application profile.
-    let config = super::registry_config::CompilerRegistryConfig::application()
-        .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap();
+    // five heap regions. Reserve one compiler job's allowance, not the smaller
+    // ordinary-application profile. Explicit laptop overrides remain effective.
+    let config = compiler_registry();
     machine_with_fabric(image, Fabric::with_application_heap_registry(0x1000000, config.limits()).unwrap())
 }
 
@@ -203,8 +208,7 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
             let (frames, locals) = process.core.diagnostic_frame_usage();
             panic!("production capture/admission failed: {error:?}; pc={:#x} frames={} live_locals={} source_cursor={:?}/{} registry={:?}",
                 process.core.pc, frames, locals, progress.source_cursor(&k), source.len(),
-                super::registry_config::CompilerRegistryConfig::application()
-                    .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap());
+                compiler_registry());
         }
         progress.check(&k, key, PRODUCER_QUANTUM);
         assert!(collect_producer_trace(&mut k), "producer trace has live work or device handles");
@@ -267,8 +271,7 @@ pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
     let entry = program.frames.iter().find(|frame| frame.entry == 0).unwrap();
     eprintln!("protected CC2 frame budget: entry_locals={} largest_frame_locals={} ABI_regions=5 registry={:?}",
         entry.locals.len(), program.frames.iter().map(|frame| frame.locals.len()).max().unwrap(),
-        super::registry_config::CompilerRegistryConfig::application()
-            .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap());
+        compiler_registry());
     // TC120: direct protected lexer, not only preprocessed source. All
     // accepted bytes still pass production capture and independent retention.
     let plain = b"int main(){int x=40;return x+2;}";
@@ -321,6 +324,7 @@ int bump(int *p){*p=*p+1;return *p;}
         ("0&*p", ProcessResult::ProtectionFault), ("1|*p", ProcessResult::ProtectionFault),
     ] {
         let source = format!("int main(){{char b[1];char *p=b+1;return syscall(0,{expr},0,0);}}");
+        eprintln!("protected CC2 TC122 direct fault selection: expression={expr:?}");
         let (report, bytes) = observe("TC122 direct fault selection", &image, source.as_bytes(), 65536);
         assert!(matches!(report, CompilerReplyMetadata::SuccessMetadata { .. }));
         assert_eq!(execute_tc122(&linker.bytes, &bytes, authority), expected, "ABI-2 {expr}");

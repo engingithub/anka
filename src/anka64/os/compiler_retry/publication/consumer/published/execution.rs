@@ -31,10 +31,8 @@ impl Drop for LinkedCompilerRunReport<'_> {
     }
 }
 pub(super) fn machine_charge(image:usize,config:DevelopmentRunConfig)->Result<u64,CompilerLinkError> {
-    let d=DevelopmentRunConfig::default();
     if image==0 || image>0x200000 || config.quantum==0 || config.max_rounds==0
-        || config.quantum>d.quantum || config.max_rounds>d.max_rounds
-        || config.quantum.checked_mul(config.max_rounds).is_none()
+        || config.dispatch_budget().is_err()
         || config.virtual_limit==0 || config.virtual_limit>0x1000000
         || config.supervisor_stack_size==0 || config.supervisor_stack_size>65536
         || config.child_stack_size==0 || config.child_stack_size>65536 {

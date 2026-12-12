@@ -9,7 +9,7 @@ use crate::anka64::compiler_adapter::{RebuildAdmissionRole,RebuildPublicationAut
 use crate::anka64::source_bundle::{SourceBundle,SourceBundleMember,run_ankapp};
 use crate::anka64::fabric::HeapWorkLimits;
 use crate::anka64::placement::{PhysicalExtent,VirtualExtent};
-use crate::anka64::scoped_pointers::heap::{HeapPlacementLimits,RegistryLimits};
+use crate::anka64::scoped_pointers::heap::HeapPlacementLimits;
 
 // Accounting includes host-side shadow tags and fixed registry/work tables,
 // not only guest payload. A 32-MiB pool has 2,097,152 Option<ScopedPointer>
@@ -18,8 +18,10 @@ use crate::anka64::scoped_pointers::heap::{HeapPlacementLimits,RegistryLimits};
 const PUBLICATION_POOL_BYTES:u64=0x2000000;
 const PUBLICATION_GLOBAL_BYTES:u64=0x20000000;
 fn kernel() -> Kernel {
+    let registry = super::super::registry_config::CompilerRegistryConfig::single_job(PUBLICATION_GLOBAL_BYTES)
+        .unwrap().with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap();
     let fabric=Fabric::with_private_heap_cpu_work(0x4000000,
-        RegistryLimits {slots:4096,scopes:4096,owners:64,cleanup:512,global_bytes:PUBLICATION_GLOBAL_BYTES},
+        registry.limits(),
         HeapPlacementLimits {
             physical_pool:PhysicalExtent {base:0x1000000,size:PUBLICATION_POOL_BYTES},physical_claims:512,
             virtual_window:VirtualExtent {base:0x40000000,size:PUBLICATION_POOL_BYTES},per_owner_claims:128,

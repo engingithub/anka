@@ -555,13 +555,58 @@ wrapper remains the command for repeating focused acceptance.
 
 ## TC134 strings: one integrated PR
 
-[TC134 scope and foundations](../../../docs/STRINGS.md) retain the implemented
-Phase 7 strings while extending C literal and library support into both compiler
-paths. The [nano inventory](../../../docs/NANO_STRING_INVENTORY.md) and
-[literal/library semantics](../../../docs/STRINGS_SEMANTICS.md) are delivered.
-All 536 positive / 536 hostile Kleis checks passed; the first 113/113 foundation
-checks are laptop confirmed. Run `bash scripts/check-anka110-strings.sh` for the
-complete formal gate. The next task implements ordinary C literal decoding,
-concatenation, initialization and protected lowering in both compiler paths,
-plus the named byte libraries and their guest acceptance. Keep Phase 7's separate
-length-based text profile and all of this work in the same strings PR.
+[TC134 scope](../../../docs/STRINGS.md) retains Phase 7's text profile and adds
+C literals, local character-array initialization, `sizeof` and all 28 named
+byte-string/memory functions in protected Stage-3 and ABI-2. The complete formal
+gate (536 positive / 536 hostile, 48 runner and six inventory tests) is laptop
+confirmed. The second laptop run passed all 132 native/Python checks, the release
+build and eleven TC134 Rust tests, including the three actual CC_B regressions.
+
+Active CC_B now accepts all six scalar comparisons (`<`, `<=`, `>`, `>=`, `==`,
+`!=`), with signed 0/1 results and C precedence relative to shifts and bitwise
+AND/OR. The missing `>` previously rejected Stage-3's new array initializer.
+The frozen construction seed is unchanged. CC_B now builds Stage-3 successfully.
+
+The next self-compilation edge exceeded its former 256-KiB output arena, and
+unguarded parser cleanup tried to patch the adjacent source. Output patches now
+require fully emitted slots and stop after an error in both compiler paths.
+Compiler construction selects 512 KiB of output; ABI-2 producer construction
+selects 128 KiB of source admission. Application limits remain 64 KiB source /
+256 KiB output; the producer's transient 1.5-MiB arena and 1-MiB published limit
+remain unchanged. All 150 repaired native/Python checks pass. The new Rust
+regressions passed in the third laptop run (13 TC134 Rust tests). Both fixed points
+now complete with identical CC2_1/CC2_2 images of 296,632 bytes. That run then
+exposed a v3 literal-pool capture rejection and the old 10,000-round execution
+policy. Capture now accepts the bounded literal tail; dispatch budgets are
+operator-configurable with `ANKA_APPLICATION_RUN_CONFIG` and
+`config/application-run.conf`. Defaults allow 40,000 turns at the same two-billion
+aggregate ceiling. New small Rust checks and the repaired guest suites await
+laptop acceptance at that checkpoint. The fifth laptop run now passes all 18
+small checks and the complete ABI-2 strings suite. Stage-3 reached its final
+`return 0` but its test selected direct process entry; it now uses the existing
+C CALL/return-to-exit launcher. Its subsequent execution slowdown came from
+retaining all transactions in the generic development runner. Selecting the
+same bounded application realm as ABI-2 resolved it: the latest laptop run
+passed 23 small Rust checks, 14 watchdog tests and all 18 Stage-3 cases twice.
+The full probe returned 0 in 2.339s and 2.289s; the whole Stage-3 test took 118.55s.
+The sixth full-wrapper run repeats both complete string guest suites successfully,
+then passes 297 bootstrap tests and fails P107 at the direct producer's registry:
+the nested TC122 source needs 4,328 identities, exceeding its selected 4,096-slot
+application profile. The direct producer and publication fixtures now select a
+single-compiler profile (20,480 slots by default), honoring the existing
+`ANKA_COMPILER_REGISTRY_SLOTS`, `_SCOPES` and `_BYTES` overrides and charging the
+retained metadata. Ordinary application limits and the two-job service profile
+are unchanged. The seventh laptop run accepts this repair and all P107, C5,
+TC133 and TC126 continuation checks. The formerly failing nested compile takes
+0.26s. The eighth run also passes the full release library suite: 2,364 passed,
+zero failed, 27 ignored, 586.26s. Runtime acceptance is complete; merge is not
+yet recorded.
+
+[Runtime layout, ABI, limits and commands](../../../docs/STRINGS_RUNTIME.md)
+describe version-3 literal manifests, eight argument lanes, typed byte services,
+process-lifetime literal views and the bounded bootstrap workspace. Link the
+explicit `userspace/lib/string.c` module; include `string.h` and `strings.h`.
+Use `bash scripts/check-anka110-strings-runtime.sh --rust` to repeat focused
+acceptance and the ordinary release-library command to repeat the full suite.
+Keep formalization and implementation in
+this one PR. Broad userspace cleanup follows the documented capability checkpoint.

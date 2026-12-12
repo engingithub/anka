@@ -1,7 +1,8 @@
 /* GF130-R1 protected intrinsics. No integer descriptor or ambient pathname.
  * void *anka_file_ref(int op, void *scope);
  * int anka_file_io(int op, void *handle, char *bytes, int count);
- * These two names are compiler intrinsics, not ordinary four-register calls.
+ * These two names retain the GF130 compiler-intrinsic bridge. TC134 ordinary
+ * protected calls now have eight argument lanes; this file ABI is unchanged.
  * A result is valid only until the next file operation; result queries preserve it.
  */
 /* Reference operations: 0 supplied scope, 1 exclusive create+open, 2 open.

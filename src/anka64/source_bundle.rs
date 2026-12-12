@@ -194,6 +194,8 @@ pub struct PreprocessedSource {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum AnkaPreprocessError {
+    #[cfg(test)]
+    ExecutionDiagnostic(String),
     EmptyPreprocessorImage,
     PreprocessorImageOverlapsManifest,
     SizeOverflow,
@@ -303,6 +305,9 @@ fn run_ankapp_attempt(preprocessor_image:&[u8],bundle:&SourceBundle,capacity:u64
 }
 fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capacity:u64,
     remaining:&mut u64,retryable:&mut bool,bounded:bool) -> Result<PreprocessedSource,AnkaPreprocessError> {
+    #[cfg(test)]
+    let mut debug = super::execution_debug::ExecutionDebug::new("preprocess")
+        .map_err(AnkaPreprocessError::ExecutionDiagnostic)?;
     *retryable=false;
     if preprocessor_image.is_empty() {
         return Err(AnkaPreprocessError::EmptyPreprocessorImage);
@@ -484,6 +489,8 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     kernel.next_phys = kernel_base;
     kernel.boot(&info).map_err(AnkaPreprocessError::Boot)?;
     if bounded {kernel.prepare_preprocessor_transport().map_err(|_|AnkaPreprocessError::RestrictedTransport)?;}
+    #[cfg(test)]
+    let mut debug_rounds = 0usize;
     loop {
         let quantum=growth::take_quantum(remaining)?;
         if bounded {
@@ -494,6 +501,12 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
                 left-=n;
             }
         } else {kernel.run(quantum,1);}
+        #[cfg(test)]
+        {
+            debug_rounds += 1;
+            debug.check(&kernel, debug_rounds, || format!("quantum={quantum} work_remaining={remaining} capacity={capacity}"))
+                .map_err(AnkaPreprocessError::ExecutionDiagnostic)?;
+        }
         if kernel.processes.len()!=1 || !kernel.fabric.discard_completed_compiler_trace() {
             return Err(AnkaPreprocessError::TransportObjectStateChanged);
         }

@@ -1,5 +1,10 @@
 # /lib
 
+TC134 implementation update (2026-12-11): protected C literals and the 28-function
+`string.c` library are supplied with native diagnostics and laptop guest tests.
+[Scope, limits and acceptance commands](../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance is pending.
+Link the explicitly supplied `userspace/lib/string.c` module and include `string.h` / `strings.h`.
+
 ## Current integration status (2026-12-05)
 
 The HB117 hosted adapters do not become guest libraries. Guest library expansion remains a follow-up after real boot acceptance, with explicit source/header dependencies and the existing protected execution contracts.

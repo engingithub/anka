@@ -165,11 +165,11 @@ class DivisionRemainder(unittest.TestCase):
 
     def test_abi2_self_source_and_parser_frame_bound(self):
         root=Path(__file__).resolve().parents[1]
-        error,image=self.abi.compile((root/'userspace/system/compiler/ankacc2_abi2.c').read_text())
+        error,image=self.abi.compile((root/'userspace/system/compiler/ankacc2_abi2.c').read_text(),capacity=1572864)
         self.assertEqual(error,0);self.assertGreater(len(image),112)
         frames=self.stage.producer_frames()
         self.assertLessEqual(frames['q47'],128)
-        self.assertEqual(len(frames),73)
+        self.assertEqual(len(frames),86)
         self.assertNotIn('qdivrem',frames)
 
     def test_cpu_opcode_contract_matches_both_emitters(self):

@@ -37,6 +37,7 @@ pub(crate) struct RebuildService {
     compiler:LinkedArtifactKey,preprocessor:LinkedArtifactKey,linker:LinkedArtifactKey,
     profile:LinkedArtifactKey,dependencies:[LinkedArtifactKey;2],
     pp:CompilerInputHandle,jobs:[Option<ActiveJob>;2],
+    run_config:dev_runner::DevelopmentRunConfig,
 }
 impl RebuildService {
     pub(crate) fn new(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
@@ -68,6 +69,7 @@ impl RebuildService {
     fn new_with_profiles(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority,registry:CompilerRegistryConfig,trace:CompilerTraceConfig,
         storage:CompilerStorageProfile)->Result<Self,String> {
+        let run_config=dev_runner::DevelopmentRunConfig::from_environment()?;
         storage.validate_registry(registry)?;
         #[cfg(test)]
         eprintln!("compiler service trace profile: records={} charge={:?}",trace.records(),trace.storage_charge());
@@ -83,7 +85,7 @@ impl RebuildService {
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];
         Ok(Self {kernel:k,_storage:held,identity,cursor,objects,next_serial:1,
-            compiler,preprocessor,linker,profile,dependencies,pp:pp_handle,jobs:[None,None]})
+            compiler,preprocessor,linker,profile,dependencies,pp:pp_handle,jobs:[None,None],run_config})
     }
     pub(crate) fn submit(&mut self,bundle:&source_bundle::SourceBundle,initial_output:u64,
         work:u64,execution:&DeveloperExecutionAuthority,publication:&RebuildPublicationAuthority)
@@ -186,7 +188,7 @@ impl RebuildService {
     pub(crate) fn run(&mut self,epoch:u64,execution:&DeveloperExecutionAuthority,
         output:impl FnOnce(&[u8])->Result<(),String>)->Result<ProcessResult,String> {
         let report=self.kernel.run_linked_compiler_publication(epoch,Some(execution),
-            dev_runner::DevelopmentRunConfig::default()).map_err(error)?;
+            self.run_config).map_err(error)?;
         output(&report.execution().byte_output)?;
         Ok(report.execution().child_result.clone())
     }
@@ -194,7 +196,7 @@ impl RebuildService {
         input_authority:&dev_runner::DeveloperInputAuthority,input:&[u8],
         output:impl FnOnce(&[u8])->Result<(),String>)->Result<ProcessResult,String> {
         let report=self.kernel.run_linked_compiler_publication_with_input(epoch,Some(execution),
-            Some(input_authority),input,dev_runner::DevelopmentRunConfig::default()).map_err(error)?;
+            Some(input_authority),input,self.run_config).map_err(error)?;
         output(&report.execution().byte_output)?;
         Ok(report.execution().child_result.clone())
     }
@@ -202,7 +204,7 @@ impl RebuildService {
         stream:dev_runner::OrderedStream<'_>,output:impl FnOnce(&[u8])->Result<(),String>)
         ->Result<(ProcessResult,dev_runner::StreamProgress),String> {
         let report=self.kernel.run_linked_compiler_publication_with_socket(epoch,execution,stream,
-            dev_runner::DevelopmentRunConfig::default()).map_err(error)?;
+            self.run_config).map_err(error)?;
         let run=report.execution();
         output(&run.byte_output)?;
         Ok((run.child_result.clone(),run.stream.ok_or("missing socket run report")?))

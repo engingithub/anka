@@ -16,6 +16,7 @@ use super::isa::*;
 use super::state::*;
 use std::sync::atomic::{AtomicU64, Ordering};
 mod heap;
+mod strings;
 pub(crate) use heap::HeapEventPermit;
 
 // Trusted execution-context identities are independent of physical CPU agents.
@@ -220,6 +221,9 @@ pub enum InterruptTurn {
 
 #[derive(Debug, Clone)]
 pub struct Anka64Core {
+    literal_scope: Option<super::scoped_pointers::Scope>,
+    literal_pointers: Vec<super::scoped_pointers::ScopedPointer>,
+    string_cursor: Option<super::scoped_pointers::ScopedPointer>,
     heap_owner: Option<super::scoped_pointers::heap::AllocationOwner>,
     next_event_id: u64,
     context_id: u64,
@@ -464,7 +468,30 @@ impl Anka64Core {
         let (_,code_offset)=self.checked_pointer_mapping(code_base,4)?;
         let fetch=self.make_request(object,code_offset,Width::Word,AccessKind::Fetch);
         if !matches!(fabric.authorize(&fetch),super::fabric::AuthResult::Authorized(_)) { return Err(fail()); }
-        if !fabric.protect_pointer_stack(stack_object,self.context_id,self.domain) { return Err(PointerMachineError::Frame(FrameError::Context)); }
+        if !fabric.can_protect_pointer_stack(stack_object,self.context_id,self.domain) { return Err(PointerMachineError::Frame(FrameError::Context)); }
+        // Literal contents and offsets are bound to this exact sealed image,
+        // not to addresses in application registers or to a later frame.
+        let mut registrations=Vec::new();
+        registrations.try_reserve_exact(program.literals.len()).map_err(|_|fail())?;
+        for literal in &program.literals {
+            let relative=(program.code.len() as u64).checked_add(literal.offset).ok_or_else(fail)?;
+            let address=code_base.checked_add(relative).ok_or_else(fail)?;
+            let at=offset.checked_add(relative).ok_or_else(fail)?;
+            let length=literal.bytes.len() as u64;
+            if self.checked_pointer_mapping(address,length)?!=(object,at) {return Err(fail());}
+            let phys=fabric.translate(object,at).ok_or_else(fail)?;
+            if phys.checked_add(length).is_none_or(|end|end>fabric.mem_size() as u64)
+                || fabric.read_physical(phys,length)!=literal.bytes {return Err(fail());}
+            let mut request=self.make_request(object,at,Width::Byte,AccessKind::Read);
+            request.length=length;registrations.push((request,address));
+        }
+        if !registrations.is_empty() {
+            let (scope,pointers)=fabric.issue_literal_scope(self.context_id,registrations)?;
+            self.literal_scope=Some(scope);self.literal_pointers=pointers;
+        }
+        // The complete image, scope capacity and stack binding were checked in
+        // this exclusive borrow. No failed admission leaves a stack claimed.
+        assert!(fabric.protect_pointer_stack(stack_object,self.context_id,self.domain));
         self.enable_protected_context()?;
         self.pointer_frames=Some(FrameState { program,context:self.context_id,domain:self.domain,
             code_object:object,code_generation:generation,code_offset:offset,code_base,stack_low,
@@ -518,6 +545,13 @@ impl Anka64Core {
     pub(crate) fn diagnostic_frame_usage(&self)->(usize,usize) {
         self.pointer_frames.as_ref().map_or((0,0),|s|
             (s.active.len(),s.active.iter().map(|f|f.locals.len()).sum()))
+    }
+
+    /// Snapshot existing protected metadata only; no issuance, memory access or
+    /// revalidation scan. Useful when a byte loop yields at the same trap site.
+    #[cfg(test)]
+    pub(crate) fn diagnostic_pointer_words(&self, start:u8)->Option<[u64;2]> {
+        self.captured_pointer(start).ok().flatten().map(|pointer|pointer.words())
     }
 
     #[cfg(test)]
@@ -642,6 +676,7 @@ impl Anka64Core {
     }
     /// Trusted death/unwind path also retires event-suspended allocations.
     pub(crate) fn retire_all_pointer_frames(&mut self,fabric:&mut Fabric) {
+        self.string_cursor=None;
         if let Some(mut state)=self.pointer_frames.take() {
             while let Some(frame)=state.active.pop() { let _=fabric.retire_pointer_frame(frame.scope,&frame.locals); }
         }
@@ -650,6 +685,10 @@ impl Anka64Core {
                 for frame in state.active.iter().rev() { let _=fabric.retire_pointer_frame(frame.scope,&frame.locals); }
             }
         }
+        if let Some(scope)=self.literal_scope.take() {
+            let _=fabric.retire_pointer_frame(scope,&self.literal_pointers);
+        }
+        self.literal_pointers.clear();
     }
     fn pointer_address(&self,fabric:&Fabric,start:u8,disp:i64,write:bool) -> Result<u64,PointerMachineError> {
         let pointer=self.authenticated_pointer(fabric,start)?.ok_or(PointerMachineError::MissingKind)?;
@@ -804,6 +843,9 @@ impl Anka64Core {
 
     pub fn new(agent: AgentId, domain: DomainId) -> Self {
         Self {
+            literal_scope: None,
+            literal_pointers: Vec::new(),
+            string_cursor: None,
             heap_owner: None,
             next_event_id: 1,
             r: [0; 16],
@@ -1524,6 +1566,7 @@ impl Anka64Core {
 #[cfg(test)]
 mod tests {
     mod division_remainder;
+    mod strings;
     use super::*;
     use super::super::fabric::Fabric;
 

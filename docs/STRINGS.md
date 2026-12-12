@@ -4,13 +4,18 @@
 developer confirmation. The reported full release library result was **2,339
 passed, zero failed, 25 ignored, 513.04s**. TC134 is the next work on that baseline.
 
-**Formal specification stage delivered.** The developer confirmed the initial
+**Formal stage, both string guest suites, compiler regressions and full release suite accepted.** The developer confirmed the initial
 113/113 foundation checks on the laptop. The [literal/library semantics](STRINGS_SEMANTICS.md)
 now add ten proof pairs covering decoding, lowering and 28 named functions.
 The combined delivery gate passed **536 positive witnesses and 536 explicit
-hostile disproofs**, plus 48 runner and six inventory tests. New compiler/library
-implementation and guest acceptance remain in this same PR. No Rust build/test
-was run here; laptop confirmation of the added semantic pairs is separate.
+hostile disproofs**, plus 48 runner and six inventory tests, on the laptop.
+The [runtime implementation](STRINGS_RUNTIME.md) adds both protected compiler
+paths and all 28 guest functions. Native diagnostics pass. No Rust build/test was
+run here. The sixth laptop run passes both complete guest suites, then fails
+P107 at the direct compiler's undersized registry. The seventh run accepts its
+configurable compiler profile and every remaining focused regression. The eighth
+run passes the full release suite: 2,364 passed, zero failed, 27 ignored, 586.26s.
+Runtime acceptance is complete; merge remains in this same PR.
 
 ## Scope and delivery
 
@@ -24,14 +29,14 @@ the implementation is ready.
 |---|---|---|
 | Existing foundation | Retain Phase 7 literal/UTF-8/output tests, read-only literal authority, linker geometry and protected byte access | Existing implementation; mapped in [CPU review](STRINGS_CPU_REVIEW.md) |
 | Representation and lifetime | Decoded literal/array layout, terminator capacity, overflow, authenticated views, lifetime and plain-byte boundaries | TC134-A/B formal checks passed on the laptop |
-| C literal integration | Escapes and diagnostics, adjacent tokens, embedded NUL/high bytes, C payload pointers, inferred/fixed arrays, `sizeof`/extent, read-only static literal storage, relocation and protected construction in both compiler paths | Decoder/lowering contracts passed; compiler implementation remains |
-| Length and comparison | `strlen`, `strnlen`, `strcmp`, `strncmp`; byte ordering and first-NUL versus full object extent | Semantic and access-binding contracts passed; implementation remains |
-| Copy and concatenation | `strcpy`, `strncpy`, `strcat`, `strncat`; exact return pointer, required capacity, padding, termination and overlap rules | Semantic and access-binding contracts passed; implementation remains |
-| Search and tokenization | `strchr`, `strrchr`, `strstr`, `strspn`, `strcspn`, `strpbrk`, `strtok`, `strtok_r`; interior-pointer provenance and per-instance tokenizer state | Semantic and access-binding contracts passed; implementation remains |
-| Byte memory | `memcpy`, `memmove`, `memset`, `memcmp`, `memchr`; include C23 `memccpy` and `memset_explicit` in the library coverage ledger | Byte/overlap contracts passed; implementation remains; protected cells excluded |
-| Owned strings | `strdup`, `strndup`; allocation failure, overflow and independent ownership | Content/allocation contracts passed; implementation remains |
-| Nano case-insensitive calls | `strcasecmp`, `strncasecmp`, `strcasestr` | C/POSIX byte-folding contract passed; broader locale support remains a nano dependency |
-| Acceptance | Native compiler checks, retained Phase 7 regressions, Stage-3/fixed point, protected ABI-2 guests, module/linking, cleanup/quota regressions and full laptop suite | Not run for new strings behavior |
+| C literal integration | Escapes and diagnostics, adjacent tokens, embedded NUL/high bytes, C payload pointers, inferred/fixed arrays, `sizeof`/extent, read-only static literal storage, relocation and protected construction in both compiler paths | Native diagnostics and focused Stage-3/ABI-2 guest acceptance passed |
+| Length and comparison | `strlen`, `strnlen`, `strcmp`, `strncmp`; byte ordering and first-NUL versus full object extent | Native diagnostics and focused Stage-3/ABI-2 guest acceptance passed |
+| Copy and concatenation | `strcpy`, `strncpy`, `strcat`, `strncat`; exact return pointer, required capacity, padding, termination and overlap rules | Native diagnostics and focused Stage-3/ABI-2 guest acceptance passed |
+| Search and tokenization | `strchr`, `strrchr`, `strstr`, `strspn`, `strcspn`, `strpbrk`, `strtok`, `strtok_r`; interior-pointer provenance and per-instance tokenizer state | Native diagnostics and focused Stage-3/ABI-2 guest acceptance passed |
+| Byte memory | `memcpy`, `memmove`, `memset`, `memcmp`, `memchr`; include C23 `memccpy` and `memset_explicit` in the library coverage ledger | Focused guest acceptance passed; protected-cell rejection and large-buffer coverage retained |
+| Owned strings | `strdup`, `strndup`; allocation failure, overflow and independent ownership | Protected malloc/free implementation passed focused guest acceptance |
+| Nano case-insensitive calls | `strcasecmp`, `strncasecmp`, `strcasestr` | C/POSIX byte-folding passed focused guest acceptance; broader locale support remains a nano dependency |
+| Acceptance | Native compiler checks, retained Phase 7 regressions, Stage-3/fixed point, protected ABI-2 guests, module/linking, cleanup/quota regressions and full laptop suite | Both guest suites pass in run six; compiler regressions pass in run seven; full release suite passes in run eight (2,364/0/27). Runtime acceptance complete; merge not recorded. |
 
 This is the named byte-string/memory scope, not a claim to implement all of libc.
 The [nano inventory](NANO_STRING_INVENTORY.md) separately tracks locale/error
@@ -139,11 +144,14 @@ python3 scripts/inventory-anka110-strings.py \
 
 Delivery validation used the supplied prebuilt Kleis 1.0.0/Z3 executable:
 536 positive checks, 536 explicit hostile disproofs and 54 Python checks passed.
-The foundation's earlier 113/113 laptop confirmation is recorded separately
-from the new packet. No compiler, CPU or runtime source was changed. The next
-internal task is the combined Stage-3/ABI-2 literal and library implementation,
-followed by guest/fixed-point, protection, cleanup/quota and laptop regression
-acceptance. Keep all work in the same strings PR.
+The developer subsequently confirmed the complete formal gate on the laptop.
+The runtime packet now includes compiler, linker, library and protected service
+changes. No CPU opcode was added. Focused guest acceptance now passes in both
+compiler paths, and the compiler regression continuation passes; see the
+[latest laptop record](STRINGS_RUNTIME.md#eighth-laptop-run-full-release-suite-accepted).
+The full release suite also passes. The complete focused gate can be repeated
+with `bash scripts/check-anka110-strings-runtime.sh --rust`. Keep all work
+in the same strings PR.
 
 ## References
 
@@ -157,3 +165,25 @@ acceptance. Keep all work in the same strings PR.
 - [WG14 DR 054](https://www.open-std.org/Jtc1/sc22/wg14/issues/c90/issue0054.html):
   zero-length library operations do not generally make invalid pointer arguments
   valid. Anka's explicit rejection policy is stated above.
+
+## Userspace modernization checkpoint
+
+Decision, 2026-12-09: keep compiler improvements moving without rewriting all
+userspace after each feature. Use new capabilities in new code and in code that
+already needs a substantive change. Adapt representative real programs for
+acceptance as each feature lands.
+
+The first broad userspace cleanup follows a coherent language checkpoint:
+strings, the core type model, structs/aggregates and globals/static storage work
+together, with a stable protected calling and storage ABI. That checkpoint does
+not require complete C or a running nano. Review readiness against the actual
+compiler and protected guest tests before scheduling the cleanup.
+
+Preserve bootstrap dependency order: a compiler must remain expressible in the
+subset supported by its preceding producer. Keep primitive regression fixtures
+when their low-level form is what the test exercises. Later cleanups follow
+concrete maintenance or usability gains, rather than every added C construct.
+
+The strings implementation, formal contracts and acceptance remain on one
+strings branch and one PR. Checkpoint commits on that branch are welcome; broad
+userspace modernization is a subsequent change after the checkpoint above.

@@ -1,5 +1,24 @@
 # Anka64 laptop performance baseline
 
+## TC134 Stage-3 diagnostic finding
+
+The strings execution log identifies repeated byte-service yields at `0x83c`.
+Its general development runner retains completed transactions, and protected
+heap accesses rescan that growing history. Stage-3 acceptance now uses the same
+existing bounded application realm as ABI-2, which collects terminal trace
+records between instructions. Privacy/authority checks and execution budgets
+remain in place. The next laptop run passed the retained-history regression and
+all 18 Stage-3 cases twice. The full probe now completes in 2.339s and 2.289s;
+the preceding run was interrupted with its first execution still incomplete
+after 140 seconds. These functional-run observations confirm the stall repair;
+they are not a controlled benchmark or full release-suite acceptance.
+
+For the exact phase timings, native address mapping, new retained-history
+regression and confirmed laptop results, see the
+[TC134 runtime record](docs/STRINGS_RUNTIME.md#latest-laptop-acceptance-stage-3-completed).
+When diagnosing future repeated PCs, record pointer offsets and retained trace
+size too: repeated syscall yields are not by themselves proof of an infinite loop.
+
 ## Current integration status (2026-12-05)
 
 HB117 laptop functional acceptance passed. Its connected hosted boot remains the next profiling boundary; no new timing measurement is claimed. CC2 image construction is offline and excluded from normal boot timing. Measure provider TLS/SQLite, hashing, guest download and execution separately; do not report regression-suite durations or modeled-peer tests as boot latency.

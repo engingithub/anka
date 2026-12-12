@@ -137,6 +137,37 @@ impl Fabric {
         Ok((scope, pointers))
     }
 
+    /// One process-lifetime scope, created before any automatic frame. Every
+    /// view is narrowed to one validated literal in an already sealed image.
+    pub(crate) fn issue_literal_scope(&mut self,owner:u64,
+        registrations:Vec<(MemoryRequest,u64)>) -> Result<(Scope,Vec<ScopedPointer>),E> {
+        if owner==0 || registrations.is_empty() || registrations.len()>4096 {
+            return Err(E::Pointer(PointerError::InvalidRange));
+        }
+        self.scoped_pointers.preflight_frame(registrations.len()).map_err(E::Pointer)?;
+        for (request,address) in &registrations {
+            if request.kind!=AccessKind::Read || request.context.privilege!=Privilege::User
+                || !self.agents.get(&request.context.agent).is_some_and(|a|
+                    a.domain==request.context.domain && matches!(a.kind,AgentKind::Cpu(_)))
+                || self.objects.get(&request.object).is_none_or(|o|o.state!=ObjectState::Sealed)
+                || address.checked_add(request.length).is_none()
+                || !self.file_buffer_has_no_pointer_cells(request.object,request.offset,request.length) {
+                return Err(E::Pointer(PointerError::Rights));
+            }
+            self.checked_local_backing(request,false)?;
+        }
+        let mut pointers=Vec::new();
+        pointers.try_reserve_exact(registrations.len()).map_err(|_|E::Pointer(PointerError::Exhausted))?;
+        let scope=self.scoped_pointers.enter_scope_for(owner).expect("literal scope preflight");
+        for (request,address) in registrations {
+            let backing=self.checked_local_backing(&request,false).expect("literal backing preflight");
+            let p=self.scoped_pointers.register(scope,request.context.domain.0,address,request.length,false)
+                .expect("literal slot preflight");
+            self.scoped_pointers.bind_backing(p,backing);pointers.push(p);
+        }
+        Ok((scope,pointers))
+    }
+
     fn preflight_local_frame_exclusion(
         &self,
         frame: &MemoryRequest,

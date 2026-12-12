@@ -29,6 +29,8 @@ pub mod source_bundle;
 pub mod cc2_fixed_point;
 pub mod userspace_rebuild;
 pub mod dev_runner;
+#[cfg(test)]
+mod execution_debug;
 pub mod dev_monitor;
 pub mod desc;
 pub mod isa;

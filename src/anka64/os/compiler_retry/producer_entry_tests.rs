@@ -100,7 +100,7 @@ fn p108_producer_entry_old_fixture_exhausts_before_any_frame_write() {
 }
 
 #[test]
-fn p108_producer_entry_application_profile_runs_nested_frames_and_preserves_arguments() {
+fn p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments() {
     let (image, stop) = probe();
     let (mut k, key) = machine(&image);
     let attempt = k.load_compiler_request(key, budget(b"x", 4096), b"x").unwrap();

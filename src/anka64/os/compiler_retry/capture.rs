@@ -159,6 +159,9 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
     let start = usize::try_from(word(bytes, 56)?).ok()?;
     let size = usize::try_from(word(bytes, 64)?).ok()?;
     let metadata = bytes.get(start..start.checked_add(size)?)?;
+    let version = word(metadata, 8)?;
+    if word(metadata, 0)? != 1345400887 || !matches!(version, 2 | 3)
+        || word(metadata, 16)? != code { return None; }
     let count = word(metadata, 24)?;
     if count == 0 || count > 4096 { return None; }
     let mut cursor = 32usize;
@@ -172,6 +175,22 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
         if locals > 4096 { return None; }
         cursor = cursor.checked_add(32)?.checked_add(usize::try_from(locals).ok()?.checked_mul(32)?)?;
         if cursor > metadata.len() { return None; }
+    }
+    // Version 3 appends a bounded literal pool after the frame records. The
+    // full validator below still checks sites, instruction bindings, NULs and
+    // padding. Preflight must consume this tail without allocating or treating
+    // literal bytes as more frame records. Version 2 permits no such tail.
+    if version == 3 {
+        let literals = word(metadata, cursor)?;
+        if literals == 0 || literals > 4096 { return None; }
+        cursor = cursor.checked_add(8)?;
+        for _ in 0..literals {
+            let length = word(metadata, cursor.checked_add(8)?)?;
+            if length == 0 || length > 65535 { return None; }
+            let padded = usize::try_from(length).ok()?.checked_add(7)? & !7;
+            cursor = cursor.checked_add(16)?.checked_add(padded)?;
+            if cursor > metadata.len() { return None; }
+        }
     }
     if cursor != metadata.len() { return None; }
     Some(())

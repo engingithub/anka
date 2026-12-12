@@ -148,7 +148,18 @@ The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main
 is confirmed. [TC134 strings](STRINGS.md) is one integrated PR. Its foundation
 113/113 checks are laptop confirmed. The [literal/library contracts](STRINGS_SEMANTICS.md)
 now cover decoding/lowering and 28 named functions; all 536 positive / 536 hostile
-checks passed in delivery. Continue with the combined compiler/library
-implementation and guest acceptance, using [nano's actual calls](NANO_STRING_INVENTORY.md). Preserve [the existing tests and CPU review](STRINGS_CPU_REVIEW.md)
+checks passed and were confirmed on the laptop. The combined
+[compiler/library implementation](STRINGS_RUNTIME.md) and native checks are now
+supplied. Both focused guest suites are now accepted: ABI-2 in the fifth run,
+then all 18 Stage-3 cases twice, with 23 small Rust checks and 14 watchdog tests.
+The repeated-byte-write slowdown was resolved by selecting the existing bounded
+application runner. The sixth run repeats both guest suites successfully; the
+seventh accepts the direct compiler's configurable registry repair and completes
+P107, C5, TC133 and TC126. The eighth run passes the full release suite:
+2,364 passed, zero failed, 27 ignored, 586.26s. Runtime acceptance is complete;
+commit/push and review the single strings PR next. Merge has not been recorded.
+[The acceptance ledger](STRINGS_RUNTIME.md#eighth-laptop-run-full-release-suite-accepted)
+keeps the evidence and repeat commands. Continue toward
+[nano's actual calls](NANO_STRING_INVENTORY.md). Preserve [the existing tests and CPU review](STRINGS_CPU_REVIEW.md)
 and the [Apple-first rule](../DESIGN_NOTES.md#apple-first-operation-review).
 The HTTP-terminal direction is unchanged.

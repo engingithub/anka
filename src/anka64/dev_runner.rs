@@ -76,6 +76,11 @@ pub struct DevelopmentRunConfig {
     pub child_stack_size: u64,
     pub quantum: usize,
     pub max_rounds: usize,
+    /// Operator-selected ceiling on quantum * max_rounds. Syscalls end a
+    /// scheduling turn early, so rounds and instructions are distinct limits.
+    pub dispatch_limit: usize,
+    /// Separate finite ceiling for network wait/poll dispatch.
+    pub socket_dispatch_limit: usize,
 }
 
 impl Default for DevelopmentRunConfig {
@@ -84,11 +89,15 @@ impl Default for DevelopmentRunConfig {
             virtual_limit: 0x20_0000,
             supervisor_stack_size: 0x4000,
             child_stack_size: 0x4000,
-            quantum: 200_000,
-            max_rounds: 10_000,
+            quantum: 50_000,
+            max_rounds: 40_000,
+            dispatch_limit: 2_000_000_000,
+            socket_dispatch_limit: 2_000_000,
         }
     }
 }
+
+mod run_config;
 
 /// Observable result of one development-shell `run` operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -110,6 +119,9 @@ pub struct DevelopmentRunReport {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum DevelopmentRunError {
+    #[cfg(test)]
+    ExecutionDiagnostic(String),
+    InvalidRunConfiguration(String),
     DeveloperExecutionAuthorityRequired,
     DeveloperInputAuthorityRequired,
     InputTooLarge,
@@ -174,7 +186,8 @@ pub fn run_registered_artifact(
         fabric,
         placement,
         selector,
-        DevelopmentRunConfig::default(),
+        DevelopmentRunConfig::from_environment()
+            .map_err(DevelopmentRunError::InvalidRunConfiguration)?,
     )
 }
 
@@ -211,7 +224,8 @@ pub(crate) fn run_c_application_with_directories(registry:&DevelopmentArtifactRe
     authority:Option<&DeveloperExecutionAuthority>,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
     binding:super::os::guest_directories::Binding)->Result<DevelopmentRunReport,DevelopmentRunError>{
     let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
-    let config=DevelopmentRunConfig::default();let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
+    let config=DevelopmentRunConfig::from_environment().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
+    let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
     execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::Directory(binding)))
 }
 
@@ -220,7 +234,7 @@ pub(crate) fn run_c_application_with_files(registry:&DevelopmentArtifactRegistry
     authority:Option<&DeveloperExecutionAuthority>,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
     binding:super::os::guest_files::Binding)->Result<DevelopmentRunReport,DevelopmentRunError> {
     let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
-    let config=DevelopmentRunConfig::default();
+    let config=DevelopmentRunConfig::from_environment().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
     let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
     execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::File(binding)))
 }
@@ -282,7 +296,8 @@ pub fn run_registered_artifact_with_input(
     let authority = authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
     input_authority.ok_or(DevelopmentRunError::DeveloperInputAuthorityRequired)?;
     if input.len() > super::os::MAX_PROCESS_INPUT { return Err(DevelopmentRunError::InputTooLarge); }
-    let config = DevelopmentRunConfig::default();
+    let config = DevelopmentRunConfig::from_environment()
+        .map_err(DevelopmentRunError::InvalidRunConfiguration)?;
     let prepared = prepare_run(registry, authority, fabric, placement, selector, config)?;
     execute_prepared_run(fabric, placement, prepared, config, Some(input), false, false)
 }
@@ -356,6 +371,7 @@ fn prepare_run(
 fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric,
     placement:&mut PhysicalPlacementManager,selector:&str,config:DevelopmentRunConfig)
     ->Result<PreparedRun,DevelopmentRunError> {
+    config.dispatch_budget().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
     let artifact = resolve_artifact(registry, fabric, selector)?.clone();
     validate_artifact_geometry(fabric, placement, &artifact)?;
 
@@ -625,6 +641,20 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         kernel_phys_base,
     } = prepared;
 
+    #[cfg(test)]
+    let mut debug = match super::execution_debug::ExecutionDebug::new("application") {
+        Ok(debug) => debug,
+        Err(error) => {
+            teardown_sealed_transient(fabric, placement, control_obj);
+            teardown_sealed_transient(fabric, placement, supervisor_obj);
+            return Err(DevelopmentRunError::ExecutionDiagnostic(error));
+        }
+    };
+    // Keep timeout errors on the ordinary failure/teardown path. In particular,
+    // never return with the caller's Fabric still replaced by the placeholder.
+    #[cfg(test)]
+    let mut debug_error = None;
+
     // Kernel owns Fabric while guest code executes.  A tiny placeholder keeps
     // the caller's borrow valid; `Kernel::into_fabric` restores the same machine
     // state after transient supervisor teardown.
@@ -703,7 +733,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         } else { true };
         let attached = if !admitted { false } else if outbound {
             let run=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||target.is_some_and(|key|select.take().unwrap().run(&mut kernel,key,
-                config.quantum.saturating_mul(config.max_rounds).saturating_sub(input_rounds).min(2_000_000))
+                config.quantum.saturating_mul(config.max_rounds).saturating_sub(input_rounds).min(config.socket_dispatch_limit))
                 .map_err(|e|eprintln!("guest Select: {e}")).is_ok())));
             match run {Ok(attached)=>attached,Err(payload)=>{
                 // The Select stack has unwound: no driver/DMA borrower remains.
@@ -735,14 +765,21 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     if bounded && !outbound {
         // Preserve a finite aggregate dispatch ceiling. Every scheduler round
         // includes ordinary wake/wait/cleanup; no device can outlive the realm.
-        let rounds=config.quantum.checked_mul(config.max_rounds)
-            .ok_or(DevelopmentRunError::ResourceEnvelope)?;
-        // Stream exchanges cannot spend the general runner's entire two-billion
-        // step ceiling spinning on an empty socket.
-        let rounds=if bridge.is_some(){rounds.min(2_000_000)}else{rounds};
-        for _ in input_rounds..rounds {
+        let rounds=config.dispatch_budget()
+            .map_err(DevelopmentRunError::InvalidRunConfiguration)?;
+        // Network waits have a separate operator-selected finite ceiling.
+        let rounds=if bridge.is_some(){rounds.min(config.socket_dispatch_limit)}else{rounds};
+        for _round in input_rounds..rounds {
             if kernel.processes[0].exited() {break;}
             kernel.run(1,1);
+            #[cfg(test)]
+            if _round % 1024 == 0 {
+                if let Err(error) = debug.check(&kernel, _round + 1, ||
+                    format!("quantum=1 round_limit={rounds}")) {
+                    debug_error = Some(error);
+                    break;
+                }
+            }
             if let Some(b)=bridge.as_mut() {
                 if b.after_round(&mut kernel).is_err() {
                     kernel.finish_process(0,ProcessResult::ProtectionFault);
@@ -750,9 +787,30 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
                 }
             }
         }
-    } else if !outbound {kernel.run(config.quantum, config.max_rounds);}
+    } else if !outbound {
+        #[cfg(not(test))]
+        kernel.run(config.quantum, config.max_rounds);
+        #[cfg(test)]
+        if debug.enabled() {
+            for round in 0..config.max_rounds {
+                if kernel.processes.first().is_none_or(|p| p.exited()) { break; }
+                kernel.run(config.quantum, 1);
+                if let Err(error) = debug.check(&kernel, round + 1, ||
+                    format!("quantum={} round_limit={}", config.quantum, config.max_rounds)) {
+                    debug_error = Some(error);
+                    break;
+                }
+            }
+        } else { kernel.run(config.quantum, config.max_rounds); }
+    }
 
-    if kernel.processes.is_empty() || !kernel.processes[0].exited() {
+    #[cfg(test)]
+    let debug_failed = debug_error.is_some();
+    #[cfg(not(test))]
+    let debug_failed = false;
+    if debug_failed || kernel.processes.is_empty() || !kernel.processes[0].exited() {
+        eprintln!("development run did not exit: quantum={}, max_rounds={}, dispatch_limit={}",
+            config.quantum,config.max_rounds,config.dispatch_limit);
         if !kernel.processes.is_empty() {
             kernel.finish_process(0, ProcessResult::ProtectionFault);
             kernel.reclaim_process(0);
@@ -761,6 +819,8 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         teardown_sealed_transient(&mut kernel.fabric, placement, control_obj);
         teardown_sealed_transient(&mut kernel.fabric, placement, supervisor_obj);
         *fabric = kernel.into_fabric();
+        #[cfg(test)]
+        if let Some(error) = debug_error { return Err(DevelopmentRunError::ExecutionDiagnostic(error)); }
         return Err(DevelopmentRunError::SupervisorDidNotExit);
     }
 
@@ -950,6 +1010,35 @@ mod tests {
     };
     use std::fs;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn tc134_run_config_handles_many_traps_without_more_total_dispatch() {
+        use crate::anka64::{isa::{Asm64,Cond,R0,R1,R4},os::SYS_YIELD};
+        let mut a=Asm64::new();a.movi(R4,15000);
+        let again=a.here();a.movi(R0,SYS_YIELD as i32);a.trap(0);
+        a.subi(R4,R4,1);a.cmpi(R4,0);
+        // Anka branches are relative to this instruction, not the next one.
+        // Target the yield; targeting word zero would reset the loop counter.
+        a.bcc(Cond::Ne,again-a.here());
+        a.movi(R1,42);a.movi(R0,SYS_EXIT as i32);a.trap(0);
+        let path=temp_bytecode("string-trap-budget",0);fs::write(&path,a.to_bytes()).unwrap();
+        let ingress=DeveloperIngressAuthority::provision();
+        let execution=DeveloperExecutionAuthority::provision();
+        let selected=DevelopmentRunConfig::parse(include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/config/application-run.conf"))).unwrap();
+        let legacy=DevelopmentRunConfig {quantum:200_000,max_rounds:10_000,..DevelopmentRunConfig::default()};
+        assert_eq!(selected.dispatch_budget(),legacy.dispatch_budget());
+        for config in [legacy,selected] {
+            let mut fabric=Fabric::new(0x400000);
+            let mut placement=PhysicalPlacementManager::new(0x10000,0x80000).unwrap();
+            let mut loader=DevelopmentArtifactLoader::new(DevelopmentMode::Development);
+            loader.import_bytecode_file(Some(&ingress),&mut fabric,&mut placement,"traps",&path).unwrap();
+            let result=run_registered_artifact_with_config(loader.registry(),Some(&execution),
+                &mut fabric,&mut placement,"traps",config);
+            if config==selected {assert_eq!(result.unwrap().child_result,ProcessResult::Exited(42));}
+            else {assert_eq!(result,Err(DevelopmentRunError::SupervisorDidNotExit));}
+        }
+        fs::remove_file(path).unwrap();
+    }
 
     fn temp_bytecode(tag: &str, exit_code: u64) -> std::path::PathBuf {
         let mut asm = crate::anka64::isa::Asm64::new();

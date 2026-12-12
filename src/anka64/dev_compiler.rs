@@ -36,9 +36,16 @@ const COMPILER_VIRTUAL_LIMIT: u64 = 0x1000000;
 /// Bounded capacity policy for the extended bootstrap, independent of code
 /// placement. Both processes reserve their suffixes from the actual sizes.
 pub(crate) const DEVELOPMENT_COMPILER_OUTPUT_SIZE: u64 = 0x40000;
+/// TC134 self-compilation exceeds the application module bound. Construction
+/// selects this reservation before execution; it never retries after exhaustion.
+/// Application output/profile admission remains DEVELOPMENT_COMPILER_OUTPUT_SIZE.
+pub(crate) const BOOTSTRAP_COMPILER_OUTPUT_SIZE: u64 = 0x80000;
 pub(crate) const DEVELOPMENT_COMPILER_SOURCE_SIZE:u64=0x10000;
+pub(crate) const BOOTSTRAP_PRODUCER_SOURCE_SIZE:u64=0x20000;
 const _: () = assert!(DEVELOPMENT_COMPILER_OUTPUT_SIZE >= OUTPUT_SIZE as u64);
 const _: () = assert!(DEVELOPMENT_COMPILER_OUTPUT_SIZE % PLACEMENT_PAGE_SIZE == 0);
+const _: () = assert!(BOOTSTRAP_COMPILER_OUTPUT_SIZE >= DEVELOPMENT_COMPILER_OUTPUT_SIZE);
+const _: () = assert!(BOOTSTRAP_COMPILER_OUTPUT_SIZE % PLACEMENT_PAGE_SIZE == 0);
 // Stage-3 bootstrap language-profile control word, checked by q47/q50.
 // It changes parsing admission only; Fabric still authorizes every word access.
 const WS_AC2_BOOTSTRAP_WORD_DEREF: u64 = 68480;
@@ -72,6 +79,8 @@ pub struct CompiledCImage {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum DevelopmentCompileError {
+    #[cfg(test)]
+    ExecutionDiagnostic(String),
     InvalidBootstrapTables,
     EmptyCompilerImage,
     CompilerImageTooLarge,
@@ -120,7 +129,7 @@ pub fn compile_c_with_extended_ccb(
         ccb_image,
         false,
         source,
-        DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+        BOOTSTRAP_COMPILER_OUTPUT_SIZE,
     )
 }
 
@@ -193,7 +202,7 @@ pub(crate) fn compile_bootstrap_aom_stage3(
     _authority: &super::dev_runner::DeveloperExecutionAuthority,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
     let raw = compile_c_with_geometry(compiler_image, false, source,
-        DEVELOPMENT_COMPILER_OUTPUT_SIZE, None, 1)?;
+        BOOTSTRAP_COMPILER_OUTPUT_SIZE, None, 1)?;
     Ok(CompiledAomModule { bytes: raw.bytes,
         process_slots_observed: raw.process_slots_observed })
 }
@@ -221,7 +230,7 @@ pub fn bootstrap_extended_ccb() -> Result<Vec<u8>, DevelopmentCompileError> {
         &cca_image,
         true,
         source.as_bytes(),
-        DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+        BOOTSTRAP_COMPILER_OUTPUT_SIZE,
     )?;
     if ccb.lit_start != 0 {
         return Err(DevelopmentCompileError::BootstrappedCompilerHasLiterals);
@@ -237,7 +246,8 @@ pub(crate) fn compile_bootstrap_aom_with_linked_compiler(
     source: &[u8],
     _authority: &super::dev_runner::DeveloperExecutionAuthority,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
-    compile_linked_aom(image, source, 1)
+    compile_linked_aom_with_capacity(image, source, 1, BOOTSTRAP_COMPILER_OUTPUT_SIZE,
+        DEVELOPMENT_COMPILER_SOURCE_SIZE)
 }
 
 /// Ordinary applications never receive the compiler's raw word-address exception.
@@ -262,18 +272,22 @@ pub(crate) fn compile_protected_producer_aom(
     image: &super::ankald::AnkaldLinkedImage, source: &[u8],
     _authority: &super::dev_runner::DeveloperExecutionAuthority,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
-    compile_linked_aom_with_capacity(image, source, 2, 0x100000)
+    // TC134 needs 1.5 MiB while frame records and final metadata coexist.
+    // Published producer modules retain their existing 1 MiB acceptance limit.
+    compile_linked_aom_with_capacity(image, source, 2, 0x180000,
+        BOOTSTRAP_PRODUCER_SOURCE_SIZE)
 }
 
 fn compile_linked_aom(
     image: &super::ankald::AnkaldLinkedImage, source: &[u8], profile: u64,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
-    compile_linked_aom_with_capacity(image, source, profile, DEVELOPMENT_COMPILER_OUTPUT_SIZE)
+    compile_linked_aom_with_capacity(image, source, profile, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+        DEVELOPMENT_COMPILER_SOURCE_SIZE)
 }
 
 fn compile_linked_aom_with_capacity(
     image: &super::ankald::AnkaldLinkedImage, source: &[u8], profile: u64,
-    capacity: u64,
+    capacity: u64, source_limit: u64,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
     if image.code_size == 0 || image.code_size > image.bytes.len() as u64
         || image.entry >= image.code_size || image.entry % 8 != 0
@@ -282,8 +296,8 @@ fn compile_linked_aom_with_capacity(
     {
         return Err(DevelopmentCompileError::InvalidOutputGeometry);
     }
-    let raw = compile_c_with_geometry(&image.bytes, false, source,
-        capacity, Some(image), profile)?;
+    let raw = run_compiler_with_source_limit(&image.bytes, false, source,
+        capacity, Some(image), profile, false, BootstrapTables::compiler(), source_limit)?.image;
     Ok(CompiledAomModule { bytes: raw.bytes,
         process_slots_observed: raw.process_slots_observed })
 }
@@ -345,13 +359,29 @@ fn run_compiler_with_tables(compiler_image: &[u8], seed_at_zero: bool, source: &
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables)
     -> Result<CompilerRun, DevelopmentCompileError> {
+    run_compiler_with_source_limit(compiler_image, seed_at_zero, source, output_limit,
+        linked, compiler_profile, strict_adapter, tables, DEVELOPMENT_COMPILER_SOURCE_SIZE)
+}
+
+// Only the trusted ABI-2 construction entry selects the larger input limit.
+// The ordinary application transport and immutable adapter profile stay fixed.
+fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+    output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
+    compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables, source_limit: u64)
+    -> Result<CompilerRun, DevelopmentCompileError> {
+    #[cfg(test)]
+    let mut debug = super::execution_debug::ExecutionDebug::new("compile")
+        .map_err(DevelopmentCompileError::ExecutionDiagnostic)?;
     if compiler_image.is_empty() {
         return Err(DevelopmentCompileError::EmptyCompilerImage);
     }
-    if compiler_image.len() > DEVELOPMENT_COMPILER_OUTPUT_SIZE as usize {
+    if compiler_image.len() > BOOTSTRAP_COMPILER_OUTPUT_SIZE as usize {
         return Err(DevelopmentCompileError::CompilerImageTooLarge);
     }
-    if source.len().saturating_add(8) > DEVELOPMENT_COMPILER_SOURCE_SIZE as usize || (seed_at_zero && source.len().saturating_add(8) > SOURCE_SIZE as usize) {
+    if !matches!(source_limit, DEVELOPMENT_COMPILER_SOURCE_SIZE | BOOTSTRAP_PRODUCER_SOURCE_SIZE)
+        || (strict_adapter && source_limit != DEVELOPMENT_COMPILER_SOURCE_SIZE)
+        || source.len().saturating_add(8) > source_limit as usize
+        || (seed_at_zero && source.len().saturating_add(8) > SOURCE_SIZE as usize) {
         return Err(DevelopmentCompileError::SourceTooLarge);
     }
     if output_limit < OUTPUT_SIZE as u64
@@ -631,8 +661,16 @@ fn run_compiler_with_tables(compiler_image: &[u8], seed_at_zero: bool, source: &
     };
     // Compiler machines have no devices or asynchronous transaction handles.
     // Bound retained diagnostic history without changing transaction execution.
-    for _ in 0..COMPILER_MAX_ROUNDS {
+    for _round in 0..COMPILER_MAX_ROUNDS {
         kernel.run(COMPILER_QUANTUM,1);
+        #[cfg(test)]
+        debug.check(&kernel, _round + 1, || {
+            let word = |offset: u64| u64::from_le_bytes(kernel.fabric
+                .read_physical(workspace_phys + offset, 8).try_into().unwrap());
+            format!("quantum={} source_cursor={}/{} output_cursor={}/{} functions={} error={}",
+                COMPILER_QUANTUM, word(0), source.len(), word((WS_OUT_POS - LAYOUT_WS) as u64),
+                output_limit, word((WS_FUNC_COUNT - LAYOUT_WS) as u64), word(0x18))
+        }).map_err(DevelopmentCompileError::ExecutionDiagnostic)?;
         if strict_adapter && !kernel.fabric.compiler_trace_safe(output_obj) {
             return Err(DevelopmentCompileError::CompileCommandExecutedOutput);
         }
@@ -862,6 +900,36 @@ fn compiler_virtual_layout_with_tables(compiler_len:usize,seed_at_zero:bool,outp
 #[cfg(test)]
 mod virtual_layout_tests {
     use super::*;
+    #[test]
+    fn tc134_producer_input_limit_preserves_application_admission() {
+        let source = vec![b' '; DEVELOPMENT_COMPILER_SOURCE_SIZE as usize];
+        for strict in [false, true] {
+            assert!(matches!(run_compiler(&[0; 8], false, &source,
+                DEVELOPMENT_COMPILER_OUTPUT_SIZE, None, 2, strict),
+                Err(DevelopmentCompileError::SourceTooLarge)));
+        }
+        assert!(super::super::compiler_adapter::producer::SOURCE.len() + 8
+            <= BOOTSTRAP_PRODUCER_SOURCE_SIZE as usize);
+    }
+
+    #[test]
+    fn tc134_bootstrap_exhaustion_is_rejection_and_construction_capacity_fits() {
+        let source = include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
+            "/userspace/system/compiler/ankacc2_stage3.c"));
+        let ccb = bootstrap_extended_ccb().expect("CC_B construction");
+        let seed = compile_c_with_extended_ccb(&ccb, source).expect("CC_B builds Stage-3");
+        assert!(matches!(compile_c_with_geometry(&seed.bytes, false, source,
+            DEVELOPMENT_COMPILER_OUTPUT_SIZE, None, 1),
+            Err(DevelopmentCompileError::CompilerRejected(8))),
+            "an exhausted output must reject without faulting on read-only source");
+        let authority = super::super::dev_runner::DeveloperExecutionAuthority::provision();
+        let module = compile_bootstrap_aom_stage3(&seed.bytes, source, &authority)
+            .expect("the explicit construction reservation fits exact self-source");
+        assert!(module.bytes.len() > DEVELOPMENT_COMPILER_OUTPUT_SIZE as usize);
+        assert!(module.bytes.len() <= BOOTSTRAP_COMPILER_OUTPUT_SIZE as usize);
+        assert_eq!(module.process_slots_observed, 2);
+    }
+
     #[test]
     fn adapter_rejects_fetch_of_its_own_sealed_output_without_a_child() {
         use super::super::isa::{Asm64, R0, R1, R2};

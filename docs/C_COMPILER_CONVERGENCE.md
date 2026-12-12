@@ -28,8 +28,13 @@ The first task's 113/113 Kleis foundation checks are laptop confirmed. The
 [literal/library contracts](STRINGS_SEMANTICS.md) extend the delivery gate to
 536 positive / 536 hostile checks and cover the named 28-function scope.
 The [nano dependency inventory](NANO_STRING_INVENTORY.md) remains the target;
-compiler/library runtime implementation remains. The earlier length-based text literals and their guest tests remain implemented evidence;
-the current protected compiler profiles lack their string token path. See the
+both complete string guest suites passed in the sixth laptop run. Its later
+P107 registry failure is repaired and accepted in the seventh run, which also
+passes C5, TC133 and TC126. The eighth run passes the full release library suite
+(2,364 passed, zero failed, 27 ignored; 586.26s), completing runtime acceptance.
+Merge is not yet recorded. The
+earlier length-based text literals and their guest tests remain implemented evidence;
+TC134 adds their ordinary C token path and protected payload views. See the
 [implementation inventory and CPU comparison](STRINGS_CPU_REVIEW.md). Apply the
 [Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review) before
 choosing CPU-facing mechanisms.
@@ -105,7 +110,7 @@ traceable requirements during the first milestone.
 
 | ID | Area | Current evidence and gap | Required next work |
 |---|---|---|---|
-| CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Phase 7 has length-based UTF-8 literals and tests, but Stage-3/ABI-2 lack a string token path. Complete C translation phases, escapes, character sets, literals and diagnostics remain incomplete. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
+| CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Phase 7 retains its length-based UTF-8 profile; TC134 ordinary C literals, escapes and diagnostics passed focused guest acceptance in protected Stage-3 and ABI-2. Full translation phases and broader character/type profiles remain incomplete. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
 | CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted exact-member bundle inclusion exists; angle includes and header search paths are not implemented. | Token-based expansion/rescan, predefined macros, both include forms and configurable header search within authorized bundles/directories; bounded work and precise dependencies. |
 | CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
 | CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
@@ -318,6 +323,6 @@ DR132 formal acceptance also passed. [Directory runtime](DIRECTORIES_RUNTIME.md)
 now supplies protected guest tree operations using the existing file intrinsics;
 no compiler changes are required. The actual directory lifecycle source and
 unchanged cat/wc pass both protected compiler adapters. The complete focused
-Rust/guest laptop gate passed; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). String literals are still unsupported, so witness names use initialized
+Rust/guest laptop gate passed; see [evidence](ACCEPTANCE.md#directories-runtime-accepted). Those directory witnesses predate TC134 literal support and retain initialized
 byte arrays. TC133 is accepted and merged after focused and full regression;
 decimal-formatter simplification remains a separate follow-up.
