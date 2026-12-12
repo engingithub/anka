@@ -1,0 +1,106 @@
+// TC135 copy: each assertion must be explicitly DISPROVED.
+import "anka110_structures_copy_core.kleis"
+
+example "both members copied with reserved work" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),cf_u(8))))
+}
+
+example "copy is shallow and preserves pointer identity" {
+    assert(¬(sg_at(sg_image(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),cf_u(1))=SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))))
+}
+
+example "source snapshot remains unchanged" {
+    assert(¬sg_equal(sg_image(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())),SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),cf_u(2)))
+}
+
+example "incompatible type leaves destination intact" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "missing source read leaves destination intact" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "const or missing destination write leaves destination intact" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "partial overlap leaves destination intact" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "lost custody leaves destination intact" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "cost 0 fails without mutation" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "cost 11 fails without mutation" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(11),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "cost 18446744073709551615 fails without mutation" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_max(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "bad later member cannot partially copy first" {
+    assert(¬(sg_assign(SGTwo(SGScalar(cf_id(41)),SGScalar(cf_id(17))),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "indeterminate member prevents typed read" {
+    assert(¬(sg_assign(SGTwo(SGUnset,SGNull),SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGCopy(SGTwo(SGScalar(cf_id(7)),SGNull),cf_u(10))))
+}
+
+example "self assignment retains value" {
+    assert(¬(sg_image(sg_assign(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGCopy(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),cf_u(10)),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))=SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)))))
+}
+
+example "plain byte library cannot copy protected aggregate" {
+    assert(¬(¬sg_plain_aggregate(SGTwoKinds(SGPlain,SGProtected),cf_u(2))))
+}
+
+example "plain aggregate has no protected leaf" {
+    assert(¬(sg_plain_aggregate(SGTwoKinds(SGPlain,SGPlain),cf_u(2))))
+}
+
+example "decoder cannot forge protected field" {
+    assert(¬(∀ bits : BitVec(256) . ¬sg_fits(SGProtected,sg_decode(bits))))
+}
+
+example "exact self" {
+    assert(¬(sg_copy_ranges(cf_yes(),cf_u(0),cf_u(0),cf_u(32),cf_u(64))))
+}
+
+example "disjoint adjacent" {
+    assert(¬(sg_copy_ranges(cf_yes(),cf_u(0),cf_u(32),cf_u(32),cf_u(64))))
+}
+
+example "partial forward" {
+    assert(¬(¬sg_copy_ranges(cf_yes(),cf_u(0),cf_u(16),cf_u(32),cf_u(64))))
+}
+
+example "partial backward" {
+    assert(¬(¬sg_copy_ranges(cf_yes(),cf_u(16),cf_u(0),cf_u(32),cf_u(64))))
+}
+
+example "different backing" {
+    assert(¬(sg_copy_ranges(cf_no(),cf_u(0),cf_u(16),cf_u(32),cf_u(64))))
+}
+
+example "out of extent" {
+    assert(¬(¬sg_copy_ranges(cf_no(),cf_u(0),cf_u(48),cf_u(32),cf_u(64))))
+}
+
+example "empty object" {
+    assert(¬(¬sg_copy_ranges(cf_yes(),cf_u(0),cf_u(0),cf_u(0),cf_u(64))))
+}
+
+example "overflow" {
+    assert(¬(¬sg_copy_ranges(cf_yes(),bvadd(bvshl(cf_u(1),cf_u(63)),cf_u(9223372036854775804)),cf_u(0),cf_u(8),cf_max())))
+}
+
+example "denial is whole-state atomic" {
+    assert(¬(∀ src : SGImage . ∀ dst : SGCopy . ∀ kinds : SGKinds . ∀ n : BitVec64 . sg_assign(src,dst,kinds,n,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=dst))
+}

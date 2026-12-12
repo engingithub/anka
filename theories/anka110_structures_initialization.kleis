@@ -1,0 +1,102 @@
+// TC135 initialization: positive semantic witnesses and quantified laws.
+import "anka110_structures_initialization_core.kleis"
+
+example "omitted plain leaf is zero" {
+    assert(sg_initial(SGPlain,cf_no(),SGUnset,cf_no())=SGScalar(cf_id(0)))
+}
+
+example "omitted pointer is typed null" {
+    assert(sg_initial(SGProtected,cf_no(),SGUnset,cf_no())=SGNull)
+}
+
+example "automatic without initializer is indeterminate" {
+    assert(sg_initial(SGProtected,cf_no(),SGNull,cf_yes())=SGUnset)
+}
+
+example "explicit pointer retains identity" {
+    assert(sg_initial(SGProtected,cf_yes(),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)),cf_no())=SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)))
+}
+
+example "scalar" {
+    assert(sg_fits(SGPlain,SGScalar(cf_id(41))))
+}
+
+example "null" {
+    assert(sg_fits(SGProtected,SGNull))
+}
+
+example "protected pointer" {
+    assert(sg_fits(SGProtected,SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))))
+}
+
+example "zero bits into pointer" {
+    assert(¬sg_fits(SGProtected,SGScalar(cf_id(0))))
+}
+
+example "pointer into bytes" {
+    assert(¬sg_fits(SGPlain,SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))))
+}
+
+example "forged wrapped bytes" {
+    assert(¬sg_fits(SGProtected,SGPointer(CPBytes(cf_id(17)),cf_u(6))))
+}
+
+example "unset read" {
+    assert(¬sg_fits(SGPlain,SGUnset))
+}
+
+example "partial brace initialization" {
+    assert(sg_initialize(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwo(SGScalar(cf_id(41)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(1),cf_u(2),cf_yes()))
+}
+
+example "full initializer preserves pointer" {
+    assert(sg_initialize(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes()))
+}
+
+example "omitted pointer cannot retain old pointer" {
+    assert(¬sg_initialize(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwoKinds(SGPlain,SGProtected),cf_u(1),cf_u(2),cf_yes()))
+}
+
+example "excess initializers rejected" {
+    assert(¬sg_initialize(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwoKinds(SGPlain,SGProtected),cf_u(3),cf_u(2),cf_yes()))
+}
+
+example "unvalidated plan rejected" {
+    assert(¬sg_initialize(SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_no()))
+}
+
+example "designated second member keeps first" {
+    assert(sg_override(SGTwo(SGScalar(cf_id(7)),SGNull),SGTwo(SGScalar(cf_id(7)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),cf_u(1),cf_u(2),SGTwoKinds(SGPlain,SGProtected),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)),cf_yes()))
+}
+
+example "designation cannot overwrite neighbor" {
+    assert(¬sg_override(SGTwo(SGScalar(cf_id(7)),SGNull),SGTwo(SGScalar(cf_id(41)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),cf_u(1),cf_u(2),SGTwoKinds(SGPlain,SGProtected),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)),cf_yes()))
+}
+
+example "unknown designation rejected" {
+    assert(¬sg_override(SGTwo(SGScalar(cf_id(7)),SGNull),SGTwo(SGScalar(cf_id(7)),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6))),cf_u(1),cf_u(2),SGTwoKinds(SGPlain,SGProtected),SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)),cf_no()))
+}
+
+example "designation one past rejected" {
+    assert(¬sg_designator(cf_u(2),cf_u(2),cf_yes()))
+}
+
+example "continuation follows designated leaf" {
+    assert(sg_next(cf_u(1))=cf_u(2))
+}
+
+example "last member continuation does not wrap" {
+    assert(∀ i : BitVec64 . ∀ n : BitVec64 . sg_designator(i,n,cf_yes()) → bvugt(sg_next(i),i) ∧ bvule(sg_next(i),n))
+}
+
+example "valid initialization produces typed leaves" {
+    assert(∀ src : SGImage . ∀ dst : SGImage . ∀ kinds : SGKinds . ∀ n : BitVec64 . ∀ count : BitVec64 . sg_initialize(src,dst,kinds,n,count,cf_yes()) → sg_typed(dst,kinds,count))
+}
+
+example "arbitrary unchanged leaves remain equal" {
+    assert(∀ before : SGImage . ∀ after : SGImage . ∀ target : BitVec64 . ∀ i : BitVec64 . ∀ kinds : SGKinds . ∀ v : SGValue . sg_override(before,after,target,cf_u(10000),kinds,v,cf_yes()) ∧ i≠target → sg_at(after,i)=sg_at(before,i))
+}
+
+example "later designator replaces earlier value" {
+    assert(∀ before : SGImage . ∀ i : BitVec64 . sg_override_at(before,i,i,SGNull)=SGNull)
+}

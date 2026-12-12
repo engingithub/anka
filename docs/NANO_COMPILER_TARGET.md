@@ -16,34 +16,39 @@ no monitor/GPU rendering prerequisite is introduced by choosing nano.
 
 ## Short list of C gaps
 
-Recorded 2026-12-09. This is the current short working list, not an exhaustive
+Updated 2026-12-12 after TC134 merge and TC135 formalization. This is the current short working list, not an exhaustive
 language audit or a claim that every form in a partial area is unsupported.
 
 | Area | Missing or incomplete work |
 |---|---|
 | Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. Compound `/=` and `%=` remain separate work. |
 | C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
-| Struct objects and aggregates | Local struct objects, aggregate initialization/assignment and pointer-preserving copies. A standalone struct declaration parses; the audited local-object probe was rejected. |
+| Struct objects and aggregates | [TC135 contracts and actual profile audit](STRUCTURES.md) now cover local/nested objects, initialization, typed copies, lifetime and budgets. ABI-2 already handles recursive struct pointers, heap members and typed modules; Stage-3 has additional gaps. Local objects and aggregate assignment still reject in both profiles. Implement the contracts next. |
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
 | Types and expressions | Complete widths/ranks/conversions, qualifiers, casts, `sizeof` and remaining operator coverage; distinguish supported forms from gaps with a precise audit. |
 | Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
 | Preprocessor | Object/function macros and conditional compilation for upstream headers/configuration; existing include handling alone is insufficient. |
 
-Division/remainder is accepted and merged. Continue with **C string integration**
-as [one integrated strings PR](STRINGS.md). The [actual nano inventory](NANO_STRING_INVENTORY.md)
-and [literal/library contracts](STRINGS_SEMANTICS.md) are delivered. The combined
-gate passes 536 positive / 536 hostile checks; its first 113/113 foundation checks
-are laptop confirmed. [Runtime code and acceptance tests](STRINGS_RUNTIME.md)
-now implement C literals and all 28 functions in the protected compiler paths;
-Rust/guest laptop acceptance is pending. The ordinary-literal and C/POSIX case-folding profiles
-do not close the broader C23 and nano locale dependencies.
-Strings are not starting from zero: preserve the existing Phase 7 regression
-coverage while extending the current protected compiler. Apply the
-[Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review) before
-choosing CPU-facing implementations. Use real nano translation units to determine
-subsequent blockers, retaining minimal regressions from those failures. Each slice
-follows Kleis contracts, implementation and separate laptop runtime acceptance. Ordinary unsupported C is a compiler gap unless a
-specific protected-data conflict is demonstrated.
+Division/remainder and **TC134 C strings are accepted and merged**. Strings closed
+in [PR #80](https://github.com/engingithub/anka/pull/80) with separate focused
+acceptance and the full release suite (2,364 passed, zero failed, 27 ignored).
+The [nano inventory](NANO_STRING_INVENTORY.md),
+[literal/library contracts](STRINGS_SEMANTICS.md) and
+[runtime ledger](STRINGS_RUNTIME.md) remain the string baseline. Locale/C23 and
+terminal dependencies are still open.
+
+The active slice is **TC135 protected structures**. Its six Kleis families pass
+167 positive / 167 hostile checks in the delivery environment. Next implement
+local objects, initialization and typed copies while preserving the existing
+C3.3–C3.5 functionality and closing the documented Stage-3/ABI-2 differences.
+[The resource preflight](STRUCTURES.md#resource-audit-before-implementation)
+traces compiler, metadata, consumer and runtime bounds before long tests.
+
+Apply the [Apple-first review rule](../DESIGN_NOTES.md#apple-first-operation-review)
+before choosing CPU-facing implementations. Use real nano translation units to
+identify subsequent blockers, retaining minimal regressions. Unsupported ordinary
+C is a compiler gap unless a specific protected-data conflict is demonstrated.
+Each slice follows Kleis contracts, implementation and separate laptop acceptance.
 
 Library/runtime work is separate: byte strings/memory/formatting, suitable
 allocation/reallocation, file/directory adapters and terminal/curses integration.

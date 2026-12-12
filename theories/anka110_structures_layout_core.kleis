@@ -1,0 +1,36 @@
+// TC135: definition-only refinement of CF119. No axioms or new ISA/wire IDs.
+import "anka110_compiler_foundations_core.kleis"
+
+// An edge through a pointer does not require a complete pointee. Every by-value
+// edge (including an array element) must descend in a validated layout DAG.
+define sg_edge(pointer : Bool, complete : Bool, child : BitVec64, parent : BitVec64) : Bool =
+    pointer ∨ (complete ∧ bvult(child,parent))
+data SGLayout = SGLayout(end : BitVec64, alignment : BitVec64,
+    fields : BitVec64, rank : BitVec64, valid : Bool)
+define sg_end(s : SGLayout) : BitVec64 = match s { SGLayout(e,a,n,r,v) => e }
+define sg_align(s : SGLayout) : BitVec64 = match s { SGLayout(e,a,n,r,v) => a }
+define sg_fields(s : SGLayout) : BitVec64 = match s { SGLayout(e,a,n,r,v) => n }
+define sg_rank(s : SGLayout) : BitVec64 = match s { SGLayout(e,a,n,r,v) => r }
+define sg_valid(s : SGLayout) : Bool = match s { SGLayout(e,a,n,r,v) => v }
+define sg_empty(rank : BitVec64) : SGLayout = SGLayout(cf_u(0),cf_u(1),cf_u(0),rank,cf_yes())
+define sg_max(a : BitVec64,b : BitVec64) : BitVec64 = if bvult(a,b) then b else a
+// size/alignment are obtained from the selected, verified type profile. Pointer
+// fields use that profile's protected cell size, never the host pointer size.
+define sg_append(s : SGLayout, size : BitVec64, align : BitVec64,
+    pointer : Bool, complete : Bool, child : BitVec64, bytes : BitVec64,
+    fields : BitVec64, unique_name : Bool) : SGLayout =
+    if sg_valid(s) ∧ unique_name ∧ sg_edge(pointer,complete,child,sg_rank(s)) ∧
+       bvult(sg_fields(s),fields) ∧ cf_layout(sg_end(s),size,align,bytes,cf_yes())
+    then SGLayout(cf_end(sg_end(s),size,align),sg_max(sg_align(s),align),
+                  bvadd(sg_fields(s),cf_u(1)),sg_rank(s),cf_yes())
+    else SGLayout(sg_end(s),sg_align(s),sg_fields(s),sg_rank(s),cf_no())
+define sg_finishable(s : SGLayout, limit : BitVec64) : Bool =
+    sg_valid(s) ∧ sg_fields(s)≠cf_u(0) ∧ sg_end(s)≠cf_u(0) ∧
+    cf_alignment(sg_align(s)) ∧ bvule(sg_end(s),limit) ∧
+    bvule(cf_padding(sg_end(s),sg_align(s)),bvsub(limit,sg_end(s)))
+define sg_size(s : SGLayout) : BitVec64 = cf_start(sg_end(s),sg_align(s))
+// An array's stride includes the element's tail padding. Size multiplication
+// is permitted only after cf_array; an index is checked before multiplication.
+define sg_element(index : BitVec64,count : BitVec64,stride : BitVec64,limit : BitVec64) : Bool =
+    cf_array(count,stride,limit) ∧ bvult(index,count)
+define sg_element_offset(index : BitVec64,stride : BitVec64) : BitVec64 = bvmul(index,stride)

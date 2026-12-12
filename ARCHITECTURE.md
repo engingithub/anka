@@ -1,6 +1,12 @@
 # Anka Project and Anka64 Architectural Principles
 
-**Current compiler work: TC134 strings, one integrated PR.** TC133 division/remainder
+**Current formal work: [TC135 protected structures](docs/STRUCTURES.md).**
+Six Kleis pairs cover layout, initialization, typed copying, member/pointee
+lifetime, module/ABI admission and configurable resources. The delivery gate
+passed 167 positive witnesses, 167 explicit hostile disproofs and 52 Python
+runner tests. Compiler implementation and laptop guest acceptance are next.
+
+**Latest accepted compiler feature: TC134 strings, merged in one PR.** TC133 division/remainder
 is accepted and merged; the reported full release suite passed 2,339 tests with
 zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
 nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
@@ -13,8 +19,8 @@ accepts the compiler-registry repair and completes P107, C5, TC133 and TC126.
 The single-job profile reserves the existing compiler local allowance plus heap
 headroom, with explicit slot/scope/byte overrides and retained-storage charging.
 The eighth run passes the full release library suite: **2,364 passed, zero failed,
-27 ignored, 586.26s**. Runtime acceptance is complete; the single strings PR
-has not been recorded as merged.
+27 ignored, 586.26s**. TC134 is accepted and merged into `main` in
+[PR #80](https://github.com/engingithub/anka/pull/80), confirmed on 2026-12-12.
 
 
 **Earlier checkpoint, 2026-12-08: hosted boot, CF119, TC120 and BT121 accepted and merged; TC122 short-circuit logic accepted and merged; TC123 main entry is accepted and merged; TC124 subscripting and trace repair are accepted and merged by developer confirmation. TC125 unary minus is accepted and merged. TC126 configurable storage profiles are accepted and merged. TC127 / TC-6 scalar greater-than comparisons are implemented; formal/native and laptop Rust acceptance passed; merge to main is confirmed by the developer.**

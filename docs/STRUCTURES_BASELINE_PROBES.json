@@ -1,0 +1,170 @@
+{
+  "baseline_commit": "125bd3d15b2671a3fb922e8fb7b6696dc93326b5",
+  "recorded_date": "2026-12-12",
+  "kind": "native adapter diagnostics; not Fabric or guest runtime acceptance",
+  "adapters": [
+    "scripts/test_anka110_strings_compiler.py:StringCompilerChecks.compile",
+    "scripts/test_anka110_subscript.py:AbiCompiler"
+  ],
+  "output_capacity_bytes": 1048576,
+  "source_sha256": {
+    "userspace/system/compiler/ankacc2_stage3.c": "a0ca26821a6576e7453a5b7d09ebfc2fa8c9292cf726c06d4950f5f74313c285",
+    "userspace/system/compiler/ankacc2_abi2.c": "3d32715b02e928d062f710997ac758620d2aaa8f0c584780636346b6e0139db6"
+  },
+  "probes": [
+    {
+      "name": "self_pointer_without_forward",
+      "profile": "stage3",
+      "diagnostic": 0,
+      "bytes": 616,
+      "source": "struct Node{int value;struct Node *next;};int main(){struct Node *p=0;return p==0;}"
+    },
+    {
+      "name": "self_pointer_without_forward",
+      "profile": "abi2",
+      "diagnostic": 0,
+      "bytes": 616,
+      "source": "struct Node{int value;struct Node *next;};int main(){struct Node *p=0;return p==0;}"
+    },
+    {
+      "name": "pointer_member_parameter",
+      "profile": "stage3",
+      "diagnostic": 4,
+      "bytes": 0,
+      "source": "struct Node{int value;struct Node *next;};int read(struct Node *p){return p->value;}int main(){return 0;}"
+    },
+    {
+      "name": "pointer_member_parameter",
+      "profile": "abi2",
+      "diagnostic": 0,
+      "bytes": 2184,
+      "source": "struct Node{int value;struct Node *next;};int read(struct Node *p){return p->value;}int main(){return 0;}"
+    },
+    {
+      "name": "forward_self_pointer",
+      "profile": "stage3",
+      "diagnostic": 10,
+      "bytes": 0,
+      "source": "struct Node;struct Node{int value;struct Node *next;};int main(){struct Node *p=0;return p==0;}"
+    },
+    {
+      "name": "forward_self_pointer",
+      "profile": "abi2",
+      "diagnostic": 0,
+      "bytes": 616,
+      "source": "struct Node;struct Node{int value;struct Node *next;};int main(){struct Node *p=0;return p==0;}"
+    },
+    {
+      "name": "heap_member",
+      "profile": "stage3",
+      "diagnostic": 4,
+      "bytes": 0,
+      "source": "struct Node{int value;struct Node *next;};int main(){struct Node *p=malloc(sizeof(struct Node));p->value=42;p->next=0;return p->value;}"
+    },
+    {
+      "name": "heap_member",
+      "profile": "abi2",
+      "diagnostic": 0,
+      "bytes": 808,
+      "source": "struct Node{int value;struct Node *next;};int main(){struct Node *p=malloc(sizeof(struct Node));p->value=42;p->next=0;return p->value;}"
+    },
+    {
+      "name": "nested_declaration",
+      "profile": "stage3",
+      "diagnostic": 0,
+      "bytes": 400,
+      "source": "struct A{int x;};struct B{struct A a;};int main(){return sizeof(struct B);}"
+    },
+    {
+      "name": "nested_declaration",
+      "profile": "abi2",
+      "diagnostic": 0,
+      "bytes": 400,
+      "source": "struct A{int x;};struct B{struct A a;};int main(){return sizeof(struct B);}"
+    },
+    {
+      "name": "local_member",
+      "profile": "stage3",
+      "diagnostic": 9,
+      "bytes": 0,
+      "source": "struct A{int x;};int main(){struct A a;a.x=42;return a.x;}"
+    },
+    {
+      "name": "local_member",
+      "profile": "abi2",
+      "diagnostic": 9,
+      "bytes": 0,
+      "source": "struct A{int x;};int main(){struct A a;a.x=42;return a.x;}"
+    },
+    {
+      "name": "brace_initializer",
+      "profile": "stage3",
+      "diagnostic": 9,
+      "bytes": 0,
+      "source": "struct A{int x;};int main(){struct A a={42};return a.x;}"
+    },
+    {
+      "name": "brace_initializer",
+      "profile": "abi2",
+      "diagnostic": 9,
+      "bytes": 0,
+      "source": "struct A{int x;};int main(){struct A a={42};return a.x;}"
+    },
+    {
+      "name": "aggregate_assignment",
+      "profile": "stage3",
+      "diagnostic": 9,
+      "bytes": 0,
+      "source": "struct A{int x;};int main(){struct A a;struct A b;a.x=42;b=a;return b.x;}"
+    },
+    {
+      "name": "aggregate_assignment",
+      "profile": "abi2",
+      "diagnostic": 9,
+      "bytes": 0,
+      "source": "struct A{int x;};int main(){struct A a;struct A b;a.x=42;b=a;return b.x;}"
+    },
+    {
+      "name": "aggregate_return",
+      "profile": "stage3",
+      "diagnostic": 10,
+      "bytes": 0,
+      "source": "struct A{int x;};struct A f(){struct A a;return a;}int main(){return 0;}"
+    },
+    {
+      "name": "aggregate_return",
+      "profile": "abi2",
+      "diagnostic": 12,
+      "bytes": 0,
+      "source": "struct A{int x;};struct A f(){struct A a;return a;}int main(){return 0;}"
+    },
+    {
+      "name": "member_array_1025",
+      "profile": "stage3",
+      "diagnostic": 13,
+      "bytes": 0,
+      "source": "struct A{char b[1025];};int main(){return sizeof(struct A);}"
+    },
+    {
+      "name": "member_array_1025",
+      "profile": "abi2",
+      "diagnostic": 13,
+      "bytes": 0,
+      "source": "struct A{char b[1025];};int main(){return sizeof(struct A);}"
+    },
+    {
+      "name": "layout_over_8192",
+      "profile": "stage3",
+      "diagnostic": 13,
+      "bytes": 0,
+      "source": "struct A{int b[1024];int extra;};int main(){return sizeof(struct A);}"
+    },
+    {
+      "name": "layout_over_8192",
+      "profile": "abi2",
+      "diagnostic": 13,
+      "bytes": 0,
+      "source": "struct A{int b[1024];int extra;};int main(){return sizeof(struct A);}"
+    }
+  ]
+}

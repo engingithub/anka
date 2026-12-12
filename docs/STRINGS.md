@@ -15,7 +15,8 @@ run here. The sixth laptop run passes both complete guest suites, then fails
 P107 at the direct compiler's undersized registry. The seventh run accepts its
 configurable compiler profile and every remaining focused regression. The eighth
 run passes the full release suite: 2,364 passed, zero failed, 27 ignored, 586.26s.
-Runtime acceptance is complete; merge remains in this same PR.
+TC134 is accepted and merged into `main` through
+[PR #80](https://github.com/engingithub/anka/pull/80), confirmed on 2026-12-12.
 
 ## Scope and delivery
 
@@ -36,7 +37,7 @@ the implementation is ready.
 | Byte memory | `memcpy`, `memmove`, `memset`, `memcmp`, `memchr`; include C23 `memccpy` and `memset_explicit` in the library coverage ledger | Focused guest acceptance passed; protected-cell rejection and large-buffer coverage retained |
 | Owned strings | `strdup`, `strndup`; allocation failure, overflow and independent ownership | Protected malloc/free implementation passed focused guest acceptance |
 | Nano case-insensitive calls | `strcasecmp`, `strncasecmp`, `strcasestr` | C/POSIX byte-folding passed focused guest acceptance; broader locale support remains a nano dependency |
-| Acceptance | Native compiler checks, retained Phase 7 regressions, Stage-3/fixed point, protected ABI-2 guests, module/linking, cleanup/quota regressions and full laptop suite | Both guest suites pass in run six; compiler regressions pass in run seven; full release suite passes in run eight (2,364/0/27). Runtime acceptance complete; merge not recorded. |
+| Acceptance | Native compiler checks, retained Phase 7 regressions, Stage-3/fixed point, protected ABI-2 guests, module/linking, cleanup/quota regressions and full laptop suite | Both guest suites pass in run six; compiler regressions pass in run seven; full release suite passes in run eight (2,364/0/27). Runtime acceptance complete; PR #80 merged into main on 2026-12-12. |
 
 This is the named byte-string/memory scope, not a claim to implement all of libc.
 The [nano inventory](NANO_STRING_INVENTORY.md) separately tracks locale/error

@@ -1,0 +1,138 @@
+// TC135 resources: each assertion must be explicitly DISPROVED.
+import "anka110_structures_resources_core.kleis"
+
+example "exact capacity" {
+    assert(¬(sg_capacity(cf_u(128),cf_u(128),cf_u(4095))))
+}
+
+example "above legacy tag count" {
+    assert(¬(sg_capacity(cf_u(17),cf_u(128),cf_u(4095))))
+}
+
+example "higher selected capacity" {
+    assert(¬(sg_capacity(cf_u(1025),cf_u(2048),cf_u(4095))))
+}
+
+example "insufficient policy" {
+    assert(¬(¬sg_capacity(cf_u(129),cf_u(128),cf_u(4095))))
+}
+
+example "unencodable despite generous policy" {
+    assert(¬(¬sg_capacity(cf_u(4096),cf_u(8192),cf_u(4095))))
+}
+
+example "zero policy" {
+    assert(¬(¬sg_capacity(cf_u(1),cf_u(0),cf_u(4095))))
+}
+
+example "zero representation" {
+    assert(¬(¬sg_capacity(cf_u(1),cf_u(128),cf_u(0))))
+}
+
+example "larger capacity preserves valid admission" {
+    assert(¬(∀ n : BitVec64 . ∀ small : BitVec64 . ∀ large : BitVec64 . ∀ repr : BitVec64 . sg_capacity(n,small,repr) ∧ bvule(small,large) → sg_capacity(n,large,repr)))
+}
+
+example "exact full output" {
+    assert(¬(sg_output(cf_u(100),cf_u(20),cf_u(7),cf_u(1),cf_u(128))))
+}
+
+example "code fits metadata does not" {
+    assert(¬(¬sg_output(cf_u(100),cf_u(29),cf_u(0),cf_u(0),cf_u(128))))
+}
+
+example "padding exceeds output" {
+    assert(¬(¬sg_output(cf_u(100),cf_u(20),cf_u(8),cf_u(1),cf_u(128))))
+}
+
+example "output sum wraps" {
+    assert(¬(¬sg_output(cf_max(),cf_u(1),cf_u(0),cf_u(0),cf_max())))
+}
+
+example "large selected output" {
+    assert(¬(sg_output(cf_u(524288),cf_u(65536),cf_u(32768),cf_u(4096),cf_u(1048576))))
+}
+
+example "complete live reservation" {
+    assert(¬(sg_peak(cf_u(16384),cf_u(4096),cf_u(1024),cf_u(1),cf_u(21504))))
+}
+
+example "largest frame alone is insufficient" {
+    assert(¬(¬sg_peak(cf_u(16384),cf_u(4096),cf_u(1024),cf_u(1),cf_u(16384))))
+}
+
+example "two concurrent jobs fit" {
+    assert(¬(sg_peak(cf_u(16384),cf_u(4096),cf_u(1024),cf_u(2),cf_u(43008))))
+}
+
+example "unreserved concurrency rejected" {
+    assert(¬(¬sg_peak(cf_u(16384),cf_u(4096),cf_u(1024),cf_u(2),cf_u(21504))))
+}
+
+example "zero jobs rejected" {
+    assert(¬(¬sg_peak(cf_u(16384),cf_u(4096),cf_u(1024),cf_u(0),cf_u(21504))))
+}
+
+example "peak addition overflow" {
+    assert(¬(¬sg_peak(cf_max(),cf_u(1),cf_u(1),cf_u(1),cf_max())))
+}
+
+example "selected profile reaches all stages" {
+    assert(¬(sg_selected(cf_id(91),cf_id(91),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "descriptor verification cannot bypass admission" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(91),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "source cannot bypass admission" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(91),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "workspace cannot bypass admission" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(91),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "output capture cannot bypass admission" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(91),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "loader registry cannot bypass admission" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(91),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "runtime cannot bypass admission" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(91),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "wrong launcher profile refused" {
+    assert(¬(¬sg_selected(cf_id(91),cf_id(92),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "positive work advances progress" {
+    assert(¬(sg_tick(SGBudget(cf_u(3),cf_u(7)),cf_u(2))=SGBudget(cf_u(1),cf_u(8))))
+}
+
+example "zero cost cannot fake progress" {
+    assert(¬(sg_tick(SGBudget(cf_u(3),cf_u(7)),cf_u(0))=SGBudget(cf_u(3),cf_u(7))))
+}
+
+example "exhaustion cannot wrap budget" {
+    assert(¬(sg_tick(SGBudget(cf_u(1),cf_u(7)),cf_u(2))=SGBudget(cf_u(1),cf_u(7))))
+}
+
+example "completed work cannot wrap" {
+    assert(¬(sg_tick(SGBudget(cf_u(3),cf_max()),cf_u(2))=SGBudget(cf_u(3),cf_max())))
+}
+
+example "accepted work strictly consumes finite budget" {
+    assert(¬(∀ b : SGBudget . ∀ c : BitVec64 . sg_tick(b,c)≠b → bvult(sg_remaining(sg_tick(b,c)),sg_remaining(b))))
+}
+
+example "release returns exact reservation" {
+    assert(¬(∀ base : BitVec64 . ∀ reserved : BitVec64 . sg_room(base,reserved,cf_max()) → sg_release(bvadd(base,reserved),reserved)=base))
+}
+
+example "invalid refund leaves accounting intact" {
+    assert(¬(sg_release(cf_u(10),cf_u(11))=cf_u(10)))
+}

@@ -8,11 +8,57 @@ library, 48 gate-runner, 6 inventory and 45 bootstrap/language/file regressions)
 both string guest suites pass, and the registry repair, P107, C5, TC133 and TC126
 regressions pass. The eighth run also passes the full release library suite:
 2,364 passed, zero failed, 27 ignored, 586.26s. Runtime acceptance is complete;
-commit/PR review and merge are not inferred from these test results.** Rust is built/run
+[PR #80](https://github.com/engingithub/anka/pull/80) was separately confirmed
+merged into `main` on 2026-12-12.** Rust is built/run
 on the laptop, not in this delivery environment.
 The prior formal gate was confirmed on the laptop: 536 positive witnesses and
 536 explicit hostile disproofs across twelve pairs, with 48 runner and six
 inventory tests. Those contracts are unchanged by this implementation.
+
+## Merge and development lessons
+
+The developer confirmed the merge, and GitHub reports PR #80 merged into `main`
+on 2026-12-12 with accepted head `125bd3d15b2671a3fb922e8fb7b6696dc93326b5`.
+The feature stayed in one PR. The test records below remain evidence for their
+specific runs; merge confirmation does not add a CI result or rerun ignored tests.
+
+The principal recurring problem was inherited resource policy: old reservations
+were treated as suitable for a substantially larger compiler without auditing
+the full path. Construction output crossed 256 KiB, construction input crossed
+64 KiB, and a direct compiler fixture selected an application's 4,096 identities
+when a nested expression needed 4,328. A value being configurable was insufficient
+when the caller selected the wrong default or another layer retained an old cap.
+Fixing only the first visible refusal let each subsequent long run discover the
+next assumption.
+
+Several failures had different causes: unsupported bootstrap syntax, a stale
+literal-metadata consumer, the wrong C entry convention, growing transaction
+history, and defects in new scheduling/watchdog tests. Increasing limits could
+not correct those contracts or the retained-history slowdown. Strong formal
+semantics did not establish that the bootstrap, loaders, runners and fixtures
+were wired together correctly.
+
+For subsequent features:
+
+1. Read the current implementation and trace every producer/consumer and selected
+   resource profile before changing code. Classify architectural/protection bounds
+   separately from configurable policy and incidental fixture sizes.
+2. Measure complete self-source, artifacts, metadata, retained storage and peak
+   simultaneously live frames/identities. Select explicit, generous reservations
+   with accounting and validated overrides; do not shrink the workload to fit
+   historical defaults. Audit adjacent stages after the first capacity failure.
+3. Check format, entry/return, allocation failure and cleanup contracts with cheap
+   probes before full bootstrap/guest suites. Test new test infrastructure first.
+4. Include phase and actual progress counters from the first long run. Separate
+   forward progress from repeated PCs and diagnostic heartbeats. Correct growing
+   retention instead of compensating with longer deadlines.
+5. Honor laptop-only Rust execution while providing native diagnostics honestly
+   and focused continuation commands. Preserve passed evidence when unchanged,
+   and distinguish newly executed checks from skipped or supplied ones.
+
+These are internal implementation milestones, not reasons to split a requested
+single PR or add approval rounds. Keep the existing userspace modernization
+checkpoint; do not rewrite every program after each language feature.
 
 ## Eighth laptop run: full release suite accepted
 

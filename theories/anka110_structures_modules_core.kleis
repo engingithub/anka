@@ -1,0 +1,31 @@
+import "anka110_compiler_foundations_core.kleis"
+// These Booleans denote exact canonical byte comparisons performed by the
+// existing type-trailer validator, not hashes, tag ordinals, or guest assertions.
+define sg_module_pair(names : Bool,a_complete : Bool,b_complete : Bool,layouts : Bool) : Bool =
+    names ∧ (¬(a_complete ∧ b_complete) ∨ layouts)
+// All complete definitions must agree even when an opaque declaration bridges
+// modules. Pairwise closure cannot be reduced to consecutive-module comparisons.
+define sg_module_three(ab : Bool,ac : Bool,bc : Bool) : Bool = ab ∧ ac ∧ bc
+// Local semantic profiles require complete layout for objects, sizeof, member
+// access and pointer arithmetic; opaque pointer transport remains supported.
+data SGUse = SGPointerTransport | SGObject | SGSizeof | SGMember | SGStride
+define sg_use(use : SGUse,complete : Bool,size : BitVec64) : Bool = match use {
+    SGPointerTransport => cf_yes() |
+    SGObject => complete ∧ size≠cf_u(0) |
+    SGSizeof => complete ∧ size≠cf_u(0) |
+    SGMember => complete ∧ size≠cf_u(0) |
+    SGStride => complete ∧ size≠cf_u(0)
+}
+// No by-value ABI is silently inferred from existing pointer-argument support.
+// When implemented, arguments/results require typed copies, independent object
+// storage and an exactly negotiated calls/layout/pointer profile (CF119).
+define sg_call(by_value : Bool,aggregate_profile_enabled : Bool,exact_profiles : Bool,
+    compatible : Bool,typed_copy : Bool,independent_storage : Bool,
+    current_authority : Bool,resources : Bool) : Bool =
+    exact_profiles ∧ compatible ∧ current_authority ∧ resources ∧
+    (¬by_value ∨ (aggregate_profile_enabled ∧ typed_copy ∧ independent_storage))
+// Unsupported standard syntax is a compiler gap, never accepted with a guessed
+// layout. No wire feature bit or public encoding is allocated by this model.
+define sg_admit(required : BitVec64,supported : BitVec64,known : BitVec64,
+    all_source_checked : Bool,layout_checked : Bool,resources : Bool) : Bool =
+    all_source_checked ∧ layout_checked ∧ resources ∧ cf_feature(required,supported,known)

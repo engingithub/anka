@@ -1,0 +1,35 @@
+import "anka110_structures_values_core.kleis"
+// Scope is the provenance of the backing object, never the frame containing a
+// copied pointer. Zero can identify a non-frame lifetime, with trusted checks.
+data SGAddress = SGDenied | SGAddress(pointer : CPValue,scope : BitVec64)
+define sg_member(base : SGAddress,offset : BitVec64,width : BitVec64,
+    object : BitVec(256),generation : BitVec64,scope : BitVec64,extent : BitVec64,
+    requested : BitVec64,current : Bool,authentic : Bool,typed : Bool) : SGAddress = match base {
+    SGDenied => SGDenied |
+    SGAddress(ptr,frame) => match ptr {
+        CPBytes(b) => SGDenied | CPReference(k,v) => SGDenied |
+        CPPointer(id,g,l,h,p,r) =>
+            if typed ∧ frame=scope ∧ cp_live(ptr,object,generation,extent,cf_u(1),requested,current,authentic) ∧
+               cf_span(offset,width,bvsub(h,p))
+            then SGAddress(CPPointer(id,g,bvadd(p,offset),bvadd(bvadd(p,offset),width),bvadd(p,offset),r),frame)
+            else SGDenied
+    }
+}
+define sg_address_live(a : SGAddress,object : BitVec(256),generation : BitVec64,
+    scope : BitVec64,extent : BitVec64,width : BitVec64,requested : BitVec64,
+    current : Bool,authentic : Bool) : Bool = match a {
+    SGDenied => cf_no() |
+    SGAddress(p,f) => f=scope ∧ cp_live(p,object,generation,extent,width,requested,current,authentic)
+}
+// Returning/copying a pointer field does not change its authority. The backing
+// object's authentic lifetime is checked independently of the container's life.
+define sg_return_field(value : SGValue) : SGValue = value
+
+// Pointee provenance is part of the copied value; it is independent of the
+// lifetime of the aggregate that stores the field.
+define sg_field_live(value : SGValue,object : BitVec(256),generation : BitVec64,
+    scope : BitVec64,extent : BitVec64,width : BitVec64,requested : BitVec64,
+    current : Bool,authentic : Bool) : Bool = match value {
+    SGPointer(p,f) => f=scope ∧ cp_live(p,object,generation,extent,width,requested,current,authentic) |
+    SGScalar(b) => cf_no() | SGNull => cf_no() | SGUnset => cf_no()
+}

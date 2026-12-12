@@ -1,0 +1,110 @@
+// TC135 modules: each assertion must be explicitly DISPROVED.
+import "anka110_structures_modules_core.kleis"
+
+example "complete agreement" {
+    assert(¬(sg_module_pair(cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "opaque pointer declaration" {
+    assert(¬(sg_module_pair(cf_yes(),cf_no(),cf_yes(),cf_no())))
+}
+
+example "conflicting complete layout" {
+    assert(¬(¬sg_module_pair(cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "same ordinal different tag" {
+    assert(¬(¬sg_module_pair(cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "opaque intermediary cannot hide conflict" {
+    assert(¬(¬sg_module_three(sg_module_pair(cf_yes(),cf_yes(),cf_no(),cf_no()),sg_module_pair(cf_yes(),cf_yes(),cf_yes(),cf_no()),sg_module_pair(cf_yes(),cf_no(),cf_yes(),cf_no()))))
+}
+
+example "pairwise closure independent of order" {
+    assert(¬(∀ a : Bool . ∀ b : Bool . ∀ c : Bool . sg_module_three(a,b,c)=sg_module_three(c,a,b)))
+}
+
+example "incomplete SGPointerTransport" {
+    assert(¬(sg_use(SGPointerTransport,cf_no(),cf_u(0))))
+}
+
+example "incomplete SGObject" {
+    assert(¬(¬sg_use(SGObject,cf_no(),cf_u(0))))
+}
+
+example "incomplete SGSizeof" {
+    assert(¬(¬sg_use(SGSizeof,cf_no(),cf_u(0))))
+}
+
+example "incomplete SGMember" {
+    assert(¬(¬sg_use(SGMember,cf_no(),cf_u(0))))
+}
+
+example "incomplete SGStride" {
+    assert(¬(¬sg_use(SGStride,cf_no(),cf_u(0))))
+}
+
+example "complete SGObject" {
+    assert(¬(sg_use(SGObject,cf_yes(),cf_u(32))))
+}
+
+example "complete SGSizeof" {
+    assert(¬(sg_use(SGSizeof,cf_yes(),cf_u(32))))
+}
+
+example "complete SGMember" {
+    assert(¬(sg_use(SGMember,cf_yes(),cf_u(32))))
+}
+
+example "complete SGStride" {
+    assert(¬(sg_use(SGStride,cf_yes(),cf_u(32))))
+}
+
+example "existing pointer ABI remains admitted" {
+    assert(¬(sg_call(cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "aggregate ABI requires explicit enablement" {
+    assert(¬(¬sg_call(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "aggregate argument needs own storage" {
+    assert(¬(¬sg_call(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "aggregate calls require typed copy" {
+    assert(¬(¬sg_call(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "negotiated aggregate call contract" {
+    assert(¬(sg_call(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "ABI profile mismatch rejected" {
+    assert(¬(¬sg_call(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "supported syntax" {
+    assert(¬(sg_admit(cf_u(3),cf_u(3),cf_u(7),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "known unsupported syntax" {
+    assert(¬(¬sg_admit(cf_u(4),cf_u(3),cf_u(7),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "unknown feature" {
+    assert(¬(¬sg_admit(cf_u(8),cf_u(15),cf_u(7),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "unchecked dead branch" {
+    assert(¬(¬sg_admit(cf_u(1),cf_u(3),cf_u(7),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "invalid nested layout" {
+    assert(¬(¬sg_admit(cf_u(1),cf_u(3),cf_u(7),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "budget failure" {
+    assert(¬(¬sg_admit(cf_u(1),cf_u(3),cf_u(7),cf_yes(),cf_yes(),cf_no())))
+}

@@ -1,5 +1,11 @@
 # Anka64
 
+**Current formal work: [TC135 protected structures](docs/STRUCTURES.md).**
+Six Kleis pairs cover layout, initialization, typed copying, member/pointee
+lifetime, module/ABI admission and configurable resources. The delivery gate
+passed 167 positive witnesses, 167 explicit hostile disproofs and 52 Python
+runner tests. Compiler implementation and laptop guest acceptance are next.
+
 TC134 acceptance update (2026-12-12): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.
 [Scope, limits and acceptance commands](docs/STRINGS_RUNTIME.md). The laptop now
@@ -7,8 +13,8 @@ passes both complete string guest suites, 23 small TC134 Rust checks and 297
 bootstrap regressions. The seventh run accepts the configurable compiler-registry
 repair and completes P107, C5, division/remainder and storage-profile regressions.
 The eighth run passes the full release library suite: **2,364 passed, zero failed,
-27 ignored, 586.26s**. Runtime acceptance is complete; the implementation and
-formalization remain in the single strings PR, with merge not yet recorded.
+27 ignored, 586.26s**. TC134 formalization and implementation are accepted and merged into `main`
+through [PR #80](https://github.com/engingithub/anka/pull/80) on 2026-12-12.
 The diagnostic runner has phase/PC debug output, configurable deadlines and
 saved logs; see [execution diagnostics](docs/STRINGS_RUNTIME.md#interrupted-stage-3-rerun-execution-diagnostics).
 

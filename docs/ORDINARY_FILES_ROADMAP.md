@@ -30,11 +30,13 @@ with individually justified protection exceptions; see
 
 TC133 division/remainder subsequently passed focused and full regression
 (2,339 passed, zero failed, 25 ignored; 513.04s) and merged by developer
-confirmation. [TC134 strings](STRINGS.md) is now one integrated PR, beginning
-with the actual nano call inventory and 113/113 Kleis layout/lifetime checks.
-String lowering and libraries are now supplied with native diagnostics;
-[guest acceptance](STRINGS_RUNTIME.md) remains in that same PR. Broad userspace
-cleanup waits for the documented capability checkpoint instead of each C feature.
+confirmation. [TC134 strings](STRINGS.md) subsequently passed focused and full
+runtime acceptance and merged as [PR #80](https://github.com/engingithub/anka/pull/80).
+[TC135 structures](STRUCTURES.md) is now formalized (167 positive / 167 hostile
+checks); compiler implementation and laptop acceptance follow. Existing recursive
+struct pointers, typed modules and heap lists are the starting point. Broad
+userspace cleanup waits for the documented capability checkpoint rather than each
+C feature.
 
 [DR132](DIRECTORIES.md) now supplies the formal directory-tree packet and
 `check-anka110-directories.sh`; laptop formal acceptance passed.

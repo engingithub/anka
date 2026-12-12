@@ -2,9 +2,18 @@
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
-## Current checkpoint
+## Current checkpoint, updated 2026-12-12
 
-Engin confirmed TC127 / TC-6 scalar `>` and `>=` comparisons merged to main. All six original TC-1 through TC-6 compiler items have passed laptop acceptance and been merged. This does not establish full ISO C conformance.
+TC134 strings are accepted and merged in PR #80. The current task is
+[TC135 protected structures](STRUCTURES.md): six formal families passed 167
+positive / 167 hostile checks and 52 Python gate tests in the delivery environment.
+Implementation is next. Preserve C3.3–C3.5's recursive pointers, module type checks
+and heap lists; add local objects and typed aggregate operations, including the
+profile parity gaps and resource audit documented there. No Rust/guest acceptance
+is claimed for TC135. The nano target, HTTP terminal direction and deferred broad
+userspace modernization decision remain unchanged.
+
+The following discussion is the retained original planning context.
 
 ## Direction to elaborate next session
 
@@ -156,8 +165,10 @@ The repeated-byte-write slowdown was resolved by selecting the existing bounded
 application runner. The sixth run repeats both guest suites successfully; the
 seventh accepts the direct compiler's configurable registry repair and completes
 P107, C5, TC133 and TC126. The eighth run passes the full release suite:
-2,364 passed, zero failed, 27 ignored, 586.26s. Runtime acceptance is complete;
-commit/push and review the single strings PR next. Merge has not been recorded.
+2,364 passed, zero failed, 27 ignored, 586.26s. TC134 is accepted and merged into `main` through
+[PR #80](https://github.com/engingithub/anka/pull/80), confirmed on 2026-12-12.
+For the next compiler feature, inspect existing implementation and resource profiles
+before adding code; do not assume a documented language gap starts from zero.
 [The acceptance ledger](STRINGS_RUNTIME.md#eighth-laptop-run-full-release-suite-accepted)
 keeps the evidence and repeat commands. Continue toward
 [nano's actual calls](NANO_STRING_INVENTORY.md). Preserve [the existing tests and CPU review](STRINGS_CPU_REVIEW.md)

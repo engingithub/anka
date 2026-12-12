@@ -1,0 +1,38 @@
+// Semantic leaves of an aggregate, in declaration/array order. A validated
+// layout maps these leaves to disjoint byte spans and protected-cell positions.
+// SGTwo is a test fixture, NOT a two-field production limit. SGStore observes
+// arbitrary snapshots. Snapshot keys are abstract observation handles, not
+// object identities, hashes or serialized authority. Protected identities stay
+// 256-bit inside CPValue. No axioms constrain the observations.
+import "anka110_compiler_foundations_core.kleis"
+data SGKind = SGPlain | SGProtected
+data SGValue = SGScalar(bits : BitVec(256)) | SGNull | SGPointer(value : CPValue,scope : BitVec64) | SGUnset
+data SGImage = SGTwo(first : SGValue, second : SGValue) | SGStore(key : BitVec64)
+data SGKinds = SGTwoKinds(first : SGKind, second : SGKind) | SGKindStore(key : BitVec64)
+operation sg_store_value : BitVec64 × BitVec64 → SGValue
+operation sg_store_kind : BitVec64 × BitVec64 → SGKind
+define sg_at(s : SGImage,i : BitVec64) : SGValue = match s {
+    SGStore(k) => sg_store_value(k,i) |
+    SGTwo(a,b) => if i=cf_u(0) then a else if i=cf_u(1) then b else SGUnset
+}
+define sg_kind(k : SGKinds,i : BitVec64) : SGKind = match k {
+    SGKindStore(id) => sg_store_kind(id,i) |
+    SGTwoKinds(a,b) => if i=cf_u(0) then a else b
+}
+define sg_fits(k : SGKind,v : SGValue) : Bool = match k {
+    SGPlain => match v {
+        SGScalar(b) => cf_yes() | SGNull => cf_no() |
+        SGPointer(p,f) => cf_no() | SGUnset => cf_no()
+    } |
+    SGProtected => match v {
+        SGScalar(b) => cf_no() | SGNull => cf_yes() |
+        SGPointer(p,f) => cp_pointer(p) | SGUnset => cf_no()
+    }
+}
+define sg_zero(k : SGKind) : SGValue = match k { SGPlain => SGScalar(cf_id(0)) | SGProtected => SGNull }
+define sg_typed(s : SGImage,k : SGKinds,n : BitVec64) : Bool =
+    n≠cf_u(0) ∧ (∀ i : BitVec64 . bvult(i,n) → sg_fits(sg_kind(k,i),sg_at(s,i)))
+define sg_equal(a : SGImage,b : SGImage,n : BitVec64) : Bool =
+    ∀ i : BitVec64 . bvult(i,n) → sg_at(a,i)=sg_at(b,i)
+// A scalar byte decoder cannot construct a protected value or authenticated null.
+define sg_decode(bits : BitVec(256)) : SGValue = SGScalar(bits)

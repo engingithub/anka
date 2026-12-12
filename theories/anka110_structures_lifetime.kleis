@@ -1,0 +1,102 @@
+// TC135 lifetime: positive semantic witnesses and quantified laws.
+import "anka110_structures_lifetime_core.kleis"
+
+example "member view narrows bounds and retains owner" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(16),cf_u(32),cf_u(16),cf_u(3)),cf_u(9)))
+}
+
+example "nested member stays inside parent" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(16),cf_u(32),cf_u(16),cf_u(3)),cf_u(9)),cf_u(8),cf_u(8),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(24),cf_u(32),cf_u(24),cf_u(3)),cf_u(9)))
+}
+
+example "unknown member rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_no())=SGDenied)
+}
+
+example "one past rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(64),cf_u(1),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "crossing parent rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(56),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "negative wrapped offset rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_max(),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "zero sized member rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(0),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "stale generation rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(4),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "wrong object rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(18),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "wrong scope rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(10),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "revoked or retired rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_no(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "forged pointer rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_no(),cf_yes())=SGDenied)
+}
+
+example "unknown rights rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(4),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "nested widening rejected" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(16),cf_u(32),cf_u(16),cf_u(3)),cf_u(9)),cf_u(0),cf_u(32),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "readonly member cannot be written" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(1)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(2),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "readonly member remains readable" {
+    assert(sg_member(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(0),cf_u(1)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())≠SGDenied)
+}
+
+example "null is not an object capability" {
+    assert(sg_member(SGDenied,cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "ordinary bits cannot authorize member access" {
+    assert(sg_member(SGAddress(CPBytes(cf_id(17)),cf_u(9)),cf_u(16),cf_u(16),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_yes(),cf_yes(),cf_yes())=SGDenied)
+}
+
+example "returned field is not rebound to caller" {
+    assert(∀ v : SGValue . sg_return_field(v)=v)
+}
+
+example "stale copied pointee remains stale" {
+    assert(¬cp_live(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_id(17),cf_u(4),cf_u(64),cf_u(1),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "live external pointee survives container return" {
+    assert(cp_live(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_id(17),cf_u(3),cf_u(64),cf_u(1),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "expired stack member remains invalid" {
+    assert(¬sg_address_live(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(16),cf_u(32),cf_u(16),cf_u(3)),cf_u(9)),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_u(1),cf_no(),cf_yes()))
+}
+
+example "member address cannot expand its view" {
+    assert(¬sg_address_live(SGAddress(CPPointer(cf_id(17),cf_u(3),cf_u(16),cf_u(32),cf_u(16),cf_u(3)),cf_u(9)),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(17),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "copied pointer keeps pointee scope" {
+    assert(sg_field_live(SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)),cf_id(17),cf_u(3),cf_u(6),cf_u(64),cf_u(1),cf_u(1),cf_yes(),cf_yes()))
+}
+
+example "container scope cannot replace pointee scope" {
+    assert(¬sg_field_live(SGPointer(CPPointer(cf_id(17),cf_u(3),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),cf_u(6)),cf_id(17),cf_u(3),cf_u(9),cf_u(64),cf_u(1),cf_u(1),cf_yes(),cf_yes()))
+}

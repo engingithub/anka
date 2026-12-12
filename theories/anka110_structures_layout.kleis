@@ -1,0 +1,122 @@
+// TC135 layout: positive semantic witnesses and quantified laws.
+import "anka110_structures_layout_core.kleis"
+
+example "char int protected pointer layout" {
+    assert(∀ s : SGLayout . s=sg_empty(cf_u(3)) → (let a=sg_append(s,cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes()) in let b=sg_append(a,cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes()) in let c=sg_append(b,cf_u(16),cf_u(16),cf_yes(),cf_no(),cf_u(3),cf_u(131072),cf_u(1024),cf_yes()) in sg_valid(c) ∧ sg_end(c)=cf_u(32) ∧ sg_align(c)=cf_u(16) ∧ sg_size(c)=cf_u(32) ∧ sg_fields(c)=cf_u(3)))
+}
+
+example "tail padding belongs to sizeof" {
+    assert(∀ s : SGLayout . s=sg_empty(cf_u(3)) → (let a=sg_append(s,cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes()) in let b=sg_append(a,cf_u(1),cf_u(1),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes()) in sg_end(b)=cf_u(9) ∧ sg_size(b)=cf_u(16) ∧ sg_finishable(b,cf_u(16))))
+}
+
+example "tail padding must fit budget" {
+    assert(¬sg_finishable(SGLayout(cf_u(9),cf_u(8),cf_u(2),cf_u(1),cf_yes()),cf_u(15)))
+}
+
+example "nested aggregate uses complete child layout" {
+    assert(sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(32),cf_u(16),cf_no(),cf_yes(),cf_u(2),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "forward pointer has a known cell layout" {
+    assert(sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(16),cf_u(16),cf_yes(),cf_no(),cf_u(3),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "incomplete by value rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(16),cf_u(16),cf_no(),cf_no(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "self by value rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(16),cf_u(16),cf_no(),cf_yes(),cf_u(3),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "duplicate field name rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_no())))
+}
+
+example "zero width rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(0),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "zero alignment rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(8),cf_u(0),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "non power two alignment rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(8),cf_u(3),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "empty field budget rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(0),cf_yes())))
+}
+
+example "byte budget exhausted rejected" {
+    assert(¬sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(7),cf_u(1024),cf_yes())))
+}
+
+example "empty structures rejected" {
+    assert(¬sg_finishable(sg_empty(cf_u(3)),cf_u(1024)))
+}
+
+example "failed layout remains failed" {
+    assert(∀ s : SGLayout . ¬sg_valid(s) → ¬sg_valid(sg_append(s,cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "field count cannot wrap" {
+    assert(¬sg_valid(sg_append(SGLayout(cf_u(8),cf_u(8),cf_max(),cf_u(1),cf_yes()),cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_max(),cf_yes())))
+}
+
+example "alignment addition cannot wrap" {
+    assert(¬sg_valid(sg_append(SGLayout(bvadd(bvshl(cf_u(1),cf_u(63)),cf_u(9223372036854775806)),cf_u(8),cf_u(1),cf_u(1),cf_yes()),cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_max(),cf_u(1024),cf_yes())))
+}
+
+example "field policy can exceed old fixture 64" {
+    assert(sg_valid(sg_append(SGLayout(cf_u(512),cf_u(8),cf_u(64),cf_u(1),cf_yes()),cf_u(8),cf_u(8),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(128),cf_yes())))
+}
+
+example "configured object size can exceed 8192" {
+    assert(sg_valid(sg_append(sg_empty(cf_u(3)),cf_u(32768),cf_u(16),cf_no(),cf_yes(),cf_u(0),cf_u(131072),cf_u(1024),cf_yes())))
+}
+
+example "by value cycles cannot descend" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . ∀ c : BitVec64 . ¬(sg_edge(cf_no(),cf_yes(),a,b) ∧ sg_edge(cf_no(),cf_yes(),b,c) ∧ sg_edge(cf_no(),cf_yes(),c,a)))
+}
+
+example "mutually recursive pointer types permitted" {
+    assert(∀ a : BitVec64 . ∀ b : BitVec64 . sg_edge(cf_yes(),cf_no(),a,b) ∧ sg_edge(cf_yes(),cf_no(),b,a))
+}
+
+example "array first" {
+    assert(sg_element(cf_u(0),cf_u(3),cf_u(32),cf_u(96)))
+}
+
+example "array last" {
+    assert(sg_element(cf_u(2),cf_u(3),cf_u(32),cf_u(96)))
+}
+
+example "array one past" {
+    assert(¬sg_element(cf_u(3),cf_u(3),cf_u(32),cf_u(96)))
+}
+
+example "array zero count" {
+    assert(¬sg_element(cf_u(0),cf_u(0),cf_u(32),cf_u(96)))
+}
+
+example "array zero stride" {
+    assert(¬sg_element(cf_u(0),cf_u(3),cf_u(0),cf_u(96)))
+}
+
+example "array product overflow" {
+    assert(¬sg_element(cf_u(0),cf_u(3),bvadd(bvshl(cf_u(1),cf_u(63)),cf_u(0)),cf_max()))
+}
+
+example "array beyond old 1024 elements" {
+    assert(sg_element(cf_u(1024),cf_u(1025),cf_u(32),cf_u(131072)))
+}
+
+example "array offset uses padded stride" {
+    assert(sg_element_offset(cf_u(2),cf_u(32))=cf_u(64))
+}
+
+example "accepted member addition is monotone" {
+    assert(∀ e : BitVec64 . ∀ z : BitVec64 . ∀ a : BitVec64 . ∀ l : BitVec64 . cf_layout(e,z,a,l,cf_yes()) → bvule(e,cf_end(e,z,a)) ∧ bvule(cf_end(e,z,a),l))
+}

@@ -1,5 +1,18 @@
 # Acceptance records
 
+## TC135 structures — formal delivery only, 2026-12-12
+
+[Contracts, baseline audit and implementation obligations](STRUCTURES.md).
+`bash scripts/check-anka110-structures.sh` passed in the delivery environment:
+52 Python runner tests; layout 30/30, initialization 25/25, copy 26/26, lifetime
+25/25, modules 27/27 and resources 34/34 (positive/explicit hostile disproofs).
+Total: **167 positive, 167 explicitly disproved**. No unknowns were accepted.
+The supplied November 24 Linux Kleis binary was used; no Rust build/test was run.
+Laptops have not yet confirmed this new gate. The 22 native compiler probes
+(11 sources × two profiles) are diagnostics of the existing accepted sources,
+not new implementation acceptance. Local struct objects/copies and Stage-3
+member/forward-declaration parity remain work. [Exact probe evidence](STRUCTURES_BASELINE_PROBES.json).
+
 Documentation status review: [current versus historical gaps](STATUS_AUDIT_2026-12-08.md).
 
 This is the current acceptance index and the retained BR110/LK110 evidence.
@@ -7,14 +20,17 @@ Historical counts describe their named source revision and run; overlapping chec
 are not additive. A documentation update does not rerun tests or establish a merge.
 
 <a id="string-semantics"></a>
-## TC134 runtime delivery — focused and full release acceptance complete
+## TC134 runtime delivery — accepted and merged
 
 The eighth supplied laptop log confirms the final ordinary release-library suite:
 **2,364 passed, 0 failed, 27 ignored, 586.26s**. Together with the separately
 executed Stage-3/ABI-2 string guests and C5/TC133/TC126 service regressions below,
 TC134 runtime acceptance is complete. The 27 ignored tests were not executed by
 the ordinary full-suite command; only their explicitly named focused runs are
-claimed. No commit, PR review, CI result or merge is inferred.
+claimed. The developer subsequently confirmed merge; GitHub independently reports
+[PR #80](https://github.com/engingithub/anka/pull/80) merged into `main` on
+2026-12-12, with accepted head `125bd3d15b2671a3fb922e8fb7b6696dc93326b5`.
+No additional CI or review result is inferred.
 [Final full-suite evidence](STRINGS_RUNTIME.md#eighth-laptop-run-full-release-suite-accepted).
 
 The seventh supplied laptop log completes `--regressions-only` successfully:

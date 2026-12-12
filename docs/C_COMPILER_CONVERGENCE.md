@@ -1,5 +1,15 @@
 # Guest C compatibility and protected-library roadmap
 
+## Active slice: TC135 structures, 2026-12-12
+
+TC134 is accepted and merged. [TC135](STRUCTURES.md) now refines CF119 and the
+existing C3.3–C3.5 struct/type foundations with six formal families. Its delivery
+gate passes 167 positive / 167 hostile checks and 52 runner tests. Local objects,
+nested aggregate initialization/assignment, protected member lifetime and resource
+admission are specified; compiler lowering and runtime acceptance remain open.
+The baseline audit distinguishes ABI-2 successes from Stage-3 gaps. Existing
+module-pointer support does not establish an aggregate-by-value ABI.
+
 Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI or protection changes. The accompanying
 [TC125 unary-minus slice](../DESIGN_NOTES.md#compiler-unary-minus) is accepted and
 merged after p107, repaired C5 and full-suite laptop acceptance.
@@ -22,7 +32,7 @@ dispatcher tests, complete C5/TC123/TC124/TC125/GF130 and TC126 retained-suite
 acceptance. [Focused acceptance is complete](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance);
 the subsequent developer-reported full release suite passed **2,339 tests, zero
 failed, 25 ignored (513.04s)**, and merge to main is confirmed.
-Next work is [TC134: one integrated strings PR](STRINGS.md), extending Phase 7
+[TC134: one integrated strings PR](STRINGS.md) is accepted and merged, extending Phase 7
 into Stage-3/ABI-2 and implementing the named byte-string/memory library scope.
 The first task's 113/113 Kleis foundation checks are laptop confirmed. The
 [literal/library contracts](STRINGS_SEMANTICS.md) extend the delivery gate to
@@ -32,7 +42,7 @@ both complete string guest suites passed in the sixth laptop run. Its later
 P107 registry failure is repaired and accepted in the seventh run, which also
 passes C5, TC133 and TC126. The eighth run passes the full release library suite
 (2,364 passed, zero failed, 27 ignored; 586.26s), completing runtime acceptance.
-Merge is not yet recorded. The
+[PR #80](https://github.com/engingithub/anka/pull/80) was confirmed merged into `main` on 2026-12-12. The
 earlier length-based text literals and their guest tests remain implemented evidence;
 TC134 adds their ordinary C token path and protected payload views. See the
 [implementation inventory and CPU comparison](STRINGS_CPU_REVIEW.md). Apply the

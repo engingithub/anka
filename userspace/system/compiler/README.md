@@ -60,12 +60,27 @@ links in argument order. It accepts up to eight roots and 256 bundle members;
 canonical bundle size is at most 1 MiB. These and the finite work/quota limits
 are stated service policies. Resource growth is checked, not unlimited.
 
+## TC135 structures: formal contracts before implementation
+
+[Scope and source audit](../../../docs/STRUCTURES.md) build on CF119 and existing
+C3.3–C3.5 rather than replacing them. Six pairs passed 167 positive / 167 hostile
+checks and 52 gate tests in the delivery environment. Local aggregate objects,
+initialization, assignment and complete profile parity remain unimplemented.
+Aggregate argument/result admission requires an explicitly negotiated call
+profile; existing struct-pointer calls do not enable it. The resource audit
+includes legacy array/layout/frame caps, packed representations, the full AOM
+output and total live runtime objects. Run
+`bash scripts/check-anka110-structures.sh` for formal evidence; guest acceptance
+will be separate. No compiler C source changes are included in this packet.
+
 ## Supported language and module boundary
 
-The current protected subset includes functions/prototypes, scalar types,
-protected pointers, fixed local arrays, supported structs and member operations,
-forward/self/mutual struct-pointer declarations, typed byte I/O and supported
-`malloc/free`. Protected pointer pairs carry authenticated kind/lifetime state;
+The protected toolchain includes functions/prototypes, scalar types, protected
+pointers, fixed local arrays, typed byte I/O and supported `malloc/free`. ABI-2
+also supports forward/self/mutual struct-pointer declarations and typed member
+operations. Stage-3 supports a smaller struct surface: the TC135 baseline probes
+accept self-pointer and nested declarations but reject explicit forward
+declarations and the audited member-access forms. Protected pointer pairs carry authenticated kind/lifetime state;
 integer bit patterns cannot mint them. Frame and heap retirement reject stale
 aliases. No host-native C ABI is assumed.
 
@@ -599,8 +614,8 @@ retained metadata. Ordinary application limits and the two-job service profile
 are unchanged. The seventh laptop run accepts this repair and all P107, C5,
 TC133 and TC126 continuation checks. The formerly failing nested compile takes
 0.26s. The eighth run also passes the full release library suite: 2,364 passed,
-zero failed, 27 ignored, 586.26s. Runtime acceptance is complete; merge is not
-yet recorded.
+zero failed, 27 ignored, 586.26s. TC134 is accepted and merged into `main` in
+[PR #80](https://github.com/engingithub/anka/pull/80), confirmed on 2026-12-12.
 
 [Runtime layout, ABI, limits and commands](../../../docs/STRINGS_RUNTIME.md)
 describe version-3 literal manifests, eight argument lanes, typed byte services,

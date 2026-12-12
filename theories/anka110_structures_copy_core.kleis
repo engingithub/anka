@@ -1,0 +1,26 @@
+import "anka110_structures_values_core.kleis"
+// Distinct backing identities cannot alias; equal identities compare generation
+// and checked byte spans, never virtual addresses. Same-generation partial
+// overlap is rejected; exact compatible self-assignment is supported.
+define sg_copy_ranges(same_backing : Bool,src : BitVec64,dst : BitVec64,
+    size : BitVec64,extent : BitVec64) : Bool =
+    cf_span(src,size,extent) ∧ cf_span(dst,size,extent) ∧
+    (¬same_backing ∨ src=dst ∨ bvule(bvadd(src,size),dst) ∨ bvule(bvadd(dst,size),src))
+data SGCopy = SGCopy(image : SGImage,work : BitVec64)
+define sg_image(s : SGCopy) : SGImage = match s { SGCopy(i,w) => i }
+define sg_work(s : SGCopy) : BitVec64 = match s { SGCopy(i,w) => w }
+// custody means one stable source snapshot, exclusive destination access and
+// current lifetime/rights revalidation at commit. No guest-supplied Bool is trusted.
+// Destination denotes this aggregate only; external objects are unchanged.
+// This atomic semantic transition is an implementation obligation, not a claim
+// that several ordinary stores are concurrently atomic or a new C atomic type.
+define sg_assign(src : SGImage,dst : SGCopy,kinds : SGKinds,count : BitVec64,
+    cost : BitVec64,compatible : Bool,read : Bool,write : Bool,
+    ranges : Bool,custody : Bool) : SGCopy =
+    if compatible ∧ read ∧ write ∧ ranges ∧ custody ∧ sg_typed(src,kinds,count) ∧
+       cost≠cf_u(0) ∧ bvule(cost,sg_work(dst))
+    then SGCopy(src,bvsub(sg_work(dst),cost)) else dst
+// Byte-library operations retain TC134's plain-byte restriction. They are not
+// a fallback implementation for typed aggregate assignment.
+define sg_plain_aggregate(kinds : SGKinds,count : BitVec64) : Bool =
+    count≠cf_u(0) ∧ (∀ i : BitVec64 . bvult(i,count) → sg_kind(kinds,i)=SGPlain)

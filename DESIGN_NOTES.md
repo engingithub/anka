@@ -1,6 +1,12 @@
 # Design Notes
 
-**Current compiler work: TC134 strings, one integrated PR.** TC133 division/remainder
+**Current formal work: [TC135 protected structures](docs/STRUCTURES.md).**
+Six Kleis pairs cover layout, initialization, typed copying, member/pointee
+lifetime, module/ABI admission and configurable resources. The delivery gate
+passed 167 positive witnesses, 167 explicit hostile disproofs and 52 Python
+runner tests. Compiler implementation and laptop guest acceptance are next.
+
+**Latest accepted compiler feature: TC134 strings, merged in one PR.** TC133 division/remainder
 is accepted and merged; the reported full release suite passed 2,339 tests with
 zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
 nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
@@ -11,7 +17,8 @@ compiler fixed points pass. The sixth laptop run passes both string guest suites
 23 small Rust checks and 297 bootstrap regressions. The seventh accepts the
 single-job registry profile and all remaining P107/C5/TC133/TC126 regressions.
 The eighth run also passes the full release suite: **2,364 passed, zero failed,
-27 ignored, 586.26s**. Runtime acceptance is complete; merge is not yet recorded.
+27 ignored, 586.26s**. TC134 is accepted and merged into `main` in
+[PR #80](https://github.com/engingithub/anka/pull/80), confirmed on 2026-12-12.
 See the runtime ledger for the separate runs and their evidence.
 
 **Compiler registry lesson:** largest-frame size alone does not establish that

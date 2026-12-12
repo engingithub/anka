@@ -1,0 +1,32 @@
+import "anka110_compiler_foundations_core.kleis"
+// Representation ceilings and operational budgets are distinct parameters.
+// A large policy cannot enlarge a packed field without a format migration.
+define sg_room(used : BitVec64,extra : BitVec64,limit : BitVec64) : Bool =
+    bvule(used,limit) ∧ bvule(extra,bvsub(limit,used))
+define sg_capacity(count : BitVec64,policy : BitVec64,representation : BitVec64) : Bool =
+    count≠cf_u(0) ∧ policy≠cf_u(0) ∧ representation≠cf_u(0) ∧
+    bvule(count,policy) ∧ bvule(count,representation)
+// Include headers, metadata and padding, not just executable bytes.
+define sg_output(code : BitVec64,metadata : BitVec64,literals : BitVec64,
+    padding : BitVec64,limit : BitVec64) : Bool =
+    sg_room(code,metadata,limit) ∧
+    sg_room(bvadd(code,metadata),literals,limit) ∧
+    sg_room(bvadd(bvadd(code,metadata),literals),padding,limit)
+// Sum ALL live call-frame objects plus heap objects and copy/return staging;
+// then reserve across concurrent jobs. This is peak live use, not cumulative
+// allocations, and not the largest individual compiler frame.
+define sg_peak(locals : BitVec64,heap : BitVec64,staging : BitVec64,jobs : BitVec64,limit : BitVec64) : Bool =
+    sg_room(locals,heap,limit) ∧ sg_room(bvadd(locals,heap),staging,limit) ∧
+    cf_array(jobs,bvadd(bvadd(locals,heap),staging),limit)
+define sg_selected(selected : BitVec(256),actual : BitVec(256),verified : Bool,
+    source : Bool,workspace : Bool,output : Bool,loader : Bool,runtime : Bool) : Bool =
+    cf_profile(selected,actual,verified) ∧ source ∧ workspace ∧ output ∧ loader ∧ runtime
+data SGBudget = SGBudget(remaining : BitVec64,completed : BitVec64)
+define sg_remaining(b : SGBudget) : BitVec64 = match b { SGBudget(r,c) => r }
+define sg_completed(b : SGBudget) : BitVec64 = match b { SGBudget(r,c) => c }
+define sg_tick(b : SGBudget,cost : BitVec64) : SGBudget =
+    if cost≠cf_u(0) ∧ bvule(cost,sg_remaining(b)) ∧ sg_completed(b)≠cf_max()
+    then SGBudget(bvsub(sg_remaining(b),cost),bvadd(sg_completed(b),cf_u(1))) else b
+// Cleanup releases exactly the reservation, retaining no historic snapshots.
+define sg_release(live : BitVec64,reserved : BitVec64) : BitVec64 =
+    if bvule(reserved,live) then bvsub(live,reserved) else live

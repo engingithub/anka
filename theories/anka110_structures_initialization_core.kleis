@@ -1,0 +1,29 @@
+import "anka110_structures_values_core.kleis"
+// automatic_without_initializer is distinct from omitted members in a brace
+// initializer. Omitted leaves are recursively zero/null, never forged pointers.
+define sg_initial(k : SGKind, supplied : Bool, value : SGValue,
+    automatic_without_initializer : Bool) : SGValue =
+    if automatic_without_initializer then SGUnset
+    else if supplied then value else sg_zero(k)
+define sg_initializer_ok(k : SGKind,supplied : Bool,value : SGValue) : Bool =
+    ¬supplied ∨ sg_fits(k,value)
+// Normalization supplies a checked leaf index after resolving a positional or
+// designated path through the validated layout. Unknown names, excess elements,
+// incompatible types and unsupported syntax fail before object publication.
+define sg_designator(index : BitVec64,count : BitVec64,path_valid : Bool) : Bool =
+    path_valid ∧ bvult(index,count)
+define sg_next(index : BitVec64) : BitVec64 = bvadd(index,cf_u(1))
+define sg_override_at(before : SGImage,index : BitVec64,target : BitVec64,value : SGValue) : SGValue =
+    if index=target then value else sg_at(before,index)
+define sg_override(before : SGImage,after : SGImage,target : BitVec64,
+    count : BitVec64,kinds : SGKinds,value : SGValue,path_valid : Bool) : Bool =
+    sg_designator(target,count,path_valid) ∧ sg_fits(sg_kind(kinds,target),value) ∧
+    (∀ i : BitVec64 . sg_at(after,i)=sg_override_at(before,i,target,value))
+// Positional prefix followed by recursive zero/null initialization. Actual
+// expression evaluation order is not specified by this pointwise relation.
+define sg_initialize(explicit : SGImage,after : SGImage,kinds : SGKinds,
+    supplied : BitVec64,count : BitVec64,validated_plan : Bool) : Bool =
+    validated_plan ∧ count≠cf_u(0) ∧ bvule(supplied,count) ∧
+    (∀ i : BitVec64 . bvult(i,count) →
+        sg_initializer_ok(sg_kind(kinds,i),bvult(i,supplied),sg_at(explicit,i)) ∧
+        sg_at(after,i)=sg_initial(sg_kind(kinds,i),bvult(i,supplied),sg_at(explicit,i),cf_no()))
