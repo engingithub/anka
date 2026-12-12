@@ -5,6 +5,8 @@ use crate::anka64::dev_runner::{DevelopmentRunConfig,run_accounted_c_application
 pub(crate) const PROBE:&[u8]=include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/bin/structure_probe.c"));
 pub(crate) const CASES:&[(&str,&[u8],ProcessResult)]=&[
     ("complete structures",PROBE,ProcessResult::Exited(0)),
+    ("nested structures retain parent",b"struct S{int x;int *p;};int walk(int n,int *p){struct S a={n,p};if(n==0){return *a.p;}int v=walk(n-1,a.p);if(a.x!=n){return 99;}return v;}int main(){int x=42;return walk(12,&x);}",ProcessResult::Exited(42)),
+    ("nested escaped member stays dead",b"struct S{int x;};int *walk(int n){struct S a={n};if(n==0){return &a.x;}return walk(n-1);}int main(){int *p=walk(12);return *p;}",ProcessResult::ProtectionFault),
     ("member bounds",b"struct S{int x;int y;};int main(){struct S a={1,2};int *p=&a.x;return p[1];}",ProcessResult::ProtectionFault),
     ("negative member escape",b"struct S{int x;int y;};int main(){struct S a={1,2};int *p=&a.y;return p[0-1];}",ProcessResult::ProtectionFault),
     ("uninitialized later field",b"struct S{int x;int y;};int main(){struct S a;struct S b={3,4};a.x=42;b=a;return 99;}",ProcessResult::ProtectionFault),

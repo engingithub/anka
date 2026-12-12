@@ -181,3 +181,31 @@ fn c2_linker_storage_recursive_guest_is_bounded_and_retry_keeps_input() {
         assert_eq!(charge(&k),held);assert!(k.compiler_publication_receipt(e).is_some());
     }
 }
+
+#[test]
+fn tc135_consumer_refuses_mixed_selected_policy_modules() {
+    use crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory;
+    let mut k=machine();let original=k.fabric.structure_limits;
+    let(previous,first)=published(&mut k,aom(false,1),None);
+    k.fabric.structure_limits.nesting+=1;
+    let directory=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
+    let(mut attempt,mut inputs,_)=super::super::tests::setup_bytes_layout(
+        &mut k,aom(false,2),16384,Some(directory));
+    inputs.linker=first.linker;
+    freeze(&mut k,&mut attempt,&inputs);let candidate=retain(&mut k,&mut attempt);ready(&mut k,&candidate);
+    let selected=publish(&mut k,&candidate).unwrap();let held=charge(&k);
+    for epochs in [[previous,selected],[selected,previous]] {
+        assert!(matches!(k.borrow_compiler_publication_modules(&epochs,ApplicationLinkProfile::Standard),
+            Err(CompilerLinkError::Binding)));
+        assert_eq!(charge(&k),held);
+    }
+    assert!(k.borrow_compiler_publication_modules(&[selected],ApplicationLinkProfile::Standard).is_ok());
+    assert_eq!(charge(&k),held);
+    k.fabric.structure_limits.nesting+=1;
+    assert!(k.borrow_compiler_publication_modules(&[selected],ApplicationLinkProfile::Standard).is_err());
+    assert_eq!(charge(&k),held);
+    k.fabric.structure_limits=original;
+    assert!(k.borrow_compiler_publication_modules(&[previous],ApplicationLinkProfile::Standard).is_ok());
+    assert!(k.borrow_compiler_publication_modules(&[selected],ApplicationLinkProfile::Standard).is_err());
+    assert_eq!(charge(&k),held);
+}

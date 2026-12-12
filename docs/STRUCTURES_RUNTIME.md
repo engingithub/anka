@@ -1,13 +1,14 @@
 # TC135 structures: compiler and protected runtime
 
-> **TC135 update, 2026-12-12:** both structures guest paths and the focused full-suite corrections have passed laptop acceptance. The latest rerun passes all 19 selected Rust tests, including P107 (124.61s). Full release-library acceptance, separate guest regressions and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Implementation delivery, 2026-12-12. The developer confirmed 167 positive
 witnesses and 167 explicit hostile disproofs for the original structures gate,
 then 73/73 integration witnesses and 53 runner tests. Native compiler/linker
 diagnostics pass. The complete Stage-3 guest suite, launcher correction, linker
 work correction and ABI-2 service suite passed on the laptop. Exact evidence
-and remaining merge requirements are recorded in the linked status document.
+and the completed follow-up acceptance are recorded in
+[the final status](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance).
 
 ## What extends the existing implementation
 
@@ -77,7 +78,7 @@ checking or persistent initialization state for arbitrary hand-written assembly.
 explicit selections fail; there is no silent fallback or automatic budget growth.
 The compiler's five geometry values travel in version 2 of BT121's 128-byte
 header and in ABI-2 request profile 2 (1,088 bytes). Legacy request/header profiles
-remain supported. The selected values are part of the Stage-3 publication profile.
+remain supported. The full selected policy is bound in both coordinator publication profiles; ABI-2 selected-policy receipts are rechecked through every consumer. See [integration details](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 | Policy key | Default | Consumer / boundary |
 |---|---:|---|
@@ -87,9 +88,12 @@ remain supported. The selected values are part of the Stage-3 publication profil
 | `shape_records` | 2,048 | Compiler and runtime leaf descriptors; maximum 2,729 under the existing 65,535-byte literal format. |
 | `nesting` | 64 | Layout depth, initializer recursion and descriptor traversal; maximum 4,096 in the current profile. |
 | `tracked_objects` | 4,096 | Simultaneously retained automatic aggregate roots. |
-| `tracked_bytes` | 16,777,216 | Retained initialization vectors, released on frame retirement. |
+| `tracked_bytes` | 16,777,216 | Initialization-vector capacities plus record-vector storage; retired payload is released, retained record capacity stays charged. |
 | `scratch_bytes` | 4,194,304 | Copy staging, typed leaves and conservative replacement-tag-map allowance. |
 | `compiler_stack_bytes` | 1,048,576 | Actual compiler stack placement, spawn layout and ABI-2 admission; page aligned, bounded by the bootstrap's 16 MiB virtual window and available layout. |
+| `call_depth` | 128 | Exclusive live/saved call and frame depth; scopes reserved from the selection. |
+| `application_live_locals` | 4,096 | Simultaneous application locals, including pending entry; application registry follows the selection. |
+| `compiler_live_locals` | 16,384 | Corresponding compiler allowance; direct/service registries reserve one/two allowances. |
 
 Tracking and copy scratch are separately bounded host-emulator allocations; they
 are not yet charged as guest heap payload. The sparse-map estimate is a policy
@@ -164,13 +168,14 @@ linker sources; they do not emulate Fabric protection.
 Small Rust tests cover view bounds, heap free restrictions, malformed descriptors,
 stale tokens, initialization, overlap, late-leaf failure atomicity, and policy
 validation. The Stage-3 and ordinary ABI-2 service tests rebuild the complete
-`userspace/bin/structure_probe.c` and ten hostile/lifetime cases. They run each
+`userspace/bin/structure_probe.c` and twelve additional cases, including recursive structure retention and escaped nested members. They run each
 linked application twice through the bounded guest entry/return path. Progress
 labels precede rebuild and execution; the existing debug runner retains logs and
 configurable phase/silence deadlines. No timeout increase establishes correctness.
 
-Before merge, retain TC134 string guest acceptance, C3.3–C3.5 module/heap regressions,
-and the full release library suite, and complete the integration conformance
-review. Focused guest acceptance does not establish merge readiness or full
-nano compilation. Broad userspace modernization still
-waits for the agreed type/aggregate/static-storage checkpoint.
+TC135 is merged. The integration/current-request correction passed the complete
+release library and all selected guests, including TC134, workspace/source growth,
+retry and C3.3–C3.5. Use `bash scripts/check-anka110-structures-closure.sh --full`
+for a future complete rerun; the successful prefix plus `--resume-rust` already
+establish this acceptance. Full nano compilation remains open. Broad userspace
+modernization still waits for the agreed type/aggregate/static-storage checkpoint.

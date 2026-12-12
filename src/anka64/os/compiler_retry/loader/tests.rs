@@ -160,7 +160,7 @@ fn c23_exact_five_region_directory_and_authentic_self_reference() {
         .load_compiler_request(key, budget(10, 4096, 3), b"abc")
         .unwrap();
     let q = request(&k, key);
-    let b = bytes(&k, &a, q, 768);
+    let b = bytes(&k, &a, q, STRUCTURES_REQUEST_BYTES as u64);
     let words: Vec<u64> = b
         .chunks_exact(8)
         .map(|b| u64::from_le_bytes(b.try_into().unwrap()))
@@ -182,9 +182,9 @@ fn c23_exact_five_region_directory_and_authentic_self_reference() {
             25,
             5,
             128,
-            768,
+            STRUCTURES_REQUEST_BYTES as u64,
             128,
-            0
+            2
         ]
     );
     let mut objects = std::collections::BTreeSet::new();
@@ -192,9 +192,9 @@ fn c23_exact_five_region_directory_and_authentic_self_reference() {
     let mut bases = std::collections::BTreeSet::new();
     for (i, (role, rights, length, valid)) in [
         (1, 1, 8, 3),
-        (2, 3, WORKSPACE, 0),
+        (2, 3, a.workspace_directory.unwrap().capacity(), 0),
         (3, 3, 4096, 0),
-        (15, 1, 768, 768),
+        (15, 1, STRUCTURES_REQUEST_BYTES as u64, STRUCTURES_REQUEST_BYTES as u64),
         (16, 3, 128, 0),
     ]
     .into_iter()
@@ -342,7 +342,7 @@ fn c23_raw_request_copy_cannot_copy_protected_kind() {
         .load_compiler_request(key, budget(10, 4096, 3), b"abc")
         .unwrap();
     let q = request(&k, key);
-    let image = bytes(&k, &a, q, 768);
+    let image = bytes(&k, &a, q, STRUCTURES_REQUEST_BYTES as u64);
     k.fabric
         .write_heap_bytes(a.owner, a.agent, a.output, &image)
         .unwrap();
@@ -387,7 +387,7 @@ fn c23_partial_allocation_failure_is_fenced_and_cleaned_without_disturbing_peer(
         .load_compiler_request(b, budget(20, 4096, 3), b"abc")
         .unwrap();
     let peer_request = request(&k, b);
-    let peer_image = bytes(&k, &peer, peer_request, 768);
+    let peer_image = bytes(&k, &peer, peer_request, STRUCTURES_REQUEST_BYTES as u64);
     let a = client(&mut k, 10, 1, 1024 * 1024);
     let owner = k.compiler_owner(a).unwrap();
     let before = k.fabric.scoped_pointers.total_reserved_bytes();
@@ -404,7 +404,7 @@ fn c23_partial_allocation_failure_is_fenced_and_cleaned_without_disturbing_peer(
     quiet(&mut k);
     assert!(k.fabric.compiler_heap_owner_released(owner));
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(), before);
-    assert_eq!(bytes(&k, &peer, peer_request, 768), peer_image);
+    assert_eq!(bytes(&k, &peer, peer_request, STRUCTURES_REQUEST_BYTES as u64), peer_image);
     let mut pending = run(&mut k, &mut peer).unwrap();
     assert_eq!(
         release(&mut k, &mut pending).context().output_capacity(),
@@ -420,14 +420,14 @@ fn c23_second_load_cannot_replace_live_request_or_change_charges() {
         .load_compiler_request(key, budget(10, 4096, 3), b"abc")
         .unwrap();
     let q = request(&k, key);
-    let image = bytes(&k, &a, q, 768);
+    let image = bytes(&k, &a, q, STRUCTURES_REQUEST_BYTES as u64);
     let before = k.fabric.scoped_pointers.total_reserved_bytes();
     assert!(
         k.load_compiler_request(key, budget(11, 4096, 3), b"xyz")
             .is_err()
     );
     assert_eq!(request(&k, key), q);
-    assert_eq!(bytes(&k, &a, q, 768), image);
+    assert_eq!(bytes(&k, &a, q, STRUCTURES_REQUEST_BYTES as u64), image);
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(), before);
     assert_eq!(k.processes[key.slot].state, ProcessState::Running);
 }
@@ -435,7 +435,9 @@ fn c23_second_load_cannot_replace_live_request_or_change_charges() {
 #[test]
 fn c23_empty_and_limit_source_preserve_exact_bytes_and_bound() {
     for length in [0, SOURCE_LIMIT, SOURCE_LIMIT + 1] {
-        let mut k = machine();
+        // Pay for the full current source bound plus workspace and request buffers.
+        let owner_limit=(SOURCE_LIMIT as u64).div_ceil(4096)*4096+1024*1024;
+        let mut k = super::super::tests::machine_with_owner_limit(owner_limit);
         let key = client(&mut k, 10, 1, 4096);
         let source = vec![0x5a; length];
         let result = k.load_compiler_request(key, budget(10, 4096, length as u64), &source);
@@ -530,7 +532,8 @@ fn c32_source_profile_denial_precedes_owner_admission_and_preserves_retry() {
     let mut k=machine();let key=client(&mut k,10,1,4096);
     let d=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
     let large=vec![b' ';70001];let held=k.fabric.scoped_pointers.total_reserved_bytes();
-    assert!(k.load_compiler_request(key,budget(10,4096,large.len()as u64),&large).is_err());
+    assert!(k.load_compiler_request(key,budget(10,4096,(DIRECTORY_SOURCE_LIMIT+1)as u64),
+        &vec![0;DIRECTORY_SOURCE_LIMIT+1]).is_err());
     assert!(k.load_compiler_request_with_workspace(key,budget(10,4096,(DIRECTORY_SOURCE_LIMIT+1)as u64),
         &vec![0;DIRECTORY_SOURCE_LIMIT+1],d).is_err());
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);

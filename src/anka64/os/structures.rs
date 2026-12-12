@@ -1,7 +1,7 @@
 //! Register automatic aggregate initialization, derive members and commit typed
 //! copies. Descriptor bytes describe layout; they never grant pointer authority.
 use super::*;
-use crate::anka64::{fabric::AggregateShape,scoped_pointers::ScopedPointer};
+use crate::anka64::scoped_pointers::ScopedPointer;
 fn pointer(w:&[u64;16],k:&[Option<ScopedPointer>;6],reg:usize)->Result<ScopedPointer,()> {
     let p=k[reg/2].ok_or(())?;
     if w[reg..reg+2]!=p.words(){return Err(());}
@@ -34,12 +34,12 @@ impl Kernel {
                     let length=count.checked_mul(24).and_then(|n|n.checked_add(25)).ok_or(())?;
                     core.string_span(&self.fabric,descriptor,length,false).map_err(|_|())?;
                     let region=core.aggregate_region(&self.fabric,descriptor,length,false)?;
-                    let bytes=self.fabric.aggregate_bytes(region)?;
-                    let shape=AggregateShape::decode(&bytes,self.fabric.structure_limits)?;
-                    let dst=core.aggregate_region(&self.fabric,dst,shape.size as u64,true)?;
-                    let src=if w[1]==3 {Some(core.aggregate_region(&self.fabric,pointer(&w,&k,4)?,shape.size as u64,false)?)}
-                        else {if k[2].is_some(){return Err(());}None};
-                    self.fabric.aggregate_copy(dst,src,&shape)?;
+                    self.fabric.with_aggregate_shape(core.context_identity(),region,|fabric,shape| {
+                        let dst=core.aggregate_region(fabric,dst,shape.size as u64,true)?;
+                        let src=if w[1]==3 {Some(core.aggregate_region(fabric,pointer(&w,&k,4)?,shape.size as u64,false)?)}
+                            else {if k[2].is_some(){return Err(());}None};
+                        fabric.aggregate_copy(dst,src,shape)
+                    })?;
                 },
                 _=>return Err(()),
             }

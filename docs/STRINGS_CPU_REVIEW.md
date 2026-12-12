@@ -7,7 +7,8 @@ integrated strings PR. Its representation/lifetime foundation is laptop confirme
 [literal and library contracts](STRINGS_SEMANTICS.md) now complete the named formal
 scope. The combined formal gate passed 536/536. The subsequent
 [runtime implementation](STRINGS_RUNTIME.md) follows this review; native diagnostics
-pass and laptop Rust/guest acceptance is pending.
+and laptop Rust/guest acceptance passed. TC134 is merged, and both string guest
+suites passed again in the TC135 integration regression run on 2026-12-12.
 
 ## Existing Anka support
 

@@ -344,9 +344,9 @@ int bump(int *p){*p=*p+1;return *p;}
     assert!(bytes.is_empty());
     let mut tables = String::new();
     for i in 0..65 { tables.push_str(&format!("int f{i}(){{return 0;}}")); }
-    let (report, bytes) = observe("table exhaustion", &image, tables.as_bytes(), 65536);
-    assert!(matches!(report, CompilerReplyMetadata::RepresentationRejected { diagnostic: 8, .. }));
-    assert!(bytes.is_empty(), "table exhaustion must not become an output retry");
+    let (report, bytes) = observe("tables beyond former fixed capacity", &image, tables.as_bytes(), 65536);
+    assert!(matches!(report, CompilerReplyMetadata::SuccessMetadata { .. }));
+    assert_eq!(crate::anka64::aom::AomModule::parse(&bytes).unwrap().symbols.len(),65);
     eprintln!("protected CC2 ABI 2: real retry/publication integration and terminal rejection passed");
 }
 

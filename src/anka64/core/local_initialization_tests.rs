@@ -130,9 +130,48 @@ fn c5_http_frame_budget_checks_pending_locals_before_entry() {
     state.program.frames[0].locals=vec![local;663];
     state.pending_entry=Some(c.pc);
     let before=f.read_physical(stack(&c,&f),4096).to_vec();
-    assert!(!c.compiler_admission_depth_ok());
-    assert!(c.protected_execution_depth_ok(16384));
+    assert!(!c.protected_execution_depth_ok(4096,128));
+    assert!(c.protected_execution_depth_ok(16384,128));
     c.pointer_frames.as_mut().unwrap().active[0].locals.resize(16000,pointer);
-    assert!(!c.protected_execution_depth_ok(16384));
+    assert!(!c.protected_execution_depth_ok(16384,128));
     assert_eq!(f.read_physical(stack(&c,&f),4096),before);
+}
+
+#[test]
+fn tc135_selected_pending_depth_and_local_peaks_are_independent() {
+    let (mut f,mut c,_)=protected_frame_fixture();
+    c.enter_pointer_frame(&mut f,0).unwrap();
+    let state=c.pointer_frames.as_mut().unwrap();
+    state.pending_entry=Some(c.pc);
+    let locals=state.active[0].locals.len()+state.program.frames[0].locals.len();
+    let before=f.read_physical(stack(&c,&f),4096).to_vec();
+    assert!(!c.protected_execution_depth_ok(locals-1,3));
+    assert!(!c.protected_execution_depth_ok(locals,2));
+    assert!(c.protected_execution_depth_ok(locals,3));
+    assert!(!c.protected_execution_depth_ok(locals,0));
+    assert_eq!(f.read_physical(stack(&c,&f),4096),before);
+}
+
+#[test]
+fn tc135_nested_stack_exhaustion_preserves_parent_and_reclaims_identities() {
+    let (mut f,mut c,_)=protected_frame_fixture();
+    let entry=c.pointer_frames.as_ref().unwrap().program.frames[1].entry;
+    for _ in 0..20 {
+        if c.pc==entry {break;}
+        assert!(matches!(c.step(&mut f),StepResult::Continue));
+    }
+    assert_eq!(c.pc,entry);
+    let base=stack(&c,&f);let before=f.read_physical(base,4096).to_vec();
+    let words=c.r;let registry=format!("{:?}",f.scoped_pointers);
+    let cursor=c.pointer_frames.as_ref().unwrap().cursor;
+    let low=c.pointer_frames.as_ref().unwrap().stack_low;
+    // Child individually fits 4096 bytes; retained parent makes the total fail.
+    c.pointer_frames.as_mut().unwrap().program.frames[1].size=4096;
+    assert!(cursor-low<4096);
+    assert!(c.enter_pointer_frame(&mut f,1).is_err());
+    assert_eq!(c.pointer_frames.as_ref().unwrap().cursor,cursor);
+    assert_eq!(c.r,words);assert_eq!(f.read_physical(base,4096),before);
+    assert_eq!(format!("{:?}",f.scoped_pointers),registry);
+    c.retire_all_pointer_frames(&mut f);
+    assert!(f.scoped_pointers.preflight_frame(4096).is_ok());
 }

@@ -1,14 +1,13 @@
 # Guest C compatibility and protected-library roadmap
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 ## Active slice: TC135 structures, 2026-12-12
 
 TC134 is accepted and merged. [TC135 implementation](STRUCTURES_RUNTIME.md)
 extends existing C3.3–C3.5 with local/nested aggregates, initialization, typed
 copying, member lifetime and Stage-3 parity. The formal gate is laptop-confirmed;
-native diagnostics and both focused guest paths pass. Full regressions and
-integration review remain. Struct-pointer
+native diagnostics and both focused guest paths pass. The integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review. Struct-pointer
 module support still does not enable aggregate arguments/results by value.
 
 Status: planning baseline, 2026-12-06. This roadmap implements no library, ABI or protection changes. The accompanying
@@ -81,6 +80,13 @@ Hosted-library coverage is a later track. Anka's “hosted boot” is not eviden
 an ISO C hosted implementation.
 
 ## Concrete external target: GNU nano 9.3
+
+**Order agreed 2026-12-12:** native C/compiler-library improvements and the
+necessary ISA/fabric changes first; working nano 9.3 next; LLVM work afterward.
+Working nano includes interactive editing and protected save/reopen acceptance,
+not compilation alone. [LLVM future work](LLVM_FUTURE_WORK.md) records the later
+integration questions. This milestone does not require completion of the entire
+C23 roadmap, and it does not freeze subsequent C, ISA or fabric development.
 
 The developer selected compilation of the supplied nano 9.3 source as a concrete
 compiler target, except where a construct has a demonstrated conflict with

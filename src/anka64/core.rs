@@ -519,28 +519,29 @@ impl Anka64Core {
         Ok(())
     }
 
-    /// Historical application envelope. Compiler admission uses the explicitly
-    /// charged larger profile; changing it must not widen application authority.
-    pub(crate) fn compiler_admission_depth_ok(&self)->bool {
-        self.protected_execution_depth_ok(4096)
-    }
-    pub(crate) fn protected_execution_depth_ok(&self, local_limit:usize)->bool {
+    /// Per-process operational limits. Event nesting remains a protocol guard;
+    /// stack bytes and registry capacity are independently preflighted at entry.
+    pub(crate) fn protected_execution_depth_ok(&self, local_limit:usize, depth_limit:usize)->bool {
+        let used=|s:&super::pointer_frames::FrameState| {
+            s.active.iter().try_fold(0usize,|n,f|n.checked_add(f.locals.len()))
+        };
         let bounded=|s:&super::pointer_frames::FrameState| {
-            s.active.len()<128 && s.active.iter().map(|f|f.locals.len()).sum::<usize>()<=local_limit
+            s.active.len()<depth_limit && used(s).is_some_and(|n|n<=local_limit)
         };
         let pending_fits=self.pointer_frames.as_ref().is_none_or(|s| {
             if s.pending_entry!=Some(self.pc) {return true;}
             let Some(offset)=self.pc.checked_sub(s.code_base) else {return false;};
             let Some(frame)=s.program.frames.iter().find(|f|f.entry==offset) else {return false;};
-            let used=s.active.iter().map(|f|f.locals.len()).sum::<usize>();
+            let Some(n)=used(s) else {return false;};
             // Check before PFRAME writes bytes or issues any local identity.
-            s.active.len()+1<128 && used<=local_limit && frame.locals.len()<=local_limit-used
+            s.active.len().checked_add(1).is_some_and(|n|n<depth_limit)
+                && n<=local_limit && frame.locals.len()<=local_limit-n
         });
-        self.return_stack.len()<128 && self.event_frames.len()<=1
+        depth_limit!=0 && self.return_stack.len()<depth_limit && self.event_frames.len()<=1
             && self.saved_event_contexts.len()<=1 && pending_fits
             && self.pointer_frames.as_ref().is_none_or(bounded)
             && self.saved_event_contexts.iter().all(|s|s.image.as_ref().is_none_or(|i|
-                i.return_stack.len()<128 && i.frames.as_ref().is_none_or(bounded)))
+                i.return_stack.len()<depth_limit && i.frames.as_ref().is_none_or(bounded)))
     }
     #[cfg(test)]
     pub(crate) fn diagnostic_frame_usage(&self)->(usize,usize) {

@@ -1,6 +1,6 @@
 # Ordinary files: concurrency, guest tools and development priorities
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Recorded 2026-12-07 after the developer confirmed OF128 merged to main.
 This document records the discussion and orders future work. FS129 now supplies

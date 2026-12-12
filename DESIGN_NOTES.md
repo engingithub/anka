@@ -1,15 +1,32 @@
 # Design Notes
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](docs/STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+
+**Compiler direction, 2026-12-12: working nano before LLVM.** Continue improving
+native C and its libraries, with the ISA and memory fabric evolving alongside
+them. First compile, link and run nano 9.3 with interactive protected
+open/edit/save/reopen acceptance; begin LLVM work afterward. The
+[future-work decision](docs/LLVM_FUTURE_WORK.md) preserves the pointer, optimizer,
+fabric and ABI questions for that later project. No LLVM data layout or target
+ABI is selected now. Nano acceptance is the milestone; full C23 completion or a
+permanent ISA freeze is not required.
+
+**Internal compatibility decision, 2026-12-12:** Anka has no deployed-client
+obligation to retain obsolete compiler-request formats. Change the producer,
+consumer, Kleis contract and fixtures together; use old-format bytes to verify
+rejection. The [current-request correction](docs/COMPILER_REQUEST_CURRENT.md)
+requires the structures-aware profile everywhere. Required self-hosting bootstrap
+stages remain distinct from compatibility for old request formats. Earlier
+C3.1/C3.2 entries below record historical behavior, superseded by this decision.
 
 **Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests, followed by 73/73 integration
 witnesses. Both structures guest paths and 23 focused Rust checks passed on
-the laptop. Full regressions and integration review remain before merge.
+the laptop. TC135 is merged; the integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review.
 
-**Latest accepted compiler feature: TC134 strings, merged in one PR.** TC133 division/remainder
+**Earlier compiler milestone: TC134 strings, merged in one PR.** TC133 division/remainder
 is accepted and merged; the reported full release suite passed 2,339 tests with
 zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
 nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the

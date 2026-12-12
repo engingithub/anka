@@ -78,11 +78,12 @@ fn c5_job_retry_keeps_pin_source_and_exact_budget_until_resume() {
     assert!(k.compiler_job_retry_plan(&h).is_err());
     assert_eq!(wait(&mut k,&h,&auth),CompilerJobProgress::NeedsProcess);
     assert!(k.fabric.compiler_heap_owner_released(owner));
-    let (words,directory)=k.compiler_job_retry_plan(&h).unwrap();assert!(directory.is_none());
+    let (words,directory)=k.compiler_job_retry_plan(&h).unwrap();
+    assert_eq!(directory,Some(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler().binding_words()));
     assert_eq!(words[4],2);assert_eq!(words[19],2);assert_eq!(words[20],2000);
     let pin=k.compiler_jobs.records[&h.reservation.incarnation()].pin.unwrap();
     k.recheck_compiler_job_pin(pin,Some(&AOM_MAGIC)).unwrap();
-    let bytes:Vec<u8>=words.into_iter().flat_map(u64::to_le_bytes).collect();let plan=sealed(&mut k,&bytes);
+    let bytes:Vec<u8>=words.into_iter().chain(directory.unwrap()).flat_map(u64::to_le_bytes).collect();let plan=sealed(&mut k,&bytes);
     let fresh=resumed_process(&mut k,code,program);
     k.resume_compiler_job(&h,fresh,plan,Some(&auth)).unwrap();
     assert_eq!(k.compiler_job_status(&h).unwrap(),CompilerJobProgress::Running);
@@ -95,7 +96,7 @@ fn c5_job_changed_provenance_cannot_cross_retry_gap() {
     let mut k=machine();let(a,i,program)=capacity(&mut k);let code=i.compiler;let source=i.source;
     let auth=RebuildPublicationAuthority::provision();let h=k.begin_compiler_job(a,i,&AOM_MAGIC,Some(&auth)).unwrap();
     assert_eq!(wait(&mut k,&h,&auth),CompilerJobProgress::NeedsProcess);
-    let(w,_)=k.compiler_job_retry_plan(&h).unwrap();let plan=sealed(&mut k,&w.into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>());
+    let(w,d)=k.compiler_job_retry_plan(&h).unwrap();let plan=sealed(&mut k,&w.into_iter().chain(d.unwrap()).flat_map(u64::to_le_bytes).collect::<Vec<_>>());
     let fresh=resumed_process(&mut k,code,program);
     let at=k.fabric.translate(source.object,0).unwrap();k.fabric.write_physical(at,b"X");
     assert!(k.resume_compiler_job(&h,fresh,plan,Some(&auth)).is_err());

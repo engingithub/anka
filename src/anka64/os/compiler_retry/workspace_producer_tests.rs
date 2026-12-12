@@ -14,25 +14,25 @@ fn c31_real_workspace_compiler() {
     let a=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
     let b=WorkspaceDirectory::new([256,512,128,128,16,256,256],1<<20).unwrap();
     let small=b"int main(){return 42;}";
-    let (old,expected)=observe("legacy workspace",&image,small,262144);
-    assert!(matches!(old,CompilerReplyMetadata::SuccessMetadata{..}));
+    let (initial,expected)=observe("current initial workspace",&image,small,262144);
+    assert!(matches!(initial,CompilerReplyMetadata::SuccessMetadata{..}));
     let (report,actual)=observe_workspace("directory workspace",&image,small,262144,Some(a));
     assert!(matches!(report,CompilerReplyMetadata::SuccessMetadata{..}));assert_eq!(actual,expected);
     let mut source=String::from("int main(){return 0;}");
     for i in 0..65 {source.push_str(&format!("int f{i}(){{return {i};}}"));}
-    let (old,bytes)=observe("legacy 66 functions rejected",&image,source.as_bytes(),262144);
-    assert!(matches!(old,CompilerReplyMetadata::RepresentationRejected{diagnostic:8,..}));assert!(bytes.is_empty());
+    let (initial,initial_bytes)=observe("current initial workspace: 66 functions",&image,source.as_bytes(),262144);
+    assert!(matches!(initial,CompilerReplyMetadata::SuccessMetadata{..}));
     let (r1,first)=observe_workspace("directory 66 functions",&image,source.as_bytes(),262144,Some(a));
     let (r2,second)=observe_workspace("directory independent capacity",&image,source.as_bytes(),262144,Some(b));
     assert!(matches!(r1,CompilerReplyMetadata::SuccessMetadata{..}));
-    assert!(matches!(r2,CompilerReplyMetadata::SuccessMetadata{..}));assert_eq!(first,second);
+    assert!(matches!(r2,CompilerReplyMetadata::SuccessMetadata{..}));assert_eq!(first,second);assert_eq!(first,initial_bytes);
     let module=crate::anka64::aom::AomModule::parse(&first).unwrap();assert_eq!(module.symbols.len(),66);
     let mut locals=String::from("int main(){");
     for i in 0..40 {locals.push_str(&format!("int v{i}={i};"));}
     locals.push_str("return v39;}");
     let (report,bytes)=observe_workspace("directory 40 locals",&image,locals.as_bytes(),262144,Some(a));
     assert!(matches!(report,CompilerReplyMetadata::SuccessMetadata{..}));assert!(!bytes.is_empty());
-    eprintln!("C3.1 guest CC2: legacy parity, 66 functions/frames, capacity independence and 40 locals passed");
+    eprintln!("C3.1 guest CC2: current-request parity, 66 functions/frames, capacity independence and 40 locals passed");
 }
 
 #[test]
@@ -145,23 +145,22 @@ fn c34_real_wide_struct_types() {
     let mut source=String::new();
     for i in 0..17 {source.push_str(&format!("struct S{i}{{int value;struct S{i} *next;}};"));}
     source.push_str("int main(){struct S16 *p=0;p=p+1;return p==0;}");
-    let (r,bytes)=observe("C3.4 legacy 17 tags rejected",&image,source.as_bytes(),262144);
-    assert!(matches!(r,CompilerReplyMetadata::RepresentationRejected{diagnostic:8,..}));
-    assert!(bytes.is_empty());
+    let (r,initial_bytes)=observe("C3.4 current initial workspace: 17 tags",&image,source.as_bytes(),262144);
+    assert!(matches!(r,CompilerReplyMetadata::SuccessMetadata{..}));
     let (r,first)=observe_workspace("C3.4 directory 17 tags",&image,source.as_bytes(),262144,Some(a));
     assert!(matches!(r,CompilerReplyMetadata::SuccessMetadata{..}));
     let (r,second)=observe_workspace("C3.4 independent struct capacity",&image,source.as_bytes(),262144,Some(b));
-    assert!(matches!(r,CompilerReplyMetadata::SuccessMetadata{..}));assert_eq!(first,second);
+    assert!(matches!(r,CompilerReplyMetadata::SuccessMetadata{..}));assert_eq!(first,second);assert_eq!(first,initial_bytes);
     crate::anka64::aom::AomModule::parse(&first).unwrap();
     // AOM v1 is deliberately unchanged: public scalar pointer types still use
     // depth*1000+base, independent of the private compiler's local encoding.
     let signatures=b"int **pass(int **p){return p;}int main(){return 0;}";
-    let (r,bytes)=observe_workspace("C3.4 legacy public pointer encoding",&image,signatures,262144,Some(a));
+    let (r,bytes)=observe_workspace("C3.4 public pointer encoding",&image,signatures,262144,Some(a));
     assert!(matches!(r,CompilerReplyMetadata::SuccessMetadata{..}));
     let module=crate::anka64::aom::AomModule::parse(&bytes).unwrap();
     let pass=module.symbols.iter().find(|s|s.name=="pass").unwrap();
     assert_eq!(pass.return_type,2001);assert_eq!(pass.parameter_types,vec![2001]);
-    eprintln!("C3.4: 17 recursive tags, capacity independence, legacy count rejection and unchanged public pointer encoding passed");
+    eprintln!("C3.4: 17 recursive tags, capacity independence, initial and explicit table capacities and unchanged public pointer encoding passed");
 }
 
 #[test]

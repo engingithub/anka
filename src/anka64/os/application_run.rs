@@ -29,7 +29,8 @@ impl Kernel {
         self.processes.len()<=3 && self.fabric.timer.is_none()
             && self.device_registry.devices.is_empty()
             && self.fabric.agents.values().all(|a|matches!(a.kind,AgentKind::Cpu(_)))
-            && self.processes[idx].core.compiler_admission_depth_ok()
+            && self.processes[idx].core.protected_execution_depth_ok(
+                self.fabric.structure_limits.application_live_locals,self.fabric.structure_limits.call_depth)
             && self.fabric.collect_application_run_trace(TRACE)
             && self.byte_output.capacity()<=OUTPUT_BYTES
     }

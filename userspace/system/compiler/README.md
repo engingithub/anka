@@ -1,6 +1,15 @@
 # Anka64 guest toolchain
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](../../../docs/STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](../../../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+
+## Current protected compiler request (2026-12-12)
+
+Only the 1,088-byte profile-2 request is accepted, with explicit workspace and
+structures policy. Obsolete profiles 0 and 1 are rejection cases. Producers,
+loaders, publication and retry fixtures use the current request; see the
+[correction, resource effects and acceptance command](../../../docs/COMPILER_REQUEST_CURRENT.md).
+Revised Kleis, native and full laptop Rust/guest acceptance passed. The
+current-request follow-up is ready for commit and PR review.
 
 ## Current integration status (2026-12-06)
 

@@ -2505,9 +2505,11 @@ impl Kernel {
                 self.finish_process(idx,ProcessResult::ProtectionFault);return false;
             }
 
-            if admission && !self.processes[idx].core.protected_execution_depth_ok(compiler_retry::admission::COMPILER_LOCAL_LIMIT) {
+            if admission && !self.processes[idx].core.protected_execution_depth_ok(
+                self.fabric.structure_limits.compiler_live_locals,self.fabric.structure_limits.call_depth) {
                 #[cfg(test)]
-                eprintln!("compiler diagnostic: execution-depth guard refused; live-local limit={}",compiler_retry::admission::COMPILER_LOCAL_LIMIT);
+                eprintln!("compiler diagnostic: execution-depth guard refused; live-local limit={} call-depth limit={}",
+                    self.fabric.structure_limits.compiler_live_locals,self.fabric.structure_limits.call_depth);
                 self.finish_process(idx,ProcessResult::ProtectionFault);return false;
             }
 

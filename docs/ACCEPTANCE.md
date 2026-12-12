@@ -1,6 +1,25 @@
 # Acceptance records
 
-> **TC135 update, 2026-12-12:** both structures guest paths and the focused full-suite corrections have passed laptop acceptance. The latest rerun passes all 19 selected Rust tests, including P107 (124.61s). Full release-library acceptance, separate guest regressions and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+
+## TC135 integration and current request — laptop acceptance passed, 2026-12-12
+
+The final `--resume-rust` run completed all 15 commands with exit zero:
+**2,400 release-library tests passed, zero failed, 29 ignored**, followed by
+**ten passing explicit guest tests** covering TC135, TC134, workspace/source
+growth, retry, recursive structures, wide type tables and typed heap modules.
+Both TC135 compiler paths executed all 13 shared cases twice. The six focused
+request/retry/publication groups passed and overlap the full-library count.
+
+This completes the preceding successful 157 native, 14 watchdog, 53 gate-runner
+and 73 positive / 73 hostile integration checks. The continuation intentionally
+did not repeat that prefix. Ten of the 29 ignored tests ran explicitly; 19 remain
+outside this acceptance scope. [Detailed results, durations and transcript
+identity](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance).
+
+The baseline TC135 feature is merged. The integration/current-request follow-up
+is ready for commit and PR review; a merge for this follow-up is not yet recorded.
+The following entries preserve earlier checkpoints and do not override this result.
 
 ## TC135 full-suite corrections — focused rerun passed, 2026-12-12
 

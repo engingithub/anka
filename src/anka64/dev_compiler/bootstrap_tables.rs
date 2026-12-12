@@ -16,6 +16,7 @@ pub const VIRTUAL_LIMIT: u64 = 0x1000000;
 pub struct BootstrapTables {
     functions: u64,
     fixups: u64,
+    byte_limit: u64,
     capacity: u64,
     structures: Option<(crate::anka64::structures::StructureLimits,[u64;3])>,
 }
@@ -31,7 +32,7 @@ impl BootstrapTables {
             .and_then(|v| v.checked_add(TABLE_HEADER)).ok_or_else(error)?;
         let capacity = used.checked_add(4095).ok_or_else(error)? & !4095;
         if capacity > byte_limit { return Err(error()); }
-        Ok(Self { functions, fixups, capacity, structures: None })
+        Ok(Self { functions, fixups, byte_limit, capacity, structures: None })
     }
     pub fn compiler() -> Self {
         Self::new(DEFAULT_FUNCTIONS, DEFAULT_FIXUPS, TABLE_LIMIT)
@@ -44,7 +45,7 @@ impl BootstrapTables {
         if counts.iter().any(|&n|n==0 || n>COUNT_LIMIT) {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
         let used=TABLE_HEADER+self.functions*144+self.fixups*32+counts[0]*48+counts[1]*40+counts[2]*40;
         let capacity=(used+4095)&!4095;
-        if capacity>TABLE_LIMIT {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
+        if capacity>self.byte_limit {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
         self.capacity=capacity;self.structures=Some((policy,counts));Ok(self)
     }
     pub fn stack_bytes(self)->u64 { self.structures.map_or(0x4000,|s|s.0.compiler_stack_bytes as u64) }
@@ -102,5 +103,19 @@ mod tests {
             assert!(p.header(base).is_err());
         }
         assert_eq!(p.capacity(),188416);
+    }
+    #[test]
+    fn tc135_bootstrap_extension_preserves_the_callers_byte_budget() {
+        let policy=crate::anka64::structures::StructureLimits::default();
+        let small=BootstrapTables::new(1,1,4096).unwrap();
+        assert!(small.with_structures(policy,[1,1,1]).is_ok());
+        assert!(small.with_structures(policy,[128,1,1]).is_err());
+        let exact=BootstrapTables::new(1,1,8192).unwrap()
+            .with_structures(policy,[128,1,1]).unwrap();
+        assert_eq!(exact.capacity(),8192);
+        // A second extension must not reset the caller's selection either.
+        assert!(exact.with_structures(policy,[256,1,1]).is_err());
+        assert!(BootstrapTables::new(1,1,8191).unwrap()
+            .with_structures(policy,[128,1,1]).is_err());
     }
 }

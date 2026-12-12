@@ -7,6 +7,7 @@ use crate::anka64::ankald::LinkedArtifactKey;
 use crate::anka64::compiler_adapter::{RebuildAdmissionRole, RebuildPublicationAuthority};
 use crate::anka64::scoped_pointers::heap::{HeapReservation, HostStorageReservation};
 use std::collections::BTreeMap;
+use crate::anka64::structures::StructureLimits;
 
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum PublicationError {
@@ -47,12 +48,16 @@ struct FrozenJob {
     context: CompilerReplyContext,
     role: RebuildAdmissionRole,
     expected_epoch: u64,
+    structure_policy: StructureLimits,
     charge: u64,
     inputs: Vec<FrozenInput>,
     admission: Vec<u64>,
     discarding: bool,
 }
 impl FrozenJob {
+    fn policy_matches(&self, fabric:&Fabric)->bool {
+        self.structure_policy==fabric.structure_limits
+    }
     fn discard_bytes(&mut self) {
         self.discarding = true;
         drop(std::mem::take(&mut self.inputs));
@@ -94,8 +99,10 @@ pub(crate) struct CompilerPublicationReceipt<'a> {
     pub(crate) admission: &'a [u64],
 }
 
-pub(crate) fn publication_profile() -> Vec<u8> {
-    [2u64, 2, 0].into_iter().flat_map(u64::to_le_bytes).collect()
+pub(crate) fn publication_profile(policy:StructureLimits) -> Vec<u8> {
+    // Every compiler publication binds the current request and its exact policy.
+    [2u64,2,1].into_iter().chain(policy.binding_words())
+        .flat_map(u64::to_le_bytes).collect()
 }
 
 fn sealed_length(f: &Fabric, domain: DomainId, key: LinkedArtifactKey) -> Result<u64, PublicationError> {
@@ -156,11 +163,15 @@ impl Kernel {
         if attempt.publication.is_some() || inputs.dependencies.len() > 4096
             || role == RebuildAdmissionRole::LinkedImage { return Err(PublicationError::Binding); }
         let budget = attempt.budget.as_ref().ok_or(PublicationError::Binding)?;
-        if budget.workspace_directory()!=attempt.workspace_directory {return Err(PublicationError::Binding);}
+        let directory=attempt.workspace_directory.ok_or(PublicationError::Binding)?;
+        let structure_policy=attempt.structure_policy.ok_or(PublicationError::Binding)?;
+        if budget.workspace_directory()!=Some(directory) || structure_policy!=self.fabric.structure_limits {
+            return Err(PublicationError::Binding);
+        }
         let context = budget.context();
         let plan_words = budget.publication_plan_words();
-        let workspace_words=attempt.workspace_directory.map(|d|d.binding_words());
-        let plan_length=22*8+if workspace_words.is_some() {35*8} else {0};
+        let workspace_words=directory.binding_words();
+        let plan_length=(22+35)*8;
         let source = attempt.loaded_source.ok_or(PublicationError::Binding)?;
         if self.compiler_owner(attempt.owner.process).ok() != Some(attempt.owner) {
             return Err(PublicationError::Binding);
@@ -186,6 +197,7 @@ impl Kernel {
         // Install the charged obligation before fallible reads/allocations.
         self.compiler_publications.jobs.insert(reservation.incarnation(), FrozenJob {
             key, producer: attempt.owner, context, role, expected_epoch, charge,
+            structure_policy,
             inputs: Vec::new(), admission: Vec::new(), discarding: false,
         });
         let result = (|| -> Result<(), PublicationError> {
@@ -202,8 +214,8 @@ impl Kernel {
                 job.inputs.push(FrozenInput { key: input, bytes: snapshot });
             }
             if job.inputs[1].bytes.len() as u64 != context.source_length()
-                || job.inputs[5].bytes != publication_profile()
-                || !job.inputs[6].bytes.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap())).eq(plan_words.into_iter().chain(workspace_words.into_iter().flatten()))
+                || job.inputs[5].bytes != publication_profile(job.structure_policy)
+                || !job.inputs[6].bytes.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap())).eq(plan_words.into_iter().chain(workspace_words))
                 || job.inputs[6].bytes.len() != plan_length { return Err(PublicationError::Binding); }
             for (i, expected) in job.inputs[1].bytes.chunks(4096).enumerate() {
                 let token = self.fabric.scoped_pointers.add_heap_pointer(source, attempt.owner, (i*4096) as i64)?;
@@ -246,7 +258,7 @@ impl Kernel {
         source:Option<&[u8]>) -> Result<(),PublicationError> {
         let job=self.compiler_publications.jobs.get(&key.reservation.incarnation())
             .filter(|j|j.key==key && !j.discarding).ok_or(PublicationError::Binding)?;
-        if self.compiler_candidate_custodian()?!=key.custodian
+        if !job.policy_matches(&self.fabric) || self.compiler_candidate_custodian()?!=key.custodian
             || self.fabric.scoped_pointers.check_host_storage(key.reservation,key.custodian,
                 self.fabric.scoped_pointers.revision())?!=job.charge
             || source.is_some_and(|s|job.inputs.get(1).is_none_or(|i|i.bytes!=s)) {
@@ -279,7 +291,7 @@ impl Kernel {
             .filter(|j| j.key==key && !j.discarding && j.producer==view.producer
                 && j.context==view.context && j.role==view.role && j.expected_epoch==expected_old)
             .ok_or(PublicationError::Binding)?;
-        if self.compiler_candidate_custodian()?!=key.custodian {return Err(PublicationError::Binding);}
+        if !job.policy_matches(&self.fabric) || self.compiler_candidate_custodian()?!=key.custodian {return Err(PublicationError::Binding);}
         let charge=self.fabric.scoped_pointers.check_host_storage(key.reservation,key.custodian,
             self.fabric.scoped_pointers.revision())?;
         if charge!=job.charge {return Err(PublicationError::Binding);}
@@ -302,7 +314,7 @@ impl Kernel {
             .filter(|j| j.key == key && !j.discarding && j.producer == view.producer
                 && j.context == view.context && j.role == view.role && j.expected_epoch == expected_epoch)
             .ok_or(PublicationError::Binding)?;
-        if self.compiler_candidate_custodian()? != key.custodian { return Err(PublicationError::Binding); }
+        if !job.policy_matches(&self.fabric) || self.compiler_candidate_custodian()? != key.custodian { return Err(PublicationError::Binding); }
         let charge = self.fabric.scoped_pointers.check_host_storage(key.reservation, key.custodian,
             self.fabric.scoped_pointers.revision())?;
         if charge != job.charge { return Err(PublicationError::Binding); }
@@ -346,7 +358,7 @@ impl Kernel {
 
     pub(crate) fn compiler_publication_receipt(&self, epoch: u64) -> Option<CompilerPublicationReceipt<'_>> {
         let r = self.compiler_publications.records.get(&epoch)?;
-        if r.job.discarding || self.compiler_candidate_custodian().ok()? != r.job.key.custodian { return None; }
+        if r.job.discarding || !r.job.policy_matches(&self.fabric) || self.compiler_candidate_custodian().ok()? != r.job.key.custodian { return None; }
         let agent = self.processes[r.job.key.custodian.process.slot].core.agent;
         self.fabric.authenticate_heap_token(r.job.key.custodian, agent, r.pointer).ok()?;
         self.fabric.scoped_pointers.check_host_storage(r.job.key.reservation, r.job.key.custodian,

@@ -1,6 +1,7 @@
 //! Explicit, immutable compiler registry reservation policy. This is not a C
 //! function-table limit or a grant. Fabric still charges actual retained storage.
 use crate::anka64::scoped_pointers::heap::RegistryLimits;
+use crate::anka64::structures::StructureLimits;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct CompilerRegistryConfig {
@@ -24,14 +25,30 @@ impl CompilerRegistryConfig {
     /// service job, plus shared heap identities. This is a reservation selected
     /// before execution, not a retry or an increase in application authority.
     pub(crate) fn single_job(global_bytes: u64) -> Result<Self, String> {
-        Self::new(super::admission::COMPILER_LOCAL_LIMIT + 4096, 4096, global_bytes)
+        let p=StructureLimits::from_environment()?;
+        let slots=p.compiler_live_locals.checked_add(4096).ok_or("compiler registry slots overflow")?;
+        let scopes=p.call_depth.checked_add(1).ok_or("compiler registry scopes overflow")?.max(4096);
+        Self::new(slots, scopes, global_bytes)
     }
     pub(crate) fn service() -> Self {
-        Self::new(2 * super::admission::COMPILER_LOCAL_LIMIT + 4096, 4096, 512 * 1024 * 1024).unwrap()
+        Self::service_for_policy(StructureLimits::from_environment().expect("invalid structures policy"))
+            .expect("compiler service registry cannot cover selected frame policy")
+    }
+    fn service_for_policy(p:StructureLimits)->Result<Self,String> {
+        let (slots,scopes)=Self::service_minimum(p)?;
+        Self::new(slots,scopes.max(4096),512*1024*1024)
+    }
+    fn service_minimum(p:StructureLimits)->Result<(usize,usize),String> {
+        let slots=p.compiler_live_locals.checked_mul(2).and_then(|n|n.checked_add(4096))
+            .ok_or("compiler service registry slots overflow")?;
+        let scopes=p.call_depth.checked_mul(2).and_then(|n|n.checked_add(1))
+            .ok_or("compiler service registry scopes overflow")?;
+        Ok((slots,scopes))
     }
     pub(crate) fn validate_service(self) -> Result<Self, String> {
-        if self.slots < 2 * super::admission::COMPILER_LOCAL_LIMIT + 4096 || self.scopes < 257 {
-            return Err("compiler service registry requires two local-frame allowances plus 4096 heap slots, and at least 257 scopes".into());
+        let (slots,scopes)=Self::service_minimum(StructureLimits::from_environment()?)?;
+        if self.slots < slots || self.scopes < scopes {
+            return Err(format!("compiler service registry requires at least {slots} slots and {scopes} scopes for the selected frame policy"));
         }
         Ok(self)
     }
@@ -95,6 +112,19 @@ mod tests {
             _ => None,
         })).unwrap();
         assert_eq!(configured, CompilerRegistryConfig::new(16384,8192,134217728).unwrap());
+    }
+
+    #[test]
+    fn tc135_two_job_registry_covers_selected_simultaneous_peaks() {
+        let mut p=StructureLimits::default();
+        p.compiler_live_locals=32768;p.call_depth=4096;
+        let selected=CompilerRegistryConfig::service_for_policy(p).unwrap();
+        assert_eq!(selected.slots,2*32768+4096);
+        assert_eq!(selected.scopes,2*4096+1);
+        let registry=ScopedPointers::with_limits(selected.limits()).unwrap();
+        assert!(registry.fixed_metadata_bytes()>0);
+        p.compiler_live_locals=usize::MAX;
+        assert!(CompilerRegistryConfig::service_for_policy(p).is_err());
     }
 
     #[test]
@@ -167,7 +197,7 @@ mod tests {
     #[test]
     fn tc134_compiler_registry_reservation_is_charged_and_configurable() {
         let default = CompilerRegistryConfig::single_job(64 * 1024 * 1024).unwrap();
-        assert_eq!(default.slots, super::super::admission::COMPILER_LOCAL_LIMIT + 4096);
+        assert_eq!(default.slots, StructureLimits::from_environment().unwrap().compiler_live_locals + 4096);
         let application = ScopedPointers::with_limits(CompilerRegistryConfig::application().limits()).unwrap();
         let compiler = ScopedPointers::with_limits(default.limits()).unwrap();
         assert!(compiler.fixed_metadata_bytes() > application.fixed_metadata_bytes());

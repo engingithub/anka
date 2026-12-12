@@ -1,13 +1,13 @@
 # Anka64
 
-> **TC135 update, 2026-12-12:** both structures guest paths and the focused full-suite corrections have passed laptop acceptance. The latest rerun passes all 19 selected Rust tests, including P107 (124.61s). Full release-library acceptance, separate guest regressions and integration review remain before merge. [Current acceptance evidence](docs/STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 **Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests; the later integration gate added
 73/73 witnesses and one runner test. Both Stage-3 and ABI-2 focused guest
-acceptance passed. Full regressions and integration review remain before merge.
+acceptance passed. TC135 is merged; the integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review.
 
 TC134 acceptance update (2026-12-12): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.
@@ -46,6 +46,11 @@ DR132 merge. To repeat it, run
 `bash scripts/check-anka110-directories-runtime.sh --rust`.
 
 ## C compiler toward nano 9.3
+
+**Development order:** improve native C and its libraries together with the ISA
+and memory fabric, get nano 9.3 working through an interactive edit/save workflow,
+then begin LLVM work. The [LLVM future-work note](docs/LLVM_FUTURE_WORK.md)
+records the deferred integration questions and nano acceptance milestone.
 
 The [short list of missing C features](docs/NANO_COMPILER_TARGET.md#short-list-of-c-gaps)
 is documented. [TC133 division/remainder](docs/DIVISION_REMAINDER.md) is the first

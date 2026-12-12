@@ -6,7 +6,7 @@ runtime, or establish that the Rust/C code satisfies the contracts.
 
 | New pair | Obligations and regression cases |
 |---|---|
-| `structures_transport` | Exact legacy/profile-2 lengths; matching consumer version/size; allocation and self-reference lengths; 256-byte directory separate from the extension; reserved zeros; selected policy equality across bootstrap, request, runtime and receipt; rejection without changing published bytes or kinds. Includes the 1,088-byte producer/1,024-byte consumer failure. |
+| `structures_transport` | Only profile 2 is accepted; obsolete profiles are rejection witnesses. Exact producer/consumer, allocation and self-reference lengths; 256-byte directory separate from the extension; reserved zeros; selected policy equality across bootstrap, request, runtime and receipt; rejection without changing published bytes or kinds. Includes the 1,088-byte producer/1,024-byte consumer failure. |
 | `structures_bootstrap` | BT121 extended table geometry and page rounding; preserve caller budget when adding structure tables; selected symbol base/count reaches the actual consumer; exact 32/33-slot boundary; simultaneous frame bytes, local identities and call depth. |
 | `structures_accounting` | Count descriptor, decoded leaves, staged bytes/tags and replacement map in the same scratch peak; retained global bytes plus concurrent temporary peaks; reserve before use; owner-bound release; refusal preservation and repeated-release idempotence. |
 
@@ -20,9 +20,10 @@ validity remain evidence from existing trusted validators; they are not flags
 accepted from guest input. Publication byte/kind fields are abstract observations,
 not serialized pointer authority. Policy equality compares complete modeled
 descriptors; a constant identifying the ABI family is insufficient evidence of
-the selected configuration. The extension requirement applies to selected-policy
-transport; legacy structure operations retain their existing frozen-profile
-admission. Stack/table and other operational settings still
+the selected configuration. Selected-policy transport is mandatory; the
+extension flag cannot enable an obsolete request format. See the
+[current-request decision and correction](COMPILER_REQUEST_CURRENT.md).
+Stack/table and other operational settings still
 require their own binding in the concrete implementation.
 
 Accounting inputs are allocated/reserved capacities, including allocator costs
@@ -46,18 +47,21 @@ root and deadline per file. Unknown, timeout, import/parse failures, missing
 positive witnesses and missing explicit hostile disproofs fail the gate. The
 Python gate tests simulate solver output and must not be counted as proofs.
 
-## Required runtime follow-through
+## Concrete follow-through, 2026-12-12
 
-- Validate the delivered request-profile correction on the laptop.
-- Review `BootstrapTables::with_structures` against the caller-limit contract.
-- Trace the selected policy into ABI-2 publication evidence and every consumer.
-- Include already-live descriptor/leaf allocations in the copy scratch account.
-- Verify nested stack/identity peaks and failure cleanup in both guest paths.
+TC135 merged into `main`, as confirmed by the developer. The subsequent
+[implementation correction](STRUCTURES_INTEGRATION_IMPLEMENTATION.md) covers
+caller-limit preservation, loader-to-receipt policy binding, complete aggregate
+scratch reservations, retained tracking and configurable simultaneous frame
+limits. It adds direct boundary tests and two shared nested-structure guest cases.
 
-No Rust/C behavior is changed by this formalization. The larger structures PR
-still needs real guest acceptance and its required regressions before merging.
-The accompanying audit checkpoint records the exact earlier evidence and open
-questions.
+The current-request correction passed 157 native tests, then full laptop
+acceptance: 2,400 library tests and all ten explicit guest tests, zero failures.
+[Final evidence](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance) includes the
+request/retry/publication checks and both 13-case TC135 paths. The revised
+transport pair requires profile 2; all 73 integration witnesses and 73 hostile
+disproofs passed again. The following hash/log retain the original formal-delivery
+record and are not attributed to the later revised transport bytes.
 
 ## Verification recorded for this delivery
 

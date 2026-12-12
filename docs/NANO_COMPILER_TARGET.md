@@ -1,8 +1,14 @@
 # GNU nano 9.3 as the protected C compiler target
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 ## Decision and order
+
+**Sequencing decision, 2026-12-12:** continue improving native C and its libraries,
+ISA and memory fabric until nano 9.3 works on Anka64. Begin LLVM work after that
+milestone. Working nano includes guest compilation, linking and execution plus
+an interactive open/edit/save/reopen workflow, as specified below. LLVM is
+[deferred future work](LLVM_FUTURE_WORK.md); no LLVM target ABI is selected now.
 
 Compile the supplied upstream nano 9.3 code, with explicit adaptations only where
 required by demonstrated protection conflicts or the Anka runtime interface.

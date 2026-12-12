@@ -81,7 +81,8 @@ impl RebuildService {
         let mut cursor=POOL_START;let mut objects=0;
         let preprocessor=seal(&mut k,&mut cursor,&mut objects,&pp.bytes)?;
         let linker=seal(&mut k,&mut cursor,&mut objects,&ld.bytes)?;
-        let profile=seal(&mut k,&mut cursor,&mut objects,&publication_profile())?;
+        let profile_bytes=publication_profile(k.fabric.structure_limits);
+        let profile=seal(&mut k,&mut cursor,&mut objects,&profile_bytes)?;
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];
         Ok(Self {kernel:k,_storage:held,identity,cursor,objects,next_serial:1,
@@ -107,7 +108,7 @@ impl RebuildService {
                     source:binding_id(source_key.object)?,tools:binding_id(self.compiler.object)?,profile:binding_id(self.profile.object)?,
                     dependencies:binding_id(self.dependencies[0].object)?,plan:serial},n as u64,initial_output,
                     OutputGrowthSupport::CompilerOutput).map_err(error)?).map_err(error)?;
-            let directory=WorkspaceDirectory::new([128,256,64,64,32,128,128],0x100000).map_err(error)?;
+            let directory=WorkspaceDirectory::compiler();
             budget.bind_workspace(Some(directory)).map_err(error)?;
             let (plan,n)=plan_bytes(budget.publication_plan_words(),Some(directory.binding_words()));
             let plan=seal(&mut self.kernel,&mut self.cursor,&mut self.objects,&plan[..n])?;

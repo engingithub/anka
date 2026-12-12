@@ -23,9 +23,10 @@ pub(super) fn setup_bytes(k: &mut Kernel, bytes: Vec<u8>, capacity: u64)
     -> (CompilerOutputAttempt,PublicationInputs,Vec<u8>) {
     setup_bytes_layout(k,bytes,capacity,None)
 }
-fn setup_bytes_layout(k: &mut Kernel,bytes: Vec<u8>,capacity: u64,
+pub(super) fn setup_bytes_layout(k: &mut Kernel,bytes: Vec<u8>,capacity: u64,
     directory: Option<crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory>)
     -> (CompilerOutputAttempt,PublicationInputs,Vec<u8>) {
+    let directory=Some(directory.unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler));
     let report = [COMPILER_RESOURCE_MAGIC,2,10,1,0,0,0,bytes.len() as u64,8,0,21,22,23,24,25,0];
     let key = client_report(k,10,1,capacity,Some(report));
     let b = budget(10,capacity,8);
@@ -43,7 +44,7 @@ fn setup_bytes_layout(k: &mut Kernel,bytes: Vec<u8>,capacity: u64,
     assert!(k.fabric.grant(owner.domain,object,0,k.fabric.objects[&object].size,Permissions::READ).is_some());
     let inputs = PublicationInputs { bundle:sealed(k,b"frozen bundle"), source:sealed(k,&AOM_MAGIC),
         compiler, preprocessor:sealed(k,b"selected preprocessor"), linker:sealed(k,b"selected linker"),
-        profile:sealed(k,&publication_profile()), plan:sealed(k,&plan),
+        profile:sealed(k,&publication_profile(attempt.structure_policy.unwrap())), plan:sealed(k,&plan),
         dependencies:vec![sealed(k,b"first dependency"),sealed(k,b"second dependency")] };
     (attempt,inputs,bytes)
 }
@@ -254,4 +255,49 @@ fn tc124_compiler_trace_repeated_provenance_rechecks_leave_execution_headroom() 
     assert!(k.fabric.collect_admitted_compiler_trace());
     assert_eq!(k.compiler_publication_epoch(),0);
     k.cancel_compiler_publication(job).unwrap();
+}
+
+#[test]
+fn tc135_publication_binds_loaded_policy_before_and_after_commit() {
+    use crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory;
+    let d=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
+    let mut k=machine();let(mut a,mut inputs,bytes)=setup_bytes_layout(&mut k,aom(false,1),16384,Some(d));
+    let policy=k.fabric.structure_limits;
+    assert_eq!(a.structure_policy,Some(policy));
+    let good=inputs.profile;
+    // Old unbound profile bytes are hostile inputs, never a supported mode.
+    inputs.profile=sealed(&mut k,&[2u64,2,0].into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>());
+    assert_eq!(k.freeze_compiler_publication(&mut a,&inputs,RebuildAdmissionRole::RelocatableModule,0,
+        Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
+    assert!(k.compiler_publications.jobs.is_empty());assert!(a.publication.is_none());
+    let mut wrong=policy;wrong.nesting+=1;
+    inputs.profile=sealed(&mut k,&publication_profile(wrong));
+    assert_eq!(k.freeze_compiler_publication(&mut a,&inputs,RebuildAdmissionRole::RelocatableModule,0,
+        Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
+    assert!(k.compiler_publications.jobs.is_empty());assert!(a.publication.is_none());
+    inputs.profile=good;
+    // Same geometry with a changed runtime budget is also a changed selection.
+    k.fabric.structure_limits.scratch_bytes+=1;
+    assert_eq!(k.freeze_compiler_publication(&mut a,&inputs,RebuildAdmissionRole::RelocatableModule,0,
+        Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
+    k.fabric.structure_limits=policy;
+    let job=freeze(&mut k,&mut a,&inputs);
+    k.fabric.structure_limits.compiler_live_locals+=1;
+    assert_eq!(k.recheck_compiler_job_pin(job,None),Err(PublicationError::Binding));
+    k.fabric.structure_limits=policy;
+    let h=retain(&mut k,&mut a);ready(&mut k,&h);
+    k.fabric.structure_limits.call_depth+=1;
+    assert_eq!(k.refresh_compiler_publication_epoch(&h,0,Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
+    assert_eq!(publish(&mut k,&h),Err(PublicationError::Binding));
+    assert_eq!(k.compiler_publication_epoch(),0);
+    k.fabric.structure_limits=policy;
+    let epoch=publish(&mut k,&h).unwrap();
+    assert!(k.compiler_publication_receipt(epoch).is_some());
+    k.fabric.structure_limits.tracked_objects+=1;
+    assert!(k.compiler_publication_receipt(epoch).is_none());
+    let mut out=vec![0xa5;bytes.len()];
+    assert_eq!(k.read_compiler_publication(epoch,0,&mut out),Err(PublicationError::Binding));
+    assert_eq!(out,vec![0xa5;bytes.len()]);
+    k.fabric.structure_limits=policy;
+    k.read_compiler_publication(epoch,0,&mut out).unwrap();assert_eq!(out,bytes);
 }

@@ -48,10 +48,19 @@ impl Fabric {
     /// Explicit software application profile. Runtime/loader objects live outside
     /// this pool; physical_high_watermark also includes it. Policy, not a C limit.
     pub(crate) fn with_application_heap(mem_size: usize) -> Result<Self, HeapError> {
-        Self::with_application_heap_registry(mem_size, RegistryLimits {
-            slots: 4096, scopes: 4096, owners: 64, cleanup: 512,
+        let policy=crate::anka64::structures::StructureLimits::from_environment()
+            .map_err(|_|HeapError::Configuration)?;
+        Self::with_application_frame_policy(mem_size,policy)
+    }
+    fn with_application_frame_policy(mem_size:usize,policy:crate::anka64::structures::StructureLimits)
+        ->Result<Self,HeapError> {
+        let scopes=policy.call_depth.checked_add(1).ok_or(HeapError::Configuration)?.max(4096);
+        let mut fabric=Self::with_application_heap_registry(mem_size, RegistryLimits {
+            slots: policy.application_live_locals.max(4096), scopes, owners: 64, cleanup: 512,
             global_bytes: 64 * 1024 * 1024,
-        })
+        })?;
+        fabric.structure_limits=policy;
+        Ok(fabric)
     }
     /// Trusted caller selects a bounded registry before any heap or frame exists.
     /// The existing allocator validates and charges actual retained capacities.
@@ -227,5 +236,21 @@ impl Fabric {
         self.execute_write(request, bytes)?;
         self.pointer_cells.insert(key, pointer);
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod structure_policy_tests {
+    use super::*;
+    #[test]
+    fn tc135_application_registry_reserves_selected_frame_identities() {
+        let mut policy=crate::anka64::structures::StructureLimits::default();
+        let small=Fabric::with_application_frame_policy(12*1024*1024,policy).unwrap();
+        policy.application_live_locals=8192;policy.call_depth=8192;
+        let larger=Fabric::with_application_frame_policy(12*1024*1024,policy).unwrap();
+        assert_eq!(larger.structure_limits,policy);
+        assert!(small.scoped_pointers.preflight_frame(8192).is_err());
+        assert!(larger.scoped_pointers.preflight_frame(8192).is_ok());
+        assert!(larger.scoped_pointers.fixed_metadata_bytes()>small.scoped_pointers.fixed_metadata_bytes());
     }
 }

@@ -111,7 +111,8 @@ impl Kernel {
                 || r.source_offset!=0 || r.permissions!=Permissions::READ
                 || r.custodian!=owner || r.admission.is_empty()
                 || r.length<112 || r.length>profile.module_limit()
-                || r.inputs.get(4).is_none_or(|input|input.bytes!=linker.bytes) {
+                || r.inputs.get(4).is_none_or(|input|input.bytes!=linker.bytes)
+                || r.inputs.get(5).map(|input|&input.bytes)!=first.inputs.get(5).map(|input|&input.bytes) {
                 return Err(CompilerLinkError::Binding);
             }
             total=total.checked_add(r.length).ok_or(CompilerLinkError::Storage)?;

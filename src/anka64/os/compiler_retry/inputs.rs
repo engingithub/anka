@@ -54,13 +54,11 @@ impl Kernel {
         self.ingest_compiler_input_bounded(role,source,super::loader::SOURCE_LIMIT)
     }
 
-    /// Explicit profile-1 ingress. The legacy API retains its 65528-byte bound;
-    /// loader admission must still select the directory profile independently.
+    /// Source convenience entry point; uses the same current bound and accounting.
     pub(crate) fn ingest_compiler_directory_source(&mut self, source: &[u8])
         -> Result<CompilerInputHandle, CompilerInputError>
     {
-        self.ingest_compiler_input_bounded(CompilerInputRole::EffectiveSource,source,
-            crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT)
+        self.ingest_compiler_input(CompilerInputRole::EffectiveSource,source)
     }
 
     fn ingest_compiler_input_bounded(&mut self, role: CompilerInputRole, source: &[u8], limit: usize)

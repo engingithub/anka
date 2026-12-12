@@ -84,3 +84,22 @@ fn tc135_shape_rejects_malformed_partial_and_overlapping_pointer_leaves() {
         assert!(AggregateShape::decode(&bytes,crate::anka64::structures::StructureLimits::default()).is_err());
     }
 }
+
+#[test]
+fn tc135_tracking_refusal_preserves_storage_and_retirement_reuses_capacity() {
+    let (mut f,_,_,domain,mut c)=setup();
+    f.register_agent(c.agent,AgentKind::Cpu(CoreId(0)),domain);
+    f.structure_limits.tracked_objects=1;
+    for _ in 0..3 {
+        let scope=f.scoped_pointers.enter_scope_for(c.context_id).unwrap();
+        c.register_local_pointer(&mut f,scope,R4,0x8000,32,true).unwrap();
+        c.register_local_pointer(&mut f,scope,R6,0x8040,32,true).unwrap();
+        let a=c.captured_pointer(R4).unwrap().unwrap();let b=c.captured_pointer(R6).unwrap().unwrap();
+        let src=c.aggregate_region(&f,a,32,true).unwrap();let dst=c.aggregate_region(&f,b,32,true).unwrap();
+        f.register_aggregate(a,c.domain,c.context_id,src).unwrap();
+        f.write_physical(0x10000,&[0xa5;96]);let before=f.read_physical(0x10000,96).to_vec();
+        assert!(f.register_aggregate(b,c.domain,c.context_id,dst).is_err());
+        assert_eq!(f.read_physical(0x10000,96),before);
+        f.retire_pointer_frame(scope,&[a,b]).unwrap();
+    }
+}

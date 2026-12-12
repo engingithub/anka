@@ -17,7 +17,7 @@ pub(crate) struct AggregateRegion {
 #[derive(Debug)]
 pub(crate) struct AggregateShape {pub(crate) size:usize, leaves:Vec<(usize,usize,bool)>}
 impl AggregateShape {
-    pub(crate) fn decode(bytes:&[u8], limits:super::super::structures::StructureLimits)->Result<Self,()> {
+    fn header(bytes:&[u8], limits:super::super::structures::StructureLimits)->Result<(usize,usize),()> {
         fn word(bytes:&[u8],at:usize)->Result<usize,()> {
             usize::try_from(u64::from_le_bytes(bytes.get(at..at+8).ok_or(())?.try_into().map_err(|_|())?)).map_err(|_|())
         }
@@ -25,10 +25,20 @@ impl AggregateShape {
         let size=word(bytes,8)?;let count=word(bytes,16)?;
         if size==0 || size>limits.object_bytes || count==0 || count>limits.shape_records
             || count.checked_mul(24).and_then(|n|n.checked_add(25))!=Some(bytes.len()) {return Err(());}
+        Ok((size,count))
+    }
+    pub(crate) fn decode(bytes:&[u8], limits:super::super::structures::StructureLimits)->Result<Self,()> {
+        let (size,count)=Self::header(bytes,limits)?;
+        let leaf_bytes=count.checked_mul(std::mem::size_of::<(usize,usize,bool)>()).ok_or(())?;
+        if leaf_bytes>limits.scratch_bytes {return Err(());}
+        let word=|at:usize|->Result<usize,()> {
+            usize::try_from(u64::from_le_bytes(bytes.get(at..at+8).ok_or(())?.try_into().map_err(|_|())?)).map_err(|_|())
+        };
         let mut leaves=Vec::new();leaves.try_reserve_exact(count).map_err(|_|())?;
+        if leaves.capacity()!=count {return Err(());}
         let mut end=0;
         for i in 0..count {
-            let at=24+i*24;let offset=word(bytes,at)?;let length=word(bytes,at+8)?;let kind=word(bytes,at+16)?;
+            let at=24+i*24;let offset=word(at)?;let length=word(at+8)?;let kind=word(at+16)?;
             if length==0 || offset<end || offset>size || length>size-offset || kind>1
                 || (kind==1 && (length!=16 || offset%16!=0)) {return Err(());}
             end=offset+length;leaves.push((offset,length,kind==1));
@@ -43,10 +53,67 @@ impl AggregateShape {
 pub(super) struct AggregateInitialization {
     pointer:ScopedPointer,domain:DomainId,context:u64,base:usize,initialized:Vec<u8>,
 }
+// One exclusive operation per Fabric, across every guest process. The guard
+// owns the reservation: neither a guest integer nor another context can refund
+// it. Stack unwinding and every early return release it after temporary drops.
+struct AggregateOperation<'a> {fabric:&'a mut Fabric,owner:u64,charge:usize}
+impl Drop for AggregateOperation<'_> {
+    fn drop(&mut self) {
+        assert_eq!(self.fabric.aggregate_scratch,Some((self.owner,self.charge)));
+        self.fabric.aggregate_scratch=None;
+    }
+}
 impl Fabric {
-    pub(crate) fn aggregate_bytes(&self,region:AggregateRegion)->Result<Vec<u8>,()> {
-        let mut out=Vec::new();out.try_reserve_exact(region.length).map_err(|_|())?;
-        out.extend_from_slice(&self.memory[region.base..region.base+region.length]);Ok(out)
+    pub(crate) fn aggregate_bytes(&self,region:AggregateRegion)->Result<&[u8],()> {
+        self.memory.get(region.base..region.base.checked_add(region.length).ok_or(())?).ok_or(())
+    }
+    fn aggregate_retained_bytes(&self)->Result<usize,()> {
+        let records=self.aggregate_init.capacity().checked_mul(std::mem::size_of::<AggregateInitialization>()).ok_or(())?;
+        self.aggregate_init.iter().try_fold(records,|n,r|n.checked_add(r.initialized.capacity())).ok_or(())
+    }
+    /// Descriptor bytes are borrowed, not copied. Leaves, payload, tags and the
+    /// replacement sparse map coexist until the atomic commit.
+    fn aggregate_scratch_bytes(&self,size:usize,count:usize)->Result<usize,()> {
+        let leaves=count.checked_mul(std::mem::size_of::<(usize,usize,bool)>()).ok_or(())?;
+        let tags=count.checked_mul(std::mem::size_of::<Option<ScopedPointer>>()).ok_or(())?;
+        // Conservative sparse-tree node reservation per potential entry. The
+        // std B-tree has <=11 entries and <=12 edges per node; allow 16 and 32
+        // respectively, plus its header. This includes a sparsely filled root
+        // and a transient split node, rather than assuming 128 bytes per entry.
+        let node=std::mem::size_of::<((ObjectId,Generation,u64),ScopedPointer)>()
+            .checked_mul(16).and_then(|n|n.checked_add(32*std::mem::size_of::<usize>()+64)).ok_or(())?;
+        let map=self.pointer_cells.len().checked_add(count).and_then(|n|n.checked_add(1))
+            .and_then(|n|n.checked_mul(node)).ok_or(())?;
+        leaves.checked_add(size).and_then(|n|n.checked_add(tags)).and_then(|n|n.checked_add(map)).ok_or(())
+    }
+    fn check_aggregate_scratch(&self,scratch:usize)->Result<(),()> {
+        let retained=self.aggregate_retained_bytes()?;
+        let ceiling=self.structure_limits.tracked_bytes.checked_add(self.structure_limits.scratch_bytes).ok_or(())?;
+        if retained>self.structure_limits.tracked_bytes || scratch>self.structure_limits.scratch_bytes
+            || retained.checked_add(scratch).is_none_or(|n|n>ceiling) {
+            eprintln!("TC135 aggregate budget denied: retained={}/{} scratch={}/{}",retained,
+                self.structure_limits.tracked_bytes,scratch,self.structure_limits.scratch_bytes);
+            return Err(());
+        }
+        Ok(())
+    }
+    pub(crate) fn with_aggregate_shape<T>(&mut self,owner:u64,region:AggregateRegion,
+        operation:impl FnOnce(&mut Fabric,&AggregateShape)->Result<T,()>)->Result<T,()> {
+        if owner==0 || self.aggregate_scratch.is_some(){return Err(());}
+        let (size,count)=AggregateShape::header(self.aggregate_bytes(region)?,self.structure_limits)?;
+        let charge=self.aggregate_scratch_bytes(size,count)?;
+        self.with_aggregate_reservation(owner,charge,|fabric| {
+            let shape=AggregateShape::decode(fabric.aggregate_bytes(region)?,fabric.structure_limits)?;
+            operation(fabric,&shape)
+        })
+    }
+    fn with_aggregate_reservation<T>(&mut self,owner:u64,charge:usize,
+        operation:impl FnOnce(&mut Fabric)->Result<T,()>)->Result<T,()> {
+        if owner==0 || self.aggregate_scratch.is_some(){return Err(());}
+        self.check_aggregate_scratch(charge)?;
+        self.aggregate_scratch=Some((owner,charge));
+        let guard=AggregateOperation{fabric:self,owner,charge};
+        operation(&mut *guard.fabric)
     }
 
     pub(crate) fn local_aggregate_region(&self,object:ObjectId,offset:u64,length:u64)->Result<AggregateRegion,()> {
@@ -65,17 +132,34 @@ impl Fabric {
             if old.base!=region.base || old.initialized.len()!=region.length {return Err(());}
             old.initialized.fill(0);return Ok(());
         }
-        let used=self.aggregate_init.iter().try_fold(0usize,|n,r|n.checked_add(r.initialized.capacity())).ok_or(())?;
+        let used=self.aggregate_retained_bytes()?;
+        let record_bytes=std::mem::size_of::<AggregateInitialization>();
+        let extra_record=if self.aggregate_init.len()==self.aggregate_init.capacity(){record_bytes}else{0};
+        let requested=region.length.checked_add(extra_record).ok_or(())?;
         if self.aggregate_init.len()>=self.structure_limits.tracked_objects
-            || used.checked_add(region.length).is_none_or(|n|n>self.structure_limits.tracked_bytes) {
+            || used.checked_add(requested).is_none_or(|n|n>self.structure_limits.tracked_bytes) {
             eprintln!("TC135 aggregate tracking denied: objects={}/{} bytes={} requested={} limit={}",self.aggregate_init.len(),self.structure_limits.tracked_objects,used,region.length,self.structure_limits.tracked_bytes);
             return Err(());
         }
-        let mut initialized=Vec::new();initialized.try_reserve_exact(region.length).map_err(|_|())?;
-        if initialized.capacity()>self.structure_limits.tracked_bytes-used {return Err(());}
-        initialized.resize(region.length,0);
-        self.aggregate_init.try_reserve_exact(1).map_err(|_|())?;
-        self.aggregate_init.push(AggregateInitialization {pointer,domain,context,base:region.base,initialized});Ok(())
+        let new_capacity=self.aggregate_init.len().checked_add(1).ok_or(())?;
+        let staged_records=if extra_record!=0 {new_capacity.checked_mul(record_bytes).ok_or(())?}else{0};
+        let charge=region.length.checked_add(staged_records).ok_or(())?;
+        self.with_aggregate_reservation(context,charge,|fabric| {
+            let mut initialized=Vec::new();initialized.try_reserve_exact(region.length).map_err(|_|())?;
+            if initialized.capacity()!=region.length {return Err(());}
+            initialized.resize(region.length,0);
+            // Stage a growing record vector instead of reallocating the live
+            // vector before we know its actual capacity. Denial preserves it.
+            let mut replacement=Vec::new();
+            if extra_record!=0 {
+                replacement.try_reserve_exact(new_capacity).map_err(|_|())?;
+                if replacement.capacity()!=new_capacity{return Err(());}
+                replacement.append(&mut fabric.aggregate_init);
+                std::mem::swap(&mut replacement,&mut fabric.aggregate_init);
+            }
+            fabric.aggregate_init.push(AggregateInitialization {pointer,domain,context,base:region.base,initialized});
+            Ok(())
+        })
     }
     pub(super) fn prune_aggregate_initialization(&mut self) {
         let registry=&self.scoped_pointers;
@@ -127,15 +211,13 @@ impl Fabric {
                 if !self.aggregate_initialized(src.base+offset,length) {return Err(());}
             }
         }
-        // Include the replacement sparse tag map and all staging allocations.
-        // The map is built before mutation; dense heap tags already have storage.
-        let scratch=shape.size.checked_add(shape.leaves.len().checked_mul(std::mem::size_of::<Option<ScopedPointer>>()).ok_or(())?)
-            .and_then(|n|self.pointer_cells.len().checked_add(shape.leaves.len()).and_then(|c|c.checked_mul(128)).and_then(|c|n.checked_add(c))).ok_or(())?;
-        if scratch>self.structure_limits.scratch_bytes {
-            eprintln!("TC135 aggregate copy denied: scratch requested={} limit={}",scratch,self.structure_limits.scratch_bytes);return Err(());
-        }
-        let mut bytes=Vec::new();bytes.try_reserve_exact(shape.size).map_err(|_|())?;bytes.resize(shape.size,0);
+        let scratch=self.aggregate_scratch_bytes(shape.size,shape.leaves.capacity())?;
+        self.check_aggregate_scratch(scratch)?;
+        if self.aggregate_scratch.is_some_and(|(_,reserved)|scratch>reserved){return Err(());}
+        let mut bytes=Vec::new();bytes.try_reserve_exact(shape.size).map_err(|_|())?;
+        if bytes.capacity()!=shape.size{return Err(());}bytes.resize(shape.size,0);
         let mut tags=Vec::new();tags.try_reserve_exact(shape.leaves.len()).map_err(|_|())?;
+        if tags.capacity()!=shape.leaves.len(){return Err(());}
         for &(offset,length,pointer) in &shape.leaves {
             let mut tag=None;
             if let Some(src)=src {
@@ -177,5 +259,53 @@ impl Fabric {
             self.mark_aggregate_initialized((dst.base+offset) as u64,length as u64);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod accounting_tests {
+    use super::*;
+    fn descriptor(f:&mut Fabric)->AggregateRegion {
+        let mut bytes=Vec::new();
+        for n in [135u64,32,2,0,8,0,16,16,1] {bytes.extend(n.to_le_bytes());}
+        bytes.push(0);f.write_physical(0,&bytes);
+        AggregateRegion{base:0,length:bytes.len(),storage:AggregateStorage::Local{
+            object:ObjectId(1),generation:Generation(1),offset:0}}
+    }
+    #[test]
+    fn tc135_scratch_is_reserved_before_decode_and_released_on_each_failure() {
+        let mut f=Fabric::new(4096);let region=descriptor(&mut f);
+        let charge=f.aggregate_scratch_bytes(32,2).unwrap();
+        // Borrowed descriptor adds no second allocation to the peak.
+        assert_eq!(f.aggregate_bytes(region).unwrap().as_ptr(),f.memory.as_ptr());
+        let before=f.read_physical(0,region.length as u64).to_vec();
+        f.structure_limits.scratch_bytes=charge-1;
+        assert!(f.with_aggregate_shape::<()>(7,region,|_,_|panic!("must refuse before callback")).is_err());
+        assert!(f.aggregate_scratch.is_none());
+        f.structure_limits.scratch_bytes=charge;
+        for _ in 0..3 {
+            assert!(f.with_aggregate_shape(7,region,|f,shape| {
+                assert_eq!(f.aggregate_scratch,Some((7,charge)));
+                assert_eq!(shape.leaves.len(),2);
+                assert!(f.with_aggregate_shape(8,region,|_,_|Ok(())).is_err());
+                Err::<(),()>(())
+            }).is_err());
+            assert!(f.aggregate_scratch.is_none());
+        }
+        // A malformed late leaf fails after reservation and still refunds it.
+        f.write_physical(64,&2u64.to_le_bytes());
+        assert!(f.with_aggregate_shape(7,region,|_,_|Ok(())).is_err());
+        assert!(f.aggregate_scratch.is_none());
+        f.write_physical(0,&before);
+        f.with_aggregate_shape(7,region,|_,_|Ok(())).unwrap();
+        assert!(f.aggregate_scratch.is_none());
+        assert_eq!(f.read_physical(0,region.length as u64),before);
+        assert!(f.with_aggregate_shape(0,region,|_,_|Ok(())).is_err());
+    }
+    #[test]
+    fn tc135_scratch_addition_overflow_fails_before_reservation() {
+        let f=Fabric::new(4096);
+        assert!(f.aggregate_scratch_bytes(usize::MAX,2).is_err());
+        assert!(f.aggregate_scratch_bytes(32,usize::MAX).is_err());
     }
 }

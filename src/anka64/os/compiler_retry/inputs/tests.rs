@@ -42,11 +42,13 @@ fn c28_ingress_tool_is_shared_immutable_storage_without_recharging_borrows() {
 
 #[test]
 fn c28_ingress_enforces_current_source_and_tool_boundaries_without_allocating() {
-    let mut k=machine();let empty=source(&mut k,&[]);assert_eq!(read(&k,&empty),b"");
+    let limit=super::super::loader::SOURCE_LIMIT;
+    let owner_limit=(limit as u64).div_ceil(4096)*4096+1024*1024;
+    let mut k=super::super::tests::machine_with_owner_limit(owner_limit);let empty=source(&mut k,&[]);assert_eq!(read(&k,&empty),b"");
     let max=source(&mut k,&vec![7;super::super::loader::SOURCE_LIMIT]);
-    assert_eq!(read(&k,&max).len(),65528);
+    assert_eq!(read(&k,&max).len(),limit);
     let held=k.fabric.scoped_pointers.total_reserved_bytes();
-    assert!(matches!(k.ingest_compiler_input(CompilerInputRole::EffectiveSource,&vec![0;65529]),Err(CompilerInputError::Size)));
+    assert!(matches!(k.ingest_compiler_input(CompilerInputRole::EffectiveSource,&vec![0;limit+1]),Err(CompilerInputError::Size)));
     assert!(matches!(k.ingest_compiler_input(CompilerInputRole::Tool,&[]),Err(CompilerInputError::Size)));
     assert!(matches!(k.ingest_compiler_input(CompilerInputRole::Tool,&vec![0;1024*1024+1]),Err(CompilerInputError::Size)));
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
@@ -110,8 +112,9 @@ fn c28_ingress_partial_loader_failure_restores_input_for_fresh_attempt() {
     let held=k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap();
     // Exhaust real backing through ordinary reservations, without changing
     // HeapService's private policy. Leave enough for the source page, but not
-    // the following 24-KiB workspace, so this exercises partial-load cleanup.
-    assert!((4096..24576).contains(&held));
+    // the following selected workspace, so this exercises partial-load cleanup.
+    let workspace=crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler();
+    assert!((4096..workspace.capacity()).contains(&held));
     let custodian_filler=k.fabric.scoped_pointers.reserve_heap(account,1024*1024-held,
         k.fabric.scoped_pointers.revision()).unwrap();
     let peer=client_report(&mut k,99,1,4096,None);
@@ -166,13 +169,13 @@ fn c28_ingress_a_cleanup_c_reuse_preserves_b_source_and_stale_a_rejection() {
 }
 
 #[test]
-fn c32_directory_ingress_remains_charged_across_failed_legacy_load_and_real_cleanup() {
+fn c32_directory_ingress_remains_charged_across_bad_source_binding_and_real_cleanup() {
     use crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory;
     let mut k=machine();let old=source(&mut k,b"peer B");
     let bytes=vec![b' ';70001];let h=k.ingest_compiler_directory_source(&bytes).unwrap();
     let key=client_report(&mut k,10,1,4096,None);
     let held=k.fabric.scoped_pointers.total_reserved_bytes();
-    assert!(k.load_compiler_request_from_input(key,budget(10,4096,70001),&h).is_err());
+    assert!(k.load_compiler_request_from_input(key,budget(10,4096,70000),&h).is_err());
     assert_eq!(read(&k,&h),bytes);assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
     let d=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
     let mut a=k.load_compiler_input_with_workspace(key,budget(10,4096,70001),&h,d).unwrap();

@@ -1,13 +1,97 @@
-# TC135 checkpoint — focused corrections accepted, full regression pending
+# TC135 checkpoint — integration and current-request acceptance passed
 
-Updated 2026-12-12 against `Archive(20261212-210322).zip` and
-`test-output-anka110-structures-full-suite-fix.txt.zip`.
-**The focused correction rerun passed all 19 selected Rust tests, including the
-complete P107 integration test. Earlier Stage-3 and ABI-2 structures acceptance
-remains recorded below. Full release-library acceptance, separate ignored guest
-regressions and integration conformance review remain before merge.**
+Updated 2026-12-12 against `Archive(20261212-230730).zip` and
+`test-output-anka110-current-request-type-fix.txt`. The TC135 baseline is already
+merged. This integration/current-request follow-up is **accepted for commit and
+PR review**; its commit, push and merge have not yet been confirmed.
 
-## Latest laptop evidence: full-suite correction rerun
+## Final laptop acceptance
+
+The laptop ran `bash scripts/check-anka110-structures-closure.sh --resume-rust`.
+All **15 watchdog-wrapped Rust commands exited zero**, and the runner reached:
+
+```text
+TC135 Rust continuation passed: request checks, complete release library, and explicit guests. Native/watchdog checks were not rerun.
+```
+
+| Check | Result | Test duration |
+|---|---|---:|
+| Request-profile validation | 3 passed, zero failed | 0.00s |
+| Loader | 13 passed, zero failed | 0.01s |
+| Source ingress | 14 passed, zero failed | 0.01s |
+| Retry/publication flow | 7 passed, zero failed | 0.01s |
+| Retry jobs | 12 passed, zero failed | 0.01s |
+| Publication | 106 passed, zero failed | 6.09s |
+| Complete release library | **2,400 passed, zero failed, 29 ignored** | **590.78s** |
+| TC135 explicit ABI-2 and Stage-3 guests | **2 passed, zero failed**; 13 cases per path, each executed twice | **286.26s** |
+| TC134 explicit string guests | **2 passed, zero failed** | **705.81s** |
+| C3.1 current request, workspace growth and capacity independence | 1 passed, zero failed | 115.21s |
+| C3.2 source/include growth beyond 64 KiB | 1 passed, zero failed | 120.84s |
+| Real compiler workspace-capacity retry | 1 passed, zero failed | 99.59s |
+| C3.3 recursive structure declarations | 1 passed, zero failed | 102.81s |
+| C3.4 17 recursive tags and capacity independence | 1 passed, zero failed | 105.80s |
+| C3.5 typed modules, heap list, stale aliases and incompatible layouts | 1 passed, zero failed | 106.53s |
+
+The six focused groups overlap the full library and are not added to its count.
+The eight explicit-guest commands execute ten of the library's 29 ignored tests;
+19 ignored tests remain outside this selected acceptance scope. Expected hostile
+faults, caught panics and the deliberate timeout regression are not test failures.
+
+The preceding current-request run passed **157 native checks in 14 suites**,
+**14 watchdog checks**, **53 gate-runner checks**, and all **73 positive / 73
+explicitly disproved hostile integration witnesses** before reaching six Rust
+test argument type errors. The six `usize`/`u64` conversions repaired those calls.
+`--resume-rust` reused that successful non-Rust prefix and completed every remaining
+Rust/guest command from `--full`; it did not rerun the prefix. The original six
+structures theory pairs retain their earlier developer-confirmed 167/167 result.
+
+## New Kleis build verification
+
+The supplied `kleis-linux-x86_64(6)` build reports `kleis 1.0.0`, SHA-256
+`8fe670e15344b4cb9560b45a2d9ac658b69e631dab24e973a3d22e07834e95ed`.
+It passes the unchanged two-byte and six-byte example-level let controls and the
+six-byte quantified-let control. Deliberately false arithmetic and invalid UTF-8
+assertions are explicitly disproved. The integration rerun exposes a separate
+regression: three positive transport equality assertions return Unknown, leaving
+70/73 positive witnesses passing; all 73 hostile witnesses are explicitly
+disproved. Bootstrap and accounting pairs pass completely. The new build therefore
+does not pass the integration gate and is not accepted for this proof workflow.
+
+The unchanged integration models passed all 73/73 pairs with the previous build,
+SHA-256 `b5d6047fda3b86870418e061146137ebf934f846e418010c8214b9b02ffd3d0c`,
+as well as in the earlier laptop run. Anka's runtime acceptance above remains
+valid. No Anka assertion was weakened or rewritten to accommodate the new Kleis
+regression; the new tool build needs a separate correction and rerun.
+
+## Runtime and output observations
+
+The 15 watchdog elapsed times total **2,364.34 seconds (39m 24s)**, including
+build/startup overhead. The transcript contains **54,211 lines / 2,377,643 bytes**,
+including **37,077 assembly-listing lines** and **5,623 guest-debug lines**.
+`--nocapture` exposes those diagnostics even for passing tests. Full-library
+output accounts for most of the transcript. The TC134 guests, full library and
+TC135 guests account for the largest measured test durations. The run completed;
+its size and duration are not evidence of a hang.
+
+Retain the diagnostic logs for failures and performance work. Routine commit
+preparation does not require rerunning this unchanged implementation. This
+acceptance update changes documentation only; it does not alter runtime limits,
+test workloads or logging behavior.
+
+Transcript SHA-256:
+`4417c403786d66881e06cefa2d7aee69665d7e0e9158f4020a7dc4be51d05b18`.
+
+## Earlier current-request correction checkpoints
+
+The earlier integration run reported 2,399 passed, one failed and 29 ignored.
+Publication correctly refused a fixture carrying obsolete, unbound policy
+evidence. The [current-request correction](COMPILER_REQUEST_CURRENT.md) removed
+obsolete request formats throughout producer, Fabric, loader and publication,
+and migrated positive fixtures. The next run passed the formal/native/watchdog
+prefix but stopped at six loader-test type errors. Both failures are superseded
+by the final passing run above; the retained sections below are historical.
+
+## Earlier laptop evidence: full-suite correction rerun
 
 The supplied archive matches all ten files in
 `anka110-structures-full-suite-fix.zip` byte for byte. The executed command was
@@ -107,8 +191,8 @@ The existing TC135 module contracts distinguish canonical type evidence from
 translation-unit ordinals and permit pointer transport. Storage remains charged
 by the existing actual-capacity accounting. This correction changes test profile
 selection and test execution, not ISA, ABI, allocator authority, compiler
-lowering or formal contracts. Kleis gates were not rerun. The separate integration
-conformance obligations below remain open.
+lowering or formal contracts. Kleis gates were not rerun. That historical patch did not address the integration obligations; the subsequent
+correction is described at the top of this checkpoint.
 
 ### Accepted focused continuation
 
@@ -265,45 +349,24 @@ transports, larger selected allowance reaching the guest reply, and compiler
 refusal/success before publication under different allowances. They ran under
 the existing `tc135_` filter. **No Rust build or test was run here.**
 
-## Remaining merge work
+## Remaining acceptance
 
-Review the outstanding implementation obligations in
-[STRUCTURES_INTEGRATION.md](STRUCTURES_INTEGRATION.md), then retain full-suite
-and TC134/C3.3–C3.5 regression evidence. Focused guest success does not by itself
-prove complete policy propagation or accounting conformance.
-
-The commands below reuse the existing build cache and preserve debug logs.
-They are the remaining regression runs, not evidence that those runs passed.
-The focused correction rerun has passed; the commands below remain required.
+The integration review produced the correction described in
+[STRUCTURES_INTEGRATION_IMPLEMENTATION.md](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+Its direct Rust checks, complete library suite and retained guests must pass on
+the laptop. The closure script reuses the existing build cache, selected policy
+files and watchdog logs, and stops at the first failure.
 
 ```bash
-(
-  set -e
-  cd /Users/enginatik/git/cee/anka
-  export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target/compiler-strings-build}"
-  export ANKA_PRODUCER_TIMEOUT_SECS="${ANKA_PRODUCER_TIMEOUT_SECS:-900}"
-  export ANKA_APPLICATION_RUN_CONFIG="${ANKA_APPLICATION_RUN_CONFIG-$PWD/config/application-run.conf}"
-  export ANKA_STRUCTURES_CONFIG="${ANKA_STRUCTURES_CONFIG-$PWD/config/structures.conf}"
-  export ANKA_COMPILER_RUN_CONFIG="${ANKA_COMPILER_RUN_CONFIG-$PWD/config/compiler-run.conf}"
+# Focused correction tests only:
+bash scripts/check-anka110-structures-closure.sh --focused
 
-  # Ordinary full release library suite; ignored guests remain separate.
-  python3 scripts/run-anka-debug.py -- \
-    cargo test --release --lib -- --nocapture --test-threads=1
-
-  # Existing TC134 string guests under the current compiler/linker.
-  bash scripts/check-anka110-strings-runtime.sh --guest-only
-
-  # Earlier recursive declarations, wide types and typed-module/heap-list guests.
-  for test_name in c33_real_recursive_struct_declarations c34_real_wide_struct_types c35_real_typed_modules_and_heap_list; do
-    python3 scripts/run-anka-debug.py -- \
-      cargo test --release --lib "$test_name" -- --ignored --nocapture --test-threads=1
-  done
-)
+# Complete outstanding acceptance, including the new cases:
+bash scripts/check-anka110-structures-closure.sh --full
 ```
 
-No successful full-library result, additional ignored-test result, commit, PR or
-merge is inferred from the supplied logs. The source contracts and broader compiler
-target remain as documented; nano 9.3 has not been compiled.
+Merge is confirmed by the developer. No full-library or additional guest pass
+is inferred from that merge. Nano 9.3 has not been compiled.
 
 ## Earlier corrections retained
 

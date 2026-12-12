@@ -1,15 +1,15 @@
 # Anka Project and Anka64 Architectural Principles
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](docs/STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 **Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests, followed by 73/73 integration
 witnesses. Both structures guest paths and 23 focused Rust checks passed on
-the laptop. Full regressions and integration review remain before merge.
+the laptop. TC135 is merged; the integration/current-request correction has passed full laptop acceptance and is ready for commit and PR review.
 
-**Latest accepted compiler feature: TC134 strings, merged in one PR.** TC133 division/remainder
+**Earlier compiler milestone: TC134 strings, merged in one PR.** TC133 division/remainder
 is accepted and merged; the reported full release suite passed 2,339 tests with
 zero failures and 25 ignored (513.04s). [TC134](docs/STRINGS.md) now has the actual
 nano inventory and [literal/library contracts](docs/STRINGS_SEMANTICS.md): the
@@ -4588,17 +4588,20 @@ checks remain independent. Current AOM v1 is unchanged and continues to reject
 unsupported struct-pointer interfaces until that integration is complete.
 
 
-The following C3.1 integration adds an explicit workspace-directory profile to
-the protected ABI-2 producer. Profile 1 uses a 1024-byte read-only request and
-eight canonical table descriptors, including a function-frame table coupled to
-the function count. The shared loader allocates and zeroes the described
+C3.1 introduced an explicit workspace directory. The current protected ABI-2
+producer accepts only profile 2: a 1,088-byte read-only request with selected
+structures policy and eight canonical table descriptors, including a
+function-frame table coupled to the function count. The shared loader allocates and zeroes the described
 workspace. Guest CC2 consumes the directory, relocating its output pseudo-base
 with the workspace boundary. Publication binds the full directory into the
-sealed plan before execution. Profile 0 preserves legacy request geometry.
+sealed plan before execution. Obsolete profiles 0 and 1 are rejected; see the
+[current-request correction and pending acceptance](docs/COMPILER_REQUEST_CURRENT.md).
 
 C3.1 is developer-accepted: seven fast tests, the affected 83-test bridge group,
 and the real guest workspace witness (762.05s). C3.2 extends directory-profile
-source admission to 1 MiB minus 8 bytes, preserving the legacy 65528-byte limit.
+source admission to 1 MiB minus 8 bytes. The current-request correction applies
+that existing bound to every protected compiler request; the old 65,528-byte
+request path is removed.
 Source/loader storage remains charged, zero-padded, READ-only and bound to exact
 publication provenance. The guest include-preprocessor growth driver has an
 explicit capacity/attempt policy and one cumulative instruction budget. Only a

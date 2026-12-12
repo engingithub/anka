@@ -5,19 +5,19 @@ example "profile two complete request" {
     assert(¬(sgt_accept(SGRequest(cf_u(2),cf_u(1088),cf_u(1088),cf_u(1088),cf_u(256),bvconst(0,192),sgi_default()),cf_u(2),cf_u(1088),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
 }
 
-example "legacy profile 0 retains its own size" {
-    assert(¬(sgt_accept(sgt_request(cf_u(0)),cf_u(0),cf_u(768),sgi_default(),cf_no(),cf_yes(),cf_yes())))
+example "obsolete profile 0 rejected even without extension flag" {
+    assert(¬(¬sgt_accept(sgt_request(cf_u(0)),cf_u(0),cf_u(768),sgi_default(),cf_no(),cf_yes(),cf_yes())))
 }
 
-example "legacy profile 0 cannot claim selected policy extension" {
+example "obsolete profile 0 cannot claim selected policy extension" {
     assert(¬(¬sgt_accept(sgt_request(cf_u(0)),cf_u(0),cf_u(768),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
 }
 
-example "legacy profile 1 retains its own size" {
-    assert(¬(sgt_accept(sgt_request(cf_u(1)),cf_u(1),cf_u(1024),sgi_default(),cf_no(),cf_yes(),cf_yes())))
+example "obsolete profile 1 rejected even without extension flag" {
+    assert(¬(¬sgt_accept(sgt_request(cf_u(1)),cf_u(1),cf_u(1024),sgi_default(),cf_no(),cf_yes(),cf_yes())))
 }
 
-example "legacy profile 1 cannot claim selected policy extension" {
+example "obsolete profile 1 cannot claim selected policy extension" {
     assert(¬(¬sgt_accept(sgt_request(cf_u(1)),cf_u(1),cf_u(1024),sgi_default(),cf_yes(),cf_yes(),cf_yes())))
 }
 

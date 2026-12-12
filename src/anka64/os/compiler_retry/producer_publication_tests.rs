@@ -107,10 +107,11 @@ fn inputs(k:&mut Kernel,cursor:&mut u64,compiler:LinkedArtifactKey,bundle:&Sourc
     source:&[u8],lineage:&Cc2FixedPointWitness,budget:&OutputRetryBudget) -> PublicationInputs
 {
     let (cc2,pp,ld)=lineage.application_tools().unwrap();
-    let plan:Vec<u8>=budget.publication_plan_words().into_iter().flat_map(u64::to_le_bytes).collect();
+    let plan:Vec<u8>=budget.publication_plan_words().into_iter().chain(budget.workspace_directory().unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler).binding_words()).flat_map(u64::to_le_bytes).collect();
+    let profile=publication_profile(k.fabric.structure_limits);
     PublicationInputs {bundle:sealed(k,cursor,&bundle_bytes(bundle)),source:sealed(k,cursor,source),compiler,
         preprocessor:sealed(k,cursor,&pp.bytes),linker:sealed(k,cursor,&ld.bytes),
-        profile:sealed(k,cursor,&publication_profile()),plan:sealed(k,cursor,&plan),
+        profile:sealed(k,cursor,&profile),plan:sealed(k,cursor,&plan),
         dependencies:vec![sealed(k,cursor,&cc2.bytes),sealed(k,cursor,producer::SOURCE)]}
 }
 fn start(k:&mut Kernel,key:ProcessKey,budget:OutputRetryBudget,source:&[u8],i:&PublicationInputs,
@@ -188,7 +189,7 @@ pub(super) fn check(image:&AnkaldLinkedImage,lineage:&Cc2FixedPointWitness,autho
     // admits fresh cores; no source, tool or policy replacement is permitted.
     loop {
         let (kc,_)=admit(&mut k,image,Some(code));
-        let plan:Vec<u8>=next.publication_plan_words().into_iter().flat_map(u64::to_le_bytes).collect();
+        let plan:Vec<u8>=next.publication_plan_words().into_iter().chain(next.workspace_directory().unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler).binding_words()).flat_map(u64::to_le_bytes).collect();
         ia.plan=sealed(&mut k,&mut cursor,&plan);
         let (mut c,oc,_,_)=start(&mut k,kc,next,&sa,&ia,&auth);
         if retries==1 {
@@ -247,7 +248,7 @@ pub(super) fn check(image:&AnkaldLinkedImage,lineage:&Cc2FixedPointWitness,autho
     }
     // A second adequate capacity publishes byte-identical small-source output.
     let (kd,_)=admit(&mut k,image,Some(code));let db=job_budget(73,&sb,131072);
-    let mut id=ib;id.plan=sealed(&mut k,&mut cursor,&db.publication_plan_words().into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>());
+    let mut id=ib;id.plan=sealed(&mut k,&mut cursor,&db.publication_plan_words().into_iter().chain(db.workspace_directory().unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler).binding_words()).flat_map(u64::to_le_bytes).collect::<Vec<_>>());
     let (mut d,od,_,_)=start(&mut k,kd,db,&sb,&id,&auth);
     let ed=finish(&mut k,&mut d,kd,"C2.5c capacity independence",&auth,lineage);
     assert_eq!(ed,4);verify(&k,ed,&rb,&sb,&bb,lineage,od);verify(&k,1,&rb,&sb,&bb,lineage,ob);
@@ -318,7 +319,7 @@ fn c26_real_cc2_oversized_publication() {
                 assert!(retries <= 8);
                 budget = next; // Preserve the actual work/retry ledger.
                 inputs.plan = sealed(&mut k, &mut cursor,
-                    &budget.publication_plan_words().into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>());
+                    &budget.publication_plan_words().into_iter().chain(budget.workspace_directory().unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler).binding_words()).flat_map(u64::to_le_bytes).collect::<Vec<_>>());
                 process = admit(&mut k, &image, Some(code)).0;
             }
             CompilerFlowProgress::Published(epoch) => {
@@ -335,7 +336,7 @@ fn c26_real_cc2_oversized_publication() {
     let second = admit(&mut k, &image, Some(code)).0;
     let direct = job_budget(82, &source, 1048576);
     inputs.plan = sealed(&mut k, &mut cursor,
-        &direct.publication_plan_words().into_iter().flat_map(u64::to_le_bytes).collect::<Vec<_>>());
+        &direct.publication_plan_words().into_iter().chain(direct.workspace_directory().unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler).binding_words()).flat_map(u64::to_le_bytes).collect::<Vec<_>>());
     let (mut flow, owner, _, _) = start(&mut k, second, direct, &source, &inputs, &auth);
     let epoch = finish(&mut k, &mut flow, second, "C2.6 oversized direct publication", &auth, &lineage);
     assert_eq!(epoch, 2);

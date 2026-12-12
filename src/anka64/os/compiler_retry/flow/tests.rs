@@ -150,6 +150,7 @@ fn c3_workspace_retry_publication_flow_freezes_directory_then_releases_budget() 
     use crate::anka64::ankald::LinkedArtifactKey;
     use crate::anka64::aom::AOM_MAGIC;
     let mut k=machine();let(unused,mut inputs,_)=setup(&mut k);
+    assert_eq!(unused.structure_policy,Some(k.fabric.structure_limits));
     k.finish_process(unused.owner.process.slot,ProcessResult::Exited(0));quiet(&mut k);
     let words=[COMPILER_RESOURCE_MAGIC,2,10,1,1,32,2,0,8,0,21,22,23,24,25,0];
     let key=client_report(&mut k,10,1,16384,Some(words));
@@ -158,6 +159,7 @@ fn c3_workspace_retry_publication_flow_freezes_directory_then_releases_budget() 
     let plan:Vec<u8>=b.publication_plan_words().into_iter().chain(d.binding_words())
         .flat_map(u64::to_le_bytes).collect();
     let a=k.load_compiler_request_with_workspace(key,b,&AOM_MAGIC,d).unwrap();
+    assert_eq!(a.structure_policy,Some(k.fabric.structure_limits));
     let owner=a.owner;
     let(_,object,generation,_,_)=k.processes[key.slot].core.compiler_publication_entry(&k.fabric).unwrap();
     inputs.compiler=LinkedArtifactKey{object,generation};

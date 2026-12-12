@@ -1,15 +1,15 @@
-//! Concrete directory profile 1 for the protected ABI-2 CC2 producer.
+//! Workspace-directory schema for the current protected ABI-2 CC2 request.
 //! The fixed 24-KiB prefix retains scalar/parser scratch. All seven name tables
 //! and the companion function-frame table live in described, disjoint tails.
 use super::*;
-pub const WORKSPACE_PROFILE: u64 = 1;
-/// Supported effective-source bound for directory profile 1, independent of
+pub const WORKSPACE_SCHEMA_VERSION: u64 = 1;
+/// Supported effective-source bound for the current request, independent of
 /// workspace/output capacities. Shared owner/global quota can reject earlier.
 pub const DIRECTORY_SOURCE_LIMIT: usize = 1024*1024-8;
-pub const WORKSPACE_REQUEST_BYTES: usize = 1024;
+pub const WORKSPACE_DIRECTORY_END: usize = 1024;
 /// Request profile 2 appends five structure-policy words and three reserved words.
 /// This is wire-format geometry, not an adjustable allocation quota.
-pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_REQUEST_BYTES + 64;
+pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_DIRECTORY_END + 64;
 pub const WORKSPACE_PREFIX: u64 = 24576;
 const MAX_WORKSPACE: u64 = 1024*1024;
 #[cfg(test)]
@@ -18,6 +18,12 @@ const STRIDES: [u64;8] = [80,16,40,24,48,40,24,64];
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub struct WorkspaceDirectory { words: [u64;32], capacity: u64 }
 impl WorkspaceDirectory {
+    /// Initial compiler workspace; callers may select explicit counts and retries
+    /// carry their exact directory. This is geometry, not an alternate wire format.
+    pub fn compiler() -> Self {
+        Self::new([128,256,64,64,32,128,128],MAX_WORKSPACE)
+            .expect("valid initial compiler workspace")
+    }
     pub fn new(counts: [u64;7],capacity_limit: u64) -> Result<Self,GrowthError> {
         if counts.iter().any(|&n| n==0 || n>4096)
             || capacity_limit>MAX_WORKSPACE { return Err(GrowthError::Policy); }
@@ -52,7 +58,7 @@ impl WorkspaceDirectory {
     /// The complete directory is bound into the existing sealed plan, after
     /// the 22 base budget words. It is not inferred from output success.
     pub fn binding_words(self) -> [u64;35] {
-        let mut words=[0;35];words[..3].copy_from_slice(&[0x57445331,WORKSPACE_PROFILE,self.capacity]);
+        let mut words=[0;35];words[..3].copy_from_slice(&[0x57445331,WORKSPACE_SCHEMA_VERSION,self.capacity]);
         words[3..].copy_from_slice(&self.words);words
     }
     pub fn decode(bytes: &[u8],capacity: u64) -> Result<Self,GrowthError> {

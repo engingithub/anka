@@ -118,6 +118,7 @@ impl RebuildArtifactStore {
             .ok_or(CompilerAdapterError::BindingChanged)?;
         let receipt = &record.receipt;
         if receipt != expected || self.linked_image(expected.epoch).is_none()
+            || profile_bytes_for_policy(record.fabric.structure_limits)!=profile_bytes()
             || receipt.context == 0 || receipt.process_slot != 0 || receipt.process_generation == 0
             || receipt.dependencies.is_empty() || receipt.dependencies.len() > 4096
             || sealed_bytes(&record.fabric, &record.placement, receipt.linker_key)
@@ -203,6 +204,8 @@ impl RebuildArtifactStore {
                 != Some(receipt.compiler_image.bytes.as_slice())
             || sealed_bytes(&record.fabric, &record.placement, receipt.profile_key)
                 != Some(profile_bytes().as_slice())
+            || sealed_bytes(&record.fabric, &record.placement, receipt.profile_key)
+                != Some(profile_bytes_for_policy(record.fabric.structure_limits).as_slice())
             || !record.fabric.compiler_trace_safe(receipt.artifact_key.object) {
             return Err(CompilerAdapterError::DependencyChanged);
         }
@@ -271,6 +274,7 @@ fn validate_link_binding(request: &FrozenModuleLink, modules: &[ValidatedPointer
     output: &AnkaldOutput) -> Result<(), CompilerAdapterError> {
     let reject = || CompilerAdapterError::BindingChanged;
     if output.link_profile != request.profile.wire()
+        || profile_bytes_for_policy(output.fabric.structure_limits)!=profile_bytes()
         || output.context == 0 || output.process_slot != 0 || output.process_generation == 0
         || !output.fabric.domains.contains_key(&output.domain)
         || request.dependencies.iter().any(|d| d.receipt.context == output.context)

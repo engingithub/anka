@@ -6,9 +6,8 @@ use crate::anka64::scoped_pointers::heap::OwnerAccount;
 
 use crate::anka64::compiler_adapter::resources::growth::workspace::{WorkspaceDirectory, STRUCTURES_REQUEST_BYTES};
 
-const WORKSPACE: u64 = 0x6000;
-const REQUEST: u64 = 768;
-pub(super) const SOURCE_LIMIT: usize = 65528;
+pub(super) const SOURCE_LIMIT: usize =
+    crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT;
 
 impl Kernel {
     fn compiler_region_storage(
@@ -74,19 +73,17 @@ impl Kernel {
         let directory=match (budget.workspace_directory(),directory) {
             (Some(bound),Some(selected)) if bound!=selected => return Err(
                 CompilerResourceError::ReplyBindings.into()),
-            (Some(bound),_)=>Some(bound),
-            (None,selected)=>selected,
+            (Some(bound),_)=>bound,
+            (None,selected)=>selected.unwrap_or_else(WorkspaceDirectory::compiler),
         };
-        budget.bind_workspace(directory)?;
-        let workspace_bytes=directory.map_or(WORKSPACE,|d|d.capacity());
-        let request_bytes=if directory.is_some() {STRUCTURES_REQUEST_BYTES as u64} else {REQUEST};
+        budget.bind_workspace(Some(directory))?;
+        let workspace_bytes=directory.capacity();
+        let request_bytes=STRUCTURES_REQUEST_BYTES as u64;
         let owner = self.compiler_owner(key)?;
         let core = &self.processes[key.slot].core;
         if !core.compiler_entry_ready(&self.fabric)
             || !self.processes[key.slot].is_schedulable()
-            || source.len() > (if directory.is_some() {
-                crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT
-            } else { SOURCE_LIMIT })
+            || source.len() > SOURCE_LIMIT
             || source.len() as u64 != budget.context().source_length()
             || self.fabric.scoped_pointers.heap_account(owner).is_some()
         {
@@ -139,7 +136,8 @@ impl Kernel {
                     dest.copy_from_slice(&word.to_le_bytes());
                 }
             }
-            if let Some(d)=directory {
+            {
+                let d=directory;
                 bytes[13*8..14*8].copy_from_slice(&request_bytes.to_le_bytes());
                 bytes[15*8..16*8].copy_from_slice(&2u64.to_le_bytes());
                 for (i,value) in self.fabric.structure_limits.compiler_words().into_iter().enumerate() {
@@ -166,9 +164,10 @@ impl Kernel {
                 reply: reply.pointer,
                 budget: Some(budget),
                 loaded_source: Some(source.pointer),
+                structure_policy: Some(self.fabric.structure_limits),
                 #[cfg(test)]
                 diagnostic_workspace: Some(workspace.pointer),
-                workspace_directory: directory,
+                workspace_directory: Some(directory),
                 publication: None,
             })
         })();

@@ -1,18 +1,25 @@
 # Anka64 next-session note: compiler, development shell and remote sessions
 
-> **TC135 update, 2026-12-12:** both structures guest paths have passed focused laptop acceptance. The latest run passes 23 focused Rust checks and all 11 ABI-2 cases, each executed twice; producer linking completes in 15.7–16.0 seconds. Full regression acceptance and integration review remain before merge. [Current acceptance evidence](STRUCTURES_WORK_STATUS.md).
+> **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. This follow-up is ready for commit and PR review. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
 ## Current checkpoint, updated 2026-12-12
 
-TC134 strings are accepted and merged in PR #80. The current task is accepting
-[TC135's implementation](STRUCTURES_RUNTIME.md): local objects, nested initialization,
-typed copies, protected member views and Stage-3 parity build on C3.3–C3.5.
-The developer confirmed all 167/167 formal checks and 52 runner tests. Native
-compiler diagnostics pass; run the supplied laptop runtime gate next. Aggregate
-calls by value remain deferred. The nano target, HTTP terminal direction and
-userspace modernization checkpoint are unchanged.
+TC134 strings and the TC135 structures baseline are accepted and merged. The
+TC135 integration/current-request follow-up now passes formal, native and complete
+laptop runtime acceptance and is ready for commit and PR review.
+[Final results](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance): 2,400 library
+tests, zero failures, and all ten selected guest tests; both structures paths
+exercise 13 shared cases. Local objects, nested initialization, typed copies,
+protected member views and Stage-3 parity build on C3.3–C3.5. Aggregate calls
+by value remain deferred. The nano target, HTTP terminal direction and userspace
+modernization checkpoint are unchanged.
+
+**Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric
+work toward a running nano 9.3 with protected open/edit/save/reopen acceptance.
+Begin LLVM work after nano works. [LLVM future work](LLVM_FUTURE_WORK.md) retains
+the integration questions without selecting a target ABI or starting a backend.
 
 The following discussion is the retained original planning context.
 

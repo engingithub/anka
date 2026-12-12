@@ -19,6 +19,29 @@ class Structures(unittest.TestCase):
         cls.addClassCleanup(strings.StringCompilerChecks.doClassCleanups)
         cls.c=strings.StringCompilerChecks('test_decoding_exact_payload_and_one_terminator')
 
+    def test_abi2_refuses_obsolete_request_formats_before_emission(self):
+        try:
+            for profile in (0, 1, 3):
+                self.c.abi.lib.set_request_profile(profile)
+                status, image = self.c.abi.compile('int main(){return 42;}')
+                self.assertNotEqual(status, 0, profile)
+                self.assertEqual(image, b'')
+        finally:
+            self.c.abi.lib.set_request_profile(2)
+        self.assertEqual(self.compile('int main(){return 42;}', 'abi2')[0], 0)
+
+    def test_abi2_requires_explicit_valid_structure_policy(self):
+        try:
+            for field in range(5):
+                policy = list(POLICY)
+                policy[field] = 0
+                self.c.abi.lib.set_structures(*policy)
+                status, image = self.c.abi.compile('int main(){return 42;}')
+                self.assertNotEqual(status, 0, field)
+                self.assertEqual(image, b'')
+        finally:
+            self.c.abi.lib.set_structures(*POLICY)
+
     def compile(self,text,profile,policy=POLICY,counts=(256,2048,1024)):
         if profile=='abi2':
             self.c.abi.lib.set_structures(*policy)

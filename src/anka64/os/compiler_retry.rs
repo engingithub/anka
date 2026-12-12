@@ -48,6 +48,7 @@ pub(crate) struct CompilerOutputAttempt {
     reply: ScopedPointer,
     budget: Option<OutputRetryBudget>,
     loaded_source: Option<ScopedPointer>,
+    structure_policy: Option<crate::anka64::structures::StructureLimits>,
     // Trusted loader token, used only for read-only failure diagnostics in tests.
     #[cfg(test)]
     diagnostic_workspace: Option<ScopedPointer>,
@@ -146,6 +147,7 @@ impl Kernel {
             reply,
             budget: Some(budget),
             loaded_source: None,
+            structure_policy: None,
             #[cfg(test)]
             diagnostic_workspace: None,
             workspace_directory: None,

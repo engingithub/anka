@@ -2,7 +2,8 @@
 
 TC134 implementation update (2026-12-11): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.
-[Scope, limits and acceptance commands](../../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance is pending.
+[Scope, limits and acceptance commands](../../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance passed; both string guest suites also passed the TC135
+integration regression run on 2026-12-12.
 
 ## Current integration status (2026-12-05)
 

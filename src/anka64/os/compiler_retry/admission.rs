@@ -7,7 +7,6 @@ use crate::anka64::dev_runner::DeveloperExecutionAuthority;
 use crate::anka64::pointer_frames::ValidatedPointerProgram;
 use crate::anka64::scoped_pointers::heap::HostStorageReservation;
 use crate::anka64::fabric::CompilerTraceConfig;
-pub(crate) const COMPILER_LOCAL_LIMIT:usize=16384;
 const STACK_VA:u64=0x1000000;
 #[derive(Debug)]
 pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}

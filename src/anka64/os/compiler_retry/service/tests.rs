@@ -188,7 +188,7 @@ fn c5_http_real_protected_application() {
                 u64::from_le_bytes(bytes[..8].try_into().unwrap()),u64::from_le_bytes(bytes[8..].try_into().unwrap())));
             eprintln!("C5 HTTP compile: {:.1}s polls={} retries={} pc={:#x} state={:?} frames={} live_locals={}/{} source_cursor_and_length={:?}",
                 start.elapsed().as_secs_f64(),job.polls,job.retries,process.core.pc,process.state,
-                frames,locals,super::super::admission::COMPILER_LOCAL_LIMIT,cursor);
+                frames,locals,s.kernel.fabric.structure_limits.compiler_live_locals,cursor);
             last=std::time::Instant::now();
         }
     };

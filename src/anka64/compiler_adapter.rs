@@ -39,11 +39,12 @@ const PROFILE_WORDS: [u64; 7] = [2, 2, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
     super::dev_compiler::bootstrap_tables::DEFAULT_FIXUPS,
     super::dev_compiler::bootstrap_tables::TABLE_LIMIT];
 pub(crate) fn profile_bytes() -> Vec<u8> {
+    profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"))
+}
+pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits)->Vec<u8> {
     let mut bytes:Vec<u8>=PROFILE_WORDS.iter().flat_map(|word| word.to_le_bytes()).collect();
-    let policy=super::structures::StructureLimits::from_environment().expect("invalid structures profile");
-    bytes.extend(2u64.to_le_bytes());
-    bytes.extend(policy.compiler_words().into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend((policy.compiler_stack_bytes as u64).to_le_bytes());
+    bytes.extend(3u64.to_le_bytes());
+    bytes.extend(policy.binding_words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend([256u64,2048,1024].into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
@@ -329,6 +330,8 @@ fn validate_binding(output: &CompilerOutput, binding: &Binding) -> Result<(), Co
         || source.get(8 + length..).is_none_or(|padding| padding.iter().any(|b| *b != 0))
         || sealed_bytes(&output.fabric, &output.placement, output.compiler_key) != Some(binding.compiler.bytes.as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key) != Some(profile_bytes().as_slice())
+        || sealed_bytes(&output.fabric, &output.placement, output.profile_key)
+            != Some(profile_bytes_for_policy(output.fabric.structure_limits).as_slice())
         || !output.fabric.compiler_trace_safe(output.arena_key.object)
         || !exact_read_grant(&output.fabric, output.reader, output.arena_key, output.bytes.len() as u64)
         || sealed_bytes(&output.fabric, &output.placement, output.arena_key)
@@ -523,6 +526,13 @@ mod tests {
                 assert!(record.fabric.find_authorizing_cap(*domain, receipt.artifact_key.object, 0, 1, permission).is_none());
             }
         }
+    }
+
+    #[test]
+    fn tc135_stage3_publication_rejects_different_runtime_policy() {
+        let (mut output,binding)=prepared(&tiny_aom());
+        output.fabric.structure_limits.scratch_bytes+=1;
+        assert!(matches!(validate_binding(&output,&binding),Err(CompilerAdapterError::BindingChanged)));
     }
 
     #[test]

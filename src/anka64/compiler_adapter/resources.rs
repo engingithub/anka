@@ -85,7 +85,8 @@ impl CompilerReplyContext {
     pub(crate) fn request_header(&self, owner: u64) -> [u64; 16] {
         let b = self.bindings;
         [COMPILER_RESOURCE_MAGIC, 2, 128, self.job, self.attempt, owner,
-         b.source, b.tools, b.profile, b.dependencies, b.plan, 5, 128, 768, 128, 0]
+         b.source, b.tools, b.profile, b.dependencies, b.plan, 5, 128,
+         growth::workspace::STRUCTURES_REQUEST_BYTES as u64, 128, 2]
     }
 
     pub(crate) fn output_capacity(&self) -> u64 {
@@ -304,8 +305,8 @@ impl OutputRetryBudget {
     }
     pub fn workspace_directory(&self) -> Option<WorkspaceDirectory> { self.workspace }
 
-    /// Profile 0 continues to reject every non-output capacity role. Profile 1
-    /// accepts only roles 32..38, in table-record units, never arbitrary bytes.
+    /// Workspace retry requires a bound directory and accepts only roles 32..38
+    /// in table-record units. Output-only capacity probes cannot request it.
     pub fn decode(&self, bytes:&[u8]) -> Result<CompilerReplyMetadata,CompilerResourceError> {
         use CompilerResourceError::*;
         let w=self.context.checked_reply_words(bytes)?;

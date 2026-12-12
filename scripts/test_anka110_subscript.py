@@ -43,7 +43,9 @@ word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 word tc_syscall(word a,word b,word c,word d){(void)a;(void)b;(void)c;(void)d;return 0;}
 static word input[131072], workspace[131072], output[196608], header[136], reply[16];
 static word *context[35];
-static word structure_policy[5];
+static word structure_policy[5]={1048576,131056,4095,2048,64};
+static word request_profile=2;
+void set_request_profile(word profile){request_profile=profile;}
 void set_structures(word a,word b,word c,word d,word e){structure_policy[0]=a;structure_policy[1]=b;structure_policy[2]=c;structure_policy[3]=d;structure_policy[4]=e;}
 '''
         post=r'''
@@ -54,7 +56,7 @@ word compile(const char *source,word n,word capacity){
     memcpy(input,source,n);memset(context,0,sizeof(context));
     context[10]=input;context[18]=workspace;context[26]=output;context[34]=header;
     header[0]=1094930994;header[1]=2;header[2]=128;header[11]=5;
-    header[12]=128;header[14]=128;header[15]=1;header[13]=1024;header[70]=1024;
+    header[12]=128;header[14]=128;header[15]=request_profile;header[13]=request_profile==0?768:request_profile==1?1024:1088;header[70]=header[13];
     header[16]=1;header[17]=1;header[32]=2;header[33]=3;
     header[48]=3;header[49]=3;header[64]=15;header[65]=1;header[80]=16;header[81]=3;
     word strides[8]={80,16,40,24,48,40,24,64};
@@ -63,9 +65,8 @@ word compile(const char *source,word n,word capacity){
       header[98+i*4]=strides[i];extent+=counts[i]*strides[i];}
     header[38]=(extent+4095)&~4095;header[23]=n;header[22]=(n+15)&~7;
     header[54]=capacity;header[86]=128;
-    if(structure_policy[0]){header[15]=2;header[13]=1088;header[70]=1088;
-      for(int i=0;i<5;i++){header[128+i]=structure_policy[i];}}
-    abi_main(context,reply);return reply[9]?reply[9]:reply[4];
+    for(int i=0;i<5;i++){header[128+i]=structure_policy[i];}
+    word result=abi_main(context,reply);return result?result:reply[9]?reply[9]:reply[4];
 }
 word length(void){return reply[7];}
 word position(void){return workspace[0];}
@@ -76,7 +77,7 @@ void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
         result=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'abi.c'),'-o',str(p/'abi.so')],capture_output=True,text=True)
         if result.returncode:raise AssertionError(result.stderr[-8000:])
         self.lib=ctypes.CDLL(str(p/'abi.so'));w=ctypes.c_int64
-        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w])]:
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
 
     def compile(self,source,capacity=1048576):
