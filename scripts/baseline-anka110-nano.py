@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Pinned nano source baseline using actual Anka preprocessing bodies, natively.
+No Rust build, host preprocessing, header stubs, or guest acceptance claims.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import platform
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_SHA = 'a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d'
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def units(makefile):
+    match = re.search(r'^nano_SOURCES\s*=\s*((?:.*\\\n)*[^\n]*)', makefile, re.M)
+    if not match:
+        raise ValueError('nano_SOURCES not found')
+    return [x for x in match[1].replace('\\\n', ' ').split() if x.endswith('.c')]
+
+def worker(source, capacity):
+    import test_anka110_compiler_comments as native
+    native.NativeChecks.setUpClass()
+    try:
+        pre = native.NativeChecks()
+        # Exact-name bundle aliases for upstream quoted includes. This is native
+        # transport, not a new guest include resolver. No invented config.h.
+        members = [(p.name, p.read_bytes()) for p in sorted(source.parent.glob('*.h'))]
+        status, output = pre.preprocess(source.read_bytes(), members, capacity)
+        index = pre.lib.failure_member()
+        offset = pre.lib.failure_offset()
+        items = [(source.name, source.read_bytes()), *members]
+        failure = None
+        if index >= 0:
+            name, data = items[index]
+            failure = {'file': 'src/' + name, 'line': data[:offset].count(b'\n') + 1,
+                       'byte_offset': offset, 'directive': data[offset:].splitlines()[0].decode(),
+                       'parser_status': pre.lib.failure_status()}
+        return {'phase': 'preprocessing', 'status': status, 'failure': failure,
+                'emitted_prefix_bytes': len(output), 'source_bytes': len(items[0][1]),
+                'bundle_source_bytes': sum(len(d) for _, d in items),
+                'source_sha256': sha(items[0][1]), 'effective_limits': pre.limits,
+                'output_capacity_bytes': capacity,
+                'direct_includes_all_branches': re.findall(r'^\s*#\s*include\s+([<\"][^>\"]+[>\"])', items[0][1].decode(), re.M),
+                'stage3': 'not reached: shared preprocessing blocked' if status else 'not attempted',
+                'abi2': 'not reached: shared preprocessing blocked' if status else 'not attempted',
+                'guest_execution': 'not run'}
+    finally:
+        native.NativeChecks.doClassCleanups()
+
+def report_md(report):
+    lines = ['# Nano 9.3 build baseline', '',
+        'Native diagnostic baseline; no guest build or execution was performed.', '',
+        '| Translation unit | Bytes | Preprocessor status | First rejected directive |',
+        '|---|---:|---:|---|']
+    for row in report['translation_units']:
+        f = row.get('failure')
+        location = f"{f['file']}:{f['line']} `{f['directive']}`" if f else row.get('error', 'none')
+        lines.append(f"| {row['file']} | {row.get('source_bytes', '?')} | {row.get('status', 'error')} | {location} |")
+    lines += ['', 'Both Stage-3 and ABI-2 are blocked before compilation. Status 6 means an',
+        'unsupported preprocessor directive, not a resource limit or a protection conflict.',
+        'The first diagnostic is recorded during the actual recursive include traversal.',
+        'The output prefix is diagnostic only and is never compiled or published.', '',
+        'The build intent and unresolved target dependencies are in',
+        '`config/nano-baseline.json`. No host-generated config.h is presented as an Anka header.',
+        'See `NANO_BUILD_BASELINE.md` for reproducibility, limitations and next work.', '']
+    return '\n'.join(lines)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive', type=Path)
+    parser.add_argument('--output', type=Path, default=ROOT/'target/nano-baseline')
+    parser.add_argument('--timeout', type=float, default=60, help='seconds per native TU process, including adapter build')
+    parser.add_argument('--output-capacity', type=int, default=1048576)
+    parser.add_argument('--worker', type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if not 0 < args.timeout < float('inf') or args.output_capacity < 1:
+        parser.error('timeout must be positive and finite; output capacity must be positive')
+    if args.worker:
+        try:
+            print(json.dumps(worker(args.worker, args.output_capacity)))
+        except (ValueError, AssertionError) as error:
+            print(json.dumps({'error': str(error), 'phase': 'native adapter admission'}))
+            return 2
+        return 0
+    if args.archive is None:
+        parser.error('--archive is required')
+    payload = args.archive.read_bytes()
+    if sha(payload) != ARCHIVE_SHA:
+        parser.error('archive SHA-256 does not match pinned nano 9.3; no source attempted')
+    profile = json.loads((ROOT/'config/nano-baseline.json').read_text())
+    result = {'schema': 1, 'archive_sha256': ARCHIVE_SHA, 'build_intent': profile,
+              'evidence_kind': 'native Anka preprocessing bodies; not guest acceptance',
+              'timeout_seconds_per_unit': args.timeout, 'translation_units': [],
+              'toolchain_sha256': {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in [
+                  ROOT/'userspace/system/compiler/ankapp.c',
+                  ROOT/'userspace/system/compiler/ankacc2_stage3.c',
+                  ROOT/'userspace/system/compiler/ankacc2_abi2.c',
+                  ROOT/'scripts/test_anka110_compiler_comments.py']}}
+    cc = shlex.split(os.environ.get('CC', 'cc'))
+    version = subprocess.run(cc + ['--version'], capture_output=True, text=True, timeout=args.timeout, check=True)
+    result['native_host'] = {'platform': platform.platform(), 'cc': cc, 'cc_version': version.stdout.splitlines()[0]}
+    failed = False
+    with tempfile.TemporaryDirectory(prefix='anka-nano-baseline-') as directory:
+        base = Path(directory)
+        with tarfile.open(args.archive) as archive:
+            # Read only pinned regular src inputs: no extraction of links or paths
+            # supplied by the archive into arbitrary filesystem locations.
+            for entry in archive:
+                parts = Path(entry.name).parts
+                if len(parts) == 3 and parts[:2] == ('nano-9.3', 'src') and entry.isfile():
+                    destination = base/'src'/parts[-1]
+                    destination.parent.mkdir(exist_ok=True)
+                    destination.write_bytes(archive.extractfile(entry).read())
+        selected = units((base/'src/Makefile.am').read_text())
+        if len(selected) != len(set(selected)) or not selected:
+            raise ValueError('empty or duplicate nano source list')
+        for name in selected:
+            print('native preprocessing: src/' + name, flush=True)
+            command = [sys.executable, str(Path(__file__).resolve()), '--worker', str(base/'src'/name),
+                       '--output-capacity', str(args.output_capacity)]
+            try:
+                run = subprocess.run(command, capture_output=True, text=True, timeout=args.timeout)
+                row = json.loads(run.stdout) if run.stdout.strip() else {'error': run.stderr[-4000:]}
+                if run.returncode:
+                    failed = True
+                    row['process_returncode'] = run.returncode
+            except subprocess.TimeoutExpired:
+                row = {'error': f'native probe exceeded {args.timeout}s', 'phase': 'timeout'}
+                failed = True
+            # A changed semantic result requires review; it is not automatic success.
+            if row.get('status') != 6 or (row.get('failure') or {}).get('directive') != '#ifdef HAVE_CONFIG_H':
+                failed = True
+            result['translation_units'].append({'file': 'src/' + name, **row})
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output/'results.json').write_text(json.dumps(result, indent=2) + '\n')
+    (args.output/'results.md').write_text(report_md(result))
+    print(f"Recorded {len(result['translation_units'])} units in {args.output}; nano build remains blocked.")
+    return 2 if failed else 0
+
+if __name__ == '__main__':
+    raise SystemExit(main())

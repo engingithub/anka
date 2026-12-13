@@ -181,3 +181,10 @@ strings, the core type model, aggregates and static storage working together wit
 a stable protected calling/storage ABI. That cleanup need not wait for all of C
 or working nano. New and already-changing programs may use new capabilities
 earlier; bootstrap and primitive regression sources retain the forms they need.
+
+## First baseline measurement — 2026-12-13
+
+[The reproducible baseline](NANO_BUILD_BASELINE.md) attempts all 16 editor units.
+They currently stop in shared preprocessing at `definitions.h:22` (`#ifdef`).
+Native adapter capacities are configurable; the complete configured-build stage
+remains open until target headers and dependency selection are established.

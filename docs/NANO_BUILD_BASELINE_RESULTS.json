@@ -1,0 +1,581 @@
+{
+  "schema": 1,
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "build_intent": {
+    "schema": 1,
+    "name": "nano-9.3-full-editor-utf8",
+    "source_archive": "nano-9.3.tar.xz",
+    "source_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "anka_base_revision": "1c8bb092216e6f264cb2b8ad358ba21728242d33",
+    "entry_point": "src/nano.c:main",
+    "configuration_status": "intent pinned; target configure results not yet available",
+    "configure_arguments": [
+      "--enable-utf8",
+      "--disable-tiny",
+      "--disable-debug",
+      "--disable-libmagic"
+    ],
+    "remaining_feature_options": "upstream defaults from the pinned configure.ac; no tiny/reduced editor substitution",
+    "external_dependency_status": {
+      "curses": "wide-character curses API required; Anka browser-terminal implementation and version not yet selected",
+      "libc_and_posix": "Anka protected runtime and adapters; required headers/functions not yet complete",
+      "gettext": "NLS remains enabled by upstream default; target implementation/version unresolved",
+      "gnulib": "lib/ and m4/ snapshot pinned by nano archive; target replacement-object selection awaits target configuration",
+      "libmagic": "disabled explicitly; optional file-type detection remains outside this baseline configuration",
+      "external_tools": "upstream formatter/linter/speller feature defaults retained; process and executable dependencies unresolved"
+    },
+    "generated_headers": {
+      "config.h": "not generated: Anka target probes/cache and header contract required; do not use host configure results",
+      "revision.h": "release-tarball rule creates an empty file outside a git checkout; not reached by current preprocessor",
+      "gnulib_wrapper_headers": "not generated: target configuration required"
+    },
+    "compiler_profiles": [
+      "Stage-3 protected",
+      "ABI-2 current request profile 2 / 1088 bytes"
+    ],
+    "guest_resource_profiles": [
+      "config/compiler-run.conf",
+      "config/application-run.conf",
+      "config/structures.conf"
+    ],
+    "guest_resource_usage": "not measured: shared preprocessor blocks before compiler/linker/runtime",
+    "native_defaults": {
+      "source_limit_bytes": 1048576,
+      "member_limit": 64,
+      "output_limit_bytes": 4194304,
+      "selected_output_capacity_bytes": 1048576,
+      "per_unit_timeout_seconds": 60
+    }
+  },
+  "evidence_kind": "native Anka preprocessing bodies; not guest acceptance",
+  "timeout_seconds_per_unit": 60,
+  "translation_units": [
+    {
+      "file": "src/browser.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 22255,
+      "bundle_source_bytes": 62249,
+      "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<stdint.h>",
+        "<string.h>",
+        "<unistd.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/chars.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 15589,
+      "bundle_source_bytes": 55583,
+      "source_sha256": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<ctype.h>",
+        "<string.h>",
+        "<wchar.h>",
+        "<wctype.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/color.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 12292,
+      "bundle_source_bytes": 52286,
+      "source_sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<magic.h>",
+        "<string.h>",
+        "<time.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/cut.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4566,
+      "source_bytes": 23657,
+      "bundle_source_bytes": 63651,
+      "source_sha256": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<string.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/files.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 76650,
+      "bundle_source_bytes": 116644,
+      "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<fcntl.h>",
+        "<libgen.h>",
+        "<pwd.h>",
+        "<string.h>",
+        "<unistd.h>",
+        "<sys/wait.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/global.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 60938,
+      "bundle_source_bytes": 100932,
+      "source_sha256": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<ctype.h>",
+        "<string.h>",
+        "<strings.h>",
+        "<term.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/help.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4566,
+      "source_bytes": 19864,
+      "bundle_source_bytes": 59858,
+      "source_sha256": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<string.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/history.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 17899,
+      "bundle_source_bytes": 57893,
+      "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<string.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/move.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 22527,
+      "bundle_source_bytes": 62521,
+      "source_sha256": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<string.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/nano.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 73494,
+      "bundle_source_bytes": 113488,
+      "source_sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "\"revision.h\"",
+        "<ctype.h>",
+        "<errno.h>",
+        "<fcntl.h>",
+        "<getopt.h>",
+        "<sys/ioctl.h>",
+        "<langinfo.h>",
+        "<locale.h>",
+        "<string.h>",
+        "<termios.h>",
+        "<unistd.h>",
+        "<sys/vt.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/prompt.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 23995,
+      "bundle_source_bytes": 63989,
+      "source_sha256": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<string.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/rcfile.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4642,
+      "source_bytes": 48748,
+      "bundle_source_bytes": 88742,
+      "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<ctype.h>",
+        "<errno.h>",
+        "<glob.h>",
+        "<string.h>",
+        "<unistd.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/search.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 32184,
+      "bundle_source_bytes": 72178,
+      "source_sha256": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<string.h>",
+        "<time.h>",
+        "<time.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/text.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4795,
+      "source_bytes": 95354,
+      "bundle_source_bytes": 135348,
+      "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<fcntl.h>",
+        "<string.h>",
+        "<time.h>",
+        "<unistd.h>",
+        "<sys/wait.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/utils.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 14298,
+      "bundle_source_bytes": 54292,
+      "source_sha256": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "<errno.h>",
+        "<pwd.h>",
+        "<string.h>",
+        "<unistd.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    },
+    {
+      "file": "src/winio.c",
+      "phase": "preprocessing",
+      "status": 6,
+      "failure": {
+        "file": "src/definitions.h",
+        "line": 22,
+        "byte_offset": 1522,
+        "directive": "#ifdef HAVE_CONFIG_H",
+        "parser_status": 2
+      },
+      "emitted_prefix_bytes": 4490,
+      "source_bytes": 114000,
+      "bundle_source_bytes": 153994,
+      "source_sha256": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8",
+      "effective_limits": {
+        "MEMBERS": 64,
+        "SOURCE": 1048576,
+        "OUTPUT": 4194304
+      },
+      "output_capacity_bytes": 1048576,
+      "direct_includes_all_branches": [
+        "\"prototypes.h\"",
+        "\"revision.h\"",
+        "<ctype.h>",
+        "<sys/ioctl.h>",
+        "<string.h>",
+        "<wchar.h>",
+        "<time.h>"
+      ],
+      "stage3": "not reached: shared preprocessing blocked",
+      "abi2": "not reached: shared preprocessing blocked",
+      "guest_execution": "not run"
+    }
+  ],
+  "toolchain_sha256": {
+    "userspace/system/compiler/ankapp.c": "079be08bf87141e05ea3ea02bc14678629ce29c0e599233cb1ae70f95bff9004",
+    "userspace/system/compiler/ankacc2_stage3.c": "b84b8564adfe817f0d8f3a1d89df81cd414c3b3dc0ff93c3dd5ff5f72a2bb210",
+    "userspace/system/compiler/ankacc2_abi2.c": "0d384223e10b12dcee1571aac15281c7f3a450dfd04ec0ee3f924bf790f8a4aa",
+    "scripts/test_anka110_compiler_comments.py": "3afd50472ba1c5190935ae6916f4e2de7d5e803c742fb9f379050da893b43226"
+  },
+  "native_host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cc": [
+      "cc"
+    ],
+    "cc_version": "cc (Debian 14.2.0-19) 14.2.0"
+  }
+}

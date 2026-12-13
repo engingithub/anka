@@ -41,11 +41,15 @@ TRANSPORT = r'''
 #include <string.h>
 #include <assert.h>
 typedef int64_t word;
-static unsigned char sources[8][65536], names[8][128], output[131072];
-static word lengths[8], name_lengths[8], count, used, capacity, stack[32], depth_value;
-word srcp(word i){return i*65536+1;}
+static unsigned char *sources[PP_MEMBERS], names[PP_MEMBERS][128], *output;
+static word lengths[PP_MEMBERS], name_lengths[PP_MEMBERS], count, used, capacity, stack[32], depth_value;
+static word trace_member=-1, trace_offset=-1, trace_status;
+word failure_member(void){return trace_member;}
+word failure_offset(void){return trace_offset;}
+word failure_status(void){return trace_status;}
+word srcp(word i){return i*PP_SOURCE+1;}
 word srcn(word i){return lengths[i];}
-word rb(word a){a--;assert(a>=0 && a<8*65536);word i=a/65536,p=a%65536;
+word rb(word a){a--;assert(a>=0 && a<PP_MEMBERS*PP_SOURCE);word i=a/PP_SOURCE,p=a%PP_SOURCE;
  assert(i<count && p<lengths[i]);return sources[i][p];}
 word emit(word ch){if(used>=capacity)return 0;output[used++]=ch;return 1;}
 word findname(word p,word n,word want){word matches=0,index=-1;
@@ -56,8 +60,12 @@ word depth(void){return depth_value;}
 word active(word i){for(word j=0;j<depth_value;j++)if(stack[j]==i)return 1;return 0;}
 word push(word i){if(depth_value==32)return 0;stack[depth_value++]=i;return 1;}
 word pop(void){assert(depth_value>0);depth_value--;return 1;}
-void reset(word cap){assert(cap>=0 && cap<=131072);count=used=depth_value=0;capacity=cap;}
-void add(const char *name,const char *src,word length){assert(count<8 && length<=65536);
+void reset(word cap){assert(cap>=0 && cap<=PP_OUTPUT);
+ for(word i=0;i<count;i++){free(sources[i]);sources[i]=NULL;}
+ free(output);output=malloc(cap?cap:1);assert(output);
+ count=used=depth_value=0;capacity=cap;trace_member=trace_offset=-1;trace_status=0;}
+void add(const char *name,const char *src,word length){assert(count<PP_MEMBERS && length>=0 && length<=PP_SOURCE);
+ sources[count]=malloc(length?length:1);assert(sources[count]);
  name_lengths[count]=strlen(name);assert(name_lengths[count]<128);
  memcpy(names[count],name,name_lengths[count]);memcpy(sources[count],src,length);
  lengths[count++]=length;}
@@ -96,7 +104,31 @@ class NativeChecks(unittest.TestCase):
             pq = re.sub(r'\b' + name + r'\b', 'protected_' + name, pq)
         bodies = '\n'.join(function(pre, name) for name in (
             'cmstep', 'cmbyte', 'cmfinish', 'ws', 'kwinclude', 'dirparse', 'expand'))
-        code = TRANSPORT + words(bodies + '\n' + comment + '\n' + lq + '\n' + pq) + r'''
+        cls.limits = {}
+        for key, default in [('MEMBERS', 64), ('SOURCE', 1048576), ('OUTPUT', 4194304)]:
+            name = 'ANKA_NATIVE_PP_' + key + '_LIMIT'
+            value = int(os.environ.get(name, default))
+            if value <= 0 or value > 2147483647:
+                raise ValueError(name + ' must be in 1..2147483647')
+            cls.limits[key] = value
+        # Keep synthetic addresses and products in the signed 64-bit transport.
+        if cls.limits['MEMBERS'] * cls.limits['SOURCE'] > 9223372036854775807:
+            raise ValueError('native preprocessor address geometry overflow')
+        prefix = ''.join('#define PP_' + k + ' ' + str(v) + 'LL\n' for k,v in cls.limits.items())
+        # Instrument calls, not semantics: unchanged dirparse body plus a wrapper
+        # recording the first rejected directive in its actual include traversal.
+        bodies = bodies.replace('int dirparse(', 'int dirparse_body(', 1)
+        wrapper = r'''
+int dirparse(int s,int p,int n,int want){
+int result=dirparse_body(s,p,n,want);
+if(want==0 && result!=1 && trace_member<0){
+ trace_member=(s-1)/PP_SOURCE;trace_offset=p;trace_status=result;}
+return result;
+}
+'''
+        at = bodies.index('int expand(')
+        bodies = bodies[:at] + wrapper + bodies[at:]
+        code = prefix + TRANSPORT + words(bodies + '\n' + comment + '\n' + lq + '\n' + pq) + r'''
 word run(void){assert(count);push(0);word e=expand(0);pop();return e;}
 word scan(word kind,const char *source,word n,word start){
  assert(start>=0 && start<=n);cursor=start;limit=n;diagnostic=0;
@@ -118,6 +150,7 @@ word scan_cursor(void){return cursor;}
             'cmfinish': [word], 'reset': [word],
             'add': [ctypes.c_char_p, ctypes.c_char_p, word],
             'run': [], 'out_length': [], 'out_copy': [ctypes.c_void_p],
+            'failure_member': [], 'failure_offset': [], 'failure_status': [],
             'scan': [word, ctypes.c_char_p, word, word], 'scan_cursor': [],
         }.items():
             f = getattr(cls.lib, name)
@@ -125,8 +158,16 @@ word scan_cursor(void){return cursor;}
             f.restype = word if name not in ('reset', 'add', 'out_copy') else None
 
     def preprocess(self, source, members=(), capacity=131072):
+        items = [('/main.c', source), *members]
+        requests = [('MEMBERS', len(items)), ('SOURCE', max(len(data) for _,data in items)), ('OUTPUT', capacity)]
+        for key, requested in requests:
+            if requested < 0 or requested > self.limits[key]:
+                raise ValueError(f'ANKA_NATIVE_PP_{key}_LIMIT: requested={requested} available={self.limits[key]}')
+        for name, _ in items:
+            if not 0 < len(name.encode()) < 128 or '\0' in name:
+                raise ValueError('bundle name must contain 1..127 non-NUL bytes')
         self.lib.reset(capacity)
-        for name, data in [('/main.c', source), *members]:
+        for name, data in items:
             self.lib.add(name.encode(), data, len(data))
         status = self.lib.run()
         output = ctypes.create_string_buffer(self.lib.out_length())
@@ -228,8 +269,10 @@ word scan_cursor(void){return cursor;}
             # comment support to bootstrap the newly capable compiler itself.
             if name != 'ankacc2_abi2.c':
                 self.assertNotRegex(text, r'\belse\s+[^\s{]')
-            self.assertNotIn('/*', text)
-            self.assertNotIn('//', text)
+                self.assertNotIn('/*', text)
+                self.assertNotIn('//', text)
+            # ABI-2 is compiled after TC120 comment support; its existing TC134
+            # comments are legal and it is not a CC_B seed source.
 
     def test_short_comment_strings_match_both_direct_scanners(self):
         # Compare the specialized direct paths with the complete preprocessor
