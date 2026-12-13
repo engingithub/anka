@@ -1,0 +1,58 @@
+// TC137 selected protected-C integer profile; definition-only, no axioms.
+// New type choices are contracts for future implementation, not current support.
+import "anka110_compiler_foundations_core.kleis"
+data TDIntKind = TDBool | TDChar | TDSChar | TDUChar | TDShort | TDUShort |
+    TDInt | TDUInt | TDLong | TDULong | TDLongLong | TDULongLong
+define td_width(k : TDIntKind) : BitVec64 = match k {
+    TDBool => cf_u(1) | TDChar => cf_u(8) | TDSChar => cf_u(8) | TDUChar => cf_u(8) |
+    TDShort => cf_u(16) | TDUShort => cf_u(16) | TDInt => cf_u(64) | TDUInt => cf_u(64) |
+    TDLong => cf_u(64) | TDULong => cf_u(64) | TDLongLong => cf_u(64) | TDULongLong => cf_u(64)
+}
+define td_rank(k : TDIntKind) : BitVec64 = match k {
+    TDBool => cf_u(0) | TDChar => cf_u(1) | TDSChar => cf_u(1) | TDUChar => cf_u(1) |
+    TDShort => cf_u(2) | TDUShort => cf_u(2) | TDInt => cf_u(3) | TDUInt => cf_u(3) |
+    TDLong => cf_u(4) | TDULong => cf_u(4) | TDLongLong => cf_u(5) | TDULongLong => cf_u(5)
+}
+define td_unsigned(k : TDIntKind) : Bool =
+    k=TDBool ∨ k=TDChar ∨ k=TDUChar ∨ k=TDUShort ∨ k=TDUInt ∨ k=TDULong ∨ k=TDULongLong
+define td_unsigned_peer(k : TDIntKind) : TDIntKind = match k {
+    TDBool => TDBool | TDChar => TDChar | TDSChar => TDUChar | TDUChar => TDUChar |
+    TDShort => TDUShort | TDUShort => TDUShort | TDInt => TDUInt | TDUInt => TDUInt |
+    TDLong => TDULong | TDULong => TDULong | TDLongLong => TDULongLong | TDULongLong => TDULongLong
+}
+define td_bytes(k : TDIntKind) : BitVec64 = if k=TDBool then cf_u(1) else bvudiv(td_width(k),cf_u(8))
+define td_mask(k : TDIntKind) : BitVec64 =
+    if td_width(k)=cf_u(64) then cf_max() else bvsub(bvshl(cf_u(1),td_width(k)),cf_u(1))
+define td_signbit(k : TDIntKind) : BitVec64 = bvshl(cf_u(1),bvsub(td_width(k),cf_u(1)))
+define td_repr(k : TDIntKind, x : BitVec64) : BitVec64 =
+    if k=TDBool then (if x=cf_u(0) then cf_u(0) else cf_u(1))
+    else let low = bvand(x,td_mask(k)) in
+        if ¬td_unsigned(k) ∧ bvand(low,td_signbit(k))≠cf_u(0)
+        then bvor(low,bvnot(td_mask(k))) else low
+define td_value(k : TDIntKind,x : BitVec64) : Bool = td_repr(k,x)=x
+define td_promote(k : TDIntKind) : TDIntKind = if bvult(td_rank(k),cf_u(3)) then TDInt else k
+// Canonical types. Tags are full-width semantic declaration identities, not
+// authority. Aliases resolve to these values instead of introducing new types.
+// TDQualified is normalized to one outer qualifier node at each type level.
+data TDType = TDInteger(kind : TDIntKind) | TDVoid | TDStruct(tag : BitVec(256)) |
+    TDEnum(tag : BitVec(256)) | TDPointer(pointee : TDType) |
+    TDArray(element : TDType, count : BitVec64) | TDQualified(base : TDType, cv : BitVec64)
+define td_base(t : TDType) : TDType = match t {
+    TDQualified(b,q) => b | other => other
+}
+define td_cv(t : TDType) : BitVec64 = match t {
+    TDQualified(b,q) => q | other => cf_u(0)
+}
+define td_qualifiers(q : BitVec64) : Bool = bvand(q,bvnot(cf_u(3)))=cf_u(0)
+// const=1, volatile=2, local model labels only. No new serialized type IDs.
+define td_qualify(t : TDType,q : BitVec64) : TDType =
+    if q=cf_u(0) then t else TDQualified(td_base(t),bvor(td_cv(t),q))
+define td_const(t : TDType) : Bool = bvand(td_cv(t),cf_u(1))≠cf_u(0)
+define td_volatile(t : TDType) : Bool = bvand(td_cv(t),cf_u(2))≠cf_u(0)
+define td_alias(target : TDType) : TDType = target
+define td_size_type() : TDIntKind = TDULong
+define td_difference_type() : TDIntKind = TDLong
+// Neither void nor an incomplete tag gets invented storage. Actual tag sizes,
+// member cv propagation and array layouts are validated by TC135's layout DAG.
+define td_object_use(t : TDType, complete : Bool, size : BitVec64) : Bool =
+    td_base(t)≠TDVoid ∧ complete ∧ size≠cf_u(0)

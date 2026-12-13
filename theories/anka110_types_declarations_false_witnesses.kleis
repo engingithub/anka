@@ -1,0 +1,357 @@
+// TC137 types_declarations: 71 deliberately false claims; each must be explicitly disproved.
+import "anka110_types_declarations_core.kleis"
+
+// int declaration
+example "TC137 types_declarations 001" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0)))=TDInt))
+}
+
+// signed declaration
+example "TC137 types_declarations 002" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=TDInt))
+}
+
+// unsigned declaration
+example "TC137 types_declarations 003" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=TDUInt))
+}
+
+// short int declaration
+example "TC137 types_declarations 004" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_u(0),cf_u(0)))=TDShort))
+}
+
+// unsigned short declaration
+example "TC137 types_declarations 005" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(1),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(1),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=TDUShort))
+}
+
+// long declaration
+example "TC137 types_declarations 006" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)))=TDLong))
+}
+
+// unsigned long long int declaration
+example "TC137 types_declarations 007" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(2),cf_u(1),cf_u(0),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(2),cf_u(1),cf_u(0),cf_u(0)))=TDULongLong))
+}
+
+// plain char declaration
+example "TC137 types_declarations 008" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)))=TDChar))
+}
+
+// signed char declaration
+example "TC137 types_declarations 009" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)))=TDSChar))
+}
+
+// unsigned char declaration
+example "TC137 types_declarations 010" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)))=TDUChar))
+}
+
+// boolean declaration
+example "TC137 types_declarations 011" {
+    assert(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1))) ∧ td_spelling_type(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=TDBool))
+}
+
+// implicit int refused
+example "TC137 types_declarations 012" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0))))))
+}
+
+// signed unsigned refused
+example "TC137 types_declarations 013" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(1),cf_u(1),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0))))))
+}
+
+// short long refused
+example "TC137 types_declarations 014" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(1),cf_u(1),cf_u(0),cf_u(0),cf_u(0))))))
+}
+
+// three longs refused
+example "TC137 types_declarations 015" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(3),cf_u(0),cf_u(0),cf_u(0))))))
+}
+
+// double int refused
+example "TC137 types_declarations 016" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(2),cf_u(0),cf_u(0))))))
+}
+
+// char int refused
+example "TC137 types_declarations 017" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(1),cf_u(0))))))
+}
+
+// unsigned boolean refused
+example "TC137 types_declarations 018" {
+    assert(¬(¬(td_spelling_ok(TDSpelling(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1))))))
+}
+
+// same type typedef redeclaration allowed
+example "TC137 types_declarations 019" {
+    assert(¬(td_redeclare(TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)))))
+}
+
+// typedef changed type refused
+example "TC137 types_declarations 020" {
+    assert(¬(¬(td_redeclare(TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDLong))))))
+}
+
+// typedef and object share ordinary namespace
+example "TC137 types_declarations 021" {
+    assert(¬(¬(td_redeclare(TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDObject,TDInteger(TDInt))))))
+}
+
+// enumerator and object collide
+example "TC137 types_declarations 022" {
+    assert(¬(¬(td_redeclare(TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDEnumerator,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDObject,TDInteger(TDInt))))))
+}
+
+// tag and ordinary names independent
+example "TC137 types_declarations 023" {
+    assert(¬(td_redeclare(TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDTag,TDAlias,TDInteger(TDInt)))))
+}
+
+// nested scope can shadow
+example "TC137 types_declarations 024" {
+    assert(¬(td_redeclare(TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(2),TDOrdinary,TDObject,TDInteger(TDInt)))))
+}
+
+// nearest visible declaration chosen
+example "TC137 types_declarations 025" {
+    assert(¬(td_nearest(TDBinding(cf_id(1),cf_id(2),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),cf_id(1),TDOrdinary,cf_yes())=TDBinding(cf_id(1),cf_id(2),TDOrdinary,TDAlias,TDInteger(TDInt))))
+}
+
+// closed scope does not leak
+example "TC137 types_declarations 026" {
+    assert(¬(td_nearest(TDBinding(cf_id(1),cf_id(2),TDOrdinary,TDAlias,TDInteger(TDInt)),TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt)),cf_id(1),TDOrdinary,cf_no())=TDBinding(cf_id(1),cf_id(1),TDOrdinary,TDAlias,TDInteger(TDInt))))
+}
+
+// inline tagged structure alias preserves tag
+example "TC137 types_declarations 027" {
+    assert(¬(td_alias(TDStruct(cf_id(17)))=TDStruct(cf_id(17))))
+}
+
+// inline enum alias preserves tag
+example "TC137 types_declarations 028" {
+    assert(¬(td_alias(TDEnum(cf_id(19)))=TDEnum(cf_id(19))))
+}
+
+// declarators do not share pointer modifiers
+example "TC137 types_declarations 029" {
+    assert(¬(td_pointer_declarator(TDInteger(TDInt),cf_u(0))=TDPointer(TDInteger(TDInt)) ∧ td_alias(TDInteger(TDInt))=TDInteger(TDInt)))
+}
+
+// pointer to array differs from array of pointers
+example "TC137 types_declarations 030" {
+    assert(¬(TDPointer(TDArray(TDInteger(TDInt),cf_u(4)))≠TDArray(TDPointer(TDInteger(TDInt)),cf_u(4))))
+}
+
+// parameter array adjusts to pointer
+example "TC137 types_declarations 031" {
+    assert(¬(td_parameter(TDArray(TDQualified(TDInteger(TDInt),cf_u(1)),cf_u(4)))=TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))))
+}
+
+// parameter top qualifier removed only
+example "TC137 types_declarations 032" {
+    assert(¬(td_parameter(TDQualified(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),cf_u(2)))=TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))))
+}
+
+// enum starts at zero
+example "TC137 types_declarations 033" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(0),cf_no(),cf_no()),cf_no(),cf_u(99),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(0),cf_yes(),cf_no())))
+}
+
+// enum implicit next
+example "TC137 types_declarations 034" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(4),cf_yes(),cf_no()),cf_no(),cf_u(0),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(5),cf_yes(),cf_no())))
+}
+
+// enum negative expression
+example "TC137 types_declarations 035" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(0),cf_no(),cf_no()),cf_yes(),cf_u(18446744073709551613),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(18446744073709551613),cf_yes(),cf_no())))
+}
+
+// enum implicit negative next
+example "TC137 types_declarations 036" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(18446744073709551613),cf_yes(),cf_no()),cf_no(),cf_u(0),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(18446744073709551614),cf_yes(),cf_no())))
+}
+
+// enum expression result
+example "TC137 types_declarations 037" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(1),cf_yes(),cf_no()),cf_yes(),cf_u(3),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(3),cf_yes(),cf_no())))
+}
+
+// enum duplicate value allowed
+example "TC137 types_declarations 038" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(3),cf_yes(),cf_no()),cf_yes(),cf_u(3),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(3),cf_yes(),cf_no())))
+}
+
+// enum duplicate name refused
+example "TC137 types_declarations 039" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(3),cf_yes(),cf_no()),cf_yes(),cf_u(4),cf_yes(),cf_no(),cf_no())=TDEnumState(cf_u(3),cf_yes(),cf_yes())))
+}
+
+// enum max increment refused
+example "TC137 types_declarations 040" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(9223372036854775807),cf_yes(),cf_no()),cf_no(),cf_u(0),cf_yes(),cf_no(),cf_yes())=TDEnumState(cf_u(9223372036854775807),cf_yes(),cf_yes())))
+}
+
+// enum invalid expression refused
+example "TC137 types_declarations 041" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(0),cf_no(),cf_no()),cf_yes(),cf_u(9),cf_no(),cf_no(),cf_yes())=TDEnumState(cf_u(0),cf_no(),cf_yes())))
+}
+
+// enum unsigned out of range refused
+example "TC137 types_declarations 042" {
+    assert(¬(td_enum_next(TDEnumState(cf_u(0),cf_no(),cf_no()),cf_yes(),cf_u(9223372036854775808),cf_yes(),cf_yes(),cf_yes())=TDEnumState(cf_u(0),cf_no(),cf_yes())))
+}
+
+// const initialization allowed
+example "TC137 types_declarations 043" {
+    assert(¬(td_store(TDQualified(TDInteger(TDInt),cf_u(1)),cf_no(),cf_yes(),cf_yes())))
+}
+
+// const reassignment refused
+example "TC137 types_declarations 044" {
+    assert(¬(¬(td_store(TDQualified(TDInteger(TDInt),cf_u(1)),cf_yes(),cf_no(),cf_yes()))))
+}
+
+// initializer cannot bypass write authority
+example "TC137 types_declarations 045" {
+    assert(¬(¬(td_store(TDInteger(TDInt),cf_no(),cf_yes(),cf_no()))))
+}
+
+// volatile accesses remain observable
+example "TC137 types_declarations 046" {
+    assert(¬(td_volatile_events(TDQualified(TDInteger(TDInt),cf_u(2)),cf_u(3))=cf_u(3)))
+}
+
+// file auto refused
+example "TC137 types_declarations 047" {
+    assert(¬(¬(td_storage_ok(TDAuto,cf_yes(),cf_no()))))
+}
+
+// typedef initializer refused
+example "TC137 types_declarations 048" {
+    assert(¬(¬(td_storage_ok(TDTypeAlias,cf_no(),cf_yes()))))
+}
+
+// block extern initializer refused
+example "TC137 types_declarations 049" {
+    assert(¬(¬(td_storage_ok(TDExtern,cf_no(),cf_yes()))))
+}
+
+// file static internal linkage
+example "TC137 types_declarations 050" {
+    assert(¬(td_linkage(TDStatic,cf_yes(),cf_no(),TDNoLink)=TDInternal))
+}
+
+// block static no linkage
+example "TC137 types_declarations 051" {
+    assert(¬(td_linkage(TDStatic,cf_no(),cf_no(),TDNoLink)=TDNoLink))
+}
+
+// extern inherits visible internal linkage
+example "TC137 types_declarations 052" {
+    assert(¬(td_linkage(TDExtern,cf_no(),cf_yes(),TDInternal)=TDInternal))
+}
+
+// ordinary file object external linkage
+example "TC137 types_declarations 053" {
+    assert(¬(td_linkage(TDDefault,cf_yes(),cf_no(),TDNoLink)=TDExternal))
+}
+
+// block static persists
+example "TC137 types_declarations 054" {
+    assert(¬(td_static_duration(TDStatic,cf_no())))
+}
+
+// typedef has no storage duration
+example "TC137 types_declarations 055" {
+    assert(¬(¬(td_static_duration(TDTypeAlias,cf_yes()))))
+}
+
+// tentative declarations coalesce
+example "TC137 types_declarations 056" {
+    assert(¬(td_merge_definition(TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_yes(),cf_no()),TDInteger(TDInt),TDExternal,cf_no(),cf_yes())=TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_yes(),cf_no())))
+}
+
+// one initialized definition supersedes tentative
+example "TC137 types_declarations 057" {
+    assert(¬(td_merge_definition(TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_yes(),cf_no()),TDInteger(TDInt),TDExternal,cf_yes(),cf_no())=TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(1),cf_yes(),cf_no())))
+}
+
+// two definitions refused
+example "TC137 types_declarations 058" {
+    assert(¬(td_merge_definition(TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(1),cf_no(),cf_no()),TDInteger(TDInt),TDExternal,cf_yes(),cf_no())=TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(1),cf_no(),cf_yes())))
+}
+
+// tentative finalized as typed zero
+example "TC137 types_declarations 059" {
+    assert(¬(td_zero_definition(TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_yes(),cf_no()))))
+}
+
+// extern declaration alone allocates nothing
+example "TC137 types_declarations 060" {
+    assert(¬(¬(td_zero_definition(TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_no(),cf_no())))))
+}
+
+// incompatible redeclaration refused
+example "TC137 types_declarations 061" {
+    assert(¬(td_merge_definition(TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_no(),cf_no()),TDInteger(TDLong),TDExternal,cf_no(),cf_no())=TDDefinitions(TDInteger(TDInt),TDExternal,cf_u(0),cf_no(),cf_yes())))
+}
+
+// symbolic explicit enum value independent of prior value
+example "TC137 types_declarations 062" {
+    assert(¬(∀ old_bits : BitVec64 . ∀ new_bits : BitVec64 . td_enum_expression(TDEnumState(old_bits,cf_yes(),cf_no()),TDExpression(TDInt,new_bits,cf_yes()),cf_yes(),cf_yes())=TDEnumState(new_bits,cf_yes(),cf_no())))
+}
+
+// checked enum expression computes prior plus one
+example "TC137 types_declarations 063" {
+    assert(¬(td_enum_expression(TDEnumState(cf_u(1),cf_yes(),cf_no()),td_binary(TDAdd,TDExpression(TDInt,cf_u(1),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes())),cf_yes(),cf_yes())=TDEnumState(cf_u(2),cf_yes(),cf_no())))
+}
+
+// enum arithmetic overflow propagates
+example "TC137 types_declarations 064" {
+    assert(¬(td_enum_expression(TDEnumState(cf_u(0),cf_no(),cf_no()),td_binary(TDAdd,TDExpression(TDInt,cf_u(9223372036854775807),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes())),cf_yes(),cf_yes())=TDEnumState(cf_u(0),cf_no(),cf_yes())))
+}
+
+// enum runtime expression not a constant
+example "TC137 types_declarations 065" {
+    assert(¬(td_enum_expression(TDEnumState(cf_u(0),cf_no(),cf_no()),TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),cf_yes())=TDEnumState(cf_u(0),cf_no(),cf_yes())))
+}
+
+// computed fixed array bound checked
+example "TC137 types_declarations 066" {
+    assert(¬(td_array_bound(td_binary(TDAdd,TDExpression(TDInt,cf_u(2),cf_yes()),TDExpression(TDInt,cf_u(3),cf_yes())),cf_yes(),cf_u(8),cf_u(40))))
+}
+
+// zero array bound refused
+example "TC137 types_declarations 067" {
+    assert(¬(¬(td_array_bound(TDExpression(TDInt,cf_u(0),cf_yes()),cf_yes(),cf_u(8),cf_u(40)))))
+}
+
+// negative array bound refused
+example "TC137 types_declarations 068" {
+    assert(¬(¬(td_array_bound(TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),cf_yes(),cf_u(8),cf_max()))))
+}
+
+// array multiplication overflow refused
+example "TC137 types_declarations 069" {
+    assert(¬(¬(td_array_bound(TDExpression(TDUInt,cf_u(9223372036854775808),cf_yes()),cf_yes(),cf_u(8),cf_max()))))
+}
+
+// VLA outside selected fixed-array slice
+example "TC137 types_declarations 070" {
+    assert(¬(¬(td_array_bound(TDExpression(TDInt,cf_u(5),cf_yes()),cf_no(),cf_u(8),cf_u(40)))))
+}
+
+// aggregate const propagates to member
+example "TC137 types_declarations 071" {
+    assert(¬(td_member_type(TDQualified(TDStruct(cf_id(1)),cf_u(1)),TDInteger(TDInt))=TDQualified(TDInteger(TDInt),cf_u(1))))
+}

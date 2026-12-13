@@ -1,0 +1,93 @@
+"""Reviewed nano configuration for diagnostics, never a host configure cache."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_SHA = 'a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d'
+FEATURES = set('BROWSER COLOR COMMENT EXTRA FORMATTER HELP HISTORIES JUSTIFY LINENUMBERS LINTER MOUSE MULTIBUFFER NANORC NLS OPERATINGDIR SPELLER TABCOMP UTF8 WORDCOMPLETION WRAPPING'.split())
+
+
+def load_profile(path):
+    p = json.loads(Path(path).read_text())
+    if p['schema'] != 1 or p['archive_sha256'] != ARCHIVE_SHA:
+        raise ValueError('unrecognized nano target profile or source identity')
+    if p['feature_defines'] != dict([('ENABLE_' + n, '1') for n in FEATURES] + [('NDEBUG', '1')]):
+        raise ValueError('full-editor/UTF-8/NLS feature selection changed; review required')
+    if set(p['feature_undefines']) != {'DEBUG', 'NANO_TINY', 'HAVE_LIBMAGIC', 'HAVE_MAGIC_H', 'HAVE_LIBZ'}:
+        raise ValueError('disabled feature selection changed; review required')
+    if p['predefines'] != {'HAVE_CONFIG_H': '1', 'ANKA_NANO_CONFIGURATION_AUDIT': '1'}:
+        raise ValueError('explicit configuration audit predefines required')
+    allowed = {'HAVE_STDLIB_H': 'userspace/include/stdlib.h',
+               'HAVE_STRING_H': 'userspace/include/string.h',
+               'HAVE_STRINGS_H': 'userspace/include/strings.h'}
+    if p['available_header_defines'] != allowed:
+        raise ValueError('available headers changed; inspect the new implementation first')
+    for file in allowed.values():
+        if not (ROOT / file).is_file():
+            raise ValueError('missing claimed header: ' + file)
+    defines = {**p['feature_defines'], **p['identity_defines'], **dict.fromkeys(allowed, '1')}
+    for name, value in defines.items():
+        if not re.fullmatch(r'[A-Z][A-Z0-9_]*', name) or not re.fullmatch(r'1|"[^"\r\n\\]*"', value):
+            raise ValueError('invalid configuration token: ' + name)
+    if any(n in defines for n in p['feature_undefines'] + p['absent_header_macros']):
+        raise ValueError('conflicting target decisions')
+    for name in p['absent_header_macros']:
+        if not re.fullmatch(r'HAVE_[A-Z0-9_]+', name):
+            raise ValueError('invalid absent-header macro')
+    return p
+
+
+def header(profile):
+    lines = ['/* Generated from config/nano-target.json for source diagnostics only.',
+             ' * Feature requests are not proof of runtime availability.',
+             ' * This is NOT a completed Autoconf/gnulib configuration. */',
+             '#ifndef ANKA_NANO_CONFIGURATION_AUDIT',
+             '#error Anka nano target configuration is incomplete', '#endif',
+             '#ifndef ANKA_NANO_CONFIG_H', '#define ANKA_NANO_CONFIG_H 1']
+    for name in sorted(profile['feature_undefines'] + profile['absent_header_macros']):
+        lines.append('#undef ' + name)
+    for group in ('feature_defines', 'identity_defines'):
+        for name, value in sorted(profile[group].items()):
+            lines.append('#define ' + name + ' ' + value)
+    for name in sorted(profile['available_header_defines']):
+        lines.append('#define ' + name + ' 1')
+    lines += ['#endif', '']
+    return '\n'.join(lines).encode()
+
+
+def bundle(source, profile):
+    """Exact literal include edges only; no host paths or unresolved header stubs."""
+    root = source.name
+    members = {p.name: p.read_bytes() for p in sorted(source.parent.glob('*.h'))}
+    members['@anka/config.h'] = header(profile)
+    # The pinned release tarball's non-git revision rule produces an empty file.
+    members['revision.h'] = b''
+    for file in profile['available_header_defines'].values():
+        members['@anka/' + Path(file).name] = (ROOT / file).read_bytes()
+    bindings = []
+    for requester, data in {root: source.read_bytes(), **members}.items():
+        for opening, name in re.findall(rb'^\s*#\s*include\s*([<"])([^>"\r\n]+)[>"]', data, re.M):
+            name = name.decode()
+            target = '@anka/' + name if opening == b'<' else name
+            if target in members:
+                bindings.append((requester, opening[0], name, target))
+    predefines = ''.join('#define ' + n + ' ' + v + '\n' for n, v in sorted(profile['predefines'].items())).encode()
+    return members, sorted(set(bindings)), predefines
+
+
+def configuration_slots(template, profile):
+    """Every config.h.in slot stays visible; unresolved never means false."""
+    groups = {}
+    for name in profile['feature_defines']:
+        groups[name] = 'requested feature; dependencies still open'
+    for name in profile['identity_defines']:
+        groups[name] = 'pinned release identity'
+    for name in profile['available_header_defines']:
+        groups[name] = 'header exists; current Anka signatures only'
+    for name in profile['absent_header_macros']:
+        groups[name] = 'header absent in current userspace/include'
+    for name in profile['feature_undefines']:
+        groups[name] = 'disabled by agreed build selection'
+    names = sorted(set(re.findall(r'^#undef\s+(\w+)', template, re.M)))
+    return {name: groups.get(name, 'unresolved target/gnulib configure decision') for name in names}

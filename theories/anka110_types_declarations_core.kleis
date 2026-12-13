@@ -1,0 +1,113 @@
+import "anka110_types_core.kleis"
+import "anka110_types_arithmetic_core.kleis"
+// Counts are obtained from the complete declaration-specifier sequence.
+// Repeated const/volatile normalize; duplicate type/storage specifiers reject.
+data TDSpelling = TDSpelling(signeds : BitVec64,unsigneds : BitVec64,
+    shorts : BitVec64,longs : BitVec64,ints : BitVec64,chars : BitVec64,bools : BitVec64)
+define td_spelling_ok(p : TDSpelling) : Bool = match p {
+    TDSpelling(s,u,h,l,i,c,b) =>
+        bvule(s,cf_u(1)) ∧ bvule(u,cf_u(1)) ∧ ¬(s≠cf_u(0) ∧ u≠cf_u(0)) ∧
+        bvule(h,cf_u(1)) ∧ bvule(l,cf_u(2)) ∧ bvule(i,cf_u(1)) ∧
+        bvule(c,cf_u(1)) ∧ bvule(b,cf_u(1)) ∧
+        (s≠cf_u(0) ∨ u≠cf_u(0) ∨ h≠cf_u(0) ∨ l≠cf_u(0) ∨ i≠cf_u(0) ∨ c≠cf_u(0) ∨ b≠cf_u(0)) ∧
+        (b=cf_u(0) ∨ (s=cf_u(0) ∧ u=cf_u(0) ∧ h=cf_u(0) ∧ l=cf_u(0) ∧ i=cf_u(0) ∧ c=cf_u(0))) ∧
+        (c=cf_u(0) ∨ (h=cf_u(0) ∧ l=cf_u(0) ∧ i=cf_u(0) ∧ b=cf_u(0))) ∧
+        (h=cf_u(0) ∨ l=cf_u(0))
+}
+define td_spelling_type(p : TDSpelling) : TDIntKind = match p {
+    TDSpelling(s,u,h,l,i,c,b) =>
+        if b=cf_u(1) then TDBool else if c=cf_u(1) then
+            (if s=cf_u(1) then TDSChar else if u=cf_u(1) then TDUChar else TDChar)
+        else if h=cf_u(1) then (if u=cf_u(1) then TDUShort else TDShort)
+        else if l=cf_u(2) then (if u=cf_u(1) then TDULongLong else TDLongLong)
+        else if l=cf_u(1) then (if u=cf_u(1) then TDULong else TDLong)
+        else if u=cf_u(1) then TDUInt else TDInt
+}
+// Complete symbols are resolved lexically. Name IDs denote exact interned
+// spellings, scope IDs validated lexical scopes; neither is an authority token.
+data TDNamespace = TDOrdinary | TDTag
+data TDBindingKind = TDAlias | TDObject | TDEnumerator | TDFunction
+data TDBinding = TDBinding(name : BitVec(256), scope : BitVec(256),
+    space : TDNamespace, kind : TDBindingKind, typ : TDType)
+define td_same_slot(a : TDBinding,b : TDBinding) : Bool = match a {
+    TDBinding(an,as,ap,ak,at) => match b { TDBinding(bn,bs,bp,bk,bt) => an=bn ∧ as=bs ∧ ap=bp }
+}
+define td_redeclare(a : TDBinding,b : TDBinding) : Bool = match a {
+    TDBinding(an,as,ap,ak,at) => match b { TDBinding(bn,bs,bp,bk,bt) =>
+        if ¬td_same_slot(a,b) then cf_yes() else
+        ak=TDAlias ∧ bk=TDAlias ∧ at=bt }
+}
+// This rule handles block-scope alias/object/enumerator collisions only.
+// Compatible function/extern/tentative redeclarations require their later
+// linkage/storage contract; this rule is not the general C redeclaration rule.
+define td_nearest(inner : TDBinding,outer : TDBinding,name : BitVec(256),space : TDNamespace,
+    inner_visible : Bool) : TDBinding = match inner {
+    TDBinding(n,s,p,k,t) => if inner_visible ∧ n=name ∧ p=space then inner else outer
+}
+// Declarators apply to their shared base independently: int *a,b makes only a
+// a pointer. Parentheses/array nesting are preserved by the parsed type tree.
+define td_pointer_declarator(base : TDType,cv : BitVec64) : TDType = td_qualify(TDPointer(base),cv)
+define td_array_declarator(base : TDType,n : BitVec64) : TDType = TDArray(base,n)
+define td_parameter(t : TDType) : TDType = match td_base(t) {
+    TDArray(e,n) => TDPointer(e) | other => other
+}
+// Small enum profile: compatible with signed int64. Positive overflows and
+// unsupported unsigned-valued enum definitions diagnose instead of wrapping.
+data TDEnumState = TDEnumState(value : BitVec64, has_value : Bool, failed : Bool)
+define td_enum_next(s : TDEnumState, explicit : Bool,x : BitVec64,
+    expression_valid : Bool, expression_unsigned : Bool, name_unique : Bool) : TDEnumState = match s {
+    TDEnumState(prior_value,prior_has_value,prior_failed) =>
+        if prior_failed ∨ ¬name_unique ∨ (explicit ∧ (¬expression_valid ∨
+            (expression_unsigned ∧ bvugt(x,cf_u(9223372036854775807))))) ∨
+            (¬explicit ∧ prior_has_value ∧ prior_value=cf_u(9223372036854775807)) then TDEnumState(prior_value,prior_has_value,cf_yes())
+        else TDEnumState(if explicit then x else if prior_has_value then bvadd(prior_value,cf_u(1)) else cf_u(0),cf_yes(),cf_no())
+}
+// The constant-expression checker supplies the ICE judgment. The computed
+// value and overflow status come from the SAME typed integer evaluator.
+// The inner state binder is deliberately distinct from this expression binder;
+// see docs/TYPES_INTEGERS_KLEIS_NOTES.md for the supplied-build bug.
+define td_enum_expression(old : TDEnumState,x : TDExpression,is_ice : Bool,
+    name_unique : Bool) : TDEnumState = match x {
+    TDExpression(k,v,ok) => td_enum_next(old,cf_yes(),v,is_ice ∧ td_expr_ok(x),td_unsigned(k),name_unique)
+}
+define td_array_bound(x : TDExpression,is_ice : Bool,stride : BitVec64,limit : BitVec64) : Bool = match x {
+    TDExpression(k,v,ok) => is_ice ∧ td_expr_ok(x) ∧ v≠cf_u(0) ∧
+        (td_unsigned(k) ∨ ¬bvslt(v,cf_u(0))) ∧ cf_array(v,stride,limit)
+}
+define td_member_type(container : TDType,member : TDType) : TDType = td_qualify(member,td_cv(container))
+// Volatile is an observable access requirement; it is NOT synchronization or
+// stronger authority. Admission always includes current fabric permission.
+define td_store(t : TDType,initialized : Bool,initializing : Bool,live_write : Bool) : Bool =
+    live_write ∧ (¬td_const(t) ∨ (initializing ∧ ¬initialized))
+define td_volatile_events(t : TDType,evaluated_accesses : BitVec64) : BitVec64 =
+    if td_volatile(t) then evaluated_accesses else cf_u(0)
+// Storage/linkage selection is semantic, not an allocation of unrestricted
+// addresses. Initializers and all pointer-bearing cells still use TC135.
+data TDStorage = TDDefault | TDAuto | TDStatic | TDExtern | TDTypeAlias
+data TDLinkage = TDNoLink | TDInternal | TDExternal
+define td_storage_ok(s : TDStorage,file_scope : Bool,initializer : Bool) : Bool =
+    ¬(file_scope ∧ s=TDAuto) ∧ ¬(s=TDTypeAlias ∧ initializer) ∧
+    ¬(¬file_scope ∧ s=TDExtern ∧ initializer)
+define td_linkage(s : TDStorage,file_scope : Bool,visible_prior : Bool,prior : TDLinkage) : TDLinkage =
+    if s=TDTypeAlias ∨ s=TDAuto then TDNoLink else
+    if s=TDStatic then (if file_scope then TDInternal else TDNoLink) else
+    if s=TDExtern then (if visible_prior ∧ prior≠TDNoLink then prior else TDExternal)
+    else if file_scope then TDExternal else TDNoLink
+define td_static_duration(s : TDStorage,file_scope : Bool) : Bool =
+    s≠TDTypeAlias ∧ (file_scope ∨ s=TDStatic ∨ s=TDExtern)
+data TDDefinitions = TDDefinitions(typ : TDType,linkage : TDLinkage,
+    strong : BitVec64,tentative : Bool,failed : Bool)
+// Per-translation-unit merge. External definitions across units are checked by
+// the module/linker contract; internal names are scoped by module identity.
+define td_merge_definition(old : TDDefinitions,t : TDType,l : TDLinkage,
+    is_definition : Bool,is_tentative : Bool) : TDDefinitions = match old {
+    TDDefinitions(ot,ol,n,p,bad) =>
+        if bad ∨ ot≠t ∨ ol≠l ∨ (is_definition ∧ n≠cf_u(0)) ∨
+            (is_definition ∧ is_tentative) then TDDefinitions(ot,ol,n,p,cf_yes())
+        else TDDefinitions(ot,ol,if is_definition then cf_u(1) else n,p ∨ is_tentative,cf_no())
+}
+define td_zero_definition(s : TDDefinitions) : Bool = match s {
+    TDDefinitions(t,l,n,p,bad) => ¬bad ∧ n=cf_u(0) ∧ p
+}
+// Symbolic static initialization uses integer zero / protected null, never an
+// all-zero byte pattern misrepresented as live pointer authority.

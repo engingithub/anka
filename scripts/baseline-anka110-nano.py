@@ -27,7 +27,7 @@ def units(makefile):
         raise ValueError('nano_SOURCES not found')
     return [x for x in match[1].replace('\\\n', ' ').split() if x.endswith('.c')]
 
-def worker(source, capacity):
+def worker(source, capacity, target_config=None):
     from anka_preprocessing_native import Engine,policy
     pre=Engine()
     try:
@@ -36,14 +36,20 @@ def worker(source, capacity):
         # Explicit exact quoted-header bindings. The source archive supplies no
         # target config.h: HAVE_CONFIG_H selects that real missing dependency.
         bindings=[(a,34,b,b) for a in [root,*members] for b in members]
+        predefines=b'#define HAVE_CONFIG_H 1\n'
+        profile=None
+        if target_config is not None:
+            from anka_nano_target import load_profile,bundle
+            profile=load_profile(target_config)
+            members,bindings,predefines=bundle(source,profile)
         result=pre.run(source.read_bytes(),members.items(),root=root,bindings=bindings,
-                       predefines=b'#define HAVE_CONFIG_H 1\n',capacity=capacity)
-        items={root:source.read_bytes(),**members,'@predefines':b'#define HAVE_CONFIG_H 1\n'}
+                       predefines=predefines,capacity=capacity)
+        items={root:source.read_bytes(),**members,'@predefines':predefines}
         failure=None
         if result.status and result.member is not None:
             data=items[result.member];offset=result.offset
             start=data.rfind(b'\n',0,offset)+1
-            failure={'file':'src/'+result.member,'line':data[:offset].count(b'\n')+1,
+            failure={'file':result.member if result.member.startswith('@') else 'src/'+result.member,'line':data[:offset].count(b'\n')+1,
                      'byte_offset':offset,'directive':data[start:].splitlines()[0].decode(),
                      'parser_status':result.status}
         return {'phase':'preprocessing','status':result.status,'failure':failure,
@@ -51,7 +57,9 @@ def worker(source, capacity):
                 'bundle_source_bytes':sum(map(len,items.values())),
                 'source_sha256':sha(items[root]),'effective_limits':policy(),
                 'work_steps':result.work,'workspace_peak_bytes':result.workspace_peak,
-                'output_capacity_bytes':capacity,'predefines':{'HAVE_CONFIG_H':'1'},
+                'output_capacity_bytes':capacity,'predefines':profile['predefines'] if profile else {'HAVE_CONFIG_H':'1'},
+                'authorized_bindings':bindings if profile else None,
+                'bundle_member_sha256':{name:sha(data) for name,data in sorted(items.items())},
                 'direct_includes_all_branches':re.findall(r'^\s*#\s*include\s+([<\"][^>\"]+[>\"])',items[root].decode(),re.M),
                 'stage3':'not reached: shared preprocessing blocked' if result.status else 'not attempted',
                 'abi2':'not reached: shared preprocessing blocked' if result.status else 'not attempted',
@@ -72,6 +80,8 @@ def report_md(report):
         'missing authorized target header. Conditional preprocessing now passes the old blocker.',
         'The first diagnostic is recorded during the actual recursive include traversal.',
         'The output prefix is diagnostic only and is never compiled or published.', '',
+        'The optional target profile is diagnostic and incomplete; it supplies only',
+        'reviewed feature choices and existing headers, with no unresolved-header stubs.', '',
         'The build intent and unresolved target dependencies are in',
         '`config/nano-baseline.json`. No host-generated config.h is presented as an Anka header.',
         'See `NANO_BUILD_BASELINE.md` for reproducibility, limitations and next work.', '']
@@ -83,13 +93,14 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'target/nano-baseline')
     parser.add_argument('--timeout', type=float, default=60, help='seconds per native TU process, including adapter build')
     parser.add_argument('--output-capacity', type=int, default=1048576)
+    parser.add_argument('--target-config', type=Path, help='reviewed partial target profile for diagnostics')
     parser.add_argument('--worker', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not 0 < args.timeout < float('inf') or args.output_capacity < 1:
         parser.error('timeout must be positive and finite; output capacity must be positive')
     if args.worker:
         try:
-            print(json.dumps(worker(args.worker, args.output_capacity)))
+            print(json.dumps(worker(args.worker, args.output_capacity,args.target_config)))
         except (ValueError, AssertionError) as error:
             print(json.dumps({'error': str(error), 'phase': 'native adapter admission'}))
             return 2
@@ -100,14 +111,22 @@ def main():
     if sha(payload) != ARCHIVE_SHA:
         parser.error('archive SHA-256 does not match pinned nano 9.3; no source attempted')
     profile = json.loads((ROOT/'config/nano-baseline.json').read_text())
+    target=None
+    if args.target_config:
+        from anka_nano_target import load_profile
+        target=load_profile(args.target_config)
     result = {'schema': 1, 'archive_sha256': ARCHIVE_SHA, 'build_intent': profile,
               'evidence_kind': 'native Anka preprocessing bodies; not guest acceptance',
               'timeout_seconds_per_unit': args.timeout, 'translation_units': [],
+              'target_configuration': target,
               'toolchain_sha256': {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in [
                   ROOT/'userspace/system/compiler/ankapp.c',
                   ROOT/'userspace/system/compiler/ankacc2_stage3.c',
                   ROOT/'userspace/system/compiler/ankacc2_abi2.c',
                   ROOT/'scripts/anka_preprocessing_native.py', ROOT/'config/preprocessing.conf']}}
+    if target:
+        result['toolchain_sha256']['scripts/anka_nano_target.py']=sha((ROOT/'scripts/anka_nano_target.py').read_bytes())
+        result['target_profile_sha256']=sha(args.target_config.read_bytes())
     cc = shlex.split(os.environ.get('CC', 'cc'))
     version = subprocess.run(cc + ['--version'], capture_output=True, text=True, timeout=args.timeout, check=True)
     result['native_host'] = {'platform': platform.platform(), 'cc': cc, 'cc_version': version.stdout.splitlines()[0]}
@@ -130,6 +149,8 @@ def main():
             print('native preprocessing: src/' + name, flush=True)
             command = [sys.executable, str(Path(__file__).resolve()), '--worker', str(base/'src'/name),
                        '--output-capacity', str(args.output_capacity)]
+            if target:
+                command += ['--target-config',str(args.target_config.resolve())]
             try:
                 run = subprocess.run(command, capture_output=True, text=True, timeout=args.timeout)
                 row = json.loads(run.stdout) if run.stdout.strip() else {'error': run.stderr[-4000:]}
@@ -140,7 +161,9 @@ def main():
                 row = {'error': f'native probe exceeded {args.timeout}s', 'phase': 'timeout'}
                 failed = True
             # A changed semantic result requires review; it is not automatic success.
-            if row.get('status') != 2 or (row.get('failure') or {}).get('directive') != '#include <config.h>':
+            expected=target['expected_first_blocker'] if target else {'status':2,'file':'src/definitions.h','line':23,'directive':'#include <config.h>'}
+            failure=row.get('failure') or {}
+            if row.get('status') != expected['status'] or any(failure.get(k)!=expected[k] for k in ('file','line','directive')):
                 failed = True
             result['translation_units'].append({'file': 'src/' + name, **row})
     args.output.mkdir(parents=True, exist_ok=True)

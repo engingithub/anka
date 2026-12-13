@@ -1,12 +1,27 @@
 # Anka64 milestone: upstream nano 9.3
 
-**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. All 16 native nano baseline units now stop at the missing authorized Anka `config.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
+## TC137 contracts ready for implementation, 2026-12-13
+
+[Types/declarations, integer semantics and configurable source admission](TYPES_INTEGERS.md) are the next implementation slice. Seven formal pairs address G02, G04 and source-policy propagation in G12. The existing nano audit remains the baseline: 16 units stop at missing `dirent.h`, and isolated compiler probes retain their recorded results. These proofs do not advance a source unit or close global storage, callbacks or libraries.
+
+**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 Decision recorded 2026-12-12 after the developer confirmed the TC135 integration
 and current-request correction merged into `main`. The inspected main revision is
 `1c8bb092216e6f264cb2b8ad358ba21728242d33`. This document records the next sequence;
 it does not claim a configured nano build, new compiler support or new runtime
 acceptance.
+
+## Target configuration checkpoint, 2026-12-13
+
+[Target settings and reproducible diagnostics](NANO_TARGET_CONFIGURATION.md)
+now pin full-editor/UTF-8/NLS selections separately from verified availability.
+The partial diagnostic config advances all 16 units to missing `dirent.h` at
+`definitions.h:62`. [The concrete gap list](NANO_GAPS.md) records 45 paired
+compiler probes, including existing typedef/enum support, missing declaration
+forms, operators and the remaining 64-KiB Stage-3 consumer limit. Complete
+production configuration is still open. The next semantic slice is required
+types/declarations, with compiler source-policy preflight alongside it.
 
 ## Goal and starting point
 

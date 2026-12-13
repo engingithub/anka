@@ -1,0 +1,68 @@
+import "anka110_compiler_foundations_core.kleis"
+// All compiler source ceilings INCLUDE the existing 8-byte length envelope.
+// PP output is payload bytes. Values are selected operator policy, never
+// literal capacities in the compiler, adapter or guest parser.
+data TDSRole = TDSSeed | TDSProducer | TDSApplication | TDSService
+data TDSPolicy = TDSPolicy(seed : BitVec64,producer : BitVec64,application : BitVec64,
+    service : BitVec64,pp_output : BitVec64,page : BitVec64,owner_bytes : BitVec64,work : BitVec64)
+define tds_cap(p : TDSPolicy,r : TDSRole) : BitVec64 = match p {
+    TDSPolicy(s,b,a,d,pp,pg,q,w) => match r {
+        TDSSeed => s | TDSProducer => b | TDSApplication => a | TDSService => d }
+}
+define tds_capacity_valid(n : BitVec64,pp : BitVec64) : Bool =
+    bvugt(n,cf_u(8)) ∧ bvule(bvsub(n,cf_u(8)),pp)
+define tds_policy_valid(p : TDSPolicy) : Bool = match p {
+    TDSPolicy(s,b,a,d,pp,pg,q,w) =>
+        tds_capacity_valid(s,pp) ∧ tds_capacity_valid(b,pp) ∧
+        tds_capacity_valid(a,pp) ∧ tds_capacity_valid(d,pp) ∧
+        cf_alignment(pg) ∧ q≠cf_u(0) ∧ w≠cf_u(0)
+}
+define tds_room(used : BitVec64,add : BitVec64,limit : BitVec64) : Bool =
+    bvule(used,limit) ∧ bvule(add,bvsub(limit,used))
+define tds_envelope(payload : BitVec64) : BitVec64 = bvadd(payload,cf_u(8))
+define tds_source_admit(p : TDSPolicy,r : TDSRole,payload : BitVec64) : Bool =
+    tds_policy_valid(p) ∧ tds_room(payload,cf_u(8),tds_cap(p,r))
+// Zero-length source can be transported (the C parser may reject it). No
+// terminator byte is assumed. Length bounds use the COMPLETE expanded TU.
+define tds_backing(payload : BitVec64,page : BitVec64) : BitVec64 =
+    cf_start(tds_envelope(payload),page)
+define tds_mapping(p : TDSPolicy,r : TDSRole,payload : BitVec64,
+    base : BitVec64,address_limit : BitVec64) : Bool = match p {
+    TDSPolicy(s,b,a,d,pp,pg,q,w) =>
+        tds_source_admit(p,r,payload) ∧
+        tds_room(tds_envelope(payload),cf_padding(tds_envelope(payload),pg),cf_max()) ∧
+        bvand(base,bvsub(pg,cf_u(1)))=cf_u(0) ∧
+        tds_room(base,tds_backing(payload,pg),address_limit)
+}
+// Reservations include simultaneously live capacities, including metadata.
+// Each input is measured by the trusted allocator, not supplied by guest C.
+data TDSFootprint = TDSFootprint(source_backing : BitVec64,preprocessed_copy : BitVec64,
+    metadata : BitVec64,tables : BitVec64,output : BitVec64,stack_scratch : BitVec64)
+define tds_cost(f : TDSFootprint) : BitVec64 = match f {
+    TDSFootprint(a,b,c,d,e,g) => bvadd(bvadd(bvadd(bvadd(bvadd(a,b),c),d),e),g)
+}
+define tds_cost_valid(f : TDSFootprint,limit : BitVec64) : Bool = match f {
+    TDSFootprint(a,b,c,d,e,g) => tds_room(cf_u(0),a,limit) ∧ tds_room(a,b,limit) ∧
+        tds_room(bvadd(a,b),c,limit) ∧ tds_room(bvadd(bvadd(a,b),c),d,limit) ∧
+        tds_room(bvadd(bvadd(bvadd(a,b),c),d),e,limit) ∧
+        tds_room(bvadd(bvadd(bvadd(bvadd(a,b),c),d),e),g,limit)
+}
+// One serialized outstanding reservation, atop already charged owner usage.
+// Releasing physical storage never restores cumulative work spent by a job.
+data TDSAccount = TDSAccount(owner : BitVec(256),used : BitVec64,held : BitVec64,spent : BitVec64)
+define tds_reserve(old : TDSAccount,who : BitVec(256),p : TDSPolicy,f : TDSFootprint) : TDSAccount = match old {
+    TDSAccount(owner,used,held,spent) => match p { TDSPolicy(s,b,a,d,pp,pg,q,w) =>
+        if tds_policy_valid(p) ∧ owner≠cf_id(0) ∧ who=owner ∧ held=cf_u(0) ∧
+            bvule(used,q) ∧ tds_cost_valid(f,bvsub(q,used)) ∧ tds_cost(f)≠cf_u(0)
+        then TDSAccount(owner,bvadd(used,tds_cost(f)),tds_cost(f),spent) else old }
+}
+define tds_spend(old : TDSAccount,p : TDSPolicy,steps : BitVec64) : TDSAccount = match old {
+    TDSAccount(owner,used,held,spent) => match p { TDSPolicy(s,b,a,d,pp,pg,q,w) =>
+        if tds_policy_valid(p) ∧ tds_room(spent,steps,w)
+        then TDSAccount(owner,used,held,bvadd(spent,steps)) else old }
+}
+define tds_release(old : TDSAccount,who : BitVec(256),reclaimed : Bool) : TDSAccount = match old {
+    TDSAccount(owner,used,held,spent) =>
+        if reclaimed ∧ who=owner ∧ owner≠cf_id(0) ∧ bvule(held,used)
+        then TDSAccount(owner,bvsub(used,held),cf_u(0),spent) else old
+}

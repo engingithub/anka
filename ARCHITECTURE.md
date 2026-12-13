@@ -1,5 +1,7 @@
 # Anka Project and Anka64 Architectural Principles
 
+**TC137 selected compiler contracts, 2026-12-13:** [type identity, integer ranks/conversions and source admission](docs/TYPES_INTEGERS.md) extend the current protected C profile. Source ceilings are explicit role-specific policy, bound through loading and publication with checked geometry and complete quota reservation. This formal package changes no ISA, fabric, compiler or runtime behavior.
+
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
 follow-up are merged. Establish the configured nano build and blocker inventory,
 then complete required preprocessing/declarations, globals/static storage,

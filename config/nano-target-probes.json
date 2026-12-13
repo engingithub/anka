@@ -1,0 +1,413 @@
+[
+  {
+    "id": "integer_baseline",
+    "origin": "src/nano.c:52 (reduced to a local control)",
+    "source": "int main(){int n=42;return n;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "local_structure",
+    "origin": "src/definitions.h:472 (reduced tagged linked node, existing TC135 control)",
+    "source": "struct node{char *data;struct node *next;};int main(){struct node n={\"x\",0};return n.data[0];}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "typedef",
+    "origin": "src/definitions.h:472",
+    "source": "typedef int number;int main(){number n=42;return n;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "typedef_structure",
+    "origin": "src/definitions.h:472",
+    "source": "typedef struct node{int value;} node;int main(){node n={42};return n.value;}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "enum",
+    "origin": "src/definitions.h:280",
+    "source": "enum mode{ONE,TWO};int main(){return TWO;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "const_parameter",
+    "origin": "src/utils.c:308",
+    "source": "int read(const char *p){return p[0];}int main(){return read(\"x\");}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "volatile_local",
+    "origin": "src/global.c:33 (qualifier isolated from storage)",
+    "source": "int main(){volatile int n=42;return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "unsigned_int",
+    "origin": "src/global.c:110; src/definitions.h:104",
+    "source": "int main(){unsigned int n=1;return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "short",
+    "origin": "src/definitions.h:484",
+    "source": "int main(){short n=42;return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "long",
+    "origin": "src/utils.c:117 strtol return type (library signature dependency)",
+    "source": "int main(){long n=42;return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "boolean_type",
+    "origin": "src/global.c:39 (C bool backing type)",
+    "source": "int main(){_Bool n=1;return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "multiple_declarators",
+    "origin": "src/prototypes.h:73",
+    "source": "int main(){int a=20,b=22;return a+b;}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "declaration_after_statement",
+    "origin": "src/nano.c:413",
+    "source": "int main(){int a=20;a=a+1;int b=21;return a+b;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "global_object",
+    "origin": "src/global.c:64",
+    "source": "int value=42;int main(){return value;}",
+    "expected_current_status": [
+      14,
+      14
+    ]
+  },
+  {
+    "id": "static_local",
+    "origin": "src/nano.c:352",
+    "source": "int main(){static int n=0;n=n+1;return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "extern_object",
+    "origin": "src/prototypes.h:45",
+    "source": "extern int value;int main(){return value;}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "static_function",
+    "origin": "src/rcfile.c:1355",
+    "source": "static int helper(){return 42;}int main(){return helper();}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "function_pointer",
+    "origin": "src/definitions.h:628,643",
+    "source": "int f(){return 42;}int main(){int (*p)()=f;return p();}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "variadic_declaration",
+    "origin": "src/prototypes.h (die); src/nano.c:349",
+    "source": "int out(char *fmt,...);int main(){return out(\"x\",42);}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "void_parameter_list",
+    "origin": "src/prototypes.h and src/definitions.h:628",
+    "source": "int helper(void){return 42;}int main(){return helper();}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "for_loop",
+    "origin": "src/chars.c:306 (increments isolated)",
+    "source": "int main(){int n=0;for(int i=0;i<3;i=i+1){n=n+1;}return n;}",
+    "expected_current_status": [
+      7,
+      7
+    ]
+  },
+  {
+    "id": "do_while",
+    "origin": "src/definitions.h:100",
+    "source": "int main(){int n=0;do{n=n+1;}while(n<3);return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "switch",
+    "origin": "src/nano.c option dispatch",
+    "source": "int main(){int n=1;switch(n){case 1:return 42;default:return 0;}}",
+    "expected_current_status": [
+      7,
+      7
+    ]
+  },
+  {
+    "id": "break",
+    "origin": "src/nano.c option dispatch and loops",
+    "source": "int main(){while(1){break;}return 42;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "continue",
+    "origin": "src/browser.c directory loops",
+    "source": "int main(){int n=0;while(n<2){n=n+1;continue;}return n;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "ternary",
+    "origin": "src/nano.c:77",
+    "source": "int main(){int n=1;return n?42:0;}",
+    "expected_current_status": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "compound_assignment",
+    "origin": "src/definitions.h:105",
+    "source": "int main(){int n=40;n+=2;return n;}",
+    "expected_current_status": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "prefix_increment",
+    "origin": "src/nano.c:193",
+    "source": "int main(){int n=41;return ++n;}",
+    "expected_current_status": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "postfix_increment",
+    "origin": "src/chars.c:306",
+    "source": "int main(){int n=41;n++;return n;}",
+    "expected_current_status": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "integer_cast",
+    "origin": "src/definitions.h:104 (unsigned type separately probed)",
+    "source": "int main(){char c=42;return (int)c;}",
+    "expected_current_status": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "unsigned_suffix",
+    "origin": "Integer literal extension control; no direct suffix use established in the 16 nano editor units",
+    "source": "int main(){return 42U;}",
+    "expected_current_status": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": "hex_integer",
+    "origin": "src/definitions.h:177 onward",
+    "source": "int main(){return 0x2a;}",
+    "expected_current_status": [
+      0,
+      0
+    ],
+    "required_c_value": 42,
+    "expected_current_raw_value": 42
+  },
+  {
+    "id": "octal_integer",
+    "origin": "Integer literal correctness control; not claimed as a direct nano editor use",
+    "source": "int main(){return 0644;}",
+    "expected_current_status": [
+      0,
+      0
+    ],
+    "required_c_value": 420,
+    "expected_current_raw_value": 644
+  },
+  {
+    "id": "pointer_difference",
+    "origin": "src/chars.c:613,624",
+    "source": "int main(){char a[4];char *p=a+3;return p-a;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "pointer_relational",
+    "origin": "src/chars.c:492",
+    "source": "int main(){char a[4];char *p=a+3;return p>a;}",
+    "expected_current_status": [
+      9,
+      9
+    ]
+  },
+  {
+    "id": "void_pointer_conversion",
+    "origin": "src/utils.c nmalloc/nrealloc wrappers",
+    "source": "int main(){char a[4];void *v=a;char *p=v;return p==a;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "argc_argv_entry",
+    "origin": "src/nano.c main",
+    "source": "int main(int argc,char **argv){return argc;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "typedef_tagged_structure",
+    "origin": "src/definitions.h:472 (split declaration control)",
+    "source": "struct node{int value;};typedef struct node node;int main(){node n={42};return n.value;}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "typedef_enum",
+    "origin": "src/definitions.h:280",
+    "source": "typedef enum {ZERO,ONE} mode;int main(){mode n=ONE;return n;}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "enum_expression",
+    "origin": "enum constant-expression extension control",
+    "source": "enum mode{ONE=1,TWO=ONE+1};int main(){return TWO;}",
+    "expected_current_status": [
+      10,
+      10
+    ]
+  },
+  {
+    "id": "unary_not",
+    "origin": "src/browser.c conditional expressions",
+    "source": "int main(){int n=0;return !n;}",
+    "expected_current_status": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "bitwise_complement",
+    "origin": "src/definitions.h:106",
+    "source": "int main(){return ~0;}",
+    "expected_current_status": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "invalid_octal",
+    "origin": "integer grammar negative control",
+    "source": "int main(){return 09;}",
+    "expected_current_status": [
+      0,
+      0
+    ],
+    "required_c_behavior": "reject invalid octal digit",
+    "expected_current_raw_value": 9
+  },
+  {
+    "id": "4_fixed_arguments",
+    "origin": "src/prototypes.h:456 do_prompt (arity isolated)",
+    "source": "int f(int a0,int a1,int a2,int a3){return a0;}int main(){return f(0,1,2,3);}",
+    "expected_current_status": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "5_fixed_arguments",
+    "origin": "src/prototypes.h:456 do_prompt (arity isolated)",
+    "source": "int f(int a0,int a1,int a2,int a3,int a4){return a0;}int main(){return f(0,1,2,3,4);}",
+    "expected_current_status": [
+      12,
+      12
+    ]
+  }
+]

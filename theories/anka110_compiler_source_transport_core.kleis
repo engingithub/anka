@@ -1,0 +1,63 @@
+import "anka110_compiler_source_limits_core.kleis"
+// Exact descriptors are compared, including role, policy and full-width
+// lineage IDs. Digests stand for validated complete contents; collision
+// resistance and wire decoding are implementation obligations, not axioms.
+data TDSRequest = TDSRequest(role : TDSRole,policy : TDSPolicy,source : BitVec(256),
+    payload : BitVec64,language : BitVec(256),layout : BitVec(256),
+    preprocessing : BitVec(256),authority : BitVec(256),toolchain : BitVec(256),plan : BitVec(256))
+define tds_request_valid(r : TDSRequest) : Bool = match r {
+    TDSRequest(role,p,src,n,lang,layout,pp,auth,tools,plan) =>
+        src≠cf_id(0) ∧ lang≠cf_id(0) ∧ layout≠cf_id(0) ∧ pp≠cf_id(0) ∧ auth≠cf_id(0) ∧
+        tools≠cf_id(0) ∧ plan≠cf_id(0) ∧ tds_source_admit(p,role,n)
+}
+// A decoder must reject missing/unknown/duplicate policy fields and overflow
+// while parsing decimal config. 'complete' is validator evidence, not a field
+// accepted on trust from a guest. No missing-field fallback to old capacities.
+define tds_config_admit(p : TDSPolicy,complete : Bool,known_only : Bool,
+    unique : Bool,numbers_exact : Bool) : Bool =
+    complete ∧ known_only ∧ unique ∧ numbers_exact ∧ tds_policy_valid(p)
+define tds_same_path(request : TDSRequest,preprocessor : TDSRequest,
+    producer : TDSRequest,loader : TDSRequest,publication : TDSRequest) : Bool =
+    tds_request_valid(request) ∧ request=preprocessor ∧ request=producer ∧
+    request=loader ∧ request=publication
+// Allocation and bounded copy are admitted together. The advertised policy
+// alone is insufficient: the actual mapping and measured source backing must
+// agree with that request before any native/guest copy begins.
+define tds_copy_admit(request : TDSRequest,consumer : TDSRequest,
+    wire_length : BitVec64,available_payload : BitVec64,actual_backing : BitVec64,
+    base : BitVec64,address_limit : BitVec64) : Bool = match request {
+    TDSRequest(role,p,src,n,lang,layout,pp,auth,tools,plan) => match p {
+        TDSPolicy(s,b,a,d,po,pg,q,w) =>
+            tds_request_valid(request) ∧ request=consumer ∧ wire_length=n ∧ available_payload=n ∧
+            tds_mapping(p,role,n,base,address_limit) ∧ actual_backing=tds_backing(n,pg) }
+}
+// Copy execution also needs a live serialized reservation for the frozen plan.
+// This relation cannot turn a merely advertised larger cap into funded memory.
+define tds_reserved_copy(request : TDSRequest,consumer : TDSRequest,
+    wire_length : BitVec64,available_payload : BitVec64,actual_backing : BitVec64,
+    base : BitVec64,address_limit : BitVec64,account : TDSAccount,
+    who : BitVec(256),footprint : TDSFootprint,allocation_for : TDSRequest) : Bool = match request {
+    TDSRequest(role,p,src,n,lang,layout,pp,auth,tools,plan) => match p {
+        TDSPolicy(s,b,a,d,po,pg,q,w) => match account {
+            TDSAccount(owner,used,held,spent) => match footprint {
+                TDSFootprint(source,copy,metadata,tables,output,scratch) =>
+                    tds_copy_admit(request,consumer,wire_length,available_payload,actual_backing,base,address_limit) ∧
+                    request=allocation_for ∧ owner≠cf_id(0) ∧ owner=who ∧ bvule(used,q) ∧ bvule(spent,w) ∧
+                    source=actual_backing ∧ tds_cost_valid(footprint,q) ∧
+                    held=tds_cost(footprint) ∧ held≠cf_u(0) ∧ bvule(held,used)
+            } } }
+}
+data TDSPublication = TDSPublication(artifact : BitVec(256),generation : BitVec64,
+    executable : Bool)
+define tds_publish(old : TDSPublication,request : TDSRequest,receipt : TDSRequest,
+    result : BitVec(256),compile_ok : Bool,output_ok : Bool,live_authority : Bool) : TDSPublication = match old {
+    TDSPublication(id,gen,exec) =>
+        if tds_request_valid(request) ∧ request=receipt ∧ compile_ok ∧ output_ok ∧
+            live_authority ∧ result≠cf_id(0) ∧ gen≠cf_max()
+        then TDSPublication(result,bvadd(gen,cf_u(1)),cf_no()) else old
+}
+// Publication never issues an execution capability. Existing launch policy
+// separately authorizes execution; refusal preserves an old executable object.
+define tds_cache_reuse(record : TDSRequest,current : TDSRequest,
+    sealed : Bool,complete_profile_verified : Bool) : Bool =
+    sealed ∧ complete_profile_verified ∧ tds_request_valid(current) ∧ record=current

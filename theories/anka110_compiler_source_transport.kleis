@@ -1,0 +1,262 @@
+// TC137 compiler_source_transport: 52 positive witnesses. No axioms.
+import "anka110_compiler_source_transport_core.kleis"
+
+// complete descriptor accepted
+example "TC137 compiler_source_transport 001" {
+    assert(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7))))
+}
+
+// zero source identity refused
+example "TC137 compiler_source_transport 002" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(0),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// zero language identity refused
+example "TC137 compiler_source_transport 003" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(0),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// zero layout identity refused
+example "TC137 compiler_source_transport 004" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(0),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// zero pp identity refused
+example "TC137 compiler_source_transport 005" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(0),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// zero authority identity refused
+example "TC137 compiler_source_transport 006" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(0),cf_id(6),cf_id(7)))))
+}
+
+// zero toolchain identity refused
+example "TC137 compiler_source_transport 007" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(0),cf_id(7)))))
+}
+
+// zero plan identity refused
+example "TC137 compiler_source_transport 008" {
+    assert(¬(tds_request_valid(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(0)))))
+}
+
+// missing field refuses config
+example "TC137 compiler_source_transport 009" {
+    assert(¬(tds_config_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// unknown field refuses config
+example "TC137 compiler_source_transport 010" {
+    assert(¬(tds_config_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+// duplicate field refuses config
+example "TC137 compiler_source_transport 011" {
+    assert(¬(tds_config_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+// numeric overflow refuses config
+example "TC137 compiler_source_transport 012" {
+    assert(¬(tds_config_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+// complete exact config admitted
+example "TC137 compiler_source_transport 013" {
+    assert(tds_config_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+// same selection through every phase
+example "TC137 compiler_source_transport 014" {
+    assert(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7))))
+}
+
+// old 64 KiB cap at phase 1
+example "TC137 compiler_source_transport 015" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(65536),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// old 64 KiB cap at phase 2
+example "TC137 compiler_source_transport 016" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(65536),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// old 64 KiB cap at phase 3
+example "TC137 compiler_source_transport 017" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(65536),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// old 64 KiB cap at phase 4
+example "TC137 compiler_source_transport 018" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(65536),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed role receipt refused
+example "TC137 compiler_source_transport 019" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSProducer,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed source receipt refused
+example "TC137 compiler_source_transport 020" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(57896044618658097711785492504343953926634992332820282019728792003956564819969),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed language receipt refused
+example "TC137 compiler_source_transport 021" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(57896044618658097711785492504343953926634992332820282019728792003956564819970),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed layout receipt refused
+example "TC137 compiler_source_transport 022" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(4),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed pp receipt refused
+example "TC137 compiler_source_transport 023" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(5),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed authority receipt refused
+example "TC137 compiler_source_transport 024" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(6),cf_id(6),cf_id(7)))))
+}
+
+// changed n receipt refused
+example "TC137 compiler_source_transport 025" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70001),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// changed toolchain receipt refused
+example "TC137 compiler_source_transport 026" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(8),cf_id(7)))))
+}
+
+// changed plan receipt refused
+example "TC137 compiler_source_transport 027" {
+    assert(¬(tds_same_path(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(9)))))
+}
+
+// full larger source copied after exact admission
+example "TC137 compiler_source_transport 028" {
+    assert(tds_copy_admit(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000)))
+}
+
+// truncated payload refuses before copy
+example "TC137 compiler_source_transport 029" {
+    assert(¬(tds_copy_admit(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(65528),cf_u(73728),cf_u(4096),cf_u(100000))))
+}
+
+// mismatched envelope refuses before copy
+example "TC137 compiler_source_transport 030" {
+    assert(¬(tds_copy_admit(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(69999),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000))))
+}
+
+// old backing refuses before copy
+example "TC137 compiler_source_transport 031" {
+    assert(¬(tds_copy_admit(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(65536),cf_u(4096),cf_u(100000))))
+}
+
+// insufficient address space refuses before copy
+example "TC137 compiler_source_transport 032" {
+    assert(¬(tds_copy_admit(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(77700))))
+}
+
+// consumer stale policy refuses before copy
+example "TC137 compiler_source_transport 033" {
+    assert(¬(tds_copy_admit(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(65536),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000))))
+}
+
+// successful publication requires separate execution grant
+example "TC137 compiler_source_transport 034" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_yes(),cf_yes(),cf_yes())=TDSPublication(cf_id(10),cf_u(4),cf_no()))
+}
+
+// compile failure preserves old publication
+example "TC137 compiler_source_transport 035" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_no(),cf_yes(),cf_yes())=TDSPublication(cf_id(9),cf_u(3),cf_yes()))
+}
+
+// output exhausted preserves old publication
+example "TC137 compiler_source_transport 036" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_yes(),cf_no(),cf_yes())=TDSPublication(cf_id(9),cf_u(3),cf_yes()))
+}
+
+// revoked authority preserves old publication
+example "TC137 compiler_source_transport 037" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_yes(),cf_yes(),cf_no())=TDSPublication(cf_id(9),cf_u(3),cf_yes()))
+}
+
+// empty artifact identity preserves old publication
+example "TC137 compiler_source_transport 038" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(0),cf_yes(),cf_yes(),cf_yes())=TDSPublication(cf_id(9),cf_u(3),cf_yes()))
+}
+
+// changed language preserves old publication
+example "TC137 compiler_source_transport 039" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(7),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_yes(),cf_yes(),cf_yes())=TDSPublication(cf_id(9),cf_u(3),cf_yes()))
+}
+
+// changed source limit preserves old publication
+example "TC137 compiler_source_transport 040" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_u(3),cf_yes()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(4194304),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_yes(),cf_yes(),cf_yes())=TDSPublication(cf_id(9),cf_u(3),cf_yes()))
+}
+
+// publication generation cannot wrap
+example "TC137 compiler_source_transport 041" {
+    assert(tds_publish(TDSPublication(cf_id(9),cf_max(),cf_no()),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_id(10),cf_yes(),cf_yes(),cf_yes())=TDSPublication(cf_id(9),cf_max(),cf_no()))
+}
+
+// sealed exact cache reusable
+example "TC137 compiler_source_transport 042" {
+    assert(tds_cache_reuse(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_yes(),cf_yes()))
+}
+
+// unsealed cache refused
+example "TC137 compiler_source_transport 043" {
+    assert(¬(tds_cache_reuse(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_no(),cf_yes())))
+}
+
+// unverified profile refused
+example "TC137 compiler_source_transport 044" {
+    assert(¬(tds_cache_reuse(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_yes(),cf_no())))
+}
+
+// larger policy does not reuse smaller receipt
+example "TC137 compiler_source_transport 045" {
+    assert(¬(tds_cache_reuse(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(4194304),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_yes(),cf_yes())))
+}
+
+// funded full-source copy admitted
+example "TC137 compiler_source_transport 046" {
+    assert(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(165336),cf_u(164336),cf_u(10)),cf_id(1),TDSFootprint(cf_u(73728),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7))))
+}
+
+// reservation for a different request refused
+example "TC137 compiler_source_transport 047" {
+    assert(¬(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(165336),cf_u(164336),cf_u(10)),cf_id(1),TDSFootprint(cf_u(73728),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(2),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// unfunded copy refused
+example "TC137 compiler_source_transport 048" {
+    assert(¬(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(10)),cf_id(1),TDSFootprint(cf_u(73728),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// reservation for another owner refused
+example "TC137 compiler_source_transport 049" {
+    assert(¬(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(165336),cf_u(164336),cf_u(10)),cf_id(2),TDSFootprint(cf_u(73728),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// source backing under-accounting refused
+example "TC137 compiler_source_transport 050" {
+    assert(¬(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(165336),cf_u(164336),cf_u(10)),cf_id(1),TDSFootprint(cf_u(65536),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// usage over quota refuses copy
+example "TC137 compiler_source_transport 051" {
+    assert(¬(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(16777217),cf_u(164336),cf_u(10)),cf_id(1),TDSFootprint(cf_u(73728),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}
+
+// spent work over policy refuses copy
+example "TC137 compiler_source_transport 052" {
+    assert(¬(tds_reserved_copy(TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)),cf_u(70000),cf_u(70000),cf_u(73728),cf_u(4096),cf_u(100000),TDSAccount(cf_id(1),cf_u(165336),cf_u(164336),cf_u(1000001)),cf_id(1),TDSFootprint(cf_u(73728),cf_u(70000),cf_u(128),cf_u(8192),cf_u(8192),cf_u(4096)),TDSRequest(TDSApplication,TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_id(1),cf_u(70000),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7)))))
+}

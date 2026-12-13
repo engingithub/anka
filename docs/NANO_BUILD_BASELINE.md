@@ -1,6 +1,6 @@
 # Nano 9.3 build baseline
 
-2026-12-13: the PP136 native rerun advances all **16** unchanged upstream editor
+2026-12-13, original profile without target configuration: the PP136 native rerun advances all **16** unchanged upstream editor
 translation units beyond the original `#ifdef HAVE_CONFIG_H` blocker. The first
 failure is now **`src/definitions.h:23`, `#include <config.h>`**, status 2: no
 authorized Anka target configuration header exists in the supplied bundle.
@@ -16,6 +16,17 @@ preprocessing output is never compiled or published.
 source/tool hashes, source sizes, selected resources, work, arena peak, partial
 prefix length and actual nested diagnostic location. Direct include inventories
 retain all conditional branches and are not a configured dependency graph.
+
+## Target configuration follow-up, 2026-12-13
+
+The [target audit](NANO_TARGET_CONFIGURATION.md) now supplies an explicitly partial,
+guarded Anka configuration and real existing headers. Under that selected profile,
+all 16 units advance to `src/definitions.h:62`, missing `<dirent.h>`, status 2.
+[Paired compiler probes and remaining work](NANO_GAPS.md) distinguish existing
+support, syntax gaps, numeric correctness and resource admission. The original
+command below retains the missing-config control; use
+`audit-anka110-nano-target.py` for the new target profile. Production configuration
+and complete nano compilation remain blocked.
 
 ## Configuration and dependencies
 
@@ -87,6 +98,7 @@ python3 scripts/baseline-anka110-nano.py \
   --output-capacity 4194304 --timeout 120
 ```
 
-Next: obtain laptop acceptance of [PP136](PREPROCESSING_RUNTIME.md), then define
-the truthful Anka target config.h and authorized dependency headers. Rerun these
-same full units after supplying them to expose the next meaningful C blocker.
+PP136 is accepted and merged. The [target audit](NANO_TARGET_CONFIGURATION.md)
+records the partial configuration and next dependency blockers. Complete the
+reviewed target types and real library/header interfaces, then rerun the same
+full units; keep the downstream compiler source limits visible.

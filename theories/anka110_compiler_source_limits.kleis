@@ -1,0 +1,217 @@
+// TC137 compiler_source_limits: 43 positive witnesses. No axioms.
+import "anka110_compiler_source_limits_core.kleis"
+
+// coherent selected policy accepted
+example "TC137 compiler_source_limits 001" {
+    assert(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000))))
+}
+
+// invalid seed 8
+example "TC137 compiler_source_limits 002" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(8),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid producer 0
+example "TC137 compiler_source_limits 003" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(0),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid app 8
+example "TC137 compiler_source_limits 004" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(8),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid service 8
+example "TC137 compiler_source_limits 005" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(8),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid pp 65536
+example "TC137 compiler_source_limits 006" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(65536),cf_u(4096),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid page 0
+example "TC137 compiler_source_limits 007" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(0),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid page 3
+example "TC137 compiler_source_limits 008" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(3),cf_u(16777216),cf_u(1000000)))))
+}
+
+// invalid owner 0
+example "TC137 compiler_source_limits 009" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(0),cf_u(1000000)))))
+}
+
+// invalid work 0
+example "TC137 compiler_source_limits 010" {
+    assert(¬(tds_policy_valid(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(0)))))
+}
+
+// TDSSeed exact payload admitted
+example "TC137 compiler_source_limits 011" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSSeed,cf_u(131064)))
+}
+
+// TDSSeed one byte excess refused
+example "TC137 compiler_source_limits 012" {
+    assert(¬(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSSeed,cf_u(131065))))
+}
+
+// TDSProducer exact payload admitted
+example "TC137 compiler_source_limits 013" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSProducer,cf_u(262136)))
+}
+
+// TDSProducer one byte excess refused
+example "TC137 compiler_source_limits 014" {
+    assert(¬(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSProducer,cf_u(262137))))
+}
+
+// TDSApplication exact payload admitted
+example "TC137 compiler_source_limits 015" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(2097144)))
+}
+
+// TDSApplication one byte excess refused
+example "TC137 compiler_source_limits 016" {
+    assert(¬(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(2097145))))
+}
+
+// TDSService exact payload admitted
+example "TC137 compiler_source_limits 017" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSService,cf_u(4194296)))
+}
+
+// TDSService one byte excess refused
+example "TC137 compiler_source_limits 018" {
+    assert(¬(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSService,cf_u(4194297))))
+}
+
+// application beyond old 64 KiB accepted
+example "TC137 compiler_source_limits 019" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(65536)))
+}
+
+// service beyond old one MiB accepted
+example "TC137 compiler_source_limits 020" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSService,cf_u(1048576)))
+}
+
+// seed does not borrow application ceiling
+example "TC137 compiler_source_limits 021" {
+    assert(¬(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSSeed,cf_u(200000))))
+}
+
+// empty source envelope can be transported
+example "TC137 compiler_source_limits 022" {
+    assert(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(0)))
+}
+
+// length plus envelope cannot wrap
+example "TC137 compiler_source_limits 023" {
+    assert(¬(tds_source_admit(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(18446744073709551615),cf_u(4194304),cf_u(18446744073709551615),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_max())))
+}
+
+// actual length drives backing not ceiling
+example "TC137 compiler_source_limits 024" {
+    assert(tds_backing(cf_u(100),cf_u(4096))=cf_u(4096))
+}
+
+// aligned envelope needs no extra page
+example "TC137 compiler_source_limits 025" {
+    assert(tds_backing(cf_u(4088),cf_u(4096))=cf_u(4096))
+}
+
+// one extra byte requires new page
+example "TC137 compiler_source_limits 026" {
+    assert(tds_backing(cf_u(4089),cf_u(4096))=cf_u(8192))
+}
+
+// mapping fits exactly
+example "TC137 compiler_source_limits 027" {
+    assert(tds_mapping(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(4089),cf_u(4096),cf_u(12288)))
+}
+
+// mapping crosses address limit
+example "TC137 compiler_source_limits 028" {
+    assert(¬(tds_mapping(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(4089),cf_u(4096),cf_u(12287))))
+}
+
+// unaligned mapping refused
+example "TC137 compiler_source_limits 029" {
+    assert(¬(tds_mapping(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(100),cf_u(1),cf_u(100000))))
+}
+
+// page rounding overflow refused
+example "TC137 compiler_source_limits 030" {
+    assert(¬(tds_mapping(TDSPolicy(cf_u(131072),cf_u(262144),cf_u(18446744073709551615),cf_u(4194304),cf_u(18446744073709551615),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSApplication,cf_u(18446744073709551607),cf_u(0),cf_max())))
+}
+
+// admitted source contains full envelope
+example "TC137 compiler_source_limits 031" {
+    assert(∀ p : TDSPolicy . ∀ r : TDSRole . ∀ n : BitVec64 . tds_source_admit(p,r,n) → (bvule(n,bvsub(tds_cap(p,r),cf_u(8))) ∧ bvuge(tds_envelope(n),n)))
+}
+
+// all simultaneous capacities fit exact quota
+example "TC137 compiler_source_limits 032" {
+    assert(tds_cost_valid(TDSFootprint(cf_u(4096),cf_u(100),cf_u(28),cf_u(128),cf_u(1024),cf_u(256)),cf_u(5632)))
+}
+
+// metadata cannot be left uncharged
+example "TC137 compiler_source_limits 033" {
+    assert(¬(tds_cost_valid(TDSFootprint(cf_u(4096),cf_u(100),cf_u(28),cf_u(128),cf_u(1024),cf_u(256)),cf_u(5631))))
+}
+
+// sum overflow refused
+example "TC137 compiler_source_limits 034" {
+    assert(¬(tds_cost_valid(TDSFootprint(cf_u(18446744073709551615),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_max())))
+}
+
+// reservation charges existing plus new usage
+example "TC137 compiler_source_limits 035" {
+    assert(tds_reserve(TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(10)),cf_id(1),TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSFootprint(cf_u(4096),cf_u(100),cf_u(28),cf_u(128),cf_u(1024),cf_u(256)))=TDSAccount(cf_id(1),cf_u(6632),cf_u(5632),cf_u(10)))
+}
+
+// wrong owner cannot reserve
+example "TC137 compiler_source_limits 036" {
+    assert(tds_reserve(TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(10)),cf_id(2),TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSFootprint(cf_u(4096),cf_u(100),cf_u(28),cf_u(128),cf_u(1024),cf_u(256)))=TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(10)))
+}
+
+// quota excess leaves account unchanged
+example "TC137 compiler_source_limits 037" {
+    assert(tds_reserve(TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(10)),cf_id(1),TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(6631),cf_u(1000000)),TDSFootprint(cf_u(4096),cf_u(100),cf_u(28),cf_u(128),cf_u(1024),cf_u(256)))=TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(10)))
+}
+
+// outstanding reservation cannot be overwritten
+example "TC137 compiler_source_limits 038" {
+    assert(tds_reserve(TDSAccount(cf_id(1),cf_u(6632),cf_u(5632),cf_u(10)),cf_id(1),TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),TDSFootprint(cf_u(4096),cf_u(100),cf_u(28),cf_u(128),cf_u(1024),cf_u(256)))=TDSAccount(cf_id(1),cf_u(6632),cf_u(5632),cf_u(10)))
+}
+
+// unreclaimed memory remains charged
+example "TC137 compiler_source_limits 039" {
+    assert(tds_release(TDSAccount(cf_id(1),cf_u(6632),cf_u(5632),cf_u(10)),cf_id(1),cf_no())=TDSAccount(cf_id(1),cf_u(6632),cf_u(5632),cf_u(10)))
+}
+
+// release returns bytes but not work
+example "TC137 compiler_source_limits 040" {
+    assert(tds_release(TDSAccount(cf_id(1),cf_u(6632),cf_u(5632),cf_u(99)),cf_id(1),cf_yes())=TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(99)))
+}
+
+// double release cannot refund twice
+example "TC137 compiler_source_limits 041" {
+    assert(tds_release(TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(99)),cf_id(1),cf_yes())=TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(99)))
+}
+
+// work accumulates across retries
+example "TC137 compiler_source_limits 042" {
+    assert(tds_spend(TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(99)),TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_u(9))=TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(108)))
+}
+
+// work exhaustion does not wrap or reset
+example "TC137 compiler_source_limits 043" {
+    assert(tds_spend(TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(999999)),TDSPolicy(cf_u(131072),cf_u(262144),cf_u(2097152),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(16777216),cf_u(1000000)),cf_u(2))=TDSAccount(cf_id(1),cf_u(1000),cf_u(0),cf_u(999999)))
+}

@@ -1,0 +1,1372 @@
+{
+  "contract": "TC137",
+  "status": "formal only",
+  "groups": {
+    "types_model": [
+      {
+        "id": "TC137 types_model 001",
+        "claim": "TDBool width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 002",
+        "claim": "TDChar width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 003",
+        "claim": "TDSChar width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 004",
+        "claim": "TDUChar width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 005",
+        "claim": "TDShort width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 006",
+        "claim": "TDUShort width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 007",
+        "claim": "TDInt width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 008",
+        "claim": "TDUInt width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 009",
+        "claim": "TDLong width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 010",
+        "claim": "TDULong width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 011",
+        "claim": "TDLongLong width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 012",
+        "claim": "TDULongLong width rank and storage"
+      },
+      {
+        "id": "TC137 types_model 013",
+        "claim": "equal widths do not collapse type identity"
+      },
+      {
+        "id": "TC137 types_model 014",
+        "claim": "plain char is distinct unsigned byte"
+      },
+      {
+        "id": "TC137 types_model 015",
+        "claim": "size type is unsigned long"
+      },
+      {
+        "id": "TC137 types_model 016",
+        "claim": "difference type is signed long"
+      },
+      {
+        "id": "TC137 types_model 017",
+        "claim": "TDBool representation 0"
+      },
+      {
+        "id": "TC137 types_model 018",
+        "claim": "TDBool representation 256"
+      },
+      {
+        "id": "TC137 types_model 019",
+        "claim": "TDBool representation -1"
+      },
+      {
+        "id": "TC137 types_model 020",
+        "claim": "TDChar representation -1"
+      },
+      {
+        "id": "TC137 types_model 021",
+        "claim": "TDSChar representation 255"
+      },
+      {
+        "id": "TC137 types_model 022",
+        "claim": "TDUShort representation 65536"
+      },
+      {
+        "id": "TC137 types_model 023",
+        "claim": "TDShort representation 32768"
+      },
+      {
+        "id": "TC137 types_model 024",
+        "claim": "TDInt representation -1"
+      },
+      {
+        "id": "TC137 types_model 025",
+        "claim": "integer representations are idempotent"
+      },
+      {
+        "id": "TC137 types_model 026",
+        "claim": "all promoted integers have 64 bits"
+      },
+      {
+        "id": "TC137 types_model 027",
+        "claim": "qualifiers combine at the same level"
+      },
+      {
+        "id": "TC137 types_model 028",
+        "claim": "unknown qualifier bit refused"
+      },
+      {
+        "id": "TC137 types_model 029",
+        "claim": "void object refused"
+      },
+      {
+        "id": "TC137 types_model 030",
+        "claim": "incomplete tag object refused"
+      },
+      {
+        "id": "TC137 types_model 031",
+        "claim": "zero size object refused"
+      },
+      {
+        "id": "TC137 types_model 032",
+        "claim": "complete structure object admitted"
+      },
+      {
+        "id": "TC137 types_model 033",
+        "claim": "typedef preserves canonical structure identity"
+      },
+      {
+        "id": "TC137 types_model 034",
+        "claim": "different tags remain different types"
+      },
+      {
+        "id": "TC137 types_model 035",
+        "claim": "array element cv differs from pointer cv"
+      }
+    ],
+    "types_declarations": [
+      {
+        "id": "TC137 types_declarations 001",
+        "claim": "int declaration"
+      },
+      {
+        "id": "TC137 types_declarations 002",
+        "claim": "signed declaration"
+      },
+      {
+        "id": "TC137 types_declarations 003",
+        "claim": "unsigned declaration"
+      },
+      {
+        "id": "TC137 types_declarations 004",
+        "claim": "short int declaration"
+      },
+      {
+        "id": "TC137 types_declarations 005",
+        "claim": "unsigned short declaration"
+      },
+      {
+        "id": "TC137 types_declarations 006",
+        "claim": "long declaration"
+      },
+      {
+        "id": "TC137 types_declarations 007",
+        "claim": "unsigned long long int declaration"
+      },
+      {
+        "id": "TC137 types_declarations 008",
+        "claim": "plain char declaration"
+      },
+      {
+        "id": "TC137 types_declarations 009",
+        "claim": "signed char declaration"
+      },
+      {
+        "id": "TC137 types_declarations 010",
+        "claim": "unsigned char declaration"
+      },
+      {
+        "id": "TC137 types_declarations 011",
+        "claim": "boolean declaration"
+      },
+      {
+        "id": "TC137 types_declarations 012",
+        "claim": "implicit int refused"
+      },
+      {
+        "id": "TC137 types_declarations 013",
+        "claim": "signed unsigned refused"
+      },
+      {
+        "id": "TC137 types_declarations 014",
+        "claim": "short long refused"
+      },
+      {
+        "id": "TC137 types_declarations 015",
+        "claim": "three longs refused"
+      },
+      {
+        "id": "TC137 types_declarations 016",
+        "claim": "double int refused"
+      },
+      {
+        "id": "TC137 types_declarations 017",
+        "claim": "char int refused"
+      },
+      {
+        "id": "TC137 types_declarations 018",
+        "claim": "unsigned boolean refused"
+      },
+      {
+        "id": "TC137 types_declarations 019",
+        "claim": "same type typedef redeclaration allowed"
+      },
+      {
+        "id": "TC137 types_declarations 020",
+        "claim": "typedef changed type refused"
+      },
+      {
+        "id": "TC137 types_declarations 021",
+        "claim": "typedef and object share ordinary namespace"
+      },
+      {
+        "id": "TC137 types_declarations 022",
+        "claim": "enumerator and object collide"
+      },
+      {
+        "id": "TC137 types_declarations 023",
+        "claim": "tag and ordinary names independent"
+      },
+      {
+        "id": "TC137 types_declarations 024",
+        "claim": "nested scope can shadow"
+      },
+      {
+        "id": "TC137 types_declarations 025",
+        "claim": "nearest visible declaration chosen"
+      },
+      {
+        "id": "TC137 types_declarations 026",
+        "claim": "closed scope does not leak"
+      },
+      {
+        "id": "TC137 types_declarations 027",
+        "claim": "inline tagged structure alias preserves tag"
+      },
+      {
+        "id": "TC137 types_declarations 028",
+        "claim": "inline enum alias preserves tag"
+      },
+      {
+        "id": "TC137 types_declarations 029",
+        "claim": "declarators do not share pointer modifiers"
+      },
+      {
+        "id": "TC137 types_declarations 030",
+        "claim": "pointer to array differs from array of pointers"
+      },
+      {
+        "id": "TC137 types_declarations 031",
+        "claim": "parameter array adjusts to pointer"
+      },
+      {
+        "id": "TC137 types_declarations 032",
+        "claim": "parameter top qualifier removed only"
+      },
+      {
+        "id": "TC137 types_declarations 033",
+        "claim": "enum starts at zero"
+      },
+      {
+        "id": "TC137 types_declarations 034",
+        "claim": "enum implicit next"
+      },
+      {
+        "id": "TC137 types_declarations 035",
+        "claim": "enum negative expression"
+      },
+      {
+        "id": "TC137 types_declarations 036",
+        "claim": "enum implicit negative next"
+      },
+      {
+        "id": "TC137 types_declarations 037",
+        "claim": "enum expression result"
+      },
+      {
+        "id": "TC137 types_declarations 038",
+        "claim": "enum duplicate value allowed"
+      },
+      {
+        "id": "TC137 types_declarations 039",
+        "claim": "enum duplicate name refused"
+      },
+      {
+        "id": "TC137 types_declarations 040",
+        "claim": "enum max increment refused"
+      },
+      {
+        "id": "TC137 types_declarations 041",
+        "claim": "enum invalid expression refused"
+      },
+      {
+        "id": "TC137 types_declarations 042",
+        "claim": "enum unsigned out of range refused"
+      },
+      {
+        "id": "TC137 types_declarations 043",
+        "claim": "const initialization allowed"
+      },
+      {
+        "id": "TC137 types_declarations 044",
+        "claim": "const reassignment refused"
+      },
+      {
+        "id": "TC137 types_declarations 045",
+        "claim": "initializer cannot bypass write authority"
+      },
+      {
+        "id": "TC137 types_declarations 046",
+        "claim": "volatile accesses remain observable"
+      },
+      {
+        "id": "TC137 types_declarations 047",
+        "claim": "file auto refused"
+      },
+      {
+        "id": "TC137 types_declarations 048",
+        "claim": "typedef initializer refused"
+      },
+      {
+        "id": "TC137 types_declarations 049",
+        "claim": "block extern initializer refused"
+      },
+      {
+        "id": "TC137 types_declarations 050",
+        "claim": "file static internal linkage"
+      },
+      {
+        "id": "TC137 types_declarations 051",
+        "claim": "block static no linkage"
+      },
+      {
+        "id": "TC137 types_declarations 052",
+        "claim": "extern inherits visible internal linkage"
+      },
+      {
+        "id": "TC137 types_declarations 053",
+        "claim": "ordinary file object external linkage"
+      },
+      {
+        "id": "TC137 types_declarations 054",
+        "claim": "block static persists"
+      },
+      {
+        "id": "TC137 types_declarations 055",
+        "claim": "typedef has no storage duration"
+      },
+      {
+        "id": "TC137 types_declarations 056",
+        "claim": "tentative declarations coalesce"
+      },
+      {
+        "id": "TC137 types_declarations 057",
+        "claim": "one initialized definition supersedes tentative"
+      },
+      {
+        "id": "TC137 types_declarations 058",
+        "claim": "two definitions refused"
+      },
+      {
+        "id": "TC137 types_declarations 059",
+        "claim": "tentative finalized as typed zero"
+      },
+      {
+        "id": "TC137 types_declarations 060",
+        "claim": "extern declaration alone allocates nothing"
+      },
+      {
+        "id": "TC137 types_declarations 061",
+        "claim": "incompatible redeclaration refused"
+      },
+      {
+        "id": "TC137 types_declarations 062",
+        "claim": "symbolic explicit enum value independent of prior value"
+      },
+      {
+        "id": "TC137 types_declarations 063",
+        "claim": "checked enum expression computes prior plus one"
+      },
+      {
+        "id": "TC137 types_declarations 064",
+        "claim": "enum arithmetic overflow propagates"
+      },
+      {
+        "id": "TC137 types_declarations 065",
+        "claim": "enum runtime expression not a constant"
+      },
+      {
+        "id": "TC137 types_declarations 066",
+        "claim": "computed fixed array bound checked"
+      },
+      {
+        "id": "TC137 types_declarations 067",
+        "claim": "zero array bound refused"
+      },
+      {
+        "id": "TC137 types_declarations 068",
+        "claim": "negative array bound refused"
+      },
+      {
+        "id": "TC137 types_declarations 069",
+        "claim": "array multiplication overflow refused"
+      },
+      {
+        "id": "TC137 types_declarations 070",
+        "claim": "VLA outside selected fixed-array slice"
+      },
+      {
+        "id": "TC137 types_declarations 071",
+        "claim": "aggregate const propagates to member"
+      }
+    ],
+    "types_literals": [
+      {
+        "id": "TC137 types_literals 001",
+        "claim": "accept token '0'"
+      },
+      {
+        "id": "TC137 types_literals 002",
+        "claim": "accept token '00'"
+      },
+      {
+        "id": "TC137 types_literals 003",
+        "claim": "accept token '42'"
+      },
+      {
+        "id": "TC137 types_literals 004",
+        "claim": "accept token '0644'"
+      },
+      {
+        "id": "TC137 types_literals 005",
+        "claim": "accept token '0777'"
+      },
+      {
+        "id": "TC137 types_literals 006",
+        "claim": "accept token '0x2a'"
+      },
+      {
+        "id": "TC137 types_literals 007",
+        "claim": "accept token '0XFF'"
+      },
+      {
+        "id": "TC137 types_literals 008",
+        "claim": "accept token '0b101010'"
+      },
+      {
+        "id": "TC137 types_literals 009",
+        "claim": "accept token '0B11'"
+      },
+      {
+        "id": "TC137 types_literals 010",
+        "claim": "accept token \"1'000\""
+      },
+      {
+        "id": "TC137 types_literals 011",
+        "claim": "accept token \"0xAB'CD\""
+      },
+      {
+        "id": "TC137 types_literals 012",
+        "claim": "accept token \"0'644\""
+      },
+      {
+        "id": "TC137 types_literals 013",
+        "claim": "accept token '42u'"
+      },
+      {
+        "id": "TC137 types_literals 014",
+        "claim": "accept token '42L'"
+      },
+      {
+        "id": "TC137 types_literals 015",
+        "claim": "accept token '42ll'"
+      },
+      {
+        "id": "TC137 types_literals 016",
+        "claim": "accept token '42UL'"
+      },
+      {
+        "id": "TC137 types_literals 017",
+        "claim": "accept token '42lu'"
+      },
+      {
+        "id": "TC137 types_literals 018",
+        "claim": "accept token '42ULL'"
+      },
+      {
+        "id": "TC137 types_literals 019",
+        "claim": "accept token '42llu'"
+      },
+      {
+        "id": "TC137 types_literals 020",
+        "claim": "accept token '9223372036854775807'"
+      },
+      {
+        "id": "TC137 types_literals 021",
+        "claim": "accept token '18446744073709551615U'"
+      },
+      {
+        "id": "TC137 types_literals 022",
+        "claim": "accept token '0xffffffffffffffff'"
+      },
+      {
+        "id": "TC137 types_literals 023",
+        "claim": "accept token '0x8000000000000000L'"
+      },
+      {
+        "id": "TC137 types_literals 024",
+        "claim": "accept token '0xffffffffffffffffLL'"
+      },
+      {
+        "id": "TC137 types_literals 025",
+        "claim": "reject token ''"
+      },
+      {
+        "id": "TC137 types_literals 026",
+        "claim": "reject token '09'"
+      },
+      {
+        "id": "TC137 types_literals 027",
+        "claim": "reject token '018'"
+      },
+      {
+        "id": "TC137 types_literals 028",
+        "claim": "reject token '0x'"
+      },
+      {
+        "id": "TC137 types_literals 029",
+        "claim": "reject token '0b'"
+      },
+      {
+        "id": "TC137 types_literals 030",
+        "claim": "reject token '0xG'"
+      },
+      {
+        "id": "TC137 types_literals 031",
+        "claim": "reject token '0b102'"
+      },
+      {
+        "id": "TC137 types_literals 032",
+        "claim": "reject token \"0x'1\""
+      },
+      {
+        "id": "TC137 types_literals 033",
+        "claim": "reject token \"1''2\""
+      },
+      {
+        "id": "TC137 types_literals 034",
+        "claim": "reject token \"42'\""
+      },
+      {
+        "id": "TC137 types_literals 035",
+        "claim": "reject token \"'42\""
+      },
+      {
+        "id": "TC137 types_literals 036",
+        "claim": "reject token '1uU'"
+      },
+      {
+        "id": "TC137 types_literals 037",
+        "claim": "reject token '1lL'"
+      },
+      {
+        "id": "TC137 types_literals 038",
+        "claim": "reject token '1Ll'"
+      },
+      {
+        "id": "TC137 types_literals 039",
+        "claim": "reject token '1lll'"
+      },
+      {
+        "id": "TC137 types_literals 040",
+        "claim": "reject token '1lul'"
+      },
+      {
+        "id": "TC137 types_literals 041",
+        "claim": "reject token '1ULU'"
+      },
+      {
+        "id": "TC137 types_literals 042",
+        "claim": "reject token '42u7'"
+      },
+      {
+        "id": "TC137 types_literals 043",
+        "claim": "reject token '42xyz'"
+      },
+      {
+        "id": "TC137 types_literals 044",
+        "claim": "reject token '1.0'"
+      },
+      {
+        "id": "TC137 types_literals 045",
+        "claim": "reject token '1e3'"
+      },
+      {
+        "id": "TC137 types_literals 046",
+        "claim": "reject token '+42'"
+      },
+      {
+        "id": "TC137 types_literals 047",
+        "claim": "reject token '-1'"
+      },
+      {
+        "id": "TC137 types_literals 048",
+        "claim": "reject token ' 42'"
+      },
+      {
+        "id": "TC137 types_literals 049",
+        "claim": "reject token '42 '"
+      },
+      {
+        "id": "TC137 types_literals 050",
+        "claim": "reject token '1wb'"
+      },
+      {
+        "id": "TC137 types_literals 051",
+        "claim": "reject token '18446744073709551616U'"
+      },
+      {
+        "id": "TC137 types_literals 052",
+        "claim": "reject token '9223372036854775808'"
+      },
+      {
+        "id": "TC137 types_literals 053",
+        "claim": "reject token '9223372036854775808L'"
+      },
+      {
+        "id": "TC137 types_literals 054",
+        "claim": "reject token '9223372036854775808LL'"
+      },
+      {
+        "id": "TC137 types_literals 055",
+        "claim": "reject token '0x10000000000000000'"
+      },
+      {
+        "id": "TC137 types_literals 056",
+        "claim": "reject token '0b2'"
+      },
+      {
+        "id": "TC137 types_literals 057",
+        "claim": "failed scanning is sticky"
+      }
+    ],
+    "types_conversions": [
+      {
+        "id": "TC137 types_conversions 001",
+        "claim": "TDSChar with TDUShort"
+      },
+      {
+        "id": "TC137 types_conversions 002",
+        "claim": "TDChar with TDChar"
+      },
+      {
+        "id": "TC137 types_conversions 003",
+        "claim": "TDUInt with TDInt"
+      },
+      {
+        "id": "TC137 types_conversions 004",
+        "claim": "TDUInt with TDLong"
+      },
+      {
+        "id": "TC137 types_conversions 005",
+        "claim": "TDULong with TDLongLong"
+      },
+      {
+        "id": "TC137 types_conversions 006",
+        "claim": "TDLong with TDLongLong"
+      },
+      {
+        "id": "TC137 types_conversions 007",
+        "claim": "TDUShort with TDLong"
+      },
+      {
+        "id": "TC137 types_conversions 008",
+        "claim": "usual arithmetic common type symmetric"
+      },
+      {
+        "id": "TC137 types_conversions 009",
+        "claim": "convert TDSChar to TDInt -1"
+      },
+      {
+        "id": "TC137 types_conversions 010",
+        "claim": "convert TDUShort to TDInt 65535"
+      },
+      {
+        "id": "TC137 types_conversions 011",
+        "claim": "convert TDInt to TDUInt -1"
+      },
+      {
+        "id": "TC137 types_conversions 012",
+        "claim": "convert TDUInt to TDInt 9223372036854775808"
+      },
+      {
+        "id": "TC137 types_conversions 013",
+        "claim": "convert TDInt to TDShort 65535"
+      },
+      {
+        "id": "TC137 types_conversions 014",
+        "claim": "convert TDInt to TDUShort -1"
+      },
+      {
+        "id": "TC137 types_conversions 015",
+        "claim": "convert TDInt to TDBool 256"
+      },
+      {
+        "id": "TC137 types_conversions 016",
+        "claim": "convert TDInt to TDChar 256"
+      },
+      {
+        "id": "TC137 types_conversions 017",
+        "claim": "convert TDLongLong to TDInt 42"
+      },
+      {
+        "id": "TC137 types_conversions 018",
+        "claim": "add pointee const"
+      },
+      {
+        "id": "TC137 types_conversions 019",
+        "claim": "discard pointee const"
+      },
+      {
+        "id": "TC137 types_conversions 020",
+        "claim": "object to void view"
+      },
+      {
+        "id": "TC137 types_conversions 021",
+        "claim": "const object to const void"
+      },
+      {
+        "id": "TC137 types_conversions 022",
+        "claim": "const object to unqualified void"
+      },
+      {
+        "id": "TC137 types_conversions 023",
+        "claim": "nested pointer qualification hole"
+      },
+      {
+        "id": "TC137 types_conversions 024",
+        "claim": "different scalar pointees incompatible"
+      },
+      {
+        "id": "TC137 types_conversions 025",
+        "claim": "unknown cv bit not admitted"
+      },
+      {
+        "id": "TC137 types_conversions 026",
+        "claim": "view preserves identity epoch bounds and rights"
+      },
+      {
+        "id": "TC137 types_conversions 027",
+        "claim": "plain bytes cannot manufacture pointer"
+      },
+      {
+        "id": "TC137 types_conversions 028",
+        "claim": "pointer is not an arithmetic integer"
+      },
+      {
+        "id": "TC137 types_conversions 029",
+        "claim": "null is not an arithmetic integer"
+      },
+      {
+        "id": "TC137 types_conversions 030",
+        "claim": "noncanonical signed char input refused"
+      },
+      {
+        "id": "TC137 types_conversions 031",
+        "claim": "zero integer constant can denote null"
+      },
+      {
+        "id": "TC137 types_conversions 032",
+        "claim": "runtime zero is not null constant"
+      },
+      {
+        "id": "TC137 types_conversions 033",
+        "claim": "nonzero integer constant not pointer"
+      },
+      {
+        "id": "TC137 types_conversions 034",
+        "claim": "null converts to false"
+      },
+      {
+        "id": "TC137 types_conversions 035",
+        "claim": "nonnull protected pointer converts to true"
+      }
+    ],
+    "types_arithmetic": [
+      {
+        "id": "TC137 types_arithmetic 001",
+        "claim": "signed add"
+      },
+      {
+        "id": "TC137 types_arithmetic 002",
+        "claim": "signed subtract"
+      },
+      {
+        "id": "TC137 types_arithmetic 003",
+        "claim": "signed multiply"
+      },
+      {
+        "id": "TC137 types_arithmetic 004",
+        "claim": "unsigned add wraps"
+      },
+      {
+        "id": "TC137 types_arithmetic 005",
+        "claim": "unsigned subtract wraps"
+      },
+      {
+        "id": "TC137 types_arithmetic 006",
+        "claim": "unsigned multiply wraps"
+      },
+      {
+        "id": "TC137 types_arithmetic 007",
+        "claim": "char arithmetic promotes"
+      },
+      {
+        "id": "TC137 types_arithmetic 008",
+        "claim": "negative quotient truncates"
+      },
+      {
+        "id": "TC137 types_arithmetic 009",
+        "claim": "negative remainder follows dividend"
+      },
+      {
+        "id": "TC137 types_arithmetic 010",
+        "claim": "negative divisor quotient"
+      },
+      {
+        "id": "TC137 types_arithmetic 011",
+        "claim": "negative divisor remainder"
+      },
+      {
+        "id": "TC137 types_arithmetic 012",
+        "claim": "unsigned division high bit"
+      },
+      {
+        "id": "TC137 types_arithmetic 013",
+        "claim": "unsigned remainder high bit"
+      },
+      {
+        "id": "TC137 types_arithmetic 014",
+        "claim": "signed less than"
+      },
+      {
+        "id": "TC137 types_arithmetic 015",
+        "claim": "unsigned comparison after conversion"
+      },
+      {
+        "id": "TC137 types_arithmetic 016",
+        "claim": "signed and unsigned equality"
+      },
+      {
+        "id": "TC137 types_arithmetic 017",
+        "claim": "bitwise and"
+      },
+      {
+        "id": "TC137 types_arithmetic 018",
+        "claim": "bitwise or"
+      },
+      {
+        "id": "TC137 types_arithmetic 019",
+        "claim": "bitwise xor"
+      },
+      {
+        "id": "TC137 types_arithmetic 020",
+        "claim": "signed right shift arithmetic"
+      },
+      {
+        "id": "TC137 types_arithmetic 021",
+        "claim": "unsigned right shift logical"
+      },
+      {
+        "id": "TC137 types_arithmetic 022",
+        "claim": "unsigned left shift wraps"
+      },
+      {
+        "id": "TC137 types_arithmetic 023",
+        "claim": "shift type follows promoted left"
+      },
+      {
+        "id": "TC137 types_arithmetic 024",
+        "claim": "signed add overflow refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 025",
+        "claim": "signed subtract overflow refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 026",
+        "claim": "signed multiply overflow refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 027",
+        "claim": "min times minus one refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 028",
+        "claim": "zero division refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 029",
+        "claim": "zero remainder refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 030",
+        "claim": "min division minus one refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 031",
+        "claim": "min remainder minus one refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 032",
+        "claim": "shift 64 refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 033",
+        "claim": "shift negative refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 034",
+        "claim": "negative signed left shift refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 035",
+        "claim": "signed left overflow refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 036",
+        "claim": "promoted complement"
+      },
+      {
+        "id": "TC137 types_arithmetic 037",
+        "claim": "logical not zero"
+      },
+      {
+        "id": "TC137 types_arithmetic 038",
+        "claim": "logical not nonzero"
+      },
+      {
+        "id": "TC137 types_arithmetic 039",
+        "claim": "unary signed minus"
+      },
+      {
+        "id": "TC137 types_arithmetic 040",
+        "claim": "unsigned negation wraps"
+      },
+      {
+        "id": "TC137 types_arithmetic 041",
+        "claim": "signed minimum negation refused"
+      },
+      {
+        "id": "TC137 types_arithmetic 042",
+        "claim": "narrow assignment after promotion"
+      },
+      {
+        "id": "TC137 types_arithmetic 043",
+        "claim": "cast does not repair arithmetic failure"
+      },
+      {
+        "id": "TC137 types_arithmetic 044",
+        "claim": "failure preserves destination flags pc stores"
+      },
+      {
+        "id": "TC137 types_arithmetic 045",
+        "claim": "successful integer commit carries no pointer"
+      }
+    ],
+    "compiler_source_limits": [
+      {
+        "id": "TC137 compiler_source_limits 001",
+        "claim": "coherent selected policy accepted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 002",
+        "claim": "invalid seed 8"
+      },
+      {
+        "id": "TC137 compiler_source_limits 003",
+        "claim": "invalid producer 0"
+      },
+      {
+        "id": "TC137 compiler_source_limits 004",
+        "claim": "invalid app 8"
+      },
+      {
+        "id": "TC137 compiler_source_limits 005",
+        "claim": "invalid service 8"
+      },
+      {
+        "id": "TC137 compiler_source_limits 006",
+        "claim": "invalid pp 65536"
+      },
+      {
+        "id": "TC137 compiler_source_limits 007",
+        "claim": "invalid page 0"
+      },
+      {
+        "id": "TC137 compiler_source_limits 008",
+        "claim": "invalid page 3"
+      },
+      {
+        "id": "TC137 compiler_source_limits 009",
+        "claim": "invalid owner 0"
+      },
+      {
+        "id": "TC137 compiler_source_limits 010",
+        "claim": "invalid work 0"
+      },
+      {
+        "id": "TC137 compiler_source_limits 011",
+        "claim": "TDSSeed exact payload admitted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 012",
+        "claim": "TDSSeed one byte excess refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 013",
+        "claim": "TDSProducer exact payload admitted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 014",
+        "claim": "TDSProducer one byte excess refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 015",
+        "claim": "TDSApplication exact payload admitted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 016",
+        "claim": "TDSApplication one byte excess refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 017",
+        "claim": "TDSService exact payload admitted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 018",
+        "claim": "TDSService one byte excess refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 019",
+        "claim": "application beyond old 64 KiB accepted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 020",
+        "claim": "service beyond old one MiB accepted"
+      },
+      {
+        "id": "TC137 compiler_source_limits 021",
+        "claim": "seed does not borrow application ceiling"
+      },
+      {
+        "id": "TC137 compiler_source_limits 022",
+        "claim": "empty source envelope can be transported"
+      },
+      {
+        "id": "TC137 compiler_source_limits 023",
+        "claim": "length plus envelope cannot wrap"
+      },
+      {
+        "id": "TC137 compiler_source_limits 024",
+        "claim": "actual length drives backing not ceiling"
+      },
+      {
+        "id": "TC137 compiler_source_limits 025",
+        "claim": "aligned envelope needs no extra page"
+      },
+      {
+        "id": "TC137 compiler_source_limits 026",
+        "claim": "one extra byte requires new page"
+      },
+      {
+        "id": "TC137 compiler_source_limits 027",
+        "claim": "mapping fits exactly"
+      },
+      {
+        "id": "TC137 compiler_source_limits 028",
+        "claim": "mapping crosses address limit"
+      },
+      {
+        "id": "TC137 compiler_source_limits 029",
+        "claim": "unaligned mapping refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 030",
+        "claim": "page rounding overflow refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 031",
+        "claim": "admitted source contains full envelope"
+      },
+      {
+        "id": "TC137 compiler_source_limits 032",
+        "claim": "all simultaneous capacities fit exact quota"
+      },
+      {
+        "id": "TC137 compiler_source_limits 033",
+        "claim": "metadata cannot be left uncharged"
+      },
+      {
+        "id": "TC137 compiler_source_limits 034",
+        "claim": "sum overflow refused"
+      },
+      {
+        "id": "TC137 compiler_source_limits 035",
+        "claim": "reservation charges existing plus new usage"
+      },
+      {
+        "id": "TC137 compiler_source_limits 036",
+        "claim": "wrong owner cannot reserve"
+      },
+      {
+        "id": "TC137 compiler_source_limits 037",
+        "claim": "quota excess leaves account unchanged"
+      },
+      {
+        "id": "TC137 compiler_source_limits 038",
+        "claim": "outstanding reservation cannot be overwritten"
+      },
+      {
+        "id": "TC137 compiler_source_limits 039",
+        "claim": "unreclaimed memory remains charged"
+      },
+      {
+        "id": "TC137 compiler_source_limits 040",
+        "claim": "release returns bytes but not work"
+      },
+      {
+        "id": "TC137 compiler_source_limits 041",
+        "claim": "double release cannot refund twice"
+      },
+      {
+        "id": "TC137 compiler_source_limits 042",
+        "claim": "work accumulates across retries"
+      },
+      {
+        "id": "TC137 compiler_source_limits 043",
+        "claim": "work exhaustion does not wrap or reset"
+      }
+    ],
+    "compiler_source_transport": [
+      {
+        "id": "TC137 compiler_source_transport 001",
+        "claim": "complete descriptor accepted"
+      },
+      {
+        "id": "TC137 compiler_source_transport 002",
+        "claim": "zero source identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 003",
+        "claim": "zero language identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 004",
+        "claim": "zero layout identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 005",
+        "claim": "zero pp identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 006",
+        "claim": "zero authority identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 007",
+        "claim": "zero toolchain identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 008",
+        "claim": "zero plan identity refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 009",
+        "claim": "missing field refuses config"
+      },
+      {
+        "id": "TC137 compiler_source_transport 010",
+        "claim": "unknown field refuses config"
+      },
+      {
+        "id": "TC137 compiler_source_transport 011",
+        "claim": "duplicate field refuses config"
+      },
+      {
+        "id": "TC137 compiler_source_transport 012",
+        "claim": "numeric overflow refuses config"
+      },
+      {
+        "id": "TC137 compiler_source_transport 013",
+        "claim": "complete exact config admitted"
+      },
+      {
+        "id": "TC137 compiler_source_transport 014",
+        "claim": "same selection through every phase"
+      },
+      {
+        "id": "TC137 compiler_source_transport 015",
+        "claim": "old 64 KiB cap at phase 1"
+      },
+      {
+        "id": "TC137 compiler_source_transport 016",
+        "claim": "old 64 KiB cap at phase 2"
+      },
+      {
+        "id": "TC137 compiler_source_transport 017",
+        "claim": "old 64 KiB cap at phase 3"
+      },
+      {
+        "id": "TC137 compiler_source_transport 018",
+        "claim": "old 64 KiB cap at phase 4"
+      },
+      {
+        "id": "TC137 compiler_source_transport 019",
+        "claim": "changed role receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 020",
+        "claim": "changed source receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 021",
+        "claim": "changed language receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 022",
+        "claim": "changed layout receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 023",
+        "claim": "changed pp receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 024",
+        "claim": "changed authority receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 025",
+        "claim": "changed n receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 026",
+        "claim": "changed toolchain receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 027",
+        "claim": "changed plan receipt refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 028",
+        "claim": "full larger source copied after exact admission"
+      },
+      {
+        "id": "TC137 compiler_source_transport 029",
+        "claim": "truncated payload refuses before copy"
+      },
+      {
+        "id": "TC137 compiler_source_transport 030",
+        "claim": "mismatched envelope refuses before copy"
+      },
+      {
+        "id": "TC137 compiler_source_transport 031",
+        "claim": "old backing refuses before copy"
+      },
+      {
+        "id": "TC137 compiler_source_transport 032",
+        "claim": "insufficient address space refuses before copy"
+      },
+      {
+        "id": "TC137 compiler_source_transport 033",
+        "claim": "consumer stale policy refuses before copy"
+      },
+      {
+        "id": "TC137 compiler_source_transport 034",
+        "claim": "successful publication requires separate execution grant"
+      },
+      {
+        "id": "TC137 compiler_source_transport 035",
+        "claim": "compile failure preserves old publication"
+      },
+      {
+        "id": "TC137 compiler_source_transport 036",
+        "claim": "output exhausted preserves old publication"
+      },
+      {
+        "id": "TC137 compiler_source_transport 037",
+        "claim": "revoked authority preserves old publication"
+      },
+      {
+        "id": "TC137 compiler_source_transport 038",
+        "claim": "empty artifact identity preserves old publication"
+      },
+      {
+        "id": "TC137 compiler_source_transport 039",
+        "claim": "changed language preserves old publication"
+      },
+      {
+        "id": "TC137 compiler_source_transport 040",
+        "claim": "changed source limit preserves old publication"
+      },
+      {
+        "id": "TC137 compiler_source_transport 041",
+        "claim": "publication generation cannot wrap"
+      },
+      {
+        "id": "TC137 compiler_source_transport 042",
+        "claim": "sealed exact cache reusable"
+      },
+      {
+        "id": "TC137 compiler_source_transport 043",
+        "claim": "unsealed cache refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 044",
+        "claim": "unverified profile refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 045",
+        "claim": "larger policy does not reuse smaller receipt"
+      },
+      {
+        "id": "TC137 compiler_source_transport 046",
+        "claim": "funded full-source copy admitted"
+      },
+      {
+        "id": "TC137 compiler_source_transport 047",
+        "claim": "reservation for a different request refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 048",
+        "claim": "unfunded copy refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 049",
+        "claim": "reservation for another owner refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 050",
+        "claim": "source backing under-accounting refused"
+      },
+      {
+        "id": "TC137 compiler_source_transport 051",
+        "claim": "usage over quota refuses copy"
+      },
+      {
+        "id": "TC137 compiler_source_transport 052",
+        "claim": "spent work over policy refuses copy"
+      }
+    ]
+  }
+}

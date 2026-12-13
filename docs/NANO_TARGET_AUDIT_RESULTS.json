@@ -1,0 +1,3700 @@
+{
+  "schema": 1,
+  "anka_revision": "8e6fc92ab93bad5f7e475e3d458678ecd67410fa",
+  "evidence_kind": "native diagnostics only",
+  "profile_sha256": "f98c544714a3862696e13cb3dc667f695a1d7a109b435c113e25d60b97ac0b9d",
+  "header_sha256": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+  "toolchain_sha256": {
+    "config/nano-target.json": "f98c544714a3862696e13cb3dc667f695a1d7a109b435c113e25d60b97ac0b9d",
+    "config/nano-target-probes.json": "f74800eb784dd2667f3bc62c886ddbdd20e59875fc56b2738b81a2aefc6a0fc7",
+    "scripts/anka_nano_target.py": "ca7e242b5c483b1492e51c5e94c5e5b55a344981d5fdcb523b97bb75e392b32b",
+    "scripts/audit-anka110-nano-target.py": "29e0711e64ef5028745e74495538f4be9fcd5553cf98985d35615a5e93725f7d",
+    "scripts/baseline-anka110-nano.py": "8b93a77408413a9cf58e214992cec4dea805f32a33729240278fc9882703c7b4",
+    "scripts/anka_preprocessing_native.py": "8cee0cf684e6143e0718ccdd454e7dc0a79d9080644d70a954f213972ea6d153",
+    "scripts/test_anka110_short_circuit.py": "97411512cf05474d074e82b0775415404d3a526bae2507cf2308ff2f5ff36dfd",
+    "scripts/test_anka110_subscript.py": "5e14bb1d3e741d7d7be55ededca305848e8a0316c968099ed5445509acba11ef",
+    "scripts/test_anka110_bootstrap_tables.py": "fb865d24db99fd4a82c3271274fa5e7e14c9e0bfa24c9ed165e88b36a6424222",
+    "scripts/test_anka110_compiler_comments.py": "5c07e128de84907717b72de65ca3d019c8a91233c6972a832ebb3933d63c7831",
+    "userspace/system/compiler/ankapp.c": "57c79342b2be8a750da23daaa22667d6e6b939d1b24a904fea339e29f2e8930c",
+    "userspace/system/compiler/ankacc2_stage3.c": "b84b8564adfe817f0d8f3a1d89df81cd414c3b3dc0ff93c3dd5ff5f72a2bb210",
+    "userspace/system/compiler/ankacc2_abi2.c": "0d384223e10b12dcee1571aac15281c7f3a450dfd04ec0ee3f924bf790f8a4aa",
+    "config/preprocessing.conf": "f47497c6c7f92515acd7a3d57fba38d9668f3125c87bc86b70946b4ee1c1b69c",
+    "config/compiler-run.conf": "00a8af2125aa048d4d224257306f9fecf93b7af30fa1ea4956ab9fedc32e0499",
+    "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+    "config/structures.conf": "c9e71ba3693d64f14a52089275b288941312f2f72e2cf2ce8b662627784304c5"
+  },
+  "native_limits": {
+    "per_unit_timeout": 60,
+    "compiler_probe_timeout": 60,
+    "output_capacity": 1048576
+  },
+  "preprocessing_policy": {
+    "source_bytes": 8388608,
+    "output_bytes": 8388608,
+    "workspace_bytes": 33554432,
+    "token_bytes": 1048576,
+    "macro_count": 4096,
+    "parameter_count": 256,
+    "include_depth": 128,
+    "conditional_depth": 256,
+    "expansion_depth": 128,
+    "work_steps": 100000000,
+    "member_count": 1024,
+    "binding_count": 16384,
+    "name_bytes": 4096,
+    "stack_bytes": 262144,
+    "virtual_bytes": 268435456,
+    "quantum": 100000,
+    "dispatch_steps": 2000000000,
+    "call_depth": 4096,
+    "trace_slice": 256
+  },
+  "compiler_probes": [
+    {
+      "id": "integer_baseline",
+      "origin": "src/nano.c:52 (reduced to a local control)",
+      "source": "int main(){int n=42;return n;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "local_structure",
+      "origin": "src/definitions.h:472 (reduced tagged linked node, existing TC135 control)",
+      "source": "struct node{char *data;struct node *next;};int main(){struct node n={\"x\",0};return n.data[0];}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "typedef",
+      "origin": "src/definitions.h:472",
+      "source": "typedef int number;int main(){number n=42;return n;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "typedef_structure",
+      "origin": "src/definitions.h:472",
+      "source": "typedef struct node{int value;} node;int main(){node n={42};return n.value;}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "enum",
+      "origin": "src/definitions.h:280",
+      "source": "enum mode{ONE,TWO};int main(){return TWO;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "const_parameter",
+      "origin": "src/utils.c:308",
+      "source": "int read(const char *p){return p[0];}int main(){return read(\"x\");}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "volatile_local",
+      "origin": "src/global.c:33 (qualifier isolated from storage)",
+      "source": "int main(){volatile int n=42;return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "unsigned_int",
+      "origin": "src/global.c:110; src/definitions.h:104",
+      "source": "int main(){unsigned int n=1;return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "short",
+      "origin": "src/definitions.h:484",
+      "source": "int main(){short n=42;return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "long",
+      "origin": "src/utils.c:117 strtol return type (library signature dependency)",
+      "source": "int main(){long n=42;return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "boolean_type",
+      "origin": "src/global.c:39 (C bool backing type)",
+      "source": "int main(){_Bool n=1;return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "multiple_declarators",
+      "origin": "src/prototypes.h:73",
+      "source": "int main(){int a=20,b=22;return a+b;}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "declaration_after_statement",
+      "origin": "src/nano.c:413",
+      "source": "int main(){int a=20;a=a+1;int b=21;return a+b;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "global_object",
+      "origin": "src/global.c:64",
+      "source": "int value=42;int main(){return value;}",
+      "expected_current_status": [
+        14,
+        14
+      ],
+      "stage3_status": 14,
+      "abi2_status": 14,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "static_local",
+      "origin": "src/nano.c:352",
+      "source": "int main(){static int n=0;n=n+1;return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "extern_object",
+      "origin": "src/prototypes.h:45",
+      "source": "extern int value;int main(){return value;}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "static_function",
+      "origin": "src/rcfile.c:1355",
+      "source": "static int helper(){return 42;}int main(){return helper();}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "function_pointer",
+      "origin": "src/definitions.h:628,643",
+      "source": "int f(){return 42;}int main(){int (*p)()=f;return p();}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "variadic_declaration",
+      "origin": "src/prototypes.h (die); src/nano.c:349",
+      "source": "int out(char *fmt,...);int main(){return out(\"x\",42);}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "void_parameter_list",
+      "origin": "src/prototypes.h and src/definitions.h:628",
+      "source": "int helper(void){return 42;}int main(){return helper();}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "for_loop",
+      "origin": "src/chars.c:306 (increments isolated)",
+      "source": "int main(){int n=0;for(int i=0;i<3;i=i+1){n=n+1;}return n;}",
+      "expected_current_status": [
+        7,
+        7
+      ],
+      "stage3_status": 7,
+      "abi2_status": 7,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "do_while",
+      "origin": "src/definitions.h:100",
+      "source": "int main(){int n=0;do{n=n+1;}while(n<3);return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "switch",
+      "origin": "src/nano.c option dispatch",
+      "source": "int main(){int n=1;switch(n){case 1:return 42;default:return 0;}}",
+      "expected_current_status": [
+        7,
+        7
+      ],
+      "stage3_status": 7,
+      "abi2_status": 7,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "break",
+      "origin": "src/nano.c option dispatch and loops",
+      "source": "int main(){while(1){break;}return 42;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "continue",
+      "origin": "src/browser.c directory loops",
+      "source": "int main(){int n=0;while(n<2){n=n+1;continue;}return n;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "ternary",
+      "origin": "src/nano.c:77",
+      "source": "int main(){int n=1;return n?42:0;}",
+      "expected_current_status": [
+        1,
+        1
+      ],
+      "stage3_status": 1,
+      "abi2_status": 1,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "compound_assignment",
+      "origin": "src/definitions.h:105",
+      "source": "int main(){int n=40;n+=2;return n;}",
+      "expected_current_status": [
+        4,
+        4
+      ],
+      "stage3_status": 4,
+      "abi2_status": 4,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "prefix_increment",
+      "origin": "src/nano.c:193",
+      "source": "int main(){int n=41;return ++n;}",
+      "expected_current_status": [
+        4,
+        4
+      ],
+      "stage3_status": 4,
+      "abi2_status": 4,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "postfix_increment",
+      "origin": "src/chars.c:306",
+      "source": "int main(){int n=41;n++;return n;}",
+      "expected_current_status": [
+        4,
+        4
+      ],
+      "stage3_status": 4,
+      "abi2_status": 4,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "integer_cast",
+      "origin": "src/definitions.h:104 (unsigned type separately probed)",
+      "source": "int main(){char c=42;return (int)c;}",
+      "expected_current_status": [
+        4,
+        4
+      ],
+      "stage3_status": 4,
+      "abi2_status": 4,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "unsigned_suffix",
+      "origin": "Integer literal extension control; no direct suffix use established in the 16 nano editor units",
+      "source": "int main(){return 42U;}",
+      "expected_current_status": [
+        4,
+        4
+      ],
+      "stage3_status": 4,
+      "abi2_status": 4,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "hex_integer",
+      "origin": "src/definitions.h:177 onward",
+      "source": "int main(){return 0x2a;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "required_c_value": 42,
+      "expected_current_raw_value": 42,
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true,
+      "raw_diagnostic_value": 42,
+      "required_c_value_matches": true
+    },
+    {
+      "id": "octal_integer",
+      "origin": "Integer literal correctness control; not claimed as a direct nano editor use",
+      "source": "int main(){return 0644;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "required_c_value": 420,
+      "expected_current_raw_value": 644,
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true,
+      "raw_diagnostic_value": 644,
+      "required_c_value_matches": false
+    },
+    {
+      "id": "pointer_difference",
+      "origin": "src/chars.c:613,624",
+      "source": "int main(){char a[4];char *p=a+3;return p-a;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "pointer_relational",
+      "origin": "src/chars.c:492",
+      "source": "int main(){char a[4];char *p=a+3;return p>a;}",
+      "expected_current_status": [
+        9,
+        9
+      ],
+      "stage3_status": 9,
+      "abi2_status": 9,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "void_pointer_conversion",
+      "origin": "src/utils.c nmalloc/nrealloc wrappers",
+      "source": "int main(){char a[4];void *v=a;char *p=v;return p==a;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "argc_argv_entry",
+      "origin": "src/nano.c main",
+      "source": "int main(int argc,char **argv){return argc;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "typedef_tagged_structure",
+      "origin": "src/definitions.h:472 (split declaration control)",
+      "source": "struct node{int value;};typedef struct node node;int main(){node n={42};return n.value;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "typedef_enum",
+      "origin": "src/definitions.h:280",
+      "source": "typedef enum {ZERO,ONE} mode;int main(){mode n=ONE;return n;}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "enum_expression",
+      "origin": "enum constant-expression extension control",
+      "source": "enum mode{ONE=1,TWO=ONE+1};int main(){return TWO;}",
+      "expected_current_status": [
+        10,
+        10
+      ],
+      "stage3_status": 10,
+      "abi2_status": 10,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "unary_not",
+      "origin": "src/browser.c conditional expressions",
+      "source": "int main(){int n=0;return !n;}",
+      "expected_current_status": [
+        1,
+        1
+      ],
+      "stage3_status": 1,
+      "abi2_status": 1,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "bitwise_complement",
+      "origin": "src/definitions.h:106",
+      "source": "int main(){return ~0;}",
+      "expected_current_status": [
+        1,
+        1
+      ],
+      "stage3_status": 1,
+      "abi2_status": 1,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "invalid_octal",
+      "origin": "integer grammar negative control",
+      "source": "int main(){return 09;}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "required_c_behavior": "reject invalid octal digit",
+      "expected_current_raw_value": 9,
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true,
+      "raw_diagnostic_value": 9,
+      "required_c_value_matches": false
+    },
+    {
+      "id": "4_fixed_arguments",
+      "origin": "src/prototypes.h:456 do_prompt (arity isolated)",
+      "source": "int f(int a0,int a1,int a2,int a3){return a0;}int main(){return f(0,1,2,3);}",
+      "expected_current_status": [
+        0,
+        0
+      ],
+      "stage3_status": 0,
+      "abi2_status": 0,
+      "matches_recorded_status": true
+    },
+    {
+      "id": "5_fixed_arguments",
+      "origin": "src/prototypes.h:456 do_prompt (arity isolated)",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4){return a0;}int main(){return f(0,1,2,3,4);}",
+      "expected_current_status": [
+        12,
+        12
+      ],
+      "stage3_status": 12,
+      "abi2_status": 12,
+      "matches_recorded_status": true
+    }
+  ],
+  "inventory": {
+    "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "source_input_sha256": {
+      "configure.ac": "bbab9bdc9b4b5b913fa14b61a74a3ec99d9dd68fdaa9d020053a81faac7941d4",
+      "config.h.in": "b0377de925a91e1c0ec3312636e0886bde4f78f33c10998a2f9715767cf507ef",
+      "src/Makefile.am": "896a1c90728a1cbc8a7a6bbd0923fea7cddeae85c0bc7be678d703c82afa53a9",
+      "lib/Makefile.am": "d8aa9284c63356fbf50f9390501bbbf0dc391acd25c153e34949da1ea8e5f4f1",
+      "m4/gnulib-comp.m4": "85671ccf997a80c4ad1f0b825141b68c1cdee11fe3ecbca28613322636f78ede"
+    },
+    "scope": "All literal include sites, including inactive/platform branches; not an active dependency graph.",
+    "configuration_slot_counts": {
+      "unresolved target/gnulib configure decision": 545,
+      "disabled by agreed build selection": 5,
+      "requested feature; dependencies still open": 21,
+      "header absent in current userspace/include": 12,
+      "header exists; current Anka signatures only": 3,
+      "pinned release identity": 8
+    },
+    "configuration_slots": {
+      "AC_APPLE_UNIVERSAL_BUILD": "unresolved target/gnulib configure decision",
+      "AVOID_ANY_THREADS": "unresolved target/gnulib configure decision",
+      "BITSIZEOF_PTRDIFF_T": "unresolved target/gnulib configure decision",
+      "BITSIZEOF_SIG_ATOMIC_T": "unresolved target/gnulib configure decision",
+      "BITSIZEOF_SIZE_T": "unresolved target/gnulib configure decision",
+      "BITSIZEOF_WCHAR_T": "unresolved target/gnulib configure decision",
+      "BITSIZEOF_WINT_T": "unresolved target/gnulib configure decision",
+      "C32RTOMB_RETVAL_BUG": "unresolved target/gnulib configure decision",
+      "CHECK_PRINTF_SAFE": "unresolved target/gnulib configure decision",
+      "C_ALLOCA": "unresolved target/gnulib configure decision",
+      "DBL_EXPBIT0_BIT": "unresolved target/gnulib configure decision",
+      "DBL_EXPBIT0_WORD": "unresolved target/gnulib configure decision",
+      "DBL_SIGNBIT_BIT": "unresolved target/gnulib configure decision",
+      "DBL_SIGNBIT_WORD": "unresolved target/gnulib configure decision",
+      "DEBUG": "disabled by agreed build selection",
+      "DIR_FD_MEMBER_NAME": "unresolved target/gnulib configure decision",
+      "DOUBLE_SLASH_IS_DISTINCT_ROOT": "unresolved target/gnulib configure decision",
+      "ENABLE_BROWSER": "requested feature; dependencies still open",
+      "ENABLE_COLOR": "requested feature; dependencies still open",
+      "ENABLE_COMMENT": "requested feature; dependencies still open",
+      "ENABLE_EXTRA": "requested feature; dependencies still open",
+      "ENABLE_FORMATTER": "requested feature; dependencies still open",
+      "ENABLE_HELP": "requested feature; dependencies still open",
+      "ENABLE_HISTORIES": "requested feature; dependencies still open",
+      "ENABLE_JUSTIFY": "requested feature; dependencies still open",
+      "ENABLE_LINENUMBERS": "requested feature; dependencies still open",
+      "ENABLE_LINTER": "requested feature; dependencies still open",
+      "ENABLE_MOUSE": "requested feature; dependencies still open",
+      "ENABLE_MULTIBUFFER": "requested feature; dependencies still open",
+      "ENABLE_NANORC": "requested feature; dependencies still open",
+      "ENABLE_NLS": "requested feature; dependencies still open",
+      "ENABLE_OPERATINGDIR": "requested feature; dependencies still open",
+      "ENABLE_SPELLER": "requested feature; dependencies still open",
+      "ENABLE_TABCOMP": "requested feature; dependencies still open",
+      "ENABLE_UTF8": "requested feature; dependencies still open",
+      "ENABLE_WORDCOMPLETION": "requested feature; dependencies still open",
+      "ENABLE_WRAPPING": "requested feature; dependencies still open",
+      "FCNTL_DUPFD_BUGGY": "unresolved target/gnulib configure decision",
+      "FLEXIBLE_ARRAY_MEMBER": "unresolved target/gnulib configure decision",
+      "FLT_EXPBIT0_BIT": "unresolved target/gnulib configure decision",
+      "FLT_EXPBIT0_WORD": "unresolved target/gnulib configure decision",
+      "FLT_SIGNBIT_BIT": "unresolved target/gnulib configure decision",
+      "FLT_SIGNBIT_WORD": "unresolved target/gnulib configure decision",
+      "FUNC_MKDIR_DOT_BUG": "unresolved target/gnulib configure decision",
+      "FUNC_REALPATH_NEARLY_WORKS": "unresolved target/gnulib configure decision",
+      "FUNC_REALPATH_WORKS": "unresolved target/gnulib configure decision",
+      "FUTIMESAT_NULL_BUG": "unresolved target/gnulib configure decision",
+      "GETTIMEOFDAY_TIMEZONE": "unresolved target/gnulib configure decision",
+      "GNULIB_CANONICALIZE_LGPL": "unresolved target/gnulib configure decision",
+      "GNULIB_CLOSE": "unresolved target/gnulib configure decision",
+      "GNULIB_FSCANF": "unresolved target/gnulib configure decision",
+      "GNULIB_FSTAT": "unresolved target/gnulib configure decision",
+      "GNULIB_FSTATAT": "unresolved target/gnulib configure decision",
+      "GNULIB_ISBLANK": "unresolved target/gnulib configure decision",
+      "GNULIB_ISSYMLINK": "unresolved target/gnulib configure decision",
+      "GNULIB_LOCALECONV": "unresolved target/gnulib configure decision",
+      "GNULIB_LOCALEDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_LOCK": "unresolved target/gnulib configure decision",
+      "GNULIB_LSTAT": "unresolved target/gnulib configure decision",
+      "GNULIB_MBRTOC32_REGULAR": "unresolved target/gnulib configure decision",
+      "GNULIB_MKSTEMPS": "unresolved target/gnulib configure decision",
+      "GNULIB_MSVC_NOTHROW": "unresolved target/gnulib configure decision",
+      "GNULIB_OPENAT": "unresolved target/gnulib configure decision",
+      "GNULIB_PRINTF_ATTRIBUTE_FLAVOR_GNU": "unresolved target/gnulib configure decision",
+      "GNULIB_SCANF": "unresolved target/gnulib configure decision",
+      "GNULIB_SNPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_STAT": "unresolved target/gnulib configure decision",
+      "GNULIB_STRERROR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEMPNAME": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_BTOC32": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_BTOWC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISALNUM": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISALPHA": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISBLANK": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISCNTRL": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISDIGIT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISGRAPH": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISLOWER": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISPRINT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISPUNCT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISSPACE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISUPPER": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32ISXDIGIT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32RTOMB": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32TOLOWER": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32TOUPPER": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32WIDTH": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32_APPLY_TYPE_TEST": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_C32_GET_TYPE_TEST": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_CANONICALIZE_FILE_NAME": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_CHDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_CLOEXEC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_CLOSE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_CLOSEDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_DIRFD": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_DUP2": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FCHDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FCNTL": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FGETC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FGETS": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FNMATCH": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FPUTC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FPUTS": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FREAD": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FREE_POSIX": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FREXP": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FREXPL": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FSCANF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FSTAT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FSTATAT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FUTIMENS": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_FWRITE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETCHAR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETCWD": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETDELIM": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETDTABLESIZE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETLINE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETLOGIN_R": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETOPT_POSIX": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETPROGNAME": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETRANDOM": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GETTIMEOFDAY": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_GLOB": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_ISWBLANK": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_ISWCTYPE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_ISWDIGIT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_ISWPUNCT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_ISWXDIGIT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_LOCALECONV": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_LSTAT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MALLOC_GNU": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MALLOC_POSIX": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBRTOC32": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBRTOWC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBSINIT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBSNLEN": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBSRTOC32S": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBSRTOWCS": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBSZERO": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MBTOWC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MEMCHR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MEMEQ": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MEMPCPY": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MEMRCHR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MKDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_MKSTEMPS": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_NL_LANGINFO": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_OPEN": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_OPENAT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_OPENDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_PRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_PTHREAD_ONCE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_PTHREAD_SIGMASK": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_PUTC": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_PUTCHAR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_PUTS": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_RAISE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_RAWMEMCHR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_READDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_READLINK": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_REALLOC_POSIX": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_REALPATH": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_REWINDDIR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_SCANF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_SETLOCALE_NULL": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_SIGACTION": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_SIGNBIT_NO_CXX": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_SIGPROCMASK": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_SNPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STAT": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STRCASESTR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STRDUP": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STREQ": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STRERROR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STRNCPY": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STRNLEN": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_STRNUL": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_UTIME": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_VFPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_VPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_VSNPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_VSNZPRINTF": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_WCRTOMB": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_WCTYPE": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_WCWIDTH": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_WMEMCHR": "unresolved target/gnulib configure decision",
+      "GNULIB_TEST_WMEMPCPY": "unresolved target/gnulib configure decision",
+      "HAVE_ALLOCA": "unresolved target/gnulib configure decision",
+      "HAVE_ALLOCA_H": "unresolved target/gnulib configure decision",
+      "HAVE_BCRYPT_H": "unresolved target/gnulib configure decision",
+      "HAVE_BP_SYM_H": "unresolved target/gnulib configure decision",
+      "HAVE_BTOWC": "unresolved target/gnulib configure decision",
+      "HAVE_CANONICALIZE_FILE_NAME": "unresolved target/gnulib configure decision",
+      "HAVE_CFLOCALECOPYCURRENT": "unresolved target/gnulib configure decision",
+      "HAVE_CFLOCALECOPYPREFERREDLANGUAGES": "unresolved target/gnulib configure decision",
+      "HAVE_CFPREFERENCESCOPYAPPVALUE": "unresolved target/gnulib configure decision",
+      "HAVE_CHMOD": "unresolved target/gnulib configure decision",
+      "HAVE_CHOWN": "unresolved target/gnulib configure decision",
+      "HAVE_CLOCK_GETRES": "unresolved target/gnulib configure decision",
+      "HAVE_CLOCK_GETTIME": "unresolved target/gnulib configure decision",
+      "HAVE_CLOCK_SETTIME": "unresolved target/gnulib configure decision",
+      "HAVE_CLOSEDIR": "unresolved target/gnulib configure decision",
+      "HAVE_COPYSIGNF_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_COPYSIGNL_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_COPYSIGN_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_CRTDEFS_H": "unresolved target/gnulib configure decision",
+      "HAVE_CURSES_H": "header absent in current userspace/include",
+      "HAVE_C_BOOL": "unresolved target/gnulib configure decision",
+      "HAVE_C_STATIC_ASSERT": "unresolved target/gnulib configure decision",
+      "HAVE_C_VARARRAYS": "unresolved target/gnulib configure decision",
+      "HAVE_DCGETTEXT": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_ALARM": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_COPYSIGN": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_COPYSIGNF": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_COPYSIGNL": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_DIRFD": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_ECVT": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_EXECVPE": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_FCHDIR": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_FCLOSEALL": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_FCVT": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GCVT": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETC_UNLOCKED": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETDELIM": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETDTABLESIZE": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETLINE": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETLOGIN": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETLOGIN_R": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_GETW": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_ISBLANK": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_ISWBLANK": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_MBRTOWC": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_MBSINIT": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_MBSRTOWCS": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_MEMEQ": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_MEMRCHR": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_PROGRAM_INVOCATION_NAME": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_PROGRAM_INVOCATION_SHORT_NAME": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_PUTW": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_SNPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_STRDUP": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_STREQ": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_STRERROR_R": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_STRNCASECMP": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_STRNLEN": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_TOWLOWER": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_VSNPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_WCRTOMB": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_WCSDUP": "unresolved target/gnulib configure decision",
+      "HAVE_DECL_WCWIDTH": "unresolved target/gnulib configure decision",
+      "HAVE_DECL__SNPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_DECL___ARGV": "unresolved target/gnulib configure decision",
+      "HAVE_DEFINE_KEY": "unresolved target/gnulib configure decision",
+      "HAVE_DIRENT_H": "header absent in current userspace/include",
+      "HAVE_DIRFD": "unresolved target/gnulib configure decision",
+      "HAVE_ERROR": "unresolved target/gnulib configure decision",
+      "HAVE_ERROR_H": "unresolved target/gnulib configure decision",
+      "HAVE_FACCESSAT": "unresolved target/gnulib configure decision",
+      "HAVE_FCHDIR": "unresolved target/gnulib configure decision",
+      "HAVE_FCHMOD": "unresolved target/gnulib configure decision",
+      "HAVE_FCHOWN": "unresolved target/gnulib configure decision",
+      "HAVE_FCNTL": "unresolved target/gnulib configure decision",
+      "HAVE_FEATURES_H": "unresolved target/gnulib configure decision",
+      "HAVE_FLOCKFILE": "unresolved target/gnulib configure decision",
+      "HAVE_FNMATCH": "unresolved target/gnulib configure decision",
+      "HAVE_FNMATCH_H": "unresolved target/gnulib configure decision",
+      "HAVE_FORK": "unresolved target/gnulib configure decision",
+      "HAVE_FREE_POSIX": "unresolved target/gnulib configure decision",
+      "HAVE_FREXPL_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_FREXP_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_FSTATAT": "unresolved target/gnulib configure decision",
+      "HAVE_FSYNC": "unresolved target/gnulib configure decision",
+      "HAVE_FUNLOCKFILE": "unresolved target/gnulib configure decision",
+      "HAVE_FUTIMENS": "unresolved target/gnulib configure decision",
+      "HAVE_FUTIMES": "unresolved target/gnulib configure decision",
+      "HAVE_FUTIMESAT": "unresolved target/gnulib configure decision",
+      "HAVE_GETCWD": "unresolved target/gnulib configure decision",
+      "HAVE_GETDELIM": "unresolved target/gnulib configure decision",
+      "HAVE_GETDTABLESIZE": "unresolved target/gnulib configure decision",
+      "HAVE_GETEUID": "unresolved target/gnulib configure decision",
+      "HAVE_GETEXECNAME": "unresolved target/gnulib configure decision",
+      "HAVE_GETLINE": "unresolved target/gnulib configure decision",
+      "HAVE_GETLOGIN_R": "unresolved target/gnulib configure decision",
+      "HAVE_GETOPT_H": "unresolved target/gnulib configure decision",
+      "HAVE_GETOPT_LONG_ONLY": "unresolved target/gnulib configure decision",
+      "HAVE_GETPROGNAME": "unresolved target/gnulib configure decision",
+      "HAVE_GETPWNAM_R": "unresolved target/gnulib configure decision",
+      "HAVE_GETRANDOM": "unresolved target/gnulib configure decision",
+      "HAVE_GETTEXT": "unresolved target/gnulib configure decision",
+      "HAVE_GETTIMEOFDAY": "unresolved target/gnulib configure decision",
+      "HAVE_GLOB": "unresolved target/gnulib configure decision",
+      "HAVE_GLOB_H": "unresolved target/gnulib configure decision",
+      "HAVE_GLOB_PATTERN_P": "unresolved target/gnulib configure decision",
+      "HAVE_ICONV": "unresolved target/gnulib configure decision",
+      "HAVE_INLINE": "unresolved target/gnulib configure decision",
+      "HAVE_INTMAX_T": "unresolved target/gnulib configure decision",
+      "HAVE_INTTYPES_H": "unresolved target/gnulib configure decision",
+      "HAVE_INTTYPES_H_WITH_UINTMAX": "unresolved target/gnulib configure decision",
+      "HAVE_ISBLANK": "unresolved target/gnulib configure decision",
+      "HAVE_ISNAND_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_ISNANF_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_ISNANL_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_ISWALNUM": "unresolved target/gnulib configure decision",
+      "HAVE_ISWALPHA": "unresolved target/gnulib configure decision",
+      "HAVE_ISWBLANK": "unresolved target/gnulib configure decision",
+      "HAVE_ISWCNTRL": "unresolved target/gnulib configure decision",
+      "HAVE_ISWCTYPE": "unresolved target/gnulib configure decision",
+      "HAVE_ISWPUNCT": "unresolved target/gnulib configure decision",
+      "HAVE_KEY_DEFINED": "unresolved target/gnulib configure decision",
+      "HAVE_LANGINFO_CODESET": "unresolved target/gnulib configure decision",
+      "HAVE_LANGINFO_H": "unresolved target/gnulib configure decision",
+      "HAVE_LDEXPL_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_LDEXP_IN_LIBC": "unresolved target/gnulib configure decision",
+      "HAVE_LIBINTL_H": "header absent in current userspace/include",
+      "HAVE_LIBMAGIC": "disabled by agreed build selection",
+      "HAVE_LIBZ": "disabled by agreed build selection",
+      "HAVE_LIB_BCRYPT": "unresolved target/gnulib configure decision",
+      "HAVE_LIMITS_H": "header absent in current userspace/include",
+      "HAVE_LONG_LONG_INT": "unresolved target/gnulib configure decision",
+      "HAVE_LSTAT": "unresolved target/gnulib configure decision",
+      "HAVE_LUTIMENS": "unresolved target/gnulib configure decision",
+      "HAVE_LUTIMES": "unresolved target/gnulib configure decision",
+      "HAVE_MAGIC_H": "disabled by agreed build selection",
+      "HAVE_MALLOC_0_NONNULL": "unresolved target/gnulib configure decision",
+      "HAVE_MALLOC_H": "unresolved target/gnulib configure decision",
+      "HAVE_MALLOC_POSIX": "unresolved target/gnulib configure decision",
+      "HAVE_MALLOC_PTRDIFF": "unresolved target/gnulib configure decision",
+      "HAVE_MATH_H": "unresolved target/gnulib configure decision",
+      "HAVE_MBRTOWC": "unresolved target/gnulib configure decision",
+      "HAVE_MBSINIT": "unresolved target/gnulib configure decision",
+      "HAVE_MBSRTOWCS": "unresolved target/gnulib configure decision",
+      "HAVE_MBSTATE_T": "unresolved target/gnulib configure decision",
+      "HAVE_MBSTOWCS": "unresolved target/gnulib configure decision",
+      "HAVE_MBTOWC": "unresolved target/gnulib configure decision",
+      "HAVE_MEMPCPY": "unresolved target/gnulib configure decision",
+      "HAVE_MEMRCHR": "unresolved target/gnulib configure decision",
+      "HAVE_MINIX_CONFIG_H": "unresolved target/gnulib configure decision",
+      "HAVE_MINMAX_IN_LIMITS_H": "unresolved target/gnulib configure decision",
+      "HAVE_MINMAX_IN_SYS_PARAM_H": "unresolved target/gnulib configure decision",
+      "HAVE_MKSTEMPS": "unresolved target/gnulib configure decision",
+      "HAVE_MPROTECT": "unresolved target/gnulib configure decision",
+      "HAVE_MSVC_INVALID_PARAMETER_HANDLER": "unresolved target/gnulib configure decision",
+      "HAVE_NCURSES_H": "header absent in current userspace/include",
+      "HAVE_NL_LANGINFO": "unresolved target/gnulib configure decision",
+      "HAVE_OPENAT": "unresolved target/gnulib configure decision",
+      "HAVE_OPENDIR": "unresolved target/gnulib configure decision",
+      "HAVE_PIPE": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_API": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_H": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_MUTEX_RECURSIVE": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_RWLOCK": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_RWLOCK_RDLOCK_PREFER_WRITER": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_SIGMASK": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_SPINLOCK_T": "unresolved target/gnulib configure decision",
+      "HAVE_PTHREAD_T": "unresolved target/gnulib configure decision",
+      "HAVE_PWD_H": "header absent in current userspace/include",
+      "HAVE_RAISE": "unresolved target/gnulib configure decision",
+      "HAVE_RAWMEMCHR": "unresolved target/gnulib configure decision",
+      "HAVE_READDIR": "unresolved target/gnulib configure decision",
+      "HAVE_READLINK": "unresolved target/gnulib configure decision",
+      "HAVE_REALLOC_0_NONNULL": "unresolved target/gnulib configure decision",
+      "HAVE_REALLOC_POSIX": "unresolved target/gnulib configure decision",
+      "HAVE_REALPATH": "unresolved target/gnulib configure decision",
+      "HAVE_REWINDDIR": "unresolved target/gnulib configure decision",
+      "HAVE_SAME_LONG_DOUBLE_AS_DOUBLE": "unresolved target/gnulib configure decision",
+      "HAVE_SCHED_H": "unresolved target/gnulib configure decision",
+      "HAVE_SDKDDKVER_H": "unresolved target/gnulib configure decision",
+      "HAVE_SETDTABLESIZE": "unresolved target/gnulib configure decision",
+      "HAVE_SET_ESCDELAY": "unresolved target/gnulib configure decision",
+      "HAVE_SIGACTION": "unresolved target/gnulib configure decision",
+      "HAVE_SIGALTSTACK": "unresolved target/gnulib configure decision",
+      "HAVE_SIGINFO_T": "unresolved target/gnulib configure decision",
+      "HAVE_SIGINTERRUPT": "unresolved target/gnulib configure decision",
+      "HAVE_SIGNED_SIG_ATOMIC_T": "unresolved target/gnulib configure decision",
+      "HAVE_SIGNED_WCHAR_T": "unresolved target/gnulib configure decision",
+      "HAVE_SIGNED_WINT_T": "unresolved target/gnulib configure decision",
+      "HAVE_SIGPROCMASK": "unresolved target/gnulib configure decision",
+      "HAVE_SIGSET_T": "unresolved target/gnulib configure decision",
+      "HAVE_SNPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_SNPRINTF_RETVAL_C99": "unresolved target/gnulib configure decision",
+      "HAVE_SNPRINTF_TRUNCATION_C99": "unresolved target/gnulib configure decision",
+      "HAVE_STDBOOL_H": "unresolved target/gnulib configure decision",
+      "HAVE_STDCKDINT_H": "unresolved target/gnulib configure decision",
+      "HAVE_STDCOUNTOF_H": "unresolved target/gnulib configure decision",
+      "HAVE_STDINT_H": "header absent in current userspace/include",
+      "HAVE_STDINT_H_WITH_UINTMAX": "unresolved target/gnulib configure decision",
+      "HAVE_STDIO_H": "unresolved target/gnulib configure decision",
+      "HAVE_STDLIB_H": "header exists; current Anka signatures only",
+      "HAVE_STRCASECMP": "unresolved target/gnulib configure decision",
+      "HAVE_STRCASESTR": "unresolved target/gnulib configure decision",
+      "HAVE_STRERROR_R": "unresolved target/gnulib configure decision",
+      "HAVE_STRINGS_H": "header exists; current Anka signatures only",
+      "HAVE_STRING_H": "header exists; current Anka signatures only",
+      "HAVE_STRNCASECMP": "unresolved target/gnulib configure decision",
+      "HAVE_STRNLEN": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_DIRENT_D_TYPE": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_LCONV_DECIMAL_POINT": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_LCONV_INT_P_CS_PRECEDES": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_SIGACTION_SA_SIGACTION": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_ATIMENSEC": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_ATIMESPEC_TV_NSEC": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_ATIM_ST__TIM_TV_NSEC": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_ATIM_TV_NSEC": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_BIRTHTIMENSEC": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_BIRTHTIMESPEC_TV_NSEC": "unresolved target/gnulib configure decision",
+      "HAVE_STRUCT_STAT_ST_BIRTHTIM_TV_NSEC": "unresolved target/gnulib configure decision",
+      "HAVE_SYMLINK": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_BITYPES_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_INTTYPES_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_MMAN_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_PARAM_H": "header absent in current userspace/include",
+      "HAVE_SYS_PROCESS_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_RANDOM_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_SOCKET_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_STAT_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_TIME_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_TYPES_H": "unresolved target/gnulib configure decision",
+      "HAVE_SYS_WAIT_H": "unresolved target/gnulib configure decision",
+      "HAVE_TERMIOS_H": "header absent in current userspace/include",
+      "HAVE_TERM_H": "header absent in current userspace/include",
+      "HAVE_THRD_CREATE": "unresolved target/gnulib configure decision",
+      "HAVE_THREADS_H": "unresolved target/gnulib configure decision",
+      "HAVE_TIMESPEC_GET": "unresolved target/gnulib configure decision",
+      "HAVE_TOWLOWER": "unresolved target/gnulib configure decision",
+      "HAVE_UCHAR_H": "unresolved target/gnulib configure decision",
+      "HAVE_UNISTD_H": "unresolved target/gnulib configure decision",
+      "HAVE_UNISTRING_WOE32DLL_H": "unresolved target/gnulib configure decision",
+      "HAVE_UNSIGNED_LONG_LONG_INT": "unresolved target/gnulib configure decision",
+      "HAVE_USE_DEFAULT_COLORS": "unresolved target/gnulib configure decision",
+      "HAVE_UTIME": "unresolved target/gnulib configure decision",
+      "HAVE_UTIMENS": "unresolved target/gnulib configure decision",
+      "HAVE_UTIMENSAT": "unresolved target/gnulib configure decision",
+      "HAVE_UTIME_H": "unresolved target/gnulib configure decision",
+      "HAVE_VAR___PROGNAME": "unresolved target/gnulib configure decision",
+      "HAVE_VASNPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_VASPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_VISIBILITY": "unresolved target/gnulib configure decision",
+      "HAVE_VSNPRINTF": "unresolved target/gnulib configure decision",
+      "HAVE_WAIT": "unresolved target/gnulib configure decision",
+      "HAVE_WAITPID": "unresolved target/gnulib configure decision",
+      "HAVE_WCHAR_H": "header absent in current userspace/include",
+      "HAVE_WCRTOMB": "unresolved target/gnulib configure decision",
+      "HAVE_WCSLEN": "unresolved target/gnulib configure decision",
+      "HAVE_WCTOMB": "unresolved target/gnulib configure decision",
+      "HAVE_WCTYPE_H": "header absent in current userspace/include",
+      "HAVE_WCWIDTH": "unresolved target/gnulib configure decision",
+      "HAVE_WEAK_SYMBOLS": "unresolved target/gnulib configure decision",
+      "HAVE_WINDOWS_LOCALE_T": "unresolved target/gnulib configure decision",
+      "HAVE_WINSOCK2_H": "unresolved target/gnulib configure decision",
+      "HAVE_WINT_T": "unresolved target/gnulib configure decision",
+      "HAVE_WMEMPCPY": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_C32RTOMB": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_FSTATAT_ZERO_FLAG": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_MBRTOC32": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_O_DIRECTORY": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_O_NOATIME": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_O_NOFOLLOW": "unresolved target/gnulib configure decision",
+      "HAVE_WORKING_UTIMES": "unresolved target/gnulib configure decision",
+      "HAVE_XLOCALE_H": "unresolved target/gnulib configure decision",
+      "HAVE_ZLIB_H": "unresolved target/gnulib configure decision",
+      "HAVE__SET_INVALID_PARAMETER_HANDLER": "unresolved target/gnulib configure decision",
+      "HAVE___BUILTIN_EXPECT": "unresolved target/gnulib configure decision",
+      "HAVE___FSETERR": "unresolved target/gnulib configure decision",
+      "HAVE___HEADER_INLINE": "unresolved target/gnulib configure decision",
+      "HAVE___INLINE": "unresolved target/gnulib configure decision",
+      "LDBL_EXPBIT0_BIT": "unresolved target/gnulib configure decision",
+      "LDBL_EXPBIT0_WORD": "unresolved target/gnulib configure decision",
+      "LDBL_SIGNBIT_BIT": "unresolved target/gnulib configure decision",
+      "LDBL_SIGNBIT_WORD": "unresolved target/gnulib configure decision",
+      "LSTAT_FOLLOWS_SLASHED_SYMLINK": "unresolved target/gnulib configure decision",
+      "MAP_ANONYMOUS": "unresolved target/gnulib configure decision",
+      "MBRTOC32_EMPTY_INPUT_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOC32_IN_C_LOCALE_MAYBE_EILSEQ": "unresolved target/gnulib configure decision",
+      "MBRTOC32_IN_C_LOCALE_MAYBE_LIKE_ISO_8859": "unresolved target/gnulib configure decision",
+      "MBRTOC32_MULTIBYTE_LOCALE_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOWC_EMPTY_INPUT_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOWC_INVALID_UTF8_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOWC_IN_C_LOCALE_MAYBE_EILSEQ": "unresolved target/gnulib configure decision",
+      "MBRTOWC_NULL_ARG1_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOWC_NUL_RETVAL_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOWC_RETVAL_BUG": "unresolved target/gnulib configure decision",
+      "MBRTOWC_STORES_INCOMPLETE_BUG": "unresolved target/gnulib configure decision",
+      "MUSL_LIBC": "unresolved target/gnulib configure decision",
+      "NANO_REG_EXTENDED": "unresolved target/gnulib configure decision",
+      "NANO_TINY": "disabled by agreed build selection",
+      "NDEBUG": "requested feature; dependencies still open",
+      "NEED_PRINTF_DIRECTIVE_A": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_DIRECTIVE_B": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_DIRECTIVE_F": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_DIRECTIVE_LC": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_DIRECTIVE_LS": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_DOUBLE": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_ENOMEM": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_FLAG_ALT_PRECISION_ZERO": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_FLAG_GROUPING": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_FLAG_GROUPING_INT": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_FLAG_LEFTADJUST": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_FLAG_ZERO": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_INFINITE_DOUBLE": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_INFINITE_LONG_DOUBLE": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_LONG_DOUBLE": "unresolved target/gnulib configure decision",
+      "NEED_PRINTF_UNBOUNDED_PRECISION": "unresolved target/gnulib configure decision",
+      "NEED_SANITIZED_REALLOC": "unresolved target/gnulib configure decision",
+      "NEED_XOPEN_SOURCE_EXTENDED": "unresolved target/gnulib configure decision",
+      "NL_LANGINFO_MTSAFE": "unresolved target/gnulib configure decision",
+      "OPEN_TRAILING_SLASH_BUG": "unresolved target/gnulib configure decision",
+      "PACKAGE": "pinned release identity",
+      "PACKAGE_BUGREPORT": "pinned release identity",
+      "PACKAGE_NAME": "pinned release identity",
+      "PACKAGE_STRING": "pinned release identity",
+      "PACKAGE_TARNAME": "pinned release identity",
+      "PACKAGE_URL": "pinned release identity",
+      "PACKAGE_VERSION": "pinned release identity",
+      "PKGDATADIR": "unresolved target/gnulib configure decision",
+      "PROMOTED_MODE_T": "unresolved target/gnulib configure decision",
+      "PTHREAD_IN_USE_DETECTION_HARD": "unresolved target/gnulib configure decision",
+      "PTHREAD_SIGMASK_FAILS_WITH_ERRNO": "unresolved target/gnulib configure decision",
+      "PTHREAD_SIGMASK_INEFFECTIVE": "unresolved target/gnulib configure decision",
+      "PTHREAD_SIGMASK_NOT_IN_LIBC": "unresolved target/gnulib configure decision",
+      "PTRDIFF_T_SUFFIX": "unresolved target/gnulib configure decision",
+      "RCFILE_NAME": "unresolved target/gnulib configure decision",
+      "READLINK_TRAILING_SLASH_BUG": "unresolved target/gnulib configure decision",
+      "READLINK_TRUNCATE_BUG": "unresolved target/gnulib configure decision",
+      "REPLACE_FCHDIR": "unresolved target/gnulib configure decision",
+      "REPLACE_FUNC_STAT_FILE": "unresolved target/gnulib configure decision",
+      "REPLACE_FUNC_UTIME_FILE": "unresolved target/gnulib configure decision",
+      "REPLACE_NL_LANGINFO": "unresolved target/gnulib configure decision",
+      "REPLACE_OPEN_DIRECTORY": "unresolved target/gnulib configure decision",
+      "REPLACE_STRERROR_0": "unresolved target/gnulib configure decision",
+      "REPLACE_VASNPRINTF": "unresolved target/gnulib configure decision",
+      "SETLOCALE_NULL_ALL_MTSAFE": "unresolved target/gnulib configure decision",
+      "SETLOCALE_NULL_ONE_MTSAFE": "unresolved target/gnulib configure decision",
+      "SIG_ATOMIC_T_SUFFIX": "unresolved target/gnulib configure decision",
+      "SIZE_T_SUFFIX": "unresolved target/gnulib configure decision",
+      "STACK_DIRECTION": "unresolved target/gnulib configure decision",
+      "STAT_MACROS_BROKEN": "unresolved target/gnulib configure decision",
+      "STDC_HEADERS": "unresolved target/gnulib configure decision",
+      "STRERROR_R_CHAR_P": "unresolved target/gnulib configure decision",
+      "TYPEOF_STRUCT_STAT_ST_ATIM_IS_STRUCT_TIMESPEC": "unresolved target/gnulib configure decision",
+      "USE_ISOC_AND_POSIX_THREADS": "unresolved target/gnulib configure decision",
+      "USE_ISOC_THREADS": "unresolved target/gnulib configure decision",
+      "USE_POSIX_THREADS": "unresolved target/gnulib configure decision",
+      "USE_POSIX_THREADS_FROM_LIBC": "unresolved target/gnulib configure decision",
+      "USE_POSIX_THREADS_WEAK": "unresolved target/gnulib configure decision",
+      "USE_WINDOWS_THREADS": "unresolved target/gnulib configure decision",
+      "VERSION": "pinned release identity",
+      "WCHAR_T_SUFFIX": "unresolved target/gnulib configure decision",
+      "WCRTOMB_C_LOCALE_BUG": "unresolved target/gnulib configure decision",
+      "WCRTOMB_RETVAL_BUG": "unresolved target/gnulib configure decision",
+      "WINT_T_SUFFIX": "unresolved target/gnulib configure decision",
+      "_FILE_OFFSET_BITS": "unresolved target/gnulib configure decision",
+      "_ISOC11_SOURCE": "unresolved target/gnulib configure decision",
+      "_LARGE_FILES": "unresolved target/gnulib configure decision",
+      "_LCONV_C99": "unresolved target/gnulib configure decision",
+      "_LINUX_SOURCE_COMPAT": "unresolved target/gnulib configure decision",
+      "_REGEX_INCLUDE_LIMITS_H": "unresolved target/gnulib configure decision",
+      "_REGEX_LARGE_OFFSETS": "unresolved target/gnulib configure decision",
+      "_TIME_BITS": "unresolved target/gnulib configure decision",
+      "_USE_STD_STAT": "unresolved target/gnulib configure decision",
+      "__GETOPT_PREFIX": "unresolved target/gnulib configure decision",
+      "__MINGW_USE_VC2005_COMPAT": "unresolved target/gnulib configure decision",
+      "__STDC_CONSTANT_MACROS": "unresolved target/gnulib configure decision",
+      "__STDC_LIMIT_MACROS": "unresolved target/gnulib configure decision",
+      "__STDC_NO_VLA__": "unresolved target/gnulib configure decision",
+      "gid_t": "unresolved target/gnulib configure decision",
+      "inline": "unresolved target/gnulib configure decision",
+      "intmax_t": "unresolved target/gnulib configure decision",
+      "mbstate_t": "unresolved target/gnulib configure decision",
+      "mode_t": "unresolved target/gnulib configure decision",
+      "nlink_t": "unresolved target/gnulib configure decision",
+      "pid_t": "unresolved target/gnulib configure decision",
+      "ptrdiff_t": "unresolved target/gnulib configure decision",
+      "re_comp": "unresolved target/gnulib configure decision",
+      "re_compile_fastmap": "unresolved target/gnulib configure decision",
+      "re_compile_pattern": "unresolved target/gnulib configure decision",
+      "re_exec": "unresolved target/gnulib configure decision",
+      "re_match": "unresolved target/gnulib configure decision",
+      "re_match_2": "unresolved target/gnulib configure decision",
+      "re_search": "unresolved target/gnulib configure decision",
+      "re_search_2": "unresolved target/gnulib configure decision",
+      "re_set_registers": "unresolved target/gnulib configure decision",
+      "re_set_syntax": "unresolved target/gnulib configure decision",
+      "re_syntax_options": "unresolved target/gnulib configure decision",
+      "regcomp": "unresolved target/gnulib configure decision",
+      "regerror": "unresolved target/gnulib configure decision",
+      "regexec": "unresolved target/gnulib configure decision",
+      "regfree": "unresolved target/gnulib configure decision",
+      "restrict": "unresolved target/gnulib configure decision",
+      "size_t": "unresolved target/gnulib configure decision",
+      "ssize_t": "unresolved target/gnulib configure decision",
+      "uid_t": "unresolved target/gnulib configure decision",
+      "va_copy": "unresolved target/gnulib configure decision"
+    },
+    "include_sites": [
+      {
+        "file": "src/browser.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/browser.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/browser.c",
+        "line": 27,
+        "delimiter": "<",
+        "header": "stdint.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/browser.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/browser.c",
+        "line": 29,
+        "delimiter": "<",
+        "header": "unistd.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/chars.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/chars.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "ctype.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/chars.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/chars.c",
+        "line": 27,
+        "delimiter": "<",
+        "header": "wchar.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/chars.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "wctype.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/color.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/color.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/color.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "magic.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/color.c",
+        "line": 30,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/color.c",
+        "line": 300,
+        "delimiter": "<",
+        "header": "time.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/cut.c",
+        "line": 23,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/cut.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 23,
+        "delimiter": "<",
+        "header": "config.h",
+        "status": "partial generated diagnostic configuration"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 38,
+        "delimiter": "<",
+        "header": "floss.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 50,
+        "delimiter": "<",
+        "header": "limits.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 59,
+        "delimiter": "<",
+        "header": "sys/param.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 62,
+        "delimiter": "<",
+        "header": "dirent.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 63,
+        "delimiter": "<",
+        "header": "regex.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 64,
+        "delimiter": "<",
+        "header": "signal.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 65,
+        "delimiter": "<",
+        "header": "stdlib.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 66,
+        "delimiter": "<",
+        "header": "sys/stat.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 69,
+        "delimiter": "<",
+        "header": "ncurses.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 71,
+        "delimiter": "<",
+        "header": "curses.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/definitions.h",
+        "line": 77,
+        "delimiter": "<",
+        "header": "libintl.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/files.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/files.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/files.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "fcntl.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/files.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "libgen.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/files.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "pwd.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/files.c",
+        "line": 30,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/files.c",
+        "line": 31,
+        "delimiter": "<",
+        "header": "unistd.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/files.c",
+        "line": 32,
+        "delimiter": "<",
+        "header": "sys/wait.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/global.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/global.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "ctype.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/global.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/global.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "strings.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/global.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "term.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/help.c",
+        "line": 23,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/help.c",
+        "line": 27,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/help.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/history.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/history.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/history.c",
+        "line": 27,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/move.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/move.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 23,
+        "delimiter": "\"",
+        "header": "revision.h",
+        "status": "empty release-tarball generated header"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "ctype.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 27,
+        "delimiter": "<",
+        "header": "fcntl.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "getopt.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 30,
+        "delimiter": "<",
+        "header": "sys/ioctl.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 33,
+        "delimiter": "<",
+        "header": "langinfo.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 35,
+        "delimiter": "<",
+        "header": "locale.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 36,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 38,
+        "delimiter": "<",
+        "header": "termios.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 40,
+        "delimiter": "<",
+        "header": "unistd.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/nano.c",
+        "line": 42,
+        "delimiter": "<",
+        "header": "sys/vt.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/prompt.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/prompt.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/prototypes.h",
+        "line": 21,
+        "delimiter": "\"",
+        "header": "definitions.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/rcfile.c",
+        "line": 24,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/rcfile.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "ctype.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/rcfile.c",
+        "line": 29,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/rcfile.c",
+        "line": 30,
+        "delimiter": "<",
+        "header": "glob.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/rcfile.c",
+        "line": 31,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/rcfile.c",
+        "line": 32,
+        "delimiter": "<",
+        "header": "unistd.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/search.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/search.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/search.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "time.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/search.c",
+        "line": 429,
+        "delimiter": "<",
+        "header": "time.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/text.c",
+        "line": 26,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/text.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/text.c",
+        "line": 29,
+        "delimiter": "<",
+        "header": "fcntl.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/text.c",
+        "line": 30,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/text.c",
+        "line": 31,
+        "delimiter": "<",
+        "header": "time.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/text.c",
+        "line": 32,
+        "delimiter": "<",
+        "header": "unistd.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/text.c",
+        "line": 33,
+        "delimiter": "<",
+        "header": "sys/wait.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/utils.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/utils.c",
+        "line": 24,
+        "delimiter": "<",
+        "header": "errno.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/utils.c",
+        "line": 26,
+        "delimiter": "<",
+        "header": "pwd.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/utils.c",
+        "line": 28,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/utils.c",
+        "line": 29,
+        "delimiter": "<",
+        "header": "unistd.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 22,
+        "delimiter": "\"",
+        "header": "prototypes.h",
+        "status": "pinned nano source header"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 23,
+        "delimiter": "\"",
+        "header": "revision.h",
+        "status": "empty release-tarball generated header"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 25,
+        "delimiter": "<",
+        "header": "ctype.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 27,
+        "delimiter": "<",
+        "header": "sys/ioctl.h",
+        "status": "not supplied by current Anka headers or direct bundled header/template"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 29,
+        "delimiter": "<",
+        "header": "string.h",
+        "status": "current Anka header; complete nano API conformance unproved"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 31,
+        "delimiter": "<",
+        "header": "wchar.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      },
+      {
+        "file": "src/winio.c",
+        "line": 3404,
+        "delimiter": "<",
+        "header": "time.h",
+        "status": "bundled gnulib source/template; target selection/generation required"
+      }
+    ],
+    "gnulib_imports": [
+      "canonicalize-lgpl",
+      "futimens",
+      "getdelim",
+      "getline",
+      "getopt-gnu",
+      "glob",
+      "isblank",
+      "iswblank",
+      "lstat",
+      "mkstemps",
+      "nl_langinfo",
+      "regex",
+      "rewinddir",
+      "sigaction",
+      "snprintf-posix",
+      "stdarg-h",
+      "strcase",
+      "strcasestr-simple",
+      "strnlen",
+      "sys_wait",
+      "vsnprintf-posix",
+      "wchar-h",
+      "wctype-h",
+      "wcwidth",
+      "windows-stat-timespec"
+    ],
+    "gnulib_object_selection": "unresolved; all lib C files are not automatically required",
+    "source_bytes": {
+      "src/browser.c": 22255,
+      "src/chars.c": 15589,
+      "src/color.c": 12292,
+      "src/cut.c": 23657,
+      "src/files.c": 76650,
+      "src/global.c": 60938,
+      "src/help.c": 19864,
+      "src/history.c": 17899,
+      "src/move.c": 22527,
+      "src/nano.c": 73494,
+      "src/prompt.c": 23995,
+      "src/rcfile.c": 48748,
+      "src/search.c": 32184,
+      "src/text.c": 95354,
+      "src/utils.c": 14298,
+      "src/winio.c": 114000
+    }
+  },
+  "preprocessing": {
+    "schema": 1,
+    "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "build_intent": {
+      "schema": 1,
+      "name": "nano-9.3-full-editor-utf8",
+      "source_archive": "nano-9.3.tar.xz",
+      "source_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+      "anka_base_revision": "1c8bb092216e6f264cb2b8ad358ba21728242d33",
+      "entry_point": "src/nano.c:main",
+      "configuration_status": "intent pinned; target configure results not yet available",
+      "configure_arguments": [
+        "--enable-utf8",
+        "--disable-tiny",
+        "--disable-debug",
+        "--disable-libmagic"
+      ],
+      "remaining_feature_options": "upstream defaults from the pinned configure.ac; no tiny/reduced editor substitution",
+      "external_dependency_status": {
+        "curses": "wide-character curses API required; Anka browser-terminal implementation and version not yet selected",
+        "libc_and_posix": "Anka protected runtime and adapters; required headers/functions not yet complete",
+        "gettext": "NLS remains enabled by upstream default; target implementation/version unresolved",
+        "gnulib": "lib/ and m4/ snapshot pinned by nano archive; target replacement-object selection awaits target configuration",
+        "libmagic": "disabled explicitly; optional file-type detection remains outside this baseline configuration",
+        "external_tools": "upstream formatter/linter/speller feature defaults retained; process and executable dependencies unresolved"
+      },
+      "generated_headers": {
+        "config.h": "not generated: Anka target probes/cache and header contract required; do not use host configure results",
+        "revision.h": "release-tarball rule creates an empty file outside a git checkout; not reached by current preprocessor",
+        "gnulib_wrapper_headers": "not generated: target configuration required"
+      },
+      "compiler_profiles": [
+        "Stage-3 protected",
+        "ABI-2 current request profile 2 / 1088 bytes"
+      ],
+      "guest_resource_profiles": [
+        "config/compiler-run.conf",
+        "config/application-run.conf",
+        "config/structures.conf",
+        "config/preprocessing.conf"
+      ],
+      "guest_resource_usage": "not measured: shared preprocessor blocks before compiler/linker/runtime",
+      "native_defaults": {
+        "policy": "config/preprocessing.conf",
+        "selected_output_capacity_bytes": 1048576,
+        "per_unit_timeout_seconds": 60
+      },
+      "predefines": {
+        "HAVE_CONFIG_H": "1"
+      }
+    },
+    "evidence_kind": "native Anka preprocessing bodies; not guest acceptance",
+    "timeout_seconds_per_unit": 60.0,
+    "translation_units": [
+      {
+        "file": "src/browser.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 22255,
+        "bundle_source_bytes": 65445,
+        "source_sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 135087,
+        "workspace_peak_bytes": 1684656,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "browser.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "browser.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "browser.c": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<stdint.h>",
+          "<string.h>",
+          "<unistd.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/chars.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 15589,
+        "bundle_source_bytes": 58779,
+        "source_sha256": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 121816,
+        "workspace_peak_bytes": 1614984,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "chars.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "chars.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "chars.c": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<ctype.h>",
+          "<string.h>",
+          "<wchar.h>",
+          "<wctype.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/color.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 12292,
+        "bundle_source_bytes": 55482,
+        "source_sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 115040,
+        "workspace_peak_bytes": 1463608,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "color.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "color.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "color.c": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<magic.h>",
+          "<string.h>",
+          "<time.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/cut.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4909,
+        "source_bytes": 23657,
+        "bundle_source_bytes": 66847,
+        "source_sha256": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 137555,
+        "workspace_peak_bytes": 1752456,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "cut.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "cut.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "cut.c": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<string.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/files.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 76650,
+        "bundle_source_bytes": 119840,
+        "source_sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 243626,
+        "workspace_peak_bytes": 3098480,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "files.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "files.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "files.c": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<fcntl.h>",
+          "<libgen.h>",
+          "<pwd.h>",
+          "<string.h>",
+          "<unistd.h>",
+          "<sys/wait.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/global.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 60938,
+        "bundle_source_bytes": 104128,
+        "source_sha256": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 212579,
+        "workspace_peak_bytes": 2705480,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "global.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "global.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "global.c",
+            60,
+            "strings.h",
+            "@anka/strings.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "global.c": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<ctype.h>",
+          "<string.h>",
+          "<strings.h>",
+          "<term.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/help.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4909,
+        "source_bytes": 19864,
+        "bundle_source_bytes": 63054,
+        "source_sha256": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 130253,
+        "workspace_peak_bytes": 1604528,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "help.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "help.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "help.c": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<string.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/history.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 17899,
+        "bundle_source_bytes": 61089,
+        "source_sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 126284,
+        "workspace_peak_bytes": 1609728,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "history.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "history.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "history.c": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<string.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/move.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 22527,
+        "bundle_source_bytes": 65717,
+        "source_sha256": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 135379,
+        "workspace_peak_bytes": 1710424,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "move.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "move.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "move.c": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<string.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/nano.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 73494,
+        "bundle_source_bytes": 116684,
+        "source_sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 237275,
+        "workspace_peak_bytes": 3096384,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "nano.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "nano.c",
+            34,
+            "revision.h",
+            "revision.h"
+          ],
+          [
+            "nano.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "nano.c": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "\"revision.h\"",
+          "<ctype.h>",
+          "<errno.h>",
+          "<fcntl.h>",
+          "<getopt.h>",
+          "<sys/ioctl.h>",
+          "<langinfo.h>",
+          "<locale.h>",
+          "<string.h>",
+          "<termios.h>",
+          "<unistd.h>",
+          "<sys/vt.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/prompt.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 23995,
+        "bundle_source_bytes": 67185,
+        "source_sha256": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 138515,
+        "workspace_peak_bytes": 1757784,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prompt.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "prompt.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prompt.c": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<string.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/rcfile.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4985,
+        "source_bytes": 48748,
+        "bundle_source_bytes": 91938,
+        "source_sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 187943,
+        "workspace_peak_bytes": 2551680,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ],
+          [
+            "rcfile.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "rcfile.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "rcfile.c": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<ctype.h>",
+          "<errno.h>",
+          "<glob.h>",
+          "<string.h>",
+          "<unistd.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/search.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 32184,
+        "bundle_source_bytes": 75374,
+        "source_sha256": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 154698,
+        "workspace_peak_bytes": 1942008,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ],
+          [
+            "search.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "search.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "search.c": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<string.h>",
+          "<time.h>",
+          "<time.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/text.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 5138,
+        "source_bytes": 95354,
+        "bundle_source_bytes": 138544,
+        "source_sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 280488,
+        "workspace_peak_bytes": 3642576,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ],
+          [
+            "text.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "text.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text.c": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<fcntl.h>",
+          "<string.h>",
+          "<time.h>",
+          "<unistd.h>",
+          "<sys/wait.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/utils.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 14298,
+        "bundle_source_bytes": 57488,
+        "source_sha256": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 119145,
+        "workspace_peak_bytes": 1518536,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ],
+          [
+            "utils.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "utils.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "utils.c": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "<errno.h>",
+          "<pwd.h>",
+          "<string.h>",
+          "<unistd.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      },
+      {
+        "file": "src/winio.c",
+        "phase": "preprocessing",
+        "status": 2,
+        "failure": {
+          "file": "src/definitions.h",
+          "line": 62,
+          "byte_offset": 2234,
+          "directive": "#include <dirent.h>",
+          "parser_status": 2
+        },
+        "emitted_prefix_bytes": 4833,
+        "source_bytes": 114000,
+        "bundle_source_bytes": 157190,
+        "source_sha256": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8",
+        "effective_limits": {
+          "source_bytes": 8388608,
+          "output_bytes": 8388608,
+          "workspace_bytes": 33554432,
+          "token_bytes": 1048576,
+          "macro_count": 4096,
+          "parameter_count": 256,
+          "include_depth": 128,
+          "conditional_depth": 256,
+          "expansion_depth": 128,
+          "work_steps": 100000000,
+          "member_count": 1024,
+          "binding_count": 16384,
+          "name_bytes": 4096,
+          "stack_bytes": 262144,
+          "virtual_bytes": 268435456,
+          "quantum": 100000,
+          "dispatch_steps": 2000000000,
+          "call_depth": 4096,
+          "trace_slice": 256
+        },
+        "work_steps": 318163,
+        "workspace_peak_bytes": 3887120,
+        "output_capacity_bytes": 1048576,
+        "predefines": {
+          "HAVE_CONFIG_H": "1",
+          "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+        },
+        "authorized_bindings": [
+          [
+            "definitions.h",
+            60,
+            "config.h",
+            "@anka/config.h"
+          ],
+          [
+            "definitions.h",
+            60,
+            "stdlib.h",
+            "@anka/stdlib.h"
+          ],
+          [
+            "prototypes.h",
+            34,
+            "definitions.h",
+            "definitions.h"
+          ],
+          [
+            "winio.c",
+            34,
+            "prototypes.h",
+            "prototypes.h"
+          ],
+          [
+            "winio.c",
+            34,
+            "revision.h",
+            "revision.h"
+          ],
+          [
+            "winio.c",
+            60,
+            "string.h",
+            "@anka/string.h"
+          ]
+        ],
+        "bundle_member_sha256": {
+          "@anka/config.h": "2bb8f503e1a7d1b7490598d1990e9a2091f2efc68c76fb3cc59955adb8e6196a",
+          "@anka/stdlib.h": "389ef86c8009c60f7b1007090052f71f49f0c0bc6817779b625a42011f16aa38",
+          "@anka/string.h": "ee7cea33a66d93d1101da0c93cac203c02ba448f1049736a817e677d780d7182",
+          "@anka/strings.h": "d1c7fa7449f6b325713d1643b03fa8fe42b5583649db5b854d3d2774fb7643a4",
+          "@predefines": "6cc997f9c76b3f6fa7f6953bd6706ed3cb10f105a81f3ce59abd5f622d73bbcb",
+          "definitions.h": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb",
+          "prototypes.h": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+          "revision.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "winio.c": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+        },
+        "direct_includes_all_branches": [
+          "\"prototypes.h\"",
+          "\"revision.h\"",
+          "<ctype.h>",
+          "<sys/ioctl.h>",
+          "<string.h>",
+          "<wchar.h>",
+          "<time.h>"
+        ],
+        "stage3": "not reached: shared preprocessing blocked",
+        "abi2": "not reached: shared preprocessing blocked",
+        "guest_execution": "not run"
+      }
+    ],
+    "target_configuration": {
+      "schema": 1,
+      "name": "nano-9.3-full-editor-utf8-anka-audit",
+      "anka_revision": "8e6fc92ab93bad5f7e475e3d458678ecd67410fa",
+      "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+      "configuration_status": "diagnostic partial configuration; production configure remains blocked",
+      "configure_arguments": [
+        "--enable-utf8",
+        "--disable-tiny",
+        "--disable-debug",
+        "--disable-libmagic"
+      ],
+      "feature_defines": {
+        "ENABLE_BROWSER": "1",
+        "ENABLE_COLOR": "1",
+        "ENABLE_COMMENT": "1",
+        "ENABLE_EXTRA": "1",
+        "ENABLE_FORMATTER": "1",
+        "ENABLE_HELP": "1",
+        "ENABLE_HISTORIES": "1",
+        "ENABLE_JUSTIFY": "1",
+        "ENABLE_LINENUMBERS": "1",
+        "ENABLE_LINTER": "1",
+        "ENABLE_MOUSE": "1",
+        "ENABLE_MULTIBUFFER": "1",
+        "ENABLE_NANORC": "1",
+        "ENABLE_NLS": "1",
+        "ENABLE_OPERATINGDIR": "1",
+        "ENABLE_SPELLER": "1",
+        "ENABLE_TABCOMP": "1",
+        "ENABLE_UTF8": "1",
+        "ENABLE_WORDCOMPLETION": "1",
+        "ENABLE_WRAPPING": "1",
+        "NDEBUG": "1"
+      },
+      "feature_undefines": [
+        "DEBUG",
+        "NANO_TINY",
+        "HAVE_LIBMAGIC",
+        "HAVE_MAGIC_H",
+        "HAVE_LIBZ"
+      ],
+      "identity_defines": {
+        "PACKAGE": "\"nano\"",
+        "PACKAGE_NAME": "\"GNU nano\"",
+        "PACKAGE_TARNAME": "\"nano\"",
+        "PACKAGE_VERSION": "\"9.3\"",
+        "PACKAGE_STRING": "\"GNU nano 9.3\"",
+        "VERSION": "\"9.3\"",
+        "PACKAGE_BUGREPORT": "\"nano-devel@gnu.org\"",
+        "PACKAGE_URL": "\"\""
+      },
+      "available_header_defines": {
+        "HAVE_STDLIB_H": "userspace/include/stdlib.h",
+        "HAVE_STRING_H": "userspace/include/string.h",
+        "HAVE_STRINGS_H": "userspace/include/strings.h"
+      },
+      "absent_header_macros": [
+        "HAVE_LIMITS_H",
+        "HAVE_SYS_PARAM_H",
+        "HAVE_LIBINTL_H",
+        "HAVE_PWD_H",
+        "HAVE_TERM_H",
+        "HAVE_TERMIOS_H",
+        "HAVE_NCURSES_H",
+        "HAVE_CURSES_H",
+        "HAVE_DIRENT_H",
+        "HAVE_STDINT_H",
+        "HAVE_WCHAR_H",
+        "HAVE_WCTYPE_H"
+      ],
+      "data_model": {
+        "verified_current": {
+          "CHAR_BIT": 8,
+          "char_bytes": 1,
+          "char_signed": false,
+          "int_bytes": 8,
+          "int_signed": true,
+          "protected_data_pointer_bytes": 16
+        },
+        "unresolved": [
+          "short/long/unsigned ranks and conversions",
+          "bool and enum representation",
+          "size_t/ptrdiff_t/ssize_t",
+          "wchar_t/wint_t/mbstate_t",
+          "sig_atomic_t/off_t/time_t",
+          "function pointer representation",
+          "floating-point types"
+        ],
+        "rule": "Record existing widths without declaring LP64, copying host typedefs, or emitting invented SIZEOF/BITSIZEOF macros. Resolve missing types in Kleis before implementation."
+      },
+      "dependencies": {
+        "curses": "Required wide-character and mouse-capable interface over the planned browser/HTTP terminal; implementation/version unselected and unavailable.",
+        "libc": "Existing protected malloc/free and byte string library are partial foundations; current signatures are not a complete nano libc ABI.",
+        "gettext": "NLS retained; gettext/ngettext, catalog lookup and target library version unresolved.",
+        "gnulib": "Use lib/ and m4/ from this pinned nano archive. Replacement-object selection and generated wrappers remain unresolved; do not import host configure results.",
+        "external_tools": "Formatter/linter/speller remain requested. Authorized process launch, pipes, completion and tool artifacts remain unresolved.",
+        "libmagic": "Explicitly disabled in the agreed baseline."
+      },
+      "path_configuration": {
+        "SYSCONFDIR": null,
+        "LOCALEDIR": null,
+        "PKGDATADIR": null,
+        "rule": "Select logical guest locations and delegated directory capabilities during runtime integration. No host /usr or HOME substitution."
+      },
+      "predefines": {
+        "HAVE_CONFIG_H": "1",
+        "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+      },
+      "native_diagnostics": {
+        "output_capacity_bytes": 1048576,
+        "per_unit_timeout_seconds": 60,
+        "compiler_probe_timeout_seconds": 60
+      },
+      "expected_first_blocker": {
+        "status": 2,
+        "file": "src/definitions.h",
+        "line": 62,
+        "directive": "#include <dirent.h>"
+      },
+      "acceptance": "Only records diagnostics. No complete config.status, guest nano compile, link, execution or interactive acceptance."
+    },
+    "toolchain_sha256": {
+      "userspace/system/compiler/ankapp.c": "57c79342b2be8a750da23daaa22667d6e6b939d1b24a904fea339e29f2e8930c",
+      "userspace/system/compiler/ankacc2_stage3.c": "b84b8564adfe817f0d8f3a1d89df81cd414c3b3dc0ff93c3dd5ff5f72a2bb210",
+      "userspace/system/compiler/ankacc2_abi2.c": "0d384223e10b12dcee1571aac15281c7f3a450dfd04ec0ee3f924bf790f8a4aa",
+      "scripts/anka_preprocessing_native.py": "8cee0cf684e6143e0718ccdd454e7dc0a79d9080644d70a954f213972ea6d153",
+      "config/preprocessing.conf": "f47497c6c7f92515acd7a3d57fba38d9668f3125c87bc86b70946b4ee1c1b69c",
+      "scripts/anka_nano_target.py": "ca7e242b5c483b1492e51c5e94c5e5b55a344981d5fdcb523b97bb75e392b32b"
+    },
+    "target_profile_sha256": "f98c544714a3862696e13cb3dc667f695a1d7a109b435c113e25d60b97ac0b9d",
+    "native_host": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "cc": [
+        "cc"
+      ],
+      "cc_version": "cc (Debian 14.2.0-19) 14.2.0"
+    }
+  }
+}

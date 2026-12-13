@@ -1,6 +1,10 @@
 # Acceptance records
 
-**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. All 16 native nano baseline units now stop at the missing authorized Anka `config.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
+## TC137 — formal contracts, 2026-12-13
+
+The [types/integer/source-policy gate](TYPES_INTEGERS.md) has seven pairs: 338 positive witnesses and 338 false claims requiring explicit disproof, plus 61 runner checks. [Exact run](TYPES_INTEGERS_KLEIS.log). No Rust build, compiler implementation or new guest acceptance is claimed. The [Kleis binding reproducer](TYPES_INTEGERS_KLEIS_NOTES.md) records a discovered opposite-assertion discrepancy and the distinct-binding correction used by these contracts.
+
+**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 

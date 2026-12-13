@@ -1,0 +1,59 @@
+import "anka110_types_core.kleis"
+// A complete integer preprocessing-token scanner, one ASCII byte per step.
+// phase: 0=start, 1=leading zero, 2=digits, 3=prefix needs digit,
+// 4=separator needs digit, 5=U, 6=L, 7=LL, 8=U after L/LL.
+// States 3/4 cannot finish. There is no 'stop at first unrecognized byte'.
+data TDLex = TDLex(radix : BitVec64,value : BitVec64,phase : BitVec64,
+    unsigned_suffix : Bool,longs : BitVec64,long_case : BitVec64,failed : Bool)
+define td_lex_start() : TDLex = TDLex(cf_u(10),cf_u(0),cf_u(0),cf_no(),cf_u(0),cf_u(0),cf_no())
+define td_digit(c : BitVec64) : BitVec64 =
+    if bvuge(c,cf_u(48)) ∧ bvule(c,cf_u(57)) then bvsub(c,cf_u(48)) else
+    if bvuge(c,cf_u(65)) ∧ bvule(c,cf_u(70)) then bvsub(c,cf_u(55)) else
+    if bvuge(c,cf_u(97)) ∧ bvule(c,cf_u(102)) then bvsub(c,cf_u(87)) else cf_max()
+define td_lex_bad(s : TDLex) : TDLex = match s {
+    TDLex(r,v,p,u,l,c,b) => TDLex(r,v,p,u,l,c,cf_yes())
+}
+define td_accumulate(s : TDLex,c : BitVec64) : TDLex = match s {
+    TDLex(r,v,p,u,l,lc,bad) => let d=td_digit(c) in
+        if bad ∨ ¬(r=cf_u(2) ∨ r=cf_u(8) ∨ r=cf_u(10) ∨ r=cf_u(16)) ∨
+            ¬bvult(d,r) ∨ bvugt(v,bvudiv(bvsub(cf_max(),d),r)) then td_lex_bad(s)
+        else TDLex(r,bvadd(bvmul(v,r),d),cf_u(2),u,l,lc,cf_no())
+}
+define td_suffix(s : TDLex,c : BitVec64) : TDLex = match s {
+    TDLex(r,v,p,u,l,lc,bad) =>
+        if bad then s else if (c=cf_u(85) ∨ c=cf_u(117)) ∧ ¬u then
+            TDLex(r,v,if l=cf_u(0) then cf_u(5) else cf_u(8),cf_yes(),l,lc,cf_no())
+        else if (c=cf_u(76) ∨ c=cf_u(108)) ∧ p≠cf_u(8) ∧
+            (l=cf_u(0) ∨ (l=cf_u(1) ∧ c=lc)) then
+            TDLex(r,v,if l=cf_u(0) then cf_u(6) else cf_u(7),u,bvadd(l,cf_u(1)),c,cf_no())
+        else td_lex_bad(s)
+}
+define td_lex_step(s : TDLex,c : BitVec64) : TDLex = match s {
+    TDLex(r,v,p,u,l,lc,bad) =>
+        if bad then s else if p=cf_u(0) then
+            (if c=cf_u(48) then TDLex(cf_u(8),cf_u(0),cf_u(1),u,l,lc,cf_no())
+             else if bvuge(c,cf_u(49)) ∧ bvule(c,cf_u(57)) then td_accumulate(s,c) else td_lex_bad(s))
+        else if p=cf_u(1) ∧ (c=cf_u(120) ∨ c=cf_u(88)) then
+            TDLex(cf_u(16),cf_u(0),cf_u(3),u,l,lc,cf_no())
+        else if p=cf_u(1) ∧ (c=cf_u(98) ∨ c=cf_u(66)) then
+            TDLex(cf_u(2),cf_u(0),cf_u(3),u,l,lc,cf_no())
+        else if p=cf_u(3) ∨ p=cf_u(4) then td_accumulate(s,c)
+        else if p=cf_u(1) ∨ p=cf_u(2) then
+            (if c=cf_u(39) then TDLex(r,v,cf_u(4),u,l,lc,cf_no())
+             else if td_digit(c)≠cf_max() then td_accumulate(s,c) else td_suffix(s,c))
+        else td_suffix(s,c)
+}
+define td_lex_complete(s : TDLex) : Bool = match s {
+    TDLex(r,v,p,u,l,c,bad) => ¬bad ∧ (p=cf_u(1) ∨ p=cf_u(2) ∨
+        p=cf_u(5) ∨ p=cf_u(6) ∨ p=cf_u(7) ∨ p=cf_u(8))
+}
+data TDLiteral = TDLiteral(kind : TDIntKind,bits : BitVec64,valid : Bool)
+define td_literal(s : TDLex) : TDLiteral = match s {
+    TDLex(r,v,p,u,l,c,bad) =>
+        let uns = u ∨ (r≠cf_u(10) ∧ bvugt(v,cf_u(9223372036854775807))) in
+        let signed_kind = if l=cf_u(2) then TDLongLong else if l=cf_u(1) then TDLong else TDInt in
+        TDLiteral(if uns then td_unsigned_peer(signed_kind) else signed_kind,v,
+            td_lex_complete(s) ∧ (uns ∨ bvule(v,cf_u(9223372036854775807))))
+}
+// Unary minus is an operator after literal classification: the spelling
+// -9223372036854775808 does NOT grant an exception for an invalid decimal token.

@@ -1,0 +1,646 @@
+// TC137 types_literals: 57 positive witnesses. No axioms.
+import "anka110_types_literals_core.kleis"
+
+// accept token '0'
+example "TC137 types_literals 001" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        td_literal(s1)=TDLiteral(TDInt,cf_u(0),cf_yes())))
+}
+
+// accept token '00'
+example "TC137 types_literals 002" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(48)) in
+        td_literal(s2)=TDLiteral(TDInt,cf_u(0),cf_yes())))
+}
+
+// accept token '42'
+example "TC137 types_literals 003" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        td_literal(s2)=TDLiteral(TDInt,cf_u(42),cf_yes())))
+}
+
+// accept token '0644'
+example "TC137 types_literals 004" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(54)) in
+        let s3=td_lex_step(s2,cf_u(52)) in
+        let s4=td_lex_step(s3,cf_u(52)) in
+        td_literal(s4)=TDLiteral(TDInt,cf_u(420),cf_yes())))
+}
+
+// accept token '0777'
+example "TC137 types_literals 005" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(55)) in
+        let s3=td_lex_step(s2,cf_u(55)) in
+        let s4=td_lex_step(s3,cf_u(55)) in
+        td_literal(s4)=TDLiteral(TDInt,cf_u(511),cf_yes())))
+}
+
+// accept token '0x2a'
+example "TC137 types_literals 006" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        let s4=td_lex_step(s3,cf_u(97)) in
+        td_literal(s4)=TDLiteral(TDInt,cf_u(42),cf_yes())))
+}
+
+// accept token '0XFF'
+example "TC137 types_literals 007" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(88)) in
+        let s3=td_lex_step(s2,cf_u(70)) in
+        let s4=td_lex_step(s3,cf_u(70)) in
+        td_literal(s4)=TDLiteral(TDInt,cf_u(255),cf_yes())))
+}
+
+// accept token '0b101010'
+example "TC137 types_literals 008" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(98)) in
+        let s3=td_lex_step(s2,cf_u(49)) in
+        let s4=td_lex_step(s3,cf_u(48)) in
+        let s5=td_lex_step(s4,cf_u(49)) in
+        let s6=td_lex_step(s5,cf_u(48)) in
+        let s7=td_lex_step(s6,cf_u(49)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        td_literal(s8)=TDLiteral(TDInt,cf_u(42),cf_yes())))
+}
+
+// accept token '0B11'
+example "TC137 types_literals 009" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(66)) in
+        let s3=td_lex_step(s2,cf_u(49)) in
+        let s4=td_lex_step(s3,cf_u(49)) in
+        td_literal(s4)=TDLiteral(TDInt,cf_u(3),cf_yes())))
+}
+
+// accept token "1'000"
+example "TC137 types_literals 010" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(39)) in
+        let s3=td_lex_step(s2,cf_u(48)) in
+        let s4=td_lex_step(s3,cf_u(48)) in
+        let s5=td_lex_step(s4,cf_u(48)) in
+        td_literal(s5)=TDLiteral(TDInt,cf_u(1000),cf_yes())))
+}
+
+// accept token "0xAB'CD"
+example "TC137 types_literals 011" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(65)) in
+        let s4=td_lex_step(s3,cf_u(66)) in
+        let s5=td_lex_step(s4,cf_u(39)) in
+        let s6=td_lex_step(s5,cf_u(67)) in
+        let s7=td_lex_step(s6,cf_u(68)) in
+        td_literal(s7)=TDLiteral(TDInt,cf_u(43981),cf_yes())))
+}
+
+// accept token "0'644"
+example "TC137 types_literals 012" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(39)) in
+        let s3=td_lex_step(s2,cf_u(54)) in
+        let s4=td_lex_step(s3,cf_u(52)) in
+        let s5=td_lex_step(s4,cf_u(52)) in
+        td_literal(s5)=TDLiteral(TDInt,cf_u(420),cf_yes())))
+}
+
+// accept token '42u'
+example "TC137 types_literals 013" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(117)) in
+        td_literal(s3)=TDLiteral(TDUInt,cf_u(42),cf_yes())))
+}
+
+// accept token '42L'
+example "TC137 types_literals 014" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(76)) in
+        td_literal(s3)=TDLiteral(TDLong,cf_u(42),cf_yes())))
+}
+
+// accept token '42ll'
+example "TC137 types_literals 015" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(108)) in
+        let s4=td_lex_step(s3,cf_u(108)) in
+        td_literal(s4)=TDLiteral(TDLongLong,cf_u(42),cf_yes())))
+}
+
+// accept token '42UL'
+example "TC137 types_literals 016" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(85)) in
+        let s4=td_lex_step(s3,cf_u(76)) in
+        td_literal(s4)=TDLiteral(TDULong,cf_u(42),cf_yes())))
+}
+
+// accept token '42lu'
+example "TC137 types_literals 017" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(108)) in
+        let s4=td_lex_step(s3,cf_u(117)) in
+        td_literal(s4)=TDLiteral(TDULong,cf_u(42),cf_yes())))
+}
+
+// accept token '42ULL'
+example "TC137 types_literals 018" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(85)) in
+        let s4=td_lex_step(s3,cf_u(76)) in
+        let s5=td_lex_step(s4,cf_u(76)) in
+        td_literal(s5)=TDLiteral(TDULongLong,cf_u(42),cf_yes())))
+}
+
+// accept token '42llu'
+example "TC137 types_literals 019" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(108)) in
+        let s4=td_lex_step(s3,cf_u(108)) in
+        let s5=td_lex_step(s4,cf_u(117)) in
+        td_literal(s5)=TDLiteral(TDULongLong,cf_u(42),cf_yes())))
+}
+
+// accept token '9223372036854775807'
+example "TC137 types_literals 020" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(57)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        let s4=td_lex_step(s3,cf_u(51)) in
+        let s5=td_lex_step(s4,cf_u(51)) in
+        let s6=td_lex_step(s5,cf_u(55)) in
+        let s7=td_lex_step(s6,cf_u(50)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        let s9=td_lex_step(s8,cf_u(51)) in
+        let s10=td_lex_step(s9,cf_u(54)) in
+        let s11=td_lex_step(s10,cf_u(56)) in
+        let s12=td_lex_step(s11,cf_u(53)) in
+        let s13=td_lex_step(s12,cf_u(52)) in
+        let s14=td_lex_step(s13,cf_u(55)) in
+        let s15=td_lex_step(s14,cf_u(55)) in
+        let s16=td_lex_step(s15,cf_u(53)) in
+        let s17=td_lex_step(s16,cf_u(56)) in
+        let s18=td_lex_step(s17,cf_u(48)) in
+        let s19=td_lex_step(s18,cf_u(55)) in
+        td_literal(s19)=TDLiteral(TDInt,cf_u(9223372036854775807),cf_yes())))
+}
+
+// accept token '18446744073709551615U'
+example "TC137 types_literals 021" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(56)) in
+        let s3=td_lex_step(s2,cf_u(52)) in
+        let s4=td_lex_step(s3,cf_u(52)) in
+        let s5=td_lex_step(s4,cf_u(54)) in
+        let s6=td_lex_step(s5,cf_u(55)) in
+        let s7=td_lex_step(s6,cf_u(52)) in
+        let s8=td_lex_step(s7,cf_u(52)) in
+        let s9=td_lex_step(s8,cf_u(48)) in
+        let s10=td_lex_step(s9,cf_u(55)) in
+        let s11=td_lex_step(s10,cf_u(51)) in
+        let s12=td_lex_step(s11,cf_u(55)) in
+        let s13=td_lex_step(s12,cf_u(48)) in
+        let s14=td_lex_step(s13,cf_u(57)) in
+        let s15=td_lex_step(s14,cf_u(53)) in
+        let s16=td_lex_step(s15,cf_u(53)) in
+        let s17=td_lex_step(s16,cf_u(49)) in
+        let s18=td_lex_step(s17,cf_u(54)) in
+        let s19=td_lex_step(s18,cf_u(49)) in
+        let s20=td_lex_step(s19,cf_u(53)) in
+        let s21=td_lex_step(s20,cf_u(85)) in
+        td_literal(s21)=TDLiteral(TDUInt,cf_u(18446744073709551615),cf_yes())))
+}
+
+// accept token '0xffffffffffffffff'
+example "TC137 types_literals 022" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(102)) in
+        let s4=td_lex_step(s3,cf_u(102)) in
+        let s5=td_lex_step(s4,cf_u(102)) in
+        let s6=td_lex_step(s5,cf_u(102)) in
+        let s7=td_lex_step(s6,cf_u(102)) in
+        let s8=td_lex_step(s7,cf_u(102)) in
+        let s9=td_lex_step(s8,cf_u(102)) in
+        let s10=td_lex_step(s9,cf_u(102)) in
+        let s11=td_lex_step(s10,cf_u(102)) in
+        let s12=td_lex_step(s11,cf_u(102)) in
+        let s13=td_lex_step(s12,cf_u(102)) in
+        let s14=td_lex_step(s13,cf_u(102)) in
+        let s15=td_lex_step(s14,cf_u(102)) in
+        let s16=td_lex_step(s15,cf_u(102)) in
+        let s17=td_lex_step(s16,cf_u(102)) in
+        let s18=td_lex_step(s17,cf_u(102)) in
+        td_literal(s18)=TDLiteral(TDUInt,cf_u(18446744073709551615),cf_yes())))
+}
+
+// accept token '0x8000000000000000L'
+example "TC137 types_literals 023" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(56)) in
+        let s4=td_lex_step(s3,cf_u(48)) in
+        let s5=td_lex_step(s4,cf_u(48)) in
+        let s6=td_lex_step(s5,cf_u(48)) in
+        let s7=td_lex_step(s6,cf_u(48)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        let s9=td_lex_step(s8,cf_u(48)) in
+        let s10=td_lex_step(s9,cf_u(48)) in
+        let s11=td_lex_step(s10,cf_u(48)) in
+        let s12=td_lex_step(s11,cf_u(48)) in
+        let s13=td_lex_step(s12,cf_u(48)) in
+        let s14=td_lex_step(s13,cf_u(48)) in
+        let s15=td_lex_step(s14,cf_u(48)) in
+        let s16=td_lex_step(s15,cf_u(48)) in
+        let s17=td_lex_step(s16,cf_u(48)) in
+        let s18=td_lex_step(s17,cf_u(48)) in
+        let s19=td_lex_step(s18,cf_u(76)) in
+        td_literal(s19)=TDLiteral(TDULong,cf_u(9223372036854775808),cf_yes())))
+}
+
+// accept token '0xffffffffffffffffLL'
+example "TC137 types_literals 024" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(102)) in
+        let s4=td_lex_step(s3,cf_u(102)) in
+        let s5=td_lex_step(s4,cf_u(102)) in
+        let s6=td_lex_step(s5,cf_u(102)) in
+        let s7=td_lex_step(s6,cf_u(102)) in
+        let s8=td_lex_step(s7,cf_u(102)) in
+        let s9=td_lex_step(s8,cf_u(102)) in
+        let s10=td_lex_step(s9,cf_u(102)) in
+        let s11=td_lex_step(s10,cf_u(102)) in
+        let s12=td_lex_step(s11,cf_u(102)) in
+        let s13=td_lex_step(s12,cf_u(102)) in
+        let s14=td_lex_step(s13,cf_u(102)) in
+        let s15=td_lex_step(s14,cf_u(102)) in
+        let s16=td_lex_step(s15,cf_u(102)) in
+        let s17=td_lex_step(s16,cf_u(102)) in
+        let s18=td_lex_step(s17,cf_u(102)) in
+        let s19=td_lex_step(s18,cf_u(76)) in
+        let s20=td_lex_step(s19,cf_u(76)) in
+        td_literal(s20)=TDLiteral(TDULongLong,cf_u(18446744073709551615),cf_yes())))
+}
+
+// reject token ''
+example "TC137 types_literals 025" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → ((match td_literal(seed) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '09'
+example "TC137 types_literals 026" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(57)) in
+        (match td_literal(s2) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '018'
+example "TC137 types_literals 027" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(49)) in
+        let s3=td_lex_step(s2,cf_u(56)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '0x'
+example "TC137 types_literals 028" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        (match td_literal(s2) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '0b'
+example "TC137 types_literals 029" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(98)) in
+        (match td_literal(s2) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '0xG'
+example "TC137 types_literals 030" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(71)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '0b102'
+example "TC137 types_literals 031" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(98)) in
+        let s3=td_lex_step(s2,cf_u(49)) in
+        let s4=td_lex_step(s3,cf_u(48)) in
+        let s5=td_lex_step(s4,cf_u(50)) in
+        (match td_literal(s5) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token "0x'1"
+example "TC137 types_literals 032" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(39)) in
+        let s4=td_lex_step(s3,cf_u(49)) in
+        (match td_literal(s4) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token "1''2"
+example "TC137 types_literals 033" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(39)) in
+        let s3=td_lex_step(s2,cf_u(39)) in
+        let s4=td_lex_step(s3,cf_u(50)) in
+        (match td_literal(s4) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token "42'"
+example "TC137 types_literals 034" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(39)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token "'42"
+example "TC137 types_literals 035" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(39)) in
+        let s2=td_lex_step(s1,cf_u(52)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1uU'
+example "TC137 types_literals 036" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(117)) in
+        let s3=td_lex_step(s2,cf_u(85)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1lL'
+example "TC137 types_literals 037" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(108)) in
+        let s3=td_lex_step(s2,cf_u(76)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1Ll'
+example "TC137 types_literals 038" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(76)) in
+        let s3=td_lex_step(s2,cf_u(108)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1lll'
+example "TC137 types_literals 039" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(108)) in
+        let s3=td_lex_step(s2,cf_u(108)) in
+        let s4=td_lex_step(s3,cf_u(108)) in
+        (match td_literal(s4) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1lul'
+example "TC137 types_literals 040" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(108)) in
+        let s3=td_lex_step(s2,cf_u(117)) in
+        let s4=td_lex_step(s3,cf_u(108)) in
+        (match td_literal(s4) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1ULU'
+example "TC137 types_literals 041" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(85)) in
+        let s3=td_lex_step(s2,cf_u(76)) in
+        let s4=td_lex_step(s3,cf_u(85)) in
+        (match td_literal(s4) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '42u7'
+example "TC137 types_literals 042" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(117)) in
+        let s4=td_lex_step(s3,cf_u(55)) in
+        (match td_literal(s4) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '42xyz'
+example "TC137 types_literals 043" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(120)) in
+        let s4=td_lex_step(s3,cf_u(121)) in
+        let s5=td_lex_step(s4,cf_u(122)) in
+        (match td_literal(s5) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1.0'
+example "TC137 types_literals 044" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(46)) in
+        let s3=td_lex_step(s2,cf_u(48)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1e3'
+example "TC137 types_literals 045" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(101)) in
+        let s3=td_lex_step(s2,cf_u(51)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '+42'
+example "TC137 types_literals 046" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(43)) in
+        let s2=td_lex_step(s1,cf_u(52)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '-1'
+example "TC137 types_literals 047" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(45)) in
+        let s2=td_lex_step(s1,cf_u(49)) in
+        (match td_literal(s2) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token ' 42'
+example "TC137 types_literals 048" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(32)) in
+        let s2=td_lex_step(s1,cf_u(52)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '42 '
+example "TC137 types_literals 049" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(52)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(32)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '1wb'
+example "TC137 types_literals 050" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(119)) in
+        let s3=td_lex_step(s2,cf_u(98)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '18446744073709551616U'
+example "TC137 types_literals 051" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in
+        let s2=td_lex_step(s1,cf_u(56)) in
+        let s3=td_lex_step(s2,cf_u(52)) in
+        let s4=td_lex_step(s3,cf_u(52)) in
+        let s5=td_lex_step(s4,cf_u(54)) in
+        let s6=td_lex_step(s5,cf_u(55)) in
+        let s7=td_lex_step(s6,cf_u(52)) in
+        let s8=td_lex_step(s7,cf_u(52)) in
+        let s9=td_lex_step(s8,cf_u(48)) in
+        let s10=td_lex_step(s9,cf_u(55)) in
+        let s11=td_lex_step(s10,cf_u(51)) in
+        let s12=td_lex_step(s11,cf_u(55)) in
+        let s13=td_lex_step(s12,cf_u(48)) in
+        let s14=td_lex_step(s13,cf_u(57)) in
+        let s15=td_lex_step(s14,cf_u(53)) in
+        let s16=td_lex_step(s15,cf_u(53)) in
+        let s17=td_lex_step(s16,cf_u(49)) in
+        let s18=td_lex_step(s17,cf_u(54)) in
+        let s19=td_lex_step(s18,cf_u(49)) in
+        let s20=td_lex_step(s19,cf_u(54)) in
+        let s21=td_lex_step(s20,cf_u(85)) in
+        (match td_literal(s21) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '9223372036854775808'
+example "TC137 types_literals 052" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(57)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        let s4=td_lex_step(s3,cf_u(51)) in
+        let s5=td_lex_step(s4,cf_u(51)) in
+        let s6=td_lex_step(s5,cf_u(55)) in
+        let s7=td_lex_step(s6,cf_u(50)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        let s9=td_lex_step(s8,cf_u(51)) in
+        let s10=td_lex_step(s9,cf_u(54)) in
+        let s11=td_lex_step(s10,cf_u(56)) in
+        let s12=td_lex_step(s11,cf_u(53)) in
+        let s13=td_lex_step(s12,cf_u(52)) in
+        let s14=td_lex_step(s13,cf_u(55)) in
+        let s15=td_lex_step(s14,cf_u(55)) in
+        let s16=td_lex_step(s15,cf_u(53)) in
+        let s17=td_lex_step(s16,cf_u(56)) in
+        let s18=td_lex_step(s17,cf_u(48)) in
+        let s19=td_lex_step(s18,cf_u(56)) in
+        (match td_literal(s19) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '9223372036854775808L'
+example "TC137 types_literals 053" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(57)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        let s4=td_lex_step(s3,cf_u(51)) in
+        let s5=td_lex_step(s4,cf_u(51)) in
+        let s6=td_lex_step(s5,cf_u(55)) in
+        let s7=td_lex_step(s6,cf_u(50)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        let s9=td_lex_step(s8,cf_u(51)) in
+        let s10=td_lex_step(s9,cf_u(54)) in
+        let s11=td_lex_step(s10,cf_u(56)) in
+        let s12=td_lex_step(s11,cf_u(53)) in
+        let s13=td_lex_step(s12,cf_u(52)) in
+        let s14=td_lex_step(s13,cf_u(55)) in
+        let s15=td_lex_step(s14,cf_u(55)) in
+        let s16=td_lex_step(s15,cf_u(53)) in
+        let s17=td_lex_step(s16,cf_u(56)) in
+        let s18=td_lex_step(s17,cf_u(48)) in
+        let s19=td_lex_step(s18,cf_u(56)) in
+        let s20=td_lex_step(s19,cf_u(76)) in
+        (match td_literal(s20) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '9223372036854775808LL'
+example "TC137 types_literals 054" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(57)) in
+        let s2=td_lex_step(s1,cf_u(50)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        let s4=td_lex_step(s3,cf_u(51)) in
+        let s5=td_lex_step(s4,cf_u(51)) in
+        let s6=td_lex_step(s5,cf_u(55)) in
+        let s7=td_lex_step(s6,cf_u(50)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        let s9=td_lex_step(s8,cf_u(51)) in
+        let s10=td_lex_step(s9,cf_u(54)) in
+        let s11=td_lex_step(s10,cf_u(56)) in
+        let s12=td_lex_step(s11,cf_u(53)) in
+        let s13=td_lex_step(s12,cf_u(52)) in
+        let s14=td_lex_step(s13,cf_u(55)) in
+        let s15=td_lex_step(s14,cf_u(55)) in
+        let s16=td_lex_step(s15,cf_u(53)) in
+        let s17=td_lex_step(s16,cf_u(56)) in
+        let s18=td_lex_step(s17,cf_u(48)) in
+        let s19=td_lex_step(s18,cf_u(56)) in
+        let s20=td_lex_step(s19,cf_u(76)) in
+        let s21=td_lex_step(s20,cf_u(76)) in
+        (match td_literal(s21) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '0x10000000000000000'
+example "TC137 types_literals 055" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(120)) in
+        let s3=td_lex_step(s2,cf_u(49)) in
+        let s4=td_lex_step(s3,cf_u(48)) in
+        let s5=td_lex_step(s4,cf_u(48)) in
+        let s6=td_lex_step(s5,cf_u(48)) in
+        let s7=td_lex_step(s6,cf_u(48)) in
+        let s8=td_lex_step(s7,cf_u(48)) in
+        let s9=td_lex_step(s8,cf_u(48)) in
+        let s10=td_lex_step(s9,cf_u(48)) in
+        let s11=td_lex_step(s10,cf_u(48)) in
+        let s12=td_lex_step(s11,cf_u(48)) in
+        let s13=td_lex_step(s12,cf_u(48)) in
+        let s14=td_lex_step(s13,cf_u(48)) in
+        let s15=td_lex_step(s14,cf_u(48)) in
+        let s16=td_lex_step(s15,cf_u(48)) in
+        let s17=td_lex_step(s16,cf_u(48)) in
+        let s18=td_lex_step(s17,cf_u(48)) in
+        let s19=td_lex_step(s18,cf_u(48)) in
+        (match td_literal(s19) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// reject token '0b2'
+example "TC137 types_literals 056" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in
+        let s2=td_lex_step(s1,cf_u(98)) in
+        let s3=td_lex_step(s2,cf_u(50)) in
+        (match td_literal(s3) { TDLiteral(k,v,ok) => ¬ok })))
+}
+
+// failed scanning is sticky
+example "TC137 types_literals 057" {
+    assert(∀ r : BitVec64 . ∀ v : BitVec64 . ∀ c : BitVec64 . td_lex_step(TDLex(r,v,cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),c)=TDLex(r,v,cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()))
+}

@@ -1,0 +1,38 @@
+import "anka110_types_core.kleis"
+// Integer promotions are applied first. In this selected profile all promoted
+// integers are 64-bit; signed higher-rank types cannot cover a uint64 range.
+define td_common_promoted(a : TDIntKind,b : TDIntKind) : TDIntKind =
+    if a=b then a else
+    if td_unsigned(a)=td_unsigned(b) then (if bvult(td_rank(a),td_rank(b)) then b else a)
+    else let u = if td_unsigned(a) then a else b in
+         let s = if td_unsigned(a) then b else a in
+         if bvuge(td_rank(u),td_rank(s)) then u
+         else if bvugt(td_width(s),td_width(u)) then s else td_unsigned_peer(s)
+define td_common(a : TDIntKind,b : TDIntKind) : TDIntKind = td_common_promoted(td_promote(a),td_promote(b))
+// Signed out-of-range conversion uses the selected two's-complement congruent
+// result. This is a conversion, not permission for signed arithmetic overflow.
+define td_convert(from : TDIntKind,to : TDIntKind,x : BitVec64) : BitVec64 = td_repr(to,td_repr(from,x))
+define td_qualify_pointer(from : TDType,to : TDType) : Bool = match td_base(from) {
+    TDPointer(p) => match td_base(to) {
+        TDPointer(q) => td_qualifiers(td_cv(p)) ∧ td_qualifiers(td_cv(q)) ∧
+            bvand(td_cv(p),bvnot(td_cv(q)))=cf_u(0) ∧
+            (td_base(p)=td_base(q) ∨ td_base(p)=TDVoid ∨ td_base(q)=TDVoid) |
+        other => cf_no() } | other => cf_no()
+}
+// Nested pointee types compare exactly. This permits T* -> const T* but not
+// T** -> const T**. A view conversion preserves the SAME protected value.
+define td_pointer_view(old : CPValue, from : TDType,to : TDType) : CPValue = old
+define td_pointer_view_admit(value : CPValue,from : TDType,to : TDType) : Bool =
+    cp_pointer(value) ∧ td_qualify_pointer(from,to)
+// No conversion from integer bytes can manufacture a protected pointer.
+data TDScalarValue = TDNumber(kind : TDIntKind,bits : BitVec64) | TDNull | TDLivePointer(value : CPValue)
+define td_scalar_truth(v : TDScalarValue) : Bool = match v {
+    TDNumber(k,b) => td_repr(k,b)≠cf_u(0) | TDNull => cf_no() | TDLivePointer(p) => cp_pointer(p)
+}
+define td_arithmetic_operand(v : TDScalarValue) : Bool = match v {
+    TDNumber(k,b) => td_value(k,b) | TDNull => cf_no() | TDLivePointer(p) => cf_no()
+}
+// An integer constant expression with value zero is the null-constant route.
+// ICE validation is a compiler judgment, never a guest-supplied flag at runtime.
+define td_null_constant(k : TDIntKind,b : BitVec64,integer_constant_expression : Bool) : Bool =
+    integer_constant_expression ∧ td_value(k,b) ∧ b=cf_u(0)

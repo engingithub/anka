@@ -1,0 +1,227 @@
+// TC137 types_arithmetic: 45 positive witnesses. No axioms.
+import "anka110_types_arithmetic_core.kleis"
+
+// signed add
+example "TC137 types_arithmetic 001" {
+    assert(td_binary(TDAdd,TDExpression(TDInt,cf_u(5),cf_yes()),TDExpression(TDInt,cf_u(7),cf_yes()))=TDExpression(TDInt,cf_u(12),cf_yes()))
+}
+
+// signed subtract
+example "TC137 types_arithmetic 002" {
+    assert(td_binary(TDSubtract,TDExpression(TDInt,cf_u(5),cf_yes()),TDExpression(TDInt,cf_u(7),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551614),cf_yes()))
+}
+
+// signed multiply
+example "TC137 types_arithmetic 003" {
+    assert(td_binary(TDMultiply,TDExpression(TDInt,cf_u(18446744073709551609),cf_yes()),TDExpression(TDInt,cf_u(6),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551574),cf_yes()))
+}
+
+// unsigned add wraps
+example "TC137 types_arithmetic 004" {
+    assert(td_binary(TDAdd,TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes()))=TDExpression(TDUInt,cf_u(0),cf_yes()))
+}
+
+// unsigned subtract wraps
+example "TC137 types_arithmetic 005" {
+    assert(td_binary(TDSubtract,TDExpression(TDUInt,cf_u(0),cf_yes()),TDExpression(TDUInt,cf_u(1),cf_yes()))=TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()))
+}
+
+// unsigned multiply wraps
+example "TC137 types_arithmetic 006" {
+    assert(td_binary(TDMultiply,TDExpression(TDUInt,cf_u(9223372036854775808),cf_yes()),TDExpression(TDUInt,cf_u(2),cf_yes()))=TDExpression(TDUInt,cf_u(0),cf_yes()))
+}
+
+// char arithmetic promotes
+example "TC137 types_arithmetic 007" {
+    assert(td_binary(TDAdd,TDExpression(TDChar,cf_u(255),cf_yes()),TDExpression(TDChar,cf_u(1),cf_yes()))=TDExpression(TDInt,cf_u(256),cf_yes()))
+}
+
+// negative quotient truncates
+example "TC137 types_arithmetic 008" {
+    assert(td_binary(TDDivide,TDExpression(TDInt,cf_u(18446744073709551609),cf_yes()),TDExpression(TDInt,cf_u(3),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551614),cf_yes()))
+}
+
+// negative remainder follows dividend
+example "TC137 types_arithmetic 009" {
+    assert(td_binary(TDRemainder,TDExpression(TDInt,cf_u(18446744073709551609),cf_yes()),TDExpression(TDInt,cf_u(3),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()))
+}
+
+// negative divisor quotient
+example "TC137 types_arithmetic 010" {
+    assert(td_binary(TDDivide,TDExpression(TDInt,cf_u(7),cf_yes()),TDExpression(TDInt,cf_u(18446744073709551613),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551614),cf_yes()))
+}
+
+// negative divisor remainder
+example "TC137 types_arithmetic 011" {
+    assert(td_binary(TDRemainder,TDExpression(TDInt,cf_u(7),cf_yes()),TDExpression(TDInt,cf_u(18446744073709551613),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+// unsigned division high bit
+example "TC137 types_arithmetic 012" {
+    assert(td_binary(TDDivide,TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDUInt,cf_u(2),cf_yes()))=TDExpression(TDUInt,cf_u(9223372036854775807),cf_yes()))
+}
+
+// unsigned remainder high bit
+example "TC137 types_arithmetic 013" {
+    assert(td_binary(TDRemainder,TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDUInt,cf_u(2),cf_yes()))=TDExpression(TDUInt,cf_u(1),cf_yes()))
+}
+
+// signed less than
+example "TC137 types_arithmetic 014" {
+    assert(td_binary(TDLess,TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+// unsigned comparison after conversion
+example "TC137 types_arithmetic 015" {
+    assert(td_binary(TDLess,TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDUInt,cf_u(1),cf_yes()))=TDExpression(TDInt,cf_u(0),cf_yes()))
+}
+
+// signed and unsigned equality
+example "TC137 types_arithmetic 016" {
+    assert(td_binary(TDEqual,TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+// bitwise and
+example "TC137 types_arithmetic 017" {
+    assert(td_binary(TDAnd,TDExpression(TDInt,cf_u(6),cf_yes()),TDExpression(TDInt,cf_u(3),cf_yes()))=TDExpression(TDInt,cf_u(2),cf_yes()))
+}
+
+// bitwise or
+example "TC137 types_arithmetic 018" {
+    assert(td_binary(TDOr,TDExpression(TDInt,cf_u(6),cf_yes()),TDExpression(TDInt,cf_u(3),cf_yes()))=TDExpression(TDInt,cf_u(7),cf_yes()))
+}
+
+// bitwise xor
+example "TC137 types_arithmetic 019" {
+    assert(td_binary(TDXor,TDExpression(TDInt,cf_u(6),cf_yes()),TDExpression(TDInt,cf_u(3),cf_yes()))=TDExpression(TDInt,cf_u(5),cf_yes()))
+}
+
+// signed right shift arithmetic
+example "TC137 types_arithmetic 020" {
+    assert(td_binary(TDShiftRight,TDExpression(TDInt,cf_u(18446744073709551612),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551614),cf_yes()))
+}
+
+// unsigned right shift logical
+example "TC137 types_arithmetic 021" {
+    assert(td_binary(TDShiftRight,TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDInt,cf_u(63),cf_yes()))=TDExpression(TDUInt,cf_u(1),cf_yes()))
+}
+
+// unsigned left shift wraps
+example "TC137 types_arithmetic 022" {
+    assert(td_binary(TDShiftLeft,TDExpression(TDUInt,cf_u(9223372036854775808),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes()))=TDExpression(TDUInt,cf_u(0),cf_yes()))
+}
+
+// shift type follows promoted left
+example "TC137 types_arithmetic 023" {
+    assert(td_binary(TDShiftLeft,TDExpression(TDShort,cf_u(3),cf_yes()),TDExpression(TDULongLong,cf_u(2),cf_yes()))=TDExpression(TDInt,cf_u(12),cf_yes()))
+}
+
+// signed add overflow refused
+example "TC137 types_arithmetic 024" {
+    assert(¬(td_expr_ok(td_binary(TDAdd,TDExpression(TDInt,cf_u(9223372036854775807),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes())))))
+}
+
+// signed subtract overflow refused
+example "TC137 types_arithmetic 025" {
+    assert(¬(td_expr_ok(td_binary(TDSubtract,TDExpression(TDInt,cf_u(9223372036854775808),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes())))))
+}
+
+// signed multiply overflow refused
+example "TC137 types_arithmetic 026" {
+    assert(¬(td_expr_ok(td_binary(TDMultiply,TDExpression(TDInt,cf_u(9223372036854775807),cf_yes()),TDExpression(TDInt,cf_u(2),cf_yes())))))
+}
+
+// min times minus one refused
+example "TC137 types_arithmetic 027" {
+    assert(¬(td_expr_ok(td_binary(TDMultiply,TDExpression(TDInt,cf_u(9223372036854775808),cf_yes()),TDExpression(TDInt,cf_u(18446744073709551615),cf_yes())))))
+}
+
+// zero division refused
+example "TC137 types_arithmetic 028" {
+    assert(¬(td_expr_ok(td_binary(TDDivide,TDExpression(TDInt,cf_u(7),cf_yes()),TDExpression(TDInt,cf_u(0),cf_yes())))))
+}
+
+// zero remainder refused
+example "TC137 types_arithmetic 029" {
+    assert(¬(td_expr_ok(td_binary(TDRemainder,TDExpression(TDInt,cf_u(7),cf_yes()),TDExpression(TDInt,cf_u(0),cf_yes())))))
+}
+
+// min division minus one refused
+example "TC137 types_arithmetic 030" {
+    assert(¬(td_expr_ok(td_binary(TDDivide,TDExpression(TDInt,cf_u(9223372036854775808),cf_yes()),TDExpression(TDInt,cf_u(18446744073709551615),cf_yes())))))
+}
+
+// min remainder minus one refused
+example "TC137 types_arithmetic 031" {
+    assert(¬(td_expr_ok(td_binary(TDRemainder,TDExpression(TDInt,cf_u(9223372036854775808),cf_yes()),TDExpression(TDInt,cf_u(18446744073709551615),cf_yes())))))
+}
+
+// shift 64 refused
+example "TC137 types_arithmetic 032" {
+    assert(¬(td_expr_ok(td_binary(TDShiftLeft,TDExpression(TDInt,cf_u(1),cf_yes()),TDExpression(TDInt,cf_u(64),cf_yes())))))
+}
+
+// shift negative refused
+example "TC137 types_arithmetic 033" {
+    assert(¬(td_expr_ok(td_binary(TDShiftRight,TDExpression(TDInt,cf_u(1),cf_yes()),TDExpression(TDInt,cf_u(18446744073709551615),cf_yes())))))
+}
+
+// negative signed left shift refused
+example "TC137 types_arithmetic 034" {
+    assert(¬(td_expr_ok(td_binary(TDShiftLeft,TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),TDExpression(TDInt,cf_u(0),cf_yes())))))
+}
+
+// signed left overflow refused
+example "TC137 types_arithmetic 035" {
+    assert(¬(td_expr_ok(td_binary(TDShiftLeft,TDExpression(TDInt,cf_u(1),cf_yes()),TDExpression(TDInt,cf_u(63),cf_yes())))))
+}
+
+// promoted complement
+example "TC137 types_arithmetic 036" {
+    assert(td_unary(TDComplement,TDExpression(TDChar,cf_u(0),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()))
+}
+
+// logical not zero
+example "TC137 types_arithmetic 037" {
+    assert(td_unary(TDNot,TDExpression(TDUInt,cf_u(0),cf_yes()))=TDExpression(TDInt,cf_u(1),cf_yes()))
+}
+
+// logical not nonzero
+example "TC137 types_arithmetic 038" {
+    assert(td_unary(TDNot,TDExpression(TDLong,cf_u(18446744073709551615),cf_yes()))=TDExpression(TDInt,cf_u(0),cf_yes()))
+}
+
+// unary signed minus
+example "TC137 types_arithmetic 039" {
+    assert(td_unary(TDMinus,TDExpression(TDInt,cf_u(7),cf_yes()))=TDExpression(TDInt,cf_u(18446744073709551609),cf_yes()))
+}
+
+// unsigned negation wraps
+example "TC137 types_arithmetic 040" {
+    assert(td_unary(TDMinus,TDExpression(TDUInt,cf_u(1),cf_yes()))=TDExpression(TDUInt,cf_u(18446744073709551615),cf_yes()))
+}
+
+// signed minimum negation refused
+example "TC137 types_arithmetic 041" {
+    assert(¬(td_expr_ok(td_unary(TDMinus,TDExpression(TDInt,cf_u(9223372036854775808),cf_yes())))))
+}
+
+// narrow assignment after promotion
+example "TC137 types_arithmetic 042" {
+    assert(td_assign(TDChar,td_binary(TDAdd,TDExpression(TDChar,cf_u(255),cf_yes()),TDExpression(TDChar,cf_u(1),cf_yes())))=TDExpression(TDChar,cf_u(0),cf_yes()))
+}
+
+// cast does not repair arithmetic failure
+example "TC137 types_arithmetic 043" {
+    assert(¬(td_expr_ok(td_assign(TDChar,td_binary(TDAdd,TDExpression(TDInt,cf_u(9223372036854775807),cf_yes()),TDExpression(TDInt,cf_u(1),cf_yes()))))))
+}
+
+// failure preserves destination flags pc stores
+example "TC137 types_arithmetic 044" {
+    assert(td_commit(TDCommit(TDLivePointer(CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1))),cf_u(19),cf_u(64),cf_u(8),cf_no()),TDExpression(TDInt,cf_u(0),cf_no()),cf_u(68))=TDCommit(TDLivePointer(CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1))),cf_u(19),cf_u(64),cf_u(8),cf_yes()))
+}
+
+// successful integer commit carries no pointer
+example "TC137 types_arithmetic 045" {
+    assert(td_commit(TDCommit(TDLivePointer(CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1))),cf_u(19),cf_u(64),cf_u(8),cf_no()),TDExpression(TDInt,cf_u(42),cf_yes()),cf_u(68))=TDCommit(TDNumber(TDInt,cf_u(42)),cf_u(19),cf_u(68),cf_u(9),cf_no()))
+}

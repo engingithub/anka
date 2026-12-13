@@ -2,6 +2,15 @@
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
+## Current target audit, 2026-12-13
+
+[Anka configuration](NANO_TARGET_CONFIGURATION.md) and the [concrete gaps](NANO_GAPS.md)
+supersede speculative capability lists for this checkpoint. PP136 is merged.
+A partial diagnostic config advances all 16 editor units to missing `dirent.h`;
+45 paired native probes identify exact supported and rejected C forms. Scalar
+typedefs and simple named enums already work; nano's inline typedef forms,
+qualifiers and broader type model need extensions. Nano itself has not compiled.
+
 ## Decision and order
 
 **Sequencing decision, 2026-12-12:** continue improving native C and its libraries,
@@ -56,7 +65,7 @@ language audit or a claim that every form in a partial area is unsupported.
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
 | Types and expressions | Audit required widths/ranks/conversions, qualifiers, casts, declarators, block declarations and remaining operators against nano. Retain existing scalar/structure/array `sizeof` support; do not classify all forms as missing. |
 | Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
-| Preprocessor | Object/function macros and conditional compilation for upstream headers/configuration; existing include handling alone is insufficient. |
+| Preprocessor | PP136 macros, conditionals, continuations and authorized header resolution are implemented and merged. Target config/header availability and gnulib-specific preprocessing requirements remain audit items; see the current target configuration. |
 
 Division/remainder and **TC134 C strings are accepted and merged**. Strings closed
 in [PR #80](https://github.com/engingithub/anka/pull/80) with separate focused

@@ -1,0 +1,55 @@
+import "anka110_types_conversions_core.kleis"
+import "anka110_preprocessing_expressions_core.kleis"
+// Reuse PP136's checked intmax/uintmax arithmetic after C promotions. There
+// are no duplicated signed divide, overflow or shift definitions here.
+data TDExpression = TDExpression(kind : TDIntKind,bits : BitVec64,valid : Bool)
+define td_expr(k : TDIntKind,x : BitVec64) : TDExpression = TDExpression(k,td_repr(k,x),cf_yes())
+define td_expr_ok(x : TDExpression) : Bool = match x { TDExpression(k,v,ok) => ok ∧ td_value(k,v) }
+define td_as_pp(x : TDExpression,k : TDIntKind) : PPInt = match x {
+    TDExpression(old,v,ok) => PPInt(td_convert(old,k,v),td_unsigned(k),ok ∧ td_value(old,v))
+}
+define td_from_pp(x : PPInt,k : TDIntKind) : TDExpression = match x {
+    PPInt(v,u,ok) => TDExpression(k,v,ok)
+}
+data TDOperator = TDAdd | TDSubtract | TDMultiply | TDDivide | TDRemainder |
+    TDAnd | TDOr | TDXor | TDLess | TDEqual | TDShiftLeft | TDShiftRight
+define td_binary(op : TDOperator,a : TDExpression,b : TDExpression) : TDExpression = match a {
+    TDExpression(ak,av,ao) => match b { TDExpression(bk,bv,bo) =>
+        let k = td_common(ak,bk) in
+        let x = td_as_pp(a,k) in let y = td_as_pp(b,k) in
+        match op {
+            TDAdd => td_from_pp(pp_add(x,y),k) |
+            TDSubtract => td_from_pp(pp_subtract(x,y),k) |
+            TDMultiply => td_from_pp(pp_multiply(x,y),k) |
+            TDDivide => td_from_pp(pp_divide(x,y,cf_no()),k) |
+            TDRemainder => td_from_pp(pp_divide(x,y,cf_yes()),k) |
+            TDAnd => td_from_pp(pp_bitwise(x,y,cf_u(0)),k) |
+            TDOr => td_from_pp(pp_bitwise(x,y,cf_u(1)),k) |
+            TDXor => td_from_pp(pp_bitwise(x,y,cf_u(2)),k) |
+            TDLess => td_from_pp(pp_less(x,y),TDInt) |
+            TDEqual => td_from_pp(pp_equal_int(x,y),TDInt) |
+            TDShiftLeft => td_from_pp(pp_shift(td_as_pp(a,td_promote(ak)),td_as_pp(b,td_promote(bk)),cf_yes()),td_promote(ak)) |
+            TDShiftRight => td_from_pp(pp_shift(td_as_pp(a,td_promote(ak)),td_as_pp(b,td_promote(bk)),cf_no()),td_promote(ak))
+        } }
+}
+data TDUnary = TDPlus | TDMinus | TDComplement | TDNot
+define td_unary(op : TDUnary,a : TDExpression) : TDExpression = match a {
+    TDExpression(k,v,ok) => let p=td_promote(k) in let x=td_as_pp(a,p) in match op {
+        TDPlus => td_from_pp(x,p) | TDMinus => td_from_pp(pp_negate(x),p) |
+        TDComplement => td_from_pp(pp_complement(x),p) | TDNot => td_from_pp(pp_not(x),TDInt)
+    }
+}
+// Runtime checked failure is atomic at the expression's commit boundary, not
+// rollback of side effects already completed while evaluating its operands.
+data TDCommit = TDCommit(destination : TDScalarValue,flags : BitVec64,pc : BitVec64,
+    stores : BitVec64,failed : Bool)
+define td_commit(old : TDCommit,value : TDExpression,next_pc : BitVec64) : TDCommit = match old {
+    TDCommit(d,f,p,n,bad) => match value { TDExpression(k,v,ok) =>
+        if bad ∨ ¬td_expr_ok(value) ∨ n=cf_max() then TDCommit(d,f,p,n,cf_yes())
+        else TDCommit(TDNumber(k,v),f,next_pc,bvadd(n,cf_u(1)),cf_no()) }
+}
+// Assignment/init/cast conversion uses the destination type only AFTER the
+// expression is valid. Invalid arithmetic cannot become a valid narrow value.
+define td_assign(to : TDIntKind,x : TDExpression) : TDExpression = match x {
+    TDExpression(k,v,ok) => TDExpression(to,td_convert(k,to,v),td_expr_ok(x))
+}

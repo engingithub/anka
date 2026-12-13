@@ -1,0 +1,177 @@
+// TC137 types_model: 35 positive witnesses. No axioms.
+import "anka110_types_core.kleis"
+
+// TDBool width rank and storage
+example "TC137 types_model 001" {
+    assert(td_width(TDBool)=cf_u(1) ∧ td_rank(TDBool)=cf_u(0) ∧ td_bytes(TDBool)=cf_u(1))
+}
+
+// TDChar width rank and storage
+example "TC137 types_model 002" {
+    assert(td_width(TDChar)=cf_u(8) ∧ td_rank(TDChar)=cf_u(1) ∧ td_bytes(TDChar)=cf_u(1))
+}
+
+// TDSChar width rank and storage
+example "TC137 types_model 003" {
+    assert(td_width(TDSChar)=cf_u(8) ∧ td_rank(TDSChar)=cf_u(1) ∧ td_bytes(TDSChar)=cf_u(1))
+}
+
+// TDUChar width rank and storage
+example "TC137 types_model 004" {
+    assert(td_width(TDUChar)=cf_u(8) ∧ td_rank(TDUChar)=cf_u(1) ∧ td_bytes(TDUChar)=cf_u(1))
+}
+
+// TDShort width rank and storage
+example "TC137 types_model 005" {
+    assert(td_width(TDShort)=cf_u(16) ∧ td_rank(TDShort)=cf_u(2) ∧ td_bytes(TDShort)=cf_u(2))
+}
+
+// TDUShort width rank and storage
+example "TC137 types_model 006" {
+    assert(td_width(TDUShort)=cf_u(16) ∧ td_rank(TDUShort)=cf_u(2) ∧ td_bytes(TDUShort)=cf_u(2))
+}
+
+// TDInt width rank and storage
+example "TC137 types_model 007" {
+    assert(td_width(TDInt)=cf_u(64) ∧ td_rank(TDInt)=cf_u(3) ∧ td_bytes(TDInt)=cf_u(8))
+}
+
+// TDUInt width rank and storage
+example "TC137 types_model 008" {
+    assert(td_width(TDUInt)=cf_u(64) ∧ td_rank(TDUInt)=cf_u(3) ∧ td_bytes(TDUInt)=cf_u(8))
+}
+
+// TDLong width rank and storage
+example "TC137 types_model 009" {
+    assert(td_width(TDLong)=cf_u(64) ∧ td_rank(TDLong)=cf_u(4) ∧ td_bytes(TDLong)=cf_u(8))
+}
+
+// TDULong width rank and storage
+example "TC137 types_model 010" {
+    assert(td_width(TDULong)=cf_u(64) ∧ td_rank(TDULong)=cf_u(4) ∧ td_bytes(TDULong)=cf_u(8))
+}
+
+// TDLongLong width rank and storage
+example "TC137 types_model 011" {
+    assert(td_width(TDLongLong)=cf_u(64) ∧ td_rank(TDLongLong)=cf_u(5) ∧ td_bytes(TDLongLong)=cf_u(8))
+}
+
+// TDULongLong width rank and storage
+example "TC137 types_model 012" {
+    assert(td_width(TDULongLong)=cf_u(64) ∧ td_rank(TDULongLong)=cf_u(5) ∧ td_bytes(TDULongLong)=cf_u(8))
+}
+
+// equal widths do not collapse type identity
+example "TC137 types_model 013" {
+    assert(td_width(TDInt)=td_width(TDLong) ∧ TDInt≠TDLong ∧ TDLong≠TDLongLong)
+}
+
+// plain char is distinct unsigned byte
+example "TC137 types_model 014" {
+    assert(TDChar≠TDUChar ∧ TDChar≠TDSChar ∧ td_unsigned(TDChar))
+}
+
+// size type is unsigned long
+example "TC137 types_model 015" {
+    assert(td_size_type()=TDULong)
+}
+
+// difference type is signed long
+example "TC137 types_model 016" {
+    assert(td_difference_type()=TDLong)
+}
+
+// TDBool representation 0
+example "TC137 types_model 017" {
+    assert(td_repr(TDBool,cf_u(0))=cf_u(0))
+}
+
+// TDBool representation 256
+example "TC137 types_model 018" {
+    assert(td_repr(TDBool,cf_u(256))=cf_u(1))
+}
+
+// TDBool representation -1
+example "TC137 types_model 019" {
+    assert(td_repr(TDBool,cf_u(18446744073709551615))=cf_u(1))
+}
+
+// TDChar representation -1
+example "TC137 types_model 020" {
+    assert(td_repr(TDChar,cf_u(18446744073709551615))=cf_u(255))
+}
+
+// TDSChar representation 255
+example "TC137 types_model 021" {
+    assert(td_repr(TDSChar,cf_u(255))=cf_u(18446744073709551615))
+}
+
+// TDUShort representation 65536
+example "TC137 types_model 022" {
+    assert(td_repr(TDUShort,cf_u(65536))=cf_u(0))
+}
+
+// TDShort representation 32768
+example "TC137 types_model 023" {
+    assert(td_repr(TDShort,cf_u(32768))=cf_u(18446744073709518848))
+}
+
+// TDInt representation -1
+example "TC137 types_model 024" {
+    assert(td_repr(TDInt,cf_u(18446744073709551615))=cf_u(18446744073709551615))
+}
+
+// integer representations are idempotent
+example "TC137 types_model 025" {
+    assert(∀ k : TDIntKind . ∀ x : BitVec64 . td_repr(k,td_repr(k,x))=td_repr(k,x))
+}
+
+// all promoted integers have 64 bits
+example "TC137 types_model 026" {
+    assert(∀ k : TDIntKind . td_width(td_promote(k))=cf_u(64))
+}
+
+// qualifiers combine at the same level
+example "TC137 types_model 027" {
+    assert(td_qualify(td_qualify(TDInteger(TDInt),cf_u(1)),cf_u(2))=TDQualified(TDInteger(TDInt),cf_u(3)))
+}
+
+// unknown qualifier bit refused
+example "TC137 types_model 028" {
+    assert(¬(td_qualifiers(cf_u(4))))
+}
+
+// void object refused
+example "TC137 types_model 029" {
+    assert(¬(td_object_use(TDVoid,cf_yes(),cf_u(8))))
+}
+
+// incomplete tag object refused
+example "TC137 types_model 030" {
+    assert(¬(td_object_use(TDStruct(cf_id(1)),cf_no(),cf_u(8))))
+}
+
+// zero size object refused
+example "TC137 types_model 031" {
+    assert(¬(td_object_use(TDInteger(TDInt),cf_yes(),cf_u(0))))
+}
+
+// complete structure object admitted
+example "TC137 types_model 032" {
+    assert(td_object_use(TDStruct(cf_id(1)),cf_yes(),cf_u(32)))
+}
+
+// typedef preserves canonical structure identity
+example "TC137 types_model 033" {
+    assert(td_alias(TDStruct(cf_id(1)))=TDStruct(cf_id(1)))
+}
+
+// different tags remain different types
+example "TC137 types_model 034" {
+    assert(TDStruct(cf_id(1))≠TDStruct(cf_id(2)))
+}
+
+// array element cv differs from pointer cv
+example "TC137 types_model 035" {
+    assert(TDArray(TDQualified(TDInteger(TDInt),cf_u(1)),cf_u(2))≠TDQualified(TDPointer(TDInteger(TDInt)),cf_u(1)))
+}

@@ -1,0 +1,177 @@
+// TC137 types_conversions: 35 deliberately false claims; each must be explicitly disproved.
+import "anka110_types_conversions_core.kleis"
+
+// TDSChar with TDUShort
+example "TC137 types_conversions 001" {
+    assert(¬(td_common(TDSChar,TDUShort)=TDInt))
+}
+
+// TDChar with TDChar
+example "TC137 types_conversions 002" {
+    assert(¬(td_common(TDChar,TDChar)=TDInt))
+}
+
+// TDUInt with TDInt
+example "TC137 types_conversions 003" {
+    assert(¬(td_common(TDUInt,TDInt)=TDUInt))
+}
+
+// TDUInt with TDLong
+example "TC137 types_conversions 004" {
+    assert(¬(td_common(TDUInt,TDLong)=TDULong))
+}
+
+// TDULong with TDLongLong
+example "TC137 types_conversions 005" {
+    assert(¬(td_common(TDULong,TDLongLong)=TDULongLong))
+}
+
+// TDLong with TDLongLong
+example "TC137 types_conversions 006" {
+    assert(¬(td_common(TDLong,TDLongLong)=TDLongLong))
+}
+
+// TDUShort with TDLong
+example "TC137 types_conversions 007" {
+    assert(¬(td_common(TDUShort,TDLong)=TDLong))
+}
+
+// usual arithmetic common type symmetric
+example "TC137 types_conversions 008" {
+    assert(¬(∀ a : TDIntKind . ∀ b : TDIntKind . td_common(a,b)=td_common(b,a)))
+}
+
+// convert TDSChar to TDInt -1
+example "TC137 types_conversions 009" {
+    assert(¬(td_convert(TDSChar,TDInt,cf_u(18446744073709551615))=cf_u(18446744073709551615)))
+}
+
+// convert TDUShort to TDInt 65535
+example "TC137 types_conversions 010" {
+    assert(¬(td_convert(TDUShort,TDInt,cf_u(65535))=cf_u(65535)))
+}
+
+// convert TDInt to TDUInt -1
+example "TC137 types_conversions 011" {
+    assert(¬(td_convert(TDInt,TDUInt,cf_u(18446744073709551615))=cf_u(18446744073709551615)))
+}
+
+// convert TDUInt to TDInt 9223372036854775808
+example "TC137 types_conversions 012" {
+    assert(¬(td_convert(TDUInt,TDInt,cf_u(9223372036854775808))=cf_u(9223372036854775808)))
+}
+
+// convert TDInt to TDShort 65535
+example "TC137 types_conversions 013" {
+    assert(¬(td_convert(TDInt,TDShort,cf_u(65535))=cf_u(18446744073709551615)))
+}
+
+// convert TDInt to TDUShort -1
+example "TC137 types_conversions 014" {
+    assert(¬(td_convert(TDInt,TDUShort,cf_u(18446744073709551615))=cf_u(65535)))
+}
+
+// convert TDInt to TDBool 256
+example "TC137 types_conversions 015" {
+    assert(¬(td_convert(TDInt,TDBool,cf_u(256))=cf_u(1)))
+}
+
+// convert TDInt to TDChar 256
+example "TC137 types_conversions 016" {
+    assert(¬(td_convert(TDInt,TDChar,cf_u(256))=cf_u(0)))
+}
+
+// convert TDLongLong to TDInt 42
+example "TC137 types_conversions 017" {
+    assert(¬(td_convert(TDLongLong,TDInt,cf_u(42))=cf_u(42)))
+}
+
+// add pointee const
+example "TC137 types_conversions 018" {
+    assert(¬(td_qualify_pointer(TDPointer(TDInteger(TDInt)),TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))))))
+}
+
+// discard pointee const
+example "TC137 types_conversions 019" {
+    assert(¬(¬(td_qualify_pointer(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDInteger(TDInt))))))
+}
+
+// object to void view
+example "TC137 types_conversions 020" {
+    assert(¬(td_qualify_pointer(TDPointer(TDInteger(TDInt)),TDPointer(TDVoid))))
+}
+
+// const object to const void
+example "TC137 types_conversions 021" {
+    assert(¬(td_qualify_pointer(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDQualified(TDVoid,cf_u(1))))))
+}
+
+// const object to unqualified void
+example "TC137 types_conversions 022" {
+    assert(¬(¬(td_qualify_pointer(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDVoid)))))
+}
+
+// nested pointer qualification hole
+example "TC137 types_conversions 023" {
+    assert(¬(¬(td_qualify_pointer(TDPointer(TDPointer(TDInteger(TDInt))),TDPointer(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))))))))
+}
+
+// different scalar pointees incompatible
+example "TC137 types_conversions 024" {
+    assert(¬(¬(td_qualify_pointer(TDPointer(TDInteger(TDInt)),TDPointer(TDInteger(TDLong))))))
+}
+
+// unknown cv bit not admitted
+example "TC137 types_conversions 025" {
+    assert(¬(¬(td_qualify_pointer(TDPointer(TDInteger(TDInt)),TDPointer(TDQualified(TDInteger(TDInt),cf_u(8)))))))
+}
+
+// view preserves identity epoch bounds and rights
+example "TC137 types_conversions 026" {
+    assert(¬(td_pointer_view(CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1)),TDPointer(TDInteger(TDInt)),TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))))=CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1))))
+}
+
+// plain bytes cannot manufacture pointer
+example "TC137 types_conversions 027" {
+    assert(¬(¬(td_pointer_view_admit(CPBytes(cf_id(1)),TDPointer(TDInteger(TDInt)),TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))))))
+}
+
+// pointer is not an arithmetic integer
+example "TC137 types_conversions 028" {
+    assert(¬(¬(td_arithmetic_operand(TDLivePointer(CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1)))))))
+}
+
+// null is not an arithmetic integer
+example "TC137 types_conversions 029" {
+    assert(¬(¬(td_arithmetic_operand(TDNull))))
+}
+
+// noncanonical signed char input refused
+example "TC137 types_conversions 030" {
+    assert(¬(¬(td_arithmetic_operand(TDNumber(TDSChar,cf_u(255))))))
+}
+
+// zero integer constant can denote null
+example "TC137 types_conversions 031" {
+    assert(¬(td_null_constant(TDInt,cf_u(0),cf_yes())))
+}
+
+// runtime zero is not null constant
+example "TC137 types_conversions 032" {
+    assert(¬(¬(td_null_constant(TDInt,cf_u(0),cf_no()))))
+}
+
+// nonzero integer constant not pointer
+example "TC137 types_conversions 033" {
+    assert(¬(¬(td_null_constant(TDInt,cf_u(1),cf_yes()))))
+}
+
+// null converts to false
+example "TC137 types_conversions 034" {
+    assert(¬(¬(td_scalar_truth(TDNull))))
+}
+
+// nonnull protected pointer converts to true
+example "TC137 types_conversions 035" {
+    assert(¬(td_scalar_truth(TDLivePointer(CPPointer(cf_id(1),cf_u(2),cf_u(0),cf_u(64),cf_u(8),cf_u(1))))))
+}
