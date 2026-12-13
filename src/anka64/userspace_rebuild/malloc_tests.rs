@@ -60,7 +60,7 @@ pub(super) fn check_malloc_free(
     );
 
     // Typed I/O must validate the private heap span and retain binary bytes.
-    let source = b"int main(){char *p=malloc(4);int n=read_bytes(p,4);if(n!=4){return syscall(0,1,0,0);}n=write_bytes(p,4);free(p);return syscall(0,n-4,0,0);}";
+    let source = b"int main(){char *p=malloc(4);int n=read_bytes(p,4);if(n!=4){return syscall(0,1,0,0);}n=write_bytes(p,4);free(p);return syscall(0,n-4,0,0);}\n";
     let mut io = rebuild_protected_application(
         producer,
         &bundle(source),
@@ -78,23 +78,23 @@ pub(super) fn check_malloc_free(
     for (name, source) in [
         (
             "use-after-free",
-            b"int main(){char *p=malloc(16);char *q=p;free(p);return syscall(0,*q,0,0);}".as_slice(),
+            b"int main(){char *p=malloc(16);char *q=p;free(p);return syscall(0,*q,0,0);}\n".as_slice(),
         ),
         (
             "double-free",
-            b"int main(){char *p=malloc(16);free(p);free(p);return syscall(0,0,0,0);}".as_slice(),
+            b"int main(){char *p=malloc(16);free(p);free(p);return syscall(0,0,0,0);}\n".as_slice(),
         ),
         (
             "interior-free",
-            b"int main(){char *p=malloc(16);free(p+1);return syscall(0,0,0,0);}".as_slice(),
+            b"int main(){char *p=malloc(16);free(p+1);return syscall(0,0,0,0);}\n".as_slice(),
         ),
         (
             "local-free",
-            b"int main(){char p;free(&p);return syscall(0,0,0,0);}".as_slice(),
+            b"int main(){char p;free(&p);return syscall(0,0,0,0);}\n".as_slice(),
         ),
         (
             "heap-cell-stale-alias",
-            b"int main(){char *p=malloc(16);char **q=malloc(16);*q=p;free(p);p=*q;return syscall(0,0,0,0);}"
+            b"int main(){char *p=malloc(16);char **q=malloc(16);*q=p;free(p);p=*q;return syscall(0,0,0,0);}\n"
                 .as_slice(),
         ),
     ] {
@@ -117,9 +117,9 @@ pub(super) fn check_malloc_free(
         );
     }
     for source in [
-        b"int main(){char *p=1;return syscall(0,0,0,0);}".as_slice(),
-        b"int main(){int n=0;free(n);return syscall(0,0,0,0);}".as_slice(),
-        b"int main(){void *p=malloc(8);return syscall(0,*p,0,0);}".as_slice(),
+        b"int main(){char *p=1;return syscall(0,0,0,0);}\n".as_slice(),
+        b"int main(){int n=0;free(n);return syscall(0,0,0,0);}\n".as_slice(),
+        b"int main(){void *p=malloc(8);return syscall(0,*p,0,0);}\n".as_slice(),
     ] {
         assert!(matches!(
             rebuild_protected_application(
@@ -148,8 +148,8 @@ fn check_module_heap_return(
     let mut store = RebuildArtifactStore::new();
     let mut epochs = Vec::new();
     for source in [
-        b"char *buffer();int main(){char *p=buffer();int n=0;if(p==0){return syscall(0,1,0,0);}if(*p!=0){return syscall(0,2,0,0);}*p=42;n=write_bytes(p,1);free(p);return syscall(0,n-1,0,0);}".as_slice(),
-        b"char *buffer(){return malloc(16);}".as_slice(),
+        b"char *buffer();int main(){char *p=buffer();int n=0;if(p==0){return syscall(0,1,0,0);}if(*p!=0){return syscall(0,2,0,0);}*p=42;n=write_bytes(p,1);free(p);return syscall(0,n-1,0,0);}\n".as_slice(),
+        b"char *buffer(){return malloc(16);}\n".as_slice(),
     ] {
         epochs.push(store.compile_module(store.epoch(),producer,&bundle(source),Some(execution),Some(publication)).unwrap());
     }
@@ -376,9 +376,9 @@ fn check_concurrent_c_clients(
     let config = DevelopmentRunConfig::from_environment().unwrap();
     config.dispatch_budget().unwrap();
     eprintln!("P107 concurrent malloc clients: building A/B/C; policy={config:?}");
-    let a_image=compile(producer,execution,b"int main(){char *p=malloc(8192);char *q=0;int i=0;if(p==0){return syscall(0,1,0,0);}*p=99;*(p+8191)=77;q=malloc(1);if(q!=0){return syscall(0,2,0,0);}while(i<80){i=i+1;}return syscall(0,0,0,0);}");
-    let b_image=compile(producer,execution,b"int main(){char *p=malloc(4096);int i=0;if(p==0){return syscall(0,1,0,0);}*p=65;*(p+4095)=255;while(i<1200){i=i+1;}if((*p!=65)|(*(p+4095)!=255)){return syscall(0,2,0,0);}free(p);return syscall(0,0,0,0);}");
-    let c_image=compile(producer,execution,b"int main(){char *p=malloc(8192);int i=0;if(p==0){return syscall(0,1,0,0);}while(i<8192){if(*(p+i)!=0){return syscall(0,2,0,0);}i=i+1;}*p=42;free(p);return syscall(0,0,0,0);}");
+    let a_image=compile(producer,execution,b"int main(){char *p=malloc(8192);char *q=0;int i=0;if(p==0){return syscall(0,1,0,0);}*p=99;*(p+8191)=77;q=malloc(1);if(q!=0){return syscall(0,2,0,0);}while(i<80){i=i+1;}return syscall(0,0,0,0);}\n");
+    let b_image=compile(producer,execution,b"int main(){char *p=malloc(4096);int i=0;if(p==0){return syscall(0,1,0,0);}*p=65;*(p+4095)=255;while(i<1200){i=i+1;}if((*p!=65)|(*(p+4095)!=255)){return syscall(0,2,0,0);}free(p);return syscall(0,0,0,0);}\n");
+    let c_image=compile(producer,execution,b"int main(){char *p=malloc(8192);int i=0;if(p==0){return syscall(0,1,0,0);}while(i<8192){if(*(p+i)!=0){return syscall(0,2,0,0);}i=i+1;}*p=42;free(p);return syscall(0,0,0,0);}\n");
     let mut k = Kernel::new(concurrent_fabric());
     k.enable_heap_service(8192).unwrap();
     let a = spawn(&mut k, &a_image, 0);

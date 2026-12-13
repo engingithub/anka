@@ -11,7 +11,7 @@ fn bundle(source:&[u8])->SourceBundle {
 pub(super) fn check_main_entry(producer:&Cc2FixedPointWitness,
     execution:&DeveloperExecutionAuthority,publication:&RebuildPublicationAuthority) {
     // Direct process-entry API still requires explicit exit. Helpers retain RET.
-    let direct=b"int helper(){return 40;}int main(){return syscall(0,helper()+2,0,0);}int tail(){return 7;}";
+    let direct=b"int helper(){return 40;}int main(){return syscall(0,helper()+2,0,0);}int tail(){return 7;}\n";
     for protected in [false,true] {
         let source=bundle(direct);let frozen=source.clone();
         let mut app=if protected {rebuild_protected_application(producer,&source,Some(execution),Some(publication))}
@@ -26,7 +26,7 @@ pub(super) fn check_main_entry(producer:&Cc2FixedPointWitness,
     let (compiler,_,linker)=producer.application_tools().unwrap();
     // Protected Stage-3 AOM through direct and receipt-bound production, with
     // main between helpers. Both use ordinary CALL/return-to-exit execution.
-    let callable=b"int helper(){return 40;}int main(){return helper()+2;}int tail(){return 7;}";
+    let callable=b"int helper(){return 40;}int main(){return helper()+2;}int tail(){return 7;}\n";
     for receipt_bound in [false,true] {
         let mut store=RebuildArtifactStore::new();
         let aom=if receipt_bound {
@@ -46,8 +46,8 @@ pub(super) fn check_main_entry(producer:&Cc2FixedPointWitness,
     // Ordered receipt bytes differ; main selection and resulting behavior agree.
     let mut store=RebuildArtifactStore::new();
     let mut epochs=Vec::new();
-    for source in [b"int library(){return 40;}".as_slice(),
-        b"int library();int decoy(){return 99;}int main(){return library()+2;}"] {
+    for source in [b"int library(){return 40;}\n".as_slice(),
+        b"int library();int decoy(){return 99;}int main(){return library()+2;}\n"] {
         epochs.push(store.compile_module(store.epoch(),producer,&bundle(source),Some(execution),Some(publication)).unwrap());
     }
     for order in [[epochs[0],epochs[1]],[epochs[1],epochs[0]]] {

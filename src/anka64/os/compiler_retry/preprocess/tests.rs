@@ -1,11 +1,17 @@
 use super::*;
 use super::super::tests::{machine,machine_with_owner_limit};
-use crate::anka64::source_bundle::SourceBundleMember;
+use crate::anka64::source_bundle::{SourceBundleMember,PreprocessingPolicy};
 use crate::anka64::isa::Asm64;
-fn bundle()->SourceBundle {SourceBundle::new("main.c",[SourceBundleMember::new("main.c",b"A".to_vec()).unwrap()]).unwrap()}
+fn transport_policy()->PreprocessingPolicy {
+    // Small, explicitly selected fixtures exercise shared admission under the
+    // existing 48-MiB owner quota. Production defaults are not test geometry.
+    let mut p=PreprocessingPolicy::default();p.workspace_bytes=8*1024*1024;
+    p.call_depth=1024;p.stack_bytes=128*1024;p.virtual_bytes=32*1024*1024;p
+}
+fn bundle()->SourceBundle {SourceBundle::authorized("main.c",[SourceBundleMember::new("main.c",b"A".to_vec()).unwrap()],transport_policy(),vec![],None).unwrap()}
 fn policy()->PreprocessGrowthPolicy {PreprocessGrowthPolicy::new(4096,8192,2,200000).unwrap()}
 fn probe(syscall:u64,capacity:bool)->Vec<u8> {
-    let mut a=Asm64::new();a.movi(4,65536);a.add(4,4,4);
+    let mut a=Asm64::new();a.movi(4,65536);for _ in 0..4 {a.add(4,4,4);}
     a.ld(5,4,32);a.ld(6,4,64);a.movi(7,65);a.st(7,5,0);
     a.movi(7,if capacity {7}else{0});a.st(7,6,0);
     if capacity {a.ld(7,4,40);} else {a.movi(7,1);}
@@ -88,10 +94,13 @@ fn c2_preprocess_storage_requires_current_tool_and_authority() {
 }
 #[test]
 fn c2_preprocess_storage_rejects_large_member_directory_before_machine() {
-    let b=SourceBundle::new("f0",(0..257).map(|i|SourceBundleMember::new(format!("f{i}"),vec![65]).unwrap())).unwrap();
     let mut k=machine_with_owner_limit(48*1024*1024);let t=tool(&mut k,&probe(SYS_EXIT,false));let before=held(&mut k);
-    assert!(matches!(k.preprocess_compiler_source(&t,&b,policy(),Some(&DeveloperExecutionAuthority::provision())),
-        Err(CompilerPreprocessError::Preprocess(AnkaPreprocessError::StoragePolicy))));
+    let members=||(0..257).map(|i|SourceBundleMember::new(format!("f{i}"),vec![65]).unwrap());
+    let mut selected=transport_policy();selected.member_count=256;
+    assert!(SourceBundle::authorized("f0",members(),selected,vec![],None).is_err());
+    selected.member_count=512;
+    let b=SourceBundle::authorized("f0",members(),selected,vec![],None).unwrap();
+    assert!(source_bundle::storage::charge(k.compiler_input(&t,CompilerInputRole::Tool).unwrap(),&b,policy()).is_ok());
     assert_eq!(held(&mut k),before);
 }
 #[test]
@@ -116,16 +125,16 @@ fn c2_preprocess_storage_real_include_growth() {
         include_bytes!("../../../../../userspace/system/compiler/ankapp.c"),
         include_bytes!("../../../../../userspace/system/compiler/ankald.c")).unwrap();
     let (_,pp,_)=lineage.application_tools().unwrap();
-    let body=[vec![b' ';70000],b"int main(){return 0;}".to_vec()].concat();
+    let body=[vec![b' ';70000],b"int main(){return 0;}\n".to_vec()].concat();
     let b=SourceBundle::new("main.c",[
         SourceBundleMember::new("main.c",b"#include \"body.h\"\n".to_vec()).unwrap(),
-        SourceBundleMember::new("body.h",body).unwrap()]).unwrap();
+        SourceBundleMember::new("body.h",body).unwrap()]).unwrap().with_policy(transport_policy()).unwrap();
     // Match the accepted C3.2 70-KiB include-growth workload. This is a
     // finite shared instruction budget across both attempts, not a timeout.
     let p=PreprocessGrowthPolicy::new(65536,131072,2,1_000_000_000).unwrap();
     eprintln!("C2 preprocessing: reference include expansion, 64-KiB retry to 128 KiB; shared budget=1000000000");
     let expected=source_bundle::run_ankapp_growing(&pp.bytes,&b,p)
-        .expect("legacy reference include growth must fit the established C3.2 budget");
+        .expect("reference include growth must fit its selected C3.2 budget");
     eprintln!("C2 preprocessing: reference complete; attempts={} dispatched_budget={}; starting accounted path",
         expected.attempts,expected.dispatched_budget);
     let mut k=machine_with_owner_limit(48*1024*1024);let t=tool(&mut k,&pp.bytes);let before=held(&mut k);

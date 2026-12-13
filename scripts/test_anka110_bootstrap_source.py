@@ -44,6 +44,7 @@ def generated_parser():
             pieces.append(fragments(name)[0])
     source = ''.join(pieces)
     changes = [(fragments('canonical_nexttoken')[0], extended_lexer()),
+               (fragments('canonical_compilemult')[0], fragments('extended_compilemult')[0]),
                (fragments('canonical_compilerel')[0], fragments('extended_compilerel')[0]),
                (fragments('canonical_compilebitand')[0],
                 fragments('canonical_compilebitand')[0].replace('compileshift();', 'compileeq();')),
@@ -152,6 +153,14 @@ void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy
         self.assertEqual(position,len(source))
         self.assertGreater(used,0)
         self.assertLessEqual(used,131072)  # Existing linker-code/control-map boundary.
+
+    def test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter(self):
+        source=(ROOT/'userspace/system/compiler/ankapp.c').read_bytes()
+        error,position,used=self.compile(source)
+        self.assertEqual(error,0,f'error={error} source_position={position} near={source[max(0,position-80):position+80]!r}')
+        self.assertEqual(position,len(source))
+        self.assertGreater(used,131072)  # Exercises the old manifest overlap.
+        self.assertLessEqual(used,1048576)  # PP136 immutable manifest ABI anchor.
 
     def test_bootstrap_rejects_standalone_block_without_exhausting_output(self):
         error, position, used = self.compile('int main(){int x=8;{x=16;}return x;}')

@@ -18,6 +18,8 @@ pub(crate) mod division_remainder_tests;
 pub(crate) mod strings_tests;
 #[cfg(test)]
 pub(crate) mod structures_tests;
+#[cfg(test)]
+mod pp136_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};
@@ -282,8 +284,8 @@ mod tests {
         // If an access unexpectedly succeeds, explicit SYS_EXIT must expose
         // that success instead of a root RET producing a misleading fault.
         for (name, source) in [
-            ("escaped-local", b"#include \"/probe/api.h\"\nint main(){char *p=escape();return syscall(0,*p,0,0);}int tail(int x){return x;}".as_slice()),
-            ("one-past", b"#include \"/probe/api.h\"\nint main(){char b[1];int status=touch(b+1,1);return syscall(0,status,0,0);}int tail(int x){return x;}".as_slice()),
+            ("escaped-local", b"#include \"/probe/api.h\"\nint main(){char *p=escape();return syscall(0,*p,0,0);}int tail(int x){return x;}\n".as_slice()),
+            ("one-past", b"#include \"/probe/api.h\"\nint main(){char b[1];int status=touch(b+1,1);return syscall(0,status,0,0);}int tail(int x){return x;}\n".as_slice()),
         ] {
             let bundle = SourceBundle::new("/probe/main.c", [
                 SourceBundleMember::new("/probe/main.c", source.to_vec()).unwrap(),
@@ -337,7 +339,7 @@ mod tests {
         assert_eq!(report.child_result, ProcessResult::Exited(42));
         assert_eq!(report.artifact.object, key.object);
         assert_eq!(report.artifact.generation, key.generation);
-        assert!(matches!(rebuild_application(&producer, &bundle(b"int main(){int x=40;int p=65536;*p=x;return 0;}"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
+        assert!(matches!(rebuild_application(&producer, &bundle(b"int main(){int x=40;int p=65536;*p=x;return 0;}\n"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         assert!(matches!(rebuild_application(&producer, &bundle(source), None), Err(RebuildError::CompilerExecutionAuthorityRequired)));
         // Reuse the same freshly verified compiler lineage for the byte edge.
         let byte_source = include_bytes!("../../userspace/bin/byte_pointer_probe.c");
@@ -359,8 +361,8 @@ mod tests {
         let byte_report = byte_application.run(Some(&authority)).unwrap();
         // 255 (unsigned/truncated target) + 17 + 51 (adjacent sentinels) + 42 (local truncation).
         assert_eq!(byte_report.child_result, ProcessResult::Exited(365));
-        assert!(matches!(rebuild_application(&producer, &bundle(b"int main(){char x=1;int *p=&x;return 0;}"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
-        assert!(matches!(rebuild_application(&producer, &bundle(b"typedef void *VP;int main(){VP p;return *p;}"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
+        assert!(matches!(rebuild_application(&producer, &bundle(b"int main(){char x=1;int *p=&x;return 0;}\n"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
+        assert!(matches!(rebuild_application(&producer, &bundle(b"typedef void *VP;int main(){VP p;return *p;}\n"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         // Same exact CC2_1 lineage now emits protected ABI v2 code and manifests.
         let protected_source=include_bytes!("../../userspace/bin/protected_pointer_probe.c");
         assert!(matches!(rebuild_protected_application(&producer,&bundle(protected_source),Some(&authority),None),
@@ -388,24 +390,24 @@ mod tests {
         assert!(!instructions.iter().any(|i|matches!(i.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::Xchg)));
         assert_eq!(protected.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(10));
         for source in [
-            b"int main(){char b[4];char *p=b+4;return syscall(0,*p,0,0);}".as_slice(),
-            b"char *escape();int main(){char *p=escape();return syscall(0,*p,0,0);}char *escape(){char b;return &b;}".as_slice(),
-            b"int main(){char b[4];char *p=b-1;return syscall(0,0,0,0);}".as_slice(),
-            b"int main(){return syscall(1,65536,1,0);}".as_slice(),
-            b"int main(){int b[2];int *p=b;*(p+2305843009213693952)=42;return syscall(0,*p,0,0);}".as_slice(),
-            b"int main(){int b[2];int *p=b;return syscall(0,*(p-9223372036854775808),0,0);}".as_slice(),
+            b"int main(){char b[4];char *p=b+4;return syscall(0,*p,0,0);}\n".as_slice(),
+            b"char *escape();int main(){char *p=escape();return syscall(0,*p,0,0);}char *escape(){char b;return &b;}\n".as_slice(),
+            b"int main(){char b[4];char *p=b-1;return syscall(0,0,0,0);}\n".as_slice(),
+            b"int main(){return syscall(1,65536,1,0);}\n".as_slice(),
+            b"int main(){int b[2];int *p=b;*(p+2305843009213693952)=42;return syscall(0,*p,0,0);}\n".as_slice(),
+            b"int main(){int b[2];int *p=b;return syscall(0,*(p-9223372036854775808),0,0);}\n".as_slice(),
         ] {
             let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
             assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::ProtectionFault);
         }
-        let source=b"int main(){int b[2];int *p=b;*(p+1)=42;return syscall(0,*(p+1),0,0);}";
+        let source=b"int main(){int b[2];int *p=b;*(p+1)=42;return syscall(0,*(p+1),0,0);}\n";
         let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
         assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(42));
-        assert!(matches!(rebuild_protected_application(&producer,&bundle(b"int main(){char b[4];char *p=b;return p+p;}"),Some(&authority),Some(&publication)),Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
-        let source=b"int main(){char b[1];char *p=b;*p=42;return syscall(0,*p,0,0);}";
+        assert!(matches!(rebuild_protected_application(&producer,&bundle(b"int main(){char b[4];char *p=b;return p+p;}\n"),Some(&authority),Some(&publication)),Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
+        let source=b"int main(){char b[1];char *p=b;*p=42;return syscall(0,*p,0,0);}\n";
         let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
         assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(42));
-        assert!(matches!(rebuild_protected_application(&producer,&bundle(b"int main(){if(1){char b;}return syscall(0,0,0,0);}"),Some(&authority),Some(&publication)),Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
+        assert!(matches!(rebuild_protected_application(&producer,&bundle(b"int main(){if(1){char b;}return syscall(0,0,0,0);}\n"),Some(&authority),Some(&publication)),Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         // Phase 10.8 shares this exact fixed-point lineage, avoiding a second
         // expensive bootstrap solely for the typed-output integration witness.
         let output_source=include_bytes!("../../userspace/bin/typed_output_probe.c");
@@ -413,9 +415,9 @@ mod tests {
         let report=output.run(Some(&authority)).unwrap();
         assert_eq!(report.child_result,ProcessResult::Exited(0));
         assert_eq!(report.byte_output,vec![65,0,255,66]);
-        for source in [b"int main(){return write_bytes(65536,4);}".as_slice(),
-            b"int main(){int b[2];return write_bytes(b,8);}".as_slice(),
-            b"int main(){char b[2];return write_bytes(b,b);}".as_slice()] {
+        for source in [b"int main(){return write_bytes(65536,4);}\n".as_slice(),
+            b"int main(){int b[2];return write_bytes(b,8);}\n".as_slice(),
+            b"int main(){char b[2];return write_bytes(b,b);}\n".as_slice()] {
             assert!(matches!(rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)),
                 Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         }
@@ -429,9 +431,9 @@ mod tests {
         let report=input.run_with_input(Some(&authority),Some(&input_authority),&[65,0,255,66,67]).unwrap();
         assert_eq!(report.child_result,ProcessResult::Exited(0));
         assert_eq!(report.byte_output,vec![65,0,255,66,67]);
-        for source in [b"int main(){return read_bytes(65536,4);}".as_slice(),
-            b"int main(){int b[2];return read_bytes(b,8);}".as_slice(),
-            b"int main(){char b[2];return read_bytes(b,b);}".as_slice()] {
+        for source in [b"int main(){return read_bytes(65536,4);}\n".as_slice(),
+            b"int main(){int b[2];return read_bytes(b,8);}\n".as_slice(),
+            b"int main(){char b[2];return read_bytes(b,b);}\n".as_slice()] {
             assert!(matches!(rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)),
                 Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         }

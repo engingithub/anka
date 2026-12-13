@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "implementation acceptance specification; not executed against guest preprocessor",
+  "status": "all 30 cases passed against actual guest C bodies executed natively; Rust guest acceptance pending",
   "comparison": "preprocessing tokens before C parsing/literal concatenation; preserve spelling and boundaries",
   "failure_rule": "no effective translation unit or AOM publication on any error",
   "cases": [

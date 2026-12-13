@@ -6,7 +6,8 @@ fn tc135_linker_selected_work_is_spent_once_in_both_transports() {
     let mut asm = Asm64::new();
     asm.bcc(Cond::Al, 0);
     let image = asm.to_bytes();
-    let config = CompilerRunConfig { quantum: 7, compile_dispatches: 1, link_dispatches: 11 };
+    let config = CompilerRunConfig { quantum: 7, compile_dispatches: 1, link_dispatches: 11,
+        ..CompilerRunConfig::default() };
     for bounded in [false, true] {
         let error = match run_ankald_process_with_config(&image, &[&[0; 8]], "main",
             false, LinkProfile::Application, bounded, config) {
@@ -34,7 +35,8 @@ fn tc135_linker_larger_selected_allowance_reaches_guest_reply() {
     let image = asm.to_bytes();
     for bounded in [false, true] {
         for limit in [11, 256] {
-            let config = CompilerRunConfig { quantum: 7, compile_dispatches: 1, link_dispatches: limit };
+            let config = CompilerRunConfig { quantum: 7, compile_dispatches: 1, link_dispatches: limit,
+                ..CompilerRunConfig::default() };
             let result = run_ankald_process_with_config(&image, &[&[0; 8]], "main",
                 false, LinkProfile::Application, bounded, config);
             if limit == 11 {

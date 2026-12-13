@@ -1,4 +1,4 @@
-//! Phase 10.5 source bundles and include-only preprocessing transport.
+//! PP136 immutable source bundles, explicit preprocessing policy and guest transport.
 //!
 //! Source-bundle names are exact, non-authoritative lookup keys.  Host paths
 //! may be used to ingest development bytes, but they are discarded before a
@@ -23,7 +23,6 @@ use super::dev_compiler::{
     compile_c_to_aom_stage3, CompiledAomModule, DevelopmentCompileError,
 };
 use super::fabric::Fabric;
-use super::guest_compiler::SOURCE_SIZE;
 use super::os::{BootError, BootGrant, BootImage, BootInfo, BootMap, Kernel};
 use super::placement::{
     PhysicalPlacementManager, PlacementError, VirtualLayoutBuilder,
@@ -31,23 +30,11 @@ use super::placement::{
 };
 use super::state::{ObjectId, ObjectKind, ObjectState, Permissions};
 
-/// Names are deliberately small enough for the bootstrap preprocessor to keep
-/// bounded comparisons simple.  They are opaque exact keys, not filesystem
-/// paths: no `.`/`..`, slash, case, or host-path normalization is performed.
-pub const SOURCE_BUNDLE_NAME_MAX: usize = 127;
-/// The first include-only implementation bound.  Active recursion deeper than
-/// this is rejected before any Stage-3 compilation is attempted.
-pub const INCLUDE_DEPTH_LIMIT: usize = 32;
-
-const ANKAPP_MANIFEST_VADDR: u64 = 0x20000;
-const ANKAPP_VIRTUAL_LIMIT: u64 = 0x80_0000;
-const ANKAPP_RAM_SIZE: usize = 0x100_0000;
+// Fixed transport ABI anchor; payload, workspace and execution budgets are
+// selected separately. Code overlap is rejected before constructing a machine.
+const ANKAPP_MANIFEST_VADDR: u64 = 0x100000;
 const ANKAPP_PM_BASE: u64 = 0x10000;
-const ANKAPP_PM_SIZE: u64 = 0x700000;
-const ANKAPP_STACK_SIZE: u64 = 0x4000;
 const ANKAPP_TRAP_SIZE: u64 = PLACEMENT_PAGE_SIZE;
-const ANKAPP_QUANTUM: usize = 100_000;
-const ANKAPP_MAX_ROUNDS: usize = 10_000;
 
 const MAN_MEMBER_COUNT: usize = 0;
 const MAN_DESCRIPTOR_VADDR: usize = 8;
@@ -58,13 +45,16 @@ const MAN_OUTPUT_CAPACITY: usize = 40;
 const MAN_WORKSPACE_VADDR: usize = 48;
 const MAN_WORKSPACE_CAPACITY: usize = 56;
 const MAN_RESULT_VADDR: usize = 64;
-const MAN_PREFIX_SIZE: usize = 128;
+const MAN_PREFIX_SIZE: usize = 256;
 const MEMBER_DESCRIPTOR_SIZE: usize = 32;
-const RESULT_SIZE: u64 = 16;
+const BINDING_DESCRIPTOR_SIZE: usize = 40;
+const RESULT_SIZE: u64 = 64;
 const RESULT_STATUS: u64 = 0;
 const RESULT_OUTPUT_LEN: u64 = 8;
-const WORKSPACE_SIZE: u64 = 8 + (INCLUDE_DEPTH_LIMIT as u64) * 8;
-const EFFECTIVE_SOURCE_CAPACITY: u64 = SOURCE_SIZE as u64 - 8;
+mod policy;
+#[cfg(test)]
+mod pp136_tests;
+pub use policy::PreprocessingPolicy;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SourceBundleMember {
@@ -104,6 +94,15 @@ impl SourceBundleMember {
 pub struct SourceBundle {
     root_name: String,
     members: BTreeMap<String, SourceBundleMember>,
+    policy: PreprocessingPolicy,
+    bindings: Vec<HeaderBinding>,
+    predefines: Option<String>,
+}
+
+/// Exact authority mapping. A delimiter is ASCII quote (34) or less-than (60).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct HeaderBinding {
+    pub requester:String, pub delimiter:u8, pub spelling:String, pub target:String,
 }
 
 impl SourceBundle {
@@ -126,7 +125,104 @@ impl SourceBundle {
         if !by_name.contains_key(&root_name) {
             return Err(SourceBundleError::RootNotFound(root_name));
         }
-        Ok(Self { root_name, members: by_name })
+        let policy=PreprocessingPolicy::from_environment().map_err(SourceBundleError::Policy)?;
+        if by_name.len() as u64>policy.member_count
+            || (by_name.len() as u64).checked_mul(by_name.len() as u64)
+                .filter(|n|*n<=policy.binding_count).is_none() {
+            return Err(SourceBundleError::Policy("use explicit bindings within selected member/binding policy".into()));
+        }
+        // This constructor explicitly grants the established exact-name quoted
+        // bundle interface. The manifest materializes every requester key; there
+        // is no runtime wildcard, pathname search or implicit angle-header grant.
+        let bindings=by_name.keys().flat_map(|requester|by_name.keys().map(move |name|HeaderBinding {
+            requester:requester.clone(),delimiter:34,spelling:name.clone(),target:name.clone(),
+        })).collect();
+        let bundle=Self {root_name,members:by_name,policy,bindings,predefines:None};
+        bundle.validate()?;Ok(bundle)
+    }
+
+    pub fn with_policy(mut self, policy:PreprocessingPolicy)->Result<Self,SourceBundleError> {
+        self.policy=policy;self.validate()?;Ok(self)
+    }
+    pub fn with_bindings(mut self, mut bindings:Vec<HeaderBinding>)->Result<Self,SourceBundleError> {
+        bindings.sort();self.bindings=bindings;self.validate()?;Ok(self)
+    }
+    pub fn with_predefines(mut self, member:impl Into<String>)->Result<Self,SourceBundleError> {
+        self.predefines=Some(member.into());self.validate()?;Ok(self)
+    }
+    /// Construct a large or restricted bundle without first granting all pairs.
+    pub fn authorized(root:impl Into<String>, members:impl IntoIterator<Item=SourceBundleMember>,
+        policy:PreprocessingPolicy, mut bindings:Vec<HeaderBinding>, predefines:Option<String>)
+        ->Result<Self,SourceBundleError> {
+        let mut by_name=BTreeMap::new();
+        for m in members {let name=m.logical_name.clone();if by_name.insert(name.clone(),m).is_some(){return Err(SourceBundleError::DuplicateLogicalName(name));}}
+        bindings.sort();let bundle=Self {root_name:root.into(),members:by_name,policy,bindings,predefines};
+        bundle.validate()?;Ok(bundle)
+    }
+    pub fn policy(&self)->PreprocessingPolicy {self.policy}
+    pub fn bindings(&self)->&[HeaderBinding] {&self.bindings}
+    pub fn predefines(&self)->Option<&str> {self.predefines.as_deref()}
+    /// Exact publication identity, including policy, predefines and bindings.
+    /// This is transport serialization only; no source syntax is interpreted.
+    pub fn canonical_size(&self)->Result<usize,SourceBundleError> {
+        // Construction and consuming builders validate all private fields.
+        // This immutable size query must not allocate before quota admission.
+        let overflow=||SourceBundleError::Policy("canonical bundle size overflow".into());
+        let mut size=8usize+19*8+24;
+        for s in [self.root_name.as_bytes(),self.predefines().unwrap_or("").as_bytes()] {
+            size=size.checked_add(8).and_then(|n|n.checked_add(s.len())).ok_or_else(overflow)?;
+        }
+        for m in self.members() {
+            size=size.checked_add(16).and_then(|n|n.checked_add(m.logical_name.len()))
+                .and_then(|n|n.checked_add(m.bytes.len())).ok_or_else(overflow)?;
+        }
+        for b in &self.bindings {
+            size=size.checked_add(32).and_then(|n|n.checked_add(b.requester.len()))
+                .and_then(|n|n.checked_add(b.spelling.len())).and_then(|n|n.checked_add(b.target.len())).ok_or_else(overflow)?;
+        }
+        Ok(size)
+    }
+    pub fn canonical_bytes(&self)->Result<Vec<u8>,SourceBundleError> {
+        let size=self.canonical_size()?;
+        let mut out=Vec::new();out.try_reserve_exact(size).map_err(|e|SourceBundleError::Policy(e.to_string()))?;
+        if out.capacity()>size {return Err(SourceBundleError::Policy("canonical capacity exceeds reservation".into()));}
+        fn word(out:&mut Vec<u8>,n:u64){out.extend_from_slice(&n.to_le_bytes());}
+        fn field(out:&mut Vec<u8>,b:&[u8]){word(out,b.len() as u64);out.extend_from_slice(b);}
+        out.extend_from_slice(b"PP136B1\0");
+        for n in self.policy.words(){word(&mut out,n);}
+        field(&mut out,self.root_name.as_bytes());field(&mut out,self.predefines().unwrap_or("").as_bytes());
+        word(&mut out,self.len() as u64);word(&mut out,self.bindings.len() as u64);word(&mut out,136);
+        for m in self.members(){field(&mut out,m.logical_name.as_bytes());field(&mut out,&m.bytes);}
+        for b in &self.bindings {field(&mut out,b.requester.as_bytes());word(&mut out,b.delimiter as u64);
+            field(&mut out,b.spelling.as_bytes());field(&mut out,b.target.as_bytes());}
+        debug_assert_eq!(out.len(),size);Ok(out)
+    }
+    fn validate(&self)->Result<(),SourceBundleError> {
+        self.policy.validate().map_err(SourceBundleError::Policy)?;
+        if self.members.is_empty(){return Err(SourceBundleError::EmptyBundle);}
+        if !self.members.contains_key(&self.root_name){return Err(SourceBundleError::RootNotFound(self.root_name.clone()));}
+        if self.len() as u64>self.policy.member_count || self.bindings.len() as u64>self.policy.binding_count {
+            return Err(SourceBundleError::Policy("member/binding count exceeds selected policy".into()));
+        }
+        let mut bytes=0u64;
+        for m in self.members() {
+            validate_logical_name(m.logical_name())?;
+            if m.logical_name.len() as u64>self.policy.name_bytes {return Err(SourceBundleError::LogicalNameTooLong);}
+            bytes=bytes.checked_add(m.bytes.len() as u64).ok_or_else(||SourceBundleError::Policy("source size overflow".into()))?;
+        }
+        if bytes>self.policy.source_bytes{return Err(SourceBundleError::Policy("aggregate source exceeds selected policy".into()));}
+        let mut keys=std::collections::BTreeSet::new();
+        for b in &self.bindings {
+            if !self.members.contains_key(&b.requester) || !self.members.contains_key(&b.target)
+                || ![34,60].contains(&b.delimiter) || b.spelling.is_empty()
+                || b.spelling.len() as u64>self.policy.name_bytes
+                || b.spelling.bytes().any(|c|c==0 || c==10 || c==13 || c==b.delimiter || (b.delimiter==60 && c==62))
+                || !keys.insert((&b.requester,b.delimiter,&b.spelling)) {
+                return Err(SourceBundleError::HeaderBinding);
+            }
+        }
+        if self.predefines.as_ref().is_some_and(|name|!self.members.contains_key(name)) {return Err(SourceBundleError::HeaderBinding);}
+        Ok(())
     }
 
     pub fn root_name(&self) -> &str {
@@ -159,6 +255,8 @@ impl SourceBundle {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum SourceBundleError {
+    Policy(String),
+    HeaderBinding,
     EmptyBundle,
     EmptyLogicalName,
     LogicalNameTooLong,
@@ -171,9 +269,6 @@ pub enum SourceBundleError {
 fn validate_logical_name(name: &str) -> Result<(), SourceBundleError> {
     if name.is_empty() {
         return Err(SourceBundleError::EmptyLogicalName);
-    }
-    if name.len() > SOURCE_BUNDLE_NAME_MAX {
-        return Err(SourceBundleError::LogicalNameTooLong);
     }
     // Logical names are opaque exact bundle keys.  Restrict only the bytes the
     // first quoted-include syntax cannot represent unambiguously; do not apply
@@ -275,12 +370,32 @@ fn manifest_semantic_len(bundle: &SourceBundle) -> Result<usize, AnkaPreprocessE
     })?;
     MAN_PREFIX_SIZE
         .checked_add(descriptors)
+        .and_then(|n|n.checked_add(bundle.bindings.len().checked_mul(BINDING_DESCRIPTOR_SIZE)?))
         .and_then(|x| x.checked_add(names))
         .and_then(|x| x.checked_add(bundle.root_name().len()))
+        .and_then(|x|bundle.bindings.iter().try_fold(x,|n,b|n.checked_add(b.spelling.len())))
         .ok_or(AnkaPreprocessError::SizeOverflow)
 }
 
-/// Run the real include-only preprocessor inside Anka.
+fn machine_geometry(image_len:u64,bundle:&SourceBundle,capacity:u64)->Result<(u64,usize),AnkaPreprocessError> {
+    let p=bundle.policy;
+    // The immutable bundle is already validated; this pre-admission size query
+    // must not allocate a second binding-key index before shared reservation.
+    p.validate().map_err(|_|AnkaPreprocessError::StoragePolicy)?;
+    if capacity==0 || capacity>p.output_bytes {return Err(AnkaPreprocessError::StoragePolicy);}
+    let page=|n:u64|n.checked_add(4095).map(|n|n&!4095).ok_or(AnkaPreprocessError::SizeOverflow);
+    let mut pool=0u64;
+    for n in [image_len,word_backing_len(manifest_semantic_len(bundle)?)?,capacity,p.workspace_bytes,RESULT_SIZE]
+        .into_iter().chain(bundle.members().map(|m|m.bytes.len().max(1) as u64)) {
+        pool=pool.checked_add(page(n)?).ok_or(AnkaPreprocessError::SizeOverflow)?;
+    }
+    let ram=ANKAPP_PM_BASE.checked_add(pool).and_then(|n|n.checked_add(p.stack_bytes))
+        .and_then(|n|n.checked_add(ANKAPP_TRAP_SIZE)).ok_or(AnkaPreprocessError::SizeOverflow)?;
+    if ram>p.virtual_bytes {return Err(AnkaPreprocessError::StoragePolicy);}
+    Ok((pool,usize::try_from(ram).map_err(|_|AnkaPreprocessError::SizeOverflow)?))
+}
+
+/// Run the real PP136 preprocessor inside Anka.
 ///
 /// The host constructs transport objects and exact logical-name metadata only.
 /// It never examines C syntax or resolves an include operand.  The returned
@@ -289,11 +404,11 @@ pub fn run_ankapp(
     preprocessor_image: &[u8],
     bundle: &SourceBundle,
 ) -> Result<PreprocessedSource, AnkaPreprocessError> {
-    run_ankapp_with_capacity(preprocessor_image,bundle,EFFECTIVE_SOURCE_CAPACITY)
+    run_ankapp_with_capacity(preprocessor_image,bundle,bundle.policy.output_bytes)
 }
 pub(crate) fn run_ankapp_with_capacity(preprocessor_image:&[u8],bundle:&SourceBundle,
     capacity:u64) -> Result<PreprocessedSource,AnkaPreprocessError> {
-    let mut remaining=(ANKAPP_MAX_ROUNDS as u64)*(ANKAPP_QUANTUM as u64);
+    let mut remaining=bundle.policy.dispatch_steps;
     run_ankapp_attempt(preprocessor_image,bundle,capacity,&mut remaining,&mut false)
 }
 
@@ -301,14 +416,18 @@ pub(crate) fn run_ankapp_with_capacity(preprocessor_image:&[u8],bundle:&SourceBu
 // Kernel/Fabric (including partial output) before the growth driver retries.
 fn run_ankapp_attempt(preprocessor_image:&[u8],bundle:&SourceBundle,capacity:u64,
     remaining:&mut u64,retryable:&mut bool) -> Result<PreprocessedSource,AnkaPreprocessError> {
-    run_ankapp_attempt_profile(preprocessor_image,bundle,capacity,remaining,retryable,false)
+    let mut semantic_remaining=bundle.policy.work_steps;
+    run_ankapp_attempt_profile(preprocessor_image,bundle,capacity,remaining,retryable,false,&mut semantic_remaining)
 }
 fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capacity:u64,
-    remaining:&mut u64,retryable:&mut bool,bounded:bool) -> Result<PreprocessedSource,AnkaPreprocessError> {
+    remaining:&mut u64,retryable:&mut bool,bounded:bool,semantic_remaining:&mut u64) -> Result<PreprocessedSource,AnkaPreprocessError> {
     #[cfg(test)]
     let mut debug = super::execution_debug::ExecutionDebug::new("preprocess")
         .map_err(AnkaPreprocessError::ExecutionDiagnostic)?;
     *retryable=false;
+    if *semantic_remaining==0 {return Err(AnkaPreprocessError::WorkExhausted);}
+    let policy=bundle.policy;
+    let (pool_size,ram_size)=machine_geometry(preprocessor_image.len() as u64,bundle,capacity)?;
     if preprocessor_image.is_empty() {
         return Err(AnkaPreprocessError::EmptyPreprocessorImage);
     }
@@ -321,7 +440,7 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     let mut vlb = VirtualLayoutBuilder::after_image(
         ANKAPP_MANIFEST_VADDR,
         manifest_size,
-        ANKAPP_VIRTUAL_LIMIT,
+        policy.virtual_bytes,
     ).map_err(AnkaPreprocessError::VirtualLayout)?;
 
     let mut member_maps = Vec::with_capacity(bundle.len());
@@ -331,13 +450,16 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
         member_backing.push(backing);
         member_maps.push(vlb.reserve(backing).map_err(AnkaPreprocessError::VirtualLayout)?);
     }
-    let output_map = vlb.reserve(capacity)
+    // The byte engine performs aligned word read/modify/write. Pad backing and
+    // grants, while keeping the exact selected byte capacity in the manifest.
+    let output_backing=word_backing_len(usize::try_from(capacity).map_err(|_|AnkaPreprocessError::SizeOverflow)?)?;
+    let output_map = vlb.reserve(output_backing)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
-    let workspace_map = vlb.reserve(WORKSPACE_SIZE)
+    let workspace_map = vlb.reserve(policy.workspace_bytes)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
     let result_map = vlb.reserve(RESULT_SIZE)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
-    let stack_map = vlb.reserve(ANKAPP_STACK_SIZE)
+    let stack_map = vlb.reserve(policy.stack_bytes)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
     let trap_map = vlb.reserve(ANKAPP_TRAP_SIZE)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
@@ -347,6 +469,7 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     let names_offset = MAN_PREFIX_SIZE
         .checked_add(bundle.len().checked_mul(MEMBER_DESCRIPTOR_SIZE)
             .ok_or(AnkaPreprocessError::SizeOverflow)?)
+        .and_then(|n|n.checked_add(bundle.bindings.len().checked_mul(BINDING_DESCRIPTOR_SIZE)?))
         .ok_or(AnkaPreprocessError::SizeOverflow)?;
     let mut name_cursor = names_offset;
 
@@ -355,8 +478,19 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     put_u64(&mut manifest, MAN_OUTPUT_VADDR, output_map.base);
     put_u64(&mut manifest, MAN_OUTPUT_CAPACITY, capacity);
     put_u64(&mut manifest, MAN_WORKSPACE_VADDR, workspace_map.base);
-    put_u64(&mut manifest, MAN_WORKSPACE_CAPACITY, WORKSPACE_SIZE);
+    put_u64(&mut manifest, MAN_WORKSPACE_CAPACITY, policy.workspace_bytes);
     put_u64(&mut manifest, MAN_RESULT_VADDR, result_map.base);
+    for (at,n) in [(72,136),(80,policy.source_bytes),(88,policy.token_bytes),(96,policy.macro_count),
+        (104,policy.parameter_count),(112,policy.include_depth),(120,policy.conditional_depth),
+        (128,policy.expansion_depth),(136,*semantic_remaining),(168,policy.name_bytes),(176,policy.member_count)] {
+        put_u64(&mut manifest,at,n);
+    }
+    let member_index:BTreeMap<&str,u64>=bundle.members().enumerate()
+        .map(|(i,m)|(m.logical_name(),i as u64)).collect();
+    put_u64(&mut manifest,160,bundle.predefines().map(|name|member_index[name]+1).unwrap_or(0));
+    let bindings_offset=MAN_PREFIX_SIZE+bundle.len()*MEMBER_DESCRIPTOR_SIZE;
+    put_u64(&mut manifest,144,ANKAPP_MANIFEST_VADDR+bindings_offset as u64);
+    put_u64(&mut manifest,152,bundle.bindings.len() as u64);
 
     for (index, (member, map)) in bundle.members().zip(member_maps.iter()).enumerate() {
         let desc = MAN_PREFIX_SIZE + index * MEMBER_DESCRIPTOR_SIZE;
@@ -374,16 +508,25 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     manifest[name_cursor..root_end].copy_from_slice(bundle.root_name().as_bytes());
     put_u64(&mut manifest, MAN_ROOT_NAME_VADDR, root_vaddr);
     put_u64(&mut manifest, MAN_ROOT_NAME_LEN, bundle.root_name().len() as u64);
+    name_cursor=root_end;
+    for (index,b) in bundle.bindings.iter().enumerate() {
+        let at=bindings_offset+index*BINDING_DESCRIPTOR_SIZE;
+        for (offset,value) in [(0,member_index[b.requester.as_str()]),(8,b.delimiter as u64),
+            (16,ANKAPP_MANIFEST_VADDR+name_cursor as u64),(24,b.spelling.len() as u64),
+            (32,member_index[b.target.as_str()])] {put_u64(&mut manifest,at+offset,value);}
+        let end=name_cursor+b.spelling.len();manifest[name_cursor..end].copy_from_slice(b.spelling.as_bytes());name_cursor=end;
+    }
+    debug_assert_eq!(name_cursor,manifest_len);
 
-    let mut fabric = if bounded {Fabric::with_preprocessor_storage(ANKAPP_RAM_SIZE)
-        .map_err(|_|AnkaPreprocessError::StoragePolicy)?} else {Fabric::new(ANKAPP_RAM_SIZE)};
-    let mut placement = PhysicalPlacementManager::new(ANKAPP_PM_BASE, ANKAPP_PM_SIZE)
+    let mut fabric = if bounded {Fabric::with_preprocessor_storage(ram_size)
+        .map_err(|_|AnkaPreprocessError::StoragePolicy)?} else {Fabric::new(ram_size)};
+    let mut placement = PhysicalPlacementManager::new(ANKAPP_PM_BASE, pool_size)
         .map_err(AnkaPreprocessError::Placement)?;
 
     let code_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-code", preprocessor_image.len() as u64)?;
     let manifest_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-manifest", manifest_size)?;
-    let output_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-output", capacity)?;
-    let workspace_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-workspace", WORKSPACE_SIZE)?;
+    let output_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-output", output_backing)?;
+    let workspace_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-workspace", policy.workspace_bytes)?;
     let result_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-result", RESULT_SIZE)?;
     let mut member_objects = Vec::with_capacity(bundle.len());
     for (index, backing) in member_backing.iter().copied().enumerate() {
@@ -441,14 +584,14 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
 
     let mut grants = vec![
         BootGrant { obj: manifest_obj, offset: 0, size: manifest_size, perms: Permissions::READ },
-        BootGrant { obj: output_obj, offset: 0, size: capacity, perms: Permissions::RW },
-        BootGrant { obj: workspace_obj, offset: 0, size: WORKSPACE_SIZE, perms: Permissions::RW },
+        BootGrant { obj: output_obj, offset: 0, size: output_backing, perms: Permissions::RW },
+        BootGrant { obj: workspace_obj, offset: 0, size: policy.workspace_bytes, perms: Permissions::RW },
         BootGrant { obj: result_obj, offset: 0, size: RESULT_SIZE, perms: Permissions::RW },
     ];
     let mut maps = vec![
         BootMap { vaddr: ANKAPP_MANIFEST_VADDR, size: manifest_size, obj: manifest_obj, obj_offset: 0 },
-        BootMap { vaddr: output_map.base, size: capacity, obj: output_obj, obj_offset: 0 },
-        BootMap { vaddr: workspace_map.base, size: WORKSPACE_SIZE, obj: workspace_obj, obj_offset: 0 },
+        BootMap { vaddr: output_map.base, size: output_backing, obj: output_obj, obj_offset: 0 },
+        BootMap { vaddr: workspace_map.base, size: policy.workspace_bytes, obj: workspace_obj, obj_offset: 0 },
         BootMap { vaddr: result_map.base, size: RESULT_SIZE, obj: result_obj, obj_offset: 0 },
     ];
     for (((object, map), backing), _member) in member_objects.iter()
@@ -488,23 +631,25 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     let mut kernel = Kernel::new(fabric);
     kernel.next_phys = kernel_base;
     kernel.boot(&info).map_err(AnkaPreprocessError::Boot)?;
-    if bounded {kernel.prepare_preprocessor_transport().map_err(|_|AnkaPreprocessError::RestrictedTransport)?;}
+    kernel.prepare_preprocessor_transport_with_limits(policy.call_depth as usize,policy.trace_slice as usize)
+        .map_err(|_|AnkaPreprocessError::RestrictedTransport)?;
     #[cfg(test)]
     let mut debug_rounds = 0usize;
     loop {
-        let quantum=growth::take_quantum(remaining)?;
-        if bounded {
+        let quantum=growth::take_selected_quantum(remaining,policy.quantum)?;
+        {
             let mut left=quantum;
             while left>0 && !kernel.processes[0].exited() {
-                let n=left.min(super::os::preprocessor_transport::PREPROCESS_SLICE);
-                kernel.run_preprocessor_slice(n).map_err(|_|AnkaPreprocessError::RestrictedTransport)?;
+                let n=left.min(policy.trace_slice as usize);
+                kernel.run_preprocessor_slice_with_limits(n,policy.call_depth as usize,policy.trace_slice as usize)
+                    .map_err(|_|if bounded {AnkaPreprocessError::RestrictedTransport} else {AnkaPreprocessError::PreprocessorDidNotExit})?;
                 left-=n;
             }
-        } else {kernel.run(quantum,1);}
+        }
         #[cfg(test)]
         {
             debug_rounds += 1;
-            debug.check(&kernel, debug_rounds, || format!("quantum={quantum} work_remaining={remaining} capacity={capacity}"))
+            debug.check(&kernel, debug_rounds, || format!("quantum={quantum} dispatch_remaining={remaining} capacity={capacity} policy={policy:?}"))
                 .map_err(AnkaPreprocessError::ExecutionDiagnostic)?;
         }
         if kernel.processes.len()!=1 || !kernel.fabric.discard_completed_compiler_trace() {
@@ -552,7 +697,17 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     if output_len > capacity {
         return Err(AnkaPreprocessError::InvalidResultGeometry);
     }
+    let semantic_used=read_u64_physical(&kernel.fabric,result_phys,32);
+    if semantic_used>*semantic_remaining || read_u64_physical(&kernel.fabric,result_phys,40)>policy.workspace_bytes {
+        return Err(AnkaPreprocessError::InvalidResultGeometry);
+    }
+    *semantic_remaining-=semantic_used;
     if exit_code != 0 || status != 0 {
+        #[cfg(test)]
+        eprintln!("PP136 rejected: status={status} exit={exit_code} member={} physical_offset={} work={} workspace_peak={} partial_bytes={output_len}",
+            read_u64_physical(&kernel.fabric,result_phys,16) as i64,
+            read_u64_physical(&kernel.fabric,result_phys,24),read_u64_physical(&kernel.fabric,result_phys,32),
+            read_u64_physical(&kernel.fabric,result_phys,40));
         // Only an ordinary matching capacity exit with full output and verified
         // immutable transport can authorize growth. No fault/syntax retry.
         *retryable=growth::capacity_reply(ordinary,exit_code,status,output_len,capacity);

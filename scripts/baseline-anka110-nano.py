@@ -28,34 +28,36 @@ def units(makefile):
     return [x for x in match[1].replace('\\\n', ' ').split() if x.endswith('.c')]
 
 def worker(source, capacity):
-    import test_anka110_compiler_comments as native
-    native.NativeChecks.setUpClass()
+    from anka_preprocessing_native import Engine,policy
+    pre=Engine()
     try:
-        pre = native.NativeChecks()
-        # Exact-name bundle aliases for upstream quoted includes. This is native
-        # transport, not a new guest include resolver. No invented config.h.
-        members = [(p.name, p.read_bytes()) for p in sorted(source.parent.glob('*.h'))]
-        status, output = pre.preprocess(source.read_bytes(), members, capacity)
-        index = pre.lib.failure_member()
-        offset = pre.lib.failure_offset()
-        items = [(source.name, source.read_bytes()), *members]
-        failure = None
-        if index >= 0:
-            name, data = items[index]
-            failure = {'file': 'src/' + name, 'line': data[:offset].count(b'\n') + 1,
-                       'byte_offset': offset, 'directive': data[offset:].splitlines()[0].decode(),
-                       'parser_status': pre.lib.failure_status()}
-        return {'phase': 'preprocessing', 'status': status, 'failure': failure,
-                'emitted_prefix_bytes': len(output), 'source_bytes': len(items[0][1]),
-                'bundle_source_bytes': sum(len(d) for _, d in items),
-                'source_sha256': sha(items[0][1]), 'effective_limits': pre.limits,
-                'output_capacity_bytes': capacity,
-                'direct_includes_all_branches': re.findall(r'^\s*#\s*include\s+([<\"][^>\"]+[>\"])', items[0][1].decode(), re.M),
-                'stage3': 'not reached: shared preprocessing blocked' if status else 'not attempted',
-                'abi2': 'not reached: shared preprocessing blocked' if status else 'not attempted',
-                'guest_execution': 'not run'}
+        members={p.name:p.read_bytes() for p in sorted(source.parent.glob('*.h'))}
+        root=source.name
+        # Explicit exact quoted-header bindings. The source archive supplies no
+        # target config.h: HAVE_CONFIG_H selects that real missing dependency.
+        bindings=[(a,34,b,b) for a in [root,*members] for b in members]
+        result=pre.run(source.read_bytes(),members.items(),root=root,bindings=bindings,
+                       predefines=b'#define HAVE_CONFIG_H 1\n',capacity=capacity)
+        items={root:source.read_bytes(),**members,'@predefines':b'#define HAVE_CONFIG_H 1\n'}
+        failure=None
+        if result.status and result.member is not None:
+            data=items[result.member];offset=result.offset
+            start=data.rfind(b'\n',0,offset)+1
+            failure={'file':'src/'+result.member,'line':data[:offset].count(b'\n')+1,
+                     'byte_offset':offset,'directive':data[start:].splitlines()[0].decode(),
+                     'parser_status':result.status}
+        return {'phase':'preprocessing','status':result.status,'failure':failure,
+                'emitted_prefix_bytes':result.partial_bytes,'source_bytes':len(items[root]),
+                'bundle_source_bytes':sum(map(len,items.values())),
+                'source_sha256':sha(items[root]),'effective_limits':policy(),
+                'work_steps':result.work,'workspace_peak_bytes':result.workspace_peak,
+                'output_capacity_bytes':capacity,'predefines':{'HAVE_CONFIG_H':'1'},
+                'direct_includes_all_branches':re.findall(r'^\s*#\s*include\s+([<\"][^>\"]+[>\"])',items[root].decode(),re.M),
+                'stage3':'not reached: shared preprocessing blocked' if result.status else 'not attempted',
+                'abi2':'not reached: shared preprocessing blocked' if result.status else 'not attempted',
+                'guest_execution':'not run'}
     finally:
-        native.NativeChecks.doClassCleanups()
+        pre.close()
 
 def report_md(report):
     lines = ['# Nano 9.3 build baseline', '',
@@ -66,8 +68,8 @@ def report_md(report):
         f = row.get('failure')
         location = f"{f['file']}:{f['line']} `{f['directive']}`" if f else row.get('error', 'none')
         lines.append(f"| {row['file']} | {row.get('source_bytes', '?')} | {row.get('status', 'error')} | {location} |")
-    lines += ['', 'Both Stage-3 and ABI-2 are blocked before compilation. Status 6 means an',
-        'unsupported preprocessor directive, not a resource limit or a protection conflict.',
+    lines += ['', 'Both Stage-3 and ABI-2 are blocked before compilation. Status 2 means a',
+        'missing authorized target header. Conditional preprocessing now passes the old blocker.',
         'The first diagnostic is recorded during the actual recursive include traversal.',
         'The output prefix is diagnostic only and is never compiled or published.', '',
         'The build intent and unresolved target dependencies are in',
@@ -105,7 +107,7 @@ def main():
                   ROOT/'userspace/system/compiler/ankapp.c',
                   ROOT/'userspace/system/compiler/ankacc2_stage3.c',
                   ROOT/'userspace/system/compiler/ankacc2_abi2.c',
-                  ROOT/'scripts/test_anka110_compiler_comments.py']}}
+                  ROOT/'scripts/anka_preprocessing_native.py', ROOT/'config/preprocessing.conf']}}
     cc = shlex.split(os.environ.get('CC', 'cc'))
     version = subprocess.run(cc + ['--version'], capture_output=True, text=True, timeout=args.timeout, check=True)
     result['native_host'] = {'platform': platform.platform(), 'cc': cc, 'cc_version': version.stdout.splitlines()[0]}
@@ -138,7 +140,7 @@ def main():
                 row = {'error': f'native probe exceeded {args.timeout}s', 'phase': 'timeout'}
                 failed = True
             # A changed semantic result requires review; it is not automatic success.
-            if row.get('status') != 6 or (row.get('failure') or {}).get('directive') != '#ifdef HAVE_CONFIG_H':
+            if row.get('status') != 2 or (row.get('failure') or {}).get('directive') != '#include <config.h>':
                 failed = True
             result['translation_units'].append({'file': 'src/' + name, **row})
     args.output.mkdir(parents=True, exist_ok=True)

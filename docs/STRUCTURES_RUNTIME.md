@@ -131,6 +131,11 @@ quantum is charged exactly; no hidden 10,000-round cap remains in either bridge.
 Restricted linker transport retains its existing 256-step slices and spends the
 same total budget. Invalid explicit configuration fails before machine creation.
 
+PP136 advances this file to version 2 with a required `bootstrap_source_bytes`
+key (default 131072, including the eight-byte envelope). It governs the first
+CC_A source admission; later compiler request profiles retain their own bounds.
+See [the source transport correction](PREPROCESSING_RUNTIME.md#cc_a-bootstrap-source-correction).
+
 `ExecutionBudgetExhausted` reports the selected setting, allowance spent and
 final PC(s). Debug output prints the effective profile at phase start and on
 its existing heartbeat. Wall-time/watchdog settings remain separate. See the

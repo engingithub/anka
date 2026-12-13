@@ -6,7 +6,7 @@
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError,
     AnkaldLinkedImage, AnkaldPublishError, LinkedArtifactKey};
 use super::dev_compiler::{bootstrap_extended_ccb, compile_bootstrap_aom_with_linked_compiler,
-    compile_bootstrap_aom_stage3, compile_c_with_ccb, compile_c_with_extended_ccb,
+    compile_bootstrap_aom_stage3, compile_c_with_extended_ccb,
     CompiledCImage, DevelopmentCompileError};
 use super::dev_runner::DeveloperExecutionAuthority;
 use super::fabric::Fabric;
@@ -79,7 +79,7 @@ pub fn witness_cc2_fixed_point(
         .map_err(Cc2FixedPointError::Bootstrap)?;
     eprintln!("CC2 fixed-point: CC2_0 ready (code={} backing={})", seed.code_size, seed.bytes.len());
     eprintln!("CC2 fixed-point: compiling preprocessor with CC_B");
-    let preprocessor = compile_c_with_ccb(&ccb, preprocessor_source)
+    let preprocessor = compile_c_with_extended_ccb(&ccb, preprocessor_source)
         .map_err(Cc2FixedPointError::Bootstrap)?;
     eprintln!("CC2 fixed-point: compiling linker with extended CC_B arena");
     let linker = compile_c_with_extended_ccb(&ccb, linker_source)

@@ -1,10 +1,13 @@
 # PP136 — preprocessing contracts for nano
 
-**2026-12-13: formalization only.** The existing guest preprocessor is unchanged.
-The laptop-confirmed baseline still stops all 16 nano editor translation units at
-`src/definitions.h:22`, `#ifdef HAVE_CONFIG_H`. This packet specifies the missing
-preprocessing behavior; it does not claim a successful nano build, configured
-Anka headers, or guest execution. [Baseline](NANO_BUILD_BASELINE.md).
+**2026-12-13: accepted formal contracts; implementation supplied.** The guest C
+engine and immutable transport implement this selected profile. The original
+142 native checks and the added fixture check pass. The reported library
+regression is closed by the passing P107 guest rerun. The two dedicated PP136
+guest witnesses retain separate acceptance requirements.
+[Implementation, resources and commands](PREPROCESSING_RUNTIME.md).
+The native nano baseline passes `#ifdef HAVE_CONFIG_H` and now stops at the
+missing authorized Anka `config.h`; nano compilation has not been reached.
 
 ## Model and proof boundary
 

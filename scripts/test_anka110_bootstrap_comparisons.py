@@ -84,10 +84,10 @@ def fragments(name, **bindings):
 
 
 def extended_lexer():
-    old, new = fragments('extended_nexttoken')
+    old, new, arithmetic = fragments('extended_nexttoken')
     seed = fragments('canonical_nexttoken')[0]
     assert seed.count(old) == 1
-    return seed.replace(old, new)
+    return seed.replace(old, new).replace('int ch = peekchar(); ', arithmetic)
 
 
 class BootstrapComparisons(unittest.TestCase):
@@ -100,7 +100,7 @@ class BootstrapComparisons(unittest.TestCase):
                  'enci', 'encr', 'encb', 'emit', 'exprsave', 'exprrestore',
                  'compileunary', 'compilemult', 'compileadd', 'compileshift',
                  'compileeq', 'compilebitor')
-        pieces = [fragments('canonical_' + name)[0] for name in names]
+        pieces = [fragments('extended_compilemult' if name == 'compilemult' else 'canonical_' + name)[0] for name in names]
         pieces += [extended_lexer(), fragments('extended_compilerel')[0],
                    fragments('canonical_compilebitand')[0].replace('compileshift();', 'compileeq();'),
                    fragments('canonical_compileexpr')[0].replace('compileeq();', 'compilebitor();'),
@@ -220,6 +220,20 @@ word expression(char *out){nexttoken();compileexpr();
         for expr in ('3> =2', '3>==2', '3>>=2', '3>>>2', '3>=', '>=3'):
             self.assertIsNone(self.compile(expr), expr)
 
+    def test_pp136_checked_cpu_division_and_remainder_in_extended_bootstrap(self):
+        self.assertEqual(self.scan('/ %'),([32,33],0))
+        for op,opcode in [('/',12),('%',13)]:
+            code=self.compile('a'+op+'b')
+            self.assertIsNotNone(code)
+            self.assertIn(opcode,[w[0]>>26 for w in struct.iter_unpack('<I',code)])
+            for a in [-9223372036854775807,-37,-1,0,1,37,9223372036854775807]:
+                for b in [-7,-1,1,7]:
+                    q=abs(a)//abs(b)*(1 if (a<0)==(b<0) else -1)
+                    want=q if op=='/' else a-q*b
+                    self.assertEqual(execute(self.load(1,a)+self.load(2,b)+code),want,(a,op,b))
+        for expression,want in [('24/3*2',16),('25%7*3',12),('17%5+8/2',6)]:
+            self.assertEqual(execute(self.compile(expression)),want)
+
     def test_actual_bootstrap_sources_scan_and_seed_reproduces_original_failure(self):
         directory = ROOT/'userspace/system/compiler'
         for name in ('ankacc2_stage3.c', 'ankapp.c', 'ankald.c'):
@@ -233,7 +247,7 @@ word expression(char *out){nexttoken();compileexpr();
         self.assertIn('*(rec+8)-1>count', stage[pos-20:pos+20])
 
     def test_extended_compiler_fragments_still_scan_with_frozen_seed(self):
-        for source in (extended_lexer(), fragments('extended_compilerel')[0]):
+        for source in (extended_lexer(), fragments('extended_compilerel')[0],fragments('extended_compilemult')[0]):
             check_seed_literals(source)
             self.assertEqual(self.scan(source, seed=True)[1], 0)
             self.assertEqual(self.lib.position(), len(source.encode()))

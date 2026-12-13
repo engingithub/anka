@@ -827,7 +827,25 @@ fn extended_nexttoken() -> String {
         tt = WS_TOK_TYPE, shr = TOK_SHR, ge = TOK_GE, gt = TOK_GT);
     let source = canonical_nexttoken();
     assert_eq!(source.matches(&old).count(), 1);
-    source.replacen(&old, &new, 1)
+    let source = source.replacen(&old, &new, 1);
+    let marker = "int ch = peekchar(); ";
+    assert_eq!(source.matches(marker).count(), 1);
+    source.replacen(marker, &format!(
+        "int ch = peekchar(); if (ch == 47) {{ return setchartok({div}, 47); }} \
+         if (ch == 37) {{ return setchartok({rem}, 37); }} ",
+        div = TOK_DIV, rem = TOK_REM), 1)
+}
+
+fn extended_compilemult() -> String {
+    format!(
+        "int compilemult() {{ compileunary(); int op = 0; \
+         while ((*{tt} == {star}) | (*{tt} == {div}) | (*{tt} == {rem})) {{ \
+         op = *{tt}; nexttoken(); exprsave(); compileunary(); exprrestore(); \
+         if (op == {star}) {{ emit(encr({mul}, {r4}, {r5}, {r4})); }} \
+         else {{ if (op == {div}) {{ emit(encr(12, {r4}, {r5}, {r4})); }} \
+         else {{ emit(encr(13, {r4}, {r5}, {r4})); }} }} }} return 0; }} ",
+        tt = WS_TOK_TYPE, star = TOK_STAR, div = TOK_DIV, rem = TOK_REM,
+        mul = OP_MUL, r4 = GEN_R4, r5 = GEN_R5)
 }
 
 fn extended_compilerel() -> String {
@@ -857,6 +875,7 @@ fn extended_stmt_prelude() -> String {
     // relations before equality, then bitwise AND/OR as required by C.
     for (old, new) in [
         (canonical_nexttoken(), extended_nexttoken()),
+        (canonical_compilemult(), extended_compilemult()),
         (canonical_compilerel(), extended_compilerel()),
         (canonical_compilebitand(),
          canonical_compilebitand().replace("compileshift();", "compileeq();")),
@@ -1352,7 +1371,8 @@ mod extended_call_fixup_tests {
         assert!(canonical.contains("if (512 <= cnt)"));
         assert!(extended.contains("if (*73248 <= cnt)"));
         assert!(!extended.contains("if (512 <= cnt)"));
-        assert!(extended.len() + 8 <= SOURCE_SIZE as usize);
+        crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().unwrap()
+            .admit_bootstrap_source(extended.len()).expect("selected CC_A source capacity");
     }
 
     fn run_comparison_source(source: &str) {
@@ -1528,8 +1548,8 @@ mod table_profile_tests {
     #[test]
     fn bt121_active_source_uses_descriptor_and_seed_only_constructs_the_compiler() {
         let source=extended_compiler_source();
-        assert!(source.len()+8<=SOURCE_SIZE as usize,
-            "compiler constructor source exceeds seed input reservation: {}",source.len());
+        crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().unwrap()
+            .admit_bootstrap_source(source.len()).expect("selected CC_A source capacity");
         let definitions=source.split("int ").skip(1).filter(|part|
             part.split_once('(').is_some_and(|(name,_)|
                 !name.trim().is_empty() && name.trim().chars().all(|c|c.is_ascii_alphanumeric() || c=='_'))).count();

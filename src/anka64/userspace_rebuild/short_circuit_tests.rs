@@ -51,11 +51,11 @@ int bump(int *p){*p=*p+1;return *p;}
         assert_eq!(app.run(Some(execution)).unwrap().child_result,ProcessResult::Exited(42),
             "TC122 fresh execution of retained images, protected={protected}");
         for invalid in [
-            b"int main(){return 0&&;}".as_slice(),
-            b"int main(){return 1||missing();}",
-            b"void nothing();int main(){return 0&&nothing();}void nothing(){return;}",
-            b"void nothing();int main(){return nothing()||1;}void nothing(){return;}",
-            b"int main(){return 1&/**/&2;}",b"int main(){return 1| |2;}",
+            b"int main(){return 0&&;}\n".as_slice(),
+            b"int main(){return 1||missing();}\n",
+            b"void nothing();int main(){return 0&&nothing();}void nothing(){return;}\n",
+            b"void nothing();int main(){return nothing()||1;}void nothing(){return;}\n",
+            b"int main(){return 1&/**/&2;}\n",b"int main(){return 1| |2;}\n",
         ] {
             let input=bundle(invalid);
             let result=if protected {rebuild_protected_application(producer,&input,Some(execution),Some(publication))}
@@ -72,12 +72,12 @@ int bump(int *p){*p=*p+1;return *p;}
         ("1&&*p",ProcessResult::ProtectionFault),("0||*p",ProcessResult::ProtectionFault),
         ("0&*p",ProcessResult::ProtectionFault),("1|*p",ProcessResult::ProtectionFault),
     ] {
-        let src=format!("int main(){{char b[1];char *p=b+1;return syscall(0,{expr},0,0);}}");
+        let src=format!("int main(){{char b[1];char *p=b+1;return syscall(0,{expr},0,0);}}\n");
         let mut app=rebuild_protected_application(producer,&bundle(src.as_bytes()),Some(execution),Some(publication)).unwrap();
         assert_eq!(app.run(Some(execution)).unwrap().child_result,want,"TC122 {expr}");
     }
     let mut nulls=rebuild_protected_application(producer,&bundle(
-        b"int main(){int *p;int x=1;int *q=&x;if((p&&1)!=0){return syscall(0,1,0,0);}if((p||0)!=0){return syscall(0,2,0,0);}if((q&&1)!=1){return syscall(0,3,0,0);}return syscall(0,42,0,0);}"),Some(execution),Some(publication)).unwrap();
+        b"int main(){int *p;int x=1;int *q=&x;if((p&&1)!=0){return syscall(0,1,0,0);}if((p||0)!=0){return syscall(0,2,0,0);}if((q&&1)!=1){return syscall(0,3,0,0);}return syscall(0,42,0,0);}\n"),Some(execution),Some(publication)).unwrap();
     assert_eq!(nulls.run(Some(execution)).unwrap().child_result,ProcessResult::Exited(42));
     eprintln!("TC122: both compiler paths, skipped/evaluated faults, left-to-right effects, pointer truth and retained-image execution passed");
 }

@@ -37,7 +37,7 @@ fn build(path:&Path)->Result<(),String>{
  let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),include_bytes!("../../../userspace/system/compiler/ankacc2_stage3.c"),include_bytes!("../../../userspace/system/compiler/ankapp.c"),include_bytes!("../../../userspace/system/compiler/ankald.c")).map_err(err)?;
  let mut compiler=RebuildService::new(&lineage,&exec)?;
  // The initial guest deliberately exercises a multi-range download before exit.
- let source=format!("int main(){{int value=0;{}return value-54;}}","value=value+1;".repeat(96));
+ let source=format!("int main(){{int value=0;{}return value-54;}}\n","value=value+1;".repeat(96));
  let mut entries=Vec::new();
  for(name,bytes,artifact)in [("bootstrap",include_bytes!("../../../userspace/bin/storage_download.c").as_slice(),100),("target",source.as_bytes(),200)]{
   let epoch=compile(&mut compiler,bytes,&exec,&auth)?;

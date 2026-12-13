@@ -318,10 +318,16 @@ machine. The default values are:
 
 | Key | Value | Meaning |
 |---|---:|---|
-| `version` | 1 | Policy format |
+| `version` | 2 | Current policy format (PP136 source transport correction) |
 | `quantum` | 100,000 | Maximum scheduler allowance per round |
 | `compile_dispatches` | 1,000,000,000 | Sum of compile-round allowances per invocation |
 | `link_dispatches` | 4,000,000,000 | Sum of link-round allowances per invocation |
+| `bootstrap_source_bytes` | 131,072 | CC_A source ceiling including its eight-byte envelope |
+
+All five keys are required. The PP136 seed-source correction uses the selected
+source ceiling and reserves mapped backing from actual input length; it does
+not enlarge downstream compiler profiles. Custom policy files must use the
+current version and include the source key.
 
 The linker default supplies headroom above the failed 1-billion allowance;
 acceptance also checks the corrected scan. It is an explicit default, not an

@@ -4,25 +4,25 @@ Native diagnostic baseline; no guest build or execution was performed.
 
 | Translation unit | Bytes | Preprocessor status | First rejected directive |
 |---|---:|---:|---|
-| src/browser.c | 22255 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/chars.c | 15589 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/color.c | 12292 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/cut.c | 23657 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/files.c | 76650 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/global.c | 60938 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/help.c | 19864 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/history.c | 17899 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/move.c | 22527 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/nano.c | 73494 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/prompt.c | 23995 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/rcfile.c | 48748 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/search.c | 32184 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/text.c | 95354 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/utils.c | 14298 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
-| src/winio.c | 114000 | 6 | src/definitions.h:22 `#ifdef HAVE_CONFIG_H` |
+| src/browser.c | 22255 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/chars.c | 15589 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/color.c | 12292 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/cut.c | 23657 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/files.c | 76650 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/global.c | 60938 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/help.c | 19864 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/history.c | 17899 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/move.c | 22527 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/nano.c | 73494 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/prompt.c | 23995 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/rcfile.c | 48748 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/search.c | 32184 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/text.c | 95354 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/utils.c | 14298 | 2 | src/definitions.h:23 `#include <config.h>` |
+| src/winio.c | 114000 | 2 | src/definitions.h:23 `#include <config.h>` |
 
-Both Stage-3 and ABI-2 are blocked before compilation. Status 6 means an
-unsupported preprocessor directive, not a resource limit or a protection conflict.
+Both Stage-3 and ABI-2 are blocked before compilation. Status 2 means a
+missing authorized target header. Conditional preprocessing now passes the old blocker.
 The first diagnostic is recorded during the actual recursive include traversal.
 The output prefix is diagnostic only and is never compiled or published.
 

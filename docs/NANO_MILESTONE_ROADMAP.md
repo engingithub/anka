@@ -1,6 +1,6 @@
 # Anka64 milestone: upstream nano 9.3
 
-**PP136 preprocessing formalization, 2026-12-13:** [contracts and implementation obligations](PREPROCESSING.md) now cover conditionals, macros, continuations, authorized headers and configurable resources. 235 positive assertions and 235 explicit hostile disproofs pass with the supplied Kleis build; 57 gate-runner tests pass. The laptop-confirmed 16-unit nano baseline still blocks at `#ifdef HAVE_CONFIG_H`. Guest preprocessing implementation and nano acceptance remain open.
+**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. All 16 native nano baseline units now stop at the missing authorized Anka `config.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 Decision recorded 2026-12-12 after the developer confirmed the TC135 integration
 and current-request correction merged into `main`. The inspected main revision is
@@ -187,6 +187,10 @@ earlier; bootstrap and primitive regression sources retain the forms they need.
 ## First baseline measurement — 2026-12-13
 
 [The reproducible baseline](NANO_BUILD_BASELINE.md) attempts all 16 editor units.
-They currently stop in shared preprocessing at `definitions.h:22` (`#ifdef`).
-Native adapter capacities are configurable; the complete configured-build stage
+The original accepted baseline stopped at `definitions.h:22` (`#ifdef`).
+The PP136 native rerun passes that directive and stops at line 23, the missing
+explicitly authorized target `config.h`, with `HAVE_CONFIG_H=1` selected by the
+build manifest. The guest implementation is supplied, with configurable policy,
+and the reported library regression is closed by the P107 guest rerun. Record
+the two dedicated PP136 guest results separately. The configured-build stage
 remains open until target headers and dependency selection are established.

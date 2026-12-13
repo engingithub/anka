@@ -92,12 +92,9 @@ fn bundle(source:&[u8]) -> SourceBundle {
     ]).unwrap()
 }
 fn bundle_bytes(bundle:&SourceBundle) -> Vec<u8> {
-    // Canonical length-delimited root and ordered members, not path names alone.
-    fn field(out:&mut Vec<u8>,bytes:&[u8]) {out.extend((bytes.len() as u64).to_le_bytes());out.extend(bytes);}
-    let mut out=Vec::new();field(&mut out,bundle.root_name().as_bytes());
-    out.extend((bundle.len() as u64).to_le_bytes());
-    for m in bundle.members() {field(&mut out,m.logical_name().as_bytes());field(&mut out,m.bytes());}out
+    bundle.canonical_bytes().unwrap()
 }
+
 fn job_budget(job:u64,source:&[u8],capacity:u64) -> OutputRetryBudget {
     OutputRetryPolicy::new(0x100000,8,PRODUCER_WORK_LIMIT).unwrap().start(
         CompilerReplyContext::new(job,1,CompilerResourceBindings {source:21,tools:22,profile:23,dependencies:24,plan:25},
@@ -150,8 +147,8 @@ fn verify(k:&Kernel,epoch:u64,expected:&[u8],source:&[u8],bundle:&SourceBundle,
 }
 
 pub(super) fn check(image:&AnkaldLinkedImage,lineage:&Cc2FixedPointWitness,authority:&DeveloperExecutionAuthority) {
-    let small=b"/* TC120 */int/**/main(){int x=41;int *p=&x;// comment\nreturn *p+1;}";
-    let mut large=String::from("int main(){int x=0;");large.push_str(&"x=x+1;".repeat(70));large.push_str("return x;}");
+    let small=b"/* TC120 */int/**/main(){int x=41;int *p=&x;// comment\nreturn *p+1;}\n";
+    let mut large=String::from("int main(){int x=0;");large.push_str(&"x=x+1;".repeat(70));large.push_str("return x;}\n");
     let ba=bundle(large.as_bytes());let bb=bundle(small);
     let (compiler,pp,_)=lineage.application_tools().unwrap();
     let sa=run_ankapp(&pp.bytes,&ba).unwrap().bytes;let sb=run_ankapp(&pp.bytes,&bb).unwrap().bytes;
@@ -363,7 +360,7 @@ fn c5_real_compiler_job_retry_publication() {
         include_bytes!("../../../../userspace/system/compiler/ankald.c")).unwrap();
     let image=producer::build(&lineage,&execution).unwrap();
     let (compiler,pp,_)=lineage.application_tools().unwrap();
-    let mut text=String::from("int main(){int x=0;");text.push_str(&"x=x+1;".repeat(70));text.push_str("return x;}");
+    let mut text=String::from("int main(){int x=0;");text.push_str(&"x=x+1;".repeat(70));text.push_str("return x;}\n");
     let bundle=bundle(text.as_bytes());let source=run_ankapp(&pp.bytes,&bundle).unwrap().bytes;
     let reference=crate::anka64::dev_compiler::compile_protected_application_aom_with_linked_compiler(
         compiler,&source,&execution).unwrap().bytes;

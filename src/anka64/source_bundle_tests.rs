@@ -7,8 +7,8 @@ use std::sync::OnceLock;
 use super::aom::{AomModule, AOM_BINDING_IMPORT};
 use super::ankald::run_ankald;
 use super::dev_compiler::{
-    bootstrap_development_ccb, bootstrap_extended_ccb,
-    compile_c_to_aom_stage3, compile_c_with_ccb, compile_c_with_extended_ccb,
+    bootstrap_extended_ccb,
+    compile_c_to_aom_stage3, compile_c_with_extended_ccb,
     CompiledCImage,
 };
 use super::source_bundle::{
@@ -38,13 +38,6 @@ fn ankald_source() -> &'static [u8] {
     ))
 }
 
-fn canonical_ccb() -> &'static Vec<u8> {
-    static IMAGE: OnceLock<Vec<u8>> = OnceLock::new();
-    IMAGE.get_or_init(|| {
-        bootstrap_development_ccb().expect("Phase 10.5 must bootstrap canonical CC_B")
-    })
-}
-
 fn extended_ccb() -> &'static Vec<u8> {
     static IMAGE: OnceLock<Vec<u8>> = OnceLock::new();
     IMAGE.get_or_init(|| {
@@ -63,7 +56,7 @@ fn stage3_image() -> &'static CompiledCImage {
 fn ankapp_image() -> &'static CompiledCImage {
     static IMAGE: OnceLock<CompiledCImage> = OnceLock::new();
     IMAGE.get_or_init(|| {
-        compile_c_with_ccb(canonical_ccb(), ankapp_source())
+        compile_c_with_extended_ccb(extended_ccb(), ankapp_source())
             .expect("canonical CC_B must compile the real userspace ankapp")
     })
 }
@@ -171,7 +164,7 @@ fn p105_missing_include_has_no_ambient_fallback() {
 }
 
 #[test]
-fn p105_active_include_cycle_is_rejected() {
+fn pp136_unguarded_include_cycle_exhausts_selected_depth() {
     let bundle = SourceBundle::new(
         "/a.h",
         [
@@ -181,7 +174,7 @@ fn p105_active_include_cycle_is_rejected() {
     ).unwrap();
     assert_eq!(
         run_ankapp(&ankapp_image().bytes, &bundle),
-        Err(AnkaPreprocessError::PreprocessorRejected(4)),
+        Err(AnkaPreprocessError::PreprocessorRejected(5)),
     );
 }
 
@@ -197,7 +190,9 @@ fn p105_include_depth_bound_is_enforced() {
         };
         members.push(SourceBundleMember::new(name, text.into_bytes()).unwrap());
     }
-    let bundle = SourceBundle::new("/h0", members).unwrap();
+    let mut policy=super::source_bundle::PreprocessingPolicy::default();
+    policy.include_depth=32;
+    let bundle = SourceBundle::new("/h0", members).unwrap().with_policy(policy).unwrap();
     assert_eq!(
         run_ankapp(&ankapp_image().bytes, &bundle),
         Err(AnkaPreprocessError::PreprocessorRejected(5)),
@@ -205,42 +200,29 @@ fn p105_include_depth_bound_is_enforced() {
 }
 
 #[test]
-fn p105_macros_and_conditionals_remain_unearned() {
-    let define = SourceBundle::new(
-        "/main.c",
-        [member("/main.c", "#define X 1\nint main(){return X;}\n")],
-    ).unwrap();
-    assert_eq!(
-        run_ankapp(&ankapp_image().bytes, &define),
-        Err(AnkaPreprocessError::PreprocessorRejected(6)),
-    );
-
-    let conditional = SourceBundle::new(
-        "/main.c",
-        [member("/main.c", "#ifdef X\nint main(){return 1;}\n#endif\n")],
-    ).unwrap();
-    assert_eq!(
-        run_ankapp(&ankapp_image().bytes, &conditional),
-        Err(AnkaPreprocessError::PreprocessorRejected(6)),
-    );
+fn pp136_macros_and_conditionals_execute_in_guest() {
+    let bundle=SourceBundle::new("/main.c",[member("/main.c",
+        "#define X 42\n#if defined(X) && X/6==7\nint main(){return X;}\n#else\n#error wrong branch\n#endif\n")]).unwrap();
+    let output=run_ankapp(&ankapp_image().bytes,&bundle).unwrap();
+    let text=String::from_utf8(output.bytes).unwrap();
+    assert!(text.contains("42"));assert!(!text.contains("#"));assert!(!text.contains("X"));
 }
 
-
 #[test]
-fn p105_malformed_angle_include_is_rejected_without_search_semantics() {
+fn pp136_unauthorized_angle_include_is_rejected_without_search_semantics() {
     let bundle = SourceBundle::new(
         "/main.c",
         [member("/main.c", "#include </include/anka/add.h>\nint main(){return 0;}\n")],
     ).unwrap();
     assert_eq!(
         run_ankapp(&ankapp_image().bytes, &bundle),
-        Err(AnkaPreprocessError::PreprocessorRejected(8)),
+        Err(AnkaPreprocessError::PreprocessorRejected(2)),
     );
 }
 
 #[test]
 fn p105_effective_source_bound_is_enforced_before_stage3() {
-    let payload = vec![b'x'; super::guest_compiler::SOURCE_SIZE as usize - 8];
+    let payload = b"int x;\n".to_vec();
     let bundle = SourceBundle::new(
         "/main.c",
         [
@@ -249,7 +231,7 @@ fn p105_effective_source_bound_is_enforced_before_stage3() {
         ],
     ).unwrap();
     assert_eq!(
-        run_ankapp(&ankapp_image().bytes, &bundle),
+        super::source_bundle::run_ankapp_with_capacity(&ankapp_image().bytes, &bundle, 6),
         Err(AnkaPreprocessError::PreprocessorRejected(7)),
     );
 }
@@ -315,15 +297,15 @@ fn tc120_stage3_comments_preserve_aom_and_reject_token_joining() {
 
 #[test]
 fn tc120_preprocessor_masks_comments_and_preserves_literals_and_positions() {
-    let source = "int/**/x;/*abc\r\ndef*/\n//tail";
+    let source = "int/**/x;/*abc\r\ndef*/\n//tail\n";
     let bundle = SourceBundle::new("/main.c", [member("/main.c", source)]).unwrap();
     let before = bundle.clone();
     let result = run_ankapp(&ankapp_image().bytes, &bundle).unwrap();
-    assert_eq!(result.bytes, b"int    x;     \r\n     \n      ");
-    assert_eq!(result.bytes.len(), source.len());
+    assert_eq!(result.bytes, b"int    x;     \n     \n      \n");
+    assert_eq!(result.bytes.len()+1, source.len());
     assert_eq!(bundle, before);
     // Preprocessor shielding is independent of the compiler's literal grammar.
-    let literal = "\"http://host/*path*/\" '\\'' \"escaped\\\"//text\"";
+    let literal = "\"http://host/*path*/\" '\\'' \"escaped\\\"//text\"\n";
     let bundle = SourceBundle::new("/main.c", [member("/main.c", literal)]).unwrap();
     assert_eq!(run_ankapp(&ankapp_image().bytes, &bundle).unwrap().bytes, literal.as_bytes());
 }
@@ -331,14 +313,14 @@ fn tc120_preprocessor_masks_comments_and_preserves_literals_and_positions() {
 #[test]
 fn tc120_preprocessor_shields_directives_and_expands_commented_include() {
     let bundle = SourceBundle::new("/main.c", [
-        member("/main.c", "/*\n#include \"/missing.h\"\n*/\n/* lead */ # /* gap */ include /* gap */ \"/h\" /* tail\n#include \"/missing.h\"\n*/int main(){return 42;}"),
-        member("/h", "int helper(); // header EOF"),
+        member("/main.c", "/*\n#include \"/missing.h\"\n*/\n/* lead */ # /* gap */ include /* gap */ \"/h\" /* tail\n#include \"/missing.h\"\n*/int main(){return 42;}\n"),
+        member("/h", "int helper(); // header EOF\n"),
     ]).unwrap();
     let before = bundle.clone();
     let result = run_ankapp(&ankapp_image().bytes, &bundle).unwrap();
     let text = std::str::from_utf8(&result.bytes).unwrap();
     assert!(text.contains("int helper();"));
-    assert!(text.ends_with("int main(){return 42;}"));
+    assert!(text.ends_with("int main(){return 42;}\n"));
     assert!(!text.contains("include"));
     assert_eq!(bundle, before);
     let module = compile_source_bundle_to_aom_stage3(
@@ -347,10 +329,10 @@ fn tc120_preprocessor_shields_directives_and_expands_commented_include() {
     // Include operands are exact header names, not escaped string values.
     let opaque = SourceBundle::new("/main.c", [
         member("/main.c", "#include \"/a\\\"\n"),
-        member("/a\\", "int helper();"),
+        member("/a\\", "int helper();\n"),
     ]).unwrap();
     assert_eq!(run_ankapp(&ankapp_image().bytes, &opaque).unwrap().bytes,
-        b"int helper();\n");
+        b"int helper();\n\n");
 }
 
 #[test]
@@ -364,7 +346,7 @@ fn tc120_preprocessor_malformed_comment_cannot_publish_or_cross_members() {
             Err(SourceBundleCompileError::Preprocess(AnkaPreprocessError::PreprocessorRejected(9)))));
     }
     let bundle = SourceBundle::new("/main.c", [
-        member("/main.c", "#include \"/h\"\n*/int main(){return 42;}"),
+        member("/main.c", "#include \"/h\"\n*/int main(){return 42;}\n"),
         member("/h", "/*"),
     ]).unwrap();
     assert_eq!(run_ankapp(&ankapp_image().bytes, &bundle),

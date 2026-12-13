@@ -1,6 +1,6 @@
 # Anka64
 
-**PP136 preprocessing formalization, 2026-12-13:** [contracts and implementation obligations](docs/PREPROCESSING.md) now cover conditionals, macros, continuations, authorized headers and configurable resources. 235 positive assertions and 235 explicit hostile disproofs pass with the supplied Kleis build; 57 gate-runner tests pass. The laptop-confirmed 16-unit nano baseline still blocks at `#ifdef HAVE_CONFIG_H`. Guest preprocessing implementation and nano acceptance remain open.
+**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. All 16 native nano baseline units now stop at the missing authorized Anka `config.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
 follow-up are merged. Establish the configured nano build and blocker inventory,

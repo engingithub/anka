@@ -27,7 +27,7 @@ fn gf130_real_guest_lifecycle_reopen_and_negative_boundaries() {
         ("void *s=anka_file_scope();void *h=anka_file_open(s);void *cell=s;void *v=&cell;char *b=v;return anka_file_io(4,h,b,7)==-1;",ProcessResult::Exited(1)),
         ("void *s=anka_file_scope();void *h=anka_file_open(s);void *copy=h;char b[7];return anka_file_io(4,copy,b,7)==7;",ProcessResult::Exited(1)),
     ] {
-        let src=format!("#include \"/include/anka/file.h\"\nint main(){{{body}}}");
+        let src=format!("#include \"/include/anka/file.h\"\nint main(){{{body}}}\n");
         let mut app=application(&p,&exec,src.as_bytes()).unwrap();let report=app.run_with_files(Some(&exec),bind(&tmp.0,true)).unwrap();
         assert_eq!(report.child_result,expected,"{body}");
     }

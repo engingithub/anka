@@ -1,6 +1,6 @@
 # Anka64 guest toolchain
 
-**PP136 preprocessing formalization, 2026-12-13:** [contracts and implementation obligations](../../../docs/PREPROCESSING.md) now cover conditionals, macros, continuations, authorized headers and configurable resources. 235 positive assertions and 235 explicit hostile disproofs pass with the supplied Kleis build; 57 gate-runner tests pass. The laptop-confirmed 16-unit nano baseline still blocks at `#ifdef HAVE_CONFIG_H`. Guest preprocessing implementation and nano acceptance remain open.
+**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](../../../docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. All 16 native nano baseline units now stop at the missing authorized Anka `config.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](../../../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
@@ -151,29 +151,29 @@ complete integer conversion model are separate tasks.
 
 ## Source bundles and preprocessing
 
-`ankapp` supports exact quoted inclusion from an explicit immutable bundle.
-There is no ambient `-I` search, host fallback, macro expansion, conditional
-preprocessing, token pasting or stringizing. Active include cycles and depth
-beyond 32 reject. The CLI names members by basename; the source-bundle API can
-supply other exact logical names. Missing includes fail before compilation.
+`ankapp` implements the PP136 profile: conditional directives, object/function/
+variadic macros, argument prescan and rescanning, stringizing, token pasting,
+line continuations, and checked controlling expressions. Header resolution uses
+exact authorized `(requester, delimiter, spelling)` bindings from the immutable
+bundle. There is no ambient `-I` search or host preprocessing fallback.
 
-Preprocessor codes retain these meanings:
+Include guards may stop recursive inclusion; remaining recursion spends the
+selected include-depth/work budgets. Each nonempty source member must finish
+with a valid final newline and balanced lexical/conditional state. Missing or
+unauthorized headers and malformed files fail before compilation/publication.
 
-| Code | Meaning |
-|---|---|
-| 1 | Invalid manifest/root |
-| 2 | Missing include target |
-| 3 | Duplicate/ambiguous target |
-| 4 | Active include cycle |
-| 5 | Include-depth bound |
-| 6 | Unsupported directive/profile |
-| 7 | Output capacity exhausted; retry only after validated normal completion |
-| 8 | Malformed include directive |
-| 9 | Lexical failure: unterminated comment/literal, NUL or unsupported line splice |
+`config/preprocessing.conf` selects all preprocessing capacities and work limits;
+the default include depth is 128. `config/compiler-run.conf` version 2 separately
+selects the CC_A constructor's `bootstrap_source_bytes` ceiling (default 131072,
+including its eight-byte envelope). The active seed reads the actual mapped
+source controls. Frozen historical construction witnesses retain their old
+layout; they are not an active compatibility profile. Downstream Stage-3/ABI-2
+compiler request envelopes remain separate bounds.
 
-Source growth beyond 64 KiB and real preprocessor capacity retry are accepted.
-The original fixed `SOURCE_SIZE - 8` transport remains a legacy entry point; it
-is not the ordinary protected service's universal source limit.
+The [runtime specification](../../../docs/PREPROCESSING_RUNTIME.md) records the
+current diagnostic codes, all policy fields, exact-source publication rules,
+retry accounting and laptop acceptance evidence. Full ISO preprocessing and
+dynamic standard predefines remain outside this selected profile.
 
 ## AOM, linking and authority
 

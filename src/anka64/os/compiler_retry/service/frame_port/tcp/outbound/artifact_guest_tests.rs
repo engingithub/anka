@@ -214,7 +214,7 @@ fn ga110_real_cc2_artifact_upload(){
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut compiler=RebuildService::new(&lineage,&exec).unwrap();
-    let target_source=format!("int main(){{int value=0;{}return value-54;}}","value=value+1;".repeat(96));
+    let target_source=format!("int main(){{int value=0;{}return value-54;}}\n","value=value+1;".repeat(96));
     let image_epoch=super::guest_tests::compile(&mut compiler,target_source.as_bytes(),&exec,&auth);
     let upload_epoch=super::guest_tests::compile(&mut compiler,SOURCE,&exec,&auth);
     // A separate CS110 reference export supplies the expected canonical bytes.

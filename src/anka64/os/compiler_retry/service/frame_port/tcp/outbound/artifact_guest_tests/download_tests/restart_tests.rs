@@ -32,7 +32,7 @@ fn rr110_real_cc2_independent_restart_and_stored_launch(){
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut compiler=RebuildService::new(&lineage,&exec).unwrap();
-    let source=format!("int main(){{int value=0;{}return value-54;}}","value=value+1;".repeat(96));
+    let source=format!("int main(){{int value=0;{}return value-54;}}\n","value=value+1;".repeat(96));
     let target_epoch=super::super::super::guest_tests::compile(&mut compiler,source.as_bytes(),&exec,&auth);
     let pump_epoch=super::super::super::guest_tests::compile(&mut compiler,DOWNLOAD,&exec,&auth);
     let target_dir=Temp::new();let bootstrap_dir=Temp::new();let boot_dir=Temp::new();

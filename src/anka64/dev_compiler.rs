@@ -16,9 +16,10 @@ use super::fabric::Fabric;
 use super::compiler_run_config::CompilerRunConfig;
 use super::cc;
 use super::guest_compiler::{
-    build_6b4_compiler, CCB_MODE_COMPILE_ONLY,
+    build_6b4_compiler_with_source_controls, CCB_MODE_COMPILE_ONLY,
     LAYOUT_OUT, LAYOUT_SRC, LAYOUT_WS, OUTPUT_SIZE, SOURCE_SIZE, STACK_SIZE,
     WS_FUNC_COUNT, WS_LIT_POS, WS_MODE, WS_OUT_POS, WS_OUTPUT_LIMIT, WS_SIZE,
+    WS_SELECTED_SOURCE_BASE, WS_SELECTED_SOURCE_LIMIT,
 };
 use super::guest_compiler::extended_compiler_source;
 use super::os::{BootError, BootGrant, BootImage, BootInfo, BootMap, Kernel};
@@ -224,15 +225,15 @@ pub fn bootstrap_development_ccb() -> Result<Vec<u8>, DevelopmentCompileError> {
 /// construction. Historical canonical/AST compiler witnesses are seed tests,
 /// not a selectable old table profile for this compiler.
 pub fn bootstrap_extended_ccb() -> Result<Vec<u8>, DevelopmentCompileError> {
-    let compiler_prog = build_6b4_compiler();
-    let cca_image = cc::compile(&compiler_prog).to_bytes();
+    let config = CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?;
     let source = extended_compiler_source();
-    let ccb = compile_c_with_compiler_image(
-        &cca_image,
-        true,
-        source.as_bytes(),
-        BOOTSTRAP_COMPILER_OUTPUT_SIZE,
-    )?;
+    let source_limit = config.admit_bootstrap_source(source.len())
+        .map_err(DevelopmentCompileError::InvalidRunConfig)?;
+    let compiler_prog = build_6b4_compiler_with_source_controls();
+    let cca_image = cc::compile(&compiler_prog).to_bytes();
+    let ccb = run_compiler_with_config(&cca_image, true, source.as_bytes(),
+        BOOTSTRAP_COMPILER_OUTPUT_SIZE, None, 0, false, BootstrapTables::compiler(),
+        source_limit, config)?.image;
     if ccb.lit_start != 0 {
         return Err(DevelopmentCompileError::BootstrappedCompilerHasLiterals);
     }
@@ -384,7 +385,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     let mut debug = super::execution_debug::ExecutionDebug::new("compile")
         .map_err(DevelopmentCompileError::ExecutionDiagnostic)?;
     #[cfg(test)]
-    if debug.enabled() { eprintln!("[DEBUG guest] phase=compile {} source_bytes={} output_capacity={output_limit}",
+    if debug.enabled() { eprintln!("[DEBUG guest] phase=compile {} source_bytes={} source_limit={source_limit} seed_at_zero={seed_at_zero} output_capacity={output_limit}",
         work.detail("compile"), source.len()); }
     if compiler_image.is_empty() {
         return Err(DevelopmentCompileError::EmptyCompilerImage);
@@ -392,10 +393,19 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     if compiler_image.len() > BOOTSTRAP_COMPILER_OUTPUT_SIZE as usize {
         return Err(DevelopmentCompileError::CompilerImageTooLarge);
     }
-    if !matches!(source_limit, DEVELOPMENT_COMPILER_SOURCE_SIZE | BOOTSTRAP_PRODUCER_SOURCE_SIZE)
+    if seed_at_zero {
+        let selected = config.admit_bootstrap_source(source.len())
+            .map_err(DevelopmentCompileError::InvalidRunConfig)?;
+        if source_limit != selected {
+            return Err(DevelopmentCompileError::InvalidRunConfig(
+                "CC_A source limit differs from selected bootstrap_source_bytes".into()));
+        }
+    } else if !matches!(source_limit, DEVELOPMENT_COMPILER_SOURCE_SIZE | BOOTSTRAP_PRODUCER_SOURCE_SIZE) {
+        return Err(DevelopmentCompileError::SourceTooLarge);
+    }
+    if source.len().saturating_add(8) > source_limit as usize
         || (strict_adapter && source_limit != DEVELOPMENT_COMPILER_SOURCE_SIZE)
-        || source.len().saturating_add(8) > source_limit as usize
-        || (seed_at_zero && source.len().saturating_add(8) > SOURCE_SIZE as usize) {
+    {
         return Err(DevelopmentCompileError::SourceTooLarge);
     }
     if output_limit < OUTPUT_SIZE as u64
@@ -404,9 +414,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
         return Err(DevelopmentCompileError::InvalidOutputGeometry);
     }
 
-    let source_size=if source.len()+8>SOURCE_SIZE as usize {
-        ((source.len() as u64+8+PLACEMENT_PAGE_SIZE-1)/PLACEMENT_PAGE_SIZE)*PLACEMENT_PAGE_SIZE
-    } else { SOURCE_SIZE as u64 };
+    let source_size = compiler_source_backing_size(source.len())?;
     let layout = compiler_virtual_layout_with_tables(compiler_image.len(), seed_at_zero, output_limit,source_size,tables)?;
 
     let mut fabric = Fabric::new(DEVELOPMENT_COMPILER_RAM);
@@ -530,8 +538,10 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
         return Err(DevelopmentCompileError::InitializationRejected);
     }
 
-    if strict_adapter || source_size>SOURCE_SIZE as u64 {
-        for (at,value) in [(68488u64,layout.source_base),(68496,source_size-8)] {
+    if seed_at_zero || strict_adapter || source_size>SOURCE_SIZE as u64 {
+        let payload_limit = if seed_at_zero { source_size.min(source_limit)-8 } else { source_size-8 };
+        for (at,value) in [(WS_SELECTED_SOURCE_BASE as u64,layout.source_base),
+                          (WS_SELECTED_SOURCE_LIMIT as u64,payload_limit)] {
             if !fabric.initialize_object(workspace_obj,at-LAYOUT_WS as u64,&value.to_le_bytes()) {
                 return Err(DevelopmentCompileError::InitializationRejected);
             }
@@ -820,6 +830,16 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     }, adapter })
 }
 
+/// Reserve the complete envelope and payload before copying. Small sources
+/// retain the existing ABI window; larger sources receive a disjoint mapping.
+fn compiler_source_backing_size(payload_bytes: usize) -> Result<u64, DevelopmentCompileError> {
+    let envelope = u64::try_from(payload_bytes).ok().and_then(|n| n.checked_add(8))
+        .ok_or(DevelopmentCompileError::SourceTooLarge)?;
+    let rounded = envelope.checked_add(PLACEMENT_PAGE_SIZE - 1)
+        .ok_or(DevelopmentCompileError::SourceTooLarge)? & !(PLACEMENT_PAGE_SIZE - 1);
+    Ok(rounded.max(SOURCE_SIZE as u64))
+}
+
 fn allocate_placed(
     fabric: &mut Fabric,
     placement: &mut PhysicalPlacementManager,
@@ -940,7 +960,8 @@ mod virtual_layout_tests {
         let run = |limit| run_compiler_with_config(&image.bytes, false, b"probe",
             DEVELOPMENT_COMPILER_OUTPUT_SIZE, Some(&image), 2, false, BootstrapTables::compiler(),
             DEVELOPMENT_COMPILER_SOURCE_SIZE,
-            CompilerRunConfig { quantum: 7, compile_dispatches: limit, link_dispatches: 1 });
+            CompilerRunConfig { quantum: 7, compile_dispatches: limit, link_dispatches: 1,
+                ..CompilerRunConfig::default() });
         match run(3) {
             Err(DevelopmentCompileError::ExecutionBudgetExhausted(detail)) => {
                 assert!(detail.contains("compile_dispatches=3/3"), "{detail}");
@@ -1168,3 +1189,7 @@ mod virtual_layout_tests {
 #[cfg(test)]
 #[path = "dev_compiler/bootstrap_tables_tests.rs"]
 mod bootstrap_tables_tests;
+
+#[cfg(test)]
+#[path = "dev_compiler/seed_source_tests.rs"]
+mod seed_source_tests;

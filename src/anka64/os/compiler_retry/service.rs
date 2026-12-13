@@ -94,10 +94,13 @@ impl RebuildService {
         let slot=self.jobs.iter().position(Option::is_none).ok_or("two compiler jobs already active")?;
         if work==0 || work>WORK {return Err("invalid finite work budget".into());}
         let serial=self.next_serial;self.next_serial=serial.checked_add(1).ok_or("service serial exhausted")?;
-        let bundle_bytes=canonical_bundle(bundle)?;
-        let bundle_key=seal(&mut self.kernel,&mut self.cursor,&mut self.objects,&bundle_bytes)?;
-        drop(bundle_bytes);
-        let policy=source_bundle::PreprocessGrowthPolicy::new(65536,1048576,8,WORK).map_err(error)?;
+        let bundle_key=seal_bundle(&mut self.kernel,&mut self.cursor,&mut self.objects,bundle)?;
+        // This consumer has the current compiler directory-source envelope;
+        // standalone PP136 can use its larger independently selected ceiling.
+        let consumer=(compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT as u64+4095)&!4095;
+        let maximum=consumer.min(bundle.policy().output_bytes);
+        let policy=source_bundle::PreprocessGrowthPolicy::new(65536.min(maximum),maximum,8,
+            bundle.policy().dispatch_steps).map_err(error)?;
         let source=self.kernel.preprocess_compiler_source(&self.pp,bundle,policy,Some(execution)).map_err(error)?;
         let mut process=None;
         let result=(||->Result<ActiveJob,String> {
@@ -248,8 +251,8 @@ fn realm_with_optional_storage(registry:CompilerRegistryConfig,storage:Option<Co
         }.map_err(error)?;
         let (owner,account)=k.compiler_candidate_account().map_err(error)?;
         if owner.context==0 {return Err("zero service identity".into());}
-        // Fixed RAM + bounded provenance/grant/job metadata + canonical bundle
-        // staging. Shared heap and compiler arena retain their separate charges.
+        // Fixed RAM and bounded provenance/grant/job metadata. Canonical bundle
+        // staging, shared heap and compiler arena have separate charges.
         let storage=k.fabric.scoped_pointers.reserve_host_storage(account,70*1024*1024,
             k.fabric.scoped_pointers.revision()).map_err(error)?;
         Ok((k,storage,owner.context))
@@ -302,15 +305,25 @@ fn seal_input(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,h:&CompilerInputHan
     }finish_seal(k,key)
 }
 fn canonical_bundle(bundle:&source_bundle::SourceBundle)->Result<Vec<u8>,String> {
-    let mut n=16usize.checked_add(bundle.root_name().len()).ok_or("bundle overflow")?;
-    for m in bundle.members() {n=n.checked_add(16).and_then(|n|n.checked_add(m.logical_name().len()))
-        .and_then(|n|n.checked_add(m.bytes().len())).ok_or("bundle overflow")?;}
-    if bundle.len()>256 || n>1048576 {return Err("canonical bundle exceeds publication policy".into());}
-    let mut out=Vec::new();out.try_reserve_exact(n).map_err(error)?;
-    if out.capacity()>n {return Err("bundle capacity exceeds reservation".into());}
-    fn field(out:&mut Vec<u8>,b:&[u8]) {out.extend_from_slice(&(b.len() as u64).to_le_bytes());out.extend_from_slice(b);}
-    field(&mut out,bundle.root_name().as_bytes());out.extend_from_slice(&(bundle.len() as u64).to_le_bytes());
-    for m in bundle.members() {field(&mut out,m.logical_name().as_bytes());field(&mut out,m.bytes());}Ok(out)
+    bundle.canonical_bytes().map_err(error)
 }
+
+fn seal_bundle(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,bundle:&source_bundle::SourceBundle)
+    ->Result<LinkedArtifactKey,String> {
+    // Canonical metadata includes policy and all bindings. Reserve actual
+    // staging bytes before copying; the old fixed 1-MiB assumption is gone.
+    let bytes=u64::try_from(bundle.canonical_size().map_err(error)?).map_err(error)?;
+    let (_,account)=k.compiler_candidate_account().map_err(error)?;
+    let held=k.fabric.scoped_pointers.reserve_transient_host_storage(account,bytes,
+        k.fabric.scoped_pointers.revision()).map_err(error)?;
+    let frozen=(|| {
+        let bundle_bytes=canonical_bundle(bundle)?;
+        seal(k,cursor,objects,&bundle_bytes)
+    })();
+    // The Vec has been dropped before either success or failure is refunded.
+    k.fabric.scoped_pointers.release_host_storage(held).map_err(error)?;
+    frozen
+}
+
 #[cfg(test)]
 mod tests;

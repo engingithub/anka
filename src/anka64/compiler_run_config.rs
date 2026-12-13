@@ -1,4 +1,4 @@
-//! Trusted per-invocation tool work policy, independent of application execution.
+//! Trusted per-invocation tool resource policy, independent of application execution.
 use std::io::Read;
 
 const DEFAULT_POLICY: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/config/compiler-run.conf"));
@@ -8,6 +8,8 @@ pub(crate) struct CompilerRunConfig {
     pub quantum: usize,
     pub compile_dispatches: usize,
     pub link_dispatches: usize,
+    /// CC_A input ceiling, including the eight-byte source-length envelope.
+    pub bootstrap_source_bytes: usize,
 }
 
 impl Default for CompilerRunConfig {
@@ -19,8 +21,8 @@ impl Default for CompilerRunConfig {
 impl CompilerRunConfig {
     pub(crate) fn parse(text: &str) -> Result<Self, String> {
         if text.len() > 4096 { return Err("compiler run config exceeds 4096 bytes".into()); }
-        let names = ["version", "quantum", "compile_dispatches", "link_dispatches"];
-        let mut values = [None; 4];
+        let names = ["version", "quantum", "compile_dispatches", "link_dispatches", "bootstrap_source_bytes"];
+        let mut values = [None; 5];
         for line in text.lines() {
             if line.is_empty() || line.starts_with('#') { continue; }
             let (key, value) = line.split_once('=').ok_or("compiler run config: expected key=unsigned_decimal")?;
@@ -34,14 +36,29 @@ impl CompilerRunConfig {
                 .map_err(|_| format!("compiler run config: {key} overflows usize"))?);
         }
         if values.iter().any(Option::is_none) {
-            return Err("compiler run config: all four keys are required".into());
+            return Err("compiler run config: all five keys are required (version=2)".into());
         }
-        let [version, quantum, compile_dispatches, link_dispatches] = values.map(Option::unwrap);
-        if version != 1 { return Err("compiler run config: unsupported version".into()); }
+        let [version, quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes] = values.map(Option::unwrap);
+        if version != 2 { return Err("compiler run config: expected version=2".into()); }
         if quantum == 0 || compile_dispatches == 0 || link_dispatches == 0 {
             return Err("compiler run config: quantum and dispatch allowances must be positive".into());
         }
-        Ok(Self { quantum, compile_dispatches, link_dispatches })
+        if bootstrap_source_bytes <= 8 || i64::try_from(bootstrap_source_bytes).is_err() {
+            return Err("compiler run config: bootstrap_source_bytes must be in 9..=i64::MAX, including the 8-byte envelope".into());
+        }
+        Ok(Self { quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes })
+    }
+
+    /// Refuse before constructing or booting CC_A. This is an admission ceiling;
+    /// backing is reserved separately from the checked actual source size.
+    pub(crate) fn admit_bootstrap_source(self, source_bytes: usize) -> Result<u64, String> {
+        let required = source_bytes.checked_add(8)
+            .ok_or("bootstrap source length plus 8-byte envelope overflows usize")?;
+        if required > self.bootstrap_source_bytes {
+            return Err(format!("bootstrap source requires {required} bytes ({source_bytes} payload + 8 envelope), \
+                bootstrap_source_bytes={} policy=ANKA_COMPILER_RUN_CONFIG", self.bootstrap_source_bytes));
+        }
+        Ok(self.bootstrap_source_bytes as u64)
     }
 
     pub(crate) fn load(path: impl AsRef<std::path::Path>) -> Result<Self, String> {
@@ -103,15 +120,19 @@ mod tests {
     }
 
     #[test]
-    fn tc135_compiler_run_policy_is_strict_and_independently_configurable() {
+    fn pp136_bootstrap_compiler_run_policy_is_strict_and_independently_configurable() {
         let p = CompilerRunConfig::default();
         assert!(p.compile_dispatches > 0 && p.link_dispatches > 0 && p.quantum > 0);
         // Keep malformed-policy fixtures independent of operator-edited defaults.
-        const FIXTURE: &str = "version=1\nquantum=7\ncompile_dispatches=3\nlink_dispatches=20\n";
-        for bad in [FIXTURE.replace("version=1", "version=2"),
-            FIXTURE.replace("version=1", ""), FIXTURE.replace("quantum=7", "quantum=0"),
+        const FIXTURE: &str = "version=2\nquantum=7\ncompile_dispatches=3\nlink_dispatches=20\nbootstrap_source_bytes=131072\n";
+        for bad in [FIXTURE.replace("version=2", "version=1"),
+            FIXTURE.replace("version=2", ""), FIXTURE.replace("quantum=7", "quantum=0"),
             FIXTURE.replace("compile_dispatches=3", "compile_dispatches=0"),
             FIXTURE.replace("link_dispatches=20", "link_dispatches=0"),
+            FIXTURE.replace("bootstrap_source_bytes=131072", ""),
+            FIXTURE.replace("bootstrap_source_bytes=131072", "bootstrap_source_bytes=0"),
+            FIXTURE.replace("bootstrap_source_bytes=131072", "bootstrap_source_bytes=8"),
+            FIXTURE.replace("bootstrap_source_bytes=131072", "bootstrap_source_bytes=9223372036854775808"),
             format!("{FIXTURE}\nquantum=1"), format!("{FIXTURE}\nunknown=1"),
             FIXTURE.replace("quantum=7", "quantum=+1"),
             FIXTURE.replace("quantum=7", "quantum= 1"),
@@ -128,6 +149,18 @@ mod tests {
             [Some(7), Some(7), Some(6), None]);
         assert_eq!(linker.rounds(), 3);
         assert!(linker.detail("link").contains("link_dispatches=20/20"));
+    }
+
+    #[test]
+    fn pp136_bootstrap_source_policy_checks_exact_envelope_and_overflow() {
+        let config = CompilerRunConfig { bootstrap_source_bytes: 131072, ..CompilerRunConfig::default() };
+        assert_eq!(config.admit_bootstrap_source(131064), Ok(131072));
+        let error = config.admit_bootstrap_source(131065).unwrap_err();
+        assert!(error.contains("requires 131073 bytes"), "{error}");
+        assert!(error.contains("bootstrap_source_bytes=131072"), "{error}");
+        assert!(config.admit_bootstrap_source(usize::MAX).is_err());
+        let larger = CompilerRunConfig { bootstrap_source_bytes: 262144, ..config };
+        assert_eq!(larger.admit_bootstrap_source(131065), Ok(262144));
     }
 
     #[test]

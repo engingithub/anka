@@ -31,30 +31,30 @@ return syscall(0,42,0,0);
 "#;
 
 pub(crate) const INVALID: &[&[u8]] = &[
-    b"int main(){int a[2];return a[];}",
-    b"int main(){int a[2];return a[0;}",
-    b"int main(){int a[2];return a[a];}",
-    b"int main(){int a=2;return a[0];}",
-    b"int main(){void *p=0;return p[0];}",
-    b"int main(){int a[1];a=0;return 0;}",
-    b"int main(){int a[2];a[0]=a;return 0;}",
-    b"int main(){int a[2];return 1||a[a];}",
-    b"int main(){int a[2][2];return 0;}",
+    b"int main(){int a[2];return a[];}\n",
+    b"int main(){int a[2];return a[0;}\n",
+    b"int main(){int a[2];return a[a];}\n",
+    b"int main(){int a=2;return a[0];}\n",
+    b"int main(){void *p=0;return p[0];}\n",
+    b"int main(){int a[1];a=0;return 0;}\n",
+    b"int main(){int a[2];a[0]=a;return 0;}\n",
+    b"int main(){int a[2];return 1||a[a];}\n",
+    b"int main(){int a[2][2];return 0;}\n",
 ];
 
 pub(crate) const PROTECTED_CASES: &[(&[u8],ProcessResult)] = &[
     // Address formation at one-past does not load the element. Stepping back
     // into the same live capability is allowed; accessing one-past is not.
-    (b"int main(){int a[2];int *p=&a[2];p[0-1]=42;return syscall(0,a[1],0,0);}",ProcessResult::Exited(42)),
-    (b"int main(){int a[3];int *p=a+1;(p+1)[0]=42;return syscall(0,a[2],0,0);}",ProcessResult::Exited(42)),
-    (b"int main(){char a[1];char *p=&a[1];return syscall(0,p!=0,0,0);}",ProcessResult::Exited(1)),
-    (b"int main(){char a[1];return syscall(0,a[1],0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){char a[1];a[1]=1;return syscall(0,0,0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){char a[1];return syscall(0,a[0-1],0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){int a[1];return syscall(0,a[9223372036854775807],0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){int *p=0;return syscall(0,p[0],0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){int *p=0;return syscall(0,1||p[0],0,0);}",ProcessResult::Exited(1)),
-    (b"int main(){char *p=malloc(8);free(p);return syscall(0,p[0],0,0);}",ProcessResult::ProtectionFault),
+    (b"int main(){int a[2];int *p=&a[2];p[0-1]=42;return syscall(0,a[1],0,0);}\n",ProcessResult::Exited(42)),
+    (b"int main(){int a[3];int *p=a+1;(p+1)[0]=42;return syscall(0,a[2],0,0);}\n",ProcessResult::Exited(42)),
+    (b"int main(){char a[1];char *p=&a[1];return syscall(0,p!=0,0,0);}\n",ProcessResult::Exited(1)),
+    (b"int main(){char a[1];return syscall(0,a[1],0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){char a[1];a[1]=1;return syscall(0,0,0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){char a[1];return syscall(0,a[0-1],0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){int a[1];return syscall(0,a[9223372036854775807],0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){int *p=0;return syscall(0,p[0],0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){int *p=0;return syscall(0,1||p[0],0,0);}\n",ProcessResult::Exited(1)),
+    (b"int main(){char *p=malloc(8);free(p);return syscall(0,p[0],0,0);}\n",ProcessResult::ProtectionFault),
 ];
 
 fn bundle(source:&[u8])->SourceBundle {

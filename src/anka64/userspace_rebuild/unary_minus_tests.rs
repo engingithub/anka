@@ -26,24 +26,24 @@ return syscall(0,0,0,0);
 "#;
 
 pub(crate) const INVALID: &[&[u8]] = &[
-    b"int main(){int *p=0;return -p;}",
-    b"int main(){int a[1];return -a;}",
-    b"int main(){int x=1;return -&x;}",
-    b"int main(){int x=1;-x=2;return x;}",
-    b"int main(){int x=1;return &(-x);}",
-    b"int main(){int *p=0;return 1||-p;}",
-    b"int main(){return -;}",
-    b"int main(){int x=1;return --x;}",
-    b"int main(){return 3--4;}",
+    b"int main(){int *p=0;return -p;}\n",
+    b"int main(){int a[1];return -a;}\n",
+    b"int main(){int x=1;return -&x;}\n",
+    b"int main(){int x=1;-x=2;return x;}\n",
+    b"int main(){int x=1;return &(-x);}\n",
+    b"int main(){int *p=0;return 1||-p;}\n",
+    b"int main(){return -;}\n",
+    b"int main(){int x=1;return --x;}\n",
+    b"int main(){return 3--4;}\n",
 ];
 
 pub(crate) const PROTECTED_CASES: &[(&[u8],ProcessResult)] = &[
-    (b"int main(){int a[2];int *p=&a[2];p[-1]=7;return syscall(0,-p[-1]+7,0,0);}",ProcessResult::Exited(0)),
-    (b"int main(){int *p=-0;return syscall(0,p!=-(-0),0,0);}",ProcessResult::Exited(0)),
-    (b"int main(){int *p=0;return syscall(0,1||-*p,0,0);}",ProcessResult::Exited(1)),
-    (b"int main(){int *p=0;return syscall(0,-*p,0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){char a[1];return syscall(0,-a[-1],0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){char *p=malloc(8);free(p);return syscall(0,-p[0],0,0);}",ProcessResult::ProtectionFault),
+    (b"int main(){int a[2];int *p=&a[2];p[-1]=7;return syscall(0,-p[-1]+7,0,0);}\n",ProcessResult::Exited(0)),
+    (b"int main(){int *p=-0;return syscall(0,p!=-(-0),0,0);}\n",ProcessResult::Exited(0)),
+    (b"int main(){int *p=0;return syscall(0,1||-*p,0,0);}\n",ProcessResult::Exited(1)),
+    (b"int main(){int *p=0;return syscall(0,-*p,0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){char a[1];return syscall(0,-a[-1],0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){char *p=malloc(8);free(p);return syscall(0,-p[0],0,0);}\n",ProcessResult::ProtectionFault),
 ];
 
 fn bundle(source:&[u8])->SourceBundle {

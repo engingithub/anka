@@ -6,7 +6,12 @@
   "anka_base_revision": "1c8bb092216e6f264cb2b8ad358ba21728242d33",
   "entry_point": "src/nano.c:main",
   "configuration_status": "intent pinned; target configure results not yet available",
-  "configure_arguments": ["--enable-utf8", "--disable-tiny", "--disable-debug", "--disable-libmagic"],
+  "configure_arguments": [
+    "--enable-utf8",
+    "--disable-tiny",
+    "--disable-debug",
+    "--disable-libmagic"
+  ],
   "remaining_feature_options": "upstream defaults from the pinned configure.ac; no tiny/reduced editor substitution",
   "external_dependency_status": {
     "curses": "wide-character curses API required; Anka browser-terminal implementation and version not yet selected",
@@ -21,8 +26,23 @@
     "revision.h": "release-tarball rule creates an empty file outside a git checkout; not reached by current preprocessor",
     "gnulib_wrapper_headers": "not generated: target configuration required"
   },
-  "compiler_profiles": ["Stage-3 protected", "ABI-2 current request profile 2 / 1088 bytes"],
-  "guest_resource_profiles": ["config/compiler-run.conf", "config/application-run.conf", "config/structures.conf"],
+  "compiler_profiles": [
+    "Stage-3 protected",
+    "ABI-2 current request profile 2 / 1088 bytes"
+  ],
+  "guest_resource_profiles": [
+    "config/compiler-run.conf",
+    "config/application-run.conf",
+    "config/structures.conf",
+    "config/preprocessing.conf"
+  ],
   "guest_resource_usage": "not measured: shared preprocessor blocks before compiler/linker/runtime",
-  "native_defaults": {"source_limit_bytes": 1048576, "member_limit": 64, "output_limit_bytes": 4194304, "selected_output_capacity_bytes": 1048576, "per_unit_timeout_seconds": 60}
+  "native_defaults": {
+    "policy": "config/preprocessing.conf",
+    "selected_output_capacity_bytes": 1048576,
+    "per_unit_timeout_seconds": 60
+  },
+  "predefines": {
+    "HAVE_CONFIG_H": "1"
+  }
 }

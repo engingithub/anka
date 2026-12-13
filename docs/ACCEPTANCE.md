@@ -1,8 +1,36 @@
 # Acceptance records
 
-**PP136 preprocessing formalization, 2026-12-13:** [contracts and implementation obligations](PREPROCESSING.md) now cover conditionals, macros, continuations, authorized headers and configurable resources. 235 positive assertions and 235 explicit hostile disproofs pass with the supplied Kleis build; 57 gate-runner tests pass. The laptop-confirmed 16-unit nano baseline still blocks at `#ifdef HAVE_CONFIG_H`. Guest preprocessing implementation and nano acceptance remain open.
+**PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. All 16 native nano baseline units now stop at the missing authorized Anka `config.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+
+## PP136 — reported library regression closed, 2026-12-13
+
+The full release-library run reported **2407 passed, 1 failed, 31 ignored** in
+1156.41 seconds. Its only failure was P107. The correction adds the missing final
+newline to the heap-return module fixture, with a native test that reads the real
+fixture. It does not relax preprocessing or change production code.
+
+The attached focused laptop rerun passes P107: **1 passed, 0 failed, 2438 filtered
+out**, in **262.86 seconds**; watchdog exit 0. The fixture preflight also passes.
+The source archive matches the four-file correction. Together these runs close
+the reported library regression; do not report them as a single fresh full-suite
+run. The original 31 ignored tests were not all executed by that sweep.
+
+| Evidence | Recorded result |
+|---|---|
+| Kleis gate | 235 positive witnesses; 235/235 hostile witnesses explicitly disproved |
+| Original native gate | 142 checks passed on the laptop |
+| Updated preprocessing native suite | 18 checks passed in delivery; includes the new fixture regression |
+| Corrected P107 guest | Passed on the laptop; full self-hosted lineage and retained guest regressions |
+| `pp136_guest_conformance` | Separate ignored witness; confirm existing `target/preprocessing-acceptance/guest.log` |
+| `pp136_rebuild_integration` | Separate ignored witness; confirm existing `target/preprocessing-acceptance/integration.log` |
+| Nano baseline | 16 native diagnostic attempts stop at missing authorized Anka `config.h`; no nano compilation claim |
+
+The supplied P107 transcript does not contain the two dedicated PP136 results.
+Retain their existing results before declaring complete feature acceptance; P107
+does not replace the 30-case conformance or macro/header/ABI-2 integration gates.
+[Transcript identity, corrections, scope and commands](PREPROCESSING_RUNTIME.md).
 
 ## TC135 integration and current request — laptop acceptance passed, 2026-12-12
 

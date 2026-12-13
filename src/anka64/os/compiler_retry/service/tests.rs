@@ -12,10 +12,34 @@ fn c5_service_boot_quota_is_retained_and_realms_are_distinct() {
 }
 #[test]
 fn c5_service_bundle_freezes_exact_names_root_and_bytes() {
-    let a=bundle(b"int main(){return 1;}");let b=bundle(b"int main(){return 2;}");
+    let a=bundle(b"int main(){return 1;}\n");let b=bundle(b"int main(){return 2;}\n");
     let x=canonical_bundle(&a).unwrap();assert_ne!(x,canonical_bundle(&b).unwrap());
-    assert_eq!(&x[..8],&6u64.to_le_bytes());assert_eq!(&x[8..14],b"main.c");
-    assert!(canonical_bundle(&bundle(&vec![0;1048576])).is_err());
+    assert_eq!(&x[..8],b"PP136B1\0");
+    let mut p=a.policy();p.include_depth+=1;
+    assert_ne!(x,canonical_bundle(&a.clone().with_policy(p).unwrap()).unwrap());
+    let mut p=a.policy();p.source_bytes=1;assert!(a.with_policy(p).is_err());
+}
+
+#[test]
+fn pp136_canonical_bundle_staging_reserves_before_copy_and_refunds() {
+    let mut limited=super::super::tests::machine();
+    let (_,account)=limited.compiler_candidate_account().unwrap();
+    let before=limited.fabric.scoped_pointers.account_reserved_bytes(account).unwrap();
+    let large=bundle(&vec![b' ';2*1024*1024]);
+    let mut cursor=POOL_START;let mut objects=0;
+    assert!(seal_bundle(&mut limited,&mut cursor,&mut objects,&large).is_err());
+    assert_eq!(cursor,POOL_START);assert_eq!(objects,0);
+    assert_eq!(limited.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
+    let (mut k,_held,_)=realm().unwrap();
+    let (_,account)=k.compiler_candidate_account().unwrap();
+    let before=k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap();
+    let small=bundle(b"int main(){return 42;}\n");
+    let key=seal_bundle(&mut k,&mut cursor,&mut objects,&small).unwrap();
+    assert_eq!(k.fabric.objects[&key.object].state,ObjectState::Sealed);
+    assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
+    cursor=POOL_END;
+    assert!(seal_bundle(&mut k,&mut cursor,&mut objects,&small).is_err());
+    assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
 }
 #[test]
 fn c5_service_plan_preserves_retry_and_directory_words() {
@@ -62,12 +86,12 @@ fn c5_service_real_concurrent_rebuild() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
-    let a=s.submit(&bundle(b"int main(){return 0;}"),0x40000,512,&exec,&auth).unwrap();
-    let b=s.submit(&bundle(b"/* TC120 */int helper(){return 42;}int/**/main(){// service source\nreturn (1||0&&0)*helper();}"),0x40000,WORK,&exec,&auth).unwrap();
+    let a=s.submit(&bundle(b"int main(){return 0;}\n"),0x40000,512,&exec,&auth).unwrap();
+    let b=s.submit(&bundle(b"/* TC120 */int helper(){return 42;}int/**/main(){// service source\nreturn (1||0&&0)*helper();}\n"),0x40000,WORK,&exec,&auth).unwrap();
     let aj=s.jobs[a.slot].as_ref().unwrap();let ap=aj.process;let old=aj.old;
     let aheap=s.kernel.fabric.diagnostic_heap_extents(old.0);
     let astack=stack(&s,ap);let bp=s.jobs[b.slot].as_ref().unwrap().process;let bstack=stack(&s,bp);
-    assert!(s.submit(&bundle(b"int main(){return 9;}"),0x40000,WORK,&exec,&auth).is_err());
+    assert!(s.submit(&bundle(b"int main(){return 9;}\n"),0x40000,WORK,&exec,&auth).is_err());
     assert!(s.poll(ServiceJobHandle{realm:s.identity+1,..b},&exec,&auth).is_err());
     // Both actual compiler processes execute; only A has a deliberately tiny ledger.
     assert!(s.poll(b,&exec,&auth).unwrap().is_none());
@@ -77,7 +101,7 @@ fn c5_service_real_concurrent_rebuild() {
     assert!(s.kernel.fabric.compiler_heap_owner_released(old.0));
     assert!(s.kernel.fabric.authenticate_heap_token(old.0,old.1,old.2).is_err());
     assert_eq!(s.kernel.processes[bp.slot].state,ProcessState::Running);assert_eq!(stack(&s,bp),bstack);
-    let c=s.submit(&bundle(b"int main(){return 70;}"),0x40000,WORK,&exec,&auth).unwrap();
+    let c=s.submit(&bundle(b"int main(){return 70;}\n"),0x40000,WORK,&exec,&auth).unwrap();
     let cj=s.jobs[c.slot].as_ref().unwrap();let cp=cj.process;let fresh=cj.old;
     assert_eq!(cp.slot,ap.slot);assert_ne!(cp.generation,ap.generation);
     let cstack=stack(&s,cp);assert_eq!(cstack.1,astack.1);assert_ne!(cstack.0,astack.0);
@@ -98,8 +122,8 @@ fn c5_service_real_concurrent_rebuild() {
     assert!(s.kernel.fabric.authenticate_heap_token(old.0,old.1,old.2).is_err());
     eprintln!("C5 ordinary service: concurrent B/C, A exhaustion, same backing reuse, stale aliases, receipts and exits 42/70 passed");
     // TC123: real ABI-2 modules with a library before main in either link order.
-    let library=s.submit(&bundle(b"int library(){return 40;}"),0x40000,WORK,&exec,&auth).unwrap();
-    let application=s.submit(&bundle(b"int library();int decoy(){return 99;}int main(){return library()+2;}"),
+    let library=s.submit(&bundle(b"int library(){return 40;}\n"),0x40000,WORK,&exec,&auth).unwrap();
+    let application=s.submit(&bundle(b"int library();int decoy(){return 99;}int main(){return library()+2;}\n"),
         0x40000,WORK,&exec,&auth).unwrap();
     let start=std::time::Instant::now();let mut modules=[None,None];
     while modules.iter().any(Option::is_none) {
@@ -241,13 +265,13 @@ fn s2_real_socket_http() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
-    let sample=b"int main(){char b[1];return ssend(b,srecv(b,1));}";
+    let sample=b"int main(){char b[1];return ssend(b,srecv(b,1));}\n";
     dev_compiler::compile_protected_application_aom_with_linked_compiler(&lineage.cc2_2,sample,&exec).unwrap();
     assert!(matches!(dev_compiler::compile_application_aom_with_linked_compiler(&lineage.cc2_2,sample,&exec),
         Err(DevelopmentCompileError::CompilerRejected(9))));
-    for bad in [b"int main(){return srecv(0,1);}".as_slice(),
-                b"int main(){int b[1];return ssend(b,1);}",
-                b"int main(){char b[1];return ssend(b,b);}"] {
+    for bad in [b"int main(){return srecv(0,1);}\n".as_slice(),
+                b"int main(){int b[1];return ssend(b,1);}\n",
+                b"int main(){char b[1];return ssend(b,b);}\n"] {
         assert!(matches!(dev_compiler::compile_protected_application_aom_with_linked_compiler(
             &lineage.cc2_2,bad,&exec),Err(DevelopmentCompileError::CompilerRejected(9))));
     }
@@ -316,9 +340,9 @@ fn finish_service_test_realm(mut s:RebuildService,label:&str)->u64 {
 // each file trap, before the bridge's null/-1 fallback can run. Keep separate
 // programs so a reference fault cannot hide missing I/O or result enforcement.
 const GF130_UNBOUND_CASES:&[(&[u8],ProcessResult)]=&[
-    (b"int main(){void *s=anka_file_ref(0,0);return s!=0;}",ProcessResult::ProtectionFault),
-    (b"int main(){return anka_file_io(4,0,0,0);}",ProcessResult::ProtectionFault),
-    (b"int main(){return syscall(28,0,0,0);}",ProcessResult::ProtectionFault),
+    (b"int main(){void *s=anka_file_ref(0,0);return s!=0;}\n",ProcessResult::ProtectionFault),
+    (b"int main(){return anka_file_io(4,0,0,0);}\n",ProcessResult::ProtectionFault),
+    (b"int main(){return syscall(28,0,0,0);}\n",ProcessResult::ProtectionFault),
 ];
 
 // Share only the fixed-point lineage across independent default-profile suites.
@@ -346,7 +370,7 @@ fn service_language_regressions(s:RebuildService,
     // A normal exit is the positive control; each unbound file call must fault.
     // Successful bound file I/O remains covered by the GF130 guest lifecycle.
     service_language_cases(&mut files,exec,auth,"GF130",
-        b"int main(){return 0;}",0,GF130_UNBOUND_CASES,&[]);
+        b"int main(){return 0;}\n",0,GF130_UNBOUND_CASES,&[]);
     finish_service_test_realm(files,"GF130");
 }
 
