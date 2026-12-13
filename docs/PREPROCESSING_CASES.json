@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "status": "implementation acceptance specification; not executed against guest preprocessor",
+  "comparison": "preprocessing tokens before C parsing/literal concatenation; preserve spelling and boundaries",
+  "failure_rule": "no effective translation unit or AOM publication on any error",
+  "cases": [
+    {
+      "name": "nano_first_blocker_defined",
+      "source": "#define HAVE_CONFIG_H 1\n#ifdef HAVE_CONFIG_H\n#include <config.h>\n#endif\n",
+      "expected_tokens": [
+        "int",
+        "configured",
+        ";"
+      ],
+      "authorized_headers": {
+        "<config.h>": "int configured;\n"
+      }
+    },
+    {
+      "name": "inactive_missing_include",
+      "source": "#if 0\n#include <not-authorized.h>\n#error skipped\n#endif\nint x;\n",
+      "expected_tokens": [
+        "int",
+        "x",
+        ";"
+      ]
+    },
+    {
+      "name": "splice_before_line_comment",
+      "source": "// continued\\\n#error still comment\nint x;\n",
+      "expected_tokens": [
+        "int",
+        "x",
+        ";"
+      ]
+    },
+    {
+      "name": "continued_definition",
+      "source": "#define VALUE 4\\\n2\nVALUE\n",
+      "expected_tokens": [
+        "42"
+      ]
+    },
+    {
+      "name": "defined_zero_and_empty",
+      "source": "#define ZERO 0\n#define EMPTY\n#if defined ZERO && defined(EMPTY)\nyes\n#else\nno\n#endif\n",
+      "expected_tokens": [
+        "yes"
+      ]
+    },
+    {
+      "name": "elif_skips_evaluation",
+      "source": "#if 1\nyes\n#elif 1/0\nno\n#endif\n",
+      "expected_tokens": [
+        "yes"
+      ]
+    },
+    {
+      "name": "logical_short_circuit",
+      "source": "#if 0 && (1/0)\nno\n#else\nyes\n#endif\n",
+      "expected_tokens": [
+        "yes"
+      ]
+    },
+    {
+      "name": "short_circuit_not_syntax_repair",
+      "source": "#if 0 && (1+)\n#endif\n",
+      "expected_error": "invalid active controlling expression syntax"
+    },
+    {
+      "name": "conditional_unsigned_conversion",
+      "source": "#if (1 ? -1 : 0U) < 0\nno\n#else\nyes\n#endif\n",
+      "expected_tokens": [
+        "yes"
+      ]
+    },
+    {
+      "name": "nested_argument_prescan",
+      "source": "#define F(x) (x)\nF(F(1))\n",
+      "expected_tokens": [
+        "(",
+        "(",
+        "1",
+        ")",
+        ")"
+      ]
+    },
+    {
+      "name": "invocation_whitespace",
+      "source": "#define F(x) x\nF (42)\n",
+      "expected_tokens": [
+        "42"
+      ]
+    },
+    {
+      "name": "function_macro_not_invoked",
+      "source": "#define F(x) x\nF\n",
+      "expected_tokens": [
+        "F"
+      ]
+    },
+    {
+      "name": "self_macro_suppression",
+      "source": "#define A A\nA A\n",
+      "expected_tokens": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "indirect_macro_suppression",
+      "source": "#define A B\n#define B A\nA\n",
+      "expected_tokens": [
+        "A"
+      ]
+    },
+    {
+      "name": "stringize_raw_then_two_level",
+      "source": "#define VALUE 42\n#define S(x) #x\n#define X(x) S(x)\nS(VALUE) X(VALUE)\n",
+      "expected_tokens": [
+        "\"VALUE\"",
+        "\"42\""
+      ]
+    },
+    {
+      "name": "paste_and_rescan",
+      "source": "#define XY 42\n#define CAT(a,b) a ## b\nCAT(X,Y)\n",
+      "expected_tokens": [
+        "42"
+      ]
+    },
+    {
+      "name": "paste_placemarker",
+      "source": "#define CAT(a,b) a ## b\nCAT(,x) CAT(x,) CAT(,)\n",
+      "expected_tokens": [
+        "x",
+        "x"
+      ]
+    },
+    {
+      "name": "invalid_paste",
+      "source": "#define CAT(a,b) a ## b\nCAT(+,*)\n",
+      "expected_error": "paste does not form one preprocessing token"
+    },
+    {
+      "name": "variadic_empty_tail",
+      "source": "#define V(x,...) x __VA_ARGS__\nV(42,)\n",
+      "expected_tokens": [
+        "42"
+      ]
+    },
+    {
+      "name": "variadic_only_empty",
+      "source": "#define V(...) __VA_ARGS__\nV()\n",
+      "expected_tokens": []
+    },
+    {
+      "name": "variadic_missing_tail",
+      "source": "#define V(x,...) x __VA_ARGS__\nV(42)\n",
+      "expected_error": "missing variadic argument under selected C11 profile"
+    },
+    {
+      "name": "guarded_self_include",
+      "source": "#include \"g.h\"\n",
+      "expected_tokens": [
+        "int",
+        "x",
+        ";"
+      ],
+      "authorized_headers": {
+        "\"g.h\"": "#ifndef G_H\n#define G_H\n#include \"g.h\"\nint x;\n#endif\n"
+      },
+      "note": "Bindings authorize g.h for the root and g.h requester; no ambient lookup."
+    },
+    {
+      "name": "unguarded_self_include",
+      "source": "#include \"g.h\"\n",
+      "expected_error": "selected include-depth or cumulative-work budget exhausted",
+      "authorized_headers": {
+        "\"g.h\"": "#include \"g.h\"\n"
+      }
+    },
+    {
+      "name": "macro_header_authorized",
+      "source": "#define HEADER <api.h>\n#include HEADER\n",
+      "expected_tokens": [
+        "int",
+        "api",
+        ";"
+      ],
+      "authorized_headers": {
+        "<api.h>": "int api;\n"
+      }
+    },
+    {
+      "name": "macro_header_unauthorized",
+      "source": "#define HEADER <secret.h>\n#include HEADER\n",
+      "expected_error": "no authorized binding"
+    },
+    {
+      "name": "header_cannot_close_parent",
+      "source": "#if 1\n#include \"bad.h\"\n#endif\n",
+      "expected_error": "included file attempts to close caller conditional",
+      "authorized_headers": {
+        "\"bad.h\"": "#endif\n"
+      }
+    },
+    {
+      "name": "generated_hash_not_directive",
+      "source": "#define HASH #\nHASH include <secret.h>\n",
+      "expected_tokens": [
+        "#",
+        "include",
+        "<",
+        "secret",
+        ".",
+        "h",
+        ">"
+      ],
+      "note": "Preprocessing succeeds as ordinary tokens; later C parsing may reject. No header access."
+    },
+    {
+      "name": "undef_changes_presence",
+      "source": "#define X 0\n#undef X\n#ifdef X\nno\n#else\nyes\n#endif\n",
+      "expected_tokens": [
+        "yes"
+      ]
+    },
+    {
+      "name": "incompatible_redefinition",
+      "source": "#define X 1\n#define X 2\n",
+      "expected_error": "incompatible macro redefinition"
+    },
+    {
+      "name": "source_over_old_limit",
+      "expected_tokens": [
+        "int",
+        "x",
+        ";"
+      ],
+      "note": "Use selected source/output reservations above full request; no 64KiB fixture ceiling.",
+      "source_recipe": {
+        "prefix_byte": " ",
+        "prefix_count": 70000,
+        "suffix": "int x;\n"
+      }
+    }
+  ]
+}

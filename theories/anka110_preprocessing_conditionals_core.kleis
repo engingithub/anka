@@ -1,0 +1,33 @@
+import "anka110_preprocessing_core.kleis"
+// One stack frame; nesting is a sequence of these frames with a policy depth.
+// Taken is meaningful only inside an active parent. Error is sticky.
+data PPBranch = PPBranch(parent : Bool, taken : Bool, active : Bool, seen_else : Bool, error : Bool)
+define pp_if(parent : Bool, condition : Bool, evaluated_ok : Bool) : PPBranch =
+    PPBranch(parent,parent ∧ condition,parent ∧ condition,pp_no(),parent ∧ ¬evaluated_ok)
+define pp_need_elif(s : PPBranch) : Bool = match s {
+    PPBranch(p,t,a,x,e) => p ∧ ¬t ∧ ¬x ∧ ¬e
+}
+define pp_elif(s : PPBranch, condition : Bool, evaluated_ok : Bool) : PPBranch = match s {
+    PPBranch(p,t,a,x,e) => if e then s else
+        if x then PPBranch(p,t,pp_no(),x,pp_yes()) else
+        if p ∧ ¬t ∧ ¬evaluated_ok then PPBranch(p,t,pp_no(),x,pp_yes()) else
+        PPBranch(p,t ∨ (p ∧ condition),p ∧ ¬t ∧ condition,x,pp_no())
+}
+define pp_else(s : PPBranch) : PPBranch = match s {
+    PPBranch(p,t,a,x,e) => if e then s else
+        if x then PPBranch(p,t,pp_no(),x,pp_yes()) else
+        PPBranch(p,p,p ∧ ¬t,pp_yes(),pp_no())
+}
+define pp_enabled(s : PPBranch) : Bool = match s { PPBranch(p,t,a,x,e) => a ∧ ¬e }
+define pp_parent(s : PPBranch) : Bool = match s { PPBranch(p,t,a,x,e) => p }
+define pp_ifdef(found : Bool, negated : Bool) : Bool = if negated then ¬found else found
+// Numeric value zero, an empty replacement, or a function-like definition all
+// still count as defined. Operand identity is checked BEFORE macro replacement.
+define pp_defined(found : Bool) : BitVec64 = if found then pp_u(1) else pp_u(0)
+define pp_cond_push(depth : BitVec64, limit : BitVec64) : Bool = pp_room(depth,pp_u(1),limit)
+define pp_cond_pop(depth : BitVec64, file_entry_depth : BitVec64) : Bool = bvugt(depth,file_entry_depth)
+define pp_cond_finish(depth : BitVec64, file_entry_depth : BitVec64) : Bool = depth=file_entry_depth
+// In skipped groups still lex and balance conditional directives, but do not
+// evaluate expressions, mutate macro state, access headers or execute #error.
+define pp_effect(active : Bool, structural : Bool) : Bool = active ∨ structural
+define pp_error_directive(active : Bool) : Bool = active

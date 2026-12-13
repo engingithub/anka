@@ -1,0 +1,53 @@
+import "anka110_preprocessing_core.kleis"
+// Definition records contain exact interned semantic identities (not unchecked
+// hashes). Equivalence identity includes parameter spelling and normalized
+// replacement tokens/whitespace. Empty replacement still has defined=true.
+data PPMacro = PPMacro(defined : Bool, function_like : Bool, parameters : BitVec64,
+    variadic : Bool, replacement : BitVec(256), protected_name : Bool)
+define pp_define_kind(next_lparen : Bool, adjacent_in_definition : Bool) : Bool =
+    next_lparen ∧ adjacent_in_definition
+define pp_definition_ok(old : PPMacro, proposed : PPMacro,
+    parameters_unique : Bool, replacement_valid : Bool, param_limit : BitVec64) : Bool = match old {
+    PPMacro(d,f,n,v,r,p) => match proposed { PPMacro(nd,nf,nn,nv,nr,np) =>
+        ¬p ∧ ¬np ∧ nd ∧ parameters_unique ∧ replacement_valid ∧ bvule(nn,param_limit) ∧
+        (nf ∨ (nn=pp_u(0) ∧ ¬nv)) ∧ (¬d ∨ (f=nf ∧ n=nn ∧ v=nv ∧ r=nr)) }
+}
+define pp_define(old : PPMacro, proposed : PPMacro, active : Bool,
+    parameters_unique : Bool, replacement_valid : Bool, param_limit : BitVec64) : PPMacro =
+    if active ∧ pp_definition_ok(old,proposed,parameters_unique,replacement_valid,param_limit)
+    then proposed else old
+define pp_undef(old : PPMacro, active : Bool) : PPMacro = match old {
+    PPMacro(d,f,n,v,r,p) => if active ∧ ¬p then PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()) else old
+}
+// Full environment update at an arbitrary queried name: no fixed macro table.
+define pp_env_effect(query : BitVec(256), changed : BitVec(256),
+    old_at_query : PPMacro, replacement : PPMacro) : PPMacro =
+    if query=changed then replacement else old_at_query
+// Token kind is decoded: identifier vs atomic string/character/number token.
+// Disabled means currently replacing THIS name; unavailable is token-local and
+// remains sticky even after the expansion stack unwinds (self/indirect recursion).
+define pp_expandable(identifier : Bool, definition : PPMacro, next_lparen : Bool,
+    disabled : Bool, unavailable : Bool) : Bool = match definition {
+    PPMacro(d,f,n,v,r,p) => identifier ∧ d ∧ (¬f ∨ next_lparen) ∧ ¬disabled ∧ ¬unavailable
+}
+define pp_unavailable(old : Bool, disabled_occurrence : Bool) : Bool = old ∨ disabled_occurrence
+// Argument prescan happens before the invoked macro is disabled for its
+// replacement rescan. Existing outer disable state still applies during prescan.
+define pp_prescan_disabled(disabled_by_outer : Bool) : Bool = disabled_by_outer
+// Parsed argument count: F() is 0 for a zero-parameter macro and one empty
+// argument when at least one fixed parameter is declared.
+define pp_arg_count(empty_parentheses : Bool, parsed : BitVec64, fixed : BitVec64, variadic : Bool) : BitVec64 =
+    if empty_parentheses then (if fixed=pp_u(0) ∧ ¬variadic then pp_u(0) else pp_u(1)) else parsed
+// C11 variadic profile requires a trailing argument (it may be empty). GNU comma
+// swallowing and C23 __VA_OPT__ are not silently treated as ordinary replacement.
+define pp_arity(actual : BitVec64, fixed : BitVec64, variadic : Bool) : Bool =
+    if variadic then bvugt(actual,fixed) else actual=fixed
+// Argument collector reads pp-tokens: only parentheses shield commas. Quotes
+// have already become atomic tokens; braces/brackets do not shield separators.
+define pp_arg_separator(comma : Bool, paren_depth : BitVec64) : Bool = comma ∧ paren_depth=pp_u(0)
+define pp_arg_end(right_paren : Bool, paren_depth : BitVec64) : Bool = right_paren ∧ paren_depth=pp_u(0)
+// Substitution context 0=ordinary (prescanned), 1=stringize, 2=paste (both raw).
+define pp_substitution(mode : BitVec64, raw : BitVec(256), expanded : BitVec(256)) : BitVec(256) =
+    if mode=pp_u(0) then expanded else raw
+// Suppression is per NAME, not a ban on nested macros or later fresh tokens.
+define pp_disabled_name(current : BitVec(256), candidate : BitVec(256)) : Bool = current=candidate

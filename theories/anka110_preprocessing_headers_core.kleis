@@ -1,0 +1,43 @@
+import "anka110_preprocessing_core.kleis"
+// Exact decoded spelling identities; interning must compare bytes, not just hash.
+// Binding keys include requester and delimiter (0=quoted, 1=angle). Host paths,
+// cwd, system directories and case/path normalization are NEVER lookup fallback.
+data PPHeaderBinding = PPHeaderBinding(requester : BitVec(256), spelling : BitVec(256),
+    delimiter : BitVec64, target : BitVec(256), bundle : BitVec(256), generation : BitVec64)
+data PPHeaderRequest = PPHeaderRequest(requester : BitVec(256), spelling : BitVec(256),
+    delimiter : BitVec64, bundle : BitVec(256), generation : BitVec64)
+define pp_header_match(q : PPHeaderRequest, b : PPHeaderBinding) : Bool = match q {
+    PPHeaderRequest(qr,qs,qd,qb,qg) => match b { PPHeaderBinding(br,bs,bd,bt,bb,bg) =>
+        qr=br ∧ qs=bs ∧ qd=bd ∧ bvule(qd,pp_u(1)) ∧ qb=bb ∧ qg=bg ∧ bt≠pp_id(0) }
+}
+// Authority/current-generation/read-only checks are observations of the trusted
+// source bundle, not privileges conferred by a filename or macro replacement.
+define pp_header_resolve(q : PPHeaderRequest, b : PPHeaderBinding, matches : BitVec64,
+    member : BitVec(256), current_readonly_member : Bool, authorized_binding : Bool,
+    ambient_lookup : Bool) : Bool = match b { PPHeaderBinding(r,s,d,t,bundle,g) =>
+        pp_header_match(q,b) ∧ matches=pp_u(1) ∧ member=t ∧ current_readonly_member ∧
+        authorized_binding ∧ ¬ambient_lookup
+}
+// Direct <...>/"..." operands are recognized first; otherwise expand and require
+// one complete header-name operand. This is NOT C string-literal concatenation.
+define pp_header_operand(direct : Bool, expanded : Bool, one_header : Bool,
+    trailing_tokens : Bool, embedded_nul : Bool) : Bool =
+    (direct ∨ expanded) ∧ one_header ∧ ¬trailing_tokens ∧ ¬embedded_nul
+// Inactive #include performs neither lookup nor I/O nor include-depth spending.
+define pp_header_access(active : Bool) : Bool = active
+// Guarded recursive include is legal: do not reject solely for an active file.
+// The conditional engine suppresses guarded contents. Unguarded recursion spends
+// work/depth budgets and fails before compilation when a reservation is refused.
+define pp_header_enter(active : Bool, resolved : Bool, depth : BitVec64,
+    limit : BitVec64, work : BitVec64, work_limit : BitVec64) : Bool =
+    active ∧ resolved ∧ pp_room(depth,pp_u(1),limit) ∧ pp_room(work,pp_u(1),work_limit)
+// Included files cannot close or leave open the caller's conditional frames.
+define pp_header_balanced(entry_depth : BitVec64, exit_depth : BitVec64,
+    own_comments_finished : Bool) : Bool = entry_depth=exit_depth ∧ own_comments_finished
+// Cross-feature bridge: include guards and conditional #include are evaluated
+// from actual macro-definition presence, never its numeric replacement value.
+import "anka110_preprocessing_conditionals_core.kleis"
+import "anka110_preprocessing_macros_core.kleis"
+define pp_macro_present(m : PPMacro) : Bool = match m { PPMacro(d,f,n,v,r,p) => d }
+define pp_guard_body(parent : Bool, m : PPMacro) : Bool =
+    pp_enabled(pp_if(parent,pp_ifdef(pp_macro_present(m),pp_yes()),pp_yes()))

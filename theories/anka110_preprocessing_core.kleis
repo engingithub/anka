@@ -1,0 +1,29 @@
+// PP136: decoded semantic contracts. No new axioms, no guest implementation.
+// Immutable snapshot indices and full-width lineage identities are not capabilities. Validators mentioned
+// in interfaces must be implemented; a caller-supplied Bool is not evidence.
+define pp_u(n : ℕ) = bvconst(n,64)
+define pp_id(n : ℕ) = bvconst(n,256)
+define pp_yes() = pp_u(0)=pp_u(0)
+define pp_no() = pp_u(0)≠pp_u(0)
+define pp_max() = bvnot(pp_u(0))
+define pp_room(used : BitVec64, need : BitVec64, cap : BitVec64) : Bool =
+    bvule(used,cap) ∧ bvule(need,bvsub(cap,used))
+define pp_span(at : BitVec64, n : BitVec64, extent : BitVec64) : Bool =
+    pp_room(at,n,extent)
+// PPWord is an eight-byte TEST FIXTURE, not a production source-length limit.
+operation pp_snapshot_byte : BitVec64 × BitVec64 → BitVec64
+data PPBytes = PPWord(bits : BitVec64) | PPSnapshot(identity : BitVec64)
+define pp_byte(s : PPBytes, at : BitVec64) : BitVec64 = bvand(
+    match s { PPWord(w) => bvlshr(w,bvmul(at,pp_u(8))) |
+        PPSnapshot(i) => pp_snapshot_byte(i,at) },pp_u(255))
+define pp_extent(s : PPBytes, n : BitVec64) : Bool = match s {
+    PPWord(w) => bvule(n,pp_u(8)) | PPSnapshot(i) => pp_yes()
+}
+define pp_equal(a : PPBytes, b : PPBytes, n : BitVec64) : Bool =
+    ∀ i : BitVec64 . bvult(i,n) → pp_byte(a,i)=pp_byte(b,i)
+// A pointwise checked emission relation. Everything outside the write survives.
+define pp_write(before : PPBytes, after : PPBytes, extent : BitVec64,
+    at : BitVec64, value : BitVec64) : Bool =
+    pp_extent(before,extent) ∧ pp_extent(after,extent) ∧ bvult(at,extent) ∧
+    (∀ i : BitVec64 . bvult(i,extent) →
+        pp_byte(after,i)=(if i=at then bvand(value,pp_u(255)) else pp_byte(before,i)))

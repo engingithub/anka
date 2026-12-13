@@ -1,0 +1,38 @@
+import "anka110_preprocessing_core.kleis"
+// Stringizing works on raw token spelling after phase-3 whitespace handling.
+// Empty/leading/trailing whitespace is omitted; interior runs become ONE space.
+data PPStringize = PPStringize(started : Bool, pending_space : Bool)
+define pp_string_space(s : PPStringize) : PPStringize = match s {
+    PPStringize(start,pending) => PPStringize(start,start)
+}
+define pp_string_prefix(s : PPStringize) : BitVec64 = match s {
+    PPStringize(start,pending) => if start ∧ pending then pp_u(1) else pp_u(0)
+}
+define pp_string_after_token() : PPStringize = PPStringize(pp_yes(),pp_no())
+define pp_string_escape(c : BitVec64, literal_token : Bool) : Bool =
+    literal_token ∧ (c=pp_u(34) ∨ c=pp_u(92))
+define pp_string_char_width(c : BitVec64, literal_token : Bool) : BitVec64 =
+    if pp_string_escape(c,literal_token) then pp_u(2) else pp_u(1)
+define pp_string_char_first(c : BitVec64, literal_token : Bool) : BitVec64 =
+    if pp_string_escape(c,literal_token) then pp_u(92) else c
+// Opening/closing quotes are tokens' spelling, not literal decoded payload.
+// Stringizing an empty argument yields exactly two quote bytes, not a NUL byte.
+define pp_empty_string_spelling() : PPBytes = PPWord(pp_u(8738))
+// Pasting is an exact concatenation relation over arbitrary byte snapshots.
+// single_token is the RESULT of re-lexing, not a guest assertion. Placemarker
+// operands have length 0; two placemarkers yield a placemarker, removed on rescan.
+define pp_paste_bytes(a : PPBytes, an : BitVec64, b : PPBytes, bn : BitVec64,
+    out : PPBytes, outn : BitVec64, cap : BitVec64) : Bool =
+    pp_extent(a,an) ∧ pp_extent(b,bn) ∧ pp_extent(out,outn) ∧ pp_room(an,bn,cap) ∧
+    outn=bvadd(an,bn) ∧ (∀ i : BitVec64 . bvult(i,outn) →
+        pp_byte(out,i)=(if bvult(i,an) then pp_byte(a,i) else pp_byte(b,bvsub(i,an))))
+define pp_paste_accept(an : BitVec64, bn : BitVec64, exact_bytes : Bool,
+    single_token : Bool, at_definition_edge : Bool) : Bool =
+    exact_bytes ∧ ¬at_definition_edge ∧ ((an=pp_u(0) ∧ bn=pp_u(0)) ∨ single_token)
+define pp_paste_placemarker(an : BitVec64, bn : BitVec64) : Bool = an=pp_u(0) ∧ bn=pp_u(0)
+// ## produced BY expansion is ordinary output, never a new paste operator.
+define pp_paste_operator(in_replacement_list : Bool, produced_by_expansion : Bool) : Bool =
+    in_replacement_list ∧ ¬produced_by_expansion
+// # may only stringize a parameter of a function macro, not an arbitrary token.
+define pp_stringize_operator(function_macro : Bool, next_is_parameter : Bool) : Bool =
+    function_macro ∧ next_is_parameter

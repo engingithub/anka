@@ -440,6 +440,69 @@ class GateChecks(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_gate(arguments=['--only-structures-integration', '--only-structures'])
 
+    def test_preprocessing_selector_is_exact_exclusive_and_registered_once(self):
+        stems = tuple('anka110_preprocessing_' + name for name in (
+            'continuations', 'conditionals', 'expressions', 'macros',
+            'operators', 'headers', 'resources'))
+        self.assertEqual(gate.PREPROCESSING_PAIRS, stems)
+        expected = [stem + suffix + '.kleis' for stem in stems
+                    for suffix in ('', '_false_witnesses')]
+        result, calls = self.run_gate(arguments=['--only-preprocessing'])
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for name in expected:
+            self.assertEqual(calls.count(name), 1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-preprocessing', '--only-compiler-comments'])
+
+    def test_each_preprocessing_pair_fails_closed(self):
+        for stem in gate.PREPROCESSING_PAIRS:
+            for bad in ('unknown', 'missing', 'import', 'parse', 'timeout',
+                        'positive', 'generic', 'solver_missing'):
+                with self.subTest(stem=stem, bad=bad):
+                    def reply(argv, count, hostile):
+                        target = Path(argv[-1]).stem.removesuffix('_false_witnesses') == stem
+                        if target and bad == 'timeout':
+                            raise subprocess.TimeoutExpired(argv, 1)
+                        if target and bad == 'solver_missing':
+                            raise FileNotFoundError('missing solver')
+                        if target and bad in ('import', 'parse'):
+                            return subprocess.CompletedProcess(argv, 0,
+                                f'✅ {count} examples passed', bad + ' error')
+                        if not hostile:
+                            actual = count - 1 if target and bad == 'positive' else count
+                            return subprocess.CompletedProcess(argv, 0,
+                                f'✅ {actual} examples passed', '')
+                        disproofs = count - 1 if target and bad == 'missing' else count
+                        output = ('Assertion unknown' if target and bad == 'unknown' else
+                                  'Assertion failed' if target and bad == 'generic' else
+                                  'Assertion disproved by Z3.\n' * disproofs)
+                        return subprocess.CompletedProcess(argv, 1,
+                            output + f'\n0/{count} examples passed ({count} failed)', '')
+                    self.assertEqual(self.run_gate(reply, arguments=['--only-preprocessing'])[0], 1)
+
+    def test_preprocessing_witness_pairs_are_nonempty_unique_and_matched(self):
+        for stem in gate.PREPROCESSING_PAIRS:
+            names = []
+            for suffix in ('', '_false_witnesses'):
+                source = (RUNNER.parent.parent / 'theories' / (stem + suffix + '.kleis')).read_text()
+                found = re.findall(r'^example\s+"([^"]+)"', source, re.M)
+                self.assertTrue(found)
+                self.assertEqual(len(found), len(set(found)))
+                names.append(found)
+            self.assertEqual(*names)
+
+    def test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout(self):
+        for source in ('// empty', 'example "same" { assert(true) }\nexample "same" { assert(true) }'):
+            result, calls = self.run_gate(arguments=['--only-preprocessing'], stub_source=source)
+            self.assertEqual(result, 1)
+            self.assertEqual(calls, [])
+        for timeout in ('0', '-1', 'not-a-number'):
+            with self.assertRaises(SystemExit):
+                self.run_gate(arguments=['--only-preprocessing', '--timeout', timeout])
+
     def test_each_structure_pair_fails_closed(self):
         for stem in gate.STRUCTURE_PAIRS:
             for bad in ('unknown', 'missing', 'import', 'parse', 'timeout',

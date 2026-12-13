@@ -1,0 +1,48 @@
+import "anka110_preprocessing_core.kleis"
+import "anka110_compiler_comments_core.kleis"
+// Phase 1 profile: LF and CRLF accepted; bare CR rejected. No trigraph rewrite.
+// Read widths are checked before the caller reads/lookaheads or emits anything.
+define pp_newline_width(c : BitVec64, next : BitVec64, remaining : BitVec64) : BitVec64 =
+    if remaining=pp_u(0) then pp_u(0) else
+    if c=pp_u(10) then pp_u(1) else
+    if c=pp_u(13) ∧ bvuge(remaining,pp_u(2)) ∧ next=pp_u(10) then pp_u(2) else pp_u(0)
+define pp_normal_byte(c : BitVec64) : BitVec64 = if c=pp_u(13) then pp_u(10) else c
+// Phase 2 consumes NORMALIZED bytes once, left-to-right. The backslash retained
+// before a removed backslash-newline is not reconsidered against later input.
+data PPSplice = PPSplice(input : BitVec64, output : BitVec64,
+    physical_line : BitVec64, logical_line : BitVec64, error : Bool)
+define pp_splice(s : PPSplice, c : BitVec64, next : BitVec64,
+    length : BitVec64, outcap : BitVec64) : PPSplice = match s {
+    PPSplice(i,o,p,l,e) =>
+        if e ∨ ¬pp_room(i,pp_u(1),length) then s else
+        if c=pp_u(0) ∨ c=pp_u(13) then PPSplice(i,o,p,l,pp_yes()) else
+        if c=pp_u(92) ∧ pp_room(i,pp_u(2),length) ∧ next=pp_u(10) then
+            if p=pp_max() then PPSplice(i,o,p,l,pp_yes()) else
+            PPSplice(bvadd(i,pp_u(2)),o,bvadd(p,pp_u(1)),l,pp_no())
+        else if ¬pp_room(o,pp_u(1),outcap) ∨
+            (c=pp_u(10) ∧ (p=pp_max() ∨ l=pp_max())) then PPSplice(i,o,p,l,pp_yes())
+        else PPSplice(bvadd(i,pp_u(1)),bvadd(o,pp_u(1)),
+            if c=pp_u(10) then bvadd(p,pp_u(1)) else p,
+            if c=pp_u(10) then bvadd(l,pp_u(1)) else l,pp_no())
+}
+// Compose after successful normalization/splicing with the existing comment DFA.
+// Literals remain shielded. Splicing occurs in ALL contexts, including // and "".
+define pp_comment_step(m : BitVec64, c : BitVec64, next : BitVec64) : BitVec64 = cm_step(m,c,next)
+define pp_source_eof(nonempty : Bool, raw_last_lf : Bool,
+    last_lf_spliced : Bool, comment_mode : BitVec64) : Bool =
+    (¬nonempty ∨ (raw_last_lf ∧ ¬last_lf_spliced)) ∧ cm_finish(comment_mode)
+// Directive recognition uses phase-3 tokens, never newly expanded # tokens.
+define pp_directive(normal : Bool, first_token : Bool, hash : Bool,
+    from_macro : Bool) : Bool = normal ∧ first_token ∧ hash ∧ ¬from_macro
+// Full byte-to-byte small-step relation, including the frame outside an emission.
+define pp_splice_relation(before : PPSplice, after : PPSplice,
+    input : PPBytes, length : BitVec64, output_before : PPBytes,
+    output_after : PPBytes, output_capacity : BitVec64) : Bool = match before {
+    PPSplice(i,o,p,l,e) =>
+        pp_extent(input,length) ∧ bvult(i,length) ∧
+        after=pp_splice(before,pp_byte(input,i),
+            if pp_room(i,pp_u(2),length) then pp_byte(input,bvadd(i,pp_u(1))) else pp_u(0),length,output_capacity) ∧
+        (match after { PPSplice(ni,no,np,nl,ne) =>
+            if no=o then output_after=output_before
+            else pp_write(output_before,output_after,output_capacity,o,pp_byte(input,i)) })
+}

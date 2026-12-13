@@ -1,0 +1,53 @@
+PP136 preprocessing formal verification — 2026-12-13
+Kleis binary: user-supplied kleis-linux-x86_64(7)
+Kleis SHA-256: fe1aebfd8b905cdfe9578a3f06006673ffe4589c5acf7040ad32a7642a481039
+Command: python3 scripts/check-anka109-gates.py --kleis <supplied-binary> --only-preprocessing --timeout 60
+No KLEIS_ROOT override was needed for these local relative theory imports.
+Runner tests: python3 scripts/test_anka110_compiler_foundations.py
+Rust builds/tests and guest preprocessing acceptance: NOT RUN.
+Source-level PREPROCESSING_CASES.json fixtures: specification only; NOT RUN.
+
+PASS: anka110_preprocessing_continuations.kleis: 29 positive witnesses
+PASS: anka110_preprocessing_continuations_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_preprocessing_conditionals.kleis: 29 positive witnesses
+PASS: anka110_preprocessing_conditionals_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_preprocessing_expressions.kleis: 42 positive witnesses
+PASS: anka110_preprocessing_expressions_false_witnesses.kleis: 42/42 explicitly disproved
+PASS: anka110_preprocessing_macros.kleis: 39 positive witnesses
+PASS: anka110_preprocessing_macros_false_witnesses.kleis: 39/39 explicitly disproved
+PASS: anka110_preprocessing_operators.kleis: 23 positive witnesses
+PASS: anka110_preprocessing_operators_false_witnesses.kleis: 23/23 explicitly disproved
+PASS: anka110_preprocessing_headers.kleis: 33 positive witnesses
+PASS: anka110_preprocessing_headers_false_witnesses.kleis: 33/33 explicitly disproved
+PASS: anka110_preprocessing_resources.kleis: 40 positive witnesses
+PASS: anka110_preprocessing_resources_false_witnesses.kleis: 40/40 explicitly disproved
+
+
+----------------------------------------------------------------------
+Ran 57 tests in 1.515s
+
+OK
+
+Theory file SHA-256 (bind this record to the exact checked source):
+0843eb07be11c3be799810610fd57e17edb39990749d8dfd8de69852d8af3c87  theories/anka110_preprocessing_conditionals.kleis
+09ea3387a4a8ce734aa68c0c2a69e2cc327d7d86abe49e8c5553a119ae931e62  theories/anka110_preprocessing_conditionals_core.kleis
+396939289b356b614b51fca83a2d8d8f502c602e6f069dbef8102cbcca068b9a  theories/anka110_preprocessing_conditionals_false_witnesses.kleis
+14db7b60823313ad0239a15b8801bb221531a2988efb2ef38128d3b11a778769  theories/anka110_preprocessing_continuations.kleis
+1195487ad50ac654c5a07e9dcd9b59a96d8ca058a3061b5999243bc618d154a4  theories/anka110_preprocessing_continuations_core.kleis
+f9f8572d3480d91960536042453bda539bcc88298d640d4152f0d1a023457fd0  theories/anka110_preprocessing_continuations_false_witnesses.kleis
+a20b1881cf025c9ef2f22a8cb3c711fbf87efdd17b1d865627252d9c408c59c5  theories/anka110_preprocessing_core.kleis
+c05c1343983c08bd356fd3f335c9008963d4f6a34fad8425c35dccec908462d3  theories/anka110_preprocessing_expressions.kleis
+c61cdc0e90794e4571502d0e39d05912eae3ee5e701fc59bfa3656cfa67e63ea  theories/anka110_preprocessing_expressions_core.kleis
+70fa2185fe92284f982ba9aac96a530938e2d64766c1cb7bef074b1b5e98b4f3  theories/anka110_preprocessing_expressions_false_witnesses.kleis
+7901f056a037ed8677ea82e79a1f8ddc8f7b0fcb489b2ec00a31e23ee92d5146  theories/anka110_preprocessing_headers.kleis
+71eff4c79410cf3c050954889ddc88314778ae0560e9c43be0f9d3e824ebb987  theories/anka110_preprocessing_headers_core.kleis
+0cd46ca7b1d2b5d2066ec9c84e54a6e99c081485674b3529c91350f41c200c14  theories/anka110_preprocessing_headers_false_witnesses.kleis
+2b16f99a5cc510d22304c9540ff8201d54b65d053ed865616deacdaf11f0c26a  theories/anka110_preprocessing_macros.kleis
+9914680047c204922ceb69e8b4716f41c09e8c7e86c15d87b2b9a8c5cb699b6d  theories/anka110_preprocessing_macros_core.kleis
+675669434c1f6a09415fc4f756e9eb3185ecd0a58d2497a641482a9ae8fcf714  theories/anka110_preprocessing_macros_false_witnesses.kleis
+a85a23f55b0cf3e69d51b9b9595f2f05410a19127981068f20e11074a3282631  theories/anka110_preprocessing_operators.kleis
+320b0b024a40385d7dded3257a2075e3be88e66d03fcec2884db993c4ee4a8c0  theories/anka110_preprocessing_operators_core.kleis
+1a0cc634bf60e8406aa33cc2234897818cbb39e4e47142555ce71326827bcac1  theories/anka110_preprocessing_operators_false_witnesses.kleis
+e73574384ac9c42ad575ebb57c080002b098c2639a521380f98e5aa2cf3c34d8  theories/anka110_preprocessing_resources.kleis
+ec38c73a8280308703effc52ba9e0eeaec4e99e8cb22bed9e635749f95f16389  theories/anka110_preprocessing_resources_core.kleis
+c0908fe59ede42f54ba4243057a10b1d39a2904f57310e1cf95442b7607ab2be  theories/anka110_preprocessing_resources_false_witnesses.kleis

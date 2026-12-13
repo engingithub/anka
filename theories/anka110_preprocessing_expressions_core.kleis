@@ -1,0 +1,80 @@
+import "anka110_preprocessing_core.kleis"
+// Selected preprocessing intmax/uintmax model: 64 bits. Typed decoded operands;
+// parser, suffix classification and lexical validity are separate obligations.
+data PPInt = PPInt(bits : BitVec64, unsigned : Bool, valid : Bool)
+define pp_bool(b : Bool) : PPInt = PPInt(if b then pp_u(1) else pp_u(0),pp_no(),pp_yes())
+define pp_truth(v : PPInt) : Bool = match v { PPInt(b,u,ok) => b≠pp_u(0) }
+define pp_ok(v : PPInt) : Bool = match v { PPInt(b,u,ok) => ok }
+define pp_unknown_identifier() : PPInt = PPInt(pp_u(0),pp_no(),pp_yes())
+define pp_not(a : PPInt) : PPInt = match a {
+    PPInt(b,u,v) => PPInt(if b=pp_u(0) then pp_u(1) else pp_u(0),pp_no(),v)
+}
+define pp_and(a : PPInt, b : PPInt) : PPInt =
+    PPInt(if pp_truth(a) ∧ pp_truth(b) then pp_u(1) else pp_u(0),pp_no(),
+        pp_ok(a) ∧ (¬pp_truth(a) ∨ pp_ok(b)))
+define pp_or(a : PPInt, b : PPInt) : PPInt =
+    PPInt(if pp_truth(a) ∨ pp_truth(b) then pp_u(1) else pp_u(0),pp_no(),
+        pp_ok(a) ∧ (pp_truth(a) ∨ pp_ok(b)))
+// Both arms participate in the result TYPE, only the chosen arm in evaluation.
+define pp_choose(c : PPInt, a : PPInt, b : PPInt) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        PPInt(if pp_truth(c) then av else bv,au ∨ bu,
+            pp_ok(c) ∧ (if pp_truth(c) then ak else bk)) }
+}
+define pp_less(a : PPInt, b : PPInt) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        PPInt(if (if au ∨ bu then bvult(av,bv) else bvslt(av,bv)) then pp_u(1) else pp_u(0),pp_no(),ak ∧ bk) }
+}
+define pp_equal_int(a : PPInt, b : PPInt) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) => PPInt(if av=bv then pp_u(1) else pp_u(0),pp_no(),ak ∧ bk) }
+}
+define pp_negative(v : BitVec64) : Bool = bvslt(v,pp_u(0))
+define pp_add(a : PPInt, b : PPInt) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        let r = bvadd(av,bv) in PPInt(r,au ∨ bu,ak ∧ bk ∧
+            ((au ∨ bu) ∨ pp_negative(av)≠pp_negative(bv) ∨ pp_negative(r)=pp_negative(av))) }
+}
+define pp_divide(a : PPInt, b : PPInt, remainder : Bool) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        if ¬ak ∨ ¬bk ∨ bv=pp_u(0) ∨ (¬(au ∨ bu) ∧
+            av=pp_u(9223372036854775808) ∧ bv=pp_max()) then PPInt(pp_u(0),au ∨ bu,pp_no())
+        else let q = if au ∨ bu then bvudiv(av,bv) else bvsdiv(av,bv) in
+            PPInt(if remainder then bvsub(av,bvmul(q,bv)) else q,au ∨ bu,pp_yes()) }
+}
+// Syntax must be well formed even when arithmetic is short-circuited. Expansion
+// generated 'defined', casts, floats and sizeof are diagnosed, not host-evaluated.
+define pp_condition_admit(syntax_valid : Bool, allowed_tokens : Bool,
+    generated_defined : Bool, result : PPInt) : Bool =
+    syntax_valid ∧ allowed_tokens ∧ ¬generated_defined ∧ pp_ok(result)
+define pp_subtract(a : PPInt, b : PPInt) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        let r = bvsub(av,bv) in PPInt(r,au ∨ bu,ak ∧ bk ∧
+            ((au ∨ bu) ∨ pp_negative(av)=pp_negative(bv) ∨ pp_negative(r)=pp_negative(av))) }
+}
+define pp_multiply(a : PPInt, b : PPInt) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        let r = bvmul(av,bv) in PPInt(r,au ∨ bu,ak ∧ bk ∧ ((au ∨ bu) ∨ bv=pp_u(0) ∨
+            (bvsdiv(r,bv)=av ∧ ¬(av=pp_u(9223372036854775808) ∧ bv=pp_max())))) }
+}
+define pp_negate(a : PPInt) : PPInt = match a {
+    PPInt(v,u,k) => PPInt(bvsub(pp_u(0),v),u,k ∧ (u ∨ v≠pp_u(9223372036854775808)))
+}
+define pp_complement(a : PPInt) : PPInt = match a { PPInt(v,u,k) => PPInt(bvnot(v),u,k) }
+// Bitwise operation tags 0=&, 1=|, 2=^; all other tags reject.
+define pp_bitwise(a : PPInt, b : PPInt, op : BitVec64) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        PPInt(if op=pp_u(0) then bvand(av,bv) else if op=pp_u(1) then bvor(av,bv) else bvxor(av,bv),
+            au ∨ bu,ak ∧ bk ∧ bvule(op,pp_u(2))) }
+}
+// Right shift of a negative signed operand is explicitly arithmetic in this
+// target profile. Shift result type is the LEFT operand's promoted type.
+define pp_shift(a : PPInt, b : PPInt, left : Bool) : PPInt = match a {
+    PPInt(av,au,ak) => match b { PPInt(bv,bu,bk) =>
+        let r = if left then bvshl(av,bv) else (if au then bvlshr(av,bv) else bvashr(av,bv)) in
+        PPInt(r,au,ak ∧ bk ∧ bvult(bv,pp_u(64)) ∧
+            (¬left ∨ au ∨ (¬pp_negative(av) ∧ ¬pp_negative(r) ∧ bvlshr(r,bv)=av))) }
+}
+define pp_integer_literal(bits : BitVec64, decimal : Bool, unsigned_suffix : Bool,
+    lexical_valid : Bool, fits_word : Bool) : PPInt =
+    PPInt(bits,unsigned_suffix ∨ (¬decimal ∧ pp_negative(bits)),
+        lexical_valid ∧ fits_word ∧ (unsigned_suffix ∨ ¬decimal ∨ ¬pp_negative(bits)))

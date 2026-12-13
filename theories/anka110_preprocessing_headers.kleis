@@ -1,0 +1,134 @@
+// PP136: positive witnesses and symbolic laws.
+import "anka110_preprocessing_headers_core.kleis"
+
+example "quoted exact binding" {
+    assert(pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "angle exact binding" {
+    assert(pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "wrong requester" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(9),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "wrong spelling" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(9),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "wrong delimiter" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "different bundle" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(9),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "stale generation" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(2)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "unknown delimiter" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(2),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(2),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "missing header" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(0),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "ambiguous binding" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(2),pp_id(4),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "wrong actual member" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(8),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "not immutable current source" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_no(),pp_yes(),pp_no()))
+}
+
+example "unapproved binding" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_no(),pp_no()))
+}
+
+example "ambient host fallback" {
+    assert(¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_yes(),pp_yes()))
+}
+
+example "macro produced name still must be one header" {
+    assert(pp_header_operand(pp_no(),pp_yes(),pp_yes(),pp_no(),pp_no()))
+}
+
+example "adjacent strings not header concatenation" {
+    assert(¬pp_header_operand(pp_no(),pp_yes(),pp_no(),pp_no(),pp_no()))
+}
+
+example "trailing include tokens denied" {
+    assert(¬pp_header_operand(pp_yes(),pp_no(),pp_yes(),pp_yes(),pp_no()))
+}
+
+example "NUL header spelling denied" {
+    assert(¬pp_header_operand(pp_yes(),pp_no(),pp_yes(),pp_no(),pp_yes()))
+}
+
+example "inactive include performs no access" {
+    assert(¬pp_header_access(pp_no()))
+}
+
+example "guarded reentry allowed within selected policy" {
+    assert(pp_header_enter(pp_yes(),pp_yes(),pp_u(2),pp_u(64),pp_u(4),pp_u(1000)))
+}
+
+example "larger configured depth accepted" {
+    assert(pp_header_enter(pp_yes(),pp_yes(),pp_u(40),pp_u(64),pp_u(90),pp_u(1000)))
+}
+
+example "unguarded recursion stopped at selected depth" {
+    assert(¬pp_header_enter(pp_yes(),pp_yes(),pp_u(64),pp_u(64),pp_u(4),pp_u(1000)))
+}
+
+example "work ceiling enforced despite depth space" {
+    assert(¬pp_header_enter(pp_yes(),pp_yes(),pp_u(2),pp_u(64),pp_u(1000),pp_u(1000)))
+}
+
+example "header cannot close caller conditional" {
+    assert(¬pp_header_balanced(pp_u(2),pp_u(1),pp_yes()))
+}
+
+example "header cannot leave local conditional" {
+    assert(¬pp_header_balanced(pp_u(2),pp_u(3),pp_yes()))
+}
+
+example "header cannot borrow parent comment terminator" {
+    assert(¬pp_header_balanced(pp_u(2),pp_u(2),pp_no()))
+}
+
+example "balanced header allowed" {
+    assert(pp_header_balanced(pp_u(2),pp_u(2),pp_yes()))
+}
+
+example "nano HAVE_CONFIG_H defined selects include" {
+    assert(pp_header_access(pp_enabled(pp_if(pp_yes(),pp_ifdef(pp_yes(),pp_no()),pp_yes()))))
+}
+
+example "nano HAVE_CONFIG_H absent skips config header access" {
+    assert(¬pp_header_access(pp_enabled(pp_if(pp_yes(),pp_ifdef(pp_no(),pp_no()),pp_yes()))))
+}
+
+example "header guard initially enters" {
+    assert(pp_guard_body(pp_yes(),PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no())))
+}
+
+example "defined empty guard suppresses body" {
+    assert(¬pp_guard_body(pp_yes(),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no())))
+}
+
+example "guard define prevents recursive body and its includes" {
+    assert(let guard = pp_define(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_yes(),pp_yes(),pp_u(64)) in ¬pp_header_access(pp_guard_body(pp_yes(),guard)))
+}
+
+example "macro-generated unauthorized header still denied" {
+    assert(pp_header_operand(pp_no(),pp_yes(),pp_yes(),pp_no(),pp_no()) ∧ ¬pp_header_resolve(PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(0),pp_id(4),pp_id(3),pp_u(1)),pp_u(1),pp_id(4),pp_yes(),pp_no(),pp_no()))
+}

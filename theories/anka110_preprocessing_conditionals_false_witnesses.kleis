@@ -1,0 +1,118 @@
+// PP136: intentionally false claims; every assertion must be explicitly disproved.
+import "anka110_preprocessing_conditionals_core.kleis"
+
+example "true if active" {
+    assert(¬(pp_if(pp_yes(),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_no())))
+}
+
+example "false if inactive" {
+    assert(¬(pp_if(pp_yes(),pp_no(),pp_yes())=PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_no())))
+}
+
+example "parent inactive never evaluates" {
+    assert(¬(pp_if(pp_no(),pp_yes(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no())))
+}
+
+example "invalid active expression rejected" {
+    assert(¬(¬pp_enabled(pp_if(pp_yes(),pp_yes(),pp_no()))))
+}
+
+example "ifdef is definition presence" {
+    assert(¬(pp_ifdef(pp_yes(),pp_no())))
+}
+
+example "ifndef inverts presence" {
+    assert(¬(¬pp_ifdef(pp_yes(),pp_yes())))
+}
+
+example "undefined ifndef enters" {
+    assert(¬(pp_ifdef(pp_no(),pp_yes())))
+}
+
+example "defined zero macro still one" {
+    assert(¬(pp_defined(pp_yes())=pp_u(1)))
+}
+
+example "absent macro defined zero" {
+    assert(¬(pp_defined(pp_no())=pp_u(0)))
+}
+
+example "elif selected after false" {
+    assert(¬(pp_elif(PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_no()),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_no())))
+}
+
+example "elif after taken not evaluated" {
+    assert(¬(pp_elif(PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_no()),pp_yes(),pp_no())=PPBranch(pp_yes(),pp_yes(),pp_no(),pp_no(),pp_no())))
+}
+
+example "elif inactive parent not evaluated" {
+    assert(¬(pp_elif(PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no()),pp_yes(),pp_no())=PPBranch(pp_no(),pp_no(),pp_no(),pp_no(),pp_no())))
+}
+
+example "else after false selected" {
+    assert(¬(pp_else(PPBranch(pp_yes(),pp_no(),pp_no(),pp_no(),pp_no()))=PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no())))
+}
+
+example "else after true inactive" {
+    assert(¬(pp_else(PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_no()))=PPBranch(pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_no())))
+}
+
+example "duplicate else error" {
+    assert(¬(pp_else(PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no()))=PPBranch(pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes())))
+}
+
+example "elif after else error" {
+    assert(¬(pp_elif(PPBranch(pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_no()),pp_yes(),pp_yes())=PPBranch(pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes())))
+}
+
+example "restore parent at endif" {
+    assert(¬(pp_parent(PPBranch(pp_yes(),pp_yes(),pp_no(),pp_no(),pp_no()))))
+}
+
+example "endif underflow" {
+    assert(¬(¬pp_cond_pop(pp_u(0),pp_u(0))))
+}
+
+example "header cannot close parent" {
+    assert(¬(¬pp_cond_pop(pp_u(2),pp_u(2))))
+}
+
+example "own frame can close" {
+    assert(¬(pp_cond_pop(pp_u(3),pp_u(2))))
+}
+
+example "header must close own frames" {
+    assert(¬(¬pp_cond_finish(pp_u(3),pp_u(2))))
+}
+
+example "depth selected beyond old 32" {
+    assert(¬(pp_cond_push(pp_u(40),pp_u(64))))
+}
+
+example "depth ceiling enforced" {
+    assert(¬(¬pp_cond_push(pp_u(64),pp_u(64))))
+}
+
+example "inactive group no effects" {
+    assert(¬(¬pp_effect(pp_no(),pp_no())))
+}
+
+example "inactive group still tracks nesting" {
+    assert(¬(pp_effect(pp_no(),pp_yes())))
+}
+
+example "inactive error directive ignored" {
+    assert(¬(¬pp_error_directive(pp_no())))
+}
+
+example "active error directive fails" {
+    assert(¬(pp_error_directive(pp_yes())))
+}
+
+example "all inactive parents stay inactive" {
+    assert(¬(∀ t : Bool . ∀ ok : Bool . ¬pp_enabled(pp_if(pp_no(),t,ok))))
+}
+
+example "taken arm excludes later arms" {
+    assert(¬(∀ c : Bool . ∀ ok : Bool . ¬pp_enabled(pp_elif(PPBranch(pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_no()),c,ok))))
+}

@@ -1,5 +1,7 @@
 # Design Notes
 
+**PP136 preprocessing formalization, 2026-12-13:** [contracts and implementation obligations](docs/PREPROCESSING.md) now cover conditionals, macros, continuations, authorized headers and configurable resources. 235 positive assertions and 235 explicit hostile disproofs pass with the supplied Kleis build; 57 gate-runner tests pass. The laptop-confirmed 16-unit nano baseline still blocks at `#ifdef HAVE_CONFIG_H`. Guest preprocessing implementation and nano acceptance remain open.
+
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
 follow-up are merged. Establish the configured nano build and blocker inventory,
 then complete required preprocessing/declarations, globals/static storage,

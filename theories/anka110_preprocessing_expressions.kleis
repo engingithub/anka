@@ -1,0 +1,170 @@
+// PP136: positive witnesses and symbolic laws.
+import "anka110_preprocessing_expressions_core.kleis"
+
+example "remaining identifier zero" {
+    assert(pp_unknown_identifier()=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "not zero" {
+    assert(pp_not(PPInt(pp_u(0),pp_no(),pp_yes()))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "and short circuits division zero" {
+    assert(pp_and(PPInt(pp_u(0),pp_no(),pp_yes()),pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no()))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "or short circuits division zero" {
+    assert(pp_or(PPInt(pp_u(1),pp_no(),pp_yes()),pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no()))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "conditional ignores unchosen fault" {
+    assert(pp_choose(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(7),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_no()))=PPInt(pp_u(7),pp_no(),pp_yes()))
+}
+
+example "conditional converts even unchosen unsigned arm" {
+    assert(pp_choose(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_max(),pp_no(),pp_yes()),PPInt(pp_u(0),pp_yes(),pp_yes()))=PPInt(pp_max(),pp_yes(),pp_yes()))
+}
+
+example "signed minus one less than one" {
+    assert(pp_less(PPInt(pp_max(),pp_no(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "mixed minus one compares unsigned" {
+    assert(pp_less(PPInt(pp_max(),pp_no(),pp_yes()),PPInt(pp_u(1),pp_yes(),pp_yes()))=PPInt(pp_u(0),pp_no(),pp_yes()))
+}
+
+example "equality common conversion" {
+    assert(pp_equal_int(PPInt(pp_max(),pp_no(),pp_yes()),PPInt(pp_max(),pp_yes(),pp_yes()))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}
+
+example "ordinary addition" {
+    assert(pp_add(PPInt(pp_u(21),pp_no(),pp_yes()),PPInt(pp_u(21),pp_no(),pp_yes()))=PPInt(pp_u(42),pp_no(),pp_yes()))
+}
+
+example "unsigned wraps" {
+    assert(pp_add(PPInt(pp_max(),pp_yes(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()))=PPInt(pp_u(0),pp_yes(),pp_yes()))
+}
+
+example "subtraction" {
+    assert(pp_subtract(PPInt(pp_u(43),pp_no(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()))=PPInt(pp_u(42),pp_no(),pp_yes()))
+}
+
+example "multiplication" {
+    assert(pp_multiply(PPInt(pp_u(6),pp_no(),pp_yes()),PPInt(pp_u(7),pp_no(),pp_yes()))=PPInt(pp_u(42),pp_no(),pp_yes()))
+}
+
+example "signed divide truncates toward zero" {
+    assert(pp_divide(PPInt(pp_u(18446744073709551609),pp_no(),pp_yes()),PPInt(pp_u(3),pp_no(),pp_yes()),pp_no())=PPInt(pp_u(18446744073709551614),pp_no(),pp_yes()))
+}
+
+example "signed remainder follows numerator" {
+    assert(pp_divide(PPInt(pp_u(18446744073709551609),pp_no(),pp_yes()),PPInt(pp_u(3),pp_no(),pp_yes()),pp_yes())=PPInt(pp_max(),pp_no(),pp_yes()))
+}
+
+example "unsigned divide uses all bits" {
+    assert(pp_divide(PPInt(pp_max(),pp_yes(),pp_yes()),PPInt(pp_u(3),pp_no(),pp_yes()),pp_no())=PPInt(pp_u(6148914691236517205),pp_yes(),pp_yes()))
+}
+
+example "bitwise and" {
+    assert(pp_bitwise(PPInt(pp_u(6),pp_no(),pp_yes()),PPInt(pp_u(3),pp_no(),pp_yes()),pp_u(0))=PPInt(pp_u(2),pp_no(),pp_yes()))
+}
+
+example "bitwise or" {
+    assert(pp_bitwise(PPInt(pp_u(6),pp_no(),pp_yes()),PPInt(pp_u(3),pp_no(),pp_yes()),pp_u(1))=PPInt(pp_u(7),pp_no(),pp_yes()))
+}
+
+example "bitwise xor" {
+    assert(pp_bitwise(PPInt(pp_u(6),pp_no(),pp_yes()),PPInt(pp_u(3),pp_no(),pp_yes()),pp_u(2))=PPInt(pp_u(5),pp_no(),pp_yes()))
+}
+
+example "bitwise complement" {
+    assert(pp_complement(PPInt(pp_u(0),pp_no(),pp_yes()))=PPInt(pp_max(),pp_no(),pp_yes()))
+}
+
+example "unary minus" {
+    assert(pp_negate(PPInt(pp_u(1),pp_no(),pp_yes()))=PPInt(pp_max(),pp_no(),pp_yes()))
+}
+
+example "left shift" {
+    assert(pp_shift(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(5),pp_yes(),pp_yes()),pp_yes())=PPInt(pp_u(32),pp_no(),pp_yes()))
+}
+
+example "signed right shift profile" {
+    assert(pp_shift(PPInt(pp_max(),pp_no(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()),pp_no())=PPInt(pp_max(),pp_no(),pp_yes()))
+}
+
+example "unsigned right shift" {
+    assert(pp_shift(PPInt(pp_max(),pp_yes(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()),pp_no())=PPInt(pp_u(9223372036854775807),pp_yes(),pp_yes()))
+}
+
+example "large hex becomes unsigned" {
+    assert(pp_integer_literal(pp_max(),pp_no(),pp_no(),pp_yes(),pp_yes())=PPInt(pp_max(),pp_yes(),pp_yes()))
+}
+
+example "explicit unsigned decimal" {
+    assert(pp_integer_literal(pp_max(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPInt(pp_max(),pp_yes(),pp_yes()))
+}
+
+example "evaluated division zero invalid" {
+    assert(¬pp_ok(pp_divide(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(0),pp_no(),pp_yes()),pp_no())))
+}
+
+example "MIN divide minus one invalid" {
+    assert(¬pp_ok(pp_divide(PPInt(pp_u(9223372036854775808),pp_no(),pp_yes()),PPInt(pp_max(),pp_no(),pp_yes()),pp_no())))
+}
+
+example "MIN remainder minus one invalid" {
+    assert(¬pp_ok(pp_divide(PPInt(pp_u(9223372036854775808),pp_no(),pp_yes()),PPInt(pp_max(),pp_no(),pp_yes()),pp_yes())))
+}
+
+example "signed addition overflow invalid" {
+    assert(¬pp_ok(pp_add(PPInt(pp_u(9223372036854775807),pp_no(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()))))
+}
+
+example "signed subtraction overflow invalid" {
+    assert(¬pp_ok(pp_subtract(PPInt(pp_u(9223372036854775808),pp_no(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()))))
+}
+
+example "signed multiplication overflow invalid" {
+    assert(¬pp_ok(pp_multiply(PPInt(pp_u(9223372036854775807),pp_no(),pp_yes()),PPInt(pp_u(2),pp_no(),pp_yes()))))
+}
+
+example "signed negate MIN invalid" {
+    assert(¬pp_ok(pp_negate(PPInt(pp_u(9223372036854775808),pp_no(),pp_yes()))))
+}
+
+example "shift width invalid" {
+    assert(¬pp_ok(pp_shift(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_u(64),pp_no(),pp_yes()),pp_yes())))
+}
+
+example "negative shift invalid" {
+    assert(¬pp_ok(pp_shift(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(pp_max(),pp_no(),pp_yes()),pp_yes())))
+}
+
+example "signed left shift negative invalid" {
+    assert(¬pp_ok(pp_shift(PPInt(pp_max(),pp_no(),pp_yes()),PPInt(pp_u(1),pp_no(),pp_yes()),pp_yes())))
+}
+
+example "decimal beyond intmax invalid" {
+    assert(¬pp_ok(pp_integer_literal(pp_max(),pp_yes(),pp_no(),pp_yes(),pp_yes())))
+}
+
+example "short circuit cannot repair syntax" {
+    assert(¬pp_condition_admit(pp_no(),pp_yes(),pp_no(),PPInt(pp_u(0),pp_no(),pp_yes())))
+}
+
+example "generated defined diagnosed" {
+    assert(¬pp_condition_admit(pp_yes(),pp_yes(),pp_yes(),PPInt(pp_u(1),pp_no(),pp_yes())))
+}
+
+example "sizeof not a preprocessing ICE token" {
+    assert(¬pp_condition_admit(pp_yes(),pp_no(),pp_no(),PPInt(pp_u(8),pp_no(),pp_yes())))
+}
+
+example "valid decoded condition accepted" {
+    assert(pp_condition_admit(pp_yes(),pp_yes(),pp_no(),PPInt(pp_u(1),pp_no(),pp_yes())))
+}
+
+example "or with true lhs masks any evaluation error" {
+    assert(∀ bits : BitVec64 . ∀ ok : Bool . pp_or(PPInt(pp_u(1),pp_no(),pp_yes()),PPInt(bits,pp_no(),ok))=PPInt(pp_u(1),pp_no(),pp_yes()))
+}

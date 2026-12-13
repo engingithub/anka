@@ -1,0 +1,94 @@
+// PP136: intentionally false claims; every assertion must be explicitly disproved.
+import "anka110_preprocessing_operators_core.kleis"
+
+example "leading whitespace omitted" {
+    assert(¬(pp_string_prefix(pp_string_space(PPStringize(pp_no(),pp_no())))=pp_u(0)))
+}
+
+example "interior whitespace one space" {
+    assert(¬(pp_string_prefix(pp_string_space(PPStringize(pp_yes(),pp_no())))=pp_u(1)))
+}
+
+example "whitespace runs collapse" {
+    assert(¬(pp_string_space(PPStringize(pp_yes(),pp_yes()))=PPStringize(pp_yes(),pp_yes())))
+}
+
+example "next token clears pending space" {
+    assert(¬(pp_string_after_token()=PPStringize(pp_yes(),pp_no())))
+}
+
+example "quote escaped" {
+    assert(¬(pp_string_char_width(pp_u(34),pp_yes())=pp_u(2) ∧ pp_string_char_first(pp_u(34),pp_yes())=pp_u(92)))
+}
+
+example "backslash escaped" {
+    assert(¬(pp_string_char_width(pp_u(92),pp_yes())=pp_u(2) ∧ pp_string_char_first(pp_u(92),pp_yes())=pp_u(92)))
+}
+
+example "ordinary spelling byte" {
+    assert(¬(pp_string_char_width(pp_u(65),pp_no())=pp_u(1) ∧ pp_string_char_first(pp_u(65),pp_no())=pp_u(65)))
+}
+
+example "empty stringizing spelling exact" {
+    assert(¬(pp_byte(pp_empty_string_spelling(),pp_u(0))=pp_u(34) ∧ pp_byte(pp_empty_string_spelling(),pp_u(1))=pp_u(34)))
+}
+
+example "identifier concatenate" {
+    assert(¬(pp_paste_bytes(PPWord(pp_u(28518)),pp_u(2),PPWord(pp_u(111)),pp_u(1),PPWord(pp_u(7303014)),pp_u(3),pp_u(8))))
+}
+
+example "operator concatenate" {
+    assert(¬(pp_paste_bytes(PPWord(pp_u(62)),pp_u(1),PPWord(pp_u(61)),pp_u(1),PPWord(pp_u(15678)),pp_u(2),pp_u(8))))
+}
+
+example "wrong concatenation denied" {
+    assert(¬(¬pp_paste_bytes(PPWord(pp_u(28518)),pp_u(2),PPWord(pp_u(111)),pp_u(1),PPWord(pp_u(7496034)),pp_u(3),pp_u(8))))
+}
+
+example "left placemarker identity" {
+    assert(¬(pp_paste_bytes(PPWord(pp_u(0)),pp_u(0),PPWord(pp_u(120)),pp_u(1),PPWord(pp_u(120)),pp_u(1),pp_u(8))))
+}
+
+example "right placemarker identity" {
+    assert(¬(pp_paste_bytes(PPWord(pp_u(120)),pp_u(1),PPWord(pp_u(0)),pp_u(0),PPWord(pp_u(120)),pp_u(1),pp_u(8))))
+}
+
+example "two placemarkers empty" {
+    assert(¬(pp_paste_bytes(PPWord(pp_u(0)),pp_u(0),PPWord(pp_u(0)),pp_u(0),PPWord(pp_u(0)),pp_u(0),pp_u(8))))
+}
+
+example "paste must relex one token" {
+    assert(¬(¬pp_paste_accept(pp_u(1),pp_u(1),pp_yes(),pp_no(),pp_no())))
+}
+
+example "paste at edge rejected" {
+    assert(¬(¬pp_paste_accept(pp_u(1),pp_u(1),pp_yes(),pp_yes(),pp_yes())))
+}
+
+example "two placemarkers allowed without ordinary token" {
+    assert(¬(pp_paste_accept(pp_u(0),pp_u(0),pp_yes(),pp_no(),pp_no())))
+}
+
+example "one nonempty operand not placemarker" {
+    assert(¬(¬pp_paste_placemarker(pp_u(0),pp_u(1))))
+}
+
+example "expanded hashhash not paste operator" {
+    assert(¬(¬pp_paste_operator(pp_yes(),pp_yes())))
+}
+
+example "replacement hashhash is paste operator" {
+    assert(¬(pp_paste_operator(pp_yes(),pp_no())))
+}
+
+example "stringize nonparameter rejected" {
+    assert(¬(¬pp_stringize_operator(pp_yes(),pp_no())))
+}
+
+example "stringize parameter admitted" {
+    assert(¬(pp_stringize_operator(pp_yes(),pp_yes())))
+}
+
+example "paste capacity enforced" {
+    assert(¬(¬pp_paste_bytes(PPWord(pp_u(97)),pp_u(1),PPWord(pp_u(98)),pp_u(1),PPWord(pp_u(25185)),pp_u(2),pp_u(1))))
+}

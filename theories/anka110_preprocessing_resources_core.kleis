@@ -1,0 +1,40 @@
+import "anka110_preprocessing_core.kleis"
+// Every dimension is a selected budget, not a new architectural constant.
+data PPPolicy = PPPolicy(source_bytes : BitVec64, output_bytes : BitVec64,
+    token_bytes : BitVec64, macro_count : BitVec64, parameter_count : BitVec64,
+    include_depth : BitVec64, conditional_depth : BitVec64, expansion_depth : BitVec64,
+    work_steps : BitVec64)
+define pp_policy_ok(p : PPPolicy) : Bool = match p {
+    PPPolicy(s,o,t,m,a,i,c,e,w) => s≠pp_u(0) ∧ o≠pp_u(0) ∧ t≠pp_u(0) ∧ m≠pp_u(0) ∧
+        a≠pp_u(0) ∧ i≠pp_u(0) ∧ c≠pp_u(0) ∧ e≠pp_u(0) ∧ w≠pp_u(0)
+}
+define pp_policy_chain(selected : PPPolicy, producer : PPPolicy, preprocessor : PPPolicy,
+    consumer : PPPolicy, receipt : PPPolicy) : Bool =
+    pp_policy_ok(selected) ∧ selected=producer ∧ selected=preprocessor ∧ selected=consumer ∧ selected=receipt
+data PPBudget = PPBudget(used : BitVec64, error : Bool)
+define pp_reserve(s : PPBudget, need : BitVec64, cap : BitVec64) : PPBudget = match s {
+    PPBudget(u,e) => if e then s else if pp_room(u,need,cap)
+        then PPBudget(bvadd(u,need),pp_no()) else PPBudget(u,pp_yes())
+}
+// Resident reservations can be released; cumulative work cannot be refunded.
+define pp_release(s : PPBudget, amount : BitVec64, resident : Bool) : PPBudget = match s {
+    PPBudget(u,e) => if ¬e ∧ resident ∧ bvule(amount,u) then PPBudget(bvsub(u,amount),pp_no()) else s
+}
+// Exact source/profile/bindings lineage is part of preprocessing evidence.
+data PPLineage = PPLineage(bundle : BitVec(256), root : BitVec(256),
+    predefined_macros : BitVec(256), header_bindings : BitVec(256),
+    preprocessor_image : BitVec(256), profile : BitVec(256))
+data PPProduct = PPProduct(bytes : BitVec(256), lineage : PPLineage, published : Bool)
+define pp_publish(old : PPProduct, candidate : PPProduct, selected : PPLineage,
+    policy_chain : Bool, lex_complete : Bool, conditionals_balanced : Bool,
+    macro_complete : Bool, headers_authorized : Bool, budgets_ok : Bool,
+    source_still_current : Bool) : PPProduct = match old {
+    PPProduct(ob,ol,op) => match candidate { PPProduct(cb,cl,cp) =>
+        if ¬op ∧ ¬cp ∧ cl=selected ∧ policy_chain ∧ lex_complete ∧ conditionals_balanced ∧
+            macro_complete ∧ headers_authorized ∧ budgets_ok ∧ source_still_current
+        then PPProduct(cb,cl,pp_yes()) else old }
+}
+// A diagnostic prefix is not an effective TU and cannot reach either compiler.
+define pp_compiler_admit(product : PPProduct, selected : PPLineage) : Bool = match product {
+    PPProduct(b,l,p) => p ∧ l=selected
+}

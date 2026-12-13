@@ -1,0 +1,162 @@
+// PP136: intentionally false claims; every assertion must be explicitly disproved.
+import "anka110_preprocessing_resources_core.kleis"
+
+example "selected policy valid" {
+    assert(¬(pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "source zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(0),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "output zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(0),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "tokens zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(0),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "macro count zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(0),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "parameters zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(0),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "include depth zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(0),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "conditional depth zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(0),pp_u(256),pp_u(10000000)))))
+}
+
+example "expansion depth zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(0),pp_u(10000000)))))
+}
+
+example "work zero refused" {
+    assert(¬(¬pp_policy_ok(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(0)))))
+}
+
+example "complete policy propagation" {
+    assert(¬(pp_policy_chain(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "old producer ceiling rejected" {
+    assert(¬(¬pp_policy_chain(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(65536),pp_u(131072),pp_u(65536),pp_u(128),pp_u(32),pp_u(32),pp_u(32),pp_u(32),pp_u(10000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "old preprocessor ceiling rejected" {
+    assert(¬(¬pp_policy_chain(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(65536),pp_u(131072),pp_u(65536),pp_u(128),pp_u(32),pp_u(32),pp_u(32),pp_u(32),pp_u(10000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "old consumer ceiling rejected" {
+    assert(¬(¬pp_policy_chain(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(65536),pp_u(131072),pp_u(65536),pp_u(128),pp_u(32),pp_u(32),pp_u(32),pp_u(32),pp_u(10000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)))))
+}
+
+example "old receipt ceiling rejected" {
+    assert(¬(¬pp_policy_chain(PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(1048576),pp_u(4194304),pp_u(2097152),pp_u(8192),pp_u(256),pp_u(128),pp_u(256),pp_u(256),pp_u(10000000)),PPPolicy(pp_u(65536),pp_u(131072),pp_u(65536),pp_u(128),pp_u(32),pp_u(32),pp_u(32),pp_u(32),pp_u(10000)))))
+}
+
+example "large source no inherited 64KiB ceiling" {
+    assert(¬(pp_room(pp_u(0),pp_u(114000),pp_u(1048576))))
+}
+
+example "exact capacity admitted" {
+    assert(¬(pp_reserve(PPBudget(pp_u(10),pp_no()),pp_u(5),pp_u(15))=PPBudget(pp_u(15),pp_no())))
+}
+
+example "over capacity preserves usage and records failure" {
+    assert(¬(pp_reserve(PPBudget(pp_u(10),pp_no()),pp_u(6),pp_u(15))=PPBudget(pp_u(10),pp_yes())))
+}
+
+example "wrapping addition rejected" {
+    assert(¬(pp_reserve(PPBudget(pp_max(),pp_no()),pp_u(1),pp_max())=PPBudget(pp_max(),pp_yes())))
+}
+
+example "resident release permitted" {
+    assert(¬(pp_release(PPBudget(pp_u(10),pp_no()),pp_u(3),pp_yes())=PPBudget(pp_u(7),pp_no())))
+}
+
+example "work not refunded" {
+    assert(¬(pp_release(PPBudget(pp_u(10),pp_no()),pp_u(3),pp_no())=PPBudget(pp_u(10),pp_no())))
+}
+
+example "over release no underflow" {
+    assert(¬(pp_release(PPBudget(pp_u(10),pp_no()),pp_u(11),pp_yes())=PPBudget(pp_u(10),pp_no())))
+}
+
+example "error sticky no silent retry" {
+    assert(¬(∀ n : BitVec64 . pp_reserve(PPBudget(pp_u(10),pp_yes()),n,pp_max())=PPBudget(pp_u(10),pp_yes())))
+}
+
+example "all checks permit publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes())))
+}
+
+example "policy mismatch preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "lexical failure preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_no(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "conditional imbalance preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "macro failure preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "header denied preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "budget exhaustion preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "source revoked preserves publication" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "changed predefined macros invalidate receipt" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(99),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "changed bundle invalidates receipt" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(99),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "changed root invalidates receipt" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(99),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "changed header bindings invalidates receipt" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(99),pp_id(5),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "changed preprocessor image invalidates receipt" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(99),pp_id(6)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "changed profile invalidates receipt" {
+    assert(¬(pp_publish(PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(99)),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=PPProduct(pp_id(0),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no())))
+}
+
+example "diagnostic prefix cannot compile" {
+    assert(¬(¬pp_compiler_admit(PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_no()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)))))
+}
+
+example "valid result can compile" {
+    assert(¬(pp_compiler_admit(PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes()),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)))))
+}
+
+example "wrong lineage cannot compile" {
+    assert(¬(¬pp_compiler_admit(PPProduct(pp_id(42),PPLineage(pp_id(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6)),pp_yes()),PPLineage(pp_id(1),pp_id(2),pp_id(99),pp_id(4),pp_id(5),pp_id(6)))))
+}

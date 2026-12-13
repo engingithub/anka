@@ -1,5 +1,7 @@
 # Anka64 milestone: upstream nano 9.3
 
+**PP136 preprocessing formalization, 2026-12-13:** [contracts and implementation obligations](PREPROCESSING.md) now cover conditionals, macros, continuations, authorized headers and configurable resources. 235 positive assertions and 235 explicit hostile disproofs pass with the supplied Kleis build; 57 gate-runner tests pass. The laptop-confirmed 16-unit nano baseline still blocks at `#ifdef HAVE_CONFIG_H`. Guest preprocessing implementation and nano acceptance remain open.
+
 Decision recorded 2026-12-12 after the developer confirmed the TC135 integration
 and current-request correction merged into `main`. The inspected main revision is
 `1c8bb092216e6f264cb2b8ad358ba21728242d33`. This document records the next sequence;

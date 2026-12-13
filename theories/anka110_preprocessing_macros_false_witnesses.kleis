@@ -1,0 +1,158 @@
+// PP136: intentionally false claims; every assertion must be explicitly disproved.
+import "anka110_preprocessing_macros_core.kleis"
+
+example "definition requires adjacent parenthesis" {
+    assert(¬(¬pp_define_kind(pp_yes(),pp_no())))
+}
+
+example "function definition adjacent parenthesis" {
+    assert(¬(pp_define_kind(pp_yes(),pp_yes())))
+}
+
+example "define object from absent" {
+    assert(¬(pp_define(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_yes(),pp_yes(),pp_u(64))=PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no())))
+}
+
+example "empty macro still defined" {
+    assert(¬(pp_definition_ok(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),pp_yes(),pp_yes(),pp_u(64))))
+}
+
+example "identical redefinition allowed" {
+    assert(¬(pp_definition_ok(PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_yes(),pp_u(64))))
+}
+
+example "different replacement rejected" {
+    assert(¬(¬pp_definition_ok(PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(2),pp_no()),pp_yes(),pp_yes(),pp_u(64))))
+}
+
+example "object function mismatch" {
+    assert(¬(¬pp_definition_ok(PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),PPMacro(pp_yes(),pp_yes(),pp_u(1),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_yes(),pp_u(64))))
+}
+
+example "duplicate parameters" {
+    assert(¬(¬pp_definition_ok(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_yes(),pp_u(1),pp_no(),pp_id(1),pp_no()),pp_no(),pp_yes(),pp_u(64))))
+}
+
+example "malformed replacement" {
+    assert(¬(¬pp_definition_ok(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_yes(),pp_u(1),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_no(),pp_u(64))))
+}
+
+example "parameter budget" {
+    assert(¬(¬pp_definition_ok(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_yes(),pp_u(65),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_yes(),pp_u(64))))
+}
+
+example "reserved macro cannot be changed" {
+    assert(¬(¬pp_definition_ok(PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_yes()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_yes(),pp_u(64))))
+}
+
+example "inactive define no mutation" {
+    assert(¬(pp_define(PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_no(),pp_yes(),pp_yes(),pp_u(64))=PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no())))
+}
+
+example "undef removes definition" {
+    assert(¬(pp_undef(PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_yes())=PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no())))
+}
+
+example "inactive undef preserves" {
+    assert(¬(pp_undef(PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_no())=PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no())))
+}
+
+example "other macro environment entries preserved" {
+    assert(¬(∀ a : BitVec(256) . ∀ b : BitVec(256) . a≠b → pp_env_effect(a,b,PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()))=PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no())))
+}
+
+example "object replacement" {
+    assert(¬(pp_expandable(pp_yes(),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_no(),pp_no(),pp_no())))
+}
+
+example "function call ignores whitespace before paren" {
+    assert(¬(pp_expandable(pp_yes(),PPMacro(pp_yes(),pp_yes(),pp_u(1),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_no(),pp_no())))
+}
+
+example "function without paren left alone" {
+    assert(¬(¬pp_expandable(pp_yes(),PPMacro(pp_yes(),pp_yes(),pp_u(1),pp_no(),pp_id(1),pp_no()),pp_no(),pp_no(),pp_no())))
+}
+
+example "string token not expanded" {
+    assert(¬(¬pp_expandable(pp_no(),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_yes(),pp_no(),pp_no())))
+}
+
+example "self replacement suppressed" {
+    assert(¬(¬pp_expandable(pp_yes(),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_no(),pp_yes(),pp_no())))
+}
+
+example "indirect self unavailable remains suppressed" {
+    assert(¬(¬pp_expandable(pp_yes(),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_no(),pp_no(),pp_yes())))
+}
+
+example "fresh token expands after unwind" {
+    assert(¬(pp_expandable(pp_yes(),PPMacro(pp_yes(),pp_no(),pp_u(0),pp_no(),pp_id(1),pp_no()),pp_no(),pp_no(),pp_no())))
+}
+
+example "undefined name remains token" {
+    assert(¬(¬pp_expandable(pp_yes(),PPMacro(pp_no(),pp_no(),pp_u(0),pp_no(),pp_id(0),pp_no()),pp_no(),pp_no(),pp_no())))
+}
+
+example "unavailable flag sticky" {
+    assert(¬(pp_unavailable(pp_yes(),pp_no())))
+}
+
+example "argument prescan not disabled by new invocation" {
+    assert(¬(¬pp_prescan_disabled(pp_no())))
+}
+
+example "argument prescan retains outer suppression" {
+    assert(¬(pp_prescan_disabled(pp_yes())))
+}
+
+example "empty call zero parameter macro" {
+    assert(¬(pp_arg_count(pp_yes(),pp_u(1),pp_u(0),pp_no())=pp_u(0)))
+}
+
+example "empty call one empty argument" {
+    assert(¬(pp_arg_count(pp_yes(),pp_u(0),pp_u(1),pp_no())=pp_u(1)))
+}
+
+example "variadic only empty call is one empty argument" {
+    assert(¬(pp_arg_count(pp_yes(),pp_u(0),pp_u(0),pp_yes())=pp_u(1)))
+}
+
+example "variadic explicit empty tail admitted" {
+    assert(¬(pp_arity(pp_u(2),pp_u(1),pp_yes())))
+}
+
+example "missing variadic tail rejected" {
+    assert(¬(¬pp_arity(pp_u(1),pp_u(1),pp_yes())))
+}
+
+example "wrong fixed arity rejected" {
+    assert(¬(¬pp_arity(pp_u(2),pp_u(1),pp_no())))
+}
+
+example "nested parenthesis shields comma" {
+    assert(¬(¬pp_arg_separator(pp_yes(),pp_u(1))))
+}
+
+example "top comma separates" {
+    assert(¬(pp_arg_separator(pp_yes(),pp_u(0))))
+}
+
+example "inner right paren not call end" {
+    assert(¬(¬pp_arg_end(pp_yes(),pp_u(1))))
+}
+
+example "ordinary parameter prescanned" {
+    assert(¬(pp_substitution(pp_u(0),pp_id(1),pp_id(2))=pp_id(2)))
+}
+
+example "stringize gets raw tokens" {
+    assert(¬(pp_substitution(pp_u(1),pp_id(1),pp_id(2))=pp_id(1)))
+}
+
+example "paste gets raw tokens" {
+    assert(¬(pp_substitution(pp_u(2),pp_id(1),pp_id(2))=pp_id(1)))
+}
+
+example "different nested macro not suppressed" {
+    assert(¬(¬pp_disabled_name(pp_id(1),pp_id(2))))
+}

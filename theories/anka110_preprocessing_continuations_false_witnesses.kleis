@@ -1,0 +1,118 @@
+// PP136: intentionally false claims; every assertion must be explicitly disproved.
+import "anka110_preprocessing_continuations_core.kleis"
+
+example "normalization LF" {
+    assert(¬(pp_newline_width(pp_u(10),pp_u(0),pp_u(1))=pp_u(1)))
+}
+
+example "normalization CRLF" {
+    assert(¬(pp_newline_width(pp_u(13),pp_u(10),pp_u(2))=pp_u(2)))
+}
+
+example "normalization truncated CRLF" {
+    assert(¬(pp_newline_width(pp_u(13),pp_u(10),pp_u(1))=pp_u(0)))
+}
+
+example "normalization bare CR" {
+    assert(¬(pp_newline_width(pp_u(13),pp_u(65),pp_u(2))=pp_u(0)))
+}
+
+example "normalization no byte" {
+    assert(¬(pp_newline_width(pp_u(10),pp_u(0),pp_u(0))=pp_u(0)))
+}
+
+example "ordinary byte" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(65),pp_u(0),pp_u(1),pp_u(8))=PPSplice(pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no())))
+}
+
+example "splice consumes two not output" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(92),pp_u(10),pp_u(2),pp_u(0))=PPSplice(pp_u(2),pp_u(0),pp_u(2),pp_u(1),pp_no())))
+}
+
+example "ordinary LF advances both lines" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(10),pp_u(0),pp_u(1),pp_u(8))=PPSplice(pp_u(1),pp_u(1),pp_u(2),pp_u(2),pp_no())))
+}
+
+example "backslash before space not splice" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(92),pp_u(32),pp_u(2),pp_u(8))=PPSplice(pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no())))
+}
+
+example "backslash at input end no lookahead" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(92),pp_u(10),pp_u(1),pp_u(8))=PPSplice(pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no())))
+}
+
+example "NUL fails before output" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(0),pp_u(0),pp_u(1),pp_u(8))=PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_yes())))
+}
+
+example "un-normalized CR fails" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(13),pp_u(10),pp_u(2),pp_u(8))=PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_yes())))
+}
+
+example "full output refuses ordinary byte" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),pp_u(65),pp_u(0),pp_u(1),pp_u(0))=PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_yes())))
+}
+
+example "splice in line comment retains line comment mode" {
+    assert(¬(pp_comment_step(pp_u(5),pp_u(65),pp_u(10))=pp_u(5)))
+}
+
+example "real newline ends line comment" {
+    assert(¬(pp_comment_step(pp_u(5),pp_u(10),pp_u(65))=pp_u(0)))
+}
+
+example "literal shields comment start" {
+    assert(¬(pp_comment_step(pp_u(1),pp_u(47),pp_u(42))=pp_u(1)))
+}
+
+example "unfinished comment rejected per member" {
+    assert(¬(¬pp_source_eof(pp_yes(),pp_yes(),pp_no(),pp_u(6))))
+}
+
+example "terminal splice is invalid source EOF" {
+    assert(¬(¬pp_source_eof(pp_yes(),pp_yes(),pp_yes(),pp_u(0))))
+}
+
+example "source newline accepted" {
+    assert(¬(pp_source_eof(pp_yes(),pp_yes(),pp_no(),pp_u(0))))
+}
+
+example "empty source accepted" {
+    assert(¬(pp_source_eof(pp_no(),pp_no(),pp_no(),pp_u(0))))
+}
+
+example "phase3 directive recognized" {
+    assert(¬(pp_directive(pp_yes(),pp_yes(),pp_yes(),pp_no())))
+}
+
+example "macro generated directive denied" {
+    assert(¬(¬pp_directive(pp_yes(),pp_yes(),pp_yes(),pp_yes())))
+}
+
+example "hash inside literal is not directive" {
+    assert(¬(¬pp_directive(pp_no(),pp_yes(),pp_yes(),pp_no())))
+}
+
+example "exact output byte relation" {
+    assert(¬(pp_splice_relation(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),PPSplice(pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no()),PPWord(pp_u(65)),pp_u(1),PPWord(pp_u(0)),PPWord(pp_u(65)),pp_u(2))))
+}
+
+example "wrong output byte rejected" {
+    assert(¬(¬pp_splice_relation(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),PPSplice(pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no()),PPWord(pp_u(65)),pp_u(1),PPWord(pp_u(0)),PPWord(pp_u(66)),pp_u(2))))
+}
+
+example "splice emits no extra separator" {
+    assert(¬(pp_splice_relation(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_no()),PPSplice(pp_u(2),pp_u(0),pp_u(2),pp_u(1),pp_no()),PPWord(pp_u(2652)),pp_u(2),PPWord(pp_u(25185)),PPWord(pp_u(25185)),pp_u(2))))
+}
+
+example "error is sticky for all input bytes" {
+    assert(¬(∀ c : BitVec64 . pp_splice(PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_yes()),c,pp_u(10),pp_u(3),pp_u(8))=PPSplice(pp_u(0),pp_u(0),pp_u(1),pp_u(1),pp_yes())))
+}
+
+example "overflow physical counter denied" {
+    assert(¬(pp_splice(PPSplice(pp_u(0),pp_u(0),pp_max(),pp_u(1),pp_no()),pp_u(92),pp_u(10),pp_u(2),pp_u(8))=PPSplice(pp_u(0),pp_u(0),pp_max(),pp_u(1),pp_yes())))
+}
+
+example "retained backslash not reconsidered" {
+    assert(¬(pp_splice(PPSplice(pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no()),pp_u(92),pp_u(10),pp_u(3),pp_u(8))=PPSplice(pp_u(3),pp_u(1),pp_u(2),pp_u(1),pp_no())))
+}
