@@ -26,6 +26,8 @@ struct Input {
     reservation: HostStorageReservation,
     custodian: AllocationOwner,
     role: CompilerInputRole,
+    source_policy: crate::anka64::compiler_run_config::CompilerSourcePolicy,
+    run_policy: crate::anka64::compiler_run_config::CompilerRunConfig,
     length: usize,
     charge: u64,
     bytes: Vec<u8>,
@@ -51,7 +53,7 @@ impl Kernel {
     pub(crate) fn ingest_compiler_input(&mut self, role: CompilerInputRole, source: &[u8])
         -> Result<CompilerInputHandle, CompilerInputError>
     {
-        self.ingest_compiler_input_bounded(role,source,super::loader::SOURCE_LIMIT)
+        self.ingest_compiler_input_bounded(role,source,(self.fabric.compiler_source_policy.service - 8) as usize)
     }
 
     /// Source convenience entry point; uses the same current bound and accounting.
@@ -67,7 +69,8 @@ impl Kernel {
         match role {
             CompilerInputRole::EffectiveSource if source.len()>limit =>
                 return Err(CompilerInputError::Size),
-            CompilerInputRole::Tool if source.is_empty() || source.len()>1024*1024 =>
+            CompilerInputRole::Tool if source.is_empty() || source.len() >
+                self.fabric.compiler_run_config.producer_output_bytes.max(self.fabric.compiler_run_config.bootstrap_output_bytes) =>
                 return Err(CompilerInputError::Size),
             _ => {},
         }
@@ -85,7 +88,8 @@ impl Kernel {
         }
         // Register custody before any fallible payload allocation. Failed
         // cancellation retains an unreadable charged tombstone in Kernel.
-        self.compiler_inputs.records.insert(id,Input {reservation,custodian,role,
+        self.compiler_inputs.records.insert(id,Input {reservation,custodian,role,source_policy:self.fabric.compiler_source_policy,
+            run_policy:self.fabric.compiler_run_config,
             length:source.len(),charge,bytes:Vec::new(),discarding:false});
         let result=(|| {
             let r=self.compiler_inputs.records.get_mut(&id).unwrap();
@@ -109,6 +113,7 @@ impl Kernel {
         role: CompilerInputRole) -> Result<&[u8], CompilerInputError>
     {
         let r=self.compiler_inputs.get(handle)?;
+        if r.source_policy!=self.fabric.compiler_source_policy || r.run_policy!=self.fabric.compiler_run_config {return Err(CompilerInputError::Size);}
         if r.role!=role {return Err(CompilerInputError::Role);}
         if r.discarding || r.bytes.len()!=r.length || r.bytes.capacity()>r.length {
             return Err(CompilerInputError::Storage);

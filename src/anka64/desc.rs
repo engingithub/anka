@@ -35,6 +35,8 @@ pub enum Sem {
     /// Signed 64-bit division/remainder with precise, non-writing faults.
     CheckedDiv,
     CheckedRem,
+    /// TC137 integer operations with non-writing faults and no flag effects.
+    CheckedInteger(CheckedIntegerOp),
     /// Compare (ALU subtract, flags only, result discarded).
     Cmp,
     /// Register-to-register move.
@@ -45,10 +47,12 @@ pub enum Sem {
     Load,
     /// Zero-extending one-byte load.
     LoadByte,
+    LoadHalf,
     /// Store to memory (one write transaction).
     Store,
     /// Store low eight bits in one write transaction.
     StoreByte,
+    StoreHalf,
     /// Atomic exchange (one read-modify-write transaction).
     Xchg,
     /// Compute effective address (no memory transaction).
@@ -68,6 +72,10 @@ pub enum Sem {
     /// Halt execution.
     Halt,
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CheckedIntegerOp { UnsignedDiv, UnsignedRem, Add, Sub, Mul,
+    SignedShl, UnsignedShl, SignedShr, UnsignedShr }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AluOp {
@@ -180,6 +188,16 @@ pub const INSNS: &[InsnDesc] = &[
     InsnDesc { name: "cmp",  opcode: 0x09, format: Format::R, operands: Operands::Rs1Rs2,   semantics: Sem::Cmp,              mem: MemEffect::None, flags: FlagEffect::Sub   },
     InsnDesc { name: "mov",  opcode: 0x0A, format: Format::R, operands: Operands::RdRs1,    semantics: Sem::Mov,              mem: MemEffect::None, flags: FlagEffect::None  },
 
+    InsnDesc { name: "udiv", opcode: 0x0E, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::UnsignedDiv), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "urem", opcode: 0x0F, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::UnsignedRem), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "addv", opcode: 0x18, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::Add), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "subv", opcode: 0x19, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::Sub), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "mulv", opcode: 0x1A, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::Mul), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "shlv", opcode: 0x1B, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::SignedShl), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "lslv", opcode: 0x1C, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::UnsignedShl), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "asrv", opcode: 0x1D, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::SignedShr), mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "lsrv", opcode: 0x1E, format: Format::R, operands: Operands::RdRs1Rs2, semantics: Sem::CheckedInteger(CheckedIntegerOp::UnsignedShr), mem: MemEffect::None, flags: FlagEffect::None },
+
     // ─── I-format ALU ───────────────────────────────────────────
     InsnDesc { name: "addi", opcode: 0x10, format: Format::I, operands: Operands::RdRs1Imm, semantics: Sem::Alu(AluOp::Add), mem: MemEffect::None, flags: FlagEffect::Arith },
     InsnDesc { name: "subi", opcode: 0x11, format: Format::I, operands: Operands::RdRs1Imm, semantics: Sem::Alu(AluOp::Sub), mem: MemEffect::None, flags: FlagEffect::Sub   },
@@ -188,6 +206,9 @@ pub const INSNS: &[InsnDesc] = &[
     InsnDesc { name: "xori", opcode: 0x14, format: Format::I, operands: Operands::RdRs1Imm, semantics: Sem::Alu(AluOp::Xor), mem: MemEffect::None, flags: FlagEffect::Logic },
     InsnDesc { name: "cmpi", opcode: 0x15, format: Format::I, operands: Operands::Rs1Imm,   semantics: Sem::Cmp,              mem: MemEffect::None, flags: FlagEffect::Sub   },
     InsnDesc { name: "movi", opcode: 0x16, format: Format::I, operands: Operands::RdImm,    semantics: Sem::Movi,             mem: MemEffect::None, flags: FlagEffect::None  },
+
+    InsnDesc { name: "ldh", opcode: 0x17, format: Format::I, operands: Operands::RdBaseDisp, semantics: Sem::LoadHalf, mem: MemEffect::Load, flags: FlagEffect::None },
+    InsnDesc { name: "sth", opcode: 0x1F, format: Format::I, operands: Operands::SrcBaseDisp, semantics: Sem::StoreHalf, mem: MemEffect::Store, flags: FlagEffect::None },
 
     // ─── I-format memory ────────────────────────────────────────
     InsnDesc { name: "ld",   opcode: 0x20, format: Format::I, operands: Operands::RdBaseDisp,  semantics: Sem::Load,  mem: MemEffect::Load,  flags: FlagEffect::None },
@@ -474,11 +495,11 @@ mod tests {
     fn memory_instructions_have_correct_semantics() {
         for d in INSNS {
             match d.mem {
-                MemEffect::Load => assert!(matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::PointerLoad | Sem::PointerRead), "{} has Load effect but wrong semantics", d.name),
-                MemEffect::Store => assert!(matches!(d.semantics, Sem::Store | Sem::StoreByte | Sem::PointerStore | Sem::PointerWrite), "{} has Store effect but wrong semantics", d.name),
+                MemEffect::Load => assert!(matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::LoadHalf | Sem::PointerLoad | Sem::PointerRead), "{} has Load effect but wrong semantics", d.name),
+                MemEffect::Store => assert!(matches!(d.semantics, Sem::Store | Sem::StoreByte | Sem::StoreHalf | Sem::PointerStore | Sem::PointerWrite), "{} has Store effect but wrong semantics", d.name),
                 MemEffect::Atomic => assert_eq!(d.semantics, Sem::Xchg, "{} has Atomic effect but wrong semantics", d.name),
                 MemEffect::None => assert!(
-                    !matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::PointerLoad | Sem::PointerRead | Sem::Store | Sem::StoreByte | Sem::PointerStore | Sem::PointerWrite | Sem::Xchg),
+                    !matches!(d.semantics, Sem::Load | Sem::LoadByte | Sem::LoadHalf | Sem::PointerLoad | Sem::PointerRead | Sem::Store | Sem::StoreByte | Sem::StoreHalf | Sem::PointerStore | Sem::PointerWrite | Sem::Xchg),
                     "{} has no memory effect but Load/Store/Xchg semantics", d.name
                 ),
             }

@@ -1,5 +1,11 @@
 # One current protected compiler request
 
+**TC137 format update, 2026-12-13:** the delivered request is now profile 3,
+1152 bytes, with the full source policy bound through loading and publication.
+ATY1 type evidence is version 2. [Current format and passed local acceptance](TYPES_INTEGERS_RUNTIME.md)
+supersede the profile-2 geometry described in the historical TC135 record below.
+
+
 Decision and correction: 2026-12-12, based on `Archive(20261212-220256).zip`.
 Status: implemented and accepted. Revised Kleis, native, watchdog, full-library
 and all selected guest checks passed. The developer confirmed merge into `main`

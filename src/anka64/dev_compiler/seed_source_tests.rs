@@ -9,7 +9,7 @@ fn pp136_bootstrap_selected_source_preflight() {
     let seed = cc::compile(&build_6b4_compiler_with_source_controls()).to_bytes();
     let backing = compiler_source_backing_size(source.len()).unwrap();
     let layout = compiler_virtual_layout_with_tables(seed.len(), true,
-        BOOTSTRAP_COMPILER_OUTPUT_SIZE, backing, BootstrapTables::compiler()).unwrap();
+        bootstrap_compiler_output_size(), backing, BootstrapTables::compiler()).unwrap();
     assert_eq!(layout.child_code, 0);
     assert!(seed.len() <= LAYOUT_SRC as usize);
     assert!(source.len() as u64 + 8 <= backing);
@@ -17,7 +17,7 @@ fn pp136_bootstrap_selected_source_preflight() {
     assert!(layout.tables_base < layout.parent_code);
     assert!(layout.tables_base < layout.child_stack);
     if backing > SOURCE_SIZE as u64 {
-        assert!(layout.source_base >= LAYOUT_OUT as u64 + BOOTSTRAP_COMPILER_OUTPUT_SIZE);
+        assert!(layout.source_base >= LAYOUT_OUT as u64 + bootstrap_compiler_output_size());
     } else {
         assert_eq!(layout.source_base, LAYOUT_SRC as u64);
     }
@@ -40,7 +40,7 @@ fn pp136_bootstrap_source_controls_execute_across_old_windows() {
         source.extend_from_slice(program);
         let limit = config.admit_bootstrap_source(source.len()).unwrap();
         let image = run_compiler_with_config(&seed, true, &source,
-            BOOTSTRAP_COMPILER_OUTPUT_SIZE, None, 0, false, BootstrapTables::compiler(),
+            bootstrap_compiler_output_size(), None, 0, false, BootstrapTables::compiler(),
             limit, config).unwrap_or_else(|e| panic!("CC_A payload={length}: {e:?}")).image;
         assert_eq!(image.function_count, 1);
         assert_eq!(image.lit_start, 0);
@@ -58,7 +58,7 @@ fn pp136_bootstrap_small_selected_ceiling_refuses_before_guest_execution() {
         ..CompilerRunConfig::default() };
     // The invalid instruction image must never execute: admission is first.
     let result = run_compiler_with_config(&[0xff; 8], true, source.as_bytes(),
-        BOOTSTRAP_COMPILER_OUTPUT_SIZE, None, 0, false, BootstrapTables::compiler(),
+        bootstrap_compiler_output_size(), None, 0, false, BootstrapTables::compiler(),
         config.bootstrap_source_bytes as u64, config);
     match result.err().expect("one-byte-short source policy must refuse") {
         DevelopmentCompileError::InvalidRunConfig(detail) => {

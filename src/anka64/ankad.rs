@@ -88,7 +88,7 @@ pub(crate) fn build_ankad_code_with_source(compiler_len:usize,parent_compiler_va
 pub(crate) fn build_ankad_code_with_tables(compiler_len:usize,parent_compiler_vaddr:u64,
     child_code_vaddr:u64,output_size:u64,layout_stack:u64,trap_vaddr:u64,
     source_vaddr:u64,source_size:u64,tables:Option<(u64,u64)>,stack_size:u64) -> Vec<u8> {
-    assert!(compiler_len as u64<=crate::anka64::dev_compiler::BOOTSTRAP_COMPILER_OUTPUT_SIZE,"compiler image exceeds construction profile");
+    assert!(compiler_len as u64<=crate::anka64::dev_compiler::bootstrap_compiler_output_size(),"compiler image exceeds construction profile");
     assert!(stack_size>=4096 && stack_size<=crate::anka64::dev_compiler::bootstrap_tables::VIRTUAL_LIMIT && stack_size%4096==0);
     assert!(output_size != 0 && output_size % PLACEMENT_PAGE_SIZE == 0);
     assert!(layout_stack % PLACEMENT_PAGE_SIZE == 0);

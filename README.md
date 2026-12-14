@@ -1,6 +1,6 @@
 # Anka64
 
-**TC137 formalization, 2026-12-13:** [types, declarations, integer semantics and compiler source policy](docs/TYPES_INTEGERS.md) now have seven proof pairs. They extend the existing typedef/enum/structure foundations and cover configurable admission through every source consumer. Compiler implementation and guest/nano acceptance remain next.
+**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) cover integer types/ranks, declaration and qualifier support, correct integer tokens, checked arithmetic, and configurable source admission across both compiler paths. Dedicated Stage-3 and ABI-2 guest acceptance passed, including source beyond the old 64-KiB and one-MiB limits. The full library sweep recorded 2,409 passes, six failures and 34 ignored tests; all six failures now pass focused reruns, with final P107 passing in 329.04 seconds. These are separate runs. Remaining declaration forms and nano build gaps stay explicit; merge is not yet recorded.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -8,8 +8,9 @@
 [45 paired compiler probes](docs/NANO_TARGET_AUDIT_RESULTS.md), and the
 [concrete gap list](docs/NANO_GAPS.md) are recorded. The partial diagnostic
 configuration advances all 16 unchanged editor units to missing `dirent.h`.
-Required types/declarations and complete compiler-source admission are next;
-production configuration and full nano compilation remain blocked.
+TC137 types/declarations and compiler-source admission now pass their dedicated
+guest gates; remaining declaration forms are recorded in the runtime evidence.
+Production configuration and full nano compilation remain blocked.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
 follow-up are merged. Establish the configured nano build and blocker inventory,

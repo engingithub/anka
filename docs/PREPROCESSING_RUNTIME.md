@@ -40,6 +40,18 @@ correction. All 18 checks in `test_anka110_preprocessing.py` pass after the fix.
 
 ## Implemented path
 
+TC137 extends preprocessing-number tokenization to retain C23 digit separators,
+including through macro expansion, stringizing and token pasting. The `#if`
+integer decoder accepts binary literals and validates separators between digits
+of the selected base. Tokenization does not authorize a malformed integer: the
+expression or C decoder still rejects it. The native checks now preprocess the
+exact TC137 guest sources before invoking either C compiler. A separate guest
+preflight exercises this boundary before the full compiler fixed point; it
+passed on the laptop in 5.83 seconds. The dedicated Stage-3/service runs and final
+P107 continuation also passed. See
+[the TC137 correction record](TYPES_INTEGERS_RUNTIME.md#tc137-integer-tokens-across-preprocessing).
+EOF, header authority, resource policy and failure-publication rules are unchanged.
+
 `userspace/system/compiler/ankapp.c` now implements the selected profile in
 [PREPROCESSING.md](PREPROCESSING.md). The host supplies immutable bytes, explicit
 header bindings and resource policy. All source interpretation remains in the
@@ -83,11 +95,13 @@ Both the host admission guard and the active seed's source setup now use the
 selected controls. Increasing a host guard alone would have left the seed
 reading the old address and enforcing the old size.
 
-`config/compiler-run.conf` is now version 2, with all five keys required.
-`bootstrap_source_bytes=131072` selects a 128-KiB CC_A input ceiling including
-the envelope. `ANKA_COMPILER_RUN_CONFIG` selects a different complete file.
-Existing custom files must use version 2 and include the new key. Admission
-reports the required bytes and selected ceiling before constructing CC_A.
+The PP136 correction introduced version 2 of `config/compiler-run.conf`, with
+five required keys and a 128-KiB bootstrap input ceiling. TC137 has since replaced
+that profile with version 3 and thirteen required keys, including source limits
+for each compiler role. Current defaults and migration requirements are in
+[TYPES_INTEGERS_RUNTIME.md](TYPES_INTEGERS_RUNTIME.md).
+`ANKA_COMPILER_RUN_CONFIG` selects a complete file. Admission reports the required
+bytes and selected ceiling before constructing CC_A.
 
 The backing reservation is page-rounded from actual input length. Larger input
 is placed after the output arena, independently of code, tables, stack and trap
@@ -134,9 +148,17 @@ The selected values are frozen in the immutable bundle, not reread mid-job.
 | `stack_bytes` | 262144 | Guest stack backing |
 | `virtual_bytes` | 268435456 | Transport address/physical reservation ceiling |
 | `quantum` | 100000 | Maximum dispatched instructions charged per round |
-| `dispatch_steps` | 2000000000 | Shared instruction budget across output retries |
+| `dispatch_steps` | 32000000000 | Shared instruction budget across output retries |
 | `call_depth` | 4096 | Restricted CPU return-stack capacity |
 | `trace_slice` | 256 | CPU steps before bounded trace disposal |
+
+TC137 increases the default instruction allowance for its one-MiB service-source
+witness, which needs six preprocessing attempts as the output reservation grows.
+The smaller laptop trace and native retry measurements motivating that selection
+are recorded in [TYPES_INTEGERS_RUNTIME.md](TYPES_INTEGERS_RUNTIME.md#large-source-launcher-correction-and-remaining-service-work).
+The estimate is not guest acceptance. Explicit policy/environment selections
+still apply, and retries share their remaining fuel. Test diagnostics report
+per-attempt dispatched instructions, semantic work and peak arena use separately.
 
 Memory is reserved from checked actual geometry before constructing the guest
 machine: image, manifest, members, output, workspace, stack and trap region.
@@ -167,11 +189,12 @@ The service also reserves the exact canonical-bundle staging size before
 serialization and refunds that reservation after sealing or failure. Larger
 binding manifests are not hidden inside the old fixed 1-MiB staging allowance.
 
-These limits cover preprocessing. Downstream compiler request profiles still have
-their own explicit source envelopes: the existing Stage-3 adapter uses 65528
-effective bytes and the current ABI-2 directory source uses 1048568. A larger
-preprocessing policy does not enlarge those consumers. Their migration is separate
-work; no truncation or implicit host repair is introduced here.
+These limits cover preprocessing. TC137 migrated the downstream Stage-3 adapter
+and ABI-2 source directory from their fixed 64-KiB/one-MiB envelopes to the
+role-specific source ceilings in `config/compiler-run.conf`. The complete selected
+source policy travels through loading and publication. A larger preprocessing
+policy alone does not enlarge those consumers; coherent compiler selections are
+also required. There is no truncation or implicit host repair.
 
 ## Diagnostics and deliberate exclusions
 

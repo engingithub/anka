@@ -1,8 +1,8 @@
 # Anka64 milestone: upstream nano 9.3
 
-## TC137 contracts ready for implementation, 2026-12-13
+## TC137 acceptance passed, 2026-12-13
 
-[Types/declarations, integer semantics and configurable source admission](TYPES_INTEGERS.md) are the next implementation slice. Seven formal pairs address G02, G04 and source-policy propagation in G12. The existing nano audit remains the baseline: 16 units stop at missing `dirent.h`, and isolated compiler probes retain their recorded results. These proofs do not advance a source unit or close global storage, callbacks or libraries.
+The [implementation and acceptance](TYPES_INTEGERS_RUNTIME.md) advance the isolated audit to 26/45 accepted paired probes and fix octal/suffix semantics. Dedicated guest checks passed, and all six reported library regressions passed focused reruns. The [refreshed audit](NANO_TARGET_AUDIT_RESULTS.md) still records missing `dirent.h` in all 16 source units. Incomplete declarator coverage, required headers, globals and callbacks remain on the roadmap. Merge is not yet recorded.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -19,9 +19,10 @@ now pin full-editor/UTF-8/NLS selections separately from verified availability.
 The partial diagnostic config advances all 16 units to missing `dirent.h` at
 `definitions.h:62`. [The concrete gap list](NANO_GAPS.md) records 45 paired
 compiler probes, including existing typedef/enum support, missing declaration
-forms, operators and the remaining 64-KiB Stage-3 consumer limit. Complete
-production configuration is still open. The next semantic slice is required
-types/declarations, with compiler source-policy preflight alongside it.
+forms, operators and the former 64-KiB Stage-3 consumer limit. TC137 subsequently
+implemented the reported types/integer forms and configurable source admission.
+Complete production configuration and the remaining declaration/header forms
+are still open.
 
 ## Goal and starting point
 
@@ -38,7 +39,8 @@ Reuse the [existing source/string inventory](NANO_STRING_INVENTORY.md); its lexi
 scan is not a configured dependency graph or successful compilation.
 
 The accepted foundation includes checked division/remainder, protected C strings
-and byte operations, file saving, directories, and TC135 structures. TC135 already
+and byte operations, file saving, directories, TC135 structures, and TC137 types,
+integer semantics and configurable source admission. TC135 already
 supports local/nested structures, fixed arrays of structures or pointers, typed
 copying, protected member views, nested/designated initialization, and
 structure/array `sizeof`. General static storage, callbacks and variadic transport
@@ -61,7 +63,8 @@ reason and retain the complete target rather than silently reducing its scope.
 | 4. Callbacks and variadic calls | Add authenticated function pointers and indirect calls, then the typed variadic transport required by formatting. | Nano key/function records and comparator calls retain valid execution authority and signatures. Invalid/stale call targets and argument mismatches are rejected. Formatting exercises real guest calls and bounded output. |
 | 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the browser/HTTP terminal and its selected curses interface. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
 
-The immediate task is stage 1, followed by the blockers it establishes.
+The configured baseline, PP136 and the delivered TC137 scope have acceptance
+evidence. The remaining source-derived declaration/header blockers are current work.
 **Globals/static storage is the next major protected-storage feature.** Its
 design can proceed alongside the preprocessing audit; complete nano translation
 units still require their preprocessing and declaration dependencies.

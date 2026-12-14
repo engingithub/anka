@@ -91,6 +91,8 @@ pub struct Fabric {
     aggregate_init: Vec<structures::AggregateInitialization>,
     aggregate_scratch: Option<(u64,usize)>,
     pub(crate) structure_limits: super::structures::StructureLimits,
+    pub(crate) compiler_run_config: super::compiler_run_config::CompilerRunConfig,
+    pub(crate) compiler_source_policy: super::compiler_run_config::CompilerSourcePolicy,
     pointer_cells: BTreeMap<(ObjectId, Generation, u64), super::scoped_pointers::ScopedPointer>,
     pub objects: BTreeMap<ObjectId, Object>,
     pub domains: BTreeMap<DomainId, DomainState>,
@@ -131,12 +133,16 @@ impl Fabric {
 
     fn from_parts(memory: Vec<u8>, scoped_pointers: super::scoped_pointers::ScopedPointers,
         private_heap: Option<heap::HeapFabric>) -> Self {
+        let compiler_run_config=super::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy");
+        let compiler_source_policy=compiler_run_config.source_policy();
+        compiler_source_policy.validate_preprocessing(super::source_bundle::PreprocessingPolicy::from_environment().expect("preprocessing policy").output_bytes).expect("incoherent source policies");
         Self {
             scoped_pointers,
             pointer_stack_objects: Default::default(),
             aggregate_init: Vec::new(),
             aggregate_scratch: None,
             structure_limits: super::structures::StructureLimits::from_environment().expect("invalid structures policy"),
+            compiler_source_policy, compiler_run_config,
             pointer_cells: BTreeMap::new(),
             objects: BTreeMap::new(),
             domains: BTreeMap::new(),

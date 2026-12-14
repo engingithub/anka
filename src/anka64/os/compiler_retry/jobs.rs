@@ -61,7 +61,7 @@ impl Kernel {
         let preflight=(|| {
             authority.ok_or(CompilerJobError::Authority)?;
             if inputs.dependencies.len()>4096 || inputs.dependencies.capacity()>4096
-                || source.len()>crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT {
+                || source.len() as u64>self.fabric.compiler_source_policy.service - 8 {
                 return Err(CompilerJobError::Storage);
             }
             let (custodian,account)=self.compiler_candidate_account()?;

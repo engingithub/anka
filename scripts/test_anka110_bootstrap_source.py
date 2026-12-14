@@ -55,6 +55,9 @@ def generated_parser():
     for old, new in changes:
         assert source.count(old) == 1
         source = source.replace(old, new)
+    marker=f'if (*{constant("WS_TOK_TYPE")} != {constant("TOK_LBRACE")}) {{ *{constant("WS_ERROR")} = 1; }} nexttoken(); addfunc(ns, fnl, pc); '
+    assert source.count(marker)==1
+    source=source.replace(marker,f'if (*{constant("WS_TOK_TYPE")} == {constant("TOK_SEMI")}) {{ nexttoken(); return 0; }} '+marker)
     eager, guard = fragments('extended_stmt_prelude')
     assert source.count('addfixup(pos, ns, nl, argc);') == 1
     source = source.replace('addfixup(pos, ns, nl, argc);', eager)
@@ -125,10 +128,10 @@ void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy
             f.argtypes = args
             f.restype = None if name in ('reset', 'put', 'load') else word
 
-    def compile(self, source):
+    def compile(self, source, tables=None):
         raw = source.encode() if isinstance(source, str) else source
         self.lib.reset()
-        for i, value in enumerate(header(structures=POLICY)):
+        for i, value in enumerate(header(256,4096,structures=POLICY) if tables is None else tables):
             self.lib.put(BASE + 8*i, value)
         for at, value in ((73216, BASE), (68472, CAPACITY), (68488, SOURCE_AT),
                           (68496, len(raw)), (SOURCE_AT, len(raw)),
@@ -137,6 +140,15 @@ void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy
         self.lib.load(SOURCE_AT+8, raw, len(raw))
         self.lib.main()
         return self.lib.get(49176), self.lib.get(49152), self.lib.get(49224)
+
+    def test_forward_fixups_use_the_explicit_reservation(self):
+        for fixups in (2,1025):
+            for calls in (fixups,fixups+1):
+                source='int main(){int v=0;'+'v=later(7);'*calls+'return v;}int later(int x){return x;}'
+                status,position,output=self.compile(source,header(2,fixups))
+                self.assertEqual(status,0 if calls==fixups else 28,(fixups,calls,status))
+                if calls==fixups:
+                    self.assertEqual(position,len(source));self.assertGreater(output,0)
 
     def test_complete_stage3_source_is_in_bootstrap_language(self):
         source = SOURCE.read_bytes()

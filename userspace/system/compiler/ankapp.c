@@ -490,7 +490,11 @@ if(alpha(c)!=0){
             tick(1);
             int b2=rb(s+i);
             int prev=rb(s+i-1);
-            if((ident(b2)!=0)|(b2==46)|(((b2==43)|(b2==45))&((prev==101)|(prev==69)|(prev==112)|(prev==80)))){
+            int separator=0;
+            if((b2==39)&(i+1<n)){
+                separator=ident(rb(s+i+1));
+            }
+            if((ident(b2)!=0)|(b2==46)|(separator!=0)|(((b2==43)|(b2==45))&((prev==101)|(prev==69)|(prev==112)|(prev==80)))){
                 i=i+1;
             }
             else{
@@ -1177,9 +1181,25 @@ int digits=0;
             base=16;
             i=2;
         }
+        if((ch(t,1)==98)|(ch(t,1)==66)){
+            base=2;
+            i=2;
+        }
     }
     while((i<n)&(err()==0)){
         tick(1);
+        if(ch(t,i)==39){
+            if((count!=0)|(digits==0)){
+                return bad(11);
+            }
+            int before=digit(ch(t,i-1));
+            int after=digit(ch(t,i+1));
+            if((before<0)|(before>=base)|(after<0)|(after>=base)){
+                return bad(11);
+            }
+            i=i+1;
+        }
+        else{
         int d=digit(ch(t,i));
         if((d<0)|(d>=base)){
             count=1;
@@ -1217,6 +1237,7 @@ int digits=0;
             digits=digits+1;
 value=value*base+d;
             i=i+1;
+        }
         }
     }
     if(digits==0){

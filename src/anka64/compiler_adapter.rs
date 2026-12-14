@@ -7,7 +7,7 @@ use super::ankald::{AnkaldLinkedImage, LinkedArtifactKey};
 use super::aom::{AomError, AomModule};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_for_adapter, CompiledCImage, DevelopmentCompileError,
-    DEVELOPMENT_COMPILER_OUTPUT_SIZE, DEVELOPMENT_COMPILER_SOURCE_SIZE};
+    development_compiler_output_size, application_source_size};
 use super::dev_runner::DeveloperExecutionAuthority;
 use super::fabric::Fabric;
 use super::placement::{PhysicalPlacementManager, PlacementError};
@@ -32,20 +32,23 @@ pub enum RebuildAdmissionRole { ClosedTranslationUnit, RelocatableModule, Linked
 const COPY_LIMIT: u64 = 65536;
 // Adapter ABI version, target profile, output bound. This is coordinator-owned
 // immutable configuration, not an alleged identity supplied by an AOM header.
-// Version 2 binds the active bootstrap table reservation as well as output.
-const PROFILE_WORDS: [u64; 7] = [2, 2, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
-    super::dev_compiler::bootstrap_tables::TABLE_VERSION,
-    super::dev_compiler::bootstrap_tables::DEFAULT_FUNCTIONS,
-    super::dev_compiler::bootstrap_tables::DEFAULT_FIXUPS,
-    super::dev_compiler::bootstrap_tables::TABLE_LIMIT];
+// TC137 profile 3 binds the complete source, output, table and work selections.
 pub(crate) fn profile_bytes() -> Vec<u8> {
-    profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"))
+    profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"),
+        super::compiler_run_config::CompilerSourcePolicy::selected().expect("invalid compiler source policy"),
+        super::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy"))
 }
-pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits)->Vec<u8> {
-    let mut bytes:Vec<u8>=PROFILE_WORDS.iter().flat_map(|word| word.to_le_bytes()).collect();
+pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits, source:super::compiler_run_config::CompilerSourcePolicy, run:super::compiler_run_config::CompilerRunConfig)->Vec<u8> {
+    let mut bytes:Vec<u8>=[3u64,2,run.application_output_bytes as u64,
+        super::dev_compiler::bootstrap_tables::TABLE_VERSION,run.bootstrap_functions as u64,
+        run.bootstrap_fixups as u64,super::dev_compiler::bootstrap_tables::TABLE_LIMIT,
+        run.bootstrap_output_bytes as u64,run.producer_output_bytes as u64,
+        run.quantum as u64,run.compile_dispatches as u64,run.link_dispatches as u64]
+        .into_iter().flat_map(u64::to_le_bytes).collect();
     bytes.extend(3u64.to_le_bytes());
     bytes.extend(policy.binding_words().into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend([256u64,2048,1024].into_iter().flat_map(u64::to_le_bytes));bytes
+    bytes.extend([256u64,2048,1024].into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend(source.words().into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
 /// Provisioned by explicit developer policy, independently of execution rights.
@@ -107,7 +110,7 @@ fn exact_read_grant(fabric: &Fabric, reader: DomainId, key: LinkedArtifactKey, t
 /// physical host read or numeric-to-protected-pointer conversion stages bytes.
 pub(crate) fn copy_sealed_prefix(fabric: &mut Fabric, reader: DomainId,
     key: LinkedArtifactKey, total: u64) -> Result<Vec<u8>, DevelopmentCompileError> {
-    if total == 0 || total > DEVELOPMENT_COMPILER_OUTPUT_SIZE
+    if total == 0 || total > development_compiler_output_size()
         || !fabric.compiler_trace_safe(key.object)
         || !exact_read_grant(fabric, reader, key, total) {
         return Err(DevelopmentCompileError::AdapterReadDenied);
@@ -235,7 +238,7 @@ impl RebuildArtifactStore {
         let (compiler, preprocessor, linker) = producer.application_tools()
             .map_err(CompilerAdapterError::Producer)?;
         let effective = run_ankapp_with_capacity(&preprocessor.bytes, bundle,
-            DEVELOPMENT_COMPILER_SOURCE_SIZE - 8).map_err(CompilerAdapterError::Preprocess)?;
+            application_source_size() - 8).map_err(CompilerAdapterError::Preprocess)?;
         let output = compile_for_adapter(compiler, &effective.bytes)
             .map_err(CompilerAdapterError::Compile)?;
         // Revalidate exact sealed lineage, not just the public producer fields.
@@ -324,14 +327,14 @@ fn validate_binding(output: &CompilerOutput, binding: &Binding) -> Result<(), Co
         .ok_or(CompilerAdapterError::BindingChanged)?;
     let length = binding.source.len();
     if output.context == 0 || output.process_slot != 0 || output.process_generation == 0
-        || output.source_length != length as u64 || length as u64 > DEVELOPMENT_COMPILER_SOURCE_SIZE - 8
+        || output.source_length != length as u64 || length as u64 > output.fabric.compiler_source_policy.application - 8
         || source.get(..8) != Some((length as u64).to_le_bytes().as_slice())
         || source.get(8..8 + length) != Some(binding.source.as_slice())
         || source.get(8 + length..).is_none_or(|padding| padding.iter().any(|b| *b != 0))
         || sealed_bytes(&output.fabric, &output.placement, output.compiler_key) != Some(binding.compiler.bytes.as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key) != Some(profile_bytes().as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key)
-            != Some(profile_bytes_for_policy(output.fabric.structure_limits).as_slice())
+            != Some(profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config).as_slice())
         || !output.fabric.compiler_trace_safe(output.arena_key.object)
         || !exact_read_grant(&output.fabric, output.reader, output.arena_key, output.bytes.len() as u64)
         || sealed_bytes(&output.fabric, &output.placement, output.arena_key)
@@ -350,7 +353,11 @@ fn publish_bytes(output: &mut CompilerOutput, label: &str, bytes: &[u8])
 // private Fabric/PM, leaving every previously visible store record unchanged.
 fn publish_read_only(fabric: &mut Fabric, placement: &mut PhysicalPlacementManager,
     reader: DomainId, label: &str, bytes: &[u8]) -> Result<LinkedArtifactKey, CompilerAdapterError> {
-    if bytes.is_empty() || bytes.len() > 1024 * 1024 {
+    let selected=fabric.compiler_run_config;
+    let bound=selected.application_source_bytes.max(selected.application_output_bytes)
+        .max(selected.bootstrap_source_bytes).max(selected.producer_source_bytes).max(selected.service_source_bytes)
+        .max(selected.bootstrap_output_bytes).max(selected.producer_output_bytes);
+    if bytes.is_empty() || bytes.len() > bound {
         return Err(CompilerAdapterError::PublicationRejected);
     }
     let object = fabric.alloc_object(label, bytes.len() as u64, ObjectKind::Memory);
@@ -431,9 +438,15 @@ mod tests {
 
     fn read_fixture(total: u64, rights: Permissions, grant_length: u64)
         -> (Fabric, DomainId, LinkedArtifactKey, Vec<u8>) {
-        let mut fabric = Fabric::new(0x100000);
-        let mut placement = PhysicalPlacementManager::new(0x1000, 0x80000).unwrap();
-        let object = fabric.alloc_object("arena", total + 16, ObjectKind::Memory);
+        // The copied prefix may fill the selected application output arena.
+        // Reserve its sentinel tail and page padding in both physical layers.
+        let object_bytes = total.checked_add(16).unwrap();
+        let pool_bytes = super::super::placement::page_ceil(object_bytes).unwrap();
+        let pool_base = super::super::placement::PLACEMENT_PAGE_SIZE;
+        let ram_bytes = usize::try_from(pool_base.checked_add(pool_bytes).unwrap()).unwrap();
+        let mut fabric = Fabric::new(ram_bytes);
+        let mut placement = PhysicalPlacementManager::new(pool_base, pool_bytes).unwrap();
+        let object = fabric.alloc_object("arena", object_bytes, ObjectKind::Memory);
         placement.allocate_and_place_object(&mut fabric, object).unwrap();
         let bytes: Vec<u8> = (0..total).map(|i| (i % 251) as u8).collect();
         assert!(fabric.initialize_object(object, 0, &bytes));
@@ -447,7 +460,7 @@ mod tests {
 
     #[test]
     fn exact_prefix_uses_bounded_consecutive_fabric_reads() {
-        for total in [65536, 65544, DEVELOPMENT_COMPILER_OUTPUT_SIZE] {
+        for total in [65536, 65544, development_compiler_output_size()] {
             let (mut fabric, reader, key, expected) = read_fixture(total, Permissions::READ, total);
             assert_eq!(copy_sealed_prefix(&mut fabric, reader, key, total).unwrap(), expected);
             let mut used = 0;
@@ -485,14 +498,15 @@ mod tests {
     fn real_bridge_checks_source_controls_completion_and_return_status() {
         let aom = tiny_aom();
         let compiler = producer(&aom, None, 0);
-        for source in [b"source".to_vec(), vec![b' '; 65528]] {
+        let payload_limit = usize::try_from(application_source_size()).unwrap().checked_sub(8).unwrap();
+        for source in [b"source".to_vec(), vec![b' '; payload_limit-1], vec![b' '; payload_limit]] {
             let output = compile_for_adapter(&compiler, &source).unwrap();
             assert_eq!(output.bytes, aom);
             assert_eq!(output.source_length, source.len() as u64);
             assert_eq!(output.source_key.generation, Generation(1));
             assert_eq!(output.arena_key.generation, Generation(1));
         }
-        assert!(matches!(compile_for_adapter(&compiler, &vec![0; 65529]), Err(DevelopmentCompileError::SourceTooLarge)));
+        assert!(matches!(compile_for_adapter(&compiler, &vec![0; payload_limit+1]), Err(DevelopmentCompileError::SourceTooLarge)));
         for corrupt in [(68480, 1), (68464, 0), (68488, 0), (68496, 0), (49152, 0), (68456, 112)] {
             assert!(matches!(compile_for_adapter(&producer(&aom, Some(corrupt), 0), b"source"),
                 Err(DevelopmentCompileError::AdapterStateChanged)), "accepted {corrupt:?}");

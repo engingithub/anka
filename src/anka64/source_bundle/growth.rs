@@ -1,7 +1,7 @@
 //! C3.2: bounded retry of the REAL guest include preprocessor. No host parser.
 //! This does not migrate the isolated preprocessor machine to the shared heap.
 use super::*;
-use crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT;
+use crate::anka64::compiler_run_config::CompilerSourcePolicy;
 
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub struct PreprocessGrowthPolicy {
@@ -68,6 +68,8 @@ fn run_growing_profile(image:&[u8],bundle:&SourceBundle,policy:PreprocessGrowthP
     if policy.maximum>bundle.policy.output_bytes || policy.work>bundle.policy.dispatch_steps {
         return Err(AnkaPreprocessError::GrowthPolicy);
     }
+    let source_policy=CompilerSourcePolicy::selected().map_err(|_|AnkaPreprocessError::GrowthPolicy)?;
+    if bounded {source_policy.validate_preprocessing(bundle.policy.output_bytes).map_err(|_|AnkaPreprocessError::GrowthPolicy)?;}
     let mut capacity=policy.initial;
     let mut remaining=policy.work;
     let mut semantic_remaining=bundle.policy.work_steps;
@@ -79,7 +81,7 @@ fn run_growing_profile(image:&[u8],bundle:&SourceBundle,policy:PreprocessGrowthP
             Ok(source)=> {
                 // The current compiler request has a separate ingress contract;
                 // standalone preprocessing is not constrained by that consumer.
-                if bounded && source.bytes.len()>DIRECTORY_SOURCE_LIMIT {return Err(AnkaPreprocessError::GrowthExhausted);}
+                if bounded && source.bytes.len() as u64>source_policy.service-8 {return Err(AnkaPreprocessError::GrowthExhausted);}
                 return Ok(PreprocessGrowthResult {source,attempts,
                     dispatched_budget:policy.work-remaining,output_capacity:capacity});
             }

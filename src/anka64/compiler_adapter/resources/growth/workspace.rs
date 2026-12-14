@@ -3,13 +3,10 @@
 //! and the companion function-frame table live in described, disjoint tails.
 use super::*;
 pub const WORKSPACE_SCHEMA_VERSION: u64 = 1;
-/// Supported effective-source bound for the current request, independent of
-/// workspace/output capacities. Shared owner/global quota can reject earlier.
-pub const DIRECTORY_SOURCE_LIMIT: usize = 1024*1024-8;
 pub const WORKSPACE_DIRECTORY_END: usize = 1024;
-/// Request profile 2 appends five structure-policy words and three reserved words.
+/// Request profile 3 appends structure policy, reserved words and full source policy.
 /// This is wire-format geometry, not an adjustable allocation quota.
-pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_DIRECTORY_END + 64;
+pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_DIRECTORY_END + 128;
 pub const WORKSPACE_PREFIX: u64 = 24576;
 const MAX_WORKSPACE: u64 = 1024*1024;
 #[cfg(test)]

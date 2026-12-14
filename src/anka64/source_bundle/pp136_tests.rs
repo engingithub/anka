@@ -7,6 +7,27 @@ struct Case {
     headers: &'static [(u8,&'static str,&'static str)],
     expected: Result<&'static str,u64>,
 }
+#[test]
+#[ignore="TC137 exact guest preprocessing before the full compiler fixed point"]
+fn tc137_preprocessing_integer_tokens_guest() {
+    let ccb=bootstrap_extended_ccb().unwrap();
+    let image=compile_c_with_extended_ccb(&ccb,include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
+        "/userspace/system/compiler/ankapp.c"))).unwrap();
+    let policy=PreprocessingPolicy::from_environment().unwrap();
+    for (label,source,_) in crate::anka64::userspace_rebuild::types_tests::CASES {
+        eprintln!("TC137 preprocessing: {label}");
+        assert!(source.ends_with(b"\n"),"{label}: complete source file required");
+        let result=run_ankapp(&image.bytes,&bundle(source,policy)).unwrap();
+        assert_eq!(result.bytes.as_slice(),*source,"{label}");
+    }
+    let source=b"#define N 1'024\n#if N==1024 && 0b10'10==10\nint main(){return 0x2'A;}\n#else\n#error wrong integer\n#endif\n";
+    assert_eq!(run_ankapp(&image.bytes,&bundle(source,policy)).unwrap().bytes,
+        b"\n\nint main(){return 0x2'A;}\n\n\n\n");
+    for source in [b"#if 0b2\n#endif\n".as_slice(),b"#if 42'u\n#endif\n".as_slice()] {
+        assert_eq!(run_ankapp(&image.bytes,&bundle(source,policy)),
+            Err(AnkaPreprocessError::PreprocessorRejected(11)));
+    }
+}
 fn bundle(source:&[u8],policy:PreprocessingPolicy)->SourceBundle {
     SourceBundle::authorized("/main.c",[SourceBundleMember::new("/main.c",source.to_vec()).unwrap()],
         policy,vec![],None).unwrap()

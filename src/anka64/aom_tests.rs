@@ -14,7 +14,7 @@ use super::aom::{
 use super::dev_compiler::{
     bootstrap_extended_ccb, compile_c_to_aom_stage3, compile_c_with_extended_ccb,
     CompiledAomModule, CompiledCImage, DevelopmentCompileError,
-    BOOTSTRAP_COMPILER_OUTPUT_SIZE,
+    bootstrap_compiler_output_size,
 };
 
 
@@ -59,13 +59,13 @@ fn module(source: &str) -> AomModule {
 fn p103_ccb_builds_real_ankacc2_stage3() {
     let image = stage3_image();
     let source_bytes = stage3_source().len() as u64;
-    let source_payload_limit = super::dev_compiler::DEVELOPMENT_COMPILER_SOURCE_SIZE - 8;
+    let source_payload_limit = super::dev_compiler::application_source_size() - 8;
     let source_headroom_bytes = source_payload_limit
         .checked_sub(source_bytes)
         .expect("stage-3 compiler source must fit in CC_B's length-prefixed source arena");
     // stage3_image selects the compiler-construction profile, independently of
     // the smaller ordinary application-output arena.
-    let output_limit = BOOTSTRAP_COMPILER_OUTPUT_SIZE;
+    let output_limit = bootstrap_compiler_output_size();
 
     assert!(image.code_size > 0);
     assert!(image.code_size <= output_limit,

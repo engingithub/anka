@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """TC124 actual guest compiler diagnostics; native adapters are not Fabric evidence."""
+import ast
 import ctypes
 import os
 from pathlib import Path
@@ -37,26 +38,29 @@ class AbiCompiler:
 #include <stdint.h>
 #include <string.h>
 #include <assert.h>
+#include <stdlib.h>
 typedef int64_t word;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 word tc_syscall(word a,word b,word c,word d){(void)a;(void)b;(void)c;(void)d;return 0;}
-static word input[131072], workspace[131072], output[196608], header[136], reply[16];
+static word *input;static word workspace[131072], output[196608], header[144], reply[16];
+static word source_policy[6]={137,1,262144,262144,1048576,4194304};
+void set_source_policy(word b,word p,word a,word s){source_policy[2]=b;source_policy[3]=p;source_policy[4]=a;source_policy[5]=s;}
 static word *context[35];
 static word structure_policy[5]={1048576,131056,4095,2048,64};
-static word request_profile=2;
+static word request_profile=3;
 void set_request_profile(word profile){request_profile=profile;}
 void set_structures(word a,word b,word c,word d,word e){structure_policy[0]=a;structure_policy[1]=b;structure_policy[2]=c;structure_policy[3]=d;structure_policy[4]=e;}
 '''
         post=r'''
 word compile(const char *source,word n,word capacity){
-    assert(n>=0 && n<=1048568 && capacity>=4096 && capacity<=1572864 && capacity%4096==0);
-    memset(input,0,sizeof(input));memset(workspace,0,sizeof(workspace));
+    assert(n>=0 && capacity>=4096 && capacity<=1572864 && capacity%4096==0);
+    free(input);input=calloc((n+15)/8,8);assert(input);memset(workspace,0,sizeof(workspace));
     memset(output,0,sizeof(output));memset(header,0,sizeof(header));memset(reply,0,sizeof(reply));
     memcpy(input,source,n);memset(context,0,sizeof(context));
     context[10]=input;context[18]=workspace;context[26]=output;context[34]=header;
     header[0]=1094930994;header[1]=2;header[2]=128;header[11]=5;
-    header[12]=128;header[14]=128;header[15]=request_profile;header[13]=request_profile==0?768:request_profile==1?1024:1088;header[70]=header[13];
+    header[12]=128;header[14]=128;header[15]=request_profile;header[13]=request_profile==0?768:request_profile==1?1024:request_profile==2?1088:1152;header[70]=header[13];
     header[16]=1;header[17]=1;header[32]=2;header[33]=3;
     header[48]=3;header[49]=3;header[64]=15;header[65]=1;header[80]=16;header[81]=3;
     word strides[8]={80,16,40,24,48,40,24,64};
@@ -66,6 +70,7 @@ word compile(const char *source,word n,word capacity){
     header[38]=(extent+4095)&~4095;header[23]=n;header[22]=(n+15)&~7;
     header[54]=capacity;header[86]=128;
     for(int i=0;i<5;i++){header[128+i]=structure_policy[i];}
+    for(int i=0;i<6;i++){header[136+i]=source_policy[i];}
     word result=abi_main(context,reply);return result?result:reply[9]?reply[9]:reply[4];
 }
 word length(void){return reply[7];}
@@ -77,7 +82,7 @@ void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
         result=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'abi.c'),'-o',str(p/'abi.so')],capture_output=True,text=True)
         if result.returncode:raise AssertionError(result.stderr[-8000:])
         self.lib=ctypes.CDLL(str(p/'abi.so'));w=ctypes.c_int64
-        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w])]:
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w]),('set_source_policy',[w,w,w,w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
 
     def compile(self,source,capacity=1048576):
@@ -230,7 +235,7 @@ class SubscriptChecks(unittest.TestCase):
         self.check_ok(probe)
         cases=text.split('const PROTECTED_CASES:',1)[1].split('fn bundle',1)[0]
         for source in re.findall(r'\(b"([^"]+)"',cases):
-            self.check_ok(source,('protected','abi2'))
+            self.check_ok(ast.literal_eval('b"'+source+'"'),('protected','abi2'))
 
     def test_tc135_pointer_arrays_are_typed_aggregate_storage(self):
         for profile in ('protected','abi2'):
@@ -239,7 +244,7 @@ class SubscriptChecks(unittest.TestCase):
     def test_stage3_self_source_and_bootstrap_named_locals(self):
         # Exact-source bootstrap must resolve declarations/calls in Stage-3's
         # self-compilation using the active configured named-local reservation.
-        self.stage.reset();words=header(structures=(1048576,131056,4095,2048,64))
+        self.stage.reset();words=header(256,4096,structures=(1048576,131056,4095,2048,64))
         for i in (5,6,7):words[i]+=BASE
         self.stage.lib.tc_put(73216,2*BASE)
         for i,value in enumerate(words):self.stage.lib.tc_put(2*BASE+8*i,value)
@@ -253,8 +258,8 @@ class SubscriptChecks(unittest.TestCase):
 
     def test_recursive_frame_and_bootstrap_profile_stay_bounded(self):
         frames=self.stage.producer_frames()
-        self.assertLessEqual(frames['q47'],128)
-        self.assertLessEqual(len(frames),128)
+        self.assertLessEqual(frames['q47'],2048)  # selected named-local table capacity
+        self.assertLessEqual(len(frames),256)
         self.assertIn('qindex',frames);self.assertIn('qvalue',frames)
 
 if __name__=='__main__':unittest.main(verbosity=2)

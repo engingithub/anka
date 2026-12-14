@@ -472,7 +472,8 @@ fn compiler_producer_link_fixture(size: usize, parameters: &[u64]) -> Vec<u8> {
 fn p108_compiler_producer_link_accepts_large_tool_without_widening_applications() {
     use super::ankald::{run_compiler_producer_ankald, run_protected_ankald};
     use super::pointer_frames::{PointerModuleError, ValidatedPointerModule};
-    let bytes = compiler_producer_link_fixture(262144, &[2001, 1001]);
+    let selected=super::compiler_run_config::CompilerRunConfig::from_environment().unwrap();
+    let bytes = compiler_producer_link_fixture(selected.application_output_bytes, &[2001, 1001]);
     assert!(matches!(ValidatedPointerModule::from_aom(&bytes), Err(PointerModuleError::Capacity)));
     let module = ValidatedPointerModule::from_compiler_producer_aom(&bytes).unwrap();
     assert_eq!(run_protected_ankald(&[], std::slice::from_ref(&module)),
@@ -483,7 +484,7 @@ fn p108_compiler_producer_link_accepts_large_tool_without_widening_applications(
     assert_eq!(image.entry, 0);
     assert_eq!(&image.bytes[..image.code_size as usize], module.module().code);
     assert_eq!(&image.bytes[image.lit_start as usize..], module.module().rodata);
-    let too_large = compiler_producer_link_fixture(1048576, &[2001, 1001]);
+    let too_large = compiler_producer_link_fixture(selected.producer_output_bytes, &[2001, 1001]);
     assert!(matches!(ValidatedPointerModule::from_compiler_producer_aom(&too_large),
         Err(PointerModuleError::Capacity)));
     let mut bad = bytes;

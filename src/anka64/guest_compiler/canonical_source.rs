@@ -922,8 +922,11 @@ fn extended_stmt_prelude() -> String {
 pub(crate) fn bootstrap_table_source() -> &'static str {
     // CC_A's scanner accepts decimal tokens only through 131071. The shared
     // initializer composes larger constants using shifts of admitted tokens.
-    include_str!("../../../userspace/system/compiler/ankacc2_stage3.c")
-        .split_once("int qsglimit(").expect("Stage-3 starts with BT121 initializer").0
+    let source=include_str!("../../../userspace/system/compiler/ankacc2_stage3.c");
+    let start=source.find("int btinit(){").expect("BT121 definition");
+    let tail=&source[start..];
+    let end=tail.find("int qsglimit(").expect("BT121 following helper");
+    &tail[..end]
 }
 
 // TC135: reuse the frozen symbol algorithms with the admitted BT121 base
@@ -939,6 +942,13 @@ pub(crate) fn extended_compiler_source() -> String {
     let mut source = format!("{}{}{}{}{}", bootstrap_table_source(),
         extended_stmt_prelude(), canonical_compilefuncdef(),
         canonical_findmain(), extended_compilermain());
+    // TC137 helper declarations precede definitions for mutual recursive type/ICE parsing.
+    // CC_B still resolves calls against actual definitions and their arities.
+    let body_marker=format!("if (*{} != {}) {{ *{} = 1; }} nexttoken(); addfunc(ns, fnl, pc); ",
+        WS_TOK_TYPE,TOK_LBRACE,WS_ERROR);
+    assert_eq!(source.matches(&body_marker).count(),1);
+    source=source.replace(&body_marker,&format!(
+        "if (*{} == {}) {{ nexttoken(); return 0; }} {body_marker}",WS_TOK_TYPE,TOK_SEMI));
     let symbols=format!("{}{}",canonical_addsymbol(),canonical_lookupsymbol());
     assert_eq!(source.matches(&symbols).count(),1);
     source=source.replace(&symbols,&extended_symbol_source());
@@ -1509,21 +1519,29 @@ mod extended_call_fixup_tests {
 
     #[test]
     fn extended_ccb_preserves_forward_resolution_and_rejects_arity_mismatch() {
+        use crate::anka64::dev_compiler::{compile_c_with_bootstrap_tables,
+            bootstrap_tables::{BootstrapTables, TABLE_LIMIT}};
         let image = compile_c_with_extended_ccb(extended_ccb(),
             b"int main(){return later(7);}int later(int x){return x;}")
             .expect("forward call still resolves after all definitions");
         assert!(image.code_size > 0);
-        let mut forward = String::from("int main(){int v=0;");
-        for _ in 0..513 { forward.push_str("v=later(7);"); }
-        forward.push_str("return v;}int later(int x){return x;}");
-        compile_c_with_extended_ccb(extended_ccb(), forward.as_bytes())
-            .expect("513 unresolved calls fit the explicit 1024-entry reservation");
-        let mut full = String::from("int main(){int v=0;");
-        for _ in 0..1025 { full.push_str("v=later(7);"); }
-        full.push_str("return v;}int later(int x){return x;}");
-        assert!(matches!(compile_c_with_extended_ccb(extended_ccb(), full.as_bytes()),
-            Err(DevelopmentCompileError::CompilerRejected(28))),
-            "1025 unresolved calls exceed the selected reservation");
+        // Exhaustion belongs to the selected reservation, not an old default.
+        // Test a deliberately small budget and one beyond the former 1024 cap.
+        for fixups in [2u64, 1025] {
+            let tables = BootstrapTables::new(2, fixups, TABLE_LIMIT).unwrap();
+            for calls in [fixups, fixups+1] {
+                let mut source = String::from("int main(){int v=0;");
+                for _ in 0..calls { source.push_str("v=later(7);"); }
+                source.push_str("return v;}int later(int x){return x;}");
+                let result = compile_c_with_bootstrap_tables(extended_ccb(), source.as_bytes(), tables);
+                if calls == fixups {
+                    result.expect("exactly the selected fixup count must compile");
+                } else {
+                    assert!(matches!(result, Err(DevelopmentCompileError::CompilerRejected(28))),
+                        "calls={calls}, selected fixups={fixups}");
+                }
+            }
+        }
         assert!(matches!(compile_c_with_extended_ccb(extended_ccb(),
             b"int leaf(int x){return x;}int main(){return leaf();}"),
             Err(DevelopmentCompileError::CompilerRejected(1))));

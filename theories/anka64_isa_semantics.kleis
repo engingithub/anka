@@ -20,6 +20,15 @@ define op_div = bvconst(12, 8)
 define op_rem = bvconst(13, 8)
 define op_cmp = bvconst(9, 8)
 define op_mov = bvconst(10, 8)
+define op_udiv = bvconst(14, 8)
+define op_urem = bvconst(15, 8)
+define op_addv = bvconst(24, 8)
+define op_subv = bvconst(25, 8)
+define op_mulv = bvconst(26, 8)
+define op_shlv = bvconst(27, 8)
+define op_lslv = bvconst(28, 8)
+define op_asrv = bvconst(29, 8)
+define op_lsrv = bvconst(30, 8)
 define op_addi = bvconst(16, 8)
 define op_subi = bvconst(17, 8)
 define op_andi = bvconst(18, 8)
@@ -27,6 +36,8 @@ define op_ori = bvconst(19, 8)
 define op_xori = bvconst(20, 8)
 define op_cmpi = bvconst(21, 8)
 define op_movi = bvconst(22, 8)
+define op_ldh = bvconst(23, 8)
+define op_sth = bvconst(31, 8)
 define op_ld = bvconst(32, 8)
 define op_st = bvconst(33, 8)
 define op_lea = bvconst(34, 8)
@@ -52,21 +63,23 @@ define op_halt = bvconst(62, 8)
 
 // ─── Format classification ──────────────────────────
 
-// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, pmov, padd, pread, pwrite
-// Format I: addi, subi, andi, ori, xori, cmpi, movi, ld, st, lea, xchg, ldb, stb, pload, pstore, plocal
+// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, udiv, urem, addv, subv, mulv, shlv, lslv, asrv, lsrv, pmov, padd, pread, pwrite
+// Format I: addi, subi, andi, ori, xori, cmpi, movi, ldh, sth, ld, st, lea, xchg, ldb, stb, pload, pstore, plocal
 // Format B: b, call
 // Format S: pframe, punframe, ret, trap, eret, nop, halt
 
 // ─── Memory effects ─────────────────────────────────
 
 define has_load_effect(op : BitVec8) =
-    op = op_ld
+    op = op_ldh
+    ∨     op = op_ld
     ∨     op = op_ldb
     ∨     op = op_pload
     ∨     op = op_pread
 
 define has_store_effect(op : BitVec8) =
-    op = op_st
+    op = op_sth
+    ∨     op = op_st
     ∨     op = op_stb
     ∨     op = op_pstore
     ∨     op = op_pwrite
@@ -88,6 +101,15 @@ define has_no_memory_effect(op : BitVec8) =
     ∨     op = op_rem
     ∨     op = op_cmp
     ∨     op = op_mov
+    ∨     op = op_udiv
+    ∨     op = op_urem
+    ∨     op = op_addv
+    ∨     op = op_subv
+    ∨     op = op_mulv
+    ∨     op = op_shlv
+    ∨     op = op_lslv
+    ∨     op = op_asrv
+    ∨     op = op_lsrv
     ∨     op = op_addi
     ∨     op = op_subi
     ∨     op = op_andi
@@ -213,4 +235,4 @@ example "ALU and self is identity" {
     )
 }
 
-// Total instructions in table: 42
+// Total instructions in table: 53

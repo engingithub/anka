@@ -148,7 +148,7 @@ impl ValidatedPointerProgram {
                 let insn=decode(u32::from_le_bytes(code[pc as usize..pc as usize+4].try_into().unwrap()));
                 if insn.is_illegal() { return Err(FrameError::Manifest); }
                 match insn.desc.semantics {
-                    Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::Xchg|Sem::Eret|Sem::Halt => return Err(FrameError::Manifest),
+                    Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::LoadHalf|Sem::StoreHalf|Sem::Xchg|Sem::Eret|Sem::Halt => return Err(FrameError::Manifest),
                     Sem::PointerFrame if pc!=frame.entry => return Err(FrameError::Control),
                     Sem::PointerLocal if insn.imm<0 || insn.imm as usize>=frame.locals.len() => return Err(FrameError::Manifest),
                     Sem::PointerUnframe if !frame.exits.contains(&pc) => return Err(FrameError::Control),
@@ -216,12 +216,12 @@ impl ValidatedPointerModule {
     pub(crate) fn literals(&self) -> &[LiteralDescriptor] { &self.literals }
 
     pub(crate) fn from_aom(bytes: &[u8]) -> Result<Self, PointerModuleError> {
-        Self::from_aom_with_limit(bytes, super::dev_compiler::DEVELOPMENT_COMPILER_OUTPUT_SIZE)
+        Self::from_aom_with_limit(bytes, super::dev_compiler::development_compiler_output_size())
     }
 
     // A bounded compiler-tool bootstrap, not a wider application/publication policy.
     pub(crate) fn from_compiler_producer_aom(bytes: &[u8]) -> Result<Self, PointerModuleError> {
-        Self::from_aom_with_limit(bytes, 1024 * 1024)
+        Self::from_aom_with_limit(bytes, super::compiler_run_config::CompilerRunConfig::from_environment().expect("compiler policy").producer_output_bytes as u64)
     }
 
     // The caller supplies an admitted policy bound and reserves parser storage
@@ -590,17 +590,23 @@ mod tests {
         changed[8..16].copy_from_slice(&3u64.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
             Err(PointerModuleError::Aom(AomError::UnsupportedVersion(3)))));
-        changed.resize(super::super::dev_compiler::DEVELOPMENT_COMPILER_OUTPUT_SIZE as usize + 1, 0);
+        changed.resize(super::super::dev_compiler::development_compiler_output_size() as usize + 1, 0);
         assert!(matches!(ValidatedPointerModule::from_aom(&changed), Err(PointerModuleError::Capacity)));
     }
 
     #[test]
     fn protected_module_public_type_validation_is_bounded_for_large_tags() {
-        reject_module_change(|m| m.symbols[2].parameter_types = vec![u64::MAX]);
-        reject_module_change(|m| m.symbols[2].return_type = u64::MAX);
-        let mut module = module_fixture();
-        let deep_pointer = u64::MAX / 1000 * 1000 + 1;
-        module.symbols[2].parameter_types = vec![deep_pointer];
-        assert!(ValidatedPointerModule::from_aom(&encode_module(&module)).is_ok());
+        // ATY1 v2 has two qualifier bits for each of 64 levels, including
+        // the base type. Depth 63 is representable; 64 and huge tags are not.
+        for tag in [u64::MAX, u64::MAX / 1000 * 1000 + 1, 64*1000+1] {
+            reject_module_change(|m| m.symbols[2].parameter_types = vec![tag]);
+            reject_module_change(|m| m.symbols[2].return_type = tag);
+        }
+        for depth in [0, 1, 63] {
+            let mut module = module_fixture();
+            module.symbols[2].parameter_types = vec![depth*1000+1];
+            module.symbols[2].return_type = depth*1000+1;
+            assert!(ValidatedPointerModule::from_aom(&encode_module(&module)).is_ok());
+        }
     }
 }

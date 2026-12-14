@@ -12,7 +12,7 @@ import unittest
 
 from anka_preprocessing_native import Engine, ROOT, SOURCE, policy
 
-TOKEN = re.compile(rb'''(?:u8|u|U|L)?"(?:\\.|[^"\\])*"|(?:u|U|L)?'(?:\\.|[^'\\])*'|[A-Za-z_]\w*|(?:\d|\.\d)(?:[eEpP][+-]|[\w.])*|\.\.\.|<<=|>>=|##|&&|\|\||==|!=|<=|>=|<<|>>|->|\+\+|--|[+*/%&^|\-]=|\S''')
+TOKEN = re.compile(rb'''(?:u8|u|U|L)?"(?:\\.|[^"\\])*"|(?:u|U|L)?'(?:\\.|[^'\\])*'|[A-Za-z_]\w*|(?:\d|\.\d)(?:[eEpP][+-]|'[A-Za-z_0-9]|[\w.])*|\.\.\.|<<=|>>=|##|&&|\|\||==|!=|<=|>=|<<|>>|->|\+\+|--|[+*/%&^|\-]=|\S''')
 
 def tokens(data):
     return [t.decode() for t in TOKEN.findall(data)]
@@ -115,6 +115,48 @@ class Preprocessing(unittest.TestCase):
             for b in values[1:]:
                 expr=f'{a}U/{b}U=={a//b}U && {a}U%{b}U=={a%b}U'
                 self.check('#if '+expr+'\nyes\n#endif\n',['yes'])
+
+    def test_tc137_digit_separators_survive_tokens_macros_and_splices(self):
+        source=b"1'024 0xA'B 0b10'10 0'644 'a' L'A' \"1'024\"\n"
+        result=self.engine.run(source)
+        self.assertEqual(result.status,0,result)
+        self.assertEqual(result.output,source)
+        self.check("#define ID(x) x\n#define CAT(a,b) a##b\n#define S(x) #x\n"
+                   "ID(1'024) CAT(0xA,1'F) CAT(0b,10'10) S(1'024)\n",
+                   ["1'024","0xA1'F","0b10'10",'"1\'024"'])
+        self.check("#define N 1'\\\n024\nN\n",["1'024"])
+        self.check("#define N 1'\\\r\n024\r\nN\r\n",["1'024"])
+        # A preprocessing number may contain a nondigit after its apostrophe.
+        # Integer conversion is where an invalid complete token is rejected.
+        self.check("1'Q 0x'F 42'u\n",["1'Q","0x'F","42'u"])
+        self.reject("1'024\n",16,selected={'token_bytes':4})
+        self.check("1'024\n",["1'024"],selected={'token_bytes':5})
+
+    def test_tc137_conditional_integer_tokens_validate_bases_and_separators(self):
+        for expression in ["1'024==1024","0xA'B==171","0b10'10==10","0B1'0==2",
+                           "0'644==420","42'000ULL==42000","18'446'744'073'709'551'615U==0xffffffffffffffffU",
+                           "0b1"+"0"*63+"==0x8000000000000000U"]:
+            with self.subTest(expression=expression):
+                self.check('#if '+expression+'\nyes\n#endif\n',['yes'])
+        for expression in ["0b","0b2","0b10'2","0x'F","1'Q","42'u","0'8",
+                           "18'446'744'073'709'551'616U","0b1"+"0"*64]:
+            with self.subTest(expression=expression):
+                self.reject('#if '+expression+'\nyes\n#endif\n',11)
+        self.reject("#if 1 || 0b2\nyes\n#endif\n",11)
+        for source in ["1'\n","'unterminated\n","1'024\0\n"]:
+            self.reject(source,9)
+
+    def test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes(self):
+        fixture=(ROOT/'src/anka64/source_bundle/pp136_tests.rs').read_text()
+        block=fixture.split('fn tc137_preprocessing_integer_tokens_guest()',1)[1].split('\nfn bundle(',1)[0]
+        literals=re.findall(r'\bb"(?:[^"\\]|\\.)*"',block)
+        self.assertEqual(len(literals),5,'complete-file assertion, input/output pair and two rejected inputs')
+        _,source,want,bad_binary,bad_suffix=map(ast.literal_eval,literals)
+        result=self.engine.run(source)
+        self.assertEqual(result.status,0,result)
+        self.assertEqual(result.output,want)
+        for source in [bad_binary,bad_suffix]:
+            self.reject(source,11)
 
     def test_function_rescan_crosses_replacement_boundary(self):
         self.check('#define F(x) x+x\n#define A F\nA(2)\n',['2','+','2'])

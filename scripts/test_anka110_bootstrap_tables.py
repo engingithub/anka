@@ -51,7 +51,7 @@ def native_memory(source):
                 else:expr=ts[i];i+=1
                 out.append('M('+expr+')')
             else:out.append('word' if t=='int' else t);i+=1
-        return ' '.join(out)
+        return ' '.join(out).replace('& &','&&').replace('| |','||')
     return sequence(tokens)
 
 
@@ -69,7 +69,7 @@ class NativeTables(unittest.TestCase):
         cls.temp=tempfile.TemporaryDirectory(prefix='anka-bt121-')
         cls.addClassCleanup(cls.temp.cleanup)
         source=SOURCE.read_text()
-        bodies='\n'.join(native_memory(function(source,n)) for n in ('btinit','q38','q39','q40','q41'))
+        bodies='\n'.join(native_memory(function(source,n)) for n in ('btinit','qtnode','qtbare','q38','q39','q40','q41'))
         bodies=re.sub(r'\b(\d+)\b',r'\1LL',bodies)
         code=r'''
 #include <stdint.h>
@@ -180,7 +180,7 @@ word get(word a){return M(a);}
         generator=(ROOT/'src/anka64/guest_compiler/canonical_source.rs').read_text()
         self.assertIn('bootstrap_table_source()',generator)
         self.assertIn('if (btinit() == 0)',generator)
-        self.assertIn('DEFAULT_FUNCTIONS: u64 = 128',(ROOT/'src/anka64/dev_compiler/bootstrap_tables.rs').read_text())
+        self.assertIn('bootstrap_functions as u64',(ROOT/'src/anka64/dev_compiler/bootstrap_tables.rs').read_text())
         # These are source-wiring checks, not guest execution evidence.
 
 

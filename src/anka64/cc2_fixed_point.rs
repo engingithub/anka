@@ -85,7 +85,7 @@ pub fn witness_cc2_fixed_point(
     let linker = compile_c_with_extended_ccb(&ccb, linker_source)
         .map_err(Cc2FixedPointError::Bootstrap)?;
 
-    let effective_1 = super::source_bundle::run_ankapp_with_capacity(&preprocessor.bytes, &bundle,super::dev_compiler::DEVELOPMENT_COMPILER_SOURCE_SIZE-8)
+    let effective_1 = super::source_bundle::run_ankapp_with_capacity(&preprocessor.bytes, &bundle,super::compiler_run_config::CompilerRunConfig::from_environment().expect("compiler policy").bootstrap_source_bytes as u64-8)
         .map_err(|error| Cc2FixedPointError::Preprocess { generation: 1, error })?;
     // This first witness intentionally supports the current standalone source.
     // An include-bearing seed needs its own preprocessing admission first.
@@ -106,7 +106,7 @@ pub fn witness_cc2_fixed_point(
         .map_err(|error| Cc2FixedPointError::Publish { generation: 1, error })?;
     verify_publication(&fabric, &placement, first.key, &cc2_1)?;
 
-    let effective_2 = super::source_bundle::run_ankapp_with_capacity(&preprocessor.bytes, &bundle,super::dev_compiler::DEVELOPMENT_COMPILER_SOURCE_SIZE-8)
+    let effective_2 = super::source_bundle::run_ankapp_with_capacity(&preprocessor.bytes, &bundle,super::compiler_run_config::CompilerRunConfig::from_environment().expect("compiler policy").bootstrap_source_bytes as u64-8)
         .map_err(|error| Cc2FixedPointError::Preprocess { generation: 2, error })?;
     if effective_1.bytes != effective_2.bytes {
         return Err(Cc2FixedPointError::EffectiveSourceChanged);

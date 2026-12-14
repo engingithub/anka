@@ -1,0 +1,57 @@
+TC137 acceptance closure — observed laptop results
+
+Latest supplied source archive:
+  Archive(20261214-041424).zip
+  SHA-256: e7403efb50235663af705d7c7121b64aa682587985e289cec69017d81779e0fc
+Final P107 transcript archive:
+  test-output-anka110-tc137-p107-fixtures-fix.txt.zip
+  SHA-256: b080b609f2b41628b9e6f1e378cb1fc357e74ca17c4f9d7d84cb4352f5c61608
+Transcript member:
+  test-output-anka110-tc137-p107-fixtures-fix.txt
+  SHA-256: 19b7191d47513c39a9fa17b35934f9bc5d404d9e51cbd762fa5835d369ead121
+
+The source archive contains exactly the eight files delivered in the final
+P107 fixture correction, byte for byte. No code/configuration/theory changes
+accompany this documentation update. No Cargo build, rustc, or Rust/guest test
+was run in the delivery environment.
+
+Observed command:
+  bash scripts/check-anka110-types-runtime.sh --p107-only
+
+Exact selected transcript lines:
+test_p107_inline_and_included_source_expectations (__main__.Types) ... P107 native preflight: 20 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+Ran 14 tests in 1.115s
+OK
+Ran 14 tests in 3.833s
+OK
+CC2 fixed-point: CC2_0 ready (code=380720 backing=380720)
+CC2 fixed-point: CC2_1 linked (code=469248 backing=469248 entry=377576)
+CC2 fixed-point: CC2_2 linked (code=469248 backing=469248 entry=377576)
+TC122: both compiler paths, skipped/evaluated faults, left-to-right effects, pointer truth and retained-image execution passed
+TC123: Stage-3 source/module order, exact entry validation and repeated callable/direct execution passed
+TC124: Stage-3 subscripting, lvalues, effects, bounds, lifetime and repeated retained-image execution passed
+TC125: Stage-3 unary negation, scalar promotion, operand effects and protected faults passed
+TC127: Stage-3 signed comparisons, order, rejection and protected faults passed
+TC133: Stage-3 division/remainder, boundaries, order, rejection and terminal faults passed
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2448 filtered out; finished in 329.04s
+[host watchdog] exit=0 elapsed=345.554s log=/Users/enginatik/git/cee/anka/target/compiler-strings-debug/20261214T034819.867023Z-80307.log
+P107 continuation completed. Earlier full-suite, focused and dedicated guest results remain separate evidence.
+
+Acceptance scope:
+  - Original full library sweep: 2409 passed, six failed, 34 ignored, 1421.79s.
+  - First focused continuation: five of those six failures passed exact reruns.
+  - This final continuation: P107 passed, closing the sixth reported regression.
+  - The latest preflight also passed 14 native types/fixture tests and 14 watchdog
+    tests. The native check reads 20 inline P107 fixtures and six included programs.
+  - Earlier dedicated guest results remain separate: preprocessing 5.83s,
+    Stage-3 197.86s, ABI-2 service 1512.56s. They include 65,560-byte and
+    1,048,600-byte application sources. They were not rerun in this continuation.
+  - The 338 positive / 338 explicitly disproved Kleis witnesses and 61 runner
+    checks are recorded separately in the existing formal logs.
+  - This is not a fresh full-library run of 2415 passing tests. The 34 ignored
+    tests were not all executed; the three TC137 guest tests were selected
+    explicitly in their separate acceptance run.
+  - All reported regressions are closed. Merge is not yet recorded.
+  - Nano remains blocked: 26/45 paired diagnostic probes accepted; all 16 full
+    source units stop at the missing authorized dirent.h header. Remaining
+    declarators, storage/linkage, callbacks and runtime dependencies stay open.

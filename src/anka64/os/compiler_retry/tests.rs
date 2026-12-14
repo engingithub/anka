@@ -18,8 +18,28 @@ pub(super) fn machine_with_limits(owner_limit:u64,global_bytes:u64) -> Kernel {
 }
 pub(super) fn machine_with_storage(owner_limit:u64,global_bytes:u64,
     storage:Option<crate::anka64::scoped_pointers::heap::StorageAllowance>)->Kernel {
+    machine_with_heap_limits(owner_limit,global_bytes,storage,0x200000)
+}
+
+/// A successful workload needs matching quota, physical and virtual capacity.
+/// Keep the ordinary small machine for tests that deliberately exhaust it.
+pub(super) fn machine_with_capacity(heap_bytes:u64)->Kernel {
+    assert!(heap_bytes>0 && heap_bytes%crate::anka64::placement::PLACEMENT_PAGE_SIZE==0);
+    // Shadow cells grow with the physical pool. Keep the existing fixed-table
+    // allowance and account separately for this workload's backing and shadow.
+    let shadow_bytes=(heap_bytes/16)
+        .checked_mul(std::mem::size_of::<Option<ScopedPointer>>() as u64).unwrap();
+    let global_bytes=(64u64*1024*1024).checked_add(heap_bytes).unwrap()
+        .checked_add(shadow_bytes).unwrap();
+    machine_with_heap_limits(heap_bytes,global_bytes,None,heap_bytes)
+}
+
+fn machine_with_heap_limits(owner_limit:u64,global_bytes:u64,
+    storage:Option<crate::anka64::scoped_pointers::heap::StorageAllowance>,heap_bytes:u64)->Kernel {
+    let memory_bytes=usize::try_from(0x100000u64.checked_add(heap_bytes).unwrap())
+        .unwrap().max(4*1024*1024);
     let f = Fabric::with_private_heap_cpu_work(
-        4 * 1024 * 1024,
+        memory_bytes,
         RegistryLimits {
             slots: 64,
             scopes: 32,
@@ -30,12 +50,12 @@ pub(super) fn machine_with_storage(owner_limit:u64,global_bytes:u64,
         HeapPlacementLimits {
             physical_pool: PhysicalExtent {
                 base: 0x100000,
-                size: 0x200000,
+                size: heap_bytes,
             },
             physical_claims: 32,
             virtual_window: VirtualExtent {
                 base: 0x40000000,
-                size: 0x200000,
+                size: heap_bytes,
             },
             per_owner_claims: 16,
         },

@@ -3,7 +3,7 @@ fn w(b: &mut Vec<u8>,n: u64) { b.extend_from_slice(&n.to_le_bytes()); }
 fn put(b: &mut [u8],at: usize,n: u64) { b[at..at+8].copy_from_slice(&n.to_le_bytes()); }
 fn name(s: &str) -> Vec<u8> { let mut b=vec![0;64];b[..s.len()].copy_from_slice(s.as_bytes());b }
 fn ty(kind: u64,depth: u64,tag: &str) -> Vec<u8> {
-    let mut b=Vec::new();w(&mut b,kind);w(&mut b,depth);b.extend(name(tag));b
+    let mut b=Vec::new();w(&mut b,kind);w(&mut b,depth);b.extend(name(tag));w(&mut b,0);w(&mut b,0);b
 }
 fn field(n: &str,t: Vec<u8>,offset: u64,count: u64) -> Vec<u8> {
     let mut b=name(n);b.extend(t);w(&mut b,offset);w(&mut b,count);b
@@ -88,7 +88,7 @@ fn c34_interfaces_embedded_values_require_finite_rank_and_complete_layout() {
 fn c34_interfaces_rejects_dangling_types_bad_depth_and_scalar_tag_smuggling() {
     let dangling=module(vec![],vec![pass(1)]);
     assert_eq!(parse(&dangling).unwrap_err(),TypeError::Type);
-    for t in [ty(4,64,"Node"),ty(1,0,"Node"),ty(9,1,"")] {
+    for t in [ty(4,64,"Node"),ty(1,0,"Node"),ty(15,1,"")] {
         let raw=module(vec![opaque("Node")],vec![function("f",1,t,vec![])]);
         assert_eq!(parse(&raw).unwrap_err(),TypeError::Type);
     }
@@ -96,12 +96,14 @@ fn c34_interfaces_rejects_dangling_types_bad_depth_and_scalar_tag_smuggling() {
 #[test]
 fn c34_interfaces_call_lanes_keep_existing_protected_abi() {
     let pointer=ty(4,1,"Node");
-    parse(&module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone(),pointer.clone()])])).unwrap();
-    let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![ty(1,0,""),pointer,ty(1,0,"")])]);
-    assert_eq!(parse(&raw).unwrap_err(),TypeError::Signature);
+    let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();4])]);
+    parse(&raw).unwrap();
+    let mut excess=raw;let offset=HEADER_BYTES+DECL_BYTES+72;put(&mut excess,offset,5);
+    assert_eq!(parse(&excess).unwrap_err(),TypeError::Signature);
     let raw=module(vec![node()],vec![function("f",1,ty(4,0,"Node"),vec![])]);
     assert_eq!(parse(&raw).unwrap_err(),TypeError::Signature);
 }
+
 #[test]
 fn c34_interfaces_rejects_conflicting_signatures_duplicate_exports_and_unresolved_imports() {
     let a=module(vec![node()],vec![pass(1)]);
@@ -127,9 +129,9 @@ fn c34_interfaces_checks_canonical_padding_alignment_and_array_overflow() {
     for (offset,value) in [(72,48),(80,8),(104,1)] {
         let mut bad=node();put(&mut bad,offset,value);assert!(parse(&module(vec![bad],vec![])).is_err());
     }
-    let mut bad=node();put(&mut bad,DECL_BYTES+FIELD_BYTES+144,8);
+    let mut bad=node();put(&mut bad,DECL_BYTES+FIELD_BYTES+160,8);
     assert_eq!(parse(&module(vec![bad],vec![])).unwrap_err(),TypeError::Layout);
-    let mut bad=node();put(&mut bad,DECL_BYTES+152,u64::MAX);
+    let mut bad=node();put(&mut bad,DECL_BYTES+168,u64::MAX);
     assert_eq!(parse(&module(vec![bad],vec![])).unwrap_err(),TypeError::Layout);
 }
 #[test]
@@ -140,7 +142,7 @@ fn c34_interfaces_truncation_tail_header_and_count_overflow_fail_closed() {
     assert_eq!(parse(&bad).unwrap_err(),TypeError::Bounds);
     let mut bad=raw.clone();put(&mut bad,24,u64::MAX);assert_eq!(parse(&bad).unwrap_err(),TypeError::Limit);
     let mut bad=raw.clone();put(&mut bad,HEADER_BYTES+88,u64::MAX);assert_eq!(parse(&bad).unwrap_err(),TypeError::Bounds);
-    let mut bad=raw;put(&mut bad,8,2);assert_eq!(parse(&bad).unwrap_err(),TypeError::Header);
+    let mut bad=raw;put(&mut bad,8,1);assert_eq!(parse(&bad).unwrap_err(),TypeError::Header);
 }
 #[test]
 fn c34_interfaces_work_and_metadata_limits_are_enforced_before_expansion() {

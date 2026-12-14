@@ -58,8 +58,9 @@ class StringCompilerChecks(unittest.TestCase):
         source=(ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_text()
         check_seed_literals(source)
         self.assertNotRegex(source,r'else\s+if')
-        self.assertNotRegex(source,r'int\s+\w+\([^;{}]*\)\s*;')
-        self.assertLessEqual(len(source.encode())+8,65536)
+        config=dict(line.split('=',1) for line in (ROOT/'config/compiler-run.conf').read_text().splitlines() if line and not line.startswith('#'))
+        self.assertLessEqual(len(source.encode())+8,int(config['bootstrap_source_bytes']))
+        self.assertRegex(source,r'int\s+\w+\([^;{}]*\)\s*;')  # Extended CC_B now accepts helper declarations.
 
     def test_decoding_exact_payload_and_one_terminator(self):
         cases=[('""',b'\0'),('"a\\0b"',b'a\0b\0'),

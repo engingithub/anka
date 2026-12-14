@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """TC127 actual C parser/emitter diagnostics; real protected execution is laptop-only."""
+import ast
 import re
 import ctypes
 import struct
@@ -120,8 +121,8 @@ class Comparisons(unittest.TestCase):
     def test_exact_laptop_fixtures_compile_and_reject(self):
         text=(Path(__file__).resolve().parents[1]/'src/anka64/userspace_rebuild/comparison_tests.rs').read_text()
         probe=re.search(r'PROBE:.*?br#"(.*?)"#;',text,re.S)[1]
-        cases=re.findall(r'\(b"(.*?)",ProcessResult::',text)
-        invalid=re.findall(r'b"(.*?)"',re.search(r'INVALID:.*?= &\[(.*?)\n\];',text,re.S)[1])
+        cases=[ast.literal_eval(s) for s in re.findall(r'\((b"(?:[^"\\]|\\.)*"),ProcessResult::',text)]
+        invalid=[ast.literal_eval(s) for s in re.findall(r'b"(?:[^"\\]|\\.)*"',re.search(r'INVALID:.*?= &\[(.*?)\n\];',text,re.S)[1])]
         self.assertEqual(len(cases),7);self.assertEqual(len(invalid),18)
         self.check(probe,0)
         for source in invalid:self.reject(source)

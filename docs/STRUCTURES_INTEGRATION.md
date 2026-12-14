@@ -1,5 +1,11 @@
 # TC135 concrete integration contracts
 
+**TC137 format update, 2026-12-13:** the delivered request is now profile 3,
+1152 bytes, with the full source policy bound through loading and publication.
+ATY1 type evidence is version 2. [Current format and passed local acceptance](TYPES_INTEGERS_RUNTIME.md)
+supersede the profile-2 geometry described in the historical TC135 record below.
+
+
 Added 2026-12-12 after auditing the structures implementation. These extend the
 existing six structures theory pairs. They do not replace them, implement the
 runtime, or establish that the Rust/C code satisfies the contracts.

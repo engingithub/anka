@@ -1,0 +1,69 @@
+TC137 P107 fixture correction: native and wrapper evidence
+
+Inputs reviewed:
+Archive(20261214-033620).zip
+  sha256 e22de3a21e6e05e80970181d95ab1133c43a050e1fc73b1ead5120b3a01f1a66
+test-output-anka110-tc137-six-regressions-fix.txt.zip
+  sha256 5f35fa8d929f0bd88c67153569c84ad776d38d3b9c1fcbbd9b7fea34ae3d9c66
+
+Latest laptop evidence (not executions in this environment):
+  52 native preflight tests passed.
+  14 watchdog tests passed.
+  Five exact Rust regressions passed: prefix-copy (0.00s), source-bridge
+  (0.01s), generated ISA (0.00s), forward fixups (2.51s), pointer depth (0.00s).
+  All five watchdog exits were zero.
+  P107 passed its corrected TC125 unary, TC127 comparison and TC133 division
+  sections, then failed after 321.21s with Compile(CompilerRejected(3)).
+  Failure was userspace_rebuild.rs:402:118: a 78-byte source containing the
+  invalid unsuffixed positive decimal 9223372036854775808; cursor 69.
+
+Correction:
+  Use the valid signed minimum expression 0-9223372036854775807-1 in a local
+  delta for the dynamic pointer-subtraction fault. Preserve the invalid
+  original source as a separate exact CompilerRejected(3) assertion.
+  Accept the following block-local declaration fixture and require exit zero.
+  No production Rust/C, ISA, resource configuration or protection check changed.
+
+Native command actually run:
+  python3 scripts/test_anka110_types.py
+  Exit status: 0
+  The new preflight uses the actual P107 Rust source: 20 inline fixtures
+  (nine accepted, one status 3, ten status 9) plus six included C programs.
+  It checks preprocessing, both native C compiler profiles and linking of
+  accepted modules. The block-local scalar result is also checked.
+  Protected faults, fabric operations and typed I/O are not simulated here.
+
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_unsupported_increment (__main__.Types.test_pointer_truth_and_unsupported_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.442s
+
+OK
+P107 native preflight: 20 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+
+Wrapper validation (command stubs, not Rust execution):
+PASS: shell syntax and Python AST checks.
+PASS: command stubs covered all ten wrapper modes; no Cargo or Rust executable was launched.
+PASS: --p107-only calls the native types preflight, watchdog self-checks and one exact P107 test only.
+PASS: selected build directory, live output and single-threaded Rust options preserved.
+PASS: native, watchdog and P107 failures stop the wrapper and preserve exit status.
+PASS: invalid and surplus arguments exit 2 before running checks.
+
+Remaining acceptance:
+  bash scripts/check-anka110-types-runtime.sh --p107-only
+  P107 remains pending on the developer's laptop. No Cargo build, rustc or
+  Rust/guest test was run in this environment. Earlier full-suite, focused
+  and dedicated guest results remain separate evidence.

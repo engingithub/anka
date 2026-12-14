@@ -110,7 +110,7 @@ fn machine_with_fabric(image: &AnkaldLinkedImage, fabric: Fabric) -> (Kernel, Pr
     let program = ValidatedPointerProgram::from_image(code,
         &image.bytes[image.lit_start as usize..]).unwrap().unwrap();
     let size = (image.code_size + 16 + 4095) & !4095;
-    assert!(size < 0x100000);
+    assert!(size < k.fabric.compiler_run_config.producer_output_bytes as u64);
     let object = k.fabric.alloc_object("protected-cc2", size, ObjectKind::Memory);
     k.fabric.place_object(object, 0x10000);
     k.fabric.write_physical(0x10000, code);
@@ -304,7 +304,7 @@ a=bump(&x)||bump(&x);if((a!=1)|(x!=2)){return syscall(0,4,0,0);}
 a=0&bump(&x);if((a!=0)|(x!=3)){return syscall(0,5,0,0);}
 if((1||0&&0)!=1){return syscall(0,6,0,0);}
 if((2|0&&4)!=1){return syscall(0,7,0,0);}
-if((18446744073709551615&&1)!=1){return syscall(0,8,0,0);}
+if((18446744073709551615U&&1)!=1){return syscall(0,8,0,0);}
 if((p||0)!=1){return syscall(0,9,0,0);}
 if((c&&1)!=1){return syscall(0,10,0,0);}
 return syscall(0,42,0,0);}

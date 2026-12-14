@@ -74,7 +74,7 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
         for i,m in enumerate(modules):
             lib.load(at,m,len(m));lib.put(d+16*i,at);lib.put(d+16*i+8,len(m));at+=(len(m)+4095)&~4095
         lib.load(ep,entry,len(entry))
-        for off,v in [(72,len(modules)),(80,d),(88,out),(96,capacity),(104,ep),(112,len(entry)),(160,profile)]:lib.put(131000+off,v)
+        for off,v in [(72,len(modules)),(80,d),(88,out),(96,capacity),(104,ep),(112,len(entry)),(160,profile),(168,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(176,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(184,137)]:lib.put(131000+off,v)
         self.assertEqual(lib.get(out),0)
         lib.link_main();status=lib.get(131000+120)
         n=lib.get(131000+152);buf=ctypes.create_string_buffer(n);lib.copy(out,buf,n)
@@ -173,7 +173,7 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
         n=self.compiler.lib.tc_get(49224)
         data=ctypes.create_string_buffer(n);self.compiler.lib.tc_copy(data,n)
         aom=data.raw
-        status,entry,code,image=self.link([aom],profile=2)
+        status,entry,code,image=self.link([aom],profile=2,capacity=4194304)
         self.assertEqual(status,0);self.assertEqual(entry,0)
         self.assertEqual(code,word(aom,40))
         self.assertEqual(image[:code],aom[word(aom,32):word(aom,32)+code])

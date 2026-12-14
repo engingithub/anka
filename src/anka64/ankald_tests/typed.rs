@@ -6,25 +6,34 @@ use crate::anka64::pointer_frames::ValidatedPointerModule;
 fn w(out:&mut Vec<u8>,value:u64) {out.extend(value.to_le_bytes());}
 fn name(out:&mut Vec<u8>,s:&str) {let mut b=[0;64];b[..s.len()].copy_from_slice(s.as_bytes());out.extend(b);}
 fn reference(out:&mut Vec<u8>,wire:u64,tag:&str) {
+    let start=out.len();
     w(out,wire%1000);w(out,wire/1000);name(out,if wire%1000==4 {tag} else {""});
+    w(out,0);w(out,0); // ATY1 v2 qualifiers at every pointer level.
+    assert_eq!(out.len()-start,REF_BYTES);
 }
 /// Test-only serialization. Execution/publication still consumes guest outputs.
 fn typed(mut bytes:Vec<u8>,tag:&str,complete:bool,field_name:&str) -> Vec<u8> {
     let parsed=AomModule::parse(&bytes).unwrap();
     let mut trailer=TYPE_MAGIC.to_vec();
-    for n in [1,0,1,parsed.symbols.len() as u64] {w(&mut trailer,n);}
+    for n in [TYPE_VERSION,0,1,parsed.symbols.len() as u64] {w(&mut trailer,n);}
+    assert_eq!(trailer.len(),HEADER_BYTES);
+    let declaration=trailer.len();
     name(&mut trailer,tag);
     for n in if complete {[1,8,8,1,1,0]} else {[0;6]} {w(&mut trailer,n);}
+    assert_eq!(trailer.len()-declaration,DECL_BYTES);
     if complete {name(&mut trailer,field_name);reference(&mut trailer,1,"");w(&mut trailer,0);w(&mut trailer,1);}
+    assert_eq!(trailer.len()-declaration,DECL_BYTES+if complete {FIELD_BYTES} else {0});
     for (i,s) in parsed.symbols.iter().enumerate() {
+        let function=trailer.len();
         name(&mut trailer,&s.name);w(&mut trailer,s.binding);w(&mut trailer,s.parameter_types.len() as u64);
         reference(&mut trailer,s.return_type,tag);
         for j in 0..4 {
             let wire=s.parameter_types.get(j).copied().unwrap_or(0);
             let wire=if wire==1002 {1004} else {wire};
-            if wire==0 {trailer.extend([0;80]);} else {reference(&mut trailer,wire,tag);}
+            if wire==0 {trailer.extend([0;REF_BYTES]);} else {reference(&mut trailer,wire,tag);}
             set_word(&mut bytes,parsed.header.symbol_offset as usize+i*160+128+j*8,wire);
         }
+        assert_eq!(trailer.len()-function,FUNCTION_BYTES);
     }
     let size=trailer.len() as u64;set_word(&mut trailer,16,size);
     bytes.extend(trailer);let size=bytes.len() as u64;
@@ -43,7 +52,9 @@ fn c35_typed_objects_bind_exact_symbols_and_reject_tail_or_downgrade() {
     let mut bad=bytes.clone();bad.extend([0;8]);let n=bad.len() as u64;set_word(&mut bad,24,n);
     assert!(AomModule::parse(&bad).is_err());
     let start=module.header.relocation_offset as usize+module.relocations.len()*48;
-    for offset in [start,start+8,start+16,start+24,start+32,start+40+104] {
+    let mut old_version=bytes.clone();set_word(&mut old_version,start+8,1);
+    assert!(AomModule::parse(&old_version).is_err());
+    for offset in [start,start+8,start+16,start+24,start+32,start+HEADER_BYTES+DECL_BYTES-8] {
         let mut bad=bytes.clone();set_word(&mut bad,offset,u64::MAX);assert!(AomModule::parse(&bad).is_err());
     }
 }
@@ -54,9 +65,9 @@ fn c35_typed_guest_links_opaque_consumer_and_complete_provider() {
     let a=typed(fixture[0].bytes().to_vec(),"Node",false,"");
     let b=typed(fixture[1].bytes().to_vec(),"Node",true,"value");
     let inputs=[ValidatedPointerModule::from_aom(&a).unwrap(),ValidatedPointerModule::from_aom(&b).unwrap()];
-    let legacy=crate::anka64::ankald::run_protected_ankald(&ankald_image().bytes,&fixture).unwrap();
+    let baseline=crate::anka64::ankald::run_protected_ankald(&ankald_image().bytes,&fixture).unwrap();
     let image=crate::anka64::ankald::run_protected_ankald(&ankald_image().bytes,&inputs).unwrap();
-    assert_eq!(image,legacy,"type evidence must not change selected code or frame metadata");
+    assert_eq!(image,baseline,"type evidence must not change selected code or frame metadata");
 }
 
 #[test]
@@ -80,7 +91,9 @@ fn c35_typed_guest_rejects_malformed_trailer_before_reference_traversal() {
     let b=typed(fixture[1].bytes().to_vec(),"Node",true,"value");
     let parsed=AomModule::parse(&b).unwrap();
     let at=parsed.header.relocation_offset as usize+parsed.relocations.len()*48;
-    for offset in [at+24,at+32,at+40+88,at+40+112+152] {
+    let mut old_version=b.clone();set_word(&mut old_version,at+8,1);
+    assert!(run_ankald(&ankald_image().bytes,&[&a,&old_version],"main").is_err());
+    for offset in [at+24,at+32,at+HEADER_BYTES+88,at+HEADER_BYTES+DECL_BYTES+FIELD_BYTES-8] {
         let mut bad=b.clone();set_word(&mut bad,offset,u64::MAX);
         assert!(run_ankald(&ankald_image().bytes,&[&a,&bad],"main").is_err());
     }

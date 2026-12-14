@@ -1,4 +1,6 @@
-// TC125: current scalar profile, unary precedence and emitted SUB semantics.
+// TC125: historical scalar profile, unary precedence and raw SUB semantics.
+// TC137 ordinary signed negation uses checked subtraction instead; unsigned
+// word negation still wraps. This finite-word SUB model remains unchanged.
 // No axioms. Parser correspondence, instruction execution, authentic operand
 // loads and resource admission require implementation tests; they are not proved here.
 define neg_u(n : ℕ) = bvconst(n,64)

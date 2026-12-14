@@ -57,13 +57,13 @@ impl LinkProfile {
     fn wire(self) -> u64 { match self { Self::Application => 0, Self::CompilerAbi2 => 2, Self::LargeApplication => 3 } }
     fn module_limit(self) -> u64 {
         match self {
-            Self::Application => super::dev_compiler::DEVELOPMENT_COMPILER_OUTPUT_SIZE,
-            Self::CompilerAbi2 => 1024 * 1024,
+            Self::Application => super::dev_compiler::development_compiler_output_size(),
+            Self::CompilerAbi2 => CompilerRunConfig::from_environment().expect("compiler policy").producer_output_bytes as u64,
             Self::LargeApplication => LARGE_APPLICATION_LIMIT,
         }
     }
     fn image_limit(self) -> u64 {
-        if self == Self::LargeApplication { LARGE_APPLICATION_LIMIT } else { PROTECTED_IMAGE_LIMIT }
+        match self {Self::CompilerAbi2=>self.module_limit(),Self::LargeApplication=>LARGE_APPLICATION_LIMIT,Self::Application=>self.module_limit()}
     }
     fn entry_parameters(self) -> &'static [u64] {
         match self { Self::Application | Self::LargeApplication => &[], Self::CompilerAbi2 => &[2001, 1001] }
@@ -366,6 +366,9 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
     put_u64(&mut control, CTRL_ENTRY_LEN, entry_name.len() as u64);
     put_u64(&mut control, CTRL_STATUS as usize, u64::MAX);
     put_u64(&mut control, CTRL_LINK_PROFILE, profile.wire());
+    put_u64(&mut control,96,profile.module_limit());
+    put_u64(&mut control,104,profile.image_limit());
+    put_u64(&mut control,112,137);
     for (index, (map, bytes)) in input_maps.iter().zip(inputs.iter()).enumerate() {
         let base = CTRL_PREFIX_SIZE + index * MODULE_DESCRIPTOR_SIZE;
         put_u64(&mut control, base, map.base);
@@ -560,7 +563,6 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
 }
 
 pub(crate) const LARGE_APPLICATION_LIMIT: u64 = 2 * 1024 * 1024;
-const PROTECTED_IMAGE_LIMIT: u64 = 1024 * 1024;
 
 fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -> Result<(u64, u64, usize), AnkaldError> {
     if inputs.is_empty() { return Err(AnkaldError::EmptyInput); }

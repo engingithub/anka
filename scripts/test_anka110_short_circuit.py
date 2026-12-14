@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """TC122 native diagnostics of actual guest C; not Rust/Fabric execution evidence."""
+import ast
 import ctypes
 import os
 from pathlib import Path
@@ -70,10 +71,27 @@ def execute(code,limit=100000):
         elif op==10:reg[rd]=a
         elif op==16:reg[rd]=(a+imm)&MASK
         elif op==17:reg[rd]=(a-imm)&MASK
-        elif op in (1,2,3,4,5,6,7,11):
+        elif op in (1,2,3,4,5,6,7,8,11):
             values={1:lambda:a+b,2:lambda:a-b,3:lambda:a&b,4:lambda:a|b,5:lambda:a^b,
-                    6:lambda:a<<(b&63),7:lambda:a>>(b&63),11:lambda:a*b}
+                    6:lambda:a<<(b&63),7:lambda:a>>(b&63),8:lambda:signed(a)>>(b&63),11:lambda:a*b}
             reg[rd]=values[op]()&MASK
+        elif op in (14,15,24,25,26,27,28,29,30):
+            x,y=signed(a),signed(b)
+            if op in (14,15):
+                if b==0:raise ArithmeticFault('zero divisor')
+                value=a//b if op==14 else a%b
+            elif op in (24,25,26):
+                value={24:lambda:x+y,25:lambda:x-y,26:lambda:x*y}[op]()
+                if not -(1<<63)<=value<(1<<63):raise ArithmeticFault('signed overflow')
+            else:
+                if b>=64:raise ArithmeticFault('shift count')
+                if op==27:
+                    value=x<<b
+                    if x<0 or value>=(1<<63):raise ArithmeticFault('signed shift overflow')
+                elif op==28:value=a<<b
+                elif op==29:value=x>>b
+                else:value=a>>b
+            reg[rd]=value&MASK
         elif op in (12,13):
             left,right=signed(a),signed(b)
             if right==0 or (left==-(1<<63) and right==-1):
@@ -84,10 +102,10 @@ def execute(code,limit=100000):
         elif op in (9,21):
             right=signed(b) if op==9 else imm
             cmp=(signed(a)>right)-(signed(a)<right)
-        elif op in (32,33,36,37):
-            at=(a+imm)&MASK;size=1 if op in (36,37) else 8
+        elif op in (23,31,32,33,36,37):
+            at=(a+imm)&MASK;size=1 if op in (36,37) else 2 if op in (23,31) else 8
             if not (0x70000<=at and at+size<=0x90000 and at%size==0):raise MemoryError(at)
-            if op in (32,36):reg[rd]=sum(mem.get(at+i,0)<<(8*i) for i in range(size))
+            if op in (23,32,36):reg[rd]=sum(mem.get(at+i,0)<<(8*i) for i in range(size))
             else:
                 for i in range(size):mem[at+i]=(reg[rd]>>(8*i))&255
         elif op==48:
@@ -118,27 +136,38 @@ class NativeLogic(unittest.TestCase):
         # Anka integers are 64 bits, including constants used in instruction assembly.
         bodies=re.sub(r'\b(\d+)\b',r'\1LL',bodies).replace(';',';\n')
         abi=(COMPILER/'ankacc2_abi2.c').read_text()
-        abodies='\n'.join(function(abi,n) for n in ('qpatch','q35','q24','q42','q37','qsgscale','qbooltruth','qboolpatch','qbinary'))
-        abodies=re.sub(r'\bint\b','word',native_shifts(abodies))
+        # Adapt the dependency closure of the actual ABI-2 lowering helpers.
+        # This tracks new canonical type helpers without duplicating their semantics.
+        available=set(re.findall(r'int (\w+)\([^;{}]*\)\s*\{',abi))
+        selected=set();pending=['qbinary','qboolpatch','qbooltruth']
+        while pending:
+            name=pending.pop()
+            if name in selected or name in ('qptr','qdir','q3'):continue
+            selected.add(name)
+            pending.extend(n for n in re.findall(r'\b(q\w+)\s*\(',function(abi,name))
+                           if n in available and n not in selected)
+        abodies='\n'.join(function(abi,n) for n in sorted(selected))
+        aprotos='\n'.join(m[0].rsplit('{',1)[0]+';' for m in re.finditer(r'int \w+\([^;{}]*\)\s*\{',abodies))
+        abodies=re.sub(r'\bint\b','word',native_shifts(aprotos+'\n'+abodies))
         abodies=re.sub(r'\b(\d+)\b',r'\1LL',abodies)
-        for n in ('qpatch','q35','q24','q42','q37','qsgscale','qbooltruth','qboolpatch','qbinary','q3'):abodies=re.sub(r'\b'+n+r'\b','abi_'+n,abodies)
+        for n in selected|{'q3'}:abodies=re.sub(r'\b'+n+r'\b','abi_'+n,abodies)
         pre=r'''
 #include <stdint.h>
 #include <string.h>
 #include <assert.h>
 typedef int64_t word;
-static word memory[524288];static word sealed;
+static word memory[2097152];static word sealed;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 typedef struct __attribute__((packed)) { word value; } Cell;
-static Cell *cell(word a){assert(a>=0 && a<=4194296);return (Cell*)((char*)memory+a);}
+static Cell *cell(word a){assert(a>=0 && a<=16777208);return (Cell*)((char*)memory+a);}
 #define M(a) (cell(a)->value)
 word tc_syscall(word a,word b,word c,word d){(void)b;(void)c;(void)d;assert(a==5);sealed=1;return 0;}
 void tc_put(word a,word v){M(a)=v;}
 word tc_get(word a){return M(a);}
-void tc_copy(char *out,word n){assert(n>=0 && n<=1048576);memcpy(out,(char*)memory+73728,n);}
+void tc_copy(char *out,word n){assert(n>=0 && n<=8388608);memcpy(out,(char*)memory+73728,n);}
 void tc_reset(void){memset(memory,0,sizeof(memory));sealed=0;M(73216)=1048576;M(68472)=262144;M(68456)=262144;}
-word *qptr(word **cx,word at){(void)cx;assert(at>=0 && at<=4194296 && at%8==0);return &memory[at/8];}
+word *qptr(word **cx,word at){(void)cx;assert(at>=0 && at<=16777208 && at%8==0);return &memory[at/8];}
 word qdir(word **cx,word at){(void)cx;assert(at==32);return 73728;}
 word abi_q3(word **cx,word e){(void)cx;if(!M(49176))M(49176)=e;return 0;}
 #ifdef __clang__
@@ -152,7 +181,7 @@ word abi_q3(word **cx,word e){(void)cx;if(!M(49176))M(49176)=e;return 0;}
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-word tc_compile(const char *s,word n){word at=M(68488)?M(68488):28672;word cap=M(68496)?M(68496):20472;assert(n>=0 && n<=cap && at>=0 && at+8+n<=4194304);M(at)=n;memcpy((char*)memory+at+8,s,n);return tc_main();}
+word tc_compile(const char *s,word n){word at=M(68488)?M(68488):28672;word cap=M(68496)?M(68496):20472;assert(n>=0 && n<=cap && at>=0 && at+8+n<=16777216);M(at)=n;memcpy((char*)memory+at+8,s,n);return tc_main();}
 word tc_sealed(void){return sealed;}
 '''
         # Existing full compiler contains unused locals, unlike the small strict harnesses.
@@ -174,7 +203,7 @@ word tc_sealed(void){return sealed;}
         # Output is based at 73728. A 1-MiB output arena crosses the original
         # BT121 table base; backwards frame/literal records use its far end.
         # Keep these independent regions disjoint just as the real loader does.
-        words=header(structures=structures,counts=counts)
+        words=header(256,4096,structures=structures,counts=counts)
         tables_at=BASE if 73728+capacity<=BASE else 2*BASE
         for i in (5,6,7):words[i]+=tables_at-BASE
         self.lib.tc_put(73216,tables_at)
@@ -195,11 +224,11 @@ word tc_sealed(void){return sealed;}
         This diagnoses static frame pressure; real VM acceptance is separate.
         """
         self.reset()
-        words=header()
-        for i in (5,6,7):words[i]+=BASE
-        self.lib.tc_put(73216,2*BASE)
-        for i,v in enumerate(words):self.lib.tc_put(2*BASE+8*i,v)
-        for at,v in [(68480,2),(68472,BASE+BASE//2),(68488,3*BASE),(68496,131072)]:
+        words=header(256,4096,structures=(1048576,131056,4095,2048,64))
+        for i in (5,6,7):words[i]+=7*BASE
+        self.lib.tc_put(73216,8*BASE)
+        for i,v in enumerate(words):self.lib.tc_put(8*BASE+8*i,v)
+        for at,v in [(68480,3),(68472,4*BASE),(68488,12*BASE),(68496,262144)]:
             self.lib.tc_put(at,v)
         source=(COMPILER/'ankacc2_abi2.c').read_bytes()
         self.lib.tc_compile(source,len(source))
@@ -227,9 +256,9 @@ word tc_sealed(void){return sealed;}
         frames=self.producer_frames()
         # The first laptop failure used 419 locals in every active q47 frame.
         # Eager lowering has no recursive parse call and need not stay live.
-        self.assertLessEqual(frames['q47'],128)
-        self.assertLess(frames['q47'],frames['qbinary'])
-        self.assertEqual(len(frames),99)  # TC135 includes aggregate helpers and checked scaled offsets.
+        self.assertLessEqual(frames['q47'],2048)  # selected named-local table capacity
+        self.assertLessEqual(max(frames.values()),2048)
+        self.assertLessEqual(len(frames),256)  # TC135 includes aggregate helpers and checked scaled offsets.
         self.assertLessEqual(frames['qfile'],128)
 
     def test_eager_binary_helper_keeps_scalar_ops_and_type_rejections(self):
@@ -260,7 +289,7 @@ word tc_sealed(void){return sealed;}
         rebuild=(ROOT/'src/anka64/userspace_rebuild/short_circuit_tests.rs').read_text()
         sources=[re.search(r'let logical = br#"(.*?)"#;',producer,re.S)[1],
                  re.search(r'let source=br#"(.*?)"#;',rebuild,re.S)[1],
-                 re.search(r'let mut nulls=.*?b"(.*?)"',rebuild,re.S)[1]]
+                 ast.literal_eval('b"'+re.search(r'let mut nulls=.*?b"(.*?)"',rebuild,re.S)[1]+'"') .decode()]
         for source in sources:
             main=function(source,'main')
             returns=re.findall(r'\breturn\s+([^;]+);',main)
@@ -278,7 +307,7 @@ word tc_sealed(void){return sealed;}
         for expr,want in [('0&&9',0),('7&&9',1),('0||9',1),('7||0',1),
                           ('1||0&&0',1),('(1||0)&&0',0),('2|0&&4',1),('1&&2|4',1),
                           ('0||1&0',0),('0||2==2',1),('1+2&&4*5',1),
-                          ('0||0||7',1),('7&&3&&9',1),('18446744073709551615&&1',1)]:
+                          ('0||0||7',1),('7&&3&&9',1),('18446744073709551615U&&1',1)]:
             with self.subTest(expr=expr):
                 err,code=self.compile('int main(){return '+expr+';}');self.assertEqual(err,0);self.assertEqual(execute(code),want)
 

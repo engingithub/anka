@@ -10,20 +10,20 @@ Anka base: `8e6fc92ab93bad5f7e475e3d458678ecd67410fa`.
 | integer_baseline | 0 | 0 |
 | local_structure | 0 | 0 |
 | typedef | 0 | 0 |
-| typedef_structure | 10 | 10 |
+| typedef_structure | 0 | 0 |
 | enum | 0 | 0 |
-| const_parameter | 10 | 10 |
-| volatile_local | 9 | 9 |
-| unsigned_int | 9 | 9 |
-| short | 9 | 9 |
-| long | 9 | 9 |
-| boolean_type | 9 | 9 |
-| multiple_declarators | 10 | 10 |
+| const_parameter | 0 | 0 |
+| volatile_local | 0 | 0 |
+| unsigned_int | 0 | 0 |
+| short | 0 | 0 |
+| long | 0 | 0 |
+| boolean_type | 0 | 0 |
+| multiple_declarators | 0 | 0 |
 | declaration_after_statement | 0 | 0 |
 | global_object | 14 | 14 |
-| static_local | 9 | 9 |
-| extern_object | 10 | 10 |
-| static_function | 10 | 10 |
+| static_local | 14 | 14 |
+| extern_object | 14 | 14 |
+| static_function | 14 | 14 |
 | function_pointer | 10 | 10 |
 | variadic_declaration | 10 | 10 |
 | void_parameter_list | 0 | 0 |
@@ -36,8 +36,8 @@ Anka base: `8e6fc92ab93bad5f7e475e3d458678ecd67410fa`.
 | compound_assignment | 4 | 4 |
 | prefix_increment | 4 | 4 |
 | postfix_increment | 4 | 4 |
-| integer_cast | 4 | 4 |
-| unsigned_suffix | 4 | 4 |
+| integer_cast | 0 | 0 |
+| unsigned_suffix | 0 | 0 |
 | hex_integer | 0 | 0 |
 | octal_integer | 0 | 0 |
 | pointer_difference | 9 | 9 |
@@ -45,11 +45,11 @@ Anka base: `8e6fc92ab93bad5f7e475e3d458678ecd67410fa`.
 | void_pointer_conversion | 0 | 0 |
 | argc_argv_entry | 0 | 0 |
 | typedef_tagged_structure | 0 | 0 |
-| typedef_enum | 10 | 10 |
-| enum_expression | 10 | 10 |
-| unary_not | 1 | 1 |
-| bitwise_complement | 1 | 1 |
-| invalid_octal | 0 | 0 |
+| typedef_enum | 0 | 0 |
+| enum_expression | 0 | 0 |
+| unary_not | 0 | 0 |
+| bitwise_complement | 0 | 0 |
+| invalid_octal | 3 | 3 |
 | 4_fixed_arguments | 0 | 0 |
 | 5_fixed_arguments | 12 | 12 |
 
@@ -58,8 +58,8 @@ compiler diagnostics, not a claim of a protection violation. Inputs and source
 references are in `config/nano-target-probes.json`; controls explicitly isolate
 features and are not claimed to be complete upstream translation units.
 
-The scalar diagnostic interpreter reports `0644` as **644**, required C value
-**420**, and accepts invalid octal `09` as **9**. This is a correctness gap.
+TC137 scalar diagnostics report `0644` as **420** and reject invalid `09`.
+Required values are checked against the recorded probes.
 Hexadecimal `0x2a` yields 42. These raw scalar diagnostics do not replace
 protected guest acceptance.
 

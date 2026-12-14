@@ -19,6 +19,8 @@ pub(crate) mod strings_tests;
 #[cfg(test)]
 pub(crate) mod structures_tests;
 #[cfg(test)]
+pub(crate) mod types_tests;
+#[cfg(test)]
 mod pp136_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
@@ -387,7 +389,7 @@ mod tests {
         for semantic in [Sem::PointerFrame,Sem::PointerLocal,Sem::PointerAdd,Sem::PointerLoad,Sem::PointerStore,Sem::PointerRead,Sem::PointerWrite,Sem::PointerMove,Sem::PointerUnframe] {
             assert!(instructions.iter().any(|i|i.desc.semantics==semantic),"missing {semantic:?}");
         }
-        assert!(!instructions.iter().any(|i|matches!(i.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::Xchg)));
+        assert!(!instructions.iter().any(|i|matches!(i.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::LoadHalf|Sem::StoreHalf|Sem::Xchg)));
         assert_eq!(protected.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(10));
         for source in [
             b"int main(){char b[4];char *p=b+4;return syscall(0,*p,0,0);}\n".as_slice(),
@@ -395,11 +397,15 @@ mod tests {
             b"int main(){char b[4];char *p=b-1;return syscall(0,0,0,0);}\n".as_slice(),
             b"int main(){return syscall(1,65536,1,0);}\n".as_slice(),
             b"int main(){int b[2];int *p=b;*(p+2305843009213693952)=42;return syscall(0,*p,0,0);}\n".as_slice(),
-            b"int main(){int b[2];int *p=b;return syscall(0,*(p-9223372036854775808),0,0);}\n".as_slice(),
+            b"int main(){int b[2];int *p=b;int delta=0-9223372036854775807-1;return syscall(0,*(p-delta),0,0);}\n".as_slice(),
         ] {
-            let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
+            let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication))
+                .unwrap_or_else(|error| panic!("P107 pointer-fault source {}: {error:?}",String::from_utf8_lossy(source)));
             assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::ProtectionFault);
         }
+        // An unsuffixed positive decimal above INT64_MAX is a lexical error,
+        // distinct from the dynamic pointer-subtraction fault exercised above.
+        assert!(matches!(rebuild_protected_application(&producer,&bundle(b"int main(){int b[2];int *p=b;return syscall(0,*(p-9223372036854775808),0,0);}\n"),Some(&authority),Some(&publication)),Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(3)))));
         let source=b"int main(){int b[2];int *p=b;*(p+1)=42;return syscall(0,*(p+1),0,0);}\n";
         let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
         assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(42));
@@ -407,7 +413,10 @@ mod tests {
         let source=b"int main(){char b[1];char *p=b;*p=42;return syscall(0,*p,0,0);}\n";
         let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
         assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(42));
-        assert!(matches!(rebuild_protected_application(&producer,&bundle(b"int main(){if(1){char b;}return syscall(0,0,0,0);}\n"),Some(&authority),Some(&publication)),Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
+        // TC137 admits block-local declarations; the unused local is valid.
+        let source=b"int main(){if(1){char b;}return syscall(0,0,0,0);}\n";
+        let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication)).unwrap();
+        assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(0));
         // Phase 10.8 shares this exact fixed-point lineage, avoiding a second
         // expensive bootstrap solely for the typed-output integration witness.
         let output_source=include_bytes!("../../userspace/bin/typed_output_probe.c");

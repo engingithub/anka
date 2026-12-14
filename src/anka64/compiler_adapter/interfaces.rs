@@ -7,12 +7,12 @@
 //! See DN-71 for the wire format and remaining integration acceptance.
 
 pub const TYPE_MAGIC: &[u8; 8] = b"ANKATY1\0";
-pub const TYPE_VERSION: u64 = 1;
+pub const TYPE_VERSION: u64 = 2;
 pub const HEADER_BYTES: usize = 40;
 pub const DECL_BYTES: usize = 112;
-pub const FIELD_BYTES: usize = 160;
-pub const REF_BYTES: usize = 80;
-pub const FUNCTION_BYTES: usize = 480;
+pub const FIELD_BYTES: usize = 176;
+pub const REF_BYTES: usize = 96;
+pub const FUNCTION_BYTES: usize = 560;
 const SIGNED_MAX: u64 = i64::MAX as u64;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -119,16 +119,20 @@ impl<'a> TypeEvidence<'a> {
     fn reference(&self, raw: &'a [u8], work: &mut TypeWork) -> Result<Ref<'a>, TypeError> {
         work.take(1)?;
         let r = Ref { raw };
-        if !(1..=4).contains(&r.kind()) || r.depth() > 63 { return Err(TypeError::Type); }
+        if !(1..=14).contains(&r.kind()) || r.depth() > 63 { return Err(TypeError::Type); }
         if r.kind() == 4 {
             if !identifier(r.tag()) || self.find(r.tag(), work)?.is_none() { return Err(TypeError::Type); }
         } else if r.tag().iter().any(|&b| b != 0) { return Err(TypeError::Type); }
+        let qualifiers=(word(raw,80)? as u128)|((word(raw,88)? as u128)<<64);
+        let used=2*(r.depth()+1);
+        if used<128 && qualifiers>>used!=0 {return Err(TypeError::Type);}
         Ok(r)
     }
     fn layout(&self, r: Ref<'a>, work: &mut TypeWork) -> Result<(u64,u64,u64), TypeError> {
         if r.depth() > 0 { return Ok((16,16,0)); }
         match r.kind() {
-            1 => Ok((8,8,0)), 2 => Ok((1,1,0)),
+            1 | 10..=14 => Ok((8,8,0)), 2 | 5..=7 => Ok((1,1,0)),
+            8 | 9 => Ok((2,2,0)),
             4 => {
                 let d = self.find(r.tag(), work)?.ok_or(TypeError::Type)?;
                 if !d.complete() { return Err(TypeError::Incomplete); }
@@ -197,14 +201,14 @@ impl<'a> TypeEvidence<'a> {
                     work.take(1)?;
                     if d.field(j)[..64] == f[..64] { return Err(TypeError::Duplicate); }
                 }
-                let r = this.reference(&f[64..144],work)?;
+                let r = this.reference(&f[64..160],work)?;
                 let (size,a,child_rank) = this.layout(r,work)?;
                 // A strict rank decrease on embedded values rules out cycles.
                 // Pointer edges terminate here; no recursive type expansion.
                 if child_rank >= d.rank() { return Err(TypeError::Cycle); }
                 rank = rank.max(child_rank.checked_add(1).ok_or(TypeError::Cycle)?);
-                let offset = word(f,144)?;
-                let count = word(f,152)?;
+                let offset = word(f,160)?;
+                let count = word(f,168)?;
                 if count == 0 || offset != align(used,a)? { return Err(TypeError::Layout); }
                 used = offset.checked_add(size.checked_mul(count).ok_or(TypeError::Layout)?)
                     .filter(|&n| n <= SIGNED_MAX).ok_or(TypeError::Layout)?;
@@ -237,7 +241,7 @@ impl<'a> TypeEvidence<'a> {
                 }
                 if p > 0 {
                     lane = if r.depth() > 0 { ((lane+1)&!1)+2 } else { lane+1 };
-                    if lane > 4 { return Err(TypeError::Signature); }
+                    if lane > 8 { return Err(TypeError::Signature); }
                 }
             }
         }

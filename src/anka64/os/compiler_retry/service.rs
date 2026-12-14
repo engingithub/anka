@@ -81,7 +81,7 @@ impl RebuildService {
         let mut cursor=POOL_START;let mut objects=0;
         let preprocessor=seal(&mut k,&mut cursor,&mut objects,&pp.bytes)?;
         let linker=seal(&mut k,&mut cursor,&mut objects,&ld.bytes)?;
-        let profile_bytes=publication_profile(k.fabric.structure_limits);
+        let profile_bytes=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config);
         let profile=seal(&mut k,&mut cursor,&mut objects,&profile_bytes)?;
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];
@@ -97,8 +97,9 @@ impl RebuildService {
         let bundle_key=seal_bundle(&mut self.kernel,&mut self.cursor,&mut self.objects,bundle)?;
         // This consumer has the current compiler directory-source envelope;
         // standalone PP136 can use its larger independently selected ceiling.
-        let consumer=(compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT as u64+4095)&!4095;
-        let maximum=consumer.min(bundle.policy().output_bytes);
+        self.kernel.fabric.compiler_source_policy.validate_preprocessing(bundle.policy().output_bytes)?;
+        let maximum=(self.kernel.fabric.compiler_source_policy.service - 8 + 4095)&!4095;
+        if maximum>bundle.policy().output_bytes {return Err("preprocessing output policy cannot reserve compiler source pages".into());}
         let policy=source_bundle::PreprocessGrowthPolicy::new(65536.min(maximum),maximum,8,
             bundle.policy().dispatch_steps).map_err(error)?;
         let source=self.kernel.preprocess_compiler_source(&self.pp,bundle,policy,Some(execution)).map_err(error)?;
@@ -106,7 +107,7 @@ impl RebuildService {
         let result=(||->Result<ActiveJob,String> {
             let n=self.kernel.compiler_input(&source.input,CompilerInputRole::EffectiveSource).map_err(error)?.len();
             let source_key=seal_input(&mut self.kernel,&mut self.cursor,&mut self.objects,&source.input)?;
-            let mut budget=OutputRetryPolicy::new(0x100000,8,work).map_err(error)?.start(
+            let mut budget=OutputRetryPolicy::new(self.kernel.fabric.compiler_run_config.application_output_bytes as u64,8,work).map_err(error)?.start(
                 CompilerReplyContext::new(serial,1,CompilerResourceBindings{
                     source:binding_id(source_key.object)?,tools:binding_id(self.compiler.object)?,profile:binding_id(self.profile.object)?,
                     dependencies:binding_id(self.dependencies[0].object)?,plan:serial},n as u64,initial_output,
@@ -269,7 +270,7 @@ fn plan_bytes(words:[u64;22],directory:Option<[u64;35]>)->([u8;456],usize) {
     }(bytes,n)
 }
 fn allocate(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,n:usize)->Result<LinkedArtifactKey,String> {
-    if *cursor<POOL_START || *cursor%4096!=0 || n==0 || n>1048576 || *objects>=MAX_OBJECTS {return Err("provenance capacity exceeded".into());}
+    if *cursor<POOL_START || *cursor%4096!=0 || n==0 || *objects>=MAX_OBJECTS {return Err("provenance capacity exceeded".into());}
     let at=*cursor;let end=at.checked_add((n as u64+4095)&!4095).filter(|&e|e<=POOL_END)
         .ok_or("provenance backing exhausted")?;
     // Monotonic prepaid arena: even failed attempts cannot reuse old evidence.

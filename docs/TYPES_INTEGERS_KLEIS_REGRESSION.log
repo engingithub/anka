@@ -1,0 +1,15 @@
+Kleis SHA256 6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3
+original: exit=1
+✅ correct value
+❌ opposite value must fail
+   Assertion disproved by Z3. Counterexample:
+
+❌ 1/2 examples passed (1 failed)
+
+
+distinct-binder: exit=1
+✅ correct value
+❌ opposite value must fail
+   Assertion disproved by Z3. Counterexample:
+
+❌ 1/2 examples passed (1 failed)

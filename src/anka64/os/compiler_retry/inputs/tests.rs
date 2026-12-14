@@ -42,15 +42,16 @@ fn c28_ingress_tool_is_shared_immutable_storage_without_recharging_borrows() {
 
 #[test]
 fn c28_ingress_enforces_current_source_and_tool_boundaries_without_allocating() {
-    let limit=super::super::loader::SOURCE_LIMIT;
+    let limit=crate::anka64::compiler_run_config::CompilerSourcePolicy::selected().unwrap().service as usize-8;
     let owner_limit=(limit as u64).div_ceil(4096)*4096+1024*1024;
     let mut k=super::super::tests::machine_with_owner_limit(owner_limit);let empty=source(&mut k,&[]);assert_eq!(read(&k,&empty),b"");
-    let max=source(&mut k,&vec![7;super::super::loader::SOURCE_LIMIT]);
+    let max=source(&mut k,&vec![7;limit]);
     assert_eq!(read(&k,&max).len(),limit);
     let held=k.fabric.scoped_pointers.total_reserved_bytes();
     assert!(matches!(k.ingest_compiler_input(CompilerInputRole::EffectiveSource,&vec![0;limit+1]),Err(CompilerInputError::Size)));
     assert!(matches!(k.ingest_compiler_input(CompilerInputRole::Tool,&[]),Err(CompilerInputError::Size)));
-    assert!(matches!(k.ingest_compiler_input(CompilerInputRole::Tool,&vec![0;1024*1024+1]),Err(CompilerInputError::Size)));
+    let tool_limit=k.fabric.compiler_run_config.producer_output_bytes.max(k.fabric.compiler_run_config.bootstrap_output_bytes);
+    assert!(matches!(k.ingest_compiler_input(CompilerInputRole::Tool,&vec![0;tool_limit+1]),Err(CompilerInputError::Size)));
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
 }
 
@@ -187,14 +188,13 @@ fn c32_directory_ingress_remains_charged_across_bad_source_binding_and_real_clea
 
 #[test]
 fn c32_directory_ingress_limit_and_quota_denial_do_not_damage_peer() {
-    use crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT;
     let mut k=machine();let old=source(&mut k,b"B");
     let (_,account)=k.compiler_candidate_account().unwrap();
     let used=k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap();
     let filler=k.fabric.scoped_pointers.reserve_host_storage(account,1024*1024-used,
         k.fabric.scoped_pointers.revision()).unwrap();
     let held=k.fabric.scoped_pointers.total_reserved_bytes();
-    assert!(matches!(k.ingest_compiler_directory_source(&vec![0;DIRECTORY_SOURCE_LIMIT+1]),Err(CompilerInputError::Size)));
+    assert!(matches!(k.ingest_compiler_directory_source(&vec![0;(k.fabric.compiler_source_policy.service as usize-8)+1]),Err(CompilerInputError::Size)));
     assert!(matches!(k.ingest_compiler_directory_source(&vec![0;70001]),
         Err(CompilerInputError::Heap(HeapError::Capacity(Resource::OwnerBytes)))));
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);assert_eq!(read(&k,&old),b"B");

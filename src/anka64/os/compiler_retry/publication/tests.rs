@@ -42,9 +42,10 @@ pub(super) fn setup_bytes_layout(k: &mut Kernel,bytes: Vec<u8>,capacity: u64,
     let compiler = LinkedArtifactKey { object,generation };
     let owner = k.compiler_candidate_custodian().unwrap();
     assert!(k.fabric.grant(owner.domain,object,0,k.fabric.objects[&object].size,Permissions::READ).is_some());
+    let profile=publication_profile(attempt.structure_policy.unwrap(),attempt.source_policy.unwrap(),attempt.run_policy.unwrap());
     let inputs = PublicationInputs { bundle:sealed(k,b"frozen bundle"), source:sealed(k,&AOM_MAGIC),
         compiler, preprocessor:sealed(k,b"selected preprocessor"), linker:sealed(k,b"selected linker"),
-        profile:sealed(k,&publication_profile(attempt.structure_policy.unwrap())), plan:sealed(k,&plan),
+        profile:sealed(k,&profile), plan:sealed(k,&plan),
         dependencies:vec![sealed(k,b"first dependency"),sealed(k,b"second dependency")] };
     (attempt,inputs,bytes)
 }
@@ -271,7 +272,8 @@ fn tc135_publication_binds_loaded_policy_before_and_after_commit() {
         Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
     assert!(k.compiler_publications.jobs.is_empty());assert!(a.publication.is_none());
     let mut wrong=policy;wrong.nesting+=1;
-    inputs.profile=sealed(&mut k,&publication_profile(wrong));
+    let wrong_profile=publication_profile(wrong,k.fabric.compiler_source_policy,k.fabric.compiler_run_config);
+    inputs.profile=sealed(&mut k,&wrong_profile);
     assert_eq!(k.freeze_compiler_publication(&mut a,&inputs,RebuildAdmissionRole::RelocatableModule,0,
         Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
     assert!(k.compiler_publications.jobs.is_empty());assert!(a.publication.is_none());
@@ -300,4 +302,38 @@ fn tc135_publication_binds_loaded_policy_before_and_after_commit() {
     assert_eq!(out,vec![0xa5;bytes.len()]);
     k.fabric.structure_limits=policy;
     k.read_compiler_publication(epoch,0,&mut out).unwrap();assert_eq!(out,bytes);
+}
+
+#[test]
+fn tc137_publication_binds_source_and_execution_policy_from_load_through_receipt() {
+    for change_run in [false,true] {
+        let mut k=machine();let(mut a,i,bytes)=setup(&mut k);
+        let source=k.fabric.compiler_source_policy;let run=k.fabric.compiler_run_config;
+        if change_run {k.fabric.compiler_run_config.compile_dispatches+=1;}
+        else {k.fabric.compiler_source_policy.application+=1;}
+        assert_eq!(k.freeze_compiler_publication(&mut a,&i,RebuildAdmissionRole::RelocatableModule,0,
+            Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
+        assert_eq!(k.compiler_publication_epoch(),0);assert!(a.publication.is_none());
+        k.fabric.compiler_source_policy=source;k.fabric.compiler_run_config=run;
+        let job=freeze(&mut k,&mut a,&i);
+        if change_run {k.fabric.compiler_run_config.link_dispatches+=1;}
+        else {k.fabric.compiler_source_policy.service+=1;}
+        assert_eq!(k.recheck_compiler_job_pin(job,None),Err(PublicationError::Binding));
+        k.fabric.compiler_source_policy=source;k.fabric.compiler_run_config=run;
+        let h=retain(&mut k,&mut a);ready(&mut k,&h);
+        if change_run {k.fabric.compiler_run_config.application_output_bytes+=4096;}
+        else {k.fabric.compiler_source_policy.bootstrap+=1;}
+        assert_eq!(publish(&mut k,&h),Err(PublicationError::Binding));
+        assert_eq!(k.compiler_publication_epoch(),0);
+        k.fabric.compiler_source_policy=source;k.fabric.compiler_run_config=run;
+        let epoch=publish(&mut k,&h).unwrap();
+        if change_run {k.fabric.compiler_run_config.bootstrap_functions+=1;}
+        else {k.fabric.compiler_source_policy.producer+=1;}
+        assert!(k.compiler_publication_receipt(epoch).is_none());
+        let mut out=vec![0xa5;bytes.len()];
+        assert_eq!(k.read_compiler_publication(epoch,0,&mut out),Err(PublicationError::Binding));
+        assert_eq!(out,vec![0xa5;bytes.len()]);
+        k.fabric.compiler_source_policy=source;k.fabric.compiler_run_config=run;
+        k.read_compiler_publication(epoch,0,&mut out).unwrap();assert_eq!(out,bytes);
+    }
 }

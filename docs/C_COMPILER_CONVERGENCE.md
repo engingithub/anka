@@ -1,8 +1,8 @@
 # Guest C compatibility and protected-library roadmap
 
-## TC137 — next implementation contract, 2026-12-13
+## TC137 — implementation and remaining coverage
 
-[Types, declarations, integer semantics and compiler source policy](TYPES_INTEGERS.md) are formalized in seven pairs. This covers G02/G04 and the source-admission portion of G12 from the nano audit. Existing typedefs/enums/TC135 are extended. G06 receives declaration/linkage rules only; protected global-instance storage and lifetime remain separate. No new compiler capability is counted until both native/guest paths pass implementation acceptance.
+[Implementation scope and acceptance](TYPES_INTEGERS_RUNTIME.md) replaces the formal-only status for integer tokens, ranks/conversions, checked arithmetic and source policy. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. General nested array declarators/array typedefs and anonymous exported structure identity remain open within G02. G06 global storage and G07 callbacks are separate work.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -14,9 +14,10 @@ The [target configuration](NANO_TARGET_CONFIGURATION.md) and [concrete gap list]
 record 16 full-source preprocessing diagnostics and 45 paired C probes. Reuse
 existing scalar typedefs, simple enums and separate struct typedefs; extend the
 actual missing forms. Record the discovered octal-token correctness defect
-separately from syntax rejection. The next semantic work is required types and
-declarations, accompanied by the complete compiler-source admission audit.
-This diagnostic checkpoint adds no compiler/runtime semantics or guest acceptance.
+separately from syntax rejection. TC137 subsequently implemented and accepted the
+reported type/integer additions and compiler-source admission path. Remaining
+declaration forms and source-derived blockers are tracked in the gap list.
+The original diagnostic checkpoint itself added no compiler/runtime semantics.
 
 ## Active target: configured nano 9.3 build, 2026-12-12
 

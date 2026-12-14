@@ -1,6 +1,6 @@
 # Design Notes
 
-**TC137, 2026-12-13:** [formal contracts for types, declarations, integers and compiler source policy](docs/TYPES_INTEGERS.md) preserve 64-bit `int`, unsigned byte `char` and protected pointers while specifying distinct ranks, qualifier rules, complete literal scanning and checked evaluation. Configurable ceilings must replace all downstream fixed source consumers together; admission retains quotas, exact request identity and failure atomicity. Implementation remains separate.
+**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) preserve the Anka integer/pointer representation while extending ranks, qualifiers, declaration scopes and checked evaluation. The complete producer exceeds its former one-MiB module bound, so the configured capacity is propagated through every downstream admission boundary. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. Merge is not yet recorded.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -21642,11 +21642,13 @@ and existing scalar `SUB`; no pointer conversion, pointer negation or new author
 operation is introduced. Negating a dereferenced scalar still performs the normal
 protected load; null, stale and out-of-bounds access cannot be bypassed.
 
-The current word profile remains 64 bits and existing SUB wraps modulo 2^64.
+**Historical TC125 arithmetic:** the word profile was 64 bits and SUB wraps modulo 2^64.
 Negating the minimum signed word therefore yields the same word. This is an
 explicit existing-machine arithmetic extension, not a claim that ISO signed
-overflow has a defined result. The full integer type family and conversion policy
-remain a separate CCG-03 task. TC125 retains literal-zero provenance through unary
+overflow has a defined result. [TC137](docs/TYPES_INTEGERS.md) now requires checked
+signed negation in ordinary C: evaluated constant overflow rejects and dynamic
+overflow faults. Unsigned negation still wraps; raw SUB and the original finite-word
+Kleis model are unchanged. TC125 retains literal-zero provenance through unary
 negation for `-0` null compatibility; it does not implement general constant folding.
 Unary plus, increment/decrement, floats, new declarations and `>`/`>=` are excluded.
 

@@ -1,8 +1,30 @@
 # Acceptance records
 
-## TC137 — formal contracts, 2026-12-13
+## TC137 — dedicated guest acceptance passed; reported regressions closed
 
-The [types/integer/source-policy gate](TYPES_INTEGERS.md) has seven pairs: 338 positive witnesses and 338 false claims requiring explicit disproof, plus 61 runner checks. [Exact run](TYPES_INTEGERS_KLEIS.log). No Rust build, compiler implementation or new guest acceptance is claimed. The [Kleis binding reproducer](TYPES_INTEGERS_KLEIS_NOTES.md) records a discovered opposite-assertion discrepancy and the distinct-binding correction used by these contracts.
+The dedicated laptop run passed guest preprocessing (5.83 s), complete Stage-3
+acceptance (197.86 s) and real ABI-2 service acceptance (1512.56 s), including
+65,560-byte and 1,048,600-byte source payloads. The large service input consumed
+21,442,800,000 guest preprocessing instructions across six output reservations,
+within the configured 32-billion cumulative allowance.
+
+The typed-linker correction passed five focused tests (one ignored). The following
+full library suite completed with **2,409 passed, six failed, 34 ignored** in
+1421.79 seconds. Five failures passed the first focused continuation. The final
+P107 rerun now passes: **1 passed, 0 failed, 2448 filtered out**, in **329.04 s**;
+watchdog exit 0. Its 14 native type/fixture checks and 14 watchdog checks passed.
+The current archive contains the exact eight-file P107 correction. This closes
+all six reported failures across the full sweep and focused continuations; it
+does not claim a fresh single-run full-suite pass or execution of all 34 ignored
+tests. The three dedicated TC137 guest results remain separate evidence.
+No Rust build/test was run in the delivery environment. Merge is not yet recorded.
+[Final transcript identity and results](TYPES_INTEGERS_ACCEPTANCE.log).
+[Causes, verification and commands](TYPES_INTEGERS_RUNTIME.md).
+
+The formal baseline remains 338 positive/338 explicitly disproved witnesses and
+61 runner checks. The corrected Kleis build passes the binding reproducer/control.
+The nano audit accepts 26 of 45 paired probes; all 16 full units still stop at
+missing `dirent.h`. These results do not establish full nano compilation.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 

@@ -10,6 +10,15 @@ pub(crate) struct CompilerRunConfig {
     pub link_dispatches: usize,
     /// CC_A input ceiling, including the eight-byte source-length envelope.
     pub bootstrap_source_bytes: usize,
+    pub producer_source_bytes: usize,
+    pub application_source_bytes: usize,
+    pub service_source_bytes: usize,
+    pub bootstrap_output_bytes: usize,
+    pub producer_output_bytes: usize,
+    pub application_output_bytes: usize,
+    pub bootstrap_functions: usize,
+    pub bootstrap_fixups: usize,
+
 }
 
 impl Default for CompilerRunConfig {
@@ -21,8 +30,8 @@ impl Default for CompilerRunConfig {
 impl CompilerRunConfig {
     pub(crate) fn parse(text: &str) -> Result<Self, String> {
         if text.len() > 4096 { return Err("compiler run config exceeds 4096 bytes".into()); }
-        let names = ["version", "quantum", "compile_dispatches", "link_dispatches", "bootstrap_source_bytes"];
-        let mut values = [None; 5];
+        let names = ["version", "quantum", "compile_dispatches", "link_dispatches", "bootstrap_source_bytes", "producer_source_bytes", "application_source_bytes", "service_source_bytes", "bootstrap_output_bytes", "producer_output_bytes", "application_output_bytes", "bootstrap_functions", "bootstrap_fixups"];
+        let mut values = [None; 13];
         for line in text.lines() {
             if line.is_empty() || line.starts_with('#') { continue; }
             let (key, value) = line.split_once('=').ok_or("compiler run config: expected key=unsigned_decimal")?;
@@ -36,17 +45,34 @@ impl CompilerRunConfig {
                 .map_err(|_| format!("compiler run config: {key} overflows usize"))?);
         }
         if values.iter().any(Option::is_none) {
-            return Err("compiler run config: all five keys are required (version=2)".into());
+            return Err("compiler run config: all thirteen keys are required (version=3)".into());
         }
-        let [version, quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes] = values.map(Option::unwrap);
-        if version != 2 { return Err("compiler run config: expected version=2".into()); }
+        let [version, quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes, producer_source_bytes, application_source_bytes, service_source_bytes, bootstrap_output_bytes, producer_output_bytes, application_output_bytes, bootstrap_functions, bootstrap_fixups] = values.map(Option::unwrap);
+        if version != 3 { return Err("compiler run config: expected version=3".into()); }
         if quantum == 0 || compile_dispatches == 0 || link_dispatches == 0 {
             return Err("compiler run config: quantum and dispatch allowances must be positive".into());
         }
         if bootstrap_source_bytes <= 8 || i64::try_from(bootstrap_source_bytes).is_err() {
             return Err("compiler run config: bootstrap_source_bytes must be in 9..=i64::MAX, including the 8-byte envelope".into());
         }
-        Ok(Self { quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes })
+        let config = Self { quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes,
+            producer_source_bytes, application_source_bytes, service_source_bytes, bootstrap_output_bytes, producer_output_bytes, application_output_bytes, bootstrap_functions, bootstrap_fixups };
+        config.source_policy().validate()?;
+        for n in [bootstrap_output_bytes,producer_output_bytes,application_output_bytes] {
+            if n<4096 || n%4096!=0 || n>i64::MAX as usize-4095 {
+                return Err("compiler output capacity must be positive page-aligned representable bytes".into());
+            }
+        }
+        if bootstrap_functions==0 || bootstrap_functions>4096 || bootstrap_fixups==0 || bootstrap_fixups>4096 {
+            return Err("bootstrap function/fixup counts must fit the 1..=4096 table encoding".into());
+        }
+        Ok(config)
+    }
+
+    pub(crate) fn source_policy(self) -> CompilerSourcePolicy {
+        CompilerSourcePolicy { bootstrap: self.bootstrap_source_bytes as u64,
+            producer: self.producer_source_bytes as u64, application: self.application_source_bytes as u64,
+            service: self.service_source_bytes as u64 }
     }
 
     /// Refuse before constructing or booting CC_A. This is an admission ceiling;
@@ -78,6 +104,46 @@ impl CompilerRunConfig {
 
     pub(crate) fn compile(self) -> DispatchBudget { DispatchBudget::new(self.quantum, self.compile_dispatches) }
     pub(crate) fn link(self) -> DispatchBudget { DispatchBudget::new(self.quantum, self.link_dispatches) }
+}
+
+/// Immutable TC137 source policy. All four ceilings include an eight-byte envelope.
+/// This descriptor is sealed with the language profile and copied into Fabric custody.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct CompilerSourcePolicy {
+    pub bootstrap: u64, pub producer: u64, pub application: u64, pub service: u64,
+}
+impl CompilerSourcePolicy {
+    pub(crate) fn words(self) -> [u64; 6] {
+        [137, 1, self.bootstrap, self.producer, self.application, self.service]
+    }
+    pub(crate) fn validate(self) -> Result<(), String> {
+        for n in [self.bootstrap, self.producer, self.application, self.service] {
+            if n <= 8 || n > i64::MAX as u64 - 4095 || usize::try_from(n).is_err() {
+                return Err("compiler source ceiling must include envelope and permit checked page rounding".into());
+            }
+        }
+        Ok(())
+    }
+    pub(crate) fn admit(self, ceiling: u64, payload: usize) -> Result<(), String> {
+        self.validate()?;
+        if ![self.bootstrap,self.producer,self.application,self.service].contains(&ceiling)
+            || (payload as u64).checked_add(8).is_none_or(|n|n>ceiling) {
+            return Err(format!("TC137 source requires {} payload bytes plus 8 envelope; selected ceiling={ceiling}",payload));
+        }
+        Ok(())
+    }
+    pub(crate) fn validate_preprocessing(self, output: u64) -> Result<(), String> {
+        self.validate()?;
+        if [self.bootstrap,self.producer,self.application,self.service].into_iter().any(|n|n-8>output) {
+            return Err(format!("TC137 compiler source selection exceeds preprocessing output_bytes={output}; select coherent policies"));
+        }
+        Ok(())
+    }
+    pub(crate) fn selected() -> Result<Self,String> {
+        let p=CompilerRunConfig::from_environment()?.source_policy();
+        p.validate_preprocessing(super::source_bundle::PreprocessingPolicy::from_environment()?.output_bytes)?;
+        Ok(p)
+    }
 }
 
 /// Charge before dispatch. The final slice is shortened, never rounded up.
@@ -124,9 +190,9 @@ mod tests {
         let p = CompilerRunConfig::default();
         assert!(p.compile_dispatches > 0 && p.link_dispatches > 0 && p.quantum > 0);
         // Keep malformed-policy fixtures independent of operator-edited defaults.
-        const FIXTURE: &str = "version=2\nquantum=7\ncompile_dispatches=3\nlink_dispatches=20\nbootstrap_source_bytes=131072\n";
-        for bad in [FIXTURE.replace("version=2", "version=1"),
-            FIXTURE.replace("version=2", ""), FIXTURE.replace("quantum=7", "quantum=0"),
+        const FIXTURE: &str = "version=3\nquantum=7\ncompile_dispatches=3\nlink_dispatches=20\nbootstrap_source_bytes=131072\nproducer_source_bytes=262144\napplication_source_bytes=1048576\nservice_source_bytes=4194304\nbootstrap_output_bytes=1048576\nproducer_output_bytes=4194304\napplication_output_bytes=1048576\nbootstrap_functions=256\nbootstrap_fixups=4096\n";
+        for bad in [FIXTURE.replace("version=3", "version=1"),
+            FIXTURE.replace("version=3", ""), FIXTURE.replace("quantum=7", "quantum=0"),
             FIXTURE.replace("compile_dispatches=3", "compile_dispatches=0"),
             FIXTURE.replace("link_dispatches=20", "link_dispatches=0"),
             FIXTURE.replace("bootstrap_source_bytes=131072", ""),
@@ -176,5 +242,42 @@ mod tests {
             assert_eq!(total, limit);
             assert_eq!(budget.take(), None);
         }
+    }
+}
+
+#[cfg(test)]
+mod tc137_tests {
+    use super::*;
+    #[test]
+    fn tc137_source_policy_boundaries_coherence_and_roles() {
+        let p=CompilerSourcePolicy{bootstrap:65544,producer:131080,application:1048584,service:4194312};
+        assert!(p.validate_preprocessing(4194304).is_ok());
+        assert!(p.validate_preprocessing(4194303).is_err());
+        for cap in [p.bootstrap,p.producer,p.application,p.service] {
+            assert!(p.admit(cap,(cap-8) as usize).is_ok());
+            assert!(p.admit(cap,(cap-7) as usize).is_err());
+            assert!(p.admit(cap,usize::MAX).is_err());
+        }
+        assert!(p.admit(123456,16).is_err());
+        for cap in [0,8,i64::MAX as u64,u64::MAX] {
+            assert!(CompilerSourcePolicy{service:cap,..p}.validate().is_err());
+        }
+        let mut changed=p;changed.service+=8;assert_ne!(p.words(),changed.words());
+    }
+    #[test]
+    fn tc137_all_configuration_fields_are_required_and_bound() {
+        let p=CompilerRunConfig::default();
+        let lines:Vec<_>=DEFAULT_POLICY.lines().filter(|l|!l.starts_with('#')&&!l.is_empty()).collect();
+        for i in 0..lines.len() {
+            let without=lines.iter().enumerate().filter(|(j,_)|*j!=i).map(|(_,l)|*l).collect::<Vec<_>>().join("\n");
+            assert!(CompilerRunConfig::parse(&without).is_err(),"missing {}",lines[i]);
+            assert!(CompilerRunConfig::parse(&format!("{DEFAULT_POLICY}\n{}",lines[i])).is_err());
+        }
+        let source=p.source_policy();let shape=crate::anka64::structures::StructureLimits::from_environment().unwrap();
+        let before=crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,source,p);
+        let mut next=p;next.application_source_bytes+=8;
+        assert_ne!(before,crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,next.source_policy(),next));
+        next=p;next.producer_output_bytes+=4096;
+        assert_ne!(before,crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,source,next));
     }
 }

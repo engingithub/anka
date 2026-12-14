@@ -1,16 +1,17 @@
 # Anka64 guest toolchain
 
-**TC137 formal contracts, 2026-12-13:** [types, declarations, integer semantics and configurable source admission](../../../docs/TYPES_INTEGERS.md) define the next Stage-3/ABI-2 changes. Existing compiler sources and operational configuration are unchanged. Preserve current support while extending qualifiers, widths/ranks, enum expressions and literal scanning; carry one selected source policy through every producer, loader and publication consumer.
+**TC137 acceptance, 2026-12-13:** [current scope, formats, resources and evidence](../../../docs/TYPES_INTEGERS_RUNTIME.md) cover both compiler paths. `compiler-run.conf` version 3 selects four source roles and output/table/work budgets; current ABI-2 requests are profile 3/1152 bytes and type evidence is ATY1 version 2. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. The listed remaining declarator forms stay open. Merge is not yet recorded.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](../../../docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](../../../docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](../../../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-## Current protected compiler request (2026-12-12)
+## Historical TC135 protected compiler request (2026-12-12)
 
-Only the 1,088-byte profile-2 request is accepted, with explicit workspace and
-structures policy. Obsolete profiles 0 and 1 are rejection cases. Producers,
-loaders, publication and retry fixtures use the current request; see the
+TC135 accepted only the 1,088-byte profile-2 request, with explicit workspace and
+structures policy. TC137 now requires the profile-3 request described above;
+obsolete profiles are rejection cases. Producers, loaders, publication and retry
+fixtures use the current request; see the
 [correction, resource effects and acceptance command](../../../docs/COMPILER_REQUEST_CURRENT.md).
 Revised Kleis, native and full laptop Rust/guest acceptance passed. The
 current-request follow-up is accepted and merged. The
@@ -128,8 +129,11 @@ standard headers and library coverage remain tracked work.
 existing `int`/`char` values, producing an `int` rvalue. It evaluates the operand
 once, binds above multiplication, preserves postfix access and literal-zero
 provenance, and rejects pointer/aggregate/void operands. Dereferencing before
-negation retains the protected load. Existing 64-bit wrapping SUB behavior is
-retained, including signed minimum; this is not an ISO signed-overflow guarantee.
+negation retains the protected load. TC125 originally used wrapping SUB, including
+at signed minimum. [TC137](../../../docs/TYPES_INTEGERS.md) supersedes that ordinary
+C behavior: signed negation overflow rejects at compile time for evaluated
+constants and faults dynamically; unsigned negation still wraps. The raw SUB
+instruction and its finite-word Kleis model are unchanged.
 `--` is unsupported decrement and rejects; `- -x` is nested negation. ABI-2 `->`
 is unchanged. No slot/frame limit, protection rule or installed artifact changes.
 
@@ -166,7 +170,7 @@ unauthorized headers and malformed files fail before compilation/publication.
 
 `config/preprocessing.conf` selects all preprocessing capacities and work limits;
 the default include depth is 128. `config/compiler-run.conf` version 2 separately
-selects the CC_A constructor's `bootstrap_source_bytes` ceiling (default 131072,
+selects the CC_A constructor's `bootstrap_source_bytes` ceiling (default 262144,
 including its eight-byte envelope). The active seed reads the actual mapped
 source controls. Frozen historical construction witnesses retain their old
 layout; they are not an active compatibility profile. Downstream Stage-3/ABI-2
@@ -599,7 +603,7 @@ The next self-compilation edge exceeded its former 256-KiB output arena, and
 unguarded parser cleanup tried to patch the adjacent source. Output patches now
 require fully emitted slots and stop after an error in both compiler paths.
 Compiler construction selects 512 KiB of output; ABI-2 producer construction
-selects 128 KiB of source admission. Application limits remain 64 KiB source /
+selects 128 KiB of source admission. At the TC134 checkpoint application limits were 64 KiB source /
 256 KiB output; the producer's transient 1.5-MiB arena and 1-MiB published limit
 remain unchanged. All 150 repaired native/Python checks pass. The new Rust
 regressions passed in the third laptop run (13 TC134 Rust tests). Both fixed points

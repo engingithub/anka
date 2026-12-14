@@ -6,8 +6,6 @@ use crate::anka64::scoped_pointers::heap::OwnerAccount;
 
 use crate::anka64::compiler_adapter::resources::growth::workspace::{WorkspaceDirectory, STRUCTURES_REQUEST_BYTES};
 
-pub(super) const SOURCE_LIMIT: usize =
-    crate::anka64::compiler_adapter::resources::growth::workspace::DIRECTORY_SOURCE_LIMIT;
 
 impl Kernel {
     fn compiler_region_storage(
@@ -83,7 +81,7 @@ impl Kernel {
         let core = &self.processes[key.slot].core;
         if !core.compiler_entry_ready(&self.fabric)
             || !self.processes[key.slot].is_schedulable()
-            || source.len() > SOURCE_LIMIT
+            || source.len() as u64 > self.fabric.compiler_source_policy.service - 8
             || source.len() as u64 != budget.context().source_length()
             || self.fabric.scoped_pointers.heap_account(owner).is_some()
         {
@@ -139,9 +137,12 @@ impl Kernel {
             {
                 let d=directory;
                 bytes[13*8..14*8].copy_from_slice(&request_bytes.to_le_bytes());
-                bytes[15*8..16*8].copy_from_slice(&2u64.to_le_bytes());
+                bytes[15*8..16*8].copy_from_slice(&3u64.to_le_bytes());
                 for (i,value) in self.fabric.structure_limits.compiler_words().into_iter().enumerate() {
                     bytes[(128+i)*8..(129+i)*8].copy_from_slice(&value.to_le_bytes());
+                }
+                for (i,value) in self.fabric.compiler_source_policy.words().into_iter().enumerate() {
+                    bytes[(136+i)*8..(137+i)*8].copy_from_slice(&value.to_le_bytes());
                 }
                 bytes[768..1024].copy_from_slice(&d.bytes());
             }
@@ -165,6 +166,8 @@ impl Kernel {
                 budget: Some(budget),
                 loaded_source: Some(source.pointer),
                 structure_policy: Some(self.fabric.structure_limits),
+                source_policy: Some(self.fabric.compiler_source_policy),
+                run_policy: Some(self.fabric.compiler_run_config),
                 #[cfg(test)]
                 diagnostic_workspace: Some(workspace.pointer),
                 workspace_directory: Some(directory),

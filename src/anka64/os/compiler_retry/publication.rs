@@ -49,6 +49,8 @@ struct FrozenJob {
     role: RebuildAdmissionRole,
     expected_epoch: u64,
     structure_policy: StructureLimits,
+    source_policy: crate::anka64::compiler_run_config::CompilerSourcePolicy,
+    run_policy: crate::anka64::compiler_run_config::CompilerRunConfig,
     charge: u64,
     inputs: Vec<FrozenInput>,
     admission: Vec<u64>,
@@ -56,7 +58,7 @@ struct FrozenJob {
 }
 impl FrozenJob {
     fn policy_matches(&self, fabric:&Fabric)->bool {
-        self.structure_policy==fabric.structure_limits
+        self.structure_policy==fabric.structure_limits && self.source_policy==fabric.compiler_source_policy && self.run_policy==fabric.compiler_run_config
     }
     fn discard_bytes(&mut self) {
         self.discarding = true;
@@ -99,16 +101,19 @@ pub(crate) struct CompilerPublicationReceipt<'a> {
     pub(crate) admission: &'a [u64],
 }
 
-pub(crate) fn publication_profile(policy:StructureLimits) -> Vec<u8> {
+pub(crate) fn publication_profile(policy:StructureLimits, sources:crate::anka64::compiler_run_config::CompilerSourcePolicy, run:crate::anka64::compiler_run_config::CompilerRunConfig) -> Vec<u8> {
     // Every compiler publication binds the current request and its exact policy.
-    [2u64,2,1].into_iter().chain(policy.binding_words())
+    [2u64,3,1].into_iter().chain(policy.binding_words()).chain(sources.words())
+        .chain([run.quantum as u64,run.compile_dispatches as u64,run.link_dispatches as u64,
+            run.bootstrap_output_bytes as u64,run.producer_output_bytes as u64,run.application_output_bytes as u64,
+            run.bootstrap_functions as u64,run.bootstrap_fixups as u64])
         .flat_map(u64::to_le_bytes).collect()
 }
 
 fn sealed_length(f: &Fabric, domain: DomainId, key: LinkedArtifactKey) -> Result<u64, PublicationError> {
     let object = f.objects.get(&key.object).ok_or(PublicationError::Binding)?;
     if object.state != ObjectState::Sealed || object.generation != key.generation
-        || key.generation.0 == 0 || object.size == 0 || object.size > 1024*1024
+        || key.generation.0 == 0 || object.size == 0
         // Provenance includes the compiler that just executed. Its legitimate
         // FETCH history is required, not evidence that output was executed.
         // Keep the global quiescence guard; the compile-only no-FETCH guard
@@ -165,7 +170,10 @@ impl Kernel {
         let budget = attempt.budget.as_ref().ok_or(PublicationError::Binding)?;
         let directory=attempt.workspace_directory.ok_or(PublicationError::Binding)?;
         let structure_policy=attempt.structure_policy.ok_or(PublicationError::Binding)?;
-        if budget.workspace_directory()!=Some(directory) || structure_policy!=self.fabric.structure_limits {
+        let source_policy=attempt.source_policy.ok_or(PublicationError::Binding)?;
+        let run_policy=attempt.run_policy.ok_or(PublicationError::Binding)?;
+        if budget.workspace_directory()!=Some(directory) || structure_policy!=self.fabric.structure_limits
+            || source_policy!=self.fabric.compiler_source_policy || run_policy!=self.fabric.compiler_run_config {
             return Err(PublicationError::Binding);
         }
         let context = budget.context();
@@ -197,7 +205,7 @@ impl Kernel {
         // Install the charged obligation before fallible reads/allocations.
         self.compiler_publications.jobs.insert(reservation.incarnation(), FrozenJob {
             key, producer: attempt.owner, context, role, expected_epoch, charge,
-            structure_policy,
+            structure_policy, source_policy, run_policy,
             inputs: Vec::new(), admission: Vec::new(), discarding: false,
         });
         let result = (|| -> Result<(), PublicationError> {
@@ -214,7 +222,7 @@ impl Kernel {
                 job.inputs.push(FrozenInput { key: input, bytes: snapshot });
             }
             if job.inputs[1].bytes.len() as u64 != context.source_length()
-                || job.inputs[5].bytes != publication_profile(job.structure_policy)
+                || job.inputs[5].bytes != publication_profile(job.structure_policy,job.source_policy,job.run_policy)
                 || !job.inputs[6].bytes.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap())).eq(plan_words.into_iter().chain(workspace_words))
                 || job.inputs[6].bytes.len() != plan_length { return Err(PublicationError::Binding); }
             for (i, expected) in job.inputs[1].bytes.chunks(4096).enumerate() {

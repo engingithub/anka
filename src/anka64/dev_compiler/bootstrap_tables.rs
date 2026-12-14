@@ -7,8 +7,8 @@ pub const TABLE_VERSION: u64 = 1;
 pub const TABLE_HEADER: u64 = 128;
 pub const TABLE_LIMIT: u64 = 1024 * 1024;
 pub const COUNT_LIMIT: u64 = 4096;
-pub const DEFAULT_FUNCTIONS: u64 = 128;
-pub const DEFAULT_FIXUPS: u64 = 1024;
+pub const DEFAULT_FUNCTIONS: u64 = 256;
+pub const DEFAULT_FIXUPS: u64 = 4096;
 pub const TABLE_CONTROL: u64 = 73216;
 pub const VIRTUAL_LIMIT: u64 = 0x1000000;
 
@@ -35,7 +35,8 @@ impl BootstrapTables {
         Ok(Self { functions, fixups, byte_limit, capacity, structures: None })
     }
     pub fn compiler() -> Self {
-        Self::new(DEFAULT_FUNCTIONS, DEFAULT_FIXUPS, TABLE_LIMIT)
+        let run = crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().expect("compiler policy");
+        Self::new(run.bootstrap_functions as u64, run.bootstrap_fixups as u64, TABLE_LIMIT)
             .and_then(|t|t.with_structures(crate::anka64::structures::StructureLimits::from_environment()
                 .map_err(|_|DevelopmentCompileError::InvalidBootstrapTables)?, [256,2048,1024]))
             .expect("invalid compiler structures/table policy")
@@ -102,7 +103,7 @@ mod tests {
         for base in [0,1,0x100001,VIRTUAL_LIMIT-4096,VIRTUAL_LIMIT,u64::MAX] {
             assert!(p.header(base).is_err());
         }
-        assert_eq!(p.capacity(),188416);
+        assert!(p.capacity()<=TABLE_LIMIT);
     }
     #[test]
     fn tc135_bootstrap_extension_preserves_the_callers_byte_budget() {

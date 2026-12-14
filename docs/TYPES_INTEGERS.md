@@ -1,23 +1,23 @@
 # TC137: C types, declarations, integers and compiler source policy
 
-Status: formal contracts, 2026-12-13. This package changes no Rust/C implementation,
-ISA encoding, deployed request format or operational configuration. It follows
-the [nano target audit](NANO_TARGET_AUDIT_RESULTS.md), which found missing forms
-in both compilers, an octal correctness defect, and downstream source ceilings.
-Existing scalar typedefs, named enums, separate structure typedefs, TC135 layouts,
-protected pointers and PP136 preprocessing remain the starting point.
+Status: dedicated guest acceptance passed; all six reported full-suite regressions
+passed focused reruns, 2026-12-13. Merge is not yet recorded.
+[Runtime scope, remaining declaration forms, current wire/configuration choices
+and test commands](TYPES_INTEGERS_RUNTIME.md) are authoritative for implementation.
+This document retains the approved semantic contracts and original preflight.
 
 The seven pairs contain **338 positive witnesses and 338 matched false claims**.
 The gate requires every false claim to be explicitly disproved; unknown, timeout,
 missing examples and parser/import errors cannot pass. The
 [case inventory](TYPES_INTEGERS_CASES.json) maps every witness ID to its claim;
 [the verification log](TYPES_INTEGERS_KLEIS.log) records the actual run.
-Compiler lowering, native differential probes and guest acceptance are still open.
+Compiler lowering, dedicated guest acceptance, the full library sweep and its
+successful focused continuations are recorded as separate evidence.
 
 ## Selected integer and type profile
 
-These are target decisions for the next implementation, not a report that the
-current compiler accepts them. Preserve the established 64-bit `int`, unsigned
+These are the selected target decisions. The runtime record states exact parser
+and execution coverage. Preserve the established 64-bit `int`, unsigned
 byte `char`, and 16-byte protected pointer representation. Extend them as follows:
 
 | C type | Value bits / storage bytes | Rank | Selected representation |
@@ -129,14 +129,13 @@ commit boundary. It does not roll back side effects from earlier operand
 execution. Neither an invalid expression nor a protected pointer becomes an
 ordinary integer through a narrowing cast. New compiler lowering must implement
 these checks; existing bare ADD/SUB behavior is not claimed to do so already.
-No new CPU operation is chosen here. Before adding any required lowering or ISA
-operation, review Apple Silicon's corresponding operation, as agreed; preserve
-the existing checked CPU division/remainder design.
+The runtime record documents the Apple/Arm review and selected CPU operations.
+These contracts remain independent of their concrete instruction encodings.
 
 ## Source limits: one explicit selection through the whole path
 
-The audit found several independent consumers. The following are **current
-implementation facts**, not new defaults installed by this package:
+The audit found several independent consumers. The following are **pre-TC137 audit findings** retained to explain the change.
+The runtime record lists their implemented replacements:
 
 | Path | Current source admission | Required TC137 refinement |
 |---|---|---|

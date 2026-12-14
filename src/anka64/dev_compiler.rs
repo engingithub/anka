@@ -37,17 +37,13 @@ const CHILD_TRAP_SIZE: u64 = PLACEMENT_PAGE_SIZE;
 const COMPILER_VIRTUAL_LIMIT: u64 = 0x1000000;
 /// Bounded capacity policy for the extended bootstrap, independent of code
 /// placement. Both processes reserve their suffixes from the actual sizes.
-pub(crate) const DEVELOPMENT_COMPILER_OUTPUT_SIZE: u64 = 0x40000;
+pub(crate) fn development_compiler_output_size() -> u64 { CompilerRunConfig::from_environment().expect("compiler policy").application_output_bytes as u64 }
 /// TC134 self-compilation exceeds the application module bound. Construction
 /// selects this reservation before execution; it never retries after exhaustion.
-/// Application output/profile admission remains DEVELOPMENT_COMPILER_OUTPUT_SIZE.
-pub(crate) const BOOTSTRAP_COMPILER_OUTPUT_SIZE: u64 = 0x80000;
-pub(crate) const DEVELOPMENT_COMPILER_SOURCE_SIZE:u64=0x10000;
-pub(crate) const BOOTSTRAP_PRODUCER_SOURCE_SIZE:u64=0x20000;
-const _: () = assert!(DEVELOPMENT_COMPILER_OUTPUT_SIZE >= OUTPUT_SIZE as u64);
-const _: () = assert!(DEVELOPMENT_COMPILER_OUTPUT_SIZE % PLACEMENT_PAGE_SIZE == 0);
-const _: () = assert!(BOOTSTRAP_COMPILER_OUTPUT_SIZE >= DEVELOPMENT_COMPILER_OUTPUT_SIZE);
-const _: () = assert!(BOOTSTRAP_COMPILER_OUTPUT_SIZE % PLACEMENT_PAGE_SIZE == 0);
+/// Application output/profile admission remains development_compiler_output_size().
+pub(crate) fn bootstrap_compiler_output_size() -> u64 { CompilerRunConfig::from_environment().expect("compiler policy").bootstrap_output_bytes as u64 }
+pub(crate) fn application_source_size() -> u64 { CompilerRunConfig::from_environment().expect("invalid compiler run policy").application_source_bytes as u64 }
+pub(crate) fn producer_source_size() -> u64 { CompilerRunConfig::from_environment().expect("invalid compiler run policy").producer_source_bytes as u64 }
 // Stage-3 bootstrap language-profile control word, checked by q47/q50.
 // It changes parsing admission only; Fabric still authorizes every word access.
 const WS_AC2_BOOTSTRAP_WORD_DEREF: u64 = 68480;
@@ -127,11 +123,13 @@ pub fn compile_c_with_extended_ccb(
     ccb_image: &[u8],
     source: &[u8],
 ) -> Result<CompiledCImage, DevelopmentCompileError> {
-    compile_c_with_compiler_image(
+    compile_c_with_geometry(
         ccb_image,
         false,
         source,
-        BOOTSTRAP_COMPILER_OUTPUT_SIZE,
+        bootstrap_compiler_output_size(),
+        None,
+        1,
     )
 }
 
@@ -188,7 +186,7 @@ pub fn compile_c_to_aom_stage3(
         compiler_image,
         false,
         source,
-        DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+        development_compiler_output_size(),
     )?;
     Ok(CompiledAomModule {
         bytes: raw.bytes,
@@ -204,7 +202,7 @@ pub(crate) fn compile_bootstrap_aom_stage3(
     _authority: &super::dev_runner::DeveloperExecutionAuthority,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
     let raw = compile_c_with_geometry(compiler_image, false, source,
-        BOOTSTRAP_COMPILER_OUTPUT_SIZE, None, 1)?;
+        bootstrap_compiler_output_size(), None, 1)?;
     Ok(CompiledAomModule { bytes: raw.bytes,
         process_slots_observed: raw.process_slots_observed })
 }
@@ -232,7 +230,7 @@ pub fn bootstrap_extended_ccb() -> Result<Vec<u8>, DevelopmentCompileError> {
     let compiler_prog = build_6b4_compiler_with_source_controls();
     let cca_image = cc::compile(&compiler_prog).to_bytes();
     let ccb = run_compiler_with_config(&cca_image, true, source.as_bytes(),
-        BOOTSTRAP_COMPILER_OUTPUT_SIZE, None, 0, false, BootstrapTables::compiler(),
+        bootstrap_compiler_output_size(), None, 0, false, BootstrapTables::compiler(),
         source_limit, config)?.image;
     if ccb.lit_start != 0 {
         return Err(DevelopmentCompileError::BootstrappedCompilerHasLiterals);
@@ -248,8 +246,8 @@ pub(crate) fn compile_bootstrap_aom_with_linked_compiler(
     source: &[u8],
     _authority: &super::dev_runner::DeveloperExecutionAuthority,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
-    compile_linked_aom_with_capacity(image, source, 1, BOOTSTRAP_COMPILER_OUTPUT_SIZE,
-        DEVELOPMENT_COMPILER_SOURCE_SIZE)
+    compile_linked_aom_with_capacity(image, source, 1, bootstrap_compiler_output_size(),
+        CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?.bootstrap_source_bytes as u64)
 }
 
 /// Ordinary applications never receive the compiler's raw word-address exception.
@@ -274,17 +272,17 @@ pub(crate) fn compile_protected_producer_aom(
     image: &super::ankald::AnkaldLinkedImage, source: &[u8],
     _authority: &super::dev_runner::DeveloperExecutionAuthority,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
-    // TC134 needs 1.5 MiB while frame records and final metadata coexist.
-    // Published producer modules retain their existing 1 MiB acceptance limit.
-    compile_linked_aom_with_capacity(image, source, 2, 0x180000,
-        BOOTSTRAP_PRODUCER_SOURCE_SIZE)
+    // Construction capacity includes live metadata and the serialized module.
+    // Select it explicitly; only the complete module becomes an artifact.
+    compile_linked_aom_with_capacity(image, source, 3, CompilerRunConfig::from_environment().expect("compiler policy").producer_output_bytes as u64,
+        producer_source_size())
 }
 
 fn compile_linked_aom(
     image: &super::ankald::AnkaldLinkedImage, source: &[u8], profile: u64,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
-    compile_linked_aom_with_capacity(image, source, profile, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
-        DEVELOPMENT_COMPILER_SOURCE_SIZE)
+    compile_linked_aom_with_capacity(image, source, profile, development_compiler_output_size(),
+        application_source_size())
 }
 
 fn compile_linked_aom_with_capacity(
@@ -339,7 +337,7 @@ pub(crate) fn compile_for_adapter(image: &super::ankald::AnkaldLinkedImage,
             || image.lit_start >= image.bytes.len() as u64)) {
         return Err(DevelopmentCompileError::InvalidOutputGeometry);
     }
-    run_compiler(&image.bytes, false, source, DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+    run_compiler(&image.bytes, false, source, development_compiler_output_size(),
         Some(image), 2, true)?.adapter.ok_or(DevelopmentCompileError::AdapterStateChanged)
 }
 
@@ -353,7 +351,7 @@ fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
 /// Explicit per-invocation reservation. No retry or silent capacity increase.
 pub fn compile_c_with_bootstrap_tables(compiler_image: &[u8], source: &[u8],
     tables: BootstrapTables) -> Result<CompiledCImage,DevelopmentCompileError> {
-    run_compiler_with_tables(compiler_image,false,source,DEVELOPMENT_COMPILER_OUTPUT_SIZE,
+    run_compiler_with_tables(compiler_image,false,source,development_compiler_output_size(),
         None,0,false,tables).map(|r|r.image)
 }
 
@@ -362,11 +360,13 @@ fn run_compiler_with_tables(compiler_image: &[u8], seed_at_zero: bool, source: &
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables)
     -> Result<CompilerRun, DevelopmentCompileError> {
     run_compiler_with_source_limit(compiler_image, seed_at_zero, source, output_limit,
-        linked, compiler_profile, strict_adapter, tables, DEVELOPMENT_COMPILER_SOURCE_SIZE)
+        linked, compiler_profile, strict_adapter, tables,
+        if seed_at_zero || compiler_profile==1 {CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?.bootstrap_source_bytes as u64}
+        else if compiler_profile==3 {producer_source_size()} else {application_source_size()})
 }
 
-// Only the trusted ABI-2 construction entry selects the larger input limit.
-// The ordinary application transport and immutable adapter profile stay fixed.
+// Every invocation selects one source role from the complete compiler policy.
+// Producer construction and ordinary applications retain distinct semantics.
 fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables, source_limit: u64)
@@ -390,7 +390,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     if compiler_image.is_empty() {
         return Err(DevelopmentCompileError::EmptyCompilerImage);
     }
-    if compiler_image.len() > BOOTSTRAP_COMPILER_OUTPUT_SIZE as usize {
+    if compiler_image.len() > config.bootstrap_output_bytes {
         return Err(DevelopmentCompileError::CompilerImageTooLarge);
     }
     if seed_at_zero {
@@ -400,11 +400,12 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
             return Err(DevelopmentCompileError::InvalidRunConfig(
                 "CC_A source limit differs from selected bootstrap_source_bytes".into()));
         }
-    } else if !matches!(source_limit, DEVELOPMENT_COMPILER_SOURCE_SIZE | BOOTSTRAP_PRODUCER_SOURCE_SIZE) {
+    } else if source_limit != (if compiler_profile==3 {config.producer_source_bytes} else if compiler_profile==1 {config.bootstrap_source_bytes} else {config.application_source_bytes}) as u64 {
         return Err(DevelopmentCompileError::SourceTooLarge);
     }
-    if source.len().saturating_add(8) > source_limit as usize
-        || (strict_adapter && source_limit != DEVELOPMENT_COMPILER_SOURCE_SIZE)
+    config.source_policy().validate().map_err(DevelopmentCompileError::InvalidRunConfig)?;
+    if source.len().checked_add(8).is_none_or(|n| n > source_limit as usize)
+        || (strict_adapter && source_limit != config.application_source_bytes as u64)
     {
         return Err(DevelopmentCompileError::SourceTooLarge);
     }
@@ -418,6 +419,8 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     let layout = compiler_virtual_layout_with_tables(compiler_image.len(), seed_at_zero, output_limit,source_size,tables)?;
 
     let mut fabric = Fabric::new(DEVELOPMENT_COMPILER_RAM);
+    fabric.compiler_source_policy = config.source_policy();
+    fabric.compiler_run_config = config;
     let mut placement = PhysicalPlacementManager::new(
         DEVELOPMENT_PM_BASE,
         DEVELOPMENT_PM_SIZE,
@@ -483,7 +486,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     // Bind immutable configuration before launch. It is not mapped into the
     // compiler; mutable workspace controls are checked against this profile.
     let profile_key = if strict_adapter {
-        let bytes = super::compiler_adapter::profile_bytes_for_policy(fabric.structure_limits);
+        let bytes = super::compiler_adapter::profile_bytes_for_policy(fabric.structure_limits, fabric.compiler_source_policy, fabric.compiler_run_config);
         let object = allocate_placed(&mut fabric, &mut placement, "rebuild-profile", bytes.len() as u64)?;
         if !fabric.zero_object_extent(object) || !fabric.initialize_object(object, 0, &bytes)
             || !fabric.seal_object(object) {
@@ -779,7 +782,8 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     // Protected AOM emission uses the downward frontier for private compiler
     // metadata scratch. Its complete serialized output is [0, out_pos),
     // including the manifest and symbol tables; scratch is not artifact bytes.
-    let lit_start = if compiler_profile == 2 || raw_lit_pos == output_limit {
+    let is_aom=out_pos>=112 && kernel.fabric.read_physical(output_phys,8)==b"ANKAOM1\0";
+    let lit_start = if is_aom || compiler_profile >= 2 || raw_lit_pos == output_limit {
         0
     } else {
         if raw_lit_pos < out_pos {
@@ -958,8 +962,8 @@ mod virtual_layout_tests {
             code_size: bytes.len() as u64, bytes, lit_start: 0, entry: 0, process_slots_observed: 1,
         };
         let run = |limit| run_compiler_with_config(&image.bytes, false, b"probe",
-            DEVELOPMENT_COMPILER_OUTPUT_SIZE, Some(&image), 2, false, BootstrapTables::compiler(),
-            DEVELOPMENT_COMPILER_SOURCE_SIZE,
+            development_compiler_output_size(), Some(&image), 2, false, BootstrapTables::compiler(),
+            application_source_size(),
             CompilerRunConfig { quantum: 7, compile_dispatches: limit, link_dispatches: 1,
                 ..CompilerRunConfig::default() });
         match run(3) {
@@ -1023,14 +1027,14 @@ mod virtual_layout_tests {
 
     #[test]
     fn tc134_producer_input_limit_preserves_application_admission() {
-        let source = vec![b' '; DEVELOPMENT_COMPILER_SOURCE_SIZE as usize];
+        let source = vec![b' '; application_source_size() as usize];
         for strict in [false, true] {
             assert!(matches!(run_compiler(&[0; 8], false, &source,
-                DEVELOPMENT_COMPILER_OUTPUT_SIZE, None, 2, strict),
+                development_compiler_output_size(), None, 2, strict),
                 Err(DevelopmentCompileError::SourceTooLarge)));
         }
         assert!(super::super::compiler_adapter::producer::SOURCE.len() + 8
-            <= BOOTSTRAP_PRODUCER_SOURCE_SIZE as usize);
+            <= producer_source_size() as usize);
     }
 
     #[test]
@@ -1040,14 +1044,14 @@ mod virtual_layout_tests {
         let ccb = bootstrap_extended_ccb().expect("CC_B construction");
         let seed = compile_c_with_extended_ccb(&ccb, source).expect("CC_B builds Stage-3");
         assert!(matches!(compile_c_with_geometry(&seed.bytes, false, source,
-            DEVELOPMENT_COMPILER_OUTPUT_SIZE, None, 1),
+            OUTPUT_SIZE as u64, None, 1),
             Err(DevelopmentCompileError::CompilerRejected(8))),
             "an exhausted output must reject without faulting on read-only source");
         let authority = super::super::dev_runner::DeveloperExecutionAuthority::provision();
         let module = compile_bootstrap_aom_stage3(&seed.bytes, source, &authority)
             .expect("the explicit construction reservation fits exact self-source");
-        assert!(module.bytes.len() > DEVELOPMENT_COMPILER_OUTPUT_SIZE as usize);
-        assert!(module.bytes.len() <= BOOTSTRAP_COMPILER_OUTPUT_SIZE as usize);
+        assert!(module.bytes.len() > OUTPUT_SIZE as usize);
+        assert!(module.bytes.len() <= bootstrap_compiler_output_size() as usize);
         assert_eq!(module.process_slots_observed, 2);
     }
 
@@ -1060,7 +1064,7 @@ mod virtual_layout_tests {
         let call_at = asm.to_bytes().len();
         asm.call(0); asm.movi(R0, 0); asm.ret();
         let length = asm.to_bytes().len();
-        let layout = compiler_virtual_layout(length, false, DEVELOPMENT_COMPILER_OUTPUT_SIZE).unwrap();
+        let layout = compiler_virtual_layout(length, false, development_compiler_output_size()).unwrap();
         let target = LAYOUT_OUT as i64 - layout.child_code as i64 - call_at as i64;
         let mut call = Asm64::new(); call.call((target / 4) as i32);
         asm.words_mut()[call_at / 4] = call.words_mut()[0];
@@ -1160,7 +1164,7 @@ mod virtual_layout_tests {
 
     #[test]
     fn extended_bootstrap_layout_separates_output_code_stack_and_trap() {
-        let size = DEVELOPMENT_COMPILER_OUTPUT_SIZE;
+        let size = development_compiler_output_size();
         let layout = compiler_virtual_layout(114_688, false, size).unwrap();
         let output_end = LAYOUT_OUT as u64 + size;
         assert!(output_end <= layout.parent_code);
@@ -1172,16 +1176,16 @@ mod virtual_layout_tests {
     }
     #[test]
     fn enlarged_exact_source_is_disjoint_from_compiler_and_output() {
-        let layout=compiler_virtual_layout_with_source(180_000,false,DEVELOPMENT_COMPILER_OUTPUT_SIZE,DEVELOPMENT_COMPILER_SOURCE_SIZE).unwrap();
-        assert!(layout.source_base>=LAYOUT_OUT as u64+DEVELOPMENT_COMPILER_OUTPUT_SIZE);
-        assert!(layout.source_base+DEVELOPMENT_COMPILER_SOURCE_SIZE<=layout.parent_code);
-        assert!(layout.source_base+DEVELOPMENT_COMPILER_SOURCE_SIZE<=layout.child_code);
+        let layout=compiler_virtual_layout_with_source(180_000,false,development_compiler_output_size(),application_source_size()).unwrap();
+        assert!(layout.source_base>=LAYOUT_OUT as u64+development_compiler_output_size());
+        assert!(layout.source_base+application_source_size()<=layout.parent_code);
+        assert!(layout.source_base+application_source_size()<=layout.child_code);
     }
     #[test]
     fn seed_layout_keeps_absolute_code_below_source_and_stack_above_output() {
-        let layout = compiler_virtual_layout(0x6000, true, DEVELOPMENT_COMPILER_OUTPUT_SIZE).unwrap();
+        let layout = compiler_virtual_layout(0x6000, true, development_compiler_output_size()).unwrap();
         assert_eq!(layout.child_code, 0);
-        assert!(layout.child_stack >= LAYOUT_OUT as u64 + DEVELOPMENT_COMPILER_OUTPUT_SIZE);
+        assert!(layout.child_stack >= LAYOUT_OUT as u64 + development_compiler_output_size());
         assert!(compiler_virtual_layout(LAYOUT_SRC as usize + 1, true, OUTPUT_SIZE as u64).is_err());
     }
 }

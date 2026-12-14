@@ -16,6 +16,7 @@ use super::isa::*;
 use super::state::*;
 use std::sync::atomic::{AtomicU64, Ordering};
 mod heap;
+mod integers;
 mod strings;
 mod structures;
 pub(crate) use heap::HeapEventPermit;
@@ -1055,7 +1056,7 @@ impl Anka64Core {
         // 3. Execute (semantic dispatch)
         let mut next_pc = self.pc + 4;
 
-        if self.pointer_frames.is_some() && matches!(insn.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::Xchg) {
+        if self.pointer_frames.is_some() && matches!(insn.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::LoadHalf|Sem::StoreHalf|Sem::Xchg) {
             return self.pointer_fault(PointerMachineError::ContextMode);
         }
         match insn.desc.semantics {
@@ -1098,7 +1099,7 @@ impl Anka64Core {
             // Checked arithmetic snapshots both sources before committing rd.
             // Raw instruction authors cannot treat either lane of a tagged pair
             // as an integer operand. Failure preserves words, kinds, flags and PC.
-            Sem::CheckedDiv | Sem::CheckedRem => {
+            Sem::CheckedDiv | Sem::CheckedRem | Sem::CheckedInteger(_) => {
                 let tagged = [insn.rs1,insn.rs2].into_iter()
                     .any(|reg|reg<12 && self.pointer_pairs[reg as usize/2].is_some());
                 let result = if tagged {
@@ -1106,7 +1107,9 @@ impl Anka64Core {
                 } else {
                     let a=self.r[insn.rs1 as usize] as i64;
                     let b=self.r[insn.rs2 as usize] as i64;
-                    if b==0 { Err(FaultReason::DivideByZero) }
+                    if let Sem::CheckedInteger(op) = insn.desc.semantics {
+                        Self::checked_integer(op,a as u64,b as u64)
+                    } else if b==0 { Err(FaultReason::DivideByZero) }
                     else {
                         let value=if insn.desc.semantics==Sem::CheckedDiv {a.checked_div(b)}
                             else {a.checked_rem(b)};
@@ -1154,6 +1157,18 @@ impl Anka64Core {
                 match self.fabric_write(fabric, addr, Width::Double, data) {
                     Ok(()) => {}
                     Err(fault) => return StepResult::Fault(fault),
+                }
+            }
+            Sem::LoadHalf | Sem::StoreHalf => {
+                let address=self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64);
+                if insn.desc.semantics==Sem::LoadHalf {
+                    match self.fabric_read(fabric,address,Width::Half,AccessKind::Read) {
+                        Ok(bytes)=>self.write_register(insn.rd as usize,u16::from_le_bytes([bytes[0],bytes[1]]) as u64),
+                        Err(fault)=>return StepResult::Fault(fault),
+                    }
+                } else if let Err(fault)=self.fabric_write(fabric,address,Width::Half,
+                    (self.r[insn.rd as usize] as u16).to_le_bytes().to_vec()) {
+                    return StepResult::Fault(fault);
                 }
             }
             Sem::LoadByte | Sem::StoreByte => {
@@ -1568,6 +1583,7 @@ impl Anka64Core {
 #[cfg(test)]
 mod tests {
     mod division_remainder;
+    mod integers;
     mod strings;
     mod structures;
     use super::*;
@@ -2423,7 +2439,7 @@ mod tests {
         assert_eq!(core.r[R0 as usize], 1, "trap handler should have set R0=1");
         assert_eq!(core.r[R3 as usize], 99, "code after eret should have run");
         assert_eq!(core.privilege, Privilege::User, "eret should restore user mode");
-        eprintln!("P6: trap handler ran (R0={}), returned to user (R3={})", 
+        eprintln!("P6: trap handler ran (R0={}), returned to user (R3={})",
             core.r[R0 as usize], core.r[R3 as usize]);
     }
 

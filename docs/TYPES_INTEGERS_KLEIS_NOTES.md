@@ -1,5 +1,14 @@
 # Kleis: nested-match binding correctness discrepancy
 
+**Corrected build verified, 2026-12-13.** SHA-256
+`6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3`
+produces one true pass and one explicit false disproof for both files (exit 1).
+The complete TC137 gate also passes: 338 positive/338 hostile and 61 runner tests.
+See [regression output](TYPES_INTEGERS_KLEIS_REGRESSION.log) and
+[current gate output](TYPES_INTEGERS_KLEIS_CURRENT.log). The original failure below
+is retained as historical diagnostic evidence, not the status of the new build.
+
+
 Recorded 2026-12-13 while verifying Anka TC137. This is a separate Kleis issue,
 not an Anka compiler implementation failure. The standalone download is
 `kleis-tc137-match-binding-reproducer.zip`. It contains the original example,

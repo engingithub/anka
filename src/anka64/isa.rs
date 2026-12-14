@@ -113,7 +113,7 @@ impl DecodedInsn {
         let pair=|v:u8| v<=10 && v%2==0;
         let func=self.raw & 0x3fff;
         match self.desc.semantics {
-            Sem::CheckedDiv | Sem::CheckedRem => func != 0,
+            Sem::CheckedDiv | Sem::CheckedRem | Sem::CheckedInteger(_) => func != 0,
             Sem::PointerMove => !pair(self.rd)||!pair(self.rs1)||self.rs2!=0||func!=0,
             Sem::PointerAdd => !pair(self.rd)||!pair(self.rs1)||self.rs2>12||func!=0,
             Sem::PointerLoad|Sem::PointerStore => !pair(self.rd)||!pair(self.rs1),
@@ -331,6 +331,16 @@ impl Asm64 {
         assert!(rd<16 && a<16 && b<16);self.emit_r_named("rem",rd,a,b);
     }
 
+    pub fn udiv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("udiv",rd,a,b); }
+    pub fn urem(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("urem",rd,a,b); }
+    pub fn addv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("addv",rd,a,b); }
+    pub fn subv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("subv",rd,a,b); }
+    pub fn mulv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("mulv",rd,a,b); }
+    pub fn shlv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("shlv",rd,a,b); }
+    pub fn lslv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("lslv",rd,a,b); }
+    pub fn asrv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("asrv",rd,a,b); }
+    pub fn lsrv(&mut self, rd:u8, a:u8, b:u8) { assert!(rd<16 && a<16 && b<16);self.emit_r_named("lsrv",rd,a,b); }
+
     // I-format
     pub fn addi(&mut self, rd: u8, a: u8, i: i32) { self.emit_i_named("addi", rd, a, i); }
     pub fn subi(&mut self, rd: u8, a: u8, i: i32) { self.emit_i_named("subi", rd, a, i); }
@@ -338,6 +348,8 @@ impl Asm64 {
     pub fn movi(&mut self, rd: u8, i: i32)         { self.emit_i_named("movi", rd, 0, i); }
 
     // Memory
+    pub fn ldh(&mut self, rd:u8, base:u8, disp:i32) { self.emit_i_named("ldh",rd,base,disp); }
+    pub fn sth(&mut self, rd:u8, base:u8, disp:i32) { self.emit_i_named("sth",rd,base,disp); }
     pub fn ld(&mut self, rd: u8, base: u8, disp: i32) { self.emit_i_named("ld", rd, base, disp); }
     pub fn ldb(&mut self, rd: u8, base: u8, disp: i32) { self.emit_i_named("ldb", rd, base, disp); }
     pub fn stb(&mut self, src: u8, base: u8, disp: i32) { self.emit_i_named("stb", src, base, disp); }

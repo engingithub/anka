@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """TC125 native diagnostics of both real C sources; not VM/Fabric acceptance."""
+import ast
+import re
+from pathlib import Path
 import unittest
+from anka_preprocessing_native import Engine
 import test_anka110_short_circuit as logic
 from test_anka110_subscript import AbiCompiler, code_of
 
@@ -10,6 +14,7 @@ class UnaryMinusChecks(unittest.TestCase):
         logic.NativeLogic.setUpClass();cls.addClassCleanup(logic.NativeLogic.doClassCleanups)
         cls.stage=logic.NativeLogic('test_truth_tables_precedence_and_normalization')
         cls.abi=AbiCompiler();cls.addClassCleanup(cls.abi.close)
+        cls.preprocessor=Engine();cls.addClassCleanup(cls.preprocessor.close)
 
     def compile(self,source,profile,capacity=1048576):
         if profile=='abi2':
@@ -29,7 +34,7 @@ class UnaryMinusChecks(unittest.TestCase):
         for expr,want in [('-7',-7),('-0',0),('- -7',7),('-(-7)',7),
                           ('3*-4+5',-7),('-3*4+5',-7),('3- -4',7),
                           ('-(3+4)*2',-14),('-3<0',1),('-3==0-3',1),
-                          ('-1&&2',1),('0||-1',1),('-1<<2',-4)]:
+                          ('-1&&2',1),('0||-1',1),('-(1<<2)',-4)]:
             self.check('int main(){return '+expr+';}',want)
         self.check('int main(){int x=7;int y=-x;return -y;}',7)
 
@@ -37,13 +42,32 @@ class UnaryMinusChecks(unittest.TestCase):
         self.check('int main(){char x=255;return -x;}',-255)
         self.check('int main(){char x=7;return -x+10;}',3)
 
-    def test_current_word_subtraction_boundaries(self):
+    def test_checked_signed_negation_boundaries(self):
         for expr,want in [('-9223372036854775807',-9223372036854775807),
-                          ('-(-9223372036854775807-1)',-9223372036854775808),
+                          ('-9223372036854775807-1',-9223372036854775808),
                           ('-(-9223372036854775807)',9223372036854775807)]:
             self.check('int main(){return '+expr+';}',want)
-        # This documents the existing Anka SUB extension at signed minimum,
-        # not a defined ISO signed-overflow result.
+        for expr in ('-(-9223372036854775807-1)', '-1<<2'):
+            for profile in ('raw','protected','abi2'):
+                error,code=self.compile('int main(){return '+expr+';}',profile)
+                self.assertEqual(error,33,(profile,expr));self.assertEqual(code,b'')
+
+    def test_guest_arithmetic_fault_skips_and_unsigned_wrap(self):
+        text=(Path(__file__).resolve().parents[1]/'src/anka64/userspace_rebuild/unary_minus_tests.rs').read_text()
+        block=text.split('pub(crate) const ARITHMETIC_CASES:',1)[1].split('\n];',1)[0]
+        cases=re.findall(r'\((b"(?:[^"\\]|\\.)*"),ProcessResult::(ProtectionFault|Exited\(\d+\))\)',block)
+        self.assertEqual(len(cases),5)
+        for literal,want in cases:
+            source=ast.literal_eval(literal)
+            result=self.preprocessor.run(source)
+            self.assertEqual(result.status,0,result);self.assertEqual(result.output,source)
+            for profile in ('raw','protected','abi2'):
+                error,code=self.compile(source,profile)
+                self.assertEqual(error,0,(profile,source))
+                if profile=='raw':
+                    if want=='ProtectionFault':
+                        with self.assertRaises(logic.ArithmeticFault):logic.execute(code)
+                    else:self.assertEqual(logic.execute(code),int(want[7:-1]),source)
 
     def test_postfix_dereference_and_written_operand_runs_once(self):
         self.check('int next(int *p);int main(){int n=4;int x=-next(&n);return x+n;}int next(int *p){*p=*p+1;return *p;}',0)
@@ -89,16 +113,20 @@ class UnaryMinusChecks(unittest.TestCase):
                 self.assertEqual(self.compile(source,profile)[0],0,(profile,source))
 
     def test_exact_guest_fixtures_compile_and_reject(self):
-        from pathlib import Path
-        import re
         text=(Path(__file__).resolve().parents[1]/'src/anka64/userspace_rebuild/unary_minus_tests.rs').read_text()
         probe=re.search(r'PROBE:.*?br#"(.*?)"#;',text,re.S)[1]
-        cases=re.findall(r'\(b"(.*?)",ProcessResult::',text)
+        block=text.split('pub(crate) const PROTECTED_CASES:',1)[1].split('\n];',1)[0]
+        cases=[ast.literal_eval(s) for s in re.findall(r'\((b"(?:[^"\\]|\\.)*"),ProcessResult::',block)]
         invalid=re.search(r'INVALID:.*?= &\[(.*?)\n\];',text,re.S)[1]
-        invalid=re.findall(r'b"(.*?)"',invalid)
-        self.assertEqual(len(cases),6);self.assertEqual(len(invalid),9)
+        invalid=[ast.literal_eval(s) for s in re.findall(r'b"(?:[^"\\]|\\.)*"',invalid)]
+        self.assertEqual(len(cases),6);self.assertEqual(len(invalid),10)
+        for source in [probe.encode()]+cases+invalid:
+            result=self.preprocessor.run(source)
+            self.assertEqual(result.status,0,result)
+            comment=b'/* distinct unary tokens */'
+            self.assertEqual(result.output,source.replace(comment,b' '*len(comment)))
+        self.check(probe,0)
         for profile in ('raw','protected','abi2'):
-            self.assertEqual(self.compile(probe,profile)[0],0,profile)
             for source in invalid:self.assertNotEqual(self.compile(source,profile)[0],0,(profile,source))
             if profile!='raw':
                 for source in cases:self.assertEqual(self.compile(source,profile)[0],0,(profile,source))

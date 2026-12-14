@@ -1,5 +1,11 @@
 # /bin
 
+`types_probe.c` exercises TC137 integer widths/conversions, qualifiers, enums and
+aggregate declarations. [Native evidence and passed local Rust acceptance](../../docs/TYPES_INTEGERS_RUNTIME.md)
+record successful compile/link diagnostics, dedicated protected guest execution,
+and focused reruns closing all six reported library regressions.
+
+
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](../../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 TC135 adds `userspace/bin/structure_probe.c` as the complete local/nested structure,

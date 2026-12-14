@@ -1,0 +1,57 @@
+TC137 large-source entry correction: focused native verification
+2026-12-13 (America/Chicago). No Cargo, rustc or Rust tests run here.
+
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_unsupported_increment (__main__.Types.test_pointer_truth_and_unsupported_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.354s
+
+OK
+
+test_all_30_accepted_source_fixtures (__main__.Preprocessing.test_all_30_accepted_source_fixtures) ... ok
+test_argument_boundaries_variadic_and_empty_replacements (__main__.Preprocessing.test_argument_boundaries_variadic_and_empty_replacements) ... ok
+test_compatible_redefinition_and_protected_predefines (__main__.Preprocessing.test_compatible_redefinition_and_protected_predefines) ... ok
+test_each_resource_is_selected_and_exhaustion_has_no_output (__main__.Preprocessing.test_each_resource_is_selected_and_exhaustion_has_no_output) ... ok
+test_fixed_point_source_bytes_are_unchanged (__main__.Preprocessing.test_fixed_point_source_bytes_are_unchanged) ... ok
+test_function_rescan_crosses_replacement_boundary (__main__.Preprocessing.test_function_rescan_crosses_replacement_boundary) ... ok
+test_header_authority_distinguishes_requester_delimiter_and_exact_spelling (__main__.Preprocessing.test_header_authority_distinguishes_requester_delimiter_and_exact_spelling) ... ok
+test_inactive_groups_have_no_effects_but_balance (__main__.Preprocessing.test_inactive_groups_have_no_effects_but_balance) ... ok
+test_integer_precedence_signed_unsigned_and_checked_operations (__main__.Preprocessing.test_integer_precedence_signed_unsigned_and_checked_operations) ... ok
+test_larger_sources_names_and_include_depth_have_no_old_caps (__main__.Preprocessing.test_larger_sources_names_and_include_depth_have_no_old_caps) ... ok
+test_literals_are_single_tokens_before_macro_lookup (__main__.Preprocessing.test_literals_are_single_tokens_before_macro_lookup) ... ok
+test_nested_suppression_remains_on_argument_tokens_after_outer_return (__main__.Preprocessing.test_nested_suppression_remains_on_argument_tokens_after_outer_return) ... ok
+test_p107_heap_return_modules_are_complete_source_files (__main__.Preprocessing.test_p107_heap_return_modules_are_complete_source_files) ... ok
+test_phase_order_splices_comments_crlf_and_physical_diagnostics (__main__.Preprocessing.test_phase_order_splices_comments_crlf_and_physical_diagnostics) ... ok
+test_policy_invalidity_and_binding_duplicates_fail_before_copy (__main__.Preprocessing.test_policy_invalidity_and_binding_duplicates_fail_before_copy) ... ok
+test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers (__main__.Preprocessing.test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers) ... ok
+test_stringize_padding_escapes_and_pasting_only_original_operators (__main__.Preprocessing.test_stringize_padding_escapes_and_pasting_only_original_operators) ... ok
+test_tc137_conditional_integer_tokens_validate_bases_and_separators (__main__.Preprocessing.test_tc137_conditional_integer_tokens_validate_bases_and_separators) ... ok
+test_tc137_digit_separators_survive_tokens_macros_and_splices (__main__.Preprocessing.test_tc137_digit_separators_survive_tokens_macros_and_splices) ... ok
+test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes (__main__.Preprocessing.test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes) ... ok
+test_unsigned_division_boundaries_use_cpu_division (__main__.Preprocessing.test_unsigned_division_boundaries_use_cpu_division) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.239s
+
+OK
+
+Actual Rust fixture: 1048600 bytes. Native C engine with cumulative semantic work; no guest instruction measurement.
+attempt=1 capacity=65536 status=7 semantic_work=2162808 semantic_remaining=97837192 peak=9514336
+attempt=2 capacity=131072 status=7 semantic_work=2228344 semantic_remaining=95608848 peak=9514336
+attempt=3 capacity=262144 status=7 semantic_work=2359416 semantic_remaining=93249432 peak=9514336
+attempt=4 capacity=524288 status=7 semantic_work=2621560 semantic_remaining=90627872 peak=9514336
+attempt=5 capacity=1048576 status=7 semantic_work=3145848 semantic_remaining=87482024 peak=9514336
+attempt=6 capacity=2097152 status=0 semantic_work=3145880 semantic_remaining=84336144 peak=9514336
+Command-stub validation: all six acceptance modes run existing callable-entry coverage before guest preprocessing/fixed point. Failures in entry, preprocessing or Stage-3 stop subsequent commands. No Rust command was executed.

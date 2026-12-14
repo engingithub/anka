@@ -29,7 +29,7 @@ if((2|0&&4)!=1){return syscall(0,11,0,0);}
 if((0||1&0)!=0){return syscall(0,12,0,0);}
 if((0||2==2)!=1){return syscall(0,13,0,0);}
 if((1+2&&4*5)!=1){return syscall(0,14,0,0);}
-if((18446744073709551615&&1)!=1){return syscall(0,15,0,0);}
+if((18446744073709551615U&&1)!=1){return syscall(0,15,0,0);}
 if((*p&&1)!=1){return syscall(0,16,0,0);}
 if((p||0)!=1){return syscall(0,17,0,0);}
 if((0||0||9)!=1){return syscall(0,18,0,0);}

@@ -587,3 +587,34 @@ fn tc135_structures_real_service() {
         finish_service_test_realm(s,"TC135 structures");
     }
 }
+
+#[test]
+#[ignore="TC137 actual ABI-2 producer, type semantics and source beyond the former one-MiB limit"]
+fn tc137_types_real_service() {
+    use crate::anka64::userspace_rebuild::types_tests as types;
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    for cases in types::CASES.chunks(4) {
+        let mut s=RebuildService::new(&lineage,&exec).unwrap();
+        for (label,source,want) in cases {
+            eprintln!("TC137 ABI-2: {label}: compile and execute");
+            let handle=s.submit(&types::bundle(source),0x40000,WORK,&exec,&auth).unwrap();
+            let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
+            let linked=s.link(&[epoch],&exec,&auth).unwrap();
+            assert_eq!(&s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),want,"{label}");
+        }
+        finish_service_test_realm(s,"TC137 types");
+    }
+    let mut s=RebuildService::new(&lineage,&exec).unwrap();
+    let mut large=vec![b' ';1048577];large.extend_from_slice(b"int main(){return 42;}\n");
+    assert!(s.kernel.fabric.compiler_source_policy.service>=large.len() as u64+8);
+    eprintln!("TC137 ABI-2: source payload={} exceeds the old one-MiB transport",large.len());
+    let handle=s.submit(&types::bundle(&large),0x40000,WORK,&exec,&auth).unwrap();
+    let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
+    let linked=s.link(&[epoch],&exec,&auth).unwrap();
+    assert_eq!(s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),ProcessResult::Exited(42));
+    finish_service_test_realm(s,"TC137 large source");
+}

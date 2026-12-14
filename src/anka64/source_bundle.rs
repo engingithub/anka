@@ -422,6 +422,8 @@ fn run_ankapp_attempt(preprocessor_image:&[u8],bundle:&SourceBundle,capacity:u64
 fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capacity:u64,
     remaining:&mut u64,retryable:&mut bool,bounded:bool,semantic_remaining:&mut u64) -> Result<PreprocessedSource,AnkaPreprocessError> {
     #[cfg(test)]
+    let dispatch_before=*remaining;
+    #[cfg(test)]
     let mut debug = super::execution_debug::ExecutionDebug::new("preprocess")
         .map_err(AnkaPreprocessError::ExecutionDiagnostic)?;
     *retryable=false;
@@ -702,6 +704,10 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
         return Err(AnkaPreprocessError::InvalidResultGeometry);
     }
     *semantic_remaining-=semantic_used;
+    #[cfg(test)]
+    eprintln!("PP136 attempt: status={status} capacity={capacity} output={output_len} dispatched={} dispatch_remaining={} semantic_work={semantic_used} semantic_remaining={} workspace_peak={}",
+        dispatch_before-*remaining,*remaining,*semantic_remaining,
+        read_u64_physical(&kernel.fabric,result_phys,40));
     if exit_code != 0 || status != 0 {
         #[cfg(test)]
         eprintln!("PP136 rejected: status={status} exit={exit_code} member={} physical_offset={} work={} workspace_peak={} partial_bytes={output_len}",

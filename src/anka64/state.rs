@@ -438,6 +438,7 @@ pub enum FaultReason {
     /// Checked DIV/REM exceptions. No destination, kind, flags or PC write occurs.
     DivideByZero,
     ArithmeticOverflow,
+    ArithmeticShift,
     ArithmeticOperandKind,
     /// Declared transaction span does not match provided data length.
     ///
@@ -465,6 +466,7 @@ impl fmt::Display for FaultReason {
             Self::IllegalInstruction => write!(f, "IllegalInstruction"),
             Self::DivideByZero => write!(f, "DivideByZero"),
             Self::ArithmeticOverflow => write!(f, "ArithmeticOverflow"),
+            Self::ArithmeticShift => write!(f, "ArithmeticShift"),
             Self::ArithmeticOperandKind => write!(f, "ArithmeticOperandKind"),
             Self::LengthMismatch => write!(f, "LengthMismatch"),
             Self::InvalidSpan => write!(f, "InvalidSpan"),

@@ -1,0 +1,60 @@
+TC137 typed-linker fixture and regression-continuation verification
+
+Input source: Archive(20261214-014232).zip
+Input laptop log: test-output-anka110-tc137-large-source-entry-fix.txt.zip
+Extracted laptop transcript SHA256: b6e72a60d13adde01173166c01ac97a440a3b56acd64e5586eda3f698d7e6ccd
+
+The laptop passed dedicated guest preprocessing, complete Stage-3 and ABI-2 service acceptance.
+The subsequent full suite reported four typed-linker failures, then stopped at the silence watchdog.
+No Cargo, rustc or Rust tests were run in the delivery environment.
+
+Native check command: python3 scripts/test_anka110_main_entry.py
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (__main__.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (__main__.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (__main__.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (__main__.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.819s
+
+OK
+TC135 native producer link: aom=1181520 image=1079848 frames=141 memory_accesses=3567980
+
+Separate native wire diagnostic (not execution of the Rust serializer):
+Reconstructed the updated fixture with current schema constants, zero qualifier words and record strides.
+Compared against real C compiler outputs for Node consumer/provider declarations.
+The actual C linker accepted the valid pair; the following assertions also passed:
+consumer: current fixture wire matches actual C compiler trailer byte-for-byte (1832 bytes).
+provider: current fixture wire matches actual C compiler trailer byte-for-byte (1448 bytes).
+Old version-1 fixture rejected by actual C linker: status=2.
+tag conflict rejected by actual C linker: status=5.
+field conflict rejected by actual C linker: status=9.
+All four malformed count/field mutations rejected by the actual C linker.
+
+Watchdog command: python3 scripts/test_anka110_execution_debug.py
+14 tests passed in 3.761 seconds. Exit 0.
+
+Acceptance command validation: bash -n scripts/check-anka110-types-runtime.sh passed.
+Command stubs checked all eight valid modes, including the no-argument native-only mode.
+All Rust invocations include --nocapture and preserve an explicitly selected CARGO_TARGET_DIR.
+--resume-regressions runs native linker checks, watchdog checks, focused typed tests, then full library tests.
+It does not select --ignored or repeat either dedicated TC137 guest acceptance.
+Native/watchdog/focused typed failures each stop the continuation with their original exit code.
+Unknown mode rejects with exit 2 before invoking checks.
+The stub checks invoke no Cargo, rustc or Rust tests.
+
+SHA256 identities for this delivery:
+bbacc8f80bad33de6acac3db5e924dfc7b8c389a883aaaf6281015a3cc4799a2  src/anka64/ankald_tests/typed.rs
+b43df75fc632e704c2f4abf8f185b9e3daa22281a324448ef0e1e66dfa40af81  src/anka64/compiler_adapter/interfaces.rs
+872102baabed44dcceff2ed2de27abdf3a6d354be936eb85a7a8b36b9b462a10  userspace/system/compiler/ankacc2_stage3.c
+f8c49809ec4583daabc95bc949984ba8cffc3998684654e928e9949d7e8c3325  userspace/system/compiler/ankald.c
+4365b3710516de38b332f63afb8dc2676572bdd295e0c3e910fd2a56b95d9d13  scripts/check-anka110-types-runtime.sh
+
+Pending laptop verification: focused anka64::ankald_tests::typed:: group and full release-library suite.

@@ -105,7 +105,7 @@ fn aligned(value: u64, alignment: u64) -> bool {
 
 fn portable_public_type(type_tag: u64) -> bool {
     // Untrusted AOM tags must not control an unbounded subtraction loop.
-    matches!(type_tag % 1000, 1 | 2 | 3)
+    matches!(type_tag % 1000, 1 | 2 | 3 | 5..=14) && type_tag/1000<=63
 }
 
 fn checked_range(offset: u64, size: u64, total: u64) -> Result<std::ops::Range<usize>, AomError> {
@@ -194,7 +194,7 @@ impl AomModule {
         let interface = if version == AOM_TYPED_VERSION {
             let offset=usize::try_from(expected_total).map_err(|_|AomError::BadInterface)?;
             let trailer=bytes.get(offset..).ok_or(AomError::BadInterface)?;
-            if read_u64(trailer,24).map_err(|_|AomError::BadInterface)?==0 {return Err(AomError::BadInterface);}
+            if read_u64(trailer,32).map_err(|_|AomError::BadInterface)?==0 {return Err(AomError::BadInterface);}
             trailer
         } else { &[] };
         let public_type = |t:u64| portable_public_type(t)

@@ -37,10 +37,19 @@ fn read_all(k: &Kernel, epoch: u64, length: usize) -> Vec<u8> {
 #[test]
 fn c26_oversized_publication_exact_bytes_independent_capacities_and_read_only() {
     let bytes = large_aom();
-    // The legacy API still applies its own bound; no global cap was raised.
-    assert!(matches!(ValidatedPointerModule::from_aom(&bytes), Err(PointerModuleError::Capacity)));
+    // The convenience entry uses the selected application policy. Crossing
+    // this fixture's old 256-KiB threshold no longer implies policy refusal.
+    let application_limit=crate::anka64::dev_compiler::development_compiler_output_size();
+    let application=ValidatedPointerModule::from_aom(&bytes);
+    if bytes.len() as u64>application_limit {
+        assert!(matches!(application,Err(PointerModuleError::Capacity)));
+    } else {
+        assert!(application.is_ok());
+    }
+    // An explicitly insufficient policy still fails; exact capacity succeeds.
     assert!(matches!(ValidatedPointerModule::from_aom_with_limit(&bytes, bytes.len() as u64 - 1),
         Err(PointerModuleError::Capacity)));
+    assert!(ValidatedPointerModule::from_aom_with_limit(&bytes,bytes.len() as u64).is_ok());
     let mut k = large_machine(16 * 1024 * 1024);
     for (index, capacity) in [524288, 1048576].into_iter().enumerate() {
         let (mut a, inputs, _) = setup_bytes(&mut k, bytes.clone(), capacity);

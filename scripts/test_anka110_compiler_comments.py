@@ -19,7 +19,7 @@ COMPILER = ROOT / 'userspace/system/compiler'
 
 
 def function(text, name):
-    match = re.search(r'int ' + name + r'\([^;{}]*\)\{', text)
+    match = re.search(r'int ' + name + r'\([^;{}]*\)\s*\{', text)
     if match is None:
         raise AssertionError('missing C definition: ' + name)
     start = match.start()
@@ -183,11 +183,20 @@ word scan_cursor(void){return cursor;}
         for source in (b'/*/\n',b'/**\n',b'\0\n',b'"x\n',b"'x\n",b'"x\ny"\n',b'x',b'x\\\n'):
             self.assertEqual(self.preprocess(source)[0],9,source)
 
-    def test_bootstrap_source_stays_within_existing_function_profile(self):
+    def test_bootstrap_source_matches_selected_function_profile(self):
+        selected = os.environ.get('ANKA_COMPILER_RUN_CONFIG', str(ROOT / 'config/compiler-run.conf'))
+        self.assertTrue(selected, 'ANKA_COMPILER_RUN_CONFIG must name a policy file')
+        lines = Path(selected).read_text().splitlines()
+        limits = [line for line in lines if line.partition('=')[0] == 'bootstrap_functions']
+        self.assertEqual(len(limits), 1, 'selected policy must have exactly one bootstrap_functions key')
+        self.assertRegex(limits[0], r'\Abootstrap_functions=[0-9]+\Z')
+        limit = int(limits[0].split('=', 1)[1])
+        self.assertGreaterEqual(limit, 1)
+        self.assertLessEqual(limit, 4096)  # BT121 table encoding, not the selected budget.
         for name in ('ankacc2_stage3.c', 'ankacc2_abi2.c', 'ankapp.c'):
             text = (COMPILER / name).read_text()
             definitions = re.findall(r'^int\s+\**\w+\([^;{}]*\)\s*\{', text, re.M)
-            self.assertLessEqual(len(definitions), 128, name)
+            self.assertLessEqual(len(definitions), limit, f'{name}: selected policy {selected}')
             # Bootstrap CC_B requires braced else arms; source must not rely on
             # comment support to bootstrap the newly capable compiler itself.
             if name != 'ankacc2_abi2.c':

@@ -320,14 +320,21 @@ fn c27_capture_full_guest_pool_still_allows_charged_host_capture_and_preserves_p
 }
 
 pub(crate) fn typed_aom() -> Vec<u8> {
+    use crate::anka64::compiler_adapter::interfaces::{
+        TYPE_MAGIC,TYPE_VERSION,DECL_BYTES,FUNCTION_BYTES,
+    };
     fn word(v:&mut Vec<u8>,x:u64){v.extend(x.to_le_bytes());}
     fn name(v:&mut Vec<u8>,s:&str){let mut b=[0;64];b[..s.len()].copy_from_slice(s.as_bytes());v.extend(b);}
     let mut bytes=aom(true,1);let parsed=AomModule::parse(&bytes).unwrap();
-    let mut tail=b"ANKATY1\0".to_vec();for n in [1,0,1,2]{word(&mut tail,n);}
-    name(&mut tail,"Node");for _ in 0..6{word(&mut tail,0);}
+    let mut tail=TYPE_MAGIC.to_vec();for n in [TYPE_VERSION,0,1,2]{word(&mut tail,n);}
+    let declaration=tail.len();name(&mut tail,"Node");tail.resize(declaration+DECL_BYTES,0);
     for (name_text,binding,kind,depth,tag) in [("main",1,1,0,""),("help",2,4,1,"Node")] {
+        let function=tail.len();
         name(&mut tail,name_text);word(&mut tail,binding);word(&mut tail,0);
-        word(&mut tail,kind);word(&mut tail,depth);name(&mut tail,tag);tail.extend([0;320]);
+        word(&mut tail,kind);word(&mut tail,depth);name(&mut tail,tag);
+        // ATY1 v2 has two qualifier words in every type reference, followed
+        // here by four unused, zero-filled parameter references.
+        word(&mut tail,0);word(&mut tail,0);tail.resize(function+FUNCTION_BYTES,0);
     }
     let n=tail.len() as u64;tail[16..24].copy_from_slice(&n.to_le_bytes());
     let at=parsed.header.symbol_offset as usize+160+112;

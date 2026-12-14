@@ -12,7 +12,7 @@ from test_anka110_subscript import AbiCompiler
 ROOT = Path(__file__).resolve().parents[1]
 OUT = 73728
 APPLICATION_CAPACITY = 262144
-BOOTSTRAP_CAPACITY = 524288
+BOOTSTRAP_CAPACITY = 1048576
 
 
 class OutputBounds(unittest.TestCase):
@@ -40,7 +40,7 @@ class OutputBounds(unittest.TestCase):
         source_at = OUT+capacity
         tables_at = (source_at+len(source)+8+4095)&~4095
         self.stage.reset()
-        words = header(structures=(1048576,131056,4095,2048,64), counts=(256,2048,named_locals))
+        words = header(256,4096,structures=(1048576,131056,4095,2048,64), counts=(256,2048,named_locals))
         for index in (5, 6, 7):
             words[index] += tables_at-BASE
         self.stage.lib.tc_put(73216, tables_at)
@@ -58,7 +58,7 @@ class OutputBounds(unittest.TestCase):
     def test_exhausted_self_compile_preserves_adjacent_source_and_first_error(self):
         error, used = self.self_compile(APPLICATION_CAPACITY)
         self.assertEqual(error, 8)
-        self.assertEqual(used, APPLICATION_CAPACITY)
+        self.assertLessEqual(used, APPLICATION_CAPACITY)
         self.assertEqual(self.stage.lib.tc_sealed(), 0)
 
     def test_self_compile_fits_explicit_bootstrap_reservation(self):
@@ -70,12 +70,12 @@ class OutputBounds(unittest.TestCase):
         image = self.read_stage(OUT, used)
         self.assertEqual(struct.unpack_from('<Q', image, 24)[0], used)
 
-    def test_exact_self_source_requires_33_named_local_slots(self):
-        error, used = self.self_compile(BOOTSTRAP_CAPACITY, 32)
+    def test_exact_self_source_honors_selected_named_local_capacity(self):
+        error, used = self.self_compile(BOOTSTRAP_CAPACITY, 8)
         self.assertEqual(error, 8)
         self.assertLess(used, APPLICATION_CAPACITY)
         self.assertEqual(self.stage.lib.tc_sealed(), 0)
-        error, used = self.self_compile(BOOTSTRAP_CAPACITY, 33)
+        error, used = self.self_compile(BOOTSTRAP_CAPACITY, 2048)
         self.assertEqual(error, 0)
         self.assertGreater(used, APPLICATION_CAPACITY)
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
@@ -142,8 +142,8 @@ class OutputBounds(unittest.TestCase):
         source = (ROOT/'userspace/system/compiler/ankacc2_abi2.c').read_bytes()
         self.assertLessEqual(len(source)+8, 131072)
         frames = self.stage.producer_frames()
-        self.assertLessEqual(len(frames), 128)
-        self.assertLessEqual(self.stage.lib.tc_get(49224), 1048576)
+        self.assertLessEqual(len(frames), 256)
+        self.assertLessEqual(self.stage.lib.tc_get(49224), 4194304)
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
 
 

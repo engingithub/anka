@@ -184,7 +184,7 @@ fn c23_exact_five_region_directory_and_authentic_self_reference() {
             128,
             STRUCTURES_REQUEST_BYTES as u64,
             128,
-            2
+            3
         ]
     );
     let mut objects = std::collections::BTreeSet::new();
@@ -434,18 +434,35 @@ fn c23_second_load_cannot_replace_live_request_or_change_charges() {
 
 #[test]
 fn c23_empty_and_limit_source_preserve_exact_bytes_and_bound() {
-    for length in [0, SOURCE_LIMIT, SOURCE_LIMIT + 1] {
-        // Pay for the full current source bound plus workspace and request buffers.
-        let owner_limit=(SOURCE_LIMIT as u64).div_ceil(4096)*4096+1024*1024;
-        let mut k = super::super::tests::machine_with_owner_limit(owner_limit);
+    use crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory;
+    use crate::anka64::placement::page_ceil;
+    let source_limit=usize::try_from(
+        crate::anka64::compiler_run_config::CompilerSourcePolicy::selected().unwrap().service-8
+    ).unwrap();
+    // Reserve all five simultaneous regions, rounding each independently.
+    // A source-policy ceiling does not enlarge the test's placement pools.
+    let other_regions=[WorkspaceDirectory::compiler().capacity(),4096,STRUCTURES_REQUEST_BYTES as u64,128]
+        .into_iter().try_fold(0u64,|total,n|total.checked_add(page_ceil(n).unwrap())).unwrap();
+    let heap_bytes=page_ceil((source_limit as u64).max(8)).unwrap()
+        .checked_add(other_regions).unwrap();
+    for length in [0, source_limit-1, source_limit, source_limit+1] {
+        let mut k = super::super::tests::machine_with_capacity(heap_bytes);
         let key = client(&mut k, 10, 1, 4096);
+        let owner=k.compiler_owner(key).unwrap();
+        let before=k.fabric.scoped_pointers.total_reserved_bytes();
         let source = vec![0x5a; length];
         let result = k.load_compiler_request(key, budget(10, 4096, length as u64), &source);
-        if length > SOURCE_LIMIT {
-            assert!(result.is_err());
+        if length > source_limit {
+            assert!(matches!(result,Err(CompilerRuntimeError::Process)));
+            assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),before);
+            assert!(k.fabric.scoped_pointers.heap_account(owner).is_none());
+            assert_eq!(k.processes[key.slot].state,ProcessState::Running);
             continue;
         }
         let a = result.unwrap();
+        let expected=page_ceil((length as u64).max(8)).unwrap()+other_regions;
+        let account=k.fabric.scoped_pointers.heap_account(owner).unwrap();
+        assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),expected);
         let q = request(&k, key);
         let p = region(&mut k, &a, q, 0);
         if length == 0 {
@@ -462,6 +479,10 @@ fn c23_empty_and_limit_source_preserve_exact_bytes_and_bound() {
                     source[offset..(offset + 4096).min(length)]
                 );
             }
+            let padding=(8-length%8)%8;
+            if padding!=0 {
+                assert_eq!(bytes(&k,&a,at(&k,&a,p,length as u64),padding as u64),vec![0;padding]);
+            }
         }
     }
 }
@@ -472,12 +493,14 @@ fn c31_loader_installs_read_only_directory_and_charges_full_workspace() {
     let mut k=machine();let key=client(&mut k,10,1,4096);
     let directory=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
     let mut a=k.load_compiler_request_with_workspace(key,budget(10,4096,3),b"abc",directory).unwrap();
-    let q=request(&k,key);let image=bytes(&k,&a,q,1088);
+    let q=request(&k,key);let image=bytes(&k,&a,q,1152);
     let word=|i:usize|u64::from_le_bytes(image[i*8..i*8+8].try_into().unwrap());
-    assert_eq!((word(13),word(15),word(38),word(70)),(1088,2,directory.capacity(),1088));
+    assert_eq!((word(13),word(15),word(38),word(70)),(1152,3,directory.capacity(),1152));
     assert_eq!(&image[768..1024],directory.bytes().as_slice());
     assert_eq!((128..133).map(word).collect::<Vec<_>>(),k.fabric.structure_limits.compiler_words());
     assert_eq!(&image[1064..1088],&[0;24]);
+    assert_eq!((136..142).map(word).collect::<Vec<_>>(),k.fabric.compiler_source_policy.words());
+    assert_eq!(&image[1136..1152],&[0;16]);
     assert_eq!(a.workspace_directory,Some(directory));
     let table=k.fabric.scoped_pointers.add_heap_pointer(q,a.owner,768).unwrap();
     assert!(k.fabric.write_heap_bytes(a.owner,a.agent,table,&[1]).is_err());
@@ -528,14 +551,14 @@ fn c32_directory_source_crosses_old_limit_exactly_and_keeps_padding_zero() {
 
 #[test]
 fn c32_source_profile_denial_precedes_owner_admission_and_preserves_retry() {
-    use crate::anka64::compiler_adapter::resources::growth::workspace::{WorkspaceDirectory,DIRECTORY_SOURCE_LIMIT};
+    use crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory;
     let mut k=machine();let key=client(&mut k,10,1,4096);
     let d=WorkspaceDirectory::new([128,256,64,64,16,128,128],1<<20).unwrap();
     let large=vec![b' ';70001];let held=k.fabric.scoped_pointers.total_reserved_bytes();
-    assert!(k.load_compiler_request(key,budget(10,4096,(DIRECTORY_SOURCE_LIMIT+1)as u64),
-        &vec![0;DIRECTORY_SOURCE_LIMIT+1]).is_err());
-    assert!(k.load_compiler_request_with_workspace(key,budget(10,4096,(DIRECTORY_SOURCE_LIMIT+1)as u64),
-        &vec![0;DIRECTORY_SOURCE_LIMIT+1],d).is_err());
+    assert!(k.load_compiler_request(key,budget(10,4096,((k.fabric.compiler_source_policy.service as usize-8)+1)as u64),
+        &vec![0;(k.fabric.compiler_source_policy.service as usize-8)+1]).is_err());
+    assert!(k.load_compiler_request_with_workspace(key,budget(10,4096,((k.fabric.compiler_source_policy.service as usize-8)+1)as u64),
+        &vec![0;(k.fabric.compiler_source_policy.service as usize-8)+1],d).is_err());
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
     assert_eq!(k.processes[key.slot].state,ProcessState::Running);
     assert!(k.load_compiler_request_with_workspace(key,budget(10,4096,large.len()as u64),&large,d).is_ok());
