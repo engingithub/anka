@@ -711,9 +711,10 @@ code acquisition before certificate issuance and mTLS redemption afterward. One
 interactive login is used; the additional SSO authorization is noninteractive.
 Measure browser/session routing, HTTPS/JWKS/introspection and durable issuer work
 separately. Do not relax original deadlines or repeat logins as a latency workaround.
-No new Xcode capture, full Rust-suite run or speedup is claimed. New Rust and real
-Keycloak validation remain for the laptop; correctness tests are not performance
-measurements. Enrollment publication and hosted boot remain the bounded next work.
+No new Xcode capture or speedup is claimed. Later SU113 Rust/Keycloak acceptance
+and SU116/HB117 enrollment/public boot acceptance passed, as recorded below and
+in [the central index](docs/ACCEPTANCE.md#hb117-live-accepted). Those correctness
+results do not establish a boot-latency or performance measurement.
 
 
 ## Private setup continuation scope
@@ -730,7 +731,7 @@ measured separately against [the platform plan](SETUP.md#hosted-and-native-platf
 SU114 local-permit crypto/supervision adds no measured speedup. Its Python
 checks (253 across the laptop acceptance runs), 60 focused Rust tests and seven
 compiled CLI checks are correctness evidence, not benchmarks. The slice is merged;
-real enrollment/boot acceptance is distinct in the [central index](docs/ACCEPTANCE.md#su114-local-permit).
+real enrollment/boot acceptance is distinct in the [central index](docs/ACCEPTANCE.md#su115-local-permit).
 
 ## Current hosted boot integration
 

@@ -1,5 +1,12 @@
 # Anka64 userspace source tree
 
+**Current compiler checkpoint, 2026-12-13:** TC137 types, declarations, checked
+integer semantics and configurable compiler-source policy are merged. PP136
+preprocessing is also accepted and merged. Reuse these capabilities and the
+existing strings/structures/file tools; see [current scope](../docs/TYPES_INTEGERS_RUNTIME.md)
+and [nano gaps](../docs/NANO_GAPS.md). Broad userspace modernization still waits
+for the agreed capability checkpoint, including global/static storage.
+
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](../docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 TC135 adds `userspace/bin/structure_probe.c` as the complete local/nested structure,

@@ -5,7 +5,9 @@ is confirmed** by the supplied test log and developer report. The gate passed
 33 runner tests, 207 positive witnesses, 207 explicit hostile disproofs, 23 FS129
 Rust tests, 18 OF128 tests, 16 D110 tests and four real-binary subprocess checks.
 The full release library suite passed: **2,291 passed, zero failed, 24 ignored**.
-No merge is inferred. [Acceptance record](ACCEPTANCE.md#file-snapshots-runtime).
+That log alone did not establish a merge. The implementation is now verified
+in the inspected merged main revision; see [the current audit](STATUS_AUDIT_2026-12-13.md)
+and [original acceptance](ACCEPTANCE.md#file-snapshots-runtime).
 
 The new `ordinary_file::snapshots::Store` manages one ordinary byte file with
 configurable independent handles, admitted read operations and retained versions.
@@ -57,9 +59,11 @@ write ticket or implement a thread scheduler. An error after reservation poisons
 the store until explicit reopen/recovery. A lost reply never authorizes replay;
 `outcome` observes only the latest exact actor-bound request under current authority.
 
-These host Rust borrows are not a guest Fabric ABI. The future C binding must
-validate protected pointer metadata, plain-byte cell kinds, bounds, generations
-and custody across the service boundary. The demo's lab authority is not the
+These host Rust borrows are not themselves a guest Fabric ABI. GF130 now
+provides the [minimal protected C bridge](GUEST_FILE_RUNTIME.md), validating
+pointer metadata, plain-byte cells, bounds, generations and custody before
+transfer. Its one-open-handle synchronous envelope does not expose the full
+multi-handle/asynchronous host API. The demo's lab authority is not the
 production trust-anchor adapter.
 
 ## Configurable, immutable resource profile

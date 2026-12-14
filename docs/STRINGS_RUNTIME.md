@@ -301,7 +301,9 @@ the helper; Stage-3 emission also stops immediately after a diagnostic. The same
 exhausted self-compile now returns error 8 without changing the adjacent source
 or table header and without sealing an output image.
 
-Construction selects explicit bounds before execution:
+At this historical TC134 checkpoint, construction selected these bounds before
+execution. TC137 has since replaced these source/output selections with
+[configurable current policy](TYPES_INTEGERS_RUNTIME.md#resource-selection-through-the-complete-path):
 
 | Path | Source admission, including transport header | Output reservation / publication |
 |---|---|---|
@@ -797,5 +799,5 @@ bounded diagnostic service. Native addresses do not prove Fabric protection.
 
 Broad userspace modernization is deferred to the
 [documented capability checkpoint](STRINGS.md#userspace-modernization-checkpoint),
-with targeted adoption in new or already-changing programs. All this work stays
-in the one strings PR.
+with targeted adoption in new or already-changing programs. TC134 formalization,
+implementation and acceptance were completed in the one strings PR, #80.

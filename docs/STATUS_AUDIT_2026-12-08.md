@@ -1,5 +1,10 @@
 # Documentation status audit — 2026-12-08
 
+**Historical audit:** findings and test counts below describe that dated
+revision. The [2026-12-13 audit](STATUS_AUDIT_2026-12-13.md) supersedes its current-work
+labels after TC134–TC137 and PP136 acceptance and merge. Historical evidence is
+retained; an old “pending” label is not a present implementation claim.
+
 Reviewed all **39 Markdown documents** in `Archive(20261209-025257).zip`.
 The initial case-insensitive whole-word search found **324 matching lines** for
 `pending` or `unimplemented`. The review also checked nearby claims such as

@@ -193,11 +193,11 @@ the two foundation pairs. Both selectors are exclusive; the default sweep
 registers each actual pair once. The older foundation-only wrapper remains valid.
 No Rust builds/tests are run by this formal wrapper.
 
-The next work in the same PR is implementing the specified behavior in both
-guest compiler paths and the library, then running the retained Phase 7 tests,
-compiler/fixed-point tests, protected guests, resource/cleanup regressions and
-the laptop suite. No implementation acceptance or nano compilation is claimed
-by these formal checks.
+Both guest compiler paths and the library subsequently implemented this scope
+in the same PR. Retained regressions, fixed points, protected guests and the
+full laptop suite passed; TC134 merged through PR #80. See
+[runtime acceptance](STRINGS_RUNTIME.md). Those execution results are separate
+from the formal checks here; neither establishes full nano compilation.
 
 ## References
 

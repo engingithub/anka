@@ -1,17 +1,18 @@
 # Anka Project and Anka64 Architectural Principles
 
-**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) carry four source ceilings through construction, loading, custody and publication. Request profile 3 is 1152 bytes; ATY1 version 2 preserves integer identity and per-level qualifiers. Checked arithmetic instructions preserve architectural state on faults. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. Merge is not yet recorded.
+**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) carry four source ceilings through construction, loading, custody and publication. Request profile 3 is 1152 bytes; ATY1 version 2 preserves integer identity and per-level qualifiers. Checked arithmetic instructions preserve architectural state on faults. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
-**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
-follow-up are merged. Establish the configured nano build and blocker inventory,
-then complete required preprocessing/declarations, globals/static storage,
-callbacks/variadics and runtime/browser-terminal integration. Reuse accepted
-structures and file saving; completion requires guest-built interactive
+**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
+and TC137 types/integers are recorded and merged. The current audit accepts
+26/45 paired compiler probes; all 16 editor units stop at missing `dirent.h`.
+Complete real target headers, remaining declarations/operators, global/static
+storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
+accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-**Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
+**Accepted structures foundation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests, followed by 73/73 integration
@@ -41,7 +42,7 @@ The eighth run passes the full release library suite: **2,364 passed, zero faile
 accepted and merged. DR132 directory formal and focused runtime gates passed;
 its standalone merge was not recorded in that checkpoint. The later TC133
 full-suite result is recorded above. See the
-[current documentation audit](docs/STATUS_AUDIT_2026-12-08.md) and
+[current documentation audit](docs/STATUS_AUDIT_2026-12-13.md) and
 [DR132 results](docs/ACCEPTANCE.md#directories-runtime-accepted).
 
 
@@ -4589,22 +4590,26 @@ Four argument lanes and existing protected pair alignment remain unchanged.
 
 The parser/resolver borrow immutable bytes, allocate no graph, and consume a
 shared explicit traversal budget. Their backing must be charged and retained by
-the caller. Type compatibility grants no access or executable authority. Future
-guest emission/admission must bind exact evidence to module bytes, profile and
-current sealed dependencies before publication; a separately supplied matching
-sidecar is not sufficient. Runtime kind, rights, bounds, generation and lifetime
-checks remain independent. Current AOM v1 is unchanged and continues to reject
-unsupported struct-pointer interfaces until that integration is complete.
-
+the caller. Type compatibility grants no access or executable authority. The
+subsequent C4/TC135 integration binds exact type evidence to module bytes and
+sealed dependencies; TC137 now requires ATY1 version 2, including integer identity
+and qualifiers. Named public structure-pointer interfaces are supported within
+that validated subset. Anonymous exported structure identity remains a gap.
+Runtime kind, rights, bounds, generation and lifetime checks remain independent.
 
 C3.1 introduced an explicit workspace directory. The current protected ABI-2
-producer accepts only profile 2: a 1,088-byte read-only request with selected
-structures policy and eight canonical table descriptors, including a
-function-frame table coupled to the function count. The shared loader allocates and zeroes the described
-workspace. Guest CC2 consumes the directory, relocating its output pseudo-base
-with the workspace boundary. Publication binds the full directory into the
-sealed plan before execution. Obsolete profiles 0 and 1 are rejected; see the
-[current-request correction and pending acceptance](docs/COMPILER_REQUEST_CURRENT.md).
+producer accepts only TC137 profile 3: a 1,152-byte read-only request with
+structures policy, source/execution policy and eight canonical table descriptors,
+including a function-frame table coupled to the function count. The shared loader
+allocates and zeroes the described workspace. Guest CC2 consumes the directory,
+relocating its output pseudo-base with the workspace boundary. Publication binds
+the directory and selected policies into the sealed plan before execution.
+Obsolete profiles 0, 1 and 2 are rejected; see the
+[current request and historical migration](docs/COMPILER_REQUEST_CURRENT.md).
+
+The following C3.1/C3.2 measurements describe their original checkpoints. TC137
+supersedes the source ceilings with four configurable roles; see
+[current resource policy](docs/TYPES_INTEGERS_RUNTIME.md#resource-selection-through-the-complete-path).
 
 C3.1 is developer-accepted: seven fast tests, the affected 83-test bridge group,
 and the real guest workspace witness (762.05s). C3.2 extends directory-profile
@@ -4621,13 +4626,15 @@ The developer confirmed the expanded source-growth gate at 56 positive / 50
 hostile witnesses, the 87-test compiler bridge, and real C3.2 acceptance in
 110.74 seconds. The corrected >64-KiB scanner stage completed in 28.49 seconds
 with monotonic observed source-cursor progress; its prior run timed out at 900s.
-C3.2 is accepted. This does not account the isolated
-16-MiB preprocessor machine or external ingress buffers in the shared heap, and
-it does not establish hardware/DMA cleanup. C2's complete-accounting gap remains
-open. The private type encoding is widened by C3.4 below; ATY1 emission/guest linker integration,
-automatic table retry and C4 larger-image acceptance remain separate unfinished
-work. DN-71 records exact scope, accepted evidence and the next commands.
-Neither C3 nor C4 is closed by component validation alone.
+C3.2 was accepted at that checkpoint without accounting the isolated
+16-MiB preprocessor machine or external ingress buffers in the shared heap.
+Subsequent C2/C5 accounted transport and service work closed that scoped gap;
+see the later ordinary-service entries and [final Phase 10.8 evidence](DESIGN_NOTES.md#phase-108-final-evidence).
+That closure does not establish hardware/DMA cleanup or exact host allocator RSS.
+The private type encoding was widened by C3.4; ATY1 emission, guest linker
+integration, directory retry and C4 larger-image acceptance subsequently passed
+as recorded in the later closure entries and DN-71. TC135 and TC137 extend that
+accepted path. The original component checks alone did not close C3/C4.
 
 
 C3.3 adds forward tag registration and self/mutually recursive pointer declarations
@@ -7152,7 +7159,8 @@ views, bringing delivery to 536/536 checks. `memmove` copies plain bytes within
 existing storage; it cannot transport protected cells or relocate an object.
 Read/write rights are distinct, and a later fault retains completed writes.
 Source UTF-8 validation is separate from arbitrary decoded bytes. Runtime
-refinement, synchronization and guest acceptance remain in the same strings PR.
+refinement and guest acceptance were completed in the same strings PR, #80.
+This does not introduce concurrent whole-call atomicity or synchronization.
 
 
 ## TC134 runtime implementation checkpoint (2026-12-11)
@@ -7166,5 +7174,7 @@ parameters, preserving aligned pointer pairs. Three narrow byte/state services
 revalidate protected spans and perform byte accesses atomically with their checks.
 No string CPU opcode, object relocation or bytewise pointer copy was added.
 
-Native diagnostics pass. Rust and real guest acceptance are pending on the
-laptop. This checkpoint does not change the previously accepted TC133 result.
+Native diagnostics passed at this delivery checkpoint. Rust, both real string
+guest suites and the full release library subsequently passed; TC134 merged
+through PR #80. See [final runtime evidence](docs/STRINGS_RUNTIME.md). The
+earlier checkpoint itself did not change the previously accepted TC133 result.

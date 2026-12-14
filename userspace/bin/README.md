@@ -153,4 +153,5 @@ protected directory bridge, moves a subtree, rejects a cycle and nonempty rmdir,
 and tests enumeration and a retained read after unlink. `directories-demo cat|wc`
 runs the unchanged tools on the explicitly resolved `left/right/note` file.
 [DR132-R1 acceptance](../../docs/ACCEPTANCE.md#directories-runtime-accepted) passed on the laptop.
-No new full-library run or DR132 merge is established by that log.
+No new full-library run is established by that log. DR132 is now verified in
+merged main; see [the current documentation audit](../../docs/STATUS_AUDIT_2026-12-13.md).

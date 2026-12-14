@@ -17,18 +17,22 @@ Anka64 is being developed from the ground up. Obsolete internal compiler-request
 formats have no compatibility obligation. Update producers, consumers, formal
 contracts and fixtures together. Retain old-format bytes as rejection cases.
 
-The protected ABI-2 compiler accepts only request profile 2: **1,088 bytes**,
-including the workspace directory and selected structures policy. Profile 0
-(768 bytes), profile 1 (1,024 bytes), unknown profiles, missing policy and
-inconsistent lengths are refused. The numeric profile remains 2; it does not
-imply continued support for profiles 0 or 1. The embedded workspace-directory
-schema remains version 1; that is a separate schema, not request-profile support.
+The current protected ABI-2 compiler accepts only request profile 3:
+**1,152 bytes**, including the workspace directory, structures policy and TC137
+source/execution policy. Profiles 0, 1 and 2, unknown profiles, missing policy
+and inconsistent lengths are refused. The embedded workspace-directory schema
+remains version 1; it is independent of the request-profile version. See
+[TC137 resource selection](TYPES_INTEGERS_RUNTIME.md#resource-selection-through-the-complete-path).
+
+The correction and measurements below are the historical TC135 profile-2
+record. TC137 supersedes its wire geometry and source ceilings, while retaining
+the rule that only one current protected request format is accepted.
 
 The native compiler's bootstrap stages remain construction mechanisms. This
 decision removes obsolete protected request formats, not the stages required
 to build and self-host the compiler.
 
-## Failure and correction
+## Historical TC135 failure and correction
 
 The earlier laptop log reported **2,399 passed, one failed, 29 ignored**, in
 610.98 seconds. The failure was
@@ -59,7 +63,7 @@ The correction establishes one format throughout:
 - Retry plans retain their directory through job resume and producer publication.
   Source admission uses the existing current source bound in both entry paths.
 
-## Resource effects
+## Historical TC135 resource effects
 
 The initial workspace counts are the existing service selection:
 128/256/64/64/32/128/128, plus 128 companion frame records. They require 60,928
@@ -84,7 +88,7 @@ fixture allowance. Failure/refund and deliberate exhaustion checks remain.
   [the native log](COMPILER_REQUEST_CURRENT_NATIVE.log).
 - The revised shell runner passed syntax and stubbed command-order/failure-stop
   checks. No Rust compiler or Rust tests were invoked here.
-- The transport Kleis model now requires profile 2 unconditionally. Its 33
+- The TC135 transport Kleis model at this checkpoint requires profile 2 unconditionally. Its 33
   positive and 33 hostile witness names remain paired; the two former
   old-format acceptance cases now require rejection. The latest laptop log
   confirms all three integration pairs: 33/33 transport, 21/21 bootstrap and

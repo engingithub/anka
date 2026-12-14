@@ -1,5 +1,10 @@
 # Documentation status audit — 2026-12-06
 
+**Historical audit:** findings and test counts below describe that dated
+revision. The [2026-12-13 audit](STATUS_AUDIT_2026-12-13.md) supersedes its current-work
+labels after TC134–TC137 and PP136 acceptance and merge. Historical evidence is
+retained; an old “pending” label is not a present implementation claim.
+
 **Historical audit, with later follow-ups.** The current complete review is
 [STATUS_AUDIT_2026-12-08.md](STATUS_AUDIT_2026-12-08.md). Counts and findings below
 refer to their named checkpoints; current file/directory acceptance is recorded

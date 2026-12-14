@@ -1,5 +1,12 @@
 # TC135 concrete integration contracts
 
+**Proof-version note, 2026-12-13:** the TC135 transport pair below still models
+profile 2/1,088 bytes. It records the earlier accepted contract, not the current
+wire format. TC137's source-transport pair models policy/lineage equality across
+the path; current Rust/C validation requires profile 3/1,152 bytes. See
+[TC137 contracts](TYPES_INTEGERS.md) and [runtime evidence](TYPES_INTEGERS_RUNTIME.md).
+These distinct proof scopes must not be reported as a reproof of the new wire size.
+
 **TC137 format update, 2026-12-13:** the delivered request is now profile 3,
 1152 bytes, with the full source policy bound through loading and publication.
 ATY1 type evidence is version 2. [Current format and passed local acceptance](TYPES_INTEGERS_RUNTIME.md)
@@ -64,8 +71,8 @@ limits. It adds direct boundary tests and two shared nested-structure guest case
 The current-request correction passed 157 native tests, then full laptop
 acceptance: 2,400 library tests and all ten explicit guest tests, zero failures.
 [Final evidence](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance) includes the
-request/retry/publication checks and both 13-case TC135 paths. The revised
-transport pair requires profile 2; all 73 integration witnesses and 73 hostile
+request/retry/publication checks and both 13-case TC135 paths. At that TC135 checkpoint the revised
+transport pair required profile 2; all 73 integration witnesses and 73 hostile
 disproofs passed again. The following hash/log retain the original formal-delivery
 record and are not attributed to the later revised transport bytes.
 

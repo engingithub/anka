@@ -28,10 +28,14 @@ two runs. It is not a new single-run result of 2408 passing tests; the original
 The supplied P107 transcript is
 `test-output-anka110-preprocessing-p107-fixture-fix.txt`, SHA-256
 `fa8632daa294a57fb86abf47ea88aad3f035400aca739f6d5aed6016a34c8b0a`.
-It also records the new fixture preflight passing. The separate
-`pp136_guest_conformance` and `pp136_rebuild_integration` results are not in that
-transcript; check their existing `guest.log` and `integration.log` when recording
-full PP136 feature acceptance. A successful P107 run does not substitute for them.
+It also records the new fixture preflight passing. The separate PP136 results were subsequently supplied by the developer from
+`target/preprocessing-acceptance/guest.log` and `integration.log`: guest conformance
+passed in **23.57 seconds**, and rebuild integration passed in **187.20 seconds**,
+each with one test passed, zero failed and watchdog exit 0. Integration reports
+an unchanged fixed point, Stage-3 = 42, ABI-2 = 42 and denied-header refusal.
+These log tails establish the two dedicated results separately from P107;
+no full transcript hash is inferred. PP136 was merged through
+[PR #83](https://github.com/engingithub/anka/pull/83).
 
 A new native check reads both module literals directly from the Rust fixture,
 validates the exact source bundles, and confirms that removing either final
@@ -155,7 +159,7 @@ The selected values are frozen in the immutable bundle, not reread mid-job.
 TC137 increases the default instruction allowance for its one-MiB service-source
 witness, which needs six preprocessing attempts as the output reservation grows.
 The smaller laptop trace and native retry measurements motivating that selection
-are recorded in [TYPES_INTEGERS_RUNTIME.md](TYPES_INTEGERS_RUNTIME.md#large-source-launcher-correction-and-remaining-service-work).
+are recorded in [TYPES_INTEGERS_RUNTIME.md](TYPES_INTEGERS_RUNTIME.md#large-source-launcher-correction-and-service-budget-audit).
 The estimate is not guest acceptance. Explicit policy/environment selections
 still apply, and retries share their remaining fuel. Test diagnostics report
 per-attempt dispatched instructions, semantic work and peak arena use separately.

@@ -1,14 +1,15 @@
 # Design Notes
 
-**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) preserve the Anka integer/pointer representation while extending ranks, qualifiers, declaration scopes and checked evaluation. The complete producer exceeds its former one-MiB module bound, so the configured capacity is propagated through every downstream admission boundary. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. Merge is not yet recorded.
+**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) preserve the Anka integer/pointer representation while extending ranks, qualifiers, declaration scopes and checked evaluation. The complete producer exceeds its former one-MiB module bound, so the configured capacity is propagated through every downstream admission boundary. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
-**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
-follow-up are merged. Establish the configured nano build and blocker inventory,
-then complete required preprocessing/declarations, globals/static storage,
-callbacks/variadics and runtime/browser-terminal integration. Reuse accepted
-structures and file saving; completion requires guest-built interactive
+**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
+and TC137 types/integers are recorded and merged. The current audit accepts
+26/45 paired compiler probes; all 16 editor units stop at missing `dirent.h`.
+Complete real target headers, remaining declarations/operators, global/static
+storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
+accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
@@ -30,7 +31,7 @@ requires the structures-aware profile everywhere. Required self-hosting bootstra
 stages remain distinct from compatibility for old request formats. Earlier
 C3.1/C3.2 entries below record historical behavior, superseded by this decision.
 
-**Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
+**Accepted structures foundation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests, followed by 73/73 integration

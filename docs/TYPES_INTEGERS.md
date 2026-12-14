@@ -1,7 +1,7 @@
 # TC137: C types, declarations, integers and compiler source policy
 
 Status: dedicated guest acceptance passed; all six reported full-suite regressions
-passed focused reruns, 2026-12-13. Merge is not yet recorded.
+passed focused reruns, 2026-12-13. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 [Runtime scope, remaining declaration forms, current wire/configuration choices
 and test commands](TYPES_INTEGERS_RUNTIME.md) are authoritative for implementation.
 This document retains the approved semantic contracts and original preflight.

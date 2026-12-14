@@ -380,15 +380,15 @@ the existing `tc135_` filter. **No Rust build or test was run here.**
 
 The integration review produced the correction described in
 [STRUCTURES_INTEGRATION_IMPLEMENTATION.md](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
-Its direct Rust checks, complete library suite and retained guests must pass on
-the laptop. The closure script reuses the existing build cache, selected policy
+Its direct Rust checks, complete library suite and retained guests subsequently
+passed on the laptop; see [final acceptance](#final-laptop-acceptance). The closure script reuses the existing build cache, selected policy
 files and watchdog logs, and stops at the first failure.
 
 ```bash
 # Focused correction tests only:
 bash scripts/check-anka110-structures-closure.sh --focused
 
-# Complete outstanding acceptance, including the new cases:
+# Repeat complete acceptance, including the integration cases:
 bash scripts/check-anka110-structures-closure.sh --full
 ```
 
@@ -397,7 +397,9 @@ is inferred from that merge. Nano 9.3 has not been compiled.
 
 ## Earlier corrections retained
 
-The loader accepts and validates the 1,088-byte profile-2 request. Configured
-named-local storage reaches CC_B. Stage-3 source uses bootstrap-compatible
+TC135's loader accepted the 1,088-byte profile-2 request at that checkpoint.
+TC137 now accepts only profile 3/1,152 bytes; its configurable source/output
+policies also supersede the earlier one-MiB producer bound recorded above.
+Configured named-local storage still reaches CC_B. Stage-3 source uses bootstrap-compatible
 blocks and identifiers. The launcher uses the existing signed 22-bit CALL
 range rather than an erroneous 2 MiB ceiling. All these changes are retained.

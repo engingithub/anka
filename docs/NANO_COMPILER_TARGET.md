@@ -7,9 +7,11 @@
 [Anka configuration](NANO_TARGET_CONFIGURATION.md) and the [concrete gaps](NANO_GAPS.md)
 supersede speculative capability lists for this checkpoint. PP136 is merged.
 A partial diagnostic config advances all 16 editor units to missing `dirent.h`;
-45 paired native probes identify exact supported and rejected C forms. Scalar
-typedefs and simple named enums already work; nano's inline typedef forms,
-qualifiers and broader type model need extensions. Nano itself has not compiled.
+45 paired native probes identify exact supported and rejected C forms; 26 now
+pass in both compiler paths after TC137. Inline tagged typedef structures/enums,
+qualifiers, integer ranks/conversions and multiple local declarators are supported.
+General nested array declarators, array typedefs and anonymous exported structure
+identity remain gaps. Nano itself has not compiled.
 
 ## Decision and order
 
@@ -28,8 +30,9 @@ A reduced build can help isolate failures; it is not the final target.
 The directory prerequisite has passed Kleis and focused laptop runtime acceptance
 in [DR132-R1](DIRECTORIES_RUNTIME.md). TC135 and its integration/current-request
 follow-up are now merged. The [nano milestone roadmap](NANO_MILESTONE_ROADMAP.md)
-sets the current sequence and exit criteria; a configured nano build has not yet
-been established and nano has not been compiled.
+sets the current sequence and exit criteria. The pinned baseline and partial
+diagnostic target configuration are established; complete production configuration,
+target headers and a successful nano build are still missing.
 The previously proposed browser/HTTP terminal remains the interactive direction;
 no monitor/GPU rendering prerequisite is introduced by choosing nano.
 
@@ -38,9 +41,10 @@ no monitor/GPU rendering prerequisite is introduced by choosing nano.
 The [detailed roadmap](NANO_MILESTONE_ROADMAP.md#ordered-work-and-exit-evidence)
 records the agreed order:
 
-1. Pin the configured upstream build and attempt every selected translation unit;
-   retain a reproducible blocker ledger.
-2. Add required preprocessing and declarations, guided by actual nano source.
+1. Maintain the established pinned baseline and partial target audit; supply real
+   target headers and advance each translation unit's first-blocker record.
+2. Preserve accepted PP136 preprocessing and TC137 types/integers; complete
+   remaining declarations, expressions and control flow from actual nano source.
 3. Implement globals/static storage with per-instance initialization, linkage and
    protected lifetime. This is the next major protected-storage feature.
 4. Implement authenticated callbacks and typed variadic calls.
@@ -54,7 +58,7 @@ pipeline accounting are part of its design.
 
 ## Short list of C gaps
 
-Updated 2026-12-12 after TC135 integration merged. This is the current short working list, not an exhaustive
+Updated 2026-12-13 after PP136 and TC137 merged. This is the current short working list, not an exhaustive
 language audit or a claim that every form in a partial area is unsupported.
 
 | Area | Missing or incomplete work |
@@ -63,7 +67,7 @@ language audit or a claim that every form in a partial area is unsupported.
 | C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
 | Struct objects and aggregates | [TC135 implementation](STRUCTURES_RUNTIME.md) extends existing struct support with local/nested objects, initialization, typed assignment, protected member views and Stage-3 parity. TC135 and its integration follow-up passed complete acceptance and are merged. Fixed arrays of pointers/structures, nested/designated initialization and structure/array `sizeof` are supported. Aggregate arguments/results by value remain separate work. |
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
-| Types and expressions | Audit required widths/ranks/conversions, qualifiers, casts, declarators, block declarations and remaining operators against nano. Retain existing scalar/structure/array `sizeof` support; do not classify all forms as missing. |
+| Types and expressions | TC137 implements widths/ranks/conversions, qualifiers, integer casts, lexical block declarations, typedef/enum forms and integer tokens. General nested array declarators/array typedefs, anonymous exported structure identity, remaining operators and control flow are still open. Retain scalar/structure/array `sizeof` support. |
 | Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
 | Preprocessor | PP136 macros, conditionals, continuations and authorized header resolution are implemented and merged. Target config/header availability and gnulib-specific preprocessing requirements remain audit items; see the current target configuration. |
 

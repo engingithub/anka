@@ -2,15 +2,16 @@
 
 ## TC137 acceptance passed, 2026-12-13
 
-The [implementation and acceptance](TYPES_INTEGERS_RUNTIME.md) advance the isolated audit to 26/45 accepted paired probes and fix octal/suffix semantics. Dedicated guest checks passed, and all six reported library regressions passed focused reruns. The [refreshed audit](NANO_TARGET_AUDIT_RESULTS.md) still records missing `dirent.h` in all 16 source units. Incomplete declarator coverage, required headers, globals and callbacks remain on the roadmap. Merge is not yet recorded.
+The [implementation and acceptance](TYPES_INTEGERS_RUNTIME.md) advance the isolated audit to 26/45 accepted paired probes and fix octal/suffix semantics. Dedicated guest checks passed, and all six reported library regressions passed focused reruns. The [refreshed audit](NANO_TARGET_AUDIT_RESULTS.md) still records missing `dirent.h` in all 16 source units. Incomplete declarator coverage, required headers, globals and callbacks remain on the roadmap. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 Decision recorded 2026-12-12 after the developer confirmed the TC135 integration
 and current-request correction merged into `main`. The inspected main revision is
-`1c8bb092216e6f264cb2b8ad358ba21728242d33`. This document records the next sequence;
-it does not claim a configured nano build, new compiler support or new runtime
-acceptance.
+`1c8bb092216e6f264cb2b8ad358ba21728242d33` was the revision at that decision.
+The later baseline, PP136 and TC137 results above advance this roadmap; the
+[current audit](STATUS_AUDIT_2026-12-13.md) records the merged revision. Complete
+production configuration and successful nano compilation are still open.
 
 ## Target configuration checkpoint, 2026-12-13
 

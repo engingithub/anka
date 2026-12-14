@@ -1,5 +1,11 @@
 # TC135 integration follow-through
 
+**Current-format note, 2026-12-13:** this accepted TC135 record describes its
+original 1,088-byte request. TC137 is now merged and requires profile 3/1,152
+bytes, source/execution policy and ATY1 version 2. See
+[current implementation and acceptance](TYPES_INTEGERS_RUNTIME.md). Historical
+sizes and test measurements below are retained as evidence of the earlier change.
+
 2026-12-12. Based on `Archive(20261212-212723).zip`, after the developer confirmed
 that TC135 merged into `main`. This follow-up corrects concrete integration gaps
 in the merged implementation. It does not replace the earlier structures work.

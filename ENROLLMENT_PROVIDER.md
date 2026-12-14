@@ -739,9 +739,12 @@ provider checkpoints and exact intent journaling now feed live enrollment public
 the public boot command uses current machine permission and a retained one-use attempt.
 Receipts, diagnostic reports and saved owner frames are not reusable authority.
 
-Review and explicitly activate the staged connection, then run real enrollment and
-public boot/restart/revocation acceptance. Follow [the current runbook](SETUP.md#existing-02-live-workflow)
-and [central evidence](docs/ACCEPTANCE.md#hosted-live-connection). Normal boot opens no browser,
+The reviewed connection and real enrollment/public boot/restart/revocation
+acceptance have passed. The accepted installation was left with boot permission
+revoked. Preserve its identities, consumed attempts and reports; use
+[post-acceptance operation](SETUP.md#hosted-boot-accepted) for a later authorized
+boot, rather than repeating initial enrollment. See
+[central evidence](docs/ACCEPTANCE.md#hb117-live-accepted). Normal boot opens no browser,
 creates no Keycloak objects and invokes no compiler. Linux and macOS are the hosted
 targets; native/FPGA trust suppliers and whole-provider rollback resistance remain
 separate work. Preserve uncertain, consumed and revoked state.

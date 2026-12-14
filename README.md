@@ -1,6 +1,6 @@
 # Anka64
 
-**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) cover integer types/ranks, declaration and qualifier support, correct integer tokens, checked arithmetic, and configurable source admission across both compiler paths. Dedicated Stage-3 and ABI-2 guest acceptance passed, including source beyond the old 64-KiB and one-MiB limits. The full library sweep recorded 2,409 passes, six failures and 34 ignored tests; all six failures now pass focused reruns, with final P107 passing in 329.04 seconds. These are separate runs. Remaining declaration forms and nano build gaps stay explicit; merge is not yet recorded.
+**TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) cover integer types/ranks, declaration and qualifier support, correct integer tokens, checked arithmetic, and configurable source admission across both compiler paths. Dedicated Stage-3 and ABI-2 guest acceptance passed, including source beyond the old 64-KiB and one-MiB limits. The full library sweep recorded 2,409 passes, six failures and 34 ignored tests; all six failures now pass focused reruns, with final P107 passing in 329.04 seconds. These are separate runs. Remaining declaration forms and nano build gaps stay explicit; TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -12,16 +12,17 @@ TC137 types/declarations and compiler-source admission now pass their dedicated
 guest gates; remaining declaration forms are recorded in the runtime evidence.
 Production configuration and full nano compilation remain blocked.
 
-**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** TC135 and its integration
-follow-up are merged. Establish the configured nano build and blocker inventory,
-then complete required preprocessing/declarations, globals/static storage,
-callbacks/variadics and runtime/browser-terminal integration. Reuse accepted
-structures and file saving; completion requires guest-built interactive
+**Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
+and TC137 types/integers are recorded and merged. The current audit accepts
+26/45 paired compiler probes; all 16 editor units stop at missing `dirent.h`.
+Complete real target headers, remaining declarations/operators, global/static
+storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
+accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-**Current implementation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
+**Accepted structures foundation: [TC135 protected structures](docs/STRUCTURES_RUNTIME.md).**
 Extends existing C3.3–C3.5 with local/nested objects, initialization, typed copying,
 member bounds and Stage-3 parity. The developer confirmed 167 positive and 167
 hostile formal witnesses plus 52 gate tests; the later integration gate added
@@ -40,7 +41,7 @@ through [PR #80](https://github.com/engingithub/anka/pull/80) on 2026-12-12.
 The diagnostic runner has phase/PC debug output, configurable deadlines and
 saved logs; see [execution diagnostics](docs/STRINGS_RUNTIME.md#interrupted-stage-3-rerun-execution-diagnostics).
 
-Documentation status review: [current versus historical gaps](docs/STATUS_AUDIT_2026-12-08.md).
+Documentation status review: [current versus historical gaps](docs/STATUS_AUDIT_2026-12-13.md).
 
 **A computer architecture built around explicit authority, an inspectable
 toolchain, and executable security contracts.**

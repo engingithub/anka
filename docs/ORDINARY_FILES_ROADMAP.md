@@ -36,9 +36,11 @@ TC133 division/remainder subsequently passed focused and full regression
 confirmation. [TC134 strings](STRINGS.md) subsequently passed focused and full
 runtime acceptance and merged as [PR #80](https://github.com/engingithub/anka/pull/80).
 [TC135 structures](STRUCTURES_RUNTIME.md) and the integration/current-request
-follow-up are accepted and merged. The next task is the configured nano build
-and blocker inventory, followed by required preprocessing/declarations, protected
-global/static state, callbacks/variadics and runtime/terminal integration. Nano
+follow-up, PP136 preprocessing and TC137 types/integers are accepted and merged.
+The nano baseline and partial target configuration are recorded: 26/45 paired
+probes pass, while all 16 editor units stop at missing `dirent.h`. Next are real
+target headers, remaining language forms, protected global/static state,
+callbacks/variadics and runtime/terminal integration. Nano
 file adapters reuse accepted saving and directory operations; actual API gaps
 remain visible. Broad userspace cleanup waits for the documented capability
 checkpoint rather than each C feature.
@@ -48,7 +50,8 @@ checkpoint rather than each C feature.
 [DR132-R1](DIRECTORIES_RUNTIME.md) now delivers the namespace service and protected
 guest operations, with the complete focused Rust/runtime laptop gate passed.
 It includes competing mutations and revision-bound enumeration. No new full-library
-pass or DR132 merge is inferred; see [evidence](ACCEPTANCE.md#directories-runtime-accepted).
+pass is inferred; see [evidence](ACCEPTANCE.md#directories-runtime-accepted).
+The implementation is verified in merged main by the [current audit](STATUS_AUDIT_2026-12-13.md).
 
 DR132 implements durable directory objects and named entries under explicit
 capabilities: lookup/create, metadata, bounded enumeration, hierarchy, atomic

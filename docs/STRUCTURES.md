@@ -136,13 +136,18 @@ each contained pointer's original provenance. Choosing the transport encoding,
 publishing its feature metadata and proving the producer/consumer agreement are
 implementation work, not supplied by the Boolean admission contract.
 
-Unions, bit-fields, flexible array members, anonymous members, general qualifiers,
-global/static storage, callbacks and variadic transport need further refinements.
+TC137 subsequently implements qualifiers and additional declaration/type forms;
+see [current coverage](TYPES_INTEGERS_RUNTIME.md#implemented-behavior).
+Unions, bit-fields, flexible array members, anonymous members, global/static
+storage, callbacks and variadic transport remain separate work.
 Unsupported syntax must be rejected clearly, including in nonexecuted branches.
 This boundary does not classify ordinary upstream C as a protection violation.
 
-## Resource audit before implementation
+## Historical resource audit before TC135 implementation
 
+The table records the pre-TC135 source, not today's limits. TC135 replaced its
+incidental aggregate ceilings with [selected structures policy](STRUCTURES_RUNTIME.md#resource-policy-and-representation),
+and TC137 added [current source/output policy](TYPES_INTEGERS_RUNTIME.md#resource-selection-through-the-complete-path).
 The observed bounds below are not recommendations for new defaults. Record every
 selected value and its enforcing consumer. Configuration must reach both compiler
 paths, emitted metadata, capture, linker/loader, protected registries and runners.

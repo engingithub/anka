@@ -6,7 +6,8 @@ runtime. **The complete focused laptop runtime gate passed after the visibility
 repair:** 47 Python/compiler checks, 25 DR132 Rust tests, 13 GF130, 23 FS129 and two
 FT131 regressions, release build and three subprocess methods.
 [Accepted evidence](ACCEPTANCE.md#directories-runtime-accepted). No new full-library
-run or DR132 merge is established by this log. The
+run is established by this log. DR132 implementation is now verified in merged
+main; see [the current audit](STATUS_AUDIT_2026-12-13.md). The
 compiler checks execute the actual preprocessor and both protected C compiler
 profiles through their native adapters; they are not Fabric execution evidence.
 

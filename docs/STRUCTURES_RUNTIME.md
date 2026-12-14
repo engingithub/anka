@@ -29,8 +29,10 @@ occurs for ordinary value expressions. Pointer scaling emits a checked multiply
 and quotient consistency check, followed by one `PADD`; code size does not grow
 with the structure's byte size.
 
-The existing restrictions remain: no declarations inside nested statement blocks
-in the protected profile, brace elision, arbitrary constant-expression designators,
+TC137 subsequently adds lexical declaration scopes, inline tagged/anonymous local
+structures, integer types and fixed-array parameter adjustment; see
+[current declaration coverage](TYPES_INTEGERS_RUNTIME.md#implemented-behavior).
+Remaining aggregate restrictions include brace elision, arbitrary constant-expression designators,
 multidimensional declarators, general pointers to arrays, unions, bit-fields,
 flexible/anonymous members, global/static aggregate storage or aggregate parameters
 and results by value. Existing byte-array address forms retain TC134 support.
@@ -77,8 +79,13 @@ checking or persistent initialization state for arbitrary hand-written assembly.
 `ANKA_STRUCTURES_CONFIG` selects a strict `config/structures.conf` file. Invalid
 explicit selections fail; there is no silent fallback or automatic budget growth.
 The compiler's five geometry values travel in version 2 of BT121's 128-byte
-header and in ABI-2 request profile 2 (1,088 bytes). Legacy request/header profiles
-remain supported. The full selected policy is bound in both coordinator publication profiles; ABI-2 selected-policy receipts are rechecked through every consumer. See [integration details](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
+header. The current protected ABI-2 request is TC137 profile 3 (1,152 bytes),
+which also binds source/execution policy. Obsolete protected request profiles
+are rejected. Bootstrap construction stages and their table-header schemas are
+separate from request compatibility. The full selected policy is bound in both
+coordinator publication profiles; selected-policy receipts are rechecked through
+every consumer. See [TC137 transport](TYPES_INTEGERS_RUNTIME.md) and the
+[historical TC135 integration details](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 | Policy key | Default | Consumer / boundary |
 |---|---:|---|

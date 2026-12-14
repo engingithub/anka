@@ -1,11 +1,18 @@
 # Anka64 structures: audit checkpoint
 
+**Historical checkpoint, superseded:** the failures and unverified guest status
+below describe the paused December 12 audit. The subsequent correction passed
+full laptop acceptance and merged; see
+[final results](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance).
+TC137 later replaced protected request profile 2 with profile 3/1,152 bytes.
+Use the [current documentation audit](STATUS_AUDIT_2026-12-13.md) for present status.
+
 Recorded 2026-12-12. This records a source audit paused at the user's request.
 It is not a completed correctness review or runtime acceptance. No Rust or C
 changes were made during the audit. The subsequent instruction authorizes Kleis
 work on the integration gaps; it does not establish that the runtime works.
 
-## Current position
+## Position at this historical checkpoint
 
 TC135 structures are implemented in source, with native compiler checks and
 focused Rust checks passing. Five workspace loader tests failed. A correction

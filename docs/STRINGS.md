@@ -2,7 +2,7 @@
 
 2026-12-09 (America/Chicago). TC133 division/remainder is accepted and merged by
 developer confirmation. The reported full release library result was **2,339
-passed, zero failed, 25 ignored, 513.04s**. TC134 is the next work on that baseline.
+passed, zero failed, 25 ignored, 513.04s**. TC134 was the next work on that baseline and is now accepted and merged as recorded below.
 
 **Formal stage, both string guest suites, compiler regressions and full release suite accepted.** The developer confirmed the initial
 113/113 foundation checks on the laptop. The [literal/library semantics](STRINGS_SEMANTICS.md)
@@ -185,6 +185,6 @@ subset supported by its preceding producer. Keep primitive regression fixtures
 when their low-level form is what the test exercises. Later cleanups follow
 concrete maintenance or usability gains, rather than every added C construct.
 
-The strings implementation, formal contracts and acceptance remain on one
-strings branch and one PR. Checkpoint commits on that branch are welcome; broad
-userspace modernization is a subsequent change after the checkpoint above.
+The strings implementation, formal contracts and acceptance were completed
+on one strings branch and merged through PR #80. Broad userspace modernization
+remains a subsequent change after the capability checkpoint above.

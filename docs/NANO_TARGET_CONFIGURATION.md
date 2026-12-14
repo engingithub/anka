@@ -4,7 +4,10 @@ Audited 2026-12-13 against Anka main
 `8e6fc92ab93bad5f7e475e3d458678ecd67410fa` (merged PP136), and the unchanged
 developer-supplied nano archive, SHA-256
 `a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d`.
-The local source files used for this audit were checked against GitHub blob hashes.
+The local source files used for that initial audit were checked against GitHub
+blob hashes. TC137 has since merged; the refreshed paired probe results and
+[current source audit](STATUS_AUDIT_2026-12-13.md) supersede its compiler capability
+baseline. The pinned nano archive and target feature intent are unchanged.
 
 **The target selection is now explicit and reproducible. A complete production
 configuration remains blocked by missing target types, headers and runtime APIs.**
@@ -32,7 +35,7 @@ Autoconf probes and importing macOS/Linux answers into Anka.
 | External tools | Formatter/linter/speller retained | Executables, launch authority, pipes and completion handling unresolved |
 | Revision header | Empty release-tarball `revision.h` | Matches `src/Makefile.am` outside a git checkout; not yet reached in the include traversal |
 | Resource/data paths | `SYSCONFDIR`, `LOCALEDIR`, `PKGDATADIR` unresolved | Later logical guest paths must be backed by delegated authority |
-| Toolchain identity | Anka Stage-3 protected and current ABI-2 profile 2 | No GNU/Clang impersonation, Linux/Apple predefines, or new target triple claimed |
+| Toolchain identity | Anka Stage-3 protected and TC137 ABI-2 request profile 3 | No GNU/Clang impersonation, Linux/Apple predefines, or new target triple claimed |
 
 `configure.ac:503` onward only enables UTF-8 after wide curses and `iswalpha`,
 `iswalnum`, `iswpunct`, `mbstowcs`, `wctomb` checks succeed. They have not succeeded
@@ -49,9 +52,12 @@ The existing Anka profile has an unsigned one-byte `char`, signed eight-byte
 `int`, and sixteen-byte protected data pointers. TC134 and TC135 already enforce
 the pointer representation, layouts, metadata and lifetimes. This is **not LP64**;
 do not copy host `long`, `size_t`, `ptrdiff_t`, `wchar_t`, `off_t` or function-pointer
-definitions into a target header. Their full ranks, conversions, layouts and
-interfaces still require decisions and Kleis coverage. A parser accepting
-`typedef int size_t` would not establish the required unsigned size type.
+definitions into a target header. TC137 now implements integer ranks/conversions,
+qualifiers and the accepted declaration forms, with Kleis and dedicated guest
+evidence. Target library typedef choices, wide-character/file-offset interfaces
+and function-pointer transport still need their own decisions and implementation.
+A parser accepting `typedef int size_t` would not establish the required unsigned
+size type. [Current type model](TYPES_INTEGERS.md).
 
 The current userspace tree provides `stdlib.h`, `string.h` and `strings.h`.
 `stdlib.h` exposes only `malloc(int)` and `free(void *)`; byte-library counts use
@@ -115,7 +121,8 @@ The target JSON supplies the defaults: 60 seconds per preprocessing unit,
 `ANKA_PREPROCESSING_CONFIG` / `ANKA_PP_*` still select actual PP136 policy.
 
 Exit zero means the **recorded outcomes were reproduced**, including expected
-rejections and known literal defects. A changed diagnostic is reviewable progress
+rejections and checked literal values. TC137 corrected the earlier octal defect;
+the current controls require `0644` = 420 and rejection of invalid `09`. A changed diagnostic is reviewable progress
 or a regression, not an automatic success. The 45 paired C probes use the existing
 adapters for the actual Stage-3/ABI-2 sources. They isolate syntax from missing
 headers; they do not mean a full nano unit compiled. Three literal controls also
@@ -129,4 +136,4 @@ peak is 3,887,120 bytes and maximum work is 318,163 steps **to that early blocke
 not an estimate of complete nano compilation cost.
 
 [Results](NANO_TARGET_AUDIT_RESULTS.md), [machine-readable evidence](NANO_TARGET_AUDIT_RESULTS.json),
-and the [concrete gap list / next Kleis work](NANO_GAPS.md) complete this checkpoint.
+and the [concrete remaining gap list](NANO_GAPS.md) record the current compiler checkpoint.

@@ -2,7 +2,7 @@
 
 2026-12-13. The compiler/transport implementation has passed its dedicated
 guest acceptance on the developer's laptop. All six reported failures from the
-completed library sweep now pass focused reruns. Merge is not yet recorded.
+completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 **No Cargo build or Rust/guest test was run in the delivery environment.**
 The native checks are diagnostic execution of the actual C compiler sources,
 plus scalar instruction interpretation and actual C linker execution. They do

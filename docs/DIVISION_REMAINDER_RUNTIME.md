@@ -280,5 +280,6 @@ CARGO_TARGET_DIR="$PWD/target/compiler-division-build" \
 The reported result was **2,339 passed, zero failed, 25 ignored, zero measured,
 zero filtered out, 513.04s**. The developer confirmed merge to main. This supersedes
 the earlier unconfirmed status; it does not count ignored tests as passes. The
-next work is [TC134 strings](STRINGS.md), with all implementation and formal work
-kept in one PR.
+next compiler slice was [TC134 strings](STRINGS.md), subsequently accepted and
+merged in one PR. TC135, PP136 and TC137 have also merged; follow the
+[current nano gap list](NANO_GAPS.md) for remaining work.

@@ -4,31 +4,33 @@
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
-## Current checkpoint, updated 2026-12-12
+## Current checkpoint, updated 2026-12-13
 
-TC134 strings and the TC135 structures baseline are accepted and merged. The
-TC135 integration/current-request follow-up passed formal, native and complete
-laptop runtime acceptance and is now merged into `main`.
-[Final results](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance): 2,400 library
-tests, zero failures, and all ten selected guest tests; both structures paths
-exercise 13 shared cases. Local objects, nested initialization, typed copies,
-protected member views and Stage-3 parity build on C3.3–C3.5. Aggregate calls
-by value remain deferred. The nano target, HTTP terminal direction and userspace
-modernization checkpoint are unchanged.
+TC134 strings, TC135 structures and its integration, PP136 preprocessing, and
+TC137 types/integers/source-policy support are accepted and merged. The
+[current audit](STATUS_AUDIT_2026-12-13.md) records the inspected main revision
+and distinguishes historical failures from remaining work. TC137's dedicated
+guests passed; its six full-sweep failures passed separate focused reruns.
+This is not a claim of a new single-run full-suite pass.
+
+The pinned nano baseline and partial target configuration are present. The
+[refreshed audit](NANO_TARGET_AUDIT_RESULTS.md) accepts 26/45 paired probes;
+all 16 complete editor units stop at unavailable `dirent.h`. Production target
+headers, remaining language forms and the full nano build are still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric
 work toward a running nano 9.3 with protected open/edit/save/reopen acceptance.
 Begin LLVM work after nano works. [LLVM future work](LLVM_FUTURE_WORK.md) retains
 the integration questions without selecting a target ABI or starting a backend.
 
-## Next task: nano build baseline
+## Next work: close the measured nano gaps
 
-Follow [the milestone roadmap](NANO_MILESTONE_ROADMAP.md): pin the actual nano 9.3
-configuration and dependencies, attempt every selected translation unit and record
-its first meaningful blocker. Then progress through required preprocessing and
-declarations, globals/static storage, callbacks/variadic transport, and runtime
-plus browser-terminal integration. Globals/static storage is the next major
-protected-storage feature; existing TC135 support is the starting point.
+Use [the concrete gap list](NANO_GAPS.md) and
+[milestone roadmap](NANO_MILESTONE_ROADMAP.md). Complete real target headers and
+remaining declarations, expressions and control flow, then protected global/static
+storage, calls/variadic transport and runtime/browser-terminal integration.
+Advance the existing per-unit baseline after each relevant change. PP136 and
+TC137 provide the accepted starting point; their implemented work need not be repeated.
 
 Record compiler stages and profiles separately, keep full upstream functionality
 visible, extract regressions from real source, and audit selected resource limits

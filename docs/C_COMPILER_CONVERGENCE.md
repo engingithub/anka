@@ -19,14 +19,17 @@ reported type/integer additions and compiler-source admission path. Remaining
 declaration forms and source-derived blockers are tracked in the gap list.
 The original diagnostic checkpoint itself added no compiler/runtime semantics.
 
-## Active target: configured nano 9.3 build, 2026-12-12
+## Active target: complete the measured nano gaps, 2026-12-13
 
-TC134, TC135 and the structures integration/current-request correction are
-accepted and merged. The [nano milestone roadmap](NANO_MILESTONE_ROADMAP.md)
-now drives the next work: configured upstream build and blocker inventory;
-required preprocessing/declarations; globals/static storage; callbacks/variadics;
-and runtime plus interactive browser-terminal integration. Each stage has explicit
-exit evidence. Actual source blockers refine the implementation order.
+TC134, TC135 and its integration, PP136 preprocessing, and TC137 types/integers
+are accepted and merged. The pinned upstream baseline and partial target audit
+are established: 26/45 paired compiler probes pass, while all 16 editor units
+stop at unavailable `dirent.h`. The [concrete gaps](NANO_GAPS.md) and
+[nano milestone roadmap](NANO_MILESTONE_ROADMAP.md) now drive real target headers,
+remaining declarations/operators/control flow, global/static storage,
+callbacks/variadics and runtime/browser-terminal integration. Advance the
+existing per-unit blocker ledger; a complete production configuration and
+successful guest nano build remain open.
 
 Reuse TC135's local/nested aggregates, fixed pointer/structure arrays, typed
 copying, nested/designated initialization, structure/array `sizeof` and protected
@@ -43,7 +46,7 @@ formal and laptop Rust acceptance passed; merge to main is confirmed by the deve
 TC127 scalar `>`/`>=` has passed formal/native and laptop Rust acceptance in both
 compiler paths. [Acceptance evidence](ACCEPTANCE.md#compiler-comparisons); merge to main is confirmed by the developer.
 
-## Current compiler slice, 2026-12-09
+## Earlier accepted compiler slices, 2026-12-09 through 2026-12-12
 
 The [nano gap short list](NANO_COMPILER_TARGET.md#short-list-of-c-gaps) records
 arithmetic, strings, aggregates, globals, types, callbacks/variadics and preprocessing.
@@ -152,42 +155,40 @@ traceable requirements during the first milestone.
 | ID | Area | Current evidence and gap | Required next work |
 |---|---|---|---|
 | CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Phase 7 retains its length-based UTF-8 profile; TC134 ordinary C literals, escapes and diagnostics passed focused guest acceptance in protected Stage-3 and ABI-2. Full translation phases and broader character/type profiles remain incomplete. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
-| CCG-02 | Preprocessing | Missing: object/function macros, conditional inclusion, header guards, stringizing and token pasting. Quoted exact-member bundle inclusion exists; angle includes and header search paths are not implemented. | Token-based expansion/rescan, predefined macros, both include forms and configurable header search within authorized bundles/directories; bounded work and precise dependencies. |
-| CCG-03 | Integer data model | Partial/audit: existing scalar lowering is not a complete documented C type/conversion model. CF119 layout arithmetic does not prove language arithmetic. | Pin widths, ranks, signedness, representations, promotions, usual arithmetic conversions, shifts, overflow and narrowing; define `size_t`, `ptrdiff_t` and applicable typedefs. |
-| CCG-04 | Expressions and evaluation | Partial: logical short-circuit and typed subscripts accepted. TC125 unary minus is accepted and merged; TC127 implements scalar `>`/`>=`; laptop Rust acceptance passed; merge to main is confirmed by the developer. Protected pointer ordering remains unsupported. | Complete operator/type matrix, constant expressions, value categories, sequencing and side effects; do not infer all operators from one accepted slice. |
-| CCG-05 | Declarations and type system | Partial: supported scalars, pointers, structs, prototypes and module type evidence. Exact coverage of qualifiers, enums, unions, typedefs, declarators and alignment needs audit. | Separate syntax, type compatibility and layout requirements; test legal and illegal combinations across modules. |
-| CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers, nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. Multidimensional declarations, variable-length arrays, general pointer-to-array forms, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
+| CCG-02 | Preprocessing | PP136 implements object/function/variadic macros, conditional inclusion, continuations, stringizing, token pasting and both include delimiters with exact authorized bindings. Dedicated conformance and integration guests passed. | Complete truthful target headers/configuration and required predefined macros. General delegated-directory search is separate from the implemented exact bundle bindings. Preserve bounded expansion and dependency identity. |
+| CCG-03 | Integer data model | TC137 implements documented widths/ranks, signedness, promotions, usual arithmetic conversions, narrowing, checked signed arithmetic and shifts, and unsigned wrapping/division. Formal, native and dedicated guest acceptance passed. | Supply target library typedefs such as `size_t` and `ptrdiff_t` against that model; complete remaining source-derived forms without importing host ABI assumptions. |
+| CCG-04 | Expressions and evaluation | Short-circuit logic, typed subscripts, scalar comparisons and division/remainder are accepted. TC137 adds integer casts, `!`, `~`, mixed signedness and checked arithmetic. Protected pointer difference/ordering remain unsupported. | Complete `?:`, compound assignment and increments, single evaluation of lvalues, remaining sequencing and same-object pointer operations. Do not infer all operators from accepted slices. |
+| CCG-05 | Declarations and type system | TC137 adds inline tagged structure/enum typedefs, qualifiers, lexical declaration scopes, multiple local declarators and checked enum/array-bound expressions to existing structures/module evidence. | General nested/parenthesized array declarators, array typedefs, anonymous exported structure identity, unions, bit-fields and broader alignment forms remain incomplete. Test syntax, compatibility and layout across modules. |
+| CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers; TC137 adds fixed-array parameter adjustment. Supported initialization includes nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. Multidimensional declarations, variable-length arrays, general pointer-to-array forms, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
 | CCG-07 | Objects, aliasing and copying | Partial: CF119 models, TC134 plain-byte operations and TC135 metadata-preserving typed aggregate copies/member lifetime are implemented within their accepted scopes. Complete object-representation semantics remain open. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
 | CCG-08 | Storage duration and linkage | Partial: local allocation/lifetime, supported heap and separate modules. General global/static objects and initialization are absent. | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
-| CCG-09 | Calls and control flow | Partial: checked functions/prototypes and selected entry. Aggregate arguments/results, function pointers and variadics remain gaps; other statement forms need audit. | Complete statement matrix, compatible calls, indirect-call authority, aggregate transport, variadic protocol and return behavior. |
+| CCG-09 | Calls and control flow | Checked functions/prototypes, four fixed arguments, selected entry, `if` and `while` work. Paired probes reject five arguments, function pointers, variadics, `for`, `do`, `switch`, `break` and `continue`. Aggregate calls by value also remain open. | Complete the measured statement/operator matrix and define extended argument, indirect-call, aggregate and variadic transport across the compiler/linker/runtime. |
 | CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
 | CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
 | CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |
 | CCG-13 | Atomics, threads and special environments | Audit/planned: machine primitives are not a C memory model or library. | Determine mandatory/conditional facilities for the pinned edition; specify ordering, TLS, sharing, `volatile`, nonlocal control and any supported signals. Do not make POSIX a prerequisite. |
-| CCG-14 | Translation limits and resources | Partial: bounded bootstrap tables and configurable compiler trace exist; TC126 adds immutable storage ceilings (laptop accepted). TC135 now binds configurable stack/frame/live-local and tracking/scratch profiles across the execution path. | Map standard minimum limits to compiler/service restrictions and test representative boundary programs. Configurability alone proves neither required capacity nor conformance. |
+| CCG-14 | Translation limits and resources | TC126 storage and TC135 execution/aggregate policies are implemented. TC137 carries four configurable source roles plus output/table/work policy through compiler construction, loading and publication; dedicated guests exceed former 64-KiB and one-MiB source ceilings. | Measure actual nano resources as headers unblock full units. Keep independent representation, live-storage and work limits explicit; configurability alone does not establish standard minimum-limit conformance. |
 | CCG-15 | C23 differences | Audit: the current subset has no complete edition-specific inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
 
 ### Authorized header resolution
 
-Requested direction, 2026-12-08: support both `#include "..."` and
-`#include <...>`, with configurable include search paths. The GF130 repair uses
-the currently supported exact quoted names, such as `"/include/anka/file.h"`;
-that workaround does not remove the broader preprocessing item from the roadmap.
+PP136 implements both `#include "..."` and `#include <...>` through exact
+`(requester, delimiter, spelling)` bindings supplied with immutable source bundles.
+Macro-generated header names acquire no extra authority. The actual guest
+preprocessor passed conformance and integration acceptance, including refused
+unauthorized headers. Existing GF130 literal include names remain valid bindings.
 
-Start with Kleis contracts for resolution within explicitly supplied source
-bundles and, once available, delegated directory capabilities. Define search
-order separately for the two forms, including the quoted form's referring-file
-location, authorized system-header roots, duplicate/shadowed names and missing
-members. Pin the selected header version/content to the build's dependencies;
-bound expansion depth and work. The spelling of a header is not an access grant:
-no implicit host-filesystem lookup or fallback outside the authorized search set.
-Cover resolution and refusal through the actual guest preprocessor in acceptance.
-This is planned work; general directories and standard library conformance remain
-separate milestones.
+General configurable directory search is still future work. Reuse PP136 contracts
+and DR132 directory authority to define search order, referring-file context,
+authorized roots, shadowing and missing members. Pin chosen header contents to
+the build's dependencies and bound traversal/expansion. There is no implicit
+host-filesystem lookup or fallback. Target standard headers and libc adapters
+are separate work; supporting angle syntax does not supply those headers.
 
-Examples requiring special attention include general pointer-array storage,
-aggregate transport and representations of objects containing pointers. Their
-absence today is not a decision that they can never be supported safely.
+Fixed local arrays containing protected pointers and typed structure copies
+already work. Dynamic pointer-bearing container relocation and aggregate
+argument/result transport remain separate gaps, not evidence that safe
+implementations are impossible.
 
 ## Protected object semantics: decision procedure
 
@@ -210,10 +211,10 @@ Rejecting an operation for which C defines no behavior does not by itself create
 a conformance gap. Rejecting required defined behavior does. A library substitute
 cannot cure a core-language incompatibility.
 
-| Operation | Protected requirement | Candidate design, not implemented |
+| Operation | Protected requirement | Implemented scope and remaining work |
 |---|---|---|
-| Typed pointer/aggregate assignment | Preserve identity, generation, bounds and rights; never refresh expired authority. | Metadata-aware typed copy, with distinct ownership-transfer rules where needed. Copying a usable reference is not necessarily duplicating ownership. |
-| Byte access or copying involving protected values | Never expose or reconstruct protected metadata through ordinary untrusted byte operations. | Plain-data byte spans plus typed copy/clone/move operations. Audit required C representation behavior; record restrictions rather than claiming general `memcpy` equivalence. |
+| Typed pointer/aggregate assignment | Preserve identity, generation, bounds and rights; never refresh expired authority. | TC135 implements metadata-preserving typed aggregate copy and member lifetime checks. General ownership transfer and relocating containers remain separate; copying a reference does not duplicate ownership. |
+| Byte access or copying involving protected values | Never expose or reconstruct protected metadata through ordinary untrusted byte operations. | TC134 implements bounded plain-byte operations and rejects protected cells; TC135 supplies typed aggregate copy. General clone/move and full C object-representation equivalence remain unclaimed. |
 | Pointer/integer conversion or union reinterpretation | No fabricated pointer, widened rights or forged executable identity. | Supported conversions only where the protected model permits them; explicit opaque handles otherwise. Do not promise optional integer-pointer round trips that cannot be provided. |
 | Container relocation | No stale alias use, double ownership or partially published relocated state. | Typed relocation with a defined borrow/lifetime rule and atomic publication or specified failure state. |
 | Persistent serialization | Stored bytes cannot resurrect a live pointer, permission or execution state. | Explicit data codecs and durable references resolved against current authority. |

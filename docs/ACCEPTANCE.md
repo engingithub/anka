@@ -17,7 +17,7 @@ The current archive contains the exact eight-file P107 correction. This closes
 all six reported failures across the full sweep and focused continuations; it
 does not claim a fresh single-run full-suite pass or execution of all 34 ignored
 tests. The three dedicated TC137 guest results remain separate evidence.
-No Rust build/test was run in the delivery environment. Merge is not yet recorded.
+No Rust build/test was run in the delivery environment. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 [Final transcript identity and results](TYPES_INTEGERS_ACCEPTANCE.log).
 [Causes, verification and commands](TYPES_INTEGERS_RUNTIME.md).
 
@@ -49,13 +49,15 @@ run. The original 31 ignored tests were not all executed by that sweep.
 | Original native gate | 142 checks passed on the laptop |
 | Updated preprocessing native suite | 18 checks passed in delivery; includes the new fixture regression |
 | Corrected P107 guest | Passed on the laptop; full self-hosted lineage and retained guest regressions |
-| `pp136_guest_conformance` | Separate ignored witness; confirm existing `target/preprocessing-acceptance/guest.log` |
-| `pp136_rebuild_integration` | Separate ignored witness; confirm existing `target/preprocessing-acceptance/integration.log` |
+| `pp136_guest_conformance` | Explicitly selected: 1 passed, 0 failed, 23.57 s; watchdog exit 0 (`guest.log`, developer-supplied tail) |
+| `pp136_rebuild_integration` | Explicitly selected: 1 passed, 0 failed, 187.20 s; watchdog exit 0 (`integration.log`, developer-supplied tail) |
 | Nano baseline | 16 native diagnostic attempts stop at missing authorized Anka `config.h`; no nano compilation claim |
 
-The supplied P107 transcript does not contain the two dedicated PP136 results.
-Retain their existing results before declaring complete feature acceptance; P107
-does not replace the 30-case conformance or macro/header/ABI-2 integration gates.
+The supplied P107 transcript does not contain the two dedicated PP136 results;
+the developer supplied their successful log tails separately before confirming
+merge of PR #83. Integration reports unchanged fixed point, Stage-3 = 42,
+ABI-2 = 42 and denied-header refusal. These explicitly selected guest passes are
+independent evidence, not inferred from P107 or the default library sweep.
 [Transcript identity, corrections, scope and commands](PREPROCESSING_RUNTIME.md).
 
 ## TC135 integration and current request — laptop acceptance passed, 2026-12-12
@@ -219,7 +221,7 @@ witness had an incorrect branch displacement that reset its loop counter; it
 now uses Anka's current-PC-relative offset. The existing integer diagnostic
 reproduces the old loop and verifies corrected exit 42, without modeling yields.
 The wrapper stopped before either string guest suite. Corrected Rust/guest
-acceptance is pending: [fourth-run evidence](STRINGS_RUNTIME.md#fourth-laptop-run-correction-to-the-small-scheduling-witness).
+acceptance was pending at that checkpoint; the later TC134 runs passed: [fourth-run evidence](STRINGS_RUNTIME.md#fourth-laptop-run-correction-to-the-small-scheduling-witness).
 
 The third supplied laptop log passed **150 native/Python checks**, all **536/536
 formal witnesses**, and **13 TC134 Rust tests**. Both compiler fixed points now
@@ -233,7 +235,8 @@ operator-configurable through `config/application-run.conf`, including the
 aggregate ceiling and network dispatch cap. Defaults allow 40,000 turns at the
 same two-billion aggregate ceiling. Five new small Rust regressions precede
 compiler construction. Seventeen focused native checks passed here; repaired
-Rust/guest acceptance remains pending. `--guest-only` reruns the focused path;
+Rust/guest acceptance was pending at this checkpoint and subsequently passed.
+`--guest-only` reruns the focused path;
 `--rust` retains full formal/native/regression acceptance.
 
 ### Earlier delivery and repair evidence
@@ -276,7 +279,8 @@ and selects a 512-KiB arena for compiler construction. ABI-2 producer constructi
 gets separate 128-KiB source admission. Application source/output limits, the
 published producer limit and the owner quota stay unchanged. **150 native/Python
 checks passed**; two new Rust checks are supplied for the laptop. The full
-strings guest acceptance remains pending. [Reproduction, limits and evidence](STRINGS_RUNTIME.md#second-laptop-run-output-bounds-and-construction-limits).
+strings guest acceptance was pending at this checkpoint and subsequently passed.
+[Reproduction, limits and evidence](STRINGS_RUNTIME.md#second-laptop-run-output-bounds-and-construction-limits).
 
 ## TC134 literal decoding/lowering and byte-library semantics
 

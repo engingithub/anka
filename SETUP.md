@@ -2139,7 +2139,7 @@ Original delivery passed **252 Python checks on Linux** (229 regressions + 23 pe
 The current gate has **253 checks** after adding a temporary-path alias regression.
 The supplied laptop run passed the preceding 229 but exposed a fixture path error;
 the corrected 24 permit tests passed on Linux, including with an aliased `TMPDIR`.
-See the [repair evidence](docs/ACCEPTANCE.md#su114-macos-fixture-path-correction).
+See the [repair evidence](docs/ACCEPTANCE.md#su115-macos-fixture-path-correction).
 The private-protocol tests simulate the Rust peer; they do not execute Rust.
 The Rust gate expects **60 focused tests** (seven new plus the accepted 53), release
 build and seven CLI checks. No Rust compilation/tests were run in delivery.
