@@ -1,0 +1,174 @@
+{
+  "scope": "Native execution of adapted actual compiler bodies; no Rust, protected guest or fixed-point acceptance.",
+  "policy_source": "Checked-in compiler-run.conf; native adapters use their declared fixture geometry.",
+  "selected_policy": {
+    "version": 4,
+    "quantum": 100000,
+    "compile_dispatches": 4000000000,
+    "link_dispatches": 4000000000,
+    "bootstrap_source_bytes": 262144,
+    "producer_source_bytes": 262144,
+    "application_source_bytes": 1048576,
+    "service_source_bytes": 4194304,
+    "bootstrap_output_bytes": 1048576,
+    "producer_output_bytes": 4194304,
+    "application_output_bytes": 1048576,
+    "bootstrap_functions": 256,
+    "bootstrap_fixups": 4096,
+    "control_depth": 256,
+    "expression_depth": 256,
+    "case_labels": 8192,
+    "control_fixups": 32768,
+    "control_work": 10000000,
+    "bootstrap_table_bytes": 1048576,
+    "bootstrap_aliases": 256,
+    "bootstrap_locals": 2048,
+    "bootstrap_enums": 1024,
+    "workspace_bytes": 1048576,
+    "service_jobs": 2,
+    "service_retries": 8,
+    "service_cleanup_rounds": 65536,
+    "service_provenance_objects": 256
+  },
+  "source_sha256": {
+    "ankacc2_stage3.c": {
+      "bytes": 82036,
+      "sha256": "5094741c4e284a8addd435ee151c9f73c01dd7f7d18ac6b3f60ec0d493e5eaf0"
+    },
+    "ankacc2_abi2.c": {
+      "bytes": 125122,
+      "sha256": "0efabb9f1bf3002fcf1e0dfd25f00f4b3501fd2ea466de73eb096bf3ffc05ca6"
+    }
+  },
+  "preceding_ccb_emits_stage3": {
+    "status": 0,
+    "source_cursor": 82036,
+    "emitted_bytes_counter": 438584
+  },
+  "stage3_emits_abi2": {
+    "module_bytes": 1600496,
+    "functions": 175,
+    "largest_frame_locals": 1194,
+    "largest_frames": {
+      "q7": 1194,
+      "q66": 705,
+      "q67": 542,
+      "main": 476,
+      "q59": 464,
+      "q65": 411,
+      "qsginit": 351,
+      "q14": 289
+    },
+    "control_depth_peak": 25,
+    "expression_depth_peak": 11,
+    "case_labels": 0,
+    "branch_fixups": 5544,
+    "comparison_work": 13745,
+    "b_format_branches": {
+      "offset_bits": 22,
+      "backward": 1448,
+      "forward": 7419,
+      "outside_code": 0
+    },
+    "protected_control": {
+      "frames": 175,
+      "backward": 1448,
+      "forward": 7419,
+      "invalid_frame_exits": 0
+    },
+    "runtime_calls": {
+      "scope": "Static emitted-code inventory, not protected runtime execution.",
+      "source_exit_sites": 13,
+      "total_trap_sites": 23,
+      "activation_sites": 5,
+      "retirement_sites": 5,
+      "lifetime_sites": [
+        {
+          "pc": 226856,
+          "mode": 5,
+          "local": 69,
+          "frame_entry": 215640
+        },
+        {
+          "pc": 226896,
+          "mode": 5,
+          "local": 68,
+          "frame_entry": 215640
+        },
+        {
+          "pc": 226944,
+          "mode": 4,
+          "local": 69,
+          "frame_entry": 215640
+        },
+        {
+          "pc": 226984,
+          "mode": 4,
+          "local": 68,
+          "frame_entry": 215640
+        },
+        {
+          "pc": 250968,
+          "mode": 5,
+          "local": 8,
+          "frame_entry": 249904
+        },
+        {
+          "pc": 251016,
+          "mode": 4,
+          "local": 8,
+          "frame_entry": 249904
+        },
+        {
+          "pc": 256072,
+          "mode": 5,
+          "local": 8,
+          "frame_entry": 255008
+        },
+        {
+          "pc": 256120,
+          "mode": 4,
+          "local": 8,
+          "frame_entry": 255008
+        },
+        {
+          "pc": 550688,
+          "mode": 5,
+          "local": 121,
+          "frame_entry": 540280
+        },
+        {
+          "pc": 550736,
+          "mode": 4,
+          "local": 121,
+          "frame_entry": 540280
+        }
+      ]
+    }
+  },
+  "stage3_emits_own_source_bootstrap_profile": {
+    "status": 0,
+    "source_cursor": 82036,
+    "module_bytes": 759144,
+    "b_format_branches": {
+      "offset_bits": 22,
+      "backward": 1410,
+      "forward": 7041,
+      "outside_code": 0
+    }
+  },
+  "native_call_trace_for_control_flow_probe": {
+    "scope": "Native C call trace weighted by actual producer frame manifests; not protected guest execution.",
+    "source_bytes": 4834,
+    "module_bytes": 74112,
+    "peak_frame_locals": 4873,
+    "additional_abi_identities": 5,
+    "frames_at_peak": 20,
+    "protected_control": {
+      "frames": 40,
+      "backward": 99,
+      "forward": 395,
+      "invalid_frame_exits": 0
+    }
+  }
+}

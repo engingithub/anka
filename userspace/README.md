@@ -1,5 +1,7 @@
 # Anka64 userspace source tree
 
+**TC138 accepted on the laptop:** `bin/control_flow_probe.c` and the dedicated cases pass both guest compiler paths, with an exact compiler fixed point. The earlier library sweep's sole reported failure passed a focused P107 rerun. [Acceptance by run](../docs/CONTROL_FLOW_ACCEPTANCE.md).
+
 **Current compiler checkpoint, 2026-12-13:** TC137 types, declarations, checked
 integer semantics and configurable compiler-source policy are merged. PP136
 preprocessing is also accepted and merged. Reuse these capabilities and the

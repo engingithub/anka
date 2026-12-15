@@ -242,19 +242,24 @@ fn c3_workspace_retry_real_compiler() {
         let owner=attempt.owner;let old=attempt.output;let agent=attempt.agent;
         let mut progress=ProducerProgress::new("workspace retry actual guest");
         let mut pending=None;let mut candidate=None;
-        for _ in 0..PRODUCER_WORK_LIMIT / PRODUCER_QUANTUM as u64 {
-            match k.run_compiler_capture_slice(&mut attempt,PRODUCER_QUANTUM,
+        let mut remaining=producer_work_limit();
+        while remaining>0 {
+            let quantum=remaining.min(PRODUCER_QUANTUM as u64) as usize;
+            remaining-=quantum as u64;
+            match k.run_compiler_capture_slice(&mut attempt,quantum,
                 RebuildAdmissionRole::RelocatableModule).unwrap() {
                 CompilerCaptureSlice::Running=>{},
                 CompilerCaptureSlice::AwaitingCleanup(p)=>pending=Some(p),
                 CompilerCaptureSlice::Captured(c)=>candidate=Some(c.retain().unwrap()),
             }
-            assert!(collect_producer_trace(&mut k));progress.check(&k,key,PRODUCER_QUANTUM);
+            assert!(collect_producer_trace(&mut k));progress.check(&k,key,quantum);
             if pending.is_some() || candidate.is_some() {break;}
         }
         if let Some(handle)=candidate {
             let mut ready=false;
-            for _ in 0..200_000 {if k.poll_compiler_candidate(&handle).unwrap(){ready=true;break;}}
+            for _ in 0..k.fabric.compiler_run_config.service_cleanup_rounds {
+                if k.poll_compiler_candidate(&handle).unwrap(){ready=true;break;}
+            }
             assert!(ready);assert!(retried);
             assert_eq!(k.compiler_candidate(&handle).unwrap().unwrap().bytes,expected.as_slice());
             k.discard_compiler_candidate(&handle).unwrap();progress.done();
@@ -263,7 +268,9 @@ fn c3_workspace_retry_real_compiler() {
         }
         let mut p=pending.expect("bounded guest must complete or request table growth");
         let mut released=None;
-        for _ in 0..200_000 {if let Some(b)=k.poll_compiler_retry(&mut p).unwrap(){released=Some(b);break;}}
+        for _ in 0..k.fabric.compiler_run_config.service_cleanup_rounds {
+            if let Some(b)=k.poll_compiler_retry(&mut p).unwrap(){released=Some(b);break;}
+        }
         next=released.expect("exact owner cleanup must complete");
         assert!(k.fabric.compiler_heap_owner_released(owner));
         assert!(k.fabric.authenticate_heap_token(owner,agent,old).is_err());

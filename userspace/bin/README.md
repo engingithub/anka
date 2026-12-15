@@ -1,5 +1,7 @@
 # /bin
 
+**TC138 accepted on the laptop:** `control_flow_probe.c` and the dedicated cases pass both guest compiler paths, with an exact compiler fixed point. The earlier library sweep's sole reported failure passed a focused P107 rerun. [Acceptance by run](../../docs/CONTROL_FLOW_ACCEPTANCE.md).
+
 `types_probe.c` exercises TC137 integer widths/conversions, qualifiers, enums and
 aggregate declarations. [Native evidence and passed local Rust acceptance](../../docs/TYPES_INTEGERS_RUNTIME.md)
 record successful compile/link diagnostics, dedicated protected guest execution,
@@ -92,7 +94,9 @@ capabilities and does not imply a Unix process or library ABI.
   `bash scripts/check-anka110-keycloak-bridge.sh --real target/keycloak-bridge-01`
   against the prepared private disposable lab. This does not enable production
   live/boot admission or add general file CRUD.
-- `local_initialization_probe.c` exercises initialized local bytes and pointer kinds.
+- `local_initialization_probe.c` exercises explicit zero/null initializers,
+  reused frames, typed pointer values and nested arguments. Core/Fabric tests
+  separately check physical backing scrubbing; TC138 rejects uninitialized C reads.
 
 Some probes intentionally fault or reject malformed inputs; their Rust harnesses
 supply the required authority and exact expected inputs. Running every file

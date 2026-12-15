@@ -9,6 +9,7 @@
 //!   - **Translation** answers: where does this object physically reside?
 //!   - These are independent (Invariant I3).
 
+mod control_flow;
 use std::collections::BTreeMap;
 
 use super::state::*;
@@ -1243,6 +1244,10 @@ impl Fabric {
             return Err(());
         }
 
+        if matches!(request.kind,AccessKind::Read|AccessKind::Atomic)
+            && !self.aggregate_initialized(phys as usize,length) {
+            self.fault_transaction(idx,FaultReason::NoCapability);return Err(());
+        }
         // For Write/Atomic: payload must be present and length-matched.
         match request.kind {
             AccessKind::Write | AccessKind::Atomic => {

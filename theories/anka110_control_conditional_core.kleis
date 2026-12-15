@@ -1,0 +1,57 @@
+import "anka110_types_arithmetic_core.kleis"
+
+data CFCType = CFCInvalid | CFCType(type : TDType)
+define cfc_integer(t : TDType) : Bool = match td_base(t) {
+    TDInteger(k) => cf_yes() | TDEnum(n) => cf_yes() | other => cf_no()
+}
+define cfc_kind(t : TDType) : TDIntKind = match td_base(t) {
+    TDInteger(k) => k | other => TDInt
+}
+// Operand types are canonical, after lvalue conversion/array decay. null_ice
+// records the compiler's checked integer-constant-zero judgment, not runtime 0.
+define cfc_type(a : TDType,b : TDType,a_null : Bool,b_null : Bool) : CFCType =
+    if cfc_integer(a) ∧ cfc_integer(b) then CFCType(TDInteger(td_common(cfc_kind(a),cfc_kind(b)))) else
+    match td_base(a) {
+        TDPointer(p) => match td_base(b) {
+            TDPointer(q) => if td_qualifiers(td_cv(p)) ∧ td_qualifiers(td_cv(q)) ∧
+                (td_base(p)=td_base(q) ∨ td_base(p)=TDVoid ∨ td_base(q)=TDVoid)
+                then CFCType(TDPointer(td_qualify(if td_base(p)=TDVoid ∨ td_base(q)=TDVoid then TDVoid else td_base(p),bvor(td_cv(p),td_cv(q)))))
+                else CFCInvalid |
+            other => if cfc_integer(b) ∧ b_null then CFCType(td_base(a)) else CFCInvalid } |
+        TDStruct(n) => if td_base(b)=TDStruct(n) then CFCType(TDStruct(n)) else CFCInvalid |
+        TDVoid => if td_base(b)=TDVoid then CFCType(TDVoid) else CFCInvalid |
+        other => match td_base(b) {
+            TDPointer(q) => if cfc_integer(a) ∧ a_null then CFCType(td_base(b)) else CFCInvalid |
+            other => CFCInvalid }
+    }
+data CFCValue = CFCNumber(kind : TDIntKind,bits : BitVec64) | CFCNull |
+    CFCPointer(value : CPValue) | CFCVoid | CFCStruct(tag : BitVec(256), snapshot : BitVec(256))
+// Struct snapshot is an abstract identity of an already validated typed value,
+// not serialized bytes or newly created authority. TC135 governs materialization.
+data CFCArm = CFCArm(value : CFCValue, effects : ℕ, failed : Bool)
+data CFCResult = CFCResult(value : CFCValue, effects : ℕ, failed : Bool)
+define cfc_convert(t : TDType,v : CFCValue) : CFCValue = match v {
+    CFCNumber(k,b) => if cfc_integer(t) then CFCNumber(cfc_kind(t),td_convert(k,cfc_kind(t),b)) else CFCNull |
+    other => other
+}
+// checked_types covers BOTH operands, normal type/value correspondence and
+// a scalar first operand. Dead arms still require valid C syntax and types.
+// Runtime fault/effect summaries are consumed only for the selected arm.
+define cfc_select(type : CFCType,checked_types : Bool,truth : Bool,control_failed : Bool,
+    control_effects : ℕ,yes : CFCArm,no : CFCArm) : CFCResult =
+    if ¬checked_types ∨ type=CFCInvalid then CFCResult(CFCVoid,0,cf_yes()) else
+    if control_failed then CFCResult(CFCVoid,control_effects,cf_yes()) else
+    match type { CFCInvalid => CFCResult(CFCVoid,0,cf_yes()) |
+        CFCType(t) => match (if truth then yes else no) {
+            CFCArm(v,n,f) => CFCResult(if f then CFCVoid else cfc_convert(t,v),control_effects+n,f)
+        }
+    }
+// C's conditional and comma results are values, never assignable lvalues.
+define cfc_lvalue() : Bool = cf_no()
+// Comma EXPRESSION only: the first completes before evaluating the second.
+// These are evaluation summaries; an unexecuted second summary is ignored.
+define cfc_comma(first : CFCArm,second : CFCArm) : CFCResult = match first {
+    CFCArm(a,n,bad) => if bad then CFCResult(CFCVoid,n,cf_yes()) else match second {
+        CFCArm(b,m,failed) => CFCResult(if failed then CFCVoid else b,n+m,failed)
+    }
+}

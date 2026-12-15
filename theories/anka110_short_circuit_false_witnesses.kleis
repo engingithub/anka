@@ -169,7 +169,7 @@ example "TC122-42 hostile outside output rejected" {
 }
 
 example "TC122-43 hostile displacement overflow rejected" {
-    assert(¬(¬sc_patch(sc_u(0),sc_u(2097152),sc_u(2097152))))
+    assert(¬(¬sc_patch(sc_u(0),sc_u(8388608),sc_u(8388608))))
 }
 
 example "TC122-44 hostile empty output rejected" {
@@ -210,4 +210,16 @@ example "TC122-52 hostile service headroom" {
 
 example "TC122-53 hostile service undersized refused" {
     assert(¬(¬sc_service_registry(sc_u(4096),sc_u(4096),sc_u(536870912))))
+}
+
+example "TC122-54 hostile forward skip crosses old two MiB limit" {
+    assert(¬(sc_patch(sc_u(0),sc_u(2097152),sc_u(2097152))))
+}
+
+example "TC122-55 hostile largest aligned B-format forward skip" {
+    assert(¬(sc_patch(sc_u(0),sc_u(8388600),sc_u(8388600))))
+}
+
+example "TC122-56 hostile selected output reservation has no independent sixteen MiB clamp" {
+    assert(¬(sc_patch(sc_u(16777216),sc_u(16777224),sc_u(16777232))))
 }

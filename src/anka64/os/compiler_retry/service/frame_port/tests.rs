@@ -64,7 +64,7 @@ fn s3_frame_real_ethernet_arp_icmp_and_udp() {
         SourceBundleMember::new("frame.c",include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/services/net/frame_service.c")).to_vec()).unwrap(),
         SourceBundleMember::new("stdlib.h",include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/include/stdlib.h")).to_vec()).unwrap(),
     ]).unwrap();
-    let job=s.submit(&source,0x40000,super::super::WORK,&exec,&publish).unwrap();
+    let job=s.submit(&source,0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&publish).unwrap();
     let start=std::time::Instant::now();let mut last=start;
     let module=loop {
         assert!(start.elapsed().as_secs()<300,"frame service compiler deadline");

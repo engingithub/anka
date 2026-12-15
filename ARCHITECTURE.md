@@ -1,5 +1,9 @@
 # Anka Project and Anka64 Architectural Principles
 
+**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is ready for commit and PR; the nano target audit has not yet been refreshed.
+
+**Future compiler architecture after nano:** [structured instructions before AOM](docs/NATIVE_COMPILER_OPTIMIZATION.md) will support guarded peepholes and register allocation, with explicit metadata regeneration and per-mode fixed-point acceptance. This is a plan, not an existing IR or optimizer.
+
 **TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) carry four source ceilings through construction, loading, custody and publication. Request profile 3 is 1152 bytes; ATY1 version 2 preserves integer identity and per-level qualifiers. Checked arithmetic instructions preserve architectural state on faults. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
@@ -1414,6 +1418,13 @@ Substantial Kleis specification and refinement work on execution timing,
 caches and shared microarchitectural state must precede any implementation.
 This direction adds no completion requirement to the current software phases.
 
+**Future-work update, 2026-12-14:** the [RTL implementation plan](docs/RTL_FUTURE_WORK.md)
+records SystemVerilog/Verilator bring-up, a small fabric before the native core,
+clock-level protocol contracts, differential checking of success and faults,
+explicit hardware capacities and early synthesis. It retains this section's
+trust boundaries and timing/cache obligations. The native compiler and nano milestone
+remain the priority; this update starts no RTL work.
+
 ### Native machine and memory organization
 
 The proposed machine contains native Anka64 execution cores, an authority-
@@ -1542,8 +1553,9 @@ board selection, clock target or resource utilization is committed here.
 
 The consolidated [DN-70](DESIGN_NOTES.md#dn-70) retains the board discussion,
 conditional bring-up stages, demonstration criteria and source-code anchors.
-The active objective remains the software self-hosting and end-to-end
-“Anka64 is alive” chain.
+The current software objective is the [nano milestone](docs/NANO_MILESTONE_ROADMAP.md),
+with TC138 laptop acceptance complete and the target audit refresh next. The broader hosted/self-hosting chain
+and native-hardware acceptance retain their own evidence.
 
 
 <a id="future-metal"></a>

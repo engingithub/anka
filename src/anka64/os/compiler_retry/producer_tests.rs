@@ -15,7 +15,10 @@ use std::time::{Duration, Instant};
 // vector. Retaining every completed fetch makes this fixture progressively
 // slower. Bound *diagnostic history*, not authorization or guest work.
 const PRODUCER_QUANTUM: usize = 256;
-const PRODUCER_WORK_LIMIT: u64 = 1_000_000_000;
+fn producer_work_limit() -> u64 {
+    crate::anka64::compiler_run_config::CompilerRunConfig::from_environment()
+        .expect("selected compiler run policy").compile_dispatches as u64
+}
 
 pub(crate) fn collect_producer_trace(k: &mut Kernel) -> bool {
     // This helper is test-only and restricted to the synchronous CPU fixture.
@@ -129,7 +132,7 @@ fn machine_with_fabric(image: &AnkaldLinkedImage, fabric: Fabric) -> (Kernel, Pr
 }
 
 fn budget(source: &[u8], capacity: u64) -> OutputRetryBudget {
-    OutputRetryPolicy::new(0x100000, 8, PRODUCER_WORK_LIMIT).unwrap().start(
+    OutputRetryPolicy::new(0x100000, 8, producer_work_limit()).unwrap().start(
         CompilerReplyContext::new(71, 1, CompilerResourceBindings {
             source: 21, tools: 22, profile: 23, dependencies: 24, plan: 25,
         }, source.len() as u64, capacity, OutputGrowthSupport::CompilerOutput).unwrap()
@@ -187,9 +190,12 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
     progress.workspace=Some((attempt.owner,attempt.agent,workspace));
     progress.source_length=source.len() as u64;
     assert!(collect_producer_trace(&mut k));
-    for _ in 0..PRODUCER_WORK_LIMIT / PRODUCER_QUANTUM as u64 {
+    let mut remaining = producer_work_limit();
+    while remaining > 0 {
+        let quantum = remaining.min(PRODUCER_QUANTUM as u64) as usize;
+        remaining -= quantum as u64;
         let mut capture_failure = None;
-        let result = match k.run_compiler_capture_slice(&mut attempt, PRODUCER_QUANTUM,
+        let result = match k.run_compiler_capture_slice(&mut attempt, quantum,
             RebuildAdmissionRole::RelocatableModule) {
             Ok(CompilerCaptureSlice::Running) => None,
             Ok(CompilerCaptureSlice::Captured(capture)) => {
@@ -210,7 +216,7 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
                 process.core.pc, frames, locals, progress.source_cursor(&k), source.len(),
                 compiler_registry());
         }
-        progress.check(&k, key, PRODUCER_QUANTUM);
+        progress.check(&k, key, quantum);
         assert!(collect_producer_trace(&mut k), "producer trace has live work or device handles");
         if let Some(result) = result {
             assert!(k.fabric.read_heap_bytes(attempt.owner, attempt.agent, attempt.output, &mut [0;8]).is_err());
@@ -218,7 +224,7 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
                 Err(report) => (report, Vec::new()),
                 Ok(handle) => {
                     let mut ready = false;
-                    for _ in 0..200_000 {
+                    for _ in 0..k.fabric.compiler_run_config.service_cleanup_rounds {
                         if k.poll_compiler_candidate(&handle).unwrap() { ready = true; break; }
                         progress.check(&k, key, 0);
                     }

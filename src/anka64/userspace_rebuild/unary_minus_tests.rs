@@ -34,7 +34,7 @@ pub(crate) const INVALID: &[&[u8]] = &[
     b"int main(){int x=1;return &(-x);}\n",
     b"int main(){int *p=0;return 1||-p;}\n",
     b"int main(){return -;}\n",
-    b"int main(){int x=1;return --x;}\n",
+    b"int main(){return --7;}\n",
     b"int main(){return 3--4;}\n",
     b"int main(){return -(-9223372036854775807-1);}\n",
 ];

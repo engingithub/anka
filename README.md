@@ -1,5 +1,9 @@
 # Anka64
 
+**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is ready for commit and PR; the nano target audit has not yet been refreshed.
+
+**Future work after nano:** [native compiler optimization](docs/NATIVE_COMPILER_OPTIMIZATION.md) will use a pre-AOM instruction representation, guarded peepholes and register allocation, with exact fixed-point acceptance for each optimization mode. This is a documented plan, not an implemented optimizer.
+
 **TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) cover integer types/ranks, declaration and qualifier support, correct integer tokens, checked arithmetic, and configurable source admission across both compiler paths. Dedicated Stage-3 and ABI-2 guest acceptance passed, including source beyond the old 64-KiB and one-MiB limits. The full library sweep recorded 2,409 passes, six failures and 34 ignored tests; all six failures now pass focused reruns, with final P107 passing in 329.04 seconds. These are separate runs. Remaining declaration forms and nano build gaps stay explicit; TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
@@ -384,6 +388,7 @@ disproofs; errors, unknown results, and timeouts do not count as proofs.
 | [ENROLLMENT_PROVIDER.md](ENROLLMENT_PROVIDER.md) | EP110 contract, supervised integration and developer identity-input workflow |
 | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | Current evidence and historical BR110/LK110 acceptance records |
 | [PERFORMANCE.md](PERFORMANCE.md) | Xcode profiling procedure, measured SC110 results and measurement limits |
+| [docs/RTL_FUTURE_WORK.md](docs/RTL_FUTURE_WORK.md) | Deferred native RTL plan: fabric protocol, SystemVerilog/Verilator, reference comparison and synthesis |
 | [src/anka64/](src/anka64) | Rust machine, fabric, operating environment, toolchain adapters, and tests |
 | [userspace/](userspace) | Guest compilers, services, headers, and application sources |
 | [theories/](theories) | Executable Kleis contracts and hostile witnesses |

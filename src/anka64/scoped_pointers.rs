@@ -2,6 +2,7 @@
 //! A2.1 metadata and A2.2 private extent reservations share this directory;
 //! no guest heap pointer is issued here.
 
+mod control_flow;
 pub(crate) mod heap;
 mod opaque;
 use heap::RegistryLimits;

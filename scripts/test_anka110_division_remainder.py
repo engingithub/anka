@@ -151,11 +151,13 @@ class DivisionRemainder(unittest.TestCase):
                 self.reject(source)
 
     def test_comments_and_malformed_tokens(self):
+        self.check('int main(){int a=7;a/=3;return a;}',2)
+        self.check('int main(){int a=7;a%=3;return a;}',1)
         for source in ('int main(){return 7/ /* gap */3;}', 'int main(){return 7%/**/3;}','int main(){return 7/ // gap\n3;}'):
             self.check(source,2 if '7/' in source else 1)
         for source in ('int main(){return 7//comment\n/3;}','int main(){return 7/ /* gap */ /3;}',
             'int main(){return 7%%3;}','int main(){return /3;}','int main(){return 7%;}',
-            'int main(){int a=7;a/=3;return a;}','int main(){int a=7;a%=3;return a;}',
+            'int main(){int a=7;a/ =3;return a;}','int main(){int a=7;a% =3;return a;}',
             'int main(){int a=7;a/ /**/=3;return a;}'):
             # The first source has a genuine line comment followed by one division.
             if source.startswith('int main(){return 7//'):self.check(source,2)

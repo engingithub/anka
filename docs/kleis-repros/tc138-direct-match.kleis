@@ -1,0 +1,5 @@
+// Diagnostic only: not an acceptance theory.
+import "../../theories/anka110_control_updates_core.kleis"
+example "direct match on computed update" {
+    assert(match cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7) { CFUResult(d,v,a,r,w,e,f) => d=CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()) ∧ a=1 ∧ r=1 ∧ w=0 ∧ e=7 ∧ f })
+}

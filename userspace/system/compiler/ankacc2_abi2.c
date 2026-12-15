@@ -1,3 +1,40 @@
+int qcfbinary(int **cx,int bu);
+int q50(int **cx) ;
+int qcfice(int **cx, int floor ) ;
+int qcfword(int **cx,  int token ) ;
+int qcfcharge(int **cx,  int kind ) ;
+int qcfbranch(int **cx,  int cond ) ;
+int qcfpatch(int **cx,  int at , int target ) ;
+int qcfjump(int **cx,  int target ) ;
+int qcfsave(int **cx,  int d ) ;
+int qcfload(int **cx,  int reg , int d , int slot ) ;
+int qcfstore(int **cx,  int d , int slot ) ;
+int qcfcalc(int **cx,  int op , int left , int right ) ;
+int qcfupdate(int **cx,  int packed , int op , int post ) ;
+int qcfcommon(int **cx,  int left , int right ) ;
+int qcfsnapshot(int **cx,  int d ) ;
+int qcfconditional(int **cx,  int packed ) ;
+int qcfexpr(int **cx,  int floor ) ;
+int qcfparse(int **cx,  int floor ) ;
+int q47(int **cx,  int bu ) ;
+int qcflink(int **cx,  int head ) ;
+int qcffinish(int **cx,  int head , int target , int scope ) ;
+int qcfexpect(int **cx,  int token ) ;
+int qcfcondition(int **cx) ;
+int qcfcontrol(int **cx,  int kind ) ;
+int qcfbreak(int **cx,  int token ) ;
+int qcfloop(int **cx,  int kind ) ;
+int qcfswitch(int **cx) ;
+int qcfcase(int **cx,  int token ) ;
+int qcfblock(int **cx,  int direct ) ;
+int qcfdecl(int **cx,  int slot ) ;
+int qcfleave(int **cx,  int block , int stop , int mode ) ;
+int qcfalive(int **cx,  int slot , int mode ) ;
+int qcfstatement(int **cx) ;
+int qtice(int **cx,  int floor ) ;
+int qcfaccess(int **cx,  int identity , int write ) ;
+int qcfmerge(int **cx,  int left , int check ) ;
+int qcfwritten(int **cx,  int identity ) ;
 int main(int **cx,int *reply);
 int q19(int **cx, int d );
 int q18(int **cx, int d );
@@ -158,18 +195,18 @@ int stride=0;
 int request=0;
 h=*(cx+34);
 w=*(cx+18);
-if((*h!=1094930994)|(*(h+1)!=2)|(*(h+2)!=128)|(*(h+11)!=5)|(*(h+12)!=128)|(*(h+14)!=128)|(*(h+15)!=3)){
+if((*h!=1094930994)|(*(h+1)!=2)|(*(h+2)!=128)|(*(h+11)!=5)|(*(h+12)!=128)|(*(h+14)!=128)|(*(h+15)!=4)){
 ignored=syscall(0,1,0,0);return 1;}
 if((*(h+16)!=1)|(*(h+17)!=1)|(*(h+32)!=2)|(*(h+33)!=3)|(*(h+48)!=3)|(*(h+49)!=3)|(*(h+64)!=15)|(*(h+65)!=1)|(*(h+80)!=16)|(*(h+81)!=3)){
 ignored=syscall(0,1,0,0);return 1;}
-request=1152;
+request=1216;
 
 if((*(h+128)<=0)|(((1<<51)-16)<*(h+128))|(*(h+129)<=0)|(131056<*(h+129))|((*(h+129)&15)!=0)|(*(h+130)<=0)|(4095<*(h+130))|(*(h+131)<=0)|(2729<*(h+131))|(*(h+132)<=0)|(4096<*(h+132))|(*(h+133)!=0)|(*(h+134)!=0)|(*(h+135)!=0)){ignored=syscall(0,1,0,0);return 1;}
 if((*(h+136)!=137)|(*(h+137)!=1)|(*(h+142)!=0)|(*(h+143)!=0)){ignored=syscall(0,1,0,0);return 1;}
 i=138;while(i<142){if((*(h+i)<=8)|(((1<<63)-4096)<*(h+i))){ignored=syscall(0,1,0,0);return 1;}i=i+1;}
 if((*(h+13)!=request)|(*(h+70)!=request)){
 ignored=syscall(0,1,0,0);return 1;}
-if((*(h+38)<24576)|(1048576<*(h+38))|((*(h+38)&4095)!=0)){
+if((*(h+38)<24576)|(*(h+127)<*(h+38))|(*(h+151)<*(h+127))|((*(h+38)&4095)!=0)){
 ignored=syscall(0,1,0,0);return 1;}
 i=0;extent=24576;
 while(i<8){
@@ -182,7 +219,7 @@ if(i==5){stride=40;}
 if(i==6){stride=24;}
 if(i==7){stride=64;}
 count=*(h+97+i*4);
-if((count<=0)|(4096<count)|(*(h+96+i*4)!=extent)|(*(h+98+i*4)!=stride)|(*(h+99+i*4)!=0)){
+if((count<=0)|(4096<count)|(*(h+96+i*4)!=extent)|(*(h+98+i*4)!=stride)|((i!=7)&(*(h+99+i*4)!=0))){
 ignored=syscall(0,1,0,0);return 1;}
 if((i==7)&(count!=*(h+97))){ignored=syscall(0,1,0,0);return 1;}
 extent=extent+count*stride;
@@ -192,9 +229,12 @@ if(((extent+4095)&(0-4096))!=*(h+38)){ignored=syscall(0,1,0,0);return 1;}
 n=*(h+23);capacity=*(h+54);
 if((n<0)|((*(h+141)-8)<n)|(*(h+22)<n)|(*(h+22)<8)|((*(h+22)&7)!=0)|(capacity<4096)|((capacity&4095)!=0)|(*(h+86)!=128)){
 ignored=syscall(0,1,0,0);return 1;}
+if((*(h+144)!=138)|(*(h+145)!=1)|(*(h+151)<24576)|((*(h+151)&4095)!=0)){return 1;}
+i=0;while(i<5){if(*(h+146+i)<=0){return 1;}*qptr(cx,69600+i*8)=*(h+146+i);i=i+1;}
 *w=0;*(w+1)=n;*(w+9)=112;*(w+26)=(0-1);
 *qptr(cx,49400)=0;*qptr(cx,49408)=0;*qptr(cx,49416)=0;*qptr(cx,49424)=0;*qptr(cx,49432)=0;*qptr(cx,49440)=0;*qptr(cx,49448)=0;
 *(w+2413)=capacity;*(w+2415)=capacity;*(w+2416)=2;
+*qptr(cx,69664)=0;*qptr(cx,69672)=0;*qptr(cx,69680)=0;*qptr(cx,69688)=0;*qptr(cx,69696)=0;*qptr(cx,69704)=0;*qptr(cx,69712)=0;*qptr(cx,69720)=0;*qptr(cx,69736)=0;*qptr(cx,69744)=0;*qptr(cx,69752)=0;
 q14(cx);
 while((*(w+4)!=0)&(*(w+3)==0)){q54(cx);}
 if(*(w+3)==0){q59(cx);}
@@ -399,6 +439,13 @@ if(m==6){if((q0(cx,g+0)==115)&(q0(cx,g+1)==116)&(q0(cx,g+2)==97)&(q0(cx,g+3)==11
 if(m==6){if((q0(cx,g+0)==101)&(q0(cx,g+1)==120)&(q0(cx,g+2)==116)&(q0(cx,g+3)==101)&(q0(cx,g+4)==114)&(q0(cx,g+5)==110)){j=65;}}
 if(m==4){if((q0(cx,g+0)==97)&(q0(cx,g+1)==117)&(q0(cx,g+2)==116)&(q0(cx,g+3)==111)){j=66;}}
 if(m==8){if((q0(cx,g+0)==114)&(q0(cx,g+1)==101)&(q0(cx,g+2)==103)&(q0(cx,g+3)==105)&(q0(cx,g+4)==115)&(q0(cx,g+5)==116)&(q0(cx,g+6)==101)&(q0(cx,g+7)==114)){j=67;}}
+if((m==3)&((q0(cx,g+0)==102)&(q0(cx,g+1)==111)&(q0(cx,g+2)==114))){j=90;}
+if((m==2)&((q0(cx,g+0)==100)&(q0(cx,g+1)==111))){j=91;}
+if((m==6)&((q0(cx,g+0)==115)&(q0(cx,g+1)==119)&(q0(cx,g+2)==105)&(q0(cx,g+3)==116)&(q0(cx,g+4)==99)&(q0(cx,g+5)==104))){j=92;}
+if((m==5)&((q0(cx,g+0)==98)&(q0(cx,g+1)==114)&(q0(cx,g+2)==101)&(q0(cx,g+3)==97)&(q0(cx,g+4)==107))){j=93;}
+if((m==8)&((q0(cx,g+0)==99)&(q0(cx,g+1)==111)&(q0(cx,g+2)==110)&(q0(cx,g+3)==116)&(q0(cx,g+4)==105)&(q0(cx,g+5)==110)&(q0(cx,g+6)==117)&(q0(cx,g+7)==101))){j=94;}
+if((m==4)&((q0(cx,g+0)==99)&(q0(cx,g+1)==97)&(q0(cx,g+2)==115)&(q0(cx,g+3)==101))){j=95;}
+if((m==7)&((q0(cx,g+0)==100)&(q0(cx,g+1)==101)&(q0(cx,g+2)==102)&(q0(cx,g+3)==97)&(q0(cx,g+4)==117)&(q0(cx,g+5)==108)&(q0(cx,g+6)==116))){j=96;}
 return j;}
 int q8(int **cx){
 int g=0;
@@ -704,7 +751,7 @@ if(*qptr(cx,49184)==13){q14(cx);if(*qptr(cx,49184)!=4){q3(cx,4);return 0;}count=
 if(*qptr(cx,49184)!=14){q3(cx,4);return 0;}q14(cx);if((count<=0)|(qsglimit(cx,2)<count)){q3(cx,9);return 0;}}
 }else{
 if(paren==1){type=q47(cx,257);}else{type=q47(cx,267);}
-if((type>>34)!=0){count=type>>34;type=(type&4294967295)-65536;}else{type=type&4294967295;}
+if((((type>>34)&4095))!=0){count=((type>>34)&4095);type=(type&4294967295)-65536;}else{type=type&4294967295;}
 }
 if(paren==1){if(*qptr(cx,49184)!=6){q3(cx,4);return 0;}q14(cx);}
 size=q24(cx,type);if((size==0)|(*qptr(cx,49176)!=0)){q3(cx,9);return 0;}
@@ -712,132 +759,7 @@ size=q24(cx,type);if((size==0)|(*qptr(cx,49176)!=0)){q3(cx,9);return 0;}
 while(rec!=0){if(code-112<=*qptr(cx,rec+16)){*qptr(cx,rec+16)=0-1;}rec=*qptr(cx,rec);}
 *qptr(cx,49424)=*qptr(cx,49424)-1;q37(cx,size*count);*qptr(cx,49560)=size*count;return 12;
 }
-int q14(int **cx){
-int n=0;
-int j=0;
-q4(cx);
-if((*qptr(cx,49176)!=0)){
-*qptr(cx,49184)=0;
-return 0;
-}
-if((*qptr(cx,49160)<=*qptr(cx,49152))){
-*qptr(cx,49184)=0;
-return 0;
-}
-n=q1(cx);
-if((n==34)|(n==39)){return qlliteral(cx,n);}
-if(((((65<=n)&(n<=90))|((97<=n)&(n<=122))|(n==95))==1)){
-return q8(cx);
-}
-if(((48<=n)&(n<=57))){
-return q13(cx);
-}
-j=0;
-if((n==40)){
-j=5;
-}
-if((n==41)){
-j=6;
-}
-if((n==123)){
-j=7;
-}
-if((n==125)){
-j=8;
-}
-if((n==59)){
-j=9;
-}
-if((n==44)){
-j=10;
-}
-if((n==42)){
-j=11;
-}
-if((n==47)|(n==37)){q2(cx);if(q1(cx)==61){q3(cx,4);*qptr(cx,49184)=0;return 0;}
-*qptr(cx,49184)=51+(n==37);return 0;}
-if(n==38){
-q2(cx);j=12;if(q1(cx)==38){q2(cx);j=44;}
-*qptr(cx,49184)=j;return 0;}
-if((n==91)){
-j=13;
-}
-if((n==93)){
-j=14;
-}
-if(n==43){q2(cx);if(q1(cx)==43){q3(cx,4);*qptr(cx,49184)=0;return 0;}*qptr(cx,49184)=21;return 0;}
-if(n==126){j=74;}if(n==94){j=75;}
-if((n==46)){j=40;}
-if((n==45)){
-q2(cx);
-if(q1(cx)==45){q3(cx,4);*qptr(cx,49184)=0;return 0;}
-if(q1(cx)==62){q2(cx);*qptr(cx,49184)=39;return 0;}
-*qptr(cx,49184)=22;return 0;
-}
-if(n==124){
-q2(cx);j=33;if(q1(cx)==124){q2(cx);j=45;}
-*qptr(cx,49184)=j;return 0;}
-if((n==61)){
-q2(cx);
-if((q1(cx)==61)){
-q2(cx);
-j=29;
-}
-else {
-j=20;
-}
-*qptr(cx,49184)=j;
-return 0;
-}
-if((n==60)){
-q2(cx);
-n=q1(cx);
-if((n==61)){
-q2(cx);
-j=28;
-}
-else {
-if((n==60)){
-q2(cx);
-j=31;
-}
-else {
-j=27;
-}
-}
-*qptr(cx,49184)=j;
-return 0;
-}
-if((n==62)){
-q2(cx);
-if((q1(cx)==62)){
-q2(cx);
-*qptr(cx,49184)=32;
-return 0;
-}
-j=46;if(q1(cx)==61){q2(cx);j=47;}
-*qptr(cx,49184)=j;
-return 0;
-}
-if((n==33)){
-q2(cx);
-if((q1(cx)==61)){
-q2(cx);
-*qptr(cx,49184)=30;
-return 0;
-}
-*qptr(cx,49184)=73;
-return 0;
-}
-if((j!=0)){
-*qptr(cx,49184)=j;
-q2(cx);
-return 0;
-}
-q3(cx,1);
-*qptr(cx,49184)=0;
-return 0;
-}
+int q14(int **cx) { q4(cx) ; if( (*qptr(cx,49176)) != 0 ) { (*qptr(cx,49184)) = 0 ; return 0 ; } if( (*qptr(cx,49160)) <= (*qptr(cx,49152)) ) { (*qptr(cx,49184)) = 0 ; return 0 ; } int n = q1(cx) ; if( ( n == 34 ) | ( n == 39 ) ) { return qlliteral(cx ,  n ) ; } if( (((65<=( n ))&(( n )<=90))|((97<=( n ))&(( n )<=122))|(( n )==95)) == 1 ) { return q8(cx) ; } if( ( 48 <= n ) & ( n <= 57 ) ) { return q13(cx) ; } int j = 0 ; if( n == 63 ) { q2(cx) ; (*qptr(cx,49184)) = 88 ; return 0 ; } if( n == 58 ) { q2(cx) ; (*qptr(cx,49184)) = 89 ; return 0 ; } if( ( n == 43 ) | ( n == 45 ) | ( n == 42 ) | ( n == 47 ) | ( n == 37 ) | ( n == 38 ) | ( n == 94 ) | ( n == 124 ) | ( n == 60 ) | ( n == 62 ) ) { int next = 0 ; int token = 0 ; next = q0(cx ,  (*qptr(cx,49152)) + 1 ) ; if( ( ( n == 43 ) & ( next == 43 ) ) | ( ( n == 45 ) & ( next == 45 ) ) ) { q2(cx) ; q2(cx) ; (*qptr(cx,49184)) = 86 + ( n == 45 ) ; return 0 ; } if( ( next == 61 ) | ( ( ( n == 60 ) | ( n == 62 ) ) & ( next == n ) & ( q0(cx ,  (*qptr(cx,49152)) + 2 ) == 61 ) ) ) { if( n == 43 ) { token = 76 ; } if( n == 45 ) { token = 77 ; } if( n == 42 ) { token = 78 ; } if( n == 47 ) { token = 79 ; } if( n == 37 ) { token = 80 ; } if( ( n == 60 ) & ( next == n ) ) { token = 81 ; } if( ( n == 62 ) & ( next == n ) ) { token = 82 ; } if( n == 38 ) { token = 83 ; } if( n == 94 ) { token = 84 ; } if( n == 124 ) { token = 85 ; } if( token != 0 ) { q2(cx) ; q2(cx) ; if( ( token == 81 ) | ( token == 82 ) ) { q2(cx) ; } (*qptr(cx,49184)) = token ; return 0 ; } } } if( n == 40 ) { j = 5 ; } if( n == 41 ) { j = 6 ; } if( n == 123 ) { j = 7 ; } if( n == 125 ) { j = 8 ; } if( n == 59 ) { j = 9 ; } if( n == 44 ) { j = 10 ; } if( n == 46 ) { j = 40 ; } if( n == 126 ) { j = 74 ; } if( n == 94 ) { j = 75 ; } if( n == 42 ) { j = 11 ; } if( ( n == 47 ) | ( n == 37 ) ) { q2(cx) ; if( q1(cx) == 61 ) { q3(cx ,  4 ) ; (*qptr(cx,49184)) = 0 ; return 0 ; } (*qptr(cx,49184)) = 51 + ( n == 37 ) ; return 0 ; } if( n == 38 ) { q2(cx) ; j = 12 ; if( q1(cx) == 38 ) { q2(cx) ; j = 44 ; } (*qptr(cx,49184)) = j ; return 0 ; } if( n == 91 ) { j = 13 ; } if( n == 93 ) { j = 14 ; } if( n == 43 ) { q2(cx) ; if( q1(cx) == 43 ) { q3(cx ,  4 ) ; (*qptr(cx,49184)) = 0 ; return 0 ; } (*qptr(cx,49184)) = 21 ; return 0 ; } if( n == 45 ) { q2(cx) ; if( q1(cx) == 45 ) { q3(cx ,  4 ) ; (*qptr(cx,49184)) = 0 ; return 0 ; } if( q1(cx) == 62 ) { q2(cx) ; (*qptr(cx,49184)) = 39 ; return 0 ; } (*qptr(cx,49184)) = 22 ; return 0 ; } if( n == 124 ) { q2(cx) ; j = 33 ; if( q1(cx) == 124 ) { q2(cx) ; j = 45 ; } (*qptr(cx,49184)) = j ; return 0 ; } if( n == 61 ) { q2(cx) ; if( q1(cx) == 61 ) { q2(cx) ; j = 29 ; } else { j = 20 ; } (*qptr(cx,49184)) = j ; return 0 ; } if( n == 60 ) { q2(cx) ; n = q1(cx) ; if( n == 61 ) { q2(cx) ; j = 28 ; } else { if( n == 60 ) { q2(cx) ; j = 31 ; } else { j = 27 ; } } (*qptr(cx,49184)) = j ; return 0 ; } if( n == 62 ) { q2(cx) ; if( q1(cx) == 62 ) { q2(cx) ; (*qptr(cx,49184)) = 32 ; return 0 ; } j = 46 ; if( q1(cx) == 61 ) { q2(cx) ; j = 47 ; } (*qptr(cx,49184)) = j ; return 0 ; } if( n == 33 ) { q2(cx) ; if( q1(cx) == 61 ) { q2(cx) ; (*qptr(cx,49184)) = 30 ; return 0 ; } (*qptr(cx,49184)) = 73 ; return 0 ; } if( j != 0 ) { (*qptr(cx,49184)) = j ; q2(cx) ; return 0 ; } q3(cx ,  1 ) ; (*qptr(cx,49184)) = 0 ; return 0 ; }
 int q15(int **cx,int az,int bk){
 int bl=0;
 int br=0;
@@ -1265,7 +1187,7 @@ q3(cx,13);
 return 0;
 }
 {
-slot=q60(cx,d,e);
+slot=q60(cx,d,e);qcfdecl(cx,slot);
 a=(qdir(cx,8)+(vc*40));
 *qptr(cx,a)=g;
 *qptr(cx,(a+8))=m;
@@ -1306,7 +1228,7 @@ int slot=*qptr(cx,a+24);
 q35(cx,q32(45,4,0,slot));
 if((d==2)&(4096<=e)){return (268435456+(e&4095))|(1<<33);}
 if(1<e){if(4294901760<=d){q3(cx,16);return 0;}return (d+65536)|((e&4095)<<34);}
-return d|(1<<33);
+return d|(1<<33)|((vi+1)<<48);
 }
 int q46(int **cx,int s,int d){
 qtconvert(cx,d);
@@ -1335,10 +1257,10 @@ int cond=packed>>32;
 int end=*qptr(cx,49224);
 int v=0;
 if(*qptr(cx,49176)!=0){return 0;}
-if((end<8)|((256<<16)<end)|(c<0)|((c&7)!=0)|((cond!=0)&(cond!=1))){q3(cx,4);return 0;}
+if((end<8)|(c<0)|((c&7)!=0)|((cond!=0)&(cond!=1))){q3(cx,4);return 0;}
 if((end-8<c)|(target<c+8)|(end<target)|((target&7)!=0)){q3(cx,4);return 0;}
 v=(target-c)>>2;
-if(((1<<19)-1)<v){q3(cx,4);return 0;}
+if(((1<<21)-1)<v){q3(cx,4);return 0;}
 return qpatch(cx,c,((48<<26)|(cond<<22)|v)|((63<<26)<<32));
 }
 int qbinary(int **cx,int left,int right){
@@ -1439,13 +1361,13 @@ int qvalue(int **cx,int packed){
 int d=packed&4294967295;
 if((268435456<d)&(d<268500992)){return 65538;}
 if(*qptr(cx,49176)!=0){return 0;}
-if((packed>>34)!=0){return d;}
-if((packed>>33)==0){return d;}
+if((((packed>>34)&4095))!=0){return d;}
+if((((packed>>33)&1))==0){return d;}
 if((100<=qtbare(cx,d))&(qtbare(cx,d)<4196)){return d;}
 if(q18(cx,d)==1){q35(cx,q32(40,4,4,0));}
 else if(qtint(cx,d)==1){q35(cx,q33(42,4,4,0)+qtwidth(cx,d));}
 else{q3(cx,9);return 0;}
-qtconvert(cx,d);return qtbare(cx,d);
+qcfaccess(cx,packed>>48,0);qtconvert(cx,d);return qtbare(cx,d);
 }
 int qindex(int **cx,int packed){
 int left=qvalue(cx,packed);
@@ -1455,7 +1377,7 @@ int dt=0;
 if(*qptr(cx,49176)!=0){return 0;}
 if((left!=1)&(left!=2)&(left<65536)){q3(cx,9);return 0;}
 slot=q60(cx,left,1);q61(cx,4|(slot<<8),left);
-q14(cx);right=q47(cx,1);
+q14(cx);right=q47(cx,0);
 if(*qptr(cx,49176)!=0){return 0;}
 if(*qptr(cx,49184)!=14){q3(cx,4);return 0;}
 q62(cx,6|(slot<<8),left);
@@ -1522,8 +1444,8 @@ q35(cx,q32(22,0,0,j-23));q35(cx,(57<<26));
 if(j==55){q35(cx,q33(38,4,0,0));return 65538;}
 q35(cx,q33(10,4,0,0));return 1;
 }
-int q47(int **cx,int bu){
-int known=0;int value=0;int inactive=0;
+int qcfbinary(int **cx,int bu){
+int effects=0;int identity=0;int known=0;int value=0;int inactive=0;
 int o=0;
 int s=0;
 int u=0;
@@ -1561,9 +1483,9 @@ if(qbooltruth(cx,o)==0){return 0;}
 q35(cx,q32(21,0,4,0));
 cp=*qptr(cx,49224);
 q35(cx,(48<<26)|((u==45)<<22));
-q14(cx);
+effects=*qptr(cx,69752);*qptr(cx,69752)=0;q14(cx);
 inactive=*qptr(cx,49488);if(known==1){if(((u==44)&(value==0))|((u==45)&(value!=0))){*qptr(cx,49488)=1;}}
-am=q47(cx,z+1);*qptr(cx,49488)=inactive;
+am=q47(cx,z+1);*qptr(cx,49488)=inactive;qcfmerge(cx,effects,0);
 if(known==1){if(((u==44)&(value==0))|((u==45)&(value!=0))){value=u==45;}else{known=*qptr(cx,49552);value=*qptr(cx,49560)!=0;}}
 if(qbooltruth(cx,am)==0){return 0;}
 if(qboolpatch(cx,cp|((u==45)<<32),*qptr(cx,49224))==0){return 0;}
@@ -1577,7 +1499,7 @@ q61(cx,(4|(s<<8)),o);
 q14(cx);
 lz=nz;
 nz=0;
-am=q47(cx,(z+1));
+effects=*qptr(cx,69752);*qptr(cx,69752)=0;am=q47(cx,(z+1));qcfmerge(cx,effects,1);
 {
 q62(cx,(6|(s<<8)),o);
 packed=o|(u<<32)|(lz<<40);
@@ -1609,31 +1531,7 @@ q35(cx,q33(10,13,5,0));
 q35(cx,(56<<26));
 return 0;
 }
-int q50(int **cx){
-int j=0;
-int ay=0;
-j=*qptr(cx,49184);
-if((j==7)){
-int scope=*qptr(cx,49520);*qptr(cx,49528)=*qptr(cx,49528)+1;
-{
-*qptr(cx,68520)=(*qptr(cx,68520)+1);
-}
-q14(cx);
-while(((((*qptr(cx,49184)!=8)&(*qptr(cx,49184)!=0))&(*qptr(cx,49176)==0))&(*qptr(cx,49176)==0))){
-ay=(ay|q50(cx));
-}
-if((*qptr(cx,49184)!=8)){
-q3(cx,4);
-return ay;
-}
-q14(cx);
-{
-*qptr(cx,68520)=(*qptr(cx,68520)-1);
-}
-*qptr(cx,49520)=scope;*qptr(cx,49528)=*qptr(cx,49528)-1;return ay;
-}
-return q67(cx);
-}
+int q50(int **cx) { int result = 0 ; if( qcfcharge(cx ,  0 ) == 0 ) { return 0 ; } result = qcfstatement(cx) ; (*qptr(cx,69664)) = (*qptr(cx,69664)) - 1 ; return result ; }
 int q67(int **cx){
 int j=0;
 int ay=0;
@@ -1826,7 +1724,7 @@ q46(cx,s,vt);if(*qptr(cx,49184)!=9){q3(cx,10);return 0;}q14(cx);return 0;
 at=q47(cx,257);
 if(*qptr(cx,49176)!=0){return 0;}
 if(*qptr(cx,49184)==9){qvalue(cx,at);q14(cx);return 0;}
-if((*qptr(cx,49184)!=20)|((at>>33)!=1)){q3(cx,10);return 0;}
+if((*qptr(cx,49184)!=20)|((((at>>33)&1))!=1)){q3(cx,10);return 0;}
 dt=at&4294967295;if((qtqual(cx,dt)&1)!=0){q3(cx,9);return 0;}if((qtqual(cx,dt)&1)!=0){q3(cx,9);return 0;}
 if((100<=dt)&(dt<4196)){xp=q60(cx,65539,1);q61(cx,4|(xp<<8),65539);q14(cx);qsgassign(cx,xp,dt);if(*qptr(cx,49184)!=9){q3(cx,10);return 0;}q14(cx);return 0;}
 if((qtint(cx,dt)==0)&(dt<65536)){q3(cx,9);return 0;}
@@ -1908,6 +1806,7 @@ ay=0;
 while(((((*qptr(cx,49184)!=8)&(*qptr(cx,49184)!=0))&(*qptr(cx,49176)==0))&(*qptr(cx,49176)==0))){
 ay=(ay|q50(cx));
 }
+q49(cx,0);
 {
 record=(qdir(cx,28)+(fi*64));
 *qptr(cx,record)=(c5-112);
@@ -2354,6 +2253,7 @@ int ns=0;
 int nl=0;
 int vi=0;
 int value=0;
+if((j==86)|(j==87)){q14(cx);o=q47(cx,267);return qcfupdate(cx,o,21+(j==87),0);}
 if(j==56){o=qlemit(cx,*qptr(cx,49408))|(1<<33);q14(cx);}
 else if(j==23){o=qlsizeof(cx);known=1;cv=*qptr(cx,49560);}
 else if((j==21)|(j==22)|(j==73)|(j==74)){
@@ -2370,7 +2270,7 @@ if(value==0){q35(cx,q32(22,5,0,0));nz=1;}
 }
 else if(j==5){
 q14(cx);if(qtstart(cx)==1){int d=q26(cx);if((qtint(cx,d)==0)|(*qptr(cx,49184)!=6)){q3(cx,9);return 0;}q14(cx);o=q47(cx,11);if(qtint(cx,o)==0){q3(cx,9);return 0;}qtconvert(cx,d);o=qtbare(cx,d);known=*qptr(cx,49552);cv=qtconstconvert(cx,*qptr(cx,49560),o);}
-else{o=q47(cx,257);known=*qptr(cx,49552);cv=*qptr(cx,49560);nz=(o>>32)&1;
+else{o=q47(cx,256);known=*qptr(cx,49552);cv=*qptr(cx,49560);nz=(o>>32)&1;
 if(*qptr(cx,49184)!=6){q3(cx,4);return 0;}
 q14(cx);}
 }
@@ -2387,10 +2287,11 @@ else{vi=q30(cx,ns,nl);if(*qptr(cx,49496)==0){q3(cx,9);return 0;}q37(cx,vi);o=1;k
 }
 else{o=q66(cx);}
 if((*qptr(cx,49184)==13)|(*qptr(cx,49184)==39)|(*qptr(cx,49184)==40)){known=0;o=q64(cx,o);nz=0;}
+if((*qptr(cx,49184)==86)|(*qptr(cx,49184)==87)){j=*qptr(cx,49184);q14(cx);o=qcfupdate(cx,o,21+(j==87),1);known=0;nz=0;}
 *qptr(cx,49552)=known;*qptr(cx,49560)=cv;return o|(nz<<32);
 }
 int q66(int **cx){
-int j=0;
+int effects=0;int j=0;
 int o=0;
 int ns=0;
 int nl=0;
@@ -2492,7 +2393,7 @@ a=0;
 d=0;
 if((j==12)){
 q14(cx);dt=q47(cx,267);
-if((dt>>33)!=1){q3(cx,9);return 0;}
+if((((dt>>33)&1))!=1){q3(cx,9);return 0;}
 d=dt&4294967295;
 if(4294901760<=d){q3(cx,16);return 0;}
 o=d+65536;
@@ -2682,7 +2583,7 @@ t2=0;
 t3=0;
 q14(cx);
 while(((ap<k)&(*qptr(cx,49176)==0))){
-at=q47(cx,1);
+effects=*qptr(cx,69752);*qptr(cx,69752)=0;at=q47(cx,1);qcfmerge(cx,effects,1);
 if((q42(cx,*qptr(cx,((c6+48)+(ap*8))),at)==0)){
 q3(cx,9);
 return 0;
@@ -2798,7 +2699,7 @@ return o;
 }
 
 int q64(int **cx,int packed){
-int qual=0;
+int qual=0;int temporary=0;
 
 int d=packed&4294967295;
 int token=0;
@@ -2824,7 +2725,7 @@ d=q19(cx,d);
 }
 qual=qtqual(cx,d);d=qtbare(cx,d);
 if((d<100)|(4196<=d)){q3(cx,9);return 0;}
-if((token==40)&((packed>>33)!=1)){q3(cx,9);return 0;}
+if((token==40)&(((((packed>>33)&1))&1)!=1)){temporary=1;}
 sb=qdir(cx,16)+(d-100)*48;
 size=q24(cx,d);
 if(size==0){q3(cx,9);return 0;}
@@ -2850,7 +2751,7 @@ else{d=d+65536;packed=d|((array&4095)<<34);}
 }else{packed=d|(1<<33);}
 }
 }
-return packed;
+if(temporary==1){return qvalue(cx,packed);}return packed;
 }
 
 int q65(int **cx, int sc ) { int ti = 0 ; int tj = 0 ; int tk = 0 ; int tr = 0 ; int td = 0 ; int tref = 0 ; int tag = 0 ; int name = 0 ; int len = 0 ; int byte = 0 ; int payload = 0 ; int changed = 0 ; int trailer = 0 ; int typecount = 0 ; int fi = 0 ; int f = 0 ; int rec = 0 ; int t2 = 0 ; int count = 0 ; f = *qptr(cx,49240) ; typecount = 0 ; changed = 1 ; fi = 0 ; while ( fi < f ) { rec = qdir(cx, 0 ) + fi * 80 ; if ( *qptr(cx,rec + 24) != 0 ) { tk = 0 ; while ( tk <= *qptr(cx,rec + 40) ) { tref = *qptr(cx,rec + 32) ; if ( 0 < tk ) { tref = *qptr(cx,rec + 40 + tk * 8) ; } tag = qttag(cx, tref ) ; if ( ( 100 <= tag ) & ( tag < 4196 ) ) { tr = qdir(cx, 16 ) + ( tag - 100 ) * 48 ; *qptr(cx,tr + 40) = *qptr(cx,tr + 40) | ( 1 << 32 ) ; } tk = tk + 1 ; } } fi = fi + 1 ; } while ( changed != 0 ) { changed = 0 ; fi = 0 ; while ( fi < *qptr(cx,49272) ) { rec = qdir(cx, 16 ) + fi * 48 ; if ( ( *qptr(cx,rec + 40) & ( 1 << 32 ) ) != 0 ) { tk = 0 ; while ( tk < *qptr(cx,rec + 24) ) { tr = qdir(cx, 20 ) + ( *qptr(cx,rec + 16) + tk ) * 40 ; tag = qttag(cx, *qptr(cx,tr + 16) ) ; if ( ( 100 <= tag ) & ( tag < 4196 ) ) { tr = qdir(cx, 16 ) + ( tag - 100 ) * 48 ; if ( ( *qptr(cx,tr + 40) & ( 1 << 32 ) ) == 0 ) { *qptr(cx,tr + 40) = *qptr(cx,tr + 40) | ( 1 << 32 ) ; changed = 1 ; } } tk = tk + 1 ; } } fi = fi + 1 ; } } fi = 0 ; while ( fi < *qptr(cx,49272) ) { if ( ( *qptr(cx,qdir(cx, 16 ) + fi * 48 + 40) & ( 1 << 32 ) ) != 0 ) { typecount = typecount + 1 ; } fi = fi + 1 ; } if ( 0 < sc ) { trailer = *qptr(cx,49224) ; q55(cx, ( 65 | ( 78 << 8 ) | ( 75 << 16 ) | ( 65 << 24 ) | ( 84 << 32 ) | ( 89 << 40 ) | ( 49 << 48 ) ) ) ; q55(cx, 2 ) ; q55(cx, 0 ) ; q55(cx, typecount ) ; q55(cx, sc ) ; fi = 0 ; while ( fi < *qptr(cx,49272) ) { rec = qdir(cx, 16 ) + fi * 48 ; if ( ( *qptr(cx,rec + 40) & ( 1 << 32 ) ) != 0 ) { name = *qptr(cx,rec) ; len = *qptr(cx,rec + 8) ; ti = 0 ; while ( ti < 8 ) { payload = 0 ; tj = 0 ; while ( tj < 8 ) { byte = ti * 8 + tj ; if ( byte < len ) { payload = payload | ( q0(cx, name + byte ) << ( tj * 8 ) ) ; } tj = tj + 1 ; } q55(cx, payload ) ; ti = ti + 1 ; } count = *qptr(cx,rec + 24) ; q55(cx, 0 < count ) ; q55(cx, *qptr(cx,rec + 32) ) ; if ( count == 0 ) { q55(cx, 0 ) ; } else { q55(cx, *qptr(cx,rec + 40) & 65535 ) ; } q55(cx, count ) ; if ( count == 0 ) { q55(cx, 0 ) ; } else { q55(cx, ( ( *qptr(cx,rec + 40) ) >> 16 ) & 65535 ) ; } q55(cx, 0 ) ; tk = 0 ; while ( tk < count ) { t2 = qdir(cx, 20 ) + ( *qptr(cx,rec + 16) + tk ) * 40 ; name = *qptr(cx,t2) ; len = *qptr(cx,t2 + 8) ; ti = 0 ; while ( ti < 8 ) { payload = 0 ; tj = 0 ; while ( tj < 8 ) { byte = ti * 8 + tj ; if ( byte < len ) { payload = payload | ( q0(cx, name + byte ) << ( tj * 8 ) ) ; } tj = tj + 1 ; } q55(cx, payload ) ; ti = ti + 1 ; } qtref(cx, *qptr(cx,t2 + 16) ) ; q55(cx, *qptr(cx,t2 + 24) ) ; q55(cx, *qptr(cx,t2 + 32) & 4095 ) ; tk = tk + 1 ; } } fi = fi + 1 ; } fi = 0 ; while ( fi < f ) { rec = qdir(cx, 0 ) + fi * 80 ; if ( *qptr(cx,rec + 24) != 0 ) { name = *qptr(cx,rec) ; len = *qptr(cx,rec + 8) ; ti = 0 ; while ( ti < 8 ) { payload = 0 ; tj = 0 ; while ( tj < 8 ) { byte = ti * 8 + tj ; if ( byte < len ) { payload = payload | ( q0(cx, name + byte ) << ( tj * 8 ) ) ; } tj = tj + 1 ; } q55(cx, payload ) ; ti = ti + 1 ; } q55(cx, *qptr(cx,rec + 24) ) ; q55(cx, *qptr(cx,rec + 40) ) ; tk = 0 ; while ( tk < 5 ) { tref = 0 ; if ( tk == 0 ) { tref = *qptr(cx,rec + 32) ; } else { if ( tk <= *qptr(cx,rec + 40) ) { tref = *qptr(cx,rec + 40 + tk * 8) ; } } qtref(cx, qtbare(cx, tref ) ) ; tk = tk + 1 ; } } fi = fi + 1 ; } qpatch(cx, trailer + 16 , *qptr(cx,49224) - trailer ) ; } return 0 < sc ; }
@@ -3048,7 +2949,7 @@ int qtunary(int **cx, int op , int d ) { int code = 25 ; if((op==73)&(q18(cx,d)=
 int qtlookup(int **cx, int ns , int nl , int tags ) { int at = *qptr(cx,49520) ; int kind = 0 ; while ( at != 0 ) { kind = *qptr(cx,at + 24) ; if ( ( ( kind >= 4 ) == tags ) & ( q15(cx,(ns<<8)|nl,(*qptr(cx,at+8)<<8)|*qptr(cx,at+16)) == 1 ) ) { return at ; } at = *qptr(cx,at) ; } return 0 ; }
 int qtbind(int **cx, int name , int kind , int value ) { int at = qtlookup(cx, name >> 8 , name & 255 , kind >= 4 ) ; int ns = name >> 8 ; int nl = name & 255 ; if ( at != 0 ) { if ( ( *qptr(cx,at + 40) == *qptr(cx,49528) ) ) { if ( ( kind == 1 ) & ( *qptr(cx,at + 24) == 1 ) & ( *qptr(cx,at + 32) == value ) ) { return 0 ; } q3(cx, 10 ) ; return 0 ; } } at = qtalloc(cx, 48 ) ; if ( at == 0 ) { return 0 ; } *qptr(cx,at) = *qptr(cx,49520) ; *qptr(cx,at + 8) = ns ; *qptr(cx,at + 16) = nl ; *qptr(cx,at + 24) = kind ; *qptr(cx,at + 32) = value ; *qptr(cx,at + 40) = *qptr(cx,49528) ; *qptr(cx,49520) = at ; return 0 ; }
 int qtfold(int **cx, int packed , int a , int b ) { int op = packed & 255 ; int type = packed >> 8 ; int u = qtunsigned(cx, type ) ; int r = 0 ; int bad = 0 ; int max = ( 1 << 63 ) - 1 ; int min = 1 << 63 ; if ( op == 21 ) { r = a + b ; if ( ( u == 0 ) & ( ( ( a < 0 ) == ( b < 0 ) ) & ( ( r < 0 ) != ( a < 0 ) ) ) ) { bad = 1 ; } } if ( op == 22 ) { r = a - b ; if ( ( u == 0 ) & ( ( ( a < 0 ) != ( b < 0 ) ) & ( ( r < 0 ) != ( a < 0 ) ) ) ) { bad = 1 ; } } if ( op == 11 ) { r = a * b ; if ( u == 0 ) { if ( ( ( a == min ) & ( b == 0 - 1 ) ) | ( ( b == min ) & ( a == 0 - 1 ) ) ) { bad = 1 ; } else { if ( b != 0 ) { if ( r / b != a ) { bad = 1 ; } } } } } if ( ( op == 51 ) | ( op == 52 ) ) { if ( ( b == 0 ) | ( ( u == 0 ) & ( a == min ) & ( b == 0 - 1 ) ) ) { bad = 1 ; } else { if ( u == 1 ) { r = qtudiv(cx, a , b ) ; if ( op == 52 ) { r = a - r * b ; } } else { if ( op == 51 ) { r = a / b ; } else { r = a % b ; } } } } if ( ( op == 31 ) | ( op == 32 ) ) { if ( ( b < 0 ) | ( 63 < b ) ) { bad = 1 ; } else { if ( op == 31 ) { r = a << b ; if ( ( u == 0 ) & ( ( a < 0 ) | ( max >> b < a ) ) ) { bad = 1 ; } } else { r = a >> b ; if ( ( u == 0 ) & ( a < 0 ) & ( b != 0 ) ) { r = r | ( ( 0 - 1 ) << ( 64 - b ) ) ; } } } } if ( op == 12 ) { r = a & b ; } if ( op == 33 ) { r = a | b ; } if ( op == 75 ) { r = a ^ b ; } if ( op == 29 ) { r = a == b ; } if ( op == 30 ) { r = a != b ; } if ( ( op == 27 ) | ( op == 28 ) | ( op == 46 ) | ( op == 47 ) ) { if ( u == 1 ) { r = qtult(cx, a , b ) ; } else { r = a < b ; } if ( op == 28 ) { r = r | ( a == b ) ; } if ( op == 46 ) { r = ( r == 0 ) & ( a != b ) ; } if ( op == 47 ) { r = r == 0 ; } } if ( op == 44 ) { r = ( a != 0 ) & ( b != 0 ) ; } if ( op == 45 ) { r = ( a != 0 ) | ( b != 0 ) ; } if ( (bad==1)&(*qptr(cx,49488)==0)&(*qptr(cx,49424)==0) ) { q3(cx, 33 ) ; } return r ; }
-int qtice(int **cx, int floor ) { int j = *qptr(cx,49184) ; int a = 0 ; int b = 0 ; int type = 1 ; int right = 1 ; int op = 0 ; int prec = 0 ; int inactive = 0 ; if ( j == 4 ) { a = *qptr(cx,49192) ; type = *qptr(cx,49456) ; q14(cx) ; } else { if ( j == 3 ) { a = q30(cx, *qptr(cx,49200) , *qptr(cx,49208) ) ; if ( *qptr(cx,49496) == 0 ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; } else { if ( j == 5 ) { q14(cx) ; if ( qtstart(cx) == 1 ) { type = q26(cx) ; if ( ( qtint(cx, type ) == 0 ) | ( *qptr(cx,49184) != 6 ) ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; a = qtice(cx, 11 ) ; a = qtconstconvert(cx, a , type ) ; } else { a = qtice(cx, 1 ) ; type = *qptr(cx,49480) ; if ( *qptr(cx,49184) != 6 ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; } } else { if ( ( j == 21 ) | ( j == 22 ) | ( j == 73 ) | ( j == 74 ) ) { q14(cx) ; a = qtice(cx, 11 ) ; type = qtpromote(cx, *qptr(cx,49480) ) ; if ( j == 22 ) { a = qtfold(cx, 22 | ( type << 8 ) , 0 , a ) ; } if ( j == 74 ) { a = ( 0 - 1 ) - a ; } if ( j == 73 ) { a = a == 0 ; type = 1 ; } } else { if ( j == 23 ) { q14(cx) ; if ( *qptr(cx,49184) != 5 ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; type = q26(cx) ; a = q24(cx, type ) ; if ( ( *qptr(cx,49184) != 6 ) | ( a <= 0 ) ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; type = 12 ; } else { q3(cx, 33 ) ; return 0 ; } } } } } while ( *qptr(cx,49176) == 0 ) { op = *qptr(cx,49184) ; prec = qtprec(cx, op ) ; if ( ( prec == 0 ) | ( prec < floor ) ) { *qptr(cx,49480) = type ; return a ; } q14(cx) ; inactive = *qptr(cx,49488) ; if ( ( ( op == 44 ) & ( a == 0 ) ) | ( ( op == 45 ) & ( a != 0 ) ) ) { *qptr(cx,49488) = 1 ; } b = qtice(cx, prec + 1 ) ; right = *qptr(cx,49480) ; *qptr(cx,49488) = inactive ; if ( ( op == 31 ) | ( op == 32 ) ) { type = qtpromote(cx, type ) ; } else { type = qtcommon(cx, type , right ) ; } a = qtfold(cx, op | ( type << 8 ) , a , b ) ; if ( ( op == 27 ) | ( op == 28 ) | ( op == 29 ) | ( op == 30 ) | ( op == 46 ) | ( op == 47 ) | ( op == 44 ) | ( op == 45 ) ) { type = 1 ; } } *qptr(cx,49480) = type ; return a ; }
+int qcfice(int **cx, int floor ) { int j = *qptr(cx,49184) ; int a = 0 ; int b = 0 ; int type = 1 ; int right = 1 ; int op = 0 ; int prec = 0 ; int inactive = 0 ; if ( j == 4 ) { a = *qptr(cx,49192) ; type = *qptr(cx,49456) ; q14(cx) ; } else { if ( j == 3 ) { a = q30(cx, *qptr(cx,49200) , *qptr(cx,49208) ) ; if ( *qptr(cx,49496) == 0 ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; } else { if ( j == 5 ) { q14(cx) ; if ( qtstart(cx) == 1 ) { type = q26(cx) ; if ( ( qtint(cx, type ) == 0 ) | ( *qptr(cx,49184) != 6 ) ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; a = qtice(cx, 11 ) ; a = qtconstconvert(cx, a , type ) ; } else { a = qtice(cx, 1 ) ; type = *qptr(cx,49480) ; if ( *qptr(cx,49184) != 6 ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; } } else { if ( ( j == 21 ) | ( j == 22 ) | ( j == 73 ) | ( j == 74 ) ) { q14(cx) ; a = qtice(cx, 11 ) ; type = qtpromote(cx, *qptr(cx,49480) ) ; if ( j == 22 ) { a = qtfold(cx, 22 | ( type << 8 ) , 0 , a ) ; } if ( j == 74 ) { a = ( 0 - 1 ) - a ; } if ( j == 73 ) { a = a == 0 ; type = 1 ; } } else { if ( j == 23 ) { q14(cx) ; if ( *qptr(cx,49184) != 5 ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; type = q26(cx) ; a = q24(cx, type ) ; if ( ( *qptr(cx,49184) != 6 ) | ( a <= 0 ) ) { q3(cx, 33 ) ; return 0 ; } q14(cx) ; type = 12 ; } else { q3(cx, 33 ) ; return 0 ; } } } } } while ( *qptr(cx,49176) == 0 ) { op = *qptr(cx,49184) ; prec = qtprec(cx, op ) ; if ( ( prec == 0 ) | ( prec < floor ) ) { *qptr(cx,49480) = type ; return a ; } q14(cx) ; inactive = *qptr(cx,49488) ; if ( ( ( op == 44 ) & ( a == 0 ) ) | ( ( op == 45 ) & ( a != 0 ) ) ) { *qptr(cx,49488) = 1 ; } b = qtice(cx, prec + 1 ) ; right = *qptr(cx,49480) ; *qptr(cx,49488) = inactive ; if ( ( op == 31 ) | ( op == 32 ) ) { type = qtpromote(cx, type ) ; } else { type = qtcommon(cx, type , right ) ; } a = qtfold(cx, op | ( type << 8 ) , a , b ) ; if ( ( op == 27 ) | ( op == 28 ) | ( op == 29 ) | ( op == 30 ) | ( op == 46 ) | ( op == 47 ) | ( op == 44 ) | ( op == 45 ) ) { type = 1 ; } } *qptr(cx,49480) = type ; return a ; }
 int qtstart(int **cx) { int j = *qptr(cx,49184) ; if ( ( j == 1 ) | ( j == 19 ) | ( j == 18 ) | ( j == 15 ) | ( j == 17 ) | ( ( 57 <= j ) & ( j <= 67 ) ) ) { return 1 ; } if ( j == 3 ) { return q20(cx, *qptr(cx,49200) , *qptr(cx,49208) ) > 0 ; } return 0 ; }
 int qtspec(int **cx) { int j = 0 ; int sign = 0 ; int shorts = 0 ; int longs = 0 ; int plain = 0 ; int qual = 0 ; int storage = 0 ; int d = 0 ; int ns = 0 ; int nl = 0 ; int tag = 0 ; int seen = 0 ; while ( *qptr(cx,49176) == 0 ) { j = *qptr(cx,49184) ; if ( ( j == 62 ) | ( j == 63 ) ) { qual = qual | ( 1 << ( j - 62 ) ) ; q14(cx) ; } else { if ( ( 64 <= j ) & ( j <= 67 ) ) { if ( storage != 0 ) { q3(cx, 10 ) ; return 0 ; } storage = j ; q14(cx) ; } else { if ( ( j == 57 ) | ( j == 58 ) ) { if ( sign != 0 ) { q3(cx, 10 ) ; return 0 ; } sign = j - 56 ; seen = 1 ; q14(cx) ; } else { if ( j == 59 ) { if ( shorts != 0 ) { q3(cx, 10 ) ; return 0 ; } shorts = 1 ; seen = 1 ; q14(cx) ; } else { if ( j == 60 ) { longs = longs + 1 ; seen = 1 ; q14(cx) ; } else { if ( ( j == 1 ) | ( j == 19 ) | ( j == 18 ) | ( j == 61 ) ) { if ( ( plain != 0 ) | ( d != 0 ) ) { q3(cx, 10 ) ; return 0 ; } plain = j ; seen = 1 ; q14(cx) ; } else { if ( ( j == 15 ) | ( j == 17 ) ) { if ( ( seen != 0 ) | ( d != 0 ) ) { q3(cx, 10 ) ; return 0 ; } q14(cx) ; ns = *qptr(cx,49200) ; nl = *qptr(cx,49208) ; tag = 0 - 1 ; if ( *qptr(cx,49184) == 3 ) { q14(cx) ; tag = qtlookup(cx, ns , nl , 1 ) ; } else { ns = *qptr(cx,49152) ; nl = 0 ; } if ( j == 15 ) { if ( *qptr(cx,49184) == 7 ) { tag = q28(cx, ns , nl ) ; d = 100 + tag ; } else { if ( tag == 0 ) { tag = q23(cx, ns , nl ) ; d = 100 + tag ; } else { if ( *qptr(cx,tag + 24) != 4 ) { q3(cx, 10 ) ; return 0 ; } d = 100 + *qptr(cx,tag + 32) ; } } } else { if ( *qptr(cx,49184) == 7 ) { q31(cx, ns , nl ) ; d = 1 ; } else { if ( tag == 0 ) { q3(cx, 10 ) ; return 0 ; } if ( *qptr(cx,tag + 24) != 5 ) { q3(cx, 10 ) ; return 0 ; } d = 1 ; } } seen = 1 ; } else { if ( ( j == 3 ) & ( seen == 0 ) & ( d == 0 ) ) { d = q20(cx, *qptr(cx,49200) , *qptr(cx,49208) ) ; if ( d <= 0 ) { q3(cx, 10 ) ; return 0 ; } seen = 1 ; q14(cx) ; } else { j = 0 ; } } } } } } } } if ( j == 0 ) { if ( ( seen == 0 ) | ( 2 < longs ) | ( ( shorts != 0 ) & ( longs != 0 ) ) ) { q3(cx, 10 ) ; return 0 ; } if ( d == 0 ) { if ( ( plain == 18 ) | ( plain == 61 ) | ( plain == 19 ) ) { if ( ( shorts != 0 ) | ( longs != 0 ) | ( ( plain != 19 ) & ( sign != 0 ) ) ) { q3(cx, 10 ) ; return 0 ; } if ( plain == 18 ) { d = 3 ; } if ( plain == 61 ) { d = 5 ; } if ( plain == 19 ) { d = 2 ; if ( sign != 0 ) { d = 5 + sign ; } } } else { d = 1 ; if ( sign == 2 ) { d = 10 ; } if ( shorts == 1 ) { d = 8 + ( sign == 2 ) ; } if ( longs != 0 ) { d = 9 + longs * 2 + ( sign == 2 ) ; } } } else { if ( ( sign != 0 ) | ( shorts != 0 ) | ( longs != 0 ) | ( plain != 0 ) ) { q3(cx, 10 ) ; return 0 ; } } *qptr(cx,49544) = storage ; return qtwith(cx, d , qual ) ; } } return 0 ; }
 int qtdeclarator(int **cx, int base ) { int qual = 0 ; while ( ( *qptr(cx,49184) == 11 ) & ( *qptr(cx,49176) == 0 ) ) { q14(cx) ; base = q17(cx, base ) ; qual = 0 ; while ( ( *qptr(cx,49184) == 62 ) | ( *qptr(cx,49184) == 63 ) ) { qual = qual | ( 1 << ( *qptr(cx,49184) - 62 ) ) ; q14(cx) ; } base = qtwith(cx, base , qual ) ; } return base ; }
@@ -3079,3 +2980,44 @@ int qtconstbinary(int **cx, int op , int a , int b ) { int d = qtcommon(cx, a , 
 int q17(int **cx, int d ) { if ( ( 65535 << 16 ) <= d ) { q3(cx, 16 ) ; return 0 ; } return d + 65536 ; }
 int q18(int **cx, int d ) { d = qtbare(cx, d ) ; if ( ( ( 1 << 28 ) < d ) & ( d < ( ( 1 << 28 ) + 65536 ) ) ) { return 0 ; } return 65536 <= d ; }
 int q19(int **cx, int d ) { return qtbare(cx, d ) - 65536 ; }
+
+int qcfword(int **cx,  int token ) { if( token == 76 ) { return 21 ; } if( token == 77 ) { return 22 ; } if( token == 78 ) { return 11 ; } if( token == 79 ) { return 51 ; } if( token == 80 ) { return 52 ; } if( token == 81 ) { return 31 ; } if( token == 82 ) { return 32 ; } if( token == 83 ) { return 12 ; } if( token == 84 ) { return 75 ; } if( token == 85 ) { return 33 ; } return 0 ; }
+int qcfcharge(int **cx,  int kind ) { int at = 69664 + kind * 8 ; int cap = (*qptr(cx,69600 + kind * 8)) ; if( ( cap <= 0 ) | ( (*qptr(cx,at)) >= cap ) ) { q3(cx ,  34 ) ; return 0 ; } (*qptr(cx,at)) = (*qptr(cx,at)) + 1 ; if( kind < 2 ) { if( (*qptr(cx,69736 + kind * 8)) < (*qptr(cx,at)) ) { (*qptr(cx,69736 + kind * 8)) = (*qptr(cx,at)) ; } } return 1 ; }
+int qcfbranch(int **cx,  int cond ) { int at = (*qptr(cx,49224)) ; if( qcfcharge(cx ,  3 ) == 0 ) { return at ; } q35(cx ,  ( 48 << 26 ) | ( cond << 22 ) ) ; return at ; }
+int qcfpatch(int **cx,int at,int target){
+int delta=target-at;int insn=0;int end=*qptr(cx,49224);
+if(*qptr(cx,49176)!=0){return 0;}
+if((at<112)|(end<120)|((at&7)!=0)|(end-8<at)|(*qptr(cx,68456)<end)|(*qptr(cx,68472)<end)|(target<112)|(end<target)|((delta&3)!=0)|((0-(1<<23))>delta)|((1<<23)-4<delta)){q3(cx,35);return 0;}
+insn=*qptr(cx,qdir(cx,32)+at);insn=(insn&((63<<26)|(15<<22)))|((delta>>2)&((1<<22)-1));
+return qpatch(cx,at,insn|((63<<26)<<32));
+}
+int qcfjump(int **cx,  int target ) { int at = qcfbranch(cx ,  15 ) ; return qcfpatch(cx ,  at , target ) ; }
+int qcfsave(int **cx,  int d ) { int slot = 0 ; if( ( 100 <= qtbare(cx ,  d ) ) & ( qtbare(cx ,  d ) < 4196 ) ) { d = q17(cx ,  3 ) ; } if( 2 <= (*qptr(cx,68480)) ) { slot = q60(cx ,  d , 1 ) ; q61(cx,( 4 )|(( slot )<<8), d ) ; return slot ; } (*qptr(cx,49296)) = (*qptr(cx,49296)) + 8 ; if( qsglimit(cx ,  1 ) < (*qptr(cx,49296)) ) { q3(cx ,  13 ) ; return 0 ; } slot = 0 - (*qptr(cx,49296)) ; q35(cx ,  q32( 33 , 4 , 13 , slot ) ) ; return slot ; }
+int qcfload(int **cx,  int reg , int d , int slot ) { if( ( 100 <= qtbare(cx ,  d ) ) & ( qtbare(cx ,  d ) < 4196 ) ) { d = q17(cx ,  3 ) ; } if( 2 <= (*qptr(cx,68480)) ) { q62(cx,( reg )|(( slot )<<8), d ) ; return 0 ; } q35(cx ,  q32( 32 , reg , 13 , slot ) ) ; return 0 ; }
+int qcfstore(int **cx,  int d , int slot ) { qtconvert(cx ,  d ) ; qcfload(cx ,  6 , q17(cx ,  d ) , slot ) ; if( 2 <= (*qptr(cx,68480)) ) { if( q18(cx ,  d ) == 1 ) { q35(cx ,  q32( 41 , 4 , 6 , 0 ) ) ; } else { q35(cx ,  q33( 43 , 4 , 6 , 0 ) + qtwidth(cx ,  d ) ) ; } } else { q35(cx ,  q32( qtrawop(cx ,  d , 1 ) , 4 , 6 , 0 ) ) ; } return qtbare(cx ,  d ) ; }
+int qcfcalc(int **cx,  int op , int left , int right ) { int size = 0 ; int checked = 0 ; if( q18(cx ,  left ) == 1 ) { if( ( ( op != 21 ) & ( op != 22 ) ) | ( qtint(cx ,  right ) == 0 ) ) { q3(cx ,  9 ) ; return 0 ; } size = q24(cx ,  q19(cx ,  left ) ) ; if( size <= 0 ) { q3(cx ,  9 ) ; return 0 ; } q35(cx ,  q33( 10 , 12 , 4 , 0 ) ) ; if( qtunsigned(cx ,  right ) == 1 ) { q35(cx ,  q32( 21 , 0 , 12 , 0 ) ) ; checked = qcfbranch(cx ,  3 ) ; q35(cx ,  q32( 22 , 0 , 0 , 0 ) ) ; q35(cx ,  q33( 39 , 4 , 0 , 12 ) ) ; qcfpatch(cx ,  checked , (*qptr(cx,49224)) ) ; } if( op == 22 ) { q35(cx ,  q32( 22 , 4 , 0 , 0 ) ) ; q35(cx ,  q33( 25 , 12 , 4 , 12 ) ) ; } qsgscale(cx ,  size ) ; return qtbare(cx ,  left ) ; } q35(cx ,  q33( 10 , 5 , 6 , 0 ) ) ; return qtarith(cx ,  op , left , right ) ; }
+int qcfupdate(int **cx,  int packed , int op , int post ) { int d = packed & ( ( 1 << 32 ) - 1 ) ; int dst = 0 ; int old = 0 ; int value = 0 ; if( ( ( ((packed>>33)&1) ) != 1 ) | ( ( qtqual(cx ,  d ) & 1 ) != 0 ) | ( ( qtint(cx ,  d ) == 0 ) & ( q18(cx ,  d ) == 0 ) ) ) { q3(cx ,  9 ) ; return 0 ; } qcfaccess(cx ,  packed >> 48 , 1 ) ; dst = qcfsave(cx ,  q17(cx ,  d ) ) ; qvalue(cx ,  packed ) ; old = qcfsave(cx ,  d ) ; q37(cx ,  1 ) ; qcfload(cx ,  6 , d , old ) ; qcfcalc(cx ,  op , d , 1 ) ; if( post == 1 ) { value = qcfsave(cx ,  d ) ; qcfload(cx ,  4 , d , old ) ; old = qcfsave(cx ,  d ) ; qcfload(cx ,  4 , d , value ) ; } qcfstore(cx ,  d , dst ) ; if( post == 1 ) { qcfload(cx ,  4 , d , old ) ; } (*qptr(cx,49552)) = 0 ; (*qptr(cx,49368)) = 0 ; return qtbare(cx ,  d ) ; }
+int qcfcommon(int **cx,  int left , int right ) { int a = left & ( ( 1 << 32 ) - 1 ) ; int b = right & ( ( 1 << 32 ) - 1 ) ; int aq = 0 ; int bq = 0 ; int base = 0 ; if( ( qtint(cx ,  a ) == 1 ) & ( qtint(cx ,  b ) == 1 ) ) { return qtcommon(cx ,  a , b ) ; } if( ( q18(cx ,  a ) == 1 ) & ( ( right >> 32 ) & 1 ) ) { return a ; } if( ( q18(cx ,  b ) == 1 ) & ( ( left >> 32 ) & 1 ) ) { return b ; } if( ( q18(cx ,  a ) == 1 ) & ( q18(cx ,  b ) == 1 ) ) { aq = q19(cx ,  a ) ; bq = q19(cx ,  b ) ; base = qtbare(cx ,  aq ) ; if( ( base != qtbare(cx ,  bq ) ) & ( base != 3 ) & ( qtbare(cx ,  bq ) != 3 ) ) { q3(cx ,  9 ) ; return 0 ; } if( qtbare(cx ,  bq ) == 3 ) { base = 3 ; } return q17(cx ,  qtwith(cx ,  base , qtqual(cx ,  aq ) | qtqual(cx ,  bq ) ) ) ; } if( ( qtbare(cx ,  a ) == qtbare(cx ,  b ) ) & ( ( qtbare(cx ,  a ) == 3 ) | ( ( 100 <= qtbare(cx ,  a ) ) & ( qtbare(cx ,  a ) < 4196 ) ) ) ) { return qtbare(cx ,  a ) ; } q3(cx ,  9 ) ; return 0 ; }
+int qcfsnapshot(int **cx,  int d ) { int source = 0 ; int destination = 0 ; int slot = 0 ; if( ( 100 <= qtbare(cx ,  d ) ) & ( qtbare(cx ,  d ) < 4196 ) ) { source = qcfsave(cx ,  q17(cx ,  3 ) ) ; slot = q60(cx ,  d , 1 ) ; q35(cx ,  q32( 45 , 4 , 0 , slot ) ) ; destination = qcfsave(cx ,  q17(cx ,  3 ) ) ; qsgcopy(cx ,  destination , d | ( 1 << 32 ) , source ) ; qcfload(cx ,  4 , q17(cx ,  3 ) , destination ) ; } return qcfsave(cx ,  d ) ; }
+int qcfconditional(int **cx,  int packed ) { int a = 0 ; int b = 0 ; int sa = 0 ; int sb = 0 ; int z = 0 ; int aj = 0 ; int bj = 0 ; int end = 0 ; int type = 0 ; int inactive = (*qptr(cx,49488)) ; int known = (*qptr(cx,49552)) ; int value = (*qptr(cx,49560)) ; int ak = 0 ; int av = 0 ; int bk = 0 ; int bv = 0 ; int effects = 0 ; int trueeffects = 0 ; qbooltruth(cx ,  qvalue(cx ,  packed ) ) ; q35(cx ,  q32( 21 , 0 , 4 , 0 ) ) ; z = qcfbranch(cx ,  0 ) ; effects = (*qptr(cx,69752)) ; (*qptr(cx,69752)) = 0 ; q14(cx) ; if( ( known == 1 ) & ( value == 0 ) ) { (*qptr(cx,49488)) = 1 ; } a = q47(cx ,  0 ) ; a = a | ( ( (*qptr(cx,49368)) ) << 32 ) ; ak = (*qptr(cx,49552)) ; av = (*qptr(cx,49560)) ; if( ( a & ( ( 1 << 32 ) - 1 ) ) != 3 ) { sa = qcfsnapshot(cx ,  a & ( ( 1 << 32 ) - 1 ) ) ; } aj = qcfbranch(cx ,  15 ) ; trueeffects = (*qptr(cx,69752)) ; (*qptr(cx,69752)) = 0 ; if( (*qptr(cx,49184)) != 89 ) { q3(cx ,  4 ) ; return 0 ; } q14(cx) ; qcfpatch(cx ,  z , (*qptr(cx,49224)) ) ; (*qptr(cx,49488)) = inactive ; if( ( known == 1 ) & ( value != 0 ) ) { (*qptr(cx,49488)) = 1 ; } b = qcfparse(cx ,  2 ) ; b = qvalue(cx ,  b ) | ( b & ( 1 << 32 ) ) ; bk = (*qptr(cx,49552)) ; bv = (*qptr(cx,49560)) ; if( ( b & ( ( 1 << 32 ) - 1 ) ) != 3 ) { sb = qcfsnapshot(cx ,  b & ( ( 1 << 32 ) - 1 ) ) ; } bj = qcfbranch(cx ,  15 ) ; (*qptr(cx,49488)) = inactive ; qcfmerge(cx ,  trueeffects , 0 ) ; qcfmerge(cx ,  effects , 0 ) ; type = qcfcommon(cx ,  a , b ) ; qcfpatch(cx ,  aj , (*qptr(cx,49224)) ) ; if( type != 3 ) { qcfload(cx ,  4 , a & ( ( 1 << 32 ) - 1 ) , sa ) ; qtconvert(cx ,  type ) ; if( ( q18(cx ,  type ) == 1 ) & ( q18(cx ,  a & ( ( 1 << 32 ) - 1 ) ) == 0 ) ) { q35(cx ,  q32( 22 , 5 , 0 , 0 ) ) ; } } end = qcfbranch(cx ,  15 ) ; qcfpatch(cx ,  bj , (*qptr(cx,49224)) ) ; if( type != 3 ) { qcfload(cx ,  4 , b & ( ( 1 << 32 ) - 1 ) , sb ) ; qtconvert(cx ,  type ) ; if( ( q18(cx ,  type ) == 1 ) & ( q18(cx ,  b & ( ( 1 << 32 ) - 1 ) ) == 0 ) ) { q35(cx ,  q32( 22 , 5 , 0 , 0 ) ) ; } } qcfpatch(cx ,  end , (*qptr(cx,49224)) ) ; (*qptr(cx,49552)) = known & ak & bk ; (*qptr(cx,49560)) = bv ; if( value != 0 ) { (*qptr(cx,49560)) = av ; } (*qptr(cx,49368)) = ( (*qptr(cx,49552)) == 1 ) & ( (*qptr(cx,49560)) == 0 ) & ( qtint(cx ,  type ) == 1 ) ; return type | ( ( (*qptr(cx,49368)) ) << 32 ) ; }
+int qcfexpr(int **cx,  int floor ) { int packed = qcfbinary(cx ,  257 ) ; int d = 0 ; int dst = 0 ; int old = 0 ; int right = 0 ; int op = 0 ; int type = 0 ; int temp = 0 ; int effects = 0 ; int identity = 0 ; if( (*qptr(cx,49176)) != 0 ) { return 0 ; } if( ( (*qptr(cx,49184)) == 88 ) & ( floor <= 2 ) ) { packed = qcfconditional(cx ,  packed ) ; } if( ( floor <= 1 ) & ( ( (*qptr(cx,49184)) == 20 ) | ( ( 76 <= (*qptr(cx,49184)) ) & ( (*qptr(cx,49184)) <= 85 ) ) ) ) { op = (*qptr(cx,49184)) ; identity = packed >> 48 ; d = packed & ( ( 1 << 32 ) - 1 ) ; if( ( ( ((packed>>33)&1) ) != 1 ) | ( ( qtqual(cx ,  d ) & 1 ) != 0 ) ) { q3(cx ,  9 ) ; return 0 ; } dst = qcfsave(cx ,  q17(cx ,  d ) ) ; if( op != 20 ) { if( ( qtint(cx ,  d ) == 0 ) & ( q18(cx ,  d ) == 0 ) ) { q3(cx ,  9 ) ; return 0 ; } qvalue(cx ,  packed ) ; old = qcfsave(cx ,  d ) ; } effects = (*qptr(cx,69752)) ; (*qptr(cx,69752)) = 0 ; q14(cx) ; right = q47(cx ,  1 ) ; if( qcfwritten(cx ,  identity ) == 1 ) { q3(cx ,  37 ) ; return 0 ; } qcfmerge(cx ,  effects , 1 ) ; qcfaccess(cx ,  identity , 1 ) ; if( op == 20 ) { if( q42(cx ,  d , right ) == 0 ) { q3(cx ,  9 ) ; return 0 ; } if( ( 100 <= qtbare(cx ,  d ) ) & ( qtbare(cx ,  d ) < 4196 ) ) { temp = qcfsave(cx ,  right ) ; qsgcopy(cx ,  dst , qtbare(cx ,  d ) | ( 1 << 32 ) , temp ) ; qcfload(cx ,  4 , q17(cx ,  d ) , dst ) ; } else { qcfstore(cx ,  d , dst ) ; } } else { qcfload(cx ,  6 , d , old ) ; type = qcfcalc(cx ,  qcfword(cx ,  op ) , d , right ) ; if( q42(cx ,  d , type ) == 0 ) { q3(cx ,  9 ) ; return 0 ; } qcfstore(cx ,  d , dst ) ; } packed = qtbare(cx ,  d ) ; (*qptr(cx,49552)) = 0 ; (*qptr(cx,49368)) = 0 ; } while( ( floor == 0 ) & ( (*qptr(cx,49184)) == 10 ) & ( (*qptr(cx,49176)) == 0 ) ) { qvalue(cx ,  packed ) ; effects = (*qptr(cx,69752)) ; (*qptr(cx,69752)) = 0 ; q14(cx) ; packed = qcfparse(cx ,  1 ) ; packed = qvalue(cx ,  packed ) ; qcfmerge(cx ,  effects , 0 ) ; (*qptr(cx,49552)) = 0 ; (*qptr(cx,49368)) = 0 ; } return packed ; }
+int qcfparse(int **cx,  int floor ) { int result = 0 ; if( qcfcharge(cx ,  1 ) == 0 ) { return 0 ; } result = qcfexpr(cx ,  floor ) ; (*qptr(cx,69672)) = (*qptr(cx,69672)) - 1 ; return result ; }
+int q47(int **cx,  int bu ) { int result = 0 ; int floor = bu & 255 ; if( (*qptr(cx,69672)) == 0 ) { (*qptr(cx,69752)) = 0 ; } if( qcfcharge(cx ,  1 ) == 0 ) { return 0 ; } if( floor <= 1 ) { result = qcfexpr(cx ,  floor ) ; if( ( bu & 256 ) == 0 ) { result = qvalue(cx ,  result ) ; } } else { result = qcfbinary(cx ,  bu ) ; } (*qptr(cx,69672)) = (*qptr(cx,69672)) - 1 ; return result ; }
+int qcflink(int **cx,  int head ) { int at = qtalloc(cx ,  24 ) ; if( at == 0 ) { return head ; } (*qptr(cx,at)) = head ; (*qptr(cx,at + 16)) = (*qptr(cx,69720)) ; (*qptr(cx,at + 8)) = qcfbranch(cx ,  15 ) ; return at ; }
+int qcffinish(int **cx,  int head , int target , int scope ) { int skip = 0 ; if( head == 0 ) { return 0 ; } skip = qcfbranch(cx ,  15 ) ; while( ( head != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { qcfpatch(cx ,  (*qptr(cx,head + 8)) , (*qptr(cx,49224)) ) ; qcfleave(cx ,  (*qptr(cx,head + 16)) , scope , 5 ) ; qcfjump(cx ,  target ) ; head = (*qptr(cx,head)) ; } qcfpatch(cx ,  skip , (*qptr(cx,49224)) ) ; return 0 ; }
+int qcfexpect(int **cx,  int token ) { if( (*qptr(cx,49184)) != token ) { q3(cx ,  4 ) ; return 0 ; } q14(cx) ; return 1 ; }
+int qcfcondition(int **cx) { int type = q47(cx ,  0 ) ; return qbooltruth(cx ,  type ) ; }
+int qcfcontrol(int **cx,  int kind ) { int at = qtalloc(cx ,  80 ) ; if( at == 0 ) { return 0 ; } (*qptr(cx,at)) = (*qptr(cx,69704)) ; (*qptr(cx,at + 8)) = kind ; (*qptr(cx,at + 32)) = (*qptr(cx,49520)) ; (*qptr(cx,at + 64)) = 0 - 1 ; (*qptr(cx,at + 56)) = (*qptr(cx,69720)) ; (*qptr(cx,69704)) = at ; return at ; }
+int qcfbreak(int **cx,  int token ) { int at = (*qptr(cx,69704)) ; int skip = 1 ; if( token == 94 ) { while( ( at != 0 ) & ( skip == 1 ) ) { if( (*qptr(cx,at + 8)) == 92 ) { at = (*qptr(cx,at)) ; } else { skip = 0 ; } } } if( at == 0 ) { q3(cx ,  36 ) ; return 0 ; } q14(cx) ; qcfexpect(cx ,  9 ) ; if( token == 93 ) { (*qptr(cx,at + 16)) = qcflink(cx ,  (*qptr(cx,at + 16)) ) ; } else { (*qptr(cx,at + 24)) = qcflink(cx ,  (*qptr(cx,at + 24)) ) ; } return 0 ; }
+int qcfloop(int **cx,  int kind ) { int scope = (*qptr(cx,49520)) ; int at = 0 ; int test = 0 ; int step = 0 ; int body = 0 ; int stop = 0 ; int skip = 0 ; int exit = 0 ; (*qptr(cx,49528)) = (*qptr(cx,49528)) + 1 ; (*qptr(cx,68520)) = (*qptr(cx,68520)) + 1 ; if( qcfblock(cx ,  1 ) == 0 ) { return 0 ; } q14(cx) ; if( kind == 90 ) { qcfexpect(cx ,  5 ) ; if( qtstart(cx) == 1 ) { qtlocal(cx ,  0 ) ; } else { if( (*qptr(cx,49184)) != 9 ) { q47(cx ,  0 ) ; } qcfexpect(cx ,  9 ) ; } } else { if( kind == 26 ) { qcfexpect(cx ,  5 ) ; } } at = qcfcontrol(cx ,  kind ) ; if( at == 0 ) { return 0 ; } if( kind != 91 ) { test = (*qptr(cx,49224)) ; if( ( kind == 26 ) | ( (*qptr(cx,49184)) != 9 ) ) { qcfcondition(cx) ; q35(cx ,  q32( 21 , 0 , 4 , 0 ) ) ; stop = qcfbranch(cx ,  0 ) ; } if( kind == 90 ) { qcfexpect(cx ,  9 ) ; skip = qcfbranch(cx ,  15 ) ; step = (*qptr(cx,49224)) ; if( (*qptr(cx,49184)) != 6 ) { q47(cx ,  0 ) ; } qcfexpect(cx ,  6 ) ; qcfjump(cx ,  test ) ; qcfpatch(cx ,  skip , (*qptr(cx,49224)) ) ; } else { qcfexpect(cx ,  6 ) ; step = test ; } body = (*qptr(cx,49224)) ; q50(cx) ; qcffinish(cx ,  (*qptr(cx,at + 24)) , step , (*qptr(cx,at + 56)) ) ; qcfjump(cx ,  step ) ; } else { body = (*qptr(cx,49224)) ; q50(cx) ; qcfexpect(cx ,  26 ) ; qcfexpect(cx ,  5 ) ; test = (*qptr(cx,49224)) ; qcffinish(cx ,  (*qptr(cx,at + 24)) , test , (*qptr(cx,at + 56)) ) ; qcfcondition(cx) ; qcfexpect(cx ,  6 ) ; qcfexpect(cx ,  9 ) ; q35(cx ,  q32( 21 , 0 , 4 , 0 ) ) ; skip = qcfbranch(cx ,  1 ) ; qcfpatch(cx ,  skip , body ) ; } exit = qcfbranch(cx ,  15 ) ; qcffinish(cx ,  (*qptr(cx,at + 16)) , exit , (*qptr(cx,at + 56)) ) ; qcfpatch(cx ,  exit , (*qptr(cx,49224)) ) ; if( stop != 0 ) { qcfpatch(cx ,  stop , (*qptr(cx,49224)) ) ; } (*qptr(cx,69704)) = (*qptr(cx,at)) ; qcfleave(cx ,  (*qptr(cx,69720)) , ( (*qptr(cx,(*qptr(cx,69720)))) ) , 5 ) ; (*qptr(cx,69720)) = ( (*qptr(cx,(*qptr(cx,69720)))) ) ; (*qptr(cx,49520)) = scope ; (*qptr(cx,49528)) = (*qptr(cx,49528)) - 1 ; (*qptr(cx,68520)) = (*qptr(cx,68520)) - 1 ; return 0 ; }
+int qcfswitch(int **cx) { int at = 0 ; int value = 0 ; int slot = 0 ; int skip = 0 ; int end = 0 ; int label = 0 ; int jump = 0 ; int depth = 0 ; int returned = 0 ; int parent = (*qptr(cx,69712)) ; q14(cx) ; qcfexpect(cx ,  5 ) ; value = q47(cx ,  0 ) ; if( qtint(cx ,  value ) == 0 ) { q3(cx ,  9 ) ; return 0 ; } value = qtpromote(cx ,  value ) ; slot = qcfsave(cx ,  value ) ; qcfexpect(cx ,  6 ) ; at = qcfcontrol(cx ,  92 ) ; if( at == 0 ) { return 0 ; } (*qptr(cx,at + 48)) = value ; (*qptr(cx,69712)) = at ; skip = qcfbranch(cx ,  15 ) ; returned = q50(cx) ; end = qcfbranch(cx ,  15 ) ; qcfpatch(cx ,  skip , (*qptr(cx,49224)) ) ; label = (*qptr(cx,at + 40)) ; while( ( label != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { q37(cx ,  (*qptr(cx,label + 8)) ) ; qcfload(cx ,  6 , value , slot ) ; q35(cx ,  q33( 9 , 0 , 6 , 4 ) ) ; jump = qcfbranch(cx ,  1 ) ; qcfleave(cx ,  (*qptr(cx,label + 24)) , (*qptr(cx,at + 56)) , 4 ) ; qcfjump(cx ,  (*qptr(cx,label + 16)) ) ; qcfpatch(cx ,  jump , (*qptr(cx,49224)) ) ; label = (*qptr(cx,label)) ; } if( 0 <= (*qptr(cx,at + 64)) ) { qcfleave(cx ,  (*qptr(cx,at + 72)) , (*qptr(cx,at + 56)) , 4 ) ; qcfjump(cx ,  (*qptr(cx,at + 64)) ) ; } jump = qcfbranch(cx ,  15 ) ; qcffinish(cx ,  (*qptr(cx,at + 16)) , jump , (*qptr(cx,at + 56)) ) ; qcfpatch(cx ,  jump , (*qptr(cx,49224)) ) ; qcfpatch(cx ,  end , (*qptr(cx,49224)) ) ; (*qptr(cx,69704)) = (*qptr(cx,at)) ; (*qptr(cx,69712)) = parent ; return returned ; }
+int qcfcase(int **cx,  int token ) { int at = (*qptr(cx,69712)) ; int value = 0 ; int label = 0 ; int old = 0 ; if( at == 0 ) { q3(cx ,  36 ) ; return 0 ; } q14(cx) ; if( token == 95 ) { value = qtice(cx ,  1 ) ; value = qtconstconvert(cx ,  value , (*qptr(cx,at + 48)) ) ; old = (*qptr(cx,at + 40)) ; while( ( old != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { if( qcfcharge(cx ,  4 ) == 0 ) { return 0 ; } if( (*qptr(cx,old + 8)) == value ) { q3(cx ,  36 ) ; return 0 ; } old = (*qptr(cx,old)) ; } if( qcfcharge(cx ,  2 ) == 0 ) { return 0 ; } label = qtalloc(cx ,  32 ) ; if( label == 0 ) { return 0 ; } (*qptr(cx,label)) = (*qptr(cx,at + 40)) ; (*qptr(cx,label + 8)) = value ; (*qptr(cx,label + 16)) = (*qptr(cx,49224)) ; (*qptr(cx,label + 24)) = (*qptr(cx,69720)) ; (*qptr(cx,at + 40)) = label ; } else { if( 0 <= (*qptr(cx,at + 64)) ) { q3(cx ,  36 ) ; return 0 ; } (*qptr(cx,at + 64)) = (*qptr(cx,49224)) ; (*qptr(cx,at + 72)) = (*qptr(cx,69720)) ; } qcfexpect(cx ,  89 ) ; return q50(cx) ; }
+int qcfblock(int **cx,  int direct ) { int at = qtalloc(cx ,  24 ) ; if( at == 0 ) { return 0 ; } (*qptr(cx,at)) = (*qptr(cx,69720)) ; (*qptr(cx,at + 16)) = direct ; (*qptr(cx,69720)) = at ; return at ; }
+int qcfdecl(int **cx,  int slot ) { int block = (*qptr(cx,69720)) ; int entry = 0 ; if( block == 0 ) { return 0 ; } entry = qtalloc(cx ,  16 ) ; if( entry == 0 ) { return 0 ; } (*qptr(cx,entry)) = (*qptr(cx,block + 8)) ; (*qptr(cx,entry + 8)) = slot ; (*qptr(cx,block + 8)) = entry ; if( (*qptr(cx,block + 16)) == 1 ) { qcfalive(cx ,  slot , 4 ) ; } return 0 ; }
+int qcfleave(int **cx,  int block , int stop , int mode ) { int entry = 0 ; while( ( block != stop ) & ( block != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { entry = (*qptr(cx,block + 8)) ; while( ( entry != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { qcfalive(cx ,  (*qptr(cx,entry + 8)) , mode ) ; entry = (*qptr(cx,entry)) ; } block = (*qptr(cx,block)) ; } return 0 ; }
+int qcfalive(int **cx,  int slot , int mode ) { if( 2 <= (*qptr(cx,68480)) ) { q35(cx ,  q32( 22 , 0 , 0 , 33 ) ) ; q35(cx ,  q32( 22 , 1 , 0 , mode ) ) ; q35(cx ,  q32( 22 , 2 , 0 , slot ) ) ; q35(cx ,  q32( 22 , 3 , 0 , 0 ) ) ; q35(cx ,  ( 57 <<26) ) ; } return 0 ; }
+int qcfstatement(int **cx) { int j = (*qptr(cx,49184)) ; int scope = 0 ; int returned = 0 ; int type = 0 ; int stop = 0 ; int end = 0 ; int yes = 0 ; int no = 0 ; if( j == 7 ) { scope = (*qptr(cx,49520)) ; (*qptr(cx,49528)) = (*qptr(cx,49528)) + 1 ; (*qptr(cx,68520)) = (*qptr(cx,68520)) + 1 ; if( qcfblock(cx ,  0 ) == 0 ) { return 0 ; } stop = qcfbranch(cx ,  15 ) ; yes = (*qptr(cx,49224)) ; q14(cx) ; while( ( (*qptr(cx,49184)) != 8 ) & ( (*qptr(cx,49184)) != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { returned = returned | q50(cx) ; } qcfexpect(cx ,  8 ) ; qcfleave(cx ,  (*qptr(cx,69720)) , ( (*qptr(cx,(*qptr(cx,69720)))) ) , 5 ) ; end = qcfbranch(cx ,  15 ) ; qcfpatch(cx ,  stop , (*qptr(cx,49224)) ) ; qcfleave(cx ,  (*qptr(cx,69720)) , ( (*qptr(cx,(*qptr(cx,69720)))) ) , 4 ) ; qcfjump(cx ,  yes ) ; qcfpatch(cx ,  end , (*qptr(cx,49224)) ) ; (*qptr(cx,69720)) = ( (*qptr(cx,(*qptr(cx,69720)))) ) ; (*qptr(cx,49520)) = scope ; (*qptr(cx,49528)) = (*qptr(cx,49528)) - 1 ; (*qptr(cx,68520)) = (*qptr(cx,68520)) - 1 ; return returned ; } if( ( j == 16 ) | ( qtstart(cx) == 1 ) ) { return qtlocal(cx ,  j == 16 ) ; } if( j == 9 ) { q14(cx) ; return 0 ; } if( j == 2 ) { q14(cx) ; if( (*qptr(cx,49344)) == 3 ) { if( (*qptr(cx,49184)) != 9 ) { q3(cx ,  9 ) ; return 0 ; } q35(cx ,  q32( 22 , 0 , 0 , 0 ) ) ; } else { type = q47(cx ,  0 ) ; if( q42(cx ,  (*qptr(cx,49344)) , type ) == 0 ) { q3(cx ,  9 ) ; return 0 ; } qtconvert(cx ,  (*qptr(cx,49344)) ) ; if( ( 2 <= (*qptr(cx,68480)) ) & ( q18(cx ,  (*qptr(cx,49344)) ) == 1 ) ) { q35(cx ,  q33( 38 , 0 , 4 , 0 ) ) ; } else { q35(cx ,  q33( 10 , 0 , 4 , 0 ) ) ; } } qcfexpect(cx ,  9 ) ; q49(cx ,  0 ) ; return 1 ; } if( j == 24 ) { q14(cx) ; qcfexpect(cx ,  5 ) ; qcfcondition(cx) ; qcfexpect(cx ,  6 ) ; q35(cx ,  q32( 21 , 0 , 4 , 0 ) ) ; stop = qcfbranch(cx ,  0 ) ; yes = q50(cx) ; if( (*qptr(cx,49184)) == 25 ) { end = qcfbranch(cx ,  15 ) ; qcfpatch(cx ,  stop , (*qptr(cx,49224)) ) ; q14(cx) ; no = q50(cx) ; qcfpatch(cx ,  end , (*qptr(cx,49224)) ) ; return yes & no ; } qcfpatch(cx ,  stop , (*qptr(cx,49224)) ) ; return 0 ; } if( ( j == 26 ) | ( j == 90 ) | ( j == 91 ) ) { return qcfloop(cx ,  j ) ; } if( j == 92 ) { return qcfswitch(cx) ; } if( ( j == 93 ) | ( j == 94 ) ) { return qcfbreak(cx ,  j ) ; } if( ( j == 95 ) | ( j == 96 ) ) { return qcfcase(cx ,  j ) ; } q47(cx ,  0 ) ; qcfexpect(cx ,  9 ) ; return 0 ; }
+int qtice(int **cx,  int floor ) { int a = 0 ; int type = 0 ; int b = 0 ; int c = 0 ; int left = 0 ; int right = 0 ; int inactive = 0 ; if( qcfcharge(cx ,  1 ) == 0 ) { return 0 ; } a = qcfice(cx ,  floor ) ; type = (*qptr(cx,49480)) ; if( ( floor == 1 ) & ( (*qptr(cx,49184)) == 88 ) ) { q14(cx) ; inactive = (*qptr(cx,49488)) ; if( a == 0 ) { (*qptr(cx,49488)) = 1 ; } b = qtice(cx ,  1 ) ; left = (*qptr(cx,49480)) ; qcfexpect(cx ,  89 ) ; (*qptr(cx,49488)) = inactive ; if( a != 0 ) { (*qptr(cx,49488)) = 1 ; } c = qtice(cx ,  1 ) ; right = (*qptr(cx,49480)) ; (*qptr(cx,49488)) = inactive ; type = qtcommon(cx ,  left , right ) ; if( a != 0 ) { a = qtconstconvert(cx ,  b , type ) ; } else { a = qtconstconvert(cx ,  c , type ) ; } } (*qptr(cx,49480)) = type ; (*qptr(cx,69672)) = (*qptr(cx,69672)) - 1 ; return a ; }
+int qcfaccess(int **cx,  int identity , int write ) { int at = (*qptr(cx,69752)) ; int node = 0 ; if( ( identity == 0 ) | ( (*qptr(cx,49424)) != 0 ) | ( (*qptr(cx,49488)) != 0 ) ) { return 0 ; } while( at != 0 ) { if( qcfcharge(cx ,  4 ) == 0 ) { return 0 ; } if( (*qptr(cx,at + 8)) == identity ) { (*qptr(cx,at + 16)) = (*qptr(cx,at + 16)) | write ; return 0 ; } at = (*qptr(cx,at)) ; } node = qtalloc(cx ,  24 ) ; if( node == 0 ) { return 0 ; } (*qptr(cx,node)) = (*qptr(cx,69752)) ; (*qptr(cx,node + 8)) = identity ; (*qptr(cx,node + 16)) = write ; (*qptr(cx,69752)) = node ; return 0 ; }
+int qcfmerge(int **cx,  int left , int check ) { int right = (*qptr(cx,69752)) ; int a = left ; int b = 0 ; if( check == 1 ) { while( ( a != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { b = right ; while( ( b != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { if( qcfcharge(cx ,  4 ) == 0 ) { return 0 ; } if( ( (*qptr(cx,a + 8)) == (*qptr(cx,b + 8)) ) & ( ( (*qptr(cx,a + 16)) | (*qptr(cx,b + 16)) ) != 0 ) ) { q3(cx ,  37 ) ; return 0 ; } b = (*qptr(cx,b)) ; } a = (*qptr(cx,a)) ; } } a = left ; while( ( a != 0 ) & ( (*qptr(cx,49176)) == 0 ) ) { qcfaccess(cx ,  (*qptr(cx,a + 8)) , (*qptr(cx,a + 16)) ) ; a = (*qptr(cx,a)) ; } return 0 ; }
+int qcfwritten(int **cx,  int identity ) { int a = (*qptr(cx,69752)) ; if( identity == 0 ) { return 0 ; } while( a != 0 ) { if( qcfcharge(cx ,  4 ) == 0 ) { return 0 ; } if( ( (*qptr(cx,a + 8)) == identity ) & ( (*qptr(cx,a + 16)) != 0 ) ) { return 1 ; } a = (*qptr(cx,a)) ; } return 0 ; }

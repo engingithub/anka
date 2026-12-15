@@ -2552,7 +2552,18 @@ impl Kernel {
                                         SYS_EXIT => return true,
                                         SYS_MALLOC => self.handle_malloc(idx, words, kinds),
                                         SYS_FREE => self.handle_free(idx, words, kinds),
-                                        _ => self.finish_process(idx, ProcessResult::ProtectionFault),
+                                        // TC138 also emits lexical lifetime transitions into
+                                        // the protected compiler itself. Use the same saved-
+                                        // frame checks as applications, without admitting
+                                        // unrelated aggregate, I/O or execution operations.
+                                        SYS_AGGREGATE if matches!(words[1], 4 | 5) =>
+                                            self.handle_guest_aggregate(idx, words, kinds),
+                                        _ => {
+                                            #[cfg(test)]
+                                            eprintln!("compiler diagnostic: denied syscall={} mode={} argument={} high={}",
+                                                words[0], words[1], words[2], words[3]);
+                                            self.finish_process(idx, ProcessResult::ProtectionFault);
+                                        },
                                     },
                                     None => self.finish_process(idx, ProcessResult::ProtectionFault),
                                 }

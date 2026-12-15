@@ -1,0 +1,172 @@
+// TC138 parsing: 34 positive witnesses; no axioms.
+import "anka110_control_parsing_core.kleis"
+
+// postfix binds within prefix operand
+example "TC138 parsing 001" {
+    assert(cfg_rhs_binds(CFGPrefix,CFGPostfix))
+}
+
+// prefix binds before multiplication
+example "TC138 parsing 002" {
+    assert(cfg_rhs_binds(CFGMultiply,CFGPrefix))
+}
+
+// multiplication binds before addition
+example "TC138 parsing 003" {
+    assert(cfg_rhs_binds(CFGAdd,CFGMultiply))
+}
+
+// addition binds before shift
+example "TC138 parsing 004" {
+    assert(cfg_rhs_binds(CFGShift,CFGAdd))
+}
+
+// comparison binds before logical conjunction
+example "TC138 parsing 005" {
+    assert(cfg_rhs_binds(CFGLogicalAnd,CFGRelation))
+}
+
+// logical OR binds in conditional controller
+example "TC138 parsing 006" {
+    assert(cfg_rhs_binds(CFGConditional,CFGLogicalOr))
+}
+
+// conditional binds within assignment RHS
+example "TC138 parsing 007" {
+    assert(cfg_rhs_binds(CFGAssign,CFGConditional))
+}
+
+// assignment binds before comma
+example "TC138 parsing 008" {
+    assert(cfg_rhs_binds(CFGComma,CFGAssign))
+}
+
+// conditional associates right
+example "TC138 parsing 009" {
+    assert(cfg_rhs_binds(CFGConditional,CFGConditional))
+}
+
+// assignment associates right
+example "TC138 parsing 010" {
+    assert(cfg_rhs_binds(CFGAssign,CFGAssign))
+}
+
+// prefix operators associate right
+example "TC138 parsing 011" {
+    assert(cfg_rhs_binds(CFGPrefix,CFGPrefix))
+}
+
+// subtraction associates left
+example "TC138 parsing 012" {
+    assert(¬(cfg_rhs_binds(CFGAdd,CFGAdd)))
+}
+
+// comma associates left
+example "TC138 parsing 013" {
+    assert(¬(cfg_rhs_binds(CFGComma,CFGComma)))
+}
+
+// postfix operators associate left
+example "TC138 parsing 014" {
+    assert(¬(cfg_rhs_binds(CFGPostfix,CFGPostfix)))
+}
+
+// middle conditional arm admits comma
+example "TC138 parsing 015" {
+    assert(cfg_conditional_arm(CFGComma,cf_yes(),cf_no()))
+}
+
+// middle conditional arm admits assignment
+example "TC138 parsing 016" {
+    assert(cfg_conditional_arm(CFGAssign,cf_yes(),cf_no()))
+}
+
+// third conditional arm admits nested conditional
+example "TC138 parsing 017" {
+    assert(cfg_conditional_arm(CFGConditional,cf_no(),cf_no()))
+}
+
+// third arm assignment requires parentheses
+example "TC138 parsing 018" {
+    assert(¬(cfg_conditional_arm(CFGAssign,cf_no(),cf_no())))
+}
+
+// third arm comma requires parentheses
+example "TC138 parsing 019" {
+    assert(¬(cfg_conditional_arm(CFGComma,cf_no(),cf_no())))
+}
+
+// parenthesized third arm admits assignment
+example "TC138 parsing 020" {
+    assert(cfg_conditional_arm(CFGAssign,cf_no(),cf_yes()))
+}
+
+// parenthesized third arm admits comma
+example "TC138 parsing 021" {
+    assert(cfg_conditional_arm(CFGComma,cf_no(),cf_yes()))
+}
+
+// loop controlling pointer is scalar
+example "TC138 parsing 022" {
+    assert(cfg_scalar(TDPointer(TDInteger(TDInt))))
+}
+
+// switch controlling pointer is invalid
+example "TC138 parsing 023" {
+    assert(¬(cfg_switch_type(TDPointer(TDInteger(TDInt)))))
+}
+
+// switch enum controller admitted
+example "TC138 parsing 024" {
+    assert(cfg_switch_type(TDEnum(cf_id(3))))
+}
+
+// update integer lvalue admitted
+example "TC138 parsing 025" {
+    assert(cfg_update_type(TDInteger(TDInt),cf_yes(),cf_yes()))
+}
+
+// update enum lvalue admitted
+example "TC138 parsing 026" {
+    assert(cfg_update_type(TDEnum(cf_id(3)),cf_yes(),cf_yes()))
+}
+
+// const object cannot be updated
+example "TC138 parsing 027" {
+    assert(¬(cfg_update_type(TDQualified(TDInteger(TDInt),cf_u(1)),cf_yes(),cf_yes())))
+}
+
+// volatile modifiable object can be updated
+example "TC138 parsing 028" {
+    assert(cfg_update_type(TDQualified(TDInteger(TDInt),cf_u(2)),cf_yes(),cf_yes()))
+}
+
+// pointer to const can be updated
+example "TC138 parsing 029" {
+    assert(cfg_update_type(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),cf_yes(),cf_yes()))
+}
+
+// void pointer cannot be incremented
+example "TC138 parsing 030" {
+    assert(¬(cfg_update_type(TDPointer(TDVoid),cf_yes(),cf_yes())))
+}
+
+// incomplete pointee cannot be incremented
+example "TC138 parsing 031" {
+    assert(¬(cfg_update_type(TDPointer(TDStruct(cf_id(3))),cf_yes(),cf_no())))
+}
+
+// array expression cannot be updated
+example "TC138 parsing 032" {
+    assert(¬(cfg_update_type(TDArray(TDInteger(TDInt),cf_u(4)),cf_yes(),cf_yes())))
+}
+
+// structure cannot be incremented
+example "TC138 parsing 033" {
+    assert(¬(cfg_update_type(TDStruct(cf_id(3)),cf_yes(),cf_yes())))
+}
+
+// value expression cannot be incremented
+example "TC138 parsing 034" {
+    assert(¬(cfg_update_type(TDInteger(TDInt),cf_no(),cf_yes())))
+}

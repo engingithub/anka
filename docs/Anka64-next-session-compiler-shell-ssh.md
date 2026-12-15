@@ -4,7 +4,7 @@
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
-## Current checkpoint, updated 2026-12-13
+## Current checkpoint, updated 2026-12-14
 
 TC134 strings, TC135 structures and its integration, PP136 preprocessing, and
 TC137 types/integers/source-policy support are accepted and merged. The
@@ -23,14 +23,27 @@ work toward a running nano 9.3 with protected open/edit/save/reopen acceptance.
 Begin LLVM work after nano works. [LLVM future work](LLVM_FUTURE_WORK.md) retains
 the integration questions without selecting a target ABI or starting a backend.
 
-## Next work: close the measured nano gaps
+**RTL future work, 2026-12-14:** [the recorded bring-up plan](RTL_FUTURE_WORK.md)
+starts with clock-level Kleis contracts and a small fabric prototype before a
+native core. It preserves the existing hardware deferral; this documentation
+does not start RTL implementation or change the active nano/TC138 priority.
+
+## Next work: land TC138, then refresh the nano audit
+
+[TC138 implementation](CONTROL_FLOW_RUNTIME.md) passed both dedicated guest paths
+and the exact fixed point. The earlier library sweep recorded 2,428 passes, one
+P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 s.
+[Final acceptance](CONTROL_FLOW_ACCEPTANCE.md) closes that reported regression.
+Commit and PR preparation are next; no TC138 merge is asserted here. The accepted
+formal result remains 261 positive/261 hostile witnesses and 65 gate tests.
+The historical 26/45 paired nano audit has not yet been regenerated.
 
 Use [the concrete gap list](NANO_GAPS.md) and
-[milestone roadmap](NANO_MILESTONE_ROADMAP.md). Complete real target headers and
-remaining declarations, expressions and control flow, then protected global/static
-storage, calls/variadic transport and runtime/browser-terminal integration.
-Advance the existing per-unit baseline after each relevant change. PP136 and
-TC137 provide the accepted starting point; their implemented work need not be repeated.
+[milestone roadmap](NANO_MILESTONE_ROADMAP.md). Refresh the audit, then advance
+real target headers and remaining declarations, protected global/static storage,
+call/variadic transport and runtime/browser-terminal integration. Advance the
+existing per-unit baseline after each relevant change; reuse the accepted
+preprocessing, types and control-flow implementations.
 
 Record compiler stages and profiles separately, keep full upstream functionality
 visible, extract regressions from real source, and audit selected resource limits

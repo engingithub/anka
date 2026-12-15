@@ -1,0 +1,50 @@
+// TC138. Definition-only models; no axioms and no claim of compiler conformance.
+import "anka110_compiler_foundations_core.kleis"
+
+// Labels identify blocks inside one function, not guest integer addresses.
+data CFTarget = CFNoTarget | CFLabel(function : BitVec(256), label : BitVec64, scope : BitVec64)
+data CFContext = CFContext(break_target : CFTarget, continue_target : CFTarget)
+// Case ownership is independent of break/continue: a loop nested inside a
+// switch changes break, but its case labels still belong to that switch.
+data CFCaseContext = CFCaseContext(owner : CFTarget)
+define cf_case_enter_loop(c : CFCaseContext) : CFCaseContext = c
+define cf_case_enter_switch(c : CFCaseContext,owner : CFTarget) : CFCaseContext = CFCaseContext(owner)
+define cf_case_owner(c : CFCaseContext) : CFTarget = match c { CFCaseContext(t) => t }
+define cf_break_target(c : CFContext) : CFTarget = match c { CFContext(b,k) => b }
+define cf_continue_target(c : CFContext) : CFTarget = match c { CFContext(b,k) => k }
+define cf_enter_loop(c : CFContext, exit : CFTarget, again : CFTarget) : CFContext = CFContext(exit,again)
+define cf_enter_switch(c : CFContext, exit : CFTarget) : CFContext = CFContext(exit,cf_continue_target(c))
+// The compiler retains the complete outer context on its selected-budget stack.
+define cf_leave(saved : CFContext) : CFContext = saved
+define cf_jump_ok(t : CFTarget, function : BitVec(256), depth : BitVec64) : Bool = match t {
+    CFNoTarget => cf_no() |
+    CFLabel(f,n,s) => f=function ∧ f≠cf_id(0) ∧ bvule(s,depth)
+}
+// Only already-live objects in retained scopes survive a control transfer.
+// This does not initialize a declaration skipped by switch dispatch.
+define cf_scope_survives(was_live : Bool, declared_depth : BitVec64, retained_depth : BitVec64) : Bool =
+    was_live ∧ bvule(declared_depth,retained_depth)
+data CFLocalLife = CFLocalLife(generation : BitVec64, live : Bool)
+define cf_retire(l : CFLocalLife) : CFLocalLife = match l { CFLocalLife(g,a) => CFLocalLife(g,cf_no()) }
+define cf_reenter(l : CFLocalLife) : CFLocalLife = match l {
+    CFLocalLife(g,a) => if ¬a ∧ g≠cf_max() then CFLocalLife(bvadd(g,cf_u(1)),cf_yes()) else l
+}
+define cf_local_current(l : CFLocalLife, generation : BitVec64) : Bool = match l {
+    CFLocalLife(g,a) => a ∧ g≠cf_u(0) ∧ g=generation
+}
+
+// Function-local branch binding before publication. Actual instruction encoding,
+// offset range, label uniqueness and metadata validation remain implementation
+// obligations; encoded checks are not replaced by this abstract CFG relation.
+data CFEdge = CFEdge(source_function : BitVec(256), target : CFTarget, resolved : Bool)
+define cf_edge_ok(e : CFEdge) : Bool = match e {
+    CFEdge(f,t,r) => r ∧ match t {
+        CFNoTarget => cf_no() | CFLabel(tf,n,s) => f≠cf_id(0) ∧ tf=f
+    }
+}
+// Break/continue unwind scopes. Switch dispatch can instead enter the lexical
+// body at a case label; skipped declarations remain uninitialized. Scope-entry
+// and ordinary CFG edges must not be mistaken for scope-exit edges.
+define cf_exit_edge_ok(e : CFEdge,depth : BitVec64) : Bool = match e {
+    CFEdge(f,t,r) => cf_edge_ok(e) ∧ cf_jump_ok(t,f,depth)
+}

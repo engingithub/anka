@@ -116,7 +116,9 @@ remains its first definition and frame entry.
 
 ## Resource selection through the complete path
 
-`ANKA_COMPILER_RUN_CONFIG` selects a complete version-3 file; the checked-in
+TC137 introduced version 3; TC138 now requires the complete version-4 file
+documented in [CONTROL_FLOW_RUNTIME.md](CONTROL_FLOW_RUNTIME.md).
+`ANKA_COMPILER_RUN_CONFIG` selects that policy; the checked-in
 `config/compiler-run.conf` supplies the default. Missing/duplicate/unknown keys,
 invalid numbers and obsolete versions reject. No partial-file fallback applies.
 
@@ -132,7 +134,7 @@ invalid numbers and obsolete versions reject. No partial-file fallback applies.
 | `bootstrap_functions` | 256 | Bootstrap function records |
 | `bootstrap_fixups` | 4096 | Bootstrap relocation records |
 | `quantum` | 100000 | Instructions per dispatch slice |
-| `compile_dispatches` | 1000000000 | Total compiler instruction allowance |
+| `compile_dispatches` | 4000000000 | Total compiler instruction allowance; selected in the TC138 execution-budget correction |
 | `link_dispatches` | 4000000000 | Total linker instruction allowance |
 
 Every role's payload ceiling must fit the selected PP136 `output_bytes`; an
@@ -144,7 +146,8 @@ frame, identifier and representation bounds remain separate constraints.
 Increasing source admission does not promise that every program will fit these
 other resources.
 
-The current ABI-2 request is profile **3**, **1152 bytes**. Words 128–132 hold
+TC137's ABI-2 request was profile **3**, **1152 bytes**; TC138 requires profile
+**4**, **1216 bytes**, as documented in the link above. In TC137, words 128–132 hold
 the TC135 compiler policy; 133–135 are zero. Words 136–141 hold
 `[137,1,bootstrap,producer,application,service]`; 142–143 are zero. The immutable
 loader checks all fields against its selected policy before publication. Old

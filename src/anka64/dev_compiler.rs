@@ -460,6 +460,12 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
         return Err(DevelopmentCompileError::InitializationRejected);
     }
 
+    for (i,value) in config.control_words()[2..7].iter().enumerate() {
+        if !fabric.initialize_object(workspace_obj,69600-LAYOUT_WS as u64+i as u64*8,&value.to_le_bytes()) {
+            return Err(DevelopmentCompileError::InitializationRejected);
+        }
+    }
+
     if !fabric.initialize_object(compiler_obj, 0, compiler_image)
         || !fabric.seal_object(compiler_obj)
     {
@@ -693,9 +699,23 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
 
     let init = kernel.processes.get(0)
         .ok_or(DevelopmentCompileError::SupervisorDidNotExit)?;
+    let read_ws = |offset: u64| -> u64 {
+        let bytes = kernel.fabric.read_physical(workspace_phys + offset, 8);
+        u64::from_le_bytes(bytes.try_into().expect("workspace u64 read"))
+    };
     if !init.exited() {
-        return Err(DevelopmentCompileError::ExecutionBudgetExhausted(format!("{} last_pcs={:?}",
-            work.detail("compile"), kernel.processes.iter().map(|p| p.core.pc).collect::<Vec<_>>())));
+        return Err(DevelopmentCompileError::ExecutionBudgetExhausted(format!(
+            "{} source_cursor={}/{} output_cursor={}/{} functions={} error={} last_pcs={:?}",
+            work.detail("compile"), read_ws(0), source.len(),
+            read_ws((WS_OUT_POS - LAYOUT_WS) as u64), output_limit,
+            read_ws((WS_FUNC_COUNT - LAYOUT_WS) as u64), read_ws(0x18),
+            kernel.processes.iter().map(|p| p.core.pc).collect::<Vec<_>>())));
+    }
+    #[cfg(test)]
+    if debug.enabled() {
+        eprintln!("[DEBUG guest] phase=compile terminal {} source_cursor={}/{} output_cursor={}/{} exit={} error={}",
+            work.detail("compile"), read_ws(0), source.len(),
+            read_ws((WS_OUT_POS - LAYOUT_WS) as u64), output_limit, init.exit_code, read_ws(0x18));
     }
 
     if linked.is_some() && !matches!(init.result, Some(super::os::ProcessResult::Exited(_))) {
@@ -706,11 +726,6 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
         return Err(DevelopmentCompileError::CompilerFault(wait_tag));
     }
 
-    let read_ws = |offset: u64| -> u64 {
-        let bytes = kernel.fabric.read_physical(workspace_phys + offset, 8);
-        u64::from_le_bytes(bytes.try_into().expect("workspace u64 read"))
-    };
-
     let table_phys=placement.allocated_extent(tables_obj)
         .ok_or(DevelopmentCompileError::InvalidBootstrapTables)?.base;
     if kernel.fabric.read_physical(table_phys,TABLE_HEADER) != tables_header
@@ -718,6 +733,12 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
         return Err(DevelopmentCompileError::InvalidBootstrapTables);
     }
 
+    eprintln!("TC138 compiler resources: control_peak={}/{} expression_peak={}/{} cases={}/{} fixups={}/{} comparison_work={}/{}",
+        read_ws(69736-LAYOUT_WS as u64),config.control_depth,
+        read_ws(69744-LAYOUT_WS as u64),config.expression_depth,
+        read_ws(69680-LAYOUT_WS as u64),config.case_labels,
+        read_ws(69688-LAYOUT_WS as u64),config.control_fixups,
+        read_ws(69696-LAYOUT_WS as u64),config.control_work);
     let ws_error = read_ws(0x18);
     if ws_error != 0 {
         eprintln!("compiler source position={}",read_ws(0));
@@ -770,6 +791,8 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
             || read_ws(WS_AC2_BOOTSTRAP_WORD_DEREF-LAYOUT_WS as u64) != 2
             || read_ws(68488-LAYOUT_WS as u64) != layout.source_base
             || read_ws(68496-LAYOUT_WS as u64) != source_size-8
+            || config.control_words()[2..7].iter().enumerate().any(|(i,value)|
+                read_ws(69600-LAYOUT_WS as u64+i as u64*8)!=*value)
             || out_pos < super::aom::AOM_HEADER_SIZE || out_pos % 8 != 0
             || out_pos > raw_lit_pos || raw_lit_pos > output_limit {
             return Err(DevelopmentCompileError::AdapterStateChanged);
@@ -974,6 +997,77 @@ mod virtual_layout_tests {
             _ => panic!("short compiler allowance must refuse before returning output"),
         }
         assert_eq!(run(256).unwrap().image.bytes, 42u64.to_le_bytes());
+    }
+
+    #[test]
+    fn tc138_compiled_backward_branches_follow_the_real_isa() {
+        // Exercise the actual Stage-3 emitter, Rust decoder and linked execution
+        // before the much longer complete self-hosting acceptance. The compiler
+        // stub publishes a sentinel after loops, continue, switch and a return.
+        let authority = super::super::dev_runner::DeveloperExecutionAuthority::provision();
+        let ccb = bootstrap_extended_ccb().expect("CC_B construction");
+        let seed = compile_c_with_extended_ccb(&ccb,
+            include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
+                "/userspace/system/compiler/ankacc2_stage3.c")))
+            .expect("CC_B builds current Stage-3");
+        let linker = compile_c_with_extended_ccb(&ccb,
+            include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
+                "/userspace/system/compiler/ankald.c")))
+            .expect("CC_B builds current linker");
+        // SYS_SEAL takes the output virtual address in R1. Propagate its result
+        // so a refused seal cannot be disguised as successful compiler exit.
+        let source = b"int helper(int n){int i=0;for(i=0;i<n;i=i+1){if(i==1)continue;}do{i=i-1;}while(i>3);switch(i){case 3:return 42;default:return 0;}}int main(){*73728=helper(5);*49224=8;return syscall(5,73728,0,0);}";
+        let module = compile_bootstrap_aom_stage3(&seed.bytes, source, &authority)
+            .expect("Stage-3 emits bootstrap control probe");
+        let parsed = super::super::aom::AomModule::parse(&module.bytes)
+            .expect("complete bootstrap module");
+        let mut backward = 0;
+        let mut forward = 0;
+        for (index, bytes) in parsed.code.chunks_exact(4).enumerate() {
+            let instruction = super::super::isa::decode(u32::from_le_bytes(bytes.try_into().unwrap()));
+            if instruction.desc.semantics != super::super::desc::Sem::Branch { continue; }
+            let pc = (index * 4) as i64;
+            let target = pc + instruction.imm * 4;
+            assert!(0 <= target && target < parsed.code.len() as i64,
+                "branch pc={pc:#x} displacement={} target={target:#x} code_bytes={}",
+                instruction.imm, parsed.code.len());
+            backward += usize::from(target < pc);
+            forward += usize::from(target > pc);
+        }
+        assert!(backward > 0 && forward > 0);
+        let linked = super::super::ankald::run_ankald(&linker.bytes, &[&module.bytes], "main")
+            .expect("link the exact emitted probe");
+        let output = compile_bootstrap_aom_with_linked_compiler(&linked, b"probe", &authority)
+            .expect("execute compiled branches on the real CPU and Fabric");
+        assert_eq!(output.bytes, 42u64.to_le_bytes());
+        assert_eq!(output.process_slots_observed, 1);
+
+        // Exercise complete source-bundle members through the guest preprocessor,
+        // compiler and linker before the full self-hosting chain. Direct-parser
+        // admission alone cannot establish that preprocessing accepts a fixture.
+        let preprocessor = compile_c_with_extended_ccb(&ccb,
+            include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
+                "/userspace/system/compiler/ankapp.c")))
+            .expect("CC_B builds current preprocessor");
+        for (label, source, _) in super::super::userspace_rebuild::control_flow_tests::CASES {
+            eprintln!("TC138 seed pipeline: {label}: preprocess, compile, link and validate");
+            let bundle = super::super::userspace_rebuild::control_flow_tests::bundle(source);
+            let effective = super::super::source_bundle::run_ankapp_with_capacity(
+                &preprocessor.bytes, &bundle, application_source_size() - 8)
+                .unwrap_or_else(|error| panic!("{label}: guest preprocess: {error:?}"));
+            let image = compile_c_with_geometry(&seed.bytes, false, &effective.bytes,
+                development_compiler_output_size(), None, 2)
+                .unwrap_or_else(|error| panic!("{label}: seed compile: {error:?}"));
+            super::super::pointer_frames::ValidatedPointerModule::from_aom(&image.bytes)
+                .unwrap_or_else(|error| panic!("{label}: protected module: {error:?}"));
+            let linked = super::super::ankald::run_ankald(&linker.bytes, &[&image.bytes], "main")
+                .unwrap_or_else(|error| panic!("{label}: guest link: {error:?}"));
+            assert!(linked.lit_start > 0, "{label}: protected metadata present");
+            let checked = super::super::pointer_frames::ValidatedPointerProgram::from_image(
+                &linked.bytes[..linked.code_size as usize], &linked.bytes[linked.lit_start as usize..])
+                .unwrap_or_else(|error| panic!("{label}: linked protected manifest: {error:?}"));
+            assert!(checked.is_some(), "{label}: closed protected program");
+        }
     }
 
     #[test]

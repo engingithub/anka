@@ -19,6 +19,11 @@ ISA before LLVM. It requires the concrete nano acceptance milestone and a
 documented, tested compiler/runtime boundary. Native C, ISA and fabric development
 can continue after that milestone.
 
+The separate [native compiler optimization plan](NATIVE_COMPILER_OPTIMIZATION.md)
+also begins after nano. It covers a pre-AOM instruction representation, guarded
+peepholes, register allocation and deterministic fixed-point acceptance. It does
+not depend on LLVM and does not select an LLVM target design.
+
 ## What working nano means
 
 Use the [nano milestone sequence and exit criteria](NANO_MILESTONE_ROADMAP.md)

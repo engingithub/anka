@@ -46,13 +46,13 @@ class Types(unittest.TestCase):
                ('unsigned char a=255;return a+1;',256),('return !42;',0)]
         for body,n in cases:
             with self.subTest(body=body):self.accepted('int main(){'+body+'}',n)
-    def test_pointer_truth_and_unsupported_increment(self):
+    def test_pointer_truth_and_tc138_increment(self):
         # The raw scalar diagnostic runner cannot represent protected pointers.
         # Compile/link here; exact execution belongs to both real guest routes.
         self.accepted('int main(){int *p=0;return !p;}')
         self.accepted('int main(){int a=1;int *p=&a;return !p;}')
         for expr in ['++a','a++','--a','a--']:
-            self.rejected('int main(){int a=0;return '+expr+';}')
+            self.accepted('int main(){int a=0;return '+expr+';}')
     def test_constant_errors_and_unevaluated_operands(self):
         for expr in ['9223372036854775807+1','(-9223372036854775807-1)/-1','1/0','1%0','1<<64','1<<-1','-1<<1','1<<63']:
             with self.subTest(expr=expr):self.rejected('int main(){return '+expr+';}')
@@ -174,8 +174,8 @@ class Types(unittest.TestCase):
         # The typed read/write rejection fixtures are arrays used by a loop.
         for match in re.finditer(r'for source in \[(.*?)\] \{(.*?)\n        \}',body,re.S):
             reject(match[0])
-        self.assertEqual(len(expected),20)
-        self.assertEqual(sorted(expected.values()),[0]*9+[3]+[9]*10)
+        self.assertEqual(len(expected),23)
+        self.assertEqual(sorted(expected.values()),[0]*12+[3]+[9]*10)
         for source,status in expected.items():
             with self.subTest(source=source):
                 result=self.preprocessor.run(source)
@@ -194,7 +194,7 @@ class Types(unittest.TestCase):
                 self.accepted(result.output)
         scoped=next(source for source in expected if b'if(1){char b;}' in source)
         self.accepted(scoped,0)
-        print('P107 native preflight: 20 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.')
+        print('P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.')
     def test_literal_tokens_cross_preprocessing_and_both_compilers(self):
         for literal,value in [("1'024",1024),("0xF'F",255),("0b10'1010",42),("0'644",420),
                               ("42'000UL",42000),("18'446'744'073'709'551'615U",-1)]:

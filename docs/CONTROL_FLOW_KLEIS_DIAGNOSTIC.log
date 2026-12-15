@@ -1,0 +1,21 @@
+TC138 direct-match diagnostic, 2026-12-14
+Kleis SHA-256 6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3
+
+Command: kleis test docs/kleis-repros/tc138-direct-match.kleis
+Exit: 1
+❌ direct match on computed update
+   Assertion unknown: Could not evaluate: Non-exhaustive match: no pattern matched the scrutinee
+
+❌ 0/1 examples passed (1 failed)
+
+
+
+Command: kleis test docs/kleis-repros/tc138-predicate-control.kleis
+Exit: 1
+✅ named predicate preservation
+❌ deliberately false predicate preservation
+   Assertion disproved by Z3. Counterexample: 
+
+❌ 1/2 examples passed (1 failed)
+
+

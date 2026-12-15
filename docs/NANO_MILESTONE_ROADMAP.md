@@ -1,5 +1,21 @@
 # Anka64 milestone: upstream nano 9.3
 
+## TC138 accepted; refresh the nano audit next, 2026-12-14
+
+The [control-flow and expression implementation](CONTROL_FLOW_RUNTIME.md) covers
+both compiler paths, selected limits and lexical local lifetimes. The laptop
+passed the exact fixed point, all 14 Stage-3 cases, three compiler lifetime-dispatch
+tests and all 14 ABI-2 cases. The earlier full suite recorded 2,428 passed, one
+P107 failure and 36 ignored; the corrected P107 passed separately in 456.64 s.
+[Acceptance by run](CONTROL_FLOW_ACCEPTANCE.md) preserves that distinction.
+TC138 is ready for commit and PR, with eight accepted formal pairs.
+
+Refresh the nano target audit after landing this language group. Existing
+measurements remain 26/45 paired probes and all 16 full units blocked at missing
+`dirent.h`. Target headers and remaining declarations stay open. Globals/static
+storage is the next major protected-storage feature; use the refreshed audit
+to select concrete work. This record does not claim that nano builds.
+
 ## TC137 acceptance passed, 2026-12-13
 
 The [implementation and acceptance](TYPES_INTEGERS_RUNTIME.md) advance the isolated audit to 26/45 accepted paired probes and fix octal/suffix semantics. Dedicated guest checks passed, and all six reported library regressions passed focused reruns. The [refreshed audit](NANO_TARGET_AUDIT_RESULTS.md) still records missing `dirent.h` in all 16 source units. Incomplete declarator coverage, required headers, globals and callbacks remain on the roadmap. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
@@ -40,8 +56,9 @@ Reuse the [existing source/string inventory](NANO_STRING_INVENTORY.md); its lexi
 scan is not a configured dependency graph or successful compilation.
 
 The accepted foundation includes checked division/remainder, protected C strings
-and byte operations, file saving, directories, TC135 structures, and TC137 types,
-integer semantics and configurable source admission. TC135 already
+and byte operations, file saving, directories, TC135 structures, TC137 types,
+integer semantics and configurable source admission, and TC138 control flow and
+expressions. TC135 already
 supports local/nested structures, fixed arrays of structures or pointers, typed
 copying, protected member views, nested/designated initialization, and
 structure/array `sizeof`. General static storage, callbacks and variadic transport
@@ -202,6 +219,16 @@ strings, the core type model, aggregates and static storage working together wit
 a stable protected calling/storage ABI. That cleanup need not wait for all of C
 or working nano. New and already-changing programs may use new capabilities
 earlier; bootstrap and primitive regression sources retain the forms they need.
+
+## Post-nano native optimization cycles
+
+After nano acceptance, introduce a structured instruction representation before
+AOM serialization, then measured peephole/copy elimination and register allocation.
+The [native optimization decision](NATIVE_COMPILER_OPTIMIZATION.md) defines the
+protection/effect boundary, explicit metadata regeneration, deterministic resource
+policy and separate fixed-point gates for unoptimized and optimized builds.
+No optimizer or new command-line mode is implemented by that plan. Native compiler
+optimization can proceed independently of the deferred LLVM project.
 
 ## First baseline measurement — 2026-12-13
 

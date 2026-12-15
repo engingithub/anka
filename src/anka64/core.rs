@@ -10,6 +10,7 @@
 //! dispatches on the semantic tag, not a hand-written match of
 //! each opcode.
 
+mod control_flow;
 use super::desc::{Sem, AluOp, FlagEffect as DescFlagEffect};
 use super::fabric::Fabric;
 use super::isa::*;

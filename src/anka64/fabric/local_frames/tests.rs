@@ -301,3 +301,53 @@ fn tc134_literal_scope_preflights_every_view_without_scrubbing_bytes() {
     assert!(f.scoped_pointers.read_span(pointers[0],r.context.domain.0,7,0).is_err());
     assert_eq!(f.read_physical(0x2000,8),b"abc\0xyz\0");
 }
+
+#[test]
+fn tc138_iteration_renewal_invalidates_aliases_and_requires_new_initialization() {
+    let (mut f,r)=fixture();
+    let (scope,mut locals)=f.issue_pointer_frame(7,r,VA,vec![local(r,0,16)]).unwrap();
+    let old=locals[0];
+    let mut read=r;read.length=8;read.width=Width::Double;
+    let mut write=read;write.kind=AccessKind::Write;
+    let mut byte=read;byte.length=1;byte.width=Width::Byte;
+    let mut cell=read;cell.length=16;cell.width=Width::Byte;
+    // R1 frame scrubbing and TC138 semantic initialization are separate.
+    assert_eq!(f.execute_read(read).unwrap(),[0;8]);
+    assert_eq!(f.load_pointer_cell(cell).unwrap(),None);
+    for _ in 0..4 {
+        locals[0]=f.change_local_lifetime(scope,locals[0],7,CPU,r.context.domain,true).unwrap();
+        assert!(f.scoped_pointer_backing(old,r.context.domain).is_err());
+        assert!(f.execute_read(byte).is_err(),"activated byte is uninitialized");
+        assert!(f.execute_read(read).is_err(),"zero fill is not a C initializer");
+        assert!(f.load_pointer_cell(cell).is_err(),"zero pointer payload is not an initialized null");
+        f.execute_write(write,42u64.to_le_bytes().to_vec()).unwrap();
+        assert_eq!(f.execute_read(read).unwrap(),42u64.to_le_bytes());
+        assert_eq!(f.execute_read(byte).unwrap(),[42]);
+        assert!(f.load_pointer_cell(cell).is_err(),"eight written bytes do not initialize a sixteen-byte cell");
+        let mut put=cell;put.kind=AccessKind::Write;
+        f.store_pointer_cell(put,None).unwrap();
+        assert_eq!(f.load_pointer_cell(cell).unwrap(),None);
+        let retired=locals[0];
+        locals[0]=f.change_local_lifetime(scope,retired,7,CPU,r.context.domain,false).unwrap();
+        assert!(f.scoped_pointer_backing(retired,r.context.domain).is_err());
+    }
+    f.retire_pointer_frame(scope,&locals).unwrap();
+}
+
+#[test]
+fn tc138_lifetime_denial_preserves_payload_tags_and_generation() {
+    let (mut f,r)=fixture();
+    let (scope,locals)=f.issue_pointer_frame(7,r,VA,vec![local(r,0,16)]).unwrap();
+    let p=locals[0];let mut cell=r;cell.length=16;cell.kind=AccessKind::Write;
+    f.store_pointer_cell(cell,Some(p)).unwrap();
+    let before=snapshot(&f);
+    assert!(f.change_local_lifetime(scope,p,8,CPU,r.context.domain,true).is_err());
+    assert_eq!(snapshot(&f),before);
+    let selected=f.structure_limits.tracked_objects;f.structure_limits.tracked_objects=0;
+    assert!(f.change_local_lifetime(scope,p,7,CPU,r.context.domain,true).is_err());
+    assert_eq!(snapshot(&f),before);f.structure_limits.tracked_objects=selected;
+    let mut read=r;read.length=16;
+    f.submit(read,None);
+    assert!(f.change_local_lifetime(scope,p,7,CPU,r.context.domain,true).is_err());
+    assert_eq!(snapshot(&f),before);
+}

@@ -77,7 +77,7 @@ int bump(int *p){*p=*p+1;return *p;}
         assert_eq!(app.run(Some(execution)).unwrap().child_result,want,"TC122 {expr}");
     }
     let mut nulls=rebuild_protected_application(producer,&bundle(
-        b"int main(){int *p;int x=1;int *q=&x;if((p&&1)!=0){return syscall(0,1,0,0);}if((p||0)!=0){return syscall(0,2,0,0);}if((q&&1)!=1){return syscall(0,3,0,0);}return syscall(0,42,0,0);}\n"),Some(execution),Some(publication)).unwrap();
+        b"int main(){int *p=0;int x=1;int *q=&x;if((p&&1)!=0){return syscall(0,1,0,0);}if((p||0)!=0){return syscall(0,2,0,0);}if((q&&1)!=1){return syscall(0,3,0,0);}return syscall(0,42,0,0);}\n"),Some(execution),Some(publication)).unwrap();
     assert_eq!(nulls.run(Some(execution)).unwrap().child_result,ProcessResult::Exited(42));
     eprintln!("TC122: both compiler paths, skipped/evaluated faults, left-to-right effects, pointer truth and retained-image execution passed");
 }

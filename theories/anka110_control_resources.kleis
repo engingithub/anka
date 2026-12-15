@@ -1,0 +1,177 @@
+// TC138 resources: 35 positive witnesses; no axioms.
+import "anka110_control_resources_core.kleis"
+
+// selected exact nesting boundary
+example "TC138 resources 001" {
+    assert(cfr_charge(CFRUsage(cf_u(255),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_no()))
+}
+
+// one extra nesting refuses atomically
+example "TC138 resources 002" {
+    assert(cfr_charge(CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// larger selected depth works above old example
+example "TC138 resources 003" {
+    assert(cfr_charge(CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(1024),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(257),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_no()))
+}
+
+// case capacity exact boundary
+example "TC138 resources 004" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(4095),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(4096),cf_u(0),cf_u(0),cf_u(1),cf_no()))
+}
+
+// case capacity exhausted
+example "TC138 resources 005" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(4096),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(4096),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// fixup capacity exhausted
+example "TC138 resources 006" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(8192),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(8192),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// output capacity exact boundary
+example "TC138 resources 007" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048572),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(4),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048576),cf_u(1),cf_no()))
+}
+
+// output capacity exhausted
+example "TC138 resources 008" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048576),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(4),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048576),cf_u(0),cf_yes()))
+}
+
+// work exhausted despite free output
+example "TC138 resources 009" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1000000),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1000000),cf_yes()))
+}
+
+// usage addition cannot wrap
+example "TC138 resources 010" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(18446744073709551615),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)))=CFRUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// failure remains sticky
+example "TC138 resources 011" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// zero nesting policy invalid
+example "TC138 resources 012" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(0),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// all fields checked before reservation
+example "TC138 resources 013" {
+    assert(cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(0),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(1),cf_u(1),cf_u(4),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// leaving scope frees depth but not cumulative work
+example "TC138 resources 014" {
+    assert(cfr_leave(CFRUsage(cf_u(2),cf_u(3),cf_u(4),cf_u(20),cf_u(50),cf_no()))=CFRUsage(cf_u(1),cf_u(3),cf_u(4),cf_u(20),cf_u(50),cf_no()))
+}
+
+// scope underflow rejected
+example "TC138 resources 015" {
+    assert(cfr_leave(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()))
+}
+
+// complete candidate publishes
+example "TC138 resources 016" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(2))
+}
+
+// unfinished scope does not publish
+example "TC138 resources 017" {
+    assert(cfr_publish(CFRUsage(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(1))
+}
+
+// syntax failure preserves previous artifact
+example "TC138 resources 018" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_yes())=cf_id(1))
+}
+
+// type failure preserves previous artifact
+example "TC138 resources 019" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_yes())=cf_id(1))
+}
+
+// unresolved branch preserves previous artifact
+example "TC138 resources 020" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_yes())=cf_id(1))
+}
+
+// policy substitution blocks publication
+example "TC138 resources 021" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no())=cf_id(1))
+}
+
+// resource failure preserves previous artifact
+example "TC138 resources 022" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(1))
+}
+
+// empty candidate identity refused
+example "TC138 resources 023" {
+    assert(cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(0),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(1))
+}
+
+// large application source remains admissible
+example "TC138 resources 024" {
+    assert(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(100000),cf_yes()))
+}
+
+// consumer cannot silently select smaller nesting
+example "TC138 resources 025" {
+    assert(¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(128),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(100000),cf_yes())))
+}
+
+// unbound policy rejected
+example "TC138 resources 026" {
+    assert(¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(100000),cf_no())))
+}
+
+// source length still includes envelope
+example "TC138 resources 027" {
+    assert(¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(1048576),cf_yes())))
+}
+
+// exact source ceiling admitted
+example "TC138 resources 028" {
+    assert(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(1048568),cf_yes()))
+}
+
+// service has independent source ceiling
+example "TC138 resources 029" {
+    assert(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSService,cf_u(2000000),cf_yes()))
+}
+
+// seed retains its selected source ceiling
+example "TC138 resources 030" {
+    assert(¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSSeed,cf_u(1000000),cf_yes())))
+}
+
+// metadata and scratch included in owner peak
+example "TC138 resources 031" {
+    assert(cfr_owner_admit(TDSFootprint(cf_u(100),cf_u(200),cf_u(30),cf_u(40),cf_u(50),cf_u(60)),cf_u(20),cf_u(500)))
+}
+
+// one byte below simultaneous footprint refused
+example "TC138 resources 032" {
+    assert(¬(cfr_owner_admit(TDSFootprint(cf_u(100),cf_u(200),cf_u(30),cf_u(40),cf_u(50),cf_u(60)),cf_u(20),cf_u(499))))
+}
+
+// watchdog exhaustion is not loop success
+example "TC138 resources 033" {
+    assert(¬(cfr_run_success(cf_no(),cf_yes())))
+}
+
+// even returned result cannot mask exhaustion
+example "TC138 resources 034" {
+    assert(¬(cfr_run_success(cf_yes(),cf_yes())))
+}
+
+// normal return without exhaustion succeeds
+example "TC138 resources 035" {
+    assert(cfr_run_success(cf_yes(),cf_no()))
+}

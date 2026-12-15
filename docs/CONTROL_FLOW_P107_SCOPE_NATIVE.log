@@ -1,0 +1,37 @@
+Delivery diagnostics; no Rust/guest execution.
+
+test_compiled_branches_remain_inside_their_functions (__main__.ControlFlow.test_compiled_branches_remain_inside_their_functions) ... ok
+test_complete_guest_probe_and_fault_sources (__main__.ControlFlow.test_complete_guest_probe_and_fault_sources) ... ok
+test_invalid_control_and_operands_fail_closed (__main__.ControlFlow.test_invalid_control_and_operands_fail_closed) ... ok
+test_p107_local_initialization_sources_preprocess_compile_and_link (__main__.ControlFlow.test_p107_local_initialization_sources_preprocess_compile_and_link) ... ok
+test_protected_values_compile_and_link (__main__.ControlFlow.test_protected_values_compile_and_link) ... ok
+test_rust_bootstrap_probe_seals_output_and_propagates_refusal (__main__.ControlFlow.test_rust_bootstrap_probe_seals_output_and_propagates_refusal) ... ok
+test_scalar_execution_and_both_module_paths (__main__.ControlFlow.test_scalar_execution_and_both_module_paths) ... ok
+test_selected_budgets_exact_boundary_and_refusal (__main__.ControlFlow.test_selected_budgets_exact_boundary_and_refusal) ... ok
+test_workspace_selection_crosses_old_one_mib_cap (__main__.ControlFlow.test_workspace_selection_crosses_old_one_mib_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.182s
+
+OK
+
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.601s
+
+OK
+P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.

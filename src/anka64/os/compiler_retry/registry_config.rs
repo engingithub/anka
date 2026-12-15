@@ -31,22 +31,25 @@ impl CompilerRegistryConfig {
         Self::new(slots, scopes, global_bytes)
     }
     pub(crate) fn service() -> Self {
-        Self::service_for_policy(StructureLimits::from_environment().expect("invalid structures policy"))
+        Self::service_for_policy(StructureLimits::from_environment().expect("invalid structures policy"),
+            crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy").service_jobs)
             .expect("compiler service registry cannot cover selected frame policy")
     }
-    fn service_for_policy(p:StructureLimits)->Result<Self,String> {
-        let (slots,scopes)=Self::service_minimum(p)?;
+    fn service_for_policy(p:StructureLimits,jobs:usize)->Result<Self,String> {
+        let (slots,scopes)=Self::service_minimum(p,jobs)?;
         Self::new(slots,scopes.max(4096),512*1024*1024)
     }
-    fn service_minimum(p:StructureLimits)->Result<(usize,usize),String> {
-        let slots=p.compiler_live_locals.checked_mul(2).and_then(|n|n.checked_add(4096))
+    fn service_minimum(p:StructureLimits,jobs:usize)->Result<(usize,usize),String> {
+        if jobs==0 {return Err("service_jobs must be positive".into());}
+        let slots=p.compiler_live_locals.checked_mul(jobs).and_then(|n|n.checked_add(4096))
             .ok_or("compiler service registry slots overflow")?;
-        let scopes=p.call_depth.checked_mul(2).and_then(|n|n.checked_add(1))
+        let scopes=p.call_depth.checked_mul(jobs).and_then(|n|n.checked_add(1))
             .ok_or("compiler service registry scopes overflow")?;
         Ok((slots,scopes))
     }
     pub(crate) fn validate_service(self) -> Result<Self, String> {
-        let (slots,scopes)=Self::service_minimum(StructureLimits::from_environment()?)?;
+        let (slots,scopes)=Self::service_minimum(StructureLimits::from_environment()?,
+            crate::anka64::compiler_run_config::CompilerRunConfig::from_environment()?.service_jobs)?;
         if self.slots < slots || self.scopes < scopes {
             return Err(format!("compiler service registry requires at least {slots} slots and {scopes} scopes for the selected frame policy"));
         }
@@ -118,13 +121,25 @@ mod tests {
     fn tc135_two_job_registry_covers_selected_simultaneous_peaks() {
         let mut p=StructureLimits::default();
         p.compiler_live_locals=32768;p.call_depth=4096;
-        let selected=CompilerRegistryConfig::service_for_policy(p).unwrap();
+        let selected=CompilerRegistryConfig::service_for_policy(p,2).unwrap();
         assert_eq!(selected.slots,2*32768+4096);
         assert_eq!(selected.scopes,2*4096+1);
         let registry=ScopedPointers::with_limits(selected.limits()).unwrap();
         assert!(registry.fixed_metadata_bytes()>0);
         p.compiler_live_locals=usize::MAX;
-        assert!(CompilerRegistryConfig::service_for_policy(p).is_err());
+        assert!(CompilerRegistryConfig::service_for_policy(p,2).is_err());
+    }
+
+    #[test]
+    fn tc138_selected_job_count_reserves_each_simultaneous_frame_allowance() {
+        let p=StructureLimits::default();
+        for jobs in [1,3,5] {
+            let selected=CompilerRegistryConfig::service_for_policy(p,jobs).unwrap();
+            assert_eq!(selected.slots,jobs*p.compiler_live_locals+4096);
+            assert_eq!(selected.scopes,(jobs*p.call_depth+1).max(4096));
+        }
+        assert!(CompilerRegistryConfig::service_for_policy(p,0).is_err());
+        assert!(CompilerRegistryConfig::service_for_policy(p,usize::MAX).is_err());
     }
 
     #[test]
@@ -144,7 +159,7 @@ mod tests {
         let service = CompilerRegistryConfig::service().with_test_overrides("ANKA_SERVICE_REGISTRY")
             .unwrap().validate_service().unwrap();
         eprintln!("TC122 selected direct compiler registry: {compiler:?}");
-        eprintln!("TC122 selected two-job service registry: {service:?}");
+        eprintln!("TC122 selected service registry: {service:?}");
         // Fail before CC2 construction if a persisted override cannot hold the
         // measured TC122 nested fixture (4,323 locals plus five ABI identities).
         ScopedPointers::with_limits(compiler.limits()).unwrap().preflight_frame(4328)

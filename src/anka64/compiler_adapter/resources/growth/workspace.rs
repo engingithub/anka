@@ -2,13 +2,15 @@
 //! The fixed 24-KiB prefix retains scalar/parser scratch. All seven name tables
 //! and the companion function-frame table live in described, disjoint tails.
 use super::*;
-pub const WORKSPACE_SCHEMA_VERSION: u64 = 1;
+pub const WORKSPACE_SCHEMA_VERSION: u64 = 2;
 pub const WORKSPACE_DIRECTORY_END: usize = 1024;
-/// Request profile 3 appends structure policy, reserved words and full source policy.
+/// Request profile 4 binds structure, source and TC138 control policy.
 /// This is wire-format geometry, not an adjustable allocation quota.
-pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_DIRECTORY_END + 128;
+pub const COMPILER_REQUEST_PROFILE: u64 = 4;
+pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_DIRECTORY_END + 192;
 pub const WORKSPACE_PREFIX: u64 = 24576;
-const MAX_WORKSPACE: u64 = 1024*1024;
+#[cfg(test)]
+const TEST_WORKSPACE_LIMIT: u64 = 1024*1024;
 #[cfg(test)]
 const STRIDES: [u64;8] = [80,16,40,24,48,40,24,64];
 
@@ -18,12 +20,14 @@ impl WorkspaceDirectory {
     /// Initial compiler workspace; callers may select explicit counts and retries
     /// carry their exact directory. This is geometry, not an alternate wire format.
     pub fn compiler() -> Self {
-        Self::new([128,256,64,64,32,128,128],MAX_WORKSPACE)
-            .expect("valid initial compiler workspace")
+        let run=crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().expect("compiler policy");
+        Self::compiler_with_limit(run.workspace_bytes as u64).expect("valid initial compiler workspace")
+    }
+    pub(crate) fn compiler_with_limit(limit:u64)->Result<Self,GrowthError> {
+        Self::new([128,256,64,64,32,128,128],limit)
     }
     pub fn new(counts: [u64;7],capacity_limit: u64) -> Result<Self,GrowthError> {
-        if counts.iter().any(|&n| n==0 || n>4096)
-            || capacity_limit>MAX_WORKSPACE { return Err(GrowthError::Policy); }
+        if counts.iter().any(|&n| n==0 || n>4096) { return Err(GrowthError::Policy); }
         let plan=WorkspacePlan::with_prefix(counts,capacity_limit,WORKSPACE_PREFIX)?;
         let mut words=[0u64;32];
         for kind in KINDS {
@@ -33,7 +37,7 @@ impl WorkspaceDirectory {
         let at=round(plan.used(),8)?;
         let used=add(at,counts[0].checked_mul(64).ok_or(GrowthError::Overflow)?)?;
         let capacity=round(used,PAGE)?;limit(capacity,capacity_limit)?;
-        words[28]=at;words[29]=counts[0];words[30]=64;
+        words[28]=at;words[29]=counts[0];words[30]=64;words[31]=capacity_limit;
         Ok(Self {words,capacity})
     }
     /// Geometric count growth preserves all other tables and recomputes the
@@ -43,8 +47,9 @@ impl WorkspaceDirectory {
         let mut counts=std::array::from_fn(|i|self.words[4*i+1]);
         if minimum<=counts[table] || minimum>4096 {return Err(GrowthError::Capacity);}
         counts[table]=minimum.max((counts[table]*2).min(4096));
-        Self::new(counts,MAX_WORKSPACE)
+        Self::new(counts,self.words[31])
     }
+    pub(crate) fn capacity_limit(self)->u64 {self.words[31]}
     pub fn capacity(self) -> u64 {self.capacity}
     pub fn words(self) -> [u64;32] {self.words}
     pub fn bytes(self) -> [u8;256] {
@@ -63,7 +68,7 @@ impl WorkspaceDirectory {
         let mut words=[0u64;32];
         for (w,b) in words.iter_mut().zip(bytes.chunks_exact(8)) {*w=u64::from_le_bytes(b.try_into().unwrap());}
         let counts=std::array::from_fn(|i| words[4*i+1]);
-        let canonical=Self::new(counts,capacity)?;
+        let canonical=Self::new(counts,words[31])?;
         if canonical.words!=words || canonical.capacity!=capacity {return Err(GrowthError::Geometry);}
         Ok(canonical)
     }
@@ -74,7 +79,7 @@ mod tests {
     use super::*;
     #[test]
     fn c31_directory_grows_functions_and_frame_table_together() {
-        let d=WorkspaceDirectory::new([128,256,64,64,16,128,128],MAX_WORKSPACE).unwrap();
+        let d=WorkspaceDirectory::new([128,256,64,64,16,128,128],TEST_WORKSPACE_LIMIT).unwrap();
         assert_eq!(WorkspaceDirectory::decode(&d.bytes(),d.capacity()),Ok(d));
         let mut stop=WORKSPACE_PREFIX;
         for i in 0..8 {
@@ -86,8 +91,8 @@ mod tests {
     }
     #[test]
     fn c31_directory_rejects_overlap_reserved_words_stride_and_frame_mismatch() {
-        let d=WorkspaceDirectory::new([64,128,32,32,16,64,64],MAX_WORKSPACE).unwrap();
-        for (i,value) in [(0,0),(4,d.words[0]),(2,16),(3,1),(29,63),(30,8)] {
+        let d=WorkspaceDirectory::new([64,128,32,32,16,64,64],TEST_WORKSPACE_LIMIT).unwrap();
+        for (i,value) in [(0,0),(4,d.words[0]),(2,16),(3,1),(29,63),(30,8),(31,1)] {
             let mut b=d.bytes();b[i*8..i*8+8].copy_from_slice(&(value as u64).to_le_bytes());
             assert!(WorkspaceDirectory::decode(&b,d.capacity()).is_err());
         }
@@ -97,12 +102,29 @@ mod tests {
     fn c34_directory_bounds_all_counts_with_wide_struct_encoding() {
         for counts in [[64,128,32,32,4097,64,64],[0,128,32,32,16,64,64],
                        [64,4097,32,32,16,64,64],[u64::MAX,128,32,32,16,64,64]] {
-            assert!(WorkspaceDirectory::new(counts,MAX_WORKSPACE).is_err());
+            assert!(WorkspaceDirectory::new(counts,TEST_WORKSPACE_LIMIT).is_err());
         }
         assert!(WorkspaceDirectory::new([64,128,32,32,16,64,64],24576).is_err());
         for count in [17,901,4096] {
-            let d=WorkspaceDirectory::new([64,128,32,32,count,64,64],MAX_WORKSPACE).unwrap();
+            let d=WorkspaceDirectory::new([64,128,32,32,count,64,64],TEST_WORKSPACE_LIMIT).unwrap();
             assert_eq!(WorkspaceDirectory::decode(&d.bytes(),d.capacity()),Ok(d));
         }
+    }
+}
+
+#[cfg(test)]
+mod tc138_tests {
+    use super::*;
+    #[test]
+    fn tc138_workspace_above_one_mib_uses_and_preserves_selected_ceiling() {
+        assert!(WorkspaceDirectory::new([4096;7],1<<20).is_err());
+        let d=WorkspaceDirectory::new([4096;7],2<<20).unwrap();
+        assert!(d.capacity()>1<<20);
+        assert_eq!(WorkspaceDirectory::decode(&d.bytes(),d.capacity()),Ok(d));
+        assert_eq!(d.capacity_limit(),2<<20);
+        let small=WorkspaceDirectory::new([1;7],28672).unwrap();
+        assert!(small.grow_table(0,128).is_err());
+        let larger=WorkspaceDirectory::new([1;7],2<<20).unwrap();
+        assert_eq!(larger.grow_table(0,128).unwrap().capacity_limit(),2<<20);
     }
 }

@@ -96,7 +96,7 @@ fn bundle_bytes(bundle:&SourceBundle) -> Vec<u8> {
 }
 
 fn job_budget(job:u64,source:&[u8],capacity:u64) -> OutputRetryBudget {
-    OutputRetryPolicy::new(0x100000,8,PRODUCER_WORK_LIMIT).unwrap().start(
+    OutputRetryPolicy::new(0x100000,8,producer_work_limit()).unwrap().start(
         CompilerReplyContext::new(job,1,CompilerResourceBindings {source:21,tools:22,profile:23,dependencies:24,plan:25},
             source.len() as u64,capacity,OutputGrowthSupport::CompilerOutput).unwrap()).unwrap()
 }

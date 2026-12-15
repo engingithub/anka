@@ -15,6 +15,9 @@ from test_anka110_bootstrap_tables import native_memory,header,BASE
 
 ROOT=Path(__file__).resolve().parents[1]
 COMPILER=ROOT/'userspace/system/compiler'
+# The diagnostic decoder must follow the actual ISA, not a second guessed width.
+BRANCH_BITS=int(re.search(r'pub const OFF22_BITS: u32 = (\d+);',
+    (ROOT/'src/anka64/isa.rs').read_text()).group(1))
 MASK=(1<<64)-1
 
 class ArithmeticFault(Exception):
@@ -56,15 +59,16 @@ def native_shifts(text):
         text=text[:left]+call+'('+lhs+','+rhs+')'+text[right:]
 
 
-def execute(code,limit=100000):
+def execute(code,limit=100000,*,entry=0,extra_spans=(),syscall_handler=None):
     """Small diagnostic interpreter for emitted integer probes, not an ISA oracle."""
     reg=[0]*16;reg[15]=0x80000;reg[14]=MASK
-    mem={};pc=0;cmp=0;steps=0
+    mem={};pc=entry;cmp=0;steps=0
+    spans=((0x70000,0x90000),)+tuple(extra_spans)
     while steps<limit:
         steps+=1
         assert 0<=pc<len(code) and pc%4==0,pc
         w=struct.unpack_from('<I',code,pc)[0];op=w>>26;rd=(w>>22)&15;rs=(w>>18)&15;rt=(w>>14)&15
-        imm=signed(w,18);jump=signed(w,20)*4;nxt=pc+4
+        imm=signed(w,18);jump=signed(w,BRANCH_BITS)*4;nxt=pc+4
         a=reg[rs];b=reg[rt]
         if op==63:pass
         elif op==22:reg[rd]=imm&MASK
@@ -104,7 +108,7 @@ def execute(code,limit=100000):
             cmp=(signed(a)>right)-(signed(a)<right)
         elif op in (23,31,32,33,36,37):
             at=(a+imm)&MASK;size=1 if op in (36,37) else 2 if op in (23,31) else 8
-            if not (0x70000<=at and at+size<=0x90000 and at%size==0):raise MemoryError(at)
+            if at%size or not any(lo<=at and at+size<=hi for lo,hi in spans):raise MemoryError(at)
             if op in (23,32,36):reg[rd]=sum(mem.get(at+i,0)<<(8*i) for i in range(size))
             else:
                 for i in range(size):mem[at+i]=(reg[rd]>>(8*i))&255
@@ -116,8 +120,11 @@ def execute(code,limit=100000):
             if reg[14]==MASK:return signed(reg[0])
             nxt=reg[14]
         elif op==57:
-            assert reg[0]==0,('unsupported diagnostic syscall',reg[0])
-            return signed(reg[1])
+            if syscall_handler is not None:
+                reg[0]=syscall_handler(tuple(reg[:4]),mem)&MASK
+            else:
+                assert reg[0]==0,('unsupported diagnostic syscall',reg[0])
+                return signed(reg[1])
         else:raise AssertionError(('unsupported diagnostic opcode',op,pc))
         pc=nxt
     raise AssertionError('diagnostic step budget exhausted')
@@ -139,7 +146,7 @@ class NativeLogic(unittest.TestCase):
         # Adapt the dependency closure of the actual ABI-2 lowering helpers.
         # This tracks new canonical type helpers without duplicating their semantics.
         available=set(re.findall(r'int (\w+)\([^;{}]*\)\s*\{',abi))
-        selected=set();pending=['qbinary','qboolpatch','qbooltruth']
+        selected=set();pending=['qbinary','qboolpatch','qbooltruth','qcfpatch']
         while pending:
             name=pending.pop()
             if name in selected or name in ('qptr','qdir','q3'):continue
@@ -191,11 +198,14 @@ word tc_sealed(void){return sealed;}
         cp=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'checks.c'),'-o',str(p/'checks.so')],capture_output=True,text=True)
         if cp.returncode:raise AssertionError(cp.stderr[-6000:])
         cls.lib=ctypes.CDLL(str(p/'checks.so'));w=ctypes.c_int64
-        for n,args in [('tc_reset',[]),('tc_put',[w,w]),('tc_get',[w]),('tc_copy',[ctypes.c_void_p,w]),('tc_compile',[ctypes.c_char_p,w]),('tc_sealed',[]),('qbooltruth',[w]),('qboolpatch',[w,w,w]),('abi_qbooltruth',[ctypes.c_void_p,w]),('abi_qboolpatch',[ctypes.c_void_p,w,w]),('abi_qbinary',[ctypes.c_void_p,w,w])]:
+        for n,args in [('tc_reset',[]),('tc_put',[w,w]),('tc_get',[w]),('tc_copy',[ctypes.c_void_p,w]),('tc_compile',[ctypes.c_char_p,w]),('tc_sealed',[]),('qbooltruth',[w]),('qboolpatch',[w,w,w]),('qcfpatch',[w,w]),('abi_qbooltruth',[ctypes.c_void_p,w]),('abi_qboolpatch',[ctypes.c_void_p,w,w]),('abi_qcfpatch',[ctypes.c_void_p,w,w]),('abi_qbinary',[ctypes.c_void_p,w,w])]:
             f=getattr(cls.lib,n);f.argtypes=args;f.restype=w if n not in ('tc_reset','tc_put','tc_copy') else None
 
     def reset(self):
         self.lib.tc_reset()
+        policy=dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))
+        for i,key in enumerate(("control_depth","expression_depth","case_labels","control_fixups","control_work")):
+            self.lib.tc_put(69600+8*i,getattr(self,"control_limits",None)[i] if getattr(self,"control_limits",None) is not None else int(policy[key]))
         for i,v in enumerate(header()):self.lib.tc_put(BASE+8*i,v)
 
     def compile(self,s,capacity=262144,protected=False,structures=None,counts=(256,2048,1024)):
@@ -287,10 +297,12 @@ word tc_sealed(void){return sealed;}
     def test_standalone_rust_probes_exit_instead_of_returning_from_entry(self):
         producer=(ROOT/'src/anka64/os/compiler_retry/producer_tests.rs').read_text()
         rebuild=(ROOT/'src/anka64/userspace_rebuild/short_circuit_tests.rs').read_text()
-        sources=[re.search(r'let logical = br#"(.*?)"#;',producer,re.S)[1],
-                 re.search(r'let source=br#"(.*?)"#;',rebuild,re.S)[1],
-                 ast.literal_eval('b"'+re.search(r'let mut nulls=.*?b"(.*?)"',rebuild,re.S)[1]+'"') .decode()]
-        for source in sources:
+        sources=[(re.search(r'let logical = br#"(.*?)"#;',producer,re.S)[1],(False,True)),
+                 (re.search(r'let source=br#"(.*?)"#;',rebuild,re.S)[1],(False,True)),
+                 (ast.literal_eval('b"'+re.search(r'let mut nulls=.*?b"(.*?)"',rebuild,re.S)[1]+'"').decode(),(True,))]
+        # The null-truth fixture is launched only as a protected application.
+        # Replay its actual profile; the other probes still cover both routes.
+        for source,profiles in sources:
             main=function(source,'main')
             returns=re.findall(r'\breturn\s+([^;]+);',main)
             self.assertTrue(returns)
@@ -298,7 +310,7 @@ word tc_sealed(void){return sealed;}
             self.assertIn('return syscall(0,42,0,0);',main)
             if 'int bump(int *p){' in source:
                 self.assertIn('return *p;',function(source,'bump'))
-            for protected in (False,True):
+            for protected in profiles:
                 error,code=self.compile(source,protected=protected)
                 self.assertEqual(error,0,(protected,source))
                 self.assertIn(57,[word[0]>>26 for word in struct.iter_unpack('<I',code)])
@@ -358,15 +370,51 @@ word tc_sealed(void){return sealed;}
                 self.reset();got=self.lib.abi_qbooltruth(None,typ) if abi else self.lib.qbooltruth(typ)
                 self.assertEqual(got,0);self.assertEqual(self.lib.tc_get(49176),9);self.assertEqual(self.lib.tc_get(49224),0)
 
+    def test_control_patch_matches_b_format_and_refuses_out_of_range(self):
+        # Independent ISA contract: opcode[31:26], condition[25:22],
+        # signed displacement[21:0], in words relative to the branch PC.
+        # In particular -2 words is 0x3ffffe, never the 20-bit 0x0ffffe.
+        cases = [(120,112,128,True), (112,120,128,True),
+                 (112,112+8388604,112+8388604,True),
+                 (112+8388608,112,120+8388608,True),
+                 (112,112+8388608,112+8388608,False),
+                 (120+8388608,112,128+8388608,False),
+                 (112,114,128,False), (113,120,128,False),
+                 (128,112,128,False), (112,136,128,False)]
+        for abi in (False,True):
+            for cond in (0,1,2,3,4,5,15):
+                for at,target,end,valid in cases:
+                    with self.subTest(abi=abi,cond=cond,at=at,target=target):
+                        self.reset()
+                        arena=(end+4095)&~4095
+                        self.lib.tc_put(68456,arena);self.lib.tc_put(68472,arena)
+                        self.lib.tc_put(49224,end)
+                        before=(63<<58)|(48<<26)|(cond<<22)
+                        self.lib.tc_put(73728+at,signed(before))
+                        got=self.lib.abi_qcfpatch(None,at,target) if abi else self.lib.qcfpatch(at,target)
+                        after=self.lib.tc_get(73728+at)&MASK
+                        self.assertEqual(got,int(valid))
+                        if not valid:
+                            self.assertEqual(after,before)
+                            self.assertEqual(self.lib.tc_get(49176),35)
+                        else:
+                            self.assertEqual(after>>32,63<<26)
+                            self.assertEqual((after>>26)&63,48)
+                            self.assertEqual((after>>22)&15,cond)
+                            self.assertEqual(at+signed(after,22)*4,target)
+                            if at==120 and target==112:
+                                self.assertEqual(after&0x3fffff,0x3ffffe)
+
     def test_patch_checks_unemitted_misaligned_and_overflow_slots(self):
         for abi in (False,True):
             for c,cond,target,end,valid in [(112,0,144,144,True),(112,1,144,144,True),
                 (144,0,152,144,False),(113,0,144,144,False),(112,0,104,144,False),
                 (112,0,152,144,False),(112,15,144,144,False),
-                (0,0,2097144,2097144,True),(0,0,2097152,2097152,False)]:
+                (0,0,2097144,2097144,True),(0,0,2097152,2097152,True),
+                (0,0,8388600,8388600,True),(0,0,8388608,8388608,False)]:
                 self.reset();self.lib.tc_put(49224,end);self.lib.tc_put(73728+(c&~7),777)
                 # This boundary fixture declares the arena holding its claimed
-                # emitted extent; a 2-MiB branch cannot fit a 256-KiB arena.
+                # emitted extent; a large branch cannot fit a 256-KiB arena.
                 arena=max(262144,(end+4095)&~4095)
                 self.lib.tc_put(68456,arena);self.lib.tc_put(68472,arena)
                 got=self.lib.abi_qboolpatch(None,c|(cond<<32),target) if abi else self.lib.qboolpatch(c,cond,target)

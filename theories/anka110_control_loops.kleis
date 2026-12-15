@@ -1,0 +1,185 @@
+// TC138 loops: 34 positive witnesses; no axioms.
+import "anka110_control_loops_core.kleis"
+
+// CFFor entry
+example "TC138 loops 001" {
+    assert(cf_loop_start(CFFor)=CFInit)
+}
+
+// CFWhile entry
+example "TC138 loops 002" {
+    assert(cf_loop_start(CFWhile)=CFTest)
+}
+
+// CFDo entry
+example "TC138 loops 003" {
+    assert(cf_loop_start(CFDo)=CFBody)
+}
+
+// CFFor CFNormal destination
+example "TC138 loops 004" {
+    assert(cf_loop_next(CFFor,CFBody,CFNormal)=CFStep)
+}
+
+// CFFor CFContinue destination
+example "TC138 loops 005" {
+    assert(cf_loop_next(CFFor,CFBody,CFContinue)=CFStep)
+}
+
+// CFFor CFBreak leaves body
+example "TC138 loops 006" {
+    assert(cf_loop_next(CFFor,CFBody,CFBreak)=CFDone)
+}
+
+// CFFor CFReturn leaves body
+example "TC138 loops 007" {
+    assert(cf_loop_next(CFFor,CFBody,CFReturn)=CFReturned)
+}
+
+// CFFor CFFault leaves body
+example "TC138 loops 008" {
+    assert(cf_loop_next(CFFor,CFBody,CFFault)=CFFaulted)
+}
+
+// CFWhile CFNormal destination
+example "TC138 loops 009" {
+    assert(cf_loop_next(CFWhile,CFBody,CFNormal)=CFTest)
+}
+
+// CFWhile CFContinue destination
+example "TC138 loops 010" {
+    assert(cf_loop_next(CFWhile,CFBody,CFContinue)=CFTest)
+}
+
+// CFWhile CFBreak leaves body
+example "TC138 loops 011" {
+    assert(cf_loop_next(CFWhile,CFBody,CFBreak)=CFDone)
+}
+
+// CFWhile CFReturn leaves body
+example "TC138 loops 012" {
+    assert(cf_loop_next(CFWhile,CFBody,CFReturn)=CFReturned)
+}
+
+// CFWhile CFFault leaves body
+example "TC138 loops 013" {
+    assert(cf_loop_next(CFWhile,CFBody,CFFault)=CFFaulted)
+}
+
+// CFDo CFNormal destination
+example "TC138 loops 014" {
+    assert(cf_loop_next(CFDo,CFBody,CFNormal)=CFTest)
+}
+
+// CFDo CFContinue destination
+example "TC138 loops 015" {
+    assert(cf_loop_next(CFDo,CFBody,CFContinue)=CFTest)
+}
+
+// CFDo CFBreak leaves body
+example "TC138 loops 016" {
+    assert(cf_loop_next(CFDo,CFBody,CFBreak)=CFDone)
+}
+
+// CFDo CFReturn leaves body
+example "TC138 loops 017" {
+    assert(cf_loop_next(CFDo,CFBody,CFReturn)=CFReturned)
+}
+
+// CFDo CFFault leaves body
+example "TC138 loops 018" {
+    assert(cf_loop_next(CFDo,CFBody,CFFault)=CFFaulted)
+}
+
+// for zero iterations executes no step
+example "TC138 loops 019" {
+    assert(let s0 = cf_loop_start(CFFor) in
+        let s1 = cf_loop_next(CFFor,s0,CFNormal) in
+        let s2 = cf_loop_next(CFFor,s1,CFFalse) in
+        s2=CFDone)
+}
+
+// do false test still follows one body
+example "TC138 loops 020" {
+    assert(let s0 = cf_loop_start(CFDo) in
+        let s1 = cf_loop_next(CFDo,s0,CFNormal) in
+        let s2 = cf_loop_next(CFDo,s1,CFFalse) in
+        s2=CFDone)
+}
+
+// for continue executes step before retest
+example "TC138 loops 021" {
+    assert(let s0 = CFBody in
+        let s1 = cf_loop_next(CFFor,s0,CFContinue) in
+        let s2 = cf_loop_next(CFFor,s1,CFNormal) in
+        s2=CFTest)
+}
+
+// repeated for iteration never returns to initializer
+example "TC138 loops 022" {
+    assert(let s0 = CFBody in
+        let s1 = cf_loop_next(CFFor,s0,CFNormal) in
+        let s2 = cf_loop_next(CFFor,s1,CFNormal) in
+        let s3 = cf_loop_next(CFFor,s2,CFTrue) in
+        s3=CFBody)
+}
+
+// empty for test is true
+example "TC138 loops 023" {
+    assert(cf_for_test(cf_no(),cf_no())=CFTrue)
+}
+
+// present false for test exits
+example "TC138 loops 024" {
+    assert(cf_for_test(cf_yes(),cf_no())=CFFalse)
+}
+
+// omitted clause has no effects
+example "TC138 loops 025" {
+    assert(∀ n : BitVec64 . cf_clause_effect(cf_no(),n)=cf_u(0))
+}
+
+// present clause retains effects
+example "TC138 loops 026" {
+    assert(∀ n : BitVec64 . cf_clause_effect(cf_yes(),n)=n)
+}
+
+// step fault prevents condition and body
+example "TC138 loops 027" {
+    assert(cf_loop_next(CFFor,CFStep,CFFault)=CFFaulted)
+}
+
+// condition fault prevents body
+example "TC138 loops 028" {
+    assert(cf_loop_next(CFDo,CFTest,CFFault)=CFFaulted)
+}
+
+// malformed step event refused
+example "TC138 loops 029" {
+    assert(cf_loop_next(CFFor,CFStep,CFBreak)=CFFaulted)
+}
+
+// while cannot acquire a for initializer
+example "TC138 loops 030" {
+    assert(cf_loop_next(CFWhile,CFInit,CFNormal)=CFFaulted)
+}
+
+// terminal outcomes are absorbing
+example "TC138 loops 031" {
+    assert(∀ k : CFLoop . ∀ p : CFPhase . ∀ e : CFEvent . cf_terminal(p) → cf_loop_next(k,p,e)=p)
+}
+
+// for continue retains loop declaration scope
+example "TC138 loops 032" {
+    assert(cf_for_retain(cf_u(7),cf_yes())=cf_u(8))
+}
+
+// for break restores enclosing scope
+example "TC138 loops 033" {
+    assert(cf_for_retain(cf_u(7),cf_no())=cf_u(7))
+}
+
+// scope arithmetic cannot wrap
+example "TC138 loops 034" {
+    assert(¬(cf_for_scope_ok(cf_u(18446744073709551615))))
+}

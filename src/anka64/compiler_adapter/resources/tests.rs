@@ -72,6 +72,17 @@ fn budget() -> OutputRetryBudget {
 }
 
 #[test]
+fn tc138_request_and_publication_plan_bind_the_same_current_profile() {
+    // Keep these protocol expectations independent of the shared implementation
+    // constant, so a stale builder cannot be hidden by a later loader overlay.
+    let header = context().request_header(7);
+    assert_eq!((header[1], header[13], header[14], header[15]), (2, 1216, 128, 4));
+    let plan = budget().publication_plan_words();
+    assert_eq!((plan[1], plan[13], plan[14], plan[15]), (2, 1216, 128, 4));
+    assert_eq!(&plan[..16], &context().request_header(0));
+}
+
+#[test]
 fn c2_reply_decodes_exact_little_endian_success_metadata() {
     let c = context();
     assert_eq!(

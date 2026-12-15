@@ -1,0 +1,1360 @@
+{
+  "feature": "TC138",
+  "status": "formal contracts; compiler implementation and guest acceptance separate",
+  "base_commit": "c619a33cd300d0ad5f8407b94592b8598946f35b",
+  "pairs": [
+    {
+      "stem": "anka110_control_targets",
+      "core": "anka110_control_core.kleis",
+      "cases": [
+        {
+          "description": "break without loop or switch",
+          "assertion": "cf_break_target(CFContext(CFNoTarget,CFNoTarget))=CFNoTarget",
+          "name": "TC138 targets 001"
+        },
+        {
+          "description": "continue without loop",
+          "assertion": "cf_continue_target(CFContext(CFNoTarget,CFNoTarget))=CFNoTarget",
+          "name": "TC138 targets 002"
+        },
+        {
+          "description": "switch takes nearest break",
+          "assertion": "cf_break_target(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=CFLabel(cf_id(1),cf_u(3),cf_u(1))",
+          "name": "TC138 targets 003"
+        },
+        {
+          "description": "switch retains loop continue",
+          "assertion": "cf_continue_target(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=CFLabel(cf_id(1),cf_u(2),cf_u(1))",
+          "name": "TC138 targets 004"
+        },
+        {
+          "description": "nested loop takes break",
+          "assertion": "cf_break_target(cf_enter_loop(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))),CFLabel(cf_id(1),cf_u(4),cf_u(1)),CFLabel(cf_id(1),cf_u(5),cf_u(1))))=CFLabel(cf_id(1),cf_u(4),cf_u(1))",
+          "name": "TC138 targets 005"
+        },
+        {
+          "description": "nested loop takes continue",
+          "assertion": "cf_continue_target(cf_enter_loop(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))),CFLabel(cf_id(1),cf_u(4),cf_u(1)),CFLabel(cf_id(1),cf_u(5),cf_u(1))))=CFLabel(cf_id(1),cf_u(5),cf_u(1))",
+          "name": "TC138 targets 006"
+        },
+        {
+          "description": "leaving inner loop restores switch",
+          "assertion": "cf_leave(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1)))",
+          "name": "TC138 targets 007"
+        },
+        {
+          "description": "leaving switch restores outer loop",
+          "assertion": "cf_leave(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))))=CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1)))",
+          "name": "TC138 targets 008"
+        },
+        {
+          "description": "switch alone cannot supply continue",
+          "assertion": "cf_continue_target(cf_enter_switch(CFContext(CFNoTarget,CFNoTarget),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=CFNoTarget",
+          "name": "TC138 targets 009"
+        },
+        {
+          "description": "arbitrary enclosing continue survives switch",
+          "assertion": "∀ c : CFContext . ∀ t : CFTarget . cf_continue_target(cf_enter_switch(c,t))=cf_continue_target(c)",
+          "name": "TC138 targets 010"
+        },
+        {
+          "description": "saved context is restored exactly",
+          "assertion": "∀ c : CFContext . cf_leave(c)=c",
+          "name": "TC138 targets 011"
+        },
+        {
+          "description": "same function jump",
+          "assertion": "cf_jump_ok(CFLabel(cf_id(1),cf_u(8),cf_u(1)),cf_id(1),cf_u(2))",
+          "name": "TC138 targets 012"
+        },
+        {
+          "description": "enclosing scope exit",
+          "assertion": "cf_jump_ok(CFLabel(cf_id(1),cf_u(8),cf_u(0)),cf_id(1),cf_u(2))",
+          "name": "TC138 targets 013"
+        },
+        {
+          "description": "absent target rejected",
+          "assertion": "¬(cf_jump_ok(CFNoTarget,cf_id(1),cf_u(2)))",
+          "name": "TC138 targets 014"
+        },
+        {
+          "description": "cross-function label rejected",
+          "assertion": "¬(cf_jump_ok(CFLabel(cf_id(2),cf_u(8),cf_u(1)),cf_id(1),cf_u(2)))",
+          "name": "TC138 targets 015"
+        },
+        {
+          "description": "zero function identity rejected",
+          "assertion": "¬(cf_jump_ok(CFLabel(cf_id(0),cf_u(8),cf_u(1)),cf_id(0),cf_u(2)))",
+          "name": "TC138 targets 016"
+        },
+        {
+          "description": "jump into deeper scope rejected",
+          "assertion": "¬(cf_jump_ok(CFLabel(cf_id(1),cf_u(8),cf_u(3)),cf_id(1),cf_u(2)))",
+          "name": "TC138 targets 017"
+        },
+        {
+          "description": "body local retired by continue",
+          "assertion": "¬(cf_scope_survives(cf_yes(),cf_u(3),cf_u(2)))",
+          "name": "TC138 targets 018"
+        },
+        {
+          "description": "for initializer retained by continue",
+          "assertion": "cf_scope_survives(cf_yes(),cf_u(2),cf_u(2))",
+          "name": "TC138 targets 019"
+        },
+        {
+          "description": "for initializer retired by break",
+          "assertion": "¬(cf_scope_survives(cf_yes(),cf_u(2),cf_u(1)))",
+          "name": "TC138 targets 020"
+        },
+        {
+          "description": "outer object retained",
+          "assertion": "cf_scope_survives(cf_yes(),cf_u(1),cf_u(1))",
+          "name": "TC138 targets 021"
+        },
+        {
+          "description": "skipped declaration remains uninitialized",
+          "assertion": "¬(cf_scope_survives(cf_no(),cf_u(1),cf_u(1)))",
+          "name": "TC138 targets 022"
+        },
+        {
+          "description": "retirement rejects old pointer",
+          "assertion": "¬(cf_local_current(cf_retire(CFLocalLife(cf_u(9),cf_yes())),cf_u(9)))",
+          "name": "TC138 targets 023"
+        },
+        {
+          "description": "new iteration changes generation",
+          "assertion": "cf_reenter(cf_retire(CFLocalLife(cf_u(9),cf_yes())))=CFLocalLife(cf_u(10),cf_yes())",
+          "name": "TC138 targets 024"
+        },
+        {
+          "description": "new iteration cannot revive old pointer",
+          "assertion": "¬(cf_local_current(cf_reenter(cf_retire(CFLocalLife(cf_u(9),cf_yes()))),cf_u(9)))",
+          "name": "TC138 targets 025"
+        },
+        {
+          "description": "exhausted generation is not reused",
+          "assertion": "cf_reenter(CFLocalLife(cf_u(18446744073709551615),cf_no()))=CFLocalLife(cf_u(18446744073709551615),cf_no())",
+          "name": "TC138 targets 026"
+        },
+        {
+          "description": "already live object cannot be reentered",
+          "assertion": "cf_reenter(CFLocalLife(cf_u(9),cf_yes()))=CFLocalLife(cf_u(9),cf_yes())",
+          "name": "TC138 targets 027"
+        },
+        {
+          "description": "resolved local edge",
+          "assertion": "cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(1)),cf_yes()))",
+          "name": "TC138 targets 028"
+        },
+        {
+          "description": "unresolved edge denied",
+          "assertion": "¬(cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(1)),cf_no())))",
+          "name": "TC138 targets 029"
+        },
+        {
+          "description": "foreign edge denied",
+          "assertion": "¬(cf_edge_ok(CFEdge(cf_id(2),CFLabel(cf_id(1),cf_u(9),cf_u(1)),cf_yes())))",
+          "name": "TC138 targets 030"
+        },
+        {
+          "description": "case ownership survives an intervening loop",
+          "assertion": "∀ c : CFCaseContext . cf_case_enter_loop(c)=c",
+          "name": "TC138 targets 031"
+        },
+        {
+          "description": "nested switch replaces case owner",
+          "assertion": "cf_case_owner(cf_case_enter_switch(CFCaseContext(CFLabel(cf_id(1),cf_u(3),cf_u(1))),CFLabel(cf_id(1),cf_u(4),cf_u(1))))=CFLabel(cf_id(1),cf_u(4),cf_u(1))",
+          "name": "TC138 targets 032"
+        },
+        {
+          "description": "case outside switch has no owner",
+          "assertion": "cf_case_owner(CFCaseContext(CFNoTarget))=CFNoTarget",
+          "name": "TC138 targets 033"
+        },
+        {
+          "description": "switch dispatch may enter deeper lexical body",
+          "assertion": "cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(4)),cf_yes()))",
+          "name": "TC138 targets 034"
+        },
+        {
+          "description": "break and continue cannot enter deeper scope",
+          "assertion": "¬(cf_exit_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(4)),cf_yes()),cf_u(2)))",
+          "name": "TC138 targets 035"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_loops",
+      "core": "anka110_control_loops_core.kleis",
+      "cases": [
+        {
+          "description": "CFFor entry",
+          "assertion": "cf_loop_start(CFFor)=CFInit",
+          "name": "TC138 loops 001"
+        },
+        {
+          "description": "CFWhile entry",
+          "assertion": "cf_loop_start(CFWhile)=CFTest",
+          "name": "TC138 loops 002"
+        },
+        {
+          "description": "CFDo entry",
+          "assertion": "cf_loop_start(CFDo)=CFBody",
+          "name": "TC138 loops 003"
+        },
+        {
+          "description": "CFFor CFNormal destination",
+          "assertion": "cf_loop_next(CFFor,CFBody,CFNormal)=CFStep",
+          "name": "TC138 loops 004"
+        },
+        {
+          "description": "CFFor CFContinue destination",
+          "assertion": "cf_loop_next(CFFor,CFBody,CFContinue)=CFStep",
+          "name": "TC138 loops 005"
+        },
+        {
+          "description": "CFFor CFBreak leaves body",
+          "assertion": "cf_loop_next(CFFor,CFBody,CFBreak)=CFDone",
+          "name": "TC138 loops 006"
+        },
+        {
+          "description": "CFFor CFReturn leaves body",
+          "assertion": "cf_loop_next(CFFor,CFBody,CFReturn)=CFReturned",
+          "name": "TC138 loops 007"
+        },
+        {
+          "description": "CFFor CFFault leaves body",
+          "assertion": "cf_loop_next(CFFor,CFBody,CFFault)=CFFaulted",
+          "name": "TC138 loops 008"
+        },
+        {
+          "description": "CFWhile CFNormal destination",
+          "assertion": "cf_loop_next(CFWhile,CFBody,CFNormal)=CFTest",
+          "name": "TC138 loops 009"
+        },
+        {
+          "description": "CFWhile CFContinue destination",
+          "assertion": "cf_loop_next(CFWhile,CFBody,CFContinue)=CFTest",
+          "name": "TC138 loops 010"
+        },
+        {
+          "description": "CFWhile CFBreak leaves body",
+          "assertion": "cf_loop_next(CFWhile,CFBody,CFBreak)=CFDone",
+          "name": "TC138 loops 011"
+        },
+        {
+          "description": "CFWhile CFReturn leaves body",
+          "assertion": "cf_loop_next(CFWhile,CFBody,CFReturn)=CFReturned",
+          "name": "TC138 loops 012"
+        },
+        {
+          "description": "CFWhile CFFault leaves body",
+          "assertion": "cf_loop_next(CFWhile,CFBody,CFFault)=CFFaulted",
+          "name": "TC138 loops 013"
+        },
+        {
+          "description": "CFDo CFNormal destination",
+          "assertion": "cf_loop_next(CFDo,CFBody,CFNormal)=CFTest",
+          "name": "TC138 loops 014"
+        },
+        {
+          "description": "CFDo CFContinue destination",
+          "assertion": "cf_loop_next(CFDo,CFBody,CFContinue)=CFTest",
+          "name": "TC138 loops 015"
+        },
+        {
+          "description": "CFDo CFBreak leaves body",
+          "assertion": "cf_loop_next(CFDo,CFBody,CFBreak)=CFDone",
+          "name": "TC138 loops 016"
+        },
+        {
+          "description": "CFDo CFReturn leaves body",
+          "assertion": "cf_loop_next(CFDo,CFBody,CFReturn)=CFReturned",
+          "name": "TC138 loops 017"
+        },
+        {
+          "description": "CFDo CFFault leaves body",
+          "assertion": "cf_loop_next(CFDo,CFBody,CFFault)=CFFaulted",
+          "name": "TC138 loops 018"
+        },
+        {
+          "description": "for zero iterations executes no step",
+          "assertion": "let s0 = cf_loop_start(CFFor) in\n        let s1 = cf_loop_next(CFFor,s0,CFNormal) in\n        let s2 = cf_loop_next(CFFor,s1,CFFalse) in\n        s2=CFDone",
+          "name": "TC138 loops 019"
+        },
+        {
+          "description": "do false test still follows one body",
+          "assertion": "let s0 = cf_loop_start(CFDo) in\n        let s1 = cf_loop_next(CFDo,s0,CFNormal) in\n        let s2 = cf_loop_next(CFDo,s1,CFFalse) in\n        s2=CFDone",
+          "name": "TC138 loops 020"
+        },
+        {
+          "description": "for continue executes step before retest",
+          "assertion": "let s0 = CFBody in\n        let s1 = cf_loop_next(CFFor,s0,CFContinue) in\n        let s2 = cf_loop_next(CFFor,s1,CFNormal) in\n        s2=CFTest",
+          "name": "TC138 loops 021"
+        },
+        {
+          "description": "repeated for iteration never returns to initializer",
+          "assertion": "let s0 = CFBody in\n        let s1 = cf_loop_next(CFFor,s0,CFNormal) in\n        let s2 = cf_loop_next(CFFor,s1,CFNormal) in\n        let s3 = cf_loop_next(CFFor,s2,CFTrue) in\n        s3=CFBody",
+          "name": "TC138 loops 022"
+        },
+        {
+          "description": "empty for test is true",
+          "assertion": "cf_for_test(cf_no(),cf_no())=CFTrue",
+          "name": "TC138 loops 023"
+        },
+        {
+          "description": "present false for test exits",
+          "assertion": "cf_for_test(cf_yes(),cf_no())=CFFalse",
+          "name": "TC138 loops 024"
+        },
+        {
+          "description": "omitted clause has no effects",
+          "assertion": "∀ n : BitVec64 . cf_clause_effect(cf_no(),n)=cf_u(0)",
+          "name": "TC138 loops 025"
+        },
+        {
+          "description": "present clause retains effects",
+          "assertion": "∀ n : BitVec64 . cf_clause_effect(cf_yes(),n)=n",
+          "name": "TC138 loops 026"
+        },
+        {
+          "description": "step fault prevents condition and body",
+          "assertion": "cf_loop_next(CFFor,CFStep,CFFault)=CFFaulted",
+          "name": "TC138 loops 027"
+        },
+        {
+          "description": "condition fault prevents body",
+          "assertion": "cf_loop_next(CFDo,CFTest,CFFault)=CFFaulted",
+          "name": "TC138 loops 028"
+        },
+        {
+          "description": "malformed step event refused",
+          "assertion": "cf_loop_next(CFFor,CFStep,CFBreak)=CFFaulted",
+          "name": "TC138 loops 029"
+        },
+        {
+          "description": "while cannot acquire a for initializer",
+          "assertion": "cf_loop_next(CFWhile,CFInit,CFNormal)=CFFaulted",
+          "name": "TC138 loops 030"
+        },
+        {
+          "description": "terminal outcomes are absorbing",
+          "assertion": "∀ k : CFLoop . ∀ p : CFPhase . ∀ e : CFEvent . cf_terminal(p) → cf_loop_next(k,p,e)=p",
+          "name": "TC138 loops 031"
+        },
+        {
+          "description": "for continue retains loop declaration scope",
+          "assertion": "cf_for_retain(cf_u(7),cf_yes())=cf_u(8)",
+          "name": "TC138 loops 032"
+        },
+        {
+          "description": "for break restores enclosing scope",
+          "assertion": "cf_for_retain(cf_u(7),cf_no())=cf_u(7)",
+          "name": "TC138 loops 033"
+        },
+        {
+          "description": "scope arithmetic cannot wrap",
+          "assertion": "¬(cf_for_scope_ok(cf_u(18446744073709551615)))",
+          "name": "TC138 loops 034"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_switch",
+      "core": "anka110_control_switch_core.kleis",
+      "cases": [
+        {
+          "description": "char controller promotes to int",
+          "assertion": "cf_case_value(TDInt,TDChar,cf_u(255))=cf_u(255)",
+          "name": "TC138 switch 001"
+        },
+        {
+          "description": "negative case converts to unsigned controller",
+          "assertion": "cf_case_value(TDUInt,TDInt,cf_u(18446744073709551615))=cf_u(18446744073709551615)",
+          "name": "TC138 switch 002"
+        },
+        {
+          "description": "long rank conversion preserves value",
+          "assertion": "cf_case_value(TDInt,TDLong,cf_u(42))=cf_u(42)",
+          "name": "TC138 switch 003"
+        },
+        {
+          "description": "short controller promotion is not short narrowing",
+          "assertion": "cf_case_distinct(TDShort,TDInt,cf_u(18446744073709551615),TDInt,cf_u(65535))",
+          "name": "TC138 switch 004"
+        },
+        {
+          "description": "converted signed and unsigned case collision",
+          "assertion": "¬(cf_case_distinct(TDUInt,TDInt,cf_u(18446744073709551615),TDUInt,cf_u(18446744073709551615)))",
+          "name": "TC138 switch 005"
+        },
+        {
+          "description": "rank does not distinguish equal cases",
+          "assertion": "¬(cf_case_distinct(TDInt,TDInt,cf_u(42),TDLong,cf_u(42)))",
+          "name": "TC138 switch 006"
+        },
+        {
+          "description": "hex octal and decimal spellings cannot distinguish cases",
+          "assertion": "¬(cf_case_distinct(TDInt,TDInt,cf_u(8),TDInt,cf_u(8)))",
+          "name": "TC138 switch 007"
+        },
+        {
+          "description": "nonconstant case rejected",
+          "assertion": "¬(cf_case_admit(TDInt,TDInt,cf_u(3),cf_no()))",
+          "name": "TC138 switch 008"
+        },
+        {
+          "description": "noncanonical narrow case rejected",
+          "assertion": "¬(cf_case_admit(TDInt,TDUChar,cf_u(256),cf_yes()))",
+          "name": "TC138 switch 009"
+        },
+        {
+          "description": "integer constant case admitted",
+          "assertion": "cf_case_admit(TDInt,TDInt,cf_u(18446744073709551615),cf_yes())",
+          "name": "TC138 switch 010"
+        },
+        {
+          "description": "matching second case selected",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(1),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(10),cf_u(1))) in\n        let s2 = cf_switch_case(s1,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1))",
+          "name": "TC138 switch 011"
+        },
+        {
+          "description": "default before matching case is fallback only",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_default(s0,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in\n        let s2 = cf_switch_case(s1,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1))",
+          "name": "TC138 switch 012"
+        },
+        {
+          "description": "default after matching case does not overwrite",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        let s2 = cf_switch_default(s1,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in\n        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1))",
+          "name": "TC138 switch 013"
+        },
+        {
+          "description": "unmatched case uses default",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(1),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(10),cf_u(1))) in\n        let s2 = cf_switch_default(s1,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in\n        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(30),cf_u(1))",
+          "name": "TC138 switch 014"
+        },
+        {
+          "description": "no match and no default skips body",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(1),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(10),cf_u(1))) in\n        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(99),cf_u(1))",
+          "name": "TC138 switch 015"
+        },
+        {
+          "description": "empty switch skips body",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        cf_switch_dispatch(s0,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(99),cf_u(1))",
+          "name": "TC138 switch 016"
+        },
+        {
+          "description": "two default labels rejected",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_default(s0,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in\n        let s2 = cf_switch_default(s1,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in\n        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget",
+          "name": "TC138 switch 017"
+        },
+        {
+          "description": "duplicate case rejected",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        let s2 = cf_switch_case(s1,TDInt,cf_u(2),cf_yes(),cf_no(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget",
+          "name": "TC138 switch 018"
+        },
+        {
+          "description": "case without target rejected",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFNoTarget) in\n        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget",
+          "name": "TC138 switch 019"
+        },
+        {
+          "description": "nonconstant label poisons dispatch",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_no(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget",
+          "name": "TC138 switch 020"
+        },
+        {
+          "description": "dispatch captures controller value once",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in\n        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1))",
+          "name": "TC138 switch 021"
+        },
+        {
+          "description": "normal case falls into next source block",
+          "assertion": "cf_switch_fallthrough(CFLabel(cf_id(1),cf_u(30),cf_u(1)))=CFLabel(cf_id(1),cf_u(30),cf_u(1))",
+          "name": "TC138 switch 022"
+        },
+        {
+          "description": "default can fall into following case",
+          "assertion": "cf_switch_fallthrough(CFLabel(cf_id(1),cf_u(20),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1))",
+          "name": "TC138 switch 023"
+        },
+        {
+          "description": "switch labels do not revive skipped object",
+          "assertion": "¬(cf_scope_survives(cf_no(),cf_u(1),cf_u(1)))",
+          "name": "TC138 switch 024"
+        },
+        {
+          "description": "nested switch owns independent default",
+          "assertion": "let s0 = cf_switch_start(TDInt,cf_u(2)) in\n        let s1 = cf_switch_default(s0,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in\n        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(30),cf_u(1))",
+          "name": "TC138 switch 025"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_conditional",
+      "core": "anka110_control_conditional_core.kleis",
+      "cases": [
+        {
+          "description": "small integers promote",
+          "assertion": "cfc_type(TDInteger(TDChar),TDInteger(TDShort),cf_no(),cf_no())=CFCType(TDInteger(TDInt))",
+          "name": "TC138 conditional 001"
+        },
+        {
+          "description": "unselected unsigned arm determines common type",
+          "assertion": "cfc_type(TDInteger(TDInt),TDInteger(TDUInt),cf_no(),cf_no())=CFCType(TDInteger(TDUInt))",
+          "name": "TC138 conditional 002"
+        },
+        {
+          "description": "enum operand uses integer rules",
+          "assertion": "cfc_type(TDEnum(cf_id(1)),TDInteger(TDInt),cf_no(),cf_no())=CFCType(TDInteger(TDInt))",
+          "name": "TC138 conditional 003"
+        },
+        {
+          "description": "same structure type retained",
+          "assertion": "cfc_type(TDStruct(cf_id(3)),TDStruct(cf_id(3)),cf_no(),cf_no())=CFCType(TDStruct(cf_id(3)))",
+          "name": "TC138 conditional 004"
+        },
+        {
+          "description": "two void expressions supported",
+          "assertion": "cfc_type(TDVoid,TDVoid,cf_no(),cf_no())=CFCType(TDVoid)",
+          "name": "TC138 conditional 005"
+        },
+        {
+          "description": "qualified pointers combine qualifiers",
+          "assertion": "cfc_type(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDQualified(TDInteger(TDInt),cf_u(2))),cf_no(),cf_no())=CFCType(TDPointer(TDQualified(TDInteger(TDInt),cf_u(3))))",
+          "name": "TC138 conditional 006"
+        },
+        {
+          "description": "object and void pointer retain qualifiers",
+          "assertion": "cfc_type(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDVoid),cf_no(),cf_no())=CFCType(TDPointer(TDQualified(TDVoid,cf_u(1))))",
+          "name": "TC138 conditional 007"
+        },
+        {
+          "description": "pointer and null ICE",
+          "assertion": "cfc_type(TDPointer(TDInteger(TDInt)),TDInteger(TDInt),cf_no(),cf_yes())=CFCType(TDPointer(TDInteger(TDInt)))",
+          "name": "TC138 conditional 008"
+        },
+        {
+          "description": "null ICE and pointer",
+          "assertion": "cfc_type(TDInteger(TDInt),TDPointer(TDInteger(TDInt)),cf_yes(),cf_no())=CFCType(TDPointer(TDInteger(TDInt)))",
+          "name": "TC138 conditional 009"
+        },
+        {
+          "description": "different structure tags rejected",
+          "assertion": "cfc_type(TDStruct(cf_id(1)),TDStruct(cf_id(2)),cf_no(),cf_no())=CFCInvalid",
+          "name": "TC138 conditional 010"
+        },
+        {
+          "description": "void and integer rejected",
+          "assertion": "cfc_type(TDVoid,TDInteger(TDInt),cf_no(),cf_no())=CFCInvalid",
+          "name": "TC138 conditional 011"
+        },
+        {
+          "description": "incompatible object pointer types rejected",
+          "assertion": "cfc_type(TDPointer(TDInteger(TDInt)),TDPointer(TDInteger(TDLong)),cf_no(),cf_no())=CFCInvalid",
+          "name": "TC138 conditional 012"
+        },
+        {
+          "description": "runtime integer zero is not a null constant",
+          "assertion": "cfc_type(TDInteger(TDInt),TDPointer(TDInteger(TDInt)),cf_no(),cf_no())=CFCInvalid",
+          "name": "TC138 conditional 013"
+        },
+        {
+          "description": "nested pointer qualifier conversion not invented",
+          "assertion": "cfc_type(TDPointer(TDPointer(TDInteger(TDInt))),TDPointer(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))),cf_no(),cf_no())=CFCInvalid",
+          "name": "TC138 conditional 014"
+        },
+        {
+          "description": "dead faulting arm is never evaluated",
+          "assertion": "cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_yes(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCNumber(TDInt,cf_u(7)),5,cf_no())",
+          "name": "TC138 conditional 015"
+        },
+        {
+          "description": "false selects only second effects",
+          "assertion": "cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_no(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()),CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()))=CFCResult(CFCNumber(TDInt,cf_u(7)),5,cf_no())",
+          "name": "TC138 conditional 016"
+        },
+        {
+          "description": "selected fault retains completed operand effects",
+          "assertion": "cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_no(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,102,cf_yes())",
+          "name": "TC138 conditional 017"
+        },
+        {
+          "description": "condition fault prevents either branch",
+          "assertion": "cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_yes(),cf_yes(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,3,cf_yes())",
+          "name": "TC138 conditional 018"
+        },
+        {
+          "description": "dead ill-typed arm still rejects compilation",
+          "assertion": "cfc_select(CFCType(TDInteger(TDInt)),cf_no(),cf_yes(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,0,cf_yes())",
+          "name": "TC138 conditional 019"
+        },
+        {
+          "description": "incompatible conditional rejected",
+          "assertion": "cfc_select(CFCInvalid,cf_yes(),cf_yes(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,0,cf_yes())",
+          "name": "TC138 conditional 020"
+        },
+        {
+          "description": "selected signed value converted to common unsigned",
+          "assertion": "cfc_select(CFCType(TDInteger(TDUInt)),cf_yes(),cf_yes(),cf_no(),0,CFCArm(CFCNumber(TDInt,cf_u(18446744073709551615)),0,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCNumber(TDUInt,cf_u(18446744073709551615)),0,cf_no())",
+          "name": "TC138 conditional 021"
+        },
+        {
+          "description": "pointer selection preserves identity bounds rights generation",
+          "assertion": "cfc_select(CFCType(TDPointer(TDInteger(TDInt))),cf_yes(),cf_yes(),cf_no(),0,CFCArm(CFCPointer(CPPointer(cf_id(9),cf_u(4),cf_u(0),cf_u(32),cf_u(8),cf_u(1))),0,cf_no()),CFCArm(CFCNull,0,cf_no()))=CFCResult(CFCPointer(CPPointer(cf_id(9),cf_u(4),cf_u(0),cf_u(32),cf_u(8),cf_u(1))),0,cf_no())",
+          "name": "TC138 conditional 022"
+        },
+        {
+          "description": "null arm produces null pointer value",
+          "assertion": "cfc_select(CFCType(TDPointer(TDInteger(TDInt))),cf_yes(),cf_no(),cf_no(),0,CFCArm(CFCPointer(CPPointer(cf_id(9),cf_u(4),cf_u(0),cf_u(32),cf_u(8),cf_u(1))),0,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),0,cf_no()))=CFCResult(CFCNull,0,cf_no())",
+          "name": "TC138 conditional 023"
+        },
+        {
+          "description": "structure selection preserves typed snapshot",
+          "assertion": "cfc_select(CFCType(TDStruct(cf_id(5))),cf_yes(),cf_yes(),cf_no(),0,CFCArm(CFCStruct(cf_id(5),cf_id(80)),0,cf_no()),CFCArm(CFCStruct(cf_id(5),cf_id(81)),0,cf_no()))=CFCResult(CFCStruct(cf_id(5),cf_id(80)),0,cf_no())",
+          "name": "TC138 conditional 024"
+        },
+        {
+          "description": "void selection retains selected effects",
+          "assertion": "cfc_select(CFCType(TDVoid),cf_yes(),cf_no(),cf_no(),1,CFCArm(CFCVoid,3,cf_no()),CFCArm(CFCVoid,4,cf_no()))=CFCResult(CFCVoid,5,cf_no())",
+          "name": "TC138 conditional 025"
+        },
+        {
+          "description": "conditional result is not an lvalue",
+          "assertion": "¬(cfc_lvalue())",
+          "name": "TC138 conditional 026"
+        },
+        {
+          "description": "comma returns second value after both effects",
+          "assertion": "cfc_comma(CFCArm(CFCNumber(TDInt,cf_u(1)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()))=CFCResult(CFCNumber(TDInt,cf_u(7)),4,cf_no())",
+          "name": "TC138 conditional 027"
+        },
+        {
+          "description": "comma left fault skips right effects",
+          "assertion": "cfc_comma(CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()),CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()))=CFCResult(CFCVoid,99,cf_yes())",
+          "name": "TC138 conditional 028"
+        },
+        {
+          "description": "comma right fault keeps left effects",
+          "assertion": "cfc_comma(CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,101,cf_yes())",
+          "name": "TC138 conditional 029"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_updates",
+      "core": "anka110_control_updates_core.kleis",
+      "cases": [
+        {
+          "description": "TDAdd compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(23),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(23),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 001"
+        },
+        {
+          "description": "TDSubtract compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDSubtract,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(17),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(17),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 002"
+        },
+        {
+          "description": "TDMultiply compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDMultiply,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(60),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(60),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 003"
+        },
+        {
+          "description": "TDDivide compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDDivide,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(6),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 004"
+        },
+        {
+          "description": "TDRemainder compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDRemainder,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(2),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 005"
+        },
+        {
+          "description": "TDShiftLeft compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(5),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftLeft,TDExpression(TDInt,cf_u(2),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(20),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 006"
+        },
+        {
+          "description": "TDShiftRight compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftRight,TDExpression(TDInt,cf_u(2),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(5),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(5),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 007"
+        },
+        {
+          "description": "TDAnd compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAnd,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(2),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 008"
+        },
+        {
+          "description": "TDOr compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDOr,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(7),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 009"
+        },
+        {
+          "description": "TDXor compound converts then stores once",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDXor,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(5),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(5),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 010"
+        },
+        {
+          "description": "prefix increment",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(42),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(42),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 011"
+        },
+        {
+          "description": "postfix increment",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_yes(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(42),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(41),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 012"
+        },
+        {
+          "description": "prefix decrement",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(40),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(40),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 013"
+        },
+        {
+          "description": "postfix decrement",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(40),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(41),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 014"
+        },
+        {
+          "description": "uchar increment converts after promotion",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDUChar,cf_u(255),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDUChar,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUChar,cf_u(0),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 015"
+        },
+        {
+          "description": "signed char narrowing follows TC137",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDSChar,cf_u(127),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDSChar,cf_u(18446744073709551488),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDSChar,cf_u(18446744073709551488),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 016"
+        },
+        {
+          "description": "unsigned increment wraps",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDUInt,cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDUInt,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUInt,cf_u(0),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 017"
+        },
+        {
+          "description": "unsigned decrement wraps",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDUInt,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),7)=CFUResult(CFULvalue(cf_id(1),TDUInt,cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUInt,cf_u(0),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 018"
+        },
+        {
+          "description": "bool increment stays canonical",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDBool,cf_u(1),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 019"
+        },
+        {
+          "description": "bool decrement from one becomes zero",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDBool,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDBool,cf_u(0),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 020"
+        },
+        {
+          "description": "bool decrement from zero converts negative one to true",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDBool,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDBool,cf_u(1),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 021"
+        },
+        {
+          "description": "shift uses promoted left type before narrow store",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDShort,cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftLeft,TDExpression(TDULongLong,cf_u(2),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDShort,cf_u(12),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDShort,cf_u(12),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 022"
+        },
+        {
+          "description": "mixed arithmetic then destination conversion",
+          "assertion": "cfu_update(CFULvalue(cf_id(1),TDUChar,cf_u(250),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(10),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDUChar,cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUChar,cf_u(4),cf_yes()),1,1,1,7,cf_no())",
+          "name": "TC138 updates 023"
+        },
+        {
+          "description": "signed increment overflow leaves destination",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 024"
+        },
+        {
+          "description": "signed decrement overflow leaves destination",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775808),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDSubtract,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775808),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 025"
+        },
+        {
+          "description": "divide zero leaves destination",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDDivide,TDExpression(TDInt,cf_u(0),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 026"
+        },
+        {
+          "description": "remainder zero leaves destination",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDRemainder,TDExpression(TDInt,cf_u(0),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 027"
+        },
+        {
+          "description": "shift width overflow leaves destination",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftLeft,TDExpression(TDInt,cf_u(64),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 028"
+        },
+        {
+          "description": "negative shift leaves destination",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftRight,TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 029"
+        },
+        {
+          "description": "RHS fault cannot be healed by assignment",
+          "assertion": "cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(3),cf_no()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)",
+          "name": "TC138 updates 030"
+        },
+        {
+          "description": "const destination rejected",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes())",
+          "name": "TC138 updates 031"
+        },
+        {
+          "description": "unreadable destination rejected",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes())",
+          "name": "TC138 updates 032"
+        },
+        {
+          "description": "unwritable destination rejected",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_yes()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes())",
+          "name": "TC138 updates 033"
+        },
+        {
+          "description": "uninitialized destination rejected",
+          "assertion": "cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_no()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes())",
+          "name": "TC138 updates 034"
+        },
+        {
+          "description": "comparison is not a compound assignment operator",
+          "assertion": "¬(cfu_operator(TDLess))",
+          "name": "TC138 updates 035"
+        },
+        {
+          "description": "update expression is not an lvalue",
+          "assertion": "¬(cfu_lvalue())",
+          "name": "TC138 updates 036"
+        },
+        {
+          "description": "same-object unsequenced write and read rejected",
+          "assertion": "¬(cfu_unsequenced_ok(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes()))",
+          "name": "TC138 updates 037"
+        },
+        {
+          "description": "same-object unsequenced writes rejected",
+          "assertion": "¬(cfu_unsequenced_ok(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()))",
+          "name": "TC138 updates 038"
+        },
+        {
+          "description": "different-object effects may be unsequenced",
+          "assertion": "cfu_unsequenced_ok(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())",
+          "name": "TC138 updates 039"
+        },
+        {
+          "description": "two reads of same object permitted",
+          "assertion": "cfu_unsequenced_ok(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes())",
+          "name": "TC138 updates 040"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_pointers",
+      "core": "anka110_control_pointers_core.kleis",
+      "cases": [
+        {
+          "description": "prefix pointer increment uses stride",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 001"
+        },
+        {
+          "description": "postfix pointer increment returns old view",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 002"
+        },
+        {
+          "description": "pointer decrement",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 003"
+        },
+        {
+          "description": "pointer compound add negative",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(18446744073709551615),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 004"
+        },
+        {
+          "description": "pointer compound subtract negative",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(18446744073709551615),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 005"
+        },
+        {
+          "description": "one-past position may be formed",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(56),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 006"
+        },
+        {
+          "description": "one-past may move backward",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(56),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(56),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 007"
+        },
+        {
+          "description": "struct pointer stride can exceed sixteen bytes",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(192),cf_u(0),cf_u(3)),cf_u(96),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(192),cf_u(96),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(192),cf_u(96),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 008"
+        },
+        {
+          "description": "pointer-to-readonly may itself be changed",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(1)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(1)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(1)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 009"
+        },
+        {
+          "description": "zero displacement preserves exact pointer",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(0),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,1,7,cf_no())",
+          "name": "TC138 pointers 010"
+        },
+        {
+          "description": "past one-past denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 011"
+        },
+        {
+          "description": "before lower bound denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(16),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(16),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(16),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 012"
+        },
+        {
+          "description": "scaled offset overflow denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDUInt,cf_u(18446744073709551615),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 013"
+        },
+        {
+          "description": "expired pointee denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 014"
+        },
+        {
+          "description": "incomplete pointee denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 015"
+        },
+        {
+          "description": "void zero-width arithmetic denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(0),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 016"
+        },
+        {
+          "description": "pointer lvalue rights missing",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,0,0,7,cf_yes())",
+          "name": "TC138 pointers 017"
+        },
+        {
+          "description": "raw bytes cannot become pointer",
+          "assertion": "cfp_update(CPBytes(cf_id(1)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPBytes(cf_id(1)),CPBytes(cf_id(1)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 018"
+        },
+        {
+          "description": "durable reference is not live pointer",
+          "assertion": "cfp_update(CPReference(cf_id(1),cf_u(1)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPReference(cf_id(1),cf_u(1)),CPReference(cf_id(1),cf_u(1)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 019"
+        },
+        {
+          "description": "invalid bounds denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(65),cf_u(3)),cf_u(8),TDInt,cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(65),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(65),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 020"
+        },
+        {
+          "description": "generation zero denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 021"
+        },
+        {
+          "description": "unknown pointer rights denied",
+          "assertion": "cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(4)),cf_u(8),TDInt,cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(4)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(4)),1,1,0,7,cf_yes())",
+          "name": "TC138 pointers 022"
+        },
+        {
+          "description": "INT64_MIN magnitude is computed without signed negation",
+          "assertion": "cfp_magnitude(TDInt,cf_u(9223372036854775808))=cf_u(9223372036854775808)",
+          "name": "TC138 pointers 023"
+        },
+        {
+          "description": "unsigned high-bit count remains positive",
+          "assertion": "¬(cfp_negative(TDUInt,cf_u(9223372036854775808)))",
+          "name": "TC138 pointers 024"
+        },
+        {
+          "description": "integer promotions sign-extend negative short",
+          "assertion": "cfp_magnitude(TDShort,cf_u(18446744073709551615))=cf_u(1)",
+          "name": "TC138 pointers 025"
+        },
+        {
+          "description": "pointer multiply compound is invalid",
+          "assertion": "¬(cfp_operator(TDMultiply))",
+          "name": "TC138 pointers 026"
+        },
+        {
+          "description": "pointer add compound admitted",
+          "assertion": "cfp_operator(TDAdd)",
+          "name": "TC138 pointers 027"
+        },
+        {
+          "description": "one-past is not dereferenceable",
+          "assertion": "¬(cp_live(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_id(1),cf_u(1),cf_u(64),cf_u(8),cf_u(1),cf_yes(),cf_yes()))",
+          "name": "TC138 pointers 028"
+        },
+        {
+          "description": "successful move cannot restore expired generation",
+          "assertion": "¬(cp_live(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),cf_id(1),cf_u(2),cf_u(64),cf_u(8),cf_u(1),cf_yes(),cf_yes()))",
+          "name": "TC138 pointers 029"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_resources",
+      "core": "anka110_control_resources_core.kleis",
+      "cases": [
+        {
+          "description": "selected exact nesting boundary",
+          "assertion": "cfr_charge(CFRUsage(cf_u(255),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_no())",
+          "name": "TC138 resources 001"
+        },
+        {
+          "description": "one extra nesting refuses atomically",
+          "assertion": "cfr_charge(CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 002"
+        },
+        {
+          "description": "larger selected depth works above old example",
+          "assertion": "cfr_charge(CFRUsage(cf_u(256),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(1024),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(257),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_no())",
+          "name": "TC138 resources 003"
+        },
+        {
+          "description": "case capacity exact boundary",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(4095),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(4096),cf_u(0),cf_u(0),cf_u(1),cf_no())",
+          "name": "TC138 resources 004"
+        },
+        {
+          "description": "case capacity exhausted",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(4096),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(4096),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 005"
+        },
+        {
+          "description": "fixup capacity exhausted",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(8192),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(8192),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 006"
+        },
+        {
+          "description": "output capacity exact boundary",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048572),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(4),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048576),cf_u(1),cf_no())",
+          "name": "TC138 resources 007"
+        },
+        {
+          "description": "output capacity exhausted",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048576),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(4),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(1048576),cf_u(0),cf_yes())",
+          "name": "TC138 resources 008"
+        },
+        {
+          "description": "work exhausted despite free output",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1000000),cf_no()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1000000),cf_yes())",
+          "name": "TC138 resources 009"
+        },
+        {
+          "description": "usage addition cannot wrap",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(18446744073709551615),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)))=CFRUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 010"
+        },
+        {
+          "description": "failure remains sticky",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 011"
+        },
+        {
+          "description": "zero nesting policy invalid",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(0),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 012"
+        },
+        {
+          "description": "all fields checked before reservation",
+          "assertion": "cfr_charge(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),CFRPolicy(cf_u(256),cf_u(0),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRCharge(cf_u(1),cf_u(1),cf_u(1),cf_u(4),cf_u(1)))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 013"
+        },
+        {
+          "description": "leaving scope frees depth but not cumulative work",
+          "assertion": "cfr_leave(CFRUsage(cf_u(2),cf_u(3),cf_u(4),cf_u(20),cf_u(50),cf_no()))=CFRUsage(cf_u(1),cf_u(3),cf_u(4),cf_u(20),cf_u(50),cf_no())",
+          "name": "TC138 resources 014"
+        },
+        {
+          "description": "scope underflow rejected",
+          "assertion": "cfr_leave(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()))=CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes())",
+          "name": "TC138 resources 015"
+        },
+        {
+          "description": "complete candidate publishes",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(2)",
+          "name": "TC138 resources 016"
+        },
+        {
+          "description": "unfinished scope does not publish",
+          "assertion": "cfr_publish(CFRUsage(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(1)",
+          "name": "TC138 resources 017"
+        },
+        {
+          "description": "syntax failure preserves previous artifact",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_yes())=cf_id(1)",
+          "name": "TC138 resources 018"
+        },
+        {
+          "description": "type failure preserves previous artifact",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_yes())=cf_id(1)",
+          "name": "TC138 resources 019"
+        },
+        {
+          "description": "unresolved branch preserves previous artifact",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_yes())=cf_id(1)",
+          "name": "TC138 resources 020"
+        },
+        {
+          "description": "policy substitution blocks publication",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no())=cf_id(1)",
+          "name": "TC138 resources 021"
+        },
+        {
+          "description": "resource failure preserves previous artifact",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(1)",
+          "name": "TC138 resources 022"
+        },
+        {
+          "description": "empty candidate identity refused",
+          "assertion": "cfr_publish(CFRUsage(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no()),cf_id(1),cf_id(0),cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_id(1)",
+          "name": "TC138 resources 023"
+        },
+        {
+          "description": "large application source remains admissible",
+          "assertion": "cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(100000),cf_yes())",
+          "name": "TC138 resources 024"
+        },
+        {
+          "description": "consumer cannot silently select smaller nesting",
+          "assertion": "¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(128),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(100000),cf_yes()))",
+          "name": "TC138 resources 025"
+        },
+        {
+          "description": "unbound policy rejected",
+          "assertion": "¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(100000),cf_no()))",
+          "name": "TC138 resources 026"
+        },
+        {
+          "description": "source length still includes envelope",
+          "assertion": "¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(1048576),cf_yes()))",
+          "name": "TC138 resources 027"
+        },
+        {
+          "description": "exact source ceiling admitted",
+          "assertion": "cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSApplication,cf_u(1048568),cf_yes())",
+          "name": "TC138 resources 028"
+        },
+        {
+          "description": "service has independent source ceiling",
+          "assertion": "cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSService,cf_u(2000000),cf_yes())",
+          "name": "TC138 resources 029"
+        },
+        {
+          "description": "seed retains its selected source ceiling",
+          "assertion": "¬(cfr_transport(CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),CFRPolicy(cf_u(256),cf_u(4096),cf_u(8192),cf_u(1048576),cf_u(1000000)),TDSPolicy(cf_u(262144),cf_u(262144),cf_u(1048576),cf_u(4194304),cf_u(8388608),cf_u(4096),cf_u(268435456),cf_u(1000000000)),TDSSeed,cf_u(1000000),cf_yes()))",
+          "name": "TC138 resources 030"
+        },
+        {
+          "description": "metadata and scratch included in owner peak",
+          "assertion": "cfr_owner_admit(TDSFootprint(cf_u(100),cf_u(200),cf_u(30),cf_u(40),cf_u(50),cf_u(60)),cf_u(20),cf_u(500))",
+          "name": "TC138 resources 031"
+        },
+        {
+          "description": "one byte below simultaneous footprint refused",
+          "assertion": "¬(cfr_owner_admit(TDSFootprint(cf_u(100),cf_u(200),cf_u(30),cf_u(40),cf_u(50),cf_u(60)),cf_u(20),cf_u(499)))",
+          "name": "TC138 resources 032"
+        },
+        {
+          "description": "watchdog exhaustion is not loop success",
+          "assertion": "¬(cfr_run_success(cf_no(),cf_yes()))",
+          "name": "TC138 resources 033"
+        },
+        {
+          "description": "even returned result cannot mask exhaustion",
+          "assertion": "¬(cfr_run_success(cf_yes(),cf_yes()))",
+          "name": "TC138 resources 034"
+        },
+        {
+          "description": "normal return without exhaustion succeeds",
+          "assertion": "cfr_run_success(cf_yes(),cf_no())",
+          "name": "TC138 resources 035"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_control_parsing",
+      "core": "anka110_control_parsing_core.kleis",
+      "cases": [
+        {
+          "description": "postfix binds within prefix operand",
+          "assertion": "cfg_rhs_binds(CFGPrefix,CFGPostfix)",
+          "name": "TC138 parsing 001"
+        },
+        {
+          "description": "prefix binds before multiplication",
+          "assertion": "cfg_rhs_binds(CFGMultiply,CFGPrefix)",
+          "name": "TC138 parsing 002"
+        },
+        {
+          "description": "multiplication binds before addition",
+          "assertion": "cfg_rhs_binds(CFGAdd,CFGMultiply)",
+          "name": "TC138 parsing 003"
+        },
+        {
+          "description": "addition binds before shift",
+          "assertion": "cfg_rhs_binds(CFGShift,CFGAdd)",
+          "name": "TC138 parsing 004"
+        },
+        {
+          "description": "comparison binds before logical conjunction",
+          "assertion": "cfg_rhs_binds(CFGLogicalAnd,CFGRelation)",
+          "name": "TC138 parsing 005"
+        },
+        {
+          "description": "logical OR binds in conditional controller",
+          "assertion": "cfg_rhs_binds(CFGConditional,CFGLogicalOr)",
+          "name": "TC138 parsing 006"
+        },
+        {
+          "description": "conditional binds within assignment RHS",
+          "assertion": "cfg_rhs_binds(CFGAssign,CFGConditional)",
+          "name": "TC138 parsing 007"
+        },
+        {
+          "description": "assignment binds before comma",
+          "assertion": "cfg_rhs_binds(CFGComma,CFGAssign)",
+          "name": "TC138 parsing 008"
+        },
+        {
+          "description": "conditional associates right",
+          "assertion": "cfg_rhs_binds(CFGConditional,CFGConditional)",
+          "name": "TC138 parsing 009"
+        },
+        {
+          "description": "assignment associates right",
+          "assertion": "cfg_rhs_binds(CFGAssign,CFGAssign)",
+          "name": "TC138 parsing 010"
+        },
+        {
+          "description": "prefix operators associate right",
+          "assertion": "cfg_rhs_binds(CFGPrefix,CFGPrefix)",
+          "name": "TC138 parsing 011"
+        },
+        {
+          "description": "subtraction associates left",
+          "assertion": "¬(cfg_rhs_binds(CFGAdd,CFGAdd))",
+          "name": "TC138 parsing 012"
+        },
+        {
+          "description": "comma associates left",
+          "assertion": "¬(cfg_rhs_binds(CFGComma,CFGComma))",
+          "name": "TC138 parsing 013"
+        },
+        {
+          "description": "postfix operators associate left",
+          "assertion": "¬(cfg_rhs_binds(CFGPostfix,CFGPostfix))",
+          "name": "TC138 parsing 014"
+        },
+        {
+          "description": "middle conditional arm admits comma",
+          "assertion": "cfg_conditional_arm(CFGComma,cf_yes(),cf_no())",
+          "name": "TC138 parsing 015"
+        },
+        {
+          "description": "middle conditional arm admits assignment",
+          "assertion": "cfg_conditional_arm(CFGAssign,cf_yes(),cf_no())",
+          "name": "TC138 parsing 016"
+        },
+        {
+          "description": "third conditional arm admits nested conditional",
+          "assertion": "cfg_conditional_arm(CFGConditional,cf_no(),cf_no())",
+          "name": "TC138 parsing 017"
+        },
+        {
+          "description": "third arm assignment requires parentheses",
+          "assertion": "¬(cfg_conditional_arm(CFGAssign,cf_no(),cf_no()))",
+          "name": "TC138 parsing 018"
+        },
+        {
+          "description": "third arm comma requires parentheses",
+          "assertion": "¬(cfg_conditional_arm(CFGComma,cf_no(),cf_no()))",
+          "name": "TC138 parsing 019"
+        },
+        {
+          "description": "parenthesized third arm admits assignment",
+          "assertion": "cfg_conditional_arm(CFGAssign,cf_no(),cf_yes())",
+          "name": "TC138 parsing 020"
+        },
+        {
+          "description": "parenthesized third arm admits comma",
+          "assertion": "cfg_conditional_arm(CFGComma,cf_no(),cf_yes())",
+          "name": "TC138 parsing 021"
+        },
+        {
+          "description": "loop controlling pointer is scalar",
+          "assertion": "cfg_scalar(TDPointer(TDInteger(TDInt)))",
+          "name": "TC138 parsing 022"
+        },
+        {
+          "description": "switch controlling pointer is invalid",
+          "assertion": "¬(cfg_switch_type(TDPointer(TDInteger(TDInt))))",
+          "name": "TC138 parsing 023"
+        },
+        {
+          "description": "switch enum controller admitted",
+          "assertion": "cfg_switch_type(TDEnum(cf_id(3)))",
+          "name": "TC138 parsing 024"
+        },
+        {
+          "description": "update integer lvalue admitted",
+          "assertion": "cfg_update_type(TDInteger(TDInt),cf_yes(),cf_yes())",
+          "name": "TC138 parsing 025"
+        },
+        {
+          "description": "update enum lvalue admitted",
+          "assertion": "cfg_update_type(TDEnum(cf_id(3)),cf_yes(),cf_yes())",
+          "name": "TC138 parsing 026"
+        },
+        {
+          "description": "const object cannot be updated",
+          "assertion": "¬(cfg_update_type(TDQualified(TDInteger(TDInt),cf_u(1)),cf_yes(),cf_yes()))",
+          "name": "TC138 parsing 027"
+        },
+        {
+          "description": "volatile modifiable object can be updated",
+          "assertion": "cfg_update_type(TDQualified(TDInteger(TDInt),cf_u(2)),cf_yes(),cf_yes())",
+          "name": "TC138 parsing 028"
+        },
+        {
+          "description": "pointer to const can be updated",
+          "assertion": "cfg_update_type(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),cf_yes(),cf_yes())",
+          "name": "TC138 parsing 029"
+        },
+        {
+          "description": "void pointer cannot be incremented",
+          "assertion": "¬(cfg_update_type(TDPointer(TDVoid),cf_yes(),cf_yes()))",
+          "name": "TC138 parsing 030"
+        },
+        {
+          "description": "incomplete pointee cannot be incremented",
+          "assertion": "¬(cfg_update_type(TDPointer(TDStruct(cf_id(3))),cf_yes(),cf_no()))",
+          "name": "TC138 parsing 031"
+        },
+        {
+          "description": "array expression cannot be updated",
+          "assertion": "¬(cfg_update_type(TDArray(TDInteger(TDInt),cf_u(4)),cf_yes(),cf_yes()))",
+          "name": "TC138 parsing 032"
+        },
+        {
+          "description": "structure cannot be incremented",
+          "assertion": "¬(cfg_update_type(TDStruct(cf_id(3)),cf_yes(),cf_yes()))",
+          "name": "TC138 parsing 033"
+        },
+        {
+          "description": "value expression cannot be incremented",
+          "assertion": "¬(cfg_update_type(TDInteger(TDInt),cf_no(),cf_yes()))",
+          "name": "TC138 parsing 034"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+// Diagnostic only: one true claim and its deliberate negation.
+import "../../theories/anka110_control_updates_core.kleis"
+
+example "named predicate preservation" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+example "deliberately false predicate preservation" {
+    assert(¬(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7)))
+}

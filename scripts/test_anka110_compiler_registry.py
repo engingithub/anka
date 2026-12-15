@@ -65,6 +65,7 @@ NI word trace_value(word field){
         if result.returncode:
             raise AssertionError(result.stderr[-8000:])
         cls.compiler.lib = ctypes.CDLL(str(path / 'trace.so'))
+        cls.compiler.configure_library()
         w = ctypes.c_int64
         for name, args, result in [
             ('compile', [ctypes.c_char_p, w, w], w), ('length', [], w),
@@ -104,6 +105,16 @@ NI word trace_value(word field){
         first = self.traced_compile(library + '\n' + probe)
         self.assertEqual(self.traced_compile(library + '\n' + probe), first)
         print(f'TC134 native producer locals for complete string probe: {first[1]}', flush=True)
+
+    def test_complete_control_flow_probe_fits_selected_live_local_policy(self):
+        root=Path(__file__).resolve().parents[1]
+        source=(root/'userspace/bin/control_flow_probe.c').read_text()
+        first=self.traced_compile(source)
+        self.assertEqual(self.traced_compile(source),first)
+        selected=Path(os.environ.get('ANKA_STRUCTURES_CONFIG',str(root/'config/structures.conf')))
+        policy=dict(line.split('=',1) for line in selected.read_text().splitlines() if line and not line.startswith('#'))
+        self.assertLessEqual(first[1]+5,int(policy.get('compiler_live_locals','16384')))
+        print(f'TC138 native producer locals for complete control-flow probe: {first[1]} + 5 ABI identities',flush=True)
 
 
 if __name__ == '__main__':

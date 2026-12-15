@@ -1,0 +1,147 @@
+// TC138 conditional: 29 positive witnesses; no axioms.
+import "anka110_control_conditional_core.kleis"
+
+// small integers promote
+example "TC138 conditional 001" {
+    assert(cfc_type(TDInteger(TDChar),TDInteger(TDShort),cf_no(),cf_no())=CFCType(TDInteger(TDInt)))
+}
+
+// unselected unsigned arm determines common type
+example "TC138 conditional 002" {
+    assert(cfc_type(TDInteger(TDInt),TDInteger(TDUInt),cf_no(),cf_no())=CFCType(TDInteger(TDUInt)))
+}
+
+// enum operand uses integer rules
+example "TC138 conditional 003" {
+    assert(cfc_type(TDEnum(cf_id(1)),TDInteger(TDInt),cf_no(),cf_no())=CFCType(TDInteger(TDInt)))
+}
+
+// same structure type retained
+example "TC138 conditional 004" {
+    assert(cfc_type(TDStruct(cf_id(3)),TDStruct(cf_id(3)),cf_no(),cf_no())=CFCType(TDStruct(cf_id(3))))
+}
+
+// two void expressions supported
+example "TC138 conditional 005" {
+    assert(cfc_type(TDVoid,TDVoid,cf_no(),cf_no())=CFCType(TDVoid))
+}
+
+// qualified pointers combine qualifiers
+example "TC138 conditional 006" {
+    assert(cfc_type(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDQualified(TDInteger(TDInt),cf_u(2))),cf_no(),cf_no())=CFCType(TDPointer(TDQualified(TDInteger(TDInt),cf_u(3)))))
+}
+
+// object and void pointer retain qualifiers
+example "TC138 conditional 007" {
+    assert(cfc_type(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))),TDPointer(TDVoid),cf_no(),cf_no())=CFCType(TDPointer(TDQualified(TDVoid,cf_u(1)))))
+}
+
+// pointer and null ICE
+example "TC138 conditional 008" {
+    assert(cfc_type(TDPointer(TDInteger(TDInt)),TDInteger(TDInt),cf_no(),cf_yes())=CFCType(TDPointer(TDInteger(TDInt))))
+}
+
+// null ICE and pointer
+example "TC138 conditional 009" {
+    assert(cfc_type(TDInteger(TDInt),TDPointer(TDInteger(TDInt)),cf_yes(),cf_no())=CFCType(TDPointer(TDInteger(TDInt))))
+}
+
+// different structure tags rejected
+example "TC138 conditional 010" {
+    assert(cfc_type(TDStruct(cf_id(1)),TDStruct(cf_id(2)),cf_no(),cf_no())=CFCInvalid)
+}
+
+// void and integer rejected
+example "TC138 conditional 011" {
+    assert(cfc_type(TDVoid,TDInteger(TDInt),cf_no(),cf_no())=CFCInvalid)
+}
+
+// incompatible object pointer types rejected
+example "TC138 conditional 012" {
+    assert(cfc_type(TDPointer(TDInteger(TDInt)),TDPointer(TDInteger(TDLong)),cf_no(),cf_no())=CFCInvalid)
+}
+
+// runtime integer zero is not a null constant
+example "TC138 conditional 013" {
+    assert(cfc_type(TDInteger(TDInt),TDPointer(TDInteger(TDInt)),cf_no(),cf_no())=CFCInvalid)
+}
+
+// nested pointer qualifier conversion not invented
+example "TC138 conditional 014" {
+    assert(cfc_type(TDPointer(TDPointer(TDInteger(TDInt))),TDPointer(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))),cf_no(),cf_no())=CFCInvalid)
+}
+
+// dead faulting arm is never evaluated
+example "TC138 conditional 015" {
+    assert(cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_yes(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCNumber(TDInt,cf_u(7)),5,cf_no()))
+}
+
+// false selects only second effects
+example "TC138 conditional 016" {
+    assert(cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_no(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()),CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()))=CFCResult(CFCNumber(TDInt,cf_u(7)),5,cf_no()))
+}
+
+// selected fault retains completed operand effects
+example "TC138 conditional 017" {
+    assert(cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_no(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,102,cf_yes()))
+}
+
+// condition fault prevents either branch
+example "TC138 conditional 018" {
+    assert(cfc_select(CFCType(TDInteger(TDInt)),cf_yes(),cf_yes(),cf_yes(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,3,cf_yes()))
+}
+
+// dead ill-typed arm still rejects compilation
+example "TC138 conditional 019" {
+    assert(cfc_select(CFCType(TDInteger(TDInt)),cf_no(),cf_yes(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,0,cf_yes()))
+}
+
+// incompatible conditional rejected
+example "TC138 conditional 020" {
+    assert(cfc_select(CFCInvalid,cf_yes(),cf_yes(),cf_no(),3,CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,0,cf_yes()))
+}
+
+// selected signed value converted to common unsigned
+example "TC138 conditional 021" {
+    assert(cfc_select(CFCType(TDInteger(TDUInt)),cf_yes(),cf_yes(),cf_no(),0,CFCArm(CFCNumber(TDInt,cf_u(18446744073709551615)),0,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCNumber(TDUInt,cf_u(18446744073709551615)),0,cf_no()))
+}
+
+// pointer selection preserves identity bounds rights generation
+example "TC138 conditional 022" {
+    assert(cfc_select(CFCType(TDPointer(TDInteger(TDInt))),cf_yes(),cf_yes(),cf_no(),0,CFCArm(CFCPointer(CPPointer(cf_id(9),cf_u(4),cf_u(0),cf_u(32),cf_u(8),cf_u(1))),0,cf_no()),CFCArm(CFCNull,0,cf_no()))=CFCResult(CFCPointer(CPPointer(cf_id(9),cf_u(4),cf_u(0),cf_u(32),cf_u(8),cf_u(1))),0,cf_no()))
+}
+
+// null arm produces null pointer value
+example "TC138 conditional 023" {
+    assert(cfc_select(CFCType(TDPointer(TDInteger(TDInt))),cf_yes(),cf_no(),cf_no(),0,CFCArm(CFCPointer(CPPointer(cf_id(9),cf_u(4),cf_u(0),cf_u(32),cf_u(8),cf_u(1))),0,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),0,cf_no()))=CFCResult(CFCNull,0,cf_no()))
+}
+
+// structure selection preserves typed snapshot
+example "TC138 conditional 024" {
+    assert(cfc_select(CFCType(TDStruct(cf_id(5))),cf_yes(),cf_yes(),cf_no(),0,CFCArm(CFCStruct(cf_id(5),cf_id(80)),0,cf_no()),CFCArm(CFCStruct(cf_id(5),cf_id(81)),0,cf_no()))=CFCResult(CFCStruct(cf_id(5),cf_id(80)),0,cf_no()))
+}
+
+// void selection retains selected effects
+example "TC138 conditional 025" {
+    assert(cfc_select(CFCType(TDVoid),cf_yes(),cf_no(),cf_no(),1,CFCArm(CFCVoid,3,cf_no()),CFCArm(CFCVoid,4,cf_no()))=CFCResult(CFCVoid,5,cf_no()))
+}
+
+// conditional result is not an lvalue
+example "TC138 conditional 026" {
+    assert(¬(cfc_lvalue()))
+}
+
+// comma returns second value after both effects
+example "TC138 conditional 027" {
+    assert(cfc_comma(CFCArm(CFCNumber(TDInt,cf_u(1)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()))=CFCResult(CFCNumber(TDInt,cf_u(7)),4,cf_no()))
+}
+
+// comma left fault skips right effects
+example "TC138 conditional 028" {
+    assert(cfc_comma(CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()),CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()))=CFCResult(CFCVoid,99,cf_yes()))
+}
+
+// comma right fault keeps left effects
+example "TC138 conditional 029" {
+    assert(cfc_comma(CFCArm(CFCNumber(TDInt,cf_u(7)),2,cf_no()),CFCArm(CFCNumber(TDInt,cf_u(0)),99,cf_yes()))=CFCResult(CFCVoid,101,cf_yes()))
+}

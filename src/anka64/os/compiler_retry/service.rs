@@ -20,8 +20,6 @@ use super::registry_config::CompilerRegistryConfig;
 use super::storage_profile::CompilerStorageProfile;
 const POOL_START:u64=0x400000;
 const POOL_END:u64=0x1000000;
-const MAX_OBJECTS:u32=256;
-const WORK:u64=1_000_000_000;
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub(crate) struct ServiceJobHandle {realm:u64,slot:usize,serial:u64}
 struct ActiveJob {
@@ -33,10 +31,11 @@ struct ActiveJob {
 pub(crate) struct RebuildService {
     pub(crate) kernel:Kernel,
     _storage:HostStorageReservation,
+    _job_storage:HostStorageReservation,
     identity:u64,cursor:u64,objects:u32,next_serial:u64,
     compiler:LinkedArtifactKey,preprocessor:LinkedArtifactKey,linker:LinkedArtifactKey,
     profile:LinkedArtifactKey,dependencies:[LinkedArtifactKey;2],
-    pp:CompilerInputHandle,jobs:[Option<ActiveJob>;2],
+    pp:CompilerInputHandle,jobs:Vec<Option<ActiveJob>>,
     run_config:dev_runner::DevelopmentRunConfig,
 }
 impl RebuildService {
@@ -74,6 +73,8 @@ impl RebuildService {
         #[cfg(test)]
         eprintln!("compiler service trace profile: records={} charge={:?}",trace.records(),trace.storage_charge());
         let (mut k,held,identity)=realm_with_storage(registry,storage)?;
+        let job_count=k.fabric.compiler_run_config.service_jobs;
+        let (jobs,job_storage)=reserve_job_slots(&mut k,job_count)?;
         let image=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
         let compiler=k.configure_compiler_admission_with_trace(&image,0x10000,2,Some(authority),trace).map_err(error)?;
@@ -85,14 +86,14 @@ impl RebuildService {
         let profile=seal(&mut k,&mut cursor,&mut objects,&profile_bytes)?;
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];
-        Ok(Self {kernel:k,_storage:held,identity,cursor,objects,next_serial:1,
-            compiler,preprocessor,linker,profile,dependencies,pp:pp_handle,jobs:[None,None],run_config})
+        Ok(Self {kernel:k,_storage:held,_job_storage:job_storage,identity,cursor,objects,next_serial:1,
+            compiler,preprocessor,linker,profile,dependencies,pp:pp_handle,jobs,run_config})
     }
     pub(crate) fn submit(&mut self,bundle:&source_bundle::SourceBundle,initial_output:u64,
         work:u64,execution:&DeveloperExecutionAuthority,publication:&RebuildPublicationAuthority)
         ->Result<ServiceJobHandle,String> {
-        let slot=self.jobs.iter().position(Option::is_none).ok_or("two compiler jobs already active")?;
-        if work==0 || work>WORK {return Err("invalid finite work budget".into());}
+        let slot=self.jobs.iter().position(Option::is_none).ok_or("selected service_jobs allowance is full")?;
+        if work==0 || work>self.kernel.fabric.compiler_run_config.compile_dispatches as u64 {return Err("invalid finite work budget".into());}
         let serial=self.next_serial;self.next_serial=serial.checked_add(1).ok_or("service serial exhausted")?;
         let bundle_key=seal_bundle(&mut self.kernel,&mut self.cursor,&mut self.objects,bundle)?;
         // This consumer has the current compiler directory-source envelope;
@@ -100,19 +101,19 @@ impl RebuildService {
         self.kernel.fabric.compiler_source_policy.validate_preprocessing(bundle.policy().output_bytes)?;
         let maximum=(self.kernel.fabric.compiler_source_policy.service - 8 + 4095)&!4095;
         if maximum>bundle.policy().output_bytes {return Err("preprocessing output policy cannot reserve compiler source pages".into());}
-        let policy=source_bundle::PreprocessGrowthPolicy::new(65536.min(maximum),maximum,8,
+        let policy=source_bundle::PreprocessGrowthPolicy::new(65536.min(maximum),maximum,self.kernel.fabric.compiler_run_config.service_retries as u32,
             bundle.policy().dispatch_steps).map_err(error)?;
         let source=self.kernel.preprocess_compiler_source(&self.pp,bundle,policy,Some(execution)).map_err(error)?;
         let mut process=None;
         let result=(||->Result<ActiveJob,String> {
             let n=self.kernel.compiler_input(&source.input,CompilerInputRole::EffectiveSource).map_err(error)?.len();
             let source_key=seal_input(&mut self.kernel,&mut self.cursor,&mut self.objects,&source.input)?;
-            let mut budget=OutputRetryPolicy::new(self.kernel.fabric.compiler_run_config.application_output_bytes as u64,8,work).map_err(error)?.start(
+            let mut budget=OutputRetryPolicy::new(self.kernel.fabric.compiler_run_config.application_output_bytes as u64,self.kernel.fabric.compiler_run_config.service_retries as u64,work).map_err(error)?.start(
                 CompilerReplyContext::new(serial,1,CompilerResourceBindings{
                     source:binding_id(source_key.object)?,tools:binding_id(self.compiler.object)?,profile:binding_id(self.profile.object)?,
                     dependencies:binding_id(self.dependencies[0].object)?,plan:serial},n as u64,initial_output,
                     OutputGrowthSupport::CompilerOutput).map_err(error)?).map_err(error)?;
-            let directory=WorkspaceDirectory::compiler();
+            let directory=WorkspaceDirectory::compiler_with_limit(self.kernel.fabric.compiler_run_config.workspace_bytes as u64).map_err(error)?;
             budget.bind_workspace(Some(directory)).map_err(error)?;
             let (plan,n)=plan_bytes(budget.publication_plan_words(),Some(directory.binding_words()));
             let plan=seal(&mut self.kernel,&mut self.cursor,&mut self.objects,&plan[..n])?;
@@ -144,7 +145,7 @@ impl RebuildService {
         if abort && self.kernel.processes.get(key.slot).is_some_and(|p|p.generation==key.generation && !p.exited()) {
             self.kernel.finish_process(key.slot,ProcessResult::ProtectionFault);
         }
-        for _ in 0..65536 {
+        for _ in 0..self.kernel.fabric.compiler_run_config.service_cleanup_rounds {
             match self.kernel.retire_admitted_compiler(key) {
                 Ok(())=>return Ok(()),
                 Err(super::admission::CompilerAdmissionError::Busy)=>{self.kernel.advance_heap_cleanup();},
@@ -165,7 +166,7 @@ impl RebuildService {
         self.check(h)?;let mut j=self.jobs[h.slot].take().unwrap();
         let result=(||->Result<Option<u64>,String> {
             j.polls=j.polls.checked_add(1).ok_or("poll counter exhausted")?;
-            if j.polls>WORK/256+65536 {return Err("finite coordinator budget exhausted".into());}
+            if j.polls>(self.kernel.fabric.compiler_run_config.compile_dispatches as u64/256).saturating_add(self.kernel.fabric.compiler_run_config.service_cleanup_rounds as u64) {return Err("finite coordinator budget exhausted".into());}
             match self.kernel.advance_compiler_job(&j.handle,256,Some(publication)).map_err(error)? {
                 CompilerJobProgress::Running=>Ok(None),
                 CompilerJobProgress::NeedsProcess=>{
@@ -238,7 +239,7 @@ fn realm_with_optional_storage(registry:CompilerRegistryConfig,storage:Option<Co
     ->Result<(Kernel,HostStorageReservation,u64),String> {
         let registry = registry.validate_service()?;
         let fabric=Fabric::with_private_heap_cpu_work(0x4000000,
-            // Two CPU-only jobs each have a bounded local-frame allowance.
+            // Every selected concurrent job has a bounded local-frame allowance.
             // Heap identities retain 4096 slots of headroom. with_limits charges
             // the actual retained table capacities before either job is admitted.
             registry.limits(),
@@ -258,6 +259,23 @@ fn realm_with_optional_storage(registry:CompilerRegistryConfig,storage:Option<Co
             k.fabric.scoped_pointers.revision()).map_err(error)?;
         Ok((k,storage,owner.context))
 }
+// Reserve retained custody before allocating the selected job table. All
+// failure paths destroy staged storage before releasing its reservation.
+fn reserve_job_slots(k:&mut Kernel,count:usize)
+    ->Result<(Vec<Option<ActiveJob>>,HostStorageReservation),String> {
+    let bytes=count.checked_mul(std::mem::size_of::<Option<ActiveJob>>())
+        .filter(|&n|n>0).ok_or("service job table size overflow")?;
+    let (_,account)=k.compiler_candidate_account().map_err(error)?;
+    let held=k.fabric.scoped_pointers.reserve_host_storage(account,bytes as u64,
+        k.fabric.scoped_pointers.revision()).map_err(error)?;
+    let mut jobs=Vec::new();
+    if jobs.try_reserve_exact(count).is_err() || jobs.capacity()!=count {
+        drop(jobs);k.fabric.scoped_pointers.release_host_storage(held).map_err(error)?;
+        return Err("service job table allocation refused".into());
+    }
+    jobs.resize_with(count,||None);
+    Ok((jobs,held))
+}
 // ObjectId(0) is valid; ABI binding labels are required to be nonzero.
 // These checked labels identify frozen records and confer no authority.
 fn binding_id(object:ObjectId)->Result<u64,String> {
@@ -270,7 +288,7 @@ fn plan_bytes(words:[u64;22],directory:Option<[u64;35]>)->([u8;456],usize) {
     }(bytes,n)
 }
 fn allocate(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,n:usize)->Result<LinkedArtifactKey,String> {
-    if *cursor<POOL_START || *cursor%4096!=0 || n==0 || *objects>=MAX_OBJECTS {return Err("provenance capacity exceeded".into());}
+    if *cursor<POOL_START || *cursor%4096!=0 || n==0 || *objects>=k.fabric.compiler_run_config.service_provenance_objects as u32 {return Err("provenance capacity exceeded".into());}
     let at=*cursor;let end=at.checked_add((n as u64+4095)&!4095).filter(|&e|e<=POOL_END)
         .ok_or("provenance backing exhausted")?;
     // Monotonic prepaid arena: even failed attempts cannot reuse old evidence.

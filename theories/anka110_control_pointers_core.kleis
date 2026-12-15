@@ -1,0 +1,45 @@
+import "anka110_control_updates_core.kleis"
+
+// Full protected pointer identity and bounds reuse CF119. No pointer difference,
+// ordering, integer forging, or serialized authority is added by these rules.
+// Arithmetic permits one-past but access still requires cp_live's nonempty span.
+// width is the actual complete pointee size (including TC135 structures), with
+// no historical 16-byte scalar cap. Magnitude scaling is checked before multiply.
+define cfp_fits(p : CPValue,width : BitVec64,magnitude : BitVec64,negative : Bool,
+    authentic_current : Bool,complete : Bool) : Bool = match p {
+    CPPointer(id,g,lo,hi,pos,rights) => authentic_current ∧ complete ∧
+        id≠cf_id(0) ∧ g≠cf_u(0) ∧ width≠cf_u(0) ∧
+        bvand(rights,bvnot(cf_u(3)))=cf_u(0) ∧
+        bvule(lo,pos) ∧ bvule(pos,hi) ∧
+        bvule(magnitude,bvudiv(cf_max(),width)) ∧
+        (if negative then bvule(bvmul(magnitude,width),bvsub(pos,lo))
+         else bvule(bvmul(magnitude,width),bvsub(hi,pos))) |
+    other => cf_no()
+}
+define cfp_move(p : CPValue,width : BitVec64,magnitude : BitVec64,negative : Bool,
+    authentic_current : Bool,complete : Bool) : CPValue =
+    if ¬cfp_fits(p,width,magnitude,negative,authentic_current,complete) then p else match p {
+        CPPointer(id,g,lo,hi,pos,rights) => CPPointer(id,g,lo,hi,
+            if negative then bvsub(pos,bvmul(magnitude,width)) else bvadd(pos,bvmul(magnitude,width)),rights) |
+        other => other
+    }
+// Typed integer normalization supports negative offsets including INT64_MIN;
+// unsigned high-bit counts are positive, not silently treated as signed.
+define cfp_negative(k : TDIntKind,v : BitVec64) : Bool = ¬td_unsigned(td_promote(k)) ∧ bvslt(td_convert(k,td_promote(k),v),cf_u(0))
+define cfp_magnitude(k : TDIntKind,v : BitVec64) : BitVec64 =
+    let n = td_convert(k,td_promote(k),v) in if cfp_negative(k,v) then bvsub(cf_u(0),n) else n
+data CFPResult = CFPResult(stored : CPValue,returned : CPValue,address_evaluations : ℕ,
+    reads : ℕ,writes : ℕ,prior_effects : ℕ,failed : Bool)
+define cfp_update(p : CPValue,width : BitVec64,k : TDIntKind,count : BitVec64,subtract : Bool,
+    postfix : Bool,cell_access : Bool,authentic_current : Bool,complete : Bool,prior_effects : ℕ) : CFPResult =
+    if ¬cell_access then CFPResult(p,p,1,0,0,prior_effects,cf_yes()) else
+    let negative = if subtract then ¬cfp_negative(k,count) else cfp_negative(k,count) in
+    let magnitude = cfp_magnitude(k,count) in
+    if ¬td_value(k,count) ∨ ¬cfp_fits(p,width,magnitude,negative,authentic_current,complete)
+    then CFPResult(p,p,1,1,0,prior_effects,cf_yes()) else
+    let q = cfp_move(p,width,magnitude,negative,authentic_current,complete) in
+    CFPResult(q,if postfix then p else q,1,1,1,prior_effects,cf_no())
+// cell_access combines modifiability, initialization, current authenticated
+// lvalue, alignment, read/write rights and metadata-aware store admissibility.
+// Pointee const/read-only status does not prevent modifying the pointer variable.
+define cfp_operator(op : TDOperator) : Bool = op=TDAdd ∨ op=TDSubtract

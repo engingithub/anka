@@ -1,0 +1,38 @@
+import "anka110_types_arithmetic_core.kleis"
+
+// The cached lvalue is the result of one address evaluation; it is used for
+// both the load and the store. The lowerer must provide current read/write and
+// initialization evidence from the existing protected access machinery.
+data CFULvalue = CFULvalue(identity : BitVec(256),kind : TDIntKind,value : BitVec64,
+    modifiable : Bool,readable : Bool,writable : Bool,initialized : Bool)
+data CFUResult = CFUResult(destination : CFULvalue,returned : TDExpression,
+    address_evaluations : ℕ,reads : ℕ,writes : ℕ,prior_effects : ℕ,failed : Bool)
+define cfu_operator(op : TDOperator) : Bool = op≠TDLess ∧ op≠TDEqual
+// C does not specify a left-to-right order between assignment operands.
+// They must each be evaluated once; the cached lvalue must survive RHS calls.
+// prior_effects includes any effects already performed evaluating those operands.
+define cfu_update(dst : CFULvalue,op : TDOperator,rhs : TDExpression,postfix : Bool,
+    prior_effects : ℕ) : CFUResult = match dst {
+    CFULvalue(id,k,v,m,r,w,i) =>
+        if ¬cfu_operator(op) ∨ ¬m ∨ ¬r ∨ ¬w ∨ ¬i ∨ id=cf_id(0) ∨ ¬td_value(k,v)
+        then CFUResult(dst,TDExpression(k,v,cf_no()),1,0,0,prior_effects,cf_yes()) else
+        let value = td_assign(k,td_binary(op,TDExpression(k,v,cf_yes()),rhs)) in
+        if ¬td_expr_ok(value) then CFUResult(dst,value,1,1,0,prior_effects,cf_yes()) else
+        match value { TDExpression(kk,b,ok) =>
+            CFUResult(CFULvalue(id,k,b,m,r,w,i),if postfix then TDExpression(k,v,cf_yes()) else value,
+                1,1,1,prior_effects,cf_no()) }
+}
+define cfu_increment(dst : CFULvalue,decrement : Bool,postfix : Bool,prior_effects : ℕ) : CFUResult =
+    cfu_update(dst,if decrement then TDSubtract else TDAdd,td_expr(TDInt,cf_u(1)),postfix,prior_effects)
+define cfu_lvalue() : Bool = cf_no()
+define cfu_fault_preserves(result : CFUResult,old : CFULvalue,effects : ℕ) : Bool = match result {
+    CFUResult(destination,returned,addresses,reads,writes,prior,failed) =>
+        destination=old ∧ ¬td_expr_ok(returned) ∧ addresses=1 ∧ reads=1 ∧ writes=0 ∧ prior=effects ∧ failed
+}
+// Conflict summaries refer to the SAME scalar object. This is an admissibility
+// rule, not a general static alias analysis and not a new evaluation order.
+define cfu_unsequenced_ok(same_object : Bool,left_write : Bool,right_write : Bool,
+    left_read : Bool,right_read : Bool) : Bool =
+    ¬same_object ∨ ¬((left_write ∧ (right_write ∨ right_read)) ∨ (right_write ∧ left_read))
+// volatile still means observable load/store once. Ordinary compound assignment
+// is NOT an atomic RMW or concurrency guarantee; _Atomic remains outside scope.

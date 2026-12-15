@@ -1,0 +1,31 @@
+import "anka110_control_core.kleis"
+
+data CFLoop = CFFor | CFWhile | CFDo
+data CFPhase = CFInit | CFTest | CFBody | CFStep | CFDone | CFReturned | CFFaulted
+data CFEvent = CFNormal | CFTrue | CFFalse | CFBreak | CFContinue | CFReturn | CFFault
+define cf_loop_start(k : CFLoop) : CFPhase = match k {
+    CFFor => CFInit | CFWhile => CFTest | CFDo => CFBody
+}
+define cf_terminal(p : CFPhase) : Bool = p=CFDone ∨ p=CFReturned ∨ p=CFFaulted
+// One small step. A body event is the outcome after its nested statements have
+// consumed their own jumps. Unbounded iteration is composition, not proof fuel.
+define cf_loop_next(k : CFLoop,p : CFPhase,e : CFEvent) : CFPhase =
+    if cf_terminal(p) then p else
+    if e=CFFault then CFFaulted else
+    if e=CFReturn then (if p=CFBody then CFReturned else CFFaulted) else
+    match p {
+        CFInit => if k=CFFor ∧ e=CFNormal then CFTest else CFFaulted |
+        CFTest => if e=CFTrue then CFBody else if e=CFFalse then CFDone else CFFaulted |
+        CFBody => if e=CFBreak then CFDone else
+            if e=CFNormal ∨ e=CFContinue then (if k=CFFor then CFStep else CFTest) else CFFaulted |
+        CFStep => if k=CFFor ∧ e=CFNormal then CFTest else CFFaulted |
+        other => CFFaulted
+    }
+// for's omitted controlling expression is true; omitted init/step are no-ops.
+define cf_for_test(present : Bool,truth : Bool) : CFEvent = if ¬present ∨ truth then CFTrue else CFFalse
+define cf_clause_effect(present : Bool,effect : BitVec64) : BitVec64 = if present then effect else cf_u(0)
+// Source scope: the for initializer belongs to the loop, its body is nested.
+// Continue retains the initializer; break retains only the enclosing block.
+define cf_for_retain(outer : BitVec64, continuing : Bool) : BitVec64 =
+    if continuing then bvadd(outer,cf_u(1)) else outer
+define cf_for_scope_ok(outer : BitVec64) : Bool = bvult(outer,bvsub(cf_max(),cf_u(1)))

@@ -1,0 +1,37 @@
+TC138 branch correction: native/formal evidence only; Rust runs on developer laptop.
+
+Emitter regression before correction:
+----------------------------------------------------------------------
+Ran 1 test in 1.027s
+
+FAILED (failures=56)
+
+Corrected emitter and short-circuit tests:
+test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes (__main__.NativeLogic.test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes) ... ok
+test_comments_cannot_join_logical_tokens (__main__.NativeLogic.test_comments_cannot_join_logical_tokens) ... ok
+test_control_patch_matches_b_format_and_refuses_out_of_range (__main__.NativeLogic.test_control_patch_matches_b_format_and_refuses_out_of_range) ... ok
+test_eager_binary_helper_keeps_scalar_ops_and_type_rejections (__main__.NativeLogic.test_eager_binary_helper_keeps_scalar_ops_and_type_rejections) ... ok
+test_left_to_right_effects_and_calls_execute_once (__main__.NativeLogic.test_left_to_right_effects_and_calls_execute_once) ... ok
+test_output_exhaustion_never_seals (__main__.NativeLogic.test_output_exhaustion_never_seals) ... ok
+test_patch_checks_unemitted_misaligned_and_overflow_slots (__main__.NativeLogic.test_patch_checks_unemitted_misaligned_and_overflow_slots) ... ok
+test_recursive_parser_frame_stays_small (__main__.NativeLogic.test_recursive_parser_frame_stays_small) ... ok
+test_short_circuit_skips_fault_but_selected_and_bitwise_do_not (__main__.NativeLogic.test_short_circuit_skips_fault_but_selected_and_bitwise_do_not) ... ok
+test_skipped_rhs_still_requires_syntax_and_types (__main__.NativeLogic.test_skipped_rhs_still_requires_syntax_and_types) ... ok
+test_standalone_rust_probes_exit_instead_of_returning_from_entry (__main__.NativeLogic.test_standalone_rust_probes_exit_instead_of_returning_from_entry) ... ok
+test_truth_tables_precedence_and_normalization (__main__.NativeLogic.test_truth_tables_precedence_and_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.218s
+
+OK
+
+Gate harness:
+
+----------------------------------------------------------------------
+Ran 65 tests in 2.471s
+
+OK
+
+Kleis:
+PASS: anka110_short_circuit.kleis: 56 positive witnesses
+PASS: anka110_short_circuit_false_witnesses.kleis: 56/56 explicitly disproved

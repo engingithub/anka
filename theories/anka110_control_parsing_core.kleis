@@ -1,0 +1,34 @@
+import "anka110_control_conditional_core.kleis"
+
+// Grammar precedence classes, not serialized token IDs or resource limits.
+// These equations specify grouping for a future parser refinement; they do
+// not prove that the existing token scanner/parser emits the corresponding AST.
+data CFGOperator = CFGComma | CFGAssign | CFGConditional | CFGLogicalOr |
+    CFGLogicalAnd | CFGBitOr | CFGBitXor | CFGBitAnd | CFGEquality | CFGRelation |
+    CFGShift | CFGAdd | CFGMultiply | CFGPrefix | CFGPostfix
+define cfg_precedence(op : CFGOperator) : BitVec64 = match op {
+    CFGComma => cf_u(1) | CFGAssign => cf_u(2) | CFGConditional => cf_u(3) |
+    CFGLogicalOr => cf_u(4) | CFGLogicalAnd => cf_u(5) | CFGBitOr => cf_u(6) |
+    CFGBitXor => cf_u(7) | CFGBitAnd => cf_u(8) | CFGEquality => cf_u(9) |
+    CFGRelation => cf_u(10) | CFGShift => cf_u(11) | CFGAdd => cf_u(12) |
+    CFGMultiply => cf_u(13) | CFGPrefix => cf_u(14) | CFGPostfix => cf_u(15)
+}
+define cfg_right_associative(op : CFGOperator) : Bool = op=CFGAssign ∨ op=CFGConditional ∨ op=CFGPrefix
+define cfg_rhs_binds(parent : CFGOperator,next : CFGOperator) : Bool =
+    bvugt(cfg_precedence(next),cfg_precedence(parent)) ∨
+    (cfg_precedence(next)=cfg_precedence(parent) ∧ cfg_right_associative(parent))
+// ?: has asymmetric grammar: its middle operand is a full expression, while
+// the third is a conditional-expression. Parentheses introduce a full expression.
+define cfg_conditional_arm(op : CFGOperator,middle : Bool,parenthesized : Bool) : Bool =
+    middle ∨ parenthesized ∨ bvuge(cfg_precedence(op),cfg_precedence(CFGConditional))
+define cfg_scalar(t : TDType) : Bool = cfc_integer(t) ∨ match td_base(t) {
+    TDPointer(p) => cf_yes() | other => cf_no()
+}
+define cfg_switch_type(t : TDType) : Bool = cfc_integer(t)
+define cfg_update_type(t : TDType,modifiable_lvalue : Bool,complete_pointee : Bool) : Bool =
+    modifiable_lvalue ∧ (cfc_integer(t) ∨ match td_base(t) {
+        TDPointer(p) => complete_pointee ∧ td_base(p)≠TDVoid | other => cf_no()
+    }) ∧ ¬td_const(t)
+// Type inputs are already well-formed. No arrays, structures, void objects or
+// function-designator representations qualify for ++/--. Enum identity still
+// belongs to the static type; integer equations describe its value computation.

@@ -12,6 +12,7 @@ impl Kernel {
         let result=(||->Result<(),()> {
             let core=&mut self.processes[idx].core;
             if core.protected_syscall_image()!=Some((w,k)) || k[0].is_some(){return Err(());}
+            if matches!(w[1],4|5) {return core.change_local_lifetime(&mut self.fabric,w,k);}
             let dst=pointer(&w,&k,2)?;
             match w[1] {
                 0=>{

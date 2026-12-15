@@ -1,0 +1,33 @@
+import "anka110_control_core.kleis"
+import "anka110_types_conversions_core.kleis"
+
+// Case labels are ICEs validated by the compiler. Conversion uses the promoted
+// controller type, not token spelling or the case expression's original rank.
+define cf_case_value(controller : TDIntKind,kind : TDIntKind,value : BitVec64) : BitVec64 =
+    td_convert(kind,td_promote(controller),value)
+define cf_case_admit(controller : TDIntKind,kind : TDIntKind,value : BitVec64,ice : Bool) : Bool =
+    ice ∧ td_value(kind,value)
+define cf_case_distinct(controller : TDIntKind,a : TDIntKind,av : BitVec64,b : TDIntKind,bv : BitVec64) : Bool =
+    cf_case_value(controller,a,av)≠cf_case_value(controller,b,bv)
+// Streaming reduction over ALL labels of this switch (nested switches have
+// their own accumulator). Duplicate checking is pairwise over admitted labels.
+data CFSwitch = CFSwitch(kind : TDIntKind, value : BitVec64, selected : CFTarget, fallback : CFTarget, valid : Bool)
+define cf_switch_start(kind : TDIntKind,value : BitVec64) : CFSwitch =
+    CFSwitch(td_promote(kind),td_convert(kind,td_promote(kind),value),CFNoTarget,CFNoTarget,td_value(kind,value))
+define cf_switch_case(s : CFSwitch,kind : TDIntKind,value : BitVec64,ice : Bool,
+    unique : Bool,target : CFTarget) : CFSwitch = match s {
+    CFSwitch(k,v,chosen,d,ok) =>
+        let valid = ok ∧ cf_case_admit(k,kind,value,ice) ∧ unique ∧ target≠CFNoTarget in
+        CFSwitch(k,v,if valid ∧ cf_case_value(k,kind,value)=v then target else chosen,d,valid)
+}
+// 'unique' above is the result of cf_case_distinct against every earlier case;
+// never an assertion accepted from C source. Resource charging covers that scan.
+define cf_switch_default(s : CFSwitch,target : CFTarget) : CFSwitch = match s {
+    CFSwitch(k,v,c,d,ok) => CFSwitch(k,v,c,target,ok ∧ d=CFNoTarget ∧ target≠CFNoTarget)
+}
+define cf_switch_dispatch(s : CFSwitch,exit : CFTarget) : CFTarget = match s {
+    CFSwitch(k,v,c,d,ok) => if ¬ok then CFNoTarget else if c≠CFNoTarget then c else if d≠CFNoTarget then d else exit
+}
+// Matching happens once, on entry. Normal label completion follows source order
+// including default. A case label does not itself create a scope or break.
+define cf_switch_fallthrough(next_in_source : CFTarget) : CFTarget = next_in_source

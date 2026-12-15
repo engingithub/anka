@@ -51,8 +51,8 @@ pub(crate) const INVALID: &[&[u8]] = &[
     b"int main(){int *p=0;p=0%1;return 0;}\n",
     b"int main(){return 7%%3;}\n",
     b"int main(){return 7/;}\n",
-    b"int main(){int a=7;a/=3;return a;}\n",
-    b"int main(){int a=7;a%=3;return a;}\n",
+    b"int main(){int a=7;a/ =3;return a;}\n",
+    b"int main(){int a=7;a% =3;return a;}\n",
 ];
 
 pub(crate) const PROTECTED_CASES: &[(&[u8],ProcessResult)] = &[

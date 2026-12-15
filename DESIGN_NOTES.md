@@ -1,5 +1,9 @@
 # Design Notes
 
+**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is ready for commit and PR; the nano target audit has not yet been refreshed.
+
+**Post-nano optimization decision, 2026-12-14:** introduce structured instructions before AOM serialization, then local peepholes, liveness/register allocation and validated final layout. Preserve protected kinds, required observable effects and deterministic resource accounting. Each optimization mode must retain the exact self-hosting fixed point. [Scope and acceptance](docs/NATIVE_COMPILER_OPTIMIZATION.md). This is future native compiler work, independent of LLVM.
+
 **TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) preserve the Anka integer/pointer representation while extending ranks, qualifiers, declaration scopes and checked evaluation. The complete producer exceeds its former one-MiB module bound, so the configured capacity is propagated through every downstream admission boundary. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
@@ -7726,6 +7730,14 @@ all of Phase 10.8 or the final “Anka64 is alive” rebuild milestone.
 
 ## DN-70 — Hardware direction deferred; timing/cache contracts required
 
+**Follow-up, 2026-12-14:** retain the [RTL work plan](docs/RTL_FUTURE_WORK.md) as
+future work. It specifies a proposed serialized fabric/BRAM prototype, then a
+minimal native core, with Kleis protocol refinement, Rust/Verilator differential
+checks and early synthesis. Hardware capacities and operational budgets must be
+explicit; no board, clock target or implementation is selected by this note.
+TC138 laptop acceptance is complete; the immediate next step is refreshing the nano target audit. The original
+2026-10-17 deferral and phase context below are retained as historical decisions.
+
 **Decision, 2026-10-17: record native FPGA/hardware realization as a future
 direction. Do not start hardware implementation now.** The active work remains
 the software reference architecture, self-hosted toolchain and software
@@ -7809,7 +7821,9 @@ justify bypassing an authority check.
 - `src/anka64/core.rs`: protected pointer-kind, call/return and event-context state.
 - `theories/`: architectural contracts to inspect and extend before hardware claims.
 
-The separate FPGA proposal has been absorbed into ARCHITECTURE.md and this note.
+The earlier standalone FPGA proposal was absorbed into ARCHITECTURE.md and this
+note. The 2026-12-14 [RTL work plan](docs/RTL_FUTURE_WORK.md) is a companion
+implementation sequence; it does not replace those architectural contracts.
 The separate headless-web proposal is retired; the single-trust-anchor direction
 is stated briefly in ARCHITECTURE.md. Neither consolidation starts implementation.
 

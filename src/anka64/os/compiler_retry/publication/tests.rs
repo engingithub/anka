@@ -337,3 +337,28 @@ fn tc137_publication_binds_source_and_execution_policy_from_load_through_receipt
         k.read_compiler_publication(epoch,0,&mut out).unwrap();assert_eq!(out,bytes);
     }
 }
+
+#[test]
+fn tc138_publication_rejects_changed_control_and_workspace_policy() {
+    let mut k=machine();let (mut a,i,bytes)=setup(&mut k);
+    let selected=k.fabric.compiler_run_config;
+    k.fabric.compiler_run_config.control_depth+=1;
+    assert_eq!(k.freeze_compiler_publication(&mut a,&i,RebuildAdmissionRole::RelocatableModule,0,
+        Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
+    k.fabric.compiler_run_config=selected;
+    let job=freeze(&mut k,&mut a,&i);
+    k.fabric.compiler_run_config.workspace_bytes+=4096;
+    assert_eq!(k.recheck_compiler_job_pin(job,None),Err(PublicationError::Binding));
+    k.fabric.compiler_run_config=selected;
+    let h=retain(&mut k,&mut a);ready(&mut k,&h);
+    k.fabric.compiler_run_config.control_work+=1;
+    assert_eq!(publish(&mut k,&h),Err(PublicationError::Binding));
+    assert_eq!(k.compiler_publication_epoch(),0);
+    k.fabric.compiler_run_config=selected;let epoch=publish(&mut k,&h).unwrap();
+    k.fabric.compiler_run_config.service_retries+=1;
+    let mut out=vec![0xa5;bytes.len()];
+    assert_eq!(k.read_compiler_publication(epoch,0,&mut out),Err(PublicationError::Binding));
+    assert_eq!(out,vec![0xa5;bytes.len()]);
+    k.fabric.compiler_run_config=selected;
+    k.read_compiler_publication(epoch,0,&mut out).unwrap();assert_eq!(out,bytes);
+}

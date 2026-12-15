@@ -21,6 +21,8 @@ pub(crate) mod structures_tests;
 #[cfg(test)]
 pub(crate) mod types_tests;
 #[cfg(test)]
+pub(crate) mod control_flow_tests;
+#[cfg(test)]
 mod pp136_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
@@ -324,7 +326,7 @@ mod tests {
         let report = local_probe.run(Some(&authority)).unwrap();
         assert_eq!(report.child_result, ProcessResult::Exited(0));
         assert!(report.byte_output.is_empty());
-        eprintln!("protected local initialization: fresh/reused bytes, typed nulls and nested arguments passed");
+        eprintln!("protected local initialization: explicit zero/null initializers, reused frames and nested arguments passed");
         super::malloc_tests::check_malloc_free(&producer, &authority, &publication);
         super::short_circuit_tests::check_short_circuit(&producer, &authority, &publication);
         super::main_entry_tests::check_main_entry(&producer, &authority, &publication);
@@ -354,8 +356,12 @@ mod tests {
         let instructions: Vec<_> = code.chunks_exact(4).map(|chunk|
             super::super::isa::decode(u32::from_le_bytes(chunk.try_into().unwrap()))).collect();
         use super::super::desc::Sem;
-        assert!(instructions.iter().any(|i| i.desc.semantics == Sem::LoadByte && i.rd == 4 && i.rs1 == 4));
-        assert!(instructions.iter().any(|i| i.desc.semantics == Sem::StoreByte && i.rd == 4 && i.rs1 == 5));
+        // Scratch-register selection is not part of the byte-access contract.
+        // TC138 saves an assignment destination and reloads it through r6.
+        assert!(instructions.iter().any(|i| i.desc.semantics == Sem::LoadByte),
+            "P107 byte probe must emit a byte load");
+        assert!(instructions.iter().any(|i| i.desc.semantics == Sem::StoreByte),
+            "P107 byte probe must emit a byte store");
         // Loading the raw pointer local legitimately uses a word load. Register
         // numbers alone cannot distinguish that from accessing its char target.
         // The probe puts the target between adjacent byte sentinels at an
@@ -363,6 +369,7 @@ mod tests {
         let byte_report = byte_application.run(Some(&authority)).unwrap();
         // 255 (unsigned/truncated target) + 17 + 51 (adjacent sentinels) + 42 (local truncation).
         assert_eq!(byte_report.child_result, ProcessResult::Exited(365));
+        eprintln!("P107 byte access: width, truncation and neighboring sentinels passed (exit=365)");
         assert!(matches!(rebuild_application(&producer, &bundle(b"int main(){char x=1;int *p=&x;return 0;}\n"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         assert!(matches!(rebuild_application(&producer, &bundle(b"typedef void *VP;int main(){VP p;return *p;}\n"), Some(&authority)), Err(RebuildError::Compile(DevelopmentCompileError::CompilerRejected(9)))));
         // Same exact CC2_1 lineage now emits protected ABI v2 code and manifests.
@@ -391,7 +398,13 @@ mod tests {
         }
         assert!(!instructions.iter().any(|i|matches!(i.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::LoadHalf|Sem::StoreHalf|Sem::Xchg)));
         assert_eq!(protected.run(Some(&authority)).unwrap().child_result,ProcessResult::Exited(10));
+        let mut rejection_failures = Vec::new();
         for source in [
+            // TC138 initialization tracking is installed by lexical activation.
+            // A bare function-frame scalar still has the R1 zero-fill behavior.
+            b"int main(){{int x;return syscall(0,x,0,0);}}\n".as_slice(),
+            b"int main(){{char b[1];return syscall(0,b[0],0,0);}}\n".as_slice(),
+            b"int main(){{int *p;return syscall(0,p==0,0,0);}}\n".as_slice(),
             b"int main(){char b[4];char *p=b+4;return syscall(0,*p,0,0);}\n".as_slice(),
             b"char *escape();int main(){char *p=escape();return syscall(0,*p,0,0);}char *escape(){char b;return &b;}\n".as_slice(),
             b"int main(){char b[4];char *p=b-1;return syscall(0,0,0,0);}\n".as_slice(),
@@ -399,9 +412,22 @@ mod tests {
             b"int main(){int b[2];int *p=b;*(p+2305843009213693952)=42;return syscall(0,*p,0,0);}\n".as_slice(),
             b"int main(){int b[2];int *p=b;int delta=0-9223372036854775807-1;return syscall(0,*(p-delta),0,0);}\n".as_slice(),
         ] {
-            let mut app=rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication))
-                .unwrap_or_else(|error| panic!("P107 pointer-fault source {}: {error:?}",String::from_utf8_lossy(source)));
-            assert_eq!(app.run(Some(&authority)).unwrap().child_result,ProcessResult::ProtectionFault);
+            // These applications are independent. Collect every rejection-case
+            // failure before failing P107, rather than hiding the next case
+            // behind another fixed-point build. All cases still have to pass.
+            let outcome = rebuild_protected_application(&producer,&bundle(source),Some(&authority),Some(&publication))
+                .map_err(|error| format!("compile/link: {error:?}"))
+                .and_then(|mut app| app.run(Some(&authority))
+                    .map(|report| report.child_result)
+                    .map_err(|error| format!("execution: {error:?}")));
+            match outcome {
+                Ok(ProcessResult::ProtectionFault) => eprintln!("P107 protected rejection passed: {}",String::from_utf8_lossy(source)),
+                other => {
+                    let message = format!("P107 protected rejection: {} expected ProtectionFault, got {other:?}",String::from_utf8_lossy(source));
+                    eprintln!("{message}");
+                    rejection_failures.push(message);
+                }
+            }
         }
         // An unsuffixed positive decimal above INT64_MAX is a lexical error,
         // distinct from the dynamic pointer-subtraction fault exercised above.
@@ -456,5 +482,6 @@ mod tests {
         producer.cc2_1.entry = entry;
         producer.cc2_1.bytes[0] ^= 1;
         assert!(matches!(rebuild_application(&producer, &bundle(source), Some(&authority)), Err(RebuildError::Producer(Cc2FixedPointError::PublicationIdentityChanged))));
+        assert!(rejection_failures.is_empty(),"P107 protected rejection failures:\n{}",rejection_failures.join("\n"));
     }
 }

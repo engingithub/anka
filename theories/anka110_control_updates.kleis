@@ -1,0 +1,202 @@
+// TC138 updates: 40 positive witnesses; no axioms.
+import "anka110_control_updates_core.kleis"
+
+// TDAdd compound converts then stores once
+example "TC138 updates 001" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(23),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(23),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDSubtract compound converts then stores once
+example "TC138 updates 002" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDSubtract,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(17),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(17),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDMultiply compound converts then stores once
+example "TC138 updates 003" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDMultiply,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(60),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(60),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDDivide compound converts then stores once
+example "TC138 updates 004" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDDivide,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(6),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDRemainder compound converts then stores once
+example "TC138 updates 005" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDRemainder,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(2),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDShiftLeft compound converts then stores once
+example "TC138 updates 006" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(5),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftLeft,TDExpression(TDInt,cf_u(2),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(20),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDShiftRight compound converts then stores once
+example "TC138 updates 007" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(20),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftRight,TDExpression(TDInt,cf_u(2),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(5),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(5),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDAnd compound converts then stores once
+example "TC138 updates 008" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAnd,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(2),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDOr compound converts then stores once
+example "TC138 updates 009" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDOr,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(7),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// TDXor compound converts then stores once
+example "TC138 updates 010" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDXor,TDExpression(TDInt,cf_u(3),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(5),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(5),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// prefix increment
+example "TC138 updates 011" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(42),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(42),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// postfix increment
+example "TC138 updates 012" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_yes(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(42),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(41),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// prefix decrement
+example "TC138 updates 013" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(40),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(40),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// postfix decrement
+example "TC138 updates 014" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(41),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(40),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(41),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// uchar increment converts after promotion
+example "TC138 updates 015" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDUChar,cf_u(255),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDUChar,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUChar,cf_u(0),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// signed char narrowing follows TC137
+example "TC138 updates 016" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDSChar,cf_u(127),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDSChar,cf_u(18446744073709551488),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDSChar,cf_u(18446744073709551488),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// unsigned increment wraps
+example "TC138 updates 017" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDUInt,cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDUInt,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUInt,cf_u(0),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// unsigned decrement wraps
+example "TC138 updates 018" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDUInt,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_yes(),7)=CFUResult(CFULvalue(cf_id(1),TDUInt,cf_u(18446744073709551615),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUInt,cf_u(0),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// bool increment stays canonical
+example "TC138 updates 019" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDBool,cf_u(1),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// bool decrement from one becomes zero
+example "TC138 updates 020" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDBool,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDBool,cf_u(0),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// bool decrement from zero converts negative one to true
+example "TC138 updates 021" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDBool,cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_yes(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDBool,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDBool,cf_u(1),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// shift uses promoted left type before narrow store
+example "TC138 updates 022" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDShort,cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftLeft,TDExpression(TDULongLong,cf_u(2),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDShort,cf_u(12),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDShort,cf_u(12),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// mixed arithmetic then destination conversion
+example "TC138 updates 023" {
+    assert(cfu_update(CFULvalue(cf_id(1),TDUChar,cf_u(250),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(10),cf_yes()),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDUChar,cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDUChar,cf_u(4),cf_yes()),1,1,1,7,cf_no()))
+}
+
+// signed increment overflow leaves destination
+example "TC138 updates 024" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775807),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// signed decrement overflow leaves destination
+example "TC138 updates 025" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775808),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDSubtract,TDExpression(TDInt,cf_u(1),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9223372036854775808),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// divide zero leaves destination
+example "TC138 updates 026" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDDivide,TDExpression(TDInt,cf_u(0),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// remainder zero leaves destination
+example "TC138 updates 027" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDRemainder,TDExpression(TDInt,cf_u(0),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// shift width overflow leaves destination
+example "TC138 updates 028" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftLeft,TDExpression(TDInt,cf_u(64),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// negative shift leaves destination
+example "TC138 updates 029" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDShiftRight,TDExpression(TDInt,cf_u(18446744073709551615),cf_yes()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// RHS fault cannot be healed by assignment
+example "TC138 updates 030" {
+    assert(cfu_fault_preserves(cfu_update(CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),TDAdd,TDExpression(TDInt,cf_u(3),cf_no()),cf_no(),7),CFULvalue(cf_id(1),TDInt,cf_u(9),cf_yes(),cf_yes(),cf_yes(),cf_yes()),7))
+}
+
+// const destination rejected
+example "TC138 updates 031" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes()))
+}
+
+// unreadable destination rejected
+example "TC138 updates 032" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes()))
+}
+
+// unwritable destination rejected
+example "TC138 updates 033" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_yes()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_no(),cf_yes()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes()))
+}
+
+// uninitialized destination rejected
+example "TC138 updates 034" {
+    assert(cfu_increment(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_no(),cf_no(),7)=CFUResult(CFULvalue(cf_id(1),TDInt,cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_no()),TDExpression(TDInt,cf_u(1),cf_no()),1,0,0,7,cf_yes()))
+}
+
+// comparison is not a compound assignment operator
+example "TC138 updates 035" {
+    assert(¬(cfu_operator(TDLess)))
+}
+
+// update expression is not an lvalue
+example "TC138 updates 036" {
+    assert(¬(cfu_lvalue()))
+}
+
+// same-object unsequenced write and read rejected
+example "TC138 updates 037" {
+    assert(¬(cfu_unsequenced_ok(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_yes())))
+}
+
+// same-object unsequenced writes rejected
+example "TC138 updates 038" {
+    assert(¬(cfu_unsequenced_ok(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no())))
+}
+
+// different-object effects may be unsequenced
+example "TC138 updates 039" {
+    assert(cfu_unsequenced_ok(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+// two reads of same object permitted
+example "TC138 updates 040" {
+    assert(cfu_unsequenced_ok(cf_yes(),cf_no(),cf_no(),cf_yes(),cf_yes()))
+}

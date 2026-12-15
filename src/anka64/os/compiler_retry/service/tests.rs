@@ -11,6 +11,23 @@ fn c5_service_boot_quota_is_retained_and_realms_are_distinct() {
     assert_eq!(a.fabric.scoped_pointers.total_reserved_bytes(),b.fabric.scoped_pointers.total_reserved_bytes());
 }
 #[test]
+fn tc138_selected_job_table_reserves_before_allocation_and_refunds_after_drop() {
+    let (mut k,_held,_)=realm().unwrap();
+    let (_,account)=k.compiler_candidate_account().unwrap();
+    let before=k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap();
+    for count in [0,usize::MAX,1_000_000_000] {
+        assert!(reserve_job_slots(&mut k,count).is_err());
+        assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
+    }
+    let (jobs,held)=reserve_job_slots(&mut k,3).unwrap();
+    assert_eq!(jobs.len(),3);assert!(jobs.iter().all(Option::is_none));
+    let bytes=(3*std::mem::size_of::<Option<ActiveJob>>() as u64+4095)&!4095;
+    assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before+bytes);
+    drop(jobs);
+    k.fabric.scoped_pointers.release_host_storage(held).unwrap();
+    assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
+}
+#[test]
 fn c5_service_bundle_freezes_exact_names_root_and_bytes() {
     let a=bundle(b"int main(){return 1;}\n");let b=bundle(b"int main(){return 2;}\n");
     let x=canonical_bundle(&a).unwrap();assert_ne!(x,canonical_bundle(&b).unwrap());
@@ -70,7 +87,7 @@ fn c5_service_provenance_collision_preserves_peer_and_accounts_burned_slot() {
     cursor=POOL_START;assert!(seal(&mut k,&mut cursor,&mut count,b"evil").is_err());
     assert_eq!(k.fabric.read_physical(POOL_START,4),b"peer");
     assert!(k.fabric.objects.contains_key(&peer.object));assert_eq!(count,2);
-    cursor=POOL_START+4096;count=MAX_OBJECTS;
+    cursor=POOL_START+4096;count=k.fabric.compiler_run_config.service_provenance_objects as u32;
     assert!(seal(&mut k,&mut cursor,&mut count,b"x").is_err());
 }
 fn stack(s:&RebuildService,p:ProcessKey)->(ObjectId,u64) {
@@ -87,11 +104,11 @@ fn c5_service_real_concurrent_rebuild() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
     let a=s.submit(&bundle(b"int main(){return 0;}\n"),0x40000,512,&exec,&auth).unwrap();
-    let b=s.submit(&bundle(b"/* TC120 */int helper(){return 42;}int/**/main(){// service source\nreturn (1||0&&0)*helper();}\n"),0x40000,WORK,&exec,&auth).unwrap();
+    let b=s.submit(&bundle(b"/* TC120 */int helper(){return 42;}int/**/main(){// service source\nreturn (1||0&&0)*helper();}\n"),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     let aj=s.jobs[a.slot].as_ref().unwrap();let ap=aj.process;let old=aj.old;
     let aheap=s.kernel.fabric.diagnostic_heap_extents(old.0);
     let astack=stack(&s,ap);let bp=s.jobs[b.slot].as_ref().unwrap().process;let bstack=stack(&s,bp);
-    assert!(s.submit(&bundle(b"int main(){return 9;}\n"),0x40000,WORK,&exec,&auth).is_err());
+    assert!(s.submit(&bundle(b"int main(){return 9;}\n"),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).is_err());
     assert!(s.poll(ServiceJobHandle{realm:s.identity+1,..b},&exec,&auth).is_err());
     // Both actual compiler processes execute; only A has a deliberately tiny ledger.
     assert!(s.poll(b,&exec,&auth).unwrap().is_none());
@@ -101,7 +118,7 @@ fn c5_service_real_concurrent_rebuild() {
     assert!(s.kernel.fabric.compiler_heap_owner_released(old.0));
     assert!(s.kernel.fabric.authenticate_heap_token(old.0,old.1,old.2).is_err());
     assert_eq!(s.kernel.processes[bp.slot].state,ProcessState::Running);assert_eq!(stack(&s,bp),bstack);
-    let c=s.submit(&bundle(b"int main(){return 70;}\n"),0x40000,WORK,&exec,&auth).unwrap();
+    let c=s.submit(&bundle(b"int main(){return 70;}\n"),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     let cj=s.jobs[c.slot].as_ref().unwrap();let cp=cj.process;let fresh=cj.old;
     assert_eq!(cp.slot,ap.slot);assert_ne!(cp.generation,ap.generation);
     let cstack=stack(&s,cp);assert_eq!(cstack.1,astack.1);assert_ne!(cstack.0,astack.0);
@@ -122,9 +139,9 @@ fn c5_service_real_concurrent_rebuild() {
     assert!(s.kernel.fabric.authenticate_heap_token(old.0,old.1,old.2).is_err());
     eprintln!("C5 ordinary service: concurrent B/C, A exhaustion, same backing reuse, stale aliases, receipts and exits 42/70 passed");
     // TC123: real ABI-2 modules with a library before main in either link order.
-    let library=s.submit(&bundle(b"int library(){return 40;}\n"),0x40000,WORK,&exec,&auth).unwrap();
+    let library=s.submit(&bundle(b"int library(){return 40;}\n"),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     let application=s.submit(&bundle(b"int library();int decoy(){return 99;}int main(){return library()+2;}\n"),
-        0x40000,WORK,&exec,&auth).unwrap();
+        0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     let start=std::time::Instant::now();let mut modules=[None,None];
     while modules.iter().any(Option::is_none) {
         assert!(start.elapsed().as_secs()<1200,"TC123 service module timeout");
@@ -193,7 +210,7 @@ fn c5_http_real_protected_application() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
     let source=include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/services/net/httpd_protected.c"));
-    let h=s.submit(&http_bundle(source,false),0x40000,WORK,&exec,&auth).unwrap();
+    let h=s.submit(&http_bundle(source,false),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     // Capture the authentic workspace through the actual ABI request. Read it
     // only for diagnostics, through the current heap lifetime checks.
     let job=s.jobs[h.slot].as_ref().unwrap();let (owner,agent,_)=job.old;
@@ -277,7 +294,7 @@ fn s2_real_socket_http() {
     }
     let mut s=RebuildService::new(&lineage,&exec).unwrap();
     let h=s.submit(&http_bundle(include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),
-        "/userspace/system/services/net/httpd_socket.c")),true),0x40000,WORK,&exec,&auth).unwrap();
+        "/userspace/system/services/net/httpd_socket.c")),true),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     let start=std::time::Instant::now();let mut last=start;
     let module=loop {
         assert!(start.elapsed().as_secs()<300,"socket HTTP compile exceeded diagnostic bound");
@@ -382,7 +399,7 @@ fn service_language_cases(s:&mut RebuildService,exec:&DeveloperExecutionAuthorit
         .chain(cases.iter().map(|(source,want)|(*source,want.clone()))).enumerate() {
         eprintln!("{label} ABI-2 case {case}: compiling {} bytes, expected {want:?}\n{}",
             source.len(),String::from_utf8_lossy(source));
-        let handle=s.submit(&bundle(source),0x40000,WORK,exec,auth).unwrap();
+        let handle=s.submit(&bundle(source),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,exec,auth).unwrap();
         let start=std::time::Instant::now();
         let epoch=loop {
             assert!(start.elapsed().as_secs()<1200,"{label} ABI-2 compilation timeout");
@@ -408,7 +425,7 @@ fn service_language_cases(s:&mut RebuildService,exec:&DeveloperExecutionAuthorit
     }
     for (case,source) in invalid.iter().enumerate() {
         eprintln!("{label} ABI-2 invalid case {case}: compiling for rejection\n{}",String::from_utf8_lossy(source));
-        let handle=s.submit(&bundle(source),0x40000,WORK,exec,auth).unwrap();
+        let handle=s.submit(&bundle(source),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,exec,auth).unwrap();
         let start=std::time::Instant::now();
         loop {
             assert!(start.elapsed().as_secs()<1200,"{label} ABI-2 rejection timeout");
@@ -530,7 +547,7 @@ fn tc134_strings_real_service() {
     eprintln!("TC134 ABI-2 run configuration: {config:?}");
     fn compile(s:&mut RebuildService,input:&SourceBundle,exec:&DeveloperExecutionAuthority,
         auth:&RebuildPublicationAuthority)->u64 {
-        let handle=s.submit(input,0x40000,WORK,exec,auth).unwrap();
+        let handle=s.submit(input,0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,exec,auth).unwrap();
         let start=std::time::Instant::now();
         loop {
             assert!(start.elapsed().as_secs()<1200,"TC134 ABI-2 compilation timeout");
@@ -578,7 +595,7 @@ fn tc135_structures_real_service() {
         let mut s=RebuildService::new(&lineage,&exec).unwrap();
         for (label,source,want) in cases {
             eprintln!("TC135 ABI-2: {label}: compile");
-            let handle=s.submit(&structures::bundle(source),0x40000,WORK,&exec,&auth).unwrap();
+            let handle=s.submit(&structures::bundle(source),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
             let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
             let linked=s.link(&[epoch],&exec,&auth).unwrap();
             eprintln!("TC135 ABI-2: {label}: execute");
@@ -601,7 +618,7 @@ fn tc137_types_real_service() {
         let mut s=RebuildService::new(&lineage,&exec).unwrap();
         for (label,source,want) in cases {
             eprintln!("TC137 ABI-2: {label}: compile and execute");
-            let handle=s.submit(&types::bundle(source),0x40000,WORK,&exec,&auth).unwrap();
+            let handle=s.submit(&types::bundle(source),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
             let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
             let linked=s.link(&[epoch],&exec,&auth).unwrap();
             assert_eq!(&s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),want,"{label}");
@@ -612,9 +629,31 @@ fn tc137_types_real_service() {
     let mut large=vec![b' ';1048577];large.extend_from_slice(b"int main(){return 42;}\n");
     assert!(s.kernel.fabric.compiler_source_policy.service>=large.len() as u64+8);
     eprintln!("TC137 ABI-2: source payload={} exceeds the old one-MiB transport",large.len());
-    let handle=s.submit(&types::bundle(&large),0x40000,WORK,&exec,&auth).unwrap();
+    let handle=s.submit(&types::bundle(&large),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
     let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
     let linked=s.link(&[epoch],&exec,&auth).unwrap();
     assert_eq!(s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),ProcessResult::Exited(42));
     finish_service_test_realm(s,"TC137 large source");
+}
+
+#[test]
+#[ignore="TC138 actual ABI-2 producer, control flow, checked updates and lexical lifetimes"]
+fn tc138_control_flow_real_service() {
+    use crate::anka64::userspace_rebuild::control_flow_tests as types;
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    for cases in types::CASES.chunks(4) {
+        let mut s=RebuildService::new(&lineage,&exec).unwrap();
+        for (label,source,want) in cases {
+            eprintln!("TC138 ABI-2: {label}: compile and execute");
+            let handle=s.submit(&types::bundle(source),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,&exec,&auth).unwrap();
+            let epoch=loop {if let Some(epoch)=s.poll(handle,&exec,&auth).unwrap(){break epoch;}};
+            let linked=s.link(&[epoch],&exec,&auth).unwrap();
+            assert_eq!(&s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),want,"{label}");
+        }
+        finish_service_test_realm(s,"TC138 control flow");
+    }
 }

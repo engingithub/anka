@@ -26,7 +26,7 @@ impl BootstrapTables {
     {
         let error = || DevelopmentCompileError::InvalidBootstrapTables;
         if functions == 0 || functions > COUNT_LIMIT || fixups == 0
-            || fixups > COUNT_LIMIT || byte_limit > TABLE_LIMIT { return Err(error()); }
+            || fixups > COUNT_LIMIT || byte_limit > VIRTUAL_LIMIT { return Err(error()); }
         let used = functions.checked_mul(144)
             .and_then(|v| fixups.checked_mul(32).and_then(|r| v.checked_add(r)))
             .and_then(|v| v.checked_add(TABLE_HEADER)).ok_or_else(error)?;
@@ -36,9 +36,9 @@ impl BootstrapTables {
     }
     pub fn compiler() -> Self {
         let run = crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().expect("compiler policy");
-        Self::new(run.bootstrap_functions as u64, run.bootstrap_fixups as u64, TABLE_LIMIT)
+        Self::new(run.bootstrap_functions as u64, run.bootstrap_fixups as u64, run.bootstrap_table_bytes as u64)
             .and_then(|t|t.with_structures(crate::anka64::structures::StructureLimits::from_environment()
-                .map_err(|_|DevelopmentCompileError::InvalidBootstrapTables)?, [256,2048,1024]))
+                .map_err(|_|DevelopmentCompileError::InvalidBootstrapTables)?, [run.bootstrap_aliases as u64,run.bootstrap_locals as u64,run.bootstrap_enums as u64]))
             .expect("invalid compiler structures/table policy")
     }
     pub fn with_structures(mut self, policy:crate::anka64::structures::StructureLimits, counts:[u64;3])

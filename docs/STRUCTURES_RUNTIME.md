@@ -71,8 +71,15 @@ Automatic aggregate roots have bounded semantic initialization tracking. Storage
 zero-fill alone does not initialize them. Explicit writes mark the affected bytes;
 brace initialization first supplies omitted zero/null leaves. Typed assignment
 rejects any uninitialized semantic source leaf. Retiring a frame releases its
-tracking records. This does not introduce general scalar uninitialized-read
+tracking records. TC135 alone does not introduce general scalar uninitialized-read
 checking or persistent initialization state for arbitrary hand-written assembly.
+The later [TC138 lexical-lifetime lowering](CONTROL_FLOW_RUNTIME.md) also resets
+initialization for compiler-managed block locals, including scalar and pointer
+slots. Zeroed backing does not authorize reads of those tracked locals; explicit
+initializers or writes establish their readable values. Outer-function scalar and
+pointer declarations do not automatically receive this block-activation prologue.
+[The accepted scope](CONTROL_FLOW_P107_REJECTION_SCOPE.md) distinguishes that
+R1 zero-fill behavior from tracked block and aggregate initialization.
 
 ## Resource policy and representation
 
@@ -131,12 +138,15 @@ Dispatch policy, producer deadlines and debug/watchdog settings remain explicit.
 
 `ANKA_COMPILER_RUN_CONFIG` selects `config/compiler-run.conf` for the host
 compiler-construction and linker bridges. `quantum` defaults to 100,000,
-`compile_dispatches` to 1 billion and `link_dispatches` to 4 billion scheduler
+`compile_dispatches` and `link_dispatches` each default to 4 billion scheduler
 allowance units per invocation. These are operational policy, independent of
 application execution, artifact sizes and memory quotas. The last partial
 quantum is charged exactly; no hidden 10,000-round cap remains in either bridge.
 Restricted linker transport retains its existing 256-step slices and spends the
 same total budget. Invalid explicit configuration fails before machine creation.
+TC138 raised the compiler default from one billion after the larger producer
+exhausted it with forward progress; [current evidence](CONTROL_FLOW_EXECUTION_BUDGET.md)
+distinguishes selected headroom from measured successful consumption.
 
 PP136 advances this file to version 2 with a required `bootstrap_source_bytes`
 key (default 131072, including the eight-byte envelope). It governs the first

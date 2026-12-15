@@ -83,9 +83,9 @@ class UnaryMinusChecks(unittest.TestCase):
     def test_minus_comment_and_decrement_token_boundaries(self):
         self.check('int main(){return -/*separate tokens*/-7;}',7)
         self.check('int main(){return -//line break\n-7;}',7)
-        for source in ['int main(){int x=7;return --x;}',
-                       'int main(){int x=7;return x--;}',
-                       'int main(){return 3--4;}',
+        self.check('int main(){int x=7;return --x;}',6)
+        self.check('int main(){int x=7;return x--;}',7)
+        for source in ['int main(){return 3--4;}',
                        'int main(){return --7;}']:
             for profile in ('raw','protected','abi2'):
                 error,code=self.compile(source,profile)

@@ -1,0 +1,45 @@
+import "anka110_control_core.kleis"
+import "anka110_compiler_source_limits_core.kleis"
+
+// Proposed compiler policy fields, NOT new implemented configuration keys or
+// wire slots. Limits are caller-selected; implementation must transport the
+// effective policy through seed/bootstrap, Stage-3, ABI-2 and service requests.
+data CFRPolicy = CFRPolicy(depth : BitVec64,cases : BitVec64,fixups : BitVec64,
+    output : BitVec64,work : BitVec64)
+data CFRUsage = CFRUsage(depth : BitVec64,cases : BitVec64,fixups : BitVec64,
+    output : BitVec64,work : BitVec64,failed : Bool)
+data CFRCharge = CFRCharge(depth : BitVec64,cases : BitVec64,fixups : BitVec64,
+    output : BitVec64,work : BitVec64)
+define cfr_policy(p : CFRPolicy) : Bool = match p {
+    CFRPolicy(d,c,f,o,w) => d≠cf_u(0) ∧ o≠cf_u(0) ∧ w≠cf_u(0)
+}
+// Depth is live stack use. Cases and fixups are cumulative TU allocations;
+// work includes failed searches and duplicate-case scans, not just emitted code.
+define cfr_charge(s : CFRUsage,p : CFRPolicy,delta : CFRCharge) : CFRUsage = match s {
+    CFRUsage(d,c,f,o,w,bad) => match p { CFRPolicy(dl,cl,fl,ol,wl) =>
+        match delta { CFRCharge(dd,dc,df,do,dw) =>
+            if ¬bad ∧ cfr_policy(p) ∧ tds_room(d,dd,dl) ∧ tds_room(c,dc,cl) ∧
+                tds_room(f,df,fl) ∧ tds_room(o,do,ol) ∧ tds_room(w,dw,wl)
+            then CFRUsage(bvadd(d,dd),bvadd(c,dc),bvadd(f,df),bvadd(o,do),bvadd(w,dw),cf_no())
+            else CFRUsage(d,c,f,o,w,cf_yes()) }
+    }
+}
+define cfr_leave(s : CFRUsage) : CFRUsage = match s {
+    CFRUsage(d,c,f,o,w,bad) => if ¬bad ∧ d≠cf_u(0) then CFRUsage(bvsub(d,cf_u(1)),c,f,o,w,cf_no())
+        else CFRUsage(d,c,f,o,w,cf_yes())
+}
+define cfr_publish(s : CFRUsage,prior : BitVec(256),candidate : BitVec(256),
+    syntax : Bool,types : Bool,fixups_resolved : Bool,effective_policy_bound : Bool) : BitVec(256) = match s {
+    CFRUsage(d,c,f,o,w,bad) => if ¬bad ∧ d=cf_u(0) ∧ syntax ∧ types ∧ fixups_resolved ∧
+        effective_policy_bound ∧ candidate≠cf_id(0) then candidate else prior
+}
+define cfr_transport(selected : CFRPolicy,consumer : CFRPolicy,source : TDSPolicy,
+    role : TDSRole,payload : BitVec64,policy_bound : Bool) : Bool =
+    policy_bound ∧ selected=consumer ∧ cfr_policy(selected) ∧ tds_source_admit(source,role,payload)
+// Scope/case/fixup metadata contributes to simultaneous owner reservations, not
+// only instruction bytes. Reuse TC137 exact footprint arithmetic and accounting.
+define cfr_owner_admit(footprint : TDSFootprint,already_live : BitVec64,quota : BitVec64) : Bool =
+    bvule(already_live,quota) ∧ tds_cost_valid(footprint,bvsub(quota,already_live))
+// Watchdogs/dispatch limits bound a run. Exhaustion is NOT successful C loop
+// termination and may not publish success or silently enlarge its allowance.
+define cfr_run_success(program_returned : Bool,exhausted : Bool) : Bool = program_returned ∧ ¬exhausted

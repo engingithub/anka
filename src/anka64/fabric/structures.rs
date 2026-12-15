@@ -161,6 +161,9 @@ impl Fabric {
             Ok(())
         })
     }
+    pub(super) fn rebind_aggregate_lifetime(&mut self,old:ScopedPointer,new:ScopedPointer) {
+        for r in &mut self.aggregate_init {if r.pointer==old {r.pointer=new;}}
+    }
     pub(super) fn prune_aggregate_initialization(&mut self) {
         let registry=&self.scoped_pointers;
         self.aggregate_init.retain(|r|registry.read_span(r.pointer,r.domain.0,r.context,0).is_ok());
@@ -172,7 +175,7 @@ impl Fabric {
             if lo<hi {r.initialized[(lo-r.base as u64) as usize..(hi-r.base as u64) as usize].fill(1);}
         }
     }
-    fn aggregate_initialized(&self,base:usize,length:usize)->bool {
+    pub(super) fn aggregate_initialized(&self,base:usize,length:usize)->bool {
         self.aggregate_init.iter().all(|r| {
             let lo=base.max(r.base);let hi=(base+length).min(r.base+r.initialized.len());
             lo>=hi || r.initialized[lo-r.base..hi-r.base].iter().all(|b|*b==1)

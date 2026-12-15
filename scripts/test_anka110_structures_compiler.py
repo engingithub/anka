@@ -21,13 +21,13 @@ class Structures(unittest.TestCase):
 
     def test_abi2_refuses_obsolete_request_formats_before_emission(self):
         try:
-            for profile in (0, 1, 2, 4):
+            for profile in (0, 1, 2, 3):
                 self.c.abi.lib.set_request_profile(profile)
                 status, image = self.c.abi.compile('int main(){return 42;}')
                 self.assertNotEqual(status, 0, profile)
                 self.assertEqual(image, b'')
         finally:
-            self.c.abi.lib.set_request_profile(3)
+            self.c.abi.lib.set_request_profile(4)
         self.assertEqual(self.compile('int main(){return 42;}', 'abi2')[0], 0)
 
     def test_abi2_requires_explicit_valid_structure_policy(self):

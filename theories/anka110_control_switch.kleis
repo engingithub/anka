@@ -1,0 +1,156 @@
+// TC138 switch: 25 positive witnesses; no axioms.
+import "anka110_control_switch_core.kleis"
+
+// char controller promotes to int
+example "TC138 switch 001" {
+    assert(cf_case_value(TDInt,TDChar,cf_u(255))=cf_u(255))
+}
+
+// negative case converts to unsigned controller
+example "TC138 switch 002" {
+    assert(cf_case_value(TDUInt,TDInt,cf_u(18446744073709551615))=cf_u(18446744073709551615))
+}
+
+// long rank conversion preserves value
+example "TC138 switch 003" {
+    assert(cf_case_value(TDInt,TDLong,cf_u(42))=cf_u(42))
+}
+
+// short controller promotion is not short narrowing
+example "TC138 switch 004" {
+    assert(cf_case_distinct(TDShort,TDInt,cf_u(18446744073709551615),TDInt,cf_u(65535)))
+}
+
+// converted signed and unsigned case collision
+example "TC138 switch 005" {
+    assert(¬(cf_case_distinct(TDUInt,TDInt,cf_u(18446744073709551615),TDUInt,cf_u(18446744073709551615))))
+}
+
+// rank does not distinguish equal cases
+example "TC138 switch 006" {
+    assert(¬(cf_case_distinct(TDInt,TDInt,cf_u(42),TDLong,cf_u(42))))
+}
+
+// hex octal and decimal spellings cannot distinguish cases
+example "TC138 switch 007" {
+    assert(¬(cf_case_distinct(TDInt,TDInt,cf_u(8),TDInt,cf_u(8))))
+}
+
+// nonconstant case rejected
+example "TC138 switch 008" {
+    assert(¬(cf_case_admit(TDInt,TDInt,cf_u(3),cf_no())))
+}
+
+// noncanonical narrow case rejected
+example "TC138 switch 009" {
+    assert(¬(cf_case_admit(TDInt,TDUChar,cf_u(256),cf_yes())))
+}
+
+// integer constant case admitted
+example "TC138 switch 010" {
+    assert(cf_case_admit(TDInt,TDInt,cf_u(18446744073709551615),cf_yes()))
+}
+
+// matching second case selected
+example "TC138 switch 011" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(1),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(10),cf_u(1))) in
+        let s2 = cf_switch_case(s1,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1)))
+}
+
+// default before matching case is fallback only
+example "TC138 switch 012" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_default(s0,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in
+        let s2 = cf_switch_case(s1,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1)))
+}
+
+// default after matching case does not overwrite
+example "TC138 switch 013" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        let s2 = cf_switch_default(s1,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in
+        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1)))
+}
+
+// unmatched case uses default
+example "TC138 switch 014" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(1),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(10),cf_u(1))) in
+        let s2 = cf_switch_default(s1,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in
+        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(30),cf_u(1)))
+}
+
+// no match and no default skips body
+example "TC138 switch 015" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(1),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(10),cf_u(1))) in
+        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(99),cf_u(1)))
+}
+
+// empty switch skips body
+example "TC138 switch 016" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        cf_switch_dispatch(s0,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(99),cf_u(1)))
+}
+
+// two default labels rejected
+example "TC138 switch 017" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_default(s0,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in
+        let s2 = cf_switch_default(s1,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in
+        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget)
+}
+
+// duplicate case rejected
+example "TC138 switch 018" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        let s2 = cf_switch_case(s1,TDInt,cf_u(2),cf_yes(),cf_no(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        cf_switch_dispatch(s2,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget)
+}
+
+// case without target rejected
+example "TC138 switch 019" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFNoTarget) in
+        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget)
+}
+
+// nonconstant label poisons dispatch
+example "TC138 switch 020" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_no(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFNoTarget)
+}
+
+// dispatch captures controller value once
+example "TC138 switch 021" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_case(s0,TDInt,cf_u(2),cf_yes(),cf_yes(),CFLabel(cf_id(1),cf_u(20),cf_u(1))) in
+        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1)))
+}
+
+// normal case falls into next source block
+example "TC138 switch 022" {
+    assert(cf_switch_fallthrough(CFLabel(cf_id(1),cf_u(30),cf_u(1)))=CFLabel(cf_id(1),cf_u(30),cf_u(1)))
+}
+
+// default can fall into following case
+example "TC138 switch 023" {
+    assert(cf_switch_fallthrough(CFLabel(cf_id(1),cf_u(20),cf_u(1)))=CFLabel(cf_id(1),cf_u(20),cf_u(1)))
+}
+
+// switch labels do not revive skipped object
+example "TC138 switch 024" {
+    assert(¬(cf_scope_survives(cf_no(),cf_u(1),cf_u(1))))
+}
+
+// nested switch owns independent default
+example "TC138 switch 025" {
+    assert(let s0 = cf_switch_start(TDInt,cf_u(2)) in
+        let s1 = cf_switch_default(s0,CFLabel(cf_id(1),cf_u(30),cf_u(1))) in
+        cf_switch_dispatch(s1,CFLabel(cf_id(1),cf_u(99),cf_u(1)))=CFLabel(cf_id(1),cf_u(30),cf_u(1)))
+}

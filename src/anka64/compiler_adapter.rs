@@ -32,23 +32,25 @@ pub enum RebuildAdmissionRole { ClosedTranslationUnit, RelocatableModule, Linked
 const COPY_LIMIT: u64 = 65536;
 // Adapter ABI version, target profile, output bound. This is coordinator-owned
 // immutable configuration, not an alleged identity supplied by an AOM header.
-// TC137 profile 3 binds the complete source, output, table and work selections.
+// TC138 profile 4 binds the complete source, output, table and work selections.
 pub(crate) fn profile_bytes() -> Vec<u8> {
     profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"),
         super::compiler_run_config::CompilerSourcePolicy::selected().expect("invalid compiler source policy"),
         super::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy"))
 }
 pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits, source:super::compiler_run_config::CompilerSourcePolicy, run:super::compiler_run_config::CompilerRunConfig)->Vec<u8> {
-    let mut bytes:Vec<u8>=[3u64,2,run.application_output_bytes as u64,
+    let mut bytes:Vec<u8>=[4u64,2,run.application_output_bytes as u64,
         super::dev_compiler::bootstrap_tables::TABLE_VERSION,run.bootstrap_functions as u64,
-        run.bootstrap_fixups as u64,super::dev_compiler::bootstrap_tables::TABLE_LIMIT,
+        run.bootstrap_fixups as u64,run.bootstrap_table_bytes as u64,
         run.bootstrap_output_bytes as u64,run.producer_output_bytes as u64,
         run.quantum as u64,run.compile_dispatches as u64,run.link_dispatches as u64]
         .into_iter().flat_map(u64::to_le_bytes).collect();
     bytes.extend(3u64.to_le_bytes());
     bytes.extend(policy.binding_words().into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend([256u64,2048,1024].into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend(source.words().into_iter().flat_map(u64::to_le_bytes));bytes
+    bytes.extend([run.bootstrap_aliases as u64,run.bootstrap_locals as u64,run.bootstrap_enums as u64].into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend(source.words().into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend(run.control_words().into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend([run.service_jobs as u64,run.service_retries as u64,run.service_cleanup_rounds as u64,run.service_provenance_objects as u64].into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
 /// Provisioned by explicit developer policy, independently of execution rights.

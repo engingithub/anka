@@ -494,6 +494,11 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
         return Err(AnkaldError::ExecutionBudgetExhausted(format!("{} last_pc={:#x}",
             work.detail("link"), init.core.pc)));
     }
+    #[cfg(test)]
+    if debug.enabled() {
+        eprintln!("[DEBUG guest] phase=link terminal {} modules={} entry={entry_name} exit={}",
+            work.detail("link"), inputs.len(), init.exit_code);
+    }
     if kernel.processes.len() != 1 || owner.2 == 0
         || owner != (init.pid, init.generation, init.core.context_identity(), init.core.domain)
         || !init.async_requests.is_empty() || init.io_wait.is_some()

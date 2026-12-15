@@ -1,0 +1,147 @@
+// TC138 pointers: 29 positive witnesses; no axioms.
+import "anka110_control_pointers_core.kleis"
+
+// prefix pointer increment uses stride
+example "TC138 pointers 001" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// postfix pointer increment returns old view
+example "TC138 pointers 002" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// pointer decrement
+example "TC138 pointers 003" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// pointer compound add negative
+example "TC138 pointers 004" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(18446744073709551615),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(8),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// pointer compound subtract negative
+example "TC138 pointers 005" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(18446744073709551615),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// one-past position may be formed
+example "TC138 pointers 006" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(56),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// one-past may move backward
+example "TC138 pointers 007" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(56),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(56),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// struct pointer stride can exceed sixteen bytes
+example "TC138 pointers 008" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(192),cf_u(0),cf_u(3)),cf_u(96),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(192),cf_u(96),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(192),cf_u(96),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// pointer-to-readonly may itself be changed
+example "TC138 pointers 009" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(1)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(1)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(1)),1,1,1,7,cf_no()))
+}
+
+// zero displacement preserves exact pointer
+example "TC138 pointers 010" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(0),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,1,7,cf_no()))
+}
+
+// past one-past denied
+example "TC138 pointers 011" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// before lower bound denied
+example "TC138 pointers 012" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(16),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(16),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(16),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// scaled offset overflow denied
+example "TC138 pointers 013" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDUInt,cf_u(18446744073709551615),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// expired pointee denied
+example "TC138 pointers 014" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_no(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// incomplete pointee denied
+example "TC138 pointers 015" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_no(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// void zero-width arithmetic denied
+example "TC138 pointers 016" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(0),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// pointer lvalue rights missing
+example "TC138 pointers 017" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_no(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,0,0,7,cf_yes()))
+}
+
+// raw bytes cannot become pointer
+example "TC138 pointers 018" {
+    assert(cfp_update(CPBytes(cf_id(1)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPBytes(cf_id(1)),CPBytes(cf_id(1)),1,1,0,7,cf_yes()))
+}
+
+// durable reference is not live pointer
+example "TC138 pointers 019" {
+    assert(cfp_update(CPReference(cf_id(1),cf_u(1)),cf_u(8),TDInt,cf_u(1),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPReference(cf_id(1),cf_u(1)),CPReference(cf_id(1),cf_u(1)),1,1,0,7,cf_yes()))
+}
+
+// invalid bounds denied
+example "TC138 pointers 020" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(65),cf_u(3)),cf_u(8),TDInt,cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(65),cf_u(3)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(65),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// generation zero denied
+example "TC138 pointers 021" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),cf_u(8),TDInt,cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(64),cf_u(16),cf_u(3)),1,1,0,7,cf_yes()))
+}
+
+// unknown pointer rights denied
+example "TC138 pointers 022" {
+    assert(cfp_update(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(4)),cf_u(8),TDInt,cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_yes(),7)=CFPResult(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(4)),CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(16),cf_u(4)),1,1,0,7,cf_yes()))
+}
+
+// INT64_MIN magnitude is computed without signed negation
+example "TC138 pointers 023" {
+    assert(cfp_magnitude(TDInt,cf_u(9223372036854775808))=cf_u(9223372036854775808))
+}
+
+// unsigned high-bit count remains positive
+example "TC138 pointers 024" {
+    assert(¬(cfp_negative(TDUInt,cf_u(9223372036854775808))))
+}
+
+// integer promotions sign-extend negative short
+example "TC138 pointers 025" {
+    assert(cfp_magnitude(TDShort,cf_u(18446744073709551615))=cf_u(1))
+}
+
+// pointer multiply compound is invalid
+example "TC138 pointers 026" {
+    assert(¬(cfp_operator(TDMultiply)))
+}
+
+// pointer add compound admitted
+example "TC138 pointers 027" {
+    assert(cfp_operator(TDAdd))
+}
+
+// one-past is not dereferenceable
+example "TC138 pointers 028" {
+    assert(¬(cp_live(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_id(1),cf_u(1),cf_u(64),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// successful move cannot restore expired generation
+example "TC138 pointers 029" {
+    assert(¬(cp_live(CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(64),cf_u(24),cf_u(3)),cf_id(1),cf_u(2),cf_u(64),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}

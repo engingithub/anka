@@ -1,5 +1,14 @@
 # Anka64 laptop performance baseline
 
+## Future native compiler optimization after nano
+
+The [post-nano optimization plan](docs/NATIVE_COMPILER_OPTIMIZATION.md) introduces
+a pre-AOM instruction representation, guarded peepholes, register allocation and
+explicit final metadata/layout generation. Each optimization mode must retain the
+self-hosting fixed point. Measure actual Fabric traffic, code size, compiler and
+nano performance under this document's profiling discipline. The plan is future
+work and makes no speedup or completed-optimizer claim.
+
 ## TC134 Stage-3 diagnostic finding
 
 The strings execution log identifies repeated byte-service yields at `0x83c`.

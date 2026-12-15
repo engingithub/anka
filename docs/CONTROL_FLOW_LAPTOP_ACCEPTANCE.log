@@ -1,0 +1,52 @@
+TC138 laptop formal acceptance — recorded 2026-12-14
+Source: developer-provided Pasted markdown.md terminal transcript
+Source SHA-256: 7b8115386288d3fd3020fddcaa94890efdec4cacea05191ba73fb06a99ffb752
+Source archive: Archive(20261214-195706).zip
+Archive SHA-256: 8f060d8a09fe6ae2ee1e182aa8dc52326e59b0ffaa239cc3e4ff10a4243e1c0a
+Command reported: bash scripts/check-anka110-control-flow.sh
+Evidence: 65 gate tests; 261 positive witnesses; 261/261 explicit hostile disproofs.
+The laptop Kleis version/hash is not printed in this transcript. The separate
+original delivery-environment run remains in CONTROL_FLOW_KLEIS.log.
+This record establishes formal acceptance only, not compiler or guest execution.
+
+Verbatim result excerpt from the supplied Markdown transcript:
+
+Ran 65 tests in 1.044s
+
+
+
+OK
+
+PASS: anka110_control_targets.kleis: 35 positive witnesses
+
+PASS: anka110_control_targets_false_witnesses.kleis: 35/35 explicitly disproved
+
+PASS: anka110_control_loops.kleis: 34 positive witnesses
+
+PASS: anka110_control_loops_false_witnesses.kleis: 34/34 explicitly disproved
+
+PASS: anka110_control_switch.kleis: 25 positive witnesses
+
+PASS: anka110_control_switch_false_witnesses.kleis: 25/25 explicitly disproved
+
+PASS: anka110_control_conditional.kleis: 29 positive witnesses
+
+PASS: anka110_control_conditional_false_witnesses.kleis: 29/29 explicitly disproved
+
+PASS: anka110_control_updates.kleis: 40 positive witnesses
+
+PASS: anka110_control_updates_false_witnesses.kleis: 40/40 explicitly disproved
+
+PASS: anka110_control_pointers.kleis: 29 positive witnesses
+
+PASS: anka110_control_pointers_false_witnesses.kleis: 29/29 explicitly disproved
+
+PASS: anka110_control_resources.kleis: 35 positive witnesses
+
+PASS: anka110_control_resources_false_witnesses.kleis: 35/35 explicitly disproved
+
+PASS: anka110_control_parsing.kleis: 34 positive witnesses
+
+PASS: anka110_control_parsing_false_witnesses.kleis: 34/34 explicitly disproved
+
+TC138 control-flow, expressions and resource-policy formal checks passed. Compiler lowering and guest acceptance remain separate.

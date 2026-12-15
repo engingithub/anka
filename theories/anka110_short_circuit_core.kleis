@@ -24,12 +24,13 @@ define sc_lex(c : BitVec64, next : BitVec64, adjacent : Bool) =
 define sc_rank(op : BitVec64) =
     if op=sc_u(45) then sc_u(1) else if op=sc_u(44) then sc_u(2)
     else if op=sc_u(33) then sc_u(3) else if op=sc_u(12) then sc_u(4) else sc_u(0)
-// Output is already bounded by the existing producer reservation. No wraparound.
+// Output is already bounded by the selected producer reservation. No wraparound.
+// B-format uses signed 22-bit word displacements; this helper emits forward skips.
 define sc_patch(c : BitVec64, target : BitVec64, end : BitVec64) =
-    bvuge(end,sc_u(8)) ∧ bvule(end,sc_u(16777216)) ∧
+    bvuge(end,sc_u(8)) ∧
     bvule(c,bvsub(end,sc_u(8))) ∧ bvand(c,sc_u(7))=sc_u(0) ∧
     bvuge(target,bvadd(c,sc_u(8))) ∧ bvule(target,end) ∧ bvand(target,sc_u(7))=sc_u(0) ∧
-    bvule(bvlshr(bvsub(target,c),sc_u(2)),sc_u(524287))
+    bvule(bvlshr(bvsub(target,c),sc_u(2)),sc_u(2097151))
 
 // Trusted registry configuration is bounded and separately charged. Values are
 // reservation policy, never a pointer/identity or a reason to retry a failed run.

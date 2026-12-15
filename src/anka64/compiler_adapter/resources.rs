@@ -11,7 +11,7 @@ pub const COMPILER_RESOURCE_MAGIC: u64 = 0x4143_5232;
 pub const COMPILER_RESOURCE_ABI: u64 = 2;
 pub const COMPILER_REPLY_BYTES: usize = 128;
 pub const COMPILER_OUTPUT_ROLE: u64 = 3;
-use growth::workspace::WorkspaceDirectory;
+use growth::workspace::{WorkspaceDirectory, COMPILER_REQUEST_PROFILE};
 const PAGE: u64 = 4096;
 const AC2_MAX: u64 = i64::MAX as u64;
 
@@ -86,7 +86,7 @@ impl CompilerReplyContext {
         let b = self.bindings;
         [COMPILER_RESOURCE_MAGIC, 2, 128, self.job, self.attempt, owner,
          b.source, b.tools, b.profile, b.dependencies, b.plan, 5, 128,
-         growth::workspace::STRUCTURES_REQUEST_BYTES as u64, 128, 2]
+         growth::workspace::STRUCTURES_REQUEST_BYTES as u64, 128, COMPILER_REQUEST_PROFILE]
     }
 
     pub(crate) fn output_capacity(&self) -> u64 {

@@ -1,6 +1,8 @@
 # Anka64 guest toolchain
 
-**TC137 acceptance, 2026-12-13:** [current scope, formats, resources and evidence](../../../docs/TYPES_INTEGERS_RUNTIME.md) cover both compiler paths. `compiler-run.conf` version 3 selects four source roles and output/table/work budgets; current ABI-2 requests are profile 3/1152 bytes and type evidence is ATY1 version 2. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. The listed remaining declarator forms stay open. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
+**TC138 acceptance, 2026-12-14:** Stage-3 and ABI-2 now support `for`, `do/while`, `switch`, `break`, `continue`, `?:`, `++/--`, compound assignments and comma expressions. [Implementation and acceptance](../../../docs/CONTROL_FLOW_RUNTIME.md) describe lexical lifetimes, selected control/workspace/bootstrap budgets and request profile 4 (1,216 bytes). Both guest suites and the exact fixed point passed; the sole reported library failure passed a focused P107 rerun. [Acceptance by run](../../../docs/CONTROL_FLOW_ACCEPTANCE.md) distinguishes the earlier full sweep from that continuation.
+
+**Historical TC137 acceptance, 2026-12-13:** [scope, formats, resources and evidence](../../../docs/TYPES_INTEGERS_RUNTIME.md) cover both compiler paths. At that revision, `compiler-run.conf` version 3 selected four source roles and output/table/work budgets, ABI-2 requests used profile 3/1152 bytes, and type evidence used ATY1 version 2. TC138 supersedes the run-policy and request formats above; ATY1 remains version 2. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. The listed remaining declarator forms stay open. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](../../../docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](../../../docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -9,7 +11,7 @@
 ## Historical TC135 protected compiler request (2026-12-12)
 
 TC135 accepted only the 1,088-byte profile-2 request, with explicit workspace and
-structures policy. TC137 now requires the profile-3 request described above;
+structures policy. TC138 now requires the profile-4 request described above;
 obsolete profiles are rejection cases. Producers, loaders, publication and retry
 fixtures use the current request; see the
 [correction, resource effects and acceptance command](../../../docs/COMPILER_REQUEST_CURRENT.md).

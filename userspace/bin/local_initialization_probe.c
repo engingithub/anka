@@ -1,7 +1,10 @@
+/* TC138: zeroed backing does not initialize a C automatic object.
+ * Exercise explicit zero/null initialization across nested and reused frames.
+ * Raw backing scrubbing is checked independently by the core/Fabric tests. */
 int visit(char *caller, int expected);
 int touch(char *caller);
 int main() {
-    char parent[4];
+    char parent[4] = "";
     if (*(parent+0) != 0) { return syscall(0, 1, 0, 0); }
     *(parent+0) = 41;
     int result = visit(parent, 41);
@@ -13,9 +16,9 @@ int main() {
     return syscall(0, 0, 0, 0);
 }
 int visit(char *caller, int expected) {
-    char secret[48];
-    int marker;
-    char *empty;
+    char secret[48] = "";
+    int marker = 0;
+    char *empty = 0;
     int i = 0;
     if (marker != 0) { return 10; }
     if (empty != 0) { return 11; }
@@ -38,7 +41,7 @@ int visit(char *caller, int expected) {
     return 0;
 }
 int touch(char *caller) {
-    char spare[8];
+    char spare[8] = "";
     int i = 0;
     while (i < 8) {
         if (*(spare+i) != 0) { return 16; }

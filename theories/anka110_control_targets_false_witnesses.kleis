@@ -1,0 +1,177 @@
+// TC138 targets: 35 hostile assertions; each must be explicitly disproved.
+import "anka110_control_core.kleis"
+
+// break without loop or switch
+example "TC138 targets 001" {
+    assert(¬(cf_break_target(CFContext(CFNoTarget,CFNoTarget))=CFNoTarget))
+}
+
+// continue without loop
+example "TC138 targets 002" {
+    assert(¬(cf_continue_target(CFContext(CFNoTarget,CFNoTarget))=CFNoTarget))
+}
+
+// switch takes nearest break
+example "TC138 targets 003" {
+    assert(¬(cf_break_target(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=CFLabel(cf_id(1),cf_u(3),cf_u(1))))
+}
+
+// switch retains loop continue
+example "TC138 targets 004" {
+    assert(¬(cf_continue_target(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=CFLabel(cf_id(1),cf_u(2),cf_u(1))))
+}
+
+// nested loop takes break
+example "TC138 targets 005" {
+    assert(¬(cf_break_target(cf_enter_loop(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))),CFLabel(cf_id(1),cf_u(4),cf_u(1)),CFLabel(cf_id(1),cf_u(5),cf_u(1))))=CFLabel(cf_id(1),cf_u(4),cf_u(1))))
+}
+
+// nested loop takes continue
+example "TC138 targets 006" {
+    assert(¬(cf_continue_target(cf_enter_loop(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))),CFLabel(cf_id(1),cf_u(4),cf_u(1)),CFLabel(cf_id(1),cf_u(5),cf_u(1))))=CFLabel(cf_id(1),cf_u(5),cf_u(1))))
+}
+
+// leaving inner loop restores switch
+example "TC138 targets 007" {
+    assert(¬(cf_leave(cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=cf_enter_switch(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))),CFLabel(cf_id(1),cf_u(3),cf_u(1)))))
+}
+
+// leaving switch restores outer loop
+example "TC138 targets 008" {
+    assert(¬(cf_leave(CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1))))=CFContext(CFLabel(cf_id(1),cf_u(1),cf_u(1)),CFLabel(cf_id(1),cf_u(2),cf_u(1)))))
+}
+
+// switch alone cannot supply continue
+example "TC138 targets 009" {
+    assert(¬(cf_continue_target(cf_enter_switch(CFContext(CFNoTarget,CFNoTarget),CFLabel(cf_id(1),cf_u(3),cf_u(1))))=CFNoTarget))
+}
+
+// arbitrary enclosing continue survives switch
+example "TC138 targets 010" {
+    assert(¬(∀ c : CFContext . ∀ t : CFTarget . cf_continue_target(cf_enter_switch(c,t))=cf_continue_target(c)))
+}
+
+// saved context is restored exactly
+example "TC138 targets 011" {
+    assert(¬(∀ c : CFContext . cf_leave(c)=c))
+}
+
+// same function jump
+example "TC138 targets 012" {
+    assert(¬(cf_jump_ok(CFLabel(cf_id(1),cf_u(8),cf_u(1)),cf_id(1),cf_u(2))))
+}
+
+// enclosing scope exit
+example "TC138 targets 013" {
+    assert(¬(cf_jump_ok(CFLabel(cf_id(1),cf_u(8),cf_u(0)),cf_id(1),cf_u(2))))
+}
+
+// absent target rejected
+example "TC138 targets 014" {
+    assert(¬(¬(cf_jump_ok(CFNoTarget,cf_id(1),cf_u(2)))))
+}
+
+// cross-function label rejected
+example "TC138 targets 015" {
+    assert(¬(¬(cf_jump_ok(CFLabel(cf_id(2),cf_u(8),cf_u(1)),cf_id(1),cf_u(2)))))
+}
+
+// zero function identity rejected
+example "TC138 targets 016" {
+    assert(¬(¬(cf_jump_ok(CFLabel(cf_id(0),cf_u(8),cf_u(1)),cf_id(0),cf_u(2)))))
+}
+
+// jump into deeper scope rejected
+example "TC138 targets 017" {
+    assert(¬(¬(cf_jump_ok(CFLabel(cf_id(1),cf_u(8),cf_u(3)),cf_id(1),cf_u(2)))))
+}
+
+// body local retired by continue
+example "TC138 targets 018" {
+    assert(¬(¬(cf_scope_survives(cf_yes(),cf_u(3),cf_u(2)))))
+}
+
+// for initializer retained by continue
+example "TC138 targets 019" {
+    assert(¬(cf_scope_survives(cf_yes(),cf_u(2),cf_u(2))))
+}
+
+// for initializer retired by break
+example "TC138 targets 020" {
+    assert(¬(¬(cf_scope_survives(cf_yes(),cf_u(2),cf_u(1)))))
+}
+
+// outer object retained
+example "TC138 targets 021" {
+    assert(¬(cf_scope_survives(cf_yes(),cf_u(1),cf_u(1))))
+}
+
+// skipped declaration remains uninitialized
+example "TC138 targets 022" {
+    assert(¬(¬(cf_scope_survives(cf_no(),cf_u(1),cf_u(1)))))
+}
+
+// retirement rejects old pointer
+example "TC138 targets 023" {
+    assert(¬(¬(cf_local_current(cf_retire(CFLocalLife(cf_u(9),cf_yes())),cf_u(9)))))
+}
+
+// new iteration changes generation
+example "TC138 targets 024" {
+    assert(¬(cf_reenter(cf_retire(CFLocalLife(cf_u(9),cf_yes())))=CFLocalLife(cf_u(10),cf_yes())))
+}
+
+// new iteration cannot revive old pointer
+example "TC138 targets 025" {
+    assert(¬(¬(cf_local_current(cf_reenter(cf_retire(CFLocalLife(cf_u(9),cf_yes()))),cf_u(9)))))
+}
+
+// exhausted generation is not reused
+example "TC138 targets 026" {
+    assert(¬(cf_reenter(CFLocalLife(cf_u(18446744073709551615),cf_no()))=CFLocalLife(cf_u(18446744073709551615),cf_no())))
+}
+
+// already live object cannot be reentered
+example "TC138 targets 027" {
+    assert(¬(cf_reenter(CFLocalLife(cf_u(9),cf_yes()))=CFLocalLife(cf_u(9),cf_yes())))
+}
+
+// resolved local edge
+example "TC138 targets 028" {
+    assert(¬(cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(1)),cf_yes()))))
+}
+
+// unresolved edge denied
+example "TC138 targets 029" {
+    assert(¬(¬(cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(1)),cf_no())))))
+}
+
+// foreign edge denied
+example "TC138 targets 030" {
+    assert(¬(¬(cf_edge_ok(CFEdge(cf_id(2),CFLabel(cf_id(1),cf_u(9),cf_u(1)),cf_yes())))))
+}
+
+// case ownership survives an intervening loop
+example "TC138 targets 031" {
+    assert(¬(∀ c : CFCaseContext . cf_case_enter_loop(c)=c))
+}
+
+// nested switch replaces case owner
+example "TC138 targets 032" {
+    assert(¬(cf_case_owner(cf_case_enter_switch(CFCaseContext(CFLabel(cf_id(1),cf_u(3),cf_u(1))),CFLabel(cf_id(1),cf_u(4),cf_u(1))))=CFLabel(cf_id(1),cf_u(4),cf_u(1))))
+}
+
+// case outside switch has no owner
+example "TC138 targets 033" {
+    assert(¬(cf_case_owner(CFCaseContext(CFNoTarget))=CFNoTarget))
+}
+
+// switch dispatch may enter deeper lexical body
+example "TC138 targets 034" {
+    assert(¬(cf_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(4)),cf_yes()))))
+}
+
+// break and continue cannot enter deeper scope
+example "TC138 targets 035" {
+    assert(¬(¬(cf_exit_edge_ok(CFEdge(cf_id(1),CFLabel(cf_id(1),cf_u(9),cf_u(4)),cf_yes()),cf_u(2)))))
+}

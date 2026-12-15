@@ -3,6 +3,7 @@ use crate::anka64::fabric::HeapWorkLimits;
 use crate::anka64::placement::{PhysicalExtent,VirtualExtent};
 use crate::anka64::scoped_pointers::heap::{RegistryLimits,HeapPlacementLimits};
 use crate::anka64::isa::Asm64;
+mod lifetime;
 fn kernel(limit:u64)->Kernel {
     let f=Fabric::with_private_heap_cpu_work(0x1000000,
         RegistryLimits{slots:4096,scopes:4096,owners:16,cleanup:64,global_bytes:0x4000000},

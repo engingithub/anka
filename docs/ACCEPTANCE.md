@@ -1,5 +1,262 @@
 # Acceptance records
 
+## TC138 accepted — final P107 continuation, 2026-12-14
+
+The developer reports **P107 passed in 456.64 s**, watchdog exit 0, followed by
+`Selected TC138 guest acceptance completed`. Its final error-9 diagnostic is an
+expected negative compiler case. The wrapper requires the short Fabric lifetime
+check before P107. [Final record and verbatim excerpt](CONTROL_FLOW_ACCEPTANCE.md).
+
+The earlier library sweep remains **2,428 passed, one failed, 36 ignored**;
+the successful focused P107 closes that reported failure. This is not a new
+single-run full-suite result. All 14 Stage-3 and 14 ABI-2 guest cases, the exact
+fixed point and the separately recorded formal checks were already accepted.
+The following failure/correction entries retain their historical delivery status;
+their pending P107/guest results are superseded by this record. This final update
+changes documentation only. TC138 is ready for commit and PR; the nano audit
+refresh remains next.
+
+## TC138 byte probe passes — rejection scope correction, 2026-12-14
+
+`test-output-anka110-control-flow-byte-probe-fix.txt.zip` confirms the corrected
+byte probe exits 365 and the protected-pointer probe exits 10. P107 then fails
+in 446.44 s at the newly added root-scalar rejection fixture: actual `Exited(0)`,
+expected `ProtectionFault`. That fixture wrongly assumed TC138 block activation
+applies to the outer function declaration list.
+
+The [scope correction](CONTROL_FLOW_P107_REJECTION_SCOPE.md) keeps all three
+uninitialized-read rejections under explicit nested-block activation. Native
+preflight checks that activation in both compiler outputs and rejects the
+unscoped mutation. All nine rejection cases now report independent outcomes
+before a final failure assertion. The wrapper runs an expanded short Fabric
+renewal check before P107. **23 native tests pass**; the new Rust check and full
+P107 acceptance remain pending. Compiler/runtime/policy and fixed-point code
+are unchanged. No Rust build/test ran in delivery.
+
+## TC138 P107 advances — byte-store assertion correction, 2026-12-14
+
+`test-output-anka110-control-flow-local-init-fix.txt.zip` confirms the corrected
+local-initialization probe, malloc/free, TC122 null truth and short circuit,
+TC123 entry handling, TC124 subscripts, TC125 unary minus, TC127 comparisons and
+TC133 division/remainder all pass inside P107. The focused test then fails at
+`userspace_rebuild.rs:360` before executing the byte probe, in 448.69 s.
+
+The assertion requires a byte store through r5; TC138's saved-destination lowering
+uses r6. The [correction](CONTROL_FLOW_BYTE_PROBE.md) tests byte semantics and
+retains exit 365, truncation and neighboring sentinels. It passes 13 native
+subscript checks (including wrong-width mutations) and 14 native type checks
+(including P107's 23 inline and six included sources). Compiler/runtime/policy
+and fixed-point implementation are unchanged. Complete corrected P107 guest
+execution remains pending; no Rust build/test ran in delivery.
+
+## TC138 ABI-2 accepted — one P107 fixture failure, 2026-12-14
+
+`test-output-anka110-control-flow-workspace-budget-fix.txt.zip` passes the 141
+native checks and 14 watchdog checks, then all three compiler lifetime-dispatch
+tests in 0.02 s and the complete 14-case ABI-2 service test in 677.49 s. The
+ordinary release-library sweep records **2,428 passed, one failed and 36 ignored**
+in 1,822.59 s. The earlier 14-case Stage-3 result remains separately accepted.
+
+The remaining P107 failure occurs in `local_initialization_probe.c`: its first
+uninitialized local-byte read faults at `0xd8` with `NoCapability`, while the
+older fixture expects successful zero-valued reads. TC138 lexical activation
+zeros backing and resets semantic initialization; those are separate obligations.
+The later TC122 null-truth fixture inside P107 has the same implicit-null
+assumption. The [fixture correction](CONTROL_FLOW_LOCAL_INITIALIZATION.md)
+adds explicit zero/null initializers and three uninitialized-read rejection
+cases, preserving the runtime's current checks and existing raw-scrubbing tests.
+
+The correction passes **142 native checks in 14 suites**; [the log](CONTROL_FLOW_LOCAL_INITIALIZATION_NATIVE.log) is retained. At this delivery checkpoint the focused Rust result was pending; the later run above passes the corrected positive probes. Use `--p107-only`
+with the existing runtime wrapper; the supplied full run still has one failure
+until the corrected case is executed. No Rust build/test ran in delivery.
+The accompanying [post-nano native optimization plan](NATIVE_COMPILER_OPTIMIZATION.md)
+is future work; it requires exact fixed-point acceptance for each optimization
+mode and introduces no optimization implementation or new accepted compiler mode.
+
+## TC138 producer construction passes — compiler dispatcher correction, 2026-12-14
+
+`test-output-anka110-control-flow-execution-budget-fix.txt.zip` confirms 141
+native checks and 14 watchdog checks. CC2_1 and CC2_2 again match at code/backing
+637,312, entry 438,288. The protected ABI-2 producer now constructs successfully:
+125,122 source bytes, 1,600,496 output-module bytes, compiler error/exit zero,
+1,175,000,000 charged dispatches in 70.945 s. Its linker also exits zero after
+431,600,000 charged dispatches in 27.875 s. Both fit the selected four-billion
+allowances. These are charged scheduler slices, not exact retired instructions.
+
+The first 4,834-byte control-flow service input preprocesses successfully. Its
+compiler then terminates at the trap gate with `ProtectionFault`; the service
+reports `Flow(Capture(Runtime(ExecutionFailure)))` after 328.38 s. The dispatcher
+only permits exit/malloc/free, while the compiler's emitted code now contains
+syscall 33 modes 4/5 for its own block-local lifetimes. No full regression runs.
+
+The [correction and call inventory](CONTROL_FLOW_COMPILER_DISPATCH.md) route
+only those modes through the existing protected-frame handler. Three short
+admitted-compiler tests cover resumption, renewal/retirement, denied stale and
+uninitialized access, malformed selectors and exclusion of other aggregate modes.
+The ABI-2 continuation runs these before rebuilding the lineage. All **141 native
+checks pass**, and resource/call preflight is regenerated. The new Rust tests,
+ABI-2 runtime acceptance and full regression remain pending. No Rust build or
+test was run in delivery; the prior 14-case Stage-3 acceptance remains separate.
+
+## TC138 Stage-3 acceptance — ABI-2 construction budget correction, 2026-12-14
+
+The supplied `test-output-e-fix.txt(1).zip` confirms 11 focused TC138 passes
+(2 ignored), 3 request, 13 loader and 23 publication passes. The fixed point
+closes with CC2_1 and CC2_2 both code/backing 637,312, entry 438,288.
+**All 14 actual Stage-3 guest cases pass**, including lifetime, initialization,
+checked arithmetic and pointer-boundary cases; the dedicated test takes 237.96 s.
+
+ABI-2 constructs its own matching lineage, then exhausts the selected
+1,000,000,000 compiler-dispatch allowance while constructing the protected
+producer. The last periodic observation is source cursor 122,042/125,122,
+output cursor 975,624/4,194,304, 971,900,000 charged dispatches and error 0.
+The failure reports the full 1,000,000,000 spent, after 10,000 scheduler rounds.
+The service test ends after 295.37 s; it has not submitted its first guest job.
+The full regression sweep is not reached.
+
+The [budget audit and correction](CONTROL_FLOW_EXECUTION_BUDGET.md) selects
+4,000,000,000 compiler dispatches, removes the separate fixed service-test work
+allowance, and records terminal compile/link work and exhaustion cursors.
+The linker retains its independent 4,000,000,000 selection. All **141 native
+tests in 14 suites pass** after the correction, and native resource preflight
+is refreshed. No Rust build or guest execution was performed in delivery.
+Successful ABI-2 construction cost, ABI-2 runtime acceptance and the full Rust
+regression remain pending; resume with `--abi2-only`, then `--regressions-only`.
+
+## TC138 complete program passes — source-fixture/preflight correction, 2026-12-14
+
+[Diagnosis and verification](CONTROL_FLOW_PREFLIGHT_FIX.md). The supplied
+`test-output-aanka110-control-flow-frame-exit-fix.txt.zip` run passes 11 focused
+TC138 tests (2 ignored), 3 request, 13 loader and 23 publication checks. The
+updated compiler's fixed point closes: CC2_1 and CC2_2 both have code/backing
+637,312 and entry 438,288. The first Stage-3 guest case, the complete control-flow
+program, compiles, links and returns 42. The second case fails preprocessing with
+status 9 at physical offset 94; the test ends after 231.91 seconds.
+
+All 13 inline TC138 source members lacked terminal newlines. The same actual
+preprocessing engine reproduces those refusals natively; the standalone complete
+probe was already well formed. The correction adds newlines to the shared
+fixtures, extends native preflight through preprocessing and both compiler/linker
+paths, and verifies that removing the newlines still returns status 9 with no
+output. **141 native tests in 14 suites pass.** The short Rust preflight now
+preprocesses the exact source bundles and links the admitted modules before
+validating closed images. That expanded Rust check and the remaining guest,
+service and full library tests await laptop execution. Production C sources and
+resource selections are unchanged. No Rust was built or run in delivery.
+
+## TC138 fixed point closes — protected function-exit correction, 2026-12-14
+
+[Diagnosis and patch evidence](CONTROL_FLOW_FRAME_EXIT_FIX.md). The supplied
+`test-output-aanka110-control-flow-seal-probe-fix.txt.zip` run passes 11 focused
+TC138 tests (2 ignored), 3 request, 13 loader and 23 publication checks. It closes
+the exact self-hosting fixed point: CC2_1 and CC2_2 both have code/backing 630,496
+and entry 434,312. The first compiled application then fails with
+`Adapter(InvalidProtectedManifest)` before guest execution. ABI-2 service and
+full regressions were not reached.
+
+Native reproduction identifies branches to exclusive frame ends and trailing
+dispatch instructions after returns. Both compilers now emit a terminal epilogue
+before finalizing frame ranges. Admission rules are unchanged. Strict native
+frame checks fail on the supplied source and pass after correction; **141 tests
+in 14 suites pass**, including all shared guest sources in both compiler paths.
+Resource preflight checks all 175 producer frames and 40 application frames;
+the same configured resource limits suffice. The focused Rust preflight now
+validates all 14 guest fixtures with the actual protected constructors before
+the lengthy self-hosting stage. This new Rust check, the changed compilers' fixed
+point, guest/service execution and full regressions await the laptop run. Rust
+was not compiled or executed in delivery. Earlier entries below are historical.
+
+## TC138 branch probe — seal fixture correction, 2026-12-14
+
+[Follow-up diagnosis and verification](CONTROL_FLOW_BRANCH_FIX.md).
+The supplied run builds Rust, passes the probe's actual-ISA branch checks, and
+executes the linked probe without a fetch fault. It stops at `OutputNotSealed`:
+the new fixture called `seal(0)` and ignored the refusal. The correct target is
+the output virtual address, 73728. The corrected fixture returns the seal status.
+
+Production compiler sources and protection checks are unchanged. The new native
+fixture test verifies the exact emitted program's syscall registers, sentinel,
+and success/denial return paths. **141 native tests in 14 suites pass.** Rust
+execution of this correction, fixed-point closure, guest/service cases and the
+full library regression remain pending on the laptop. No new Kleis contract is
+needed for correcting the existing seal ABI in a test.
+
+
+## TC138 rebuilt laptop run — branch encoding correction, 2026-12-14
+
+[Diagnosis, verification and rerun](CONTROL_FLOW_BRANCH_FIX.md).
+The supplied rebuilt run passes 10 TC138, 3 request, 13 loader and 23 publication
+checks. Its Stage-3 fixed-point run then faults on the CC2_1 → CC2_2 edge after
+fetching at `0x5dc250`. The new control emitter encoded backward displacements
+with 20 bits; the actual ISA field is 22 bits. The native diagnostic interpreter
+had repeated the same mistake.
+
+Both C emitters and the native decoder are corrected, including the older
+short-circuit helper's range. Verification here: 140 native tests in 14 suites,
+65 gate-harness tests, and 56 positive / 56 disproved hostile short-circuit Kleis
+witnesses. New code-generation range checks inspect the full emitted compiler
+sources. The new focused Rust decode/execute test, fixed-point closure, protected
+guest cases and full regressions still require the laptop run. No resource
+budgets were increased.
+
+
+## TC138 first laptop run — loader fixture correction, 2026-12-14
+
+[Failure, adjacent header audit and rerun](CONTROL_FLOW_LOADER_FIX.md).
+The supplied transcript confirms 138 native and 14 watchdog checks, successful
+Rust compilation, 9 focused TC138 tests (2 guest tests ignored), and 3 request
+validator tests. The loader suite passed 12 tests and failed one: its expected
+header still ended with profile 3, while the loader correctly produced profile 4.
+The runner stopped before the full publication suite, fixed-point/guest stages
+and full Rust regression suite. None of those stages is recorded as passed.
+
+The correction changes that expectation to 4 and uses one shared current-profile
+definition for the request builder and validator. The builder had still placed
+profile 2 in publication plans; the loader's profile override concealed that
+inconsistency in the executable request. The override is removed, and a new
+focused test requires both the request and plan to carry profile 4 and 1,216 bytes.
+A native guest-compiler check still accepts profile 4 and rejects 0–3. The Rust
+correction and remaining acceptance stages have not been run in this environment.
+
+
+## TC138 implementation delivery — native checks passed, laptop runtime pending
+
+2026-12-14. [Implementation and commands](CONTROL_FLOW_RUNTIME.md),
+[native log](CONTROL_FLOW_NATIVE.log), [measured preflight](CONTROL_FLOW_RESOURCE_PREFLIGHT.json).
+Both guest compilers implement the grouped control flow/expressions. Policy
+transport, current request geometry, workspace retry ceilings and lexical local
+lifetime/initialization transitions are included. All 138 native tests in 14
+suites pass. Rust was not built or run here; actual fixed-point, protected guests,
+publication and full Rust regression acceptance remain pending on the laptop.
+Nano's existing audit measurements are unchanged.
+
+## TC138 — control flow and expressions: laptop formal acceptance, 2026-12-14
+
+[Contracts and implementation obligations](CONTROL_FLOW.md),
+[case manifest](CONTROL_FLOW_CASES.json), and [verification log](CONTROL_FLOW_KLEIS.log).
+The inspected baseline is main `c619a33cd300d0ad5f8407b94592b8598946f35b`.
+
+**Developer laptop confirmation:** the supplied run of
+`bash scripts/check-anka110-control-flow.sh` passes all 65 gate tests in
+**1.044 seconds**, all 261 positive witnesses and all 261 hostile disproofs.
+[Transcript identity and result excerpt](CONTROL_FLOW_LAPTOP_ACCEPTANCE.log).
+The successful formal run is separate from future compiler/guest acceptance.
+
+- Gate runner: **65 tests passed**, including exact selector registration and
+  fail-closed checks for every new pair.
+- Kleis: **261 positive witnesses passed; 261/261 hostile assertions explicitly
+  disproved**, in eight focused pairs.
+- Original delivery-environment Kleis 1.0.0 SHA-256:
+  `6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3`.
+- [A direct-match diagnostic](CONTROL_FLOW_KLEIS_NOTES.md) is retained separately.
+  Final acceptance contains no unknown results; the deliberately failing
+  diagnostic files are outside the selector/default sweep.
+
+Run `bash scripts/check-anka110-control-flow.sh`. This evidence is formal only:
+no C/Rust implementation change, Rust build, fixed-point rebuild or guest test
+was performed by that earlier formal packet. The later implementation delivery
+is recorded above. Nano's existing diagnostic measurements remain unchanged.
+
 ## TC137 — dedicated guest acceptance passed; reported regressions closed
 
 The dedicated laptop run passed guest preprocessing (5.83 s), complete Stage-3

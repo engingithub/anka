@@ -72,8 +72,9 @@ impl Kernel {
             (Some(bound),Some(selected)) if bound!=selected => return Err(
                 CompilerResourceError::ReplyBindings.into()),
             (Some(bound),_)=>bound,
-            (None,selected)=>selected.unwrap_or_else(WorkspaceDirectory::compiler),
+            (None,selected)=>match selected {Some(d)=>d,None=>WorkspaceDirectory::compiler_with_limit(self.fabric.compiler_run_config.workspace_bytes as u64).map_err(|_|CompilerResourceError::InvalidConfiguration)?},
         };
+        if directory.capacity_limit()>self.fabric.compiler_run_config.workspace_bytes as u64 {return Err(CompilerResourceError::CapacityBudgetDenied.into());}
         budget.bind_workspace(Some(directory))?;
         let workspace_bytes=directory.capacity();
         let request_bytes=STRUCTURES_REQUEST_BYTES as u64;
@@ -137,12 +138,14 @@ impl Kernel {
             {
                 let d=directory;
                 bytes[13*8..14*8].copy_from_slice(&request_bytes.to_le_bytes());
-                bytes[15*8..16*8].copy_from_slice(&3u64.to_le_bytes());
                 for (i,value) in self.fabric.structure_limits.compiler_words().into_iter().enumerate() {
                     bytes[(128+i)*8..(129+i)*8].copy_from_slice(&value.to_le_bytes());
                 }
                 for (i,value) in self.fabric.compiler_source_policy.words().into_iter().enumerate() {
                     bytes[(136+i)*8..(137+i)*8].copy_from_slice(&value.to_le_bytes());
+                }
+                for (i,value) in self.fabric.compiler_run_config.control_words().into_iter().enumerate() {
+                    bytes[(144+i)*8..(145+i)*8].copy_from_slice(&value.to_le_bytes());
                 }
                 bytes[768..1024].copy_from_slice(&d.bytes());
             }

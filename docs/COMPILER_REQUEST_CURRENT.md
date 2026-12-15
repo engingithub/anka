@@ -1,9 +1,10 @@
 # One current protected compiler request
 
-**TC137 format update, 2026-12-13:** the delivered request is now profile 3,
-1152 bytes, with the full source policy bound through loading and publication.
-ATY1 type evidence is version 2. [Current format and passed local acceptance](TYPES_INTEGERS_RUNTIME.md)
-supersede the profile-2 geometry described in the historical TC135 record below.
+**TC138 format update, 2026-12-14:** the delivered request is profile 4,
+1,216 bytes. Workspace-directory schema 2 carries a frozen byte ceiling;
+control budgets and the run-policy workspace ceiling occupy words 144–151.
+[Implementation, word layout and passed laptop acceptance](CONTROL_FLOW_RUNTIME.md)
+supersede earlier geometry. ATY1 type evidence remains version 2.
 
 
 Decision and correction: 2026-12-12, based on `Archive(20261212-220256).zip`.
@@ -17,16 +18,14 @@ Anka64 is being developed from the ground up. Obsolete internal compiler-request
 formats have no compatibility obligation. Update producers, consumers, formal
 contracts and fixtures together. Retain old-format bytes as rejection cases.
 
-The current protected ABI-2 compiler accepts only request profile 3:
-**1,152 bytes**, including the workspace directory, structures policy and TC137
-source/execution policy. Profiles 0, 1 and 2, unknown profiles, missing policy
-and inconsistent lengths are refused. The embedded workspace-directory schema
-remains version 1; it is independent of the request-profile version. See
-[TC137 resource selection](TYPES_INTEGERS_RUNTIME.md#resource-selection-through-the-complete-path).
-
-The correction and measurements below are the historical TC135 profile-2
-record. TC137 supersedes its wire geometry and source ceilings, while retaining
-the rule that only one current protected request format is accepted.
+The current protected ABI-2 compiler accepts only request profile 4:
+**1,216 bytes**, including the workspace directory, structures policy, TC137
+source policy and TC138 control/workspace policy. Profiles 0–3, unknown profiles,
+missing policy and inconsistent lengths are refused. The complete selected run
+policy and directory are bound through loading, retries, publication and receipt
+consumption. TC138 runtime acceptance passed; [the final record](CONTROL_FLOW_ACCEPTANCE.md)
+keeps the full sweep and focused regression closure distinct. Earlier TC135/TC137
+results below remain historical evidence for their own revisions.
 
 The native compiler's bootstrap stages remain construction mechanisms. This
 decision removes obsolete protected request formats, not the stages required
