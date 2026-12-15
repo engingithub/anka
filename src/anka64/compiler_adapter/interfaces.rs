@@ -7,7 +7,7 @@
 //! See DN-71 for the wire format and remaining integration acceptance.
 
 pub const TYPE_MAGIC: &[u8; 8] = b"ANKATY1\0";
-pub const TYPE_VERSION: u64 = 2;
+pub const TYPE_VERSION: u64 = 3;
 pub const HEADER_BYTES: usize = 40;
 pub const DECL_BYTES: usize = 112;
 pub const FIELD_BYTES: usize = 176;
@@ -31,7 +31,8 @@ pub struct TypeLimits {
 }
 
 /// One shared budget across parsing, resolution and revalidation. Exhaustion
-/// fails closed; no graph recursion, allocator or unbounded work queue is used.
+/// fails closed. Graph comparison uses an iterative queue, with each allocation
+/// and traversal charged to this budget.
 #[derive(Debug)]
 pub struct TypeWork { remaining: u64 }
 impl TypeWork {
@@ -60,6 +61,10 @@ fn identifier(b: &[u8]) -> bool {
         && b[..n].iter().all(|c| c.is_ascii_alphanumeric() || *c == b'_')
         && b[n..].iter().all(|&c| c == 0)
 }
+fn type_name(b: &[u8]) -> bool {
+    identifier(b) || (b.len()==64 && b[0]==b'@'
+        && b[1..8].iter().all(|c|c.is_ascii_hexdigit()) && b[8..].iter().all(|&c|c==0))
+}
 fn align(n: u64, a: u64) -> Result<u64, TypeError> {
     if a == 0 || !a.is_power_of_two() { return Err(TypeError::Layout); }
     n.checked_add(a - 1).map(|n| n & !(a - 1)).filter(|&n| n <= SIGNED_MAX)
@@ -70,6 +75,7 @@ fn align(n: u64, a: u64) -> Result<u64, TypeError> {
 struct Decl<'a> { raw: &'a [u8] }
 impl<'a> Decl<'a> {
     fn name(self) -> &'a [u8] { &self.raw[..64] }
+    fn kind(self) -> u64 { word(self.raw,104).unwrap() }
     fn complete(self) -> bool { word(self.raw, 64).unwrap() == 1 }
     fn size(self) -> u64 { word(self.raw, 72).unwrap() }
     fn alignment(self) -> u64 { word(self.raw, 80).unwrap() }
@@ -121,7 +127,7 @@ impl<'a> TypeEvidence<'a> {
         let r = Ref { raw };
         if !(1..=14).contains(&r.kind()) || r.depth() > 63 { return Err(TypeError::Type); }
         if r.kind() == 4 {
-            if !identifier(r.tag()) || self.find(r.tag(), work)?.is_none() { return Err(TypeError::Type); }
+            if !type_name(r.tag()) || self.find(r.tag(), work)?.is_none() { return Err(TypeError::Type); }
         } else if r.tag().iter().any(|&b| b != 0) { return Err(TypeError::Type); }
         let qualifiers=(word(raw,80)? as u128)|((word(raw,88)? as u128)<<64);
         let used=2*(r.depth()+1);
@@ -161,16 +167,20 @@ impl<'a> TypeEvidence<'a> {
         for i in 0..declarations {
             work.take(1)?;
             let d = this.decl_at(at)?;
-            if !identifier(d.name()) { return Err(TypeError::Name); }
+            if !type_name(d.name()) { return Err(TypeError::Name); }
             fields = fields.checked_add(d.count()).ok_or(TypeError::Limit)?;
             if fields > limits.fields { return Err(TypeError::Limit); }
             let complete = word(d.raw,64)?;
-            if complete > 1 || word(d.raw,104)? != 0 { return Err(TypeError::Type); }
-            if complete == 0 {
+            if complete > 1 || d.kind()>2 || (d.kind()==0)!=identifier(d.name()) {
+                return Err(TypeError::Type);
+            }
+            if d.kind()==2 && d.count()!=1 {return Err(TypeError::Type);}
+            if d.kind()==1 && !d.complete() {return Err(TypeError::Incomplete);}
+            if complete == 0 && d.kind()!=2 {
                 if d.size() != 0 || d.alignment() != 0 || d.count() != 0 || d.rank() != 0 {
                     return Err(TypeError::Incomplete);
                 }
-            } else if d.size() == 0 || d.size() > SIGNED_MAX || d.count() == 0
+            } else if (d.size() == 0 && (d.kind()!=2 || complete!=0)) || d.size() > SIGNED_MAX || d.count() == 0
                 || !d.alignment().is_power_of_two() || d.alignment() > 16
                 || d.rank() == 0 || d.rank() > declarations {
                 return Err(TypeError::Layout);
@@ -191,7 +201,7 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;
             let d = this.decl_at(at)?;
             at += d.raw.len();
-            if !d.complete() { continue; }
+            if !d.complete() && d.kind()!=2 { continue; }
             let (mut used, mut alignment, mut rank) = (0u64,1u64,1u64);
             for i in 0..d.count() {
                 work.take(1)?;
@@ -209,7 +219,11 @@ impl<'a> TypeEvidence<'a> {
                 rank = rank.max(child_rank.checked_add(1).ok_or(TypeError::Cycle)?);
                 let offset = word(f,160)?;
                 let count = word(f,168)?;
-                if count == 0 || offset != align(used,a)? { return Err(TypeError::Layout); }
+                if (count == 0 && (d.kind()!=2 || d.complete())) || offset != align(used,a)? {
+                    return Err(TypeError::Layout);
+                }
+                if d.kind()==2 && (offset!=0 || &f[..8]!=b"element\0" || f[8..64].iter().any(|&c|c!=0)
+                    || d.complete()!=(count!=0)) {return Err(TypeError::Layout);}
                 used = offset.checked_add(size.checked_mul(count).ok_or(TypeError::Layout)?)
                     .filter(|&n| n <= SIGNED_MAX).ok_or(TypeError::Layout)?;
                 alignment = alignment.max(a);
@@ -275,7 +289,57 @@ impl<'a> TypeEvidence<'a> {
         if index as u64>=self.functions || other_index as u64>=other.functions {
             return Err(TypeError::Signature);
         }
-        Ok(self.function(index as u64)[72..]==other.function(other_index as u64)[72..])
+        let a=self.function(index as u64);let b=other.function(other_index as u64);
+        if word(a,72)?!=word(b,72)? {return Ok(false);}
+        let mut queue=Vec::new();
+        for p in 0..=word(a,72)? as usize {
+            if !self.compare_ref(&a[80+p*REF_BYTES..80+(p+1)*REF_BYTES],other,
+                &b[80+p*REF_BYTES..80+(p+1)*REF_BYTES],&mut queue,work)? {return Ok(false);}
+        }
+        self.compare_graph(other,queue,work)
+    }
+
+    // Coinductive comparison of validated descriptor graphs. An edge is
+    // recorded before following it, so recursive pointer records terminate.
+    // Local anonymous IDs are only lookup keys; names never stand in for shape.
+    fn enqueue<'b>(&self,a:Decl<'a>,b:Decl<'b>,queue:&mut Vec<(Decl<'a>,Decl<'b>)>,
+        work:&mut TypeWork)->Result<(),TypeError> {
+        for (x,y) in queue.iter() {work.take(1)?;if x.raw.as_ptr()==a.raw.as_ptr() && y.raw.as_ptr()==b.raw.as_ptr(){return Ok(());}}
+        work.take(1)?;queue.try_reserve(1).map_err(|_|TypeError::Limit)?;queue.push((a,b));Ok(())
+    }
+    fn compare_ref<'b>(&self,a:&'a [u8],other:&TypeEvidence<'b>,b:&'b [u8],
+        queue:&mut Vec<(Decl<'a>,Decl<'b>)>,work:&mut TypeWork)->Result<bool,TypeError> {
+        work.take(1)?;
+        if a[..16]!=b[..16] || a[80..]!=b[80..] {return Ok(false);}
+        if word(a,0)?==4 {
+            let x=self.find(&a[16..80],work)?.ok_or(TypeError::Type)?;
+            let y=other.find(&b[16..80],work)?.ok_or(TypeError::Type)?;
+            self.enqueue(x,y,queue,work)?;
+        }
+        Ok(true)
+    }
+    fn same_record<'b>(&self,a:Decl<'a>,other:&TypeEvidence<'b>,b:Decl<'b>,
+        work:&mut TypeWork)->Result<bool,TypeError> {
+        let mut queue=Vec::new();self.enqueue(a,b,&mut queue,work)?;
+        self.compare_graph(other,queue,work)
+    }
+    fn compare_graph<'b>(&self,other:&TypeEvidence<'b>,mut queue:Vec<(Decl<'a>,Decl<'b>)>,
+        work:&mut TypeWork)->Result<bool,TypeError> {
+        let mut i=0;
+        while i<queue.len() {
+            work.take(1)?;let (a,b)=queue[i];i+=1;
+            if a.kind()!=b.kind() || (a.kind()==0 && a.name()!=b.name()) {return Ok(false);}
+            if a.kind()!=2 && (!a.complete() || !b.complete()) {continue;}
+            if a.count()!=b.count() || (a.complete() && b.complete()
+                && (a.size()!=b.size() || a.alignment()!=b.alignment())) {return Ok(false);}
+            for f in 0..a.count() {
+                work.take(1)?;let x=a.field(f);let y=b.field(f);
+                if x[..64]!=y[..64] || x[160..168]!=y[160..168]
+                    || (x[168..]!=y[168..] && (a.kind()!=2 || (a.complete() && b.complete()))) {return Ok(false);}
+                if !self.compare_ref(&x[64..160],other,&y[64..160],&mut queue,work)? {return Ok(false);}
+            }
+        }
+        Ok(true)
     }
 
     /// Object-size-dependent operations require a local complete declaration.
@@ -306,9 +370,9 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
                 for peer in &modules[..i] {
                     work.take(1)?;
                     if let Some(b) = peer.find(a.name(),work)? {
-                        if a.complete() && b.complete() {
+                        if a.kind()==0 && a.complete() && b.complete() {
                             work.take(a.count().max(b.count()))?;
-                            if a.raw != b.raw { return Err(TypeError::Conflict); }
+                            if !m.same_record(a,peer,b,work)? { return Err(TypeError::Conflict); }
                         }
                     }
                 }
@@ -328,7 +392,7 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
                         if found { return Err(TypeError::Duplicate); }
                         // Includes result type, argument count, full tag names
                         // and pointer depth. Local ordinals never cross this ABI.
-                        if a[72..] != b[72..] { return Err(TypeError::Signature); }
+                        if !m.same_function(f as usize,peer,g as usize,work)? { return Err(TypeError::Signature); }
                         found = true;
                     }
                 }
@@ -353,16 +417,19 @@ mod tests;
 
 
 /// Cross-check typed modules against every actual export/import in the link
-/// input set. Legacy primitive-only modules may participate; local ordinals
+/// input set. Current AOM v1 primitive modules may participate; local ordinals
 /// never substitute for the exact canonical references.
 pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) -> Result<(),TypeError> {
     if modules.iter().all(|m|m.interface.is_empty()) {return Ok(());}
-    let mut work=TypeWork::new(100_000_000);
+    let selected=crate::anka64::compiler_run_config::CompilerRunConfig::from_environment()
+        .map_err(|_|TypeError::Limit)?;
+    let mut work=TypeWork::new(selected.control_work as u64);
     let mut views=Vec::new();
     for m in modules {
         if m.interface.is_empty() {views.push(None);continue;}
         let view=TypeEvidence::parse(&m.interface,TypeLimits {bytes:m.interface.len() as u64,
-            declarations:4096,fields:4096,functions:4096},&mut work)?;
+            declarations:m.interface.len() as u64/DECL_BYTES as u64,
+            fields:m.interface.len() as u64/FIELD_BYTES as u64,functions:m.symbols.len() as u64},&mut work)?;
         view.check_symbols(&m.symbols,&mut work)?;views.push(Some(view));
     }
     for (i,m) in views.iter().enumerate() {
@@ -373,7 +440,7 @@ pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) 
                 for peer in views[..i].iter().flatten() {
                     if let Some(b)=peer.find(a.name(),&mut work)? {
                         work.take(a.count().max(b.count()))?;
-                        if a.complete() && b.complete() && a.raw!=b.raw {return Err(TypeError::Conflict);}
+                        if a.kind()==0 && a.complete() && b.complete() && !m.same_record(a,peer,b,&mut work)? {return Err(TypeError::Conflict);}
                     }
                 }
             }

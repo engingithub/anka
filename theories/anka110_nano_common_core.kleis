@@ -1,0 +1,29 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_types_core.kleis"
+import "anka110_guest_files_core.kleis"
+// Status labels are abstract; no errno numbers or new wire profile is allocated.
+data NAStatus = NAOK | NAEnd | NADenied | NAStale | NAInvalid | NAOverflow |
+    NAUnsupported | NABusy | NAIO | NAUncertain | NANoEntry
+// A registry observation, not a public integer descriptor or minting operation.
+data NARef = NARef(owner : BitVec(256), slot : BitVec64, epoch : BitVec64, live : Bool)
+define nar_owner(x : NARef) : BitVec(256) = match x { NARef(owner,slot,epoch,live) => owner }
+define nar_slot(x : NARef) : BitVec64 = match x { NARef(owner,slot,epoch,live) => slot }
+define nar_epoch(x : NARef) : BitVec64 = match x { NARef(owner,slot,epoch,live) => epoch }
+define nar_live(x : NARef) : Bool = match x { NARef(owner,slot,epoch,live) => live }
+
+define na_ref(r : NARef,owner : BitVec(256),slot : BitVec64,epoch : BitVec64,authentic : Bool) : Bool =
+    authentic ∧ nar_live(r) ∧ nar_owner(r)=owner ∧ owner≠cf_id(0) ∧
+    nar_slot(r)=slot ∧ nar_epoch(r)=epoch ∧ epoch≠cf_u(0)
+define na_carrier(e : GFEntry,a : FSActor,v : GFValue,session : BitVec64,right : BitVec64,authentic : Bool) : Bool =
+    gf_owned(e,a,v,authentic) ∧ gf_current(e,a,session,right)
+define na_room(used : BitVec64,extra : BitVec64,limit : BitVec64) : Bool =
+    bvule(used,limit) ∧ bvule(extra,bvsub(limit,used))
+define na_product(a : BitVec64,b : BitVec64,limit : BitVec64) : Bool =
+    if b=cf_u(0) then cf_yes() else bvule(a,bvudiv(limit,b))
+define na_min(a : BitVec64,b : BitVec64) : BitVec64 = if bvule(a,b) then a else b
+define na_error(s : GFStatus) : NAStatus = match s {
+    GFOK => NAOK | GFAuthority => NADenied | GFRange => NAInvalid |
+    GFBusy => NABusy | GFConflict => NAStale | GFCapacity => NAOverflow |
+    GFBackend => NAIO | GFUncertain => NAUncertain | GFCancelled => NAIO
+}
+define na_id() : NARef = NARef(cf_id(1),cf_u(2),cf_u(3),cf_yes())

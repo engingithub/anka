@@ -13,13 +13,14 @@ fn machine()->(Kernel,ProcessKey,Temp,Arc<AtomicBool>){
  let tmp=Temp::new();let profile=dr::Profile::parse(include_str!("../../../../config/directories.conf"),ordinary_file::snapshots::Profile::parse(include_str!("../../../../config/ordinary-file-snapshots.conf")).unwrap()).unwrap();
  let store=dr::Store::provision(&tmp.0,namespace(),profile).unwrap();let allowed=Arc::new(AtomicBool::new(true));
  let mut binding=Binding::new(store,dr::ALL,ordinary_file::READ|ordinary_file::WRITE,Box::new(Policy(allowed.clone())),Vec::new()).unwrap();
+ binding.adapters=AdapterProfile::parse(include_str!("../../../../config/nano-adapters.conf")).unwrap();
  let mut k=Kernel::new(Fabric::with_application_heap(0x1000000).unwrap());k.enable_heap_service(0x100000).unwrap();
  let domain=k.fabric.create_domain();let agent=AgentId(k.next_agent);k.next_agent=k.next_agent.checked_add(1).unwrap();k.fabric.register_agent(agent,AgentKind::Cpu(CoreId(0)),domain);
  let mut core=Anka64Core::new(agent,domain);core.enable_protected_context().unwrap();let key=k.spawn(core);let account=k.compiler_heap_account(key).unwrap();let owner=k.processes[key.slot].core.heap_owner().unwrap();
  let actor=dr::Actor{caller:ordinary_file::Caller{owner:key.slot as u64+1,incarnation:key.generation as u64+1},executor:owner.context,execution:key.generation as u64+1};
  let cap=binding.store.root(dr::ALL,actor,&mut binding.evidence).unwrap();let pointer=k.fabric.scoped_pointers.issue_opaque(owner).unwrap();
  let storage=k.fabric.scoped_pointers.reserve_host_storage(account,65536,k.fabric.scoped_pointers.revision()).unwrap();
- k.guest_directories=Some(Service{owner,actor,binding,slots:vec![Slot{pointer,resource:Resource::Scope(cap)}],root:pointer,buffer:vec![0;4096],storage,reply:Reply::empty(),staged:None,target:None,expected:None,cursor:None,uncertain:None,file_uncertain:None});
+ k.guest_directories=Some(Service{owner,actor,binding,slots:vec![Slot::new(pointer,Resource::Scope(Arc::new(cap)))],root:pointer,buffer:vec![0;4096],storage,reply:Reply::empty(),staged:None,target:None,expected:None,staged_path:None,adapter_work:100000,uncertain:None,file_uncertain:None});
  (k,key,tmp,allowed)
 }
 fn trap(k:&mut Kernel,key:ProcessKey,n:u64,op:u64,h:Option<ScopedPointer>,b:Option<ScopedPointer>,count:u64) {
@@ -131,3 +132,5 @@ impl dr::Evidence for DenyDisclosure{
     assert_eq!(call(&mut k,key,27,7,Some(scope),None,0),3);assert_eq!(k.guest_directories.as_ref().unwrap().reply.effect,1);
     call(&mut k,key,27,3,Some(file),None,0);let reader=reference(&mut k,key,2,Some(scope)).unwrap();assert_eq!(call(&mut k,key,27,4,Some(reader),Some(b),16),3);
 }
+
+mod adapters;

@@ -1,0 +1,187 @@
+// TC139 directory_streams: 37 hostile negations; no axioms.
+import "anka110_nano_directory_streams_core.kleis"
+
+// one entry advances cursor
+example "TC139 directory_streams 001" {
+    assert(¬(nad_cursor(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=cf_u(1)))
+}
+
+// successful entry is borrowable
+example "TC139 directory_streams 002" {
+    assert(¬(na_view(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(na_id(),cf_u(5)))))
+}
+
+// next read invalidates prior view
+example "TC139 directory_streams 003" {
+    assert(¬(¬na_view(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(na_id(),cf_u(4)))))
+}
+
+// wrong stream view refused
+example "TC139 directory_streams 004" {
+    assert(¬(¬na_view(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(NARef(cf_id(1),cf_u(7),cf_u(3),cf_yes()),cf_u(5)))))
+}
+
+// stale namespace
+example "TC139 directory_streams 005" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(9),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAStale))
+}
+
+// revoked
+example "TC139 directory_streams 006" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_no()))=NADenied))
+}
+
+// name needs terminator
+example "TC139 directory_streams 007" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(129),cf_u(129),cf_yes()))=NAOverflow))
+}
+
+// cursor must progress
+example "TC139 directory_streams 008" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(0),cf_u(4),cf_u(129),cf_yes()))=NAOverflow))
+}
+
+// backend denial
+example "TC139 directory_streams 009" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NADenied,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NADenied))
+}
+
+// backend busy
+example "TC139 directory_streams 010" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NABusy,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NABusy))
+}
+
+// EOF
+example "TC139 directory_streams 011" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NAEnd,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAEnd))
+}
+
+// maximum name fits terminator
+example "TC139 directory_streams 012" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(128),cf_u(129),cf_yes()))=NAOK))
+}
+
+// error not end
+example "TC139 directory_streams 013" {
+    assert(¬(nad_status(na_dir_read(na_dir(),cf_u(8),NAIO,cf_u(1),cf_u(4),cf_u(129),cf_yes()))≠NAEnd))
+}
+
+// EOF leaves errno unchanged
+example "TC139 directory_streams 014" {
+    assert(¬(nad_err(na_dir_read(NADir(na_id(),cf_u(8),cf_u(0),cf_u(4),cf_yes(),NAOK,NAIO),cf_u(8),NAEnd,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAIO))
+}
+
+// EOF invalidates old borrow
+example "TC139 directory_streams 015" {
+    assert(¬(¬na_view(na_dir_read(na_dir(),cf_u(8),NAEnd,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(na_id(),cf_u(4)))))
+}
+
+// rewind selects current revision
+example "TC139 directory_streams 016" {
+    assert(¬(nad_revision(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_yes()))=cf_u(9)))
+}
+
+// rewind resets cursor
+example "TC139 directory_streams 017" {
+    assert(¬(nad_cursor(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_yes()))=cf_u(0)))
+}
+
+// rewind invalidates borrow
+example "TC139 directory_streams 018" {
+    assert(¬(¬na_view(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_yes()),NAView(na_id(),cf_u(4)))))
+}
+
+// rewind cannot refresh revoked authority
+example "TC139 directory_streams 019" {
+    assert(¬(nad_status(na_dir_rewind(na_dir(),cf_u(9),cf_no(),cf_yes()))=NADenied))
+}
+
+// no resource-free rewind
+example "TC139 directory_streams 020" {
+    assert(¬(nad_status(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_no()))=NADenied))
+}
+
+// close invalidates carrier
+example "TC139 directory_streams 021" {
+    assert(¬(¬nar_live(nad_ref(na_dir_close(na_dir(),cf_yes())))))
+}
+
+// close invalidates returned pointer
+example "TC139 directory_streams 022" {
+    assert(¬(¬na_view(na_dir_close(na_dir(),cf_yes()),NAView(na_id(),cf_u(4)))))
+}
+
+// foreign close preserves owner
+example "TC139 directory_streams 023" {
+    assert(¬(na_dir_close(na_dir(),cf_no())=na_dir()))
+}
+
+// double close idempotent cleanup
+example "TC139 directory_streams 024" {
+    assert(¬(let closed = na_dir_close(na_dir(),cf_yes()) in na_dir_close(closed,cf_yes())=closed))
+}
+
+// closed stream refuses read
+example "TC139 directory_streams 025" {
+    assert(¬(nad_status(na_dir_read(na_dir_close(na_dir(),cf_yes()),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NADenied))
+}
+
+// borrow generation cannot wrap
+example "TC139 directory_streams 026" {
+    assert(¬(nad_status(na_dir_read(NADir(na_id(),cf_u(8),cf_u(0),cf_max(),cf_yes(),NAOK,NAOK),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAOverflow))
+}
+
+// universal close removes views
+example "TC139 directory_streams 027" {
+    assert(¬(∀ d : NADir . ¬na_view(na_dir_close(d,cf_yes()),NAView(nad_ref(d),nad_borrow(d)))))
+}
+
+// DR132 actual entry advances the adapter cursor
+example "TC139 directory_streams 028" {
+    assert(¬(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_yes()) in nad_cursor(shared_result_1)=cf_u(1))))
+}
+
+// DR132 actual entry produces valid borrowed result
+example "TC139 directory_streams 029" {
+    assert(¬(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_yes()) in na_view(shared_result_1,NAView(na_id(),cf_u(5))))))
+}
+
+// DR132 binding cannot be assumed
+example "TC139 directory_streams 030" {
+    assert(¬(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_no()) in nad_status(shared_result_1)=NADenied)))
+}
+
+// DR132 denied page never becomes EOF
+example "TC139 directory_streams 031" {
+    assert(¬(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,GFScalar(cf_u(500)),shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_yes()) in nad_status(shared_result_1)=NADenied)))
+}
+
+// another stream cursor cannot be substituted
+example "TC139 directory_streams 032" {
+    assert(¬(∀ fixture : GFEntry . fixture=d_cap() → (let shared_d_child_cap = d_child_cap() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,DRPage(cf_yes(),cf_yes(),d_literal_119(),DRCursor(shared_d_child_cap,cf_u(4),cf_u(12),cf_u(1)),cf_no()),cf_u(1),cf_u(129),cf_yes()) in nad_status(shared_result_0)=NADenied)))
+}
+
+// wrong session page refused
+example "TC139 directory_streams 033" {
+    assert(¬(∀ fixture : GFEntry . fixture=d_cap() → (let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,DRPage(cf_yes(),cf_yes(),d_literal_119(),DRCursor(fixture,cf_u(4),cf_u(13),cf_u(1)),cf_no()),cf_u(1),cf_u(129),cf_yes()) in nad_status(shared_result_0)=NADenied)))
+}
+
+// read of another stream preserves borrowed view
+example "TC139 directory_streams 034" {
+    assert(¬((let shared_na_backend_dir = na_backend_dir() in na_view(nad_second(na_read_first(NADirs(shared_na_backend_dir,na_dir()))),NAView(na_id(),cf_u(4))))))
+}
+
+// separate cursor state survives a read
+example "TC139 directory_streams 035" {
+    assert(¬((∀ a : NADir . ∀ b : NADir . nad_second(na_read_first(NADirs(a,b)))=b)))
+}
+
+// EOF adopts backend end cursor
+example "TC139 directory_streams 036" {
+    assert(¬(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(2)),shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(NADir(na_id(),cf_u(4),cf_u(2),cf_u(4),cf_no(),NAEnd,NAOK),DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(2)),shared_result_0,cf_u(0),cf_u(129),cf_yes()) in nad_cursor(shared_result_1)=cf_u(3))))
+}
+
+// repeated EOF remains EOF
+example "TC139 directory_streams 037" {
+    assert(¬(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(3)),shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(NADir(na_id(),cf_u(4),cf_u(3),cf_u(4),cf_no(),NAEnd,NAOK),DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(3)),shared_result_0,cf_u(0),cf_u(129),cf_yes()) in nad_status(shared_result_1)=NAEnd)))
+}

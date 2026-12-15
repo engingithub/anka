@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "baseline_archive": "Archive(20261215-160324).zip",
+  "baseline_archive_sha256": "71426242131e6004dd0243b75d4a51c16be0a4c4f11069db80315dd71c17beb7",
+  "supplied_laptop_tail": "Pasted markdown(2).md",
+  "supplied_laptop_tail_sha256": "892fcba317c4639c66ac6272e0d5e9a49d90717b787ca1dd379aa26f01c2ef63",
+  "observed_failure": {
+    "test": "p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address",
+    "location": "src/anka64/userspace_rebuild/subscript_tests.rs:78",
+    "source": "int main(){int a[2][2];return 0;}",
+    "expected_by_old_test": "compiler rejection",
+    "observed": "accepted; output 1000 bytes",
+    "seconds": 471.87
+  },
+  "change_scope": "shared Rust test fixture and native fixture audit only; production code and configuration unchanged",
+  "native_verification": {
+    "suites": 19,
+    "tests_passed": 262,
+    "tests_failed": 0,
+    "shared_negative_case_counts": {
+      "subscript": 9,
+      "unary_minus": 10,
+      "comparison": 18,
+      "division_remainder": 17
+    },
+    "later_inline_p107_rejection_cases": 11,
+    "complete_gate_log_sha256": "e2452b57c2f835b951a4320924272cb02666570263dd154c7c70f08a945d35ec"
+  },
+  "corrected_rust_guest_validation": "Not run here; --p107-only laptop continuation required",
+  "current_code_and_policy_sha256": {
+    "src/anka64/userspace_rebuild/subscript_tests.rs": "921b681e30055b65b52116e1b7314daecf4d1c2425bc424800cc759cb43b414d",
+    "scripts/test_anka110_subscript.py": "575e52280c1ea286e633e86857025c8f943b4581246e143d93a05265a64f733a",
+    "userspace/system/compiler/ankacc2_stage3.c": "9a0ff1a43aaaa2bb2659fd526a4238acec80582e003236f12a66c3a14f2bb585",
+    "userspace/system/compiler/ankacc2_abi2.c": "dce3335269288b371f7a3b4a5d3bfab74e79fb2becde74a04bd90d3670ae2e0b",
+    "src/anka64/userspace_rebuild.rs": "fc23cf7932f66479de2c9b33bd067b83b97a500b9a18f2424e041a82663059fe",
+    "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+    "scripts/check-anka110-nano-adapters-runtime.sh": "c1c4fe0d0622d43ceec7a80a6775529fcc835cfe0c4ded3cf50f18542d2e8d16"
+  }
+}

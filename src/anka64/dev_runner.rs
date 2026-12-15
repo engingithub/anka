@@ -225,6 +225,11 @@ pub(crate) fn run_c_application_with_directories(registry:&DevelopmentArtifactRe
     binding:super::os::guest_directories::Binding)->Result<DevelopmentRunReport,DevelopmentRunError>{
     let authority=authority.ok_or(DevelopmentRunError::DeveloperExecutionAuthorityRequired)?;
     let config=DevelopmentRunConfig::from_environment().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
+    run_accounted_c_application_with_directories(registry,authority,fabric,placement,config,binding)
+}
+pub(crate) fn run_accounted_c_application_with_directories(registry:&DevelopmentArtifactRegistry,
+    authority:&DeveloperExecutionAuthority,fabric:&mut Fabric,placement:&mut PhysicalPlacementManager,
+    config:DevelopmentRunConfig,binding:super::os::guest_directories::Binding)->Result<DevelopmentRunReport,DevelopmentRunError>{
     let prepared=prepare_run(registry,authority,fabric,placement,"rebuilt-application",config)?;
     execute_prepared_run_gated(fabric,placement,prepared,config,None,true,true,None,None,None,Some(FilesystemBinding::Directory(binding)))
 }

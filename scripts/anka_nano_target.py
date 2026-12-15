@@ -20,7 +20,8 @@ def load_profile(path):
         raise ValueError('explicit configuration audit predefines required')
     allowed = {'HAVE_STDLIB_H': 'userspace/include/stdlib.h',
                'HAVE_STRING_H': 'userspace/include/string.h',
-               'HAVE_STRINGS_H': 'userspace/include/strings.h'}
+               'HAVE_STRINGS_H': 'userspace/include/strings.h',
+               'HAVE_DIRENT_H': 'userspace/include/dirent.h'}
     if p['available_header_defines'] != allowed:
         raise ValueError('available headers changed; inspect the new implementation first')
     for file in allowed.values():

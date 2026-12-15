@@ -123,7 +123,8 @@ class StringCompilerChecks(unittest.TestCase):
             e,app=self.compile(src,profile);self.assertEqual(e,0)
             for modules in ([app,lib],[lib,app]):
                 status,_,size,linked=self.entry.link(modules);self.assertEqual(status,0)
-                _,lits=manifest(linked[:size],linked[size:]);self.assertEqual([x[1] for x in lits],[b'aabc\0'])
+                _,lits=manifest(linked[:size],linked[size:]);self.assertEqual([x[1] for x in lits],
+                    [b'aabc\0',struct.pack('<6Q',135,32,1,0,32,0)+b'\0'])
         self.ok('int f(char *a,char *b,char *c,char *d){return a[0]+b[0]+c[0]+d[0];}'
                 'int main(){return f("a","b","c","d");}')
 

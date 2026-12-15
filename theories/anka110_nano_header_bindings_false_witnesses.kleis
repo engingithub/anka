@@ -1,0 +1,97 @@
+// TC139 header_bindings: 19 hostile negations; no axioms.
+import "anka110_nano_header_bindings_core.kleis"
+
+// exact authorized dirent header binding
+example "TC139 header_bindings 001" {
+    assert(¬(na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// requester substitution
+example "TC139 header_bindings 002" {
+    assert(¬(¬na_header(PPHeaderRequest(cf_id(9),cf_id(2),cf_u(1),cf_id(3),cf_u(4)),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// quoted vs angle delimiter
+example "TC139 header_bindings 003" {
+    assert(¬(¬na_header(PPHeaderRequest(cf_id(1),cf_id(2),cf_u(0),cf_id(3),cf_u(4)),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// stale bundle generation
+example "TC139 header_bindings 004" {
+    assert(¬(¬na_header(PPHeaderRequest(cf_id(1),cf_id(2),cf_u(1),cf_id(3),cf_u(5)),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// wrong member
+example "TC139 header_bindings 005" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(6),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// duplicate matches
+example "TC139 header_bindings 006" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(2),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// missing match
+example "TC139 header_bindings 007" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(0),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// writable header
+example "TC139 header_bindings 008" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_no(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// ungranted header
+example "TC139 header_bindings 009" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_no(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// host include fallback
+example "TC139 header_bindings 010" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_yes(),cf_id(7),cf_id(7),cf_yes(),cf_yes())))
+}
+
+// ABI mismatch
+example "TC139 header_bindings 011" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(8),cf_yes(),cf_yes())))
+}
+
+// unverified signatures
+example "TC139 header_bindings 012" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_no(),cf_yes())))
+}
+
+// source policy mismatch
+example "TC139 header_bindings 013" {
+    assert(¬(¬na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_no())))
+}
+
+// implemented accepted API may advertise
+example "TC139 header_bindings 014" {
+    assert(¬(na_available(cf_u(3),cf_u(7),cf_u(15),cf_yes(),cf_yes())))
+}
+
+// declarations alone do not claim support
+example "TC139 header_bindings 015" {
+    assert(¬(¬na_available(cf_u(3),cf_u(7),cf_u(15),cf_yes(),cf_no())))
+}
+
+// stub missing semantics cannot claim support
+example "TC139 header_bindings 016" {
+    assert(¬(¬na_available(cf_u(3),cf_u(1),cf_u(15),cf_yes(),cf_yes())))
+}
+
+// unknown feature bit rejected
+example "TC139 header_bindings 017" {
+    assert(¬(¬na_available(cf_u(16),cf_u(31),cf_u(15),cf_yes(),cf_yes())))
+}
+
+// unverified declarations cannot claim support
+example "TC139 header_bindings 018" {
+    assert(¬(¬na_available(cf_u(3),cf_u(7),cf_u(15),cf_no(),cf_yes())))
+}
+
+// availability preserves all required bits
+example "TC139 header_bindings 019" {
+    assert(¬(∀ a : BitVec64 . ∀ b : BitVec64 . na_available(a,b,cf_max(),cf_yes(),cf_yes()) → bvand(a,bvnot(b))=cf_u(0)))
+}

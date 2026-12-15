@@ -657,3 +657,41 @@ fn tc138_control_flow_real_service() {
         finish_service_test_realm(s,"TC138 control flow");
     }
 }
+
+#[test]
+#[ignore="TC139 actual ABI-2 producer, public type graph and delegated directory execution"]
+fn tc139_nano_adapters_real_service(){
+    use crate::anka64::userspace_rebuild::nano_adapters_tests as adapters;
+    fn module(s:&mut RebuildService,source:&[u8],exec:&DeveloperExecutionAuthority,auth:&RebuildPublicationAuthority)->u64{
+        let handle=s.submit(&adapters::bundle(source),0x40000,s.kernel.fabric.compiler_run_config.compile_dispatches as u64,exec,auth).unwrap();
+        loop{if let Some(epoch)=s.poll(handle,exec,auth).unwrap(){return epoch}}
+    }
+    let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
+    let lineage=cc2_fixed_point::witness_cc2_fixed_point(Some(&exec),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
+        include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
+    // Each independent test program gets a fresh service realm. Its compile,
+    // publication and execution retain one selected budget without retries.
+    for (label,source,want) in adapters::CASES{
+        eprintln!("TC139 ABI-2: {label}: compile/link/run");let mut s=RebuildService::new(&lineage,&exec).unwrap();
+        let epoch=module(&mut s,source,&exec,&auth);let linked=s.link(&[epoch],&exec,&auth).unwrap();
+        let retained=s.kernel.fabric.scoped_pointers.total_reserved_bytes();let ns=adapters::Namespace::new();
+        assert_eq!(&s.run_with_directories(linked,&exec,ns.binding(),|b|{assert!(b.is_empty());Ok(())}).unwrap(),want,"{label}");
+        assert_eq!(s.kernel.fabric.scoped_pointers.total_reserved_bytes(),retained);
+        assert!(s.kernel.linked_compiler_receipt(linked).is_ok());finish_service_test_realm(s,label);
+    }
+    for (label,tail) in adapters::BORROW_CASES{
+        eprintln!("TC139 ABI-2: {label}: compile/link/run");let mut s=RebuildService::new(&lineage,&exec).unwrap();
+        let epoch=module(&mut s,&adapters::borrow_source(tail),&exec,&auth);let linked=s.link(&[epoch],&exec,&auth).unwrap();
+        let ns=adapters::Namespace::new();assert_eq!(s.run_with_directories(linked,&exec,ns.binding(),|_|Ok(())).unwrap(),ProcessResult::ProtectionFault,"{label}");
+        finish_service_test_realm(s,label);
+    }
+    let mut s=RebuildService::new(&lineage,&exec).unwrap();
+    let provider=module(&mut s,adapters::PROVIDER,&exec,&auth);let caller=module(&mut s,adapters::CALLER,&exec,&auth);
+    for order in [[provider,caller],[caller,provider]]{
+        let linked=s.link(&order,&exec,&auth).unwrap();
+        assert_eq!(s.run(linked,&exec,|b|{assert!(b.is_empty());Ok(())}).unwrap(),ProcessResult::Exited(42));
+    }
+    finish_service_test_realm(s,"TC139 public record graph");
+}

@@ -1,0 +1,1322 @@
+{
+  "contract": "TC139",
+  "status": "formal contracts; runtime implementation separate",
+  "pairs": {
+    "paths": [
+      {
+        "name": "TC139 paths 001",
+        "obligation": "ordinary byte component",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(97),cf_u(128)))=cf_u(3)"
+      },
+      {
+        "name": "TC139 paths 002",
+        "obligation": "reject invalid component byte 0",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(0),cf_u(128)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 paths 003",
+        "obligation": "reject invalid component byte 47",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(47),cf_u(128)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 paths 004",
+        "obligation": "reject invalid component byte 256",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(256),cf_u(128)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 paths 005",
+        "obligation": "preserve uninterpreted name byte 92",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(92),cf_u(128)))=cf_u(3)"
+      },
+      {
+        "name": "TC139 paths 006",
+        "obligation": "preserve uninterpreted name byte 196",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(196),cf_u(128)))=cf_u(3)"
+      },
+      {
+        "name": "TC139 paths 007",
+        "obligation": "preserve uninterpreted name byte 176",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(176),cf_u(128)))=cf_u(3)"
+      },
+      {
+        "name": "TC139 paths 008",
+        "obligation": "preserve uninterpreted name byte 255",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(255),cf_u(128)))=cf_u(3)"
+      },
+      {
+        "name": "TC139 paths 009",
+        "obligation": "self component",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(46),cf_u(128)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 paths 010",
+        "obligation": "parent component",
+        "assertion": "na_component(NAComponent(cf_u(2),cf_yes(),cf_no()))=cf_u(2)"
+      },
+      {
+        "name": "TC139 paths 011",
+        "obligation": "three dots ordinary name",
+        "assertion": "na_component(NAComponent(cf_u(3),cf_yes(),cf_no()))=cf_u(3)"
+      },
+      {
+        "name": "TC139 paths 012",
+        "obligation": "selected name bound",
+        "assertion": "na_component(na_byte(NAComponent(cf_u(128),cf_no(),cf_no()),cf_u(97),cf_u(128)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 paths 013",
+        "obligation": "authorized child step",
+        "assertion": "naw_current(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(2)"
+      },
+      {
+        "name": "TC139 paths 014",
+        "obligation": "root parent stays inside delegation",
+        "assertion": "naw_current(na_walk(na_root(),cf_u(2),cf_u(999),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 paths 015",
+        "obligation": "dot does not require a new grant",
+        "assertion": "naw_current(na_walk(na_root(),cf_u(1),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_no(),cf_u(4),cf_u(10)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 paths 016",
+        "obligation": "revoked",
+        "assertion": "naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_no(),cf_yes(),cf_u(4),cf_u(10)))=NADenied"
+      },
+      {
+        "name": "TC139 paths 017",
+        "obligation": "unverified child",
+        "assertion": "naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_no(),cf_u(4),cf_u(10)))=NAInvalid"
+      },
+      {
+        "name": "TC139 paths 018",
+        "obligation": "reparented child",
+        "assertion": "naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(9),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=NAInvalid"
+      },
+      {
+        "name": "TC139 paths 019",
+        "obligation": "concurrent mutation",
+        "assertion": "naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(9),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=NAStale"
+      },
+      {
+        "name": "TC139 paths 020",
+        "obligation": "depth budget",
+        "assertion": "naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(0),cf_u(10)))=NAOverflow"
+      },
+      {
+        "name": "TC139 paths 021",
+        "obligation": "work budget",
+        "assertion": "naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(0)))=NAOverflow"
+      },
+      {
+        "name": "TC139 paths 022",
+        "obligation": "failure preserves current directory",
+        "assertion": "naw_current(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(9),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 paths 023",
+        "obligation": "attempt work stays charged",
+        "assertion": "naw_work(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(9),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 paths 024",
+        "obligation": "same-root cwd required",
+        "assertion": "\u00acna_start(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no())"
+      },
+      {
+        "name": "TC139 paths 025",
+        "obligation": "no ambient lookup",
+        "assertion": "\u00acna_start(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 paths 026",
+        "obligation": "absolute delegated root",
+        "assertion": "na_start(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no())"
+      },
+      {
+        "name": "TC139 paths 027",
+        "obligation": "trailing slash refuses file",
+        "assertion": "\u00acna_trailing_separator(cf_no(),cf_yes())"
+      },
+      {
+        "name": "TC139 paths 028",
+        "obligation": "trailing slash permits directory",
+        "assertion": "na_trailing_separator(cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 paths 029",
+        "obligation": "universal refusal keeps identity",
+        "assertion": "\u2200 s : NAWalk . \u2200 k : BitVec64 . naw_current(na_walk(s,k,cf_u(2),cf_u(1),cf_u(8),cf_no(),cf_yes(),cf_u(10),cf_u(20)))=naw_current(s)"
+      },
+      {
+        "name": "TC139 paths 030",
+        "obligation": "reuse DR132 exact delegated child edge",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_d_child_value = d_child_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,shared_d_child_value,d_literal_53(),cf_yes()) in shared_result_0)"
+      },
+      {
+        "name": "TC139 paths 031",
+        "obligation": "DR132 edge drives a bounded child step",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_d_child_value = d_child_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,shared_d_child_value,d_literal_53(),cf_yes()) in let shared_result_1 = na_walk(NAWalk(cf_u(1),cf_u(1),cf_u(0),cf_u(4),cf_u(0),NAOK),cf_u(3),cf_u(3),cf_u(1),ds_revision(fixture),cf_yes(),shared_result_0,cf_u(64),cf_u(1000)) in naw_current(shared_result_1)=cf_u(3))"
+      },
+      {
+        "name": "TC139 paths 032",
+        "obligation": "scalar bits cannot replace the child carrier",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,GFScalar(cf_u(501)),d_literal_53(),cf_yes()) in \u00acshared_result_0)"
+      },
+      {
+        "name": "TC139 paths 033",
+        "obligation": "child pointer authenticity is required",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_d_child_value = d_child_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,shared_d_child_value,d_literal_53(),cf_no()) in \u00acshared_result_0)"
+      },
+      {
+        "name": "TC139 paths 034",
+        "obligation": "GF130 authentic current carrier is reused",
+        "assertion": "\u2200 fixture : GFEntry . fixture=d_cap() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in na_carrier(fixture,shared_d_actor,shared_d_value,cf_u(12),cf_u(1),cf_yes()))"
+      },
+      {
+        "name": "TC139 paths 035",
+        "obligation": "GF130 session revocation remains effective",
+        "assertion": "\u2200 fixture : GFEntry . fixture=d_cap() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in \u00acna_carrier(fixture,shared_d_actor,shared_d_value,cf_u(13),cf_u(1),cf_yes()))"
+      },
+      {
+        "name": "TC139 paths 036",
+        "obligation": "entry metadata cannot substitute directory identity for a file",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in \u00acna_file_edge(fixture,d_literal_119(),d_cap(),shared_d_actor,shared_d_value,cf_u(1),cf_yes()))"
+      }
+    ],
+    "directory_streams": [
+      {
+        "name": "TC139 directory_streams 001",
+        "obligation": "one entry advances cursor",
+        "assertion": "nad_cursor(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=cf_u(1)"
+      },
+      {
+        "name": "TC139 directory_streams 002",
+        "obligation": "successful entry is borrowable",
+        "assertion": "na_view(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(na_id(),cf_u(5)))"
+      },
+      {
+        "name": "TC139 directory_streams 003",
+        "obligation": "next read invalidates prior view",
+        "assertion": "\u00acna_view(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(na_id(),cf_u(4)))"
+      },
+      {
+        "name": "TC139 directory_streams 004",
+        "obligation": "wrong stream view refused",
+        "assertion": "\u00acna_view(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(NARef(cf_id(1),cf_u(7),cf_u(3),cf_yes()),cf_u(5)))"
+      },
+      {
+        "name": "TC139 directory_streams 005",
+        "obligation": "stale namespace",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(9),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAStale"
+      },
+      {
+        "name": "TC139 directory_streams 006",
+        "obligation": "revoked",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_no()))=NADenied"
+      },
+      {
+        "name": "TC139 directory_streams 007",
+        "obligation": "name needs terminator",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(129),cf_u(129),cf_yes()))=NAOverflow"
+      },
+      {
+        "name": "TC139 directory_streams 008",
+        "obligation": "cursor must progress",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(0),cf_u(4),cf_u(129),cf_yes()))=NAOverflow"
+      },
+      {
+        "name": "TC139 directory_streams 009",
+        "obligation": "backend denial",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NADenied,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NADenied"
+      },
+      {
+        "name": "TC139 directory_streams 010",
+        "obligation": "backend busy",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NABusy,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NABusy"
+      },
+      {
+        "name": "TC139 directory_streams 011",
+        "obligation": "EOF",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NAEnd,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAEnd"
+      },
+      {
+        "name": "TC139 directory_streams 012",
+        "obligation": "maximum name fits terminator",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NAOK,cf_u(1),cf_u(128),cf_u(129),cf_yes()))=NAOK"
+      },
+      {
+        "name": "TC139 directory_streams 013",
+        "obligation": "error not end",
+        "assertion": "nad_status(na_dir_read(na_dir(),cf_u(8),NAIO,cf_u(1),cf_u(4),cf_u(129),cf_yes()))\u2260NAEnd"
+      },
+      {
+        "name": "TC139 directory_streams 014",
+        "obligation": "EOF leaves errno unchanged",
+        "assertion": "nad_err(na_dir_read(NADir(na_id(),cf_u(8),cf_u(0),cf_u(4),cf_yes(),NAOK,NAIO),cf_u(8),NAEnd,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAIO"
+      },
+      {
+        "name": "TC139 directory_streams 015",
+        "obligation": "EOF invalidates old borrow",
+        "assertion": "\u00acna_view(na_dir_read(na_dir(),cf_u(8),NAEnd,cf_u(1),cf_u(4),cf_u(129),cf_yes()),NAView(na_id(),cf_u(4)))"
+      },
+      {
+        "name": "TC139 directory_streams 016",
+        "obligation": "rewind selects current revision",
+        "assertion": "nad_revision(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_yes()))=cf_u(9)"
+      },
+      {
+        "name": "TC139 directory_streams 017",
+        "obligation": "rewind resets cursor",
+        "assertion": "nad_cursor(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_yes()))=cf_u(0)"
+      },
+      {
+        "name": "TC139 directory_streams 018",
+        "obligation": "rewind invalidates borrow",
+        "assertion": "\u00acna_view(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_yes()),NAView(na_id(),cf_u(4)))"
+      },
+      {
+        "name": "TC139 directory_streams 019",
+        "obligation": "rewind cannot refresh revoked authority",
+        "assertion": "nad_status(na_dir_rewind(na_dir(),cf_u(9),cf_no(),cf_yes()))=NADenied"
+      },
+      {
+        "name": "TC139 directory_streams 020",
+        "obligation": "no resource-free rewind",
+        "assertion": "nad_status(na_dir_rewind(na_dir(),cf_u(9),cf_yes(),cf_no()))=NADenied"
+      },
+      {
+        "name": "TC139 directory_streams 021",
+        "obligation": "close invalidates carrier",
+        "assertion": "\u00acnar_live(nad_ref(na_dir_close(na_dir(),cf_yes())))"
+      },
+      {
+        "name": "TC139 directory_streams 022",
+        "obligation": "close invalidates returned pointer",
+        "assertion": "\u00acna_view(na_dir_close(na_dir(),cf_yes()),NAView(na_id(),cf_u(4)))"
+      },
+      {
+        "name": "TC139 directory_streams 023",
+        "obligation": "foreign close preserves owner",
+        "assertion": "na_dir_close(na_dir(),cf_no())=na_dir()"
+      },
+      {
+        "name": "TC139 directory_streams 024",
+        "obligation": "double close idempotent cleanup",
+        "assertion": "let closed = na_dir_close(na_dir(),cf_yes()) in na_dir_close(closed,cf_yes())=closed"
+      },
+      {
+        "name": "TC139 directory_streams 025",
+        "obligation": "closed stream refuses read",
+        "assertion": "nad_status(na_dir_read(na_dir_close(na_dir(),cf_yes()),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NADenied"
+      },
+      {
+        "name": "TC139 directory_streams 026",
+        "obligation": "borrow generation cannot wrap",
+        "assertion": "nad_status(na_dir_read(NADir(na_id(),cf_u(8),cf_u(0),cf_max(),cf_yes(),NAOK,NAOK),cf_u(8),NAOK,cf_u(1),cf_u(4),cf_u(129),cf_yes()))=NAOverflow"
+      },
+      {
+        "name": "TC139 directory_streams 027",
+        "obligation": "universal close removes views",
+        "assertion": "\u2200 d : NADir . \u00acna_view(na_dir_close(d,cf_yes()),NAView(nad_ref(d),nad_borrow(d)))"
+      },
+      {
+        "name": "TC139 directory_streams 028",
+        "obligation": "DR132 actual entry advances the adapter cursor",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_yes()) in nad_cursor(shared_result_1)=cf_u(1))"
+      },
+      {
+        "name": "TC139 directory_streams 029",
+        "obligation": "DR132 actual entry produces valid borrowed result",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_yes()) in na_view(shared_result_1,NAView(na_id(),cf_u(5))))"
+      },
+      {
+        "name": "TC139 directory_streams 030",
+        "obligation": "DR132 binding cannot be assumed",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_no()) in nad_status(shared_result_1)=NADenied)"
+      },
+      {
+        "name": "TC139 directory_streams 031",
+        "obligation": "DR132 denied page never becomes EOF",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_buffer = d_buffer() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,GFScalar(cf_u(500)),shared_d_literal_118,shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,shared_result_0,cf_u(1),cf_u(129),cf_yes()) in nad_status(shared_result_1)=NADenied)"
+      },
+      {
+        "name": "TC139 directory_streams 032",
+        "obligation": "another stream cursor cannot be substituted",
+        "assertion": "\u2200 fixture : GFEntry . fixture=d_cap() \u2192 (let shared_d_child_cap = d_child_cap() in let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,DRPage(cf_yes(),cf_yes(),d_literal_119(),DRCursor(shared_d_child_cap,cf_u(4),cf_u(12),cf_u(1)),cf_no()),cf_u(1),cf_u(129),cf_yes()) in nad_status(shared_result_0)=NADenied)"
+      },
+      {
+        "name": "TC139 directory_streams 033",
+        "obligation": "wrong session page refused",
+        "assertion": "\u2200 fixture : GFEntry . fixture=d_cap() \u2192 (let shared_d_literal_118 = d_literal_118() in let shared_na_backend_dir = na_backend_dir() in let shared_result_0 = na_dir_page(shared_na_backend_dir,shared_d_literal_118,DRPage(cf_yes(),cf_yes(),d_literal_119(),DRCursor(fixture,cf_u(4),cf_u(13),cf_u(1)),cf_no()),cf_u(1),cf_u(129),cf_yes()) in nad_status(shared_result_0)=NADenied)"
+      },
+      {
+        "name": "TC139 directory_streams 034",
+        "obligation": "read of another stream preserves borrowed view",
+        "assertion": "(let shared_na_backend_dir = na_backend_dir() in na_view(nad_second(na_read_first(NADirs(shared_na_backend_dir,na_dir()))),NAView(na_id(),cf_u(4))))"
+      },
+      {
+        "name": "TC139 directory_streams 035",
+        "obligation": "separate cursor state survives a read",
+        "assertion": "(\u2200 a : NADir . \u2200 b : NADir . nad_second(na_read_first(NADirs(a,b)))=b)"
+      },
+      {
+        "name": "TC139 directory_streams 036",
+        "obligation": "EOF adopts backend end cursor",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(2)),shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(NADir(na_id(),cf_u(4),cf_u(2),cf_u(4),cf_no(),NAEnd,NAOK),DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(2)),shared_result_0,cf_u(0),cf_u(129),cf_yes()) in nad_cursor(shared_result_1)=cf_u(3))"
+      },
+      {
+        "name": "TC139 directory_streams 037",
+        "obligation": "repeated EOF remains EOF",
+        "assertion": "\u2200 fixture : DRState . fixture=d_full() \u2192 (let shared_d_actor = d_actor() in let shared_d_value = d_value() in let shared_d_buffer = d_buffer() in let shared_result_0 = dr_page(fixture,d_cap(),shared_d_actor,shared_d_value,DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(3)),shared_d_buffer,cf_u(1),cf_yes(),cf_yes()) in let shared_result_1 = na_dir_page(NADir(na_id(),cf_u(4),cf_u(3),cf_u(4),cf_no(),NAEnd,NAOK),DRCursor(d_cap(),cf_u(4),cf_u(12),cf_u(3)),shared_result_0,cf_u(0),cf_u(129),cf_yes()) in nad_status(shared_result_1)=NAEnd)"
+      }
+    ],
+    "file_streams": [
+      {
+        "name": "TC139 file_streams 001",
+        "obligation": "read byte count",
+        "assertion": "nat_items(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(8)"
+      },
+      {
+        "name": "TC139 file_streams 002",
+        "obligation": "element count is not bytes",
+        "assertion": "nat_items(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(2)"
+      },
+      {
+        "name": "TC139 file_streams 003",
+        "obligation": "partial final element not counted",
+        "assertion": "nat_items(na_transfer(NAFile(na_id(),cf_u(10),cf_u(20),cf_u(0),cf_u(6),cf_u(0),cf_u(0),cf_no(),cf_no()),cf_u(4),cf_u(2),cf_u(6),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 file_streams 004",
+        "obligation": "position advances by actual bytes",
+        "assertion": "naf_position(nat_file(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(6),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(6)"
+      },
+      {
+        "name": "TC139 file_streams 005",
+        "obligation": "zero size touches no backend",
+        "assertion": "nat_file(na_transfer(na_file(),cf_u(0),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_no(),cf_no(),cf_u(1024)))=na_file()"
+      },
+      {
+        "name": "TC139 file_streams 006",
+        "obligation": "zero count touches no backend",
+        "assertion": "nat_items(na_transfer(na_file(),cf_u(1),cf_u(0),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 file_streams 007",
+        "obligation": "wrapped product",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(18446744073709551615),cf_u(2),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 008",
+        "obligation": "wrong object",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(11),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 009",
+        "obligation": "wrong snapshot",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(21),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 010",
+        "obligation": "revocation",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_no(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 011",
+        "obligation": "pointer-kind bytes",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_no(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 012",
+        "obligation": "overreported count",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(9),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 013",
+        "obligation": "selected transfer bound",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(7)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 014",
+        "obligation": "missing request",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(0),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 015",
+        "obligation": "short EOF set",
+        "assertion": "naf_eof(nat_file(na_transfer(NAFile(na_id(),cf_u(10),cf_u(20),cf_u(100),cf_u(100),cf_u(0),cf_u(0),cf_no(),cf_no()),cf_u(1),cf_u(8),cf_u(0),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))"
+      },
+      {
+        "name": "TC139 file_streams 016",
+        "obligation": "backend error is not EOF",
+        "assertion": "\u00acnaf_eof(nat_file(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(0),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))"
+      },
+      {
+        "name": "TC139 file_streams 017",
+        "obligation": "backend error indicator set",
+        "assertion": "naf_error(nat_file(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(0),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))"
+      },
+      {
+        "name": "TC139 file_streams 018",
+        "obligation": "uncertain request retained",
+        "assertion": "naf_pending(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 019",
+        "obligation": "uncertain write not credited",
+        "assertion": "nat_items(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 file_streams 020",
+        "obligation": "clearerr cannot authorize retry",
+        "assertion": "naf_pending(na_clearerr(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 021",
+        "obligation": "unresolved request refuses another transfer",
+        "assertion": "nat_status(na_transfer(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 022",
+        "obligation": "unverified observation retains lane",
+        "assertion": "naf_pending(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_no(),cf_yes())))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 023",
+        "obligation": "matching observed outcome clears lane",
+        "assertion": "naf_pending(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_yes())))=cf_u(0)"
+      },
+      {
+        "name": "TC139 file_streams 024",
+        "obligation": "seek within snapshot",
+        "assertion": "naf_position(nat_file(na_seek(na_file(),cf_u(42),cf_yes())))=cf_u(42)"
+      },
+      {
+        "name": "TC139 file_streams 025",
+        "obligation": "seek past snapshot explicitly refuses",
+        "assertion": "nat_status(na_seek(na_file(),cf_u(101),cf_yes()))=NAInvalid"
+      },
+      {
+        "name": "TC139 file_streams 026",
+        "obligation": "seek revoked refuses",
+        "assertion": "nat_file(na_seek(na_file(),cf_u(1),cf_no()))=na_file()"
+      },
+      {
+        "name": "TC139 file_streams 027",
+        "obligation": "write mode requires truncation capability",
+        "assertion": "\u00acna_open_mode(NAWrite,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())"
+      },
+      {
+        "name": "TC139 file_streams 028",
+        "obligation": "append requires atomic end placement",
+        "assertion": "\u00acna_open_mode(NAAppend,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "TC139 file_streams 029",
+        "obligation": "read existing authorized",
+        "assertion": "na_open_mode(NARead,cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no(),cf_no())"
+      },
+      {
+        "name": "TC139 file_streams 030",
+        "obligation": "missing read does not create",
+        "assertion": "\u00acna_open_mode(NARead,cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 file_streams 031",
+        "obligation": "clearerr preserves position and unresolved request",
+        "assertion": "\u2200 f : NAFile . naf_position(na_clearerr(f))=naf_position(f) \u2227 naf_pending(na_clearerr(f))=naf_pending(f)"
+      },
+      {
+        "name": "TC139 file_streams 032",
+        "obligation": "write commits new snapshot",
+        "assertion": "naf_version(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 033",
+        "obligation": "patch does not truncate old tail",
+        "assertion": "naf_length(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(100)"
+      },
+      {
+        "name": "TC139 file_streams 034",
+        "obligation": "write position exact",
+        "assertion": "naf_position(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(8)"
+      },
+      {
+        "name": "TC139 file_streams 035",
+        "obligation": "unverified write outcome blocks retry",
+        "assertion": "naf_pending(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 036",
+        "obligation": "write rejects pointer-cell source",
+        "assertion": "nat_status(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_no(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 037",
+        "obligation": "write budget honored",
+        "assertion": "nat_status(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(7)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 038",
+        "obligation": "zero write is adapter no-op",
+        "assertion": "nat_file(na_write(na_file(),cf_u(0),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=na_file()"
+      },
+      {
+        "name": "TC139 file_streams 039",
+        "obligation": "wrong request receipt uncertain",
+        "assertion": "nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(31),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(100),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAUncertain"
+      },
+      {
+        "name": "TC139 file_streams 040",
+        "obligation": "wrong old version receipt uncertain",
+        "assertion": "nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(19),cf_u(0),cf_u(8),cf_u(30),cf_u(100),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAUncertain"
+      },
+      {
+        "name": "TC139 file_streams 041",
+        "obligation": "invalid new length not accepted",
+        "assertion": "nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(8),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAUncertain"
+      },
+      {
+        "name": "TC139 file_streams 042",
+        "obligation": "read cannot exceed snapshot extent",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(101),cf_u(101),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied"
+      },
+      {
+        "name": "TC139 file_streams 043",
+        "obligation": "full requested read does not set EOF",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NAInvalid"
+      },
+      {
+        "name": "TC139 file_streams 044",
+        "obligation": "EOF status requires EOF evidence",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(0),NAEnd,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NAInvalid"
+      },
+      {
+        "name": "TC139 file_streams 045",
+        "obligation": "prefix before read error still counts complete items",
+        "assertion": "nat_items(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(6),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 file_streams 046",
+        "obligation": "read error preserves actual consumed byte count",
+        "assertion": "naf_position(nat_file(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(6),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(6)"
+      },
+      {
+        "name": "TC139 file_streams 047",
+        "obligation": "uncertain mutation retains exact requested bytes",
+        "assertion": "naf_pending_bytes(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(8)"
+      },
+      {
+        "name": "TC139 file_streams 048",
+        "obligation": "clearerr preserves retained write size",
+        "assertion": "naf_pending_bytes(na_clearerr(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))))=cf_u(8)"
+      },
+      {
+        "name": "TC139 file_streams 049",
+        "obligation": "settled mutation advances version",
+        "assertion": "naf_version(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_yes())))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 050",
+        "obligation": "settled mutation advances position",
+        "assertion": "naf_position(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_yes())))=cf_u(8)"
+      },
+      {
+        "name": "TC139 file_streams 051",
+        "obligation": "settlement rejects substituted byte count",
+        "assertion": "naf_pending(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(7),cf_u(30),cf_u(100),GFCommitted,GFOK),cf_yes(),cf_yes())))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 052",
+        "obligation": "denied observation retains request",
+        "assertion": "nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_no()))=nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))"
+      },
+      {
+        "name": "TC139 file_streams 053",
+        "obligation": "verified no-effect conflict can release lane",
+        "assertion": "nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(20),cf_u(100),GFNoEffect,GFConflict),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAStale"
+      },
+      {
+        "name": "TC139 file_streams 054",
+        "obligation": "committed malformed length retains pending request",
+        "assertion": "naf_pending(nat_file(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(8),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)"
+      },
+      {
+        "name": "TC139 file_streams 055",
+        "obligation": "fwrite returns elements instead of bytes",
+        "assertion": "nat_items(na_element_write(na_file(),cf_u(4),cf_u(2),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(2)"
+      },
+      {
+        "name": "TC139 file_streams 056",
+        "obligation": "fwrite size product cannot wrap",
+        "assertion": "nat_status(na_element_write(na_file(),cf_max(),cf_u(2),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_max()))=NAOverflow"
+      },
+      {
+        "name": "TC139 file_streams 057",
+        "obligation": "fwrite zero size performs no mutation",
+        "assertion": "nat_file(na_element_write(na_file(),cf_u(0),cf_max(),cf_u(30),na_write_receipt(),cf_no(),cf_no(),cf_no(),cf_u(1)))=na_file()"
+      },
+      {
+        "name": "TC139 file_streams 058",
+        "obligation": "EOF cannot truncate a pinned snapshot",
+        "assertion": "nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(6),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NAInvalid"
+      }
+    ],
+    "metadata": [
+      {
+        "name": "TC139 metadata 001",
+        "obligation": "exact current metadata",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStat(na_info())"
+      },
+      {
+        "name": "TC139 metadata 002",
+        "obligation": "foreign namespace",
+        "assertion": "na_stat(na_info(),cf_u(2),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)"
+      },
+      {
+        "name": "TC139 metadata 003",
+        "obligation": "substituted object",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(11),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)"
+      },
+      {
+        "name": "TC139 metadata 004",
+        "obligation": "reused identity",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(3),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)"
+      },
+      {
+        "name": "TC139 metadata 005",
+        "obligation": "namespace contention",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(9),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)"
+      },
+      {
+        "name": "TC139 metadata 006",
+        "obligation": "revoked lookup",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_no(),cf_yes())=NAStatError(NADenied)"
+      },
+      {
+        "name": "TC139 metadata 007",
+        "obligation": "stale snapshot",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_no())=NAStatError(NAStale)"
+      },
+      {
+        "name": "TC139 metadata 008",
+        "obligation": "absent permission/time fields",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(31),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAUnsupported)"
+      },
+      {
+        "name": "TC139 metadata 009",
+        "obligation": "missing backend implementation",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(7),cf_yes(),cf_yes())=NAStatError(NAUnsupported)"
+      },
+      {
+        "name": "TC139 metadata 010",
+        "obligation": "length overflow not narrowed",
+        "assertion": "na_stat(NAInfo(cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(20),cf_u(9223372036854775808),cf_no(),cf_u(15)),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAOverflow)"
+      },
+      {
+        "name": "TC139 metadata 011",
+        "obligation": "inode number creates no authority",
+        "assertion": "\u00acna_stat_authority(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes()))"
+      },
+      {
+        "name": "TC139 metadata 012",
+        "obligation": "any metadata result has no authority",
+        "assertion": "\u2200 s : NAStat . \u00acna_stat_authority(s)"
+      },
+      {
+        "name": "TC139 metadata 013",
+        "obligation": "optional metadata subset allowed",
+        "assertion": "na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(3),cf_u(15),cf_yes(),cf_yes())=NAStat(na_info())"
+      },
+      {
+        "name": "TC139 metadata 014",
+        "obligation": "no-replace into absent entry",
+        "assertion": "na_rename_supported(cf_no(),cf_no(),cf_no())"
+      },
+      {
+        "name": "TC139 metadata 015",
+        "obligation": "replacement unavailable cannot be faked",
+        "assertion": "\u00acna_rename_supported(cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "TC139 metadata 016",
+        "obligation": "destination collision refuses no-replace",
+        "assertion": "\u00acna_rename_supported(cf_yes(),cf_no(),cf_yes())"
+      },
+      {
+        "name": "TC139 metadata 017",
+        "obligation": "actual atomic replacement required",
+        "assertion": "na_rename_supported(cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 metadata 018",
+        "obligation": "unverified refresh refused",
+        "assertion": "\u00acna_metadata_refresh(na_info(),na_info(),cf_no())"
+      },
+      {
+        "name": "TC139 metadata 019",
+        "obligation": "verified same identity refresh",
+        "assertion": "na_metadata_refresh(na_info(),na_info(),cf_yes())"
+      }
+    ],
+    "declarators": [
+      {
+        "name": "TC139 declarators 001",
+        "obligation": "int is current Anka width",
+        "assertion": "na_sizeof(na_scalar(TDInt))=cf_u(8)"
+      },
+      {
+        "name": "TC139 declarators 002",
+        "obligation": "pointer retains protected pair size",
+        "assertion": "na_sizeof(na_pointer(TDInteger(TDChar)))=cf_u(16)"
+      },
+      {
+        "name": "TC139 declarators 003",
+        "obligation": "row size",
+        "assertion": "na_sizeof(na_row())=cf_u(24)"
+      },
+      {
+        "name": "TC139 declarators 004",
+        "obligation": "nested array size",
+        "assertion": "na_sizeof(na_matrix())=cf_u(48)"
+      },
+      {
+        "name": "TC139 declarators 005",
+        "obligation": "nested type preserves dimensions",
+        "assertion": "nadc_type(na_matrix())=TDArray(TDArray(TDInteger(TDInt),cf_u(3)),cf_u(2))"
+      },
+      {
+        "name": "TC139 declarators 006",
+        "obligation": "alias is not pointer",
+        "assertion": "nadc_type(na_type_alias(na_row()))=TDArray(TDInteger(TDInt),cf_u(3))"
+      },
+      {
+        "name": "TC139 declarators 007",
+        "obligation": "array of pointer differs from pointer to array",
+        "assertion": "TDArray(TDPointer(TDInteger(TDInt)),cf_u(3))\u2260TDPointer(TDArray(TDInteger(TDInt),cf_u(3)))"
+      },
+      {
+        "name": "TC139 declarators 008",
+        "obligation": "outer decay retains row stride",
+        "assertion": "na_decay(nadc_type(na_matrix()))=TDPointer(TDArray(TDInteger(TDInt),cf_u(3)))"
+      },
+      {
+        "name": "TC139 declarators 009",
+        "obligation": "array parameter adjusts one level",
+        "assertion": "na_parameter(nadc_type(na_matrix()))=TDPointer(TDArray(TDInteger(TDInt),cf_u(3)))"
+      },
+      {
+        "name": "TC139 declarators 010",
+        "obligation": "qualified typedef array adjusts pointee",
+        "assertion": "na_parameter(TDQualified(nadc_type(na_row()),cf_u(1)))=TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))"
+      },
+      {
+        "name": "TC139 declarators 011",
+        "obligation": "top-level pointer qualifier discarded in function type",
+        "assertion": "na_parameter(TDQualified(TDPointer(TDInteger(TDInt)),cf_u(1)))=TDPointer(TDInteger(TDInt))"
+      },
+      {
+        "name": "TC139 declarators 012",
+        "obligation": "pointee qualifier retained",
+        "assertion": "na_parameter(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))))=TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))"
+      },
+      {
+        "name": "TC139 declarators 013",
+        "obligation": "array qualifier rewrite",
+        "assertion": "na_qual_array(TDInteger(TDChar),cf_u(129),cf_u(1))=TDArray(TDQualified(TDInteger(TDChar),cf_u(1)),cf_u(129))"
+      },
+      {
+        "name": "TC139 declarators 014",
+        "obligation": "sizeof does not decay",
+        "assertion": "na_sizeof(na_matrix())\u2260cf_u(16)"
+      },
+      {
+        "name": "TC139 declarators 015",
+        "obligation": "zero bound object rejected",
+        "assertion": "\u00acnadc_valid(na_array(na_scalar(TDInt),cf_u(0),cf_u(4096),cf_u(32)))"
+      },
+      {
+        "name": "TC139 declarators 016",
+        "obligation": "size exact selected boundary",
+        "assertion": "nadc_valid(na_array(na_scalar(TDInt),cf_u(512),cf_u(4096),cf_u(32)))"
+      },
+      {
+        "name": "TC139 declarators 017",
+        "obligation": "size one over selected boundary",
+        "assertion": "\u00acnadc_valid(na_array(na_scalar(TDInt),cf_u(513),cf_u(4096),cf_u(32)))"
+      },
+      {
+        "name": "TC139 declarators 018",
+        "obligation": "larger profile permits same declaration",
+        "assertion": "nadc_valid(na_array(na_scalar(TDInt),cf_u(513),cf_u(8192),cf_u(32)))"
+      },
+      {
+        "name": "TC139 declarators 019",
+        "obligation": "multiply cannot wrap",
+        "assertion": "\u00acnadc_valid(na_array(na_scalar(TDInt),cf_max(),cf_max(),cf_u(32)))"
+      },
+      {
+        "name": "TC139 declarators 020",
+        "obligation": "depth independent from object size",
+        "assertion": "\u00acnadc_valid(na_array(na_row(),cf_u(2),cf_u(4096),cf_u(1)))"
+      },
+      {
+        "name": "TC139 declarators 021",
+        "obligation": "larger selected depth",
+        "assertion": "nadc_valid(na_array(na_row(),cf_u(2),cf_u(4096),cf_u(2)))"
+      },
+      {
+        "name": "TC139 declarators 022",
+        "obligation": "void array rejected",
+        "assertion": "\u00acnadc_valid(na_array(NAType(TDVoid,cf_u(1),cf_u(1),cf_u(0),cf_yes()),cf_u(3),cf_u(100),cf_u(10)))"
+      },
+      {
+        "name": "TC139 declarators 023",
+        "obligation": "incomplete object array rejected",
+        "assertion": "\u00acnadc_valid(na_array(NAType(TDStruct(cf_id(1)),cf_u(0),cf_u(1),cf_u(0),cf_no()),cf_u(3),cf_u(100),cf_u(10)))"
+      },
+      {
+        "name": "TC139 declarators 024",
+        "obligation": "unknown bound declaration allowed",
+        "assertion": "na_array_declaration(cf_yes(),cf_u(0),cf_no(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "TC139 declarators 025",
+        "obligation": "unknown bound definition needs completion",
+        "assertion": "\u00acna_array_declaration(cf_yes(),cf_u(0),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "TC139 declarators 026",
+        "obligation": "VLA not silently accepted as fixed array",
+        "assertion": "\u00acna_array_declaration(cf_yes(),cf_u(3),cf_yes(),cf_no(),cf_no())"
+      },
+      {
+        "name": "TC139 declarators 027",
+        "obligation": "known bounds must agree",
+        "assertion": "\u00acna_array_compatible(TDInteger(TDInt),cf_u(3),TDInteger(TDInt),cf_u(4))"
+      },
+      {
+        "name": "TC139 declarators 028",
+        "obligation": "compatible omitted bound",
+        "assertion": "na_array_compatible(TDInteger(TDInt),cf_u(0),TDInteger(TDInt),cf_u(4))"
+      },
+      {
+        "name": "TC139 declarators 029",
+        "obligation": "element types must agree",
+        "assertion": "\u00acna_array_compatible(TDInteger(TDInt),cf_u(0),TDInteger(TDUInt),cf_u(4))"
+      },
+      {
+        "name": "TC139 declarators 030",
+        "obligation": "initializer completes omitted bound",
+        "assertion": "na_array_completion(cf_u(0),cf_u(4),cf_yes())"
+      },
+      {
+        "name": "TC139 declarators 031",
+        "obligation": "unverified initializer cannot complete",
+        "assertion": "\u00acna_array_completion(cf_u(0),cf_u(4),cf_no())"
+      },
+      {
+        "name": "TC139 declarators 032",
+        "obligation": "alias preserves all selected geometry",
+        "assertion": "\u2200 t : NAType . na_type_alias(t)=t"
+      }
+    ],
+    "type_identity": [
+      {
+        "name": "TC139 type_identity 001",
+        "obligation": "anonymous records across units compare structure",
+        "assertion": "na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 002",
+        "obligation": "same-unit distinct anonymous declarations remain distinct",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(1),cf_u(2),cf_id(0)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 003",
+        "obligation": "typedef alias retains declaration identity",
+        "assertion": "na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(1),cf_u(1),cf_id(0)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 004",
+        "obligation": "same tag across units",
+        "assertion": "na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(7)),na_record(cf_id(2),cf_u(1),cf_id(7)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 005",
+        "obligation": "different tags incompatible",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(7)),na_record(cf_id(2),cf_u(1),cf_id(8)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 006",
+        "obligation": "tagged and anonymous incompatible",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(7)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 007",
+        "obligation": "unverified descriptors rejected",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_no())"
+      },
+      {
+        "name": "TC139 type_identity 008",
+        "obligation": "missing unit identity rejected",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(0),cf_u(1),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 009",
+        "obligation": "missing declaration identity rejected",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(0),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 010",
+        "obligation": "same-size integer signedness differs",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDUInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(8)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 011",
+        "obligation": "member spelling differs",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(3),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(8)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 012",
+        "obligation": "array bound differs",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(128)),cf_u(8)),cf_u(144),cf_u(8)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 013",
+        "obligation": "layout differs",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(16)),cf_u(152),cf_u(8)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 014",
+        "obligation": "alignment differs",
+        "assertion": "\u00acna_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(16)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 015",
+        "obligation": "opaque pointer transport permitted",
+        "assertion": "na_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGPointerTransport)"
+      },
+      {
+        "name": "TC139 type_identity 016",
+        "obligation": "incomplete record refuses SGObject",
+        "assertion": "\u00acna_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGObject)"
+      },
+      {
+        "name": "TC139 type_identity 017",
+        "obligation": "incomplete record refuses SGSizeof",
+        "assertion": "\u00acna_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGSizeof)"
+      },
+      {
+        "name": "TC139 type_identity 018",
+        "obligation": "incomplete record refuses SGMember",
+        "assertion": "\u00acna_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGMember)"
+      },
+      {
+        "name": "TC139 type_identity 019",
+        "obligation": "incomplete record refuses SGStride",
+        "assertion": "\u00acna_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGStride)"
+      },
+      {
+        "name": "TC139 type_identity 020",
+        "obligation": "complete record object permitted",
+        "assertion": "na_record_use(na_record(cf_id(1),cf_u(1),cf_id(0)),SGObject)"
+      },
+      {
+        "name": "TC139 type_identity 021",
+        "obligation": "cross-unit incomplete type may agree",
+        "assertion": "na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 022",
+        "obligation": "opaque bridge does not hide complete mismatch",
+        "assertion": "\u00acna_record_three(na_record(cf_id(1),cf_u(1),cf_id(0)), NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)), na_record(cf_id(3),cf_u(1),cf_id(1)),cf_yes())"
+      },
+      {
+        "name": "TC139 type_identity 023",
+        "obligation": "compatibility is symmetric for verified records",
+        "assertion": "\u2200 a : NARecord . \u2200 b : NARecord . na_record_compatible(a,b,cf_yes())=na_record_compatible(b,a,cf_yes())"
+      }
+    ],
+    "adapter_resources": [
+      {
+        "name": "TC139 adapter_resources 001",
+        "obligation": "valid selected profile",
+        "assertion": "na_limits(na_policy())"
+      },
+      {
+        "name": "TC139 adapter_resources 002",
+        "obligation": "one handle charged",
+        "assertion": "nau_handles(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(1)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 adapter_resources 003",
+        "obligation": "buffer charged",
+        "assertion": "nau_retained(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(1)))=cf_u(256)"
+      },
+      {
+        "name": "TC139 adapter_resources 004",
+        "obligation": "work charged",
+        "assertion": "nau_work(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(1)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 adapter_resources 005",
+        "obligation": "exact handle limit",
+        "assertion": "\u00acnau_failed(na_reserve(na_usage(),na_policy(),cf_u(64),cf_u(256),cf_u(1)))"
+      },
+      {
+        "name": "TC139 adapter_resources 006",
+        "obligation": "one past handle limit",
+        "assertion": "nau_failed(na_reserve(na_usage(),na_policy(),cf_u(65),cf_u(256),cf_u(1)))"
+      },
+      {
+        "name": "TC139 adapter_resources 007",
+        "obligation": "larger selected profile supports more streams",
+        "assertion": "\u00acnau_failed(na_reserve(na_usage(),NALimits(cf_u(128),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128)),cf_u(65),cf_u(256),cf_u(1)))"
+      },
+      {
+        "name": "TC139 adapter_resources 008",
+        "obligation": "exact retained byte limit",
+        "assertion": "\u00acnau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65536),cf_u(1)))"
+      },
+      {
+        "name": "TC139 adapter_resources 009",
+        "obligation": "one past retained byte limit",
+        "assertion": "nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))"
+      },
+      {
+        "name": "TC139 adapter_resources 010",
+        "obligation": "failed reservation spends work",
+        "assertion": "nau_work(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))=cf_u(1)"
+      },
+      {
+        "name": "TC139 adapter_resources 011",
+        "obligation": "failed reservation leaks no handles",
+        "assertion": "nau_handles(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 adapter_resources 012",
+        "obligation": "failed reservation leaks no bytes",
+        "assertion": "nau_retained(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))=cf_u(0)"
+      },
+      {
+        "name": "TC139 adapter_resources 013",
+        "obligation": "work independent of free space",
+        "assertion": "nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(100001)))"
+      },
+      {
+        "name": "TC139 adapter_resources 014",
+        "obligation": "work cannot wrap",
+        "assertion": "nau_failed(na_reserve(NAUsage(cf_u(0),cf_u(0),cf_max(),cf_no()),na_policy(),cf_u(1),cf_u(256),cf_u(1)))"
+      },
+      {
+        "name": "TC139 adapter_resources 015",
+        "obligation": "name limit cannot enlarge wire field",
+        "assertion": "\u00acna_limits(NALimits(cf_u(64),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(129),cf_u(128)))"
+      },
+      {
+        "name": "TC139 adapter_resources 016",
+        "obligation": "name needs NUL byte reservation",
+        "assertion": "\u00acna_limits(NALimits(cf_u(64),cf_u(128),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128)))"
+      },
+      {
+        "name": "TC139 adapter_resources 017",
+        "obligation": "close keeps pinned reservation",
+        "assertion": "naa_charged(na_close_allocation(NAAllocation(cf_yes(),cf_yes(),cf_u(1),cf_u(256))))"
+      },
+      {
+        "name": "TC139 adapter_resources 018",
+        "obligation": "pinned allocation cannot reclaim",
+        "assertion": "na_reclaim_allocation(na_close_allocation(NAAllocation(cf_yes(),cf_yes(),cf_u(1),cf_u(256))),cf_yes(),cf_yes())=na_close_allocation(NAAllocation(cf_yes(),cf_yes(),cf_u(1),cf_u(256)))"
+      },
+      {
+        "name": "TC139 adapter_resources 019",
+        "obligation": "quiescent verified deletion refunds once",
+        "assertion": "na_refund(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_yes(),cf_yes()))=cf_u(256)"
+      },
+      {
+        "name": "TC139 adapter_resources 020",
+        "obligation": "no deletion no refund",
+        "assertion": "na_refund(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_no(),cf_yes()))=cf_u(0)"
+      },
+      {
+        "name": "TC139 adapter_resources 021",
+        "obligation": "foreign owner no refund",
+        "assertion": "na_refund(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_yes(),cf_no()))=cf_u(0)"
+      },
+      {
+        "name": "TC139 adapter_resources 022",
+        "obligation": "double reclaim no refund",
+        "assertion": "let done = na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_yes(),cf_yes()) in na_refund(done,na_reclaim_allocation(done,cf_yes(),cf_yes()))=cf_u(0)"
+      },
+      {
+        "name": "TC139 adapter_resources 023",
+        "obligation": "matching producer consumer frozen profile",
+        "assertion": "na_profile(na_policy(),na_policy(),na_policy(),cf_yes())"
+      },
+      {
+        "name": "TC139 adapter_resources 024",
+        "obligation": "unverified policy refused",
+        "assertion": "\u00acna_profile(na_policy(),na_policy(),na_policy(),cf_no())"
+      },
+      {
+        "name": "TC139 adapter_resources 025",
+        "obligation": "consumer policy substitution refused",
+        "assertion": "\u00acna_profile(na_policy(),NALimits(cf_u(65),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128)),na_policy(),cf_yes())"
+      },
+      {
+        "name": "TC139 adapter_resources 026",
+        "obligation": "authentic carrier registry binding",
+        "assertion": "na_ref(na_id(),cf_id(1),cf_u(2),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "TC139 adapter_resources 027",
+        "obligation": "scalar copy cannot recreate handle",
+        "assertion": "\u00acna_ref(na_id(),cf_id(1),cf_u(2),cf_u(3),cf_no())"
+      },
+      {
+        "name": "TC139 adapter_resources 028",
+        "obligation": "wrong process instance refused",
+        "assertion": "\u00acna_ref(na_id(),cf_id(2),cf_u(2),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "TC139 adapter_resources 029",
+        "obligation": "slot reuse invalidates stale handle",
+        "assertion": "\u00acna_ref(na_id(),cf_id(1),cf_u(2),cf_u(4),cf_yes())"
+      },
+      {
+        "name": "TC139 adapter_resources 030",
+        "obligation": "universal reclaim preserves pinned charge",
+        "assertion": "\u2200 a : NAAllocation . naa_pins(a)\u2260cf_u(0) \u2192 na_reclaim_allocation(a,cf_yes(),cf_yes())=a"
+      },
+      {
+        "name": "TC139 adapter_resources 031",
+        "obligation": "exact selected path bound plus terminator",
+        "assertion": "na_path_admit(cf_u(4096),cf_u(4097),na_policy())"
+      },
+      {
+        "name": "TC139 adapter_resources 032",
+        "obligation": "path one above profile refused",
+        "assertion": "\u00acna_path_admit(cf_u(4097),cf_u(4098),na_policy())"
+      },
+      {
+        "name": "TC139 adapter_resources 033",
+        "obligation": "unterminated path storage refused",
+        "assertion": "\u00acna_path_admit(cf_u(4096),cf_u(4096),na_policy())"
+      },
+      {
+        "name": "TC139 adapter_resources 034",
+        "obligation": "path length cannot wrap terminator",
+        "assertion": "\u00acna_path_admit(cf_max(),cf_max(),na_policy())"
+      },
+      {
+        "name": "TC139 adapter_resources 035",
+        "obligation": "empty pathname refused",
+        "assertion": "\u00acna_path_admit(cf_u(0),cf_u(1),na_policy())"
+      },
+      {
+        "name": "TC139 adapter_resources 036",
+        "obligation": "zero work charge cannot create a handle",
+        "assertion": "nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(0)))"
+      }
+    ],
+    "header_bindings": [
+      {
+        "name": "TC139 header_bindings 001",
+        "obligation": "exact authorized dirent header binding",
+        "assertion": "na_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 002",
+        "obligation": "requester substitution",
+        "assertion": "\u00acna_header(PPHeaderRequest(cf_id(9),cf_id(2),cf_u(1),cf_id(3),cf_u(4)),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 003",
+        "obligation": "quoted vs angle delimiter",
+        "assertion": "\u00acna_header(PPHeaderRequest(cf_id(1),cf_id(2),cf_u(0),cf_id(3),cf_u(4)),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 004",
+        "obligation": "stale bundle generation",
+        "assertion": "\u00acna_header(PPHeaderRequest(cf_id(1),cf_id(2),cf_u(1),cf_id(3),cf_u(5)),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 005",
+        "obligation": "wrong member",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(6),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 006",
+        "obligation": "duplicate matches",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(2),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 007",
+        "obligation": "missing match",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(0),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 008",
+        "obligation": "writable header",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_no(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 009",
+        "obligation": "ungranted header",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_no(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 010",
+        "obligation": "host include fallback",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_yes(),cf_id(7),cf_id(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 011",
+        "obligation": "ABI mismatch",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(8),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 012",
+        "obligation": "unverified signatures",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_no(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 013",
+        "obligation": "source policy mismatch",
+        "assertion": "\u00acna_header(na_header_request(),na_header_binding(),cf_u(1),cf_id(5),cf_yes(),cf_yes(),cf_no(),cf_id(7),cf_id(7),cf_yes(),cf_no())"
+      },
+      {
+        "name": "TC139 header_bindings 014",
+        "obligation": "implemented accepted API may advertise",
+        "assertion": "na_available(cf_u(3),cf_u(7),cf_u(15),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 015",
+        "obligation": "declarations alone do not claim support",
+        "assertion": "\u00acna_available(cf_u(3),cf_u(7),cf_u(15),cf_yes(),cf_no())"
+      },
+      {
+        "name": "TC139 header_bindings 016",
+        "obligation": "stub missing semantics cannot claim support",
+        "assertion": "\u00acna_available(cf_u(3),cf_u(1),cf_u(15),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 017",
+        "obligation": "unknown feature bit rejected",
+        "assertion": "\u00acna_available(cf_u(16),cf_u(31),cf_u(15),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 018",
+        "obligation": "unverified declarations cannot claim support",
+        "assertion": "\u00acna_available(cf_u(3),cf_u(7),cf_u(15),cf_no(),cf_yes())"
+      },
+      {
+        "name": "TC139 header_bindings 019",
+        "obligation": "availability preserves all required bits",
+        "assertion": "\u2200 a : BitVec64 . \u2200 b : BitVec64 . na_available(a,b,cf_max(),cf_yes(),cf_yes()) \u2192 bvand(a,bvnot(b))=cf_u(0)"
+      }
+    ]
+  }
+}

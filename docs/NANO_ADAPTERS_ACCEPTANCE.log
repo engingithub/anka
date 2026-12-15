@@ -1,0 +1,110 @@
+TC139 final P107 laptop acceptance — 2026-12-15
+Source log member: test-output-aanka110-nano-adapters-p107-fixture-fix.txt
+Source log SHA256: 30bb3e7db61335351a57e2b9641d19c9a185eccc5ab22ff5ecd768ee827430c8
+Numbered lines below are verbatim excerpts from the uploaded log. Gaps are omitted.
+
+27: Ran 6 tests in 1.511s
+28:
+29: OK
+[omitted lines]
+40: Ran 7 tests in 1.131s
+41:
+42: OK
+[omitted lines]
+52: Ran 6 tests in 0.446s
+53:
+54: OK
+[omitted lines]
+65: Ran 7 tests in 0.884s
+66:
+67: OK
+[omitted lines]
+140: Ran 69 tests in 1.350s
+141:
+142: OK
+[omitted lines]
+152: Ran 6 tests in 0.140s
+153:
+154: OK
+[omitted lines]
+166: Ran 8 tests in 0.589s
+167:
+168: OK
+[omitted lines]
+183: Ran 11 tests in 0.637s
+184:
+185: OK
+[omitted lines]
+198: Ran 9 tests in 0.685s
+199:
+200: OK
+[omitted lines]
+219: Ran 15 tests in 1.032s
+220:
+221: OK
+[omitted lines]
+240: Ran 14 tests in 1.046s
+241:
+242: OK
+[omitted lines]
+255: Ran 9 tests in 1.494s
+256:
+257: OK
+[omitted lines]
+273: Ran 11 tests in 0.406s
+274:
+275: OK
+[omitted lines]
+291: Ran 12 tests in 0.277s
+292:
+293: OK
+[omitted lines]
+310: Ran 13 tests in 0.650s
+311:
+312: OK
+[omitted lines]
+327: Ran 11 tests in 0.952s
+328:
+329: OK
+[omitted lines]
+345: Ran 12 tests in 0.577s
+346:
+347: OK
+[omitted lines]
+366: Ran 15 tests in 0.561s
+367:
+368: OK
+[omitted lines]
+393: Ran 21 tests in 0.522s
+394:
+395: OK
+[omitted lines]
+412: Ran 14 tests in 3.701s
+413:
+414: OK
+415: [host watchdog] log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/build.log
+416: [host watchdog] command=cargo test --release --lib --no-run
+417: [host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=900s kill-grace=2.0s reap=2.0s
+[omitted lines]
+807: warning: `anka` (lib test) generated 33 warnings (run `cargo fix --lib -p anka --tests` to apply 1 suggestion)
+808:     Finished `release` profile [optimized] target(s) in 18.78s
+809:   Executable unittests src/lib.rs (target/compiler-division-build/release/deps/anka-23aeee31d3f5212f)
+810: [host watchdog] exit=0 elapsed=18.812s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/build.log
+811: [host watchdog] log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/p107.log
+812: [host watchdog] command=cargo test --release --lib anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address -- --nocapture --test-threads=1
+813: [host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=900s kill-grace=2.0s reap=2.0s
+[omitted lines]
+1321: CC2 fixed-point: CC2_1 linked (code=670792 backing=670792 entry=440144)
+[omitted lines]
+1407: CC2 fixed-point: CC2_2 linked (code=670792 backing=670792 entry=440144)
+[omitted lines]
+1699: C2.5c publication: real guest preprocessing + accepted CC2 lineage; retries=3; A cleanup/C backing reuse, stale A rejection, independent B, exact AOMs and READ-only receipts passed
+[omitted lines]
+2674: TC124: Stage-3 subscripting, lvalues, effects, bounds, lifetime and repeated retained-image execution passed
+[omitted lines]
+4738: ok
+4739:
+4740: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2476 filtered out; finished in 510.11s
+4741:
+4742: [host watchdog] exit=0 elapsed=527.930s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/p107.log
+4743: Selected TC139 laptop acceptance completed. Keep these logs with the exact source and selected configuration.

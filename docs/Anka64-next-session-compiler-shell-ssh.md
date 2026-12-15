@@ -4,7 +4,7 @@
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
-## Current checkpoint, updated 2026-12-14
+## Current checkpoint, updated 2026-12-15
 
 TC134 strings, TC135 structures and its integration, PP136 preprocessing, and
 TC137 types/integers/source-policy support are accepted and merged. The
@@ -14,9 +14,14 @@ guests passed; its six full-sweep failures passed separate focused reruns.
 This is not a claim of a new single-run full-suite pass.
 
 The pinned nano baseline and partial target configuration are present. The
-[refreshed audit](NANO_TARGET_AUDIT_RESULTS.md) accepts 26/45 paired probes;
-all 16 complete editor units stop at unavailable `dirent.h`. Production target
-headers, remaining language forms and the full nano build are still open.
+[TC139 audit](NANO_ADAPTER_TARGET_AUDIT.md) accepts 35/45 paired probes; all 16
+complete editor units now stop at missing `regex.h`, after the real partial
+`dirent.h`. TC139 arrays/public records and protected path/directory streams
+passed both guest suites; its corrected P107 passed separately in 510.11 s.
+[Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md) preserves the evidence without
+claiming a new full-library sweep or merge. Continue target dependencies and
+global/static storage/linkage. Truncation, atomic append and replacement rename
+remain separate backend gaps; the full nano build is still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric
 work toward a running nano 9.3 with protected open/edit/save/reopen acceptance.
@@ -26,7 +31,7 @@ the integration questions without selecting a target ABI or starting a backend.
 **RTL future work, 2026-12-14:** [the recorded bring-up plan](RTL_FUTURE_WORK.md)
 starts with clock-level Kleis contracts and a small fabric prototype before a
 native core. It preserves the existing hardware deferral; this documentation
-does not start RTL implementation or change the active nano/TC138 priority.
+does not start RTL implementation or change the active nano priority.
 
 ## Next work: land TC138, then refresh the nano audit
 

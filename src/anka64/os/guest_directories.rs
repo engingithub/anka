@@ -1,6 +1,9 @@
 //! DR132 protected guest bindings. Uses the existing typed file traps, never a
 //! numeric descriptor, host pathname, unbounded queue, or serialized pointer.
 use super::*;
+use std::sync::Arc;
+mod adapters;
+use adapters::{AdapterProfile,ResolvedPath};
 use crate::anka64::authority_persistence::{Error,Verdict,ordinary_file::{self,directories as dr}};
 use crate::anka64::scoped_pointers::{ScopedPointer,heap::{AllocationOwner,HostStorageReservation,HeapError}};
 struct EvidenceBox(Box<dyn dr::Evidence>);
@@ -8,11 +11,11 @@ impl dr::Evidence for EvidenceBox{
     fn authorize(&mut self,s:dr::Scope<'_>)->Verdict{self.0.authorize(s)}
     fn file(&mut self,s:ordinary_file::snapshots::Scope<'_>)->Verdict{self.0.file(s)}
 }
-pub(crate) struct Binding{store:dr::Store,rights:u64,file_rights:u64,evidence:EvidenceBox,supplied:Vec<dr::Name>}
+pub(crate) struct Binding{store:dr::Store,rights:u64,file_rights:u64,evidence:EvidenceBox,supplied:Vec<dr::Name>,adapters:AdapterProfile}
 impl Binding{
     pub(crate) fn new(store:dr::Store,rights:u64,file_rights:u64,evidence:Box<dyn dr::Evidence>,supplied:Vec<dr::Name>)->Result<Self,Error>{
         if rights==0 || rights&!dr::ALL!=0 || file_rights&!(ordinary_file::READ|ordinary_file::WRITE)!=0 || supplied.len()>store.profile().depth{return Err(Error::Authority)}
-        Ok(Self{store,rights,file_rights,evidence:EvidenceBox(evidence),supplied})
+        Ok(Self{store,rights,file_rights,evidence:EvidenceBox(evidence),supplied,adapters:AdapterProfile::selected()?})
     }
 }
 #[derive(Clone,Copy,Debug)]
@@ -22,13 +25,14 @@ impl Reply{
     fn error(e:Error)->Self{Self{status:match e{Error::Authority=>1,Error::InvalidRequest=>2,Error::Conflict|Error::BackendBusy=>4,Error::Capacity|Error::Exhausted=>5,Error::CommitUncertain=>7,_=>6},..Self::empty()}}
     fn field(self,n:u64)->Option<u64>{Some(match n{0=>self.status,1=>self.effect,2=>self.count,3=>self.eof,4=>self.revision,5=>self.request,_=>return None})}
 }
-enum Resource{Scope(dr::Capability),File(dr::FileHandle)}
-struct Slot{pointer:ScopedPointer,resource:Resource}
+enum Resource{Scope(Arc<dr::Capability>),File(dr::FileHandle)}
+struct Slot{pointer:ScopedPointer,resource:Resource,cursor:Option<dr::Cursor>,path:Option<ResolvedPath>,stream:bool}
+impl Slot{fn new(pointer:ScopedPointer,resource:Resource)->Self{Self{pointer,resource,cursor:None,path:None,stream:false}}}
 pub(super) struct Service{
     owner:AllocationOwner,actor:dr::Actor,binding:Binding,slots:Vec<Slot>,root:ScopedPointer,
     buffer:Vec<u8>,storage:HostStorageReservation,reply:Reply,
     staged:Option<(ScopedPointer,dr::Name,u64)>,target:Option<ScopedPointer>,expected:Option<u64>,
-    cursor:Option<(ScopedPointer,dr::Cursor)>,uncertain:Option<u64>,file_uncertain:Option<(u64,u64)>,
+    staged_path:Option<(ScopedPointer,ResolvedPath)>,adapter_work:u64,uncertain:Option<u64>,file_uncertain:Option<(u64,u64)>,
 }
 impl Service{
     fn slot(&self,p:ScopedPointer)->Result<usize,Error>{self.slots.iter().position(|s|s.pointer==p).ok_or(Error::Authority)}
@@ -43,17 +47,19 @@ impl Kernel{
         let actor=dr::Actor{caller:ordinary_file::Caller{owner:key.slot as u64+1,incarnation:key.generation as u64+1},executor:owner.context,execution:key.generation as u64+1};
         let mut root=binding.store.root(binding.rights,actor,&mut binding.evidence).map_err(|_|HeapError::Owner)?;
         for name in &binding.supplied{root=binding.store.descend(&root,name.bytes(),binding.rights,actor,&mut binding.evidence).map_err(|_|HeapError::Owner)?;}
-        let profile=binding.store.profile();let window=profile.file.window.max(dr::ENTRY_BYTES).max(dr::NAME_MAX*2+1);
+        let profile=binding.store.profile();let window=profile.file.window.max(dr::ENTRY_BYTES).max(dr::NAME_MAX*2+1).max(binding.adapters.path_bytes);
         let charge=(window as u64).checked_mul(2).and_then(|n|n.checked_add((profile.capabilities as u64).checked_mul(512)?))
-            .and_then(|n|n.checked_add(std::mem::size_of::<Service>() as u64+8192)).ok_or(HeapError::Size)?;
+            .and_then(|n|n.checked_add(std::mem::size_of::<Service>() as u64+8192))
+            .and_then(|n|n.checked_add(binding.adapters.storage_bytes().ok()?)).ok_or(HeapError::Size)?;
         let account=match self.fabric.scoped_pointers.heap_account(owner){Some(a)=>a,None=>self.compiler_heap_account(key)?};
         let storage=self.fabric.scoped_pointers.reserve_host_storage(account,charge,self.fabric.scoped_pointers.revision())?;
         let mut buffer=Vec::new();let mut slots=Vec::new();
         if buffer.try_reserve_exact(window).is_err() || slots.try_reserve_exact(profile.capabilities).is_err(){let _=self.fabric.scoped_pointers.release_host_storage(storage);return Err(HeapError::HostAllocation)}
         buffer.resize(window,0);
         let pointer=match self.fabric.scoped_pointers.issue_opaque(owner){Ok(p)=>p,Err(e)=>{drop(buffer);drop(slots);let _=self.fabric.scoped_pointers.release_host_storage(storage);return Err(HeapError::Pointer(e))}};
-        slots.push(Slot{pointer,resource:Resource::Scope(root)});
-        self.guest_directories=Some(Service{owner,actor,binding,slots,root:pointer,buffer,storage,reply:Reply::empty(),staged:None,target:None,expected:None,cursor:None,uncertain:None,file_uncertain:None});Ok(())
+        slots.push(Slot::new(pointer,Resource::Scope(Arc::new(root))));
+        let adapter_work=binding.adapters.work;
+        self.guest_directories=Some(Service{owner,actor,binding,slots,root:pointer,buffer,storage,reply:Reply::empty(),staged:None,target:None,expected:None,staged_path:None,adapter_work,uncertain:None,file_uncertain:None});Ok(())
     }
     fn directory_current(&self,idx:usize,s:&Service)->bool{
         self.processes.get(idx).is_some_and(|p|p.core.heap_owner()==Ok(s.owner) && p.generation==s.owner.process.generation && idx==s.owner.process.slot && p.state==ProcessState::Running)
@@ -62,7 +68,7 @@ impl Kernel{
     pub(super) fn guest_directory_binding_current(&self,idx:usize)->bool{self.guest_directories.as_ref().is_some_and(|s|self.directory_current(idx,s))}
     pub(super) fn discard_guest_directories_owned_by(&mut self,owner:AllocationOwner){
         if !self.guest_directories.as_ref().is_some_and(|s|s.owner==owner){return}
-        let mut s=self.guest_directories.take().unwrap();s.cursor=None;s.staged=None;
+        let mut s=self.guest_directories.take().unwrap();s.staged_path=None;s.staged=None;
         for slot in s.slots.drain(..){if let Resource::File(h)=slot.resource{let _=s.binding.store.close_file(&h,s.actor);}let _=self.fabric.scoped_pointers.retire_opaque(slot.pointer,owner);}
         s.buffer.fill(0);let storage=s.storage;drop(s);let _=self.fabric.scoped_pointers.release_host_storage(storage);
     }
@@ -90,18 +96,37 @@ impl Kernel{
         if w[1]==0 && k[1].is_none() && w[2..4]==[0;2]{s.slot(s.root)?;if self.fabric.scoped_pointers.opaque_owner(s.root)!=Some(s.owner){return Err(Error::Authority)}return Ok(Some(s.root))}
         let p=k[1].filter(|p|p.words()==[w[2],w[3]] && self.fabric.scoped_pointers.opaque_owner(*p)==Some(s.owner)).ok_or(Error::Authority)?;
         let i=s.slot(p)?;
+        if matches!(w[1],2|12) && s.slots[i].path.as_ref().is_some_and(|p|Some(p.revision)!=s.binding.store.revision().ok()){return Err(Error::Conflict)}
         if w[1]==11{s.cap(i)?;s.target=Some(p);return Ok(Some(p))}
-        if !matches!(w[1],2|10){return Err(Error::InvalidRequest)}
+        if !matches!(w[1],2|10|12|20){return Err(Error::InvalidRequest)}
         if s.slots.len()>=s.binding.store.profile().capabilities{return Err(Error::Capacity)}
+        if w[1]==12 || w[1]==20 {
+            s.adapter_spend()?;
+            let mut cursor=None;let mut path=None;
+            let cap=if w[1]==20 {
+                if s.slots.iter().filter(|s|s.path.is_some()).count()>=s.binding.adapters.paths{return Err(Error::Capacity)}
+                let(source,resolved)=s.staged_path.take().ok_or(Error::InvalidRequest)?;
+                if source!=p || resolved.revision!=s.binding.store.revision()?{return Err(Error::Conflict)}
+                for c in &resolved.chain {s.adapter_spend()?;s.binding.store.check_scope(c,s.actor,&mut s.binding.evidence)?;}
+                let c=resolved.chain.last().ok_or(Error::Authority)?.clone();path=Some(resolved);c
+            }else{
+                if s.slots.iter().filter(|s|s.stream).count()>=s.binding.adapters.directory_streams{return Err(Error::Capacity)}
+                if s.slots[i].path.as_ref().is_some_and(|p|Some(p.revision)!=s.binding.store.revision().ok()){return Err(Error::Conflict)}
+                let c=s.binding.store.attenuate(s.cap(i)?,s.binding.rights,s.actor)?;
+                cursor=Some(s.binding.store.scan(&c,s.actor,&mut s.binding.evidence)?);Arc::new(c)
+            };
+            let pointer=self.fabric.scoped_pointers.issue_opaque(s.owner).map_err(|_|Error::Capacity)?;
+            s.slots.push(Slot{pointer,resource:Resource::Scope(cap),cursor,path,stream:w[1]==12});return Ok(Some(pointer))
+        }
         let pointer=self.fabric.scoped_pointers.issue_opaque(s.owner).map_err(|_|Error::Capacity)?;
         let resource=(||->Result<Resource,Error>{
             let Resource::Scope(c)=&s.slots[i].resource else{return Err(Error::Authority)};
             if w[1]==2{return Ok(Resource::File(s.binding.store.open_file(c,s.binding.file_rights,s.actor,&mut s.binding.evidence)?))}
             let(parent,name,revision)=s.staged.take().ok_or(Error::InvalidRequest)?;
             if parent!=p || s.binding.store.revision()?!=revision{return Err(Error::Conflict)}
-            Ok(Resource::Scope(s.binding.store.descend(c,name.bytes(),s.binding.rights,s.actor,&mut s.binding.evidence)?))
+            Ok(Resource::Scope(Arc::new(s.binding.store.descend(c,name.bytes(),s.binding.rights,s.actor,&mut s.binding.evidence)?)))
         })();
-        match resource{Ok(resource)=>{s.slots.push(Slot{pointer,resource});Ok(Some(pointer))},Err(e)=>{let _=self.fabric.scoped_pointers.retire_opaque(pointer,s.owner);Err(e)}}
+        match resource{Ok(resource)=>{s.slots.push(Slot::new(pointer,resource));Ok(Some(pointer))},Err(e)=>{let _=self.fabric.scoped_pointers.retire_opaque(pointer,s.owner);Err(e)}}
     }
     // Reuse GF130's plain-byte preflight. Check all overlapping kind cells BEFORE
     // any read, namespace mutation, cursor advance, or write to guest memory.
@@ -126,12 +151,21 @@ impl Kernel{
         let p=k[1].filter(|p|p.words()==[w[2],w[3]] && self.fabric.scoped_pointers.opaque_owner(*p)==Some(s.owner)).ok_or(Error::Authority)?;
         let i=s.slot(p)?;let count=usize::try_from(w[6]).map_err(|_|Error::Capacity)?;
         if count>s.buffer.len(){return Err(Error::Capacity)}
-        if matches!(w[1],3|7|17|19) && (k[2].is_some() || w[4..7]!=[0;3]){return Err(Error::InvalidRequest)}
+        if matches!(w[1],3|7|17|19|21) && (k[2].is_some() || w[4..7]!=[0;3]){return Err(Error::InvalidRequest)}
         if w[1]==3{
             if let Resource::File(h)=&s.slots[i].resource{s.binding.store.close_file(h,s.actor)?;}
-            s.slots.remove(i);if s.target==Some(p){s.target=None}if s.cursor.as_ref().is_some_and(|c|c.0==p){s.cursor=None}
+            s.slots.remove(i);if s.target==Some(p){s.target=None}if s.staged_path.as_ref().is_some_and(|x|x.0==p){s.staged_path=None}
             if s.staged.as_ref().is_some_and(|c|c.0==p){s.staged=None}
             self.fabric.scoped_pointers.retire_opaque(p,s.owner).map_err(|_|Error::Authority)?;return Ok(())
+        }
+        if w[1]==21 {s.adapter_spend()?;s.cap(i)?;s.reply.count=s.binding.adapters.path_bytes as u64;return Ok(())}
+        if w[1]==20 {
+            s.staged_path=None;
+            if count>s.binding.adapters.path_bytes{return Err(Error::Capacity)}
+            self.directory_buffer(idx,s,w,k,count,false,true)?;
+            let buffer=std::mem::take(&mut s.buffer);
+            let result=s.resolve_path(i,&buffer[..count]);s.buffer=buffer;
+            let resolved=result?;s.reply.revision=resolved.revision;s.staged_path=Some((p,resolved));return Ok(())
         }
         if matches!(w[1],4|5){
             let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
@@ -170,13 +204,17 @@ impl Kernel{
             let revision=s.binding.store.revision()?;s.expected=Some(revision);s.reply.revision=revision;return Ok(())
         }
         if w[1]==17{
+            s.adapter_spend()?;
             let Resource::Scope(c)=&s.slots[i].resource else{return Err(Error::Authority)};
-            s.cursor=Some((p,s.binding.store.scan(c,s.actor,&mut s.binding.evidence)?));s.reply.revision=s.binding.store.revision()?;return Ok(())
+            let fresh=s.binding.store.scan(c,s.actor,&mut s.binding.evidence)?;
+            s.slots[i].cursor=Some(fresh);s.reply.revision=s.binding.store.revision()?;return Ok(())
         }
         if w[1]==18{
+            s.adapter_spend()?;
             if count<dr::ENTRY_BYTES{return Err(Error::Capacity)}self.directory_buffer(idx,s,w,k,dr::ENTRY_BYTES,true,false)?;
-            let Resource::Scope(c)=&s.slots[i].resource else{return Err(Error::Authority)};
-            let(cp,cursor)=s.cursor.as_mut().ok_or(Error::InvalidRequest)?;if *cp!=p{return Err(Error::Authority)}
+            let slot=&mut s.slots[i];
+            let Resource::Scope(c)=&slot.resource else{return Err(Error::Authority)};
+            let cursor=slot.cursor.as_mut().ok_or(Error::InvalidRequest)?;
             let entry=s.binding.store.page(c,cursor,s.actor,&mut s.binding.evidence)?;
             s.reply.revision=s.binding.store.revision()?;
             if let Some(entry)=entry{s.buffer[..dr::ENTRY_BYTES].copy_from_slice(&dr::entry_bytes(entry));self.directory_buffer(idx,s,w,k,dr::ENTRY_BYTES,true,true)?;s.reply.count=dr::ENTRY_BYTES as u64;}else{s.reply.eof=1}return Ok(())

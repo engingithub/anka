@@ -18,7 +18,14 @@ integration and remaining tools are outstanding. DR132 closes the bounded direct
 part of priority 4; editing/append integration and priorities 5 through 7 remain open. Existing OF128
 stores and installed authority/boot state remain unchanged.
 
-## Current decision: directory baseline accepted, nano as the compiler target
+## Current decision: directory adapters accepted, nano as the compiler target
+
+**TC139, 2026-12-15:** protected path resolution and independent directory
+streams now reuse DR132/GF130/FS129 and passed both dedicated guest paths. The
+corrected P107 continuation also passed. [Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md)
+records the evidence. File streams, seek/metadata integration and editing
+workflow remain; truncation, atomic append and replacement rename are distinct
+backend gaps.
 
 The developer confirmed FT131 cat/wc merged to main after its focused runtime
 gate passed: 14 native/compiler checks, two FT131 Rust tests, 13 GF130 regressions,

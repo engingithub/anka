@@ -1,0 +1,29 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+data NAInfo = NAInfo(namespace : BitVec64, object : BitVec64, generation : BitVec64, revision : BitVec64, version : BitVec64, length : BitVec64, directory : Bool, fields : BitVec64)
+define nai_namespace(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => namespace }
+define nai_object(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => object }
+define nai_generation(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => generation }
+define nai_revision(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => revision }
+define nai_version(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => version }
+define nai_length(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => length }
+define nai_directory(x : NAInfo) : Bool = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => directory }
+define nai_fields(x : NAInfo) : BitVec64 = match x { NAInfo(namespace,object,generation,revision,version,length,directory,fields) => fields }
+
+data NAStat = NAStat(info : NAInfo) | NAStatError(status : NAStatus)
+// `available` and info fields are verified backend/schema facts. Requested
+// fields cannot be filled with plausible host metadata or guessed zeros.
+define na_stat(i : NAInfo,namespace : BitVec64,object : BitVec64,generation : BitVec64,revision : BitVec64,
+ requested : BitVec64,available : BitVec64,authority : Bool,current : Bool) : NAStat =
+ if ¬authority then NAStatError(NADenied) else
+ if ¬current ∨ nai_namespace(i)≠namespace ∨ nai_object(i)≠object ∨ nai_generation(i)≠generation ∨ nai_revision(i)≠revision then NAStatError(NAStale) else
+ if bvand(requested,bvnot(available))≠cf_u(0) ∨ bvand(requested,bvnot(nai_fields(i)))≠cf_u(0) then NAStatError(NAUnsupported) else
+ if bvult(cf_u(9223372036854775807),nai_length(i)) then NAStatError(NAOverflow) else NAStat(i)
+define na_stat_authority(s : NAStat) : Bool = cf_no()
+define na_info() : NAInfo = NAInfo(cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(20),cf_u(42),cf_no(),cf_u(15))
+// No-replace namespace move cannot impersonate replacement rename. New
+// semantics must be implemented atomically, not unlink followed by a move.
+define na_rename_supported(destination_exists : Bool,replace_requested : Bool,atomic_replace : Bool) : Bool =
+ ¬destination_exists ∨ (replace_requested ∧ atomic_replace)
+define na_metadata_refresh(old : NAInfo,new : NAInfo,verified : Bool) : Bool =
+ verified ∧ nai_namespace(old)=nai_namespace(new) ∧ nai_object(old)=nai_object(new) ∧ nai_generation(old)=nai_generation(new)

@@ -1,0 +1,182 @@
+// TC139 adapter_resources: 36 hostile negations; no axioms.
+import "anka110_nano_adapter_resources_core.kleis"
+
+// valid selected profile
+example "TC139 adapter_resources 001" {
+    assert(¬(na_limits(na_policy())))
+}
+
+// one handle charged
+example "TC139 adapter_resources 002" {
+    assert(¬(nau_handles(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(1)))=cf_u(1)))
+}
+
+// buffer charged
+example "TC139 adapter_resources 003" {
+    assert(¬(nau_retained(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(1)))=cf_u(256)))
+}
+
+// work charged
+example "TC139 adapter_resources 004" {
+    assert(¬(nau_work(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(1)))=cf_u(1)))
+}
+
+// exact handle limit
+example "TC139 adapter_resources 005" {
+    assert(¬(¬nau_failed(na_reserve(na_usage(),na_policy(),cf_u(64),cf_u(256),cf_u(1)))))
+}
+
+// one past handle limit
+example "TC139 adapter_resources 006" {
+    assert(¬(nau_failed(na_reserve(na_usage(),na_policy(),cf_u(65),cf_u(256),cf_u(1)))))
+}
+
+// larger selected profile supports more streams
+example "TC139 adapter_resources 007" {
+    assert(¬(¬nau_failed(na_reserve(na_usage(),NALimits(cf_u(128),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128)),cf_u(65),cf_u(256),cf_u(1)))))
+}
+
+// exact retained byte limit
+example "TC139 adapter_resources 008" {
+    assert(¬(¬nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65536),cf_u(1)))))
+}
+
+// one past retained byte limit
+example "TC139 adapter_resources 009" {
+    assert(¬(nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))))
+}
+
+// failed reservation spends work
+example "TC139 adapter_resources 010" {
+    assert(¬(nau_work(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))=cf_u(1)))
+}
+
+// failed reservation leaks no handles
+example "TC139 adapter_resources 011" {
+    assert(¬(nau_handles(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))=cf_u(0)))
+}
+
+// failed reservation leaks no bytes
+example "TC139 adapter_resources 012" {
+    assert(¬(nau_retained(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(65537),cf_u(1)))=cf_u(0)))
+}
+
+// work independent of free space
+example "TC139 adapter_resources 013" {
+    assert(¬(nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(100001)))))
+}
+
+// work cannot wrap
+example "TC139 adapter_resources 014" {
+    assert(¬(nau_failed(na_reserve(NAUsage(cf_u(0),cf_u(0),cf_max(),cf_no()),na_policy(),cf_u(1),cf_u(256),cf_u(1)))))
+}
+
+// name limit cannot enlarge wire field
+example "TC139 adapter_resources 015" {
+    assert(¬(¬na_limits(NALimits(cf_u(64),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(129),cf_u(128)))))
+}
+
+// name needs NUL byte reservation
+example "TC139 adapter_resources 016" {
+    assert(¬(¬na_limits(NALimits(cf_u(64),cf_u(128),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128)))))
+}
+
+// close keeps pinned reservation
+example "TC139 adapter_resources 017" {
+    assert(¬(naa_charged(na_close_allocation(NAAllocation(cf_yes(),cf_yes(),cf_u(1),cf_u(256))))))
+}
+
+// pinned allocation cannot reclaim
+example "TC139 adapter_resources 018" {
+    assert(¬(na_reclaim_allocation(na_close_allocation(NAAllocation(cf_yes(),cf_yes(),cf_u(1),cf_u(256))),cf_yes(),cf_yes())=na_close_allocation(NAAllocation(cf_yes(),cf_yes(),cf_u(1),cf_u(256)))))
+}
+
+// quiescent verified deletion refunds once
+example "TC139 adapter_resources 019" {
+    assert(¬(na_refund(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_yes(),cf_yes()))=cf_u(256)))
+}
+
+// no deletion no refund
+example "TC139 adapter_resources 020" {
+    assert(¬(na_refund(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_no(),cf_yes()))=cf_u(0)))
+}
+
+// foreign owner no refund
+example "TC139 adapter_resources 021" {
+    assert(¬(na_refund(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_yes(),cf_no()))=cf_u(0)))
+}
+
+// double reclaim no refund
+example "TC139 adapter_resources 022" {
+    assert(¬(let done = na_reclaim_allocation(NAAllocation(cf_no(),cf_yes(),cf_u(0),cf_u(256)),cf_yes(),cf_yes()) in na_refund(done,na_reclaim_allocation(done,cf_yes(),cf_yes()))=cf_u(0)))
+}
+
+// matching producer consumer frozen profile
+example "TC139 adapter_resources 023" {
+    assert(¬(na_profile(na_policy(),na_policy(),na_policy(),cf_yes())))
+}
+
+// unverified policy refused
+example "TC139 adapter_resources 024" {
+    assert(¬(¬na_profile(na_policy(),na_policy(),na_policy(),cf_no())))
+}
+
+// consumer policy substitution refused
+example "TC139 adapter_resources 025" {
+    assert(¬(¬na_profile(na_policy(),NALimits(cf_u(65),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128)),na_policy(),cf_yes())))
+}
+
+// authentic carrier registry binding
+example "TC139 adapter_resources 026" {
+    assert(¬(na_ref(na_id(),cf_id(1),cf_u(2),cf_u(3),cf_yes())))
+}
+
+// scalar copy cannot recreate handle
+example "TC139 adapter_resources 027" {
+    assert(¬(¬na_ref(na_id(),cf_id(1),cf_u(2),cf_u(3),cf_no())))
+}
+
+// wrong process instance refused
+example "TC139 adapter_resources 028" {
+    assert(¬(¬na_ref(na_id(),cf_id(2),cf_u(2),cf_u(3),cf_yes())))
+}
+
+// slot reuse invalidates stale handle
+example "TC139 adapter_resources 029" {
+    assert(¬(¬na_ref(na_id(),cf_id(1),cf_u(2),cf_u(4),cf_yes())))
+}
+
+// universal reclaim preserves pinned charge
+example "TC139 adapter_resources 030" {
+    assert(¬(∀ a : NAAllocation . naa_pins(a)≠cf_u(0) → na_reclaim_allocation(a,cf_yes(),cf_yes())=a))
+}
+
+// exact selected path bound plus terminator
+example "TC139 adapter_resources 031" {
+    assert(¬(na_path_admit(cf_u(4096),cf_u(4097),na_policy())))
+}
+
+// path one above profile refused
+example "TC139 adapter_resources 032" {
+    assert(¬(¬na_path_admit(cf_u(4097),cf_u(4098),na_policy())))
+}
+
+// unterminated path storage refused
+example "TC139 adapter_resources 033" {
+    assert(¬(¬na_path_admit(cf_u(4096),cf_u(4096),na_policy())))
+}
+
+// path length cannot wrap terminator
+example "TC139 adapter_resources 034" {
+    assert(¬(¬na_path_admit(cf_max(),cf_max(),na_policy())))
+}
+
+// empty pathname refused
+example "TC139 adapter_resources 035" {
+    assert(¬(¬na_path_admit(cf_u(0),cf_u(1),na_policy())))
+}
+
+// zero work charge cannot create a handle
+example "TC139 adapter_resources 036" {
+    assert(¬(nau_failed(na_reserve(na_usage(),na_policy(),cf_u(1),cf_u(256),cf_u(0)))))
+}

@@ -281,6 +281,15 @@ impl Store{
         let i=self.file_index(h.id)?;self.files[i].1.read(&h.inner,a,out,requested,None,&mut FileEvidence(e))
     }
     pub(crate) fn check_directory(&self,c:&Capability,a:Actor,rights:u64,e:&mut impl Evidence)->Result<(),Error>{self.access(c,a,rights,Action::Lookup,e)}
+    /// Revalidate an already delegated scope without minting authority. Files
+    /// still require independent FS129 authorization when opened/read/written.
+    pub(crate) fn check_scope(&self,c:&Capability,a:Actor,e:&mut impl Evidence)->Result<(),Error>{
+        self.live()?;self.owned(c,a)?;
+        if c.rights&LOOKUP==0{return Err(Error::Authority)}
+        if c.id==1{return self.auth(a,Action::Delegate,1,None,c.rights,0,e)}
+        let n=self.state.node(c.id)?;if n.phase!=1{return Err(Error::Authority)}
+        self.auth(a,Action::Delegate,c.id,Some(n.entry),c.rights,0,e)
+    }
     pub(crate) fn file_outcome(&mut self,id:u64,request:u64,a:Actor,e:&mut impl Evidence)->Result<super::Outcome,Error>{let i=self.file_index(id)?;self.files[i].1.outcome(request,a,&mut FileEvidence(e))}
     pub(crate) fn file_next_request(&self,h:&FileHandle)->Result<u64,Error>{self.files[self.file_index(h.id)?].1.next_request()}
     pub(crate) fn file_unsubmitted(&self,h:&FileHandle,request:u64)->bool{self.file_index(h.id).is_ok_and(|i|self.files[i].1.unsubmitted(request))}

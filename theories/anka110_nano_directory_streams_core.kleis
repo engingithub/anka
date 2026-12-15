@@ -1,0 +1,52 @@
+import "anka110_directories_fixtures.kleis"
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+import "anka110_directories_core.kleis"
+data NADir = NADir(ref : NARef, revision : BitVec64, cursor : BitVec64, borrow : BitVec64, has_view : Bool, status : NAStatus, err : NAStatus)
+define nad_ref(x : NADir) : NARef = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => ref }
+define nad_revision(x : NADir) : BitVec64 = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => revision }
+define nad_cursor(x : NADir) : BitVec64 = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => cursor }
+define nad_borrow(x : NADir) : BitVec64 = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => borrow }
+define nad_has_view(x : NADir) : Bool = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => has_view }
+define nad_status(x : NADir) : NAStatus = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => status }
+define nad_err(x : NADir) : NAStatus = match x { NADir(ref,revision,cursor,borrow,has_view,status,err) => err }
+
+data NAView = NAView(ref : NARef, borrow : BitVec64)
+define na_view(d : NADir,v : NAView) : Bool = match v { NAView(r,b) =>
+ nar_live(nad_ref(d)) ∧ nad_has_view(d) ∧ r=nad_ref(d) ∧ b=nad_borrow(d) }
+// page_status is the current, authenticated DR132 outcome. Error is never EOF.
+// Result storage is a plain byte record with capacity for name plus NUL.
+define na_dir_read(d : NADir,revision : BitVec64,page_status : NAStatus,next : BitVec64,
+ name_length : BitVec64,capacity : BitVec64,authority : Bool) : NADir =
+ let fresh = na_room(nad_borrow(d),cf_u(1),cf_max()) in
+ let status = if ¬nar_live(nad_ref(d)) ∨ ¬authority then NADenied else
+ if ¬fresh then NAOverflow else if revision≠nad_revision(d) then NAStale else
+ if page_status=NAOK ∧ (¬bvult(nad_cursor(d),next) ∨ ¬na_room(name_length,cf_u(1),capacity)) then NAOverflow else
+ if page_status=NAEnd ∧ bvult(next,nad_cursor(d)) then NAInvalid else page_status in
+ NADir(nad_ref(d),nad_revision(d),if status=NAOK ∨ status=NAEnd then next else nad_cursor(d),
+ if fresh then bvadd(nad_borrow(d),cf_u(1)) else nad_borrow(d),(status=NAOK),status,
+ if status=NAOK ∨ status=NAEnd then nad_err(d) else status)
+define na_dir_page(d : NADir,before : DRCursor,p : DRPage,name_length : BitVec64,capacity : BitVec64,binding : Bool) : NADir =
+ let after = de_next(p) in
+ let same = binding ∧ dc_revision(before)=nad_revision(d) ∧ dc_next(before)=nad_cursor(d) ∧
+ dc_cap(after)=dc_cap(before) ∧ dc_session(after)=dc_session(before) ∧ dc_revision(after)=dc_revision(before) ∧
+ (¬de_found(p) ∨ name_length=dn_length(do_name(de_node(p)))) in
+ na_dir_read(d,dc_revision(after),if ¬de_ok(p) then NADenied else
+ if de_eof(p) ∧ ¬de_found(p) then NAEnd else if de_found(p) ∧ ¬de_eof(p) then NAOK else NAIO,
+ dc_next(after),name_length,capacity,same)
+define na_dir_rewind(d : NADir,new_revision : BitVec64,authority : Bool,reserved : Bool) : NADir =
+ if nar_live(nad_ref(d)) ∧ authority ∧ reserved ∧ na_room(nad_borrow(d),cf_u(1),cf_max()) then
+ NADir(nad_ref(d),new_revision,cf_u(0),bvadd(nad_borrow(d),cf_u(1)),cf_no(),NAOK,nad_err(d))
+ else NADir(nad_ref(d),nad_revision(d),nad_cursor(d),nad_borrow(d),cf_no(),NADenied,NADenied)
+// Close needs authentic ownership, not fresh read permission. Pending backend
+// cleanup remains charged by the separate resource state.
+define na_dir_close(d : NADir,owned : Bool) : NADir =
+ if owned ∧ nar_live(nad_ref(d)) then
+ NADir(NARef(nar_owner(nad_ref(d)),nar_slot(nad_ref(d)),nar_epoch(nad_ref(d)),cf_no()),nad_revision(d),nad_cursor(d),nad_borrow(d),cf_no(),NAOK,nad_err(d)) else d
+define na_dir() : NADir = NADir(na_id(),cf_u(8),cf_u(0),cf_u(4),cf_yes(),NAOK,NAOK)
+// Two independent stream slots are a witness geometry, not a runtime limit.
+data NADirs = NADirs(first : NADir, second : NADir)
+define nad_second(x : NADirs) : NADir = match x { NADirs(a,b) => b }
+define na_read_first(x : NADirs) : NADirs = match x { NADirs(a,b) =>
+ NADirs(na_dir_read(a,nad_revision(a),NAOK,bvadd(nad_cursor(a),cf_u(1)),cf_u(1),cf_u(129),cf_yes()),b) }
+define na_backend_dir() : NADir = NADir(na_id(),cf_u(4),cf_u(0),cf_u(4),cf_no(),NAOK,NAOK)

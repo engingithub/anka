@@ -1,0 +1,97 @@
+// TC139 metadata: 19 hostile negations; no axioms.
+import "anka110_nano_metadata_core.kleis"
+
+// exact current metadata
+example "TC139 metadata 001" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStat(na_info())))
+}
+
+// foreign namespace
+example "TC139 metadata 002" {
+    assert(¬(na_stat(na_info(),cf_u(2),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)))
+}
+
+// substituted object
+example "TC139 metadata 003" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(11),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)))
+}
+
+// reused identity
+example "TC139 metadata 004" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(3),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)))
+}
+
+// namespace contention
+example "TC139 metadata 005" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(9),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAStale)))
+}
+
+// revoked lookup
+example "TC139 metadata 006" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_no(),cf_yes())=NAStatError(NADenied)))
+}
+
+// stale snapshot
+example "TC139 metadata 007" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_no())=NAStatError(NAStale)))
+}
+
+// absent permission/time fields
+example "TC139 metadata 008" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(31),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAUnsupported)))
+}
+
+// missing backend implementation
+example "TC139 metadata 009" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(7),cf_yes(),cf_yes())=NAStatError(NAUnsupported)))
+}
+
+// length overflow not narrowed
+example "TC139 metadata 010" {
+    assert(¬(na_stat(NAInfo(cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(20),cf_u(9223372036854775808),cf_no(),cf_u(15)),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes())=NAStatError(NAOverflow)))
+}
+
+// inode number creates no authority
+example "TC139 metadata 011" {
+    assert(¬(¬na_stat_authority(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(15),cf_u(15),cf_yes(),cf_yes()))))
+}
+
+// any metadata result has no authority
+example "TC139 metadata 012" {
+    assert(¬(∀ s : NAStat . ¬na_stat_authority(s)))
+}
+
+// optional metadata subset allowed
+example "TC139 metadata 013" {
+    assert(¬(na_stat(na_info(),cf_u(1),cf_u(10),cf_u(2),cf_u(8),cf_u(3),cf_u(15),cf_yes(),cf_yes())=NAStat(na_info())))
+}
+
+// no-replace into absent entry
+example "TC139 metadata 014" {
+    assert(¬(na_rename_supported(cf_no(),cf_no(),cf_no())))
+}
+
+// replacement unavailable cannot be faked
+example "TC139 metadata 015" {
+    assert(¬(¬na_rename_supported(cf_yes(),cf_yes(),cf_no())))
+}
+
+// destination collision refuses no-replace
+example "TC139 metadata 016" {
+    assert(¬(¬na_rename_supported(cf_yes(),cf_no(),cf_yes())))
+}
+
+// actual atomic replacement required
+example "TC139 metadata 017" {
+    assert(¬(na_rename_supported(cf_yes(),cf_yes(),cf_yes())))
+}
+
+// unverified refresh refused
+example "TC139 metadata 018" {
+    assert(¬(¬na_metadata_refresh(na_info(),na_info(),cf_no())))
+}
+
+// verified same identity refresh
+example "TC139 metadata 019" {
+    assert(¬(na_metadata_refresh(na_info(),na_info(),cf_yes())))
+}

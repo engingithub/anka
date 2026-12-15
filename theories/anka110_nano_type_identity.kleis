@@ -1,0 +1,117 @@
+// TC139 type_identity: 23 positive witnesses; no axioms.
+import "anka110_nano_type_identity_core.kleis"
+
+// anonymous records across units compare structure
+example "TC139 type_identity 001" {
+    assert(na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes()))
+}
+
+// same-unit distinct anonymous declarations remain distinct
+example "TC139 type_identity 002" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(1),cf_u(2),cf_id(0)),cf_yes()))
+}
+
+// typedef alias retains declaration identity
+example "TC139 type_identity 003" {
+    assert(na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(1),cf_u(1),cf_id(0)),cf_yes()))
+}
+
+// same tag across units
+example "TC139 type_identity 004" {
+    assert(na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(7)),na_record(cf_id(2),cf_u(1),cf_id(7)),cf_yes()))
+}
+
+// different tags incompatible
+example "TC139 type_identity 005" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(7)),na_record(cf_id(2),cf_u(1),cf_id(8)),cf_yes()))
+}
+
+// tagged and anonymous incompatible
+example "TC139 type_identity 006" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(7)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes()))
+}
+
+// unverified descriptors rejected
+example "TC139 type_identity 007" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_no()))
+}
+
+// missing unit identity rejected
+example "TC139 type_identity 008" {
+    assert(¬na_record_compatible(na_record(cf_id(0),cf_u(1),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes()))
+}
+
+// missing declaration identity rejected
+example "TC139 type_identity 009" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(0),cf_id(0)),na_record(cf_id(2),cf_u(1),cf_id(0)),cf_yes()))
+}
+
+// same-size integer signedness differs
+example "TC139 type_identity 010" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDUInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(8)),cf_yes()))
+}
+
+// member spelling differs
+example "TC139 type_identity 011" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(3),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(8)),cf_yes()))
+}
+
+// array bound differs
+example "TC139 type_identity 012" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(128)),cf_u(8)),cf_u(144),cf_u(8)),cf_yes()))
+}
+
+// layout differs
+example "TC139 type_identity 013" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(16)),cf_u(152),cf_u(8)),cf_yes()))
+}
+
+// alignment differs
+example "TC139 type_identity 014" {
+    assert(¬na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(16)),cf_yes()))
+}
+
+// opaque pointer transport permitted
+example "TC139 type_identity 015" {
+    assert(na_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGPointerTransport))
+}
+
+// incomplete record refuses SGObject
+example "TC139 type_identity 016" {
+    assert(¬na_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGObject))
+}
+
+// incomplete record refuses SGSizeof
+example "TC139 type_identity 017" {
+    assert(¬na_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGSizeof))
+}
+
+// incomplete record refuses SGMember
+example "TC139 type_identity 018" {
+    assert(¬na_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGMember))
+}
+
+// incomplete record refuses SGStride
+example "TC139 type_identity 019" {
+    assert(¬na_record_use(NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),SGStride))
+}
+
+// complete record object permitted
+example "TC139 type_identity 020" {
+    assert(na_record_use(na_record(cf_id(1),cf_u(1),cf_id(0)),SGObject))
+}
+
+// cross-unit incomplete type may agree
+example "TC139 type_identity 021" {
+    assert(na_record_compatible(na_record(cf_id(1),cf_u(1),cf_id(0)),NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)),cf_yes()))
+}
+
+// opaque bridge does not hide complete mismatch
+example "TC139 type_identity 022" {
+    assert(¬na_record_three(na_record(cf_id(1),cf_u(1),cf_id(0)), NARecord(cf_id(2),cf_u(1),cf_id(0),cf_no(),NAMember(cf_id(0),TDVoid,cf_u(0)),NAMember(cf_id(0),TDVoid,cf_u(0)),cf_u(0),cf_u(1)), na_record(cf_id(3),cf_u(1),cf_id(1)),cf_yes()))
+}
+
+// compatibility is symmetric for verified records
+example "TC139 type_identity 023" {
+    assert(∀ a : NARecord . ∀ b : NARecord . na_record_compatible(a,b,cf_yes())=na_record_compatible(b,a,cf_yes()))
+}

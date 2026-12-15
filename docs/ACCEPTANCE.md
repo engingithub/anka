@@ -1,5 +1,80 @@
 # Acceptance records
 
+## TC139 accepted scope — final P107 continuation, 2026-12-15
+
+The supplied laptop log records **1 passed, 0 failed in 510.11 s**, watchdog
+exit 0. It confirms the exact fixed point, three output retries, cleanup,
+stale-token refusal, publication and the corrected array fixture. The preceding
+**262 native tests in 19 suites**, **14 watchdog tests** and Rust test build
+also passed. [Acceptance record, source hashes and excerpts](NANO_ADAPTERS_ACCEPTANCE.md).
+
+Both dedicated TC139 guest suites had already passed. The final continuation
+closes the sole failure in the earlier full-library run; it is a separate run,
+not a new complete release-library sweep. The following correction entries
+retain their historical results. No merge is claimed here. Truncation, atomic
+append and replacement rename remain distinct backend gaps.
+
+## TC139 P107 continuation: obsolete array rejection — 2026-12-15
+
+The supplied continuation advanced beyond the repaired output-retry stage, then
+failed after 471.87 s at TC124's old rejection of `int a[2][2]`. That declaration
+is valid under TC139. [Fixture correction and full rejection-list audit](NANO_ADAPTERS_ARRAY_FIX.md)
+add the multidimensional form to the positive probe and retain a genuinely
+invalid zero-inner-bound negative case. Native preflight now reads all 54 shared
+negative cases and 11 later inline P107 refusals from the real Rust sources.
+**262 native tests pass in 19 suites.** Compiler/runtime/configuration are
+unchanged by that fixture correction. The subsequent corrected P107 passed on
+the laptop in 510.11 s; earlier successful TC139 guest suites are separate evidence.
+
+## TC139 implementation/native checkpoint — 2026-12-15
+
+[Implementation and remaining scope](NANO_ADAPTERS_RUNTIME.md) covers the array
+and public-record compiler paths plus protected path/directory adapters. Existing
+GF130/FS129 writes and DR132 operations are reused; no truncate, atomic append or
+replacement rename is supplied.
+
+[Native log](NANO_ADAPTERS_NATIVE.log): **254 tests in 18 suites passed**. This
+includes the 69 gate-runner checks, both compiler sources, all 13 original
+array/declaration probes, cross-module compatibility/refusal cases, exact guest
+fixture compilation/linking, bootstrap source/output checks and P107 source
+regressions. These are host diagnostics of Anka's C sources, not guest execution.
+[Resource preflight](NANO_ADAPTERS_PREFLIGHT.json) records exact sources/policies.
+[Unchanged nano audit](NANO_ADAPTER_TARGET_AUDIT.md) records 35/45 accepted paired
+compiler probes and all 16 units blocked at `definitions.h:63`, `<regex.h>`.
+
+**Subsequent laptop results:** the Rust build, all selected groups, exact fixed
+point, Stage-3 guest suite (279.41 s) and ABI-2 service suite (1527.63 s) passed.
+The full library recorded **2,438 passed, 1 failed, 38 ignored** in 1920.32 s.
+The single failure was P107: output-tail scratch exhaustion was reported as
+`RepresentationRejected { cursor: 162, diagnostic: 8 }` instead of requesting
+output growth. [Correction, complete native retry sequence and evidence](NANO_ADAPTERS_OUTPUT_RETRY_FIX.md)
+record 260 passed native checks at that delivery checkpoint. The subsequent
+fixture correction and final successful P107 are recorded above.
+The previous 260 positive / 260 hostile Kleis results remain separate formal
+evidence; these theory files are unchanged in this implementation.
+
+```sh
+bash scripts/check-anka110-nano-adapters-runtime.sh --p107-only
+```
+
+## TC139 adapter/declarator formal packet — 2026-12-14
+
+[Contracts, scope and implementation obligations](NANO_ADAPTERS.md) reuse
+DR132 directories, GF130/FS129 files, TC135 module layouts, TC137 types/source
+policy and PP136 header authorization. The check command is
+`bash scripts/check-anka110-nano-adapters.sh`. The
+[retained Kleis log](NANO_ADAPTER_KLEIS.log) records the executable hash,
+69 gate-runner checks and eight formal pairs: **260 positive witnesses and
+260 matching hostile assertions explicitly disproved**.
+
+[Thirteen paired declaration probes](NANO_ADAPTER_DECLARATION_BASELINE.json)
+record six accepted controls and seven remaining syntax/declarator refusals in
+both native compiler paths. These are parsing/emission diagnostics, not guest
+execution. This delivery ran no Rust builds/tests and implements no guest adapter
+or compiler feature. Full nano preprocessing, linking and interactive acceptance
+remain open. TC138's merge was confirmed at
+`12e6ddbdc8d98075a48fdc021a433c8fc892850c` before this work.
+
 ## TC138 accepted — final P107 continuation, 2026-12-14
 
 The developer reports **P107 passed in 456.64 s**, watchdog exit 0, followed by
@@ -13,8 +88,8 @@ single-run full-suite result. All 14 Stage-3 and 14 ABI-2 guest cases, the exact
 fixed point and the separately recorded formal checks were already accepted.
 The following failure/correction entries retain their historical delivery status;
 their pending P107/guest results are superseded by this record. This final update
-changes documentation only. TC138 is ready for commit and PR; the nano audit
-refresh remains next.
+changes documentation only. TC138 is merged into `main`; the complete nano audit refresh remains open.
+The TC139 entry above records the next formal adapter/declarator work.
 
 ## TC138 byte probe passes — rejection scope correction, 2026-12-14
 

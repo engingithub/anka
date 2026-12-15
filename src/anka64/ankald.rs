@@ -369,6 +369,7 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
     put_u64(&mut control,96,profile.module_limit());
     put_u64(&mut control,104,profile.image_limit());
     put_u64(&mut control,112,137);
+    put_u64(&mut control,120,config.control_work as u64);
     for (index, (map, bytes)) in input_maps.iter().zip(inputs.iter()).enumerate() {
         let base = CTRL_PREFIX_SIZE + index * MODULE_DESCRIPTOR_SIZE;
         put_u64(&mut control, base, map.base);

@@ -1,38 +1,92 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "8e6fc92ab93bad5f7e475e3d458678ecd67410fa",
+  "anka_revision": "TC139 working tree over uploaded 2026-12-15 source; see toolchain hashes",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
-  "configure_arguments": ["--enable-utf8", "--disable-tiny", "--disable-debug", "--disable-libmagic"],
+  "configure_arguments": [
+    "--enable-utf8",
+    "--disable-tiny",
+    "--disable-debug",
+    "--disable-libmagic"
+  ],
   "feature_defines": {
-    "ENABLE_BROWSER": "1", "ENABLE_COLOR": "1", "ENABLE_COMMENT": "1",
-    "ENABLE_EXTRA": "1", "ENABLE_FORMATTER": "1", "ENABLE_HELP": "1",
-    "ENABLE_HISTORIES": "1", "ENABLE_JUSTIFY": "1", "ENABLE_LINENUMBERS": "1",
-    "ENABLE_LINTER": "1", "ENABLE_MOUSE": "1", "ENABLE_MULTIBUFFER": "1",
-    "ENABLE_NANORC": "1", "ENABLE_NLS": "1", "ENABLE_OPERATINGDIR": "1",
-    "ENABLE_SPELLER": "1", "ENABLE_TABCOMP": "1", "ENABLE_UTF8": "1",
-    "ENABLE_WORDCOMPLETION": "1", "ENABLE_WRAPPING": "1", "NDEBUG": "1"
+    "ENABLE_BROWSER": "1",
+    "ENABLE_COLOR": "1",
+    "ENABLE_COMMENT": "1",
+    "ENABLE_EXTRA": "1",
+    "ENABLE_FORMATTER": "1",
+    "ENABLE_HELP": "1",
+    "ENABLE_HISTORIES": "1",
+    "ENABLE_JUSTIFY": "1",
+    "ENABLE_LINENUMBERS": "1",
+    "ENABLE_LINTER": "1",
+    "ENABLE_MOUSE": "1",
+    "ENABLE_MULTIBUFFER": "1",
+    "ENABLE_NANORC": "1",
+    "ENABLE_NLS": "1",
+    "ENABLE_OPERATINGDIR": "1",
+    "ENABLE_SPELLER": "1",
+    "ENABLE_TABCOMP": "1",
+    "ENABLE_UTF8": "1",
+    "ENABLE_WORDCOMPLETION": "1",
+    "ENABLE_WRAPPING": "1",
+    "NDEBUG": "1"
   },
-  "feature_undefines": ["DEBUG", "NANO_TINY", "HAVE_LIBMAGIC", "HAVE_MAGIC_H", "HAVE_LIBZ"],
+  "feature_undefines": [
+    "DEBUG",
+    "NANO_TINY",
+    "HAVE_LIBMAGIC",
+    "HAVE_MAGIC_H",
+    "HAVE_LIBZ"
+  ],
   "identity_defines": {
-    "PACKAGE": "\"nano\"", "PACKAGE_NAME": "\"GNU nano\"", "PACKAGE_TARNAME": "\"nano\"",
-    "PACKAGE_VERSION": "\"9.3\"", "PACKAGE_STRING": "\"GNU nano 9.3\"", "VERSION": "\"9.3\"",
-    "PACKAGE_BUGREPORT": "\"nano-devel@gnu.org\"", "PACKAGE_URL": "\"\""
+    "PACKAGE": "\"nano\"",
+    "PACKAGE_NAME": "\"GNU nano\"",
+    "PACKAGE_TARNAME": "\"nano\"",
+    "PACKAGE_VERSION": "\"9.3\"",
+    "PACKAGE_STRING": "\"GNU nano 9.3\"",
+    "VERSION": "\"9.3\"",
+    "PACKAGE_BUGREPORT": "\"nano-devel@gnu.org\"",
+    "PACKAGE_URL": "\"\""
   },
   "available_header_defines": {
     "HAVE_STDLIB_H": "userspace/include/stdlib.h",
     "HAVE_STRING_H": "userspace/include/string.h",
-    "HAVE_STRINGS_H": "userspace/include/strings.h"
+    "HAVE_STRINGS_H": "userspace/include/strings.h",
+    "HAVE_DIRENT_H": "userspace/include/dirent.h"
   },
   "absent_header_macros": [
-    "HAVE_LIMITS_H", "HAVE_SYS_PARAM_H", "HAVE_LIBINTL_H", "HAVE_PWD_H",
-    "HAVE_TERM_H", "HAVE_TERMIOS_H", "HAVE_NCURSES_H", "HAVE_CURSES_H",
-    "HAVE_DIRENT_H", "HAVE_STDINT_H", "HAVE_WCHAR_H", "HAVE_WCTYPE_H"
+    "HAVE_LIMITS_H",
+    "HAVE_SYS_PARAM_H",
+    "HAVE_LIBINTL_H",
+    "HAVE_PWD_H",
+    "HAVE_TERM_H",
+    "HAVE_TERMIOS_H",
+    "HAVE_NCURSES_H",
+    "HAVE_CURSES_H",
+    "HAVE_STDINT_H",
+    "HAVE_WCHAR_H",
+    "HAVE_WCTYPE_H"
   ],
   "data_model": {
-    "verified_current": {"CHAR_BIT": 8, "char_bytes": 1, "char_signed": false, "int_bytes": 8, "int_signed": true, "protected_data_pointer_bytes": 16},
-    "unresolved": ["short/long/unsigned ranks and conversions", "bool and enum representation", "size_t/ptrdiff_t/ssize_t", "wchar_t/wint_t/mbstate_t", "sig_atomic_t/off_t/time_t", "function pointer representation", "floating-point types"],
+    "verified_current": {
+      "CHAR_BIT": 8,
+      "char_bytes": 1,
+      "char_signed": false,
+      "int_bytes": 8,
+      "int_signed": true,
+      "protected_data_pointer_bytes": 16
+    },
+    "unresolved": [
+      "short/long/unsigned ranks and conversions",
+      "bool and enum representation",
+      "size_t/ptrdiff_t/ssize_t",
+      "wchar_t/wint_t/mbstate_t",
+      "sig_atomic_t/off_t/time_t",
+      "function pointer representation",
+      "floating-point types"
+    ],
     "rule": "Record existing widths without declaring LP64, copying host typedefs, or emitting invented SIZEOF/BITSIZEOF macros. Resolve missing types in Kleis before implementation."
   },
   "dependencies": {
@@ -44,11 +98,25 @@
     "libmagic": "Explicitly disabled in the agreed baseline."
   },
   "path_configuration": {
-    "SYSCONFDIR": null, "LOCALEDIR": null, "PKGDATADIR": null,
+    "SYSCONFDIR": null,
+    "LOCALEDIR": null,
+    "PKGDATADIR": null,
     "rule": "Select logical guest locations and delegated directory capabilities during runtime integration. No host /usr or HOME substitution."
   },
-  "predefines": {"HAVE_CONFIG_H": "1", "ANKA_NANO_CONFIGURATION_AUDIT": "1"},
-  "native_diagnostics": {"output_capacity_bytes": 1048576, "per_unit_timeout_seconds": 60, "compiler_probe_timeout_seconds": 60},
-  "expected_first_blocker": {"status": 2, "file": "src/definitions.h", "line": 62, "directive": "#include <dirent.h>"},
+  "predefines": {
+    "HAVE_CONFIG_H": "1",
+    "ANKA_NANO_CONFIGURATION_AUDIT": "1"
+  },
+  "native_diagnostics": {
+    "output_capacity_bytes": 1048576,
+    "per_unit_timeout_seconds": 60,
+    "compiler_probe_timeout_seconds": 60
+  },
+  "expected_first_blocker": {
+    "status": 2,
+    "file": "src/definitions.h",
+    "line": 63,
+    "directive": "#include <regex.h>"
+  },
   "acceptance": "Only records diagnostics. No complete config.status, guest nano compile, link, execution or interactive acceptance."
 }

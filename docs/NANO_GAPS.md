@@ -1,5 +1,17 @@
 # Nano 9.3: concrete Anka gaps
 
+**TC139 accepted scope, 2026-12-15:**
+[array/public-record lowering and path/directory adapters](NANO_ADAPTERS_RUNTIME.md)
+are implemented in both compiler paths and the existing DR132 bridge. All 13
+[baseline declarator probes](NANO_ADAPTER_DECLARATION_BASELINE.json) now compile
+and link natively. ATY1 v3 matches compatible anonymous/array graphs across
+modules and rejects mismatches. `dirent.h` is a real partial target interface.
+The [refreshed audit](NANO_ADAPTER_TARGET_AUDIT.md) accepts 35/45 paired probes;
+all 16 full units now stop at `<regex.h>`, `definitions.h:63`. Both dedicated
+TC139 guest suites and the exact fixed point passed. The sole full-suite failure
+is closed by the corrected P107 run in 510.11 s; [acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md)
+keeps that continuation separate from the earlier full-library sweep. Full nano compilation remains blocked.
+
 **TC138 acceptance, 2026-12-14:** G03 control flow and expressions are implemented and accepted through both guest paths and the exact fixed point. The sole reported library failure passed a focused P107 rerun. [Acceptance by run](CONTROL_FLOW_ACCEPTANCE.md) is separate from the historical nano audit below, which still needs to be refreshed; the [formal contract](CONTROL_FLOW.md) remains separate evidence.
 
 **TC137 acceptance update, 2026-12-13:** [implemented scope and passed laptop
@@ -9,8 +21,8 @@ paired probes with matching Stage-3/ABI-2 outcomes. Every full nano unit still
 stops at the unavailable `dirent.h`. These remain native diagnostics, not a
 successful guest nano build. Compiler/source hashes identify the working tree.
 
-Remaining G02 work includes general nested array declarators, array typedefs
-and anonymous exported structure identity. Global/static storage and linkage
+TC139 implements the measured G02 array declarators/typedefs and public record
+compatibility; both dedicated guest paths and the final P107 continuation passed. Global/static storage and linkage
 remain G06. TC137 guest acceptance and all six reported library regressions are
 closed. Pursue the remaining source-derived blockers without disabling nano features.
 
@@ -36,16 +48,16 @@ are Stage-3 / ABI-2. A refusal alone does not establish a protection conflict.
 
 | Gap | Concrete evidence | Required work / acceptance | Kleis |
 |---|---|---|---|
-| G01 — Target headers and configuration | All 16 full units stop at `definitions.h:62` `<dirent.h>` (PP status 2). The same header unconditionally includes regex, signal, stdlib, stat and curses headers. | Bind real headers to implemented adapters; preserve full UTF-8/NLS/editor intent. Track config/gnulib unknowns. Advance every full unit and record the next actual blocker. | Reuse PP136 header lookup. New library authority/lifetime behavior needs its own contracts. |
-| G02 — Types, qualifiers and declaration forms | `definitions.h:280` uses `typedef enum {...} name`; `:472` uses inline `typedef struct`. The TC137 paired probes now accept these forms, qualifiers, integer types and multiple declarators. General nested array declarations and anonymous public type identity remain incomplete. | Preserve accepted widths, ranks, promotions, conversions, qualifiers and enum constant expressions. Complete the remaining declarators and real target typedefs. No textual erasure of `const`/`volatile` or signed-int stand-in for `size_t`. | TC137 implemented and accepted for the reported forms; listed declaration forms remain open. |
-| G03 — Remaining expressions and control flow | Nano uses `for` (`chars.c:306`), `do` macro (`definitions.h:100`), switch, break/continue, `?:` (`nano.c:77`), `++` (`nano.c:193`), compound assignment (`definitions.h:105`), casts. The historical audit rejected control-flow/compound/increment probes; TC138 now accepts them in native diagnostics and dedicated guest suites; the nano audit refresh remains next. Integer casts and unary `!`/`~` now pass in both paths. | Refresh the paired probes and full-source diagnostics after TC138; retain evaluation order, single evaluation of update lvalues, control-transfer and checked-arithmetic regressions. | [TC138](CONTROL_FLOW.md): eight formal pairs verified; implementation and both guest paths accepted; audit refresh pending. Reuses existing integer/protection contracts. |
+| G01 — Target headers and configuration | All 16 full units stop at `definitions.h:63` `<regex.h>` (PP status 2) after the real partial `dirent.h`. The same header unconditionally includes regex, signal, stdlib, stat and curses headers. | Bind real headers to implemented adapters; preserve full UTF-8/NLS/editor intent. Track config/gnulib unknowns. Advance every full unit and record the next actual blocker. | Reuse PP136 header lookup; TC139 now formalizes exact header/ABI binding and truthful API availability. Path/directory headers and adapters passed both guest paths; the remaining headers stay open. |
+| G02 — Types, qualifiers and declaration forms | `definitions.h:280` uses `typedef enum {...} name`; `:472` uses inline `typedef struct`. The TC137 paired probes now accept these forms, qualifiers, integer types and multiple declarators. TC139 now compiles/links the nested-array and anonymous public-record cases natively. | Preserve accepted widths, ranks, promotions, conversions, qualifiers and enum constant expressions. Complete the remaining declarators and real target typedefs. No textual erasure of `const`/`volatile` or signed-int stand-in for `size_t`. | TC137 implemented and accepted; TC139 array/declarator and public-record compatibility lowering has native, focused Rust and dedicated guest acceptance. The final P107 continuation closes the reported regression. |
+| G03 — Remaining expressions and control flow | Nano uses `for` (`chars.c:306`), `do` macro (`definitions.h:100`), switch, break/continue, `?:` (`nano.c:77`), `++` (`nano.c:193`), compound assignment (`definitions.h:105`), casts. The historical audit rejected control-flow/compound/increment probes; TC138 now accepts them in native diagnostics and dedicated guest suites; the TC139 native audit now records these accepted forms. Integer casts and unary `!`/`~` now pass in both paths. | Refresh the paired probes and full-source diagnostics after TC138; retain evaluation order, single evaluation of update lvalues, control-transfer and checked-arithmetic regressions. | [TC138](CONTROL_FLOW.md): eight formal pairs verified; implementation and both guest paths accepted; native audit refreshed under TC139. Reuses existing integer/protection contracts. |
 | G04 — Integer literal correctness | Additional grammar controls: TC137 now evaluates `0644` as 420, rejects invalid `09`, and accepts `42U`. Hex `0x2a` works. These controls are **not claimed as direct octal/suffix uses in the 16 editor units**. | Preserve accepted token bases, invalid digits, suffix/type selection and boundary values. PP136's `#if` evaluator is separate from the C lexer. | TC137 formal, native and dedicated guest acceptance passed; reported regressions closed. |
 | G05 — Same-object pointer operations | `chars.c:613,624` subtracts pointers; `:492` orders pointers while scanning backward. Minimal subtraction/ordering probes reject 9/9. | Define difference and ordering for compatible views of the same live object, bounds/one-past cases and representable differences; refuse unauthorized/unrelated/stale pointers. No conversion to fabricated integer addresses. | Yes; extend existing pointer/view/lifetime contracts. |
 | G06 — Global/static objects and linkage | `global.c:33` onward and `prototypes.h` externs; `nano.c:352` static local, `rcfile.c:41` static table. Global, extern, static-local and static-function probes all reject 14/14 in the refreshed TC137 audit. | Per-instance initialized storage, cross-module identity, internal/external linkage, zero/null and typed pointer initialization, lifetime, isolation and failure-atomic publication. | Yes; reuse TC135 layout/initialization/typed-copy evidence. |
 | G07 — Calls, callbacks and argument transport | `definitions.h:628,643` function fields; `browser.c:100` qsort comparator; `prototypes.h:456` do_prompt; `:626` statusline varargs. Callback/variadic probes reject 10/10. Four fixed arguments compile; five reject 12/12. | Authentic code capabilities/signatures, indirect calls, extended fixed-argument calling convention and typed variadics. Four-argument limit is a current ABI/parser boundary, not a knob to raise in isolation. | Yes; call/return authority, signature and transport contracts across compiler/linker/loader/runtime. |
 | G08 — Allocation and pointer-bearing algorithms | `utils.c:294` nrealloc; `files.c` grows pointer collections; `browser.c:100` sorts `char *` entries with qsort. | Reuse malloc/free. Add failure-preserving realloc, correct aliases/lifetime and pointer-aware moves/sorts. Distinguish byte buffers from arrays containing protected pointers. | Yes for new relocation/generic typed-copy semantics; TC134/TC135 are existing foundations. |
 | G09 — libc/gnulib services | Current stdlib has only malloc/free; nano needs formatted I/O/stdio, errno, getopt, regex, glob, paths, locale, clocks, etc. src Makefile links libgnu.a and configured dependencies. | Specify actual needed APIs and target signatures; select gnulib replacements/wrappers against that ABI. Extend standard headers alongside real implementations. No host or no-op replacements counted as acceptance. | New semantics as needed; pure source/dependency inventory itself needs no proof. |
-| G10 — File/directory and process adapters | `browser.c:56,84,401` readdir/opendir; `files.c` file streams/stat/temp/rename; `text.c` tool execution; getenv/pwd calls and NLS data lookup. | Adapt existing GF130/DR132 operations to explicit delegated authority, bounded directory iteration and contention; map metadata and error behavior. Define authorized tool launch/pipes/wait, identity/environment and resource paths. Saving already exists; stream/POSIX integration is the gap. | Reuse file/directory contracts; add contracts for genuinely new adapter behavior. |
+| G10 — File/directory and process adapters | `browser.c:56,84,401` readdir/opendir; `files.c` file streams/stat/temp/rename; `text.c` tool execution; getenv/pwd calls and NLS data lookup. | TC139 delegated paths, independent streams and explicit EOF/error/borrow handling passed both guest paths. File streams, seek/metadata bridges and process services remain; truncate, atomic append and replacement rename are distinct backend gaps. Define authorized tool launch/pipes/wait, identity/environment and resource paths. Saving already exists; stream/POSIX integration is the gap. | TC139 formalizes path/stream/metadata adapter refinements over existing file/directory contracts. Process services and new backend mutation semantics remain separate. |
 | G11 — Unicode and interactive terminal | `chars.c` uses wide character classification/width; `nano.c:1863` locale/codeset; curses APIs are used throughout winio. | UTF-8 decoding, multibyte conversion, character width/case/locale and real curses behavior over authenticated browser sessions; input, resize, rendering, disconnect/reconnect and cleanup. Byte strings alone do not provide this. | Yes for new runtime/session semantics; preserve previously documented browser-terminal requirements. |
 | G12 — Source/resources and complete build | TC137 carries four configurable source roles through both paths. Guest probes exceed the former 64-KiB and one-MiB ceilings. Full nano includes libraries beyond the 16 editor units. | Preserve accepted source admission, immutable policy and accounting. Measure effective nano source, tables, artifacts and live usage after headers work. Finish real guest build and interactive save/reopen acceptance. | TC137 source-policy/transport implementation and dedicated guest acceptance passed. Complete nano build and workload measurements remain open. |
 
@@ -92,17 +104,17 @@ source rewriting or silent clamping is authorized by a larger selected limit.
 2. Reuse the accepted TC137 source policy and measure complete preprocessed nano
    inputs once header resolution advances. Extend accounting contracts only
    where a new behavior requires it.
-3. Add ordinary expressions/control flow and same-object pointer operations;
-   then globals/static storage and the wider call/variadic path, retaining the
-   roadmap's dependency order. Nano-derived headers and functions should determine
-   grouping, not one PR per small operator.
+3. Preserve accepted TC138 control flow. Complete same-object pointer operations,
+   globals/static storage and the wider call/variadic path in the roadmap's
+   dependency order. Nano-derived headers and functions should determine grouping.
 4. Implement truthful library/header adapters, select the gnulib/curses/NLS
    dependency builds, and rerun all units as blockers move. Keep runtime/terminal
    integration and interactive durability acceptance visible throughout.
 
 The original configuration/source audit and this acceptance update introduce no
 new Anka semantics. TC137's seven theory pairs cover its implemented contracts;
-future semantic slices must review and extend the appropriate existing theories.
+TC139 extends the appropriate existing theories for adapter/declarator semantics;
+implementation and the remaining runtime groups still require their own acceptance.
 
 Unsupported C has not been declared intrinsically unsafe. Pointer operations,
 callbacks, realloc and qsort require concrete protected implementations; any

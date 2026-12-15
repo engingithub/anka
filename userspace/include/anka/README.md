@@ -1,5 +1,10 @@
 # /include/anka
 
+**TC139 accepted scope, 2026-12-15:** `path.h` declares bounded `anka_path_resolve`, `anka_path_open` and `anka_path_limit`. Absolute paths use the supplied delegated root; relative paths require a retained resolver scope. `../dirent.h` exposes independent stream records, with no numeric descriptor or host-path authority.
+
+[Scope and tests](../../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.
+The corrected P107 also passed in 510.11 s; [acceptance by run](../../../docs/NANO_ADAPTERS_ACCEPTANCE.md) preserves the separate results.
+
 TC134 implementation update (2026-12-11): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.
 [Scope, limits and acceptance commands](../../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance passed; both string guest suites also passed the TC135

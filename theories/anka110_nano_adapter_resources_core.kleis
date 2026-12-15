@@ -1,0 +1,47 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+data NALimits = NALimits(handles : BitVec64, bytes : BitVec64, work : BitVec64, path : BitVec64, depth : BitVec64, name : BitVec64, wire_name : BitVec64)
+define nal_handles(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => handles }
+define nal_bytes(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => bytes }
+define nal_work(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => work }
+define nal_path(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => path }
+define nal_depth(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => depth }
+define nal_name(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => name }
+define nal_wire_name(x : NALimits) : BitVec64 = match x { NALimits(handles,bytes,work,path,depth,name,wire_name) => wire_name }
+data NAUsage = NAUsage(handles : BitVec64, retained : BitVec64, work : BitVec64, failed : Bool)
+define nau_handles(x : NAUsage) : BitVec64 = match x { NAUsage(handles,retained,work,failed) => handles }
+define nau_retained(x : NAUsage) : BitVec64 = match x { NAUsage(handles,retained,work,failed) => retained }
+define nau_work(x : NAUsage) : BitVec64 = match x { NAUsage(handles,retained,work,failed) => work }
+define nau_failed(x : NAUsage) : Bool = match x { NAUsage(handles,retained,work,failed) => failed }
+
+define na_limits(p : NALimits) : Bool = nal_handles(p)≠cf_u(0) ∧ nal_bytes(p)≠cf_u(0) ∧
+ nal_work(p)≠cf_u(0) ∧ nal_path(p)≠cf_u(0) ∧ nal_depth(p)≠cf_u(0) ∧ nal_name(p)≠cf_u(0) ∧
+ bvule(nal_name(p),nal_wire_name(p)) ∧ na_room(nal_name(p),cf_u(1),nal_bytes(p))
+// An attempt spends work even if its payload/handle reservation fails. Work
+// cannot wrap or be refunded by close, rewind or a later failed allocation.
+define na_reserve(u : NAUsage,p : NALimits,handles : BitVec64,bytes : BitVec64,cost : BitVec64) : NAUsage =
+ let room = na_limits(p) ∧ cost≠cf_u(0) ∧ na_room(nau_work(u),cost,nal_work(p)) in
+ let work = if room then bvadd(nau_work(u),cost) else nau_work(u) in
+ let ok = ¬nau_failed(u) ∧ room ∧ na_room(nau_handles(u),handles,nal_handles(p)) ∧ na_room(nau_retained(u),bytes,nal_bytes(p)) in
+ NAUsage(if ok then bvadd(nau_handles(u),handles) else nau_handles(u),
+ if ok then bvadd(nau_retained(u),bytes) else nau_retained(u),work,¬ok)
+data NAAllocation = NAAllocation(live : Bool, charged : Bool, pins : BitVec64, bytes : BitVec64)
+define naa_live(x : NAAllocation) : Bool = match x { NAAllocation(live,charged,pins,bytes) => live }
+define naa_charged(x : NAAllocation) : Bool = match x { NAAllocation(live,charged,pins,bytes) => charged }
+define naa_pins(x : NAAllocation) : BitVec64 = match x { NAAllocation(live,charged,pins,bytes) => pins }
+define naa_bytes(x : NAAllocation) : BitVec64 = match x { NAAllocation(live,charged,pins,bytes) => bytes }
+
+define na_close_allocation(a : NAAllocation) : NAAllocation = NAAllocation(cf_no(),naa_charged(a),naa_pins(a),naa_bytes(a))
+define na_reclaim_allocation(a : NAAllocation,deleted : Bool,owned : Bool) : NAAllocation =
+ if ¬naa_live(a) ∧ naa_charged(a) ∧ naa_pins(a)=cf_u(0) ∧ deleted ∧ owned then
+ NAAllocation(cf_no(),cf_no(),cf_u(0),naa_bytes(a)) else a
+define na_refund(before : NAAllocation,after : NAAllocation) : BitVec64 =
+ if naa_charged(before) ∧ ¬naa_charged(after) then naa_bytes(before) else cf_u(0)
+define na_profile(producer : NALimits,consumer : NALimits,frozen : NALimits,verified : Bool) : Bool =
+ verified ∧ na_limits(producer) ∧ producer=consumer ∧ consumer=frozen
+define na_policy() : NALimits = NALimits(cf_u(64),cf_u(65536),cf_u(100000),cf_u(4096),cf_u(64),cf_u(128),cf_u(128))
+define na_usage() : NAUsage = NAUsage(cf_u(0),cf_u(0),cf_u(0),cf_no())
+// length excludes the terminator; storage includes it. Empty source path
+// is a caller error; the root spelling / has length one.
+define na_path_admit(length : BitVec64,storage : BitVec64,p : NALimits) : Bool =
+ na_limits(p) ∧ length≠cf_u(0) ∧ bvule(length,nal_path(p)) ∧ na_room(length,cf_u(1),storage)

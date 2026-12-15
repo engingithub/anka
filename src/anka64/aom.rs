@@ -303,9 +303,12 @@ impl AomModule {
 
         if version==AOM_TYPED_VERSION {
             use super::compiler_adapter::interfaces::{TypeEvidence,TypeLimits,TypeWork};
-            let mut work=TypeWork::new(100_000_000);
+            let selected=super::compiler_run_config::CompilerRunConfig::from_environment()
+                .map_err(|_|AomError::BadInterface)?;
+            let mut work=TypeWork::new(selected.control_work as u64);
             let types=TypeEvidence::parse(interface,TypeLimits {bytes:bytes.len() as u64,
-                declarations:4096,fields:4096,functions:4096},&mut work)
+                declarations:interface.len() as u64/112,fields:interface.len() as u64/176,
+                functions:symbols.len() as u64},&mut work)
                 .map_err(|_|AomError::BadInterface)?;
             types.check_symbols(&symbols,&mut work).map_err(|_|AomError::BadInterface)?;
         }

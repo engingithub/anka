@@ -1,0 +1,53 @@
+import "anka110_directories_fixtures.kleis"
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+import "anka110_directories_core.kleis"
+// Byte components retain their exact spelling, including non-ASCII bytes.
+data NAComponent = NAComponent(length : BitVec64, dots : Bool, bad : Bool)
+define na_byte(c : NAComponent,b : BitVec64,limit : BitVec64) : NAComponent = match c {
+ NAComponent(n,d,bad) => if bad ∨ b=cf_u(0) ∨ b=cf_u(47) ∨ bvult(cf_u(255),b) ∨ ¬na_room(n,cf_u(1),limit)
+ then NAComponent(n,d,cf_yes()) else NAComponent(bvadd(n,cf_u(1)),d ∧ b=cf_u(46),cf_no()) }
+define na_component(c : NAComponent) : BitVec64 = match c {
+ NAComponent(n,d,bad) => if bad ∨ n=cf_u(0) then cf_u(0) else
+ if d ∧ n=cf_u(1) then cf_u(1) else if d ∧ n=cf_u(2) then cf_u(2) else cf_u(3) }
+// kind 1 is '.', 2 is '..', 3 an ordinary component. Repeated separators
+// are handled by the tokenizer, never passed as empty backend components.
+data NAWalk = NAWalk(root : BitVec64, current : BitVec64, depth : BitVec64, revision : BitVec64, work : BitVec64, status : NAStatus)
+define naw_root(x : NAWalk) : BitVec64 = match x { NAWalk(root,current,depth,revision,work,status) => root }
+define naw_current(x : NAWalk) : BitVec64 = match x { NAWalk(root,current,depth,revision,work,status) => current }
+define naw_depth(x : NAWalk) : BitVec64 = match x { NAWalk(root,current,depth,revision,work,status) => depth }
+define naw_revision(x : NAWalk) : BitVec64 = match x { NAWalk(root,current,depth,revision,work,status) => revision }
+define naw_work(x : NAWalk) : BitVec64 = match x { NAWalk(root,current,depth,revision,work,status) => work }
+define naw_status(x : NAWalk) : NAStatus = match x { NAWalk(root,current,depth,revision,work,status) => status }
+
+// Edges and saved breadcrumbs are validated by the existing namespace and
+// protected resolver stack. They are not authority supplied by the pathname.
+define na_walk(s : NAWalk,kind : BitVec64,target : BitVec64,parent : BitVec64,
+    observed : BitVec64,current_authority : Bool,edge_verified : Bool,
+    depth_limit : BitVec64,work_limit : BitVec64) : NAWalk =
+ let room = na_room(naw_work(s),cf_u(1),work_limit) in
+ let work = if room then bvadd(naw_work(s),cf_u(1)) else naw_work(s) in
+ let status = if naw_status(s)≠NAOK then naw_status(s) else
+ if ¬room then NAOverflow else if ¬current_authority then NADenied else
+ if observed≠naw_revision(s) then NAStale else
+ if kind=cf_u(1) then NAOK else
+ if kind=cf_u(2) then (if naw_depth(s)=cf_u(0) then NAOK else
+     if edge_verified ∧ parent=naw_current(s) ∧ target≠cf_u(0) then NAOK else NADenied) else
+ if kind=cf_u(3) ∧ target≠cf_u(0) ∧ parent=naw_current(s) ∧ edge_verified then
+     (if na_room(naw_depth(s),cf_u(1),depth_limit) then NAOK else NAOverflow)
+ else NAInvalid in
+ let current = if status=NAOK ∧ kind≠cf_u(1) ∧ ¬(kind=cf_u(2) ∧ naw_depth(s)=cf_u(0)) then target else naw_current(s) in
+ let depth = if status=NAOK ∧ kind=cf_u(3) then bvadd(naw_depth(s),cf_u(1)) else
+     if status=NAOK ∧ kind=cf_u(2) ∧ naw_depth(s)≠cf_u(0) then bvsub(naw_depth(s),cf_u(1)) else naw_depth(s) in
+ NAWalk(naw_root(s),current,depth,naw_revision(s),work,status)
+define na_root() : NAWalk = NAWalk(cf_u(1),cf_u(1),cf_u(0),cf_u(8),cf_u(0),NAOK)
+// Reuse DR132 descent and GF130 current independent file authority.
+define na_directory_edge(s : DRState,p : GFEntry,c : GFEntry,a : FSActor,ca : FSActor,v : GFValue,cv : GFValue,name : DRName,auth : Bool) : Bool =
+ dr_descend(s,p,c,a,ca,v,cv,name,auth)
+define na_file_edge(s : DRState,n : DRNode,e : GFEntry,a : FSActor,v : GFValue,right : BitVec64,auth : Bool) : Bool =
+ dr_file_identity(s,n,ge_file(e)) ∧ na_carrier(e,a,v,ds_session(s),right,auth)
+define na_trailing_separator(is_directory : Bool,trailing : Bool) : Bool = ¬trailing ∨ is_directory
+// Absolute paths start at the delegated root; no host/cwd fallback. Relative
+// paths require an explicitly retained cwd beneath that same root.
+define na_start(absolute : Bool,root_valid : Bool,cwd_valid : Bool,same_root : Bool,ambient : Bool) : Bool =
+ root_valid ∧ ¬ambient ∧ (absolute ∨ (cwd_valid ∧ same_root))

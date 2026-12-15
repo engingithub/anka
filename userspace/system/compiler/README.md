@@ -1,8 +1,24 @@
 # Anka64 guest toolchain
 
+**TC139 accepted scope, 2026-12-15:** both C compilers now lower
+array typedefs, nested/parenthesized array declarators, inferred outer bounds and
+pointer-to-array forms. ATY1 version 3 compares public record/array graphs across
+modules. Protected path resolution and independent directory streams reuse
+DR132/GF130/FS129 through the new real `dirent.h`/`anka/path.h` library.
+[Scope, resource preflight and laptop command](../../../docs/NANO_ADAPTERS_RUNTIME.md).
+**TC139 laptop acceptance is recorded:** both dedicated guest suites and
+the exact fixed point passed. The earlier full library had 2,438 passes
+and one failed test; the corrected P107 now passes separately in 510.11 s.
+[Acceptance by run](../../../docs/NANO_ADAPTERS_ACCEPTANCE.md) records 262 native
+checks, 14 watchdog checks and the successful continuation.
+The [refreshed nano audit](../../../docs/NANO_ADAPTER_TARGET_AUDIT.md)
+accepts 35/45 paired probes and advances all 16 units to missing `regex.h`.
+Truncation, atomic append and replacement rename remain separate backend gaps;
+stdio/metadata/seek bridges and complete nano acceptance remain open.
+
 **TC138 acceptance, 2026-12-14:** Stage-3 and ABI-2 now support `for`, `do/while`, `switch`, `break`, `continue`, `?:`, `++/--`, compound assignments and comma expressions. [Implementation and acceptance](../../../docs/CONTROL_FLOW_RUNTIME.md) describe lexical lifetimes, selected control/workspace/bootstrap budgets and request profile 4 (1,216 bytes). Both guest suites and the exact fixed point passed; the sole reported library failure passed a focused P107 rerun. [Acceptance by run](../../../docs/CONTROL_FLOW_ACCEPTANCE.md) distinguishes the earlier full sweep from that continuation.
 
-**Historical TC137 acceptance, 2026-12-13:** [scope, formats, resources and evidence](../../../docs/TYPES_INTEGERS_RUNTIME.md) cover both compiler paths. At that revision, `compiler-run.conf` version 3 selected four source roles and output/table/work budgets, ABI-2 requests used profile 3/1152 bytes, and type evidence used ATY1 version 2. TC138 supersedes the run-policy and request formats above; ATY1 remains version 2. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. The listed remaining declarator forms stay open. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
+**Historical TC137 acceptance, 2026-12-13:** [scope, formats, resources and evidence](../../../docs/TYPES_INTEGERS_RUNTIME.md) cover both compiler paths. At that revision, `compiler-run.conf` version 3 selected four source roles and output/table/work budgets, ABI-2 requests used profile 3/1152 bytes, and type evidence used ATY1 version 2. TC138 supersedes the run-policy and request formats above; TC139 supersedes ATY1 with version 3. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. TC139 implements the listed array/public-record forms; both dedicated guest suites and the final P107 continuation passed. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](../../../docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](../../../docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -392,8 +408,9 @@ ABI-2's existing struct-field paths compose with subscripts.
 Malformed or ill-typed subscripts, unsupported declarations and exhausted output
 fail before reporting an image. A skipped logical operand still gets parsed and
 typechecked. One-past address formation does not imply permission to read/write.
-No VLA, multidimensional declaration, pointer-to-array declarator, aggregate
-assignment or multi-element protected pointer-array allocation is introduced.
+Those forms were outside TC124: later TC135 adds aggregate/pointer-array
+storage and TC139 adds multidimensional and pointer-to-array declarations.
+VLAs remain unsupported.
 The raw development profile retains its existing unprotected memory semantics;
 protected bounds/lifetime claims apply to protected execution only.
 

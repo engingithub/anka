@@ -49,32 +49,38 @@ impl Kernel {
     pub(crate) fn run_linked_compiler_publication(&mut self,epoch:u64,
         authority:Option<&DeveloperExecutionAuthority>,config:DevelopmentRunConfig)
         ->Result<LinkedCompilerRunReport<'_>,CompilerLinkError> {
-        self.run_linked_compiler_publication_inner(epoch,authority,config,None,None,None)
+        self.run_linked_compiler_publication_inner(epoch,authority,config,None,None,None,None)
     }
     pub(crate) fn run_linked_compiler_publication_with_input(&mut self,epoch:u64,
         authority:Option<&DeveloperExecutionAuthority>,input_authority:Option<&DeveloperInputAuthority>,
         input:&[u8],config:DevelopmentRunConfig)->Result<LinkedCompilerRunReport<'_>,CompilerLinkError> {
         let input_authority=input_authority.ok_or(CompilerLinkError::Authority)?;
         if input.len()>INPUT_BYTES {return Err(CompilerLinkError::Binding);}
-        self.run_linked_compiler_publication_inner(epoch,authority,config,Some((input_authority,input)),None,None)
+        self.run_linked_compiler_publication_inner(epoch,authority,config,Some((input_authority,input)),None,None,None)
     }
     pub(crate) fn run_linked_compiler_publication_with_socket(&mut self,epoch:u64,
         authority:&DeveloperExecutionAuthority,stream:dev_runner::OrderedStream<'_>,
         config:DevelopmentRunConfig)->Result<LinkedCompilerRunReport<'_>,CompilerLinkError> {
-        self.run_linked_compiler_publication_inner(epoch,Some(authority),config,None,Some(stream),None)
+        self.run_linked_compiler_publication_inner(epoch,Some(authority),config,None,Some(stream),None,None)
     }
 
     pub(crate) fn run_linked_compiler_publication_with_select(&mut self,epoch:u64,
         authority:&DeveloperExecutionAuthority,
         select:crate::anka64::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>,
         config:DevelopmentRunConfig)->Result<LinkedCompilerRunReport<'_>,CompilerLinkError> {
-        self.run_linked_compiler_publication_inner(epoch,Some(authority),config,None,None,Some(select))
+        self.run_linked_compiler_publication_inner(epoch,Some(authority),config,None,None,Some(select),None)
     }
 
+    pub(crate) fn run_linked_compiler_publication_with_directories(&mut self,epoch:u64,
+        authority:&DeveloperExecutionAuthority,config:DevelopmentRunConfig,
+        directories:crate::anka64::os::guest_directories::Binding)->Result<LinkedCompilerRunReport<'_>,CompilerLinkError>{
+        self.run_linked_compiler_publication_inner(epoch,Some(authority),config,None,None,None,Some(directories))
+    }
     fn run_linked_compiler_publication_inner(&mut self,epoch:u64,
         authority:Option<&DeveloperExecutionAuthority>,config:DevelopmentRunConfig,
         input:Option<(&DeveloperInputAuthority,&[u8])>,stream:Option<dev_runner::OrderedStream<'_>>,
-        select:Option<crate::anka64::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>)
+        select:Option<crate::anka64::os::compiler_retry::service::frame_port::tcp::outbound::SelectStream<'_>>,
+        directories:Option<crate::anka64::os::guest_directories::Binding>)
         ->Result<LinkedCompilerRunReport<'_>,CompilerLinkError> {
         let authority=authority.ok_or(CompilerLinkError::Authority)?;
         self.validate_linked_compiler_publication(epoch)?;
@@ -110,7 +116,10 @@ impl Kernel {
                 "compiler-publication-run",image).map_err(CompilerLinkError::Executable)?;
             let mut registry=DevelopmentArtifactRegistry::new();
             registry.register_linked_application(&fabric,&artifact).map_err(CompilerLinkError::Register)?;
-            let run=if let Some(select)=select {
+            let run=if let Some(directories)=directories {
+                if select.is_some() || stream.is_some() || input.is_some(){return Err(CompilerLinkError::Binding)}
+                dev_runner::run_accounted_c_application_with_directories(&registry,authority,&mut fabric,&mut placement,config,directories)
+            } else if let Some(select)=select {
                 if stream.is_some() || input.is_some() {return Err(CompilerLinkError::Binding);}
                 dev_runner::run_accounted_c_application_with_select(&registry,authority,&mut fabric,&mut placement,config,select)
             } else {match (stream,input) {

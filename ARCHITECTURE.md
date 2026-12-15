@@ -1,15 +1,31 @@
 # Anka Project and Anka64 Architectural Principles
 
-**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is ready for commit and PR; the nano target audit has not yet been refreshed.
+**TC139 accepted scope, 2026-12-15:** both C compilers now lower
+array typedefs, nested/parenthesized array declarators, inferred outer bounds and
+pointer-to-array forms. ATY1 version 3 compares public record/array graphs across
+modules. Protected path resolution and independent directory streams reuse
+DR132/GF130/FS129 through the new real `dirent.h`/`anka/path.h` library.
+[Scope, resource preflight and laptop command](docs/NANO_ADAPTERS_RUNTIME.md).
+**TC139 laptop acceptance is recorded:** both dedicated guest suites and
+the exact fixed point passed. The earlier full library had 2,438 passes
+and one failed test; the corrected P107 now passes separately in 510.11 s.
+[Acceptance by run](docs/NANO_ADAPTERS_ACCEPTANCE.md) records 262 native
+checks, 14 watchdog checks and the successful continuation.
+The [refreshed nano audit](docs/NANO_ADAPTER_TARGET_AUDIT.md)
+accepts 35/45 paired probes and advances all 16 units to missing `regex.h`.
+Truncation, atomic append and replacement rename remain separate backend gaps;
+stdio/metadata/seek bridges and complete nano acceptance remain open.
+
+**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is merged into `main` at `12e6ddbdc8d98075a48fdc021a433c8fc892850c`; the subsequent TC139 native audit is linked above.
 
 **Future compiler architecture after nano:** [structured instructions before AOM](docs/NATIVE_COMPILER_OPTIMIZATION.md) will support guarded peepholes and register allocation, with explicit metadata regeneration and per-mode fixed-point acceptance. This is a plan, not an existing IR or optimizer.
 
 **TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) carry four source ceilings through construction, loading, custody and publication. Request profile 3 is 1152 bytes; ATY1 version 2 preserves integer identity and per-level qualifiers. Checked arithmetic instructions preserve architectural state on faults. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
-and TC137 types/integers are recorded and merged. The current audit accepts
-26/45 paired compiler probes; all 16 editor units stop at missing `dirent.h`.
-Complete real target headers, remaining declarations/operators, global/static
+and TC137 types/integers are recorded and merged. The TC139 native audit accepts
+35/45 paired compiler probes; all 16 editor units stop at missing `regex.h`.
+Complete real target headers, remaining declaration and pointer-operation gaps, global/static
 storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
 accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
@@ -4600,17 +4616,19 @@ recursive value layouts. Every complete definition for a tag is checked across
 the link unit, so opaque declarations cannot conceal conflicting definitions.
 Four argument lanes and existing protected pair alignment remain unchanged.
 
-The parser/resolver borrow immutable bytes, allocate no graph, and consume a
-shared explicit traversal budget. Their backing must be charged and retained by
-the caller. Type compatibility grants no access or executable authority. The
-subsequent C4/TC135 integration binds exact type evidence to module bytes and
-sealed dependencies; TC137 now requires ATY1 version 2, including integer identity
-and qualifiers. Named public structure-pointer interfaces are supported within
-that validated subset. Anonymous exported structure identity remains a gap.
+The parser borrows immutable bytes; TC139 comparison uses a bounded visited-pair
+queue over validated descriptor graphs. Parsing/comparison consume selected
+`control_work`; Rust queue allocations and guest linker scratch are bounded.
+The caller must charge and retain the backing. Type compatibility grants no
+access or executable authority. C4/TC135 bind exact evidence to module bytes and
+sealed dependencies. TC139 requires ATY1 version 3, preserving TC137 integer
+identity/qualifiers and adding named, anonymous and array descriptor kinds.
+Anonymous local IDs are lookup keys, never public identity; member names,
+recursive structure, dimensions and qualifiers determine compatibility.
 Runtime kind, rights, bounds, generation and lifetime checks remain independent.
 
 C3.1 introduced an explicit workspace directory. The current protected ABI-2
-producer accepts only TC137 profile 3: a 1,152-byte read-only request with
+producer accepts only TC138 profile 4: a 1,216-byte read-only request with
 structures policy, source/execution policy and eight canonical table descriptors,
 including a function-frame table coupled to the function count. The shared loader
 allocates and zeroes the described workspace. Guest CC2 consumes the directory,

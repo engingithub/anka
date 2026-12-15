@@ -1,0 +1,32 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+import "anka110_structures_modules_core.kleis"
+// Two-member geometry for these witnesses. Production compares every member
+// in a bounded descriptor graph, with verified recursive-reference mappings.
+// names are exact interned-byte identities, never hash equality alone.
+data NAMember = NAMember(name : BitVec(256), type : TDType, offset : BitVec64)
+data NARecord = NARecord(unit : BitVec(256), declaration : BitVec64, tag : BitVec(256), complete : Bool, first : NAMember, second : NAMember, size : BitVec64, align : BitVec64)
+define nart_unit(x : NARecord) : BitVec(256) = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => unit }
+define nart_declaration(x : NARecord) : BitVec64 = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => declaration }
+define nart_tag(x : NARecord) : BitVec(256) = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => tag }
+define nart_complete(x : NARecord) : Bool = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => complete }
+define nart_first(x : NARecord) : NAMember = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => first }
+define nart_second(x : NARecord) : NAMember = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => second }
+define nart_size(x : NARecord) : BitVec64 = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => size }
+define nart_align(x : NARecord) : BitVec64 = match x { NARecord(unit,declaration,tag,complete,first,second,size,align) => align }
+
+define na_member_name(m : NAMember) : BitVec(256) = match m { NAMember(n,t,o) => n }
+define na_layout_equal(a : NARecord,b : NARecord) : Bool =
+ nart_first(a)=nart_first(b) ∧ nart_second(a)=nart_second(b) ∧ nart_size(a)=nart_size(b) ∧ nart_align(a)=nart_align(b)
+define na_record_compatible(a : NARecord,b : NARecord,descriptors_verified : Bool) : Bool =
+ descriptors_verified ∧ nart_unit(a)≠cf_id(0) ∧ nart_unit(b)≠cf_id(0) ∧
+ nart_declaration(a)≠cf_u(0) ∧ nart_declaration(b)≠cf_u(0) ∧
+ (if nart_unit(a)=nart_unit(b) then nart_declaration(a)=nart_declaration(b) else nart_tag(a)=nart_tag(b)) ∧
+ sg_module_pair(cf_yes(),nart_complete(a),nart_complete(b),na_layout_equal(a,b))
+define na_record_use(r : NARecord,use : SGUse) : Bool = sg_use(use,nart_complete(r),nart_size(r))
+define na_record(unit : BitVec(256),declaration : BitVec64,tag : BitVec(256)) : NARecord =
+ NARecord(unit,declaration,tag,cf_yes(),NAMember(cf_id(1),TDInteger(TDInt),cf_u(0)),NAMember(cf_id(2),TDArray(TDInteger(TDChar),cf_u(129)),cf_u(8)),cf_u(144),cf_u(8))
+// All complete definitions must agree even when an incomplete declaration
+// lies between them. Preserve TC135's pairwise closure requirement.
+define na_record_three(a : NARecord,b : NARecord,c : NARecord,verified : Bool) : Bool =
+ sg_module_three(na_record_compatible(a,b,verified),na_record_compatible(a,c,verified),na_record_compatible(b,c,verified))

@@ -1,0 +1,182 @@
+// TC139 paths: 36 positive witnesses; no axioms.
+import "anka110_nano_paths_core.kleis"
+
+// ordinary byte component
+example "TC139 paths 001" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(97),cf_u(128)))=cf_u(3))
+}
+
+// reject invalid component byte 0
+example "TC139 paths 002" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(0),cf_u(128)))=cf_u(0))
+}
+
+// reject invalid component byte 47
+example "TC139 paths 003" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(47),cf_u(128)))=cf_u(0))
+}
+
+// reject invalid component byte 256
+example "TC139 paths 004" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(256),cf_u(128)))=cf_u(0))
+}
+
+// preserve uninterpreted name byte 92
+example "TC139 paths 005" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(92),cf_u(128)))=cf_u(3))
+}
+
+// preserve uninterpreted name byte 196
+example "TC139 paths 006" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(196),cf_u(128)))=cf_u(3))
+}
+
+// preserve uninterpreted name byte 176
+example "TC139 paths 007" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(176),cf_u(128)))=cf_u(3))
+}
+
+// preserve uninterpreted name byte 255
+example "TC139 paths 008" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(255),cf_u(128)))=cf_u(3))
+}
+
+// self component
+example "TC139 paths 009" {
+    assert(na_component(na_byte(NAComponent(cf_u(0),cf_yes(),cf_no()),cf_u(46),cf_u(128)))=cf_u(1))
+}
+
+// parent component
+example "TC139 paths 010" {
+    assert(na_component(NAComponent(cf_u(2),cf_yes(),cf_no()))=cf_u(2))
+}
+
+// three dots ordinary name
+example "TC139 paths 011" {
+    assert(na_component(NAComponent(cf_u(3),cf_yes(),cf_no()))=cf_u(3))
+}
+
+// selected name bound
+example "TC139 paths 012" {
+    assert(na_component(na_byte(NAComponent(cf_u(128),cf_no(),cf_no()),cf_u(97),cf_u(128)))=cf_u(0))
+}
+
+// authorized child step
+example "TC139 paths 013" {
+    assert(naw_current(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(2))
+}
+
+// root parent stays inside delegation
+example "TC139 paths 014" {
+    assert(naw_current(na_walk(na_root(),cf_u(2),cf_u(999),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(1))
+}
+
+// dot does not require a new grant
+example "TC139 paths 015" {
+    assert(naw_current(na_walk(na_root(),cf_u(1),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_no(),cf_u(4),cf_u(10)))=cf_u(1))
+}
+
+// revoked
+example "TC139 paths 016" {
+    assert(naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_no(),cf_yes(),cf_u(4),cf_u(10)))=NADenied)
+}
+
+// unverified child
+example "TC139 paths 017" {
+    assert(naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_no(),cf_u(4),cf_u(10)))=NAInvalid)
+}
+
+// reparented child
+example "TC139 paths 018" {
+    assert(naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(9),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=NAInvalid)
+}
+
+// concurrent mutation
+example "TC139 paths 019" {
+    assert(naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(9),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=NAStale)
+}
+
+// depth budget
+example "TC139 paths 020" {
+    assert(naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(0),cf_u(10)))=NAOverflow)
+}
+
+// work budget
+example "TC139 paths 021" {
+    assert(naw_status(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_u(4),cf_u(0)))=NAOverflow)
+}
+
+// failure preserves current directory
+example "TC139 paths 022" {
+    assert(naw_current(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(9),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(1))
+}
+
+// attempt work stays charged
+example "TC139 paths 023" {
+    assert(naw_work(na_walk(na_root(),cf_u(3),cf_u(2),cf_u(1),cf_u(9),cf_yes(),cf_yes(),cf_u(4),cf_u(10)))=cf_u(1))
+}
+
+// same-root cwd required
+example "TC139 paths 024" {
+    assert(¬na_start(cf_no(),cf_yes(),cf_yes(),cf_no(),cf_no()))
+}
+
+// no ambient lookup
+example "TC139 paths 025" {
+    assert(¬na_start(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+// absolute delegated root
+example "TC139 paths 026" {
+    assert(na_start(cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no()))
+}
+
+// trailing slash refuses file
+example "TC139 paths 027" {
+    assert(¬na_trailing_separator(cf_no(),cf_yes()))
+}
+
+// trailing slash permits directory
+example "TC139 paths 028" {
+    assert(na_trailing_separator(cf_yes(),cf_yes()))
+}
+
+// universal refusal keeps identity
+example "TC139 paths 029" {
+    assert(∀ s : NAWalk . ∀ k : BitVec64 . naw_current(na_walk(s,k,cf_u(2),cf_u(1),cf_u(8),cf_no(),cf_yes(),cf_u(10),cf_u(20)))=naw_current(s))
+}
+
+// reuse DR132 exact delegated child edge
+example "TC139 paths 030" {
+    assert(∀ fixture : DRState . fixture=d_full() → (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_d_child_value = d_child_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,shared_d_child_value,d_literal_53(),cf_yes()) in shared_result_0))
+}
+
+// DR132 edge drives a bounded child step
+example "TC139 paths 031" {
+    assert(∀ fixture : DRState . fixture=d_full() → (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_d_child_value = d_child_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,shared_d_child_value,d_literal_53(),cf_yes()) in let shared_result_1 = na_walk(NAWalk(cf_u(1),cf_u(1),cf_u(0),cf_u(4),cf_u(0),NAOK),cf_u(3),cf_u(3),cf_u(1),ds_revision(fixture),cf_yes(),shared_result_0,cf_u(64),cf_u(1000)) in naw_current(shared_result_1)=cf_u(3)))
+}
+
+// scalar bits cannot replace the child carrier
+example "TC139 paths 032" {
+    assert(∀ fixture : DRState . fixture=d_full() → (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,GFScalar(cf_u(501)),d_literal_53(),cf_yes()) in ¬shared_result_0))
+}
+
+// child pointer authenticity is required
+example "TC139 paths 033" {
+    assert(∀ fixture : DRState . fixture=d_full() → (let shared_d_child_cap = d_child_cap() in let shared_d_actor = d_actor() in let shared_d_child_actor = d_child_actor() in let shared_d_value = d_value() in let shared_d_child_value = d_child_value() in let shared_result_0 = na_directory_edge(fixture,d_cap(),shared_d_child_cap,shared_d_actor,shared_d_child_actor,shared_d_value,shared_d_child_value,d_literal_53(),cf_no()) in ¬shared_result_0))
+}
+
+// GF130 authentic current carrier is reused
+example "TC139 paths 034" {
+    assert(∀ fixture : GFEntry . fixture=d_cap() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in na_carrier(fixture,shared_d_actor,shared_d_value,cf_u(12),cf_u(1),cf_yes())))
+}
+
+// GF130 session revocation remains effective
+example "TC139 paths 035" {
+    assert(∀ fixture : GFEntry . fixture=d_cap() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in ¬na_carrier(fixture,shared_d_actor,shared_d_value,cf_u(13),cf_u(1),cf_yes())))
+}
+
+// entry metadata cannot substitute directory identity for a file
+example "TC139 paths 036" {
+    assert(∀ fixture : DRState . fixture=d_full() → (let shared_d_actor = d_actor() in let shared_d_value = d_value() in ¬na_file_edge(fixture,d_literal_119(),d_cap(),shared_d_actor,shared_d_value,cf_u(1),cf_yes())))
+}

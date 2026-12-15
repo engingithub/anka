@@ -2,16 +2,15 @@
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-## Current target audit, 2026-12-13
+## Current target audit, 2026-12-15
 
-[Anka configuration](NANO_TARGET_CONFIGURATION.md) and the [concrete gaps](NANO_GAPS.md)
-supersede speculative capability lists for this checkpoint. PP136 is merged.
-A partial diagnostic config advances all 16 editor units to missing `dirent.h`;
-45 paired native probes identify exact supported and rejected C forms; 26 now
-pass in both compiler paths after TC137. Inline tagged typedef structures/enums,
-qualifiers, integer ranks/conversions and multiple local declarators are supported.
-General nested array declarators, array typedefs and anonymous exported structure
-identity remain gaps. Nano itself has not compiled.
+[Target configuration](NANO_TARGET_CONFIGURATION.md) and the
+[TC139 audit](NANO_ADAPTER_TARGET_AUDIT.md) record 35/45 accepted paired native
+compiler probes. All 16 unchanged editor units pass the new real `dirent.h` and
+stop at `definitions.h:63`, `<regex.h>`. Both compilers implement array typedefs,
+nested/pointer-to-array declarations and public record graph compatibility;
+[TC139 acceptance](NANO_ADAPTERS_ACCEPTANCE.md) records both guest suites and
+the final successful P107 continuation. A complete nano build remains open.
 
 ## Decision and order
 
@@ -58,16 +57,16 @@ pipeline accounting are part of its design.
 
 ## Short list of C gaps
 
-Updated 2026-12-13 after PP136 and TC137 merged. This is the current short working list, not an exhaustive
+Updated 2026-12-15 after TC138 merge and TC139 focused acceptance. This is the current short working list, not an exhaustive
 language audit or a claim that every form in a partial area is unsupported.
 
 | Area | Missing or incomplete work |
 |---|---|
-| Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. Compound `/=` and `%=` remain separate work. |
+| Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. TC138 implements and accepts compound `/=` and `%=` in both guest paths. |
 | C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
 | Struct objects and aggregates | [TC135 implementation](STRUCTURES_RUNTIME.md) extends existing struct support with local/nested objects, initialization, typed assignment, protected member views and Stage-3 parity. TC135 and its integration follow-up passed complete acceptance and are merged. Fixed arrays of pointers/structures, nested/designated initialization and structure/array `sizeof` are supported. Aggregate arguments/results by value remain separate work. |
 | Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
-| Types and expressions | TC137 implements widths/ranks/conversions, qualifiers, integer casts, lexical block declarations, typedef/enum forms and integer tokens. General nested array declarators/array typedefs, anonymous exported structure identity, remaining operators and control flow are still open. Retain scalar/structure/array `sizeof` support. |
+| Types and expressions | TC137 implements widths/ranks/conversions, qualifiers, integer casts, lexical block declarations, typedef/enum forms and integer tokens. TC138 control flow/operators are accepted; TC139 implements nested array declarators/typedefs and anonymous public-record compatibility, with both guest paths accepted and the reported P107 regression closed. Retain scalar/structure/array `sizeof` support. |
 | Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
 | Preprocessor | PP136 macros, conditionals, continuations and authorized header resolution are implemented and merged. Target config/header availability and gnulib-specific preprocessing requirements remain audit items; see the current target configuration. |
 
@@ -79,7 +78,7 @@ The [nano inventory](NANO_STRING_INVENTORY.md),
 [runtime ledger](STRINGS_RUNTIME.md) remain the string baseline. Locale/C23 and
 terminal dependencies are still open.
 
-The active task is the **configured nano build baseline and blocker inventory**.
+Next are the remaining concrete nano dependencies, starting with the `regex.h` blocker, and global/static storage and linkage work. TC139 acceptance is recorded above.
 TC135 is accepted and merged, including its integration/current-request follow-up.
 [Recorded acceptance](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance) includes
 2,400 library passes and all ten selected guest tests. Existing C3.3–C3.5 behavior

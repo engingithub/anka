@@ -1,0 +1,16 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+import "anka110_preprocessing_headers_core.kleis"
+// Required signatures/type shapes and implemented feature sets come from exact
+// validated descriptors, never filename matching, host configure, or stub bodies.
+define na_header(q : PPHeaderRequest,b : PPHeaderBinding,matches : BitVec64,
+ member : BitVec(256),readonly : Bool,authorized : Bool,ambient : Bool,
+ selected_abi : BitVec(256),header_abi : BitVec(256),signatures : Bool,source_policy : Bool) : Bool =
+ pp_header_resolve(q,b,matches,member,readonly,authorized,ambient) ∧
+ cf_profile(selected_abi,header_abi,signatures) ∧ source_policy
+// Headers can be inspected/compiled without claiming HAVE_* runtime support.
+define na_available(required : BitVec64,implemented : BitVec64,known : BitVec64,
+ declarations_checked : Bool,guest_accepted : Bool) : Bool =
+ declarations_checked ∧ guest_accepted ∧ cf_feature(required,implemented,known)
+define na_header_request() : PPHeaderRequest = PPHeaderRequest(cf_id(1),cf_id(2),cf_u(1),cf_id(3),cf_u(4))
+define na_header_binding() : PPHeaderBinding = PPHeaderBinding(cf_id(1),cf_id(2),cf_u(1),cf_id(5),cf_id(3),cf_u(4))

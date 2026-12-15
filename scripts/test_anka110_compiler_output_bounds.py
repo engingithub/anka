@@ -12,7 +12,9 @@ from test_anka110_subscript import AbiCompiler
 ROOT = Path(__file__).resolve().parents[1]
 OUT = 73728
 APPLICATION_CAPACITY = 262144
-BOOTSTRAP_CAPACITY = 1048576
+POLICY = {k:int(v) for k,v in (line.split("=",1) for line in
+    (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))}
+BOOTSTRAP_CAPACITY = POLICY["bootstrap_output_bytes"]
 
 
 class OutputBounds(unittest.TestCase):
@@ -140,10 +142,10 @@ class OutputBounds(unittest.TestCase):
 
     def test_abi2_producer_fits_its_construction_input_and_publication_bounds(self):
         source = (ROOT/'userspace/system/compiler/ankacc2_abi2.c').read_bytes()
-        self.assertLessEqual(len(source)+8, 131072)
+        self.assertLessEqual(len(source)+8, POLICY["producer_source_bytes"])
         frames = self.stage.producer_frames()
         self.assertLessEqual(len(frames), 256)
-        self.assertLessEqual(self.stage.lib.tc_get(49224), 4194304)
+        self.assertLessEqual(self.stage.lib.tc_get(49224), POLICY["producer_output_bytes"])
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
 
 

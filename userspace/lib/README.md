@@ -1,5 +1,10 @@
 # /lib
 
+**TC139 accepted scope, 2026-12-15:** `dirent.c` provides `opendir`, `anka_opendir_at`, `readdir`, `rewinddir`, `closedir`, explicit per-stream error access, and protected path resolution/open. Link the actual module and authorize its headers; this is not a complete POSIX/errno or stdio implementation.
+
+[Scope and tests](../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.
+The corrected P107 also passed in 510.11 s; [acceptance by run](../../docs/NANO_ADAPTERS_ACCEPTANCE.md) preserves the separate results.
+
 TC134 implementation update (2026-12-11): protected C literals and the 28-function
 `string.c` library are supplied with native diagnostics and laptop guest tests.
 [Scope, limits and acceptance commands](../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance passed; both string guest suites also passed the TC135

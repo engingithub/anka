@@ -1,5 +1,10 @@
 # Anka64 userspace source tree
 
+**TC139 accepted scope, 2026-12-15:** `lib/dirent.c`, `include/dirent.h` and `include/anka/path.h` add protected path/directory-stream adapters. Supply authorized headers and a delegated directory binding. The compiler supports nested array declarators and ATY1 v3 public record graphs.
+
+[Scope and tests](../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.
+The corrected P107 also passed in 510.11 s; [acceptance by run](../docs/NANO_ADAPTERS_ACCEPTANCE.md) preserves the separate results.
+
 **TC138 accepted on the laptop:** `bin/control_flow_probe.c` and the dedicated cases pass both guest compiler paths, with an exact compiler fixed point. The earlier library sweep's sole reported failure passed a focused P107 rerun. [Acceptance by run](../docs/CONTROL_FLOW_ACCEPTANCE.md).
 
 **Current compiler checkpoint, 2026-12-13:** TC137 types, declarations, checked

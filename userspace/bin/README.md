@@ -1,5 +1,10 @@
 # /bin
 
+**TC139 accepted scope, 2026-12-15:** `nano_adapter_probe.c` exercises nested arrays, delegated path walking, two independent directory streams, EOF, rewind and close. Dedicated guest tests add stale-borrow and row-bound faults; both guest paths passed on the laptop.
+
+[Scope and tests](../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.
+The corrected P107 also passed in 510.11 s; [acceptance by run](../../docs/NANO_ADAPTERS_ACCEPTANCE.md) preserves the separate results.
+
 **TC138 accepted on the laptop:** `control_flow_probe.c` and the dedicated cases pass both guest compiler paths, with an exact compiler fixed point. The earlier library sweep's sole reported failure passed a focused P107 rerun. [Acceptance by run](../../docs/CONTROL_FLOW_ACCEPTANCE.md).
 
 `types_probe.c` exercises TC137 integer widths/conversions, qualifiers, enums and

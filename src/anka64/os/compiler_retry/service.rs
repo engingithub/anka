@@ -198,6 +198,12 @@ impl RebuildService {
         output(&report.execution().byte_output)?;
         Ok(report.execution().child_result.clone())
     }
+    pub(crate) fn run_with_directories(&mut self,epoch:u64,execution:&DeveloperExecutionAuthority,
+        binding:crate::anka64::os::guest_directories::Binding,
+        output:impl FnOnce(&[u8])->Result<(),String>)->Result<ProcessResult,String>{
+        let report=self.kernel.run_linked_compiler_publication_with_directories(epoch,execution,self.run_config,binding).map_err(error)?;
+        output(&report.execution().byte_output)?;Ok(report.execution().child_result.clone())
+    }
     pub(crate) fn run_with_input(&mut self,epoch:u64,execution:&DeveloperExecutionAuthority,
         input_authority:&dev_runner::DeveloperInputAuthority,input:&[u8],
         output:impl FnOnce(&[u8])->Result<(),String>)->Result<ProcessResult,String> {

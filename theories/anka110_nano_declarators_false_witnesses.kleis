@@ -1,0 +1,162 @@
+// TC139 declarators: 32 hostile negations; no axioms.
+import "anka110_nano_declarators_core.kleis"
+
+// int is current Anka width
+example "TC139 declarators 001" {
+    assert(¬(na_sizeof(na_scalar(TDInt))=cf_u(8)))
+}
+
+// pointer retains protected pair size
+example "TC139 declarators 002" {
+    assert(¬(na_sizeof(na_pointer(TDInteger(TDChar)))=cf_u(16)))
+}
+
+// row size
+example "TC139 declarators 003" {
+    assert(¬(na_sizeof(na_row())=cf_u(24)))
+}
+
+// nested array size
+example "TC139 declarators 004" {
+    assert(¬(na_sizeof(na_matrix())=cf_u(48)))
+}
+
+// nested type preserves dimensions
+example "TC139 declarators 005" {
+    assert(¬(nadc_type(na_matrix())=TDArray(TDArray(TDInteger(TDInt),cf_u(3)),cf_u(2))))
+}
+
+// alias is not pointer
+example "TC139 declarators 006" {
+    assert(¬(nadc_type(na_type_alias(na_row()))=TDArray(TDInteger(TDInt),cf_u(3))))
+}
+
+// array of pointer differs from pointer to array
+example "TC139 declarators 007" {
+    assert(¬(TDArray(TDPointer(TDInteger(TDInt)),cf_u(3))≠TDPointer(TDArray(TDInteger(TDInt),cf_u(3)))))
+}
+
+// outer decay retains row stride
+example "TC139 declarators 008" {
+    assert(¬(na_decay(nadc_type(na_matrix()))=TDPointer(TDArray(TDInteger(TDInt),cf_u(3)))))
+}
+
+// array parameter adjusts one level
+example "TC139 declarators 009" {
+    assert(¬(na_parameter(nadc_type(na_matrix()))=TDPointer(TDArray(TDInteger(TDInt),cf_u(3)))))
+}
+
+// qualified typedef array adjusts pointee
+example "TC139 declarators 010" {
+    assert(¬(na_parameter(TDQualified(nadc_type(na_row()),cf_u(1)))=TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))))
+}
+
+// top-level pointer qualifier discarded in function type
+example "TC139 declarators 011" {
+    assert(¬(na_parameter(TDQualified(TDPointer(TDInteger(TDInt)),cf_u(1)))=TDPointer(TDInteger(TDInt))))
+}
+
+// pointee qualifier retained
+example "TC139 declarators 012" {
+    assert(¬(na_parameter(TDPointer(TDQualified(TDInteger(TDInt),cf_u(1))))=TDPointer(TDQualified(TDInteger(TDInt),cf_u(1)))))
+}
+
+// array qualifier rewrite
+example "TC139 declarators 013" {
+    assert(¬(na_qual_array(TDInteger(TDChar),cf_u(129),cf_u(1))=TDArray(TDQualified(TDInteger(TDChar),cf_u(1)),cf_u(129))))
+}
+
+// sizeof does not decay
+example "TC139 declarators 014" {
+    assert(¬(na_sizeof(na_matrix())≠cf_u(16)))
+}
+
+// zero bound object rejected
+example "TC139 declarators 015" {
+    assert(¬(¬nadc_valid(na_array(na_scalar(TDInt),cf_u(0),cf_u(4096),cf_u(32)))))
+}
+
+// size exact selected boundary
+example "TC139 declarators 016" {
+    assert(¬(nadc_valid(na_array(na_scalar(TDInt),cf_u(512),cf_u(4096),cf_u(32)))))
+}
+
+// size one over selected boundary
+example "TC139 declarators 017" {
+    assert(¬(¬nadc_valid(na_array(na_scalar(TDInt),cf_u(513),cf_u(4096),cf_u(32)))))
+}
+
+// larger profile permits same declaration
+example "TC139 declarators 018" {
+    assert(¬(nadc_valid(na_array(na_scalar(TDInt),cf_u(513),cf_u(8192),cf_u(32)))))
+}
+
+// multiply cannot wrap
+example "TC139 declarators 019" {
+    assert(¬(¬nadc_valid(na_array(na_scalar(TDInt),cf_max(),cf_max(),cf_u(32)))))
+}
+
+// depth independent from object size
+example "TC139 declarators 020" {
+    assert(¬(¬nadc_valid(na_array(na_row(),cf_u(2),cf_u(4096),cf_u(1)))))
+}
+
+// larger selected depth
+example "TC139 declarators 021" {
+    assert(¬(nadc_valid(na_array(na_row(),cf_u(2),cf_u(4096),cf_u(2)))))
+}
+
+// void array rejected
+example "TC139 declarators 022" {
+    assert(¬(¬nadc_valid(na_array(NAType(TDVoid,cf_u(1),cf_u(1),cf_u(0),cf_yes()),cf_u(3),cf_u(100),cf_u(10)))))
+}
+
+// incomplete object array rejected
+example "TC139 declarators 023" {
+    assert(¬(¬nadc_valid(na_array(NAType(TDStruct(cf_id(1)),cf_u(0),cf_u(1),cf_u(0),cf_no()),cf_u(3),cf_u(100),cf_u(10)))))
+}
+
+// unknown bound declaration allowed
+example "TC139 declarators 024" {
+    assert(¬(na_array_declaration(cf_yes(),cf_u(0),cf_no(),cf_yes(),cf_no())))
+}
+
+// unknown bound definition needs completion
+example "TC139 declarators 025" {
+    assert(¬(¬na_array_declaration(cf_yes(),cf_u(0),cf_yes(),cf_yes(),cf_no())))
+}
+
+// VLA not silently accepted as fixed array
+example "TC139 declarators 026" {
+    assert(¬(¬na_array_declaration(cf_yes(),cf_u(3),cf_yes(),cf_no(),cf_no())))
+}
+
+// known bounds must agree
+example "TC139 declarators 027" {
+    assert(¬(¬na_array_compatible(TDInteger(TDInt),cf_u(3),TDInteger(TDInt),cf_u(4))))
+}
+
+// compatible omitted bound
+example "TC139 declarators 028" {
+    assert(¬(na_array_compatible(TDInteger(TDInt),cf_u(0),TDInteger(TDInt),cf_u(4))))
+}
+
+// element types must agree
+example "TC139 declarators 029" {
+    assert(¬(¬na_array_compatible(TDInteger(TDInt),cf_u(0),TDInteger(TDUInt),cf_u(4))))
+}
+
+// initializer completes omitted bound
+example "TC139 declarators 030" {
+    assert(¬(na_array_completion(cf_u(0),cf_u(4),cf_yes())))
+}
+
+// unverified initializer cannot complete
+example "TC139 declarators 031" {
+    assert(¬(¬na_array_completion(cf_u(0),cf_u(4),cf_no())))
+}
+
+// alias preserves all selected geometry
+example "TC139 declarators 032" {
+    assert(¬(∀ t : NAType . na_type_alias(t)=t))
+}

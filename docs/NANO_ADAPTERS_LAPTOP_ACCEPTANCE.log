@@ -1,0 +1,30 @@
+Excerpts from supplied test-output-anka110-nano-adapters-runtime.txt; original line numbers.
+This is the pre-correction laptop run, not a new execution.
+
+841: [host watchdog] exit=0 elapsed=17.657s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/build.log
+1252: test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 2465 filtered out; finished in 0.65s
+1254: [host watchdog] exit=0 elapsed=18.720s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/adapters.log
+1671: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 2459 filtered out; finished in 0.00s
+1673: [host watchdog] exit=0 elapsed=16.412s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/interfaces.log
+2085: test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2464 filtered out; finished in 0.96s
+2087: [host watchdog] exit=0 elapsed=17.656s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/directories.log
+2875: test result: ok. 27 passed; 0 failed; 1 ignored; 0 measured; 2449 filtered out; finished in 30.86s
+2877: [host watchdog] exit=0 elapsed=48.903s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/linker.log
+3289: test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 2464 filtered out; finished in 0.01s
+3291: [host watchdog] exit=0 elapsed=16.608s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/loader.log
+3713: test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 2454 filtered out; finished in 0.05s
+3715: [host watchdog] exit=0 elapsed=16.906s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/publication.log
+4220: CC2 fixed-point: CC2_1 linked (code=670792 backing=670792 entry=440144)
+4300: CC2 fixed-point: CC2_2 linked (code=670792 backing=670792 entry=440144)
+4448: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2476 filtered out; finished in 279.41s
+4450: [host watchdog] exit=0 elapsed=296.372s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/stage3.log
+5871: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2476 filtered out; finished in 1527.63s
+5873: [host watchdog] exit=0 elapsed=1544.046s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/abi2.log
+51816: test result: FAILED. 2438 passed; 1 failed; 38 ignored; 0 measured; 0 filtered out; finished in 1920.32s
+51819: [host watchdog] exit=101 elapsed=1936.911s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/regressions.log
+51644: protected CC2 [C2.5c concurrent A exhaustion / B progress]: starting; diagnostic timeout=900s
+51645: 
+51646: thread 'anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address' (31461705) panicked at src/anka64/os/compiler_retry/producer_publication_tests.rs:170:91:
+51647: called `Result::unwrap()` on an `Err` value: Capture(Runtime(TerminalMetadata(RepresentationRejected { cursor: 162, diagnostic: 8 })))
+51648: FAILED
+51649: test anka64::userspace_rebuild::tests::p107_registration_runs_the_exact_existing_publication ... [DEBUG guest] phase=application begin interval=5s timeout=Some(900s)

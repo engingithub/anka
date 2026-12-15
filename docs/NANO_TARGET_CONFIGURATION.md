@@ -1,5 +1,10 @@
 # Anka target configuration for nano 9.3
 
+**TC139 update, 2026-12-15:** `HAVE_DIRENT_H` now means the real partial target
+header exists. It does not assert POSIX completeness, global errno support or
+accepted guest execution. Full editor/UTF-8/NLS feature intent is unchanged.
+[Implementation and remaining adapter work](NANO_ADAPTERS_RUNTIME.md).
+
 Audited 2026-12-13 against Anka main
 `8e6fc92ab93bad5f7e475e3d458678ecd67410fa` (merged PP136), and the unchanged
 developer-supplied nano archive, SHA-256
@@ -11,8 +16,9 @@ baseline. The pinned nano archive and target feature intent are unchanged.
 
 **The target selection is now explicit and reproducible. A complete production
 configuration remains blocked by missing target types, headers and runtime APIs.**
-The native rerun supplies the reviewed partial `config.h` and advances all 16
-unchanged editor units to **`src/definitions.h:62`, `#include <dirent.h>`, status 2**.
+The TC139 [native rerun](NANO_ADAPTER_TARGET_AUDIT.md) supplies the reviewed
+partial `config.h` and real partial `dirent.h`; all 16 unchanged editor units now
+stop at **`src/definitions.h:63`, `#include <regex.h>`, status 2**.
 The former missing-config result remains a historical baseline, not the current
 result for this new profile. Neither compiler is reached by a full nano unit yet.
 

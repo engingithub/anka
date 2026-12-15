@@ -1,6 +1,22 @@
 # Anka64
 
-**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is ready for commit and PR; the nano target audit has not yet been refreshed.
+**TC139 accepted scope, 2026-12-15:** both C compilers now lower
+array typedefs, nested/parenthesized array declarators, inferred outer bounds and
+pointer-to-array forms. ATY1 version 3 compares public record/array graphs across
+modules. Protected path resolution and independent directory streams reuse
+DR132/GF130/FS129 through the new real `dirent.h`/`anka/path.h` library.
+[Scope, resource preflight and laptop command](docs/NANO_ADAPTERS_RUNTIME.md).
+**TC139 laptop acceptance is recorded:** both dedicated guest suites and
+the exact fixed point passed. The earlier full library had 2,438 passes
+and one failed test; the corrected P107 now passes separately in 510.11 s.
+[Acceptance by run](docs/NANO_ADAPTERS_ACCEPTANCE.md) records 262 native
+checks, 14 watchdog checks and the successful continuation.
+The [refreshed nano audit](docs/NANO_ADAPTER_TARGET_AUDIT.md)
+accepts 35/45 paired probes and advances all 16 units to missing `regex.h`.
+Truncation, atomic append and replacement rename remain separate backend gaps;
+stdio/metadata/seek bridges and complete nano acceptance remain open.
+
+**TC138 accepted on the laptop, 2026-12-14:** both guest control-flow paths and the exact compiler fixed point passed. The earlier library sweep recorded 2,428 passes, one P107 failure and 36 ignored; the corrected P107 now passes separately in 456.64 seconds. [Acceptance record](docs/CONTROL_FLOW_ACCEPTANCE.md) keeps these runs distinct. TC138 is merged into `main` at `12e6ddbdc8d98075a48fdc021a433c8fc892850c`; the subsequent TC139 native audit is linked above.
 
 **Future work after nano:** [native compiler optimization](docs/NATIVE_COMPILER_OPTIMIZATION.md) will use a pre-AOM instruction representation, guarded peepholes and register allocation, with exact fixed-point acceptance for each optimization mode. This is a documented plan, not an implemented optimizer.
 
@@ -19,7 +35,7 @@ Production configuration and full nano compilation remain blocked.
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
 and TC137 types/integers are recorded and merged. The current audit accepts
 26/45 paired compiler probes; all 16 editor units stop at missing `dirent.h`.
-Complete real target headers, remaining declarations/operators, global/static
+Complete real target headers, remaining declaration and pointer-operation gaps, global/static
 storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
 accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.

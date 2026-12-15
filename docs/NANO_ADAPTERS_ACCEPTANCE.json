@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-15",
+  "scope": "TC139 final focused P107 acceptance; documentation-only delivery",
+  "source_archive": {
+    "name": "Archive(20261215-163155).zip",
+    "sha256": "6a95645c4234651bc2e4f1ccb018c2ef699a7bb2dbfce80dad4e53476f3d74ad",
+    "content_files": 1314,
+    "matches_prior_fixture_correction_tree": true,
+    "comparison_excludes": [
+      "__MACOSX",
+      ".DS_Store"
+    ]
+  },
+  "laptop_log": {
+    "archive": "test-output-aanka110-nano-adapters-p107-fixture-fix.txt.zip",
+    "archive_sha256": "f1f761d0c0c42b2e124b60bffafbfaebc40b38da22dbd6bbeae87f12938de9c8",
+    "member": "test-output-aanka110-nano-adapters-p107-fixture-fix.txt",
+    "text_sha256": "30bb3e7db61335351a57e2b9641d19c9a185eccc5ab22ff5ecd768ee827430c8",
+    "text_lines": 4747
+  },
+  "accepted_run": {
+    "command": "bash scripts/check-anka110-nano-adapters-runtime.sh --p107-only",
+    "native_suites": [
+      {
+        "suite": "compiler_output_retry",
+        "passed": 6,
+        "seconds": 1.511,
+        "log_line": 27
+      },
+      {
+        "suite": "nano_adapters",
+        "passed": 7,
+        "seconds": 1.131,
+        "log_line": 40
+      },
+      {
+        "suite": "nano_target",
+        "passed": 6,
+        "seconds": 0.446,
+        "log_line": 52
+      },
+      {
+        "suite": "nano_baseline",
+        "passed": 7,
+        "seconds": 0.884,
+        "log_line": 65
+      },
+      {
+        "suite": "compiler_foundations",
+        "passed": 69,
+        "seconds": 1.35,
+        "log_line": 140
+      },
+      {
+        "suite": "bootstrap_source",
+        "passed": 6,
+        "seconds": 0.14,
+        "log_line": 152
+      },
+      {
+        "suite": "compiler_output_bounds",
+        "passed": 8,
+        "seconds": 0.589,
+        "log_line": 166
+      },
+      {
+        "suite": "structures_compiler",
+        "passed": 11,
+        "seconds": 0.637,
+        "log_line": 183
+      },
+      {
+        "suite": "strings_compiler",
+        "passed": 9,
+        "seconds": 0.685,
+        "log_line": 198
+      },
+      {
+        "suite": "subscript",
+        "passed": 15,
+        "seconds": 1.032,
+        "log_line": 219
+      },
+      {
+        "suite": "types",
+        "passed": 14,
+        "seconds": 1.046,
+        "log_line": 240
+      },
+      {
+        "suite": "control_flow",
+        "passed": 9,
+        "seconds": 1.494,
+        "log_line": 255
+      },
+      {
+        "suite": "main_entry",
+        "passed": 11,
+        "seconds": 0.406,
+        "log_line": 273
+      },
+      {
+        "suite": "short_circuit",
+        "passed": 12,
+        "seconds": 0.277,
+        "log_line": 291
+      },
+      {
+        "suite": "division_remainder",
+        "passed": 13,
+        "seconds": 0.65,
+        "log_line": 310
+      },
+      {
+        "suite": "unary_minus",
+        "passed": 11,
+        "seconds": 0.952,
+        "log_line": 327
+      },
+      {
+        "suite": "comparisons",
+        "passed": 12,
+        "seconds": 0.577,
+        "log_line": 345
+      },
+      {
+        "suite": "compiler_comments",
+        "passed": 15,
+        "seconds": 0.561,
+        "log_line": 366
+      },
+      {
+        "suite": "preprocessing",
+        "passed": 21,
+        "seconds": 0.522,
+        "log_line": 393
+      }
+    ],
+    "native_tests_passed": 262,
+    "watchdog": {
+      "suite": "watchdog",
+      "passed": 14,
+      "seconds": 3.701,
+      "log_line": 412
+    },
+    "rust_test_compilation": "passed",
+    "p107": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 2476,
+      "seconds": 510.11,
+      "watchdog_exit": 0,
+      "watchdog_seconds": 527.93
+    },
+    "fixed_point": {
+      "cc2_1": {
+        "code": 670792,
+        "backing": 670792,
+        "entry": 440144
+      },
+      "cc2_2": {
+        "code": 670792,
+        "backing": 670792,
+        "entry": 440144
+      }
+    },
+    "publication_retries": 3,
+    "milestone_log_lines": {
+      "rust_build": 810,
+      "cc2_1": 1321,
+      "cc2_2": 1407,
+      "publication": 1699,
+      "tc124": 2674,
+      "p107_result": 4740,
+      "p107_watchdog": 4742,
+      "completion": 4743
+    }
+  },
+  "earlier_runs": [
+    {
+      "name": "dedicated TC139 Stage-3",
+      "result": "passed",
+      "seconds": 279.41,
+      "evidence": "NANO_ADAPTERS_LAPTOP_ACCEPTANCE.log"
+    },
+    {
+      "name": "dedicated TC139 ABI-2 service",
+      "result": "passed",
+      "seconds": 1527.63,
+      "evidence": "NANO_ADAPTERS_LAPTOP_ACCEPTANCE.log"
+    },
+    {
+      "name": "full release library before corrections",
+      "passed": 2438,
+      "failed": 1,
+      "ignored": 38,
+      "seconds": 1920.32,
+      "evidence": "NANO_ADAPTERS_LAPTOP_ACCEPTANCE.log"
+    },
+    {
+      "name": "P107 after output retry repair, before fixture repair",
+      "passed": 0,
+      "failed": 1,
+      "seconds": 471.87,
+      "evidence": "NANO_ADAPTERS_ARRAY_FIX_LAPTOP.log"
+    }
+  ],
+  "claims": {
+    "reported_regression_closed": true,
+    "full_library_rerun_after_corrections": false,
+    "dedicated_tc139_guest_suites_rerun_after_corrections": false,
+    "merged_to_main": false,
+    "nano_build_complete": false,
+    "new_rust_execution_in_documentation_delivery": false
+  },
+  "accepted_source_sha256": {
+    "src/anka64/userspace_rebuild/subscript_tests.rs": "921b681e30055b65b52116e1b7314daecf4d1c2425bc424800cc759cb43b414d",
+    "scripts/test_anka110_subscript.py": "575e52280c1ea286e633e86857025c8f943b4581246e143d93a05265a64f733a",
+    "userspace/system/compiler/ankacc2_stage3.c": "9a0ff1a43aaaa2bb2659fd526a4238acec80582e003236f12a66c3a14f2bb585",
+    "userspace/system/compiler/ankacc2_abi2.c": "dce3335269288b371f7a3b4a5d3bfab74e79fb2becde74a04bd90d3670ae2e0b",
+    "src/anka64/userspace_rebuild.rs": "fc23cf7932f66479de2c9b33bd067b83b97a500b9a18f2424e041a82663059fe",
+    "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+    "scripts/check-anka110-nano-adapters-runtime.sh": "c1c4fe0d0622d43ceec7a80a6775529fcc835cfe0c4ded3cf50f18542d2e8d16",
+    "scripts/test_anka110_compiler_output_retry.py": "8ea460681044a5af25a49a8747f222aeb55bacd24a4e5a12225bfef05af68b12",
+    "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+    "config/structures.conf": "c9e71ba3693d64f14a52089275b288941312f2f72e2cf2ce8b662627784304c5",
+    "config/nano-adapters.conf": "993f0b23abf5852769f4e24c7ed97016ea64351401329cf35f142b57e16775d7",
+    "src/anka64/userspace_rebuild/nano_adapters_tests.rs": "87107f712f2ff1db1aa7e7749fbf8c7689206fdee6b693fbf2dc979df188095e",
+    "userspace/lib/dirent.c": "3278ed4d9a07243cd0c3ea1cdd8f2b40708b6542eeb13c461fcb9ef2182a9b83",
+    "userspace/include/dirent.h": "32fac3506e051acfde83e1944c388f0d156c0c796f2044e25f9623718260dded",
+    "userspace/include/anka/path.h": "695ea994baa6a5d94e544ef54663753d6c7ef3b7529f8b9a6a4ebf932c086820"
+  }
+}

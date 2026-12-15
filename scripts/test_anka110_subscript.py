@@ -10,6 +10,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+from anka_preprocessing_native import Engine
 import test_anka110_short_circuit as logic
 from test_anka110_bootstrap_tables import header, BASE
 
@@ -85,6 +86,7 @@ word compile(const char *source,word n,word capacity){
 word length(void){return reply[7];}
 word position(void){return workspace[0];}
 word diagnostic(word index){return workspace[index];}
+word reply_word(word index){assert(index>=0 && index<16);return reply[index];}
 void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
 '''
         p=Path(self.temp.name);(p/'abi.c').write_text(pre+raw+post)
@@ -96,7 +98,7 @@ void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
     def configure_library(self):
         """Bind and initialize every newly loaded adapter, including traced builds."""
         w=ctypes.c_int64
-        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w]),('set_source_policy',[w,w,w,w]),('set_controls',[w,w,w,w,w]),('set_workspace_limit',[w]),('set_workspace_count',[w])]:
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('reply_word',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w]),('set_source_policy',[w,w,w,w]),('set_controls',[w,w,w,w,w]),('set_workspace_limit',[w]),('set_workspace_count',[w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
 
         policy=dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))
@@ -125,6 +127,7 @@ class SubscriptChecks(unittest.TestCase):
         logic.NativeLogic.setUpClass();cls.addClassCleanup(logic.NativeLogic.doClassCleanups)
         cls.stage=logic.NativeLogic('test_truth_tables_precedence_and_normalization')
         cls.abi=AbiCompiler();cls.addClassCleanup(cls.abi.close)
+        cls.preprocessor=Engine();cls.addClassCleanup(cls.preprocessor.close)
 
     def compile(self,source,profile,capacity=1048576):
         if profile=='abi2':
@@ -177,7 +180,6 @@ class SubscriptChecks(unittest.TestCase):
             'int main(){int a[2];(a+1)=0;return 0;}',
             'int main(){int a[2];a[0]=a;return 0;}',
             'int main(){int a[2];return a[0][0];}',
-            'int main(){int a[2][2];return 0;}',
             'int main(){int n=2;int a[n];return 0;}',
         ]:
             for profile in ('raw','protected','abi2'):
@@ -226,6 +228,7 @@ class SubscriptChecks(unittest.TestCase):
     def test_raw_emitted_execution_scaling_precedence_and_effects(self):
         cases=[
             ('int main(){int a[3];a[0]=20;a[1]=11;a[2]=77;return a[0]+a[1]*2;}',42),
+            ('int main(){int a[2][2];a[0][1]=20;a[1][0]=22;return a[0][1]+a[1][0];}',42),
             ('int main(){char a[3];a[0]=20;a[1]=22;a[2]=77;return a[0]+a[1];}',42),
             ('int main(){int a[1];int *p=&a[0];p[0]=42;return a[0];}',42),
             ('int main(){int x=42;int *a[1];a[0]=&x;return a[0][0];}',42),
@@ -248,10 +251,67 @@ class SubscriptChecks(unittest.TestCase):
     def test_exact_laptop_fixtures_compile_in_both_compilers(self):
         text=(ROOT/'src/anka64/userspace_rebuild/subscript_tests.rs').read_text()
         probe=re.search(r'const PROBE:.*?br#"(.*?)"#;',text,re.S).group(1)
-        self.check_ok(probe)
+        effective=self.preprocessor.run(probe.encode(),root='/subscript.c')
+        self.assertEqual(effective.status,0,effective)
+        self.check_ok(effective.output)
         cases=text.split('const PROTECTED_CASES:',1)[1].split('fn bundle',1)[0]
         for source in re.findall(r'\(b"([^"]+)"',cases):
             self.check_ok(ast.literal_eval('b"'+source+'"'),('protected','abi2'))
+
+    def test_p107_all_remaining_invalid_lists_reach_compiler_rejection(self):
+        # Read the actual shared Rust lists, including every case after the
+        # first failure. Parser-only hand-copied examples missed TC139's newly
+        # valid multidimensional declaration in TC124's old INVALID list.
+        literal=r'b"(?:[^"\\]|\\.)*"'
+        checked=0
+        for filename in ('subscript','unary_minus','comparison','division_remainder'):
+            text=(ROOT/('src/anka64/userspace_rebuild/'+filename+'_tests.rs')).read_text()
+            block=re.search(r'const INVALID:.*?= &\[(.*?)\n\];',text,re.S)[1]
+            sources=[ast.literal_eval(s) for s in re.findall(literal,block)]
+            self.assertTrue(sources,filename)
+            root=re.search(r'SourceBundle::new\("([^"]+)"',text)[1]
+            for source in sources:
+                with self.subTest(fixture=filename,source=source):
+                    effective=self.preprocessor.run(source,root=root)
+                    self.assertEqual(effective.status,0,effective)
+                    for profile in ('raw','protected','abi2'):
+                        with self.subTest(profile=profile):
+                            error,image=self.compile(effective.output,profile)
+                            self.assertNotEqual(error,0,(filename,profile,source))
+                            self.assertEqual(image,b'')
+                            if profile=='abi2':
+                                self.assertIn(self.abi.lib.reply_word(4),(2,3),
+                                    'a retry reply is not a source/type rejection')
+                    checked+=1
+        self.assertEqual(checked,54,'all four actual Rust INVALID lists must be audited')
+        # Positive control for the exact source that the old list rejected.
+        effective=self.preprocessor.run(b'int main(){int a[2][2];return 0;}\n')
+        self.assertEqual(effective.status,0)
+        self.check_ok(effective.output)
+
+    def test_p107_later_pointer_and_typed_io_rejections(self):
+        text=(ROOT/'src/anka64/userspace_rebuild.rs').read_text()
+        text=text.split('fn p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address()',1)[1]
+        literal=r'b"(?:[^"\\]|\\.)*"'
+        sources=[]
+        for match in re.finditer(r'bundle\(('+literal+r')\)',text):
+            assertion=text[text.rfind('assert!',0,match.start()):match.start()]
+            tail=text[match.end():].split('\n',1)[0]
+            diagnostic=re.search(r'CompilerRejected\((\d+)\)',tail)
+            self.assertIsNotNone(diagnostic,tail)
+            profiles=('protected','abi2') if 'rebuild_protected_application' in assertion else ('raw','protected','abi2')
+            sources.append((ast.literal_eval(match[1]),int(diagnostic[1]),profiles))
+        for match in re.finditer(r'for source in \[(.*?)\]\s*\{(.*?)(?=\n        \})',text,re.S):
+            if 'CompilerRejected(9)' in match[2]:
+                sources.extend((ast.literal_eval(s),9,('protected','abi2')) for s in re.findall(literal,match[1]))
+        self.assertEqual(len(sources),11,'five direct cases and six typed I/O cases')
+        for source,diagnostic,profiles in sources:
+            with self.subTest(source=source):
+                effective=self.preprocessor.run(source,root='/bin/pointer_probe.c')
+                self.assertEqual(effective.status,0,effective)
+                for profile in profiles:
+                    error,image=self.compile(effective.output,profile)
+                    self.assertEqual((error,image),(diagnostic,b''),(profile,source))
 
     def test_tc135_pointer_arrays_are_typed_aggregate_storage(self):
         for profile in ('protected','abi2'):
@@ -261,12 +321,15 @@ class SubscriptChecks(unittest.TestCase):
         # Exact-source bootstrap must resolve declarations/calls in Stage-3's
         # self-compilation using the active configured named-local reservation.
         self.stage.reset();words=header(256,4096,structures=(1048576,131056,4095,2048,64))
-        for i in (5,6,7):words[i]+=BASE
-        self.stage.lib.tc_put(73216,2*BASE)
-        for i,value in enumerate(words):self.stage.lib.tc_put(2*BASE+8*i,value)
-        for at,value in [(68480,1),(68472,BASE),(68488,3*BASE),(68496,131072)]:
-            self.stage.lib.tc_put(at,value)
+        policy=dict(line.split('=',1) for line in (ROOT/'config/compiler-run.conf').read_text().splitlines() if line and not line.startswith('#'))
+        capacity=int(policy['bootstrap_output_bytes'])
         source=(ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_bytes()
+        source_at=73728+capacity;tables_at=(source_at+len(source)+8+4095)&~4095
+        for i in (5,6,7):words[i]+=tables_at-BASE
+        self.stage.lib.tc_put(73216,tables_at)
+        for i,value in enumerate(words):self.stage.lib.tc_put(tables_at+8*i,value)
+        for at,value in [(68480,1),(68472,capacity),(68488,source_at),(68496,int(policy['bootstrap_source_bytes'])-8)]:
+            self.stage.lib.tc_put(at,value)
         self.stage.lib.tc_compile(source,len(source))
         self.assertEqual(self.stage.lib.tc_get(49176),0)
         self.assertEqual(self.stage.lib.tc_sealed(),1)

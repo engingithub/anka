@@ -264,8 +264,8 @@
     "origin": "src/chars.c:306 (increments isolated)",
     "source": "int main(){int n=0;for(int i=0;i<3;i=i+1){n=n+1;}return n;}",
     "expected_current_status": [
-      7,
-      7
+      0,
+      0
     ],
     "pre_tc137_status": [
       7,
@@ -277,8 +277,8 @@
     "origin": "src/definitions.h:100",
     "source": "int main(){int n=0;do{n=n+1;}while(n<3);return n;}",
     "expected_current_status": [
-      9,
-      9
+      0,
+      0
     ],
     "pre_tc137_status": [
       9,
@@ -290,8 +290,8 @@
     "origin": "src/nano.c option dispatch",
     "source": "int main(){int n=1;switch(n){case 1:return 42;default:return 0;}}",
     "expected_current_status": [
-      7,
-      7
+      0,
+      0
     ],
     "pre_tc137_status": [
       7,
@@ -303,8 +303,8 @@
     "origin": "src/nano.c option dispatch and loops",
     "source": "int main(){while(1){break;}return 42;}",
     "expected_current_status": [
-      9,
-      9
+      0,
+      0
     ],
     "pre_tc137_status": [
       9,
@@ -316,8 +316,8 @@
     "origin": "src/browser.c directory loops",
     "source": "int main(){int n=0;while(n<2){n=n+1;continue;}return n;}",
     "expected_current_status": [
-      9,
-      9
+      0,
+      0
     ],
     "pre_tc137_status": [
       9,
@@ -329,8 +329,8 @@
     "origin": "src/nano.c:77",
     "source": "int main(){int n=1;return n?42:0;}",
     "expected_current_status": [
-      1,
-      1
+      0,
+      0
     ],
     "pre_tc137_status": [
       1,
@@ -342,8 +342,8 @@
     "origin": "src/definitions.h:105",
     "source": "int main(){int n=40;n+=2;return n;}",
     "expected_current_status": [
-      4,
-      4
+      0,
+      0
     ],
     "pre_tc137_status": [
       4,
@@ -355,8 +355,8 @@
     "origin": "src/nano.c:193",
     "source": "int main(){int n=41;return ++n;}",
     "expected_current_status": [
-      4,
-      4
+      0,
+      0
     ],
     "pre_tc137_status": [
       4,
@@ -368,8 +368,8 @@
     "origin": "src/chars.c:306",
     "source": "int main(){int n=41;n++;return n;}",
     "expected_current_status": [
-      4,
-      4
+      0,
+      0
     ],
     "pre_tc137_status": [
       4,

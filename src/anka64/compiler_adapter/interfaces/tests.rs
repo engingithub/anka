@@ -172,3 +172,49 @@ fn c34_interfaces_empty_and_spare_function_records_are_not_authority() {
     let raw=module(vec![opaque("Node")],vec![]);
     parse(&raw).unwrap(); // declarations alone cannot mint pointers or code
 }
+
+fn array(n:&str,element:Vec<u8>,count:u64,size:u64,rank:u64)->Vec<u8>{
+    let mut d=decl(n,size,8,rank,vec![field("element",element,0,count)]);
+    put(&mut d,104,2);if count==0{put(&mut d,64,0);}d
+}
+fn anonymous_arrays(prefix:&str,inner:u64,outer:u64,binding:u64)->Vec<u8>{
+    let a=format!("@{prefix}01");let b=format!("@{prefix}02");let c=format!("@{prefix}03");
+    let leaf=array(&a,ty(1,0,""),inner,inner*8,1);
+    let rows=array(&b,ty(4,0,&a),outer,inner*outer*8,2);
+    let mut record=decl(&c,64,16,3,vec![field("rows",ty(4,0,&b),0,1),field("p",ty(2,1,""),48,1)]);
+    put(&mut record,104,1);
+    module(vec![record,rows,leaf],vec![function("read",binding,ty(1,0,""),vec![ty(4,1,&c)])])
+}
+#[test] fn tc139_public_anonymous_arrays_compare_graphs_not_local_ids_or_size(){
+    let a=anonymous_arrays("00000",3,2,1);let b=anonymous_arrays("ABCDE",3,2,2);
+    let views=[parse(&a).unwrap(),parse(&b).unwrap()];
+    CompatibleInterfaces::validate(&views,&mut work()).unwrap();
+    let wrong=anonymous_arrays("ABCDE",2,3,2);
+    let views=[parse(&a).unwrap(),parse(&wrong).unwrap()];
+    assert_eq!(CompatibleInterfaces::validate(&views,&mut work()).unwrap_err(),TypeError::Signature);
+    let mut wrong=b.clone();wrong[HEADER_BYTES+DECL_BYTES]=b'x';
+    let views=[parse(&a).unwrap(),parse(&wrong).unwrap()];
+    assert_eq!(CompatibleInterfaces::validate(&views,&mut work()).unwrap_err(),TypeError::Signature);
+}
+#[test] fn tc139_recursive_anonymous_public_graphs_terminate_and_obey_work_budget(){
+    let build=|id:&str,binding|{
+        let mut d=decl(id,16,16,1,vec![field("next",ty(4,1,id),0,1)]);put(&mut d,104,1);
+        module(vec![d],vec![function("f",binding,ty(1,0,""),vec![ty(4,1,id)])])
+    };
+    let a=build("@0000001",1);let b=build("@0000002",2);
+    let views=[parse(&a).unwrap(),parse(&b).unwrap()];
+    assert!(views[0].same_function(0,&views[1],0,&mut work()).unwrap());
+    assert_eq!(views[0].same_function(0,&views[1],0,&mut TypeWork::new(8)),Err(TypeError::Work));
+}
+#[test] fn tc139_incomplete_array_transport_does_not_grant_object_layout(){
+    let a=module(vec![array("@0000001",ty(1,0,""),0,0,1)],
+        vec![function("f",1,ty(1,0,""),vec![ty(4,1,"@0000001")])]);
+    let b=module(vec![array("@0000002",ty(1,0,""),3,24,1)],
+        vec![function("f",2,ty(1,0,""),vec![ty(4,1,"@0000002")])]);
+    let views=[parse(&a).unwrap(),parse(&b).unwrap()];CompatibleInterfaces::validate(&views,&mut work()).unwrap();
+    let bad=module(vec![array("@0000001",ty(1,0,""),0,0,1),
+        decl("Container",8,8,2,vec![field("x",ty(4,0,"@0000001"),0,1)])],vec![]);
+    assert_eq!(parse(&bad).unwrap_err(),TypeError::Incomplete);
+    let mut anonymous=opaque("@0000001");put(&mut anonymous,104,1);
+    assert_eq!(parse(&module(vec![anonymous],vec![])).unwrap_err(),TypeError::Incomplete);
+}

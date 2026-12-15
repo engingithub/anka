@@ -54,6 +54,11 @@ wrong_tiny_mode
             self.assertNotIn(('definitions.h', 34, 'config.h', '@anka/config.h'), bindings)
             r = self.engine.run(source.read_bytes(), members.items(), root=source.name,
                                 bindings=bindings, predefines=predefines)
+            self.assertEqual(r.status, 0)
+            self.assertIn(b'struct dirent', r.output)
+            denied = [b for b in bindings if b[2] != 'dirent.h']
+            r = self.engine.run(source.read_bytes(), members.items(), root=source.name,
+                                bindings=denied, predefines=predefines)
             self.assertEqual((r.status, r.member), (2, 'definitions.h'))
             self.assertEqual(r.offset, members['definitions.h'].index(b'<dirent.h>'))
             self.assertEqual(r.output, b'')

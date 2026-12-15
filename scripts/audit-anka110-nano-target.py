@@ -112,8 +112,11 @@ def markdown(result):
               'Required values are checked against the recorded probes.',
               'Hexadecimal `0x2a` yields 42. These raw scalar diagnostics do not replace',
               'protected guest acceptance.', '',
-              'All 16 full upstream editor units stop at `src/definitions.h:62`,',
-              '`#include <dirent.h>`, status 2, after consuming the partial target configuration.',
+              'Full upstream translation-unit diagnostics:', '',
+              '| Unit | Status | First diagnostic |', '|---|---:|---|',
+              *['| '+u['file']+' | '+str(u.get('status','error'))+' | '+
+                str((u.get('failure') or {}).get('directive',u.get('error','none')))+' |'
+                for u in result['preprocessing']['translation_units']], '',
               'No successful full translation unit, compiler stage, link or execution is claimed.', '',
               'The JSON contains the complete config.h.in decision inventory and all-branch',
               'header sites. Unresolved values are not interpreted as successful configure probes.', '']
@@ -167,7 +170,8 @@ def main():
               'scripts/test_anka110_bootstrap_tables.py', 'scripts/test_anka110_compiler_comments.py',
               'userspace/system/compiler/ankapp.c', 'userspace/system/compiler/ankacc2_stage3.c',
               'userspace/system/compiler/ankacc2_abi2.c', 'config/preprocessing.conf',
-              'config/compiler-run.conf', 'config/application-run.conf', 'config/structures.conf']
+              'config/compiler-run.conf', 'config/application-run.conf', 'config/structures.conf',
+              'userspace/include/dirent.h', 'userspace/include/anka/path.h', 'userspace/lib/dirent.c']
     result = dict(schema=1, anka_revision=profile['anka_revision'], evidence_kind='native diagnostics only',
                   profile_sha256=sha(args.target_config.read_bytes()), header_sha256=sha(generated),
                   toolchain_sha256={n:sha((ROOT / n).read_bytes()) for n in inputs},

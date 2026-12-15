@@ -1,0 +1,377 @@
+TC139 native preflight: compiler_output_retry
+test_actual_p107_publication_sources_retry_and_capacity_independence (__main__.OutputRetry.test_actual_p107_publication_sources_retry_and_capacity_independence) ... ok
+test_checked_need_overflow_bad_geometry_and_first_error (__main__.OutputRetry.test_checked_need_overflow_bad_geometry_and_first_error) ... ok
+test_each_tail_allocator_checks_exact_fit_and_one_word_short (__main__.OutputRetry.test_each_tail_allocator_checks_exact_fit_and_one_word_short) ... ok
+test_later_p107_function_table_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... ok
+test_source_and_representation_refusals_do_not_become_output_retry (__main__.OutputRetry.test_source_and_representation_refusals_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.780s
+
+OK
+TC139 native preflight: nano_adapters
+test_actual_adapter_library_and_guest_source (__main__.Adapters.test_actual_adapter_library_and_guest_source) ... ok
+test_all_thirteen_baseline_sources (__main__.Adapters.test_all_thirteen_baseline_sources) ... ok
+test_dimensions_initialization_qualification_and_nondecay (__main__.Adapters.test_dimensions_initialization_qualification_and_nondecay) ... ok
+test_every_laptop_source_and_cross_module_probe (__main__.Adapters.test_every_laptop_source_and_cross_module_probe) ... ok
+test_link_graph_work_is_selected_and_exhaustion_publishes_nothing (__main__.Adapters.test_link_graph_work_is_selected_and_exhaustion_publishes_nothing) ... ok
+test_named_opaque_bridge_cannot_hide_conflicting_definitions (__main__.Adapters.test_named_opaque_bridge_cannot_hide_conflicting_definitions) ... ok
+test_public_graph_compatibility_is_independent_of_local_ids (__main__.Adapters.test_public_graph_compatibility_is_independent_of_local_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.463s
+
+OK
+TC139 native preflight: nano_target
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.118s
+
+OK
+TC139 native preflight: nano_baseline
+test_complete_source_larger_than_old_source_and_output_buffers (__main__.BaselineTests.test_complete_source_larger_than_old_source_and_output_buffers) ... ok
+test_declared_source_ceiling_refuses_before_native_copy (__main__.BaselineTests.test_declared_source_ceiling_refuses_before_native_copy) ... ok
+test_environment_override_reaches_native_transport (__main__.BaselineTests.test_environment_override_reaches_native_transport) ... ok
+test_explicit_small_output_exhaustion_still_reported (__main__.BaselineTests.test_explicit_small_output_exhaustion_still_reported) ... ok
+test_invalid_environment_limit_is_rejected (__main__.BaselineTests.test_invalid_environment_limit_is_rejected) ... ok
+test_more_than_eight_bundle_members_and_nested_diagnostic (__main__.BaselineTests.test_more_than_eight_bundle_members_and_nested_diagnostic) ... ok
+test_source_manifest_selects_c_units_only (__main__.BaselineTests.test_source_manifest_selects_c_units_only) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.720s
+
+OK
+TC139 native preflight: compiler_foundations
+test_bootstrap_table_selector_is_exact_and_registered_once (__main__.GateChecks.test_bootstrap_table_selector_is_exact_and_registered_once) ... ok
+test_bootstrap_table_unknown_is_not_accepted (__main__.GateChecks.test_bootstrap_table_unknown_is_not_accepted) ... ok
+test_comment_selector_and_default_sweep_include_exact_pair (__main__.GateChecks.test_comment_selector_and_default_sweep_include_exact_pair) ... ok
+test_comment_selector_rejects_incomplete_or_unknown_proof (__main__.GateChecks.test_comment_selector_rejects_incomplete_or_unknown_proof) ... ok
+test_comparisons_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_comparisons_selector_is_exact_exclusive_and_registered) ... ok
+test_comparisons_unknown_cannot_pass (__main__.GateChecks.test_comparisons_unknown_cannot_pass) ... ok
+test_compiler_trace_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_compiler_trace_selector_is_exact_exclusive_and_registered) ... ok
+test_compiler_trace_unknown_cannot_pass (__main__.GateChecks.test_compiler_trace_unknown_cannot_pass) ... ok
+test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_control_flow_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_control_flow_selector_is_exact_exclusive_and_registered_once) ... ok
+test_control_flow_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_control_flow_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_cpu_division_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_cpu_division_refuses_incomplete_or_uncertain_evidence) ... ok
+test_cpu_division_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_cpu_division_selector_is_exact_exclusive_and_registered) ... ok
+test_default_sweep_includes_new_pairs_once (__main__.GateChecks.test_default_sweep_includes_new_pairs_once) ... ok
+test_directories_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_directories_selector_is_exact_exclusive_and_registered) ... ok
+test_directories_unknown_cannot_pass (__main__.GateChecks.test_directories_unknown_cannot_pass) ... ok
+test_division_remainder_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_division_remainder_refuses_incomplete_or_uncertain_evidence) ... ok
+test_division_remainder_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_division_remainder_selector_is_exact_exclusive_and_registered) ... ok
+test_duplicate_or_empty_witness_set_rejected_before_solver (__main__.GateChecks.test_duplicate_or_empty_witness_set_rejected_before_solver) ... ok
+test_each_control_flow_pair_fails_closed (__main__.GateChecks.test_each_control_flow_pair_fails_closed) ... ok
+test_each_nano_adapters_pair_fails_closed (__main__.GateChecks.test_each_nano_adapters_pair_fails_closed) ... ok
+test_each_preprocessing_pair_fails_closed (__main__.GateChecks.test_each_preprocessing_pair_fails_closed) ... ok
+test_each_string_semantic_pair_fails_closed (__main__.GateChecks.test_each_string_semantic_pair_fails_closed) ... ok
+test_each_structure_pair_fails_closed (__main__.GateChecks.test_each_structure_pair_fails_closed) ... ok
+test_each_types_pair_fails_closed (__main__.GateChecks.test_each_types_pair_fails_closed) ... ok
+test_file_snapshots_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_snapshots_selector_is_exact_exclusive_and_registered) ... ok
+test_file_snapshots_unknown_cannot_pass (__main__.GateChecks.test_file_snapshots_unknown_cannot_pass) ... ok
+test_file_tools_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_tools_selector_is_exact_exclusive_and_registered) ... ok
+test_file_tools_unknown_cannot_pass (__main__.GateChecks.test_file_tools_unknown_cannot_pass) ... ok
+test_generic_failure_is_not_a_hostile_disproof (__main__.GateChecks.test_generic_failure_is_not_a_hostile_disproof) ... ok
+test_guest_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_guest_files_selector_is_exact_exclusive_and_registered) ... ok
+test_guest_files_unknown_cannot_pass (__main__.GateChecks.test_guest_files_unknown_cannot_pass) ... ok
+test_import_error_cannot_hide_behind_success_summary (__main__.GateChecks.test_import_error_cannot_hide_behind_success_summary) ... ok
+test_main_entry_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_main_entry_selector_is_exact_exclusive_and_registered) ... ok
+test_main_entry_unknown_cannot_pass (__main__.GateChecks.test_main_entry_unknown_cannot_pass) ... ok
+test_missing_disproof_is_rejected (__main__.GateChecks.test_missing_disproof_is_rejected) ... ok
+test_missing_solver_fails_closed (__main__.GateChecks.test_missing_solver_fails_closed) ... ok
+test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_nano_adapters_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_nano_adapters_selector_is_exact_exclusive_and_registered_once) ... ok
+test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_ordinary_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_ordinary_files_selector_is_exact_exclusive_and_registered) ... ok
+test_ordinary_files_unknown_cannot_pass (__main__.GateChecks.test_ordinary_files_unknown_cannot_pass) ... ok
+test_positive_exit_zero_requires_all_examples (__main__.GateChecks.test_positive_exit_zero_requires_all_examples) ... ok
+test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_preprocessing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_preprocessing_selector_is_exact_exclusive_and_registered_once) ... ok
+test_preprocessing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_preprocessing_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_selector_is_exclusive (__main__.GateChecks.test_selector_is_exclusive) ... ok
+test_selects_exactly_three_positive_hostile_pairs (__main__.GateChecks.test_selects_exactly_three_positive_hostile_pairs) ... ok
+test_short_circuit_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_short_circuit_selector_is_exact_exclusive_and_registered) ... ok
+test_short_circuit_unknown_cannot_pass (__main__.GateChecks.test_short_circuit_unknown_cannot_pass) ... ok
+test_storage_profiles_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_storage_profiles_selector_is_exact_exclusive_and_registered) ... ok
+test_storage_profiles_unknown_cannot_pass (__main__.GateChecks.test_storage_profiles_unknown_cannot_pass) ... ok
+test_string_foundations_refuse_incomplete_or_uncertain_evidence (__main__.GateChecks.test_string_foundations_refuse_incomplete_or_uncertain_evidence) ... ok
+test_string_foundations_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_string_foundations_selector_is_exact_exclusive_and_registered) ... ok
+test_string_semantics_and_combined_selectors_are_exact (__main__.GateChecks.test_string_semantics_and_combined_selectors_are_exact) ... ok
+test_string_semantics_default_registration_is_once (__main__.GateChecks.test_string_semantics_default_registration_is_once) ... ok
+test_structure_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_structure_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_structures_integration_selector_is_exact_and_exclusive (__main__.GateChecks.test_structures_integration_selector_is_exact_and_exclusive) ... ok
+test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_structures_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_structures_selector_is_exact_exclusive_and_registered_once) ... ok
+test_subscript_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_subscript_selector_is_exact_exclusive_and_registered) ... ok
+test_subscript_unknown_cannot_pass (__main__.GateChecks.test_subscript_unknown_cannot_pass) ... ok
+test_timeout_fails_closed (__main__.GateChecks.test_timeout_fails_closed) ... ok
+test_types_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_types_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_types_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_types_selector_is_exact_exclusive_and_registered_once) ... ok
+test_types_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_types_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_unary_minus_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_unary_minus_selector_is_exact_exclusive_and_registered) ... ok
+test_unary_minus_unknown_cannot_pass (__main__.GateChecks.test_unary_minus_unknown_cannot_pass) ... ok
+test_unknown_is_not_a_hostile_disproof (__main__.GateChecks.test_unknown_is_not_a_hostile_disproof) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 3.250s
+
+OK
+TC139 native preflight: bootstrap_source
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.264s
+
+OK
+TC139 native preflight: compiler_output_bounds
+test_abi2_control_flow_exhaustion_does_not_patch_past_output (__main__.OutputBounds.test_abi2_control_flow_exhaustion_does_not_patch_past_output) ... ok
+test_abi2_producer_fits_its_construction_input_and_publication_bounds (__main__.OutputBounds.test_abi2_producer_fits_its_construction_input_and_publication_bounds) ... ok
+test_exact_self_source_honors_selected_named_local_capacity (__main__.OutputBounds.test_exact_self_source_honors_selected_named_local_capacity) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.021s
+
+OK
+TC139 native preflight: structures_compiler
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.Structures.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.Structures.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Structures.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Structures.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Structures.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Structures.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Structures.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Structures.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Structures.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Structures.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Structures.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.240s
+
+OK
+TC139 native preflight: strings_compiler
+test_all_library_functions_compile_and_link_with_six_argument_lanes (__main__.StringCompilerChecks.test_all_library_functions_compile_and_link_with_six_argument_lanes) ... ok
+test_decoding_exact_payload_and_one_terminator (__main__.StringCompilerChecks.test_decoding_exact_payload_and_one_terminator) ... ok
+test_diagnostics_and_no_partial_publication (__main__.StringCompilerChecks.test_diagnostics_and_no_partial_publication) ... ok
+test_linker_rejects_malformed_or_redirected_literal_records (__main__.StringCompilerChecks.test_linker_rejects_malformed_or_redirected_literal_records) ... ok
+test_literal_relocations_follow_module_permutation (__main__.StringCompilerChecks.test_literal_relocations_follow_module_permutation) ... ok
+test_real_guest_acceptance_sources_compile_in_both_producers (__main__.StringCompilerChecks.test_real_guest_acceptance_sources_compile_in_both_producers) ... ok
+test_sizeof_does_not_require_or_relocate_unevaluated_external_calls (__main__.StringCompilerChecks.test_sizeof_does_not_require_or_relocate_unevaluated_external_calls) ... ok
+test_sizeof_initialization_and_address_of_array (__main__.StringCompilerChecks.test_sizeof_initialization_and_address_of_array) ... ok
+test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile (__main__.StringCompilerChecks.test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.604s
+
+OK
+TC139 native preflight: subscript
+test_abi2_struct_field_chains (__main__.SubscriptChecks.test_abi2_struct_field_chains) ... ok
+test_address_only_and_short_circuit_still_typecheck (__main__.SubscriptChecks.test_address_only_and_short_circuit_still_typecheck) ... ok
+test_byte_probe_checks_target_width_not_pointer_local_load (__main__.SubscriptChecks.test_byte_probe_checks_target_width_not_pointer_local_load) ... ok
+test_capacity_failure_never_reports_an_image (__main__.SubscriptChecks.test_capacity_failure_never_reports_an_image) ... ok
+test_exact_laptop_fixtures_compile_in_both_compilers (__main__.SubscriptChecks.test_exact_laptop_fixtures_compile_in_both_compilers) ... ok
+test_malformed_types_non_lvalues_and_unsupported_declarations (__main__.SubscriptChecks.test_malformed_types_non_lvalues_and_unsupported_declarations) ... ok
+test_parenthesized_pointer_arithmetic_and_calls (__main__.SubscriptChecks.test_parenthesized_pointer_arithmetic_and_calls) ... ok
+test_pointer_load_store_and_scalar_width_opcodes (__main__.SubscriptChecks.test_pointer_load_store_and_scalar_width_opcodes) ... ok
+test_raw_emitted_execution_scaling_precedence_and_effects (__main__.SubscriptChecks.test_raw_emitted_execution_scaling_precedence_and_effects) ... ok
+test_reads_writes_pointer_elements_and_single_element_arrays (__main__.SubscriptChecks.test_reads_writes_pointer_elements_and_single_element_arrays) ... ok
+test_recursive_frame_and_bootstrap_profile_stay_bounded (__main__.SubscriptChecks.test_recursive_frame_and_bootstrap_profile_stay_bounded) ... ok
+test_stage3_self_source_and_bootstrap_named_locals (__main__.SubscriptChecks.test_stage3_self_source_and_bootstrap_named_locals) ... ok
+test_tc135_pointer_arrays_are_typed_aggregate_storage (__main__.SubscriptChecks.test_tc135_pointer_arrays_are_typed_aggregate_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.897s
+
+OK
+TC139 native preflight: types
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.629s
+
+OK
+P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+TC139 native preflight: control_flow
+test_compiled_branches_remain_inside_their_functions (__main__.ControlFlow.test_compiled_branches_remain_inside_their_functions) ... ok
+test_complete_guest_probe_and_fault_sources (__main__.ControlFlow.test_complete_guest_probe_and_fault_sources) ... ok
+test_invalid_control_and_operands_fail_closed (__main__.ControlFlow.test_invalid_control_and_operands_fail_closed) ... ok
+test_p107_local_initialization_sources_preprocess_compile_and_link (__main__.ControlFlow.test_p107_local_initialization_sources_preprocess_compile_and_link) ... ok
+test_protected_values_compile_and_link (__main__.ControlFlow.test_protected_values_compile_and_link) ... ok
+test_rust_bootstrap_probe_seals_output_and_propagates_refusal (__main__.ControlFlow.test_rust_bootstrap_probe_seals_output_and_propagates_refusal) ... ok
+test_scalar_execution_and_both_module_paths (__main__.ControlFlow.test_scalar_execution_and_both_module_paths) ... ok
+test_selected_budgets_exact_boundary_and_refusal (__main__.ControlFlow.test_selected_budgets_exact_boundary_and_refusal) ... ok
+test_workspace_selection_crosses_old_one_mib_cap (__main__.ControlFlow.test_workspace_selection_crosses_old_one_mib_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.737s
+
+OK
+TC139 native preflight: main_entry
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (__main__.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (__main__.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (__main__.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (__main__.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.193s
+
+OK
+TC135 native producer link: aom=1687928 image=1553136 frames=187 memory_accesses=5426415
+TC139 native preflight: short_circuit
+test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes (__main__.NativeLogic.test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes) ... ok
+test_comments_cannot_join_logical_tokens (__main__.NativeLogic.test_comments_cannot_join_logical_tokens) ... ok
+test_control_patch_matches_b_format_and_refuses_out_of_range (__main__.NativeLogic.test_control_patch_matches_b_format_and_refuses_out_of_range) ... ok
+test_eager_binary_helper_keeps_scalar_ops_and_type_rejections (__main__.NativeLogic.test_eager_binary_helper_keeps_scalar_ops_and_type_rejections) ... ok
+test_left_to_right_effects_and_calls_execute_once (__main__.NativeLogic.test_left_to_right_effects_and_calls_execute_once) ... ok
+test_output_exhaustion_never_seals (__main__.NativeLogic.test_output_exhaustion_never_seals) ... ok
+test_patch_checks_unemitted_misaligned_and_overflow_slots (__main__.NativeLogic.test_patch_checks_unemitted_misaligned_and_overflow_slots) ... ok
+test_recursive_parser_frame_stays_small (__main__.NativeLogic.test_recursive_parser_frame_stays_small) ... ok
+test_short_circuit_skips_fault_but_selected_and_bitwise_do_not (__main__.NativeLogic.test_short_circuit_skips_fault_but_selected_and_bitwise_do_not) ... ok
+test_skipped_rhs_still_requires_syntax_and_types (__main__.NativeLogic.test_skipped_rhs_still_requires_syntax_and_types) ... ok
+test_standalone_rust_probes_exit_instead_of_returning_from_entry (__main__.NativeLogic.test_standalone_rust_probes_exit_instead_of_returning_from_entry) ... ok
+test_truth_tables_precedence_and_normalization (__main__.NativeLogic.test_truth_tables_precedence_and_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.133s
+
+OK
+TC139 native preflight: division_remainder
+test_abi2_self_source_and_parser_frame_bound (__main__.DivisionRemainder.test_abi2_self_source_and_parser_frame_bound) ... ok
+test_char_promotion_and_scalar_loads (__main__.DivisionRemainder.test_char_promotion_and_scalar_loads) ... ok
+test_comments_and_malformed_tokens (__main__.DivisionRemainder.test_comments_and_malformed_tokens) ... ok
+test_cpu_opcode_contract_matches_both_emitters (__main__.DivisionRemainder.test_cpu_opcode_contract_matches_both_emitters) ... ok
+test_direct_instructions_match_oracle_and_have_no_loop (__main__.DivisionRemainder.test_direct_instructions_match_oracle_and_have_no_loop) ... ok
+test_exact_laptop_fixtures (__main__.DivisionRemainder.test_exact_laptop_fixtures) ... ok
+test_exhaustion_never_seals_partial_arithmetic (__main__.DivisionRemainder.test_exhaustion_never_seals_partial_arithmetic) ... ok
+test_faults_and_short_circuit (__main__.DivisionRemainder.test_faults_and_short_circuit) ... ok
+test_once_left_to_right_operands_and_live_values (__main__.DivisionRemainder.test_once_left_to_right_operands_and_live_values) ... ok
+test_parser_signed_boundaries_in_all_profiles (__main__.DivisionRemainder.test_parser_signed_boundaries_in_all_profiles) ... ok
+test_precedence_associativity_parentheses_and_nested_calls (__main__.DivisionRemainder.test_precedence_associativity_parentheses_and_nested_calls) ... ok
+test_reject_nonscalars_including_skipped_operands (__main__.DivisionRemainder.test_reject_nonscalars_including_skipped_operands) ... ok
+test_rvalue_and_null_provenance (__main__.DivisionRemainder.test_rvalue_and_null_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.242s
+
+OK
+TC139 native preflight: unary_minus
+test_char_promotes_and_result_is_scalar (__main__.UnaryMinusChecks.test_char_promotes_and_result_is_scalar) ... ok
+test_checked_signed_negation_boundaries (__main__.UnaryMinusChecks.test_checked_signed_negation_boundaries) ... ok
+test_exact_guest_fixtures_compile_and_reject (__main__.UnaryMinusChecks.test_exact_guest_fixtures_compile_and_reject) ... ok
+test_guest_arithmetic_fault_skips_and_unsigned_wrap (__main__.UnaryMinusChecks.test_guest_arithmetic_fault_skips_and_unsigned_wrap) ... ok
+test_literal_zero_retains_null_compatibility (__main__.UnaryMinusChecks.test_literal_zero_retains_null_compatibility) ... ok
+test_literals_variables_nested_and_binary_precedence (__main__.UnaryMinusChecks.test_literals_variables_nested_and_binary_precedence) ... ok
+test_minus_comment_and_decrement_token_boundaries (__main__.UnaryMinusChecks.test_minus_comment_and_decrement_token_boundaries) ... ok
+test_output_exhaustion_refuses_partial_image (__main__.UnaryMinusChecks.test_output_exhaustion_refuses_partial_image) ... ok
+test_postfix_dereference_and_written_operand_runs_once (__main__.UnaryMinusChecks.test_postfix_dereference_and_written_operand_runs_once) ... ok
+test_short_circuit_skips_negated_fault_and_effect (__main__.UnaryMinusChecks.test_short_circuit_skips_negated_fault_and_effect) ... ok
+test_type_syntax_and_non_lvalue_fail_without_sealing (__main__.UnaryMinusChecks.test_type_syntax_and_non_lvalue_fail_without_sealing) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.172s
+
+OK
+TC139 native preflight: comparisons
+test_actual_abi2_scalar_emitter_signed_boundaries_and_type_refusal (__main__.Comparisons.test_actual_abi2_scalar_emitter_signed_boundaries_and_type_refusal) ... ok
+test_calls_preserve_written_order_and_execute_once (__main__.Comparisons.test_calls_preserve_written_order_and_execute_once) ... ok
+test_char_promotion_and_loads (__main__.Comparisons.test_char_promotion_and_loads) ... ok
+test_comparison_is_rvalue_and_does_not_invent_null_literal (__main__.Comparisons.test_comparison_is_rvalue_and_does_not_invent_null_literal) ... ok
+test_exact_laptop_fixtures_compile_and_reject (__main__.Comparisons.test_exact_laptop_fixtures_compile_and_reject) ... ok
+test_exhausted_output_never_returns_a_partial_image (__main__.Comparisons.test_exhausted_output_never_returns_a_partial_image) ... ok
+test_existing_abi2_arrow_remains_a_postfix_operator (__main__.Comparisons.test_existing_abi2_arrow_remains_a_postfix_operator) ... ok
+test_maximal_munch_comment_boundaries_and_shift_regression (__main__.Comparisons.test_maximal_munch_comment_boundaries_and_shift_regression) ... ok
+test_precedence_associativity_and_boolean_result (__main__.Comparisons.test_precedence_associativity_and_boolean_result) ... ok
+test_protected_fault_operands_still_compile (__main__.Comparisons.test_protected_fault_operands_still_compile) ... ok
+test_relational_pointer_and_skipped_ill_typed_operands_reject (__main__.Comparisons.test_relational_pointer_and_skipped_ill_typed_operands_reject) ... ok
+test_signed_truth_table_and_extreme_boundaries (__main__.Comparisons.test_signed_truth_table_and_extreme_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.402s
+
+OK
+TC139 native preflight: compiler_comments
+test_bootstrap_source_matches_selected_function_profile (__main__.NativeChecks.test_bootstrap_source_matches_selected_function_profile) ... ok
+test_commented_directives_never_resolve_members (__main__.NativeChecks.test_commented_directives_never_resolve_members) ... ok
+test_comments_around_include_and_multiline_tail (__main__.NativeChecks.test_comments_around_include_and_multiline_tail) ... ok
+test_direct_line_comments_eof_and_non_nested_blocks (__main__.NativeChecks.test_direct_line_comments_eof_and_non_nested_blocks) ... ok
+test_direct_malformed_comments_report_27_at_bounded_cursor (__main__.NativeChecks.test_direct_malformed_comments_report_27_at_bounded_cursor) ... ok
+test_direct_noncomments_are_left_to_token_parser (__main__.NativeChecks.test_direct_noncomments_are_left_to_token_parser) ... ok
+test_direct_scanners_preserve_token_boundaries_and_offsets (__main__.NativeChecks.test_direct_scanners_preserve_token_boundaries_and_offsets) ... ok
+test_exhaustive_transition_classes (__main__.NativeChecks.test_exhaustive_transition_classes) ... ok
+test_include_failures_and_capacity_remain_closed (__main__.NativeChecks.test_include_failures_and_capacity_remain_closed) ... ok
+test_include_names_are_literal_and_keywords_not_concatenated (__main__.NativeChecks.test_include_names_are_literal_and_keywords_not_concatenated) ... ok
+test_literals_and_escapes_shield_comment_markers (__main__.NativeChecks.test_literals_and_escapes_shield_comment_markers) ... ok
+test_nul_unclosed_literals_and_invalid_eof_rejected (__main__.NativeChecks.test_nul_unclosed_literals_and_invalid_eof_rejected) ... ok
+test_phase2_then_comments_preserve_boundaries (__main__.NativeChecks.test_phase2_then_comments_preserve_boundaries) ... ok
+test_short_comment_strings_match_both_direct_scanners (__main__.NativeChecks.test_short_comment_strings_match_both_direct_scanners) ... ok
+test_unterminated_member_cannot_be_closed_by_parent (__main__.NativeChecks.test_unterminated_member_cannot_be_closed_by_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.442s
+
+OK
+TC139 native preflight: preprocessing
+test_all_30_accepted_source_fixtures (__main__.Preprocessing.test_all_30_accepted_source_fixtures) ... ok
+test_argument_boundaries_variadic_and_empty_replacements (__main__.Preprocessing.test_argument_boundaries_variadic_and_empty_replacements) ... ok
+test_compatible_redefinition_and_protected_predefines (__main__.Preprocessing.test_compatible_redefinition_and_protected_predefines) ... ok
+test_each_resource_is_selected_and_exhaustion_has_no_output (__main__.Preprocessing.test_each_resource_is_selected_and_exhaustion_has_no_output) ... ok
+test_fixed_point_source_bytes_are_unchanged (__main__.Preprocessing.test_fixed_point_source_bytes_are_unchanged) ... ok
+test_function_rescan_crosses_replacement_boundary (__main__.Preprocessing.test_function_rescan_crosses_replacement_boundary) ... ok
+test_header_authority_distinguishes_requester_delimiter_and_exact_spelling (__main__.Preprocessing.test_header_authority_distinguishes_requester_delimiter_and_exact_spelling) ... ok
+test_inactive_groups_have_no_effects_but_balance (__main__.Preprocessing.test_inactive_groups_have_no_effects_but_balance) ... ok
+test_integer_precedence_signed_unsigned_and_checked_operations (__main__.Preprocessing.test_integer_precedence_signed_unsigned_and_checked_operations) ... ok
+test_larger_sources_names_and_include_depth_have_no_old_caps (__main__.Preprocessing.test_larger_sources_names_and_include_depth_have_no_old_caps) ... ok
+test_literals_are_single_tokens_before_macro_lookup (__main__.Preprocessing.test_literals_are_single_tokens_before_macro_lookup) ... ok
+test_nested_suppression_remains_on_argument_tokens_after_outer_return (__main__.Preprocessing.test_nested_suppression_remains_on_argument_tokens_after_outer_return) ... ok
+test_p107_heap_return_modules_are_complete_source_files (__main__.Preprocessing.test_p107_heap_return_modules_are_complete_source_files) ... ok
+test_phase_order_splices_comments_crlf_and_physical_diagnostics (__main__.Preprocessing.test_phase_order_splices_comments_crlf_and_physical_diagnostics) ... ok
+test_policy_invalidity_and_binding_duplicates_fail_before_copy (__main__.Preprocessing.test_policy_invalidity_and_binding_duplicates_fail_before_copy) ... ok
+test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers (__main__.Preprocessing.test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers) ... ok
+test_stringize_padding_escapes_and_pasting_only_original_operators (__main__.Preprocessing.test_stringize_padding_escapes_and_pasting_only_original_operators) ... ok
+test_tc137_conditional_integer_tokens_validate_bases_and_separators (__main__.Preprocessing.test_tc137_conditional_integer_tokens_validate_bases_and_separators) ... ok
+test_tc137_digit_separators_survive_tokens_macros_and_splices (__main__.Preprocessing.test_tc137_digit_separators_survive_tokens_macros_and_splices) ... ok
+test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes (__main__.Preprocessing.test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes) ... ok
+test_unsigned_division_boundaries_use_cpu_division (__main__.Preprocessing.test_unsigned_division_boundaries_use_cpu_division) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.500s
+
+OK
+TC139 native checks passed. Rust validation, exact fixed point and protected guest execution remain separate; run --rust locally.

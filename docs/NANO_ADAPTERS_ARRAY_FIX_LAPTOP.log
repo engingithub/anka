@@ -1,0 +1,9 @@
+Exact excerpts from supplied Pasted markdown(2).md; original line numbers.
+This is the second P107 run, before the stale TC124 fixture correction.
+
+73: TC122: both compiler paths, skipped/evaluated faults, left-to-right effects, pointer truth and retained-image execution passed
+261: TC123: Stage-3 source/module order, exact entry validation and repeated callable/direct execution passed
+481: thread 'anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address' (31559642) panicked at src/anka64/userspace_rebuild/subscript_tests.rs:78:13:
+483: TC124 invalid source: int main(){int a[2][2];return 0;}
+503: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2476 filtered out; finished in 471.87s
+509: [host watchdog] exit=101 elapsed=490.754s log=/Users/enginatik/git/cee/anka/target/nano-adapters-acceptance/p107.log

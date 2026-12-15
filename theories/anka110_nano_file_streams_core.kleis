@@ -1,0 +1,90 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+data NAMode = NARead | NAWrite | NAAppend | NAUpdate
+data NAFile = NAFile(ref : NARef, object : BitVec64, version : BitVec64, position : BitVec64, length : BitVec64, pending : BitVec64, pending_bytes : BitVec64, eof : Bool, error : Bool)
+define naf_ref(x : NAFile) : NARef = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => ref }
+define naf_object(x : NAFile) : BitVec64 = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => object }
+define naf_version(x : NAFile) : BitVec64 = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => version }
+define naf_position(x : NAFile) : BitVec64 = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => position }
+define naf_length(x : NAFile) : BitVec64 = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => length }
+define naf_pending(x : NAFile) : BitVec64 = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => pending }
+define naf_pending_bytes(x : NAFile) : BitVec64 = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => pending_bytes }
+define naf_eof(x : NAFile) : Bool = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => eof }
+define naf_error(x : NAFile) : Bool = match x { NAFile(ref,object,version,position,length,pending,pending_bytes,eof,error) => error }
+
+data NATransfer = NATransfer(file : NAFile, items : BitVec64, status : NAStatus)
+define nat_file(x : NATransfer) : NAFile = match x { NATransfer(f,n,s) => f }
+define nat_items(x : NATransfer) : BitVec64 = match x { NATransfer(f,n,s) => n }
+define nat_status(x : NATransfer) : NAStatus = match x { NATransfer(f,n,s) => s }
+define na_open_mode(mode : NAMode,present : Bool,read : Bool,write : Bool,create : Bool,truncate : Bool,atomic_append : Bool) : Bool = match mode {
+ NARead => present ∧ read | NAWrite => write ∧ (present ∨ create) ∧ truncate |
+ NAAppend => write ∧ (present ∨ create) ∧ atomic_append | NAUpdate => present ∧ read ∧ write }
+// A validated completion over one operation/prefix. received counts actual
+// bytes; complete items are floor(received/size). Never copy pointer-kind cells.
+define na_transfer(f : NAFile,size : BitVec64,count : BitVec64,received : BitVec64,
+ status : NAStatus,at_eof : Bool,request : BitVec64,object : BitVec64,version : BitVec64,
+ authority : Bool,plain : Bool,limit : BitVec64) : NATransfer =
+ if size=cf_u(0) ∨ count=cf_u(0) then NATransfer(f,cf_u(0),NAOK) else
+ let total = bvmul(size,count) in
+ let admitted = nar_live(naf_ref(f)) ∧ naf_pending(f)=cf_u(0) ∧ authority ∧ plain ∧
+ object=naf_object(f) ∧ version=naf_version(f) ∧ na_product(size,count,limit) ∧
+ bvule(received,total) ∧ bvule(naf_position(f),naf_length(f)) ∧
+ bvule(received,bvsub(naf_length(f),naf_position(f))) ∧
+ na_room(naf_position(f),received,cf_max()) ∧ request≠cf_u(0) in
+ if ¬admitted then NATransfer(f,cf_u(0),NADenied) else
+ if (status=NAEnd ∧ (¬at_eof ∨ ¬bvult(received,total) ∨ bvadd(naf_position(f),received)≠naf_length(f))) ∨ (status=NAOK ∧ at_eof) then NATransfer(f,cf_u(0),NAInvalid) else
+ if status≠NAOK ∧ status≠NAEnd then NATransfer(NAFile(naf_ref(f),naf_object(f),naf_version(f),bvadd(naf_position(f),received),naf_length(f),cf_u(0),cf_u(0),naf_eof(f),cf_yes()),bvudiv(received,size),status) else
+ NATransfer(NAFile(naf_ref(f),naf_object(f),naf_version(f),bvadd(naf_position(f),received),naf_length(f),cf_u(0),cf_u(0),naf_eof(f) ∨ at_eof,naf_error(f)),bvudiv(received,size),status)
+define na_clearerr(f : NAFile) : NAFile = NAFile(naf_ref(f),naf_object(f),naf_version(f),naf_position(f),naf_length(f),naf_pending(f),naf_pending_bytes(f),cf_no(),cf_no())
+// Current FS129 seek supports positions within the pinned snapshot. An adapter
+// cannot advertise arbitrary past-end seek without a separate backend extension.
+define na_seek(f : NAFile,position : BitVec64,authority : Bool) : NATransfer =
+ if nar_live(naf_ref(f)) ∧ naf_pending(f)=cf_u(0) ∧ authority ∧ bvule(position,naf_length(f)) ∧ bvule(position,cf_u(9223372036854775807))
+ then NATransfer(NAFile(naf_ref(f),naf_object(f),naf_version(f),position,naf_length(f),cf_u(0),cf_u(0),cf_no(),naf_error(f)),cf_u(0),NAOK)
+ else NATransfer(f,cf_u(0),NAInvalid)
+define na_file() : NAFile = NAFile(na_id(),cf_u(10),cf_u(20),cf_u(0),cf_u(100),cf_u(0),cf_u(0),cf_no(),cf_no())
+data NAReceipt = NAReceipt(request : BitVec64, object : BitVec64, old_version : BitVec64, offset : BitVec64, count : BitVec64, new_version : BitVec64, length : BitVec64, effect : GFEffect, status : GFStatus)
+define nac_request(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => request }
+define nac_object(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => object }
+define nac_old_version(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => old_version }
+define nac_offset(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => offset }
+define nac_count(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => count }
+define nac_new_version(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => new_version }
+define nac_length(x : NAReceipt) : BitVec64 = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => length }
+define nac_effect(x : NAReceipt) : GFEffect = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => effect }
+define nac_status(x : NAReceipt) : GFStatus = match x { NAReceipt(request,object,old_version,offset,count,new_version,length,effect,status) => status }
+
+define na_write(f : NAFile,count : BitVec64,request : BitVec64,r : NAReceipt,verified : Bool,
+ authority : Bool,plain : Bool,limit : BitVec64) : NATransfer =
+ if count=cf_u(0) then NATransfer(f,cf_u(0),NAOK) else
+ if ¬nar_live(naf_ref(f)) ∨ naf_pending(f)≠cf_u(0) ∨ ¬authority ∨ ¬plain ∨ request=cf_u(0) ∨
+ ¬na_room(cf_u(0),count,limit) ∨ ¬na_room(naf_position(f),count,cf_max()) then NATransfer(f,cf_u(0),NADenied) else
+ let end = bvadd(naf_position(f),count) in
+ let length = if bvult(naf_length(f),end) then end else naf_length(f) in
+ let exact = verified ∧ nac_request(r)=request ∧ nac_object(r)=naf_object(f) ∧
+ nac_old_version(r)=naf_version(f) ∧ nac_offset(r)=naf_position(f) ∧ nac_count(r)=count in
+ if ¬exact ∨ nac_status(r)=GFUncertain ∨ nac_effect(r)=GFUnknown then
+ NATransfer(NAFile(naf_ref(f),naf_object(f),naf_version(f),naf_position(f),naf_length(f),request,count,naf_eof(f),cf_yes()),cf_u(0),NAUncertain) else
+ if nac_effect(r)=GFCommitted ∧ nac_status(r)=GFOK ∧ nac_new_version(r)=request ∧
+ nac_new_version(r)≠naf_version(f) ∧ nac_length(r)=length then
+ NATransfer(NAFile(naf_ref(f),naf_object(f),request,end,length,cf_u(0),cf_u(0),naf_eof(f),naf_error(f)),count,NAOK) else
+ if nac_effect(r)=GFNoEffect ∧ nac_status(r)≠GFOK ∧ nac_new_version(r)=naf_version(f) ∧ nac_length(r)=naf_length(f) then
+ NATransfer(NAFile(naf_ref(f),naf_object(f),naf_version(f),naf_position(f),naf_length(f),cf_u(0),cf_u(0),naf_eof(f),cf_yes()),cf_u(0),na_error(nac_status(r))) else
+ NATransfer(NAFile(naf_ref(f),naf_object(f),naf_version(f),naf_position(f),naf_length(f),request,count,naf_eof(f),cf_yes()),cf_u(0),NAUncertain)
+// Result processing only: observation never issues another write. Count and
+// request come from retained pre-execution state, never the receipt itself.
+define na_observe(f : NAFile,r : NAReceipt,verified : Bool,authority : Bool) : NATransfer =
+ if naf_pending(f)=cf_u(0) ∨ naf_pending_bytes(f)=cf_u(0) then NATransfer(f,cf_u(0),NAInvalid) else
+ if ¬authority then NATransfer(f,cf_u(0),NADenied) else
+ na_write(NAFile(naf_ref(f),naf_object(f),naf_version(f),naf_position(f),naf_length(f),cf_u(0),cf_u(0),naf_eof(f),naf_error(f)),
+ naf_pending_bytes(f),naf_pending(f),r,verified,authority,cf_yes(),naf_pending_bytes(f))
+define na_write_receipt() : NAReceipt = NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(100),GFCommitted,GFOK)
+// na_write reports a byte prefix; fwrite reports complete elements. The
+// selected limit here is one admitted window, not an unlimited C request.
+define na_item_result(t : NATransfer,size : BitVec64) : NATransfer =
+ NATransfer(nat_file(t),if size=cf_u(0) then cf_u(0) else bvudiv(nat_items(t),size),nat_status(t))
+define na_element_write(f : NAFile,size : BitVec64,count : BitVec64,request : BitVec64,
+ r : NAReceipt,verified : Bool,authority : Bool,plain : Bool,limit : BitVec64) : NATransfer =
+ if size=cf_u(0) ∨ count=cf_u(0) then NATransfer(f,cf_u(0),NAOK) else
+ if ¬na_product(size,count,limit) then NATransfer(f,cf_u(0),NAOverflow) else
+ na_item_result(na_write(f,bvmul(size,count),request,r,verified,authority,plain,limit),size)

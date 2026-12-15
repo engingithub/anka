@@ -1,5 +1,24 @@
 # Anka64 milestone: upstream nano 9.3
 
+## TC139 accepted scope and next work, 2026-12-15
+
+[Array/public-record and protected path/directory adapters](NANO_ADAPTERS_RUNTIME.md)
+are accepted through the existing compiler/DR132/GF130/FS129 paths. Both guest
+suites and the exact fixed point passed. The earlier full library recorded
+2,438 passes and one P107 failure; the corrected P107 passes separately in
+510.11 s. The final laptop preflight passed 262 native and 14 watchdog checks.
+[Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md) preserves source identity and
+the distinction between that continuation and a complete release-library sweep.
+
+The [refreshed nano audit](NANO_ADAPTER_TARGET_AUDIT.md) now accepts 35/45 paired
+probes and advances all 16 unchanged nano source units past `dirent.h` to
+`regex.h` at `definitions.h:63`. Full nano compilation remains blocked.
+Continue with actual target dependencies and the next major
+protected-storage feature, global/static objects and linkage. File-stream,
+seek/metadata and error integration still need work. Truncation, atomic append
+and replacement rename require distinct backend contracts/operations. Callbacks,
+variadics and the browser terminal remain on the full milestone path.
+
 ## TC138 accepted; refresh the nano audit next, 2026-12-14
 
 The [control-flow and expression implementation](CONTROL_FLOW_RUNTIME.md) covers
@@ -8,11 +27,10 @@ passed the exact fixed point, all 14 Stage-3 cases, three compiler lifetime-disp
 tests and all 14 ABI-2 cases. The earlier full suite recorded 2,428 passed, one
 P107 failure and 36 ignored; the corrected P107 passed separately in 456.64 s.
 [Acceptance by run](CONTROL_FLOW_ACCEPTANCE.md) preserves that distinction.
-TC138 is ready for commit and PR, with eight accepted formal pairs.
+TC138 is merged, with eight accepted formal pairs.
 
-Refresh the nano target audit after landing this language group. Existing
-measurements remain 26/45 paired probes and all 16 full units blocked at missing
-`dirent.h`. Target headers and remaining declarations stay open. Globals/static
+At that checkpoint the audit recorded 26/45 paired probes and missing
+`dirent.h` in all 16 units. The TC139 audit above supersedes those measurements. Target headers and remaining declarations stay open. Globals/static
 storage is the next major protected-storage feature; use the refreshed audit
 to select concrete work. This record does not claim that nano builds.
 

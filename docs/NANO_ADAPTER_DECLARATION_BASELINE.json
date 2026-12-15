@@ -1,0 +1,93 @@
+{
+  "scope": "Native parsing/emission only; status zero is not guest execution or cross-module compatibility.",
+  "source_revision": "12e6ddbdc8d98075a48fdc021a433c8fc892850c",
+  "probes": [
+    {
+      "id": "existing_flat_array",
+      "source": "int main(){int a[3]={1,2,3};return a[2];}\n",
+      "stage3_status": 0,
+      "abi2_status": 0
+    },
+    {
+      "id": "nested_array",
+      "source": "int main(){int a[2][3]={{1,2,3},{4,5,6}};return a[1][2];}\n",
+      "stage3_status": 10,
+      "abi2_status": 10
+    },
+    {
+      "id": "array_typedef",
+      "source": "typedef int Row[3]; int main(){Row a={1,2,3};return a[2];}\n",
+      "stage3_status": 10,
+      "abi2_status": 10
+    },
+    {
+      "id": "array_typedef_nested",
+      "source": "typedef int Row[3]; int main(){Row a[2]={{1,2,3},{4,5,6}};return a[1][2];}\n",
+      "stage3_status": 10,
+      "abi2_status": 10
+    },
+    {
+      "id": "qualified_array_typedef",
+      "source": "typedef int Row[3]; int main(){const Row a={1,2,3};return a[2];}\n",
+      "stage3_status": 10,
+      "abi2_status": 10
+    },
+    {
+      "id": "pointer_to_array",
+      "source": "int main(){int a[3]={1,2,3};int (*p)[3]=&a;return (*p)[2];}\n",
+      "stage3_status": 10,
+      "abi2_status": 10
+    },
+    {
+      "id": "array_parameter",
+      "source": "int first(int a[3]){return a[0];} int main(){int a[3]={42,0,0};return first(a);}\n",
+      "stage3_status": 0,
+      "abi2_status": 0
+    },
+    {
+      "id": "nested_array_parameter",
+      "source": "int first(int a[][3]){return a[0][0];} int main(){int a[1][3]={{42,0,0}};return first(a);}\n",
+      "stage3_status": 12,
+      "abi2_status": 12
+    },
+    {
+      "id": "anonymous_record",
+      "source": "typedef struct {int x;} Record; int use(Record *p){return p->x;} int main(){Record r={42};return use(&r);}\n",
+      "stage3_status": 0,
+      "abi2_status": 0
+    },
+    {
+      "id": "opaque_directory_typedef",
+      "source": "typedef struct anka_dir DIR; int isnull(DIR *d){return d==0;} int main(){return isnull(0);}\n",
+      "stage3_status": 0,
+      "abi2_status": 0
+    },
+    {
+      "id": "nested_member",
+      "source": "struct M{int a[2][3];}; int main(){struct M m={{{1,2,3},{4,5,6}}};return m.a[1][2];}\n",
+      "stage3_status": 10,
+      "abi2_status": 10
+    },
+    {
+      "id": "abstract_array_sizeof",
+      "source": "int main(){return sizeof(int[3]);}\n",
+      "stage3_status": 0,
+      "abi2_status": 0
+    },
+    {
+      "id": "existing_named_record",
+      "source": "struct R{int x;}; typedef struct R R; int main(){R r={42};return r.x;}\n",
+      "stage3_status": 0,
+      "abi2_status": 0
+    }
+  ],
+  "compiler_sha256": {
+    "userspace/system/compiler/ankacc2_stage3.c": "5094741c4e284a8addd435ee151c9f73c01dd7f7d18ac6b3f60ec0d493e5eaf0",
+    "userspace/system/compiler/ankacc2_abi2.c": "0efabb9f1bf3002fcf1e0dfd25f00f4b3501fd2ea466de73eb096bf3ffc05ca6"
+  },
+  "output_bytes": 1048576,
+  "native_harnesses": [
+    "scripts/test_anka110_short_circuit.py:NativeLogic",
+    "scripts/test_anka110_subscript.py:AbiCompiler"
+  ]
+}

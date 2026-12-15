@@ -1,0 +1,292 @@
+// TC139 file_streams: 58 hostile negations; no axioms.
+import "anka110_nano_file_streams_core.kleis"
+
+// read byte count
+example "TC139 file_streams 001" {
+    assert(¬(nat_items(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(8)))
+}
+
+// element count is not bytes
+example "TC139 file_streams 002" {
+    assert(¬(nat_items(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(2)))
+}
+
+// partial final element not counted
+example "TC139 file_streams 003" {
+    assert(¬(nat_items(na_transfer(NAFile(na_id(),cf_u(10),cf_u(20),cf_u(0),cf_u(6),cf_u(0),cf_u(0),cf_no(),cf_no()),cf_u(4),cf_u(2),cf_u(6),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(1)))
+}
+
+// position advances by actual bytes
+example "TC139 file_streams 004" {
+    assert(¬(naf_position(nat_file(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(6),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(6)))
+}
+
+// zero size touches no backend
+example "TC139 file_streams 005" {
+    assert(¬(nat_file(na_transfer(na_file(),cf_u(0),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_no(),cf_no(),cf_u(1024)))=na_file()))
+}
+
+// zero count touches no backend
+example "TC139 file_streams 006" {
+    assert(¬(nat_items(na_transfer(na_file(),cf_u(1),cf_u(0),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(0)))
+}
+
+// wrapped product
+example "TC139 file_streams 007" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(18446744073709551615),cf_u(2),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// wrong object
+example "TC139 file_streams 008" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(11),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// wrong snapshot
+example "TC139 file_streams 009" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(21),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// revocation
+example "TC139 file_streams 010" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_no(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// pointer-kind bytes
+example "TC139 file_streams 011" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_no(),cf_u(1024)))=NADenied))
+}
+
+// overreported count
+example "TC139 file_streams 012" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(9),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// selected transfer bound
+example "TC139 file_streams 013" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(7)))=NADenied))
+}
+
+// missing request
+example "TC139 file_streams 014" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(0),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// short EOF set
+example "TC139 file_streams 015" {
+    assert(¬(naf_eof(nat_file(na_transfer(NAFile(na_id(),cf_u(10),cf_u(20),cf_u(100),cf_u(100),cf_u(0),cf_u(0),cf_no(),cf_no()),cf_u(1),cf_u(8),cf_u(0),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))))
+}
+
+// backend error is not EOF
+example "TC139 file_streams 016" {
+    assert(¬(¬naf_eof(nat_file(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(0),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))))
+}
+
+// backend error indicator set
+example "TC139 file_streams 017" {
+    assert(¬(naf_error(nat_file(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(0),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))))
+}
+
+// uncertain request retained
+example "TC139 file_streams 018" {
+    assert(¬(naf_pending(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)))
+}
+
+// uncertain write not credited
+example "TC139 file_streams 019" {
+    assert(¬(nat_items(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(0)))
+}
+
+// clearerr cannot authorize retry
+example "TC139 file_streams 020" {
+    assert(¬(naf_pending(na_clearerr(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))))=cf_u(30)))
+}
+
+// unresolved request refuses another transfer
+example "TC139 file_streams 021" {
+    assert(¬(nat_status(na_transfer(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),cf_u(1),cf_u(8),cf_u(8),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// unverified observation retains lane
+example "TC139 file_streams 022" {
+    assert(¬(naf_pending(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_no(),cf_yes())))=cf_u(30)))
+}
+
+// matching observed outcome clears lane
+example "TC139 file_streams 023" {
+    assert(¬(naf_pending(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_yes())))=cf_u(0)))
+}
+
+// seek within snapshot
+example "TC139 file_streams 024" {
+    assert(¬(naf_position(nat_file(na_seek(na_file(),cf_u(42),cf_yes())))=cf_u(42)))
+}
+
+// seek past snapshot explicitly refuses
+example "TC139 file_streams 025" {
+    assert(¬(nat_status(na_seek(na_file(),cf_u(101),cf_yes()))=NAInvalid))
+}
+
+// seek revoked refuses
+example "TC139 file_streams 026" {
+    assert(¬(nat_file(na_seek(na_file(),cf_u(1),cf_no()))=na_file()))
+}
+
+// write mode requires truncation capability
+example "TC139 file_streams 027" {
+    assert(¬(¬na_open_mode(NAWrite,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+// append requires atomic end placement
+example "TC139 file_streams 028" {
+    assert(¬(¬na_open_mode(NAAppend,cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+// read existing authorized
+example "TC139 file_streams 029" {
+    assert(¬(na_open_mode(NARead,cf_yes(),cf_yes(),cf_no(),cf_no(),cf_no(),cf_no())))
+}
+
+// missing read does not create
+example "TC139 file_streams 030" {
+    assert(¬(¬na_open_mode(NARead,cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// clearerr preserves position and unresolved request
+example "TC139 file_streams 031" {
+    assert(¬(∀ f : NAFile . naf_position(na_clearerr(f))=naf_position(f) ∧ naf_pending(na_clearerr(f))=naf_pending(f)))
+}
+
+// write commits new snapshot
+example "TC139 file_streams 032" {
+    assert(¬(naf_version(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)))
+}
+
+// patch does not truncate old tail
+example "TC139 file_streams 033" {
+    assert(¬(naf_length(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(100)))
+}
+
+// write position exact
+example "TC139 file_streams 034" {
+    assert(¬(naf_position(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(8)))
+}
+
+// unverified write outcome blocks retry
+example "TC139 file_streams 035" {
+    assert(¬(naf_pending(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)))
+}
+
+// write rejects pointer-cell source
+example "TC139 file_streams 036" {
+    assert(¬(nat_status(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_no(),cf_u(1024)))=NADenied))
+}
+
+// write budget honored
+example "TC139 file_streams 037" {
+    assert(¬(nat_status(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(7)))=NADenied))
+}
+
+// zero write is adapter no-op
+example "TC139 file_streams 038" {
+    assert(¬(nat_file(na_write(na_file(),cf_u(0),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=na_file()))
+}
+
+// wrong request receipt uncertain
+example "TC139 file_streams 039" {
+    assert(¬(nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(31),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(100),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAUncertain))
+}
+
+// wrong old version receipt uncertain
+example "TC139 file_streams 040" {
+    assert(¬(nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(19),cf_u(0),cf_u(8),cf_u(30),cf_u(100),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAUncertain))
+}
+
+// invalid new length not accepted
+example "TC139 file_streams 041" {
+    assert(¬(nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(8),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAUncertain))
+}
+
+// read cannot exceed snapshot extent
+example "TC139 file_streams 042" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(101),cf_u(101),NAOK,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NADenied))
+}
+
+// full requested read does not set EOF
+example "TC139 file_streams 043" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(8),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NAInvalid))
+}
+
+// EOF status requires EOF evidence
+example "TC139 file_streams 044" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(0),NAEnd,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NAInvalid))
+}
+
+// prefix before read error still counts complete items
+example "TC139 file_streams 045" {
+    assert(¬(nat_items(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(6),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(1)))
+}
+
+// read error preserves actual consumed byte count
+example "TC139 file_streams 046" {
+    assert(¬(naf_position(nat_file(na_transfer(na_file(),cf_u(4),cf_u(2),cf_u(6),NAIO,cf_no(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(6)))
+}
+
+// uncertain mutation retains exact requested bytes
+example "TC139 file_streams 047" {
+    assert(¬(naf_pending_bytes(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(8)))
+}
+
+// clearerr preserves retained write size
+example "TC139 file_streams 048" {
+    assert(¬(naf_pending_bytes(na_clearerr(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))))=cf_u(8)))
+}
+
+// settled mutation advances version
+example "TC139 file_streams 049" {
+    assert(¬(naf_version(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_yes())))=cf_u(30)))
+}
+
+// settled mutation advances position
+example "TC139 file_streams 050" {
+    assert(¬(naf_position(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_yes())))=cf_u(8)))
+}
+
+// settlement rejects substituted byte count
+example "TC139 file_streams 051" {
+    assert(¬(naf_pending(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(7),cf_u(30),cf_u(100),GFCommitted,GFOK),cf_yes(),cf_yes())))=cf_u(30)))
+}
+
+// denied observation retains request
+example "TC139 file_streams 052" {
+    assert(¬(nat_file(na_observe(nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024))),na_write_receipt(),cf_yes(),cf_no()))=nat_file(na_write(na_file(),cf_u(8),cf_u(30),na_write_receipt(),cf_no(),cf_yes(),cf_yes(),cf_u(1024)))))
+}
+
+// verified no-effect conflict can release lane
+example "TC139 file_streams 053" {
+    assert(¬(nat_status(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(20),cf_u(100),GFNoEffect,GFConflict),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=NAStale))
+}
+
+// committed malformed length retains pending request
+example "TC139 file_streams 054" {
+    assert(¬(naf_pending(nat_file(na_write(na_file(),cf_u(8),cf_u(30),NAReceipt(cf_u(30),cf_u(10),cf_u(20),cf_u(0),cf_u(8),cf_u(30),cf_u(8),GFCommitted,GFOK),cf_yes(),cf_yes(),cf_yes(),cf_u(1024))))=cf_u(30)))
+}
+
+// fwrite returns elements instead of bytes
+example "TC139 file_streams 055" {
+    assert(¬(nat_items(na_element_write(na_file(),cf_u(4),cf_u(2),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_u(1024)))=cf_u(2)))
+}
+
+// fwrite size product cannot wrap
+example "TC139 file_streams 056" {
+    assert(¬(nat_status(na_element_write(na_file(),cf_max(),cf_u(2),cf_u(30),na_write_receipt(),cf_yes(),cf_yes(),cf_yes(),cf_max()))=NAOverflow))
+}
+
+// fwrite zero size performs no mutation
+example "TC139 file_streams 057" {
+    assert(¬(nat_file(na_element_write(na_file(),cf_u(0),cf_max(),cf_u(30),na_write_receipt(),cf_no(),cf_no(),cf_no(),cf_u(1)))=na_file()))
+}
+
+// EOF cannot truncate a pinned snapshot
+example "TC139 file_streams 058" {
+    assert(¬(nat_status(na_transfer(na_file(),cf_u(1),cf_u(8),cf_u(6),NAEnd,cf_yes(),cf_u(7),cf_u(10),cf_u(20),cf_yes(),cf_yes(),cf_u(1024)))=NAInvalid))
+}

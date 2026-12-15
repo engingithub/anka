@@ -1,0 +1,44 @@
+// TC139: definition-only adapter/declarator refinement; no axioms.
+import "anka110_nano_common_core.kleis"
+data NAType = NAType(type : TDType, bytes : BitVec64, align : BitVec64, depth : BitVec64, valid : Bool)
+define nadc_type(x : NAType) : TDType = match x { NAType(type,bytes,align,depth,valid) => type }
+define nadc_bytes(x : NAType) : BitVec64 = match x { NAType(type,bytes,align,depth,valid) => bytes }
+define nadc_align(x : NAType) : BitVec64 = match x { NAType(type,bytes,align,depth,valid) => align }
+define nadc_depth(x : NAType) : BitVec64 = match x { NAType(type,bytes,align,depth,valid) => depth }
+define nadc_valid(x : NAType) : Bool = match x { NAType(type,bytes,align,depth,valid) => valid }
+
+define na_scalar(k : TDIntKind) : NAType = NAType(TDInteger(k),td_bytes(k),td_bytes(k),cf_u(0),cf_yes())
+define na_array(e : NAType,count : BitVec64,byte_limit : BitVec64,depth_limit : BitVec64) : NAType =
+ let valid = nadc_valid(e) ∧ nadc_type(e)≠TDVoid ∧ cf_alignment(nadc_align(e)) ∧
+ cf_array(count,nadc_bytes(e),byte_limit) ∧ na_room(nadc_depth(e),cf_u(1),depth_limit) in
+ if valid then NAType(TDArray(nadc_type(e),count),bvmul(count,nadc_bytes(e)),nadc_align(e),bvadd(nadc_depth(e),cf_u(1)),cf_yes())
+ else NAType(nadc_type(e),nadc_bytes(e),nadc_align(e),nadc_depth(e),cf_no())
+define na_pointer(t : TDType) : NAType = NAType(TDPointer(t),cf_u(16),cf_u(16),cf_u(0),cf_yes())
+// Parentheses decide constructor order. typedef returns the exact type graph;
+// it does not turn an array alias into a pointer or a new nominal type.
+define na_type_alias(t : NAType) : NAType = t
+// Array decay/parameter adjustment removes only the outer dimension. Array
+// cv propagated at this step qualifies the resulting element, not the pointer.
+define na_decay(t : TDType) : TDType = match t {
+ TDArray(e,n) => TDPointer(e) |
+ TDQualified(b,q) => match b { TDArray(e,n) => TDPointer(td_qualify(e,q)) | other => t } |
+ other => t }
+define na_parameter(t : TDType) : TDType = td_base(na_decay(t))
+// One qualifier-normalization rewrite. Repeated application through an array
+// spine is charged as declarator work; no rank-two production limit is inferred.
+define na_qual_array(element : TDType,count : BitVec64,cv : BitVec64) : TDType =
+ TDArray(td_qualify(element,cv),count)
+define na_array_compatible(a : TDType,an : BitVec64,b : TDType,bn : BitVec64) : Bool =
+ a=b ∧ (an=cf_u(0) ∨ bn=cf_u(0) ∨ an=bn)
+// Zero represents an omitted bound only at the declaration layer. Objects
+// require completion before allocation; `extern T a[]` creates no storage here.
+define na_array_declaration(element_complete : Bool,count : BitVec64,object_definition : Bool,
+ omitted : Bool,integer_constant : Bool) : Bool = element_complete ∧
+ (if omitted then count=cf_u(0) ∧ ¬object_definition else integer_constant ∧ count≠cf_u(0))
+define na_array_completion(old_count : BitVec64,inferred : BitVec64,initializer_checked : Bool) : Bool =
+ old_count=cf_u(0) ∧ inferred≠cf_u(0) ∧ initializer_checked
+// sizeof and unary & suppress decay. This result is a semantic type/size,
+// not permission to access storage or to flatten protected pointer cells.
+define na_sizeof(t : NAType) : BitVec64 = if nadc_valid(t) then nadc_bytes(t) else cf_u(0)
+define na_row() : NAType = na_array(na_scalar(TDInt),cf_u(3),cf_u(4096),cf_u(32))
+define na_matrix() : NAType = na_array(na_row(),cf_u(2),cf_u(4096),cf_u(32))
