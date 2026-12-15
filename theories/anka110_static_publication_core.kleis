@@ -1,0 +1,47 @@
+import "anka110_static_core.kleis"
+// Ordered cursors count each plan entry exactly once; untrusted completion
+// counts alone cannot authorize publication. All identities are allocated before
+// initialization, then all typed relocations are resolved before sealing.
+// initialized counts validated templates; explicit address cells remain unset
+// until their authenticated relocation completes (see initialization core).
+data GSLoad = GSLoad(objects : BitVec64, allocated : BitVec64, initialized : BitVec64, relocations : BitVec64, resolved : BitVec64, phase : GSPhase)
+define gsl_objects(s : GSLoad) : BitVec64 = match s { GSLoad(objects,allocated,initialized,relocations,resolved,phase) => objects }
+define gsl_allocated(s : GSLoad) : BitVec64 = match s { GSLoad(objects,allocated,initialized,relocations,resolved,phase) => allocated }
+define gsl_initialized(s : GSLoad) : BitVec64 = match s { GSLoad(objects,allocated,initialized,relocations,resolved,phase) => initialized }
+define gsl_relocations(s : GSLoad) : BitVec64 = match s { GSLoad(objects,allocated,initialized,relocations,resolved,phase) => relocations }
+define gsl_resolved(s : GSLoad) : BitVec64 = match s { GSLoad(objects,allocated,initialized,relocations,resolved,phase) => resolved }
+define gsl_phase(s : GSLoad) : GSPhase = match s { GSLoad(objects,allocated,initialized,relocations,resolved,phase) => phase }
+define gs_load(objects : BitVec64,relocations : BitVec64) : GSLoad = GSLoad(objects,cf_u(0),cf_u(0),relocations,cf_u(0),GSBuilding)
+define gs_load_valid(s : GSLoad) : Bool = bvule(gsl_allocated(s),gsl_objects(s)) ∧
+ bvule(gsl_initialized(s),gsl_allocated(s)) ∧ bvule(gsl_resolved(s),gsl_relocations(s)) ∧
+ (gsl_initialized(s)=cf_u(0) ∨ gsl_allocated(s)=gsl_objects(s)) ∧
+ (gsl_resolved(s)=cf_u(0) ∨ gsl_initialized(s)=gsl_objects(s))
+define gs_allocate(s : GSLoad,index : BitVec64,validated_reservation : Bool) : GSLoad =
+ if gs_load_valid(s) ∧ gsl_phase(s)=GSBuilding ∧ validated_reservation ∧ index=gsl_allocated(s) ∧ bvult(index,gsl_objects(s))
+ then GSLoad(gsl_objects(s),bvadd(index,cf_u(1)),gsl_initialized(s),gsl_relocations(s),gsl_resolved(s),GSBuilding) else s
+define gs_initialize_next(s : GSLoad,index : BitVec64,template_complete : Bool) : GSLoad =
+ if gs_load_valid(s) ∧ gsl_phase(s)=GSBuilding ∧ gsl_allocated(s)=gsl_objects(s) ∧
+ template_complete ∧ index=gsl_initialized(s) ∧ bvult(index,gsl_objects(s))
+ then GSLoad(gsl_objects(s),gsl_allocated(s),bvadd(index,cf_u(1)),gsl_relocations(s),gsl_resolved(s),GSBuilding) else s
+define gs_relocate_next(s : GSLoad,index : BitVec64,authenticated : Bool) : GSLoad =
+ if gs_load_valid(s) ∧ gsl_phase(s)=GSBuilding ∧ gsl_initialized(s)=gsl_objects(s) ∧
+ authenticated ∧ index=gsl_resolved(s) ∧ bvult(index,gsl_relocations(s))
+ then GSLoad(gsl_objects(s),gsl_allocated(s),gsl_initialized(s),gsl_relocations(s),bvadd(index,cf_u(1)),GSBuilding) else s
+define gs_load_complete(s : GSLoad) : Bool = gs_load_valid(s) ∧ gsl_phase(s)=GSBuilding ∧
+ gsl_allocated(s)=gsl_objects(s) ∧ gsl_initialized(s)=gsl_objects(s) ∧ gsl_resolved(s)=gsl_relocations(s)
+define gs_seal(s : GSLoad,metadata : Bool,rights : Bool,bindings : Bool,current : Bool) : GSLoad =
+ if gs_load_complete(s) ∧ metadata ∧ rights ∧ bindings ∧ current
+ then GSLoad(gsl_objects(s),gsl_allocated(s),gsl_initialized(s),gsl_relocations(s),gsl_resolved(s),GSReady) else s
+define gs_abort(s : GSLoad) : GSLoad =
+ if gsl_phase(s)=GSBuilding then GSLoad(gsl_objects(s),gsl_allocated(s),gsl_initialized(s),gsl_relocations(s),gsl_resolved(s),GSFailed) else s
+data GSRegistry = GSRegistry(epoch : BitVec64,instance : BitVec(256))
+define gs_commit(old : GSRegistry,expected : BitVec64,candidate : BitVec(256),s : GSLoad,
+ still_bound : Bool,current_authority : Bool) : GSRegistry = match old {
+ GSRegistry(epoch,instance) => if gs_load_valid(s) ∧ gsl_phase(s)=GSReady ∧
+ gsl_allocated(s)=gsl_objects(s) ∧ gsl_initialized(s)=gsl_objects(s) ∧ gsl_resolved(s)=gsl_relocations(s) ∧
+ epoch=expected ∧ epoch≠cf_max() ∧ candidate≠cf_id(0) ∧ still_bound ∧ current_authority
+ then GSRegistry(bvadd(epoch,cf_u(1)),candidate) else old }
+// Entry execution requires separate execution authority after publication.
+define gs_start(s : GSLoad,published : Bool,execute : Bool) : Bool =
+ gs_load_valid(s) ∧ gsl_phase(s)=GSReady ∧ gsl_allocated(s)=gsl_objects(s) ∧
+ gsl_initialized(s)=gsl_objects(s) ∧ gsl_resolved(s)=gsl_relocations(s) ∧ published ∧ execute

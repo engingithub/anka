@@ -1,0 +1,232 @@
+// TC140 symbols: 46 positive witnesses; no axioms.
+import "anka110_static_symbols_core.kleis"
+
+// external identity spans translation units
+example "TC140 symbols 001" {
+    assert(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal)))
+}
+
+// internal names are private to each unit
+example "TC140 symbols 002" {
+    assert(¬(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDInternal))))
+}
+
+// block extern retains visible internal key
+example "TC140 symbols 003" {
+    assert(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(1),cf_id(8),cf_id(42),TDInternal)))
+}
+
+// two static locals with same spelling remain distinct
+example "TC140 symbols 004" {
+    assert(¬(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDNoLink),GSKey(cf_id(1),cf_id(8),cf_id(42),TDNoLink))))
+}
+
+// same local static key survives repeated calls
+example "TC140 symbols 005" {
+    assert(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDNoLink),GSKey(cf_id(1),cf_id(1),cf_id(42),TDNoLink)))
+}
+
+// reject zero unit
+example "TC140 symbols 006" {
+    assert(¬(gs_key_valid(GSKey(cf_id(0),cf_id(1),cf_id(42),TDExternal))))
+}
+
+// reject zero scope
+example "TC140 symbols 007" {
+    assert(¬(gs_key_valid(GSKey(cf_id(1),cf_id(0),cf_id(42),TDExternal))))
+}
+
+// reject zero name
+example "TC140 symbols 008" {
+    assert(¬(gs_key_valid(GSKey(cf_id(1),cf_id(1),cf_id(0),TDExternal))))
+}
+
+// name identity retains high bits
+example "TC140 symbols 009" {
+    assert(¬(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(1),cf_id(1),cf_id(1606938044258990275541962092341162602522202993782792835301418),TDExternal))))
+}
+
+// internal and external linkage cannot alias
+example "TC140 symbols 010" {
+    assert(¬(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal))))
+}
+
+// TC137 visible extern linkage reused
+example "TC140 symbols 011" {
+    assert(td_linkage(TDExtern,cf_no(),cf_yes(),TDInternal)=TDInternal)
+}
+
+// TC137 local static duration reused
+example "TC140 symbols 012" {
+    assert(td_static_duration(TDStatic,cf_no()))
+}
+
+// extern declaration adds no definition
+example "TC140 symbols 013" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_no(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_no()))
+}
+
+// first tentative definition
+example "TC140 symbols 014" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_yes(),cf_no()))
+}
+
+// repeated tentative declaration coalesces
+example "TC140 symbols 015" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_yes(),cf_no()),GSData,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_yes(),cf_no()))
+}
+
+// initialized definition replaces tentative
+example "TC140 symbols 016" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_yes(),cf_no()),GSData,cf_yes(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(1),cf_yes(),cf_no()))
+}
+
+// tentative following definition is allowed
+example "TC140 symbols 017" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(1),cf_yes(),cf_no()),GSData,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(1),cf_yes(),cf_no()))
+}
+
+// duplicate initialized definition refused
+example "TC140 symbols 018" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(1),cf_no(),cf_no()),GSData,cf_yes(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(1),cf_no(),cf_yes()))
+}
+
+// contradictory declaration form refused
+example "TC140 symbols 019" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes()))
+}
+
+// function cannot have tentative definition
+example "TC140 symbols 020" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSFunction,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes()))
+}
+
+// incompatible composite type refused
+example "TC140 symbols 021" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_yes(),cf_no(),cf_no(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes()))
+}
+
+// linkage disagreement refused
+example "TC140 symbols 022" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_yes(),cf_no(),cf_yes(),cf_no())=GSDefinitions(cf_u(0),cf_no(),cf_yes()))
+}
+
+// failure remains sticky
+example "TC140 symbols 023" {
+    assert(gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_yes()),GSData,cf_yes(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes()))
+}
+
+// external tentative unknown array completes to one element
+example "TC140 symbols 024" {
+    assert(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(8)))
+}
+
+// completed array obeys object budget
+example "TC140 symbols 025" {
+    assert(¬(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(7))))
+}
+
+// incomplete internal tentative is refused
+example "TC140 symbols 026" {
+    assert(¬(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_u(8),cf_u(64))))
+}
+
+// incomplete record cannot become arbitrary bytes
+example "TC140 symbols 027" {
+    assert(¬(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_no(),cf_yes(),cf_u(8),cf_u(64))))
+}
+
+// incomplete array element refused
+example "TC140 symbols 028" {
+    assert(¬(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_yes(),cf_no(),cf_u(8),cf_u(64))))
+}
+
+// complete internal tentative allowed
+example "TC140 symbols 029" {
+    assert(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_yes(),cf_no(),cf_no(),cf_yes(),cf_u(8),cf_u(64)))
+}
+
+// unresolved unused extern allocates no object
+example "TC140 symbols 030" {
+    assert(gs_finish(GSDefinitions(cf_u(0),cf_no(),cf_no()),cf_no(),cf_yes(),cf_no(),cf_no(),cf_u(0),cf_u(0)) ∧ ¬gs_has_definition(GSDefinitions(cf_u(0),cf_no(),cf_no())))
+}
+
+// internal incompleteness is diagnosed at declaration
+example "TC140 symbols 031" {
+    assert(¬(gs_tentative_allowed(cf_yes(),cf_no())))
+}
+
+// external definition matches compatible extern
+example "TC140 symbols 032" {
+    assert(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSData,cf_yes(),cf_no(),cf_yes()))
+}
+
+// two finalized external definitions refused
+example "TC140 symbols 033" {
+    assert(¬(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSData,cf_yes(),cf_yes(),cf_yes())))
+}
+
+// cross-module type mismatch refused
+example "TC140 symbols 034" {
+    assert(¬(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSData,cf_yes(),cf_no(),cf_no())))
+}
+
+// object and function share ordinary namespace
+example "TC140 symbols 035" {
+    assert(¬(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSFunction,cf_yes(),cf_no(),cf_yes())))
+}
+
+// function declaration resolves one definition
+example "TC140 symbols 036" {
+    assert(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSFunction,GSFunction,cf_yes(),cf_no(),cf_yes()))
+}
+
+// two private static function definitions coexist
+example "TC140 symbols 037" {
+    assert(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDInternal),GSFunction,GSFunction,cf_yes(),cf_yes(),cf_no()))
+}
+
+// external use requires exactly one definition 0
+example "TC140 symbols 038" {
+    assert(¬(gs_resolved(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),cf_u(0),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// external use requires exactly one definition 1
+example "TC140 symbols 039" {
+    assert(gs_resolved(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),cf_u(1),cf_yes(),cf_yes(),cf_yes()))
+}
+
+// external use requires exactly one definition 2
+example "TC140 symbols 040" {
+    assert(¬(gs_resolved(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),cf_u(2),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// private symbol cannot satisfy another module import
+example "TC140 symbols 041" {
+    assert(¬(gs_resolved(GSKey(cf_id(2),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),cf_u(1),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// key comparison symmetric for all valid identities
+example "TC140 symbols 042" {
+    assert(∀ a : GSKey . ∀ b : GSKey . gs_same_key(a,b)=gs_same_key(b,a))
+}
+
+// same lexical name cannot acquire conflicting linkage
+example "TC140 symbols 043" {
+    assert(¬(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSData,GSData,cf_yes(),cf_no(),cf_yes())))
+}
+
+// file-scope static function accepted
+example "TC140 symbols 044" {
+    assert(gs_function_storage(TDStatic,cf_yes()))
+}
+
+// block-scope static function refused
+example "TC140 symbols 045" {
+    assert(¬(gs_function_storage(TDStatic,cf_no())))
+}
+
+// block-scope extern function accepted
+example "TC140 symbols 046" {
+    assert(gs_function_storage(TDExtern,cf_no()))
+}

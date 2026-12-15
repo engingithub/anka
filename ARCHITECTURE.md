@@ -1,5 +1,15 @@
 # Anka Project and Anka64 Architectural Principles
 
+**TC140 formal contract, 2026-12-15:** [global/static storage](docs/STATIC_STORAGE.md)
+defines per-instance objects, cross-module linkage, zero/null and typed address
+initialization, retirement and atomic publication. Allocate identities before
+resolving references; self/mutual object references are permitted. Selected
+budgets and exact plan identity reach every producer/consumer boundary.
+The eight Kleis groups pass 301 positive/301 hostile checks; implementation
+remains open. TC139 is merged by developer confirmation.
+The [dependency plan](docs/THIRD_PARTY_LIBRARIES.md) preserves upstream provenance
+and requires AnkaCC-built target libraries with explicit capability adaptations.
+
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
 pointer-to-array forms. ATY1 version 3 compares public record/array graphs across

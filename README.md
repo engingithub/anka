@@ -1,5 +1,14 @@
 # Anka64
 
+**Next task, TC140 — formal work passed, 2026-12-15:**
+[global/static storage and linkage](docs/STATIC_STORAGE.md) extend the existing
+type, aggregate and public-record contracts. Eight groups passed 301 positive
+witnesses and 301 explicit hostile disproofs, with 73 gate-runner checks.
+Compiler/linker/loader implementation and guest acceptance remain open.
+The developer confirmed TC139 merged. The [third-party library plan](docs/THIRD_PARTY_LIBRARIES.md)
+requires AnkaCC builds of the selected dependency closure, exact upstream
+versions and separate Anka port revisions.
+
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
 pointer-to-array forms. ATY1 version 3 compares public record/array graphs across
@@ -33,8 +42,8 @@ guest gates; remaining declaration forms are recorded in the runtime evidence.
 Production configuration and full nano compilation remain blocked.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
-and TC137 types/integers are recorded and merged. The current audit accepts
-26/45 paired compiler probes; all 16 editor units stop at missing `dirent.h`.
+and TC137 types/integers are recorded and merged. The TC139 audit accepts
+35/45 paired compiler probes; all 16 editor units stop at missing `regex.h`.
 Complete real target headers, remaining declaration and pointer-operation gaps, global/static
 storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
 accepted structures and file saving; completion requires guest-built interactive

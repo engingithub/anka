@@ -1,0 +1,37 @@
+import "anka110_static_storage_core.kleis"
+// Live bytes and retained-but-retiring bytes are disjoint charged storage.
+// Cumulative work is never refunded by cleanup or an authorized retry.
+data GSUsage = GSUsage(live : BitVec64, retained : BitVec64, work : BitVec64)
+define gsu_live(s : GSUsage) : BitVec64 = match s { GSUsage(live,retained,work) => live }
+define gsu_retained(s : GSUsage) : BitVec64 = match s { GSUsage(live,retained,work) => retained }
+define gsu_work(s : GSUsage) : BitVec64 = match s { GSUsage(live,retained,work) => work }
+data GSResourceStatus = GSAdmitted | GSNeedCapacity | GSWorkExhausted | GSInvalid
+data GSReservation = GSReservation(usage : GSUsage, status : GSResourceStatus)
+define gsr_usage(s : GSReservation) : GSUsage = match s { GSReservation(usage,status) => usage }
+define gsr_status(s : GSReservation) : GSResourceStatus = match s { GSReservation(usage,status) => status }
+define gs_usage_valid(s : GSUsage,bytes : BitVec64,work : BitVec64) : Bool =
+ gs_room(gsu_live(s),gsu_retained(s),bytes) ∧ bvule(gsu_work(s),work)
+define gs_reserve(s : GSUsage,amount : BitVec64,cost : BitVec64,byte_limit : BitVec64,work_limit : BitVec64) : GSReservation =
+ if ¬gs_usage_valid(s,byte_limit,work_limit) ∨ amount=cf_u(0) ∨ cost=cf_u(0)
+ then GSReservation(s,GSInvalid) else
+ if ¬gs_room(gsu_work(s),cost,work_limit) then GSReservation(s,GSWorkExhausted) else
+ let spent = GSUsage(gsu_live(s),gsu_retained(s),bvadd(gsu_work(s),cost)) in
+ if ¬gs_room(bvadd(gsu_live(s),gsu_retained(s)),amount,byte_limit)
+ then GSReservation(spent,GSNeedCapacity)
+ else GSReservation(GSUsage(bvadd(gsu_live(s),amount),gsu_retained(s),gsu_work(spent)),GSAdmitted)
+// The existing owner ledger supplies exact live/pending ownership proof; partial
+// release or repeated completion cannot substitute for that proof.
+define gs_retained(s : GSUsage,amount : BitVec64,exact_live_owner : Bool) : GSUsage =
+ if exact_live_owner ∧ amount≠cf_u(0) ∧ bvule(amount,gsu_live(s)) ∧ gs_room(gsu_retained(s),amount,cf_max())
+ then GSUsage(bvsub(gsu_live(s),amount),bvadd(gsu_retained(s),amount),gsu_work(s)) else s
+define gs_release(s : GSUsage,amount : BitVec64,exact_pending_owner : Bool,cleanup_complete : Bool) : GSUsage =
+ if exact_pending_owner ∧ cleanup_complete ∧ amount≠cf_u(0) ∧ bvule(amount,gsu_retained(s))
+ then GSUsage(gsu_live(s),bvsub(gsu_retained(s),amount),gsu_work(s)) else s
+// Compare an index to an encoding's maximum before narrowing it. The width is
+// a format contract; the independently selected count limit is operator policy.
+define gs_index(index : BitVec64,count : BitVec64,policy : BitVec64,encoding_max : BitVec64) : Bool =
+ bvult(index,count) ∧ bvule(count,policy) ∧ bvule(index,encoding_max)
+define gs_profile(object_bytes : BitVec64,total_bytes : BitVec64,objects : BitVec64,
+ symbols : BitVec64,relocations : BitVec64,work : BitVec64) : Bool =
+ object_bytes≠cf_u(0) ∧ bvule(object_bytes,total_bytes) ∧ objects≠cf_u(0) ∧
+ symbols≠cf_u(0) ∧ relocations≠cf_u(0) ∧ work≠cf_u(0)

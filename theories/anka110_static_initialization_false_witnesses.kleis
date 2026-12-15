@@ -1,0 +1,182 @@
+// TC140 initialization: 36 hostile negations; no axioms.
+import "anka110_static_initialization_core.kleis"
+
+// initializer category GSImplicitZero
+example "TC140 initialization 001" {
+    assert(¬(gs_initializer_allowed(GSImplicitZero,cf_yes())))
+}
+
+// initializer category GSConstant
+example "TC140 initialization 002" {
+    assert(¬(gs_initializer_allowed(GSConstant,cf_yes())))
+}
+
+// initializer category GSNullConstant
+example "TC140 initialization 003" {
+    assert(¬(gs_initializer_allowed(GSNullConstant,cf_yes())))
+}
+
+// initializer category GSDataAddress
+example "TC140 initialization 004" {
+    assert(¬(gs_initializer_allowed(GSDataAddress,cf_yes())))
+}
+
+// initializer category GSStringAddress
+example "TC140 initialization 005" {
+    assert(¬(gs_initializer_allowed(GSStringAddress,cf_yes())))
+}
+
+// initializer category GSDynamic
+example "TC140 initialization 006" {
+    assert(¬(¬(gs_initializer_allowed(GSDynamic,cf_yes()))))
+}
+
+// initializer category GSAutomaticAddress
+example "TC140 initialization 007" {
+    assert(¬(¬(gs_initializer_allowed(GSAutomaticAddress,cf_yes()))))
+}
+
+// initializer category GSIntegerAddress
+example "TC140 initialization 008" {
+    assert(¬(¬(gs_initializer_allowed(GSIntegerAddress,cf_yes()))))
+}
+
+// initializer category GSFunctionAddress
+example "TC140 initialization 009" {
+    assert(¬(¬(gs_initializer_allowed(GSFunctionAddress,cf_yes()))))
+}
+
+// unverified constant expression refused
+example "TC140 initialization 010" {
+    assert(¬(¬(gs_initializer_allowed(GSConstant,cf_no()))))
+}
+
+// scalar zero is initialized
+example "TC140 initialization 011" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(0)),GSBuilding,GSImplicitZero,cf_yes(),cf_yes(),cf_no())=GSCell(SGScalar(cf_id(0)),cf_yes())))
+}
+
+// implicit scalar initialization cannot choose 42
+example "TC140 initialization 012" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSBuilding,GSImplicitZero,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// pointer defaults to protected null
+example "TC140 initialization 013" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGProtected,SGNull,GSBuilding,GSImplicitZero,cf_yes(),cf_yes(),cf_no())=GSCell(SGNull,cf_yes())))
+}
+
+// integer zero bytes cannot impersonate pointer null
+example "TC140 initialization 014" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGProtected,SGScalar(cf_id(0)),GSBuilding,GSNullConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// constant scalar retains checked value
+example "TC140 initialization 015" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSBuilding,GSConstant,cf_yes(),cf_yes(),cf_no())=GSCell(SGScalar(cf_id(42)),cf_yes())))
+}
+
+// data address requires authenticated relocation
+example "TC140 initialization 016" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSDataAddress,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// authenticated pointer initializer preserved
+example "TC140 initialization 017" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSDataAddress,cf_yes(),cf_yes(),cf_yes())=GSCell(SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),cf_yes())))
+}
+
+// null form cannot install nonnull pointer
+example "TC140 initialization 018" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSNullConstant,cf_yes(),cf_yes(),cf_yes())=gs_unset()))
+}
+
+// failed type conversion leaves cell untouched
+example "TC140 initialization 019" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSBuilding,GSConstant,cf_no(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// initialization unavailable after building GSReady
+example "TC140 initialization 020" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSReady,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// initialization unavailable after building GSRetiring
+example "TC140 initialization 021" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSRetiring,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// initialization unavailable after building GSRetired
+example "TC140 initialization 022" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSRetired,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// initialization unavailable after building GSFailed
+example "TC140 initialization 023" {
+    assert(¬(gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSFailed,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()))
+}
+
+// call cannot reset already initialized static
+example "TC140 initialization 024" {
+    assert(¬(gs_initialize_cell(GSCell(SGScalar(cf_id(42)),cf_yes()),SGPlain,SGScalar(cf_id(0)),GSBuilding,GSConstant,cf_yes(),cf_yes(),cf_no())=GSCell(SGScalar(cf_id(42)),cf_yes())))
+}
+
+// aggregate omitted pointer leaf becomes null
+example "TC140 initialization 025" {
+    assert(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGUnset),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// zero initialization covers both aggregate leaves
+example "TC140 initialization 026" {
+    assert(¬(gs_initialize_image(SGTwo(SGUnset,SGUnset),SGTwo(SGScalar(cf_id(0)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(0),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// aggregate null leaf is not scalar bits
+example "TC140 initialization 027" {
+    assert(¬(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGUnset),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(0))),SGTwoKinds(SGPlain,SGProtected),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// validated layout required for aggregate materialization
+example "TC140 initialization 028" {
+    assert(¬(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_no(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// constant expressions required for aggregate materialization
+example "TC140 initialization 029" {
+    assert(¬(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_no(),cf_yes(),cf_yes()))))
+}
+
+// relocation evidence required for aggregate materialization
+example "TC140 initialization 030" {
+    assert(¬(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_no(),cf_yes()))))
+}
+
+// padding clearing required for aggregate materialization
+example "TC140 initialization 031" {
+    assert(¬(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_no()))))
+}
+
+// excess initializer count refused
+example "TC140 initialization 032" {
+    assert(¬(¬(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(3),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// implicit pointer template is semantic null
+example "TC140 initialization 033" {
+    assert(¬(gs_pointer_template(GSImplicitZero,GSBuilding)=GSCell(SGNull,cf_yes())))
+}
+
+// nonnull pointer template remains semantically unset
+example "TC140 initialization 034" {
+    assert(¬(gs_pointer_template(GSDataAddress,GSBuilding)=gs_unset()))
+}
+
+// string address template waits for literal authority
+example "TC140 initialization 035" {
+    assert(¬(gs_pointer_template(GSStringAddress,GSBuilding)=gs_unset()))
+}
+
+// resolved pointer completes a pending template exactly once
+example "TC140 initialization 036" {
+    assert(¬(gs_initialize_cell(gs_pointer_template(GSDataAddress,GSBuilding),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSDataAddress,cf_yes(),cf_yes(),cf_yes())=GSCell(SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),cf_yes())))
+}

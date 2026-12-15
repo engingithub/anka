@@ -68,6 +68,7 @@ STRING_SEMANTICS_PAIRS = ('anka110_strings_literals', 'anka110_strings_lowering'
                           'anka110_strings_memory', 'anka110_strings_copy',
                           'anka110_strings_tokenize', 'anka110_strings_duplicate',
                           'anka110_strings_returns', 'anka110_strings_calls')
+STATIC_STORAGE_PAIRS = ('anka110_static_symbols', 'anka110_static_storage', 'anka110_static_initialization', 'anka110_static_relocations', 'anka110_static_lifetime', 'anka110_static_publication', 'anka110_static_resources', 'anka110_static_transport')
 NANO_ADAPTER_PAIRS = ('anka110_nano_paths', 'anka110_nano_directory_streams', 'anka110_nano_file_streams', 'anka110_nano_metadata', 'anka110_nano_declarators', 'anka110_nano_type_identity', 'anka110_nano_adapter_resources', 'anka110_nano_header_bindings')
 CONTROL_FLOW_PAIRS = ('anka110_control_targets', 'anka110_control_loops', 'anka110_control_switch', 'anka110_control_conditional', 'anka110_control_updates', 'anka110_control_pointers', 'anka110_control_resources', 'anka110_control_parsing')
 TYPE_INTEGER_PAIRS = ('anka110_types_model', 'anka110_types_declarations', 'anka110_types_literals', 'anka110_types_conversions', 'anka110_types_arithmetic', 'anka110_compiler_source_limits', 'anka110_compiler_source_transport')
@@ -130,6 +131,7 @@ def main():
     selection.add_argument('--only-cpu-division', action='store_true', help='TC133 checked CPU DIV/REM instruction refinement; formal only')
     selection.add_argument('--only-string-foundations', action='store_true', help='TC134 C byte-literal layout and authenticated bounded lifetime; formal only')
     selection.add_argument('--only-string-semantics', action='store_true', help='TC134 literal decoder/lowering and byte-string library semantics; formal only')
+    selection.add_argument('--only-static-storage', action='store_true', help='TC140 globals/static storage, linkage, protected initialization and instance publication; formal only')
     selection.add_argument('--only-nano-adapters', action='store_true', help='TC139 file/directory adapter refinement, remaining declarators and selected budgets; formal only')
     selection.add_argument('--only-control-flow', action='store_true', help='TC138 loops, switch, conditional expressions, updates and selected compiler budgets; formal only')
     selection.add_argument('--only-types', action='store_true', help='TC137 types, declarations, integer semantics and configurable compiler source admission; formal only')
@@ -201,6 +203,7 @@ def main():
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
              COMPILER_TRACE_PAIRS if args.only_compiler_trace else
              CPU_DIVISION_PAIRS if args.only_cpu_division else
+             STATIC_STORAGE_PAIRS if args.only_static_storage else
              NANO_ADAPTER_PAIRS if args.only_nano_adapters else
              CONTROL_FLOW_PAIRS if args.only_control_flow else
              TYPE_INTEGER_PAIRS if args.only_types else
@@ -230,7 +233,7 @@ def main():
              BOOT_IDENTITY_PAIRS if args.only_boot_identity else
              PROVIDER_CHECKPOINT_PAIRS if args.only_provider_checkpoint else
              SETUP_HANDOFF_PAIRS if args.only_setup_handoff else
-             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS)
+             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS)
     for stem in pairs:
         for hostile in (False, True):
             path = root / 'theories' / (stem + ('_false_witnesses' if hostile else '') + '.kleis')

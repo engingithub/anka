@@ -1,0 +1,152 @@
+// TC140 lifetime: 30 positive witnesses; no axioms.
+import "anka110_static_lifetime_core.kleis"
+
+// static instance survives frame return
+example "TC140 lifetime 001" {
+    assert(gs_return_from_call(GSInstance(cf_id(10),cf_u(1),GSReady))=GSInstance(cf_id(10),cf_u(1),GSReady))
+}
+
+// retirement transitions before physical reclamation
+example "TC140 lifetime 002" {
+    assert(gs_retire(GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetiring))
+}
+
+// unauthorized retirement preserves instance
+example "TC140 lifetime 003" {
+    assert(gs_retire(GSInstance(cf_id(10),cf_u(1),GSReady),cf_no())=GSInstance(cf_id(10),cf_u(1),GSReady))
+}
+
+// pending pin prevents reuse
+example "TC140 lifetime 004" {
+    assert(gs_reclaimed(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_u(1),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetiring))
+}
+
+// cleanup needs exact authorization
+example "TC140 lifetime 005" {
+    assert(gs_reclaimed(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_u(0),cf_no())=GSInstance(cf_id(10),cf_u(1),GSRetiring))
+}
+
+// completed cleanup retires storage
+example "TC140 lifetime 006" {
+    assert(gs_reclaimed(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_u(0),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetired))
+}
+
+// restart creates a fresh generation
+example "TC140 lifetime 007" {
+    assert(gs_restart(GSInstance(cf_id(10),cf_u(1),GSRetired),cf_yes())=GSInstance(cf_id(10),cf_u(2),GSBuilding))
+}
+
+// retiring instance cannot restart
+example "TC140 lifetime 008" {
+    assert(gs_restart(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetiring))
+}
+
+// generation exhaustion does not wrap
+example "TC140 lifetime 009" {
+    assert(gs_restart(GSInstance(cf_id(10),cf_u(18446744073709551615),GSRetired),cf_yes())=GSInstance(cf_id(10),cf_u(18446744073709551615),GSRetired))
+}
+
+// restart requires authorization
+example "TC140 lifetime 010" {
+    assert(gs_restart(GSInstance(cf_id(10),cf_u(1),GSRetired),cf_no())=GSInstance(cf_id(10),cf_u(1),GSRetired))
+}
+
+// ready object read
+example "TC140 lifetime 011" {
+    assert(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))
+}
+
+// ready mutable object write
+example "TC140 lifetime 012" {
+    assert(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(2),cf_yes(),cf_yes()))
+}
+
+// building not observable
+example "TC140 lifetime 013" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// revoked before reclaim
+example "TC140 lifetime 014" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetiring),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// retired pointer rejected
+example "TC140 lifetime 015" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetired),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// cross-instance access refused
+example "TC140 lifetime 016" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(11),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// old object cannot enter fresh generation
+example "TC140 lifetime 017" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(2),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// pointer generation mismatch
+example "TC140 lifetime 018" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(2),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// pointer object substitution
+example "TC140 lifetime 019" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(101),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// current authority required
+example "TC140 lifetime 020" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_no(),cf_yes())))
+}
+
+// bits cannot authenticate
+example "TC140 lifetime 021" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_no())))
+}
+
+// plain bytes are not pointer
+example "TC140 lifetime 022" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPBytes(cf_id(0)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// one-past cannot be read
+example "TC140 lifetime 023" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// read exceeds object
+example "TC140 lifetime 024" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(65),cf_u(1),cf_yes(),cf_yes())))
+}
+
+// const object write denied
+example "TC140 lifetime 025" {
+    assert(¬(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(2),cf_yes(),cf_yes())))
+}
+
+// read-only pointer works for const object
+example "TC140 lifetime 026" {
+    assert(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(1)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))
+}
+
+// two instances retain independent mutable values
+example "TC140 lifetime 027" {
+    assert(gs_instance_store(cf_u(7),cf_u(42),GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(11),cf_u(1),GSReady),cf_yes())=cf_u(7))
+}
+
+// same instance store preserves new value
+example "TC140 lifetime 028" {
+    assert(gs_instance_store(cf_u(7),cf_u(42),GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes())=cf_u(42))
+}
+
+// same artifact cannot bridge generations
+example "TC140 lifetime 029" {
+    assert(gs_instance_store(cf_u(7),cf_u(42),GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(10),cf_u(2),GSReady),cf_yes())=cf_u(7))
+}
+
+// all unauthorized stores leave state intact
+example "TC140 lifetime 030" {
+    assert(∀ v : BitVec64 . ∀ n : BitVec64 . gs_instance_store(v,n,GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(10),cf_u(1),GSReady),cf_no())=v)
+}

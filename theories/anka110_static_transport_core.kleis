@@ -1,0 +1,31 @@
+import "anka110_static_resources_core.kleis"
+// These full-width identities denote already checked exact manifests/descriptors.
+// No digest collision claim or new byte-level version is implied by this model.
+data GSPlan = GSPlan(schema : BitVec64, source : BitVec(256), modules : BitVec(256), compiler : BitVec(256), linker : BitVec(256), types : BitVec(256), initializers : BitVec(256), policy : BitVec(256), layout : BitVec(256))
+define gsp_schema(s : GSPlan) : BitVec64 = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => schema }
+define gsp_source(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => source }
+define gsp_modules(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => modules }
+define gsp_compiler(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => compiler }
+define gsp_linker(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => linker }
+define gsp_types(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => types }
+define gsp_initializers(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => initializers }
+define gsp_policy(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => policy }
+define gsp_layout(s : GSPlan) : BitVec(256) = match s { GSPlan(schema,source,modules,compiler,linker,types,initializers,policy,layout) => layout }
+define gs_plan_valid(p : GSPlan) : Bool = gsp_schema(p)≠cf_u(0) ∧ gsp_source(p)≠cf_id(0) ∧
+ gsp_modules(p)≠cf_id(0) ∧ gsp_compiler(p)≠cf_id(0) ∧ gsp_linker(p)≠cf_id(0) ∧
+ gsp_types(p)≠cf_id(0) ∧ gsp_initializers(p)≠cf_id(0) ∧ gsp_policy(p)≠cf_id(0) ∧ gsp_layout(p)≠cf_id(0)
+define gs_transport(selected : GSPlan,loaded : GSPlan,frozen : GSPlan,published : GSPlan,
+ consumed : GSPlan,validated : Bool,closure : Bool,current : Bool) : Bool =
+ validated ∧ closure ∧ current ∧ gs_plan_valid(selected) ∧ selected=loaded ∧
+ loaded=frozen ∧ frozen=published ∧ published=consumed
+// Pure artifacts have descriptors only. No live capability/pair is serialized.
+define gs_artifact_leaf(value : CPValue) : Bool = cp_encodable(value)
+// Reuse depends on exact inputs AND output, never package/compiler version text.
+define gs_cached_plan(selected : GSPlan,cached : GSPlan,content : BitVec(256),
+ recorded : BitVec(256),validated : Bool) : Bool = gs_plan_valid(selected) ∧ selected=cached ∧
+ ca_reuse(gsp_source(selected),gsp_source(cached),content,recorded,validated)
+// Bootstrap predecessors and all producer/consumer routes must understand the
+// feature. A successful parser-only probe cannot establish this closure.
+define gs_pipeline(bootstrap : Bool,stage3 : Bool,abi2 : Bool,linker : Bool,admission : Bool,
+ loader : Bool,publication : Bool,execution : Bool,fixtures : Bool) : Bool =
+ bootstrap ∧ stage3 ∧ abi2 ∧ linker ∧ admission ∧ loader ∧ publication ∧ execution ∧ fixtures

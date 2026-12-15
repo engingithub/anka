@@ -6,6 +6,12 @@ Recorded: 2026-12-06. Discussion seed for the next session, not an approved impl
 
 ## Current checkpoint, updated 2026-12-15
 
+TC139 is merged by developer confirmation. [TC140 static storage/linkage](STATIC_STORAGE.md)
+has passed 301 positive/301 hostile Kleis witnesses and 73 gate-runner checks;
+implementation across both compilers, linker, loader and publication is next.
+The [third-party library plan](THIRD_PARTY_LIBRARIES.md) records version pinning,
+Anka port revisions and AnkaCC builds of the full selected dependency closure.
+
 TC134 strings, TC135 structures and its integration, PP136 preprocessing, and
 TC137 types/integers/source-policy support are accepted and merged. The
 [current audit](STATUS_AUDIT_2026-12-13.md) records the inspected main revision
@@ -19,8 +25,8 @@ complete editor units now stop at missing `regex.h`, after the real partial
 `dirent.h`. TC139 arrays/public records and protected path/directory streams
 passed both guest suites; its corrected P107 passed separately in 510.11 s.
 [Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md) preserves the evidence without
-claiming a new full-library sweep or merge. Continue target dependencies and
-global/static storage/linkage. Truncation, atomic append and replacement rename
+claiming a new full-library sweep. Continue target dependencies and implement
+the verified TC140 global/static storage/linkage contract. Truncation, atomic append and replacement rename
 remain separate backend gaps; the full nano build is still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric
@@ -33,7 +39,7 @@ starts with clock-level Kleis contracts and a small fabric prototype before a
 native core. It preserves the existing hardware deferral; this documentation
 does not start RTL implementation or change the active nano priority.
 
-## Next work: land TC138, then refresh the nano audit
+## Historical TC138 checkpoint: superseded by TC139 and TC140 above
 
 [TC138 implementation](CONTROL_FLOW_RUNTIME.md) passed both dedicated guest paths
 and the exact fixed point. The earlier library sweep recorded 2,428 passes, one

@@ -1,0 +1,48 @@
+import "anka110_static_core.kleis"
+// External keys ignore module; internal keys include module; no-linkage static
+// locals include lexical scope. A calling frame is never part of these keys.
+data GSKey = GSKey(unit : BitVec(256), scope : BitVec(256), name : BitVec(256), linkage : TDLinkage)
+define gsk_unit(s : GSKey) : BitVec(256) = match s { GSKey(unit,scope,name,linkage) => unit }
+define gsk_scope(s : GSKey) : BitVec(256) = match s { GSKey(unit,scope,name,linkage) => scope }
+define gsk_name(s : GSKey) : BitVec(256) = match s { GSKey(unit,scope,name,linkage) => name }
+define gsk_linkage(s : GSKey) : TDLinkage = match s { GSKey(unit,scope,name,linkage) => linkage }
+define gs_key_valid(k : GSKey) : Bool = gsk_unit(k)≠cf_id(0) ∧ gsk_scope(k)≠cf_id(0) ∧ gsk_name(k)≠cf_id(0)
+define gs_same_key(a : GSKey,b : GSKey) : Bool =
+ gs_key_valid(a) ∧ gs_key_valid(b) ∧ gsk_name(a)=gsk_name(b) ∧ gsk_linkage(a)=gsk_linkage(b) ∧
+ (gsk_linkage(a)=TDExternal ∨ (gsk_unit(a)=gsk_unit(b) ∧
+ (gsk_linkage(a)=TDInternal ∨ gsk_scope(a)=gsk_scope(b))))
+data GSKind = GSData | GSFunction
+data GSDefinitions = GSDefinitions(strong : BitVec64,tentative : Bool,failed : Bool)
+define gs_definitions() : GSDefinitions = GSDefinitions(cf_u(0),cf_no(),cf_no())
+// Called only for one resolved per-unit key, with composite-type compatibility
+// from TC139's validated graph, not equality of local numeric type IDs.
+define gs_merge_unit(old : GSDefinitions,kind : GSKind,strong : Bool,tentative : Bool,
+ compatible : Bool,linkage_consistent : Bool) : GSDefinitions = match old {
+ GSDefinitions(n,t,bad) =>
+ if bad ∨ bvugt(n,cf_u(1)) ∨ ¬compatible ∨ ¬linkage_consistent ∨
+ (strong ∧ tentative) ∨ (tentative ∧ kind=GSFunction) ∨ (strong ∧ n=cf_u(1))
+ then GSDefinitions(n,t,cf_yes()) else GSDefinitions(if strong then cf_u(1) else n,t ∨ tentative,cf_no()) }
+define gs_definition_valid(s : GSDefinitions) : Bool = match s { GSDefinitions(n,t,b) => ¬b ∧ bvule(n,cf_u(1)) }
+define gs_has_definition(s : GSDefinitions) : Bool = match s { GSDefinitions(n,t,b) => ¬b ∧ (n=cf_u(1) ∨ t) }
+// End-of-unit completion: an external tentative unknown-bound array gets one
+// element if still incomplete. Internal incomplete tentative declarations are
+// rejected by this selected C11 profile (N1570 6.9.2); other incomplete types fail.
+define gs_finish(s : GSDefinitions,complete : Bool,external : Bool,unknown_array : Bool,
+ element_complete : Bool,element_bytes : BitVec64,object_limit : BitVec64) : Bool =
+ gs_definition_valid(s) ∧ (¬gs_has_definition(s) ∨ complete ∨
+ (s=GSDefinitions(cf_u(0),cf_yes(),cf_no()) ∧ external ∧ unknown_array ∧ element_complete ∧
+ element_bytes≠cf_u(0) ∧ bvule(element_bytes,object_limit)))
+define gs_tentative_allowed(internal : Bool,complete : Bool) : Bool = ¬internal ∨ complete
+// A finalized tentative external definition is a definition across units; there
+// is no common-symbol merging extension. Unused extern declarations allocate no storage.
+define gs_declaration_consistent(a : GSKey,b : GSKey) : Bool =
+ (gsk_unit(a)≠gsk_unit(b) ∨ gsk_scope(a)≠gsk_scope(b) ∨ gsk_name(a)≠gsk_name(b)) ∨ gsk_linkage(a)=gsk_linkage(b)
+define gs_function_storage(storage : TDStorage,file_scope : Bool) : Bool =
+ storage=TDDefault ∨ storage=TDExtern ∨ (file_scope ∧ storage=TDStatic)
+define gs_symbol_pair(a : GSKey,b : GSKey,ak : GSKind,bk : GSKind,
+ a_definition : Bool,b_definition : Bool,types_compatible : Bool) : Bool =
+ gs_key_valid(a) ∧ gs_key_valid(b) ∧ gs_declaration_consistent(a,b) ∧ (¬gs_same_key(a,b) ∨
+ (ak=bk ∧ types_compatible ∧ ¬(a_definition ∧ b_definition)))
+define gs_resolved(use : GSKey,target : GSKey,definitions : BitVec64,
+ kind_matches : Bool,types_compatible : Bool,current_module : Bool) : Bool =
+ gs_same_key(use,target) ∧ definitions=cf_u(1) ∧ kind_matches ∧ types_compatible ∧ current_module

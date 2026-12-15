@@ -1,0 +1,222 @@
+// TC140 relocations: 44 hostile negations; no axioms.
+import "anka110_static_relocations_core.kleis"
+
+// array address addend scaled
+example "TC140 relocations 001" {
+    assert(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(2),cf_u(8))))
+}
+
+// negative addend stays in object
+example "TC140 relocations 002" {
+    assert(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(16),cf_yes(),cf_u(2),cf_u(8))))
+}
+
+// negative addend underflow refused
+example "TC140 relocations 003" {
+    assert(¬(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_yes(),cf_u(1),cf_u(8)))))
+}
+
+// one-past address representable
+example "TC140 relocations 004" {
+    assert(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(8),cf_u(8))))
+}
+
+// beyond one-past refused
+example "TC140 relocations 005" {
+    assert(¬(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(9),cf_u(8)))))
+}
+
+// subobject lower bound retained
+example "TC140 relocations 006" {
+    assert(¬(¬(gs_address_adjust(cf_u(16),cf_u(32),cf_u(16),cf_yes(),cf_u(1),cf_u(8)))))
+}
+
+// adjacent subobject inaccessible
+example "TC140 relocations 007" {
+    assert(¬(¬(gs_address_adjust(cf_u(16),cf_u(32),cf_u(16),cf_no(),cf_u(3),cf_u(8)))))
+}
+
+// scaled offset overflow refused
+example "TC140 relocations 008" {
+    assert(¬(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(9223372036854775808),cf_u(8)))))
+}
+
+// incomplete stride refused
+example "TC140 relocations 009" {
+    assert(¬(¬(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(0),cf_u(0)))))
+}
+
+// reversed view refused
+example "TC140 relocations 010" {
+    assert(¬(¬(gs_address_adjust(cf_u(8),cf_u(4),cf_u(8),cf_no(),cf_u(0),cf_u(8)))))
+}
+
+// scaled pointer position computed exactly
+example "TC140 relocations 011" {
+    assert(¬(gs_adjusted(cf_u(8),cf_no(),cf_u(2),cf_u(8))=cf_u(24)))
+}
+
+// typed pointer cell offset 0 extent 16 width 16 typed cf_yes()
+example "TC140 relocations 012" {
+    assert(¬(gs_pointer_cell(cf_u(0),cf_u(16),cf_u(16),cf_u(16),cf_yes())))
+}
+
+// typed pointer cell offset 16 extent 32 width 16 typed cf_yes()
+example "TC140 relocations 013" {
+    assert(¬(gs_pointer_cell(cf_u(16),cf_u(32),cf_u(16),cf_u(16),cf_yes())))
+}
+
+// typed pointer cell offset 8 extent 32 width 16 typed cf_yes()
+example "TC140 relocations 014" {
+    assert(¬(¬(gs_pointer_cell(cf_u(8),cf_u(32),cf_u(16),cf_u(16),cf_yes()))))
+}
+
+// typed pointer cell offset 16 extent 31 width 16 typed cf_yes()
+example "TC140 relocations 015" {
+    assert(¬(¬(gs_pointer_cell(cf_u(16),cf_u(31),cf_u(16),cf_u(16),cf_yes()))))
+}
+
+// typed pointer cell offset 0 extent 16 width 16 typed cf_no()
+example "TC140 relocations 016" {
+    assert(¬(¬(gs_pointer_cell(cf_u(0),cf_u(16),cf_u(16),cf_u(16),cf_no()))))
+}
+
+// typed pointer cell offset 0 extent 32 width 0 typed cf_yes()
+example "TC140 relocations 017" {
+    assert(¬(¬(gs_pointer_cell(cf_u(0),cf_u(32),cf_u(0),cf_u(16),cf_yes()))))
+}
+
+// relocation write ranges 0 and 16
+example "TC140 relocations 018" {
+    assert(¬(gs_relocation_disjoint(cf_u(0),cf_u(16),cf_u(16),cf_u(64))))
+}
+
+// relocation write ranges 16 and 0
+example "TC140 relocations 019" {
+    assert(¬(gs_relocation_disjoint(cf_u(16),cf_u(0),cf_u(16),cf_u(64))))
+}
+
+// relocation write ranges 0 and 0
+example "TC140 relocations 020" {
+    assert(¬(¬(gs_relocation_disjoint(cf_u(0),cf_u(0),cf_u(16),cf_u(64)))))
+}
+
+// relocation write ranges 0 and 8
+example "TC140 relocations 021" {
+    assert(¬(¬(gs_relocation_disjoint(cf_u(0),cf_u(8),cf_u(16),cf_u(64)))))
+}
+
+// relocation write ranges 48 and 64
+example "TC140 relocations 022" {
+    assert(¬(¬(gs_relocation_disjoint(cf_u(48),cf_u(64),cf_u(16),cf_u(64)))))
+}
+
+// different static object reference authorized
+example "TC140 relocations 023" {
+    assert(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// self-reference permitted
+example "TC140 relocations 024" {
+    assert(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// mutual references allowed after allocation
+example "TC140 relocations 025" {
+    assert(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()) ∧ gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// other instance refused
+example "TC140 relocations 026" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(11),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// stale target generation refused
+example "TC140 relocations 027" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(2),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// foreign destination refused
+example "TC140 relocations 028" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(11),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// unallocated target refused
+example "TC140 relocations 029" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// unresolved symbol refused
+example "TC140 relocations 030" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))))
+}
+
+// incompatible pointee refused
+example "TC140 relocations 031" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))))
+}
+
+// revoked authority refused
+example "TC140 relocations 032" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))))
+}
+
+// data relocation cannot grant execute
+example "TC140 relocations 033" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// empty rights refused
+example "TC140 relocations 034" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// const-qualified view cannot grant write
+example "TC140 relocations 035" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// read-only target cannot grant write
+example "TC140 relocations 036" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// extent expansion refused
+example "TC140 relocations 037" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(65),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// position out of view refused
+example "TC140 relocations 038" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(65),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// relocation after publication refused
+example "TC140 relocations 039" {
+    assert(¬(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// read-only target accepted with read right
+example "TC140 relocations 040" {
+    assert(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// const destination may contain mutable target pointer
+example "TC140 relocations 041" {
+    assert(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// one-past pointer created but not dereferenced
+example "TC140 relocations 042" {
+    assert(¬(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(64),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()) ∧ ¬(cp_live(CPPointer(cf_id(101),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_id(101),cf_u(1),cf_u(64),cf_u(1),cf_u(1),cf_yes(),cf_yes()))))
+}
+
+// relocation creates exact protected view
+example "TC140 relocations 043" {
+    assert(¬(gs_reference(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(8),cf_u(32),cf_u(16),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGPointer(CPPointer(cf_id(101),cf_u(1),cf_u(8),cf_u(32),cf_u(16),cf_u(1)),cf_u(1))))
+}
+
+// bad relocation exposes no pointer
+example "TC140 relocations 044" {
+    assert(¬(gs_reference(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=SGUnset))
+}

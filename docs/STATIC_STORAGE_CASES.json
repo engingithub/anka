@@ -1,0 +1,1824 @@
+{
+  "schema": 1,
+  "task": "TC140",
+  "date": "2026-12-15",
+  "evidence_scope": "symbolic model witnesses, not compiler or guest acceptance",
+  "groups": {
+    "symbols": 46,
+    "storage": 31,
+    "initialization": 36,
+    "relocations": 44,
+    "lifetime": 30,
+    "publication": 39,
+    "resources": 35,
+    "transport": 40
+  },
+  "cases": [
+    {
+      "name": "TC140 symbols 001",
+      "group": "symbols",
+      "purpose": "external identity spans translation units",
+      "assertion": "gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal))"
+    },
+    {
+      "name": "TC140 symbols 002",
+      "group": "symbols",
+      "purpose": "internal names are private to each unit",
+      "assertion": "\u00ac(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDInternal)))"
+    },
+    {
+      "name": "TC140 symbols 003",
+      "group": "symbols",
+      "purpose": "block extern retains visible internal key",
+      "assertion": "gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(1),cf_id(8),cf_id(42),TDInternal))"
+    },
+    {
+      "name": "TC140 symbols 004",
+      "group": "symbols",
+      "purpose": "two static locals with same spelling remain distinct",
+      "assertion": "\u00ac(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDNoLink),GSKey(cf_id(1),cf_id(8),cf_id(42),TDNoLink)))"
+    },
+    {
+      "name": "TC140 symbols 005",
+      "group": "symbols",
+      "purpose": "same local static key survives repeated calls",
+      "assertion": "gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDNoLink),GSKey(cf_id(1),cf_id(1),cf_id(42),TDNoLink))"
+    },
+    {
+      "name": "TC140 symbols 006",
+      "group": "symbols",
+      "purpose": "reject zero unit",
+      "assertion": "\u00ac(gs_key_valid(GSKey(cf_id(0),cf_id(1),cf_id(42),TDExternal)))"
+    },
+    {
+      "name": "TC140 symbols 007",
+      "group": "symbols",
+      "purpose": "reject zero scope",
+      "assertion": "\u00ac(gs_key_valid(GSKey(cf_id(1),cf_id(0),cf_id(42),TDExternal)))"
+    },
+    {
+      "name": "TC140 symbols 008",
+      "group": "symbols",
+      "purpose": "reject zero name",
+      "assertion": "\u00ac(gs_key_valid(GSKey(cf_id(1),cf_id(1),cf_id(0),TDExternal)))"
+    },
+    {
+      "name": "TC140 symbols 009",
+      "group": "symbols",
+      "purpose": "name identity retains high bits",
+      "assertion": "\u00ac(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(1),cf_id(1),cf_id(1606938044258990275541962092341162602522202993782792835301418),TDExternal)))"
+    },
+    {
+      "name": "TC140 symbols 010",
+      "group": "symbols",
+      "purpose": "internal and external linkage cannot alias",
+      "assertion": "\u00ac(gs_same_key(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal)))"
+    },
+    {
+      "name": "TC140 symbols 011",
+      "group": "symbols",
+      "purpose": "TC137 visible extern linkage reused",
+      "assertion": "td_linkage(TDExtern,cf_no(),cf_yes(),TDInternal)=TDInternal"
+    },
+    {
+      "name": "TC140 symbols 012",
+      "group": "symbols",
+      "purpose": "TC137 local static duration reused",
+      "assertion": "td_static_duration(TDStatic,cf_no())"
+    },
+    {
+      "name": "TC140 symbols 013",
+      "group": "symbols",
+      "purpose": "extern declaration adds no definition",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_no(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_no())"
+    },
+    {
+      "name": "TC140 symbols 014",
+      "group": "symbols",
+      "purpose": "first tentative definition",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_yes(),cf_no())"
+    },
+    {
+      "name": "TC140 symbols 015",
+      "group": "symbols",
+      "purpose": "repeated tentative declaration coalesces",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_yes(),cf_no()),GSData,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_yes(),cf_no())"
+    },
+    {
+      "name": "TC140 symbols 016",
+      "group": "symbols",
+      "purpose": "initialized definition replaces tentative",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_yes(),cf_no()),GSData,cf_yes(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(1),cf_yes(),cf_no())"
+    },
+    {
+      "name": "TC140 symbols 017",
+      "group": "symbols",
+      "purpose": "tentative following definition is allowed",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(1),cf_yes(),cf_no()),GSData,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(1),cf_yes(),cf_no())"
+    },
+    {
+      "name": "TC140 symbols 018",
+      "group": "symbols",
+      "purpose": "duplicate initialized definition refused",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(1),cf_no(),cf_no()),GSData,cf_yes(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(1),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 019",
+      "group": "symbols",
+      "purpose": "contradictory declaration form refused",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 020",
+      "group": "symbols",
+      "purpose": "function cannot have tentative definition",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSFunction,cf_no(),cf_yes(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 021",
+      "group": "symbols",
+      "purpose": "incompatible composite type refused",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_yes(),cf_no(),cf_no(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 022",
+      "group": "symbols",
+      "purpose": "linkage disagreement refused",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_no()),GSData,cf_yes(),cf_no(),cf_yes(),cf_no())=GSDefinitions(cf_u(0),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 023",
+      "group": "symbols",
+      "purpose": "failure remains sticky",
+      "assertion": "gs_merge_unit(GSDefinitions(cf_u(0),cf_no(),cf_yes()),GSData,cf_yes(),cf_no(),cf_yes(),cf_yes())=GSDefinitions(cf_u(0),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 024",
+      "group": "symbols",
+      "purpose": "external tentative unknown array completes to one element",
+      "assertion": "gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(8))"
+    },
+    {
+      "name": "TC140 symbols 025",
+      "group": "symbols",
+      "purpose": "completed array obeys object budget",
+      "assertion": "\u00ac(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_u(8),cf_u(7)))"
+    },
+    {
+      "name": "TC140 symbols 026",
+      "group": "symbols",
+      "purpose": "incomplete internal tentative is refused",
+      "assertion": "\u00ac(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_no(),cf_yes(),cf_yes(),cf_u(8),cf_u(64)))"
+    },
+    {
+      "name": "TC140 symbols 027",
+      "group": "symbols",
+      "purpose": "incomplete record cannot become arbitrary bytes",
+      "assertion": "\u00ac(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_no(),cf_yes(),cf_u(8),cf_u(64)))"
+    },
+    {
+      "name": "TC140 symbols 028",
+      "group": "symbols",
+      "purpose": "incomplete array element refused",
+      "assertion": "\u00ac(gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_no(),cf_yes(),cf_yes(),cf_no(),cf_u(8),cf_u(64)))"
+    },
+    {
+      "name": "TC140 symbols 029",
+      "group": "symbols",
+      "purpose": "complete internal tentative allowed",
+      "assertion": "gs_finish(GSDefinitions(cf_u(0),cf_yes(),cf_no()),cf_yes(),cf_no(),cf_no(),cf_yes(),cf_u(8),cf_u(64))"
+    },
+    {
+      "name": "TC140 symbols 030",
+      "group": "symbols",
+      "purpose": "unresolved unused extern allocates no object",
+      "assertion": "gs_finish(GSDefinitions(cf_u(0),cf_no(),cf_no()),cf_no(),cf_yes(),cf_no(),cf_no(),cf_u(0),cf_u(0)) \u2227 \u00acgs_has_definition(GSDefinitions(cf_u(0),cf_no(),cf_no()))"
+    },
+    {
+      "name": "TC140 symbols 031",
+      "group": "symbols",
+      "purpose": "internal incompleteness is diagnosed at declaration",
+      "assertion": "\u00ac(gs_tentative_allowed(cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 symbols 032",
+      "group": "symbols",
+      "purpose": "external definition matches compatible extern",
+      "assertion": "gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSData,cf_yes(),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 033",
+      "group": "symbols",
+      "purpose": "two finalized external definitions refused",
+      "assertion": "\u00ac(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSData,cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 symbols 034",
+      "group": "symbols",
+      "purpose": "cross-module type mismatch refused",
+      "assertion": "\u00ac(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSData,cf_yes(),cf_no(),cf_no()))"
+    },
+    {
+      "name": "TC140 symbols 035",
+      "group": "symbols",
+      "purpose": "object and function share ordinary namespace",
+      "assertion": "\u00ac(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSData,GSFunction,cf_yes(),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 symbols 036",
+      "group": "symbols",
+      "purpose": "function declaration resolves one definition",
+      "assertion": "gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),GSFunction,GSFunction,cf_yes(),cf_no(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 037",
+      "group": "symbols",
+      "purpose": "two private static function definitions coexist",
+      "assertion": "gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDInternal),GSFunction,GSFunction,cf_yes(),cf_yes(),cf_no())"
+    },
+    {
+      "name": "TC140 symbols 038",
+      "group": "symbols",
+      "purpose": "external use requires exactly one definition 0",
+      "assertion": "\u00ac(gs_resolved(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),cf_u(0),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 symbols 039",
+      "group": "symbols",
+      "purpose": "external use requires exactly one definition 1",
+      "assertion": "gs_resolved(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),cf_u(1),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 040",
+      "group": "symbols",
+      "purpose": "external use requires exactly one definition 2",
+      "assertion": "\u00ac(gs_resolved(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(2),cf_id(1),cf_id(42),TDExternal),cf_u(2),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 symbols 041",
+      "group": "symbols",
+      "purpose": "private symbol cannot satisfy another module import",
+      "assertion": "\u00ac(gs_resolved(GSKey(cf_id(2),cf_id(1),cf_id(42),TDInternal),GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),cf_u(1),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 symbols 042",
+      "group": "symbols",
+      "purpose": "key comparison symmetric for all valid identities",
+      "assertion": "\u2200 a : GSKey . \u2200 b : GSKey . gs_same_key(a,b)=gs_same_key(b,a)"
+    },
+    {
+      "name": "TC140 symbols 043",
+      "group": "symbols",
+      "purpose": "same lexical name cannot acquire conflicting linkage",
+      "assertion": "\u00ac(gs_symbol_pair(GSKey(cf_id(1),cf_id(1),cf_id(42),TDExternal),GSKey(cf_id(1),cf_id(1),cf_id(42),TDInternal),GSData,GSData,cf_yes(),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 symbols 044",
+      "group": "symbols",
+      "purpose": "file-scope static function accepted",
+      "assertion": "gs_function_storage(TDStatic,cf_yes())"
+    },
+    {
+      "name": "TC140 symbols 045",
+      "group": "symbols",
+      "purpose": "block-scope static function refused",
+      "assertion": "\u00ac(gs_function_storage(TDStatic,cf_no()))"
+    },
+    {
+      "name": "TC140 symbols 046",
+      "group": "symbols",
+      "purpose": "block-scope extern function accepted",
+      "assertion": "gs_function_storage(TDExtern,cf_no())"
+    },
+    {
+      "name": "TC140 storage 001",
+      "group": "storage",
+      "purpose": "scalar exact fit",
+      "assertion": "gs_layout(cf_u(0),cf_u(8),cf_u(8),cf_yes(),cf_u(8),cf_u(8))"
+    },
+    {
+      "name": "TC140 storage 002",
+      "group": "storage",
+      "purpose": "alignment padding included",
+      "assertion": "gs_layout(cf_u(1),cf_u(8),cf_u(8),cf_yes(),cf_u(8),cf_u(16))"
+    },
+    {
+      "name": "TC140 storage 003",
+      "group": "storage",
+      "purpose": "alignment prevents false fit",
+      "assertion": "\u00ac(gs_layout(cf_u(1),cf_u(8),cf_u(8),cf_yes(),cf_u(8),cf_u(15)))"
+    },
+    {
+      "name": "TC140 storage 004",
+      "group": "storage",
+      "purpose": "per-object ceiling independent of total",
+      "assertion": "\u00ac(gs_layout(cf_u(0),cf_u(9),cf_u(1),cf_yes(),cf_u(8),cf_u(100)))"
+    },
+    {
+      "name": "TC140 storage 005",
+      "group": "storage",
+      "purpose": "incomplete object refused",
+      "assertion": "\u00ac(gs_layout(cf_u(0),cf_u(8),cf_u(8),cf_no(),cf_u(64),cf_u(64)))"
+    },
+    {
+      "name": "TC140 storage 006",
+      "group": "storage",
+      "purpose": "zero object refused",
+      "assertion": "\u00ac(gs_layout(cf_u(0),cf_u(0),cf_u(8),cf_yes(),cf_u(64),cf_u(64)))"
+    },
+    {
+      "name": "TC140 storage 007",
+      "group": "storage",
+      "purpose": "invalid alignment refused",
+      "assertion": "\u00ac(gs_layout(cf_u(0),cf_u(8),cf_u(3),cf_yes(),cf_u(64),cf_u(64)))"
+    },
+    {
+      "name": "TC140 storage 008",
+      "group": "storage",
+      "purpose": "layout addition overflow refused",
+      "assertion": "\u00ac(gs_layout(cf_u(18446744073709551612),cf_u(8),cf_u(8),cf_yes(),cf_u(64),cf_u(18446744073709551615)))"
+    },
+    {
+      "name": "TC140 storage 009",
+      "group": "storage",
+      "purpose": "larger selected object allowance accepted",
+      "assertion": "gs_layout(cf_u(0),cf_u(4096),cf_u(16),cf_yes(),cf_u(8192),cf_u(16384))"
+    },
+    {
+      "name": "TC140 storage 010",
+      "group": "storage",
+      "purpose": "table geometry 0 entries width 48 bytes 0",
+      "assertion": "gs_table(cf_u(0),cf_u(48),cf_u(8),cf_u(0))"
+    },
+    {
+      "name": "TC140 storage 011",
+      "group": "storage",
+      "purpose": "table geometry 2 entries width 48 bytes 96",
+      "assertion": "gs_table(cf_u(2),cf_u(48),cf_u(2),cf_u(96))"
+    },
+    {
+      "name": "TC140 storage 012",
+      "group": "storage",
+      "purpose": "table geometry 2 entries width 48 bytes 95",
+      "assertion": "\u00ac(gs_table(cf_u(2),cf_u(48),cf_u(2),cf_u(95)))"
+    },
+    {
+      "name": "TC140 storage 013",
+      "group": "storage",
+      "purpose": "table geometry 3 entries width 48 bytes 1000",
+      "assertion": "\u00ac(gs_table(cf_u(3),cf_u(48),cf_u(2),cf_u(1000)))"
+    },
+    {
+      "name": "TC140 storage 014",
+      "group": "storage",
+      "purpose": "table geometry 1 entries width 0 bytes 99",
+      "assertion": "\u00ac(gs_table(cf_u(1),cf_u(0),cf_u(9),cf_u(99)))"
+    },
+    {
+      "name": "TC140 storage 015",
+      "group": "storage",
+      "purpose": "table geometry 9223372036854775808 entries width 48 bytes 18446744073709551615",
+      "assertion": "\u00ac(gs_table(cf_u(9223372036854775808),cf_u(48),cf_u(18446744073709551615),cf_u(18446744073709551615)))"
+    },
+    {
+      "name": "TC140 storage 016",
+      "group": "storage",
+      "purpose": "table geometry 8193 entries width 48 bytes 480000",
+      "assertion": "gs_table(cf_u(8193),cf_u(48),cf_u(10000),cf_u(480000))"
+    },
+    {
+      "name": "TC140 storage 017",
+      "group": "storage",
+      "purpose": "separate instances get separate object identities",
+      "assertion": "gs_distinct_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(11),cf_u(1),cf_id(101),cf_u(64),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 018",
+      "group": "storage",
+      "purpose": "shared mutable storage across instances refused",
+      "assertion": "\u00ac(gs_distinct_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(11),cf_u(1),cf_id(100),cf_u(64),cf_yes())))"
+    },
+    {
+      "name": "TC140 storage 019",
+      "group": "storage",
+      "purpose": "same symbol in same instance preserves descriptor",
+      "assertion": "gs_symbol_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),cf_yes())"
+    },
+    {
+      "name": "TC140 storage 020",
+      "group": "storage",
+      "purpose": "distinct symbols cannot alias storage",
+      "assertion": "\u00ac(gs_symbol_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),cf_no()))"
+    },
+    {
+      "name": "TC140 storage 021",
+      "group": "storage",
+      "purpose": "one symbol cannot acquire two storage extents",
+      "assertion": "\u00ac(gs_symbol_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(128),cf_yes()),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 022",
+      "group": "storage",
+      "purpose": "exposure requires ready phase GSBuilding",
+      "assertion": "\u00ac(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 023",
+      "group": "storage",
+      "purpose": "exposure requires ready phase GSReady",
+      "assertion": "gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 storage 024",
+      "group": "storage",
+      "purpose": "exposure requires ready phase GSRetiring",
+      "assertion": "\u00ac(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 025",
+      "group": "storage",
+      "purpose": "exposure requires ready phase GSRetired",
+      "assertion": "\u00ac(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetired),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 026",
+      "group": "storage",
+      "purpose": "exposure requires ready phase GSFailed",
+      "assertion": "\u00ac(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSFailed),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 027",
+      "group": "storage",
+      "purpose": "exposure requires initialized storage",
+      "assertion": "\u00ac(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 storage 028",
+      "group": "storage",
+      "purpose": "exposure rechecks current authority",
+      "assertion": "\u00ac(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 storage 029",
+      "group": "storage",
+      "purpose": "const object has read-only final rights",
+      "assertion": "gs_mutable_rights(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),cf_yes())=cf_u(1)"
+    },
+    {
+      "name": "TC140 storage 030",
+      "group": "storage",
+      "purpose": "const view attenuates mutable target",
+      "assertion": "gs_mutable_rights(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),cf_no())=cf_u(1)"
+    },
+    {
+      "name": "TC140 storage 031",
+      "group": "storage",
+      "purpose": "static lifetime does not erase volatile accesses",
+      "assertion": "gs_static_volatile(td_qualify(TDInteger(TDInt),cf_u(2)),cf_u(3))=cf_u(3)"
+    },
+    {
+      "name": "TC140 initialization 001",
+      "group": "initialization",
+      "purpose": "initializer category GSImplicitZero",
+      "assertion": "gs_initializer_allowed(GSImplicitZero,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 002",
+      "group": "initialization",
+      "purpose": "initializer category GSConstant",
+      "assertion": "gs_initializer_allowed(GSConstant,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 003",
+      "group": "initialization",
+      "purpose": "initializer category GSNullConstant",
+      "assertion": "gs_initializer_allowed(GSNullConstant,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 004",
+      "group": "initialization",
+      "purpose": "initializer category GSDataAddress",
+      "assertion": "gs_initializer_allowed(GSDataAddress,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 005",
+      "group": "initialization",
+      "purpose": "initializer category GSStringAddress",
+      "assertion": "gs_initializer_allowed(GSStringAddress,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 006",
+      "group": "initialization",
+      "purpose": "initializer category GSDynamic",
+      "assertion": "\u00ac(gs_initializer_allowed(GSDynamic,cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 007",
+      "group": "initialization",
+      "purpose": "initializer category GSAutomaticAddress",
+      "assertion": "\u00ac(gs_initializer_allowed(GSAutomaticAddress,cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 008",
+      "group": "initialization",
+      "purpose": "initializer category GSIntegerAddress",
+      "assertion": "\u00ac(gs_initializer_allowed(GSIntegerAddress,cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 009",
+      "group": "initialization",
+      "purpose": "initializer category GSFunctionAddress",
+      "assertion": "\u00ac(gs_initializer_allowed(GSFunctionAddress,cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 010",
+      "group": "initialization",
+      "purpose": "unverified constant expression refused",
+      "assertion": "\u00ac(gs_initializer_allowed(GSConstant,cf_no()))"
+    },
+    {
+      "name": "TC140 initialization 011",
+      "group": "initialization",
+      "purpose": "scalar zero is initialized",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(0)),GSBuilding,GSImplicitZero,cf_yes(),cf_yes(),cf_no())=GSCell(SGScalar(cf_id(0)),cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 012",
+      "group": "initialization",
+      "purpose": "implicit scalar initialization cannot choose 42",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSBuilding,GSImplicitZero,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 013",
+      "group": "initialization",
+      "purpose": "pointer defaults to protected null",
+      "assertion": "gs_initialize_cell(gs_unset(),SGProtected,SGNull,GSBuilding,GSImplicitZero,cf_yes(),cf_yes(),cf_no())=GSCell(SGNull,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 014",
+      "group": "initialization",
+      "purpose": "integer zero bytes cannot impersonate pointer null",
+      "assertion": "gs_initialize_cell(gs_unset(),SGProtected,SGScalar(cf_id(0)),GSBuilding,GSNullConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 015",
+      "group": "initialization",
+      "purpose": "constant scalar retains checked value",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSBuilding,GSConstant,cf_yes(),cf_yes(),cf_no())=GSCell(SGScalar(cf_id(42)),cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 016",
+      "group": "initialization",
+      "purpose": "data address requires authenticated relocation",
+      "assertion": "gs_initialize_cell(gs_unset(),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSDataAddress,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 017",
+      "group": "initialization",
+      "purpose": "authenticated pointer initializer preserved",
+      "assertion": "gs_initialize_cell(gs_unset(),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSDataAddress,cf_yes(),cf_yes(),cf_yes())=GSCell(SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 018",
+      "group": "initialization",
+      "purpose": "null form cannot install nonnull pointer",
+      "assertion": "gs_initialize_cell(gs_unset(),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSNullConstant,cf_yes(),cf_yes(),cf_yes())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 019",
+      "group": "initialization",
+      "purpose": "failed type conversion leaves cell untouched",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSBuilding,GSConstant,cf_no(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 020",
+      "group": "initialization",
+      "purpose": "initialization unavailable after building GSReady",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSReady,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 021",
+      "group": "initialization",
+      "purpose": "initialization unavailable after building GSRetiring",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSRetiring,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 022",
+      "group": "initialization",
+      "purpose": "initialization unavailable after building GSRetired",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSRetired,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 023",
+      "group": "initialization",
+      "purpose": "initialization unavailable after building GSFailed",
+      "assertion": "gs_initialize_cell(gs_unset(),SGPlain,SGScalar(cf_id(42)),GSFailed,GSConstant,cf_yes(),cf_yes(),cf_no())=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 024",
+      "group": "initialization",
+      "purpose": "call cannot reset already initialized static",
+      "assertion": "gs_initialize_cell(GSCell(SGScalar(cf_id(42)),cf_yes()),SGPlain,SGScalar(cf_id(0)),GSBuilding,GSConstant,cf_yes(),cf_yes(),cf_no())=GSCell(SGScalar(cf_id(42)),cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 025",
+      "group": "initialization",
+      "purpose": "aggregate omitted pointer leaf becomes null",
+      "assertion": "gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGUnset),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 026",
+      "group": "initialization",
+      "purpose": "zero initialization covers both aggregate leaves",
+      "assertion": "gs_initialize_image(SGTwo(SGUnset,SGUnset),SGTwo(SGScalar(cf_id(0)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(0),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 027",
+      "group": "initialization",
+      "purpose": "aggregate null leaf is not scalar bits",
+      "assertion": "\u00ac(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGUnset),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(0))),SGTwoKinds(SGPlain,SGProtected),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 028",
+      "group": "initialization",
+      "purpose": "validated layout required for aggregate materialization",
+      "assertion": "\u00ac(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_no(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 029",
+      "group": "initialization",
+      "purpose": "constant expressions required for aggregate materialization",
+      "assertion": "\u00ac(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_no(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 030",
+      "group": "initialization",
+      "purpose": "relocation evidence required for aggregate materialization",
+      "assertion": "\u00ac(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 031",
+      "group": "initialization",
+      "purpose": "padding clearing required for aggregate materialization",
+      "assertion": "\u00ac(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(2),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 initialization 032",
+      "group": "initialization",
+      "purpose": "excess initializer count refused",
+      "assertion": "\u00ac(gs_initialize_image(SGTwo(SGScalar(cf_id(42)),SGNull),SGTwo(SGScalar(cf_id(42)),SGNull),SGTwoKinds(SGPlain,SGProtected),cf_u(3),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 initialization 033",
+      "group": "initialization",
+      "purpose": "implicit pointer template is semantic null",
+      "assertion": "gs_pointer_template(GSImplicitZero,GSBuilding)=GSCell(SGNull,cf_yes())"
+    },
+    {
+      "name": "TC140 initialization 034",
+      "group": "initialization",
+      "purpose": "nonnull pointer template remains semantically unset",
+      "assertion": "gs_pointer_template(GSDataAddress,GSBuilding)=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 035",
+      "group": "initialization",
+      "purpose": "string address template waits for literal authority",
+      "assertion": "gs_pointer_template(GSStringAddress,GSBuilding)=gs_unset()"
+    },
+    {
+      "name": "TC140 initialization 036",
+      "group": "initialization",
+      "purpose": "resolved pointer completes a pending template exactly once",
+      "assertion": "gs_initialize_cell(gs_pointer_template(GSDataAddress,GSBuilding),SGProtected,SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),GSBuilding,GSDataAddress,cf_yes(),cf_yes(),cf_yes())=GSCell(SGPointer(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(1)),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 001",
+      "group": "relocations",
+      "purpose": "array address addend scaled",
+      "assertion": "gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(2),cf_u(8))"
+    },
+    {
+      "name": "TC140 relocations 002",
+      "group": "relocations",
+      "purpose": "negative addend stays in object",
+      "assertion": "gs_address_adjust(cf_u(0),cf_u(64),cf_u(16),cf_yes(),cf_u(2),cf_u(8))"
+    },
+    {
+      "name": "TC140 relocations 003",
+      "group": "relocations",
+      "purpose": "negative addend underflow refused",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_yes(),cf_u(1),cf_u(8)))"
+    },
+    {
+      "name": "TC140 relocations 004",
+      "group": "relocations",
+      "purpose": "one-past address representable",
+      "assertion": "gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(8),cf_u(8))"
+    },
+    {
+      "name": "TC140 relocations 005",
+      "group": "relocations",
+      "purpose": "beyond one-past refused",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(9),cf_u(8)))"
+    },
+    {
+      "name": "TC140 relocations 006",
+      "group": "relocations",
+      "purpose": "subobject lower bound retained",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(16),cf_u(32),cf_u(16),cf_yes(),cf_u(1),cf_u(8)))"
+    },
+    {
+      "name": "TC140 relocations 007",
+      "group": "relocations",
+      "purpose": "adjacent subobject inaccessible",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(16),cf_u(32),cf_u(16),cf_no(),cf_u(3),cf_u(8)))"
+    },
+    {
+      "name": "TC140 relocations 008",
+      "group": "relocations",
+      "purpose": "scaled offset overflow refused",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(9223372036854775808),cf_u(8)))"
+    },
+    {
+      "name": "TC140 relocations 009",
+      "group": "relocations",
+      "purpose": "incomplete stride refused",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(0),cf_u(64),cf_u(0),cf_no(),cf_u(0),cf_u(0)))"
+    },
+    {
+      "name": "TC140 relocations 010",
+      "group": "relocations",
+      "purpose": "reversed view refused",
+      "assertion": "\u00ac(gs_address_adjust(cf_u(8),cf_u(4),cf_u(8),cf_no(),cf_u(0),cf_u(8)))"
+    },
+    {
+      "name": "TC140 relocations 011",
+      "group": "relocations",
+      "purpose": "scaled pointer position computed exactly",
+      "assertion": "gs_adjusted(cf_u(8),cf_no(),cf_u(2),cf_u(8))=cf_u(24)"
+    },
+    {
+      "name": "TC140 relocations 012",
+      "group": "relocations",
+      "purpose": "typed pointer cell offset 0 extent 16 width 16 typed cf_yes()",
+      "assertion": "gs_pointer_cell(cf_u(0),cf_u(16),cf_u(16),cf_u(16),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 013",
+      "group": "relocations",
+      "purpose": "typed pointer cell offset 16 extent 32 width 16 typed cf_yes()",
+      "assertion": "gs_pointer_cell(cf_u(16),cf_u(32),cf_u(16),cf_u(16),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 014",
+      "group": "relocations",
+      "purpose": "typed pointer cell offset 8 extent 32 width 16 typed cf_yes()",
+      "assertion": "\u00ac(gs_pointer_cell(cf_u(8),cf_u(32),cf_u(16),cf_u(16),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 015",
+      "group": "relocations",
+      "purpose": "typed pointer cell offset 16 extent 31 width 16 typed cf_yes()",
+      "assertion": "\u00ac(gs_pointer_cell(cf_u(16),cf_u(31),cf_u(16),cf_u(16),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 016",
+      "group": "relocations",
+      "purpose": "typed pointer cell offset 0 extent 16 width 16 typed cf_no()",
+      "assertion": "\u00ac(gs_pointer_cell(cf_u(0),cf_u(16),cf_u(16),cf_u(16),cf_no()))"
+    },
+    {
+      "name": "TC140 relocations 017",
+      "group": "relocations",
+      "purpose": "typed pointer cell offset 0 extent 32 width 0 typed cf_yes()",
+      "assertion": "\u00ac(gs_pointer_cell(cf_u(0),cf_u(32),cf_u(0),cf_u(16),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 018",
+      "group": "relocations",
+      "purpose": "relocation write ranges 0 and 16",
+      "assertion": "gs_relocation_disjoint(cf_u(0),cf_u(16),cf_u(16),cf_u(64))"
+    },
+    {
+      "name": "TC140 relocations 019",
+      "group": "relocations",
+      "purpose": "relocation write ranges 16 and 0",
+      "assertion": "gs_relocation_disjoint(cf_u(16),cf_u(0),cf_u(16),cf_u(64))"
+    },
+    {
+      "name": "TC140 relocations 020",
+      "group": "relocations",
+      "purpose": "relocation write ranges 0 and 0",
+      "assertion": "\u00ac(gs_relocation_disjoint(cf_u(0),cf_u(0),cf_u(16),cf_u(64)))"
+    },
+    {
+      "name": "TC140 relocations 021",
+      "group": "relocations",
+      "purpose": "relocation write ranges 0 and 8",
+      "assertion": "\u00ac(gs_relocation_disjoint(cf_u(0),cf_u(8),cf_u(16),cf_u(64)))"
+    },
+    {
+      "name": "TC140 relocations 022",
+      "group": "relocations",
+      "purpose": "relocation write ranges 48 and 64",
+      "assertion": "\u00ac(gs_relocation_disjoint(cf_u(48),cf_u(64),cf_u(16),cf_u(64)))"
+    },
+    {
+      "name": "TC140 relocations 023",
+      "group": "relocations",
+      "purpose": "different static object reference authorized",
+      "assertion": "gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 024",
+      "group": "relocations",
+      "purpose": "self-reference permitted",
+      "assertion": "gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 025",
+      "group": "relocations",
+      "purpose": "mutual references allowed after allocation",
+      "assertion": "gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()) \u2227 gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 026",
+      "group": "relocations",
+      "purpose": "other instance refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(11),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 027",
+      "group": "relocations",
+      "purpose": "stale target generation refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(2),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 028",
+      "group": "relocations",
+      "purpose": "foreign destination refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(11),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 029",
+      "group": "relocations",
+      "purpose": "unallocated target refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 030",
+      "group": "relocations",
+      "purpose": "unresolved symbol refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 031",
+      "group": "relocations",
+      "purpose": "incompatible pointee refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 032",
+      "group": "relocations",
+      "purpose": "revoked authority refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 relocations 033",
+      "group": "relocations",
+      "purpose": "data relocation cannot grant execute",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 034",
+      "group": "relocations",
+      "purpose": "empty rights refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 035",
+      "group": "relocations",
+      "purpose": "const-qualified view cannot grant write",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 036",
+      "group": "relocations",
+      "purpose": "read-only target cannot grant write",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 037",
+      "group": "relocations",
+      "purpose": "extent expansion refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(65),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 038",
+      "group": "relocations",
+      "purpose": "position out of view refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(65),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 039",
+      "group": "relocations",
+      "purpose": "relocation after publication refused",
+      "assertion": "\u00ac(gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 040",
+      "group": "relocations",
+      "purpose": "read-only target accepted with read right",
+      "assertion": "gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 041",
+      "group": "relocations",
+      "purpose": "const destination may contain mutable target pointer",
+      "assertion": "gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 relocations 042",
+      "group": "relocations",
+      "purpose": "one-past pointer created but not dereferenced",
+      "assertion": "gs_reference_ok(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(64),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()) \u2227 \u00ac(cp_live(CPPointer(cf_id(101),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_id(101),cf_u(1),cf_u(64),cf_u(1),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 relocations 043",
+      "group": "relocations",
+      "purpose": "relocation creates exact protected view",
+      "assertion": "gs_reference(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(8),cf_u(32),cf_u(16),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=SGPointer(CPPointer(cf_id(101),cf_u(1),cf_u(8),cf_u(32),cf_u(16),cf_u(1)),cf_u(1))"
+    },
+    {
+      "name": "TC140 relocations 044",
+      "group": "relocations",
+      "purpose": "bad relocation exposes no pointer",
+      "assertion": "gs_reference(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(101),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_u(0),cf_u(64),cf_u(0),cf_u(3),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=SGUnset"
+    },
+    {
+      "name": "TC140 lifetime 001",
+      "group": "lifetime",
+      "purpose": "static instance survives frame return",
+      "assertion": "gs_return_from_call(GSInstance(cf_id(10),cf_u(1),GSReady))=GSInstance(cf_id(10),cf_u(1),GSReady)"
+    },
+    {
+      "name": "TC140 lifetime 002",
+      "group": "lifetime",
+      "purpose": "retirement transitions before physical reclamation",
+      "assertion": "gs_retire(GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetiring)"
+    },
+    {
+      "name": "TC140 lifetime 003",
+      "group": "lifetime",
+      "purpose": "unauthorized retirement preserves instance",
+      "assertion": "gs_retire(GSInstance(cf_id(10),cf_u(1),GSReady),cf_no())=GSInstance(cf_id(10),cf_u(1),GSReady)"
+    },
+    {
+      "name": "TC140 lifetime 004",
+      "group": "lifetime",
+      "purpose": "pending pin prevents reuse",
+      "assertion": "gs_reclaimed(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_u(1),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetiring)"
+    },
+    {
+      "name": "TC140 lifetime 005",
+      "group": "lifetime",
+      "purpose": "cleanup needs exact authorization",
+      "assertion": "gs_reclaimed(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_u(0),cf_no())=GSInstance(cf_id(10),cf_u(1),GSRetiring)"
+    },
+    {
+      "name": "TC140 lifetime 006",
+      "group": "lifetime",
+      "purpose": "completed cleanup retires storage",
+      "assertion": "gs_reclaimed(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_u(0),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetired)"
+    },
+    {
+      "name": "TC140 lifetime 007",
+      "group": "lifetime",
+      "purpose": "restart creates a fresh generation",
+      "assertion": "gs_restart(GSInstance(cf_id(10),cf_u(1),GSRetired),cf_yes())=GSInstance(cf_id(10),cf_u(2),GSBuilding)"
+    },
+    {
+      "name": "TC140 lifetime 008",
+      "group": "lifetime",
+      "purpose": "retiring instance cannot restart",
+      "assertion": "gs_restart(GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_yes())=GSInstance(cf_id(10),cf_u(1),GSRetiring)"
+    },
+    {
+      "name": "TC140 lifetime 009",
+      "group": "lifetime",
+      "purpose": "generation exhaustion does not wrap",
+      "assertion": "gs_restart(GSInstance(cf_id(10),cf_u(18446744073709551615),GSRetired),cf_yes())=GSInstance(cf_id(10),cf_u(18446744073709551615),GSRetired)"
+    },
+    {
+      "name": "TC140 lifetime 010",
+      "group": "lifetime",
+      "purpose": "restart requires authorization",
+      "assertion": "gs_restart(GSInstance(cf_id(10),cf_u(1),GSRetired),cf_no())=GSInstance(cf_id(10),cf_u(1),GSRetired)"
+    },
+    {
+      "name": "TC140 lifetime 011",
+      "group": "lifetime",
+      "purpose": "ready object read",
+      "assertion": "gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 lifetime 012",
+      "group": "lifetime",
+      "purpose": "ready mutable object write",
+      "assertion": "gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(2),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 lifetime 013",
+      "group": "lifetime",
+      "purpose": "building not observable",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 014",
+      "group": "lifetime",
+      "purpose": "revoked before reclaim",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetiring),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 015",
+      "group": "lifetime",
+      "purpose": "retired pointer rejected",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetired),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 016",
+      "group": "lifetime",
+      "purpose": "cross-instance access refused",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(11),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 017",
+      "group": "lifetime",
+      "purpose": "old object cannot enter fresh generation",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(2),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 018",
+      "group": "lifetime",
+      "purpose": "pointer generation mismatch",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(2),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 019",
+      "group": "lifetime",
+      "purpose": "pointer object substitution",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(101),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 020",
+      "group": "lifetime",
+      "purpose": "current authority required",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 021",
+      "group": "lifetime",
+      "purpose": "bits cannot authenticate",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 lifetime 022",
+      "group": "lifetime",
+      "purpose": "plain bytes are not pointer",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPBytes(cf_id(0)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 023",
+      "group": "lifetime",
+      "purpose": "one-past cannot be read",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(64),cf_u(3)),cf_u(8),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 024",
+      "group": "lifetime",
+      "purpose": "read exceeds object",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(65),cf_u(1),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 025",
+      "group": "lifetime",
+      "purpose": "const object write denied",
+      "assertion": "\u00ac(gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3)),cf_u(8),cf_u(2),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 lifetime 026",
+      "group": "lifetime",
+      "purpose": "read-only pointer works for const object",
+      "assertion": "gs_static_access(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),GSInstance(cf_id(10),cf_u(1),GSReady),CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(1)),cf_u(8),cf_u(1),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 lifetime 027",
+      "group": "lifetime",
+      "purpose": "two instances retain independent mutable values",
+      "assertion": "gs_instance_store(cf_u(7),cf_u(42),GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(11),cf_u(1),GSReady),cf_yes())=cf_u(7)"
+    },
+    {
+      "name": "TC140 lifetime 028",
+      "group": "lifetime",
+      "purpose": "same instance store preserves new value",
+      "assertion": "gs_instance_store(cf_u(7),cf_u(42),GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes())=cf_u(42)"
+    },
+    {
+      "name": "TC140 lifetime 029",
+      "group": "lifetime",
+      "purpose": "same artifact cannot bridge generations",
+      "assertion": "gs_instance_store(cf_u(7),cf_u(42),GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(10),cf_u(2),GSReady),cf_yes())=cf_u(7)"
+    },
+    {
+      "name": "TC140 lifetime 030",
+      "group": "lifetime",
+      "purpose": "all unauthorized stores leave state intact",
+      "assertion": "\u2200 v : BitVec64 . \u2200 n : BitVec64 . gs_instance_store(v,n,GSInstance(cf_id(10),cf_u(1),GSReady),GSInstance(cf_id(10),cf_u(1),GSReady),cf_no())=v"
+    },
+    {
+      "name": "TC140 publication 001",
+      "group": "publication",
+      "purpose": "allocate first object exactly once",
+      "assertion": "gs_allocate(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 002",
+      "group": "publication",
+      "purpose": "out of order allocation refused",
+      "assertion": "gs_allocate(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(1),cf_yes())=GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 003",
+      "group": "publication",
+      "purpose": "duplicate allocation refused",
+      "assertion": "gs_allocate(GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 004",
+      "group": "publication",
+      "purpose": "allocation beyond plan refused",
+      "assertion": "gs_allocate(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(2),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 005",
+      "group": "publication",
+      "purpose": "unreserved allocation refused",
+      "assertion": "gs_allocate(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_no())=GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 006",
+      "group": "publication",
+      "purpose": "initialization waits for every allocated identity",
+      "assertion": "gs_initialize_next(GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 007",
+      "group": "publication",
+      "purpose": "initialize planned object",
+      "assertion": "gs_initialize_next(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 008",
+      "group": "publication",
+      "purpose": "duplicate initialization cannot advance count",
+      "assertion": "gs_initialize_next(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 009",
+      "group": "publication",
+      "purpose": "invalid typed initializer does not advance",
+      "assertion": "gs_initialize_next(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_no())=GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 010",
+      "group": "publication",
+      "purpose": "relocation waits for initialized templates",
+      "assertion": "gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 011",
+      "group": "publication",
+      "purpose": "authenticated relocation advances once",
+      "assertion": "gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 012",
+      "group": "publication",
+      "purpose": "duplicate relocation cannot advance count",
+      "assertion": "gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 013",
+      "group": "publication",
+      "purpose": "unverified relocation does not advance",
+      "assertion": "gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_no())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 014",
+      "group": "publication",
+      "purpose": "empty work cannot seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 015",
+      "group": "publication",
+      "purpose": "uninitialized objects cannot seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 016",
+      "group": "publication",
+      "purpose": "incomplete relocation cannot seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 017",
+      "group": "publication",
+      "purpose": "failed candidate cannot seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSFailed),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSFailed)"
+    },
+    {
+      "name": "TC140 publication 018",
+      "group": "publication",
+      "purpose": "complete candidate seals",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady)"
+    },
+    {
+      "name": "TC140 publication 019",
+      "group": "publication",
+      "purpose": "metadata rechecked before seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_no(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 020",
+      "group": "publication",
+      "purpose": "read-only rights installation rechecked before seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_no(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 021",
+      "group": "publication",
+      "purpose": "exact plan binding rechecked before seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes(),cf_no(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 022",
+      "group": "publication",
+      "purpose": "current authority rechecked before seal",
+      "assertion": "gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_no())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding)"
+    },
+    {
+      "name": "TC140 publication 023",
+      "group": "publication",
+      "purpose": "zero-global program is a valid plan",
+      "assertion": "gs_seal(GSLoad(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),GSReady)"
+    },
+    {
+      "name": "TC140 publication 024",
+      "group": "publication",
+      "purpose": "abort preserves outstanding cleanup counts",
+      "assertion": "gs_abort(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding))=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSFailed)"
+    },
+    {
+      "name": "TC140 publication 025",
+      "group": "publication",
+      "purpose": "aborted candidate cannot resume allocation",
+      "assertion": "gs_allocate(GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSFailed),cf_u(1),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSFailed)"
+    },
+    {
+      "name": "TC140 publication 026",
+      "group": "publication",
+      "purpose": "abort cannot revoke an already published object",
+      "assertion": "gs_abort(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady))=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady)"
+    },
+    {
+      "name": "TC140 publication 027",
+      "group": "publication",
+      "purpose": "initialization before all allocations is invalid state",
+      "assertion": "\u00ac(gs_load_valid(GSLoad(cf_u(2),cf_u(1),cf_u(1),cf_u(2),cf_u(0),GSBuilding)))"
+    },
+    {
+      "name": "TC140 publication 028",
+      "group": "publication",
+      "purpose": "relocation before initialization is invalid state",
+      "assertion": "\u00ac(gs_load_valid(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(1),GSBuilding)))"
+    },
+    {
+      "name": "TC140 publication 029",
+      "group": "publication",
+      "purpose": "allocated count exceeds plan is invalid state",
+      "assertion": "\u00ac(gs_load_valid(GSLoad(cf_u(2),cf_u(3),cf_u(0),cf_u(2),cf_u(0),GSBuilding)))"
+    },
+    {
+      "name": "TC140 publication 030",
+      "group": "publication",
+      "purpose": "registry commits exact prepared instance",
+      "assertion": "gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_u(9),cf_id(10))"
+    },
+    {
+      "name": "TC140 publication 031",
+      "group": "publication",
+      "purpose": "stale concurrent commit preserves previous publication",
+      "assertion": "gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(7),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_u(8),cf_id(9))"
+    },
+    {
+      "name": "TC140 publication 032",
+      "group": "publication",
+      "purpose": "empty instance preserves previous publication",
+      "assertion": "gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(0),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_u(8),cf_id(9))"
+    },
+    {
+      "name": "TC140 publication 033",
+      "group": "publication",
+      "purpose": "unsealed candidate preserves previous publication",
+      "assertion": "gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes())=GSRegistry(cf_u(8),cf_id(9))"
+    },
+    {
+      "name": "TC140 publication 034",
+      "group": "publication",
+      "purpose": "changed frozen plan preserves previous publication",
+      "assertion": "gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_no(),cf_yes())=GSRegistry(cf_u(8),cf_id(9))"
+    },
+    {
+      "name": "TC140 publication 035",
+      "group": "publication",
+      "purpose": "late revocation preserves previous publication",
+      "assertion": "gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_no())=GSRegistry(cf_u(8),cf_id(9))"
+    },
+    {
+      "name": "TC140 publication 036",
+      "group": "publication",
+      "purpose": "publication epoch cannot wrap",
+      "assertion": "gs_commit(GSRegistry(cf_max(),cf_id(9)),cf_max(),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_max(),cf_id(9))"
+    },
+    {
+      "name": "TC140 publication 037",
+      "group": "publication",
+      "purpose": "sealed image alone does not grant execution",
+      "assertion": "\u00ac(gs_start(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 publication 038",
+      "group": "publication",
+      "purpose": "publication and execute authority admit entry",
+      "assertion": "gs_start(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 publication 039",
+      "group": "publication",
+      "purpose": "complete allocation initialization relocation and seal sequence",
+      "assertion": "\u2200 seed : GSLoad . seed=gs_load(cf_u(2),cf_u(2)) \u2192\n (let a = gs_allocate(seed,cf_u(0),cf_yes()) in\n  let b = gs_allocate(a,cf_u(1),cf_yes()) in\n  let c = gs_initialize_next(b,cf_u(0),cf_yes()) in\n  let d = gs_initialize_next(c,cf_u(1),cf_yes()) in\n  let e = gs_relocate_next(d,cf_u(0),cf_yes()) in\n  let f = gs_relocate_next(e,cf_u(1),cf_yes()) in\n  gs_seal(f,cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady))"
+    },
+    {
+      "name": "TC140 resources 001",
+      "group": "resources",
+      "purpose": "exact live-byte and work fit",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(64),cf_u(1),cf_u(64),cf_u(1)))=GSAdmitted"
+    },
+    {
+      "name": "TC140 resources 002",
+      "group": "resources",
+      "purpose": "one byte short",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(65),cf_u(1),cf_u(64),cf_u(10)))=GSNeedCapacity"
+    },
+    {
+      "name": "TC140 resources 003",
+      "group": "resources",
+      "purpose": "work exhaustion separate",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(64),cf_u(2),cf_u(64),cf_u(1)))=GSWorkExhausted"
+    },
+    {
+      "name": "TC140 resources 004",
+      "group": "resources",
+      "purpose": "zero reservation",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(0),cf_u(1),cf_u(64),cf_u(10)))=GSInvalid"
+    },
+    {
+      "name": "TC140 resources 005",
+      "group": "resources",
+      "purpose": "unmetered reservation",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(64),cf_u(0),cf_u(64),cf_u(10)))=GSInvalid"
+    },
+    {
+      "name": "TC140 resources 006",
+      "group": "resources",
+      "purpose": "larger explicit policy",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(4096),cf_u(10),cf_u(8192),cf_u(100)))=GSAdmitted"
+    },
+    {
+      "name": "TC140 resources 007",
+      "group": "resources",
+      "purpose": "capacity refusal spends admitted attempt work",
+      "assertion": "gsr_usage(gs_reserve(GSUsage(cf_u(8),cf_u(8),cf_u(4)),cf_u(1),cf_u(3),cf_u(16),cf_u(10)))=GSUsage(cf_u(8),cf_u(8),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 008",
+      "group": "resources",
+      "purpose": "retained capacity counts alongside live bytes",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(8),cf_u(8),cf_u(0)),cf_u(1),cf_u(1),cf_u(16),cf_u(10)))=GSNeedCapacity"
+    },
+    {
+      "name": "TC140 resources 009",
+      "group": "resources",
+      "purpose": "invalid overflowing usage is refused",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(18446744073709551615),cf_u(1),cf_u(0)),cf_u(1),cf_u(1),cf_max(),cf_u(10)))=GSInvalid"
+    },
+    {
+      "name": "TC140 resources 010",
+      "group": "resources",
+      "purpose": "reservation amount overflow cannot wrap to fit",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(1),cf_u(0),cf_u(0)),cf_max(),cf_u(1),cf_max(),cf_u(10)))=GSNeedCapacity"
+    },
+    {
+      "name": "TC140 resources 011",
+      "group": "resources",
+      "purpose": "cumulative work cannot wrap",
+      "assertion": "gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(18446744073709551615)),cf_u(1),cf_u(1),cf_u(10),cf_max()))=GSWorkExhausted"
+    },
+    {
+      "name": "TC140 resources 012",
+      "group": "resources",
+      "purpose": "retirement retains charges",
+      "assertion": "gs_retained(GSUsage(cf_u(16),cf_u(8),cf_u(7)),cf_u(8),cf_yes())=GSUsage(cf_u(8),cf_u(16),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 013",
+      "group": "resources",
+      "purpose": "wrong owner cannot retire another allocation",
+      "assertion": "gs_retained(GSUsage(cf_u(16),cf_u(8),cf_u(7)),cf_u(8),cf_no())=GSUsage(cf_u(16),cf_u(8),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 014",
+      "group": "resources",
+      "purpose": "retirement cannot underflow live charge",
+      "assertion": "gs_retained(GSUsage(cf_u(4),cf_u(8),cf_u(7)),cf_u(8),cf_yes())=GSUsage(cf_u(4),cf_u(8),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 015",
+      "group": "resources",
+      "purpose": "physical cleanup refunds retained bytes only",
+      "assertion": "gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(16),cf_yes(),cf_yes())=GSUsage(cf_u(8),cf_u(0),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 016",
+      "group": "resources",
+      "purpose": "cleanup pending preserves charge",
+      "assertion": "gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(16),cf_yes(),cf_no())=GSUsage(cf_u(8),cf_u(16),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 017",
+      "group": "resources",
+      "purpose": "duplicate cleanup without pending ownership preserves charge",
+      "assertion": "gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(16),cf_no(),cf_yes())=GSUsage(cf_u(8),cf_u(16),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 018",
+      "group": "resources",
+      "purpose": "refund cannot exceed retained charge",
+      "assertion": "gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(17),cf_yes(),cf_yes())=GSUsage(cf_u(8),cf_u(16),cf_u(7))"
+    },
+    {
+      "name": "TC140 resources 019",
+      "group": "resources",
+      "purpose": "cleanup never refunds cumulative work",
+      "assertion": "\u2200 s : GSUsage . \u2200 n : BitVec64 . gsu_work(gs_release(s,n,cf_yes(),cf_yes()))=gsu_work(s)"
+    },
+    {
+      "name": "TC140 resources 020",
+      "group": "resources",
+      "purpose": "index 255 selected count 256 encoding maximum 255",
+      "assertion": "gs_index(cf_u(255),cf_u(256),cf_u(256),cf_u(255))"
+    },
+    {
+      "name": "TC140 resources 021",
+      "group": "resources",
+      "purpose": "index 256 selected count 257 encoding maximum 255",
+      "assertion": "\u00ac(gs_index(cf_u(256),cf_u(257),cf_u(300),cf_u(255)))"
+    },
+    {
+      "name": "TC140 resources 022",
+      "group": "resources",
+      "purpose": "index 256 selected count 257 encoding maximum 65535",
+      "assertion": "\u00ac(gs_index(cf_u(256),cf_u(257),cf_u(256),cf_u(65535)))"
+    },
+    {
+      "name": "TC140 resources 023",
+      "group": "resources",
+      "purpose": "index 65535 selected count 65536 encoding maximum 65535",
+      "assertion": "gs_index(cf_u(65535),cf_u(65536),cf_u(70000),cf_u(65535))"
+    },
+    {
+      "name": "TC140 resources 024",
+      "group": "resources",
+      "purpose": "index 65536 selected count 65537 encoding maximum 65535",
+      "assertion": "\u00ac(gs_index(cf_u(65536),cf_u(65537),cf_u(70000),cf_u(65535)))"
+    },
+    {
+      "name": "TC140 resources 025",
+      "group": "resources",
+      "purpose": "index 4294967295 selected count 4294967296 encoding maximum 4294967295",
+      "assertion": "gs_index(cf_u(4294967295),cf_u(4294967296),cf_u(4294967296),cf_u(4294967295))"
+    },
+    {
+      "name": "TC140 resources 026",
+      "group": "resources",
+      "purpose": "index 0 selected count 0 encoding maximum 255",
+      "assertion": "\u00ac(gs_index(cf_u(0),cf_u(0),cf_u(10),cf_u(255)))"
+    },
+    {
+      "name": "TC140 resources 027",
+      "group": "resources",
+      "purpose": "valid generous policy",
+      "assertion": "gs_profile(cf_u(1048576),cf_u(16777216),cf_u(8192),cf_u(16384),cf_u(32768),cf_u(10000000))"
+    },
+    {
+      "name": "TC140 resources 028",
+      "group": "resources",
+      "purpose": "invalid zero policy object bytes",
+      "assertion": "\u00ac(gs_profile(cf_u(0),cf_u(64),cf_u(2),cf_u(8),cf_u(8),cf_u(100)))"
+    },
+    {
+      "name": "TC140 resources 029",
+      "group": "resources",
+      "purpose": "invalid zero policy total bytes",
+      "assertion": "\u00ac(gs_profile(cf_u(8),cf_u(0),cf_u(2),cf_u(8),cf_u(8),cf_u(100)))"
+    },
+    {
+      "name": "TC140 resources 030",
+      "group": "resources",
+      "purpose": "invalid zero policy object count",
+      "assertion": "\u00ac(gs_profile(cf_u(8),cf_u(64),cf_u(0),cf_u(8),cf_u(8),cf_u(100)))"
+    },
+    {
+      "name": "TC140 resources 031",
+      "group": "resources",
+      "purpose": "invalid zero policy symbol count",
+      "assertion": "\u00ac(gs_profile(cf_u(8),cf_u(64),cf_u(2),cf_u(0),cf_u(8),cf_u(100)))"
+    },
+    {
+      "name": "TC140 resources 032",
+      "group": "resources",
+      "purpose": "invalid zero policy relocation count",
+      "assertion": "\u00ac(gs_profile(cf_u(8),cf_u(64),cf_u(2),cf_u(8),cf_u(0),cf_u(100)))"
+    },
+    {
+      "name": "TC140 resources 033",
+      "group": "resources",
+      "purpose": "invalid zero policy work",
+      "assertion": "\u00ac(gs_profile(cf_u(8),cf_u(64),cf_u(2),cf_u(8),cf_u(8),cf_u(0)))"
+    },
+    {
+      "name": "TC140 resources 034",
+      "group": "resources",
+      "purpose": "object ceiling cannot exceed total",
+      "assertion": "\u00ac(gs_profile(cf_u(65),cf_u(64),cf_u(2),cf_u(8),cf_u(8),cf_u(100)))"
+    },
+    {
+      "name": "TC140 resources 035",
+      "group": "resources",
+      "purpose": "authorized retry retains prior work",
+      "assertion": "\u2200 seed : GSUsage . seed=GSUsage(cf_u(8),cf_u(8),cf_u(0)) \u2192\n (let first = gs_reserve(seed,cf_u(16),cf_u(2),cf_u(16),cf_u(20)) in\n  let second = gs_reserve(gsr_usage(first),cf_u(16),cf_u(2),cf_u(32),cf_u(20)) in\n  gsr_status(first)=GSNeedCapacity \u2227 gsr_status(second)=GSAdmitted \u2227 gsu_work(gsr_usage(second))=cf_u(4))"
+    },
+    {
+      "name": "TC140 transport 001",
+      "group": "transport",
+      "purpose": "all stages carry the same validated plan",
+      "assertion": "gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 transport 002",
+      "group": "transport",
+      "purpose": "changed schema rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(2),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 003",
+      "group": "transport",
+      "purpose": "zero schema identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(0),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 004",
+      "group": "transport",
+      "purpose": "changed source rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(99),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 005",
+      "group": "transport",
+      "purpose": "zero source identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(0),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 006",
+      "group": "transport",
+      "purpose": "changed ordered modules rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(99),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 007",
+      "group": "transport",
+      "purpose": "zero ordered modules identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(0),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 008",
+      "group": "transport",
+      "purpose": "changed compiler rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(99),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 009",
+      "group": "transport",
+      "purpose": "zero compiler identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(0),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 010",
+      "group": "transport",
+      "purpose": "changed linker rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(99),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 011",
+      "group": "transport",
+      "purpose": "zero linker identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(0),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 012",
+      "group": "transport",
+      "purpose": "changed types rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(99),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 013",
+      "group": "transport",
+      "purpose": "zero types identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(0),cf_id(6),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 014",
+      "group": "transport",
+      "purpose": "changed initializers rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(99),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 015",
+      "group": "transport",
+      "purpose": "zero initializers identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(0),cf_id(7),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 016",
+      "group": "transport",
+      "purpose": "changed selected policy rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 017",
+      "group": "transport",
+      "purpose": "zero selected policy identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(0),cf_id(8))))"
+    },
+    {
+      "name": "TC140 transport 018",
+      "group": "transport",
+      "purpose": "changed layout rejected at loader",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(99)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 019",
+      "group": "transport",
+      "purpose": "zero layout identity refused",
+      "assertion": "\u00ac(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(0))))"
+    },
+    {
+      "name": "TC140 transport 020",
+      "group": "transport",
+      "purpose": "frozen plan cannot select an older policy",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 021",
+      "group": "transport",
+      "purpose": "published plan cannot select an older policy",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 022",
+      "group": "transport",
+      "purpose": "consumed plan cannot select an older policy",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 023",
+      "group": "transport",
+      "purpose": "validation remains mandatory",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_no(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 024",
+      "group": "transport",
+      "purpose": "dependency closure remains mandatory",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 025",
+      "group": "transport",
+      "purpose": "current authority remains mandatory",
+      "assertion": "\u00ac(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_no()))"
+    },
+    {
+      "name": "TC140 transport 026",
+      "group": "transport",
+      "purpose": "live pointers never become artifact bytes",
+      "assertion": "\u00ac(gs_artifact_leaf(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3))))"
+    },
+    {
+      "name": "TC140 transport 027",
+      "group": "transport",
+      "purpose": "plain constant bytes are serializable",
+      "assertion": "gs_artifact_leaf(CPBytes(cf_id(42)))"
+    },
+    {
+      "name": "TC140 transport 028",
+      "group": "transport",
+      "purpose": "cached artifact binds plan and content",
+      "assertion": "gs_cached_plan(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_id(100),cf_id(100),cf_yes())"
+    },
+    {
+      "name": "TC140 transport 029",
+      "group": "transport",
+      "purpose": "same version different dependency closure invalidates cache",
+      "assertion": "\u00ac(gs_cached_plan(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(99),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_id(100),cf_id(100),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 030",
+      "group": "transport",
+      "purpose": "same inputs different artifact bytes refused",
+      "assertion": "\u00ac(gs_cached_plan(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_id(100),cf_id(101),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 031",
+      "group": "transport",
+      "purpose": "pipeline closure admitted",
+      "assertion": "gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+    },
+    {
+      "name": "TC140 transport 032",
+      "group": "transport",
+      "purpose": "missing bootstrap does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 033",
+      "group": "transport",
+      "purpose": "missing Stage-3 does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 034",
+      "group": "transport",
+      "purpose": "missing ABI-2 does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 035",
+      "group": "transport",
+      "purpose": "missing linker does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 036",
+      "group": "transport",
+      "purpose": "missing admission does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 037",
+      "group": "transport",
+      "purpose": "missing loader does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 038",
+      "group": "transport",
+      "purpose": "missing publication does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 039",
+      "group": "transport",
+      "purpose": "missing execution does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))"
+    },
+    {
+      "name": "TC140 transport 040",
+      "group": "transport",
+      "purpose": "missing fixtures does not close implementation acceptance",
+      "assertion": "\u00ac(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))"
+    }
+  ]
+}

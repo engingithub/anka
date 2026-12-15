@@ -1,0 +1,28 @@
+// TC140 symbolic static-storage contracts. No axioms and no wire allocation.
+// IDs denote validated exact identities. Bool evidence is supplied by trusted
+// existing validators, never accepted as an assertion from guest source.
+import "anka110_types_declarations_core.kleis"
+import "anka110_structures_initialization_core.kleis"
+import "anka110_structures_modules_core.kleis"
+// Policy quantities are 64-bit counts/bytes, independent of selected encodings.
+define gs_room(used : BitVec64,more : BitVec64,limit : BitVec64) : Bool =
+ bvule(used,limit) ∧ bvule(more,bvsub(limit,used))
+data GSPhase = GSBuilding | GSReady | GSRetiring | GSRetired | GSFailed
+data GSInstance = GSInstance(identity : BitVec(256), generation : BitVec64, phase : GSPhase)
+define gsi_identity(s : GSInstance) : BitVec(256) = match s { GSInstance(identity,generation,phase) => identity }
+define gsi_generation(s : GSInstance) : BitVec64 = match s { GSInstance(identity,generation,phase) => generation }
+define gsi_phase(s : GSInstance) : GSPhase = match s { GSInstance(identity,generation,phase) => phase }
+data GSObject = GSObject(instance : BitVec(256), generation : BitVec64, object : BitVec(256), extent : BitVec64, mutable : Bool)
+define gso_instance(s : GSObject) : BitVec(256) = match s { GSObject(instance,generation,object,extent,mutable) => instance }
+define gso_generation(s : GSObject) : BitVec64 = match s { GSObject(instance,generation,object,extent,mutable) => generation }
+define gso_object(s : GSObject) : BitVec(256) = match s { GSObject(instance,generation,object,extent,mutable) => object }
+define gso_extent(s : GSObject) : BitVec64 = match s { GSObject(instance,generation,object,extent,mutable) => extent }
+define gso_mutable(s : GSObject) : Bool = match s { GSObject(instance,generation,object,extent,mutable) => mutable }
+define gs_instance_valid(i : GSInstance) : Bool = gsi_identity(i)≠cf_id(0) ∧ gsi_generation(i)≠cf_u(0)
+define gs_object_valid(o : GSObject) : Bool = gso_instance(o)≠cf_id(0) ∧ gso_generation(o)≠cf_u(0) ∧ gso_object(o)≠cf_id(0) ∧ gso_extent(o)≠cf_u(0)
+define gs_owned(o : GSObject,i : GSInstance) : Bool =
+ gs_instance_valid(i) ∧ gs_object_valid(o) ∧ gso_instance(o)=gsi_identity(i) ∧ gso_generation(o)=gsi_generation(i)
+define gs_mutable_rights(o : GSObject,view_writable : Bool) : BitVec64 =
+ if gso_mutable(o) ∧ view_writable then cf_u(3) else cf_u(1)
+define gs_instance() : GSInstance = GSInstance(cf_id(10),cf_u(1),GSBuilding)
+define gs_object() : GSObject = GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes())

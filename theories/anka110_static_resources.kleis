@@ -1,0 +1,180 @@
+// TC140 resources: 35 positive witnesses; no axioms.
+import "anka110_static_resources_core.kleis"
+
+// exact live-byte and work fit
+example "TC140 resources 001" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(64),cf_u(1),cf_u(64),cf_u(1)))=GSAdmitted)
+}
+
+// one byte short
+example "TC140 resources 002" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(65),cf_u(1),cf_u(64),cf_u(10)))=GSNeedCapacity)
+}
+
+// work exhaustion separate
+example "TC140 resources 003" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(64),cf_u(2),cf_u(64),cf_u(1)))=GSWorkExhausted)
+}
+
+// zero reservation
+example "TC140 resources 004" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(0),cf_u(1),cf_u(64),cf_u(10)))=GSInvalid)
+}
+
+// unmetered reservation
+example "TC140 resources 005" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(64),cf_u(0),cf_u(64),cf_u(10)))=GSInvalid)
+}
+
+// larger explicit policy
+example "TC140 resources 006" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(0)),cf_u(4096),cf_u(10),cf_u(8192),cf_u(100)))=GSAdmitted)
+}
+
+// capacity refusal spends admitted attempt work
+example "TC140 resources 007" {
+    assert(gsr_usage(gs_reserve(GSUsage(cf_u(8),cf_u(8),cf_u(4)),cf_u(1),cf_u(3),cf_u(16),cf_u(10)))=GSUsage(cf_u(8),cf_u(8),cf_u(7)))
+}
+
+// retained capacity counts alongside live bytes
+example "TC140 resources 008" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(8),cf_u(8),cf_u(0)),cf_u(1),cf_u(1),cf_u(16),cf_u(10)))=GSNeedCapacity)
+}
+
+// invalid overflowing usage is refused
+example "TC140 resources 009" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(18446744073709551615),cf_u(1),cf_u(0)),cf_u(1),cf_u(1),cf_max(),cf_u(10)))=GSInvalid)
+}
+
+// reservation amount overflow cannot wrap to fit
+example "TC140 resources 010" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(1),cf_u(0),cf_u(0)),cf_max(),cf_u(1),cf_max(),cf_u(10)))=GSNeedCapacity)
+}
+
+// cumulative work cannot wrap
+example "TC140 resources 011" {
+    assert(gsr_status(gs_reserve(GSUsage(cf_u(0),cf_u(0),cf_u(18446744073709551615)),cf_u(1),cf_u(1),cf_u(10),cf_max()))=GSWorkExhausted)
+}
+
+// retirement retains charges
+example "TC140 resources 012" {
+    assert(gs_retained(GSUsage(cf_u(16),cf_u(8),cf_u(7)),cf_u(8),cf_yes())=GSUsage(cf_u(8),cf_u(16),cf_u(7)))
+}
+
+// wrong owner cannot retire another allocation
+example "TC140 resources 013" {
+    assert(gs_retained(GSUsage(cf_u(16),cf_u(8),cf_u(7)),cf_u(8),cf_no())=GSUsage(cf_u(16),cf_u(8),cf_u(7)))
+}
+
+// retirement cannot underflow live charge
+example "TC140 resources 014" {
+    assert(gs_retained(GSUsage(cf_u(4),cf_u(8),cf_u(7)),cf_u(8),cf_yes())=GSUsage(cf_u(4),cf_u(8),cf_u(7)))
+}
+
+// physical cleanup refunds retained bytes only
+example "TC140 resources 015" {
+    assert(gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(16),cf_yes(),cf_yes())=GSUsage(cf_u(8),cf_u(0),cf_u(7)))
+}
+
+// cleanup pending preserves charge
+example "TC140 resources 016" {
+    assert(gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(16),cf_yes(),cf_no())=GSUsage(cf_u(8),cf_u(16),cf_u(7)))
+}
+
+// duplicate cleanup without pending ownership preserves charge
+example "TC140 resources 017" {
+    assert(gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(16),cf_no(),cf_yes())=GSUsage(cf_u(8),cf_u(16),cf_u(7)))
+}
+
+// refund cannot exceed retained charge
+example "TC140 resources 018" {
+    assert(gs_release(GSUsage(cf_u(8),cf_u(16),cf_u(7)),cf_u(17),cf_yes(),cf_yes())=GSUsage(cf_u(8),cf_u(16),cf_u(7)))
+}
+
+// cleanup never refunds cumulative work
+example "TC140 resources 019" {
+    assert(∀ s : GSUsage . ∀ n : BitVec64 . gsu_work(gs_release(s,n,cf_yes(),cf_yes()))=gsu_work(s))
+}
+
+// index 255 selected count 256 encoding maximum 255
+example "TC140 resources 020" {
+    assert(gs_index(cf_u(255),cf_u(256),cf_u(256),cf_u(255)))
+}
+
+// index 256 selected count 257 encoding maximum 255
+example "TC140 resources 021" {
+    assert(¬(gs_index(cf_u(256),cf_u(257),cf_u(300),cf_u(255))))
+}
+
+// index 256 selected count 257 encoding maximum 65535
+example "TC140 resources 022" {
+    assert(¬(gs_index(cf_u(256),cf_u(257),cf_u(256),cf_u(65535))))
+}
+
+// index 65535 selected count 65536 encoding maximum 65535
+example "TC140 resources 023" {
+    assert(gs_index(cf_u(65535),cf_u(65536),cf_u(70000),cf_u(65535)))
+}
+
+// index 65536 selected count 65537 encoding maximum 65535
+example "TC140 resources 024" {
+    assert(¬(gs_index(cf_u(65536),cf_u(65537),cf_u(70000),cf_u(65535))))
+}
+
+// index 4294967295 selected count 4294967296 encoding maximum 4294967295
+example "TC140 resources 025" {
+    assert(gs_index(cf_u(4294967295),cf_u(4294967296),cf_u(4294967296),cf_u(4294967295)))
+}
+
+// index 0 selected count 0 encoding maximum 255
+example "TC140 resources 026" {
+    assert(¬(gs_index(cf_u(0),cf_u(0),cf_u(10),cf_u(255))))
+}
+
+// valid generous policy
+example "TC140 resources 027" {
+    assert(gs_profile(cf_u(1048576),cf_u(16777216),cf_u(8192),cf_u(16384),cf_u(32768),cf_u(10000000)))
+}
+
+// invalid zero policy object bytes
+example "TC140 resources 028" {
+    assert(¬(gs_profile(cf_u(0),cf_u(64),cf_u(2),cf_u(8),cf_u(8),cf_u(100))))
+}
+
+// invalid zero policy total bytes
+example "TC140 resources 029" {
+    assert(¬(gs_profile(cf_u(8),cf_u(0),cf_u(2),cf_u(8),cf_u(8),cf_u(100))))
+}
+
+// invalid zero policy object count
+example "TC140 resources 030" {
+    assert(¬(gs_profile(cf_u(8),cf_u(64),cf_u(0),cf_u(8),cf_u(8),cf_u(100))))
+}
+
+// invalid zero policy symbol count
+example "TC140 resources 031" {
+    assert(¬(gs_profile(cf_u(8),cf_u(64),cf_u(2),cf_u(0),cf_u(8),cf_u(100))))
+}
+
+// invalid zero policy relocation count
+example "TC140 resources 032" {
+    assert(¬(gs_profile(cf_u(8),cf_u(64),cf_u(2),cf_u(8),cf_u(0),cf_u(100))))
+}
+
+// invalid zero policy work
+example "TC140 resources 033" {
+    assert(¬(gs_profile(cf_u(8),cf_u(64),cf_u(2),cf_u(8),cf_u(8),cf_u(0))))
+}
+
+// object ceiling cannot exceed total
+example "TC140 resources 034" {
+    assert(¬(gs_profile(cf_u(65),cf_u(64),cf_u(2),cf_u(8),cf_u(8),cf_u(100))))
+}
+
+// authorized retry retains prior work
+example "TC140 resources 035" {
+    assert(∀ seed : GSUsage . seed=GSUsage(cf_u(8),cf_u(8),cf_u(0)) →
+ (let first = gs_reserve(seed,cf_u(16),cf_u(2),cf_u(16),cf_u(20)) in
+  let second = gs_reserve(gsr_usage(first),cf_u(16),cf_u(2),cf_u(32),cf_u(20)) in
+  gsr_status(first)=GSNeedCapacity ∧ gsr_status(second)=GSAdmitted ∧ gsu_work(gsr_usage(second))=cf_u(4)))
+}

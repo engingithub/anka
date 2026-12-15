@@ -1,0 +1,35 @@
+import "anka110_static_core.kleis"
+// Addition/subtraction retain the validated subobject view, including one-past.
+// Magnitude is scaled only after overflow has been excluded. Signed conversion
+// to magnitude (including INT_MIN) is a checked TC137 frontend obligation.
+define gs_address_adjust(lo : BitVec64,hi : BitVec64,base : BitVec64,
+ negative : Bool,magnitude : BitVec64,stride : BitVec64) : Bool =
+ bvule(lo,base) ∧ bvule(base,hi) ∧ stride≠cf_u(0) ∧
+ bvule(magnitude,bvudiv(cf_max(),stride)) ∧
+ (if negative then bvule(bvmul(magnitude,stride),bvsub(base,lo))
+ else bvule(bvmul(magnitude,stride),bvsub(hi,base)))
+define gs_adjusted(base : BitVec64,negative : Bool,magnitude : BitVec64,stride : BitVec64) : BitVec64 =
+ if negative then bvsub(base,bvmul(magnitude,stride)) else bvadd(base,bvmul(magnitude,stride))
+define gs_pointer_cell(offset : BitVec64,extent : BitVec64,width : BitVec64,alignment : BitVec64,
+ typed_destination : Bool) : Bool = typed_destination ∧ cf_alignment(alignment) ∧
+ bvurem(offset,alignment)=cf_u(0) ∧ cf_span(offset,width,extent)
+define gs_relocation_disjoint(first : BitVec64,second : BitVec64,width : BitVec64,extent : BitVec64) : Bool =
+ cf_span(first,width,extent) ∧ cf_span(second,width,extent) ∧
+ ((bvule(first,second) ∧ bvule(width,bvsub(second,first))) ∨
+ (bvule(second,first) ∧ bvule(width,bvsub(first,second))))
+// Allocation of all identities precedes pointer relocation. Self and mutual
+// references are allowed; this is not the directory tree's acyclicity rule.
+define gs_reference_ok(dst : GSObject,target : GSObject,i : GSInstance,
+ lo : BitVec64,hi : BitVec64,position : BitVec64,rights : BitVec64,view_writable : Bool,
+ allocated : Bool,resolved : Bool,type_checked : Bool,current_authority : Bool) : Bool =
+ gs_owned(dst,i) ∧ gs_owned(target,i) ∧ gsi_phase(i)=GSBuilding ∧
+ allocated ∧ resolved ∧ type_checked ∧ current_authority ∧
+ bvule(lo,position) ∧ bvule(position,hi) ∧ bvule(hi,gso_extent(target)) ∧ bvult(lo,hi) ∧
+ rights≠cf_u(0) ∧ bvand(rights,bvnot(gs_mutable_rights(target,view_writable)))=cf_u(0)
+// This symbolic constructor represents an authenticated loader/Fabric operation,
+// never decoding a serialized pair of integers into a protected pointer.
+define gs_reference(dst : GSObject,target : GSObject,i : GSInstance,
+ lo : BitVec64,hi : BitVec64,position : BitVec64,rights : BitVec64,view_writable : Bool,
+ allocated : Bool,resolved : Bool,type_checked : Bool,current_authority : Bool) : SGValue =
+ if gs_reference_ok(dst,target,i,lo,hi,position,rights,view_writable,allocated,resolved,type_checked,current_authority)
+ then SGPointer(CPPointer(gso_object(target),gso_generation(target),lo,hi,position,rights),gsi_generation(i)) else SGUnset

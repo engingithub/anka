@@ -1,5 +1,21 @@
 # Anka64 milestone: upstream nano 9.3
 
+## Current next step: implement TC140 and inventory dependencies, 2026-12-15
+
+The developer confirmed TC139 merged. The [TC140 formal packet](STATIC_STORAGE.md)
+now passes 301 positive/301 hostile witnesses and 73 gate checks. Implement its
+global/static objects, linkage, typed initialization and per-instance lifecycle
+across both compilers, AOM, linker, loaders and publication. Source-derived cases
+and resource/transport obligations are included; runtime acceptance is still open.
+
+The [third-party library decision](THIRD_PARTY_LIBRARIES.md) requires the selected
+runtime dependency closure, including generated C, to build with AnkaCC. Preserve
+upstream versions and original archives, track Anka adaptations separately, and
+use a small manifest/recipe/patch layout. Inventory real regex/gnulib/curses/NLS
+requirements and record unresolved selections; no new versions are selected here.
+The latest measured full-source blocker remains `regex.h`. No new nano build or
+compiler probe result is claimed by this formal/documentation packet.
+
 ## TC139 accepted scope and next work, 2026-12-15
 
 [Array/public-record and protected path/directory adapters](NANO_ADAPTERS_RUNTIME.md)
@@ -102,7 +118,8 @@ reason and retain the complete target rather than silently reducing its scope.
 The configured baseline, PP136 and the delivered TC137 scope have acceptance
 evidence. The remaining source-derived declaration/header blockers are current work.
 **Globals/static storage is the next major protected-storage feature.** Its
-design can proceed alongside the preprocessing audit; complete nano translation
+[TC140 contract](STATIC_STORAGE.md) is verified; implementation proceeds alongside
+the dependency/header inventory. Complete nano translation
 units still require their preprocessing and declaration dependencies.
 
 ## Build manifest and blocker ledger
@@ -133,6 +150,9 @@ help diagnosis, but their results are reported separately from guest acceptance.
 Report Stage-3 and ABI-2 coverage separately.
 
 ## Globals and static storage contract scope
+
+The [TC140 packet](STATIC_STORAGE.md) supplies these contracts, executable witnesses
+and the implementation conformance map. The scope below remains the runtime goal.
 
 Cover file-scope objects, function-local static objects, internal/external linkage,
 declarations versus definitions, and cross-module symbol resolution. Define

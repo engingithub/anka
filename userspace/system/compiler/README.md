@@ -1,5 +1,14 @@
 # Anka64 guest toolchain
 
+**TC140 formal packet, 2026-12-15:** [static storage/linkage](../../../docs/STATIC_STORAGE.md)
+passes 301 positive/301 hostile witnesses and 73 gate checks. Compiler lowering,
+AOM static descriptors/relocations, guest linking, both loaders and publication
+must be implemented together next. This packet assigns no new wire version and
+changes no compiler source or runtime policy. TC139 is merged by developer
+confirmation. The [dependency plan](../../../docs/THIRD_PARTY_LIBRARIES.md) requires
+AnkaCC compilation of all selected target libraries and records exact upstream
+and Anka port identities separately.
+
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
 pointer-to-array forms. ATY1 version 3 compares public record/array graphs across

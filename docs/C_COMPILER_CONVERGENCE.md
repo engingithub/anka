@@ -1,5 +1,14 @@
 # Guest C compatibility and protected-library roadmap
 
+**TC140 next implementation, 2026-12-15:** [global/static storage and linkage](STATIC_STORAGE.md)
+now have eight verified Kleis groups, 301 positive/301 hostile witnesses and
+73 gate-runner checks. Reuse TC137 declaration semantics and TC135/TC139 layout,
+initialization and public types; implement storage/data references across the
+complete compiler/linker/loader path. No new lowering is supplied in this packet.
+The developer confirmed TC139 merged. [Dependency policy](THIRD_PARTY_LIBRARIES.md)
+requires all selected target library C to compile through AnkaCC, with upstream
+version and Anka adaptation identities retained separately.
+
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
 pointer-to-array forms. ATY1 version 3 compares public record/array graphs across

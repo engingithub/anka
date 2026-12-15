@@ -1,5 +1,19 @@
 # Design Notes
 
+**Decisions, 2026-12-15:** the [third-party library plan](docs/THIRD_PARTY_LIBRARIES.md)
+keeps exact upstream versions and pristine archives separate from ordered Anka
+patches and port revisions. All selected target dependencies compile with AnkaCC.
+Use a small manifest/recipe/patch layout; no package-manager hierarchy is needed
+now. Unsupported ordinary C remains a compiler gap unless a concrete capability
+conflict is established.
+
+**TC140 formal work:** [static storage/linkage](docs/STATIC_STORAGE.md) extends
+TC137 declarations and TC135/TC139 typed storage. The 301 positive/301 hostile
+witnesses and 73 gate checks pass. Initialization, authentic data relocations,
+instance lifetime, publication and configurable accounting are specified;
+compiler/linker/loader implementation and guest acceptance remain next work.
+The developer confirmed TC139 merged into `main`.
+
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
 pointer-to-array forms. ATY1 version 3 compares public record/array graphs across

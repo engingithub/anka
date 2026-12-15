@@ -1,0 +1,204 @@
+// TC140 publication: 39 positive witnesses; no axioms.
+import "anka110_static_publication_core.kleis"
+
+// allocate first object exactly once
+example "TC140 publication 001" {
+    assert(gs_allocate(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// out of order allocation refused
+example "TC140 publication 002" {
+    assert(gs_allocate(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(1),cf_yes())=GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// duplicate allocation refused
+example "TC140 publication 003" {
+    assert(gs_allocate(GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// allocation beyond plan refused
+example "TC140 publication 004" {
+    assert(gs_allocate(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(2),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// unreserved allocation refused
+example "TC140 publication 005" {
+    assert(gs_allocate(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_no())=GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// initialization waits for every allocated identity
+example "TC140 publication 006" {
+    assert(gs_initialize_next(GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// initialize planned object
+example "TC140 publication 007" {
+    assert(gs_initialize_next(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// duplicate initialization cannot advance count
+example "TC140 publication 008" {
+    assert(gs_initialize_next(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// invalid typed initializer does not advance
+example "TC140 publication 009" {
+    assert(gs_initialize_next(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_no())=GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// relocation waits for initialized templates
+example "TC140 publication 010" {
+    assert(gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// authenticated relocation advances once
+example "TC140 publication 011" {
+    assert(gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding))
+}
+
+// duplicate relocation cannot advance count
+example "TC140 publication 012" {
+    assert(gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding),cf_u(0),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding))
+}
+
+// unverified relocation does not advance
+example "TC140 publication 013" {
+    assert(gs_relocate_next(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(0),GSBuilding),cf_u(0),cf_no())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// empty work cannot seal
+example "TC140 publication 014" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(0),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// uninitialized objects cannot seal
+example "TC140 publication 015" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(0),cf_u(2),cf_u(0),GSBuilding))
+}
+
+// incomplete relocation cannot seal
+example "TC140 publication 016" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(1),GSBuilding))
+}
+
+// failed candidate cannot seal
+example "TC140 publication 017" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSFailed),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSFailed))
+}
+
+// complete candidate seals
+example "TC140 publication 018" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady))
+}
+
+// metadata rechecked before seal
+example "TC140 publication 019" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_no(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding))
+}
+
+// read-only rights installation rechecked before seal
+example "TC140 publication 020" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_no(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding))
+}
+
+// exact plan binding rechecked before seal
+example "TC140 publication 021" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes(),cf_no(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding))
+}
+
+// current authority rechecked before seal
+example "TC140 publication 022" {
+    assert(gs_seal(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_no())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding))
+}
+
+// zero-global program is a valid plan
+example "TC140 publication 023" {
+    assert(gs_seal(GSLoad(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),GSBuilding),cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),GSReady))
+}
+
+// abort preserves outstanding cleanup counts
+example "TC140 publication 024" {
+    assert(gs_abort(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSBuilding))=GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(0),GSFailed))
+}
+
+// aborted candidate cannot resume allocation
+example "TC140 publication 025" {
+    assert(gs_allocate(GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSFailed),cf_u(1),cf_yes())=GSLoad(cf_u(2),cf_u(1),cf_u(0),cf_u(2),cf_u(0),GSFailed))
+}
+
+// abort cannot revoke an already published object
+example "TC140 publication 026" {
+    assert(gs_abort(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady))=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady))
+}
+
+// initialization before all allocations is invalid state
+example "TC140 publication 027" {
+    assert(¬(gs_load_valid(GSLoad(cf_u(2),cf_u(1),cf_u(1),cf_u(2),cf_u(0),GSBuilding))))
+}
+
+// relocation before initialization is invalid state
+example "TC140 publication 028" {
+    assert(¬(gs_load_valid(GSLoad(cf_u(2),cf_u(2),cf_u(1),cf_u(2),cf_u(1),GSBuilding))))
+}
+
+// allocated count exceeds plan is invalid state
+example "TC140 publication 029" {
+    assert(¬(gs_load_valid(GSLoad(cf_u(2),cf_u(3),cf_u(0),cf_u(2),cf_u(0),GSBuilding))))
+}
+
+// registry commits exact prepared instance
+example "TC140 publication 030" {
+    assert(gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_u(9),cf_id(10)))
+}
+
+// stale concurrent commit preserves previous publication
+example "TC140 publication 031" {
+    assert(gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(7),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_u(8),cf_id(9)))
+}
+
+// empty instance preserves previous publication
+example "TC140 publication 032" {
+    assert(gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(0),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_u(8),cf_id(9)))
+}
+
+// unsealed candidate preserves previous publication
+example "TC140 publication 033" {
+    assert(gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSBuilding),cf_yes(),cf_yes())=GSRegistry(cf_u(8),cf_id(9)))
+}
+
+// changed frozen plan preserves previous publication
+example "TC140 publication 034" {
+    assert(gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_no(),cf_yes())=GSRegistry(cf_u(8),cf_id(9)))
+}
+
+// late revocation preserves previous publication
+example "TC140 publication 035" {
+    assert(gs_commit(GSRegistry(cf_u(8),cf_id(9)),cf_u(8),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_no())=GSRegistry(cf_u(8),cf_id(9)))
+}
+
+// publication epoch cannot wrap
+example "TC140 publication 036" {
+    assert(gs_commit(GSRegistry(cf_max(),cf_id(9)),cf_max(),cf_id(10),GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes())=GSRegistry(cf_max(),cf_id(9)))
+}
+
+// sealed image alone does not grant execution
+example "TC140 publication 037" {
+    assert(¬(gs_start(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_no())))
+}
+
+// publication and execute authority admit entry
+example "TC140 publication 038" {
+    assert(gs_start(GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady),cf_yes(),cf_yes()))
+}
+
+// complete allocation initialization relocation and seal sequence
+example "TC140 publication 039" {
+    assert(∀ seed : GSLoad . seed=gs_load(cf_u(2),cf_u(2)) →
+ (let a = gs_allocate(seed,cf_u(0),cf_yes()) in
+  let b = gs_allocate(a,cf_u(1),cf_yes()) in
+  let c = gs_initialize_next(b,cf_u(0),cf_yes()) in
+  let d = gs_initialize_next(c,cf_u(1),cf_yes()) in
+  let e = gs_relocate_next(d,cf_u(0),cf_yes()) in
+  let f = gs_relocate_next(e,cf_u(1),cf_yes()) in
+  gs_seal(f,cf_yes(),cf_yes(),cf_yes(),cf_yes())=GSLoad(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),GSReady)))
+}

@@ -1,5 +1,12 @@
 # Anka64 userspace source tree
 
+**Next work, 2026-12-15:** the [TC140 static-storage contract](../docs/STATIC_STORAGE.md)
+is verified; compiler/runtime implementation remains open. It enables persistent
+globals/static locals and typed initializer references per program instance.
+[Third-party libraries](../docs/THIRD_PARTY_LIBRARIES.md) retain upstream versions
+and separate Anka port revisions; all selected target dependencies build with
+AnkaCC. Existing Anka-owned adapters remain in this source tree.
+
 **TC139 accepted scope, 2026-12-15:** `lib/dirent.c`, `include/dirent.h` and `include/anka/path.h` add protected path/directory-stream adapters. Supply authorized headers and a delegated directory binding. The compiler supports nested array declarators and ATY1 v3 public record graphs.
 
 [Scope and tests](../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.

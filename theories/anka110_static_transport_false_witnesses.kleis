@@ -1,0 +1,202 @@
+// TC140 transport: 40 hostile negations; no axioms.
+import "anka110_static_transport_core.kleis"
+
+// all stages carry the same validated plan
+example "TC140 transport 001" {
+    assert(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// changed schema rejected at loader
+example "TC140 transport 002" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(2),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero schema identity refused
+example "TC140 transport 003" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(0),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))))
+}
+
+// changed source rejected at loader
+example "TC140 transport 004" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(99),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero source identity refused
+example "TC140 transport 005" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(0),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))))
+}
+
+// changed ordered modules rejected at loader
+example "TC140 transport 006" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(99),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero ordered modules identity refused
+example "TC140 transport 007" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(0),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))))
+}
+
+// changed compiler rejected at loader
+example "TC140 transport 008" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(99),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero compiler identity refused
+example "TC140 transport 009" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(0),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))))
+}
+
+// changed linker rejected at loader
+example "TC140 transport 010" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(99),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero linker identity refused
+example "TC140 transport 011" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(0),cf_id(5),cf_id(6),cf_id(7),cf_id(8))))))
+}
+
+// changed types rejected at loader
+example "TC140 transport 012" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(99),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero types identity refused
+example "TC140 transport 013" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(0),cf_id(6),cf_id(7),cf_id(8))))))
+}
+
+// changed initializers rejected at loader
+example "TC140 transport 014" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(99),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero initializers identity refused
+example "TC140 transport 015" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(0),cf_id(7),cf_id(8))))))
+}
+
+// changed selected policy rejected at loader
+example "TC140 transport 016" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero selected policy identity refused
+example "TC140 transport 017" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(0),cf_id(8))))))
+}
+
+// changed layout rejected at loader
+example "TC140 transport 018" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(99)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// zero layout identity refused
+example "TC140 transport 019" {
+    assert(¬(¬(gs_plan_valid(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(0))))))
+}
+
+// frozen plan cannot select an older policy
+example "TC140 transport 020" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// published plan cannot select an older policy
+example "TC140 transport 021" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// consumed plan cannot select an older policy
+example "TC140 transport 022" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(99),cf_id(8)),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// validation remains mandatory
+example "TC140 transport 023" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_no(),cf_yes(),cf_yes()))))
+}
+
+// dependency closure remains mandatory
+example "TC140 transport 024" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_no(),cf_yes()))))
+}
+
+// current authority remains mandatory
+example "TC140 transport 025" {
+    assert(¬(¬(gs_transport(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_yes(),cf_yes(),cf_no()))))
+}
+
+// live pointers never become artifact bytes
+example "TC140 transport 026" {
+    assert(¬(¬(gs_artifact_leaf(CPPointer(cf_id(100),cf_u(1),cf_u(0),cf_u(64),cf_u(0),cf_u(3))))))
+}
+
+// plain constant bytes are serializable
+example "TC140 transport 027" {
+    assert(¬(gs_artifact_leaf(CPBytes(cf_id(42)))))
+}
+
+// cached artifact binds plan and content
+example "TC140 transport 028" {
+    assert(¬(gs_cached_plan(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_id(100),cf_id(100),cf_yes())))
+}
+
+// same version different dependency closure invalidates cache
+example "TC140 transport 029" {
+    assert(¬(¬(gs_cached_plan(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(99),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_id(100),cf_id(100),cf_yes()))))
+}
+
+// same inputs different artifact bytes refused
+example "TC140 transport 030" {
+    assert(¬(¬(gs_cached_plan(GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),GSPlan(cf_u(1),cf_id(1),cf_id(2),cf_id(3),cf_id(4),cf_id(5),cf_id(6),cf_id(7),cf_id(8)),cf_id(100),cf_id(101),cf_yes()))))
+}
+
+// pipeline closure admitted
+example "TC140 transport 031" {
+    assert(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+// missing bootstrap does not close implementation acceptance
+example "TC140 transport 032" {
+    assert(¬(¬(gs_pipeline(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// missing Stage-3 does not close implementation acceptance
+example "TC140 transport 033" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// missing ABI-2 does not close implementation acceptance
+example "TC140 transport 034" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// missing linker does not close implementation acceptance
+example "TC140 transport 035" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// missing admission does not close implementation acceptance
+example "TC140 transport 036" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// missing loader does not close implementation acceptance
+example "TC140 transport 037" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes()))))
+}
+
+// missing publication does not close implementation acceptance
+example "TC140 transport 038" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes()))))
+}
+
+// missing execution does not close implementation acceptance
+example "TC140 transport 039" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes()))))
+}
+
+// missing fixtures does not close implementation acceptance
+example "TC140 transport 040" {
+    assert(¬(¬(gs_pipeline(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()))))
+}

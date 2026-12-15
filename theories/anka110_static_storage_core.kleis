@@ -1,0 +1,28 @@
+import "anka110_static_core.kleis"
+// Allocation uses one object per selected static-object identity. Packing is an
+// implementation choice only if subobject authority and identity are preserved.
+define gs_layout(cursor : BitVec64,size : BitVec64,align : BitVec64,complete : Bool,
+ object_limit : BitVec64,total_limit : BitVec64) : Bool =
+ size≠cf_u(0) ∧ bvule(size,object_limit) ∧ cf_layout(cursor,size,align,total_limit,complete)
+// Table geometry is bounded before multiplication or copying. Width is an exact
+// selected schema width, not a tunable substitute for an architectural field.
+define gs_table(count : BitVec64,width : BitVec64,selected_count : BitVec64,
+ selected_bytes : BitVec64) : Bool = width≠cf_u(0) ∧ bvule(count,selected_count) ∧
+ bvule(count,bvudiv(selected_bytes,width))
+define gs_distinct_storage(a : GSObject,b : GSObject) : Bool =
+ gs_object_valid(a) ∧ gs_object_valid(b) ∧
+ ((gso_instance(a)=gso_instance(b) ∧ gso_generation(a)=gso_generation(b)) ∨ gso_object(a)≠gso_object(b))
+// Only a ready instance may expose a reference to guest code. Read-only objects
+// are initialized privately, then made non-writable before publication.
+define gs_expose(o : GSObject,i : GSInstance,current_authority : Bool,initialized : Bool) : Bool =
+ gs_owned(o,i) ∧ gsi_phase(i)=GSReady ∧ current_authority ∧ initialized
+// Explicit volatile accesses preserve their TC137 event requirement; persistence
+// across calls does not introduce synchronization or stronger authority.
+define gs_static_volatile(t : TDType,accesses : BitVec64) : BitVec64 = td_volatile_events(t,accesses)
+
+// Distinct declared objects cannot accidentally share an identity. The same
+// resolved symbol in the same instance must retain the same storage descriptor.
+define gs_symbol_storage(a : GSObject,b : GSObject,same_symbol : Bool) : Bool =
+ gs_object_valid(a) ∧ gs_object_valid(b) ∧
+ (if same_symbol ∧ gso_instance(a)=gso_instance(b) ∧ gso_generation(a)=gso_generation(b)
+ then a=b else gso_object(a)≠gso_object(b))

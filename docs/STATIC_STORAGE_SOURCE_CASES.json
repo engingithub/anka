@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "task": "TC140",
+  "date": "2026-12-15",
+  "status": "prospective implementation acceptance; not executed compiler or guest tests",
+  "source": {
+    "archive": "nano-9.3.tar.xz",
+    "version": "9.3",
+    "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "patterns": [
+      {
+        "id": "global_state",
+        "path": "src/global.c",
+        "sha256": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74",
+        "lines": [
+          33,
+          46,
+          63,
+          67
+        ],
+        "pattern": "volatile, tentative, null pointer and explicit scalar globals"
+      },
+      {
+        "id": "extern_bindings",
+        "path": "src/prototypes.h",
+        "sha256": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad",
+        "lines": [
+          26,
+          34,
+          43,
+          45
+        ],
+        "pattern": "external declarations corresponding to global.c definitions"
+      },
+      {
+        "id": "static_local",
+        "path": "src/nano.c",
+        "sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+        "lines": [
+          352,
+          356
+        ],
+        "pattern": "one static counter persists across repeated calls; variadic die itself is deferred"
+      },
+      {
+        "id": "constant_table",
+        "path": "src/rcfile.c",
+        "sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+        "lines": [
+          41,
+          42
+        ],
+        "pattern": "const array of records with string pointers; enabled by ENABLE_NANORC"
+      }
+    ]
+  },
+  "interpretation": "Minimal Anka-authored cases derived from observed source patterns plus protection/language boundary controls. They are not verbatim extracts or a complete nano build.",
+  "execution_requirement": "Compile/link the positive modules through both guest compiler paths with authorized inputs, then run on the protected machine. Negative syntax/link cases must fail without usable output. Driver scenarios require the actual loader/Fabric, not a host-C substitute.",
+  "cases": [
+    {
+      "id": "scalar_null_zero",
+      "contract_groups": [
+        "symbols",
+        "initialization"
+      ],
+      "source_patterns": [
+        "global_state"
+      ],
+      "purpose": "Static-duration defaults include semantic null.",
+      "modules": {
+        "main.c": "int count; char *text; int main(void){return count == 0 && text == 0 ? 42 : 1;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "external_shared_definition",
+      "contract_groups": [
+        "symbols",
+        "storage"
+      ],
+      "source_patterns": [
+        "global_state",
+        "extern_bindings"
+      ],
+      "purpose": "Two units share the same resolved object.",
+      "modules": {
+        "state.c": "int final_status = 40; void advance(void){final_status += 2;}\n",
+        "main.c": "extern int final_status; void advance(void); int main(void){advance(); return final_status;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "volatile_external",
+      "contract_groups": [
+        "symbols",
+        "storage"
+      ],
+      "source_patterns": [
+        "global_state",
+        "extern_bindings"
+      ],
+      "purpose": "Preserve volatile qualifiers through public declarations.",
+      "modules": {
+        "state.c": "volatile int changed = 0; void mark(void){changed = 42;}\n",
+        "main.c": "extern volatile int changed; void mark(void); int main(void){mark(); return changed;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42,
+        "additional_check": "Public type evidence and qualified accesses retain volatile; no synchronization is inferred."
+      }
+    },
+    {
+      "id": "static_local_repeated_calls",
+      "contract_groups": [
+        "symbols",
+        "initialization",
+        "lifetime"
+      ],
+      "source_patterns": [
+        "static_local"
+      ],
+      "purpose": "Initialize once per instance, not at each call.",
+      "modules": {
+        "main.c": "int next(void){static int count = 40; count++; return count;} int main(void){int a = next(); return a == 41 ? next() : 1;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "static_local_address_outlives_frame",
+      "contract_groups": [
+        "lifetime",
+        "relocations"
+      ],
+      "source_patterns": [
+        "static_local"
+      ],
+      "purpose": "A returned static data reference survives the creating call.",
+      "modules": {
+        "main.c": "int *get_count(void){static int count = 42; return &count;} int main(void){int *p = get_count(); return *p;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "internal_data_and_function_names",
+      "contract_groups": [
+        "symbols"
+      ],
+      "source_patterns": [
+        "constant_table"
+      ],
+      "purpose": "Identical private names in different modules remain distinct.",
+      "modules": {
+        "left.c": "static int value = 19; static int read_private(void){return value;} int left(void){return read_private();}\n",
+        "right.c": "static int value = 23; static int read_private(void){return value;} int right(void){return read_private();}\n",
+        "main.c": "int left(void); int right(void); int main(void){return left() + right();}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "private_static_lexical_scopes",
+      "contract_groups": [
+        "symbols",
+        "storage"
+      ],
+      "source_patterns": [
+        "static_local"
+      ],
+      "purpose": "Distinct function-local statics sharing a spelling do not alias.",
+      "modules": {
+        "main.c": "int left(void){static int count = 19; return count;} int right(void){static int count = 23; return count;} int main(void){return left() + right();}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "tentative_within_one_unit",
+      "contract_groups": [
+        "symbols",
+        "initialization"
+      ],
+      "source_patterns": [
+        "global_state"
+      ],
+      "purpose": "Repeated tentative declarations share one zero-initialized definition.",
+      "modules": {
+        "main.c": "int count; int count; extern int count; int main(void){count = 42; return count;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "tentative_then_explicit_definition",
+      "contract_groups": [
+        "symbols"
+      ],
+      "source_patterns": [
+        "global_state"
+      ],
+      "purpose": "One initialized definition supersedes compatible tentative declarations.",
+      "modules": {
+        "main.c": "int count; int count = 42; int count; int main(void){return count;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "external_tentative_incomplete_array",
+      "contract_groups": [
+        "symbols",
+        "storage"
+      ],
+      "source_patterns": [],
+      "purpose": "C11 external tentative unknown-bound array completes to one element.",
+      "modules": {
+        "state.c": "int numbers[];\n",
+        "main.c": "extern int numbers[1]; int main(void){return sizeof(numbers) == sizeof(int) && numbers[0] == 0 ? 42 : 1;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "internal_tentative_incomplete_array",
+      "contract_groups": [
+        "symbols"
+      ],
+      "source_patterns": [],
+      "purpose": "An internal-linkage tentative object must have complete type.",
+      "modules": {
+        "main.c": "static int numbers[]; int main(void){return 0;}\n"
+      },
+      "expected": {
+        "compile": "reject",
+        "reason": "incomplete internal tentative object",
+        "no_usable_artifact": true
+      }
+    },
+    {
+      "id": "duplicate_external_definition",
+      "contract_groups": [
+        "symbols",
+        "publication"
+      ],
+      "source_patterns": [],
+      "purpose": "Reject cross-unit duplicate definitions, including tentative completion.",
+      "modules": {
+        "left.c": "int shared;\n",
+        "right.c": "int shared;\n",
+        "main.c": "extern int shared; int main(void){return shared;}\n"
+      },
+      "expected": {
+        "compile": "reject_at_link",
+        "reason": "multiple definitions",
+        "old_publication_unchanged": true
+      }
+    },
+    {
+      "id": "unresolved_external_use",
+      "contract_groups": [
+        "symbols"
+      ],
+      "source_patterns": [],
+      "purpose": "An unresolved used extern cannot yield a successful linked instance.",
+      "modules": {
+        "main.c": "extern int missing; int main(void){return missing;}\n"
+      },
+      "expected": {
+        "compile": "reject_at_link",
+        "reason": "unresolved object use",
+        "no_usable_artifact": true
+      }
+    },
+    {
+      "id": "unused_external_declaration",
+      "contract_groups": [
+        "symbols",
+        "storage"
+      ],
+      "source_patterns": [],
+      "purpose": "A declaration without a use needs no object allocation or definition.",
+      "modules": {
+        "main.c": "extern int absent; int main(void){return 42;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42,
+        "additional_check": "No allocated static object for absent."
+      }
+    },
+    {
+      "id": "incompatible_external_type",
+      "contract_groups": [
+        "symbols",
+        "transport"
+      ],
+      "source_patterns": [
+        "extern_bindings"
+      ],
+      "purpose": "Do not resolve incompatible public object types by spelling alone.",
+      "modules": {
+        "state.c": "int shared = 42;\n",
+        "main.c": "extern char shared; int main(void){return shared;}\n"
+      },
+      "expected": {
+        "compile": "reject_at_link",
+        "reason": "incompatible public type",
+        "no_usable_artifact": true
+      }
+    },
+    {
+      "id": "constant_record_string_table",
+      "contract_groups": [
+        "initialization",
+        "relocations",
+        "storage"
+      ],
+      "source_patterns": [
+        "constant_table"
+      ],
+      "purpose": "Const records hold protected pointers to literals.",
+      "modules": {
+        "main.c": "struct Option {const char *name; int code;}; static const struct Option options[] = {{\"alpha\", 19}, {\"beta\", 23}}; int main(void){return options[0].name[0] == 97 && options[1].name[0] == 98 ? options[0].code + options[1].code : 1;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42,
+        "additional_check": "Both the const table and string backing refuse writes after publication."
+      }
+    },
+    {
+      "id": "aggregate_omitted_fields",
+      "contract_groups": [
+        "initialization"
+      ],
+      "source_patterns": [
+        "global_state",
+        "constant_table"
+      ],
+      "purpose": "Unspecified static aggregate leaves are recursively zero/null.",
+      "modules": {
+        "main.c": "struct State {int count; char *text; int values[2];}; static struct State state = {42}; int main(void){return state.text == 0 && state.values[0] == 0 && state.values[1] == 0 ? state.count : 1;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "forward_data_address",
+      "contract_groups": [
+        "symbols",
+        "relocations"
+      ],
+      "source_patterns": [],
+      "purpose": "Resolve an address before the textual target definition.",
+      "modules": {
+        "main.c": "extern int later; static int *ref = &later; int later = 42; int main(void){return *ref;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "self_reference",
+      "contract_groups": [
+        "initialization",
+        "relocations"
+      ],
+      "source_patterns": [],
+      "purpose": "Self-referential data graphs are valid.",
+      "modules": {
+        "main.c": "struct Node {struct Node *next; int value;}; static struct Node node = {&node, 42}; int main(void){return node.next->value;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "mutual_references",
+      "contract_groups": [
+        "initialization",
+        "relocations"
+      ],
+      "source_patterns": [],
+      "purpose": "Allocate all identities before resolving mutual data references.",
+      "modules": {
+        "main.c": "struct Node {struct Node *next; int value;}; extern struct Node right; struct Node left = {&right, 19}; struct Node right = {&left, 23}; int main(void){return left.next->value + right.next->value;}\n"
+      },
+      "expected": {
+        "compile": "accept",
+        "entry_return": 42
+      }
+    },
+    {
+      "id": "dynamic_static_initializer",
+      "contract_groups": [
+        "initialization"
+      ],
+      "source_patterns": [],
+      "purpose": "A function call is not a permitted C static initializer.",
+      "modules": {
+        "main.c": "int value(void){return 42;} int read(void){static int count = value(); return count;} int main(void){return read();}\n"
+      },
+      "expected": {
+        "compile": "reject",
+        "reason": "nonconstant static initializer",
+        "no_usable_artifact": true
+      }
+    }
+  ],
+  "driver_scenarios": [
+    {
+      "id": "isolated_instances",
+      "groups": [
+        "storage",
+        "lifetime"
+      ],
+      "fixture": "static_local_repeated_calls",
+      "steps": [
+        "Load two simultaneous instances of the same artifact.",
+        "Call next twice in A and once in B."
+      ],
+      "expected": "A returns 41 then 42; B returns 41. Object identities and mutable state are distinct."
+    },
+    {
+      "id": "restart_and_stale_reference",
+      "groups": [
+        "lifetime",
+        "initialization"
+      ],
+      "fixture": "static_local_address_outlives_frame",
+      "steps": [
+        "Retain a reference from instance A.",
+        "Retire A before cleanup; attempt reference access.",
+        "Finish cleanup, create a fresh instance, and access the old reference again."
+      ],
+      "expected": "Both old accesses fail. Fresh instance has fresh generation and initialization; no physical reuse before cleanup."
+    },
+    {
+      "id": "const_table_write",
+      "groups": [
+        "storage",
+        "relocations"
+      ],
+      "fixture": "constant_record_string_table",
+      "steps": [
+        "After publication, attempt a write using the table view and then the literal view."
+      ],
+      "expected": "Both fail without mutation; separate ordinary writable targets retain their permitted write rights."
+    },
+    {
+      "id": "pending_pointer_cells",
+      "groups": [
+        "initialization",
+        "publication"
+      ],
+      "fixture": "mutual_references",
+      "steps": [
+        "Pause loading after template installation but before data relocations.",
+        "Attempt exposure or entry.",
+        "Complete authenticated relocations and final rights, then publish."
+      ],
+      "expected": "Pending cells cannot be observed as initialized pointers; entry/exposure fail until all prerequisites are complete."
+    },
+    {
+      "id": "relocation_hostility",
+      "groups": [
+        "relocations",
+        "transport"
+      ],
+      "fixture": "forward_data_address",
+      "steps": [
+        "Independently alter instance, generation, target identity, view, rights, byte offset, cell alignment or protected kind.",
+        "Try overlapping/duplicate cell relocations and an unencodable scaled addend."
+      ],
+      "expected": "Each invalid candidate is refused; no integer bit pattern grants authority and no previous publication is changed."
+    },
+    {
+      "id": "selected_resource_boundaries",
+      "groups": [
+        "resources",
+        "publication"
+      ],
+      "fixture": "constant_record_string_table",
+      "steps": [
+        "Use a valid control at sufficient selected limits.",
+        "Exercise each object/symbol/relocation/scratch/output/retained/work boundary independently.",
+        "Retry authorized recoverable capacity exhaustion under a changed selected profile."
+      ],
+      "expected": "No clipping or partial publication; refusal category and responsible setting are explicit. Cleanup refunds exact backing only; cumulative work remains spent."
+    },
+    {
+      "id": "concurrent_publication",
+      "groups": [
+        "publication"
+      ],
+      "fixture": "external_shared_definition",
+      "steps": [
+        "Prepare two candidates against one expected registry epoch.",
+        "Commit one; attempt to commit the other against the old epoch."
+      ],
+      "expected": "Only one commit succeeds. Stale candidate keeps cleanup obligations and cannot replace the winner."
+    },
+    {
+      "id": "producer_consumer_closure",
+      "groups": [
+        "transport"
+      ],
+      "fixture": "external_shared_definition",
+      "steps": [
+        "Exercise bootstrap predecessor, Stage-3 and ABI-2 emission, guest linking, admission, loading, frozen requests, publication and consumed artifact.",
+        "Substitute each bound source/module/compiler/linker/types/initializer/layout/policy field independently."
+      ],
+      "expected": "All routes agree on the current schema and exact selected plan; every substituted field is rejected. No legacy-layout fallback."
+    }
+  ],
+  "deferred": [
+    "authenticated function pointers and indirect calls",
+    "typed variadics and extended fixed-argument transport",
+    "thread-local storage",
+    "dynamic C++ static initialization",
+    "truncation",
+    "atomic append",
+    "replacement rename"
+  ]
+}

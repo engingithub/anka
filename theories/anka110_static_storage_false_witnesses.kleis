@@ -1,0 +1,157 @@
+// TC140 storage: 31 hostile negations; no axioms.
+import "anka110_static_storage_core.kleis"
+
+// scalar exact fit
+example "TC140 storage 001" {
+    assert(¬(gs_layout(cf_u(0),cf_u(8),cf_u(8),cf_yes(),cf_u(8),cf_u(8))))
+}
+
+// alignment padding included
+example "TC140 storage 002" {
+    assert(¬(gs_layout(cf_u(1),cf_u(8),cf_u(8),cf_yes(),cf_u(8),cf_u(16))))
+}
+
+// alignment prevents false fit
+example "TC140 storage 003" {
+    assert(¬(¬(gs_layout(cf_u(1),cf_u(8),cf_u(8),cf_yes(),cf_u(8),cf_u(15)))))
+}
+
+// per-object ceiling independent of total
+example "TC140 storage 004" {
+    assert(¬(¬(gs_layout(cf_u(0),cf_u(9),cf_u(1),cf_yes(),cf_u(8),cf_u(100)))))
+}
+
+// incomplete object refused
+example "TC140 storage 005" {
+    assert(¬(¬(gs_layout(cf_u(0),cf_u(8),cf_u(8),cf_no(),cf_u(64),cf_u(64)))))
+}
+
+// zero object refused
+example "TC140 storage 006" {
+    assert(¬(¬(gs_layout(cf_u(0),cf_u(0),cf_u(8),cf_yes(),cf_u(64),cf_u(64)))))
+}
+
+// invalid alignment refused
+example "TC140 storage 007" {
+    assert(¬(¬(gs_layout(cf_u(0),cf_u(8),cf_u(3),cf_yes(),cf_u(64),cf_u(64)))))
+}
+
+// layout addition overflow refused
+example "TC140 storage 008" {
+    assert(¬(¬(gs_layout(cf_u(18446744073709551612),cf_u(8),cf_u(8),cf_yes(),cf_u(64),cf_u(18446744073709551615)))))
+}
+
+// larger selected object allowance accepted
+example "TC140 storage 009" {
+    assert(¬(gs_layout(cf_u(0),cf_u(4096),cf_u(16),cf_yes(),cf_u(8192),cf_u(16384))))
+}
+
+// table geometry 0 entries width 48 bytes 0
+example "TC140 storage 010" {
+    assert(¬(gs_table(cf_u(0),cf_u(48),cf_u(8),cf_u(0))))
+}
+
+// table geometry 2 entries width 48 bytes 96
+example "TC140 storage 011" {
+    assert(¬(gs_table(cf_u(2),cf_u(48),cf_u(2),cf_u(96))))
+}
+
+// table geometry 2 entries width 48 bytes 95
+example "TC140 storage 012" {
+    assert(¬(¬(gs_table(cf_u(2),cf_u(48),cf_u(2),cf_u(95)))))
+}
+
+// table geometry 3 entries width 48 bytes 1000
+example "TC140 storage 013" {
+    assert(¬(¬(gs_table(cf_u(3),cf_u(48),cf_u(2),cf_u(1000)))))
+}
+
+// table geometry 1 entries width 0 bytes 99
+example "TC140 storage 014" {
+    assert(¬(¬(gs_table(cf_u(1),cf_u(0),cf_u(9),cf_u(99)))))
+}
+
+// table geometry 9223372036854775808 entries width 48 bytes 18446744073709551615
+example "TC140 storage 015" {
+    assert(¬(¬(gs_table(cf_u(9223372036854775808),cf_u(48),cf_u(18446744073709551615),cf_u(18446744073709551615)))))
+}
+
+// table geometry 8193 entries width 48 bytes 480000
+example "TC140 storage 016" {
+    assert(¬(gs_table(cf_u(8193),cf_u(48),cf_u(10000),cf_u(480000))))
+}
+
+// separate instances get separate object identities
+example "TC140 storage 017" {
+    assert(¬(gs_distinct_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(11),cf_u(1),cf_id(101),cf_u(64),cf_yes()))))
+}
+
+// shared mutable storage across instances refused
+example "TC140 storage 018" {
+    assert(¬(¬(gs_distinct_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(11),cf_u(1),cf_id(100),cf_u(64),cf_yes())))))
+}
+
+// same symbol in same instance preserves descriptor
+example "TC140 storage 019" {
+    assert(¬(gs_symbol_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),cf_yes())))
+}
+
+// distinct symbols cannot alias storage
+example "TC140 storage 020" {
+    assert(¬(¬(gs_symbol_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),cf_no()))))
+}
+
+// one symbol cannot acquire two storage extents
+example "TC140 storage 021" {
+    assert(¬(¬(gs_symbol_storage(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(128),cf_yes()),cf_yes()))))
+}
+
+// exposure requires ready phase GSBuilding
+example "TC140 storage 022" {
+    assert(¬(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSBuilding),cf_yes(),cf_yes()))))
+}
+
+// exposure requires ready phase GSReady
+example "TC140 storage 023" {
+    assert(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes(),cf_yes())))
+}
+
+// exposure requires ready phase GSRetiring
+example "TC140 storage 024" {
+    assert(¬(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetiring),cf_yes(),cf_yes()))))
+}
+
+// exposure requires ready phase GSRetired
+example "TC140 storage 025" {
+    assert(¬(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSRetired),cf_yes(),cf_yes()))))
+}
+
+// exposure requires ready phase GSFailed
+example "TC140 storage 026" {
+    assert(¬(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSFailed),cf_yes(),cf_yes()))))
+}
+
+// exposure requires initialized storage
+example "TC140 storage 027" {
+    assert(¬(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_yes(),cf_no()))))
+}
+
+// exposure rechecks current authority
+example "TC140 storage 028" {
+    assert(¬(¬(gs_expose(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),GSInstance(cf_id(10),cf_u(1),GSReady),cf_no(),cf_yes()))))
+}
+
+// const object has read-only final rights
+example "TC140 storage 029" {
+    assert(¬(gs_mutable_rights(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_no()),cf_yes())=cf_u(1)))
+}
+
+// const view attenuates mutable target
+example "TC140 storage 030" {
+    assert(¬(gs_mutable_rights(GSObject(cf_id(10),cf_u(1),cf_id(100),cf_u(64),cf_yes()),cf_no())=cf_u(1)))
+}
+
+// static lifetime does not erase volatile accesses
+example "TC140 storage 031" {
+    assert(¬(gs_static_volatile(td_qualify(TDInteger(TDInt),cf_u(2)),cf_u(3))=cf_u(3)))
+}

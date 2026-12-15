@@ -1,0 +1,33 @@
+import "anka110_static_core.kleis"
+data GSInitializer = GSImplicitZero | GSConstant | GSNullConstant | GSDataAddress | GSStringAddress | GSDynamic | GSAutomaticAddress | GSIntegerAddress | GSFunctionAddress
+// Function-pointer constants await the authenticated indirect-call contract.
+define gs_initializer_allowed(form : GSInitializer,constant_checked : Bool) : Bool =
+ constant_checked ∧ (form=GSImplicitZero ∨ form=GSConstant ∨ form=GSNullConstant ∨ form=GSDataAddress ∨ form=GSStringAddress)
+data GSCell = GSCell(value : SGValue,initialized : Bool)
+define gsc_value(c : GSCell) : SGValue = match c { GSCell(v,i) => v }
+define gsc_initialized(c : GSCell) : Bool = match c { GSCell(v,i) => i }
+define gs_value_evidence(v : SGValue,relocation_checked : Bool) : Bool = match v {
+ SGPointer(p,scope) => relocation_checked ∧ cp_pointer(p) | SGUnset => cf_no() | other => cf_yes() }
+define gs_initializer_value(kind : SGKind,form : GSInitializer,v : SGValue) : Bool =
+ if form=GSImplicitZero then v=sg_zero(kind) else
+ if form=GSNullConstant then kind=SGProtected ∧ v=SGNull else
+ if form=GSConstant then kind=SGPlain ∧ sg_fits(kind,v) else
+ if form=GSDataAddress ∨ form=GSStringAddress then kind=SGProtected ∧
+ (match v { SGPointer(p,scope) => cp_pointer(p) | other => cf_no() }) else cf_no()
+define gs_initialize_cell(old : GSCell,kind : SGKind,value : SGValue,phase : GSPhase,
+ form : GSInitializer,type_checked : Bool,constant_checked : Bool,relocation_checked : Bool) : GSCell =
+ if phase=GSBuilding ∧ ¬gsc_initialized(old) ∧ gs_initializer_allowed(form,constant_checked) ∧
+ type_checked ∧ gs_initializer_value(kind,form,value) ∧ sg_fits(kind,value) ∧ gs_value_evidence(value,relocation_checked)
+ then GSCell(value,cf_yes()) else old
+// Reuse recursive aggregate leaf rules. The implementation must additionally
+// clear padding bytes and preserve initialized/null tags through materialization.
+define gs_initialize_image(explicit : SGImage,result : SGImage,kinds : SGKinds,
+ supplied : BitVec64,count : BitVec64,layout : Bool,constants : Bool,pointers : Bool,padding_zero : Bool) : Bool =
+ layout ∧ constants ∧ pointers ∧ padding_zero ∧ sg_initialize(explicit,result,kinds,supplied,count,cf_yes())
+define gs_unset() : GSCell = GSCell(SGUnset,cf_no())
+
+// On fresh private storage, address templates leave the semantic cell unset
+// until relocation. Physical zero-fill does not declare an explicit address null.
+define gs_pointer_template(form : GSInitializer,phase : GSPhase) : GSCell =
+ if phase=GSBuilding ∧ (form=GSImplicitZero ∨ form=GSNullConstant)
+ then GSCell(SGNull,cf_yes()) else GSCell(SGUnset,cf_no())

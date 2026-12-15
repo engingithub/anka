@@ -1,0 +1,23 @@
+import "anka110_static_core.kleis"
+// Frame return never retires static storage. Instance retirement does.
+define gs_return_from_call(i : GSInstance) : GSInstance = i
+define gs_retire(i : GSInstance,authorized : Bool) : GSInstance =
+ if gs_instance_valid(i) ∧ gsi_phase(i)=GSReady ∧ authorized
+ then GSInstance(gsi_identity(i),gsi_generation(i),GSRetiring) else i
+define gs_reclaimed(i : GSInstance,remaining : BitVec64,cleanup_authorized : Bool) : GSInstance =
+ if gsi_phase(i)=GSRetiring ∧ remaining=cf_u(0) ∧ cleanup_authorized
+ then GSInstance(gsi_identity(i),gsi_generation(i),GSRetired) else i
+define gs_restart(i : GSInstance,authorized : Bool) : GSInstance =
+ if gs_instance_valid(i) ∧ gsi_phase(i)=GSRetired ∧ authorized ∧ gsi_generation(i)≠cf_max()
+ then GSInstance(gsi_identity(i),bvadd(gsi_generation(i),cf_u(1)),GSBuilding) else i
+define gs_static_access(o : GSObject,i : GSInstance,p : CPValue,width : BitVec64,
+ requested : BitVec64,current_authority : Bool,authentic : Bool) : Bool =
+ gs_owned(o,i) ∧ gsi_phase(i)=GSReady ∧
+ bvand(requested,bvnot(gs_mutable_rights(o,cf_yes())))=cf_u(0) ∧
+ cp_live(p,gso_object(o),gso_generation(o),gso_extent(o),width,requested,current_authority,authentic)
+// Instance-local stores update only the selected instance's value. 'same' is
+// exact instance+generation identity, not the fact that both load the same image.
+define gs_instance_store(before : BitVec64,new_value : BitVec64,selected : GSInstance,
+ observed : GSInstance,authorized : Bool) : BitVec64 =
+ if selected=observed ∧ gs_instance_valid(selected) ∧ gsi_phase(selected)=GSReady ∧ authorized
+ then new_value else before

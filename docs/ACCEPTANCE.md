@@ -1,5 +1,20 @@
 # Acceptance records
 
+## TC140 static storage/linkage formal packet — 2026-12-15
+
+[Contract and implementation obligations](STATIC_STORAGE.md): eight theory pairs
+passed **301 positive witnesses and 301/301 explicitly disproved hostile
+assertions**. The expanded gate runner passed **73 tests**. The
+[executed log](STATIC_STORAGE_KLEIS.log) and [input identities](STATIC_STORAGE_VERIFICATION.json)
+record the supplied Kleis executable and exact theory/import/script hashes.
+Timeout, unknown, parse/import failure and incomplete evidence remain failures.
+
+This is formal evidence only. No Rust build/test or new compiler, linker, loader
+or guest implementation is included. Nano-derived source cases are prospective
+implementation acceptance, not successful compiler runs. The developer confirmed
+TC139 merged; that confirmation supplies no new full-suite result or commit hash.
+The [third-party dependency policy](THIRD_PARTY_LIBRARIES.md) is also recorded.
+
 ## TC139 accepted scope — final P107 continuation, 2026-12-15
 
 The supplied laptop log records **1 passed, 0 failed in 510.11 s**, watchdog
@@ -11,7 +26,8 @@ also passed. [Acceptance record, source hashes and excerpts](NANO_ADAPTERS_ACCEP
 Both dedicated TC139 guest suites had already passed. The final continuation
 closes the sole failure in the earlier full-library run; it is a separate run,
 not a new complete release-library sweep. The following correction entries
-retain their historical results. No merge is claimed here. Truncation, atomic
+retain their historical results. The developer subsequently confirmed the merge.
+Truncation, atomic
 append and replacement rename remain distinct backend gaps.
 
 ## TC139 P107 continuation: obsolete array rejection — 2026-12-15
