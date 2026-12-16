@@ -1,5 +1,22 @@
 # Acceptance records
 
+## TC140 final implementation acceptance — 2026-12-16
+
+The [final laptop log](STATIC_STORAGE_ACCEPTANCE.log) passes the dedicated
+Stage-3 guest test in **288.34 seconds**, including 21 source cases, four access
+controls and the exact compiler fixed point. CC2_1 and CC2_2 both have 764,936
+code/backing bytes and entry 445,832. Both entry tests pass in 5.09 seconds;
+280 native checks across 21 suites, five linker-memory checks, eight continuation
+checks and 14 watchdog checks also pass.
+
+[Acceptance by run](STATIC_STORAGE_ACCEPTANCE.md) and its
+[machine-readable record](STATIC_STORAGE_ACCEPTANCE.json) retain the earlier
+ABI-2 service pass (3,547.45 seconds), the ordinary suite (2,453 passed, six failed,
+40 ignored), and the eight focused Rust passes that closed all six failures.
+Both dedicated guest paths are now accepted. No new single-run full-suite pass,
+completed nano build or completed Git merge is claimed. This final update changes
+documentation only; the last known TC140 test blocker is cleared.
+
 ## TC140 implementation checkpoint — 2026-12-15
 
 [Implementation and laptop commands](STATIC_STORAGE_RUNTIME.md),
@@ -45,9 +62,9 @@ passes all eight exact Rust tests**, closing those six failures and checking two
 adjacent fixture consumers. Eight continuation tests and 14 watchdog checks also
 pass on the Mac. [Acceptance by run and current identities](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md)
 record 7.35 seconds of focused Rust testing and a 17.448-second incremental build.
-ABI-2 and the ordinary suite were not rerun. The supplied evidence still has no
-separate passing Stage-3 guest summary. Nano remains blocked by target
-dependencies. Counts across overlapping selections must not be added together.
+ABI-2 and the ordinary suite were not rerun in that continuation. The later
+Stage-3 pass is recorded above. Nano remains blocked by target dependencies.
+Counts across overlapping selections must not be added together.
 
 ## TC140 static storage/linkage formal packet — 2026-12-15
 

@@ -7,7 +7,7 @@ Use a small manifest/recipe/patch layout; no package-manager hierarchy is needed
 now. Unsupported ordinary C remains a compiler gap unless a concrete capability
 conflict is established.
 
-**TC140 implementation:** [static storage/linkage](docs/STATIC_STORAGE_RUNTIME.md)
+**TC140 accepted, 2026-12-16:** [static storage/linkage](docs/STATIC_STORAGE_RUNTIME.md)
 now uses existing scoped objects and protected cells for globals and static locals.
 AOM v3 and protected manifest v4 transport immutable initialization plans; actual
 pointer authority is created privately by the loader. Linker code maps after its
@@ -20,7 +20,10 @@ The [correction and cost record](docs/STATIC_STORAGE_REGRESSION_FIX.md) keeps
 this continuation separate from the earlier full sweep and accepted ABI-2 evidence. A future harness
 improvement may reuse an exactly bound producer artifact while retaining fresh
 per-case realms; no cache or compiler optimization is introduced here. The
-301 positive/301 hostile formal witnesses remain unchanged.
+301 positive/301 hostile formal witnesses remain unchanged. The dedicated
+Stage-3 suite now passes in 288.34 seconds with the exact fixed point and expected
+protection faults. [Final acceptance](docs/STATIC_STORAGE_ACCEPTANCE.md) records
+both guest paths and closes the last known test blocker.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
@@ -47,10 +50,11 @@ stdio/metadata/seek bridges and complete nano acceptance remain open.
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](docs/PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original baseline stops at missing Anka `config.h`; the later [target audit](docs/NANO_TARGET_AUDIT_RESULTS.md) supplies a partial diagnostic config and advances all 16 units to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
-and TC137 types/integers are recorded and merged. The TC139 native audit accepts
-35/45 paired compiler probes; all 16 editor units stop at missing `regex.h`.
-Complete real target headers, remaining declaration and pointer-operation gaps, global/static
-storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
+and TC137 types/integers are recorded and merged. TC140 static storage has passed
+both dedicated guest paths; its [native audit](docs/STATIC_STORAGE_NANO_AUDIT.md)
+accepts 39/45 paired compiler probes. All 16 editor units stop at missing `regex.h`.
+Complete real target headers, remaining declaration and pointer-operation gaps,
+callbacks/variadics and runtime/browser-terminal integration. Reuse
 accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
 

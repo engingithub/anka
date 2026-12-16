@@ -1,6 +1,6 @@
 # Anka Project and Anka64 Architectural Principles
 
-**TC140 implementation, 2026-12-15:** [static storage](docs/STATIC_STORAGE_RUNTIME.md)
+**TC140 accepted, 2026-12-16:** [static storage](docs/STATIC_STORAGE_RUNTIME.md)
 adds per-instance identities and private initialized backing, AOM v3 data/internal
 symbols and protected manifest v4. All identities precede pointer relocation;
 self/mutual references are valid. Automatic frames use a separate range above
@@ -11,7 +11,10 @@ checks complete physical/virtual geometry and pins the shared-service RAM
 selection across reservation and execution; its focused Rust checks pass.
 All six ordinary-suite failures in old test fixtures/assertions now pass the
 [focused laptop continuation](docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md),
-along with two adjacent fixture checks. No new full-suite run is claimed. A separate Stage-3 summary is absent from the latest log. The formal
+along with two adjacent fixture checks. The dedicated Stage-3 suite now passes in
+288.34 seconds. [Final acceptance](docs/STATIC_STORAGE_ACCEPTANCE.md) records both
+guest paths and closes the last known test blocker without claiming a new
+single-run full-suite pass. The formal
 packet passed 301/301 positive/hostile checks. No dependency version is changed.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
@@ -37,10 +40,11 @@ stdio/metadata/seek bridges and complete nano acceptance remain open.
 **TC137 acceptance, 2026-12-13:** [implementation and evidence](docs/TYPES_INTEGERS_RUNTIME.md) carry four source ceilings through construction, loading, custody and publication. Request profile 3 is 1152 bytes; ATY1 version 2 preserves integer identity and per-level qualifiers. Checked arithmetic instructions preserve architectural state on faults. Native and dedicated guest checks passed; all six failures from the completed library sweep now pass focused reruns. TC137 is merged into `main`, verified at `e7de939ef085e3f3a5a2b82ffddf8baebc55ba7f`.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
-and TC137 types/integers are recorded and merged. The TC139 native audit accepts
-35/45 paired compiler probes; all 16 editor units stop at missing `regex.h`.
-Complete real target headers, remaining declaration and pointer-operation gaps, global/static
-storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
+and TC137 types/integers are recorded and merged. TC140 static storage has passed
+both dedicated guest paths; its [native audit](docs/STATIC_STORAGE_NANO_AUDIT.md)
+accepts 39/45 paired compiler probes. All 16 editor units stop at missing `regex.h`.
+Complete real target headers, remaining declaration and pointer-operation gaps,
+callbacks/variadics and runtime/browser-terminal integration. Reuse
 accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
 

@@ -1,11 +1,12 @@
 # Anka64 userspace source tree
 
-**TC140 implementation, 2026-12-15:** [globals and static storage](../docs/STATIC_STORAGE_RUNTIME.md)
+**TC140 accepted, 2026-12-16:** [globals and static storage](../docs/STATIC_STORAGE_RUNTIME.md)
 now have compiler/linker/loader support and passing native diagnostics. Per-instance
 objects persist across calls and retire with the instance. The exact fixed point
 and ABI-2 service suite pass. All six ordinary-suite failures now pass the
 [eight focused checks](../docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md);
-a separate passing Stage-3 summary is not in the supplied evidence. Broad modernization still waits for
+the dedicated Stage-3 suite also passes in 288.34 seconds.
+[Final acceptance](../docs/STATIC_STORAGE_ACCEPTANCE.md) records both guest paths. Broad modernization still waits for
 the shared capability/ABI checkpoint; bootstrap sources keep their required form.
 [Third-party libraries](../docs/THIRD_PARTY_LIBRARIES.md) retain exact upstream
 versions and separate Anka port revisions.

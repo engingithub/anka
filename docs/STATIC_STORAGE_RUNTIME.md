@@ -1,21 +1,24 @@
 # TC140 globals, static storage and linkage implementation
 
-Implementation checkpoint: 2026-12-15. Both compiler sources, the guest linker,
+Implementation accepted: 2026-12-16. [Consolidated evidence](STATIC_STORAGE_ACCEPTANCE.md). Both compiler sources, the guest linker,
 Rust validators, publication/capture consumers and protected loading paths are
-updated. Native diagnostics pass. The latest laptop log confirms the memory
+updated. Native diagnostics pass. The earlier laptop log confirms the memory
 correction, exact compiler fixed point and **ABI-2 service suite: one passed in
 3,547.45 seconds**. The ordinary library sweep then reports **2,453 passed,
 six failed, 40 ignored** in 2,339.93 seconds.
 
 The [regression correction and timing record](STATIC_STORAGE_REGRESSION_FIX.md)
 repairs test-only module geometry, role expectations, mutable-control assertions
-and the old code-address ceiling. Run `--regression-fixes-only` first, or
-`--resume-regressions` to follow those checks with the ordinary suite. Both skip
-the already-passed ABI-2 run. **The latest laptop continuation passes all eight
+and the old code-address ceiling. The focused selector `--regression-fixes-only`
+ran successfully; `--resume-regressions` remains available for an optional ordinary
+suite rerun. Both skip the already-passed ABI-2 run. **The laptop continuation passes all eight
 exact Rust checks**, closing the six failures and checking two adjacent fixture
 consumers. [Acceptance by run](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md) records
-this separately from the prior ordinary suite and ABI-2. A separate passing
-Stage-3 guest summary remains absent from the supplied evidence.
+this separately from the prior ordinary suite and ABI-2. **The final Stage-3
+selection passes in 288.34 seconds**, after 280 native checks and two entry tests.
+It covers all 21 source cases and four access controls, with the exact fixed point
+preserved. Both dedicated guest paths are accepted; no further test rerun is
+required for this documentation-only update.
 
 The unchanged [formal contract](STATIC_STORAGE.md) has the previously reported
 301 positive witnesses, 301 explicit hostile disproofs and 73 gate checks. Those

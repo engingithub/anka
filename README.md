@@ -1,6 +1,6 @@
 # Anka64
 
-**TC140 implementation, 2026-12-15:** globals, static locals, internal/external
+**TC140 accepted, 2026-12-16:** globals, static locals, internal/external
 linkage and protected data initialization are implemented across both C compilers,
 AOM, guest linking, validation and instance loading. **The laptop ABI-2 service
 suite and exact compiler fixed point pass.** ABI-2 took 3,547.45 seconds because
@@ -10,8 +10,10 @@ ordinary suite recorded **2,453 passed, six failed, 40 ignored** in 2,339.93 sec
 repair obsolete test fixtures/assertions; production code is unchanged by this
 correction. **All eight focused Rust checks now pass on the laptop**, closing
 all six previous failures. [Acceptance by run](docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md)
-records 7.35 seconds of focused Rust testing. The full suite and ABI-2 were not
-rerun; a separate passing Stage-3 guest summary remains absent from the evidence.
+records 7.35 seconds of focused Rust testing. **The dedicated Stage-3 suite now
+passes in 288.34 seconds**, including its exact fixed point and protection controls.
+[Final acceptance](docs/STATIC_STORAGE_ACCEPTANCE.md) closes the last known test
+blocker. The earlier full-suite result and focused reruns remain separate evidence.
 [Scope and evidence](docs/STATIC_STORAGE_RUNTIME.md) keep those results distinct
 from the previously passed 301 positive/301 hostile Kleis witnesses.
 [Third-party libraries](docs/THIRD_PARTY_LIBRARIES.md) retain upstream versions
@@ -50,10 +52,11 @@ guest gates; remaining declaration forms are recorded in the runtime evidence.
 Production configuration and full nano compilation remain blocked.
 
 **Next milestone: [upstream nano 9.3](docs/NANO_MILESTONE_ROADMAP.md).** The pinned source baseline, partial target configuration, PP136 preprocessing
-and TC137 types/integers are recorded and merged. The TC139 audit accepts
-35/45 paired compiler probes; all 16 editor units stop at missing `regex.h`.
-Complete real target headers, remaining declaration and pointer-operation gaps, global/static
-storage, callbacks/variadics and runtime/browser-terminal integration. Reuse
+and TC137 types/integers are recorded and merged. TC140 static storage has passed
+both dedicated guest paths; its [native audit](docs/STATIC_STORAGE_NANO_AUDIT.md)
+accepts 39/45 paired compiler probes. All 16 editor units stop at missing `regex.h`.
+Complete real target headers, remaining declaration and pointer-operation gaps,
+callbacks/variadics and runtime/browser-terminal integration. Reuse
 accepted structures and file saving; completion requires guest-built interactive
 open/edit/save/close/reopen. LLVM follows working nano.
 

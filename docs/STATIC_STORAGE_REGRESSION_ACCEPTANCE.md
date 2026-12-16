@@ -29,16 +29,9 @@ deliberate placement exhaustion, and the selected compiler output ceiling.
 The full error collection and exact-test count checks ran successfully.
 
 No further code change or ABI-2 repeat is required for these six failures.
-A separate passing `tc140_static_storage_stage3_guest` summary is still absent
-from the supplied evidence. The earlier captured Stage-3 attempt failed at the
-root return before the entry correction; ordinary entry checks and ABI-2 success
-do not substitute for that dedicated guest compilation suite. Retain its log if
-it has already run successfully. Otherwise the existing selector is:
-
-```sh
-bash scripts/check-anka110-static-storage-runtime.sh --stage3-only
-```
-
-That selector performs native preflight and the focused entry checks before
-Stage-3; it does not run ABI-2 or the full ordinary suite. No new full-suite,
-Stage-3, nano-build or merge acceptance is claimed by this documentation update.
+The later dedicated `tc140_static_storage_stage3_guest` run passes in 288.34
+seconds, including the exact fixed point and all 25 cases/controls.
+[Final acceptance](STATIC_STORAGE_ACCEPTANCE.md) records that result separately
+and closes the last known test blocker. The JSON and log attached to this focused
+checkpoint retain their original scope; the final record supplies the later
+Stage-3 evidence. No new single-run full-suite pass or Git merge is claimed here.

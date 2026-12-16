@@ -12,9 +12,10 @@ has passed 301 positive/301 hostile Kleis witnesses and 73 gate-runner checks;
 has passing native diagnostics, exact fixed point and ABI-2 service acceptance.
 The earlier ordinary suite reported 2,453 passes, six failures and 40 ignored
 tests. All six failures now pass the [eight focused checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
-ABI-2 and the full sweep were not repeated. The supplied evidence still lacks
-a separate passing Stage-3 guest summary; preserve it if already available,
-otherwise use the existing `--stage3-only` selector.
+ABI-2 and the full sweep were not repeated. The dedicated Stage-3 suite now passes
+in 288.34 seconds; [final acceptance](STATIC_STORAGE_ACCEPTANCE.md) records both
+guest paths. TC140 is ready for commit/PR/merge without another test rerun for
+this documentation-only update.
 The [third-party library plan](THIRD_PARTY_LIBRARIES.md) records version pinning,
 Anka port revisions and AnkaCC builds of the full selected dependency closure.
 
@@ -31,7 +32,7 @@ complete editor units now stop at missing `regex.h`, after the real partial
 `dirent.h`. TC139 arrays/public records and protected path/directory streams
 passed both guest suites; its corrected P107 passed separately in 510.11 s.
 [Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md) preserves the evidence without
-claiming a new full-library sweep. Continue target dependencies and complete the TC140 laptop acceptance. Truncation, atomic append and replacement rename
+claiming a new full-library sweep. Merge the accepted TC140 work and continue the pinned target dependencies. Truncation, atomic append and replacement rename
 remain separate backend gaps; the full nano build is still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric

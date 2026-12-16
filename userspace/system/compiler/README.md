@@ -1,6 +1,6 @@
 # Anka64 guest toolchain
 
-**TC140 implementation, 2026-12-15:** [static storage/linkage](../../../docs/STATIC_STORAGE_RUNTIME.md)
+**TC140 accepted, 2026-12-16:** [static storage/linkage](../../../docs/STATIC_STORAGE_RUNTIME.md)
 adds file-scope objects, static locals/functions, extern resolution, tentative
 completion and protected initialization. AOM v3/manifest v4, guest linking and
 both loaders are updated together. The laptop confirms the exact fixed point
@@ -9,7 +9,8 @@ make RAM, placement, virtual space and stack configurable; their focused Rust
 checks pass. The producer has 32 MiB RAM and 24 MiB placement. The ordinary suite
 reported six failures from stale test assumptions. All six now pass the
 [eight focused checks](../../../docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
-A separate passing Stage-3 summary remains absent from the supplied evidence. The [dependency plan](../../../docs/THIRD_PARTY_LIBRARIES.md)
+The dedicated Stage-3 suite also passes in 288.34 seconds.
+[Final acceptance](../../../docs/STATIC_STORAGE_ACCEPTANCE.md) records both guest paths. The [dependency plan](../../../docs/THIRD_PARTY_LIBRARIES.md)
 continues to require AnkaCC-built target libraries with pinned provenance.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower

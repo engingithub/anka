@@ -1,6 +1,6 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current step: TC140 implementation acceptance, 2026-12-15
+## Current step: TC140 accepted; target dependencies next, 2026-12-16
 
 [TC140](STATIC_STORAGE_RUNTIME.md) implements global/static objects, linkage,
 constant initialization and protected per-instance lifetime across both compilers,
@@ -8,8 +8,9 @@ AOM, guest linking, capture, publication and execution admission. The native
 regression sweep, exact compiler fixed point and ABI-2 service suite pass. The
 six failures from the ordinary library now pass the [eight focused checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
 Keep that continuation distinct from the earlier full sweep. Preserve the
-successful ABI-2 evidence; do not rerun it for these test-only changes. A separate
-passing Stage-3 guest summary remains absent from the supplied evidence.
+successful ABI-2 evidence; do not rerun it for these test-only changes. The
+Stage-3 suite now passes in 288.34 seconds. [Final acceptance](STATIC_STORAGE_ACCEPTANCE.md)
+closes the last known test blocker; TC140 is ready for its commit/PR/merge.
 Formal verification remains 301 positive/301 hostile witnesses and 73 gate checks.
 
 The refreshed [native audit](STATIC_STORAGE_NANO_AUDIT.md) measures the new
@@ -119,11 +120,11 @@ reason and retain the complete target rather than silently reducing its scope.
 | 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the browser/HTTP terminal and its selected curses interface. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
 
 The configured baseline, PP136 and the delivered TC137 scope have acceptance
-evidence. The remaining source-derived declaration/header blockers are current work.
-**Globals/static storage is the next major protected-storage feature.** Its
-[TC140 contract](STATIC_STORAGE.md) is verified; implementation proceeds alongside
-the dependency/header inventory. Complete nano translation
-units still require their preprocessing and declaration dependencies.
+evidence. TC138 control flow, TC139 arrays/adapters and now
+[TC140 globals/static storage](STATIC_STORAGE_ACCEPTANCE.md) have dedicated guest
+acceptance. Continue the pinned target dependency/header inventory and measured
+remaining C/runtime gaps. Complete nano translation units still stop at the
+missing `regex.h` dependency in the current native audit.
 
 ## Build manifest and blocker ledger
 

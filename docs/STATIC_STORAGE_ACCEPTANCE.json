@@ -1,0 +1,241 @@
+{
+  "task": "TC140",
+  "date": "2026-12-16",
+  "status": "scoped implementation acceptance complete; last known test blocker cleared",
+  "merge_recommendation": "ready for commit, push and PR merge subject to normal repository checks",
+  "git_merge_performed": false,
+  "latest_supplied_source_archive": {
+    "name": "Archive(20261216-065809).zip",
+    "sha256": "04fb3eabd3a45e391eaaa1d124df205858ce29eede90548e751090d938a713c6"
+  },
+  "latest_supplied_log_archive": {
+    "name": "aanka110-static-storage-runtime.txt.zip",
+    "sha256": "f25b0a12da9b648657bab99ffa90816bc2524fc3e3e28a7ae6dca7813b5178db"
+  },
+  "preserved_log": {
+    "path": "docs/STATIC_STORAGE_ACCEPTANCE.log",
+    "sha256": "17a8180ef9f367b91ac5e8ad52e740044837bea19b3fd7c674def9372c431010",
+    "bytes": 269984,
+    "normalization": "Trailing line whitespace removed from three lines; all other transcript bytes retained."
+  },
+  "source_binding": "Latest inspected source archive and developer-supplied laptop log; no commit ID or embedded source digest is inferred from the log.",
+  "native_suites": [
+    {
+      "name": "static_storage",
+      "passed": 11,
+      "seconds": 1.931
+    },
+    {
+      "name": "compiler_output_retry",
+      "passed": 6,
+      "seconds": 1.224
+    },
+    {
+      "name": "nano_adapters",
+      "passed": 7,
+      "seconds": 1.063
+    },
+    {
+      "name": "nano_target",
+      "passed": 6,
+      "seconds": 0.384
+    },
+    {
+      "name": "nano_baseline",
+      "passed": 7,
+      "seconds": 0.836
+    },
+    {
+      "name": "compiler_foundations",
+      "passed": 73,
+      "seconds": 1.316
+    },
+    {
+      "name": "bootstrap_source",
+      "passed": 6,
+      "seconds": 0.138
+    },
+    {
+      "name": "compiler_output_bounds",
+      "passed": 8,
+      "seconds": 0.61
+    },
+    {
+      "name": "structures_compiler",
+      "passed": 11,
+      "seconds": 0.83
+    },
+    {
+      "name": "strings_compiler",
+      "passed": 9,
+      "seconds": 0.733
+    },
+    {
+      "name": "subscript",
+      "passed": 15,
+      "seconds": 0.967
+    },
+    {
+      "name": "types",
+      "passed": 14,
+      "seconds": 1.112
+    },
+    {
+      "name": "control_flow",
+      "passed": 9,
+      "seconds": 1.675
+    },
+    {
+      "name": "main_entry",
+      "passed": 11,
+      "seconds": 0.442
+    },
+    {
+      "name": "short_circuit",
+      "passed": 12,
+      "seconds": 0.283
+    },
+    {
+      "name": "division_remainder",
+      "passed": 13,
+      "seconds": 0.645
+    },
+    {
+      "name": "unary_minus",
+      "passed": 11,
+      "seconds": 0.992
+    },
+    {
+      "name": "comparisons",
+      "passed": 12,
+      "seconds": 0.592
+    },
+    {
+      "name": "compiler_comments",
+      "passed": 15,
+      "seconds": 0.518
+    },
+    {
+      "name": "preprocessing",
+      "passed": 21,
+      "seconds": 0.469
+    },
+    {
+      "name": "compiler_registry",
+      "passed": 3,
+      "seconds": 1.637
+    }
+  ],
+  "native_tests": 280,
+  "linker_memory_python_tests": 5,
+  "continuation_python_tests": 8,
+  "watchdog_python_tests": 14,
+  "native_preflight": "passed",
+  "rust_build": {
+    "command": "cargo test --release --lib --no-run",
+    "exit": 0,
+    "watchdog_seconds": 0.168
+  },
+  "entry": {
+    "selector": "tc140_entry_",
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 2497,
+    "rust_seconds": 5.09,
+    "watchdog_seconds": 5.134
+  },
+  "stage3": {
+    "selector": "tc140_static_storage_stage3_guest",
+    "explicitly_selected_ignored_test": true,
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 2498,
+    "rust_seconds": 288.34,
+    "watchdog_seconds": 288.383,
+    "source_cases": 21,
+    "access_controls": 4,
+    "cases": [
+      "scalar_null_zero: compile/link/run",
+      "external_shared_definition: compile/link/run",
+      "volatile_external: compile/link/run",
+      "static_local_repeated_calls: compile/link/run",
+      "static_local_address_outlives_frame: compile/link/run",
+      "internal_data_and_function_names: compile/link/run",
+      "private_static_lexical_scopes: compile/link/run",
+      "tentative_within_one_unit: compile/link/run",
+      "tentative_then_explicit_definition: compile/link/run",
+      "external_tentative_incomplete_array: compile/link/run",
+      "internal_tentative_incomplete_array: compile/link/run",
+      "duplicate_external_definition: compile/link/run",
+      "unresolved_external_use: compile/link/run",
+      "unused_external_declaration: compile/link/run",
+      "incompatible_external_type: compile/link/run",
+      "constant_record_string_table: compile/link/run",
+      "aggregate_omitted_fields: compile/link/run",
+      "forward_data_address: compile/link/run",
+      "self_reference: compile/link/run",
+      "mutual_references: compile/link/run",
+      "dynamic_static_initializer: compile/link/run",
+      "literal read is admitted",
+      "one-past pointer may return in bounds",
+      "literal backing remains read-only",
+      "one-past static pointer cannot be dereferenced"
+    ]
+  },
+  "fixed_point": {
+    "accepted": true,
+    "cc2_0_code_bytes": 525248,
+    "cc2_1_code_and_backing_bytes": 764936,
+    "cc2_2_code_and_backing_bytes": 764936,
+    "entry": 445832
+  },
+  "prior_abi2": {
+    "selector": "tc140_static_storage_real_service",
+    "passed": 1,
+    "failed": 0,
+    "rust_seconds": 3547.45,
+    "rerun_in_latest_selection": false
+  },
+  "prior_ordinary_library": {
+    "passed": 2453,
+    "failed": 6,
+    "ignored": 40,
+    "rust_seconds": 2339.93,
+    "single_run_result": "FAILED; all six failures subsequently closed by focused reruns"
+  },
+  "focused_regressions": {
+    "record": "docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.json",
+    "passed": 8,
+    "prior_failures_closed": 6,
+    "rust_seconds": 7.35,
+    "closed_tests": [
+      "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_keeps_admission_roles_separate",
+      "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_runner_rejects_modified_request_controls",
+      "anka64::compiler_adapter::tests::failed_attempts_preserve_prior_artifact_and_receipt",
+      "anka64::compiler_adapter::tests::publication_allocation_failure_and_epoch_exhaustion_are_atomic",
+      "anka64::compiler_adapter::tests::publication_binds_exact_source_profile_and_fresh_read_only_object",
+      "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_capacity_rejection_never_patches_unemitted_slots"
+    ]
+  },
+  "formal": {
+    "positive": 301,
+    "explicit_hostile_disproofs": 301,
+    "gate_checks": 73,
+    "rerun_in_latest_selection": false
+  },
+  "full_suite_rerun_after_correction": false,
+  "final_update": "documentation only; no production source, tests or configuration changed",
+  "rust_executed_by": "developer on macOS; not by the documentation assistant",
+  "nano_native_audit": {
+    "accepted_paired_probes": 39,
+    "total": 45,
+    "full_translation_units_blocked": 16,
+    "first_blocker": "regex.h"
+  },
+  "uploaded_transcript": {
+    "sha256": "20d0f0a1251a0dfb20debc58f2b2f070aeca3c005769694f01e153ff9dd5a981",
+    "bytes": 269987
+  }
+}

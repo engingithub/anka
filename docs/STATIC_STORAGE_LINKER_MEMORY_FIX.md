@@ -116,5 +116,6 @@ acceptance passes in 3,547.45 seconds. The ordinary suite has 2,453 passes,
 six failures and 40 ignored tests. The [next correction](STATIC_STORAGE_REGRESSION_FIX.md)
 addresses those six stale fixture/assertion failures and skips another ABI-2 run.
 [All eight focused laptop checks now pass](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md),
-closing all six failures. The supplied evidence still lacks a separate passing
-Stage-3 guest acceptance summary.
+closing all six failures. The later [final acceptance](STATIC_STORAGE_ACCEPTANCE.md)
+also records the dedicated Stage-3 pass in 288.34 seconds. Both guest paths are
+accepted; the earlier full-suite and focused rerun results remain distinct.

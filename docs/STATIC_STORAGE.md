@@ -4,7 +4,8 @@
 acceptance](STATIC_STORAGE_RUNTIME.md) are supplied. Native diagnostics, the
 exact fixed point and ABI-2 service suite pass. All six ordinary-suite failures
 now pass the [eight focused laptop checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
-A separate passing Stage-3 summary is absent from the supplied evidence. The formal packet below
+The dedicated Stage-3 suite now passes in 288.34 seconds;
+[final acceptance](STATIC_STORAGE_ACCEPTANCE.md) records both guest paths. The formal packet below
 and its executed evidence are unchanged.
 
 **Formal checkpoint, 2026-12-15.** The developer confirmed TC139 merged. The inspected
