@@ -4,9 +4,9 @@
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
-## Current checkpoint, updated 2026-12-15
+## Current checkpoint, updated 2026-12-16
 
-TC139 is merged by developer confirmation. [TC140 static storage/linkage](STATIC_STORAGE.md)
+TC139 and TC140 are merged by developer confirmation. [TC140 static storage/linkage](STATIC_STORAGE.md)
 has passed 301 positive/301 hostile Kleis witnesses and 73 gate-runner checks;
 [implementation across both compiler and loader paths](STATIC_STORAGE_RUNTIME.md)
 has passing native diagnostics, exact fixed point and ABI-2 service acceptance.
@@ -14,8 +14,8 @@ The earlier ordinary suite reported 2,453 passes, six failures and 40 ignored
 tests. All six failures now pass the [eight focused checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
 ABI-2 and the full sweep were not repeated. The dedicated Stage-3 suite now passes
 in 288.34 seconds; [final acceptance](STATIC_STORAGE_ACCEPTANCE.md) records both
-guest paths. TC140 is ready for commit/PR/merge without another test rerun for
-this documentation-only update.
+guest paths. The developer confirmed the TC140 merge on 2026-12-16. No new test
+run is implied by this documentation update.
 The [third-party library plan](THIRD_PARTY_LIBRARIES.md) records version pinning,
 Anka port revisions and AnkaCC builds of the full selected dependency closure.
 
@@ -27,12 +27,12 @@ guests passed; its six full-sweep failures passed separate focused reruns.
 This is not a claim of a new single-run full-suite pass.
 
 The pinned nano baseline and partial target configuration are present. The
-[TC139 audit](NANO_ADAPTER_TARGET_AUDIT.md) accepts 35/45 paired probes; all 16
-complete editor units now stop at missing `regex.h`, after the real partial
+[TC140 audit](STATIC_STORAGE_NANO_AUDIT.md) accepts 39/45 paired probes; all 16
+complete editor units still stop at missing `regex.h`, after the real partial
 `dirent.h`. TC139 arrays/public records and protected path/directory streams
 passed both guest suites; its corrected P107 passed separately in 510.11 s.
 [Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md) preserves the evidence without
-claiming a new full-library sweep. Merge the accepted TC140 work and continue the pinned target dependencies. Truncation, atomic append and replacement rename
+claiming a new full-library sweep. Continue the pinned target dependencies after the accepted TC140 merge. Truncation, atomic append and replacement rename
 remain separate backend gaps; the full nano build is still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric
@@ -44,6 +44,14 @@ the integration questions without selecting a target ABI or starting a backend.
 starts with clock-level Kleis contracts and a small fabric prototype before a
 native core. It preserves the existing hardware deferral; this documentation
 does not start RTL implementation or change the active nano priority.
+
+**Host acceleration discussion, 2026-12-16:** [the JIT/QEMU plan](HOST_EXECUTION_ACCELERATION.md)
+records the comparison and corrections to the supplied ARM64 sketch. Investigate
+25 repeated producer builds and refresh profiling first. An integrated Rust JIT
+is a provisional option, not an implemented engine or promised speedup. Preserve
+the Rust reference, Kleis obligations, exact fixed-point output and fresh authority;
+keep host durations distinct from RTL timing. This work may help pre-nano test
+throughput while guest compiler optimization and LLVM remain post-nano.
 
 ## Historical TC138 checkpoint: superseded by TC139 and TC140 above
 

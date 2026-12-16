@@ -1,9 +1,10 @@
 # TC140 final implementation acceptance — 2026-12-16
 
 TC140 globals, static storage and linkage have passed both dedicated guest paths.
-The developer's final Stage-3 run clears the last known test blocker. The work is
-ready for commit, push and PR merge, subject to normal repository checks.
-This record does not claim that the Git merge has already occurred.
+The developer's final Stage-3 run cleared the last known test blocker.
+**Merge follow-up, 2026-12-16:** the developer confirmed TC140 merged into `main`.
+This confirmation adds no new test run or inferred commit identifier; the
+machine-readable acceptance record retains its original pre-merge scope.
 
 The [complete latest laptop log](STATIC_STORAGE_ACCEPTANCE.log) and
 [machine-readable evidence](STATIC_STORAGE_ACCEPTANCE.json) preserve the result.

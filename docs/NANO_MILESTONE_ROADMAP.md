@@ -10,7 +10,8 @@ six failures from the ordinary library now pass the [eight focused checks](STATI
 Keep that continuation distinct from the earlier full sweep. Preserve the
 successful ABI-2 evidence; do not rerun it for these test-only changes. The
 Stage-3 suite now passes in 288.34 seconds. [Final acceptance](STATIC_STORAGE_ACCEPTANCE.md)
-closes the last known test blocker; TC140 is ready for its commit/PR/merge.
+closes the last known test blocker. The developer confirmed TC140 merged into
+`main` on 2026-12-16; no new test run is implied by that confirmation.
 Formal verification remains 301 positive/301 hostile witnesses and 73 gate checks.
 
 The refreshed [native audit](STATIC_STORAGE_NANO_AUDIT.md) measures the new
@@ -19,6 +20,13 @@ Continue the [dependency plan](THIRD_PARTY_LIBRARIES.md): pin upstream versions,
 keep Anka port revisions distinct and build all selected target libraries with
 AnkaCC. Callbacks, argument/variadic transport, pointer operations and the remaining
 real target services are subsequent blockers. No complete nano build is claimed.
+
+**Host execution planning:** [harness reuse and JIT/QEMU evaluation](HOST_EXECUTION_ACCELERATION.md)
+may proceed before nano to improve development throughput. Measure redundant
+producer construction first; retain fresh per-case authority and the Rust
+reference. Host translation must preserve exact guest artifacts, architectural
+behavior and selected accounting. Native compiler optimization, LLVM and RTL
+hardware work retain their existing sequencing; no JIT is implemented here.
 
 ## TC139 accepted scope and next work, 2026-12-15
 
@@ -99,8 +107,8 @@ integer semantics and configurable source admission, and TC138 control flow and
 expressions. TC135 already
 supports local/nested structures, fixed arrays of structures or pointers, typed
 copying, protected member views, nested/designated initialization, and
-structure/array `sizeof`. General static storage, callbacks and variadic transport
-remain open. [Exact structures scope](STRUCTURES_RUNTIME.md) and
+structure/array `sizeof`. TC140 now supplies accepted general static storage
+and linkage; callbacks and variadic transport remain open. [Exact structures scope](STRUCTURES_RUNTIME.md) and
 [final integration acceptance](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance)
 remain authoritative over older gap lists.
 
@@ -263,6 +271,11 @@ or working nano. New and already-changing programs may use new capabilities
 earlier; bootstrap and primitive regression sources retain the forms they need.
 
 ## Post-nano native optimization cycles
+
+[Host execution acceleration](HOST_EXECUTION_ACCELERATION.md) is a separate
+possible pre-nano activity: it executes the same Anka64 program faster on the
+host. It does not change the guest compiler's emitted code or provide FPGA
+cycle measurements.
 
 After nano acceptance, introduce a structured instruction representation before
 AOM serialization, then measured peephole/copy elimination and register allocation.

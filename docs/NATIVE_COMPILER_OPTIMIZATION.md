@@ -6,6 +6,15 @@ guest build and interactive protected open/edit/save/close/reopen. Then improve
 the native compiler in measured performance cycles. This work can proceed
 independently of [LLVM](LLVM_FUTURE_WORK.md); it does not require an LLVM backend.
 
+## Host acceleration is a separate activity
+
+The [host execution evaluation](HOST_EXECUTION_ACCELERATION.md), recorded
+2026-12-16, may precede nano. Reusing an exactly identified producer artifact or
+executing Anka64 through a verified ARM64 translator changes test setup or host
+execution. It must preserve guest code, authority, accounting and fixed-point
+artifacts. This is distinct from optimizing what AnkaCC emits, which remains
+post-nano work under this document's per-mode acceptance rules.
+
 ## Placement in the compiler
 
 The current Stage-3 and ABI-2 compilers emit encoded instructions directly.

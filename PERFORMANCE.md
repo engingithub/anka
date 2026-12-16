@@ -1,5 +1,20 @@
 # Anka64 laptop performance baseline
 
+## Host acceleration evaluation before nano, 2026-12-16
+
+The [host execution plan](docs/HOST_EXECUTION_ACCELERATION.md) separates test
+setup reuse, a possible Anka64-to-ARM64 JIT, a QEMU target, native compiler
+optimization and RTL measurements. Investigate the measured repeated producer
+construction first, preserving fresh instance authority and accounting. Then
+refresh profiling before selecting a translator or claiming a speedup.
+
+A small translator integrated with the existing Rust machine is the provisional
+preference for faster acceptance runs; QEMU remains an alternative for a portable
+emulator. Keep Rust as the reference, formalize equivalence before trusted
+lowering, and retain exact compiler artifacts/fixed points. This evaluation can
+precede nano without moving guest-code optimization or LLVM ahead of their
+recorded milestones. No JIT or artifact cache is implemented here.
+
 ## Future native compiler optimization after nano
 
 The [post-nano optimization plan](docs/NATIVE_COMPILER_OPTIMIZATION.md) introduces
@@ -23,6 +38,10 @@ work should inspect existing producer-construction boundaries for reuse of the
 same immutable artifact bound to exact source, tools, policy and lineage. Keep
 fresh realms, placement, authority, cleanup and isolation checks for each case.
 This is a proposed harness improvement, not an implemented cache or optimizer.
+The six failures subsequently passed focused reruns and the dedicated Stage-3
+suite passed separately; [final TC140 acceptance](docs/STATIC_STORAGE_ACCEPTANCE.md)
+keeps those runs distinct from the earlier ordinary sweep. The developer has
+confirmed TC140 merged into `main`.
 
 ## TC134 Stage-3 diagnostic finding
 

@@ -24,6 +24,15 @@ also begins after nano. It covers a pre-AOM instruction representation, guarded
 peepholes, register allocation and deterministic fixed-point acceptance. It does
 not depend on LLVM and does not select an LLVM target design.
 
+## Host JIT/QEMU evaluation is separate
+
+The [host execution plan](HOST_EXECUTION_ACCELERATION.md), recorded 2026-12-16,
+considers faster execution of existing Anka64 binaries and removal of repeated
+test setup. It can be evaluated before nano without starting an LLVM target or
+moving guest-code optimization forward. A host code-generation dependency, if
+selected, would not itself implement the deferred Anka LLVM backend. Keep the
+native guest compiler, exact artifacts and architectural checks in the path.
+
 ## What working nano means
 
 Use the [nano milestone sequence and exit criteria](NANO_MILESTONE_ROADMAP.md)

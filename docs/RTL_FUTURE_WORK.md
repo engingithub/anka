@@ -13,6 +13,20 @@ regions, non-bypass, timing/cache obligations and the deferred hardware scope.
 Native RTL means an Anka64 core executes instructions in FPGA logic. Running
 the Rust emulator on an auxiliary ARM processor is a different deployment.
 
+## Relationship to host execution acceleration
+
+The [JIT/QEMU evaluation](HOST_EXECUTION_ACCELERATION.md), recorded 2026-12-16,
+can improve development throughput while preserving the original Anka64 images.
+Retain the Rust interpreter and existing Kleis contracts as reference evidence.
+A host translator is another implementation to validate; its elapsed time and
+host instruction count do not establish FPGA cycles, contention, area or power.
+
+Use matching architectural observations and ordered external events across
+interpreter, translator and RTL. Exercise outstanding fabric transaction stages
+when testing hardware interleavings; block-level functional agreement alone is
+insufficient. Hardware timing and timing-channel obligations remain separate.
+No RTL work or translator implementation starts through this documentation.
+
 ## Starting approach
 
 Use synthesizable SystemVerilog, a serialized multi-cycle controller, small

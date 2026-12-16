@@ -1,5 +1,19 @@
 # Design Notes
 
+**Host execution discussion, 2026-12-16:** TC140 is merged by developer
+confirmation. Investigate redundant test setup before selecting a JIT: the
+accepted ABI-2 run rebuilt the same protected producer 25 times. Any reuse must
+bind exact artifact/tool/policy identity and preserve fresh per-case authority,
+instance state, accounting and cleanup, with cold-construction tests retained.
+
+The [host acceleration plan](docs/HOST_EXECUTION_ACCELERATION.md) provisionally
+prefers a small translator within the Rust machine for immediate test throughput;
+QEMU offers a broader emulator foundation. Neither is implemented or benchmarked.
+Retain Rust as the reference, establish Kleis equivalence before trusted lowering,
+and preserve guest faults, metadata, accounting and exact fixed-point artifacts.
+Host execution time is separate from future RTL/FPGA timing. Native AnkaCC
+peepholes/register allocation and the LLVM backend remain post-nano work.
+
 **Decisions, 2026-12-15:** the [third-party library plan](docs/THIRD_PARTY_LIBRARIES.md)
 keeps exact upstream versions and pristine archives separate from ordered Anka
 patches and port revisions. All selected target dependencies compile with AnkaCC.
