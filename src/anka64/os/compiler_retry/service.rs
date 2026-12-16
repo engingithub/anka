@@ -49,6 +49,19 @@ impl RebuildService {
         let trace=trace.with_test_override()?;
         Self::new_with_resources(lineage, authority, registry, trace)
     }
+    /// Reuse only immutable producer bytes; all realm custody is freshly built.
+    pub(crate) fn new_with_prepared_producer(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+        authority:&DeveloperExecutionAuthority,producer:&compiler_adapter::producer::PreparedProducer<'_>)
+        ->Result<Self,String> {
+        let registry=CompilerRegistryConfig::service();
+        #[cfg(test)]
+        let registry=registry.with_test_overrides("ANKA_SERVICE_REGISTRY")?;
+        let trace=CompilerTraceConfig::default();
+        #[cfg(test)]
+        let trace=trace.with_test_override()?;
+        let storage=CompilerStorageProfile::default().with_global(registry.limits().global_bytes)?;
+        Self::new_with_profiles(lineage,authority,registry,trace,storage,Some(producer))
+    }
     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
         authority: &DeveloperExecutionAuthority, registry: CompilerRegistryConfig) -> Result<Self, String> {
         Self::new_with_resources(lineage,authority,registry,CompilerTraceConfig::default())
@@ -57,17 +70,20 @@ impl RebuildService {
         authority:&DeveloperExecutionAuthority,registry:CompilerRegistryConfig,trace:CompilerTraceConfig)
         ->Result<Self,String> {
         let storage=CompilerStorageProfile::default().with_global(registry.limits().global_bytes)?;
-        Self::new_with_profiles(lineage,authority,registry,trace,storage)
+        Self::new_with_profiles(lineage,authority,registry,trace,storage,None)
     }
     pub(crate) fn new_with_storage(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority,storage:CompilerStorageProfile)->Result<Self,String> {
         let base=CompilerRegistryConfig::service().limits();
         let registry=CompilerRegistryConfig::new(base.slots,base.scopes,storage.global_bytes())?;
-        Self::new_with_profiles(lineage,authority,registry,CompilerTraceConfig::default(),storage)
+        Self::new_with_profiles(lineage,authority,registry,CompilerTraceConfig::default(),storage,None)
     }
     fn new_with_profiles(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority,registry:CompilerRegistryConfig,trace:CompilerTraceConfig,
-        storage:CompilerStorageProfile)->Result<Self,String> {
+        storage:CompilerStorageProfile,prepared:Option<&compiler_adapter::producer::PreparedProducer<'_>>)
+        ->Result<Self,String> {
+        // Reject mismatched provenance/policy before reserving a new realm.
+        if let Some(producer)=prepared { producer.image_for(lineage)?; }
         let run_config=dev_runner::DevelopmentRunConfig::from_environment()?;
         storage.validate_registry(registry)?;
         #[cfg(test)]
@@ -75,9 +91,16 @@ impl RebuildService {
         let (mut k,held,identity)=realm_with_storage(registry,storage)?;
         let job_count=k.fabric.compiler_run_config.service_jobs;
         let (jobs,job_storage)=reserve_job_slots(&mut k,job_count)?;
-        let image=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
+        let built;
+        let image=if let Some(producer)=prepared {
+            producer.check_realm_policy(k.fabric.compiler_run_config,k.fabric.structure_limits)?;
+            producer.image_for(lineage)?
+        } else {
+            built=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
+            &built
+        };
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
-        let compiler=k.configure_compiler_admission_with_trace(&image,0x10000,2,Some(authority),trace).map_err(error)?;
+        let compiler=k.configure_compiler_admission_with_trace(image,0x10000,2,Some(authority),trace).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
         let mut cursor=POOL_START.max(k.compiler_admission_end().map_err(error)?);let mut objects=0;
         if cursor>=POOL_END{return Err("selected compiler backing leaves no service input arena".into());}

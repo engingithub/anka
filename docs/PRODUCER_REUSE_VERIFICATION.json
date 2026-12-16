@@ -1,0 +1,93 @@
+{
+  "changed_files_sha256": {
+    "PERFORMANCE.md": "b9b69ba8a2961ea3ffe6ecdfca6a0b8e9909bf4231ef57b7c7d287ddbd0939b4",
+    "docs/Anka64-next-session-compiler-shell-ssh.md": "4a542e1df503d76a67e867a8c83a4ed79f208c60c0c653ee97f3102e7ee9607c",
+    "docs/HOST_EXECUTION_ACCELERATION.md": "b1a05d72e4c468afa828e58a23bdb7a48490a28f22058b1c62c9c86b2bd998b3",
+    "docs/PRODUCER_REUSE.md": "cd64fea3063fa8c6f5bcbc9d2c27b4daafc1575666dca17b9f78d83117f75770",
+    "docs/PRODUCER_REUSE_CHECKS.log": "bb54e1c12cc208867374b09eefe50c0a6fd9ada3ebe11a450ea8a85e906ce7ca",
+    "scripts/check-anka109-gates.py": "abb162e925cb930850ac5becce717a05d67fbe49dce5844d899226a15d0a5091",
+    "scripts/check-anka110-producer-reuse.sh": "c8402ccdc0e6e3f6bb75b884fbf43f32ac710a73b55ffb7b5d561a58c43557a8",
+    "scripts/measure-anka110-producer-reuse.py": "844b4ebe6b3831cdc6a86520dcef9059820ba79745ce64af809a298d1b6c40ae",
+    "scripts/test_anka110_compiler_foundations.py": "5edb941e2e45ea77585a8edfc6f399e6013511039646d3ed29f5523414ee6e3b",
+    "scripts/test_anka110_producer_reuse.py": "005f43fee8bad22a5fef4f163662fb65007d85c89e765f9eb541ee1fb96c8591",
+    "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+    "src/anka64/compiler_adapter/producer.rs": "d63a5823a6189e7e6d80566d6af0fe694a3a206616326e21678ff1669a9e9670",
+    "src/anka64/compiler_adapter/producer/prepared.rs": "549f75860a047e6e2fc75bcc77c34f8162732b32aee1f13c9d7c63a46655383e",
+    "src/anka64/os/compiler_retry/service.rs": "919042df2252ae2776ab9d1d1876471b8aee32f66f513bbaca5081d8af0506c0",
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs": "972d7846833ba6aa366e6b3c2aabacdfa15f0d7298c5739ead1c3496a36b1d36",
+    "src/anka64/os/compiler_retry/service/tests.rs": "dfa640b4ccf2801c77ca9e16c575de93dbbed42e20bd6a26b8d382f54a04c145",
+    "theories/anka110_producer_reuse.kleis": "c3550c6aa0c10b779c431c030309a6257a3891bf338e117f965fa8af23407e8f",
+    "theories/anka110_producer_reuse_core.kleis": "9d7e370ac1500d3a9b394859bbad7e412a980a082ae348279d91d24bbe5ce16a",
+    "theories/anka110_producer_reuse_false_witnesses.kleis": "2aa395c5083f2e4feb060ea84f4768164264439e8882bb452fc18f5cb88e8d50"
+  },
+  "checks": {
+    "bash_syntax": "passed",
+    "existing_continuation_tests": 8,
+    "kleis": {
+      "binary_sha256": "6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3",
+      "explicit_hostile_disproofs": 20,
+      "positive": 20,
+      "stdlib_root": "/workspace/scratch/cc6a75c83f36/kleis-root"
+    },
+    "python_gate_tests": 77,
+    "python_measurement_tests": 10,
+    "rust_build": "not run here",
+    "rust_tests": "not run here"
+  },
+  "date": "2026-12-16",
+  "historical_runtime": {
+    "abi2_producer_builds": 25,
+    "abi2_seconds": 3547.45,
+    "new_reuse_seconds": null,
+    "source": "STATIC_STORAGE_ACCEPTANCE.md; STATIC_STORAGE_REGRESSION_FIX.json",
+    "stage3_seconds": 288.34
+  },
+  "limitations": [
+    "Formal model is not a proof of Rust conformance.",
+    "Python timing tests use synthetic logs and are not performance evidence.",
+    "New Rust compilation, isolation acceptance and runtime must be measured on the laptop.",
+    "Operator configuration must remain stable during construction and reuse."
+  ],
+  "new_runtime_command": "bash scripts/check-anka110-producer-reuse.sh --rust",
+  "resources": {
+    "compiler_stack_bytes": 1048576,
+    "host_image_bytes": "recorded by laptop runner; not newly measured here",
+    "isa_abi_field_changes": false,
+    "new_resource_ceiling": false,
+    "per_realm_admission_charge": "same existing admission calculation and quota checks",
+    "producer_source_bytes": 157396,
+    "retained_producer_images_per_invocation": 1,
+    "selected_producer_output_bytes": 4194304,
+    "selected_producer_source_envelope_limit": 262144,
+    "service_jobs": 2,
+    "simultaneous_isolation_realms": 2,
+    "workload_realms": 25
+  },
+  "schema": 1,
+  "source_archive": {
+    "name": "Archive(20261216-065809).zip",
+    "sha256": "04fb3eabd3a45e391eaaa1d124df205858ce29eede90548e751090d938a713c6"
+  },
+  "source_files_matched_to_main_before_edit": {
+    "scripts/check-anka110-static-storage-runtime.sh": "575f72c21f481cd8f71cac2e77b11cdf7752e0f4",
+    "src/anka64/ankald.rs": "990579a1b065bd86d33c6c5d131b5cf9686dbef2",
+    "src/anka64/ankald/memory.rs": "b024ca86fbe9c95cdc085750365d89afbbb238eb",
+    "src/anka64/cc2_fixed_point.rs": "2d56d59ce1101e4fcda525cb4cab399e1271dd7b",
+    "src/anka64/compiler_adapter/producer.rs": "a67364ed0c7f663732e485927ebdb01e0549c330",
+    "src/anka64/compiler_run_config.rs": "e9e6fff700d57d67a71f1d2d697ca19f211aa37a",
+    "src/anka64/dev_compiler.rs": "1e11526cf35aeebb7e8099de27cca1408d4ee12d",
+    "src/anka64/fabric.rs": "c7206a4efd7f5d387e61610269532930fda4921c",
+    "src/anka64/os/compiler_retry/service.rs": "0bcc3faa50ee09e7d7ed341f5ad3fb5e6cc03867",
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs": "ef6f42be12c861fd4700552301d9b45082777a91",
+    "src/anka64/os/compiler_retry/service/tests.rs": "ceb431e3e704098bb6c1bcd06005342191924fc9"
+  },
+  "status": "implementation supplied; laptop Rust and new runtime pending",
+  "unchanged_guest_sources_sha256": {
+    "userspace/system/compiler/ankacc2_abi2.c": "fea30d0ecfc5b0a509dde6946a7b4c911ed28537a5b494d3181500a65b6774c8",
+    "userspace/system/compiler/ankacc2_stage1.c": "cea9395691f5621e83e5eb949d542b80b8aad0a2a64bdec8f250e7bdb56cd573",
+    "userspace/system/compiler/ankacc2_stage2.c": "71d3a26671b9dd40140a0d6fbb94f15b47df34d047e8805d3f3af5005fd94ed9",
+    "userspace/system/compiler/ankacc2_stage3.c": "5ae8d64ba0c1090f470b9d2b00d810f1b5a421af073f257d11e8aafed79ccb9b",
+    "userspace/system/compiler/ankald.c": "22c6fd1208006e007d322d643177e2ae38ecf4824a41593ab07afd920b3e94a6",
+    "userspace/system/compiler/ankapp.c": "505600a015806e2cdb22f5b469f9bdcfaff735675cbc83c43b35fc761b1bb972"
+  }
+}

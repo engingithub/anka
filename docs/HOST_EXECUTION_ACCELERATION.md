@@ -2,9 +2,13 @@
 
 Discussion recorded **2026-12-16**, America/Chicago, after the developer confirmed
 TC140 merged into `main`. **Status: evaluation and future implementation plan.**
-This document adds no JIT, QEMU target, artifact cache, compiler optimization or
-new Kleis proof. It records the approach and the evidence required before any
-accelerated execution path becomes accepted.
+This document records the approach and evidence required before a translated
+execution path becomes accepted. The first implementation step now has
+[passing laptop acceptance](PRODUCER_REUSE_ACCEPTANCE.md): validated per-invocation
+producer reuse, Kleis refinement checks and preserved fresh-realm admission.
+TC140 completes in 441.46 seconds against the historical 3,547.45 seconds, with
+one producer build and every original workload case. No JIT, QEMU target,
+persistent artifact cache or guest compiler optimization is implemented.
 
 ## Direction and sequencing
 
@@ -76,7 +80,12 @@ accounting, publication checks and cleanup. Do not reuse mutable compiler state,
 charged ownership or a receipt from a different authorization context. Retain
 dedicated cold-construction, rejection, exhaustion and isolation tests; clearly
 label which runs reuse a producer and which reconstruct it. Measure the result
-before claiming a saving. No artifact-reuse mechanism is implemented here.
+before claiming a saving. The [producer reuse implementation](PRODUCER_REUSE.md)
+now provides this scoped path, and [accepted measurements](PRODUCER_REUSE_ACCEPTANCE.md)
+show an 8.04× historical runtime ratio with all 25 cases preserved. The new run
+also passes two simultaneous isolation controls. Its fixed-point lineage takes
+283.812353 seconds and one producer build 127.911869 seconds; refresh profiling
+around those remaining costs before choosing further acceleration.
 
 The older [host profile](../PERFORMANCE.md#reviewed-first-baseline-and-selected-sc110-task)
 also attributes substantial time to fabric access, allocation and retained trace

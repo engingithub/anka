@@ -1,0 +1,27 @@
+// TC140 producer reuse refinement. Identities stand for authenticated exact
+// values, not hashes granting authority. Rust retains the original witness by
+// immutable borrow; construction source/tools/image have no import or setter.
+import "anka110_compiler_foundations_core.kleis"
+
+data PRBuild = PRBuild(lineage : BitVec(256), policy : BitVec(256), validated : Bool)
+data PRPhase = PRFresh | PRReady | PRRevoked
+data PRRealm = PRRealm(identity : BitVec(256), charged : BitVec64, phase : PRPhase)
+define pr_bound(build : PRBuild,lineage : BitVec(256),policy : BitVec(256),current : Bool) : Bool = match build {
+ PRBuild(original,selected,validated) => validated ∧ current ∧ original≠cf_id(0) ∧
+ original=lineage ∧ selected=policy
+}
+// Reuse returns bytes, not execution authority. Admission reserves its full
+// per-realm charge again; a previous realm's charge cannot stand in for it.
+define pr_admit(old : PRRealm,build : PRBuild,lineage : BitVec(256),policy : BitVec(256),
+ current : Bool,execute : Bool,metadata : Bool,cost : BitVec64,limit : BitVec64) : PRRealm = match old {
+ PRRealm(identity,charged,phase) =>
+ if phase=PRFresh ∧ identity≠cf_id(0) ∧ pr_bound(build,lineage,policy,current) ∧ execute ∧ metadata ∧
+ bvule(charged,limit) ∧ bvugt(cost,cf_u(0)) ∧ bvule(cost,bvsub(limit,charged))
+ then PRRealm(identity,bvadd(charged,cost),PRReady) else old
+}
+define pr_job(realm : PRRealm,handle_realm : BitVec(256)) : Bool = match realm {
+ PRRealm(identity,charged,phase) => phase=PRReady ∧ identity=handle_realm
+}
+define pr_revoke(realm : PRRealm) : PRRealm = match realm {
+ PRRealm(identity,charged,phase) => PRRealm(identity,charged,PRRevoked)
+}

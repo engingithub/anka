@@ -3,6 +3,9 @@
 //! a new fixed-point claim, or the C3 source/table-growth implementation.
 use crate::anka64::{ankald, cc2_fixed_point, dev_compiler, dev_runner, pointer_frames};
 
+mod prepared;
+pub(crate) use prepared::PreparedProducer;
+
 pub(crate) const SOURCE: &[u8] =
     include_bytes!("../../../userspace/system/compiler/ankacc2_abi2.c");
 
@@ -32,6 +35,10 @@ pub(crate) fn build(
     lineage: &cc2_fixed_point::Cc2FixedPointWitness,
     authority: &dev_runner::DeveloperExecutionAuthority,
 ) -> Result<ankald::AnkaldLinkedImage, ProducerBuildError> {
+    #[cfg(test)]
+    let started = std::time::Instant::now();
+    #[cfg(test)]
+    eprintln!("[producer-build] begin source_bytes={}", SOURCE.len());
     let (compiler, _, linker) = lineage.application_tools()
         .map_err(ProducerBuildError::Lineage)?;
     // The standalone source has no directives/comments requiring preprocessing.
@@ -51,6 +58,9 @@ pub(crate) fn build(
     {
         return Err(ProducerBuildError::ProtectedImage);
     }
+    #[cfg(test)]
+    eprintln!("[producer-build] complete seconds={:.6} image_bytes={} code_size={} lit_start={} entry={}",
+        started.elapsed().as_secs_f64(), image.bytes.len(), image.code_size, image.lit_start, image.entry);
     Ok(image)
 }
 

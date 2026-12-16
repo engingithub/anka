@@ -1,0 +1,243 @@
+{
+  "commands": [
+    {
+      "exit": 0,
+      "label": "build",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/build.log",
+      "rust_seconds": null,
+      "test": null,
+      "watchdog_seconds": 17.803
+    },
+    {
+      "exit": 0,
+      "label": "focused-01",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/focused-01.log",
+      "rust_seconds": 0.01,
+      "test": "anka64::compiler_adapter::producer::prepared::tests::tc140_producer_reuse_policy_checks_effective_values",
+      "watchdog_seconds": 0.236
+    },
+    {
+      "exit": 0,
+      "label": "focused-02",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/focused-02.log",
+      "rust_seconds": 0.02,
+      "test": "anka64::os::compiler_retry::service::tests::c5_service_boot_quota_is_retained_and_realms_are_distinct",
+      "watchdog_seconds": 0.054
+    },
+    {
+      "exit": 0,
+      "label": "focused-03",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/focused-03.log",
+      "rust_seconds": 0.01,
+      "test": "anka64::os::compiler_retry::service::tests::tc138_selected_job_table_reserves_before_allocation_and_refunds_after_drop",
+      "watchdog_seconds": 0.037
+    },
+    {
+      "exit": 0,
+      "label": "focused-04",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/focused-04.log",
+      "rust_seconds": 0.0,
+      "test": "anka64::os::compiler_retry::admission::tests::c2_admission_quota_denial_precedes_objects_and_processes",
+      "watchdog_seconds": 0.025
+    },
+    {
+      "exit": 0,
+      "label": "focused-05",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/focused-05.log",
+      "rust_seconds": 0.0,
+      "test": "anka64::os::compiler_retry::admission::tests::c2_admission_capacity_and_authority_fail_without_touching_live_peer",
+      "watchdog_seconds": 0.028
+    },
+    {
+      "exit": 0,
+      "label": "tc140-reuse",
+      "log": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/tc140-reuse.log",
+      "rust_seconds": 441.46,
+      "test": "anka64::os::compiler_retry::service::static_storage_tests::tc140_static_storage_real_service",
+      "watchdog_seconds": 441.486
+    }
+  ],
+  "comparison": {
+    "baseline_producer_builds": 25,
+    "baseline_seconds": 3547.45,
+    "baseline_source": "docs/STATIC_STORAGE_REGRESSION_FIX.json",
+    "elapsed_reduction_percent": 87.55556808411676,
+    "new_producer_builds": 1,
+    "new_seconds": 441.46,
+    "qualification": "Historical laptop comparison, not a same-session controlled benchmark. New run includes two additional isolation realms.",
+    "ratio": 8.035722375753183,
+    "saved_seconds": 3105.99
+  },
+  "date": "2026-12-16",
+  "fixed_point": {
+    "cc2_0_code_bytes": 525248,
+    "cc2_1_backing_bytes": 764936,
+    "cc2_1_code_bytes": 764936,
+    "cc2_1_entry": 445832,
+    "cc2_2_backing_bytes": 764936,
+    "cc2_2_code_bytes": 764936,
+    "cc2_2_entry": 445832,
+    "witness_passed": true
+  },
+  "inputs": {
+    "archive": {
+      "name": "Archive(20261216-214402).zip",
+      "sha256": "1b981790d6d6e0ee59d2b8449092c192bb22baa986b0f77ee817a79db3ff66c2"
+    },
+    "raw_log": {
+      "bytes": 242721,
+      "sha256": "8d5726fa15bcf69265bcb61fa26fcf340a237abc297d95ec63d4bcf7c1d0db96"
+    },
+    "stored_log": {
+      "bytes": 242679,
+      "normalization": "Trailing line whitespace removed, line endings normalized to LF, one final newline. No substantive lines removed.",
+      "path": "docs/PRODUCER_REUSE_ACCEPTANCE.log",
+      "sha256": "de1abf4c8f13c3c37ae168c721e83e7ff5ae3668dcc6085db737bb2dddab48f1"
+    },
+    "uploaded_log_zip": {
+      "name": "test-output- anka110-producer-reuse.txt.zip",
+      "sha256": "3ba777b0a6049b5081812419e612ae930dc7263dc2c46c6fa32247a32e6e72b9"
+    }
+  },
+  "laptop_checks": {
+    "focused_rust_passed": 5,
+    "full_library_rerun": false,
+    "guest_rust_passed": 1,
+    "isolation_realms": 2,
+    "kleis_explicit_hostile_disproofs": 20,
+    "kleis_positive": 20,
+    "python_gate_tests": 77,
+    "python_measurement_tests": 10,
+    "rust_build_exit": 0,
+    "rust_failed": 0,
+    "stage3_rerun": false,
+    "workload_cases": 25
+  },
+  "laptop_result_json": {
+    "contents_supplied": false,
+    "path": "/Users/enginatik/git/cee/anka/target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/result.json",
+    "runner_reported_status": "passed",
+    "scope": "Transcript reports runner success, including source/policy stability checks. Receipt JSON itself was not supplied; timing and source verification here are independently derived from the transcript and source ZIP."
+  },
+  "measurement": {
+    "admission_seconds": [
+      0.006089,
+      0.00608,
+      0.006033,
+      0.006207,
+      0.006163,
+      0.006265,
+      0.00606,
+      0.006119,
+      0.005995,
+      0.006047,
+      0.006044,
+      0.006085,
+      0.005934,
+      0.006454,
+      0.006007,
+      0.00603,
+      0.006369,
+      0.006238,
+      0.006122,
+      0.006267,
+      0.0063,
+      0.006726,
+      0.0061,
+      0.006218,
+      0.006099
+    ],
+    "case_seconds": [
+      1.047172,
+      1.592137,
+      1.594223,
+      1.291276,
+      1.000929,
+      2.986782,
+      1.413799,
+      0.723869,
+      0.634506,
+      1.662497,
+      0.195008,
+      1.338482,
+      0.525267,
+      0.387393,
+      0.947867,
+      2.938774,
+      1.796838,
+      0.882141,
+      1.004678,
+      1.567814,
+      0.410335,
+      1.020046,
+      0.968752,
+      0.917556,
+      0.853892
+    ],
+    "cases": 25,
+    "fresh_admission_reserved_bytes": 238384352,
+    "isolation_realms": 2,
+    "lineage_seconds": 283.812353,
+    "note": "Case times include admission. Total includes lineage, producer and isolation; do not sum overlapping phases.",
+    "producer_build_seconds": 127.911869,
+    "producer_builds": 1,
+    "producer_geometry": [
+      1193216,
+      1193216,
+      0
+    ],
+    "producer_image_bytes": 1770464,
+    "rust_seconds": 441.46,
+    "test_seconds": 441.458514,
+    "workload_realms": 25
+  },
+  "new_tests_run_remotely": false,
+  "schema": 1,
+  "source_validation": {
+    "all_20_delivery_files_match": true,
+    "matched_delivery_sha256": {
+      "PERFORMANCE.md": "b9b69ba8a2961ea3ffe6ecdfca6a0b8e9909bf4231ef57b7c7d287ddbd0939b4",
+      "docs/Anka64-next-session-compiler-shell-ssh.md": "4a542e1df503d76a67e867a8c83a4ed79f208c60c0c653ee97f3102e7ee9607c",
+      "docs/HOST_EXECUTION_ACCELERATION.md": "b1a05d72e4c468afa828e58a23bdb7a48490a28f22058b1c62c9c86b2bd998b3",
+      "docs/PRODUCER_REUSE.md": "cd64fea3063fa8c6f5bcbc9d2c27b4daafc1575666dca17b9f78d83117f75770",
+      "docs/PRODUCER_REUSE_CHECKS.log": "bb54e1c12cc208867374b09eefe50c0a6fd9ada3ebe11a450ea8a85e906ce7ca",
+      "docs/PRODUCER_REUSE_VERIFICATION.json": "e4012f512b861c1890716f10e1d56dca988f98b64df6cd89a2778120fad3fbf8",
+      "scripts/check-anka109-gates.py": "abb162e925cb930850ac5becce717a05d67fbe49dce5844d899226a15d0a5091",
+      "scripts/check-anka110-producer-reuse.sh": "c8402ccdc0e6e3f6bb75b884fbf43f32ac710a73b55ffb7b5d561a58c43557a8",
+      "scripts/measure-anka110-producer-reuse.py": "844b4ebe6b3831cdc6a86520dcef9059820ba79745ce64af809a298d1b6c40ae",
+      "scripts/test_anka110_compiler_foundations.py": "5edb941e2e45ea77585a8edfc6f399e6013511039646d3ed29f5523414ee6e3b",
+      "scripts/test_anka110_producer_reuse.py": "005f43fee8bad22a5fef4f163662fb65007d85c89e765f9eb541ee1fb96c8591",
+      "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+      "src/anka64/compiler_adapter/producer.rs": "d63a5823a6189e7e6d80566d6af0fe694a3a206616326e21678ff1669a9e9670",
+      "src/anka64/compiler_adapter/producer/prepared.rs": "549f75860a047e6e2fc75bcc77c34f8162732b32aee1f13c9d7c63a46655383e",
+      "src/anka64/os/compiler_retry/service.rs": "919042df2252ae2776ab9d1d1876471b8aee32f66f513bbaca5081d8af0506c0",
+      "src/anka64/os/compiler_retry/service/static_storage_tests.rs": "972d7846833ba6aa366e6b3c2aabacdfa15f0d7298c5739ead1c3496a36b1d36",
+      "src/anka64/os/compiler_retry/service/tests.rs": "dfa640b4ccf2801c77ca9e16c575de93dbbed42e20bd6a26b8d382f54a04c145",
+      "theories/anka110_producer_reuse.kleis": "c3550c6aa0c10b779c431c030309a6257a3891bf338e117f965fa8af23407e8f",
+      "theories/anka110_producer_reuse_core.kleis": "9d7e370ac1500d3a9b394859bbad7e412a980a082ae348279d91d24bbe5ce16a",
+      "theories/anka110_producer_reuse_false_witnesses.kleis": "2aa395c5083f2e4feb060ea84f4768164264439e8882bb452fc18f5cb88e8d50"
+    },
+    "unchanged_acceptance_inputs_sha256": {
+      "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+      "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+      "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309",
+      "config/nano-adapters.conf": "993f0b23abf5852769f4e24c7ed97016ea64351401329cf35f142b57e16775d7",
+      "config/preprocessing.conf": "adb63feb01a6830a8439420fcf0573e85704e5cf00d82021f6c4aee88420e31b",
+      "config/structures.conf": "c9e71ba3693d64f14a52089275b288941312f2f72e2cf2ce8b662627784304c5",
+      "docs/STATIC_STORAGE_SOURCE_CASES.json": "c74698c551eccfb4dc9c118111042e1b58fad5afbed8b8a0e16866b675e2032f",
+      "src/anka64/userspace_rebuild/static_storage_cases.rs": "ea1d401d3a698b5117af8bc1da41eac61632b51ca57cf62fd4e406b99b4a1099",
+      "src/anka64/userspace_rebuild/static_storage_tests.rs": "16c5abb7306e5cda25474e20ea87dcf7fbcf75f00d9ea84efe93fffbcae821ef",
+      "userspace/system/compiler/ankacc2_abi2.c": "fea30d0ecfc5b0a509dde6946a7b4c911ed28537a5b494d3181500a65b6774c8",
+      "userspace/system/compiler/ankacc2_stage1.c": "cea9395691f5621e83e5eb949d542b80b8aad0a2a64bdec8f250e7bdb56cd573",
+      "userspace/system/compiler/ankacc2_stage2.c": "71d3a26671b9dd40140a0d6fbb94f15b47df34d047e8805d3f3af5005fd94ed9",
+      "userspace/system/compiler/ankacc2_stage3.c": "5ae8d64ba0c1090f470b9d2b00d810f1b5a421af073f257d11e8aafed79ccb9b",
+      "userspace/system/compiler/ankald.c": "22c6fd1208006e007d322d643177e2ae38ecf4824a41593ab07afd920b3e94a6",
+      "userspace/system/compiler/ankapp.c": "505600a015806e2cdb22f5b469f9bdcfaff735675cbc83c43b35fc761b1bb972"
+    }
+  },
+  "status": "focused laptop acceptance passed",
+  "supersedes_implementation_checkpoint": "docs/PRODUCER_REUSE_VERIFICATION.json",
+  "updated_code": false,
+  "watchdog_seconds_sum": 459.669,
+  "watchdog_sum_scope": "Seven Rust/build commands only; excludes Python/Kleis and time between commands."
+}

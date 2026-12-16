@@ -1,0 +1,102 @@
+// TC140 producer reuse: 20 hostile negations. No axioms.
+import "anka110_producer_reuse_core.kleis"
+
+// matching build admits at exact quota
+example "TC140 producer reuse 001" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(30),PRReady)))
+}
+
+// different lineage
+example "TC140 producer reuse 002" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(9),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// different selected policy
+example "TC140 producer reuse 003" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(9),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// revoked lineage
+example "TC140 producer reuse 004" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// missing execution authority
+example "TC140 producer reuse 005" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// invalid metadata
+example "TC140 producer reuse 006" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// quota one byte short
+example "TC140 producer reuse 007" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(29))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// zero admission cost
+example "TC140 producer reuse 008" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(0),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// unvalidated construction
+example "TC140 producer reuse 009" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_no()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// no lineage identity
+example "TC140 producer reuse 010" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(0),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// already admitted
+example "TC140 producer reuse 011" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(30),PRReady),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(30),PRReady)))
+}
+
+// invalid prior charge
+example "TC140 producer reuse 012" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(31),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(3),cf_u(31),PRFresh)))
+}
+
+// no fresh realm identity
+example "TC140 producer reuse 013" {
+    assert(¬(pr_admit(PRRealm(cf_id(0),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(0),cf_u(10),PRFresh)))
+}
+
+// matching local job
+example "TC140 producer reuse 014" {
+    assert(¬(pr_job(PRRealm(cf_id(3),cf_u(30),PRReady),cf_id(3))))
+}
+
+// foreign job refused
+example "TC140 producer reuse 015" {
+    assert(¬(¬pr_job(PRRealm(cf_id(3),cf_u(30),PRReady),cf_id(4))))
+}
+
+// revocation blocks job
+example "TC140 producer reuse 016" {
+    assert(¬((∀ realm : PRRealm . ∀ key : BitVec(256) . ¬pr_job(pr_revoke(realm),key))))
+}
+
+// revocation retains charged capacity
+example "TC140 producer reuse 017" {
+    assert(¬(pr_revoke(PRRealm(cf_id(3),cf_u(30),PRReady))=PRRealm(cf_id(3),cf_u(30),PRRevoked)))
+}
+
+// same producer independently charged in second realm
+example "TC140 producer reuse 018" {
+    assert(¬(pr_admit(PRRealm(cf_id(4),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(30))=PRRealm(cf_id(4),cf_u(30),PRReady)))
+}
+
+// large cost cannot wrap quota
+example "TC140 producer reuse 019" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(10),PRFresh),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_max(),cf_u(30))=PRRealm(cf_id(3),cf_u(10),PRFresh)))
+}
+
+// revoked realm cannot be readmitted even with more quota
+example "TC140 producer reuse 020" {
+    assert(¬(pr_admit(PRRealm(cf_id(3),cf_u(30),PRRevoked),PRBuild(cf_id(1),cf_id(2),cf_yes()),cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_u(20),cf_u(100))=PRRealm(cf_id(3),cf_u(30),PRRevoked)))
+}

@@ -6,6 +6,16 @@ Recorded: 2026-12-06. Discussion seed for the next session, not an approved impl
 
 ## Current checkpoint, updated 2026-12-16
 
+**Current accepted follow-up:** [validated producer reuse](PRODUCER_REUSE_ACCEPTANCE.md)
+passes its Rust build, five focused tests and the complete TC140 ABI-2 workload.
+One prepared producer feeds 25 fresh, independently charged workload services;
+two additional isolation realms also pass. The test took **441.46 seconds**,
+versus the historical 3,547.45 seconds (8.04×). Keep
+`target/producer-reuse-acceptance/20261216T213404Z-6i9zxnyt/`.
+The fixed-point lineage now takes about 284 seconds and producer construction
+128 seconds; profile those remaining costs next. The full library and separate
+Stage-3 guest suites were not rerun for this follow-up.
+
 TC139 and TC140 are merged by developer confirmation. [TC140 static storage/linkage](STATIC_STORAGE.md)
 has passed 301 positive/301 hostile Kleis witnesses and 73 gate-runner checks;
 [implementation across both compiler and loader paths](STATIC_STORAGE_RUNTIME.md)
@@ -46,9 +56,11 @@ native core. It preserves the existing hardware deferral; this documentation
 does not start RTL implementation or change the active nano priority.
 
 **Host acceleration discussion, 2026-12-16:** [the JIT/QEMU plan](HOST_EXECUTION_ACCELERATION.md)
-records the comparison and corrections to the supplied ARM64 sketch. Investigate
-25 repeated producer builds and refresh profiling first. An integrated Rust JIT
-is a provisional option, not an implemented engine or promised speedup. Preserve
+records the comparison and corrections to the supplied ARM64 sketch. Validated
+producer reuse has reduced 25 builds to one with passing isolation checks and
+measured runtime. Refresh profiling around the remaining construction costs.
+An integrated Rust JIT is a provisional option, not an implemented engine or
+promised speedup. Preserve
 the Rust reference, Kleis obligations, exact fixed-point output and fresh authority;
 keep host durations distinct from RTL timing. This work may help pre-nano test
 throughput while guest compiler optimization and LLVM remain post-nano.

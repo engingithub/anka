@@ -32,6 +32,10 @@ impl LinkerMemory {
         Self::selected(false)
     }
 
+    pub(crate) fn producer_from_environment() -> Result<Self, AnkaldError> {
+        Self::selected(true)
+    }
+
     pub(super) fn selected(producer: bool) -> Result<Self, AnkaldError> {
         let text = match std::env::var_os("ANKA_LINKER_MEMORY_CONFIG") {
             None => DEFAULT_POLICY.to_owned(),
@@ -46,7 +50,7 @@ impl LinkerMemory {
         Ok(Self::parse(&text).map_err(AnkaldError::InvalidRunConfig)?[usize::from(producer)])
     }
 
-    fn parse(text: &str) -> Result<[Self; 2], String> {
+    pub(crate) fn parse(text: &str) -> Result<[Self; 2], String> {
         if text.len() > 8192 { return Err("linker memory config exceeds 8192 bytes".into()); }
         let mut values = [None; 11];
         for line in text.lines() {

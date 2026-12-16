@@ -1,5 +1,20 @@
 # Acceptance records
 
+## TC140 producer reuse focused acceptance — 2026-12-16
+
+[The laptop result](PRODUCER_REUSE_ACCEPTANCE.md) passes the Rust build, five exact
+focused tests and the complete ABI-2 TC140 workload. It performs one producer build
+for 25 fresh workload realms, plus two simultaneous isolation controls. Runtime
+is **441.46 seconds**, versus the historical 3,547.45 seconds: **8.04×**, an
+87.56% elapsed-time reduction. The exact CC2 fixed point remains unchanged.
+
+The laptop also passes 10 measurement tests, 77 gate-runner tests, 20 positive
+Kleis witnesses and 20 explicit hostile disproofs. All 20 delivered files match
+the supplied source archive. [Structured evidence](PRODUCER_REUSE_ACCEPTANCE.json)
+and [the transcript](PRODUCER_REUSE_ACCEPTANCE.log) preserve source identities
+and timings. This is focused acceptance; it does not claim a new full-library
+or Stage-3 rerun, a translator implementation, or a Git merge.
+
 ## TC140 final implementation acceptance — 2026-12-16
 
 The [final laptop log](STATIC_STORAGE_ACCEPTANCE.log) passes the dedicated

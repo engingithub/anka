@@ -346,7 +346,8 @@ pub(super) fn finish_service_test_realm(mut s:RebuildService,label:&str)->u64 {
     assert!(s.jobs.iter().all(Option::is_none),"{label}: active job at test boundary");
     let (_,account)=s.kernel.compiler_candidate_account().unwrap();
     let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
-    assert_eq!(usage.owner_limit,256<<20,"{label}: default owner limit changed");
+    assert_eq!(usage.owner_limit,CompilerStorageProfile::default().custodian().total(),
+        "{label}: selected default owner limit changed");
     assert_eq!(usage.transient_used,0,"{label}: transient storage was not refunded");
     let identity=s.identity;
     drop(s);

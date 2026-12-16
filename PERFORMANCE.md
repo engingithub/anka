@@ -4,9 +4,12 @@
 
 The [host execution plan](docs/HOST_EXECUTION_ACCELERATION.md) separates test
 setup reuse, a possible Anka64-to-ARM64 JIT, a QEMU target, native compiler
-optimization and RTL measurements. Investigate the measured repeated producer
-construction first, preserving fresh instance authority and accounting. Then
-refresh profiling before selecting a translator or claiming a speedup.
+optimization and RTL measurements. The [producer reuse implementation](docs/PRODUCER_REUSE.md)
+now builds one immutable producer for the TC140 ABI-2 workload while preserving
+fresh instance authority and accounting. The [accepted laptop run](docs/PRODUCER_REUSE_ACCEPTANCE.md)
+completed in **441.46 seconds**, versus the historical 3,547.45 seconds: **8.04×**
+with all 25 cases and two additional isolation realms. This is measured harness
+reuse, not a translator benchmark.
 
 A small translator integrated with the existing Rust machine is the provisional
 preference for faster acceptance runs; QEMU remains an alternative for a portable
@@ -33,11 +36,17 @@ runs once. The ordinary library suite followed in 2,339.93 seconds with six
 failures. These are test costs, not OS boot or nano latency.
 
 [Measured timings and continuation](docs/STATIC_STORAGE_REGRESSION_FIX.md) retain
-the successful ABI-2 evidence and run the repaired tests first. Future harness
-work should inspect existing producer-construction boundaries for reuse of the
-same immutable artifact bound to exact source, tools, policy and lineage. Keep
-fresh realms, placement, authority, cleanup and isolation checks for each case.
-This is a proposed harness improvement, not an implemented cache or optimizer.
+the successful ABI-2 evidence and run the repaired tests first. The
+[producer reuse follow-up](docs/PRODUCER_REUSE.md) retains the exact source, tools,
+policy and lineage binding, with fresh realms, placement, authority, cleanup and
+isolation checks. The new Rust build, five focused tests and complete TC140
+workload passed. One producer build took 127.911869 seconds; fresh fixed-point
+construction took 283.812353 seconds; all 25 cases took 29.702033 seconds.
+Admission is 0.154051 seconds within the case total. The complete Rust test took
+441.46 seconds, an 87.56% elapsed-time reduction versus the historical run.
+[Measured evidence](docs/PRODUCER_REUSE_ACCEPTANCE.md) preserves the comparison's
+scope. Profile the remaining construction paths before selecting a translator.
+No persistent cache or guest optimizer is introduced.
 The six failures subsequently passed focused reruns and the dedicated Stage-3
 suite passed separately; [final TC140 acceptance](docs/STATIC_STORAGE_ACCEPTANCE.md)
 keeps those runs distinct from the earlier ordinary sweep. The developer has
