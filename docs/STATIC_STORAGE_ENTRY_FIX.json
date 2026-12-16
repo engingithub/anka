@@ -1,0 +1,53 @@
+{
+  "task": "TC140",
+  "date": "2026-12-15",
+  "input_archive": "Archive(20261215-210148).zip",
+  "input_sha256": "cff8f4a10ba36779c878cff9c69eeb22f684da44ba8734676c2e0f98fa390ca3",
+  "cause": "Returning C main launched via direct process entry; RET lacks CALL return authority",
+  "supplied_laptop_evidence": {
+    "rust_build_seconds": 18.95,
+    "linker_control_passes": 5,
+    "linker_passes": 28,
+    "linker_ignored": 1,
+    "loader_passes": 13,
+    "publication_passes": 23,
+    "fixed_point": {
+      "code_bytes": 764936,
+      "entry": 445832
+    },
+    "stage3_failure": {
+      "case": "scalar_null_zero",
+      "pc": "0x220",
+      "expected": "Exited(42)",
+      "actual": "ProtectionFault"
+    },
+    "abi2_run": false,
+    "full_library_run": false
+  },
+  "current_validation": {
+    "static_storage_native_tests": 11,
+    "main_entry_native_tests": 11,
+    "native_emitted_execution_inputs": 40,
+    "rust_compilation": "not run; user laptop workflow",
+    "rust_execution": "not run; user laptop workflow",
+    "bash_syntax": "passed",
+    "python_syntax": "passed",
+    "runner_routing": "7 selections verified with command recorder; no Cargo or tests executed by recorder"
+  },
+  "changed_source_sha256": {
+    "README.md": "5f19529284a780bda2580853ede6d1ce2dff9f3af0e161fad8406eb6776d4cf3",
+    "docs/ACCEPTANCE.md": "95f6fadfb8004f096ccc420534879bdbd74c0a3bec60e290fad7624015ff3c73",
+    "docs/STATIC_STORAGE_ENTRY_FIX.md": "c97cafade8b9e543e7efef74ef3ee351c51ee077a361b6fc4517a03ef0a8313b",
+    "docs/STATIC_STORAGE_ENTRY_FIX_NATIVE.log": "05dbb883abd1aa9dbbb6f23535fc4da75827d74f1dc7f81c89578dd3d2f1b613",
+    "docs/STATIC_STORAGE_LINKER_FIX.md": "a954e3e96437f5462525b83a5a97fcc83cb3064470a8a38912b8e9ce5f080298",
+    "docs/STATIC_STORAGE_RUNTIME.md": "943319b9230dd5f96982e43a7eb7675b06ec71311bb6cc1e8617a0387021df2d",
+    "scripts/check-anka110-static-storage-runtime.sh": "e9e99d20e2a26ee292a27f0394d76b02afafa364ec05fcb2b657b9af32cb3074",
+    "scripts/generate-anka110-static-storage-execution.py": "e70cdcde2b6edd9dd1eb8d03aaab8789f8a06409d0b4e143f95d6825264392c1",
+    "scripts/test_anka110_static_storage.py": "65bce740d761618922d6cc8380174f69cb1a156ca02587a476d086c14c4aed51",
+    "src/anka64/compiler_adapter/protected_modules.rs": "af539507773b7dc8e82eff0a16be487e91fa0dc7fbbf3ed33e64c572ba96ac1a",
+    "src/anka64/compiler_adapter/protected_modules/tests/static_storage_execution_tests.rs": "ebbc3874281f507f3dbed2886eaacb0030b219e4d587d50da214df7e87c772f2",
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs": "f22ec33ce0188d637ffcf4f6c0a20ff8a96ecd0b96fb649de26ce90bcc59f458",
+    "src/anka64/userspace_rebuild/static_storage_execution_cases.rs": "db95f31f6f09aa37e1b3d60a0bfd975beb9ced6365f420c35868b26b1c07515b",
+    "src/anka64/userspace_rebuild/static_storage_tests.rs": "16c5abb7306e5cda25474e20ea87dcf7fbcf75f00d9ea84efe93fffbcae821ef"
+  }
+}

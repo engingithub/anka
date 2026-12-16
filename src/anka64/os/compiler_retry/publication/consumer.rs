@@ -168,11 +168,14 @@ impl<'k> CompilerPublishedModules<'k> {
         self.image_reservation=Some(self.kernel.fabric.scoped_pointers.reserve_host_storage(
             account,limit,self.kernel.fabric.scoped_pointers.revision())?);
         for &epoch in &self.epochs {self.kernel.recheck_link_publication(epoch)?;}
-        let transport=ankald::linker_storage_charge(&self.linker,&self.modules,self.profile)
+        // Pin the same selected machine geometry across quote, reservation and
+        // execution; rereading an operator file must not increase uncharged RAM.
+        let memory=ankald::LinkerMemory::application_from_environment().map_err(CompilerLinkError::Link)?;
+        let transport=ankald::linker_storage_charge(&self.linker,&self.modules,self.profile,memory)
             .map_err(CompilerLinkError::Link)?;
         self.transport_reservation=Some(self.kernel.fabric.scoped_pointers.reserve_transient_host_storage(
             account,transport,self.kernel.fabric.scoped_pointers.revision())?);
-        let image=ankald::run_accounted_application_ankald(&self.linker,&self.modules,self.profile)
+        let image=ankald::run_accounted_application_ankald(&self.linker,&self.modules,self.profile,memory)
             .map_err(CompilerLinkError::Link)?;
         // The callee has destroyed its entire isolated machine. On errors the
         // guard likewise refunds only after the callee's locals were dropped.

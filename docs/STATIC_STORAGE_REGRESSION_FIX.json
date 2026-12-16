@@ -1,0 +1,148 @@
+{
+  "checkpoint": "2026-12-15",
+  "inputs": {
+    "Archive(20261216-051612).zip": {
+      "sha256": "e9fc0eb394a219ad43d4123dcfbf952412c0ea055a2785c40ce520bc8dfce4bc",
+      "bytes": 5402258
+    },
+    "test-output-anka110-static-storage-linker-memory-fix.txt.zip": {
+      "sha256": "253c82020b253828c3bf6adb2e54e0c574833784eef196a7710d27347530cd01",
+      "bytes": 363300
+    },
+    "tc140-latest-output.txt": {
+      "sha256": "bf4e0001fbaa513fe16723bbca2378c3e4d1d56823a012d908cae964c4b4cb38",
+      "bytes": 3230826
+    }
+  },
+  "laptop_runs": [
+    {
+      "command": "cargo test --release --lib --no-run",
+      "exit": 0,
+      "watchdog_seconds": 19.274
+    },
+    {
+      "command": "cargo test --release --lib tc140_linker_memory_ -- --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 35.33,
+      "result": "ok",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 2492,
+      "rust_seconds": 35.1
+    },
+    {
+      "command": "cargo test --release --lib anka64::ankald::storage::tests:: -- --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.025,
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 2497,
+      "rust_seconds": 0.0
+    },
+    {
+      "command": "cargo test --release --lib anka64::os::compiler_retry::publication::consumer:: -- --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 6.985,
+      "result": "ok",
+      "passed": 85,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 2414,
+      "rust_seconds": 6.96
+    },
+    {
+      "command": "cargo test --release --lib anka64::os::compiler_retry::loader::tests:: -- --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.03,
+      "result": "ok",
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 2486,
+      "rust_seconds": 0.01
+    },
+    {
+      "command": "cargo test --release --lib anka64::os::compiler_retry::publication::tests:: -- --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.062,
+      "result": "ok",
+      "passed": 23,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 2476,
+      "rust_seconds": 0.04
+    },
+    {
+      "command": "cargo test --release --lib tc140_static_storage_real_service -- --ignored --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 3547.479,
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 2498,
+      "rust_seconds": 3547.45
+    },
+    {
+      "command": "cargo test --release --lib -- --nocapture --test-threads=1",
+      "exit": 101,
+      "watchdog_seconds": 2340.007,
+      "result": "FAILED",
+      "passed": 2453,
+      "failed": 6,
+      "ignored": 40,
+      "measured": 0,
+      "filtered": 0,
+      "rust_seconds": 2339.93
+    }
+  ],
+  "watchdog_seconds_total": 5949.192,
+  "abi2_producer_builds": 25,
+  "abi2_producer_compile_seconds": 2360.804,
+  "abi2_logged_phase_seconds": {
+    "compile": 2461.062,
+    "link": 899.755,
+    "preprocess": 162.212,
+    "application": 0.0
+  },
+  "phase_accounting_note": "Diagnostic sums, not an exclusive partition of wall time. No separate Stage-3 summary in this upload.",
+  "corrected_rust_checks_executed_here": false,
+  "local_python_checks": {
+    "continuation": {
+      "passed": 7,
+      "failed": 0
+    },
+    "watchdog": {
+      "passed": 14,
+      "failed": 0
+    }
+  },
+  "rust_edits": "Only existing cfg(test) modules; no production semantic changes.",
+  "changed_code_sha256": {
+    "src/anka64/compiler_adapter.rs": "7cf6d1349128bfa58bd302a0a57b9479cb8751bbf6842ff463c37fdc74654b8d",
+    "src/anka64/compiler_adapter/protected_modules.rs": "e59514eb961360cf88537784a34afc37f9cda014648831706845b48a7380b836",
+    "src/anka64/guest_compiler/canonical_source.rs": "dfbbdaac3a30e14013cdb749ebb0047304133a80c899cb214e8b0f3ad17b3f7d",
+    "scripts/check-anka110-static-storage-runtime.sh": "c19aea91a36521f2c02aef5ae5882babd6aca24a2da80e6545c95b5f11cbe720",
+    "scripts/anka_static_storage_regressions.py": "3d3a7b43a312020a09356c70e850ce593419a5a2c4b3d1a45a00fd4f75bb4428",
+    "scripts/test_anka110_static_storage_regressions.py": "7b745f1b809989a6a6d0befdc4a9ff37a8f6c4710002b838a7aaa1031893c4d7"
+  },
+  "unchanged_acceptance_inputs_sha256": {
+    "userspace/system/compiler/ankacc2_stage3.c": "5ae8d64ba0c1090f470b9d2b00d810f1b5a421af073f257d11e8aafed79ccb9b",
+    "userspace/system/compiler/ankacc2_abi2.c": "fea30d0ecfc5b0a509dde6946a7b4c911ed28537a5b494d3181500a65b6774c8",
+    "userspace/system/compiler/ankald.c": "22c6fd1208006e007d322d643177e2ae38ecf4824a41593ab07afd920b3e94a6",
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs": "f22ec33ce0188d637ffcf4f6c0a20ff8a96ecd0b96fb649de26ce90bcc59f458",
+    "src/anka64/pointer_frames.rs": "c54d48c9466edb432fdd1ef6f88ca1aa4cee81cb19b7fdda59c833b3c2dfb7c1",
+    "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+    "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309"
+  },
+  "remaining": "Run eight exact corrected/adjacent tests; obtain clean ordinary-library evidence. Separate Stage-3 summary not supplied in latest log."
+}

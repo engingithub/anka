@@ -79,7 +79,8 @@ impl RebuildService {
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
         let compiler=k.configure_compiler_admission_with_trace(&image,0x10000,2,Some(authority),trace).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
-        let mut cursor=POOL_START;let mut objects=0;
+        let mut cursor=POOL_START.max(k.compiler_admission_end().map_err(error)?);let mut objects=0;
+        if cursor>=POOL_END{return Err("selected compiler backing leaves no service input arena".into());}
         let preprocessor=seal(&mut k,&mut cursor,&mut objects,&pp.bytes)?;
         let linker=seal(&mut k,&mut cursor,&mut objects,&ld.bytes)?;
         let profile_bytes=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config);
@@ -352,3 +353,6 @@ fn seal_bundle(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,bundle:&source_bun
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod static_storage_tests;

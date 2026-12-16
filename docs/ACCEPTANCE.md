@@ -1,5 +1,54 @@
 # Acceptance records
 
+## TC140 implementation checkpoint — 2026-12-15
+
+[Implementation and laptop commands](STATIC_STORAGE_RUNTIME.md),
+[native log](STATIC_STORAGE_NATIVE.log), [resource preflight](STATIC_STORAGE_PREFLIGHT.json)
+and [source identities](STATIC_STORAGE_IMPLEMENTATION_VERIFICATION.json) are supplied.
+Both native compiler paths accept/link the positive source cases and reject the
+negative cases. The native regression sweep passes. The first supplied laptop
+run built the Rust tests and passed eight focused groups, then stopped at the
+linker group: **5 passed, 22 failed, 1 ignored**. The
+[linker correction and source identities](STATIC_STORAGE_LINKER_FIX.md) distinguish
+the two causes and provide a continuation. The rebuilt continuation now passes
+linker control (**5 passed**), linker (**28 passed, 1 ignored**), loader
+(**13 passed**) and publication (**23 passed**). It also completes the exact
+fixed point: CC2_1 and CC2_2 both have 764,936 code/backing bytes and entry 445,832.
+The first Stage-3 case, `scalar_null_zero`, then reports `ProtectionFault` at its
+root `RET` (PC 0x220) instead of `Exited(42)`.
+[Entry correction](STATIC_STORAGE_ENTRY_FIX.md) uses the existing protected
+CALL/return-to-exit launcher. Its native checks pass; the supplied focused Rust
+preflight is separate from full guest acceptance.
+
+The earlier excerpt completed the fixed point again and successfully emits the
+1,922,536-byte protected producer, then fails before the first ABI-2 source case:
+`Link(Placement(OutOfMemory))`. The [memory correction](STATIC_STORAGE_LINKER_MEMORY_FIX.md)
+replaces hardcoded linker geometry with selected application/producer profiles,
+checks the complete placement/virtual peak and charges the selected shared-service
+RAM. The exact peak is 7,860,224 bytes against a 7,340,032-byte pool.
+**27 focused native/Python tests and measured preflight passed.** The new complete
+laptop log now confirms the following separate runs:
+
+| Selection | Result | Rust elapsed |
+|---|---|---:|
+| Linker memory | 7 passed | 35.10 s |
+| Linker storage | 2 passed | 0.00 s |
+| Publication consumer | 85 passed | 6.96 s |
+| Loader | 13 passed | 0.01 s |
+| Publication | 23 passed | 0.04 s |
+| TC140 ABI-2 service, including exact fixed point | 1 passed | 3,547.45 s |
+| Ordinary library | 2,453 passed, 6 failed, 40 ignored | 2,339.93 s |
+
+[Regression correction and identities](STATIC_STORAGE_REGRESSION_FIX.md) identify
+all six stale test failures and the continuation. **The subsequent laptop run
+passes all eight exact Rust tests**, closing those six failures and checking two
+adjacent fixture consumers. Eight continuation tests and 14 watchdog checks also
+pass on the Mac. [Acceptance by run and current identities](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md)
+record 7.35 seconds of focused Rust testing and a 17.448-second incremental build.
+ABI-2 and the ordinary suite were not rerun. The supplied evidence still has no
+separate passing Stage-3 guest summary. Nano remains blocked by target
+dependencies. Counts across overlapping selections must not be added together.
+
 ## TC140 static storage/linkage formal packet — 2026-12-15
 
 [Contract and implementation obligations](STATIC_STORAGE.md): eight theory pairs
@@ -9,9 +58,8 @@ assertions**. The expanded gate runner passed **73 tests**. The
 record the supplied Kleis executable and exact theory/import/script hashes.
 Timeout, unknown, parse/import failure and incomplete evidence remain failures.
 
-This is formal evidence only. No Rust build/test or new compiler, linker, loader
-or guest implementation is included. Nano-derived source cases are prospective
-implementation acceptance, not successful compiler runs. The developer confirmed
+That packet was formal evidence only. The implementation checkpoint above now
+supersedes its implementation-pending status; its Kleis evidence is unchanged. The developer confirmed
 TC139 merged; that confirmation supplies no new full-suite result or commit hash.
 The [third-party dependency policy](THIRD_PARTY_LIBRARIES.md) is also recorded.
 

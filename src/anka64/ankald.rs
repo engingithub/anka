@@ -25,12 +25,9 @@ use super::placement::{
 use super::state::{DomainId, Generation, ObjectId, ObjectKind, ObjectState, Permissions};
 
 pub const ANKALD_CONTROL_VADDR: u64 = 0x20000;
-const ANKALD_VIRTUAL_LIMIT: u64 = 0x80_0000;
-const ANKALD_RAM_SIZE: usize = 0x100_0000;
-const ANKALD_PM_BASE: u64 = 0x10000;
-const ANKALD_PM_SIZE: u64 = 0x700000;
-const ANKALD_STACK_SIZE: u64 = 0x4000;
 const ANKALD_TRAP_SIZE: u64 = PLACEMENT_PAGE_SIZE;
+mod memory;
+pub(crate) use memory::LinkerMemory;
 mod storage;
 pub(crate) use storage::linker_storage_charge;
 #[cfg(test)]
@@ -49,7 +46,10 @@ const CTRL_ENTRY: u64 = 72;
 const CTRL_IMAGE_SIZE: u64 = 80;
 // Trusted transport policy; no AOM header or guest reply selects this profile.
 const CTRL_LINK_PROFILE: usize = 88;
-const CTRL_PREFIX_SIZE: usize = 128;
+const CTRL_WORK_LIMIT: usize = 120;
+const CTRL_WORK_REMAINING: usize = 128;
+// TC140 adds private cumulative work at offset 128; descriptors start after it.
+const CTRL_PREFIX_SIZE: usize = 144;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum LinkProfile { Application, CompilerAbi2, LargeApplication }
@@ -130,6 +130,7 @@ pub struct LinkedArtifact {
 #[derive(Debug, PartialEq, Eq)]
 pub enum AnkaldError {
     InvalidRunConfig(String),
+    MemoryBudgetExceeded(String),
     ExecutionBudgetExhausted(String),
     #[cfg(test)]
     ExecutionDiagnostic(String),
@@ -169,6 +170,24 @@ fn put_u64(bytes: &mut [u8], offset: usize, value: u64) {
 fn read_u64_physical(fabric: &Fabric, base: u64, offset: u64) -> u64 {
     let bytes = fabric.read_physical(base + offset, 8);
     u64::from_le_bytes(bytes.try_into().expect("eight-byte ankald control read"))
+}
+
+// Only the reply words and the eight-byte work counter are guest-mutable.
+// The counter is diagnostic, not authority to extend either selected budget.
+// Keep checking the policy, reserved bytes, descriptors, name and padding.
+fn terminal_control_matches(expected: &[u8], actual: &[u8]) -> bool {
+    if expected.len() < CTRL_PREFIX_SIZE || actual.len() != expected.len() {
+        return false;
+    }
+    let remaining = u64::from_le_bytes(actual[CTRL_WORK_REMAINING..CTRL_WORK_REMAINING + 8]
+        .try_into().expect("checked control word"));
+    let limit = u64::from_le_bytes(expected[CTRL_WORK_LIMIT..CTRL_WORK_LIMIT + 8]
+        .try_into().expect("checked control word"));
+    actual[..CTRL_STATUS as usize] == expected[..CTRL_STATUS as usize]
+        && actual[CTRL_LINK_PROFILE..CTRL_WORK_REMAINING]
+            == expected[CTRL_LINK_PROFILE..CTRL_WORK_REMAINING]
+        && actual[CTRL_WORK_REMAINING + 8..] == expected[CTRL_WORK_REMAINING + 8..]
+        && remaining <= limit
 }
 
 fn scratch_capacity(inputs: &[&[u8]]) -> Result<u64, AnkaldError> {
@@ -239,6 +258,13 @@ fn run_ankald_process_profile(linker_image:&[u8], inputs:&[&[u8]], entry_name:&s
 
 fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_name:&str,
     application_heap:bool, profile:LinkProfile, bounded:bool, config:CompilerRunConfig)->Result<AnkaldOutput,AnkaldError> {
+    let memory = LinkerMemory::selected(profile == LinkProfile::CompilerAbi2)?;
+    run_ankald_process_with_memory(linker_image, inputs, entry_name, application_heap, profile, bounded, config, memory)
+}
+
+fn run_ankald_process_with_memory(linker_image:&[u8], inputs:&[&[u8]], entry_name:&str,
+    application_heap:bool, profile:LinkProfile, bounded:bool, config:CompilerRunConfig,
+    memory:LinkerMemory)->Result<AnkaldOutput,AnkaldError> {
     let mut work = config.link();
     #[cfg(test)]
     let mut debug = super::execution_debug::ExecutionDebug::new("link")
@@ -252,7 +278,7 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
     if linker_image.is_empty() {
         return Err(AnkaldError::EmptyLinkerImage);
     }
-    if linker_image.len() as u64 > ANKALD_CONTROL_VADDR {
+    if linker_image.len()>config.bootstrap_output_bytes {
         return Err(AnkaldError::LinkerImageOverlapsControl);
     }
     if inputs.is_empty() {
@@ -291,31 +317,56 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
         return Err(AnkaldError::SizeOverflow);
     }
 
+    let label = if profile == LinkProfile::CompilerAbi2 { "producer" } else { "application" };
+    let requirements = memory.check_layout(label, linker_image.len() as u64, control_size, scratch_size,
+        inputs.iter().map(|bytes| bytes.len() as u64), application_heap.then(|| profile.image_limit()))?;
+    #[cfg(test)]
+    if debug.enabled() { eprintln!("[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile={label} selected={memory:?} required={requirements:?}"); }
+    #[cfg(not(test))]
+    let _ = requirements;
+
     let mut vlb = VirtualLayoutBuilder::after_image(
         ANKALD_CONTROL_VADDR,
         control_size,
-        ANKALD_VIRTUAL_LIMIT,
+        memory.virtual_bytes,
     ).map_err(AnkaldError::VirtualLayout)?;
+    // Relative calls/branches let the raw linker code follow the fixed control ABI.
+    // Its selected output allowance, rather than that ABI address, bounds growth.
+    let code_map=vlb.reserve(linker_image.len() as u64).map_err(AnkaldError::VirtualLayout)?;
     let mut input_maps = Vec::with_capacity(inputs.len());
     for bytes in inputs {
         input_maps.push(vlb.reserve(bytes.len() as u64)
             .map_err(AnkaldError::VirtualLayout)?);
     }
     let scratch_map = vlb.reserve(scratch_size).map_err(AnkaldError::VirtualLayout)?;
-    let stack_map = vlb.reserve(ANKALD_STACK_SIZE).map_err(AnkaldError::VirtualLayout)?;
+    let stack_map = vlb.reserve(memory.stack_bytes).map_err(AnkaldError::VirtualLayout)?;
     let trap_map = vlb.reserve(ANKALD_TRAP_SIZE).map_err(AnkaldError::VirtualLayout)?;
 
     // The protected publication retains this Fabric for later application
     // execution. Reserve its private heap at construction, outside the link
     // placement pool; code/dependency identity is never replaced to add a heap.
     let mut fabric = if bounded {
-        Fabric::with_preprocessor_storage(ANKALD_RAM_SIZE)
+        Fabric::with_preprocessor_storage(memory.ram_bytes as usize)
             .map_err(|_|AnkaldError::InitializationRejected)?
     } else if application_heap {
-        Fabric::with_application_heap(ANKALD_RAM_SIZE).map_err(|_| AnkaldError::InitializationRejected)?
-    } else { Fabric::new(ANKALD_RAM_SIZE) };
-    let mut placement = PhysicalPlacementManager::new(ANKALD_PM_BASE, ANKALD_PM_SIZE)
+        Fabric::with_application_heap(memory.ram_bytes as usize).map_err(|_| AnkaldError::InitializationRejected)?
+    } else { Fabric::new(memory.ram_bytes as usize) };
+    if fabric.heap_pool_overlaps(memory.placement_base, memory.placement_bytes) {
+        return Err(AnkaldError::InvalidRunConfig(format!(
+            "ANKA_LINKER_MEMORY_CONFIG {label}_placement_base/placement_bytes overlap the private heap")));
+    }
+    let mut placement = PhysicalPlacementManager::new(memory.placement_base, memory.placement_bytes)
         .map_err(AnkaldError::Placement)?;
+
+    let pool_end = placement.pool().end().ok_or(AnkaldError::PhysicalExtentOutsideFabric)?;
+    let mem_size = fabric.mem_size() as u64;
+    let hwm = fabric.physical_high_watermark().ok_or(AnkaldError::PhysicalExtentOutsideFabric)?;
+    let kernel_base = pool_end.max(hwm);
+    let dynamic = stack_map.size.checked_add(trap_map.size).ok_or(AnkaldError::SizeOverflow)?;
+    if kernel_base.checked_add(dynamic).filter(|end| *end <= mem_size).is_none() {
+        return Err(AnkaldError::MemoryBudgetExceeded(format!(
+            "ANKA_LINKER_MEMORY_CONFIG {label}_ram_bytes={} cannot contain stack/trap after pool/private heap end={kernel_base}", memory.ram_bytes)));
+    }
 
     let linker_obj = allocate_placed(&mut fabric, &mut placement, "ankald-code", linker_image.len() as u64)?;
     let control_obj = allocate_placed(&mut fabric, &mut placement, "ankald-control", control_size)?;
@@ -330,8 +381,6 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
         )?);
     }
 
-    let pool_end = placement.pool().end().ok_or(AnkaldError::PhysicalExtentOutsideFabric)?;
-    let mem_size = u64::try_from(fabric.mem_size()).map_err(|_| AnkaldError::SizeOverflow)?;
     if pool_end > mem_size {
         return Err(AnkaldError::PhysicalExtentOutsideFabric);
     }
@@ -368,8 +417,8 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
     put_u64(&mut control, CTRL_LINK_PROFILE, profile.wire());
     put_u64(&mut control,96,profile.module_limit());
     put_u64(&mut control,104,profile.image_limit());
-    put_u64(&mut control,112,137);
-    put_u64(&mut control,120,config.control_work as u64);
+    put_u64(&mut control,112,140);
+    put_u64(&mut control,CTRL_WORK_LIMIT,config.control_work as u64);
     for (index, (map, bytes)) in input_maps.iter().zip(inputs.iter()).enumerate() {
         let base = CTRL_PREFIX_SIZE + index * MODULE_DESCRIPTOR_SIZE;
         put_u64(&mut control, base, map.base);
@@ -445,20 +494,11 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
         },
         grants,
         maps,
-        code_vaddr: 0,
+        code_vaddr: code_map.base,
         stack_vaddr: stack_map.base,
         stack_size: stack_map.size,
         trap_vaddr: trap_map.base,
     };
-
-    let hwm = fabric.physical_high_watermark()
-        .ok_or(AnkaldError::PhysicalExtentOutsideFabric)?;
-    let kernel_base = pool_end.max(hwm);
-    let dynamic = stack_map.size.checked_add(trap_map.size)
-        .ok_or(AnkaldError::SizeOverflow)?;
-    if kernel_base.checked_add(dynamic).filter(|end| *end <= mem_size).is_none() {
-        return Err(AnkaldError::PhysicalExtentOutsideFabric);
-    }
 
     let mut kernel = Kernel::new(fabric);
     kernel.next_phys = kernel_base;
@@ -508,8 +548,7 @@ fn run_ankald_process_with_config(linker_image:&[u8], inputs:&[&[u8]], entry_nam
             o.state != ObjectState::Sealed || o.generation != linker_key.generation)
         || kernel.fabric.objects.get(&control_obj).is_none_or(|o|
             o.state != ObjectState::Active || o.generation != control_key.generation)
-        || kernel.fabric.read_physical(control_phys, 48) != &control[..48]
-        || kernel.fabric.read_physical(control_phys + 88, control_size - 88) != &control[88..] {
+        || !terminal_control_matches(&control, kernel.fabric.read_physical(control_phys, control_size)) {
         return Err(AnkaldError::LinkerStateChanged);
     }
     let status = read_u64_physical(&kernel.fabric, control_phys, CTRL_STATUS);
@@ -580,8 +619,9 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
         .map_err(|_|AnkaldError::InvalidProtectedLayout)?;
     let mut code = 0u64;
     let literal_count:usize=inputs.iter().map(|i|i.literals().len()).sum();
-    if literal_count>4096 {return Err(AnkaldError::InvalidProtectedLayout);}
-    let mut metadata = 32u64 + u64::from(literal_count!=0)*8;
+    if literal_count as u64>profile.image_limit()/24 {return Err(AnkaldError::InvalidProtectedLayout);}
+    let static_format=inputs.iter().any(|i|!i.statics().wire_bytes.is_empty());
+    let mut metadata = 32u64 + u64::from(literal_count!=0 || static_format)*8 + u64::from(static_format)*16;
     let mut frames = 0usize;
     for input in inputs {
         let module = input.module();
@@ -591,10 +631,10 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
             return Err(AnkaldError::InvalidProtectedLayout);
         }
         code = code.checked_add(module.code.len() as u64).ok_or(AnkaldError::InvalidProtectedLayout)?;
-        metadata = metadata.checked_add(module.rodata.len() as u64 - 32 - u64::from(!input.literals().is_empty())*8)
+        metadata = metadata.checked_add(module.rodata.len() as u64 - 32 - u64::from(!input.literals().is_empty() || !input.statics().wire_bytes.is_empty())*8 - u64::from(!input.statics().wire_bytes.is_empty())*16)
             .ok_or(AnkaldError::InvalidProtectedLayout)?;
         frames = frames.checked_add(input.frames().len()).ok_or(AnkaldError::InvalidProtectedLayout)?;
-        if frames > 4096 || code.checked_add(metadata).is_none_or(|n| n > profile.image_limit()) {
+        if frames as u64 > metadata/32 || code.checked_add(metadata).is_none_or(|n| n > profile.image_limit()) {
             return Err(AnkaldError::InvalidProtectedLayout);
         }
     }
@@ -628,11 +668,13 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
     if program.frames.len() != frame_count
         || program.literals.len()!=inputs.iter().map(|i|i.literals().len()).sum::<usize>() { return Err(reject()); }
 
+    validate_static_link_result(inputs,&program.statics)?;
+
     let mut exports_at = BTreeMap::new();
     let mut names = BTreeSet::new();
     let mut base = 0;
     for input in inputs {
-        for symbol in input.module().symbols.iter().filter(|s| s.is_export()) {
+        for symbol in input.module().symbols.iter().filter(|s| s.is_export() && s.kind==super::aom::AOM_SYMBOL_FUNCTION) {
             if !names.insert(symbol.name.as_str()) || exports_at.insert(base + symbol.value, symbol).is_some() {
                 return Err(reject());
             }
@@ -721,12 +763,13 @@ pub(crate) fn run_application_ankald_for_publication(linker_image: &[u8],
 /// reservations. Never return the isolated Fabric or its authority to callers.
 /// All machine state is destroyed before this function returns on either path.
 pub(crate) fn run_accounted_application_ankald(linker_image:&[u8],
-    inputs:&[ValidatedPointerModule],profile:ApplicationLinkProfile)
+    inputs:&[ValidatedPointerModule],profile:ApplicationLinkProfile,memory:LinkerMemory)
     ->Result<AnkaldLinkedImage,AnkaldError> {
-    linker_storage_charge(linker_image,inputs,profile)?;
+    linker_storage_charge(linker_image,inputs,profile,memory)?;
     protected_geometry(inputs,profile.internal())?;
     let bytes:Vec<_>=inputs.iter().map(ValidatedPointerModule::bytes).collect();
-    let output=run_ankald_process_profile(linker_image,&bytes,"main",false,profile.internal(),true)?;
+    let config=CompilerRunConfig::from_environment().map_err(AnkaldError::InvalidRunConfig)?;
+    let output=run_ankald_process_with_memory(linker_image,&bytes,"main",false,profile.internal(),true,config,memory)?;
     if output.link_profile!=profile.wire() {return Err(AnkaldError::InvalidProtectedResult);}
     validate_application_link_result(inputs,&output.image,profile)?;
     // Partial move drops output.fabric/placement/keys before returning. The
@@ -837,4 +880,37 @@ pub fn link_and_publish_with_ankald(
         .map_err(AnkaldLinkPublishError::Link)?;
     publish_linked_image(fabric, placement, label, &image)
         .map_err(AnkaldLinkPublishError::Publish)
+}
+
+fn validate_static_link_result(inputs:&[ValidatedPointerModule],after:&super::static_storage::StaticManifest)->Result<(),AnkaldError> {
+    let reject=||AnkaldError::InvalidProtectedResult;
+    let originals:Vec<_>=inputs.iter().enumerate().flat_map(|(m,i)|i.statics().objects.iter().map(move |o|(m,o))).collect();
+    if originals.len()!=after.objects.len() || after.sites.len()!=inputs.iter().map(|i|i.statics().sites.len()).sum::<usize>() {return Err(reject());}
+    let selected=|module:usize,before:u64,chosen:u64|->Result<(),AnkaldError> {
+        let source=inputs[module].module().symbols.get(before as usize).ok_or_else(reject)?;
+        let &(target_module,target)=originals.get(chosen as usize).ok_or_else(reject)?;
+        let definition=inputs[target_module].module().symbols.get(target.symbol as usize).ok_or_else(reject)?;
+        if source.kind!=super::aom::AOM_SYMBOL_DATA || definition.kind!=source.kind {return Err(reject());}
+        if source.is_import() {
+            if !definition.is_export() || source.name!=definition.name || source.return_type!=definition.return_type {return Err(reject());}
+        } else if module!=target_module || before!=target.symbol {return Err(reject());}
+        Ok(())
+    };
+    for (index,((module,before),got)) in originals.iter().zip(&after.objects).enumerate() {
+        if got.symbol!=index as u64 || before.bytes!=got.bytes || before.alignment!=got.alignment
+            || before.writable!=got.writable || before.pointer_cells!=got.pointer_cells || before.relocations.len()!=got.relocations.len() {return Err(reject());}
+        for (a,b) in before.relocations.iter().zip(&got.relocations) {
+            if a.cell!=b.cell || a.position!=b.position || a.base!=b.base || a.length!=b.length {return Err(reject());}
+            selected(*module,a.target,b.target)?;
+        }
+    }
+    let mut base=0;let mut next=0;
+    for (m,input) in inputs.iter().enumerate() {
+        for a in &input.statics().sites {
+            let b=after.sites.get(next).ok_or_else(reject)?;
+            if b.site!=base+a.site {return Err(reject());}selected(m,a.target,b.target)?;next+=1;
+        }
+        base+=input.module().code.len() as u64;
+    }
+    after.validate_closed().map_err(|_|reject())
 }

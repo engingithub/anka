@@ -1,13 +1,16 @@
 # Anka64 guest toolchain
 
-**TC140 formal packet, 2026-12-15:** [static storage/linkage](../../../docs/STATIC_STORAGE.md)
-passes 301 positive/301 hostile witnesses and 73 gate checks. Compiler lowering,
-AOM static descriptors/relocations, guest linking, both loaders and publication
-must be implemented together next. This packet assigns no new wire version and
-changes no compiler source or runtime policy. TC139 is merged by developer
-confirmation. The [dependency plan](../../../docs/THIRD_PARTY_LIBRARIES.md) requires
-AnkaCC compilation of all selected target libraries and records exact upstream
-and Anka port identities separately.
+**TC140 implementation, 2026-12-15:** [static storage/linkage](../../../docs/STATIC_STORAGE_RUNTIME.md)
+adds file-scope objects, static locals/functions, extern resolution, tentative
+completion and protected initialization. AOM v3/manifest v4, guest linking and
+both loaders are updated together. The laptop confirms the exact fixed point
+and ABI-2 service acceptance. [Linker memory profiles](../../../docs/STATIC_STORAGE_LINKER_MEMORY_FIX.md)
+make RAM, placement, virtual space and stack configurable; their focused Rust
+checks pass. The producer has 32 MiB RAM and 24 MiB placement. The ordinary suite
+reported six failures from stale test assumptions. All six now pass the
+[eight focused checks](../../../docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
+A separate passing Stage-3 summary remains absent from the supplied evidence. The [dependency plan](../../../docs/THIRD_PARTY_LIBRARIES.md)
+continues to require AnkaCC-built target libraries with pinned provenance.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and

@@ -95,7 +95,7 @@ class Types(unittest.TestCase):
     def test_parameter_adjustment_and_qualification(self):
         self.accepted('int f(const int x);int main(){return f(42);}int f(int x){return x;}',42)
         self.accepted('int f(int a[2+1]);int main(){int a[3];a[0]=42;return f(a);}int f(int a[3]){return a[0];}',42)
-        self.rejected('static int f(){return 1;}int main(){return f();}')
+        self.accepted('static int f(){return 1;}int main(){return f();}')
         self.rejected('int f(int a[0]){return 1;}int main(){return 0;}')
     def test_large_stage3_source_uses_actual_backing(self):
         c=self.c.entry.compiler

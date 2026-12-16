@@ -592,9 +592,6 @@ const SPAWN_LAYOUT_SIZE: u64 = 40;
 /// Minimum stack size for spawned processes.
 const MIN_STACK_SIZE: u64 = 0x1000;
 
-/// Maximum stack size for spawned processes.
-const MAX_STACK_SIZE: u64 = 0x100000; // 1 MiB
-
 /// Executable image geometry — already validated by caller.
 /// Used by the shared process-creation primitive (prepare_process).
 struct ProcessImageDesc {
@@ -3531,7 +3528,7 @@ impl Kernel {
             }
 
             // Validate resource bounds
-            if stack_size < MIN_STACK_SIZE || stack_size > MAX_STACK_SIZE {
+            if stack_size < MIN_STACK_SIZE || stack_size > (self.fabric.structure_limits.compiler_stack_bytes as u64).saturating_add(self.fabric.structure_limits.tracked_bytes as u64) {
                 self.processes[idx].core.write_syscall_result(R0 as usize, u64::MAX);
                 self.resume_from_trap(idx);
                 return None;

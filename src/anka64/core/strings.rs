@@ -74,9 +74,15 @@ impl Anka64Core {
                 o.state!=ObjectState::Sealed || o.generation!=state.code_generation)
             || self.checked_pointer_mapping(pc,4).map_err(|_|())?
                 !=(state.code_object,state.code_offset.checked_add(site).ok_or(())?) {return Err(());}
-        let index=state.program.literals.iter().position(|l|l.site==site).ok_or(())?;
-        let p=*self.literal_pointers.get(index).ok_or(())?;
-        self.string_span(fabric,p,state.program.literals[index].bytes.len() as u64,false).map_err(|_|())?;
+        let p=if let Some(index)=state.program.literals.iter().position(|l|l.site==site) {
+            let p=*self.literal_pointers.get(index).ok_or(())?;
+            self.string_span(fabric,p,state.program.literals[index].bytes.len() as u64,false).map_err(|_|())?;p
+        } else {
+            let reference=state.program.statics.sites.iter().find(|s|s.site==site).ok_or(())?;
+            let p=*self.static_pointers.get(reference.target as usize).ok_or(())?;
+            fabric.scoped_pointers.read_span(p,self.domain.0,self.context_id,0).map_err(|_|())?;
+            fabric.scoped_pointer_backing(p,self.domain).map_err(|_|())?;p
+        };
         let saved=self.saved_event_contexts.last_mut().ok_or(())?;
         let image=saved.image.as_mut().ok_or(())?;
         let payload=p.words();image.words[0]=payload[0];image.words[1]=payload[1];image.kinds[0]=Some(p);

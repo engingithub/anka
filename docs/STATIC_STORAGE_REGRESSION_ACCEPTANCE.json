@@ -1,0 +1,141 @@
+{
+  "checkpoint": "2026-12-16",
+  "evidence": "Developer laptop output, read and checked; no Rust execution in this workspace.",
+  "source_archive": {
+    "name": "Archive(20261216-065809).zip",
+    "sha256": "04fb3eabd3a45e391eaaa1d124df205858ce29eede90548e751090d938a713c6"
+  },
+  "uploaded_log_archive": {
+    "name": "anka110-static-storage-bash-fix.txt.zip",
+    "sha256": "8e0ea8dd659a8d000e1f628079d9dd6517a3b4fb1a3ed6f5816e7b8e37ba5049"
+  },
+  "log_sha256": "a7e6aa30eed48d2ab2e4e83f266804df883b7645b01bb354eee7c9926052f164",
+  "python_results": {
+    "continuation": {
+      "passed": 8,
+      "seconds": 1.101
+    },
+    "watchdog": {
+      "passed": 14,
+      "seconds": 3.901
+    }
+  },
+  "rust_commands": [
+    {
+      "command": "cargo test --release --lib --no-run",
+      "exit": 0,
+      "watchdog_seconds": 17.448
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::p108_module_publication_keeps_admission_roles_separate -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 3.292,
+      "name": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_keeps_admission_roles_separate",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 3.09
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::p108_module_publication_runner_rejects_modified_request_controls -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.028,
+      "name": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_runner_rejects_modified_request_controls",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 0.0
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::tests::failed_attempts_preserve_prior_artifact_and_receipt -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.033,
+      "name": "anka64::compiler_adapter::tests::failed_attempts_preserve_prior_artifact_and_receipt",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 0.01
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::tests::publication_allocation_failure_and_epoch_exhaustion_are_atomic -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.025,
+      "name": "anka64::compiler_adapter::tests::publication_allocation_failure_and_epoch_exhaustion_are_atomic",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 0.0
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::tests::publication_binds_exact_source_profile_and_fresh_read_only_object -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.023,
+      "name": "anka64::compiler_adapter::tests::publication_binds_exact_source_profile_and_fresh_read_only_object",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 0.0
+    },
+    {
+      "command": "cargo test --release --lib anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_capacity_rejection_never_patches_unemitted_slots -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 4.269,
+      "name": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_capacity_rejection_never_patches_unemitted_slots",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 4.24
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::tests::real_bridge_checks_source_controls_completion_and_return_status -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.032,
+      "name": "anka64::compiler_adapter::tests::real_bridge_checks_source_controls_completion_and_return_status",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 0.01
+    },
+    {
+      "command": "cargo test --release --lib anka64::compiler_adapter::tests::tc135_stage3_publication_rejects_different_runtime_policy -- --exact --nocapture --test-threads=1",
+      "exit": 0,
+      "watchdog_seconds": 0.026,
+      "name": "anka64::compiler_adapter::tests::tc135_stage3_publication_rejects_different_runtime_policy",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 2498,
+      "rust_seconds": 0.0
+    }
+  ],
+  "focused_rust_seconds": 7.35,
+  "focused_watchdog_seconds": 7.728,
+  "build_watchdog_seconds": 17.448,
+  "previous_failures_now_passing": [
+    "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_keeps_admission_roles_separate",
+    "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_runner_rejects_modified_request_controls",
+    "anka64::compiler_adapter::tests::failed_attempts_preserve_prior_artifact_and_receipt",
+    "anka64::compiler_adapter::tests::publication_allocation_failure_and_epoch_exhaustion_are_atomic",
+    "anka64::compiler_adapter::tests::publication_binds_exact_source_profile_and_fresh_read_only_object",
+    "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_capacity_rejection_never_patches_unemitted_slots"
+  ],
+  "runtime_compiler_config_comparison": "Only three existing cfg(test) Rust modules changed relative to the ABI-2-passing archive; production source/configuration is unchanged.",
+  "corrected_source_sha256": {
+    "src/anka64/compiler_adapter.rs": "7cf6d1349128bfa58bd302a0a57b9479cb8751bbf6842ff463c37fdc74654b8d",
+    "src/anka64/compiler_adapter/protected_modules.rs": "e59514eb961360cf88537784a34afc37f9cda014648831706845b48a7380b836",
+    "src/anka64/guest_compiler/canonical_source.rs": "dfbbdaac3a30e14013cdb749ebb0047304133a80c899cb214e8b0f3ad17b3f7d",
+    "scripts/check-anka110-static-storage-runtime.sh": "83c512dc191e81eb93db15d771711bddfe8ee5724cc7f78eeb1962515000a034",
+    "scripts/test_anka110_static_storage_regressions.py": "cafcf7de7f4c64ff7c3e154ef5c5ae713c54c3dcf23e1aac6a777767f2c68b72",
+    "scripts/anka_static_storage_regressions.py": "3d3a7b43a312020a09356c70e850ce593419a5a2c4b3d1a45a00fd4f75bb4428"
+  },
+  "full_suite_rerun": false,
+  "abi2_rerun": false,
+  "separate_stage3_guest_summary_supplied": false
+}

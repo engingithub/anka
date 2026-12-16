@@ -2,6 +2,7 @@
 use std::collections::BTreeSet;
 
 use super::aom::{AomError, AomModule};
+use super::static_storage::StaticManifest;
 use super::scoped_pointers::{Scope, ScopedPointer};
 use super::state::{DomainId, ObjectId, Generation};
 
@@ -39,20 +40,22 @@ pub struct ValidatedPointerProgram {
     pub(crate) code: Vec<u8>,
     pub(crate) frames: Vec<FrameManifest>,
     pub(crate) literals: Vec<LiteralDescriptor>,
+    pub(crate) statics:StaticManifest,
 }
 impl ValidatedPointerProgram {
-    /// Canonical linked frame/literal manifest, versions 2 and 3. Exact consumption only.
-    /// Returns None for legacy bytes; protected opcodes still cannot execute
+    /// Canonical frame/literal/static manifests, versions 2, 3 and 4. Exact consumption only.
+    /// Returns None for raw bootstrap code; protected opcodes still cannot execute
     /// without successful trusted admission.
     pub(crate) fn from_image(code:&[u8],metadata:&[u8]) -> Result<Option<Self>,FrameError> {
         if code.len()<4 || super::isa::decode(u32::from_le_bytes(code[..4].try_into().unwrap())).desc.semantics!=super::desc::Sem::PointerFrame {return Ok(None);}
-        let (frames,literals)=Self::parse_manifest(code,metadata)?;
+        let (frames,literals,statics)=Self::parse_manifest(code,metadata)?;
+        statics.validate_closed()?;
         let mut program=Self::validate(code,frames)?;
-        program.literals=literals;
+        program.literals=literals;program.statics=statics;
         Ok(Some(program))
     }
 
-    fn parse_manifest(code: &[u8], metadata: &[u8]) -> Result<(Vec<FrameManifest>,Vec<LiteralDescriptor>), FrameError> {
+    fn parse_manifest(code: &[u8], metadata: &[u8]) -> Result<(Vec<FrameManifest>,Vec<LiteralDescriptor>,StaticManifest), FrameError> {
         fn word(bytes:&[u8],at:&mut usize) -> Result<u64,FrameError> {
             let end=at.checked_add(8).ok_or(FrameError::Geometry)?;
             let value=u64::from_le_bytes(bytes.get(*at..end).ok_or(FrameError::Geometry)?.try_into().unwrap());
@@ -61,13 +64,13 @@ impl ValidatedPointerProgram {
         if metadata.len()<8 || u64::from_le_bytes(metadata[..8].try_into().unwrap())!=1345400887 {return Err(FrameError::Manifest);}
         let mut at=8;
         let version=word(metadata,&mut at)?;
-        if !matches!(version,2|3) || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
+        if !matches!(version,2|3|4) || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
         let count=word(metadata,&mut at)?;
-        if count==0||count>4096 {return Err(FrameError::Capacity);}
+        if (count==0 && (version!=4 || !code.is_empty()))||count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
         let mut frames=Vec::new();
         for _ in 0..count {
             let entry=word(metadata,&mut at)?;let end=word(metadata,&mut at)?;let size=word(metadata,&mut at)?;
-            let n=word(metadata,&mut at)?;if n>4096 {return Err(FrameError::Capacity);}
+            let n=word(metadata,&mut at)?;if n>metadata.len() as u64/32 {return Err(FrameError::Capacity);}
             let mut locals=Vec::new();
             for _ in 0..n {
                 let offset=word(metadata,&mut at)?;let length=word(metadata,&mut at)?;
@@ -81,9 +84,9 @@ impl ValidatedPointerProgram {
         }
         let mut literals=Vec::new();
         let mut sites=BTreeSet::new();
-        if version==3 {
+        if version>=3 {
             let count=word(metadata,&mut at)?;
-            if count==0 || count>4096 {return Err(FrameError::Capacity);}
+            if (count==0 && version!=4) || count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
             for _ in 0..count {
                 let site=word(metadata,&mut at)?;
                 let length=word(metadata,&mut at)?;
@@ -107,14 +110,15 @@ impl ValidatedPointerProgram {
                 at=padded;
             }
         }
+        let statics=if version==4 {StaticManifest::parse(metadata,&mut at,code,&frames,&mut sites)?}else{StaticManifest::default()};
         if at!=metadata.len() {return Err(FrameError::Geometry);}
-        Ok((frames,literals))
+        Ok((frames,literals,statics))
     }
 
     pub fn validate(code: &[u8], frames: Vec<FrameManifest>) -> Result<Self, FrameError> {
         // Executable admission never permits unresolved calls.
         Self::validate_structure(code, &frames, &BTreeSet::new())?;
-        Ok(Self { code: code.to_vec(), frames, literals:Vec::new() })
+        Ok(Self { code: code.to_vec(), frames, literals:Vec::new(),statics:StaticManifest::default() })
     }
 
     // Only the module constructor supplies import sites, after checking each
@@ -123,7 +127,7 @@ impl ValidatedPointerProgram {
         import_calls: &BTreeSet<u64>) -> Result<(), FrameError> {
         use super::desc::Sem;
         use super::isa::decode;
-        if code.is_empty() || code.len()%4!=0 || frames.is_empty() || frames.len()>4096 { return Err(FrameError::Geometry); }
+        if code.is_empty() || code.len()%4!=0 || frames.is_empty() || frames.len()>code.len()/4 { return Err(FrameError::Geometry); }
         let mut ranges:Vec<_>=frames.iter().map(|f| (f.entry,f.end)).collect();
         ranges.sort_unstable();
         let mut prior_end=0;
@@ -132,7 +136,7 @@ impl ValidatedPointerProgram {
         for (index, frame) in frames.iter().enumerate() {
             if frame.end<=frame.entry || frame.end>code.len() as u64
                 || frame.entry%4!=0 || frame.end%4!=0 || frame.size==0 || frame.size%16!=0
-                || frame.locals.len()>4096 || frame.exits.is_empty() { return Err(FrameError::Manifest); }
+                || frame.locals.len() as u64>frame.size || frame.exits.is_empty() { return Err(FrameError::Manifest); }
 
             let first=decode(u32::from_le_bytes(code[frame.entry as usize..frame.entry as usize+4].try_into().unwrap()));
             if first.desc.semantics!=Sem::PointerFrame || first.imm!=index as i64 { return Err(FrameError::Manifest); }
@@ -207,9 +211,12 @@ pub(crate) struct ValidatedPointerModule {
     module: AomModule,
     frames: Vec<FrameManifest>,
     literals: Vec<LiteralDescriptor>,
+    statics:StaticManifest,
 }
 
 impl ValidatedPointerModule {
+    pub(crate) fn statics(&self)->&StaticManifest {&self.statics}
+
     pub(crate) fn bytes(&self) -> &[u8] { &self.bytes }
     pub(crate) fn module(&self) -> &AomModule { &self.module }
     pub(crate) fn frames(&self) -> &[FrameManifest] { &self.frames }
@@ -238,12 +245,12 @@ impl ValidatedPointerModule {
             return Err(PointerModuleError::Capacity);
         }
         let module = AomModule::parse(bytes).map_err(PointerModuleError::Aom)?;
-        // Code, frame metadata and the optional v3 byte pool are contiguous.
+        // Code and complete frame/literal/static metadata are contiguous.
         if module.header.rodata_offset != AOM_HEADER_SIZE + module.header.code_size
             || module.header.symbol_offset != module.header.rodata_offset + module.header.rodata_size {
             return Err(PointerModuleError::Geometry);
         }
-        let (frames,literals) = ValidatedPointerProgram::parse_manifest(&module.code, &module.rodata)
+        let (frames,literals,statics) = ValidatedPointerProgram::parse_manifest(&module.code, &module.rodata)
             .map_err(PointerModuleError::Frames)?;
         if frames.iter().any(|frame| frame.entry % 8 != 0 || frame.end % 8 != 0) {
             return Err(PointerModuleError::Geometry);
@@ -258,7 +265,8 @@ impl ValidatedPointerModule {
 
         // Manifest ordinals follow definition-table order, even when earlier
         // prototypes cause that order to differ from emitted code order.
-        let exports: Vec<_> = module.symbols.iter().filter(|symbol| symbol.is_export()).collect();
+        statics.validate_module(&module).map_err(PointerModuleError::Frames)?;
+        let exports: Vec<_> = module.symbols.iter().filter(|symbol| !symbol.is_import() && symbol.kind==super::aom::AOM_SYMBOL_FUNCTION).collect();
         if exports.len() != frames.len()
             || exports.iter().zip(&frames).any(|(symbol, frame)| symbol.value != frame.entry) {
             return Err(PointerModuleError::Symbol);
@@ -287,9 +295,9 @@ impl ValidatedPointerModule {
                 return Err(PointerModuleError::Relocation);
             }
         }
-        ValidatedPointerProgram::validate_structure(&module.code, &frames, &imports)
-            .map_err(PointerModuleError::Frames)?;
-        Ok(Self { bytes: bytes.to_vec(), module, frames, literals })
+        if !module.code.is_empty() {ValidatedPointerProgram::validate_structure(&module.code, &frames, &imports)
+            .map_err(PointerModuleError::Frames)?;}
+        Ok(Self { bytes: bytes.to_vec(), module, frames, literals,statics })
     }
 }
 #[derive(Debug, Clone)]
@@ -586,10 +594,10 @@ mod tests {
         changed[8..16].copy_from_slice(&2u64.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
             Err(PointerModuleError::Aom(AomError::BadInterface))));
-        // Version 3 is genuinely unsupported.
-        changed[8..16].copy_from_slice(&3u64.to_le_bytes());
+        // The next unassigned version is unsupported.
+        changed[8..16].copy_from_slice(&4u64.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
-            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(3)))));
+            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(4)))));
         changed.resize(super::super::dev_compiler::development_compiler_output_size() as usize + 1, 0);
         assert!(matches!(ValidatedPointerModule::from_aom(&changed), Err(PointerModuleError::Capacity)));
     }

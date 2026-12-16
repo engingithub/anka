@@ -395,7 +395,15 @@ fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric
         artifact.logical_size,
         config.virtual_limit,
     ).map_err(DevelopmentRunError::VirtualLayout)?;
-    let child_stack = child_vlb.reserve(config.child_stack_size)
+    let static_bytes=if artifact.lit_start==artifact.code_size && artifact.lit_start!=0 {
+        let physical=fabric.physical_base(artifact.key.object).ok_or(DevelopmentRunError::ArtifactPlacementMissing)?;
+        let metadata=fabric.read_physical(physical+artifact.lit_start,artifact.logical_size-artifact.lit_start);
+        super::static_storage::StaticManifest::image_backing_bytes(metadata,fabric.structure_limits)
+            .map_err(|_|DevelopmentRunError::InvalidRunConfiguration("TC140 static storage exceeds selected structure policy or has invalid geometry".into()))?
+    } else {0};
+    let child_storage=config.child_stack_size.checked_add(static_bytes)
+        .ok_or_else(||DevelopmentRunError::InvalidRunConfiguration("TC140 stack plus static storage overflows".into()))?;
+    let child_stack = child_vlb.reserve(child_storage)
         .map_err(DevelopmentRunError::VirtualLayout)?;
     let child_trap = child_vlb.reserve(TRAP_SIZE)
         .map_err(DevelopmentRunError::VirtualLayout)?;

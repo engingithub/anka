@@ -1,11 +1,16 @@
 # TC140: global/static storage and linkage
 
-**Formal packet, 2026-12-15.** The developer confirmed TC139 merged. The inspected
+**Implementation follow-up, 2026-12-15:** [current implementation and laptop
+acceptance](STATIC_STORAGE_RUNTIME.md) are supplied. Native diagnostics, the
+exact fixed point and ABI-2 service suite pass. All six ordinary-suite failures
+now pass the [eight focused laptop checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
+A separate passing Stage-3 summary is absent from the supplied evidence. The formal packet below
+and its executed evidence are unchanged.
+
+**Formal checkpoint, 2026-12-15.** The developer confirmed TC139 merged. The inspected
 baseline is `Archive(20261215-164424).zip`, SHA-256
 `f5b1ea3ee722d2c3ae87fda3d092f14fb4bb70eae7f8f1d23f5b1f020cc64736`.
-No main commit ID is inferred from that confirmation. This packet extends the
-Kleis models; compiler, linker, loader and guest implementation are subsequent
-work. [Executed verification](STATIC_STORAGE_KLEIS.log) and the
+No main commit ID is inferred from that confirmation. That packet extended the Kleis models before the implementation follow-up. [Executed verification](STATIC_STORAGE_KLEIS.log) and the
 [witness inventory](STATIC_STORAGE_CASES.json) identify the delivered evidence.
 
 The selected target is global/static storage needed by upstream nano and its
@@ -23,11 +28,11 @@ records version pinning, the proposed source layout and adaptation policy.
 | Existing AOM/linker and compiler publication | Ordered dependencies, typed admission, exact artifacts, current authority and separate execution authorization |
 | Existing owner/generation/cleanup machinery | Reservation, retained charging, instance retirement and stale-reference refusal |
 
-Current `src/anka64/aom.rs` describes AOM versions 1/2 with code, optional read-only
+At the formal checkpoint, `src/anka64/aom.rs` described AOM versions 1/2 with code, optional read-only
 data, function symbols and call relocations. ATY1 v3 supplies public type graphs.
-These do not yet supply general per-instance static objects or data-pointer
-relocations. The implementation must extend every emitter and consumer together.
-This formal packet assigns no wire version, opcode, register or field offset.
+The implementation follow-up supplies AOM v3 static symbols and protected
+manifest v4 data plans, extending emitters and consumers together. The formal
+packet itself assigned no wire version, opcode, register or field offset.
 
 ## Eight formal groups
 

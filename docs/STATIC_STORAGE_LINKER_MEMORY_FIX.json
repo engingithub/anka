@@ -1,0 +1,90 @@
+{
+  "task": "TC140 linker memory correction",
+  "checkpoint_date": "2026-12-15",
+  "base_archives_in_order": [
+    {
+      "name": "Archive(20261215-210148).zip",
+      "sha256": "cff8f4a10ba36779c878cff9c69eeb22f684da44ba8734676c2e0f98fa390ca3"
+    },
+    {
+      "name": "anka110-static-storage-entry-fix.zip",
+      "sha256": "c54772e99b544641f5d9b0ce1f04009518ea64db63e00ac0a61e997d2eb23033"
+    }
+  ],
+  "supplied_laptop_failure": {
+    "source": "Pasted markdown(4).md",
+    "sha256": "28da4d47d421d452b28cbc8f0ca2f73c629c0ca6fa72c203d17544fab6fad86f",
+    "test": "anka64::os::compiler_retry::service::static_storage_tests::tc140_static_storage_real_service",
+    "producer_source_bytes": 157396,
+    "producer_aom_bytes": 1922536,
+    "exit": 0,
+    "error": 0,
+    "failure": "Link(Placement(OutOfMemory))",
+    "elapsed_seconds": 320.34,
+    "cc2_2_code_and_backing_bytes": 764936,
+    "cc2_2_entry": 445832
+  },
+  "executed_checks": [
+    {
+      "command": "python3 scripts/test_anka110_linker_memory.py",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/test_anka110_static_storage.py",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/test_anka110_main_entry.py",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "command": "python3 scripts/preflight-anka110-static-storage.py --output docs/STATIC_STORAGE_PREFLIGHT.json",
+      "exit": 0
+    },
+    {
+      "command": "python3 scripts/check-anka108-job-integration.py",
+      "exit": 0,
+      "scope": "source anchors only; stale baseline constructor anchor corrected"
+    },
+    {
+      "command": "bash -n scripts/check-anka110-static-storage-runtime.sh",
+      "exit": 0
+    },
+    {
+      "command": "python3 -m py_compile scripts/anka_linker_memory.py scripts/test_anka110_linker_memory.py scripts/preflight-anka110-static-storage.py",
+      "exit": 0
+    }
+  ],
+  "rust_build_run_here": false,
+  "rust_tests_run_here": false,
+  "kleis_run_here": false,
+  "supplied_laptop_continuation": "bash scripts/check-anka110-static-storage-runtime.sh --resume-abi2",
+  "scope": "Changed files over supplied archive plus prior entry correction. No C compiler, linker C, ISA or request/manifest ABI changes.",
+  "sha256": {
+    "ARCHITECTURE.md": "c7b831e5ba31fbf5834c0c54cfa6e5fb318f4d8955407850bd1d495c917d4be8",
+    "DESIGN_NOTES.md": "36184dfd958bc94549e47509038b0fee329f82daa4ed76f862cebea617134dad",
+    "README.md": "31582428e0257cfa81d44f61926c7a24012b57124227a81a72b5ee102fba67ac",
+    "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309",
+    "docs/ACCEPTANCE.md": "65d473524620cc4e34a0545c928e49b7177c497a40e75c4e0e6440dbb9e01940",
+    "docs/STATIC_STORAGE_LINKER_MEMORY_FIX.md": "d7f4865bb700213cc02f49334ef7621f2015a517bd05978c71908d9b60d21a68",
+    "docs/STATIC_STORAGE_PREFLIGHT.json": "dffbdc362a4ed1ee975a5add03dc38cd731f8ce8439a30f8b54df1e41e226535",
+    "docs/STATIC_STORAGE_RUNTIME.md": "5557ce8343bcb124619ed126c37408b58620e57fb95059818ad28361185cf721",
+    "scripts/anka_linker_memory.py": "5dd8966f0062f02621f4a81a9d490764836f2aa958c186533dbe710ce21b95d7",
+    "scripts/check-anka108-job-integration.py": "7b25cf910dd0c3957b5092ac7b811c71212d43ecce1b6c420b09256e4818bb07",
+    "scripts/check-anka110-static-storage-runtime.sh": "475cb5930beefbb4d902df2f72fb6a39933dfacb5cf946462e46ac2059f60b23",
+    "scripts/preflight-anka110-static-storage.py": "113737b844ad33792d029ea5cfd5ac23246a7dc81bedf7907dbc0e0c6832148e",
+    "scripts/test_anka110_linker_memory.py": "3ce40698c476451b01b1d4da66b1978371d9cb9bf1ec4e1b8d1fb65d8053f070",
+    "src/anka64/ankald.rs": "fd33499d193349b8c0c258e4e4b5a2ed2049a9e692bf8e436c7a4e81bf66380c",
+    "src/anka64/ankald/memory.rs": "ce147e40956509231a5fd29e184a36b3dd1919791c838debf2494e38f3aaca99",
+    "src/anka64/ankald/memory/tests.rs": "70adbe199e0fa29bcda790877128892599c94a888c6d2b3383c6cd793598d122",
+    "src/anka64/ankald/run_config_tests.rs": "f47f9e6243dad86cef826c03f677f09f67dab873612c35c1ff75feda11b474b5",
+    "src/anka64/ankald/storage.rs": "e808e174c65b396c383448b29e7a595aef68aeb1f5e12906a274702ccf6d4698",
+    "src/anka64/ankald_tests.rs": "b4db84452a09f9e4efa5b0246524d233f68e5a6e94b3de6130df097cfb69fd77",
+    "src/anka64/fabric/heap.rs": "ee59af9d70079a3cb903ff49c07290741d04c95952c6f2ed2e1d0f92f353484e",
+    "src/anka64/os/compiler_retry/publication/consumer.rs": "c5eceb7f125fb734b4478f012f94770e3856e16097707f3a77e933fb010da2a0",
+    "userspace/system/compiler/README.md": "dac388922a5f841b34082eb25278d68dff107b94825cb1fa8bf0e5a490526104"
+  }
+}

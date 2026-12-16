@@ -173,10 +173,14 @@
     "origin": "src/global.c:64",
     "source": "int value=42;int main(){return value;}",
     "expected_current_status": [
+      0,
+      0
+    ],
+    "pre_tc137_status": [
       14,
       14
     ],
-    "pre_tc137_status": [
+    "pre_tc140_status": [
       14,
       14
     ]
@@ -186,12 +190,16 @@
     "origin": "src/nano.c:352",
     "source": "int main(){static int n=0;n=n+1;return n;}",
     "expected_current_status": [
-      14,
-      14
+      0,
+      0
     ],
     "pre_tc137_status": [
       9,
       9
+    ],
+    "pre_tc140_status": [
+      14,
+      14
     ]
   },
   {
@@ -199,12 +207,16 @@
     "origin": "src/prototypes.h:45",
     "source": "extern int value;int main(){return value;}",
     "expected_current_status": [
-      14,
-      14
+      0,
+      0
     ],
     "pre_tc137_status": [
       10,
       10
+    ],
+    "pre_tc140_status": [
+      14,
+      14
     ]
   },
   {
@@ -212,12 +224,16 @@
     "origin": "src/rcfile.c:1355",
     "source": "static int helper(){return 42;}int main(){return helper();}",
     "expected_current_status": [
-      14,
-      14
+      0,
+      0
     ],
     "pre_tc137_status": [
       10,
       10
+    ],
+    "pre_tc140_status": [
+      14,
+      14
     ]
   },
   {

@@ -39,7 +39,7 @@ impl Fabric {
             || frame.offset % 16 != 0
             || frame.length == 0
             || frame.length % 16 != 0
-            || registrations.len() > 4096
+            || registrations.len() > self.structure_limits.tracked_objects
         {
             return Err(invalid());
         }
@@ -141,7 +141,7 @@ impl Fabric {
     /// view is narrowed to one validated literal in an already sealed image.
     pub(crate) fn issue_literal_scope(&mut self,owner:u64,
         registrations:Vec<(MemoryRequest,u64)>) -> Result<(Scope,Vec<ScopedPointer>),E> {
-        if owner==0 || registrations.is_empty() || registrations.len()>4096 {
+        if owner==0 || registrations.is_empty() || registrations.len()>self.structure_limits.tracked_objects {
             return Err(E::Pointer(PointerError::InvalidRange));
         }
         self.scoped_pointers.preflight_frame(registrations.len()).map_err(E::Pointer)?;

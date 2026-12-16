@@ -160,10 +160,10 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
     let size = usize::try_from(word(bytes, 64)?).ok()?;
     let metadata = bytes.get(start..start.checked_add(size)?)?;
     let version = word(metadata, 8)?;
-    if word(metadata, 0)? != 1345400887 || !matches!(version, 2 | 3)
+    if word(metadata, 0)? != 1345400887 || !matches!(version, 2 | 3 | 4)
         || word(metadata, 16)? != code { return None; }
     let count = word(metadata, 24)?;
-    if count == 0 || count > 4096 { return None; }
+    if (count == 0 && (version!=4 || code!=0)) || count > metadata.len() as u64/32 { return None; }
     let mut cursor = 32usize;
     let mut scanned = 0u64;
     for _ in 0..count {
@@ -172,7 +172,7 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
         scanned = scanned.checked_add(end.checked_sub(start)?)?;
         if scanned > code { return None; }
         let locals = word(metadata, cursor.checked_add(24)?)?;
-        if locals > 4096 { return None; }
+        if locals > metadata.len() as u64/32 { return None; }
         cursor = cursor.checked_add(32)?.checked_add(usize::try_from(locals).ok()?.checked_mul(32)?)?;
         if cursor > metadata.len() { return None; }
     }
@@ -180,9 +180,9 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
     // full validator below still checks sites, instruction bindings, NULs and
     // padding. Preflight must consume this tail without allocating or treating
     // literal bytes as more frame records. Version 2 permits no such tail.
-    if version == 3 {
+    if version >= 3 {
         let literals = word(metadata, cursor)?;
-        if literals == 0 || literals > 4096 { return None; }
+        if (literals == 0 && version!=4) || literals > metadata.len() as u64/24 { return None; }
         cursor = cursor.checked_add(8)?;
         for _ in 0..literals {
             let length = word(metadata, cursor.checked_add(8)?)?;
@@ -191,6 +191,10 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
             cursor = cursor.checked_add(16)?.checked_add(padded)?;
             if cursor > metadata.len() { return None; }
         }
+    }
+    if version==4 {
+        crate::anka64::static_storage::StaticManifest::image_backing_bytes(metadata,crate::anka64::structures::StructureLimits::from_environment().ok()?).ok()?;
+        return Some(());
     }
     if cursor != metadata.len() { return None; }
     Some(())
@@ -203,7 +207,7 @@ fn admit(bytes: &[u8], role: RebuildAdmissionRole, capacity: u64) -> Result<(), 
         RebuildAdmissionRole::ClosedTranslationUnit => {
             let module = AomModule::parse(bytes).map_err(|_| CompilerCaptureError::Admission)?;
             if !module.relocations.is_empty() || module.symbols.iter().any(|s| s.is_import())
-                || !matches!(ValidatedPointerProgram::from_image(&module.code, &module.rodata), Ok(Some(_))) {
+                || ValidatedPointerModule::from_aom_with_limit(bytes,capacity).is_err() {
                 return Err(CompilerCaptureError::Admission);
             }
         }

@@ -279,7 +279,7 @@ impl Fabric {
             .is_some_and(|h| h.contains_object(object))
     }
 
-    pub(super) fn heap_pool_overlaps(&self, base: u64, length: u64) -> bool {
+    pub(crate) fn heap_pool_overlaps(&self, base: u64, length: u64) -> bool {
         self.private_heap
             .as_ref()
             .is_some_and(|h| h.overlaps(base, length))

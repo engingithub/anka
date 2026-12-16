@@ -8,7 +8,13 @@ Recorded: 2026-12-06. Discussion seed for the next session, not an approved impl
 
 TC139 is merged by developer confirmation. [TC140 static storage/linkage](STATIC_STORAGE.md)
 has passed 301 positive/301 hostile Kleis witnesses and 73 gate-runner checks;
-implementation across both compilers, linker, loader and publication is next.
+[implementation across both compiler and loader paths](STATIC_STORAGE_RUNTIME.md)
+has passing native diagnostics, exact fixed point and ABI-2 service acceptance.
+The earlier ordinary suite reported 2,453 passes, six failures and 40 ignored
+tests. All six failures now pass the [eight focused checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
+ABI-2 and the full sweep were not repeated. The supplied evidence still lacks
+a separate passing Stage-3 guest summary; preserve it if already available,
+otherwise use the existing `--stage3-only` selector.
 The [third-party library plan](THIRD_PARTY_LIBRARIES.md) records version pinning,
 Anka port revisions and AnkaCC builds of the full selected dependency closure.
 
@@ -25,8 +31,7 @@ complete editor units now stop at missing `regex.h`, after the real partial
 `dirent.h`. TC139 arrays/public records and protected path/directory streams
 passed both guest suites; its corrected P107 passed separately in 510.11 s.
 [Acceptance by run](NANO_ADAPTERS_ACCEPTANCE.md) preserves the evidence without
-claiming a new full-library sweep. Continue target dependencies and implement
-the verified TC140 global/static storage/linkage contract. Truncation, atomic append and replacement rename
+claiming a new full-library sweep. Continue target dependencies and complete the TC140 laptop acceptance. Truncation, atomic append and replacement rename
 remain separate backend gaps; the full nano build is still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric

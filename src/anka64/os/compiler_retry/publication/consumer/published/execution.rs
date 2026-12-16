@@ -33,9 +33,9 @@ impl Drop for LinkedCompilerRunReport<'_> {
 pub(super) fn machine_charge(image:usize,config:DevelopmentRunConfig)->Result<u64,CompilerLinkError> {
     if image==0 || image>0x200000 || config.quantum==0 || config.max_rounds==0
         || config.dispatch_budget().is_err()
-        || config.virtual_limit==0 || config.virtual_limit>0x1000000
-        || config.supervisor_stack_size==0 || config.supervisor_stack_size>65536
-        || config.child_stack_size==0 || config.child_stack_size>65536 {
+        || config.virtual_limit==0 || config.virtual_limit>0x1000000 || config.virtual_limit%4096!=0
+        || config.supervisor_stack_size==0 || config.supervisor_stack_size%4096!=0 || config.supervisor_stack_size>=config.virtual_limit
+        || config.child_stack_size==0 || config.child_stack_size%4096!=0 || config.child_stack_size>=config.virtual_limit {
         return Err(CompilerLinkError::Binding);
     }
     // Reserve the ENTIRE 64-MiB isolated registry quota, including its fixed

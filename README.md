@@ -1,13 +1,21 @@
 # Anka64
 
-**Next task, TC140 — formal work passed, 2026-12-15:**
-[global/static storage and linkage](docs/STATIC_STORAGE.md) extend the existing
-type, aggregate and public-record contracts. Eight groups passed 301 positive
-witnesses and 301 explicit hostile disproofs, with 73 gate-runner checks.
-Compiler/linker/loader implementation and guest acceptance remain open.
-The developer confirmed TC139 merged. The [third-party library plan](docs/THIRD_PARTY_LIBRARIES.md)
-requires AnkaCC builds of the selected dependency closure, exact upstream
-versions and separate Anka port revisions.
+**TC140 implementation, 2026-12-15:** globals, static locals, internal/external
+linkage and protected data initialization are implemented across both C compilers,
+AOM, guest linking, validation and instance loading. **The laptop ABI-2 service
+suite and exact compiler fixed point pass.** ABI-2 took 3,547.45 seconds because
+the harness rebuilt the protected producer for each of 25 cases. The subsequent
+ordinary suite recorded **2,453 passed, six failed, 40 ignored** in 2,339.93 seconds.
+[Regression corrections and focused continuation](docs/STATIC_STORAGE_REGRESSION_FIX.md)
+repair obsolete test fixtures/assertions; production code is unchanged by this
+correction. **All eight focused Rust checks now pass on the laptop**, closing
+all six previous failures. [Acceptance by run](docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md)
+records 7.35 seconds of focused Rust testing. The full suite and ABI-2 were not
+rerun; a separate passing Stage-3 guest summary remains absent from the evidence.
+[Scope and evidence](docs/STATIC_STORAGE_RUNTIME.md) keep those results distinct
+from the previously passed 301 positive/301 hostile Kleis witnesses.
+[Third-party libraries](docs/THIRD_PARTY_LIBRARIES.md) retain upstream versions
+and Anka port identities and must build through AnkaCC.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and

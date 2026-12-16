@@ -9,6 +9,21 @@ self-hosting fixed point. Measure actual Fabric traffic, code size, compiler and
 nano performance under this document's profiling discipline. The plan is future
 work and makes no speedup or completed-optimizer claim.
 
+## TC140 acceptance harness cost, 2026-12-15
+
+The supplied ABI-2 acceptance run passed in 3,547.45 seconds. Its 25 independent
+cases each construct a new `RebuildService`, rebuilding the same protected
+compiler before their small application inputs. The exact fixed point itself
+runs once. The ordinary library suite followed in 2,339.93 seconds with six
+failures. These are test costs, not OS boot or nano latency.
+
+[Measured timings and continuation](docs/STATIC_STORAGE_REGRESSION_FIX.md) retain
+the successful ABI-2 evidence and run the repaired tests first. Future harness
+work should inspect existing producer-construction boundaries for reuse of the
+same immutable artifact bound to exact source, tools, policy and lineage. Keep
+fresh realms, placement, authority, cleanup and isolation checks for each case.
+This is a proposed harness improvement, not an implemented cache or optimizer.
+
 ## TC134 Stage-3 diagnostic finding
 
 The strings execution log identifies repeated byte-service yields at `0x83c`.

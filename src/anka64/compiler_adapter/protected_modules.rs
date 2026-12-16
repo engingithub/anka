@@ -95,6 +95,21 @@ impl RebuildArtifactStore {
     pub fn run_linked_application(&mut self, expected: &LinkedRebuildReceipt,
         execution: Option<&DeveloperExecutionAuthority>)
         -> Result<DevelopmentRunReport, CompilerAdapterError> {
+        self.run_linked_entry(expected, execution, false)
+    }
+
+    /// C-function entry uses the existing authenticated CALL/return-to-exit
+    /// launcher. Receipt validation and separate execution authority still apply.
+    /// The direct process-entry API above continues to require explicit SYS_EXIT.
+    pub fn run_linked_c_application(&mut self, expected: &LinkedRebuildReceipt,
+        execution: Option<&DeveloperExecutionAuthority>)
+        -> Result<DevelopmentRunReport, CompilerAdapterError> {
+        self.run_linked_entry(expected, execution, true)
+    }
+
+    fn run_linked_entry(&mut self, expected: &LinkedRebuildReceipt,
+        execution: Option<&DeveloperExecutionAuthority>, callable: bool)
+        -> Result<DevelopmentRunReport, CompilerAdapterError> {
         execution.ok_or(CompilerAdapterError::ExecutionAuthorityRequired)?;
         self.validate_linked_execution(expected)?;
         let record = self.linked_records.get_mut(&expected.epoch)
@@ -108,8 +123,16 @@ impl RebuildArtifactStore {
         let mut registry = DevelopmentArtifactRegistry::new();
         registry.register_linked_application(&record.fabric, &artifact)
             .map_err(|error| CompilerAdapterError::Run(DevelopmentRunError::Artifact(error)))?;
-        run_registered_artifact(&registry, execution, &mut record.fabric,
-            &mut record.placement, "rebuilt-application").map_err(CompilerAdapterError::Run)
+        if callable {
+            let config = super::super::dev_runner::DevelopmentRunConfig::from_environment()
+                .map_err(|error| CompilerAdapterError::Run(DevelopmentRunError::InvalidRunConfiguration(error)))?;
+            super::super::dev_runner::run_registered_c_application_with_config(
+                &registry, execution, &mut record.fabric, &mut record.placement,
+                "rebuilt-application", config).map_err(CompilerAdapterError::Run)
+        } else {
+            run_registered_artifact(&registry, execution, &mut record.fabric,
+                &mut record.placement, "rebuilt-application").map_err(CompilerAdapterError::Run)
+        }
     }
 
     fn validate_linked_execution(&self, expected: &LinkedRebuildReceipt)
@@ -322,6 +345,8 @@ mod tests {
     use super::super::tests::{prepared, tiny_aom};
     use super::super::super::ankald::{run_ankald, AnkaldError};
     use super::super::super::ankald_tests::{ankald_image, protected_test_modules};
+
+    mod static_storage_execution_tests;
 
     // The short ABI producers are publication-boundary fixtures, not CC2
     // lineage substitutes. The long p107 test covers the public compile API
@@ -562,10 +587,21 @@ mod tests {
         assert_eq!(store.epoch(), 0);
         let (compiled, binding) = prepared(&tiny_aom());
         store.publish(0, compiled, binding, Some(&authority)).unwrap();
+        let closed = store.receipt(1).unwrap().clone();
         assert!(matches!(store.freeze_modules(&[1]), Err(CompilerAdapterError::InvalidModuleDependency)));
+        // A closed module also has valid relocatable syntax. The explicit
+        // publication role, not different bytes, authorizes link admission.
         let (compiled, binding) = prepared(&tiny_aom());
-        assert!(matches!(store.publish_as(1, compiled, binding, Some(&authority),
-            RebuildAdmissionRole::RelocatableModule), Err(CompilerAdapterError::InvalidProtectedManifest)));
+        assert_eq!(store.publish_as(1, compiled, binding, Some(&authority),
+            RebuildAdmissionRole::RelocatableModule).unwrap(), 2);
+        assert_eq!(store.receipt(2).unwrap().role, RebuildAdmissionRole::RelocatableModule);
+        assert_eq!(store.freeze_modules(&[2]).unwrap().module_count(), 1);
+        assert!(matches!(store.freeze_modules(&[1, 2]), Err(CompilerAdapterError::InvalidModuleDependency)));
+        let (compiled, binding) = prepared(&tiny_aom());
+        assert!(matches!(store.publish_as(2, compiled, binding, Some(&authority),
+            RebuildAdmissionRole::LinkedImage), Err(CompilerAdapterError::InvalidProtectedManifest)));
+        assert_eq!(store.epoch(), 2);
+        assert_eq!(store.receipt(1), Some(&closed));
         let (store, _) = modules();
         for record in store.records.values() {
             assert_eq!(record.receipt.role, RebuildAdmissionRole::RelocatableModule);
@@ -770,14 +806,24 @@ mod tests {
     #[test]
     fn p108_module_publication_runner_rejects_modified_request_controls() {
         use crate::anka64::isa::{Asm64, R0, R1, R2};
-        for offset in [0, 128] {
+        // TC140: offset 128 is mutable remaining work. Policy, reserved bytes,
+        // the descriptor at 144 and the entry name at 160 stay immutable.
+        // First admit the same terminal reply without request corruption.
+        for offset in [None, Some(0), Some(88), Some(96), Some(120), Some(136), Some(144), Some(160)] {
             let mut asm = Asm64::new();
-            asm.movi(R2, 65536); asm.add(R2, R2, R2);
-            asm.movi(R1, 0); asm.st(R1, R2, offset);
-            asm.movi(R0, 0); asm.trap(0);
+            asm.movi(R2, (crate::anka64::ankald::ANKALD_CONTROL_VADDR / 2) as i32);
+            asm.add(R2, R2, R2);
+            asm.movi(R1, 0); asm.st(R1, R2, 128);
+            asm.movi(R1, 17); asm.st(R1, R2, 48);
+            if let Some(at) = offset {
+                asm.ld(R1, R2, at); asm.addi(R1, R1, 1); asm.st(R1, R2, at);
+            }
+            asm.movi(R0, crate::anka64::os::SYS_EXIT as i32); asm.trap(0);
             let modules = protected_test_modules();
+            let expected = if offset.is_some() { AnkaldError::LinkerStateChanged }
+                else { AnkaldError::LinkerRejected(17) };
             assert_eq!(run_ankald(&asm.to_bytes(), &[modules[0].bytes()], "main"),
-                Err(AnkaldError::LinkerStateChanged));
+                Err(expected), "request offset {offset:?}");
         }
     }
 }

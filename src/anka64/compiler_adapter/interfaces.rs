@@ -236,7 +236,7 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;
             let f = this.function(i);
             if !identifier(&f[..64]) { return Err(TypeError::Name); }
-            if !matches!(word(f,64)?,1|2) || word(f,72)? > 4 { return Err(TypeError::Signature); }
+            if !matches!(word(f,64)?,1|2|3) || word(f,72)? > 4 { return Err(TypeError::Signature); }
             for j in 0..i {
                 work.take(1)?;
                 if this.function(j)[..64] == f[..64] { return Err(TypeError::Duplicate); }
@@ -281,6 +281,63 @@ impl<'a> TypeEvidence<'a> {
             }
         }
         Ok(())
+    }
+
+    /// The public data symbol describes a pointer to its object type. Strip
+    /// that address layer, then walk embedded values only. Pointer edges stop
+    /// here; recursive data graphs do not recursively expand their pointees.
+    pub(crate) fn static_shape(&self, index:usize, work:&mut TypeWork)
+        -> Result<(u64,u64,bool,Vec<u64>),TypeError> {
+        if index as u64>=self.functions {return Err(TypeError::Signature);}
+        let f=self.function(index as u64);
+        if word(f,72)?!=0 {return Err(TypeError::Signature);}
+        let raw=&f[80..80+REF_BYTES];let r=Ref{raw};
+        let depth=r.depth().checked_sub(1).ok_or(TypeError::Type)?;
+        let geometry=|r:Ref<'a>,depth:u64,work:&mut TypeWork|->Result<(u64,u64),TypeError>{
+            work.take(1)?;
+            if depth>0 {return Ok((16,16));}
+            let (s,a,_)=self.layout(Ref{raw:r.raw},work)?;
+            // The root retains its address depth in the serialized reference.
+            if r.depth()>0 {
+                return match r.kind(){
+                    1|10..=14=>Ok((8,8)),2|5..=7=>Ok((1,1)),8|9=>Ok((2,2)),
+                    4=>{let d=self.find(r.tag(),work)?.ok_or(TypeError::Type)?;
+                        if !d.complete(){return Err(TypeError::Incomplete);}Ok((d.size(),d.alignment()))},
+                    _=>Err(TypeError::Layout),
+                };
+            }
+            Ok((s,a))
+        };
+        let (size,alignment)=geometry(r,depth,work)?;
+        let mut root=r;let mut root_depth=depth;
+        let mut readonly=(word(raw,80)?>>2)&1!=0;
+        while root_depth==0 && root.kind()==4 {
+            let d=self.find(root.tag(),work)?.ok_or(TypeError::Type)?;
+            if d.kind()!=2 {break;}
+            root=Ref{raw:&d.field(0)[64..160]};root_depth=root.depth();
+            readonly|=word(root.raw,80)?&1!=0;
+        }
+        let mut todo=vec![(r,depth,0u64)];let mut cells=Vec::new();
+        while let Some((r,depth,base))=todo.pop(){
+            work.take(1)?;
+            if depth>0 {cells.try_reserve(1).map_err(|_|TypeError::Limit)?;cells.push(base);continue;}
+            if r.kind()!=4 {continue;}
+            let d=self.find(r.tag(),work)?.ok_or(TypeError::Type)?;
+            if !d.complete(){return Err(TypeError::Incomplete);}
+            for i in 0..d.count(){
+                work.take(1)?;let f=d.field(i);let child=Ref{raw:&f[64..160]};
+                let (stride,_)=geometry(child,child.depth(),work)?;
+                let count=word(f,168)?;work.take(count)?;
+                let count=usize::try_from(count).map_err(|_|TypeError::Limit)?;
+                todo.try_reserve(count).map_err(|_|TypeError::Limit)?;
+                for j in 0..count {
+                    let offset=(j as u64).checked_mul(stride).and_then(|n|n.checked_add(word(f,160).ok()?))
+                        .and_then(|n|n.checked_add(base)).ok_or(TypeError::Layout)?;
+                    todo.push((child,child.depth(),offset));
+                }
+            }
+        }
+        cells.sort_unstable();Ok((size,alignment,!readonly,cells))
     }
 
     pub fn same_function(&self,index:usize,other:&Self,other_index:usize,
@@ -342,6 +399,32 @@ impl<'a> TypeEvidence<'a> {
         Ok(true)
     }
 
+    fn public_reaches(&self,wanted:Decl<'a>,work:&mut TypeWork)->Result<bool,TypeError>{
+        let mut queue:Vec<Decl<'a>>=Vec::new();
+        let mut add=|d:Decl<'a>,work:&mut TypeWork|->Result<(),TypeError>{
+            for old in &queue {work.take(1)?;if old.raw.as_ptr()==d.raw.as_ptr(){return Ok(());}}
+            work.take(1)?;queue.try_reserve(1).map_err(|_|TypeError::Limit)?;queue.push(d);Ok(())
+        };
+        for i in 0..self.functions {
+            work.take(1)?;let f=self.function(i);if word(f,64)?==3{continue;}
+            for p in 0..=word(f,72)? as usize {
+                let r=Ref{raw:&f[80+p*REF_BYTES..80+(p+1)*REF_BYTES]};
+                if r.kind()==4{add(self.find(r.tag(),work)?.ok_or(TypeError::Type)?,work)?;}
+            }
+        }
+        drop(add);let mut i=0;
+        while i<queue.len(){
+            work.take(1)?;let d=queue[i];i+=1;if d.raw.as_ptr()==wanted.raw.as_ptr(){return Ok(true);}
+            for j in 0..d.count(){
+                work.take(1)?;let r=Ref{raw:&d.field(j)[64..160]};if r.kind()!=4{continue;}
+                let next=self.find(r.tag(),work)?.ok_or(TypeError::Type)?;let mut seen=false;
+                for old in &queue {work.take(1)?;if old.raw.as_ptr()==next.raw.as_ptr(){seen=true;break;}}
+                if !seen {queue.try_reserve(1).map_err(|_|TypeError::Limit)?;queue.push(next);}
+            }
+        }
+        Ok(false)
+    }
+
     /// Object-size-dependent operations require a local complete declaration.
     /// This says nothing about runtime pointer rights, bounds or lifetime.
     pub fn object_layout(&self, tag: &[u8], work: &mut TypeWork) -> Result<(u64,u64),TypeError> {
@@ -380,6 +463,7 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
             for f in 0..m.functions {
                 work.take(1)?;
                 let a = m.function(f);
+                if word(a,64)?==3 {continue;}
                 let mut found = false;
                 for (j,peer) in modules.iter().enumerate() {
                     work.take(1)?;
@@ -440,7 +524,7 @@ pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) 
                 for peer in views[..i].iter().flatten() {
                     if let Some(b)=peer.find(a.name(),&mut work)? {
                         work.take(a.count().max(b.count()))?;
-                        if a.kind()==0 && a.complete() && b.complete() && !m.same_record(a,peer,b,&mut work)? {return Err(TypeError::Conflict);}
+                        if a.kind()==0 && a.complete() && b.complete() && m.public_reaches(a,&mut work)? && peer.public_reaches(b,&mut work)? && !m.same_record(a,peer,b,&mut work)? {return Err(TypeError::Conflict);}
                     }
                 }
             }
@@ -452,7 +536,7 @@ pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) 
                     work.take(1)?;
                     if s.name!=t.name {continue;}
                     if found {return Err(TypeError::Duplicate);}found=true;
-                    if s.return_type!=t.return_type || s.parameter_types!=t.parameter_types {return Err(TypeError::Signature);}
+                    if s.kind!=t.kind || s.return_type!=t.return_type || s.parameter_types!=t.parameter_types {return Err(TypeError::Signature);}
                     if let (Some(a),Some(b))=(&views[i],&views[j]) {
                         if !a.same_function(si,b,sj,&mut work)? {return Err(TypeError::Signature);}
                     }

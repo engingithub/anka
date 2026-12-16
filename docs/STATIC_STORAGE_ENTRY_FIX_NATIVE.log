@@ -1,0 +1,37 @@
+TC140 entry correction: native diagnostics only; Rust execution pending on laptop.
+
+test_all_formal_source_cases_in_both_producers_and_both_module_orders (__main__.StaticStorage.test_all_formal_source_cases_in_both_producers_and_both_module_orders) ... ok
+test_callable_entry_inputs_follow_exact_preprocessing (__main__.StaticStorage.test_callable_entry_inputs_follow_exact_preprocessing) ... TC140 execution inputs match both native producers after exact preprocessing.
+ok
+test_complete_self_source_compiles_with_selected_arenas (__main__.StaticStorage.test_complete_self_source_compiles_with_selected_arenas) ... ok
+test_initializer_and_linkage_errors_publish_no_module (__main__.StaticStorage.test_initializer_and_linkage_errors_publish_no_module) ... ok
+test_parenthesized_addresses_member_arrays_and_named_nulls (__main__.StaticStorage.test_parenthesized_addresses_member_arrays_and_named_nulls) ... ok
+test_private_record_tags_do_not_create_public_identity (__main__.StaticStorage.test_private_record_tags_do_not_create_public_identity) ... ok
+test_relocations_reject_bad_bounds_cells_and_targets (__main__.StaticStorage.test_relocations_reject_bad_bounds_cells_and_targets) ... ok
+test_rust_schema_fixture_matches_current_emitter_and_guest_cases (__main__.StaticStorage.test_rust_schema_fixture_matches_current_emitter_and_guest_cases) ... ok
+test_selected_work_exhaustion_has_no_linked_output (__main__.StaticStorage.test_selected_work_exhaustion_has_no_linked_output) ... ok
+test_templates_nulls_const_and_one_past (__main__.StaticStorage.test_templates_nulls_const_and_one_past) ... ok
+test_unused_extern_and_private_names (__main__.StaticStorage.test_unused_extern_and_private_names) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.741s
+
+OK
+
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (__main__.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (__main__.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (__main__.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (__main__.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.418s
+
+OK
+TC135 native producer link: aom=1922536 image=1770464 frames=211 memory_accesses=6465664

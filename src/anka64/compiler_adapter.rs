@@ -281,7 +281,7 @@ impl RebuildArtifactStore {
                 // Retain the stronger existing admission; unresolved modules
                 // must opt into their distinct non-executable role.
                 if !module.relocations.is_empty() || module.symbols.iter().any(|s| s.is_import())
-                    || !matches!(ValidatedPointerProgram::from_image(&module.code, &module.rodata), Ok(Some(_))) {
+                    || ValidatedPointerModule::from_aom(&output.bytes).is_err() {
                     return Err(CompilerAdapterError::InvalidProtectedManifest);
                 }
             }
@@ -385,15 +385,17 @@ mod tests {
 
     pub(super) fn tiny_aom() -> Vec<u8> {
         let mut asm = Asm64::new();
-        asm.pframe(0); asm.movi(R0, 0); asm.punframe(); asm.ret();
+        // Publication admits a protected relocatable module: every instruction
+        // has an eight-byte slot, and each frame has a function symbol.
+        asm.pframe(0); asm.nop(); asm.movi(R0, 0); asm.nop();
+        asm.punframe(); asm.nop(); asm.ret(); asm.nop();
         let code = asm.to_bytes();
-        let metadata: Vec<u8> = [1345400887u64, 2, 16, 1, 0, 16, 16, 0]
+        let code_size = code.len() as u64;
+        let metadata: Vec<u8> = [1345400887u64, 2, code_size, 1, 0, code_size, 16, 0]
             .iter().flat_map(|word| word.to_le_bytes()).collect();
-        let mut bytes = super::super::aom::AOM_MAGIC.to_vec();
-        for word in [1u64, 112, 192, 112, 16, 8, 128, 64, 8, 192, 0, 192, 0] {
-            bytes.extend_from_slice(&word.to_le_bytes());
-        }
-        bytes.extend(code); bytes.extend(metadata);
+        let bytes = super::super::ankald_tests::protected_test_aom(
+            &code, &metadata, &[("main", 1, 0, &[])], &[]);
+        ValidatedPointerModule::from_aom(&bytes).expect("publication fixture must pass protected admission");
         bytes
     }
 
@@ -531,7 +533,7 @@ mod tests {
         assert_eq!(receipt.effective_source, b"exact source\n");
         assert_eq!(receipt.source_offset, 8);
         assert_eq!(receipt.target_profile, 2);
-        assert_eq!(receipt.artifact_length, 192);
+        assert_eq!(receipt.artifact_length, aom.len() as u64);
         assert!(![arena_key.object, workspace, receipt.source_key.object, receipt.compiler_key.object,
             receipt.profile_key.object].contains(&receipt.artifact_key.object));
         let record = &store.records[&1];
@@ -571,17 +573,30 @@ mod tests {
         let mut malformed = tiny_aom(); malformed[0] ^= 1;
         let (output, binding) = prepared(&malformed);
         assert!(matches!(store.publish(1, output, binding, Some(&authority)), Err(CompilerAdapterError::InvalidAom(_))));
-        let mut bad_table = tiny_aom(); bad_table[80] = 184; // symbol table overlaps rodata
-        for malformed in [bad_table, tiny_aom()[..184].to_vec()] {
+        let valid = tiny_aom();
+        let header = AomModule::parse(&valid).unwrap().header;
+        let mut bad_table = valid.clone();
+        // Keep the corruption relative to the actual section geometry.
+        bad_table[80..88].copy_from_slice(&(header.rodata_offset + 8).to_le_bytes());
+        for malformed in [bad_table, valid[..valid.len() - 8].to_vec()] {
             let (output, binding) = prepared(&malformed);
             assert!(matches!(store.publish(1, output, binding, Some(&authority)), Err(CompilerAdapterError::InvalidAom(_))));
         }
         let (mut output, binding) = prepared(&tiny_aom());
-        output.bytes.truncate(184); // partial accumulator cannot reuse a full-prefix grant
+        output.bytes.truncate(valid.len() - 8); // partial accumulator cannot reuse a full-prefix grant
         assert!(matches!(store.publish(1, output, binding, Some(&authority)), Err(CompilerAdapterError::BindingChanged)));
-        let mut wrong_profile = tiny_aom(); wrong_profile[136] = 1; // manifest v1, not v2
-        let (output, binding) = prepared(&wrong_profile);
-        assert!(matches!(store.publish(1, output, binding, Some(&authority)), Err(CompilerAdapterError::InvalidProtectedManifest)));
+        let mut wrong_profile = valid.clone();
+        let version_at = header.rodata_offset as usize + 8;
+        wrong_profile[version_at..version_at + 8].copy_from_slice(&1u64.to_le_bytes());
+        let mut wrong_padding = valid.clone();
+        let pad_at = header.code_offset as usize + 4;
+        wrong_padding[pad_at..pad_at + 4].copy_from_slice(&0u32.to_le_bytes());
+        for malformed in [wrong_profile, wrong_padding] {
+            // Valid AOM geometry must still fail protected-manifest admission.
+            AomModule::parse(&malformed).unwrap();
+            let (output, binding) = prepared(&malformed);
+            assert!(matches!(store.publish(1, output, binding, Some(&authority)), Err(CompilerAdapterError::InvalidProtectedManifest)));
+        }
         assert_eq!(store.epoch(), 1);
         assert_eq!(store.records.len(), 1);
         assert_eq!(store.receipt(1), Some(&prior));

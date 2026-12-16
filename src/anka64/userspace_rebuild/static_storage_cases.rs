@@ -1,0 +1,25 @@
+// Generated from docs/STATIC_STORAGE_SOURCE_CASES.json. Do not edit by hand.
+pub(crate) struct Case { pub label:&'static str, pub modules:&'static [&'static [u8]], pub outcome:u8 }
+pub(crate) const CASES:&[Case]=&[
+    Case{label:"scalar_null_zero",modules:&[b"int count; char *text; int main(void){return count == 0 && text == 0 ? 42 : 1;}\n"],outcome:0},
+    Case{label:"external_shared_definition",modules:&[b"int final_status = 40; void advance(void){final_status += 2;}\n",b"extern int final_status; void advance(void); int main(void){advance(); return final_status;}\n"],outcome:0},
+    Case{label:"volatile_external",modules:&[b"volatile int changed = 0; void mark(void){changed = 42;}\n",b"extern volatile int changed; void mark(void); int main(void){mark(); return changed;}\n"],outcome:0},
+    Case{label:"static_local_repeated_calls",modules:&[b"int next(void){static int count = 40; count++; return count;} int main(void){int a = next(); return a == 41 ? next() : 1;}\n"],outcome:0},
+    Case{label:"static_local_address_outlives_frame",modules:&[b"int *get_count(void){static int count = 42; return &count;} int main(void){int *p = get_count(); return *p;}\n"],outcome:0},
+    Case{label:"internal_data_and_function_names",modules:&[b"static int value = 19; static int read_private(void){return value;} int left(void){return read_private();}\n",b"static int value = 23; static int read_private(void){return value;} int right(void){return read_private();}\n",b"int left(void); int right(void); int main(void){return left() + right();}\n"],outcome:0},
+    Case{label:"private_static_lexical_scopes",modules:&[b"int left(void){static int count = 19; return count;} int right(void){static int count = 23; return count;} int main(void){return left() + right();}\n"],outcome:0},
+    Case{label:"tentative_within_one_unit",modules:&[b"int count; int count; extern int count; int main(void){count = 42; return count;}\n"],outcome:0},
+    Case{label:"tentative_then_explicit_definition",modules:&[b"int count; int count = 42; int count; int main(void){return count;}\n"],outcome:0},
+    Case{label:"external_tentative_incomplete_array",modules:&[b"int numbers[];\n",b"extern int numbers[1]; int main(void){return sizeof(numbers) == sizeof(int) && numbers[0] == 0 ? 42 : 1;}\n"],outcome:0},
+    Case{label:"internal_tentative_incomplete_array",modules:&[b"static int numbers[]; int main(void){return 0;}\n"],outcome:1},
+    Case{label:"duplicate_external_definition",modules:&[b"int shared;\n",b"int shared;\n",b"extern int shared; int main(void){return shared;}\n"],outcome:2},
+    Case{label:"unresolved_external_use",modules:&[b"extern int missing; int main(void){return missing;}\n"],outcome:2},
+    Case{label:"unused_external_declaration",modules:&[b"extern int absent; int main(void){return 42;}\n"],outcome:0},
+    Case{label:"incompatible_external_type",modules:&[b"int shared = 42;\n",b"extern char shared; int main(void){return shared;}\n"],outcome:2},
+    Case{label:"constant_record_string_table",modules:&[b"struct Option {const char *name; int code;}; static const struct Option options[] = {{\"alpha\", 19}, {\"beta\", 23}}; int main(void){return options[0].name[0] == 97 && options[1].name[0] == 98 ? options[0].code + options[1].code : 1;}\n"],outcome:0},
+    Case{label:"aggregate_omitted_fields",modules:&[b"struct State {int count; char *text; int values[2];}; static struct State state = {42}; int main(void){return state.text == 0 && state.values[0] == 0 && state.values[1] == 0 ? state.count : 1;}\n"],outcome:0},
+    Case{label:"forward_data_address",modules:&[b"extern int later; static int *ref = &later; int later = 42; int main(void){return *ref;}\n"],outcome:0},
+    Case{label:"self_reference",modules:&[b"struct Node {struct Node *next; int value;}; static struct Node node = {&node, 42}; int main(void){return node.next->value;}\n"],outcome:0},
+    Case{label:"mutual_references",modules:&[b"struct Node {struct Node *next; int value;}; extern struct Node right; struct Node left = {&right, 19}; struct Node right = {&left, 23}; int main(void){return left.next->value + right.next->value;}\n"],outcome:0},
+    Case{label:"dynamic_static_initializer",modules:&[b"int value(void){return 42;} int read(void){static int count = value(); return count;} int main(void){return read();}\n"],outcome:1},
+];

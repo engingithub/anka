@@ -1,0 +1,142 @@
+TC140 linker correction: native diagnostics only; Rust not run here.
+
+===== tc140-correction-native-static.log =====
+test_all_formal_source_cases_in_both_producers_and_both_module_orders (__main__.StaticStorage.test_all_formal_source_cases_in_both_producers_and_both_module_orders) ... ok
+test_complete_self_source_compiles_with_selected_arenas (__main__.StaticStorage.test_complete_self_source_compiles_with_selected_arenas) ... ok
+test_initializer_and_linkage_errors_publish_no_module (__main__.StaticStorage.test_initializer_and_linkage_errors_publish_no_module) ... ok
+test_parenthesized_addresses_member_arrays_and_named_nulls (__main__.StaticStorage.test_parenthesized_addresses_member_arrays_and_named_nulls) ... ok
+test_private_record_tags_do_not_create_public_identity (__main__.StaticStorage.test_private_record_tags_do_not_create_public_identity) ... ok
+test_relocations_reject_bad_bounds_cells_and_targets (__main__.StaticStorage.test_relocations_reject_bad_bounds_cells_and_targets) ... ok
+test_rust_schema_fixture_matches_current_emitter_and_guest_cases (__main__.StaticStorage.test_rust_schema_fixture_matches_current_emitter_and_guest_cases) ... ok
+test_selected_work_exhaustion_has_no_linked_output (__main__.StaticStorage.test_selected_work_exhaustion_has_no_linked_output) ... ok
+test_templates_nulls_const_and_one_past (__main__.StaticStorage.test_templates_nulls_const_and_one_past) ... ok
+test_unused_extern_and_private_names (__main__.StaticStorage.test_unused_extern_and_private_names) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.655s
+
+OK
+
+===== tc140-correction-native-entry.log =====
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (__main__.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (__main__.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (__main__.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (__main__.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.551s
+
+OK
+TC135 native producer link: aom=1922536 image=1770464 frames=211 memory_accesses=6465664
+
+===== tc140-correction-native-regressions.log =====
+
+### compiler_output_retry
+test_actual_p107_publication_sources_retry_and_capacity_independence (__main__.OutputRetry.test_actual_p107_publication_sources_retry_and_capacity_independence) ... ok
+test_checked_need_overflow_bad_geometry_and_first_error (__main__.OutputRetry.test_checked_need_overflow_bad_geometry_and_first_error) ... ok
+test_each_tail_allocator_checks_exact_fit_and_one_word_short (__main__.OutputRetry.test_each_tail_allocator_checks_exact_fit_and_one_word_short) ... ok
+test_later_p107_function_table_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... ok
+test_source_and_representation_refusals_do_not_become_output_retry (__main__.OutputRetry.test_source_and_representation_refusals_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.521s
+
+OK
+
+### nano_adapters
+test_actual_adapter_library_and_guest_source (__main__.Adapters.test_actual_adapter_library_and_guest_source) ... ok
+test_all_thirteen_baseline_sources (__main__.Adapters.test_all_thirteen_baseline_sources) ... ok
+test_dimensions_initialization_qualification_and_nondecay (__main__.Adapters.test_dimensions_initialization_qualification_and_nondecay) ... ok
+test_every_laptop_source_and_cross_module_probe (__main__.Adapters.test_every_laptop_source_and_cross_module_probe) ... ok
+test_link_graph_work_is_selected_and_exhaustion_publishes_nothing (__main__.Adapters.test_link_graph_work_is_selected_and_exhaustion_publishes_nothing) ... ok
+test_named_opaque_bridge_cannot_hide_conflicting_definitions (__main__.Adapters.test_named_opaque_bridge_cannot_hide_conflicting_definitions) ... ok
+test_public_graph_compatibility_is_independent_of_local_ids (__main__.Adapters.test_public_graph_compatibility_is_independent_of_local_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.713s
+
+OK
+
+### structures_compiler
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.Structures.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.Structures.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Structures.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Structures.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Structures.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Structures.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Structures.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Structures.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Structures.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Structures.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Structures.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.924s
+
+OK
+
+### strings_compiler
+test_all_library_functions_compile_and_link_with_six_argument_lanes (__main__.StringCompilerChecks.test_all_library_functions_compile_and_link_with_six_argument_lanes) ... ok
+test_decoding_exact_payload_and_one_terminator (__main__.StringCompilerChecks.test_decoding_exact_payload_and_one_terminator) ... ok
+test_diagnostics_and_no_partial_publication (__main__.StringCompilerChecks.test_diagnostics_and_no_partial_publication) ... ok
+test_linker_rejects_malformed_or_redirected_literal_records (__main__.StringCompilerChecks.test_linker_rejects_malformed_or_redirected_literal_records) ... ok
+test_literal_relocations_follow_module_permutation (__main__.StringCompilerChecks.test_literal_relocations_follow_module_permutation) ... ok
+test_real_guest_acceptance_sources_compile_in_both_producers (__main__.StringCompilerChecks.test_real_guest_acceptance_sources_compile_in_both_producers) ... ok
+test_sizeof_does_not_require_or_relocate_unevaluated_external_calls (__main__.StringCompilerChecks.test_sizeof_does_not_require_or_relocate_unevaluated_external_calls) ... ok
+test_sizeof_initialization_and_address_of_array (__main__.StringCompilerChecks.test_sizeof_initialization_and_address_of_array) ... ok
+test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile (__main__.StringCompilerChecks.test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.127s
+
+OK
+
+### types
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.395s
+
+OK
+P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+
+### control_flow
+test_compiled_branches_remain_inside_their_functions (__main__.ControlFlow.test_compiled_branches_remain_inside_their_functions) ... ok
+test_complete_guest_probe_and_fault_sources (__main__.ControlFlow.test_complete_guest_probe_and_fault_sources) ... ok
+test_invalid_control_and_operands_fail_closed (__main__.ControlFlow.test_invalid_control_and_operands_fail_closed) ... ok
+test_p107_local_initialization_sources_preprocess_compile_and_link (__main__.ControlFlow.test_p107_local_initialization_sources_preprocess_compile_and_link) ... ok
+test_protected_values_compile_and_link (__main__.ControlFlow.test_protected_values_compile_and_link) ... ok
+test_rust_bootstrap_probe_seals_output_and_propagates_refusal (__main__.ControlFlow.test_rust_bootstrap_probe_seals_output_and_propagates_refusal) ... ok
+test_scalar_execution_and_both_module_paths (__main__.ControlFlow.test_scalar_execution_and_both_module_paths) ... ok
+test_selected_budgets_exact_boundary_and_refusal (__main__.ControlFlow.test_selected_budgets_exact_boundary_and_refusal) ... ok
+test_workspace_selection_crosses_old_one_mib_cap (__main__.ControlFlow.test_workspace_selection_crosses_old_one_mib_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.924s
+
+OK
+
+Bash syntax: PASS
+Command-routing stubs: --rust, --resume-linker, --linker-only PASS.
+Invalid option/extra argument: PASS. No Rust command executed by routing checks.

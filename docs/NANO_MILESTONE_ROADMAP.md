@@ -1,20 +1,23 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current next step: implement TC140 and inventory dependencies, 2026-12-15
+## Current step: TC140 implementation acceptance, 2026-12-15
 
-The developer confirmed TC139 merged. The [TC140 formal packet](STATIC_STORAGE.md)
-now passes 301 positive/301 hostile witnesses and 73 gate checks. Implement its
-global/static objects, linkage, typed initialization and per-instance lifecycle
-across both compilers, AOM, linker, loaders and publication. Source-derived cases
-and resource/transport obligations are included; runtime acceptance is still open.
+[TC140](STATIC_STORAGE_RUNTIME.md) implements global/static objects, linkage,
+constant initialization and protected per-instance lifetime across both compilers,
+AOM, guest linking, capture, publication and execution admission. The native
+regression sweep, exact compiler fixed point and ABI-2 service suite pass. The
+six failures from the ordinary library now pass the [eight focused checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
+Keep that continuation distinct from the earlier full sweep. Preserve the
+successful ABI-2 evidence; do not rerun it for these test-only changes. A separate
+passing Stage-3 guest summary remains absent from the supplied evidence.
+Formal verification remains 301 positive/301 hostile witnesses and 73 gate checks.
 
-The [third-party library decision](THIRD_PARTY_LIBRARIES.md) requires the selected
-runtime dependency closure, including generated C, to build with AnkaCC. Preserve
-upstream versions and original archives, track Anka adaptations separately, and
-use a small manifest/recipe/patch layout. Inventory real regex/gnulib/curses/NLS
-requirements and record unresolved selections; no new versions are selected here.
-The latest measured full-source blocker remains `regex.h`. No new nano build or
-compiler probe result is claimed by this formal/documentation packet.
+The refreshed [native audit](STATIC_STORAGE_NANO_AUDIT.md) measures the new
+compiler support; all 16 full nano units still stop at missing `regex.h`.
+Continue the [dependency plan](THIRD_PARTY_LIBRARIES.md): pin upstream versions,
+keep Anka port revisions distinct and build all selected target libraries with
+AnkaCC. Callbacks, argument/variadic transport, pointer operations and the remaining
+real target services are subsequent blockers. No complete nano build is claimed.
 
 ## TC139 accepted scope and next work, 2026-12-15
 

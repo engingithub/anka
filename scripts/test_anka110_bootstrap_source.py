@@ -21,8 +21,12 @@ from test_anka110_compiler_comments import function
 from test_anka110_short_circuit import native_shifts
 
 OUT = 73728
-CAPACITY = 524288
-SOURCE_AT = OUT + CAPACITY
+RUN_POLICY=Path(os.environ.get('ANKA_COMPILER_RUN_CONFIG',ROOT/'config/compiler-run.conf'))
+SELECTED=dict(line.split('=',1) for line in RUN_POLICY.read_text().splitlines() if line and not line.startswith('#'))
+CAPACITY=int(SELECTED['bootstrap_output_bytes'])
+TABLE_AT=(OUT+CAPACITY+4095)&~4095
+SOURCE_AT=TABLE_AT+int(SELECTED['bootstrap_table_bytes'])
+MEMORY_BYTES=SOURCE_AT+int(SELECTED['bootstrap_source_bytes'])+8
 CONSTANTS.update(re.findall(r'const (CCB_MODE_COMPILE_ONLY): u64\s*=\s*([^;]+);',
                            (ROOT/'src/anka64/guest_compiler.rs').read_text()))
 
@@ -97,7 +101,7 @@ class BootstrapSource(unittest.TestCase):
 #include <string.h>
 #include <assert.h>
 typedef int64_t word;
-static word memory[262144];
+static word memory[TC_MEMORY_WORDS];
 static word *cell(word a){assert(a>=0 && a<sizeof(memory) && a%8==0);return &memory[a/8];}
 #define M(a) (*cell(a))
 word tc_shr(word a,word b){return (word)((uint64_t)a>>(b&63));}
@@ -108,6 +112,7 @@ void put(word a,word v){M(a)=v;}
 word get(word a){return M(a);}
 void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy((char*)memory+a,s,n);}
 '''
+        pre=pre.replace('TC_MEMORY_WORDS',str((MEMORY_BYTES+7)//8))
         code = pre + prototypes.replace('int ', 'word ') + source
         functions = set(re.findall(r'\b(?:word|void) (\w+)\s*\(', code))
         code = re.sub(r'\b(' + '|'.join(sorted(functions)) + r')\b', r'ccb_\1', code)
@@ -131,9 +136,13 @@ void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy
     def compile(self, source, tables=None):
         raw = source.encode() if isinstance(source, str) else source
         self.lib.reset()
-        for i, value in enumerate(header(256,4096,structures=POLICY) if tables is None else tables):
-            self.lib.put(BASE + 8*i, value)
-        for at, value in ((73216, BASE), (68472, CAPACITY), (68488, SOURCE_AT),
+        words=list(header(int(SELECTED['bootstrap_functions']),int(SELECTED['bootstrap_fixups']),structures=POLICY,
+            counts=tuple(int(SELECTED[k]) for k in ('bootstrap_aliases','bootstrap_locals','bootstrap_enums'))) if tables is None else tables)
+        if words[2]>int(SELECTED['bootstrap_table_bytes']):raise ValueError('bootstrap tables exceed selected reservation')
+        if len(raw)+8>int(SELECTED['bootstrap_source_bytes']):raise ValueError('bootstrap source exceeds selected ceiling')
+        for i in (5,6,7):words[i]+=TABLE_AT-BASE
+        for i,value in enumerate(words):self.lib.put(TABLE_AT+8*i,value)
+        for at, value in ((73216, TABLE_AT), (68472, CAPACITY), (68488, SOURCE_AT),
                           (68496, len(raw)), (SOURCE_AT, len(raw)),
                           (constant('WS_MODE'), constant('CCB_MODE_COMPILE_ONLY'))):
             self.lib.put(at, value)
@@ -164,7 +173,7 @@ void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy
         self.assertEqual(error,0,f'error={error} source_position={position} near={source[max(0,position-80):position+80]!r}')
         self.assertEqual(position,len(source))
         self.assertGreater(used,0)
-        self.assertLessEqual(used,131072)  # Existing linker-code/control-map boundary.
+        self.assertLessEqual(used,CAPACITY)  # Code maps after the fixed control ABI.
 
     def test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter(self):
         source=(ROOT/'userspace/system/compiler/ankapp.c').read_bytes()

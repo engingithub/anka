@@ -225,6 +225,8 @@ pub enum InterruptTurn {
 #[derive(Debug, Clone)]
 pub struct Anka64Core {
     literal_scope: Option<super::scoped_pointers::Scope>,
+    static_scope: Option<super::scoped_pointers::Scope>,
+    static_pointers:Vec<super::scoped_pointers::ScopedPointer>,
     literal_pointers: Vec<super::scoped_pointers::ScopedPointer>,
     string_cursor: Option<super::scoped_pointers::ScopedPointer>,
     heap_owner: Option<super::scoped_pointers::heap::AllocationOwner>,
@@ -488,10 +490,39 @@ impl Anka64Core {
             let mut request=self.make_request(object,at,Width::Byte,AccessKind::Read);
             request.length=length;registrations.push((request,address));
         }
-        if !registrations.is_empty() {
-            let (scope,pointers)=fabric.issue_literal_scope(self.context_id,registrations)?;
-            self.literal_scope=Some(scope);self.literal_pointers=pointers;
+        let static_bytes=program.statics.backing_bytes().map_err(PointerMachineError::Frame)?;
+        let automatic_low=stack_low.checked_add(static_bytes).ok_or_else(fail)?;
+        if automatic_low>=stack_high {return Err(fail());}
+        if !program.statics.wire_bytes.is_empty() {
+            let relative=(program.code.len() as u64).checked_add(program.statics.wire_offset as u64).ok_or_else(fail)?;
+            let length=program.statics.wire_bytes.len() as u64;
+            let address=code_base.checked_add(relative).ok_or_else(fail)?;
+            let at=offset.checked_add(relative).ok_or_else(fail)?;
+            if self.checked_pointer_mapping(address,length)?!=(object,at) {return Err(fail());}
+            let physical=fabric.translate(object,at).ok_or_else(fail)?;
+            if physical.checked_add(length).is_none_or(|n|n>fabric.mem_size() as u64)
+                || fabric.read_physical(physical,length)!=program.statics.wire_bytes {return Err(fail());}
         }
+        assert!(fabric.protect_pointer_stack(stack_object,self.context_id,self.domain));
+        if static_bytes!=0 {
+            let mut request=self.make_request(stack_object,stack_offset,Width::Byte,AccessKind::Read);
+            request.length=static_bytes;
+            match fabric.issue_static_storage(self.context_id,request,stack_low,&program.statics) {
+                Ok((scope,pointers))=>{self.static_scope=Some(scope);self.static_pointers=pointers;},
+                Err(e)=>{fabric.abandon_static_stack_claim(stack_object,self.context_id,self.domain);return Err(e);}
+            }
+        }
+        if !registrations.is_empty() {
+            match fabric.issue_literal_scope(self.context_id,registrations) {
+                Ok((scope,pointers))=>{self.literal_scope=Some(scope);self.literal_pointers=pointers;},
+                Err(e)=>{
+                    if let Some(scope)=self.static_scope.take(){let _=fabric.retire_pointer_frame(scope,&self.static_pointers);}
+                    self.static_pointers.clear();fabric.abandon_static_stack_claim(stack_object,self.context_id,self.domain);return Err(e);
+                }
+            }
+        }
+        let stack_low=automatic_low;
+        let stack_offset=stack_offset.checked_add(static_bytes).ok_or_else(fail)?;
         // The complete image, scope capacity and stack binding were checked in
         // this exclusive borrow. No failed admission leaves a stack claimed.
         assert!(fabric.protect_pointer_stack(stack_object,self.context_id,self.domain));
@@ -693,6 +724,8 @@ impl Anka64Core {
             let _=fabric.retire_pointer_frame(scope,&self.literal_pointers);
         }
         self.literal_pointers.clear();
+        if let Some(scope)=self.static_scope.take(){let _=fabric.retire_pointer_frame(scope,&self.static_pointers);}
+        self.static_pointers.clear();
     }
     fn pointer_address(&self,fabric:&Fabric,start:u8,disp:i64,write:bool) -> Result<u64,PointerMachineError> {
         let pointer=self.authenticated_pointer(fabric,start)?.ok_or(PointerMachineError::MissingKind)?;
@@ -848,6 +881,7 @@ impl Anka64Core {
     pub fn new(agent: AgentId, domain: DomainId) -> Self {
         Self {
             literal_scope: None,
+            static_scope:None,static_pointers:Vec::new(),
             literal_pointers: Vec::new(),
             string_cursor: None,
             heap_owner: None,
@@ -1586,6 +1620,7 @@ mod tests {
     mod division_remainder;
     mod integers;
     mod strings;
+    mod static_storage;
     mod structures;
     use super::*;
     use super::super::fabric::Fabric;

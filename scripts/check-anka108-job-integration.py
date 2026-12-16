@@ -13,7 +13,7 @@ CHECKS = {
     'src/anka64/os/compiler_retry/publication/consumer/published/execution.rs': ('fn run_linked_compiler_publication_with_input(', 'const INPUT_CHARGE:',),
     'src/anka64/dev_runner.rs': ('fn run_accounted_c_application_with_input(', 'for _ in input_rounds..rounds'),
     'theories/anka108_http_application.kleis': ('define ha108_input(', 'define ha108_read('),
-    'src/anka64/rebuild.rs': ('pub fn command(', 'RebuildService::new(', 'service.submit(', 'service.link('),
+    'src/anka64/rebuild.rs': ('pub fn command(', 'RebuildService::new_with_storage(', 'service.submit(', 'service.link('),
     'src/main.rs': ('anka::anka64::rebuild::command',),
     'src/anka64/mod.rs': ('pub mod rebuild;',),
     'src/anka64/os/compiler_retry/service.rs': ('fn submit(', 'fn poll(', 'fn run(', 'fn link('),

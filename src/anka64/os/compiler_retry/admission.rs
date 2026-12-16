@@ -38,8 +38,11 @@ impl Kernel {
             || self.fabric.agents.values().any(|a|!matches!(a.kind,AgentKind::Cpu(_))) {
             return Err(CompilerAdmissionError::Geometry);
         }
-        let stack_size=self.fabric.structure_limits.compiler_stack_bytes as u64;
-        let code_size=(image.code_size+16+4095)&!4095;
+        let static_bytes=crate::anka64::static_storage::StaticManifest::image_backing_bytes(
+            &image.bytes[image.lit_start as usize..],self.fabric.structure_limits).map_err(|_|CompilerAdmissionError::Geometry)?;
+        let stack_size=(self.fabric.structure_limits.compiler_stack_bytes as u64).checked_add(static_bytes)
+            .and_then(|n|n.checked_add(4095)).map(|n|n&!4095).ok_or(CompilerAdmissionError::Geometry)?;
+        let code_size=(image.bytes.len() as u64+16+4095)&!4095;
         let end=base.checked_add(code_size).and_then(|b|b.checked_add(stack_size*slots as u64))
             .filter(|&n|n<=self.fabric.mem_size() as u64).ok_or(CompilerAdmissionError::Geometry)?;
         // Payload plus conservative bounded parser/program/core metadata. This
@@ -70,7 +73,7 @@ impl Kernel {
                 if i>0 {arena_slots.push(Slot{object:Some(object),base:at,process:None});}
             }
             let object=objects[0];
-            if !self.fabric.initialize_object(object,0,&image.bytes[..image.code_size as usize]) {
+            if !self.fabric.initialize_object(object,0,&image.bytes) {
                 return Err(CompilerAdmissionError::Storage);
             }
             crate::anka64::guest_compiler::install_trap_handler(&mut self.fabric,base,code_size);
@@ -93,6 +96,13 @@ impl Kernel {
                 Err(error)
             }
         }
+    }
+    /// The next private placement follows all selected compiler backing,
+    /// including immutable metadata and automatic/static storage for each slot.
+    pub(super) fn compiler_admission_end(&self)->Result<u64,CompilerAdmissionError>{
+        let a=self.compiler_admission.as_ref().ok_or(CompilerAdmissionError::Stale)?;
+        a.slots.last().and_then(|slot|slot.base.checked_add(a.stack_size))
+            .ok_or(CompilerAdmissionError::Geometry)
     }
     pub(super) fn check_compiler_admission(&self)->Result<(),CompilerAdmissionError> {
         let a=self.compiler_admission.as_ref().ok_or(CompilerAdmissionError::Stale)?;

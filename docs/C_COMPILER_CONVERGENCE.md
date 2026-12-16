@@ -1,13 +1,14 @@
 # Guest C compatibility and protected-library roadmap
 
-**TC140 next implementation, 2026-12-15:** [global/static storage and linkage](STATIC_STORAGE.md)
-now have eight verified Kleis groups, 301 positive/301 hostile witnesses and
-73 gate-runner checks. Reuse TC137 declaration semantics and TC135/TC139 layout,
-initialization and public types; implement storage/data references across the
-complete compiler/linker/loader path. No new lowering is supplied in this packet.
-The developer confirmed TC139 merged. [Dependency policy](THIRD_PARTY_LIBRARIES.md)
-requires all selected target library C to compile through AnkaCC, with upstream
-version and Anka adaptation identities retained separately.
+**TC140 implementation checkpoint, 2026-12-15:** [globals/static storage and
+linkage](STATIC_STORAGE_RUNTIME.md) now extend both compilers, AOM, the guest
+linker and protected loaders. Native diagnostics pass, including declaration,
+initializer, private-name/public-type and relocation controls. The exact fixed
+point and ABI-2 service suite pass on the laptop. All six ordinary-suite failures
+now pass the [eight focused checks](STATIC_STORAGE_REGRESSION_ACCEPTANCE.md);
+the supplied evidence has no separate passing Stage-3 guest summary. The formal 301 positive/301 hostile
+checks remain separate. Target libraries still require AnkaCC builds with exact
+upstream and Anka port identities.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
@@ -60,7 +61,7 @@ successful guest nano build remain open.
 
 Reuse TC135's local/nested aggregates, fixed pointer/structure arrays, typed
 copying, nested/designated initialization, structure/array `sizeof` and protected
-member lifetime. Globals/static storage is the next major storage feature.
+member lifetime. TC140 now implements globals/static storage; its laptop runtime acceptance remains open.
 Aggregate calls by value remain a separate gap whose nano priority needs source
 evidence. The broader C23 inventory below remains in force.
 
@@ -188,7 +189,7 @@ traceable requirements during the first milestone.
 | CCG-05 | Declarations and type system | TC137 adds inline tagged structure/enum typedefs, qualifiers, lexical declaration scopes, multiple local declarators and checked enum/array-bound expressions to existing structures/module evidence. | TC139 nested/parenthesized array declarators, array typedefs and anonymous public-record compatibility are accepted through both guest paths. Unions, bit-fields and broader alignment forms remain gaps. |
 | CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers; TC137 adds fixed-array parameter adjustment. Supported initialization includes nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. TC139 implements multidimensional and pointer-to-array forms and supported outer-bound inference, with both guest paths accepted. Variable-length arrays, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
 | CCG-07 | Objects, aliasing and copying | Partial: CF119 models, TC134 plain-byte operations and TC135 metadata-preserving typed aggregate copies/member lifetime are implemented within their accepted scopes. Complete object-representation semantics remain open. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
-| CCG-08 | Storage duration and linkage | Partial: local allocation/lifetime, supported heap and separate modules. General global/static objects and initialization are absent. | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
+| CCG-08 | Storage duration and linkage | TC140 supplies globals/static locals, typed initialization and linkage across both paths. Native diagnostics, exact fixed point and ABI-2 service acceptance pass; all six ordinary-suite failures pass the eight focused checks. A separate passing Stage-3 summary is not in the supplied evidence. | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
 | CCG-09 | Calls and control flow | Checked functions/prototypes, four fixed arguments, selected entry, `if` and `while` work. Historical paired probes rejected these remaining statements; TC138 now implements them with native and dedicated guest acceptance. Five arguments, function pointers and variadics remain gaps. Aggregate calls by value also remain open. | Complete the measured statement/operator matrix and define extended argument, indirect-call, aggregate and variadic transport across the compiler/linker/runtime. |
 | CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
 | CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |

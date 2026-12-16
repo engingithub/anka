@@ -73,7 +73,7 @@ impl Fabric {
     }
     /// Descriptor bytes are borrowed, not copied. Leaves, payload, tags and the
     /// replacement sparse map coexist until the atomic commit.
-    fn aggregate_scratch_bytes(&self,size:usize,count:usize)->Result<usize,()> {
+    pub(super) fn aggregate_scratch_bytes(&self,size:usize,count:usize)->Result<usize,()> {
         let leaves=count.checked_mul(std::mem::size_of::<(usize,usize,bool)>()).ok_or(())?;
         let tags=count.checked_mul(std::mem::size_of::<Option<ScopedPointer>>()).ok_or(())?;
         // Conservative sparse-tree node reservation per potential entry. The
@@ -86,7 +86,7 @@ impl Fabric {
             .and_then(|n|n.checked_mul(node)).ok_or(())?;
         leaves.checked_add(size).and_then(|n|n.checked_add(tags)).and_then(|n|n.checked_add(map)).ok_or(())
     }
-    fn check_aggregate_scratch(&self,scratch:usize)->Result<(),()> {
+    pub(super) fn check_aggregate_scratch(&self,scratch:usize)->Result<(),()> {
         let retained=self.aggregate_retained_bytes()?;
         let ceiling=self.structure_limits.tracked_bytes.checked_add(self.structure_limits.scratch_bytes).ok_or(())?;
         if retained>self.structure_limits.tracked_bytes || scratch>self.structure_limits.scratch_bytes

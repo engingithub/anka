@@ -1,14 +1,18 @@
 # Anka Project and Anka64 Architectural Principles
 
-**TC140 formal contract, 2026-12-15:** [global/static storage](docs/STATIC_STORAGE.md)
-defines per-instance objects, cross-module linkage, zero/null and typed address
-initialization, retirement and atomic publication. Allocate identities before
-resolving references; self/mutual object references are permitted. Selected
-budgets and exact plan identity reach every producer/consumer boundary.
-The eight Kleis groups pass 301 positive/301 hostile checks; implementation
-remains open. TC139 is merged by developer confirmation.
-The [dependency plan](docs/THIRD_PARTY_LIBRARIES.md) preserves upstream provenance
-and requires AnkaCC-built target libraries with explicit capability adaptations.
+**TC140 implementation, 2026-12-15:** [static storage](docs/STATIC_STORAGE_RUNTIME.md)
+adds per-instance identities and private initialized backing, AOM v3 data/internal
+symbols and protected manifest v4. All identities precede pointer relocation;
+self/mutual references are valid. Automatic frames use a separate range above
+static backing. Exact templates and plans remain bound through linking,
+publication and sealed-image admission. The laptop confirms the exact compiler
+fixed point and ABI-2 service acceptance. [Selected linker memory](docs/STATIC_STORAGE_LINKER_MEMORY_FIX.md)
+checks complete physical/virtual geometry and pins the shared-service RAM
+selection across reservation and execution; its focused Rust checks pass.
+All six ordinary-suite failures in old test fixtures/assertions now pass the
+[focused laptop continuation](docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md),
+along with two adjacent fixture checks. No new full-suite run is claimed. A separate Stage-3 summary is absent from the latest log. The formal
+packet passed 301/301 positive/hostile checks. No dependency version is changed.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
@@ -4285,7 +4289,12 @@ smuggled into executable memory:
 sealed code artifact != writable global-data authority
 ```
 
-This is an architectural choice, not a permanent rejection of C globals.  The
+This is an architectural choice, not a permanent rejection of C globals.
+
+TC140 update: the protected static-object path is now implemented; see
+[its runtime checkpoint](docs/STATIC_STORAGE_RUNTIME.md). The older code-only
+backend discussion below remains historical context.
+  The
 first honest file-scope data representation belongs with AOM section semantics,
 where code/data permissions and relocation are explicit.
 

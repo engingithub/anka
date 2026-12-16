@@ -8,6 +8,10 @@
 pub const AOM_MAGIC: [u8; 8] = *b"ANKAOM1\0";
 pub const AOM_VERSION: u64 = 1;
 pub const AOM_TYPED_VERSION: u64 = 2;
+pub const AOM_STATIC_VERSION: u64 = 3;
+pub const AOM_SYMBOL_DATA: u64 = 2;
+pub const AOM_BINDING_INTERNAL: u64 = 3;
+pub const AOM_SECTION_STATIC: u64 = 3;
 pub const AOM_HEADER_SIZE: u64 = 112;
 pub const AOM_SYMBOL_SIZE: u64 = 160;
 pub const AOM_RELOCATION_SIZE: u64 = 48;
@@ -127,7 +131,7 @@ impl AomModule {
             return Err(AomError::BadMagic);
         }
         let version = read_u64(bytes, 8)?;
-        if version != AOM_VERSION && version != AOM_TYPED_VERSION {
+        if !matches!(version,AOM_VERSION|AOM_TYPED_VERSION|AOM_STATIC_VERSION) {
             return Err(AomError::UnsupportedVersion(version));
         }
         let header_size = read_u64(bytes, 16)?;
@@ -152,7 +156,7 @@ impl AomModule {
         if header.total_size != bytes.len() as u64 {
             return Err(AomError::BadTotalSize);
         }
-        if header.code_offset != AOM_HEADER_SIZE || header.code_size == 0 || header.code_size % 8 != 0 {
+        if header.code_offset != AOM_HEADER_SIZE || (header.code_size == 0 && version!=AOM_STATIC_VERSION) || header.code_size % 8 != 0 {
             return Err(AomError::BadSectionBounds);
         }
         if !aligned(header.code_offset, header.code_align)
@@ -191,14 +195,14 @@ impl AomModule {
             return Err(AomError::BadTableGeometry);
         }
 
-        let interface = if version == AOM_TYPED_VERSION {
+        let interface = if version >= AOM_TYPED_VERSION {
             let offset=usize::try_from(expected_total).map_err(|_|AomError::BadInterface)?;
             let trailer=bytes.get(offset..).ok_or(AomError::BadInterface)?;
             if read_u64(trailer,32).map_err(|_|AomError::BadInterface)?==0 {return Err(AomError::BadInterface);}
             trailer
         } else { &[] };
         let public_type = |t:u64| portable_public_type(t)
-            || (version==AOM_TYPED_VERSION && t%1000==4 && t/1000>0 && t/1000<=63);
+            || (version>=AOM_TYPED_VERSION && t%1000==4 && t/1000>0 && t/1000<=63);
         let mut symbols = Vec::new();
         for index in 0..header.symbol_count {
             let base_u64 = header.symbol_offset + index * AOM_SYMBOL_SIZE;
@@ -232,12 +236,15 @@ impl AomModule {
             let size = read_u64(bytes, base + 104)?;
             let return_type = read_u64(bytes, base + 112)?;
             let argc = read_u64(bytes, base + 120)?;
-            if kind != AOM_SYMBOL_FUNCTION || argc > 4 || !public_type(return_type) {
+            if (kind != AOM_SYMBOL_FUNCTION && !(version==AOM_STATIC_VERSION && kind==AOM_SYMBOL_DATA)) || argc > 4 || !public_type(return_type)
+                || (kind==AOM_SYMBOL_DATA && (argc!=0 || return_type<1000)) {
                 return Err(AomError::BadSymbol);
             }
             match binding {
-                AOM_BINDING_EXPORT => {
-                    if section != AOM_SECTION_CODE || value >= header.code_size || value % 8 != 0 {
+                AOM_BINDING_EXPORT | AOM_BINDING_INTERNAL => {
+                    if (binding==AOM_BINDING_INTERNAL && version!=AOM_STATIC_VERSION)
+                        || (kind==AOM_SYMBOL_FUNCTION && (section != AOM_SECTION_CODE || value >= header.code_size || value % 8 != 0 || size!=0))
+                        || (kind==AOM_SYMBOL_DATA && (section!=AOM_SECTION_STATIC || value!=index || size==0)) {
                         return Err(AomError::BadSymbol);
                     }
                 }
@@ -295,13 +302,14 @@ impl AomModule {
                 })
                 || relocation.symbol_index >= header.symbol_count
                 || !symbols[relocation.symbol_index as usize].is_import()
+                || symbols[relocation.symbol_index as usize].kind!=AOM_SYMBOL_FUNCTION
             {
                 return Err(AomError::BadRelocation);
             }
             relocations.push(relocation);
         }
 
-        if version==AOM_TYPED_VERSION {
+        if version>=AOM_TYPED_VERSION {
             use super::compiler_adapter::interfaces::{TypeEvidence,TypeLimits,TypeWork};
             let selected=super::compiler_run_config::CompilerRunConfig::from_environment()
                 .map_err(|_|AomError::BadInterface)?;

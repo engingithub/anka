@@ -1,0 +1,255 @@
+{
+  "task": "TC140",
+  "date": "2026-12-15",
+  "baseline_archive": "Archive(20261215-180110).zip",
+  "baseline_sha256": "1bdf22fb1bbf176c4371feb2a733aa5d52f6ab105b132ecd23a4b81c240b457e",
+  "status": "implementation delivered; native diagnostics pass; Rust and guest acceptance NOT RUN",
+  "native_tests": 279,
+  "native_suites": [
+    {
+      "test": "static_storage",
+      "status": 0,
+      "seconds": 2.79,
+      "tests": 10
+    },
+    {
+      "test": "compiler_output_retry",
+      "status": 0,
+      "seconds": 3.932,
+      "tests": 6
+    },
+    {
+      "test": "nano_adapters",
+      "status": 0,
+      "seconds": 3.566,
+      "tests": 7
+    },
+    {
+      "test": "nano_target",
+      "status": 0,
+      "seconds": 1.269,
+      "tests": 6
+    },
+    {
+      "test": "nano_baseline",
+      "status": 0,
+      "seconds": 2.724,
+      "tests": 7
+    },
+    {
+      "test": "compiler_foundations",
+      "status": 0,
+      "seconds": 3.227,
+      "tests": 73
+    },
+    {
+      "test": "bootstrap_source",
+      "status": 0,
+      "seconds": 0.467,
+      "tests": 6
+    },
+    {
+      "test": "compiler_output_bounds",
+      "status": 0,
+      "seconds": 2.982,
+      "tests": 8
+    },
+    {
+      "test": "structures_compiler",
+      "status": 0,
+      "seconds": 2.627,
+      "tests": 11
+    },
+    {
+      "test": "strings_compiler",
+      "status": 0,
+      "seconds": 2.98,
+      "tests": 9
+    },
+    {
+      "test": "subscript",
+      "status": 0,
+      "seconds": 4.285,
+      "tests": 15
+    },
+    {
+      "test": "types",
+      "status": 0,
+      "seconds": 4.652,
+      "tests": 14
+    },
+    {
+      "test": "control_flow",
+      "status": 0,
+      "seconds": 4.9,
+      "tests": 9
+    },
+    {
+      "test": "main_entry",
+      "status": 0,
+      "seconds": 1.369,
+      "tests": 11
+    },
+    {
+      "test": "short_circuit",
+      "status": 0,
+      "seconds": 1.269,
+      "tests": 12
+    },
+    {
+      "test": "division_remainder",
+      "status": 0,
+      "seconds": 2.276,
+      "tests": 13
+    },
+    {
+      "test": "unary_minus",
+      "status": 0,
+      "seconds": 3.179,
+      "tests": 11
+    },
+    {
+      "test": "comparisons",
+      "status": 0,
+      "seconds": 2.877,
+      "tests": 12
+    },
+    {
+      "test": "compiler_comments",
+      "status": 0,
+      "seconds": 1.418,
+      "tests": 15
+    },
+    {
+      "test": "preprocessing",
+      "status": 0,
+      "seconds": 1.619,
+      "tests": 21
+    },
+    {
+      "test": "compiler_registry",
+      "status": 0,
+      "seconds": 8.269,
+      "tests": 3
+    }
+  ],
+  "watchdog_tests": 14,
+  "rust_build": "not run; laptop responsibility",
+  "rust_tests": "not run; laptop responsibility",
+  "stage3_fixed_point_and_guest": "not run",
+  "abi2_guest": "not run",
+  "formal_evidence": "unchanged previously passed packet: 301 positive / 301 explicit hostile disproofs, 73 gate-runner tests",
+  "source_case_count": 21,
+  "source_case_sha256": "c74698c551eccfb4dc9c118111042e1b58fad5afbed8b8a0e16866b675e2032f",
+  "changed_implementation_sha256": {
+    "config/nano-target-probes.json": "d31dc3c6954dfc3107d49bbed481b4f006265cccd7789e13f4d8ce23cff9933c",
+    "scripts/check-anka110-static-storage-runtime.sh": "27e9160c82da53e4dde8246da38cfe0127561e3b14a12faec97591b4be9e6249",
+    "scripts/generate-anka110-static-storage-cases.py": "7f37fad1a3c11b987e1990ff2e702323ba752ad6dce47839a2f77ed9349511dc",
+    "scripts/preflight-anka110-static-storage.py": "639d4bd786b585df9e0abe51e26954f32be6ccc6be6ee0b42c59611c76726bb9",
+    "scripts/test_anka110_bootstrap_source.py": "05ec6b7fd1de3e104fa0420e48acbecc7a7a54fe946bf5a3f8a9b746dcfb4a2e",
+    "scripts/test_anka110_main_entry.py": "3da46056bb87b05b314df7c8e747db72c06057c606c3f33b0c9b5550dc625b0a",
+    "scripts/test_anka110_static_storage.py": "e9135ddd07dfa4b9030860e2894a3dd84c7ade1645d6cba7e4eef637b8e6bf38",
+    "scripts/test_anka110_types.py": "b99f080e97d74f9e41d239cbdea8c5103f2e08d7b4e7a2a95f99d32f0331868a",
+    "src/anka64/ankald/run_config_tests.rs": "de8b909cff79a887da9eae8da48e071e9c7b2af72ac21871ab8051ed55138e9b",
+    "src/anka64/ankald/storage.rs": "bbbe20e7a922c0ffd296c6424c53b8b5c03631c6869af659bb376371f1735d25",
+    "src/anka64/ankald.rs": "c2afdc146eaf6baedf4aced9f3c26369618f1e932cc1cd2e1da72d7c6ec5f586",
+    "src/anka64/ankald_tests.rs": "a5e955aa8f48dfe2133d9daa36f3a8e1fb785c5bb39a619b65a4831e112251b4",
+    "src/anka64/aom.rs": "bdfa6ba946319d8c55e353313d203a9b3c09aef552ff70942d476147de591384",
+    "src/anka64/aom_tests.rs": "1a7f09a7d82d68bc27d3145e68d47391d44cd2078c0d3994a3f566b2ee929fac",
+    "src/anka64/compiler_adapter/interfaces.rs": "8376921029c2f0fe8b920f73a85248e8a741ecec81c20eafce56d3cd67a502ac",
+    "src/anka64/compiler_adapter.rs": "ce3d2aadf166ebdf19b043299ab121f28e071afd4a72e8f1ee7ce9c4457010b2",
+    "src/anka64/core/strings.rs": "2bc69011e68acc6f7299910db7e2374b2a1d939531032cf2f487f9da9929d73e",
+    "src/anka64/core/tests/static_storage.rs": "d7cc2567390e72928a545175af6b7dc5d37976bd7c2ef551133b5b86a523a2b9",
+    "src/anka64/core.rs": "c901f68b0853cbe6ab02790a3ed2fd143837c7dc0af0f5015ad506afece5cda6",
+    "src/anka64/dev_runner.rs": "40e045ea560bd98a922cd30811b4359489902aaacdc95dc3ffeb41a49e179b29",
+    "src/anka64/fabric/local_frames.rs": "87db3fd5bc4b5e18531c68802cabeadfc35b33d0953e16579db0afe1e3d0de0f",
+    "src/anka64/fabric/static_storage.rs": "42c028e9b9aeda5fcbba92590c16f2d70878a6ef8d4c01ad43f06fcb022bb34a",
+    "src/anka64/fabric/structures.rs": "0dc92f6141deed20e5fbe7b82d51cc90ef1206b045ab122550f4c53256ff589c",
+    "src/anka64/fabric.rs": "f4450f9af650c0899420e883c545a120f7bb6509da9e13cf3a06f06b696179c5",
+    "src/anka64/mod.rs": "f42afd4b704d1f15d1d29c28fc52b0eb24c8194314d3c223644a3bcead9f29fc",
+    "src/anka64/os/compiler_retry/admission.rs": "a92ac21c4d89a4b302371a92d98e4db82be54c08da7cc8398696149ea73ff8ff",
+    "src/anka64/os/compiler_retry/capture.rs": "598c810b3c5ceace0f2ad1e4fbfb42aeeb804b7789ef3f5630280872cc13f0e6",
+    "src/anka64/os/compiler_retry/publication/consumer/published/execution.rs": "c6b64fe36ab9269f45599c4132792b9267e4c6f9b17fb049c14c0efebd4f93ef",
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs": "a1c2c8f9d264a82456bd87dd19720f5f05549bbee3643b25f845600fa96934f7",
+    "src/anka64/os/compiler_retry/service/tests.rs": "5565712a1456744d83514735cea6f0fe00ca3503c19d1aa0279dfd7179b84676",
+    "src/anka64/os/compiler_retry/service.rs": "2a9d9967ee825a500cd329d7f5b99865206886ec4d8bcaa0cc03580199a87506",
+    "src/anka64/os.rs": "62d9b115978340153efc957b850b5a721c08e287967bbaaa911f65906d362fe5",
+    "src/anka64/pointer_frames.rs": "c54d48c9466edb432fdd1ef6f88ca1aa4cee81cb19b7fdda59c833b3c2dfb7c1",
+    "src/anka64/static_storage/fixtures.rs": "45a896bc891744e583c2764bdc7b7754dfe59d01ddfec80b207bb735414c1b2f",
+    "src/anka64/static_storage/tests.rs": "652c1cccab3549784ae65cf26cc8a0c8802d3a12444b99ed8e3d345f1a1d8596",
+    "src/anka64/static_storage.rs": "4928d5d4d91cd2b19c022718b173cebfb8ab5ab051aaa4f91223e5f5b9ac3343",
+    "src/anka64/userspace_rebuild/static_storage_cases.rs": "ea1d401d3a698b5117af8bc1da41eac61632b51ca57cf62fd4e406b99b4a1099",
+    "src/anka64/userspace_rebuild/static_storage_tests.rs": "0afc07dfbda69ed4c84583dd9f6186801571cc3fd0c1b4ab1d9330f313073812",
+    "src/anka64/userspace_rebuild.rs": "c3ff8abfc7d9e249878363ce97242037c93a898fb1902b3523b5aac9b1a8542d",
+    "userspace/system/compiler/ankacc2_abi2.c": "fea30d0ecfc5b0a509dde6946a7b4c911ed28537a5b494d3181500a65b6774c8",
+    "userspace/system/compiler/ankacc2_stage3.c": "5ae8d64ba0c1090f470b9d2b00d810f1b5a421af073f257d11e8aafed79ccb9b",
+    "userspace/system/compiler/ankald.c": "22c6fd1208006e007d322d643177e2ae38ecf4824a41593ab07afd920b3e94a6"
+  },
+  "nano_native_paired_probes": {
+    "accepted": 39,
+    "total": 45,
+    "full_translation_units_blocked": 16,
+    "first_blocker": "regex.h"
+  },
+  "changed_files": [
+    "ARCHITECTURE.md",
+    "DESIGN_NOTES.md",
+    "README.md",
+    "config/nano-target-probes.json",
+    "docs/ACCEPTANCE.md",
+    "docs/Anka64-next-session-compiler-shell-ssh.md",
+    "docs/C_COMPILER_CONVERGENCE.md",
+    "docs/NANO_GAPS.md",
+    "docs/NANO_MILESTONE_ROADMAP.md",
+    "docs/STATIC_STORAGE.md",
+    "docs/STATIC_STORAGE_IMPLEMENTATION_VERIFICATION.json",
+    "docs/STATIC_STORAGE_NANO_AUDIT.json",
+    "docs/STATIC_STORAGE_NANO_AUDIT.md",
+    "docs/STATIC_STORAGE_NATIVE.log",
+    "docs/STATIC_STORAGE_PREFLIGHT.json",
+    "docs/STATIC_STORAGE_RUNTIME.md",
+    "scripts/check-anka110-static-storage-runtime.sh",
+    "scripts/generate-anka110-static-storage-cases.py",
+    "scripts/preflight-anka110-static-storage.py",
+    "scripts/test_anka110_bootstrap_source.py",
+    "scripts/test_anka110_main_entry.py",
+    "scripts/test_anka110_static_storage.py",
+    "scripts/test_anka110_types.py",
+    "src/anka64/ankald/run_config_tests.rs",
+    "src/anka64/ankald/storage.rs",
+    "src/anka64/ankald.rs",
+    "src/anka64/ankald_tests.rs",
+    "src/anka64/aom.rs",
+    "src/anka64/aom_tests.rs",
+    "src/anka64/compiler_adapter/interfaces.rs",
+    "src/anka64/compiler_adapter.rs",
+    "src/anka64/core/strings.rs",
+    "src/anka64/core/tests/static_storage.rs",
+    "src/anka64/core.rs",
+    "src/anka64/dev_runner.rs",
+    "src/anka64/fabric/local_frames.rs",
+    "src/anka64/fabric/static_storage.rs",
+    "src/anka64/fabric/structures.rs",
+    "src/anka64/fabric.rs",
+    "src/anka64/mod.rs",
+    "src/anka64/os/compiler_retry/admission.rs",
+    "src/anka64/os/compiler_retry/capture.rs",
+    "src/anka64/os/compiler_retry/publication/consumer/published/execution.rs",
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs",
+    "src/anka64/os/compiler_retry/service/tests.rs",
+    "src/anka64/os/compiler_retry/service.rs",
+    "src/anka64/os.rs",
+    "src/anka64/pointer_frames.rs",
+    "src/anka64/static_storage/fixtures.rs",
+    "src/anka64/static_storage/tests.rs",
+    "src/anka64/static_storage.rs",
+    "src/anka64/userspace_rebuild/static_storage_cases.rs",
+    "src/anka64/userspace_rebuild/static_storage_tests.rs",
+    "src/anka64/userspace_rebuild.rs",
+    "userspace/README.md",
+    "userspace/system/compiler/README.md",
+    "userspace/system/compiler/ankacc2_abi2.c",
+    "userspace/system/compiler/ankacc2_stage3.c",
+    "userspace/system/compiler/ankald.c"
+  ]
+}

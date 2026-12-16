@@ -16,6 +16,7 @@ use super::state::*;
 mod heap;
 mod local_frames;
 mod structures;
+mod static_storage;
 pub(crate) use structures::{AggregateRegion, AggregateShape};
 mod compiler_trace;
 pub(crate) use compiler_trace::CompilerTraceConfig;

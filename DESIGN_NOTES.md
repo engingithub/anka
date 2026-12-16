@@ -7,12 +7,20 @@ Use a small manifest/recipe/patch layout; no package-manager hierarchy is needed
 now. Unsupported ordinary C remains a compiler gap unless a concrete capability
 conflict is established.
 
-**TC140 formal work:** [static storage/linkage](docs/STATIC_STORAGE.md) extends
-TC137 declarations and TC135/TC139 typed storage. The 301 positive/301 hostile
-witnesses and 73 gate checks pass. Initialization, authentic data relocations,
-instance lifetime, publication and configurable accounting are specified;
-compiler/linker/loader implementation and guest acceptance remain next work.
-The developer confirmed TC139 merged into `main`.
+**TC140 implementation:** [static storage/linkage](docs/STATIC_STORAGE_RUNTIME.md)
+now uses existing scoped objects and protected cells for globals and static locals.
+AOM v3 and protected manifest v4 transport immutable initialization plans; actual
+pointer authority is created privately by the loader. Linker code maps after its
+control page, and service input placement follows the full compiler arena.
+The exact fixed point and ABI-2 service suite pass on the laptop. [Linker memory
+policy](docs/STATIC_STORAGE_LINKER_MEMORY_FIX.md) checks complete live storage and
+charges the same selected RAM used for execution. Its focused Rust checks pass.
+All six stale fixture/assertion failures now pass the [eight focused checks](docs/STATIC_STORAGE_REGRESSION_ACCEPTANCE.md).
+The [correction and cost record](docs/STATIC_STORAGE_REGRESSION_FIX.md) keeps
+this continuation separate from the earlier full sweep and accepted ABI-2 evidence. A future harness
+improvement may reuse an exactly bound producer artifact while retaining fresh
+per-case realms; no cache or compiler optimization is introduced here. The
+301 positive/301 hostile formal witnesses remain unchanged.
 
 **TC139 accepted scope, 2026-12-15:** both C compilers now lower
 array typedefs, nested/parenthesized array declarators, inferred outer bounds and
@@ -4784,6 +4792,11 @@ offline, air-gapped, organization-local, and conventional Internet distribution
 under the same small architectural rule.
 
 ## DN-45: Make the Type System Real Before AOM, but Do Not Invent Writable Globals Yet (Phase 10.2)
+
+TC140 update: the protected static-object path is now implemented; see
+[its runtime checkpoint](docs/STATIC_STORAGE_RUNTIME.md). The older code-only
+backend discussion below remains historical context.
+
 
 **Date:** 2026-09-19
 

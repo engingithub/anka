@@ -342,7 +342,7 @@ fn tc122_service_registry_configuration_is_charged_before_admission() {
 
 // Finish only after all work and scoped execution/report storage are released.
 // Publications intentionally remain charged until the owned test realm is dropped.
-fn finish_service_test_realm(mut s:RebuildService,label:&str)->u64 {
+pub(super) fn finish_service_test_realm(mut s:RebuildService,label:&str)->u64 {
     assert!(s.jobs.iter().all(Option::is_none),"{label}: active job at test boundary");
     let (_,account)=s.kernel.compiler_candidate_account().unwrap();
     let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();

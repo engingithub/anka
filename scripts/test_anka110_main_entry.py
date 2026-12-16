@@ -77,9 +77,17 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
         for i,m in enumerate(modules):
             lib.load(at,m,len(m));lib.put(d+16*i,at);lib.put(d+16*i+8,len(m));at+=(len(m)+4095)&~4095
         lib.load(ep,entry,len(entry))
-        for off,v in [(72,len(modules)),(80,d),(88,out),(96,capacity),(104,ep),(112,len(entry)),(160,profile),(168,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(176,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(184,137),(192,type_work)]:lib.put(131000+off,v)
+        for off,v in [(72,len(modules)),(80,d),(88,out),(96,capacity),(104,ep),(112,len(entry)),(160,profile),(168,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(176,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(184,140),(192,type_work)]:lib.put(131000+off,v)
         self.assertEqual(lib.get(out),0)
+        # Independently exercise the current control ABI against the C producer.
+        # Reply words and the private remaining-work word are mutable; request
+        # fields, the selected budget, and the reserved word must stay exact.
+        immutable=list(range(0,48,8))+list(range(88,128,8))+[136]
+        request={offset:lib.get(0x20000+offset) for offset in immutable}
         lib.link_main();status=lib.get(131000+120)
+        self.assertEqual({offset:lib.get(0x20000+offset) for offset in immutable},request)
+        self.assertGreaterEqual(lib.get(0x20000+128),0)
+        self.assertLessEqual(lib.get(0x20000+128),type_work)
         n=lib.get(131000+152);buf=ctypes.create_string_buffer(n);lib.copy(out,buf,n)
         return status,lib.get(131000+144),lib.get(131000+128),buf.raw
 

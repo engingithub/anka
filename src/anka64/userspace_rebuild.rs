@@ -25,6 +25,8 @@ pub(crate) mod control_flow_tests;
 #[cfg(test)]
 pub(crate) mod nano_adapters_tests;
 #[cfg(test)]
+pub(crate) mod static_storage_tests;
+#[cfg(test)]
 mod pp136_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};

@@ -258,12 +258,17 @@ fn p108_protected_link_checks_every_guest_patch_and_metadata_field() {
 }
 
 #[test]
-fn p108_protected_link_limits_frames_and_combined_image_before_execution() {
+fn p108_protected_link_limits_combined_image_before_execution() {
     use super::ankald::run_protected_ankald;
     use super::pointer_frames::ValidatedPointerModule;
     let inputs = protected_test_modules();
-    assert_eq!(run_protected_ankald(&[], &vec![inputs[0].clone(); 2049]), Err(AnkaldError::InvalidProtectedLayout));
-    let size = (1024 * 1024 / 5) & !7usize;
+    let limit = super::compiler_run_config::CompilerRunConfig::from_environment().unwrap().application_output_bytes;
+    // Repeated modules isolate geometry preflight; the empty tool is a sentinel
+    // proving refusal occurs before any attempt to execute a linker.
+    let per_module = inputs[0].module().code.len() + inputs[0].module().rodata.len() - 32;
+    let count = limit / per_module + 1;
+    assert_eq!(run_protected_ankald(&[], &vec![inputs[0].clone(); count]), Err(AnkaldError::InvalidProtectedLayout));
+    let size = (limit / 5) & !7usize;
     let mut code: Vec<u8> = std::iter::repeat_n((63u32 << 26).to_le_bytes(), size / 4).flatten().collect();
     code[..4].copy_from_slice(&(44u32 << 26).to_le_bytes());
     code[size-16..size-12].copy_from_slice(&(46u32 << 26).to_le_bytes());
@@ -273,8 +278,38 @@ fn p108_protected_link_limits_frames_and_combined_image_before_execution() {
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let bytes = protected_test_aom(&code, &metadata, &[("main", 1, 0, &[])], &[]);
     let module = ValidatedPointerModule::from_aom(&bytes).unwrap();
-    assert!(5 * size <= 1024 * 1024);
+    assert!(5 * size <= limit);
+    assert!(5 * (size + 32) + 32 > limit, "metadata must put the combined image over policy");
     assert_eq!(run_protected_ankald(&[], &vec![module; 5]), Err(AnkaldError::InvalidProtectedLayout));
+}
+
+#[test]
+fn tc140_protected_link_frame_count_is_bounded_by_image_geometry() {
+    use super::ankald::run_protected_ankald;
+    use super::isa::Asm64;
+    use super::pointer_frames::ValidatedPointerModule;
+    // A valid module above the former 4,096-frame ceiling, with distinct
+    // definitions and valid PFRAME ordinals. This checks preflight, not execution.
+    let count = 4097usize;
+    let mut asm = Asm64::new();
+    for index in 0..count {
+        asm.pframe(index as u32); asm.nop(); asm.punframe(); asm.nop(); asm.ret(); asm.nop();
+    }
+    let code = asm.to_bytes();
+    let mut words = vec![1345400887u64, 2, code.len() as u64, count as u64];
+    for index in 0..count {
+        words.extend_from_slice(&[(index * 24) as u64, ((index + 1) * 24) as u64, 16, 0]);
+    }
+    let metadata: Vec<u8> = words.iter().flat_map(|word| word.to_le_bytes()).collect();
+    let names: Vec<_> = (0..count).map(|index|
+        if index == 0 { "main".to_owned() } else { format!("function{index}") }).collect();
+    let symbols: Vec<_> = names.iter().enumerate().map(|(index, name)|
+        (name.as_str(), 1, (index * 24) as u64, &[] as &[u64])).collect();
+    let bytes = protected_test_aom(&code, &metadata, &symbols, &[]);
+    let module = ValidatedPointerModule::from_aom(&bytes).unwrap();
+    assert_eq!(module.frames().len(), count);
+    assert_eq!(run_protected_ankald(&[], &[module]), Err(AnkaldError::EmptyLinkerImage),
+        "valid geometry must reach the deliberate empty-tool sentinel");
 }
 
 #[test]
@@ -295,8 +330,8 @@ fn p108_protected_link_preserves_legacy_rodata_and_entry_behavior() {
 fn p104_ccb_builds_real_userspace_ankald() {
     let image = ankald_image();
     assert!(image.code_size > 0);
-    assert!(image.code_size <= super::ankald::ANKALD_CONTROL_VADDR,
-        "linker code must remain below its control mapping");
+    assert!(image.code_size <= super::compiler_run_config::CompilerRunConfig::from_environment().unwrap().bootstrap_output_bytes as u64,
+        "linker code must fit the selected producer output allowance");
     assert_eq!(image.lit_start, 0, "bootstrap ankald is code-only");
     assert_eq!(image.bytes.len() as u64, image.code_size);
     assert_eq!(image.process_slots_observed, 2,
@@ -466,6 +501,20 @@ fn compiler_producer_link_fixture(size: usize, parameters: &[u64]) -> Vec<u8> {
     let metadata: Vec<u8> = [1345400887u64, 2, size as u64, 1, 0, size as u64, 16, 0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     protected_test_aom(&code, &metadata, &[("main", 1, 0, parameters)], &[])
+}
+
+#[test]
+fn tc140_linker_memory_real_producer_exceeds_former_physical_and_virtual_limits() {
+    use super::ankald::run_compiler_producer_ankald;
+    use super::pointer_frames::ValidatedPointerModule;
+    // Enough real AOM bytes that inputs + 3*scratch exceed both the former
+    // 7 MiB placement pool and 8 MiB virtual end. No CC2 fixed point needed.
+    let bytes=compiler_producer_link_fixture(2*1024*1024, &[2001,1001]);
+    let module=ValidatedPointerModule::from_compiler_producer_aom(&bytes).unwrap();
+    let image=run_compiler_producer_ankald(&ankald_image().bytes, &module).unwrap();
+    assert_eq!(image.entry, 0);
+    assert_eq!(&image.bytes[..image.code_size as usize], module.module().code);
+    assert_eq!(&image.bytes[image.lit_start as usize..], module.module().rodata);
 }
 
 #[test]

@@ -1476,7 +1476,10 @@ mod extended_call_fixup_tests {
         let image = compile_c_with_extended_ccb(extended_ccb(), source)
             .expect("a fresh admitted larger arena must compile the linker");
         assert!(image.code_size > OUTPUT_SIZE as u64);
-        assert!(image.code_size <= crate::anka64::ankald::ANKALD_CONTROL_VADDR);
+        // Linker code maps after the control page; that address is not an
+        // output ceiling. Use the same selected allowance as this compiler.
+        assert!(image.code_size <= crate::anka64::dev_compiler::bootstrap_compiler_output_size());
+        assert_eq!(image.bytes.len() as u64, image.code_size);
         assert_eq!(image.lit_start, 0);
     }
 

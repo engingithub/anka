@@ -100,3 +100,5 @@ pub mod file_snapshots_demo;
 pub mod guest_files_demo;
 pub mod directories_demo;
 pub mod file_tools;
+
+pub(crate) mod static_storage;

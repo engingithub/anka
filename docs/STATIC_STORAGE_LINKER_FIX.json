@@ -1,0 +1,67 @@
+{
+  "task": "TC140 linker control correction",
+  "date": "2026-12-15",
+  "baseline_archive": "Archive(20261215-190839).zip",
+  "baseline_sha256": "1bd60fd01c7a80a833a7e7262e55672d727512457a64b868c452ffa4e52bb970",
+  "supplied_log_archive": "test-output-aanka110-static-storage-runtime.txt.zip",
+  "supplied_log_archive_sha256": "36ee79c2826843d25354c2cef15a24472e5ea282b2a98e3f7cba20f515156fd2",
+  "reported_laptop_result": {
+    "rust_test_build": "passed",
+    "preceding_focused_groups": "eight passed",
+    "linker_group": {
+      "passed": 5,
+      "failed": 22,
+      "ignored": 1
+    },
+    "dedicated_guests_and_final_suite": "not reached"
+  },
+  "failure_causes": {
+    "mutable_counter_compared_as_immutable": 21,
+    "removed_frame_ceiling_assertion": 1
+  },
+  "validation_here": {
+    "native_tests": 77,
+    "native_suites": [
+      "static_storage",
+      "main_entry",
+      "compiler_output_retry",
+      "nano_adapters",
+      "structures_compiler",
+      "strings_compiler",
+      "types",
+      "control_flow"
+    ],
+    "bash_syntax": "passed",
+    "command_routing": "passed via stubs, no Rust execution",
+    "rust": "not run; user runs on laptop",
+    "kleis": "unchanged; not rerun"
+  },
+  "resume_command": "bash scripts/check-anka110-static-storage-runtime.sh --resume-linker",
+  "changed_source_sha256": {
+    "scripts/check-anka110-static-storage-runtime.sh": "cf7767620cec1a30b93aa97ba427d1ed97c4f0755aca9302ef9b8af6f50f4c58",
+    "scripts/test_anka110_main_entry.py": "4ec75dcb67c0daed979d9c96495bce2e40b6b93992dcbf90732b0a0eb12a52d8",
+    "scripts/test_anka110_static_storage.py": "0327a894193d86a7ceecd131f8bce0e1f428c96343a824f857fbf2c98ca46d71",
+    "src/anka64/ankald.rs": "48a2ca67f940f34c6966309bd81d3f8ef1e9de00d1efaf41fe25e8addff285b5",
+    "src/anka64/ankald/run_config_tests.rs": "5610ec8fea0532d2e1e9d313405f4bb1d9d3093e5e07386ef25b907b56b4dddc",
+    "src/anka64/ankald_tests.rs": "baca18bc15922cbb82574e87f340ba6ad5c3db0dc3c0f0b5501c4c0a7bc44736"
+  },
+  "unchanged_guest_source_sha256": {
+    "userspace/system/compiler/ankacc2_stage3.c": "5ae8d64ba0c1090f470b9d2b00d810f1b5a421af073f257d11e8aafed79ccb9b",
+    "userspace/system/compiler/ankacc2_abi2.c": "fea30d0ecfc5b0a509dde6946a7b4c911ed28537a5b494d3181500a65b6774c8",
+    "userspace/system/compiler/ankald.c": "22c6fd1208006e007d322d643177e2ae38ecf4824a41593ab07afd920b3e94a6"
+  },
+  "files": [
+    "README.md",
+    "docs/ACCEPTANCE.md",
+    "docs/STATIC_STORAGE_LINKER_FIX.json",
+    "docs/STATIC_STORAGE_LINKER_FIX.md",
+    "docs/STATIC_STORAGE_LINKER_FIX_NATIVE.log",
+    "docs/STATIC_STORAGE_RUNTIME.md",
+    "scripts/check-anka110-static-storage-runtime.sh",
+    "scripts/test_anka110_main_entry.py",
+    "scripts/test_anka110_static_storage.py",
+    "src/anka64/ankald.rs",
+    "src/anka64/ankald/run_config_tests.rs",
+    "src/anka64/ankald_tests.rs"
+  ]
+}
