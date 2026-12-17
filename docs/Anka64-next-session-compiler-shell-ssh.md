@@ -4,7 +4,20 @@
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
-## Current checkpoint, updated 2026-12-16
+## Current checkpoint, updated 2026-12-17
+
+**Current implementation:** [TH141 target headers/configuration and `#line`](TARGET_HEADERS_RUNTIME.md).
+The earlier 101 native checks and Stage-3 launches pass. The new laptop run
+passes the Rust build, 37 focused tests, exact fixed point and ABI-2 continuation
+in 478.52 seconds. [Evidence by run](TARGET_HEADERS_ACCEPTANCE.md) preserves the
+separate scopes. Full ordinary regression now passes: 2,468 passed, zero failed,
+42 ignored in 2,714.86 seconds. TH141 is ready for commit/PR; merge is not yet
+recorded. [Timing evidence](TARGET_HEADERS_REGRESSION_TIMING.md) identifies six
+fixed-point constructions as 75.93% of suite elapsed and preserves the cold/mutation
+controls required by any future setup reuse. The refreshed dependency audit advances regex/gettext to
+`limits.h` and all sixteen nano units to `signal.h`. Remaining generated package
+configuration and C/runtime gaps stay explicit.
+
 
 **Current accepted follow-up:** [validated producer reuse](PRODUCER_REUSE_ACCEPTANCE.md)
 passes its Rust build, five focused tests and the complete TC140 ABI-2 workload.

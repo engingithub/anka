@@ -35,11 +35,11 @@ impl Kernel {
                 .map_err(CompilerPreprocessError::Preprocess)?;
             // The isolated machine is already destroyed. Retain its exact output
             // under a separate charge BEFORE dropping the staging bytes/refund.
-            let input=self.ingest_compiler_directory_source(&result.source.bytes)
+            let input=self.ingest_preprocessed_source(&result.source.bytes,result.source.source_map)
                 .map_err(CompilerPreprocessError::Input)?;
             let report=AdmittedPreprocessedSource {input,attempts:result.attempts,
                 dispatched_budget:result.dispatched_budget,output_capacity:result.output_capacity};
-            drop(result);Ok(report)
+            Ok(report)
         })();
         if let Err(error)=self.fabric.scoped_pointers.release_host_storage(storage) {
             if let Ok(report)=&result {let _=self.discard_compiler_input(&report.input);}

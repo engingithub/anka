@@ -19,7 +19,12 @@ fn error(e:impl std::fmt::Debug)->String {format!("{e:?}")}
 use super::registry_config::CompilerRegistryConfig;
 use super::storage_profile::CompilerStorageProfile;
 const POOL_START:u64=0x400000;
-const POOL_END:u64=0x1000000;
+mod memory;
+#[cfg(test)]
+pub(crate) mod storage_checks;
+fn provenance_end(k:&Kernel)->Result<u64,String> {
+    k.fabric.scoped_pointers.heap_physical_pool().map(|p|p.base).ok_or("service heap placement is missing".into())
+}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub(crate) struct ServiceJobHandle {realm:u64,slot:usize,serial:u64}
 struct ActiveJob {
@@ -32,6 +37,7 @@ pub(crate) struct RebuildService {
     pub(crate) kernel:Kernel,
     _storage:HostStorageReservation,
     _job_storage:HostStorageReservation,
+    storage_profile:CompilerStorageProfile,
     identity:u64,cursor:u64,objects:u32,next_serial:u64,
     compiler:LinkedArtifactKey,preprocessor:LinkedArtifactKey,linker:LinkedArtifactKey,
     profile:LinkedArtifactKey,dependencies:[LinkedArtifactKey;2],
@@ -39,27 +45,36 @@ pub(crate) struct RebuildService {
     run_config:dev_runner::DevelopmentRunConfig,
 }
 impl RebuildService {
-    pub(crate) fn new(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
-        authority:&DeveloperExecutionAuthority)->Result<Self,String> {
-        let registry = CompilerRegistryConfig::service();
+    /// Both cold construction and immutable producer reuse select the same
+    /// pinned storage/registry policy before creating any realm or producer.
+    pub(crate) fn selected_profiles()->Result<(CompilerRegistryConfig,CompilerTraceConfig,CompilerStorageProfile),String> {
+        let storage=CompilerStorageProfile::from_environment()?;
+        let registry=Self::registry_for_storage(storage)?;
         #[cfg(test)]
         let registry = registry.with_test_overrides("ANKA_SERVICE_REGISTRY")?;
+        // An explicit registry override must agree, not silently replace the
+        // selected global storage ceiling.
+        storage.validate_registry(registry).map_err(|e|format!(
+            "{e}; ANKA_SERVICE_REGISTRY_BYTES must agree with the selected storage profile global_bytes"))?;
         let trace=CompilerTraceConfig::default();
         #[cfg(test)]
         let trace=trace.with_test_override()?;
-        Self::new_with_resources(lineage, authority, registry, trace)
+        Ok((registry,trace,storage))
+    }
+    fn registry_for_storage(storage:CompilerStorageProfile)->Result<CompilerRegistryConfig,String> {
+        let base=CompilerRegistryConfig::service().limits();
+        CompilerRegistryConfig::new(base.slots,base.scopes,storage.global_bytes())
+    }
+    pub(crate) fn new(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+        authority:&DeveloperExecutionAuthority)->Result<Self,String> {
+        let (registry,trace,storage)=Self::selected_profiles()?;
+        Self::new_with_profiles(lineage,authority,registry,trace,storage,None)
     }
     /// Reuse only immutable producer bytes; all realm custody is freshly built.
     pub(crate) fn new_with_prepared_producer(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority,producer:&compiler_adapter::producer::PreparedProducer<'_>)
         ->Result<Self,String> {
-        let registry=CompilerRegistryConfig::service();
-        #[cfg(test)]
-        let registry=registry.with_test_overrides("ANKA_SERVICE_REGISTRY")?;
-        let trace=CompilerTraceConfig::default();
-        #[cfg(test)]
-        let trace=trace.with_test_override()?;
-        let storage=CompilerStorageProfile::default().with_global(registry.limits().global_bytes)?;
+        let (registry,trace,storage)=Self::selected_profiles()?;
         Self::new_with_profiles(lineage,authority,registry,trace,storage,Some(producer))
     }
     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
@@ -74,8 +89,7 @@ impl RebuildService {
     }
     pub(crate) fn new_with_storage(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
         authority:&DeveloperExecutionAuthority,storage:CompilerStorageProfile)->Result<Self,String> {
-        let base=CompilerRegistryConfig::service().limits();
-        let registry=CompilerRegistryConfig::new(base.slots,base.scopes,storage.global_bytes())?;
+        let registry=Self::registry_for_storage(storage)?;
         Self::new_with_profiles(lineage,authority,registry,CompilerTraceConfig::default(),storage,None)
     }
     fn new_with_profiles(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
@@ -87,7 +101,7 @@ impl RebuildService {
         let run_config=dev_runner::DevelopmentRunConfig::from_environment()?;
         storage.validate_registry(registry)?;
         #[cfg(test)]
-        eprintln!("compiler service trace profile: records={} charge={:?}",trace.records(),trace.storage_charge());
+        eprintln!("compiler service storage profile: {storage:?}; trace records={} charge={:?}",trace.records(),trace.storage_charge());
         let (mut k,held,identity)=realm_with_storage(registry,storage)?;
         let job_count=k.fabric.compiler_run_config.service_jobs;
         let (jobs,job_storage)=reserve_job_slots(&mut k,job_count)?;
@@ -103,14 +117,14 @@ impl RebuildService {
         let compiler=k.configure_compiler_admission_with_trace(image,0x10000,2,Some(authority),trace).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
         let mut cursor=POOL_START.max(k.compiler_admission_end().map_err(error)?);let mut objects=0;
-        if cursor>=POOL_END{return Err("selected compiler backing leaves no service input arena".into());}
+        if cursor>=provenance_end(&k)?{return Err("selected compiler backing leaves no service input arena".into());}
         let preprocessor=seal(&mut k,&mut cursor,&mut objects,&pp.bytes)?;
         let linker=seal(&mut k,&mut cursor,&mut objects,&ld.bytes)?;
         let profile_bytes=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config);
         let profile=seal(&mut k,&mut cursor,&mut objects,&profile_bytes)?;
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];
-        Ok(Self {kernel:k,_storage:held,_job_storage:job_storage,identity,cursor,objects,next_serial:1,
+        Ok(Self {kernel:k,_storage:held,_job_storage:job_storage,storage_profile:storage,identity,cursor,objects,next_serial:1,
             compiler,preprocessor,linker,profile,dependencies,pp:pp_handle,jobs,run_config})
     }
     pub(crate) fn submit(&mut self,bundle:&source_bundle::SourceBundle,initial_output:u64,
@@ -132,6 +146,7 @@ impl RebuildService {
         let result=(||->Result<ActiveJob,String> {
             let n=self.kernel.compiler_input(&source.input,CompilerInputRole::EffectiveSource).map_err(error)?.len();
             let source_key=seal_input(&mut self.kernel,&mut self.cursor,&mut self.objects,&source.input)?;
+            let map_key=seal_source_map(&mut self.kernel,&mut self.cursor,&mut self.objects,&source.input)?;
             let mut budget=OutputRetryPolicy::new(self.kernel.fabric.compiler_run_config.application_output_bytes as u64,self.kernel.fabric.compiler_run_config.service_retries as u64,work).map_err(error)?.start(
                 CompilerReplyContext::new(serial,1,CompilerResourceBindings{
                     source:binding_id(source_key.object)?,tools:binding_id(self.compiler.object)?,profile:binding_id(self.profile.object)?,
@@ -146,7 +161,7 @@ impl RebuildService {
             #[cfg(test)] let old=(attempt.owner,attempt.agent,attempt.output);
             let inputs=PublicationInputs{bundle:bundle_key,source:source_key,compiler:self.compiler,
                 preprocessor:self.preprocessor,linker:self.linker,profile:self.profile,plan,
-                dependencies:self.dependencies.to_vec()};
+                dependencies:self.dependencies.iter().copied().chain([map_key]).collect()};
             let handle=self.kernel.begin_compiler_job_from_input(attempt,inputs,&source.input,Some(publication)).map_err(error)?;
             Ok(ActiveJob{serial,handle,process:key,polls:0,retries:0,#[cfg(test)] old})
         })();
@@ -268,13 +283,18 @@ pub(crate) fn realm_with_storage(registry:CompilerRegistryConfig,storage:Compile
 fn realm_with_optional_storage(registry:CompilerRegistryConfig,storage:Option<CompilerStorageProfile>)
     ->Result<(Kernel,HostStorageReservation,u64),String> {
         let registry = registry.validate_service()?;
-        let fabric=Fabric::with_private_heap_cpu_work(0x4000000,
+        let memory=memory::ServiceMemory::selected()?;
+        let allowance=storage.unwrap_or_default();
+        if memory.charge>allowance.custodian().retained() || memory.charge>allowance.custodian().total() {
+            return Err("selected service RAM/provenance exceeds custodian storage allowance".into());
+        }
+        let fabric=Fabric::with_private_heap_cpu_work(memory.ram,
             // Every selected concurrent job has a bounded local-frame allowance.
             // Heap identities retain 4096 slots of headroom. with_limits charges
             // the actual retained table capacities before either job is admitted.
             registry.limits(),
-            HeapPlacementLimits{physical_pool:PhysicalExtent{base:0x1000000,size:0x2000000},physical_claims:512,
-                virtual_window:VirtualExtent{base:0x40000000,size:0x2000000},per_owner_claims:128},
+            HeapPlacementLimits{physical_pool:PhysicalExtent{base:memory.pool_end,size:memory.heap_bytes},physical_claims:512,
+                virtual_window:VirtualExtent{base:0x40000000,size:memory.heap_bytes},per_owner_claims:128},
             1,HeapWorkLimits{tickets:16,requests:16}).map_err(error)?;
         let mut k=Kernel::new(fabric);
         match storage {
@@ -285,7 +305,7 @@ fn realm_with_optional_storage(registry:CompilerRegistryConfig,storage:Option<Co
         if owner.context==0 {return Err("zero service identity".into());}
         // Fixed RAM and bounded provenance/grant/job metadata. Canonical bundle
         // staging, shared heap and compiler arena have separate charges.
-        let storage=k.fabric.scoped_pointers.reserve_host_storage(account,70*1024*1024,
+        let storage=k.fabric.scoped_pointers.reserve_host_storage(account,memory.charge,
             k.fabric.scoped_pointers.revision()).map_err(error)?;
         Ok((k,storage,owner.context))
 }
@@ -319,7 +339,9 @@ fn plan_bytes(words:[u64;22],directory:Option<[u64;35]>)->([u8;456],usize) {
 }
 fn allocate(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,n:usize)->Result<LinkedArtifactKey,String> {
     if *cursor<POOL_START || *cursor%4096!=0 || n==0 || *objects>=k.fabric.compiler_run_config.service_provenance_objects as u32 {return Err("provenance capacity exceeded".into());}
-    let at=*cursor;let end=at.checked_add((n as u64+4095)&!4095).filter(|&e|e<=POOL_END)
+    let limit=provenance_end(k)?;
+    let rounded=(n as u64).checked_add(4095).map(|n|n&!4095).ok_or("provenance size overflow")?;
+    let at=*cursor;let end=at.checked_add(rounded).filter(|&e|e<=limit)
         .ok_or("provenance backing exhausted")?;
     // Monotonic prepaid arena: even failed attempts cannot reuse old evidence.
     *cursor=end;*objects+=1;
@@ -350,6 +372,17 @@ fn seal_input(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,h:&CompilerInputHan
         scratch[..len].copy_from_slice(&k.compiler_input(h,CompilerInputRole::EffectiveSource).map_err(error)?[offset..offset+len]);
         if !k.fabric.initialize_object(key.object,offset as u64,&scratch[..len]) {
             k.fabric.destroy_object(key.object);return Err("source initialization denied".into());
+        }
+    }finish_seal(k,key)
+}
+fn seal_source_map(k:&mut Kernel,cursor:&mut u64,objects:&mut u32,h:&CompilerInputHandle)->Result<LinkedArtifactKey,String> {
+    let n=k.compiler_source_map(h).map_err(error)?.len();
+    let key=allocate(k,cursor,objects,n)?;let mut scratch=[0;4096];
+    for offset in (0..n).step_by(4096) {
+        let len=(n-offset).min(4096);
+        scratch[..len].copy_from_slice(&k.compiler_source_map(h).map_err(error)?[offset..offset+len]);
+        if !k.fabric.initialize_object(key.object,offset as u64,&scratch[..len]) {
+            k.fabric.destroy_object(key.object);return Err("source map initialization denied".into());
         }
     }finish_seal(k,key)
 }

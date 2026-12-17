@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-16",
+  "status": "build correction supplied; Rust verification remains on laptop",
+  "input_archive": "Archive(20261217-030414).zip",
+  "input_archive_sha256": "8547a67237312392e7511f2588f00f3d3a2ce2136a6af1ce74da6b85975d16ab",
+  "matching_archive_files_before_correction": 1493,
+  "user_run": {
+    "runner_tests_passed": 4,
+    "rust_build": "failed",
+    "E0624": 3,
+    "E0596": 1,
+    "build_watchdog_seconds": 5.556,
+    "new_rust_or_guest_tests_ran": false
+  },
+  "delivery_checks": {
+    "runner_tests_passed": 4,
+    "account_reference_files": 33,
+    "account_references_outside_os": 0,
+    "private_account_signature_changed": false,
+    "rust_build_or_tests_ran": false
+  },
+  "private_account_source_sha256": "e0f0994ca571512320e508cb78b0aa1eb5556fc33ab3afd0ca4a23091daf53fd",
+  "files": {
+    "src/anka64/os/compiler_retry/service.rs": {
+      "before_sha256": "18d49f7de5766fdcf0c48f6ee7c939cc4ef713273863086b7b2449c849bca7e3",
+      "after_sha256": "8177c02e08c1f8baa4819d5db0b2ba86dac8ba8b995a54ddf5dc6013c2a7582c"
+    },
+    "src/anka64/os/compiler_retry/service/tests.rs": {
+      "before_sha256": "3621ad1a1620584bed27be7f695a2e7ed7b2354b476daae448288ad92cb908f1",
+      "after_sha256": "512f523433d62644310376a83ff50146a21f436479c7a8d57a9741e8b1073d19"
+    },
+    "src/anka64/os/compiler_retry/service/storage_checks.rs": {
+      "before_sha256": null,
+      "after_sha256": "9e27cf2165b1f9110a60169cb5950ac96841684c93bf6db7d24b83a2614dac66"
+    },
+    "src/anka64/userspace_rebuild/target_headers_tests.rs": {
+      "before_sha256": "dadf84a4cad0eeaf0b5956f683af5c95fdeacd8c7b829ac149db5374d42e3466",
+      "after_sha256": "f7bee493a22ee5e1158c6434fff53d7e51e4ce84c7fb06a536ea3dccf2ac7ce7"
+    }
+  },
+  "rerun": "bash scripts/check-anka110-target-headers-runtime.sh --abi2-only"
+}

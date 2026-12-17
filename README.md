@@ -1,5 +1,16 @@
 # Anka64
 
+**TH141 implementation checkpoint, 2026-12-16:** [target headers and line control](docs/TARGET_HEADERS_RUNTIME.md)
+now provide `errno.h`, partial `sys/types.h`, canonical `stddef.h`, generated target
+facts and PP136 `#line`/`__LINE__`/`__FILE__` with bound source maps. All 101 native
+checks pass. The pinned audit advances regex/gettext to `limits.h` and nano to
+`signal.h`. [Laptop acceptance](docs/TARGET_HEADERS_ACCEPTANCE.md) now
+passes the Rust build, 37 focused tests, exact fixed point and ABI-2 continuation
+(478.52 seconds). Stage-3 passed in the preceding run. Full ordinary regression
+passed on 2026-12-17: **2,468 passed, zero failed, 42 ignored in 2,714.86 seconds**.
+[Timing analysis](docs/TARGET_HEADERS_REGRESSION_TIMING.md) identifies repeated
+fixed-point construction as the main recorded test cost.
+
 **Regex dependency baseline, 2026-12-16:** nano 9.3's bundled GNU regex,
 gettext 1.0 and libiconv 1.19.1 now have exact source pins and per-file recipes.
 [The native audit](docs/REGEX_DEPENDENCIES.md) attempts 175 library/support

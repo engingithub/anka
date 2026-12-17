@@ -1,0 +1,27 @@
+// TH141: selected metadata/generation budgets extend, never replace, PP136.
+import "anka110_preprocessing_resources_core.kleis"
+data THPolicy = THPolicy(base : PPPolicy, name_bytes : BitVec64,
+    location_records : BitVec64, generated_bytes : BitVec64,
+    schema_entries : BitVec64, workspace_bytes : BitVec64)
+define th_policy_ok(p : THPolicy) : Bool = match p { THPolicy(b,n,l,g,s,w) =>
+    pp_policy_ok(b) ∧ n≠pp_u(0) ∧ l≠pp_u(0) ∧ g≠pp_u(0) ∧ s≠pp_u(0) ∧ w≠pp_u(0) }
+define th_policy_chain(selected : THPolicy, generator : THPolicy, bundle : THPolicy,
+    preprocessor : THPolicy, compiler : THPolicy, receipt : THPolicy) : Bool =
+    th_policy_ok(selected) ∧ selected=generator ∧ selected=bundle ∧ selected=preprocessor ∧
+    selected=compiler ∧ selected=receipt
+data THUsage = THUsage(names : BitVec64, records : BitVec64, generated : BitVec64,
+    entries : BitVec64, workspace : BitVec64, work : BitVec64, failed : Bool)
+define th_budget_fits(s : THUsage, need : THUsage, p : THPolicy) : Bool = match s {
+    THUsage(a,b,c,d,e,f,x) => match need { THUsage(na,nb,nc,nd,ne,nf,y) => match p {
+        THPolicy(base,an,bn,cn,dn,en) => match base { PPPolicy(bs,bo,bt,bm,bp,bi,bc,be,fw) =>
+            ¬x ∧ ¬y ∧ th_policy_ok(p) ∧ pp_room(a,na,an) ∧ pp_room(b,nb,bn) ∧
+            pp_room(c,nc,cn) ∧ pp_room(d,nd,dn) ∧ pp_room(e,ne,en) ∧ pp_room(f,nf,fw) } } } }
+// No partial reservation; refusal is sticky, current charges survive cleanup.
+define th_reserve(s : THUsage, need : THUsage, p : THPolicy) : THUsage = match s {
+    THUsage(a,b,c,d,e,f,x) => match need { THUsage(na,nb,nc,nd,ne,nf,y) =>
+        if th_budget_fits(s,need,p) then THUsage(bvadd(a,na),bvadd(b,nb),bvadd(c,nc),
+            bvadd(d,nd),bvadd(e,ne),bvadd(f,nf),pp_no())
+        else THUsage(a,b,c,d,e,f,pp_yes()) } }
+// Work is cumulative; releasing scratch after success OR failure cannot refund it.
+define th_release_workspace(s : THUsage, bytes : BitVec64) : THUsage = match s {
+    THUsage(a,b,c,d,e,f,x) => if bvule(bytes,e) then THUsage(a,b,c,d,bvsub(e,bytes),f,x) else s }

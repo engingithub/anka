@@ -1,0 +1,304 @@
+
+Kleis:anka enginatik$
+Kleis:anka enginatik$ unzip -o "$HOME/Downloads/anka110-target-headers-runtime.zip" \
+>   -d /Users/enginatik/git/cee/anka &&
+> cd /Users/enginatik/git/cee/anka &&
+> bash scripts/check-anka110-target-headers-runtime.sh --rust
+Archive:  /Users/enginatik/Downloads/anka110-target-headers-runtime.zip
+  inflating: /Users/enginatik/git/cee/anka/ARCHITECTURE.md
+  inflating: /Users/enginatik/git/cee/anka/DESIGN_NOTES.md
+  inflating: /Users/enginatik/git/cee/anka/README.md
+  inflating: /Users/enginatik/git/cee/anka/config/compiler-service-memory.conf
+  inflating: /Users/enginatik/git/cee/anka/config/nano-target.json
+  inflating: /Users/enginatik/git/cee/anka/config/preprocessing.conf
+  inflating: /Users/enginatik/git/cee/anka/config/target-headers.conf
+  inflating: /Users/enginatik/git/cee/anka/config/target-headers.json
+  inflating: /Users/enginatik/git/cee/anka/config/templates/anka-target.h.in
+  inflating: /Users/enginatik/git/cee/anka/docs/ACCEPTANCE.md
+  inflating: /Users/enginatik/git/cee/anka/docs/Anka64-next-session-compiler-shell-ssh.md
+  inflating: /Users/enginatik/git/cee/anka/docs/C_COMPILER_CONVERGENCE.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_COMPILER_TARGET.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_GAPS.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_MILESTONE_ROADMAP.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_TARGET_CONFIGURATION.md
+  inflating: /Users/enginatik/git/cee/anka/docs/PREPROCESSING.md
+  inflating: /Users/enginatik/git/cee/anka/docs/PREPROCESSING_RUNTIME.md
+  inflating: /Users/enginatik/git/cee/anka/docs/REGEX_DEPENDENCIES.md
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS.md
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_CASES.json
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_IMPLEMENTATION_VERIFICATION.json
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_KLEIS.log
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_NATIVE.log
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_PREFLIGHT.json
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_REGEX_AUDIT.log
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_REGEX_RESULTS.json
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_REGEX_RESULTS.md
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_RUNTIME.md
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_SOURCE_CASES.json
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_VERIFICATION.json
+  inflating: /Users/enginatik/git/cee/anka/docs/THIRD_PARTY_LIBRARIES.md
+  inflating: /Users/enginatik/git/cee/anka/scripts/anka_nano_target.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/anka_preprocessing_native.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/anka_regex_audit.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/anka_target_headers.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/audit-anka110-regex.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/check-anka109-gates.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/check-anka110-target-headers-runtime.sh
+  inflating: /Users/enginatik/git/cee/anka/scripts/check-anka110-target-headers.sh
+  inflating: /Users/enginatik/git/cee/anka/scripts/generate-anka110-target-configuration.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/generate-anka110-target-header-cases.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_compiler_foundations.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_nano_target.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_regex_audit.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_target_configuration.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_target_headers.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_target_headers_runner.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_target_headers_runtime.py
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/compiler_adapter.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/compiler_adapter/protected_modules.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/core/tests/static_storage.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/os/compiler_retry/inputs.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/os/compiler_retry/preprocess.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/os/compiler_retry/preprocess/tests.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/os/compiler_retry/service.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/os/compiler_retry/service/memory.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/os/compiler_retry/service/tests.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/scoped_pointers/heap/placement.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/source_bundle.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/source_bundle/locations.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/source_bundle/policy.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/source_bundle/storage.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/userspace_rebuild.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/userspace_rebuild/target_headers_tests.rs
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_line_locations.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_line_locations_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_line_locations_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_line_syntax.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_line_syntax_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_line_syntax_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_configuration.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_configuration_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_configuration_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_errno.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_errno_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_errno_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_fixtures.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_publication.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_publication_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_publication_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_resources.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_resources_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_header_resources_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_types.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_types_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_target_types_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/userspace/README.md
+  inflating: /Users/enginatik/git/cee/anka/userspace/bin/README.md
+  inflating: /Users/enginatik/git/cee/anka/userspace/bin/target_headers_probe.c
+  inflating: /Users/enginatik/git/cee/anka/userspace/include/errno.h
+  inflating: /Users/enginatik/git/cee/anka/userspace/include/stddef.h
+  inflating: /Users/enginatik/git/cee/anka/userspace/include/sys/types.h
+  inflating: /Users/enginatik/git/cee/anka/userspace/lib/README.md
+  inflating: /Users/enginatik/git/cee/anka/userspace/lib/errno.c
+  inflating: /Users/enginatik/git/cee/anka/userspace/system/compiler/README.md
+  inflating: /Users/enginatik/git/cee/anka/userspace/system/compiler/ankapp.c
+test_all_groups_have_exact_positive_and_negated_assertions (__main__.TargetHeadersChecks) ... ok
+test_future_source_cases_are_not_mislabeled_as_runtime_passes (__main__.TargetHeadersChecks) ... ok
+test_generator_check_is_read_only_and_reproducible (__main__.TargetHeadersChecks) ... ok
+test_new_contracts_have_no_axioms_or_assume_statements (__main__.TargetHeadersChecks) ... ok
+test_shell_entry_point_never_builds_or_runs_rust (__main__.TargetHeadersChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+OK
+test_cli_failure_preserves_previous_candidate_and_success_is_complete (__main__.Generation) ... ok
+test_determinism_and_all_identity_dimensions (__main__.Generation) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.710s
+
+OK
+test_cross_module_errno_accessor_shares_exactly_one_static_cell (__main__.HeaderCompilers) ... ok
+test_exact_guest_acceptance_modules_compile_and_link_in_both_profiles (__main__.HeaderCompilers) ... ok
+test_header_order_and_missing_pointer_integer_contract (__main__.HeaderCompilers) ... ok
+test_real_headers_canonical_aliases_and_errno_lvalue_in_both_compilers (__main__.HeaderCompilers) ... ok
+test_type_identity_is_rank_sensitive_not_just_width (__main__.HeaderCompilers) ... ok
+test_all_invalid_directive_shapes_have_no_output (__main__.LineControl) ... ok
+test_builtins_cannot_be_redefined_or_undefined (__main__.LineControl) ... ok
+test_each_selected_limit_and_exact_boundary (__main__.LineControl) ... ok
+test_empty_unicode_and_escaped_names_are_exact_bytes (__main__.LineControl) ... ok
+test_failure_diagnostic_keeps_physical_and_presumed_identity (__main__.LineControl) ... ok
+test_inactive_line_does_not_expand_or_apply (__main__.LineControl) ... ok
+test_include_restores_parent_and_label_never_grants_header_authority (__main__.LineControl) ... ok
+test_invalid_profiles_refuse_before_native_memory (__main__.LineControl) ... ok
+test_large_label_has_no_hidden_four_kib_ceiling (__main__.LineControl) ... ok
+test_macro_operands_and_builtin_invocation_location (__main__.LineControl) ... ok
+test_map_covers_exact_output_and_keeps_original_member_offset (__main__.LineControl) ... ok
+test_next_line_decimal_maximum_and_number_only_retains_name (__main__.LineControl) ... ok
+test_physical_newlines_survive_splicing_comments_and_crlf (__main__.LineControl) ... ok
+test_repeated_include_has_fresh_logical_state (__main__.LineControl) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.655s
+
+OK
+test_all_30_accepted_source_fixtures (__main__.Preprocessing) ... ok
+test_argument_boundaries_variadic_and_empty_replacements (__main__.Preprocessing) ... ok
+test_compatible_redefinition_and_protected_predefines (__main__.Preprocessing) ... ok
+test_each_resource_is_selected_and_exhaustion_has_no_output (__main__.Preprocessing) ... ok
+test_fixed_point_source_bytes_are_unchanged (__main__.Preprocessing) ... ok
+test_function_rescan_crosses_replacement_boundary (__main__.Preprocessing) ... ok
+test_header_authority_distinguishes_requester_delimiter_and_exact_spelling (__main__.Preprocessing) ... ok
+test_inactive_groups_have_no_effects_but_balance (__main__.Preprocessing) ... ok
+test_integer_precedence_signed_unsigned_and_checked_operations (__main__.Preprocessing) ... ok
+test_larger_sources_names_and_include_depth_have_no_old_caps (__main__.Preprocessing) ... ok
+test_literals_are_single_tokens_before_macro_lookup (__main__.Preprocessing) ... ok
+test_nested_suppression_remains_on_argument_tokens_after_outer_return (__main__.Preprocessing) ... ok
+test_p107_heap_return_modules_are_complete_source_files (__main__.Preprocessing) ... ok
+test_phase_order_splices_comments_crlf_and_physical_diagnostics (__main__.Preprocessing) ... ok
+test_policy_invalidity_and_binding_duplicates_fail_before_copy (__main__.Preprocessing) ... ok
+test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers (__main__.Preprocessing) ... ok
+test_stringize_padding_escapes_and_pasting_only_original_operators (__main__.Preprocessing) ... ok
+test_tc137_conditional_integer_tokens_validate_bases_and_separators (__main__.Preprocessing) ... ok
+test_tc137_digit_separators_survive_tokens_macros_and_splices (__main__.Preprocessing) ... ok
+test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes (__main__.Preprocessing) ... ok
+test_unsigned_division_boundaries_use_cpu_division (__main__.Preprocessing) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.758s
+
+OK
+test_bootstrap_source_matches_selected_function_profile (__main__.NativeChecks) ... ok
+test_commented_directives_never_resolve_members (__main__.NativeChecks) ... ok
+test_comments_around_include_and_multiline_tail (__main__.NativeChecks) ... ok
+test_direct_line_comments_eof_and_non_nested_blocks (__main__.NativeChecks) ... ok
+test_direct_malformed_comments_report_27_at_bounded_cursor (__main__.NativeChecks) ... ok
+test_direct_noncomments_are_left_to_token_parser (__main__.NativeChecks) ... ok
+test_direct_scanners_preserve_token_boundaries_and_offsets (__main__.NativeChecks) ... ok
+test_exhaustive_transition_classes (__main__.NativeChecks) ... ok
+test_include_failures_and_capacity_remain_closed (__main__.NativeChecks) ... ok
+test_include_names_are_literal_and_keywords_not_concatenated (__main__.NativeChecks) ... ok
+test_literals_and_escapes_shield_comment_markers (__main__.NativeChecks) ... ok
+test_nul_unclosed_literals_and_invalid_eof_rejected (__main__.NativeChecks) ... ok
+test_phase2_then_comments_preserve_boundaries (__main__.NativeChecks) ... ok
+test_short_comment_strings_match_both_direct_scanners (__main__.NativeChecks) ... ok
+test_unterminated_member_cannot_be_closed_by_parent (__main__.NativeChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.591s
+
+OK
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.142s
+
+OK
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.504s
+
+OK
+test_complete_source_larger_than_old_source_and_output_buffers (__main__.BaselineTests) ... ok
+test_declared_source_ceiling_refuses_before_native_copy (__main__.BaselineTests) ... ok
+test_environment_override_reaches_native_transport (__main__.BaselineTests) ... ok
+test_explicit_small_output_exhaustion_still_reported (__main__.BaselineTests) ... ok
+test_invalid_environment_limit_is_rejected (__main__.BaselineTests) ... ok
+test_more_than_eight_bundle_members_and_nested_diagnostic (__main__.BaselineTests) ... ok
+test_source_manifest_selects_c_units_only (__main__.BaselineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.262s
+
+OK
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks) ... ok
+test_controls_and_known_gaps_reach_both_real_compilers (__main__.NativeTransportChecks) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.408s
+
+OK
+test_invalid_selector_refuses_without_work (__main__.Runner) ... ok
+test_selectors_compile_before_guests_and_never_run_unselected_suite (__main__.Runner) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.360s
+
+OK
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/target-headers-acceptance/build.log
+[host watchdog] command=cargo test --release --lib --no-run
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+   Compiling anka v0.1.0 (/Users/enginatik/git/cee/anka)
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+error[E0271]: type mismatch resolving `<i32 as Mul>::Output == usize`
+  --> src/anka64/source_bundle/locations.rs:22:30
+   |
+22 |             let w=|i|word(r,i*8).unwrap();
+   |                              ^ expected `usize`, found `i32`
+
+error[E0271]: type mismatch resolving `<i32 as Mul>::Output == usize`
+  --> src/anka64/source_bundle/locations.rs:61:56
+   |
+61 |         let r=&records[i*64..i*64+64];let w=|j|word(r,j*8).unwrap();
+   |                                                        ^ expected `usize`, found `i32`
+
+For more information about this error, try `rustc --explain E0271`.
+warning: `anka` (lib test) generated 4 warnings
+error: could not compile `anka` (lib test) due to 2 previous errors; 4 warnings emitted
+[host watchdog] exit=101 elapsed=6.172s log=/Users/enginatik/git/cee/anka/target/target-headers-acceptance/build.log
+Kleis:anka enginatik$

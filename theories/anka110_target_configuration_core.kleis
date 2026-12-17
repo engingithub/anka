@@ -1,0 +1,28 @@
+// TH141: truthful target facts, distinct from intent and host configure results.
+import "anka110_preprocessing_core.kleis"
+data THFact = THUnknown | THAbsent | THPresent
+data THEvidenceKind = THHeaderEvidence | THRuntimeEvidence | THCompilerEvidence
+data THObservation = THObservation(target : BitVec(256), kind : THEvidenceKind,
+    fact : THFact, checked : Bool)
+define th_fact(o : THObservation, target : BitVec(256), kind : THEvidenceKind) : THFact =
+    match o { THObservation(t,k,f,c) =>
+        if c ∧ target≠pp_id(0) ∧ t=target ∧ k=kind then f else THUnknown }
+data THMacroStyle = THPresenceMacro | THNumericMacro
+data THMacro = THDefineOne | THDefineZero | THUndefine | THUnresolved
+define th_config_macro(f : THFact, style : THMacroStyle) : THMacro = match f {
+    THUnknown => THUnresolved | THPresent => THDefineOne |
+    THAbsent => if style=THPresenceMacro then THUndefine else THDefineZero
+}
+// Requesting UTF-8/NLS cannot fabricate support; unresolved remains unresolved.
+define th_feature_ready(requested : Bool, runtime : THFact) : Bool =
+    ¬requested ∨ runtime=THPresent
+// Function-like compatibility helpers require verified semantics; they do not
+// inherit __GNUC__ or host-version arithmetic from the compiler building AnkaCC.
+define th_helper_ready(target_facts : Bool, exact_tokens : Bool,
+    host_fallback : Bool, tested : Bool) : Bool =
+    target_facts ∧ exact_tokens ∧ ¬host_fallback ∧ tested
+// Canonical schema order. Stable IDs label schema slots, never runtime handles.
+define th_next_slot(previous : BitVec64, next : BitVec64) : Bool = bvult(previous,next)
+// All slots required by a selected recipe must be resolved before publication.
+define th_config_complete(required : Bool, value : THMacro) : Bool =
+    ¬required ∨ value≠THUnresolved

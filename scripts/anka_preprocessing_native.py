@@ -4,7 +4,7 @@ This adapter is diagnostic evidence, never a host preprocessing fallback. The
 same source is separately compiled by CC_B and executed inside Anka on a laptop.
 """
 import ctypes
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import os
 from pathlib import Path
 import re
@@ -23,7 +23,7 @@ MANIFEST = 0x100000
 OFFSETS = {'source_bytes':80, 'token_bytes':88, 'macro_count':96,
            'parameter_count':104, 'include_depth':112, 'conditional_depth':120,
            'expansion_depth':128, 'work_steps':136, 'name_bytes':168,
-           'member_count':176}
+           'member_count':176, 'logical_name_bytes':184, 'location_records':192}
 
 
 def policy(overrides=None):
@@ -48,11 +48,13 @@ def policy(overrides=None):
             raise ValueError('unknown preprocessing policy key: '+key)
         values[key] = value
     for key, value in values.items():
-        if not isinstance(value, int) or not 0 < value <= (1<<63)-1:
+        if type(value) is not int or not 0 < value <= (1<<63)-1:
             raise ValueError(key+' must be a positive signed-64-bit policy value')
     p=values
     if (p['workspace_bytes']<512 or p['workspace_bytes']%8 or p['stack_bytes']%4096 or p['virtual_bytes']%4096
         or any(p[k]>p['virtual_bytes'] for k in ('workspace_bytes','output_bytes','stack_bytes'))
+        or p['logical_name_bytes']>p['virtual_bytes'] or p['location_records']>((1<<63)-1)//64
+        or p['location_records']*64>p['virtual_bytes']
         or p['source_bytes']>((1<<63)-9)//8 or p['macro_count']>(p['workspace_bytes']-512)//16
         or p['conditional_depth']>p['workspace_bytes']//32 or p['member_count']>p['workspace_bytes']//32
         or p['parameter_count']>p['workspace_bytes']//16-1
@@ -70,6 +72,10 @@ class Result:
     work: int
     workspace_peak: int
     partial_bytes: int
+    presumed_line: int = 0
+    presumed_name: Optional[str] = None
+    locations: tuple = field(default=(), repr=False)
+    logical_names: bytes = field(default=b'', repr=False)
 
 
 class Engine:
@@ -177,13 +183,16 @@ void copy(word a,char *p,word n){assert(a>=1048576 && n>=0 && n<=memory_size-a);
             for offset,value in [(0,index[requester]),(8,delimiter),
                                  (16,blob(spelling.encode())),(24,len(spelling.encode())),
                                  (32,index[target])]:word(at+offset,value)
-        word(72,136)
+        word(72,141)
         for key,offset in OFFSETS.items():word(offset,cfg[key])
         word(160,0 if predefines is None else index['@predefines']+1)
         output=MANIFEST+len(data)
         workspace=(output+outcap+7)&~7
-        result=(workspace+cfg['workspace_bytes']+7)&~7
-        size=result+64
+        records=(workspace+cfg['workspace_bytes']+7)&~7
+        labels=records+cfg['location_records']*64
+        result=(labels+cfg['logical_name_bytes']+7)&~7
+        word(200,records);word(208,labels)
+        size=result+96
         if size>cfg['virtual_bytes']:
             raise ValueError('transport exceeds selected virtual bytes')
         for offset,value in [(32,output),(40,outcap),(48,workspace),(56,cfg['workspace_bytes']),(64,result)]:word(offset,value)
@@ -194,8 +203,28 @@ void copy(word a,char *p,word n){assert(a>=1048576 && n>=0 && n<=memory_size-a);
         if exit_code!=status or not 0<=used<=outcap:
             raise AssertionError('invalid preprocessor result geometry')
         output_bytes=b''
+        locations=();logical_names=b''
         if status==0:
             buf=ctypes.create_string_buffer(used)
             self.lib.copy(output,buf,used);output_bytes=buf.raw
+            count=self.lib.get(result+48);names_used=self.lib.get(result+56)
+            if not (0<=count<=cfg['location_records'] and 0<=names_used<=cfg['logical_name_bytes']):
+                raise AssertionError('invalid logical map geometry')
+            buf=ctypes.create_string_buffer(names_used);self.lib.copy(labels,buf,names_used);logical_names=buf.raw
+            locations=tuple(tuple(self.lib.get(records+i*64+j*8) for j in range(8)) for i in range(count))
+            end=0
+            for start,stop,m,offset0,physical,line,name_at,name_len in locations:
+                if not (start==end<stop<=used and 0<=m<len(names) and 0<=offset0<=len(items[names[m]])
+                        and physical>0 and line>0 and 0<=name_at<=names_used and 0<=name_len<=names_used-name_at):
+                    raise AssertionError('invalid logical map record')
+                end=stop
+            if end!=used:raise AssertionError('incomplete logical map')
+        physical_line,logical_line,name_at,name_len=[self.lib.get(result+64+8*i) for i in range(4)]
+        logical_name=None
+        if status and logical_line>0:
+            if not (0<=name_at<=cfg['logical_name_bytes'] and 0<=name_len<=cfg['logical_name_bytes']-name_at):
+                raise AssertionError('invalid diagnostic name geometry')
+            buf=ctypes.create_string_buffer(name_len);self.lib.copy(labels+name_at,buf,name_len)
+            logical_name=buf.raw.decode('utf-8','backslashreplace')
         return Result(status,output_bytes,names[member] if 0<=member<len(names) else None,
-                      offset,work,peak,used)
+                      offset,work,peak,used,logical_line,logical_name,locations,logical_names)

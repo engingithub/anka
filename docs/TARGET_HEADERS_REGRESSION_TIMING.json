@@ -1,0 +1,1873 @@
+{
+  "date": "2026-12-17",
+  "scope": "Existing single-threaded release regression log; no new execution or optimization.",
+  "log": "docs/TARGET_HEADERS_REGRESSION.log",
+  "log_sha256": "e694786f522726ee283bb2fc87f91c977483153d50639329095bab49872f61ee",
+  "log_bytes": 2700896,
+  "log_lines": 50714,
+  "source_archive": "Archive(20261217-062916).zip",
+  "source_archive_sha256": "d2e10dfa95d93a488f05b9e42f794dcf0b93148e90cf43f932a35579f9adcf2b",
+  "matching_archive_files_before_documentation": 1499,
+  "command": "cargo test --release --lib -- --nocapture --test-threads=1",
+  "passed": 2468,
+  "failed": 0,
+  "ignored": 42,
+  "rust_test_seconds": 2714.86,
+  "watchdog_seconds": 2714.907,
+  "parsed_unique_named_tests": 2510,
+  "parsed_statuses": {
+    "ok": 2468,
+    "ignored": 42
+  },
+  "matched_nonoverlapping_debug_scopes": 1728,
+  "excluded_synthetic_clock_records": [
+    {
+      "test": "anka64::execution_debug::tests::tc134_debug_timeout_returns_phase_diagnostic",
+      "line": 43022,
+      "reported_seconds": 2.0,
+      "reason": "Source deliberately backdates Instant by two seconds; this is a timeout-control assertion, not elapsed work."
+    }
+  ],
+  "recorded_phase_seconds": 2574.701,
+  "residual_seconds": 140.159,
+  "phases": [
+    {
+      "phase": "preprocess",
+      "scopes": 336,
+      "seconds": 1398.445,
+      "percent_of_suite": 51.511
+    },
+    {
+      "phase": "compile",
+      "scopes": 631,
+      "seconds": 896.813,
+      "percent_of_suite": 33.033
+    },
+    {
+      "phase": "link",
+      "scopes": 428,
+      "seconds": 260.142,
+      "percent_of_suite": 9.582
+    },
+    {
+      "phase": "application",
+      "scopes": 324,
+      "seconds": 19.18,
+      "percent_of_suite": 0.706
+    },
+    {
+      "phase": "malloc-B-C-completion",
+      "scopes": 1,
+      "seconds": 0.118,
+      "percent_of_suite": 0.004
+    },
+    {
+      "phase": "malloc-trace-regression",
+      "scopes": 2,
+      "seconds": 0.002,
+      "percent_of_suite": 0.0
+    },
+    {
+      "phase": "malloc-A-B",
+      "scopes": 1,
+      "seconds": 0.001,
+      "percent_of_suite": 0.0
+    },
+    {
+      "phase": "malloc-trace-cleanup",
+      "scopes": 2,
+      "seconds": 0.0,
+      "percent_of_suite": 0.0
+    },
+    {
+      "phase": "malloc-A-cleanup",
+      "scopes": 1,
+      "seconds": 0.0,
+      "percent_of_suite": 0.0
+    },
+    {
+      "phase": "malloc-C-allocation",
+      "scopes": 1,
+      "seconds": 0.0,
+      "percent_of_suite": 0.0
+    },
+    {
+      "phase": "malloc-final-cleanup",
+      "scopes": 1,
+      "seconds": 0.0,
+      "percent_of_suite": 0.0
+    }
+  ],
+  "fixed_point_constructions": [
+    {
+      "test": "anka64::cc2_fixed_point::tests::p106_concrete_cc2_generation_chain_closes_fixed_point",
+      "begin_line": 39945,
+      "end_line": 40195,
+      "phase_seconds": {
+        "compile": 100.9,
+        "preprocess": 217.82,
+        "link": 27.136
+      },
+      "recorded_phase_seconds": 345.856
+    },
+    {
+      "test": "anka64::directories_demo::tests::dr132_real_guest_tree_then_existing_cat_wc_on_resolved_file",
+      "begin_line": 42702,
+      "end_line": 42952,
+      "phase_seconds": {
+        "compile": 100.1,
+        "preprocess": 216.539,
+        "link": 26.891
+      },
+      "recorded_phase_seconds": 343.53
+    },
+    {
+      "test": "anka64::file_tools::tests::ft131_real_guest_tools_binary_eof_limits_and_revocation",
+      "begin_line": 43301,
+      "end_line": 43551,
+      "phase_seconds": {
+        "compile": 98.948,
+        "preprocess": 213.387,
+        "link": 26.439
+      },
+      "recorded_phase_seconds": 338.774
+    },
+    {
+      "test": "anka64::guest_files_demo::file_tools_tests::ft131_real_guest_tools_binary_eof_authority_output_and_cleanup",
+      "begin_line": 43748,
+      "end_line": 43998,
+      "phase_seconds": {
+        "compile": 100.634,
+        "preprocess": 217.543,
+        "link": 26.973
+      },
+      "recorded_phase_seconds": 345.15
+    },
+    {
+      "test": "anka64::guest_files_demo::tests::gf130_real_guest_lifecycle_reopen_and_negative_boundaries",
+      "begin_line": 44065,
+      "end_line": 44315,
+      "phase_seconds": {
+        "compile": 100.354,
+        "preprocess": 217.935,
+        "link": 26.981
+      },
+      "recorded_phase_seconds": 345.27
+    },
+    {
+      "test": "anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address",
+      "begin_line": 46836,
+      "end_line": 47086,
+      "phase_seconds": {
+        "compile": 100.075,
+        "preprocess": 215.789,
+        "link": 26.878
+      },
+      "recorded_phase_seconds": 342.742
+    }
+  ],
+  "fixed_point_recorded_seconds": 2061.322,
+  "fixed_point_percent_of_suite": 75.927,
+  "protected_producer_builds": [
+    {
+      "seconds": 126.716205,
+      "image_bytes": 1770464,
+      "code_bytes": 1193216,
+      "add_to_phase_total": false,
+      "reason": "Build interval contains already-counted compile/link scopes."
+    }
+  ],
+  "tests_with_debug_scopes": [
+    {
+      "test": "anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address",
+      "recorded_phase_seconds": 544.313,
+      "phase_seconds": {
+        "compile": 204.907,
+        "preprocess": 270.968,
+        "link": 68.303,
+        "application": 0.016,
+        "malloc-A-B": 0.001,
+        "malloc-A-cleanup": 0.0,
+        "malloc-C-allocation": 0.0,
+        "malloc-B-C-completion": 0.118,
+        "malloc-final-cleanup": 0.0
+      }
+    },
+    {
+      "test": "anka64::guest_files_demo::file_tools_tests::ft131_real_guest_tools_binary_eof_authority_output_and_cleanup",
+      "recorded_phase_seconds": 368.379,
+      "phase_seconds": {
+        "compile": 102.623,
+        "preprocess": 223.7,
+        "link": 27.846,
+        "application": 14.21
+      }
+    },
+    {
+      "test": "anka64::directories_demo::tests::dr132_real_guest_tree_then_existing_cat_wc_on_resolved_file",
+      "recorded_phase_seconds": 362.679,
+      "phase_seconds": {
+        "compile": 104.405,
+        "preprocess": 228.802,
+        "link": 28.781,
+        "application": 0.691
+      }
+    },
+    {
+      "test": "anka64::guest_files_demo::tests::gf130_real_guest_lifecycle_reopen_and_negative_boundaries",
+      "recorded_phase_seconds": 355.213,
+      "phase_seconds": {
+        "compile": 102.224,
+        "preprocess": 224.905,
+        "link": 27.889,
+        "application": 0.195
+      }
+    },
+    {
+      "test": "anka64::file_tools::tests::ft131_real_guest_tools_binary_eof_limits_and_revocation",
+      "recorded_phase_seconds": 351.755,
+      "phase_seconds": {
+        "compile": 100.924,
+        "preprocess": 219.475,
+        "link": 27.323,
+        "application": 4.033
+      }
+    },
+    {
+      "test": "anka64::cc2_fixed_point::tests::p106_concrete_cc2_generation_chain_closes_fixed_point",
+      "recorded_phase_seconds": 345.856,
+      "phase_seconds": {
+        "compile": 100.9,
+        "preprocess": 217.82,
+        "link": 27.136
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::tc134_bootstrap_exhaustion_is_rejection_and_construction_capacity_fits",
+      "recorded_phase_seconds": 49.24,
+      "phase_seconds": {
+        "compile": 49.24
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::tc140_linker_memory_real_producer_exceeds_former_physical_and_virtual_limits",
+      "recorded_phase_seconds": 31.476,
+      "phase_seconds": {
+        "link": 31.476
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::tc138_compiled_backward_branches_follow_the_real_isa",
+      "recorded_phase_seconds": 27.704,
+      "phase_seconds": {
+        "compile": 19.645,
+        "link": 1.607,
+        "preprocess": 6.452
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::p105_bundle_preprocesses_to_one_stage3_translation_unit_and_links",
+      "recorded_phase_seconds": 17.865,
+      "phase_seconds": {
+        "compile": 17.671,
+        "preprocess": 0.161,
+        "link": 0.033
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_compiler_producer_link_accepts_large_tool_without_widening_applications",
+      "recorded_phase_seconds": 15.884,
+      "phase_seconds": {
+        "link": 15.884
+      }
+    },
+    {
+      "test": "anka64::dev_monitor::tests::p10dev_stage3_aom_ankald_and_dump_close_debug_surface",
+      "recorded_phase_seconds": 14.433,
+      "phase_seconds": {
+        "compile": 14.421,
+        "link": 0.012
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_aom_headers_are_not_copied_into_linked_image",
+      "recorded_phase_seconds": 14.108,
+      "phase_seconds": {
+        "compile": 14.095,
+        "link": 0.013
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::bootstrap_tables_tests::bt121_real_compilers_cross_64_and_explicit_reservation_boundaries",
+      "recorded_phase_seconds": 12.13,
+      "phase_seconds": {
+        "compile": 12.13
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::bootstrap_tables_tests::bt121_forward_calls_have_independent_finite_capacity",
+      "recorded_phase_seconds": 11.992,
+      "phase_seconds": {
+        "compile": 11.992
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_ccb_builds_real_ankacc2_stage3",
+      "recorded_phase_seconds": 11.851,
+      "phase_seconds": {
+        "compile": 11.851
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::tc135_ccb_exact_stage3_source",
+      "recorded_phase_seconds": 11.305,
+      "phase_seconds": {
+        "compile": 11.305
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_capacity_rejection_never_patches_unemitted_slots",
+      "recorded_phase_seconds": 3.603,
+      "phase_seconds": {
+        "compile": 3.603
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::p105_include_depth_bound_is_enforced",
+      "recorded_phase_seconds": 2.458,
+      "phase_seconds": {
+        "preprocess": 2.458
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::static_storage_execution_tests::tc140_entry_all_native_emitted_cases_execute_before_fixed_point",
+      "recorded_phase_seconds": 1.99,
+      "phase_seconds": {
+        "compile": 0.052,
+        "link": 1.933,
+        "application": 0.005
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_preserves_forward_resolution_and_rejects_arity_mismatch",
+      "recorded_phase_seconds": 1.947,
+      "phase_seconds": {
+        "compile": 1.947
+      }
+    },
+    {
+      "test": "anka64::http_tests::p94g_alive_accepts_opaque_headers_until_terminal_blank_line",
+      "recorded_phase_seconds": 1.497,
+      "phase_seconds": {
+        "compile": 1.497
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::tc120_preprocessor_malformed_comment_cannot_publish_or_cross_members",
+      "recorded_phase_seconds": 1.374,
+      "phase_seconds": {
+        "preprocess": 1.374
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_abi_rejects_more_than_four_register_arguments_and_struct_by_value",
+      "recorded_phase_seconds": 1.283,
+      "phase_seconds": {
+        "compile": 1.283
+      }
+    },
+    {
+      "test": "anka64::socket_tests::p94f_socket_client_has_shared_stream_memory_but_no_nic_capability",
+      "recorded_phase_seconds": 1.207,
+      "phase_seconds": {
+        "compile": 1.207
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_ccb_builds_real_ankacc2_stage1",
+      "recorded_phase_seconds": 1.082,
+      "phase_seconds": {
+        "compile": 1.082
+      }
+    },
+    {
+      "test": "anka64::tcp_tests::p94e_real_tcp_c_compiles_with_self_hosted_ccb",
+      "recorded_phase_seconds": 1.015,
+      "phase_seconds": {
+        "compile": 1.015
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::extended_ccb_accepts_more_than_512_backward_calls",
+      "recorded_phase_seconds": 0.915,
+      "phase_seconds": {
+        "compile": 0.915
+      }
+    },
+    {
+      "test": "anka64::udp_tests::p94d_real_udp_c_compiles_with_self_hosted_ccb",
+      "recorded_phase_seconds": 0.818,
+      "phase_seconds": {
+        "compile": 0.818
+      }
+    },
+    {
+      "test": "anka64::ipv4_icmp_tests::p94c_icmp_c_builds_exact_echo_reply_and_preserves_payload_and_padding",
+      "recorded_phase_seconds": 0.79,
+      "phase_seconds": {
+        "compile": 0.79
+      }
+    },
+    {
+      "test": "anka64::arp_tests::p94b_real_arp_c_builds_and_transmits_exact_local_reply",
+      "recorded_phase_seconds": 0.74,
+      "phase_seconds": {
+        "compile": 0.74
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::seed_source_tests::pp136_bootstrap_source_controls_execute_across_old_windows",
+      "recorded_phase_seconds": 0.692,
+      "phase_seconds": {
+        "compile": 0.692
+      }
+    },
+    {
+      "test": "anka64::ethernet_tests::p94a_real_ethernet_c_accepts_maximum_untagged_frame",
+      "recorded_phase_seconds": 0.64,
+      "phase_seconds": {
+        "compile": 0.64
+      }
+    },
+    {
+      "test": "anka64::dev_monitor::tests::p93h4_compile_then_run_closes_the_interactive_c_path",
+      "recorded_phase_seconds": 0.577,
+      "phase_seconds": {
+        "compile": 0.577,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::tc120_preprocessor_shields_directives_and_expands_commented_include",
+      "recorded_phase_seconds": 0.508,
+      "phase_seconds": {
+        "preprocess": 0.494,
+        "compile": 0.014
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::pp136_unguarded_include_cycle_exhausts_selected_depth",
+      "recorded_phase_seconds": 0.497,
+      "phase_seconds": {
+        "preprocess": 0.497
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::tc134_ccb_comparisons_signed_boundaries",
+      "recorded_phase_seconds": 0.354,
+      "phase_seconds": {
+        "compile": 0.354
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::p105_include_expansion_runs_inside_anka_and_is_deterministic",
+      "recorded_phase_seconds": 0.322,
+      "phase_seconds": {
+        "preprocess": 0.322
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::tc120_preprocessor_masks_comments_and_preserves_literals_and_positions",
+      "recorded_phase_seconds": 0.243,
+      "phase_seconds": {
+        "preprocess": 0.243
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::tc135_ccb_named_locals_use_the_selected_bootstrap_storage",
+      "recorded_phase_seconds": 0.208,
+      "phase_seconds": {
+        "compile": 0.208
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_rejects_changed_actual_linker_binding",
+      "recorded_phase_seconds": 0.206,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.204
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::pp136_macros_and_conditionals_execute_in_guest",
+      "recorded_phase_seconds": 0.173,
+      "phase_seconds": {
+        "preprocess": 0.173
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::typed::c35_typed_guest_rejects_malformed_trailer_before_reference_traversal",
+      "recorded_phase_seconds": 0.135,
+      "phase_seconds": {
+        "link": 0.135
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::p105_missing_include_has_no_ambient_fallback",
+      "recorded_phase_seconds": 0.123,
+      "phase_seconds": {
+        "preprocess": 0.123
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::pp136_unauthorized_angle_include_is_rejected_without_search_semantics",
+      "recorded_phase_seconds": 0.122,
+      "phase_seconds": {
+        "preprocess": 0.122
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::p105_effective_source_bound_is_enforced_before_stage3",
+      "recorded_phase_seconds": 0.12,
+      "phase_seconds": {
+        "preprocess": 0.12
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::p105_failed_preprocessing_never_enters_stage3",
+      "recorded_phase_seconds": 0.12,
+      "phase_seconds": {
+        "preprocess": 0.12
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_ordered_inputs_are_semantic_and_both_directions_link",
+      "recorded_phase_seconds": 0.1,
+      "phase_seconds": {
+        "compile": 0.031,
+        "link": 0.069
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_same_inputs_and_entry_are_byte_deterministic",
+      "recorded_phase_seconds": 0.1,
+      "phase_seconds": {
+        "compile": 0.031,
+        "link": 0.069
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::typed::c35_typed_guest_and_host_reject_tag_and_complete_layout_conflicts",
+      "recorded_phase_seconds": 0.099,
+      "phase_seconds": {
+        "link": 0.099
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal",
+      "recorded_phase_seconds": 0.094,
+      "phase_seconds": {
+        "compile": 0.094
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::tc134_ccb_comparisons_precedence_and_single_evaluation",
+      "recorded_phase_seconds": 0.09,
+      "phase_seconds": {
+        "compile": 0.09
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::typed::c35_typed_guest_links_opaque_consumer_and_complete_provider",
+      "recorded_phase_seconds": 0.089,
+      "phase_seconds": {
+        "link": 0.089
+      }
+    },
+    {
+      "test": "anka64::ipv4_icmp_tests::p94c_ipv4_c_dispatches_only_local_icmp_after_full_validation",
+      "recorded_phase_seconds": 0.089,
+      "phase_seconds": {
+        "compile": 0.089
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_failure_preserves_prior_records_and_allows_retry",
+      "recorded_phase_seconds": 0.081,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.079
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call",
+      "recorded_phase_seconds": 0.067,
+      "phase_seconds": {
+        "compile": 0.032,
+        "link": 0.035
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_successful_publication_is_exact_sealed_and_grants_no_authority",
+      "recorded_phase_seconds": 0.066,
+      "phase_seconds": {
+        "compile": 0.032,
+        "link": 0.034
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots",
+      "recorded_phase_seconds": 0.066,
+      "phase_seconds": {
+        "link": 0.066
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_protected_link_rejects_mixed_profiles_and_changed_entry_contract",
+      "recorded_phase_seconds": 0.063,
+      "phase_seconds": {
+        "link": 0.063
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::profile_tests::c4_receipt_rejects_executed_profile_and_transport_substitution_without_commit",
+      "recorded_phase_seconds": 0.063,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.061
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::tc122_stage3_logical_tokens_precedence_and_rejections",
+      "recorded_phase_seconds": 0.061,
+      "phase_seconds": {
+        "compile": 0.061
+      }
+    },
+    {
+      "test": "anka64::source_bundle_tests::tc120_stage3_comments_preserve_aom_and_reject_token_joining",
+      "recorded_phase_seconds": 0.059,
+      "phase_seconds": {
+        "compile": 0.059
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_nonzero_relocation_addend_is_rejected",
+      "recorded_phase_seconds": 0.057,
+      "phase_seconds": {
+        "compile": 0.03,
+        "link": 0.027
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_import_export_signature_must_match_exactly",
+      "recorded_phase_seconds": 0.054,
+      "phase_seconds": {
+        "compile": 0.029,
+        "link": 0.025
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_boot_each_freshness_binding_denies_before_payload_inspection",
+      "recorded_phase_seconds": 0.052,
+      "phase_seconds": {
+        "link": 0.052
+      }
+    },
+    {
+      "test": "anka64::source_bundle::growth::tests::c32_preprocess_real_capacity_retries_spend_one_shared_budget",
+      "recorded_phase_seconds": 0.048,
+      "phase_seconds": {
+        "preprocess": 0.048
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_unresolved_required_import_is_rejected",
+      "recorded_phase_seconds": 0.047,
+      "phase_seconds": {
+        "compile": 0.03,
+        "link": 0.017
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_failed_link_does_not_mutate_target_fabric_or_placement",
+      "recorded_phase_seconds": 0.046,
+      "phase_seconds": {
+        "compile": 0.03,
+        "link": 0.016
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_run_timeout_keeps_consumed_challenge_and_allows_fresh_c",
+      "recorded_phase_seconds": 0.046,
+      "phase_seconds": {
+        "link": 0.045,
+        "application": 0.001
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::static_storage_execution_tests::tc140_entry_callable_and_direct_remain_distinct_and_receipt_bound",
+      "recorded_phase_seconds": 0.044,
+      "phase_seconds": {
+        "compile": 0.001,
+        "link": 0.042,
+        "application": 0.001
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_optional_rodata_is_separated_from_executable_prefix",
+      "recorded_phase_seconds": 0.043,
+      "phase_seconds": {
+        "compile": 0.03,
+        "link": 0.013
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_protected_link_merges_frames_and_resolves_both_call_directions",
+      "recorded_phase_seconds": 0.038,
+      "phase_seconds": {
+        "link": 0.038
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::profile_tests::c4_receipt_large_profile_is_frozen_published_and_rechecked_before_execution",
+      "recorded_phase_seconds": 0.038,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.036,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p104_duplicate_strong_definition_is_rejected",
+      "recorded_phase_seconds": 0.037,
+      "phase_seconds": {
+        "compile": 0.018,
+        "link": 0.019
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_execution_rejects_escaped_local_and_one_past_access",
+      "recorded_phase_seconds": 0.036,
+      "phase_seconds": {
+        "compile": 0.004,
+        "link": 0.031,
+        "application": 0.001
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_execution_rejects_substituted_receipts_before_loading",
+      "recorded_phase_seconds": 0.036,
+      "phase_seconds": {
+        "compile": 0.004,
+        "link": 0.032
+      }
+    },
+    {
+      "test": "anka64::source_bundle::growth::tests::c32_preprocess_real_transport_rejects_capacity_impostors_and_faults",
+      "recorded_phase_seconds": 0.036,
+      "phase_seconds": {
+        "preprocess": 0.036
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_protected_link_rejects_unresolved_duplicate_and_wrong_signature",
+      "recorded_phase_seconds": 0.028,
+      "phase_seconds": {
+        "link": 0.028
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_forward_definition_is_patched_locally_not_imported",
+      "recorded_phase_seconds": 0.023,
+      "phase_seconds": {
+        "compile": 0.023
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_symbol_records_preserve_ac2_signature_types",
+      "recorded_phase_seconds": 0.023,
+      "phase_seconds": {
+        "compile": 0.023
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_compiler_producer_link_requires_exact_loader_entry_signature",
+      "recorded_phase_seconds": 0.022,
+      "phase_seconds": {
+        "link": 0.022
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image",
+      "recorded_phase_seconds": 0.022,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.02
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_requires_authorities_and_nonwrapping_reservation",
+      "recorded_phase_seconds": 0.022,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.02
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_denies_missing_authority_stale_and_exhausted_epoch",
+      "recorded_phase_seconds": 0.021,
+      "phase_seconds": {
+        "link": 0.021
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_protected_link_checks_every_guest_patch_and_metadata_field",
+      "recorded_phase_seconds": 0.019,
+      "phase_seconds": {
+        "link": 0.019
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::tc123_nonzero_entry_validator_rejects_decoy_interior_and_out_of_range",
+      "recorded_phase_seconds": 0.019,
+      "phase_seconds": {
+        "link": 0.019
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_execution_placement_failure_keeps_receipt_and_allows_retry",
+      "recorded_phase_seconds": 0.018,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.016,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_execution_rechecks_live_objects_and_closed_image",
+      "recorded_phase_seconds": 0.018,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.016
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_execution_requires_authority_and_preserves_publication",
+      "recorded_phase_seconds": 0.018,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.016,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::guest_compiler::canonical_source::extended_call_fixup_tests::tc134_ccb_comparisons_reject_malformed_operators",
+      "recorded_phase_seconds": 0.018,
+      "phase_seconds": {
+        "compile": 0.018
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_parser_rejects_unknown_version_and_bad_relocation_bounds",
+      "recorded_phase_seconds": 0.017,
+      "phase_seconds": {
+        "compile": 0.017
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_separate_caller_translation_unit_emits_import_and_typed_relocation",
+      "recorded_phase_seconds": 0.017,
+      "phase_seconds": {
+        "compile": 0.017
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_prototype_and_four_register_argument_abi_execute",
+      "recorded_phase_seconds": 0.016,
+      "phase_seconds": {
+        "compile": 0.016
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_separate_callee_translation_unit_is_independently_valid",
+      "recorded_phase_seconds": 0.016,
+      "phase_seconds": {
+        "compile": 0.016
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_typedef_and_enum_constants_participate_in_typed_calls",
+      "recorded_phase_seconds": 0.014,
+      "phase_seconds": {
+        "compile": 0.014
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::tests::c4_consumer_actual_guest_links_kernel_publication_with_capacity_parity",
+      "recorded_phase_seconds": 0.014,
+      "phase_seconds": {
+        "link": 0.014
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_uncalled_prototype_does_not_become_required_import",
+      "recorded_phase_seconds": 0.013,
+      "phase_seconds": {
+        "compile": 0.013
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::tests::failed_attempts_preserve_prior_artifact_and_receipt",
+      "recorded_phase_seconds": 0.012,
+      "phase_seconds": {
+        "compile": 0.012
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::preprocess::tests::c2_preprocess_storage_exit_gate_across_slice_boundary_keeps_syscall_filter",
+      "recorded_phase_seconds": 0.012,
+      "phase_seconds": {
+        "preprocess": 0.012
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_discard_releases_only_link_and_rejects_old_token",
+      "recorded_phase_seconds": 0.012,
+      "phase_seconds": {
+        "link": 0.012
+      }
+    },
+    {
+      "test": "anka64::userspace_rebuild::strings_tests::tc134_strings_stage3_trace_retention_does_not_grow_with_work",
+      "recorded_phase_seconds": 0.012,
+      "phase_seconds": {
+        "application": 0.012
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_struct_layout_and_array_extent_are_word_aligned",
+      "recorded_phase_seconds": 0.011,
+      "phase_seconds": {
+        "compile": 0.011
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_sixty_three_byte_c_identifier_compiles_and_executes",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "compile": 0.01
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_object_emission_is_not_an_execution_artifact",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "compile": 0.01
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_single_translation_unit_emits_export_without_main_requirement",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "compile": 0.01
+      }
+    },
+    {
+      "test": "anka64::dev_runner::tests::tc134_run_config_handles_many_traps_without_more_total_dispatch",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "application": 0.01
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::preprocess::tests::c2_preprocess_storage_forbids_dynamic_syscalls_and_refunds_failure",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "preprocess": 0.01
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_boot_corrupt_file_and_revoked_bootstrap_leave_reservation_intact",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "link": 0.01
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_failure_after_seal_retains_cleanup_without_visibility",
+      "recorded_phase_seconds": 0.01,
+      "phase_seconds": {
+        "link": 0.01
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_duplicate_missing_and_unresolved_functions_have_stable_diagnostics",
+      "recorded_phase_seconds": 0.009,
+      "phase_seconds": {
+        "compile": 0.009
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_pointer_and_array_parameter_decay_execute",
+      "recorded_phase_seconds": 0.009,
+      "phase_seconds": {
+        "compile": 0.009
+      }
+    },
+    {
+      "test": "anka64::ankald::run_config_tests::tc140_linker_memory_large_transport_reaches_guest_in_both_modes",
+      "recorded_phase_seconds": 0.009,
+      "phase_seconds": {
+        "link": 0.009
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_commit_revocation_stale_time_and_unwind_refund",
+      "recorded_phase_seconds": 0.009,
+      "phase_seconds": {
+        "link": 0.004,
+        "application": 0.005
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_leading_zeroes_do_not_fake_literal_width",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "compile": 0.008
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_char_size_is_one_byte_while_scalar_abi_remains_word_return",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "compile": 0.008
+      }
+    },
+    {
+      "test": "anka64::bootstrap_tests::tests::p93h2_ccb_compile_only_registers_mirrored_executable_without_running_it",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "compile": 0.008
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::tc123_restart_accepts_bound_nonzero_bootstrap_without_compiler_receipts",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "link": 0.008
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_retrieves_actual_cs110_export_with_charge_until_drop",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "link": 0.008
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_validator_unwind_refunds_and_preserves_publication",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "link": 0.008
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_work_exhaustion_then_fresh_retrieval_preserves_peer_charge",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "link": 0.008
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_changed_provenance_denies_existing_receipt_and_read",
+      "recorded_phase_seconds": 0.008,
+      "phase_seconds": {
+        "link": 0.008
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_guest_link_failure_keeps_published_inputs",
+      "recorded_phase_seconds": 0.007,
+      "phase_seconds": {
+        "compile": 0.002,
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::tc123_nonzero_main_survives_publication_storage_reopen_and_fresh_launch",
+      "recorded_phase_seconds": 0.007,
+      "phase_seconds": {
+        "link": 0.007,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_reopen_reads_same_bytes_without_recompiling",
+      "recorded_phase_seconds": 0.007,
+      "phase_seconds": {
+        "link": 0.007
+      }
+    },
+    {
+      "test": "anka64::aom_tests::p103_prototype_only_module_with_no_code_is_rejected",
+      "recorded_phase_seconds": 0.006,
+      "phase_seconds": {
+        "compile": 0.006
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_keeps_admission_roles_separate",
+      "recorded_phase_seconds": 0.006,
+      "phase_seconds": {
+        "compile": 0.006
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_store_quota_denial_preserves_live_publication_and_refunds_scratch",
+      "recorded_phase_seconds": 0.006,
+      "phase_seconds": {
+        "link": 0.006
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_quota_and_stale_owner_deny_without_peer_effect",
+      "recorded_phase_seconds": 0.006,
+      "phase_seconds": {
+        "link": 0.006
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_midread_revocation_refunds_only_private_staging",
+      "recorded_phase_seconds": 0.006,
+      "phase_seconds": {
+        "link": 0.006
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_quota_denial_precedes_file_or_policy_access",
+      "recorded_phase_seconds": 0.006,
+      "phase_seconds": {
+        "link": 0.006
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_integer_magnitude_above_u64_is_rejected",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "compile": 0.005
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_called_prototype_must_resolve_to_a_definition",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "compile": 0.005
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_invalid_object_layout_is_rejected_stably",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "compile": 0.005
+      }
+    },
+    {
+      "test": "anka64::bootstrap_tests::tests::p93h2_ccb_compile_failure_publishes_nothing_in_target_machine",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "compile": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_partial_revocation_keeps_stage_charge_and_resumes_exact_prefix",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_policy_unwind_refunds_export_scratch_without_touching_backend",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_reopen_exact_retry_keeps_one_effect_and_rejects_changed_request",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_validator_rejects_changed_payload_truncation_and_tail",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::download::gd110_kernel_connect_failure_preserves_independent_charge_and_publications",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::download::gd110_kernel_provider_size_panic_before_open_refunds_image",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::download::gd110_kernel_quota_denial_before_transport_refunds_private_reservation",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_default_policy_denies_without_consuming_admission",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_expired_or_exhausted_original_budget_cannot_reset",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_launches_stored_bytes_and_retains_charge_until_drop",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_boot_opens_fresh_accounted_kernel_without_compiler_receipts",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::sr110_kernel_independent_dependency_denial_and_final_revocation_refund",
+      "recorded_phase_seconds": 0.005,
+      "phase_seconds": {
+        "link": 0.005
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_full_width_decimal_literal_is_preserved_and_executes",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "compile": 0.004
+      }
+    },
+    {
+      "test": "anka64::bootstrap_tests::tests::p93h2_ccb_compiled_literal_geometry_survives_registry_import",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "compile": 0.004
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_rejects_frozen_dependency_substitution",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "compile": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::preprocess::tests::c2_preprocess_storage_retries_share_fuel_and_refund_transport",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "preprocess": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_discarded_receipt_cannot_authorize_another_run",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_entry_ret_without_call_authority_faults_and_keeps_receipt",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_explicit_sys_exit_remains_valid_under_c_startup",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_rechecks_exact_heap_bytes_before_loading",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_revoked_dependency_blocks_existing_linked_receipt",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c5_http_input_oversize_and_wrong_receipt_preserve_publications",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_changed_heap_image_and_revoked_dependency_reject_before_storage",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_default_policy_foreign_mapping_and_module_role_leave_store_empty",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_envelope_rejects_geometry_and_namespace_and_encodes_large_profile",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::cs110_live_publication_streams_exact_geometry_dependencies_and_image",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::launch::sr110_live_kernel_a_replay_denied_b_preserved_c_has_fresh_identity",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_boot_provider_unwind_poison_prevents_redispatch",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_boot_replay_and_rolled_back_record_cannot_restore_guest",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_boot_revocation_and_failed_download_preserve_peer_and_boot_record",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::storage::tests::retrieval::restart::rr110_shared_launch_cannot_substitute_a_different_read_lane",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_keeps_exact_read_only_image_and_ordered_receipt",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_quota_denial_keeps_source_and_refunds_only_private_stage",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::tests::c4_linked_publication_shutdown_destroys_records_before_custodian_teardown",
+      "recorded_phase_seconds": 0.004,
+      "phase_seconds": {
+        "link": 0.004
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_full_width_hex_literal_is_preserved_and_executes",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_sixty_four_byte_identifier_is_rejected_stably",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p101_stage1_grammar_is_deliberately_narrow",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_prototype_mismatch_is_rejected_stably",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_void_object_and_unknown_typedef_are_type_errors",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::p108_protected_link_preserves_legacy_rodata_and_entry_behavior",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::bootstrap_tests::tests::p93h3_ccb_literal_artifact_runs_with_read_only_literal_authority",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::tests::real_bridge_checks_source_controls_completion_and_return_status",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "compile": 0.003
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c2_run_quota_denial_keeps_receipt_and_refunds_report_reservation",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c2_run_report_holds_only_its_output_charge_until_drop",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_rejects_zero_or_excess_dispatch_without_changing_receipt",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_requires_separate_authority_and_rejects_module_epoch",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_runs_current_receipt_via_spawn_wait_without_widening_publication",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c4_execution_timeout_preserves_publication_and_allows_fresh_run",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c5_http_input_copy_peak_requires_additional_quota",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c5_http_input_failed_startup_refunds_both_machine_and_input",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c5_http_input_is_released_with_machine_not_with_report",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::c5_http_input_requires_separate_authorities_before_charging",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::s2_socket_startup_charges_and_releases_exact_child_without_guest_io",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::published::execution::tests::tc126_transient_execution_denial_preserves_receipt_and_refunds_partial_report",
+      "recorded_phase_seconds": 0.003,
+      "phase_seconds": {
+        "link": 0.003
+      }
+    },
+    {
+      "test": "anka64::bootstrap_tests::tests::p93h3_ccb_registered_artifact_requires_separate_execution_authority_and_runs_via_spawn",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "compile": 0.002,
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_rechecks_current_sealed_dependencies",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "compile": 0.002
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::p106_bootstrap_profile_is_enabled_on_both_edges_but_not_ordinary_aom",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "compile": 0.002
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::p106_linked_compiler_uses_nonzero_entry_and_protected_return",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "compile": 0.002
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::preprocess::tests::c2_preprocess_storage_bounds_recursive_call_metadata",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "preprocess": 0.002
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::preprocess::tests::c2_preprocess_storage_preserves_live_peer_and_its_charge",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "preprocess": 0.002
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::preprocess::tests::c2_preprocess_storage_returns_only_charged_exact_source",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "preprocess": 0.002
+      }
+    },
+    {
+      "test": "anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work",
+      "recorded_phase_seconds": 0.002,
+      "phase_seconds": {
+        "malloc-trace-regression": 0.002,
+        "malloc-trace-cleanup": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankacc2_tests::p102_mutable_file_scope_data_remains_outside_direct_backend",
+      "recorded_phase_seconds": 0.001,
+      "phase_seconds": {
+        "compile": 0.001
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::tests::publication_allocation_failure_and_epoch_exhaustion_are_atomic",
+      "recorded_phase_seconds": 0.001,
+      "phase_seconds": {
+        "compile": 0.001
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::tests::publication_binds_exact_source_profile_and_fresh_read_only_object",
+      "recorded_phase_seconds": 0.001,
+      "phase_seconds": {
+        "compile": 0.001
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::tests::tc135_stage3_publication_rejects_different_runtime_policy",
+      "recorded_phase_seconds": 0.001,
+      "phase_seconds": {
+        "compile": 0.001
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::adapter_rejects_fetch_of_its_own_sealed_output_without_a_child",
+      "recorded_phase_seconds": 0.001,
+      "phase_seconds": {
+        "compile": 0.001
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::tc135_linked_producer_launcher_executes_beyond_two_mebibytes",
+      "recorded_phase_seconds": 0.001,
+      "phase_seconds": {
+        "compile": 0.001
+      }
+    },
+    {
+      "test": "anka64::ankald::run_config_tests::tc135_linker_larger_selected_allowance_reaches_guest_reply",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald::run_config_tests::tc135_linker_selected_work_is_spent_once_in_both_transports",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald::run_config_tests::tc140_linker_counter_does_not_hide_policy_or_descriptor_changes",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald::run_config_tests::tc140_linker_memory_refuses_private_heap_overlap",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald::run_config_tests::tc140_linker_work_counter_reaches_terminal_reply_in_both_transports",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::tc140_protected_link_frame_count_is_bounded_by_image_geometry",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::ankald_tests::typed::c4_large_link_policy_does_not_widen_default_or_producer_admission",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_runner_rejects_modified_request_controls",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::bootstrap_tables_tests::bt121_table_transport_is_disjoint_and_header_is_read_only",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "compile": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::seed_source_tests::pp136_bootstrap_small_selected_ceiling_refuses_before_guest_execution",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "compile": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::protected_aom_transport_excludes_downward_compiler_scratch",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "compile": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::tc134_producer_input_limit_preserves_application_admission",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "compile": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_compiler::virtual_layout_tests::tc135_linked_compiler_honors_selected_work_before_publication",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "compile": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_monitor::tests::p93h4_run_command_uses_ordinary_spawn_wait_path",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_runner::tests::p108_input_bridge_requires_separate_authority_and_binds_actual_child",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::dev_runner::tests::p93h3_registered_bytecode_runs_through_vlb_and_sys_spawn",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::application_entry::tc123_tests::tc123_nonzero_callable_entry_runs_selected_function_on_each_fresh_process",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::application_entry::tc123_tests::tc123_raw_nonzero_entry_exits_without_a_callable_launcher",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::application_entry::tc123_tests::tc123_raw_protected_entry_initializes_selected_frame_without_call_authority",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::tests::c2_linker_storage_forbidden_syscalls_drop_machine_before_refund",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::os::compiler_retry::publication::consumer::tests::c2_linker_storage_recursive_guest_is_bounded_and_retry_keeps_input",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "link": 0.0
+      }
+    },
+    {
+      "test": "anka64::source_bundle::pp136_tests::pp136_reservation_tracks_policy_and_refuses_impossible_geometry_before_execution",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "preprocess": 0.0
+      }
+    },
+    {
+      "test": "anka64::userspace_rebuild::strings_tests::tc134_strings_stage3_main_return_uses_callable_entry",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    },
+    {
+      "test": "anka64::userspace_rebuild::tests::p107_registration_runs_the_exact_existing_publication",
+      "recorded_phase_seconds": 0.0,
+      "phase_seconds": {
+        "application": 0.0
+      }
+    }
+  ],
+  "limitations": [
+    "No timestamps for complete individual test boundaries: per-test numbers sum only observed debug scopes.",
+    "Scope durations are rounded to milliseconds; totals and residual are approximate wall-time attribution.",
+    "The residual includes operations outside these scopes; it is not measured interpreter or Cargo overhead.",
+    "Debug logging was enabled. No causal profiling, repeated-sample speedup or FPGA timing is established.",
+    "Fixed-point and producer spans are subsets of the phase table and must not be added again."
+  ],
+  "transcript_provenance": {
+    "uploaded_archive": "anka110-target-headers-regressions.zip",
+    "original_log_sha256": "b80213610881ec5f9355773367da4ad932684da52a05a873743e57aba0be706f",
+    "original_log_bytes": 2700910,
+    "repository_log_sha256": "e694786f522726ee283bb2fc87f91c977483153d50639329095bab49872f61ee",
+    "repository_log_bytes": 2700896,
+    "normalization": "Removed trailing spaces/tabs from 14 lines for git diff --check. Line count, ordering, results and timing tokens unchanged. Original attachment and scratch extraction retained unchanged.",
+    "normalized_lines": [
+      1504,
+      1586,
+      1604,
+      1625,
+      1680,
+      1838,
+      40199,
+      40203,
+      40333,
+      40337,
+      40343,
+      44549,
+      44553,
+      44586
+    ]
+  }
+}

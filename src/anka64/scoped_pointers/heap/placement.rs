@@ -184,6 +184,11 @@ impl HeapPlacement {
 }
 
 impl ScopedPointers {
+    /// Trusted placement boundary for disjoint service provenance. No authority.
+    pub(crate) fn heap_physical_pool(&self)->Option<PhysicalExtent> {
+        self.heap.placement.as_ref().map(|p|p.physical.pool())
+    }
+
     pub(crate) fn with_heap_placement(
         limits: RegistryLimits,
         placement: HeapPlacementLimits,

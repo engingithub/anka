@@ -1,0 +1,44 @@
+// TH141: logical locations are never physical source authority.
+import "anka110_line_syntax_core.kleis"
+import "anka110_preprocessing_headers_core.kleis"
+data THPhysical = THPhysical(member : BitVec(256), bundle : BitVec(256), generation : BitVec64)
+data THLocation = THLocation(physical : THPhysical, offset : BitVec64,
+    physical_line : BitVec64, label : BitVec(256), logical_line : BitVec64)
+define th_physical(s : THLocation) : THPhysical = match s { THLocation(p,o,n,f,l) => p }
+define th_offset(s : THLocation) : BitVec64 = match s { THLocation(p,o,n,f,l) => o }
+define th_label(s : THLocation) : BitVec(256) = match s { THLocation(p,o,n,f,l) => f }
+define th_line(s : THLocation) : BitVec64 = match s { THLocation(p,o,n,f,l) => l }
+data THBuiltin = THBuiltinLine | THBuiltinFile
+data THBuiltinToken = THLineToken(value : BitVec64) | THFileToken(label : BitVec(256))
+// Expand at the invocation token's presumed location, including through macros.
+// A THFileToken is serialized as ONE escaped ordinary string token.
+define th_builtin(k : THBuiltin, invocation : THLocation) : THBuiltinToken =
+    if k=THBuiltinLine then THLineToken(th_line(invocation)) else THFileToken(th_label(invocation))
+// Input already points at the first physical byte AFTER the directive newline.
+// The number applies there, with no extra increment. Invalid/skipped directives
+// retain this ordinary next-line state. A failed active directive blocks publish.
+define th_line_apply(next : THLocation, active : Bool, valid : Bool,
+    number : BitVec64, replace_name : Bool, name : BitVec(256)) : THLocation =
+    match next { THLocation(p,o,n,f,l) =>
+        if active ∧ valid ∧ bvule(pp_u(1),number) ∧ bvule(number,pp_u(2147483647))
+        then THLocation(p,o,n,if replace_name then name else f,number) else next }
+// Counts phase-1 newlines, including splices/comments. Offsets are original
+// member bytes. CRLF contributes one newline. Values cannot wrap.
+define th_location_room(s : THLocation, bytes : BitVec64, lines : BitVec64) : Bool =
+    match s { THLocation(p,o,n,f,l) => pp_room(o,bytes,pp_max()) ∧
+        pp_room(n,lines,pp_max()) ∧ pp_room(l,lines,pp_max()) }
+define th_location_advance(s : THLocation, bytes : BitVec64, lines : BitVec64) : THLocation =
+    match s { THLocation(p,o,n,f,l) => if th_location_room(s,bytes,lines)
+        then THLocation(p,bvadd(o,bytes),bvadd(n,lines),f,bvadd(l,lines)) else s }
+define th_include_request(s : THLocation, spelling : BitVec(256), delimiter : BitVec64) : PPHeaderRequest =
+    match th_physical(s) { THPhysical(m,b,g) => PPHeaderRequest(m,spelling,delimiter,b,g) }
+// Caller continuation is saved after consuming the include directive. Child
+// line directives cannot modify it. The stack itself spends PP136 include budget.
+data THIncludeFrame = THIncludeFrame(parent : THLocation, child : THPhysical)
+define th_location_initial(p : THPhysical, label : BitVec(256)) : THLocation =
+    THLocation(p,pp_u(0),pp_u(1),label,pp_u(1))
+define th_include_return(frame : THIncludeFrame, child : THLocation,
+    balanced : Bool) : THLocation = match frame { THIncludeFrame(parent,expected) =>
+        if balanced ∧ th_physical(child)=expected then parent else child }
+define th_include_return_ok(frame : THIncludeFrame, child : THLocation, balanced : Bool) : Bool =
+    match frame { THIncludeFrame(parent,expected) => balanced ∧ th_physical(child)=expected }

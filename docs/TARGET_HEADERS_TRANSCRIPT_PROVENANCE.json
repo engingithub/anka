@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-17",
+  "normalization": "Removed trailing spaces/tabs for git diff --check; line count, order, content tokens and results unchanged. Original uploaded archives retain unmodified transcripts.",
+  "transcripts": [
+    {
+      "path": "docs/TARGET_HEADERS_ACCEPTANCE.log",
+      "original_source_archive": "Archive(20261217-062916).zip",
+      "original_log_sha256": "c566393d143c08fbe871402624fdf63a4c6ed6e1fc64a7b002c85fd1166f504d",
+      "repository_log_sha256": "8b47e296f79f4081c8d94a2f56041e5d215536491b59d6cb8f03763f78bf718f",
+      "lines_normalized": 12
+    },
+    {
+      "path": "docs/TARGET_HEADERS_BUILD_FAILURE.log",
+      "original_source_archive": "Archive(20261217-062916).zip",
+      "original_log_sha256": "baaa3520c6d48d210ac1be170fe7a6f3ca4018b76d8ad5f3761cb01bc3e72a9e",
+      "repository_log_sha256": "b11e843110ca752af325d08fb9e70faf9b3f735126f72dff8b0ab608bcee1cfa",
+      "lines_normalized": 99
+    },
+    {
+      "path": "docs/TARGET_HEADERS_STORAGE_FAILURE.log",
+      "original_source_archive": "Archive(20261217-062916).zip",
+      "original_log_sha256": "aa35959d7ceb489faa7451545b8dec9861fef1644f0025211b5ba0efb83b16f9",
+      "repository_log_sha256": "8ca0bf800fd367dc732d810950e9feab9f245f838327578dd3dacf6b477ac1f8",
+      "lines_normalized": 8
+    },
+    {
+      "path": "docs/TARGET_HEADERS_REGRESSION.log",
+      "uploaded_archive": "anka110-target-headers-regressions.zip",
+      "original_log_sha256": "b80213610881ec5f9355773367da4ad932684da52a05a873743e57aba0be706f",
+      "original_log_bytes": 2700910,
+      "repository_log_sha256": "e694786f522726ee283bb2fc87f91c977483153d50639329095bab49872f61ee",
+      "repository_log_bytes": 2700896,
+      "normalization": "Removed trailing spaces/tabs from 14 lines for git diff --check. Line count, ordering, results and timing tokens unchanged. Original attachment and scratch extraction retained unchanged.",
+      "normalized_lines": [
+        1504,
+        1586,
+        1604,
+        1625,
+        1680,
+        1838,
+        40199,
+        40203,
+        40333,
+        40337,
+        40343,
+        44549,
+        44553,
+        44586
+      ]
+    }
+  ]
+}

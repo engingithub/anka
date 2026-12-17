@@ -6,7 +6,7 @@ fn transport_policy()->PreprocessingPolicy {
     // Small, explicitly selected fixtures exercise shared admission under the
     // existing 48-MiB owner quota. Production defaults are not test geometry.
     let mut p=PreprocessingPolicy::default();p.workspace_bytes=8*1024*1024;
-    p.call_depth=1024;p.stack_bytes=128*1024;p.virtual_bytes=32*1024*1024;p
+    p.location_records=1024;p.logical_name_bytes=4096;p.call_depth=1024;p.stack_bytes=128*1024;p.virtual_bytes=32*1024*1024;p
 }
 fn bundle()->SourceBundle {SourceBundle::authorized("main.c",[SourceBundleMember::new("main.c",b"A".to_vec()).unwrap()],transport_policy(),vec![],None).unwrap()}
 fn policy()->PreprocessGrowthPolicy {PreprocessGrowthPolicy::new(4096,8192,2,200000).unwrap()}
@@ -15,7 +15,12 @@ fn probe(syscall:u64,capacity:bool)->Vec<u8> {
     a.ld(5,4,32);a.ld(6,4,64);a.movi(7,65);a.st(7,5,0);
     a.movi(7,if capacity {7}else{0});a.st(7,6,0);
     if capacity {a.ld(7,4,40);} else {a.movi(7,1);}
-    a.st(7,6,8);a.movi(0,syscall as i32);a.movi(1,if capacity {7}else{0});a.trap(0);a.to_bytes()
+    a.st(7,6,8);
+    if !capacity {
+        a.ld(8,4,200);a.movi(7,0);a.st(7,8,0);a.st(7,8,16);a.st(7,8,24);a.st(7,8,48);a.st(7,8,56);
+        a.movi(7,1);a.st(7,8,8);a.st(7,8,32);a.st(7,8,40);a.st(7,6,48);
+    }
+    a.movi(0,syscall as i32);a.movi(1,if capacity {7}else{0});a.trap(0);a.to_bytes()
 }
 fn tool(k:&mut Kernel,bytes:&[u8])->CompilerInputHandle {k.ingest_compiler_input(CompilerInputRole::Tool,bytes).unwrap()}
 fn held(k:&mut Kernel)->u64 {let(_,a)=k.compiler_candidate_account().unwrap();k.fabric.scoped_pointers.account_reserved_bytes(a).unwrap()}

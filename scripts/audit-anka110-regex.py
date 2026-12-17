@@ -74,10 +74,12 @@ def worker(job):
                 try:
                     result = pre.run(members.pop(name),members.items(),root=name,
                                      bindings=bindings,predefines=predefines)
-                    row['preprocessing'] = {k:v for k,v in dataclasses.asdict(result).items() if k != 'output'}
+                    row['preprocessing'] = {k:v for k,v in dataclasses.asdict(result).items() if k not in ('output','locations','logical_names')}
+                    row['preprocessing']['location_records']=len(result.locations)
+                    row['preprocessing']['logical_name_bytes']=len(result.logical_names)
                     row['preprocessing']['category'] = ('accepted_partial_config' if result.status==0 else
                         'missing_authorized_header' if result.status==2 else
-                        'resource' if result.status in (5,7,14,15,16,17,18,19,20) else 'preprocessing_diagnostic')
+                        'resource' if result.status in (5,7,14,15,16,17,18,19,20,25,26) else 'preprocessing_diagnostic')
                     if result.member:
                         data = files[name] if result.member==name else members.get(result.member,predefines)
                         row['preprocessing']['site'] = source_site(data,result.offset)
@@ -98,7 +100,9 @@ def worker(job):
                 row['diagnostic_seconds'] = time.monotonic()-start
                 rows.append(row)
                 print('%s: %s -> %s' % (job['package'],name,row['preprocessing'].get('status')),file=sys.stderr,flush=True)
-        return dict(rows=rows,preprocessing_policy=policy(),
+        from anka_target_headers import generate
+        _,generation=generate()
+        return dict(rows=rows,target_header_generation=generation,preprocessing_policy=policy(),
                     compiler_policy=selected_policy('ANKA_COMPILER_RUN_CONFIG','compiler-run.conf'),
                     structures_policy=selected_policy('ANKA_STRUCTURES_CONFIG','structures.conf'),
                     partial_config_sha256=sha(config if job['kind']=='nano-headers' else diagnostic_config()))
@@ -186,19 +190,21 @@ def main():
     inputs += sorted((ROOT/'scripts').glob('*.py'))
     inputs += sorted((ROOT/'userspace/system/compiler').glob('*.c'))
     inputs += sorted((ROOT/'userspace/include').rglob('*.h'))
-    inputs += sorted((ROOT/'config').glob('*'))
+    inputs += sorted((ROOT/'config').rglob('*'))
+    inputs += sorted((ROOT/'userspace/lib').glob('*.c'))
     policy_files=[Path(os.environ.get(env,ROOT/'config'/name)) for env,name in
         [('ANKA_COMPILER_RUN_CONFIG','compiler-run.conf'),('ANKA_STRUCTURES_CONFIG','structures.conf'),
          ('ANKA_PREPROCESSING_CONFIG','preprocessing.conf')]]
     policy_files.append(Path(args.config or os.environ.get('ANKA_REGEX_AUDIT_CONFIG',ROOT/'config/regex-audit.json')))
+    policy_files.append(Path(os.environ.get('ANKA_TARGET_HEADERS_CONFIG',ROOT/'config/target-headers.conf')))
     before={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in inputs if p.is_file()}
     policy_before={str(p.resolve()):sha(p.read_bytes()) for p in policy_files}
     report=dict(schema=1,status='diagnostics in progress',libraries_buildable=False,
         native_diagnostics_only=True,platform=platform.platform(),python=sys.version,
         selected_limits=selected,source_sha256=before,archives=lock['archives'],packages={},probes={},
         scope='All selected library sources plus separately labelled conditional candidates; target configure/guest acceptance remain open')
-    environment={k:v for k,v in os.environ.items() if k.startswith(('ANKA_PP_','ANKA_REGEX_AUDIT_')) or
-                 k in ('ANKA_PREPROCESSING_CONFIG','ANKA_COMPILER_RUN_CONFIG','ANKA_STRUCTURES_CONFIG','CC')}
+    environment={k:v for k,v in os.environ.items() if k.startswith(('ANKA_PP_','ANKA_REGEX_AUDIT_','ANKA_TH_')) or
+                 k in ('ANKA_PREPROCESSING_CONFIG','ANKA_COMPILER_RUN_CONFIG','ANKA_STRUCTURES_CONFIG','ANKA_TARGET_HEADERS_CONFIG','CC')}
     report['environment']=environment
     report['selected_policy_sha256']=policy_before
     header_recipe = dict(recipes['gnu-regex'],include_directories=['src','lib'],

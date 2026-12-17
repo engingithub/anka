@@ -1,5 +1,22 @@
 # Design Notes
 
+**TH141 implementation decision, 2026-12-16:** [target headers](docs/TARGET_HEADERS_RUNTIME.md)
+reuse protected static lifetimes for the errno accessor. The preprocessor retains
+physical origins and presumed labels separately. Reviewed configuration preserves
+unknown facts and exact versions/providers/policies; header presence does not
+claim runtime support. Source maps are charged and retained, and service
+provenance geometry is now selected configuration. The laptop passes the build,
+focused tests, fixed point and Stage-3. [The storage correction](docs/TARGET_HEADERS_STORAGE_FIX.md)
+also selects the existing owner/class/global profile in the producer-reuse path;
+the earlier default refused live retained plus temporary preprocessing custody.
+The [ABI-2 continuation](docs/TARGET_HEADERS_ACCEPTANCE.md) now passes in 478.52
+seconds with 37 focused checks. Final transient usage is zero; retained immutable
+receipts remain charged. Full ordinary regression passed on 2026-12-17:
+2,468 passed, zero failed, 42 ignored. The [timing record](docs/TARGET_HEADERS_REGRESSION_TIMING.md)
+attributes 75.93% of suite elapsed to phases inside six complete fixed-point
+constructions. Investigate broader validated setup reuse while preserving cold
+construction and isolated mutation tests; no new caching behavior is introduced.
+
 **Host execution discussion, 2026-12-16:** TC140 is merged by developer
 confirmation. Investigate redundant test setup before selecting a JIT: the
 accepted ABI-2 run rebuilt the same protected producer 25 times. Any reuse must

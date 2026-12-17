@@ -1,5 +1,104 @@
 # Acceptance records
 
+## TH141 full ordinary regression accepted — 2026-12-17
+
+The [full laptop transcript](TARGET_HEADERS_REGRESSION.log) records **2,468 passed,
+zero failed, 42 ignored in 2,714.86 seconds**; watchdog exit 0 at 2,714.907 seconds.
+All 1,499 comparable files in the supplied source archive match the workspace
+before the documentation-only acceptance update. The earlier recorded runtime
+source hashes still match. No code or policy was changed for this record.
+
+[Acceptance by run](TARGET_HEADERS_ACCEPTANCE.md) retains the previous 37 focused
+passes, the explicitly selected ABI-2 continuation and the earlier Stage-3/line
+results. The 42 ignored tests are not counted as passes. TH141 is ready for a
+feature-branch commit and PR; merge is not yet recorded.
+
+[Timing analysis](TARGET_HEADERS_REGRESSION_TIMING.md) finds six complete compiler
+fixed-point constructions contributing 2,061.322 seconds of recorded phases,
+75.93% of suite elapsed. Broader validated setup reuse and preprocessing profiling
+are future work. No speedup or FPGA performance claim is made.
+
+## TH141 focused guest acceptance — 2026-12-16
+
+The [latest laptop run](TARGET_HEADERS_ACCEPTANCE.log) passes the Rust build,
+**37 focused tests** and the exact ABI-2 continuation in **478.52 seconds**.
+CC2_1 and CC2_2 remain identical at 764936 code/backing bytes, entry 445832.
+All three modules compile and link; two independent launches return 42. The
+unauthorized include is rejected with status 2 and final transient usage is zero.
+
+[Evidence by run](TARGET_HEADERS_ACCEPTANCE.md) and
+[source identities](TARGET_HEADERS_ACCEPTANCE.json) separate this pass from the
+earlier line-control/Stage-3 pass. All 1496 comparable files in the new source
+archive match the tested workspace. The continuation did not rerun Stage-3 or
+the full Rust suite. The subsequent full ordinary suite passed as recorded above.
+The failures below are historical checkpoints, superseded by these accepted runs.
+
+## TH141 storage-check build correction — 2026-12-16
+
+The supplied storage-fix run passes all four runner tests, then stops during
+Rust compilation with three E0624 private-method errors and one E0596 missing
+mutable binding. No new Rust test or guest bootstrap ran. The uploaded source
+archive matches all 1493 compared files in the delivered workspace.
+
+[The focused correction](TARGET_HEADERS_STORAGE_BUILD_FIX.md) moves account-based
+preflight/diagnostics under the OS service, preserves the private account API and
+adds the missing `mut`. Four runner tests and a whole-source account-reference
+audit passed in delivery. The later focused acceptance above verifies the build. Earlier guest
+passes below belong to the preceding source revision, not this correction.
+
+## TH141 laptop partial acceptance and storage correction — 2026-12-16
+
+The [supplied log](TARGET_HEADERS_STORAGE_FAILURE.log) passes the Rust build,
+18 focused tests, exact CC2 fixed point, line-control cases and both Stage-3
+launches. CC2_1 and CC2_2 are identical at 764936 code/backing bytes, entry 445832.
+The prepared ABI-2 producer builds in 126.271101 seconds, but the first service
+submission fails its combined owner quota after 469.27 seconds overall.
+
+Retained storage is 127348736 bytes; preprocessing requests 145546551 bytes,
+rounded to 145547264. Together they exceed 256 MiB by 4460544 bytes.
+[The correction](TARGET_HEADERS_STORAGE_FIX.md) connects both service constructor
+paths to the existing configurable storage profile, adds early real-ledger
+checks and provides an ABI-2 continuation. Twenty-three focused Python/native
+checks passed in delivery. The later laptop continuation above verifies the
+corrected Rust/ABI-2 checks; the later full regression is recorded above. No Rust build/test was
+run in delivery.
+
+## TH141 laptop build correction — 2026-12-16
+
+The supplied laptop log passes all 101 native checks. Rust compilation then
+fails with two E0271 errors in source-map word-reader closures; no Rust tests
+or guest acceptance ran. [The correction](TARGET_HEADERS_BUILD_FIX.md) gives
+both indices explicit `usize` types. It is supplied for laptop verification,
+not recorded as a passed build at that checkpoint. The subsequent build and
+partial guest acceptance above supersede that status.
+
+## TH141 implementation validation — 2026-12-16
+
+[Implementation and commands](TARGET_HEADERS_RUNTIME.md): all **101 native checks**
+pass, including the exact three-module guest probe through both AnkaCC profiles
+and all three bootstrap sources through the native CC_B parser/emitter.
+[Native log](TARGET_HEADERS_NATIVE.log) and [verification](TARGET_HEADERS_IMPLEMENTATION_VERIFICATION.json)
+record the scope. The refreshed audit covers 191 full source units/candidates and
+20 paired compiler probes. It remains a blocked library build.
+
+**Rust compilation/tests, the updated fixed point and protected guest execution
+have not run here.** The laptop runner compiles tests first, then focused checks
+and one shared-lineage guest integration. Historical formal acceptance follows.
+
+## TH141 target headers/configuration formal acceptance — 2026-12-16
+
+The [contract](TARGET_HEADERS.md) passes **210 positive witnesses and 210
+explicit hostile disproofs**, split into seven pairs. The packaged command also
+passes **81 gate-runner tests and five manifest/fixture checks**. The
+[transcript](TARGET_HEADERS_KLEIS.log) and [verification record](TARGET_HEADERS_VERIFICATION.json)
+pin source, solver and imported contract identities. The supplied current archive
+matches the merged regex-audit baseline for all 1,430 comparable files.
+
+This records the earlier formal-only checkpoint. The 51 source/transport cases
+are contract obligations, not 51 executed guest tests. The later implementation
+record above supersedes its implementation status without changing this proof result.
+
+
 ## TC140 producer reuse focused acceptance — 2026-12-16
 
 [The laptop result](PRODUCER_REUSE_ACCEPTANCE.md) passes the Rust build, five exact

@@ -217,7 +217,8 @@ impl RebuildArtifactStore {
         let source = sealed_bytes(&record.fabric, &record.placement, receipt.source_key)
             .ok_or(CompilerAdapterError::DependencyChanged)?;
         let length = receipt.effective_source.len();
-        if receipt.epoch != epoch || receipt.context == 0 || receipt.context != record.context
+        if !receipt.source_map.matches(&receipt.source_bundle,&receipt.effective_source)
+            || receipt.epoch != epoch || receipt.context == 0 || receipt.context != record.context
             || receipt.process_slot != 0 || receipt.process_generation == 0
             || receipt.source_offset != 8 || receipt.target_profile != 2
             || source.get(..8) != Some((length as u64).to_le_bytes().as_slice())

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-16",
+  "status": "correction supplied; Rust and ABI-2 continuation unrun in delivery",
+  "input_archive": "Archive(20261217-024728).zip",
+  "input_archive_sha256": "1c5884371f7d497a848b4626cfa8ef78784f0517b259015f5dec75c913a79a22",
+  "laptop_log_sha256": "8ca0bf800fd367dc732d810950e9feab9f245f838327578dd3dacf6b477ac1f8",
+  "observed": {
+    "rust_build": "passed",
+    "focused_passes": 18,
+    "fixed_point": {
+      "cc2_1_code": 764936,
+      "cc2_2_code": 764936,
+      "entry": 445832
+    },
+    "stage3_launches_returning_42": 2,
+    "producer_image_bytes": 1770464,
+    "producer_seconds": 126.271101,
+    "failed_test_seconds": 469.27,
+    "abi2_first_submit": "OwnerBytes refusal before preprocessing",
+    "retained_bytes": 127348736,
+    "transient_requested": 145546551,
+    "transient_rounded": 145547264,
+    "owner_limit": 268435456,
+    "combined_peak": 272896000,
+    "shortfall": 4460544
+  },
+  "delivery_checks": [
+    {
+      "command": "python3 scripts/test_anka110_target_headers_runtime.py",
+      "passed": 19,
+      "seconds": 3.796
+    },
+    {
+      "command": "python3 scripts/test_anka110_target_headers_runner.py",
+      "passed": 4,
+      "seconds": 0.121
+    },
+    {
+      "command": "python3 scripts/check-anka108-job-integration.py",
+      "status": "anchors pass; not a Rust check"
+    },
+    {
+      "command": "bash -n scripts/check-anka110-target-headers-runtime.sh",
+      "status": "passed"
+    },
+    {
+      "command": "Python ast.parse(feature_version=(3,9)) runner test",
+      "status": "passed"
+    }
+  ],
+  "rust_run_in_delivery": false,
+  "continuation": "bash scripts/check-anka110-target-headers-runtime.sh --abi2-only",
+  "preflight_limitation": "Recorded resident custody plus current selected boot and preprocessor geometry; not a bound on arbitrary future or concurrent workloads.",
+  "sha256": {
+    "src/anka64/os/compiler_retry/storage_profile.rs": "de45ec69c88a86a498109d9903958067ed8808d0212cf097c982ba4b61d920f7",
+    "src/anka64/os/compiler_retry/service.rs": "18d49f7de5766fdcf0c48f6ee7c939cc4ef713273863086b7b2449c849bca7e3",
+    "src/anka64/os/compiler_retry/service/tests.rs": "3621ad1a1620584bed27be7f695a2e7ed7b2354b476daae448288ad92cb908f1",
+    "src/anka64/rebuild.rs": "4fcc4f9fca11c51f00e96ff9637147a06e0f327533c4ca87d8b994f55570ee42",
+    "src/anka64/source_bundle/storage.rs": "2674d8d9de315787a56b7d9dd491869d6538cc75143353b58ab4b0100a39b454",
+    "src/anka64/userspace_rebuild/target_headers_tests.rs": "dadf84a4cad0eeaf0b5956f683af5c95fdeacd8c7b829ac149db5374d42e3466",
+    "scripts/check-anka110-target-headers-runtime.sh": "1b89c89e54e0ac7a4e61f2cc2a4d5a9bd0ad21975ae303ea87987885e5643452",
+    "scripts/test_anka110_target_headers_runner.py": "125c99971e01d0c41594783d25b6f6e0d4a62c40417b2950ba1f7a2247d11b6f",
+    "config/compiler-storage-large.conf": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+    "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+    "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+    "config/preprocessing.conf": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304",
+    "userspace/system/compiler/ankacc2_stage3.c": "5ae8d64ba0c1090f470b9d2b00d810f1b5a421af073f257d11e8aafed79ccb9b",
+    "userspace/system/compiler/ankacc2_abi2.c": "fea30d0ecfc5b0a509dde6946a7b4c911ed28537a5b494d3181500a65b6774c8",
+    "userspace/system/compiler/ankapp.c": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+    "userspace/system/compiler/ankald.c": "22c6fd1208006e007d322d643177e2ae38ecf4824a41593ab07afd920b3e94a6",
+    "userspace/bin/target_headers_probe.c": "55ce4d95991e20c2fed18ec745e9a0c22cc98b136c761a73f57c28be3e37cabd",
+    "userspace/lib/errno.c": "613acd474a3467deb1e9dc65ba3642b9bdfa529ca8ca51fc6e35d9a3eb7ee766"
+  },
+  "original_log_sha256": "aa35959d7ceb489faa7451545b8dec9861fef1644f0025211b5ba0efb83b16f9",
+  "transcript_provenance_manifest": "docs/TARGET_HEADERS_TRANSCRIPT_PROVENANCE.json"
+}

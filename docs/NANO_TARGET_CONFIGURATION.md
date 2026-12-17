@@ -1,5 +1,12 @@
 # Anka target configuration for nano 9.3
 
+**TH141 update, 2026-12-16:** [implemented partial target headers and generation](TARGET_HEADERS_RUNTIME.md)
+add `errno.h`, `stddef.h`, `sys/types.h` and reviewed 8/8/16 size facts without
+claiming full POSIX/NLS support. Both native compiler profiles pass the header
+checks. With bundled regex authorized, all sixteen nano units now reach
+`definitions.h:64`, `<signal.h>`. Rust/guest acceptance remains pending; the
+historical audits below retain their original source selections.
+
 **TC139 update, 2026-12-15:** `HAVE_DIRENT_H` now means the real partial target
 header exists. It does not assert POSIX completeness, global errno support or
 accepted guest execution. Full editor/UTF-8/NLS feature intent is unchanged.

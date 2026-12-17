@@ -18,6 +18,23 @@ lowering, and retain exact compiler artifacts/fixed points. This evaluation can
 precede nano without moving guest-code optimization or LLVM ahead of their
 recorded milestones. No JIT or artifact cache is implemented here.
 
+## TH141 full regression timing, 2026-12-17
+
+The ordinary release suite passes **2,468 tests with zero failures and 42 ignored**
+in **2,714.86 seconds**. [Raw-log analysis](docs/TARGET_HEADERS_REGRESSION_TIMING.md)
+matches 1,728 nonoverlapping debug scopes to 2,574.701 seconds. Preprocessing
+accounts for 1,398.445 seconds, compilation 896.813 and linking 260.142. These
+are logged wall-time scopes, not sampled CPU attribution or complete per-test timers.
+
+Six independent fixed-point constructions contribute 2,061.322 seconds (75.93%
+of suite elapsed); there is one protected ABI-2 producer build. Investigate reuse
+of validated immutable tools among file/directory tests while retaining dedicated
+cold construction and P107's isolated witness-mutation controls. Existing
+`PreparedProducer` reuse is scoped to one live lineage and does not already
+provide cross-test caching. Extend contracts and isolation checks before accepting
+broader reuse, then measure the same workload. Profile current preprocessing
+before choosing an emulator change. No optimization or speedup is delivered here.
+
 ## Future native compiler optimization after nano
 
 The [post-nano optimization plan](docs/NATIVE_COMPILER_OPTIMIZATION.md) introduces

@@ -1,0 +1,122 @@
+// TH141: 24 hostile negations. No axioms.
+import "anka110_line_locations_core.kleis"
+
+// plural.c directive maps following source line
+example "TH141 line_locations 001" {
+    assert(¬(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(5),pp_u(1))))
+}
+
+// number-only retains logical filename
+example "TH141 line_locations 002" {
+    assert(¬(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(42),pp_no(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(42))))
+}
+
+// inactive keeps ordinary next-line state
+example "TH141 line_locations 003" {
+    assert(¬(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_no(),pp_yes(),pp_u(1),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))))
+}
+
+// invalid keeps ordinary next-line state
+example "TH141 line_locations 004" {
+    assert(¬(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_no(),pp_u(1),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))))
+}
+
+// zero keeps ordinary next-line state
+example "TH141 line_locations 005" {
+    assert(¬(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(0),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))))
+}
+
+// out of range keeps ordinary next-line state
+example "TH141 line_locations 006" {
+    assert(¬(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(2147483648),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))))
+}
+
+// remap cannot change physical member
+example "TH141 line_locations 007" {
+    assert(¬((∀ s : THLocation . ∀ n : BitVec64 . ∀ label : BitVec(256) . th_physical(th_line_apply(s,pp_yes(),pp_yes(),n,pp_yes(),label))=th_physical(s))))
+}
+
+// remap cannot change physical byte offset
+example "TH141 line_locations 008" {
+    assert(¬((∀ s : THLocation . ∀ n : BitVec64 . ∀ label : BitVec(256) . th_offset(th_line_apply(s,pp_yes(),pp_yes(),n,pp_yes(),label))=th_offset(s))))
+}
+
+// include remains bound to physical requester
+example "TH141 line_locations 009" {
+    assert(¬(th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1))=PPHeaderRequest(pp_id(1),pp_id(7),pp_u(1),pp_id(2),pp_u(3))))
+}
+
+// original authorized include still resolves
+example "TH141 line_locations 010" {
+    assert(¬(pp_header_resolve(th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(7),pp_u(1),pp_id(8),pp_id(2),pp_u(3)),pp_u(1),pp_id(8),pp_yes(),pp_yes(),pp_no())))
+}
+
+// logical filename cannot borrow header binding
+example "TH141 line_locations 011" {
+    assert(¬(¬pp_header_resolve(th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1)),PPHeaderBinding(pp_id(5),pp_id(7),pp_u(1),pp_id(8),pp_id(2),pp_u(3)),pp_u(1),pp_id(8),pp_yes(),pp_yes(),pp_no())))
+}
+
+// line builtin uses invocation presumed line
+example "TH141 line_locations 012" {
+    assert(¬(th_builtin(THBuiltinLine,th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)))=THLineToken(pp_u(1))))
+}
+
+// file builtin uses presumed label
+example "TH141 line_locations 013" {
+    assert(¬(th_builtin(THBuiltinFile,th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)))=THFileToken(pp_id(5))))
+}
+
+// spliced physical newline still advances presumed line
+example "TH141 line_locations 014" {
+    assert(¬(th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_u(2),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(102),pp_u(77),pp_id(4),pp_u(77))))
+}
+
+// CRLF consumes two bytes and one line
+example "TH141 line_locations 015" {
+    assert(¬(th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_u(2),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(102),pp_u(77),pp_id(4),pp_u(77))))
+}
+
+// block-comment newlines count
+example "TH141 line_locations 016" {
+    assert(¬(th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_u(20),pp_u(3))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(120),pp_u(79),pp_id(4),pp_u(79))))
+}
+
+// logical line counter uses full width after maximum directive
+example "TH141 line_locations 017" {
+    assert(¬(th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(0),pp_u(1),pp_id(4),pp_u(2147483647)),pp_u(1),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(1),pp_u(2),pp_id(4),pp_u(2147483648))))
+}
+
+// counter overflow refused
+example "TH141 line_locations 018" {
+    assert(¬(¬th_location_room(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_max(),pp_u(1),pp_id(4),pp_u(1)),pp_u(1),pp_u(1))))
+}
+
+// include return restores entire saved parent
+example "TH141 line_locations 019" {
+    assert(¬(th_include_return(THIncludeFrame(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),THPhysical(pp_id(9),pp_id(2),pp_u(3))),THLocation(THPhysical(pp_id(9),pp_id(2),pp_u(3)),pp_u(99),pp_u(4),pp_id(5),pp_u(900)),pp_yes())=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))))
+}
+
+// unbalanced child cannot return
+example "TH141 line_locations 020" {
+    assert(¬(¬th_include_return_ok(THIncludeFrame(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),THPhysical(pp_id(9),pp_id(2),pp_u(3))),THLocation(THPhysical(pp_id(9),pp_id(2),pp_u(3)),pp_u(99),pp_u(4),pp_id(5),pp_u(900)),pp_no())))
+}
+
+// wrong physical child cannot pop frame
+example "TH141 line_locations 021" {
+    assert(¬(¬th_include_return_ok(THIncludeFrame(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),THPhysical(pp_id(9),pp_id(2),pp_u(3))),THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes())))
+}
+
+// same logical label does not identify same physical file
+example "TH141 line_locations 022" {
+    assert(¬(th_include_request(THLocation(THPhysical(pp_id(9),pp_id(2),pp_u(3)),pp_u(99),pp_u(4),pp_id(5),pp_u(900)),pp_id(7),pp_u(1))≠th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1))))
+}
+
+// included source begins at its own line one
+example "TH141 line_locations 023" {
+    assert(¬(th_location_initial(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_id(4))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(0),pp_u(1),pp_id(4),pp_u(1))))
+}
+
+// next ordinary line increments remapped line
+example "TH141 line_locations 024" {
+    assert(¬(th_location_advance(th_line_apply(th_location_initial(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_id(4)),pp_yes(),pp_yes(),pp_u(42),pp_yes(),pp_id(5)),pp_u(4),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(4),pp_u(2),pp_id(5),pp_u(43))))
+}

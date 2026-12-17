@@ -1,5 +1,12 @@
 # Regex and NLS dependency baseline
 
+**TH141 follow-up, 2026-12-16:** the [refreshed implementation audit](TARGET_HEADERS_REGEX_RESULTS.md)
+supersedes the first blockers below: regex/gettext `plural.c` now reach
+`<limits.h>` and nano reaches `<signal.h>`. Header, line-control and partial fact
+generation code is implemented and passes native checks. Library configurations
+and builds remain blocked; this historical dependency pin and laptop baseline
+remain valid records of the earlier revision.
+
 Recorded **2026-12-16**, after the developer confirmed producer reuse merged.
 This checkpoint pins upstream sources and records their first failures through
 the available native PP136/AnkaCC diagnostic path. It changes no compiler, ISA,

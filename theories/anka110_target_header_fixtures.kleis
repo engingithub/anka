@@ -1,0 +1,12 @@
+// TH141 fixture selections only. These numbers are NOT production defaults.
+import "anka110_target_header_publication_core.kleis"
+define th_test_base() : PPPolicy = PPPolicy(pp_u(1000),pp_u(1000),pp_u(1000),
+    pp_u(20),pp_u(20),pp_u(20),pp_u(20),pp_u(20),pp_u(1000))
+define th_test_policy() : THPolicy = THPolicy(th_test_base(),pp_u(100),pp_u(10),
+    pp_u(1000),pp_u(20),pp_u(2000))
+define th_test_recipe() : THRecipe = THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),
+    pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy())
+define th_test_lineage() : PPLineage = PPLineage(pp_id(1),pp_id(2),pp_id(3),
+    pp_id(4),pp_id(5),pp_id(6))
+define th_test_old() : THMapped = THMapped(pp_id(10),pp_id(11),th_test_lineage(),th_test_recipe(),pp_yes())
+define th_test_candidate() : THMapped = THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_no())

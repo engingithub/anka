@@ -1,5 +1,9 @@
 # Anka64 userspace source tree
 
+TH141 adds real `include/errno.h`, `include/stddef.h`, partial `include/sys/types.h`,
+`lib/errno.c` and `bin/target_headers_probe.c`. [Native checks pass](../docs/TARGET_HEADERS_RUNTIME.md);
+Rust and protected guest acceptance remain pending.
+
 **TC140 accepted, 2026-12-16:** [globals and static storage](../docs/STATIC_STORAGE_RUNTIME.md)
 now have compiler/linker/loader support and passing native diagnostics. Per-instance
 objects persist across calls and retire with the instance. The exact fixed point

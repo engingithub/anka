@@ -1,0 +1,147 @@
+// TH141: 29 hostile negations. No axioms.
+import "anka110_target_configuration_core.kleis"
+
+// THUnknown rendered as THPresenceMacro
+example "TH141 target_configuration 001" {
+    assert(¬(th_config_macro(THUnknown,THPresenceMacro)=THUnresolved))
+}
+
+// THUnknown rendered as THNumericMacro
+example "TH141 target_configuration 002" {
+    assert(¬(th_config_macro(THUnknown,THNumericMacro)=THUnresolved))
+}
+
+// THAbsent rendered as THPresenceMacro
+example "TH141 target_configuration 003" {
+    assert(¬(th_config_macro(THAbsent,THPresenceMacro)=THUndefine))
+}
+
+// THAbsent rendered as THNumericMacro
+example "TH141 target_configuration 004" {
+    assert(¬(th_config_macro(THAbsent,THNumericMacro)=THDefineZero))
+}
+
+// THPresent rendered as THPresenceMacro
+example "TH141 target_configuration 005" {
+    assert(¬(th_config_macro(THPresent,THPresenceMacro)=THDefineOne))
+}
+
+// THPresent rendered as THNumericMacro
+example "TH141 target_configuration 006" {
+    assert(¬(th_config_macro(THPresent,THNumericMacro)=THDefineOne))
+}
+
+// THHeaderEvidence verified target fact accepted
+example "TH141 target_configuration 007" {
+    assert(¬(th_fact(THObservation(pp_id(1),THHeaderEvidence,THPresent,pp_yes()),pp_id(1),THHeaderEvidence)=THPresent))
+}
+
+// THRuntimeEvidence verified target fact accepted
+example "TH141 target_configuration 008" {
+    assert(¬(th_fact(THObservation(pp_id(1),THRuntimeEvidence,THPresent,pp_yes()),pp_id(1),THRuntimeEvidence)=THPresent))
+}
+
+// THCompilerEvidence verified target fact accepted
+example "TH141 target_configuration 009" {
+    assert(¬(th_fact(THObservation(pp_id(1),THCompilerEvidence,THPresent,pp_yes()),pp_id(1),THCompilerEvidence)=THPresent))
+}
+
+// header existence is not runtime evidence
+example "TH141 target_configuration 010" {
+    assert(¬(th_fact(THObservation(pp_id(1),THHeaderEvidence,THPresent,pp_yes()),pp_id(1),THRuntimeEvidence)=THUnknown))
+}
+
+// host configure cannot establish target fact
+example "TH141 target_configuration 011" {
+    assert(¬(th_fact(THObservation(pp_id(2),THRuntimeEvidence,THPresent,pp_yes()),pp_id(1),THRuntimeEvidence)=THUnknown))
+}
+
+// unchecked absence is unknown
+example "TH141 target_configuration 012" {
+    assert(¬(th_fact(THObservation(pp_id(1),THHeaderEvidence,THAbsent,pp_no()),pp_id(1),THHeaderEvidence)=THUnknown))
+}
+
+// unknown target evidence stays unknown
+example "TH141 target_configuration 013" {
+    assert(¬(th_fact(THObservation(pp_id(1),THHeaderEvidence,THUnknown,pp_yes()),pp_id(1),THHeaderEvidence)=THUnknown))
+}
+
+// empty target identity refused
+example "TH141 target_configuration 014" {
+    assert(¬(th_fact(THObservation(pp_id(0),THHeaderEvidence,THPresent,pp_yes()),pp_id(0),THHeaderEvidence)=THUnknown))
+}
+
+// requested UTF-8/NLS cannot use THUnknown
+example "TH141 target_configuration 015" {
+    assert(¬(¬th_feature_ready(pp_yes(),THUnknown)))
+}
+
+// requested UTF-8/NLS cannot use THAbsent
+example "TH141 target_configuration 016" {
+    assert(¬(¬th_feature_ready(pp_yes(),THAbsent)))
+}
+
+// verified runtime can fulfill intent
+example "TH141 target_configuration 017" {
+    assert(¬(th_feature_ready(pp_yes(),THPresent)))
+}
+
+// explicitly unselected feature does not claim availability
+example "TH141 target_configuration 018" {
+    assert(¬(th_feature_ready(pp_no(),THUnknown)))
+}
+
+// known target compatibility helper accepted
+example "TH141 target_configuration 019" {
+    assert(¬(th_helper_ready(pp_yes(),pp_yes(),pp_no(),pp_yes())))
+}
+
+// helper prerequisite 0 refused
+example "TH141 target_configuration 020" {
+    assert(¬(¬th_helper_ready(pp_no(),pp_yes(),pp_no(),pp_yes())))
+}
+
+// helper prerequisite 1 refused
+example "TH141 target_configuration 021" {
+    assert(¬(¬th_helper_ready(pp_yes(),pp_no(),pp_no(),pp_yes())))
+}
+
+// helper prerequisite 2 refused
+example "TH141 target_configuration 022" {
+    assert(¬(¬th_helper_ready(pp_yes(),pp_yes(),pp_yes(),pp_yes())))
+}
+
+// helper prerequisite 3 refused
+example "TH141 target_configuration 023" {
+    assert(¬(¬th_helper_ready(pp_yes(),pp_yes(),pp_no(),pp_no())))
+}
+
+// canonical order admits next entry
+example "TH141 target_configuration 024" {
+    assert(¬(th_next_slot(pp_u(10),pp_u(11))))
+}
+
+// duplicate config entry refused
+example "TH141 target_configuration 025" {
+    assert(¬(¬th_next_slot(pp_u(10),pp_u(10))))
+}
+
+// out-of-order entry refused
+example "TH141 target_configuration 026" {
+    assert(¬(¬th_next_slot(pp_u(10),pp_u(9))))
+}
+
+// unknown required slot prevents publication
+example "TH141 target_configuration 027" {
+    assert(¬(¬th_config_complete(pp_yes(),THUnresolved)))
+}
+
+// known absence resolves slot
+example "TH141 target_configuration 028" {
+    assert(¬(th_config_complete(pp_yes(),THUndefine)))
+}
+
+// optional unselected slot can remain unresolved
+example "TH141 target_configuration 029" {
+    assert(¬(th_config_complete(pp_no(),THUnresolved)))
+}

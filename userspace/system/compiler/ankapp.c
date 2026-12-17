@@ -34,6 +34,7 @@ int bad(int code){
         set(8,code);
         set(104,st(128));
         set(112,st(136));
+        set(272,st(208));set(280,st(216));set(288,st(224));set(296,st(232));
     }
     return 0;
 }
@@ -123,12 +124,12 @@ int node(int p,int n,int kind){
     if((n<0)|(n>man(88))){
         return bad(16);
     }
-    int t=take(88);
+    int t=take(120);
     if(t==0){
         return 0;
     }
     int i=0;
-    while(i<88){
+    while(i<120){
         *(t+i)=0;
         i=i+8;
     }
@@ -137,18 +138,22 @@ int node(int p,int n,int kind){
     *(t+24)=kind;
     *(t+64)=st(136);
     *(t+72)=st(128);
+    *(t+88)=st(208);
+    *(t+96)=st(216);
+    *(t+104)=st(224);
+    *(t+112)=st(232);
     return t;
 }
 int clone(int t){
     if(t==0){
         return 0;
     }
-    int n=take(88);
+    int n=take(120);
     if(n==0){
         return 0;
     }
     int i=0;
-    while(i<88){
+    while(i<120){
         *(n+i)=*(t+i);
         i=i+8;
     }
@@ -189,6 +194,10 @@ int spot(int t){
     if(t!=0){
         set(128,*(t+72));
         set(136,*(t+64));
+        set(208,*(t+88));
+        set(216,*(t+96));
+        set(224,*(t+104));
+        set(232,*(t+112));
     }
     return 0;
 }
@@ -314,6 +323,7 @@ int output(int t){
     while((t!=0)&(err()==0)){
         spot(t);
         tick(1);
+        int mr=mapbegin(t);
         int p=*(t+32);
         int n=*(t+40);
         int i=0;
@@ -331,6 +341,7 @@ int output(int t){
             emit(ch(t,i));
             i=i+1;
         }
+        mapend(mr);
         set(120,tk(t)!=10);
         set(152,*(t+80));
         t=nx(t);
@@ -549,6 +560,7 @@ int lexfile(int idx){
     }
     set(128,idx);
     set(136,0);
+    set(208,0);set(216,0);set(224,0);set(232,0);
     int s=ppnormalize(idx);
     if(s==0){
         return 0;
@@ -563,8 +575,15 @@ int lexfile(int idx){
     int directive=0;
     int include=0;
     int mode=0;
+    int physical=1;
+    int rawpos=0;
     while((p<n)&(err()==0)){
         set(136,*(map+p*8));
+        while((rawpos<st(136))&(err()==0)){
+            if(rb(srcp(idx)+rawpos)==10){physical=physical+1;}
+            rawpos=rawpos+1;tick(1);
+        }
+        set(208,physical);
         tick(1);
         int b=rb(s+p);
         int next=0;
@@ -661,6 +680,7 @@ int lexfile(int idx){
         return bad(9);
     }
     if(head==0){
+        set(208,1);
         head=node(s,0,262);
     }
     *cache=head;
@@ -697,7 +717,7 @@ int define(int name){
     if(tk(name)!=256){
         return bad(12);
     }
-    if((kw(name,10)==1)|(kw(name,15)==1)|(kw(name,16)==1)){
+    if((kw(name,10)==1)|(kw(name,15)==1)|(kw(name,16)==1)|(builtin(name)!=0)){
         return bad(12);
     }
     int m=take(72);
@@ -812,6 +832,7 @@ int define(int name){
     return 1;
 }
 int undef(int t){
+    if(builtin(t)!=0){return bad(12);}
     if((tk(t)!=256)|(nx(t)!=0)){
         return bad(12);
     }
@@ -1095,6 +1116,7 @@ int expandtokens(int t){
         spot(t);
         tick(1);
         int next=nx(t);
+        if(builtin(t)!=0){t=builtinvalue(t);}
         int m=lookup(t);
         int go=0;
         if(m!=0){
@@ -1149,6 +1171,10 @@ int expandtokens(int t){
                     *(p+80)=1;
                     *(p+64)=*(t+64);
                     *(p+72)=*(t+72);
+                    *(p+88)=*(t+88);
+                    *(p+96)=*(t+96);
+                    *(p+104)=*(t+104);
+                    *(p+112)=*(t+112);
                     p=nx(p);
                 }
                 if(replacement!=0){
@@ -1645,7 +1671,7 @@ int condition(int t){
             if(tk(t)!=256){
                 return bad(11);
             }
-            int present=lookup(t)!=0;
+            int present=(lookup(t)!=0)|(builtin(t)!=0);
             int p=take(8);
             if(p==0){
                 return 0;
@@ -1791,6 +1817,10 @@ int file(int idx){
     int depth=0;
     int active=1;
     int t=tokens;
+    int label=keepname(namep(idx),namen(idx));
+    int labeln=namen(idx);
+    int anchor=1;
+    int logical=1;
     int block=0;
     int blocktail=0;
     while((t!=0)&(err()==0)){
@@ -1802,6 +1832,17 @@ int file(int idx){
             end=nx(end);
         }
         int after=nx(end);
+        t=slice(t,after);
+        end=last(t);
+        int loc=t;
+        while((loc!=0)&(err()==0)){
+            int delta=*(loc+88)-anchor;
+            if((delta<0)|(logical>((0-1)>>1)-delta)){bad(27);}
+            else{*(loc+96)=logical+delta;*(loc+104)=label;*(loc+112)=labeln;}
+            loc=nx(loc);tick(1);
+        }
+        if(err()!=0){set(64,st(64)-1);return 0;}
+        spot(t);
         if(tk(t)==35){
             if(block!=0){
                 flush(block);
@@ -1836,7 +1877,7 @@ int file(int idx){
                                     bad(10);
                                 }
                                 else{
-                                    yes=lookup(copy)!=0;
+                                    yes=(lookup(copy)!=0)|(builtin(copy)!=0);
                                     if(key==4){
                                         yes=yes==0;
                                     }
@@ -1891,7 +1932,15 @@ int file(int idx){
             }
             else{
                 if(active!=0){
-                    if(key==1){
+                    if(key==12){
+                        set(240,label);set(248,labeln);
+                        int nextline=linecontrol(copy);
+                        if(err()==0){
+                            logical=nextline;anchor=*(end+88)+1;
+                            label=st(240);labeln=st(248);
+                        }
+                    }
+                    else{if(key==1){
                         header(copy,idx);
                     }
                     else{
@@ -1913,17 +1962,18 @@ int file(int idx){
                                 }
                             }
                         }
-                    }
+                    }}
                 }
             }
             if(err()==0){
-                emit(10);
+                int mr=mapbegin(t);
+                if(err()==0){emit(10);mapend(mr);}
                 set(120,0);
             }
         }
         else{
             if(active!=0){
-                int line=slice(t,after);
+                int line=t;
                 if(line!=0){
                     if(block==0){
                         block=line;
@@ -1947,7 +1997,7 @@ int file(int idx){
     return err()==0;
 }
 int manifestok(){
-    if(man(72)!=136){
+    if(man(72)!=141){
         return 0;
     }
     if((man(0)<=0)|(man(0)>man(176))|(man(8)<=0)|(man(16)<=0)|(man(24)<=0)|(man(24)>man(168))){
@@ -1956,6 +2006,7 @@ int manifestok(){
     if((man(32)<=0)|(man(40)<=0)|(man(48)<=0)|(man(56)<512)|(man(64)<=0)){
         return 0;
     }
+    if((man(184)<=0)|(man(192)<=0)|(man(192)>((0-1)>>1)/64)|(man(200)<=0)|(man(208)<=0)){return 0;}
     int i=80;
     while(i<=136){
         if(man(i)<=0){
@@ -2050,6 +2101,7 @@ int main(){
         file(man(160)-1);
         set(200,0);
         *(r+8)=0;
+        set(256,0);
         set(120,0);
     }
     if(err()==0){
@@ -2060,6 +2112,9 @@ int main(){
     *(r+24)=st(112);
     *(r+32)=man(136)-st(16);
     *(r+40)=st(144);
+    *(r+48)=st(256);
+    *(r+56)=st(264);
+    *(r+64)=st(272);*(r+72)=st(280);*(r+80)=st(288);*(r+88)=st(296);
     return err();
 }
 int kw(int t,int code){
@@ -2276,4 +2331,184 @@ int cmfinish(int mode){
         return 1;
     }
     return 0;
+}
+
+int keepname(int p,int n){
+    if((n<0)|(n>man(184)-st(264))){return bad(26);}
+    int at=st(264);
+    if(cp(man(208)+at,p,n)==0){return 0;}
+    set(264,at+n);
+    return at;
+}
+int mapbegin(int t){
+    if((err()!=0)|(st(200)!=0)){return 0;}
+    if(st(256)>=man(192)){return bad(25);}
+    if(tick(1)==0){return 0;}
+    int r=man(200)+st(256)*64;
+    int at=*(man(64)+8);
+    *r=at;*(r+8)=at;*(r+16)=*(t+72);*(r+24)=*(t+64);
+    *(r+32)=*(t+88);*(r+40)=*(t+96);
+    *(r+48)=*(t+104);*(r+56)=*(t+112);
+    set(256,st(256)+1);
+    return r;
+}
+int mapend(int r){
+    if(r!=0){
+        *(r+8)=*(man(64)+8);
+        if(*(r+8)==*r){set(256,st(256)-1);}
+    }
+    return 0;
+}
+int builtin(int t){
+    if(t==0){return 0;}
+    if((tk(t)!=256)|(*(t+16)!=8)){return 0;}
+    if((ch(t,0)!=95)|(ch(t,1)!=95)|(ch(t,6)!=95)|(ch(t,7)!=95)){return 0;}
+    if((ch(t,2)==76)&(ch(t,3)==73)&(ch(t,4)==78)&(ch(t,5)==69)){return 1;}
+    if((ch(t,2)==70)&(ch(t,3)==73)&(ch(t,4)==76)&(ch(t,5)==69)){return 2;}
+    return 0;
+}
+int builtinvalue(int t){
+    spot(t);
+    int which=builtin(t);
+    int p=0;
+    int n=0;
+    int kind=257;
+    int i=0;
+    if(which==1){
+        int v=*(t+96);
+        if(v<=0){bad(27);return t;}
+        p=take(24);
+        if(p==0){return t;}
+        while(v>0){wb(p+n,48+v%10);v=v/10;n=n+1;}
+        while(i<n/2){int c=rb(p+i);wb(p+i,rb(p+n-1-i));wb(p+n-1-i,c);i=i+1;}
+    }
+    else{
+        kind=258;
+        int len=*(t+112);
+        if(len>(((0-1)>>1)-2)/4){bad(16);return t;}
+        int need=2;
+        while((i<len)&(err()==0)){
+            int c2=rb(man(208)+*(t+104)+i);
+            int extra=1;
+            if((c2==34)|(c2==92)){extra=2;}
+            if((c2<32)|(c2>=127)){extra=4;}
+            if(extra>man(88)-need){bad(16);return t;}
+            need=need+extra;i=i+1;tick(1);
+        }
+        if(need>man(88)){bad(16);return t;}
+        p=take(need);
+        if(p==0){return t;}
+        i=0;wb(p,34);n=1;
+        while((i<len)&(err()==0)){
+            int c1=rb(man(208)+*(t+104)+i);
+            tick(1);
+            if((c1==34)|(c1==92)){wb(p+n,92);n=n+1;wb(p+n,c1);n=n+1;}
+            else{if((c1<32)|(c1>=127)){
+                wb(p+n,92);wb(p+n+1,48+c1/64);wb(p+n+2,48+(c1/8)%8);wb(p+n+3,48+c1%8);n=n+4;
+            }else{wb(p+n,c1);n=n+1;}}
+            i=i+1;
+        }
+        wb(p+n,34);n=n+1;
+    }
+    int result=node(p,n,kind);
+    if(result==0){return t;}
+    *(result+32)=*(t+32);*(result+40)=*(t+40);*(result+80)=1;
+    return result;
+}
+int linedecimal(int t){
+    if(tk(t)!=257){return 0;}
+    int i=0;
+    int n=0;
+    while(i<*(t+16)){
+        int c=ch(t,i);
+        if((c<48)|(c>57)){return 0;}
+        if(n>(((32767<<16)|65535)-(c-48))/10){return 0;}
+        n=n*10+c-48;i=i+1;tick(1);
+    }
+    return n;
+}
+int lineput(int out,int at,int c){
+    if(c==0){bad(24);return at;}
+    if(out!=0){wb(out+at,c);}
+    tick(1);
+    return at+1;
+}
+int lineutf(int out,int at,int c){
+    if(c<=127){return lineput(out,at,c);}
+    if(c<=2047){at=lineput(out,at,192|(c>>6));}
+    else{if(c<=65535){at=lineput(out,at,224|(c>>12));}
+    else{at=lineput(out,at,240|(c>>18));at=lineput(out,at,128|((c>>12)&63));}
+    at=lineput(out,at,128|((c>>6)&63));}
+    return lineput(out,at,128|(c&63));
+}
+
+int linename(int t,int out){
+    if((tk(t)!=258)|(ch(t,0)!=34)){return bad(24);}
+    int i=1;int at=0;int c=0;int d=0;int n=0;int value=0;
+    int width=0;int low=0;int high=0;
+    while((i<*(t+16)-1)&(err()==0)){
+        c=ch(t,i);i=i+1;
+        if(c==92){
+            c=ch(t,i);i=i+1;value=0-1;
+            if((c==39)|(c==34)|(c==63)|(c==92)){value=c;}
+            if(c==97){value=7;}if(c==98){value=8;}if(c==102){value=12;}
+            if(c==110){value=10;}if(c==114){value=13;}if(c==116){value=9;}if(c==118){value=11;}
+            if((48<=c)&(c<=55)){
+                value=c-48;n=1;
+                while((n<3)&(48<=ch(t,i))&(ch(t,i)<=55)){
+                    value=value*8+ch(t,i)-48;i=i+1;n=n+1;
+                }
+                if(255<value){return bad(24);}
+            }
+            if(c==120){
+                value=0;n=0;d=digit(ch(t,i));
+                while((0<=d)&(err()==0)){
+                    if(value>15){return bad(24);}
+                    value=value*16+d;i=i+1;n=n+1;d=digit(ch(t,i));tick(1);
+                }
+                if(n==0){return bad(24);}
+            }
+            if((c==117)|(c==85)){
+                width=4;if(c==85){width=8;}n=0;value=0;
+                while(n<width){d=digit(ch(t,i));i=i+1;if(d<0){return bad(24);}value=value*16+d;n=n+1;}
+                if((((17<<16)-1)<value)|((55296<=value)&(value<=57343))|((value<160)&(value!=36)&(value!=64)&(value!=96))){return bad(24);}
+                at=lineutf(out,at,value);value=0-2;
+            }
+            if(value==0-1){return bad(24);}
+            if(0<=value){at=lineput(out,at,value);}
+        }
+        else{
+            if(128<=c){
+                width=0;low=128;high=191;
+                if((194<=c)&(c<=223)){width=1;}
+                if((224<=c)&(c<=239)){width=2;if(c==224){low=160;}if(c==237){high=159;}}
+                if((240<=c)&(c<=244)){width=3;if(c==240){low=144;}if(c==244){high=143;}}
+                if(width==0){return bad(24);}
+                at=lineput(out,at,c);n=0;
+                while(n<width){d=ch(t,i);i=i+1;if((d<low)|(high<d)){return bad(24);}at=lineput(out,at,d);low=128;high=191;n=n+1;}
+            }
+            else{at=lineput(out,at,c);}
+        }
+    }
+    if((i!=*(t+16)-1)|(ch(t,i)!=34)){return bad(24);}
+    return at;
+}
+int linecontrol(int t){
+
+    int n=linedecimal(t);
+    int f=nx(t);
+    int direct=(n!=0)&((f==0)|((tk(f)==258)&(ch(f,0)==34)&(nx(f)==0)));
+    if(direct==0){t=expandtokens(t);n=linedecimal(t);f=nx(t);}
+    if((n==0)|(err()!=0)){return bad(24);}
+    if(f!=0){
+        if((tk(f)!=258)|(ch(f,0)!=34)|(nx(f)!=0)){return bad(24);}
+        int len=linename(f,0);
+        if(err()!=0){return 0;}
+        if(len>man(184)-st(264)){return bad(26);}
+        int at=st(264);
+        linename(f,man(208)+at);
+        if(err()!=0){return 0;}
+        set(264,at+len);set(240,at);set(248,len);
+    }
+    return n;
 }

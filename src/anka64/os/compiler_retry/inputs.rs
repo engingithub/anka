@@ -31,6 +31,7 @@ struct Input {
     length: usize,
     charge: u64,
     bytes: Vec<u8>,
+    source_map:Option<crate::anka64::source_bundle::SourceMap>,
     discarding: bool,
 }
 #[derive(Default)]
@@ -53,7 +54,7 @@ impl Kernel {
     pub(crate) fn ingest_compiler_input(&mut self, role: CompilerInputRole, source: &[u8])
         -> Result<CompilerInputHandle, CompilerInputError>
     {
-        self.ingest_compiler_input_bounded(role,source,(self.fabric.compiler_source_policy.service - 8) as usize)
+        self.ingest_compiler_input_bounded(role,source,(self.fabric.compiler_source_policy.service - 8) as usize,None)
     }
 
     /// Source convenience entry point; uses the same current bound and accounting.
@@ -63,7 +64,17 @@ impl Kernel {
         self.ingest_compiler_input(CompilerInputRole::EffectiveSource,source)
     }
 
-    fn ingest_compiler_input_bounded(&mut self, role: CompilerInputRole, source: &[u8], limit: usize)
+    pub(crate) fn ingest_preprocessed_source(&mut self,source:&[u8],map:crate::anka64::source_bundle::SourceMap)
+        ->Result<CompilerInputHandle,CompilerInputError> {
+        self.ingest_compiler_input_bounded(CompilerInputRole::EffectiveSource,source,
+            (self.fabric.compiler_source_policy.service-8) as usize,Some(map))
+    }
+    pub(crate) fn compiler_source_map(&self,h:&CompilerInputHandle)->Result<&[u8],CompilerInputError> {
+        self.compiler_input(h,CompilerInputRole::EffectiveSource)?;
+        self.compiler_inputs.get(h)?.source_map.as_ref().map(|m|m.bytes()).ok_or(CompilerInputError::Storage)
+    }
+
+    fn ingest_compiler_input_bounded(&mut self, role: CompilerInputRole, source: &[u8], limit: usize, source_map:Option<crate::anka64::source_bundle::SourceMap>)
         -> Result<CompilerInputHandle, CompilerInputError>
     {
         match role {
@@ -76,7 +87,8 @@ impl Kernel {
         }
         let charge=u64::try_from(source.len()).ok()
             .and_then(|n| n.checked_add(std::mem::size_of::<Input>() as u64))
-            .and_then(|n| n.checked_add(4096)).ok_or(CompilerInputError::Size)?;
+            .and_then(|n| n.checked_add(4096))
+            .and_then(|n|n.checked_add(source_map.as_ref().map_or(0,|m|m.bytes().len() as u64))).ok_or(CompilerInputError::Size)?;
         let (custodian,account)=self.compiler_candidate_account()?;
         let reservation=self.fabric.scoped_pointers.reserve_host_storage(
             account,charge,self.fabric.scoped_pointers.revision())?;
@@ -90,7 +102,7 @@ impl Kernel {
         // cancellation retains an unreadable charged tombstone in Kernel.
         self.compiler_inputs.records.insert(id,Input {reservation,custodian,role,source_policy:self.fabric.compiler_source_policy,
             run_policy:self.fabric.compiler_run_config,
-            length:source.len(),charge,bytes:Vec::new(),discarding:false});
+            length:source.len(),charge,bytes:Vec::new(),source_map,discarding:false});
         let result=(|| {
             let r=self.compiler_inputs.records.get_mut(&id).unwrap();
             r.bytes.try_reserve_exact(source.len()).map_err(|_|CompilerInputError::Storage)?;
@@ -192,6 +204,7 @@ impl Kernel {
         let r=self.compiler_inputs.records.get_mut(&id).unwrap();
         r.discarding=true;
         drop(std::mem::take(&mut r.bytes));
+        drop(r.source_map.take());
         self.fabric.scoped_pointers.release_host_storage(r.reservation)?;
         self.compiler_inputs.records.remove(&id);
         Ok(())
@@ -202,6 +215,7 @@ impl Kernel {
         self.compiler_inputs.records.retain(|_,r| {
             if owner.is_some_and(|o|o!=r.custodian) {return true;}
             r.discarding=true;drop(std::mem::take(&mut r.bytes));
+        drop(r.source_map.take());
             registry.release_host_storage(r.reservation).is_err()
         });
         self.compiler_inputs.records.is_empty()

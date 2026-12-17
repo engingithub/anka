@@ -31,7 +31,7 @@ fn tc138_selected_job_table_reserves_before_allocation_and_refunds_after_drop() 
 fn c5_service_bundle_freezes_exact_names_root_and_bytes() {
     let a=bundle(b"int main(){return 1;}\n");let b=bundle(b"int main(){return 2;}\n");
     let x=canonical_bundle(&a).unwrap();assert_ne!(x,canonical_bundle(&b).unwrap());
-    assert_eq!(&x[..8],b"PP136B1\0");
+    assert_eq!(&x[..8],b"TH141B1\0");
     let mut p=a.policy();p.include_depth+=1;
     assert_ne!(x,canonical_bundle(&a.clone().with_policy(p).unwrap()).unwrap());
     let mut p=a.policy();p.source_bytes=1;assert!(a.with_policy(p).is_err());
@@ -54,7 +54,7 @@ fn pp136_canonical_bundle_staging_reserves_before_copy_and_refunds() {
     let key=seal_bundle(&mut k,&mut cursor,&mut objects,&small).unwrap();
     assert_eq!(k.fabric.objects[&key.object].state,ObjectState::Sealed);
     assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
-    cursor=POOL_END;
+    cursor=provenance_end(&k).unwrap();
     assert!(seal_bundle(&mut k,&mut cursor,&mut objects,&small).is_err());
     assert_eq!(k.fabric.scoped_pointers.account_reserved_bytes(account).unwrap(),before);
 }
@@ -75,7 +75,7 @@ fn c5_service_provenance_is_sealed_and_cannot_overlap_heap_or_wrap() {
     assert!(!k.fabric.initialize_object(key.object,0,b"overwrite"));
     assert_eq!(k.fabric.read_physical(POOL_START,9),b"immutable");
     let objects=k.fabric.objects.len();
-    for at in [0,POOL_START+1,POOL_END,u64::MAX] {
+    for at in [0,POOL_START+1,provenance_end(&k).unwrap(),u64::MAX] {
         cursor=at;assert!(allocate(&mut k,&mut cursor,&mut count,1).is_err());
     }
     assert_eq!(k.fabric.objects.len(),objects);
@@ -346,8 +346,8 @@ pub(super) fn finish_service_test_realm(mut s:RebuildService,label:&str)->u64 {
     assert!(s.jobs.iter().all(Option::is_none),"{label}: active job at test boundary");
     let (_,account)=s.kernel.compiler_candidate_account().unwrap();
     let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
-    assert_eq!(usage.owner_limit,CompilerStorageProfile::default().custodian().total(),
-        "{label}: selected default owner limit changed");
+    assert_eq!(usage.owner_limit,s.storage_profile.custodian().total(),
+        "{label}: pinned owner limit changed");
     assert_eq!(usage.transient_used,0,"{label}: transient storage was not refunded");
     let identity=s.identity;
     drop(s);
@@ -458,7 +458,24 @@ fn tc126_service_profile_is_pinned_and_boot_storage_is_retained() {
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),before);
     assert_eq!(k.fabric.scoped_pointers.storage_usage(account).unwrap(),usage);
     let small=CompilerStorageProfile::new(4096,4096,4096,4096,512<<20).unwrap();
-    assert!(realm_with_storage(CompilerRegistryConfig::service(),small).err().unwrap().contains("StorageDenied"));
+    assert_eq!(realm_with_storage(CompilerRegistryConfig::service(),small).err().unwrap(),
+        "selected service RAM/provenance exceeds custodian storage allowance");
+}
+
+#[test]
+fn th141_service_selected_storage_reaches_registry_and_owner() {
+    let (registry,_,profile)=RebuildService::selected_profiles().unwrap();
+    assert_eq!(profile,CompilerStorageProfile::from_environment().unwrap());
+    assert_eq!(registry.limits().global_bytes,profile.global_bytes());
+    let (mut k,_,_)=realm_with_storage(registry,profile).unwrap();
+    let (_,account)=k.compiler_candidate_account().unwrap();
+    let u=k.fabric.scoped_pointers.storage_usage(account).unwrap();
+    assert_eq!(u.owner_limit,profile.custodian().total());
+    assert_eq!(u.retained_limit,profile.custodian().retained());
+    assert_eq!(u.transient_limit,profile.custodian().transient());
+    assert_eq!(u.global_limit,profile.global_bytes());
+    let mismatch=profile.with_global(if profile.global_bytes()==1024<<20 {512<<20}else{1024<<20});
+    if let Ok(mismatch)=mismatch {assert!(mismatch.validate_registry(registry).is_err());}
 }
 
 #[test]
@@ -484,7 +501,7 @@ fn tc126_storage_profile_real_service() {
 }
 
 #[test]
-#[ignore="TC127 actual ABI-2 greater-than comparisons under the default storage profile"]
+#[ignore="TC127 actual ABI-2 greater-than comparisons under the selected storage profile"]
 fn tc127_comparisons_real_service() {
     use crate::anka64::userspace_rebuild::comparison_tests as cmp;
     let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
@@ -492,18 +509,19 @@ fn tc127_comparisons_real_service() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
-    let mut s=RebuildService::new_with_storage(&lineage,&exec,CompilerStorageProfile::default()).unwrap();
+    let profile=CompilerStorageProfile::from_environment().unwrap();
+    let mut s=RebuildService::new_with_storage(&lineage,&exec,profile).unwrap();
     let identity=s.identity;
     service_language_cases(&mut s,&exec,&auth,"TC127",cmp::PROBE,0,cmp::PROTECTED_CASES,cmp::INVALID);
     let (_,account)=s.kernel.compiler_candidate_account().unwrap();
     let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
-    assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,256<<20);
+    assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,profile.custodian().total());
     assert_eq!(usage.transient_used,0);assert!(s.jobs.iter().all(Option::is_none));
     eprintln!("TC127: real ABI-2 comparisons passed with preserved receipts and refunded transients: {usage:?}");
 }
 
 #[test]
-#[ignore="TC133 actual ABI-2 division/remainder under the default storage profile"]
+#[ignore="TC133 actual ABI-2 division/remainder under the selected storage profile"]
 fn tc133_division_remainder_real_service() {
     use crate::anka64::userspace_rebuild::division_remainder_tests as cmp;
     let exec=DeveloperExecutionAuthority::provision();let auth=RebuildPublicationAuthority::provision();
@@ -511,15 +529,14 @@ fn tc133_division_remainder_real_service() {
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankacc2_stage3.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankapp.c")),
         include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"),"/userspace/system/compiler/ankald.c"))).unwrap();
-    // Each publication intentionally retains its artifact and provenance. The
-    // application runner also reserves at least 96 MiB transiently. Keeping this
-    // suite's seventeen programs in one default 256-MiB owner exhausted it.
-    // Bound this acceptance workload before running it, as for TC124/TC125 above;
-    // do not retry quota failures, discard live receipts, or enlarge the profile.
+    // Retain the original fresh-realm workload partition and all cases, but
+    // honor the selected profile instead of pinning an obsolete 256-MiB fixture.
+    // Never retry a quota denial or enlarge an already admitted account.
+    let profile=CompilerStorageProfile::from_environment().unwrap();
     const CASES_PER_REALM:usize=8;
     let mut previous_realm=None;
     for (batch,cases) in cmp::PROTECTED_CASES.chunks(CASES_PER_REALM).enumerate() {
-        let mut s=RebuildService::new_with_storage(&lineage,&exec,CompilerStorageProfile::default()).unwrap();
+        let mut s=RebuildService::new_with_storage(&lineage,&exec,profile).unwrap();
         let identity=s.identity;
         assert_ne!(Some(identity),previous_realm);
         let label=format!("TC133 batch {}",batch+1);
@@ -529,9 +546,9 @@ fn tc133_division_remainder_real_service() {
         service_language_cases(&mut s,&exec,&auth,&label,cmp::PROBE,0,cases,invalid);
         let (_,account)=s.kernel.compiler_candidate_account().unwrap();
         let usage=s.kernel.fabric.scoped_pointers.storage_usage(account).unwrap();
-        assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,256<<20);
+        assert_eq!(s.identity,identity);assert_eq!(usage.owner_limit,profile.custodian().total());
         assert_eq!(usage.transient_used,0);assert!(s.jobs.iter().all(Option::is_none));
-        eprintln!("{label}: receipts preserved, transients refunded, default profile unchanged: {usage:?}");
+        eprintln!("{label}: receipts preserved, transients refunded, selected profile unchanged: {usage:?}");
         previous_realm=Some(identity);
         drop(s); // Destroy the completed test realm before constructing the next.
     }

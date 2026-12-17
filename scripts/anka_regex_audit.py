@@ -153,7 +153,9 @@ def includes(data):
 
 def diagnostic_config():
     # Known selections only. No host sizeof, feature-test cache or fake libc ABI.
-    return b'''/* Partial Anka regex audit configuration; not config.status. */
+    from anka_target_headers import generate
+    facts,_=generate()
+    return facts+b'''/* Partial Anka regex audit configuration; not config.status. */
 #ifndef ANKA_REGEX_CONFIGURATION_AUDIT
 #error Explicit audit opt-in required
 #endif
@@ -199,7 +201,11 @@ def make_bundle(files, root, recipe, config=None):
                 templates = sorted(n for n in files if any(n.endswith('/' + t) for t in template_names))
                 missing.append(dict(requester=requester, line=line, delimiter=chr(delimiter),
                                     spelling=spelling, templates=templates))
-    return members, sorted(set(edges)), missing
+    edges=sorted(set(edges))
+    if '@anka/config.h' in members:
+        from anka_target_headers import diagnostic_bundle_receipt
+        members['@anka/config-receipt.json']=diagnostic_bundle_receipt(members['@anka/config.h'],edges)
+    return members, edges, missing
 
 
 def compile_native_adapter(path, destination):

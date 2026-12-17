@@ -36,12 +36,12 @@ class AuditChecks(unittest.TestCase):
             self.assertFalse((Path(directory)/'escape').exists())
 
     def test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback(self):
-        files={'lib/a.c':b'#include "yes.h"\n#include <errno.h>\n',
-               'lib/yes.h':b'int f();\n','unrelated/errno.h':b'int errno;\n'}
+        files={'lib/a.c':b'#include "yes.h"\n#include <assert.h>\n',
+               'lib/yes.h':b'int f();\n','unrelated/assert.h':b'int errno;\n'}
         members,bindings,missing=make_bundle(files,'lib/a.c',{'include_directories':['lib']})
         self.assertEqual(bindings,[('lib/a.c',34,'yes.h','lib/yes.h')])
-        self.assertEqual(missing[0]['spelling'],'errno.h')
-        self.assertNotIn('unrelated/errno.h',members)
+        self.assertEqual(missing[0]['spelling'],'assert.h')
+        self.assertNotIn('unrelated/assert.h',members)
 
     def test_comments_and_uninstantiated_templates_do_not_supply_headers(self):
         source=b'/*\n#include <fake.h>\n*/\n#include <uchar.h>\n'

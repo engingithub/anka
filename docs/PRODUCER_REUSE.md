@@ -7,6 +7,16 @@ workload realms preserved. [Acceptance and source evidence](PRODUCER_REUSE_ACCEP
 record the measured 8.04× ratio and its scope separately from the earlier TC140
 language-feature acceptance.
 
+## Later full regression evidence, 2026-12-17
+
+[TH141's ordinary suite](TARGET_HEADERS_REGRESSION_TIMING.md) passes 2,468 tests
+with zero failures and 42 ignored in 2,714.86 seconds. It contains six complete
+fixed-point constructions and one protected producer build. This is a separate
+workload from the TC140 measurement above. The existing wrapper does not cache
+fixed-point construction across tests. Broader reuse is future work, subject to
+exact source/policy/lineage binding and preservation of fresh realms, cold paths
+and isolated mutation controls.
+
 ## What changes
 
 `tc140_static_storage_real_service` constructs its fixed-point witness once and
@@ -17,7 +27,7 @@ ISA, fabric access semantics or fixed-point generation is optimized or skipped.
 
 The ordinary `RebuildService::new`, registry/resource and storage constructors
 still build cold. Existing cold-construction, concurrent service, quota,
-publication and negative tests remain. Only the TC140 workload opts into reuse.
+publication and negative tests remain. TC140 and the TH141 integration opt into reuse.
 The wrapper is local to the test invocation; there is no disk/global cache,
 arbitrary image import, or reuse across different fixed-point witnesses.
 
@@ -45,7 +55,11 @@ guest allocation, grant, publication receipt or storage reservation. Every realm
 still pays its original admission charge. There is no growing cache requiring a
 new eviction policy. Registry, trace, source/output, stack, dispatch and linker
 memory settings retain their existing configuration routes and validation.
-Fixed service placement geometry and ABI field widths are unchanged.
+TH141 subsequently makes service placement geometry configurable and adds
+`ANKA_COMPILER_STORAGE_CONFIG` selection to both cold and reuse constructors.
+The existing large profile is selected by the TH141 acceptance runner; profiles
+are still pinned per realm and live owners cannot be enlarged. ABI widths and
+the immutable producer validation/reuse contract are unchanged.
 
 ## Preserved and added checks
 
@@ -60,8 +74,8 @@ Two additional simultaneous realms test isolation: destroying one's admitted
 compiler makes its admission stale while the peer and immutable prepared image
 remain valid. Both go through the existing cleanup helper. A changed compiler
 policy is explicitly refused by the reuse guard. The shared cleanup helper now
-derives its expected default quota from `CompilerStorageProfile` instead of
-copying a 256-MiB literal.
+checks its expected quota against the profile pinned in that realm instead of
+copying a 256-MiB literal or re-reading mutable environment selection.
 
 These Rust assertions passed in the supplied laptop run. All five focused tests
 also passed: policy equality, independent realm charges, job-table refunds,

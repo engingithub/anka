@@ -1,0 +1,144 @@
+{
+  "phase": "TH141",
+  "date_local": "2026-12-16",
+  "timezone": "America/Chicago",
+  "scope": "formal contracts only",
+  "baseline_commit": "3e3c619005d5dbedb3c8b16af3f8eb0926da90d0",
+  "archive": {
+    "filename": "Archive(20261217-013250).zip",
+    "sha256": "cd2dc37b334b30a98723d4c37865b5e57b642d3787aaa87e317d5d35a13a538f",
+    "comparable_files": 1430,
+    "different_comparable_files": 0
+  },
+  "solver": {
+    "filename": "kleis-linux-x86_64(8)",
+    "version": "kleis 1.0.0",
+    "sha256": "6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3",
+    "stdlib_prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "timeout_seconds_per_file": 120
+  },
+  "command": "bash scripts/check-anka110-target-headers.sh",
+  "result": {
+    "exit_code": 0,
+    "gate_runner_tests": 81,
+    "manifest_tests": 5,
+    "positive_witnesses": 210,
+    "explicit_hostile_disproofs": 210,
+    "future_source_obligations": 51,
+    "rust_build_or_tests_run": false,
+    "guest_acceptance_run": false,
+    "library_audit_rerun": false
+  },
+  "groups": [
+    {
+      "stem": "anka110_target_types",
+      "positive": 31,
+      "hostile": 31
+    },
+    {
+      "stem": "anka110_target_errno",
+      "positive": 32,
+      "hostile": 32
+    },
+    {
+      "stem": "anka110_target_configuration",
+      "positive": 29,
+      "hostile": 29
+    },
+    {
+      "stem": "anka110_line_syntax",
+      "positive": 34,
+      "hostile": 34
+    },
+    {
+      "stem": "anka110_line_locations",
+      "positive": 24,
+      "hostile": 24
+    },
+    {
+      "stem": "anka110_target_header_resources",
+      "positive": 25,
+      "hostile": 25
+    },
+    {
+      "stem": "anka110_target_header_publication",
+      "positive": 35,
+      "hostile": 35
+    }
+  ],
+  "proof_input_sha256": {
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+    "theories/anka110_line_locations.kleis": "f13eb2f091a1900e8642e09d0a411690edd5284b30b3cbc76fef2c2787690ca0",
+    "theories/anka110_line_locations_core.kleis": "ce2c8fa6e31c22804d3b2f734b28b169015924566fb1edfa32197ccef6b3edf4",
+    "theories/anka110_line_locations_false_witnesses.kleis": "abb6d9f37858764d3f717bce4eba3cc5417f772b05a83afe08bfc80a263a1481",
+    "theories/anka110_line_syntax.kleis": "a32b15ccf8a31b306b57f910c30375c872c976518d950fda52b254e741bd9b73",
+    "theories/anka110_line_syntax_core.kleis": "e4ba9e97ac1a32548a620fb952a5e1831ea86e9f5b95e833b7dd79fad92c8bda",
+    "theories/anka110_line_syntax_false_witnesses.kleis": "1538d6b2a279e7315413a8f18a6e01984bbba3f44d660430718463742822c148",
+    "theories/anka110_preprocessing_conditionals_core.kleis": "09ea3387a4a8ce734aa68c0c2a69e2cc327d7d86abe49e8c5553a119ae931e62",
+    "theories/anka110_preprocessing_core.kleis": "a20b1881cf025c9ef2f22a8cb3c711fbf87efdd17b1d865627252d9c408c59c5",
+    "theories/anka110_preprocessing_headers_core.kleis": "71eff4c79410cf3c050954889ddc88314778ae0560e9c43be0f9d3e824ebb987",
+    "theories/anka110_preprocessing_macros_core.kleis": "9914680047c204922ceb69e8b4716f41c09e8c7e86c15d87b2b9a8c5cb699b6d",
+    "theories/anka110_preprocessing_resources_core.kleis": "ec38c73a8280308703effc52ba9e0eeaec4e99e8cb22bed9e635749f95f16389",
+    "theories/anka110_target_configuration.kleis": "d0cc9c3b076c338e8d7be119709ddaa151e2d6e347ebe92086904aa722261744",
+    "theories/anka110_target_configuration_core.kleis": "008e7fcffeb0baa25e6e82e27b31527ead2f54d546c0724ec738644caca8d8c6",
+    "theories/anka110_target_configuration_false_witnesses.kleis": "ef0b8f15f1b580602a5266b320683eb7b2146992a04c31e8fc8dea14f45603bb",
+    "theories/anka110_target_errno.kleis": "924c6b1cfb2463498792e143fb7470da5812500139329adb33db2bf9b07dc2c0",
+    "theories/anka110_target_errno_core.kleis": "184d18fac983492a701b069762da8803534c504b118842dd7270ca293baf4299",
+    "theories/anka110_target_errno_false_witnesses.kleis": "7855a8026915af071a0bc7bcd23a9ebdecde4ec2e42ec5e3bf27cbabb6f49095",
+    "theories/anka110_target_header_fixtures.kleis": "89f6ccebaf2349a64e52c671c46e09b45d4f35b088812d77d6962b34be71b8f4",
+    "theories/anka110_target_header_publication.kleis": "4c9f1effc6b6488e7ca5c37de35a27b4bbe3f6c37f91c91ef452cbea25e12a6b",
+    "theories/anka110_target_header_publication_core.kleis": "40229e3f96a7af1fe5591a791a818e367f19639574e06e55d0221d34da2520c8",
+    "theories/anka110_target_header_publication_false_witnesses.kleis": "bec90236745f36e76d196e4eb591ffb2e9dd79e793a13666cbbced276be6972b",
+    "theories/anka110_target_header_resources.kleis": "2118faf76b5ad4295e133c36621ca75a18f7e469aa098936d6ab732e02928fa9",
+    "theories/anka110_target_header_resources_core.kleis": "5d2fa21002ba73c3487ba2be776c682c843e611495aaaff0972ee429ec3161f1",
+    "theories/anka110_target_header_resources_false_witnesses.kleis": "367ef9cf5b25ef6037c113849bb194dd9f86cd87ff6e557af8d3e53ecd01593c",
+    "theories/anka110_target_types.kleis": "728cd98d2d796f365c96b23744c33dd3c5f3cf5b15fccb6d42f0735311d46109",
+    "theories/anka110_target_types_core.kleis": "0777e61aa5ca0afbb467a9a50f12058eeb7967d366b3e52610f921bf27a8ec20",
+    "theories/anka110_target_types_false_witnesses.kleis": "3d74375a31c76cfc3dcce36cd3c33ba7e649b706ee559ef1e2b848070d8f3422",
+    "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279"
+  },
+  "delivered_file_sha256_excluding_this_record": {
+    "ARCHITECTURE.md": "1b009341299e34dcc82c907db1970a5759ffa1ae8ec445d5215dd153c5c2aabf",
+    "DESIGN_NOTES.md": "4de6620fec25883215553ef10a4f99ba975be5019d903086135b6f911da38c1e",
+    "README.md": "0d3ce0218d83d5e260c631bc43f9c0115457d2db1984103de025dfe3ed3480d1",
+    "docs/ACCEPTANCE.md": "5a7168194111bf45076126eddb969ba158c620c932a0fdcdacde47a5c36cf8e2",
+    "docs/Anka64-next-session-compiler-shell-ssh.md": "a58262c5e1299860e9d0695a593c119dde7886637126c63a35dcdfba1a3a56f0",
+    "docs/C_COMPILER_CONVERGENCE.md": "e1ba73bb35f4571c365a3046431829999706bef118380e871929ef2038db02f5",
+    "docs/NANO_GAPS.md": "10d6ec4ea275bd700122244de947c41dfd0a746871b26c03ae8a8bd7cac20a73",
+    "docs/NANO_MILESTONE_ROADMAP.md": "36749a5e0bec45725ca4a8a03193d0b8a54a6bbff2850a5a38129938a74ae318",
+    "docs/PREPROCESSING.md": "ea4cfec7d6c00b39dc53c79d16240e5545bfb68e4baa057b22906e66aa1bedd7",
+    "docs/TARGET_HEADERS.md": "acad9b570ff273e10b68dfd32267c1a7abc33fabb89f0b4fe9e26c09e201424a",
+    "docs/TARGET_HEADERS_CASES.json": "80b063ffde1a0a8cdbdbc09b000b7afdf148531b88926f0fdc6750dd1d052e34",
+    "docs/TARGET_HEADERS_KLEIS.log": "c57cae19d32024fd5b810588a18794a80c710931e27b6ad8c0d86ff5ccf5f709",
+    "docs/TARGET_HEADERS_SOURCE_CASES.json": "bd06e9d60ad4bd5ef37e13e9472329f4030d6a700d7f713c3e3ddb829eca8083",
+    "docs/THIRD_PARTY_LIBRARIES.md": "3014b2e2429d7adfff0350b2e977144e5126624f667759c8668a4c1106ec6323",
+    "scripts/check-anka109-gates.py": "5f260be169e771f3b7aabac5853a1b39e6545f1aefe18a1a78d631b3cf6cd5ca",
+    "scripts/check-anka110-target-headers.sh": "9841f98a1dd954b3e655122732179a0e47a8e0c7503ec43cdd59b7ceaf6524c0",
+    "scripts/generate-anka110-target-header-cases.py": "301ee37851d47509e6811f9ff73403af5126a4c9ed713ebb404a8317a24bdddd",
+    "scripts/test_anka110_compiler_foundations.py": "ece74542ad3cddae7cef7afc7881fa7e2789299e5b0efa23d6af02ca46b86cd9",
+    "scripts/test_anka110_target_headers.py": "5ef059184b7b08ddcc736b73cd2455e5138f30a3bd4f03840d38bac1b9e7fdf8",
+    "theories/anka110_line_locations.kleis": "f13eb2f091a1900e8642e09d0a411690edd5284b30b3cbc76fef2c2787690ca0",
+    "theories/anka110_line_locations_core.kleis": "ce2c8fa6e31c22804d3b2f734b28b169015924566fb1edfa32197ccef6b3edf4",
+    "theories/anka110_line_locations_false_witnesses.kleis": "abb6d9f37858764d3f717bce4eba3cc5417f772b05a83afe08bfc80a263a1481",
+    "theories/anka110_line_syntax.kleis": "a32b15ccf8a31b306b57f910c30375c872c976518d950fda52b254e741bd9b73",
+    "theories/anka110_line_syntax_core.kleis": "e4ba9e97ac1a32548a620fb952a5e1831ea86e9f5b95e833b7dd79fad92c8bda",
+    "theories/anka110_line_syntax_false_witnesses.kleis": "1538d6b2a279e7315413a8f18a6e01984bbba3f44d660430718463742822c148",
+    "theories/anka110_target_configuration.kleis": "d0cc9c3b076c338e8d7be119709ddaa151e2d6e347ebe92086904aa722261744",
+    "theories/anka110_target_configuration_core.kleis": "008e7fcffeb0baa25e6e82e27b31527ead2f54d546c0724ec738644caca8d8c6",
+    "theories/anka110_target_configuration_false_witnesses.kleis": "ef0b8f15f1b580602a5266b320683eb7b2146992a04c31e8fc8dea14f45603bb",
+    "theories/anka110_target_errno.kleis": "924c6b1cfb2463498792e143fb7470da5812500139329adb33db2bf9b07dc2c0",
+    "theories/anka110_target_errno_core.kleis": "184d18fac983492a701b069762da8803534c504b118842dd7270ca293baf4299",
+    "theories/anka110_target_errno_false_witnesses.kleis": "7855a8026915af071a0bc7bcd23a9ebdecde4ec2e42ec5e3bf27cbabb6f49095",
+    "theories/anka110_target_header_fixtures.kleis": "89f6ccebaf2349a64e52c671c46e09b45d4f35b088812d77d6962b34be71b8f4",
+    "theories/anka110_target_header_publication.kleis": "4c9f1effc6b6488e7ca5c37de35a27b4bbe3f6c37f91c91ef452cbea25e12a6b",
+    "theories/anka110_target_header_publication_core.kleis": "40229e3f96a7af1fe5591a791a818e367f19639574e06e55d0221d34da2520c8",
+    "theories/anka110_target_header_publication_false_witnesses.kleis": "bec90236745f36e76d196e4eb591ffb2e9dd79e793a13666cbbced276be6972b",
+    "theories/anka110_target_header_resources.kleis": "2118faf76b5ad4295e133c36621ca75a18f7e469aa098936d6ab732e02928fa9",
+    "theories/anka110_target_header_resources_core.kleis": "5d2fa21002ba73c3487ba2be776c682c843e611495aaaff0972ee429ec3161f1",
+    "theories/anka110_target_header_resources_false_witnesses.kleis": "367ef9cf5b25ef6037c113849bb194dd9f86cd87ff6e557af8d3e53ecd01593c",
+    "theories/anka110_target_types.kleis": "728cd98d2d796f365c96b23744c33dd3c5f3cf5b15fccb6d42f0735311d46109",
+    "theories/anka110_target_types_core.kleis": "0777e61aa5ca0afbb467a9a50f12058eeb7967d366b3e52610f921bf27a8ec20",
+    "theories/anka110_target_types_false_witnesses.kleis": "3d74375a31c76cfc3dcce36cd3c33ba7e649b706ee559ef1e2b848070d8f3422",
+    "userspace/system/compiler/README.md": "eb8ce9572da6fe08ce8112cd262bc89e99040ec8af00d4c8fd520bc573655179"
+  }
+}

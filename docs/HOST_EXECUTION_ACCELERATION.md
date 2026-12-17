@@ -10,6 +10,17 @@ TC140 completes in 441.46 seconds against the historical 3,547.45 seconds, with
 one producer build and every original workload case. No JIT, QEMU target,
 persistent artifact cache or guest compiler optimization is implemented.
 
+## Latest regression evidence, 2026-12-17
+
+[TH141's full ordinary suite](TARGET_HEADERS_REGRESSION_TIMING.md) passes in
+2,714.86 seconds: 2,468 passed, zero failed, 42 ignored. Six complete fixed-point
+constructions contain 2,061.322 seconds of recorded phase work (75.93% of elapsed).
+The suite builds the protected ABI-2 producer once. The next measured opportunity
+is repeated lineage setup and preprocessing. Existing producer reuse remains
+scoped to an exact live witness; wider reuse needs its own contract and must keep
+fresh realms, cold-construction tests and isolated P107 mutation checks.
+No JIT, cache or performance change was made for this log analysis.
+
 ## Direction and sequencing
 
 Growing compiler and regression workloads justify investigating faster host

@@ -1,0 +1,1098 @@
+{
+  "phase": "TH141",
+  "status": "formal contracts only; no implementation acceptance",
+  "groups": [
+    {
+      "stem": "anka110_target_types",
+      "import": "anka110_target_types_core.kleis",
+      "cases": [
+        {
+          "id": "TH141 target_types 001",
+          "purpose": "THSize canonical kind",
+          "assertion": "th_alias(THSize)=TDULong"
+        },
+        {
+          "id": "TH141 target_types 002",
+          "purpose": "THSize exact public alias accepted",
+          "assertion": "th_type_export(THSize,TDInteger(TDULong),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 003",
+          "purpose": "THDifference canonical kind",
+          "assertion": "th_alias(THDifference)=TDLong"
+        },
+        {
+          "id": "TH141 target_types 004",
+          "purpose": "THDifference exact public alias accepted",
+          "assertion": "th_type_export(THDifference,TDInteger(TDLong),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 005",
+          "purpose": "THSignedSize canonical kind",
+          "assertion": "th_alias(THSignedSize)=TDLong"
+        },
+        {
+          "id": "TH141 target_types 006",
+          "purpose": "THSignedSize exact public alias accepted",
+          "assertion": "th_type_export(THSignedSize,TDInteger(TDLong),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 007",
+          "purpose": "THOffset canonical kind",
+          "assertion": "th_alias(THOffset)=TDLong"
+        },
+        {
+          "id": "TH141 target_types 008",
+          "purpose": "THOffset exact public alias accepted",
+          "assertion": "th_type_export(THOffset,TDInteger(TDLong),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 009",
+          "purpose": "THInode canonical kind",
+          "assertion": "th_alias(THInode)=TDULong"
+        },
+        {
+          "id": "TH141 target_types 010",
+          "purpose": "THInode exact public alias accepted",
+          "assertion": "th_type_export(THInode,TDInteger(TDULong),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 011",
+          "purpose": "same width but wrong rank is incompatible",
+          "assertion": "¬th_type_export(THOffset,TDInteger(TDInt),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 012",
+          "purpose": "signed size_t refused",
+          "assertion": "¬th_type_export(THSize,TDInteger(TDLong),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 013",
+          "purpose": "pointer cannot stand in for offset",
+          "assertion": "¬th_type_export(THOffset,TDPointer(TDInteger(TDChar)),cf_id(1),cf_id(1))"
+        },
+        {
+          "id": "TH141 target_types 014",
+          "purpose": "header ABI substitution refused",
+          "assertion": "¬th_type_export(THSize,TDInteger(TDULong),cf_id(1),cf_id(2))"
+        },
+        {
+          "id": "TH141 target_types 015",
+          "purpose": "missing selected ABI refused",
+          "assertion": "¬th_type_export(THSize,TDInteger(TDULong),cf_id(0),cf_id(0))"
+        },
+        {
+          "id": "TH141 target_types 016",
+          "purpose": "shared size_t agrees across headers",
+          "assertion": "th_shared_alias(THSize,TDInteger(TDULong),TDInteger(TDULong))"
+        },
+        {
+          "id": "TH141 target_types 017",
+          "purpose": "same width conflicting alias refused",
+          "assertion": "¬th_shared_alias(THSize,TDInteger(TDULong),TDInteger(TDUInt))"
+        },
+        {
+          "id": "TH141 target_types 018",
+          "purpose": "signed count boundary 0",
+          "assertion": "th_signed_count(cf_u(0))=THCount(cf_u(0))"
+        },
+        {
+          "id": "TH141 target_types 019",
+          "purpose": "signed count boundary 1",
+          "assertion": "th_signed_count(cf_u(1))=THCount(cf_u(1))"
+        },
+        {
+          "id": "TH141 target_types 020",
+          "purpose": "signed count boundary 2147483648",
+          "assertion": "th_signed_count(cf_u(2147483648))=THCount(cf_u(2147483648))"
+        },
+        {
+          "id": "TH141 target_types 021",
+          "purpose": "signed count boundary 9223372036854775807",
+          "assertion": "th_signed_count(cf_u(9223372036854775807))=THCount(cf_u(9223372036854775807))"
+        },
+        {
+          "id": "TH141 target_types 022",
+          "purpose": "signed count overflow 9223372036854775808",
+          "assertion": "th_signed_count(cf_u(9223372036854775808))=THCountOverflow"
+        },
+        {
+          "id": "TH141 target_types 023",
+          "purpose": "signed count overflow 18446744073709551615",
+          "assertion": "th_signed_count(cf_u(18446744073709551615))=THCountOverflow"
+        },
+        {
+          "id": "TH141 target_types 024",
+          "purpose": "all offset aliases remain 64-bit signed",
+          "assertion": "(∀ a : THAlias . (a=THOffset ∨ a=THSignedSize ∨ a=THDifference) → (td_width(th_alias(a))=cf_u(64) ∧ ¬td_unsigned(th_alias(a))))"
+        },
+        {
+          "id": "TH141 target_types 025",
+          "purpose": "unimplemented integer pointer round-trip not advertised",
+          "assertion": "¬th_pointer_integer_export(cf_no(),cf_yes(),cf_yes())"
+        },
+        {
+          "id": "TH141 target_types 026",
+          "purpose": "selected profile forbids integer pointer round-trip",
+          "assertion": "¬th_pointer_integer_export(cf_yes(),cf_yes(),cf_no())"
+        },
+        {
+          "id": "TH141 target_types 027",
+          "purpose": "int size comes from TC137",
+          "assertion": "th_sizeof(THIntegerSize(TDInt))=cf_u(8)"
+        },
+        {
+          "id": "TH141 target_types 028",
+          "purpose": "long size comes from TC137",
+          "assertion": "th_sizeof(THIntegerSize(TDLong))=cf_u(8)"
+        },
+        {
+          "id": "TH141 target_types 029",
+          "purpose": "short size comes from TC137",
+          "assertion": "th_sizeof(THIntegerSize(TDShort))=cf_u(2)"
+        },
+        {
+          "id": "TH141 target_types 030",
+          "purpose": "char size comes from TC137",
+          "assertion": "th_sizeof(THIntegerSize(TDChar))=cf_u(1)"
+        },
+        {
+          "id": "TH141 target_types 031",
+          "purpose": "protected pointer size is not host LP64",
+          "assertion": "th_sizeof(THProtectedPointerSize)=cf_u(16)"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_target_errno",
+      "import": "anka110_target_errno_core.kleis",
+      "cases": [
+        {
+          "id": "TH141 target_errno 001",
+          "purpose": "new execution context starts with zero errno",
+          "assertion": "th_errno_initial(THContext(cf_id(1),cf_u(2),cf_u(3)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(0),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 002",
+          "purpose": "current context can access cell",
+          "assertion": "th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 003",
+          "purpose": "foreign application cannot access errno",
+          "assertion": "¬th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(4),cf_u(2),cf_u(3)),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 004",
+          "purpose": "foreign application cannot update errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(4),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 005",
+          "purpose": "other thread cannot access errno",
+          "assertion": "¬th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(4),cf_u(3)),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 006",
+          "purpose": "other thread cannot update errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(4),cf_u(3)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 007",
+          "purpose": "recycled task epoch cannot access errno",
+          "assertion": "¬th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(4)),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 008",
+          "purpose": "recycled task epoch cannot update errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(4)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 009",
+          "purpose": "missing authority preserves errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_no(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 010",
+          "purpose": "caller can store int bits 0",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THCallerStore(cf_u(0)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(0),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 011",
+          "purpose": "caller can store int bits 1",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THCallerStore(cf_u(1)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(1),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 012",
+          "purpose": "caller can store int bits 18446744073709551615",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THCallerStore(cf_u(18446744073709551615)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(18446744073709551615),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 013",
+          "purpose": "failure reports positive errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(5),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 014",
+          "purpose": "library cannot clear errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(0)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 015",
+          "purpose": "library cannot report negative errno",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_max()))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 016",
+          "purpose": "success or EOF preserve when contract says preserve",
+          "assertion": "th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THPreserve)=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 017",
+          "purpose": "retirement prevents all access",
+          "assertion": "(∀ s : THErrno . ∀ c : THContext . ¬th_errno_access(th_errno_retire(s),c,cf_yes()))"
+        },
+        {
+          "id": "TH141 target_errno 018",
+          "purpose": "late completion cannot revive retired context",
+          "assertion": "th_errno_apply(th_errno_retire(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(5)))=th_errno_retire(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))"
+        },
+        {
+          "id": "TH141 target_errno 019",
+          "purpose": "invalid context epoch denied",
+          "assertion": "¬th_errno_access(th_errno_initial(THContext(cf_id(1),cf_u(0),cf_u(0))),THContext(cf_id(1),cf_u(0),cf_u(0)),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 020",
+          "purpose": "minimum error numbers are positive int",
+          "assertion": "(∀ e : THErrorName . bvsgt(th_error_number(e),cf_u(0)) ∧ td_value(TDInt,th_error_number(e)))"
+        },
+        {
+          "id": "TH141 target_errno 021",
+          "purpose": "minimum error namespace is injective",
+          "assertion": "(∀ a : THErrorName . ∀ b : THErrorName . th_error_number(a)=th_error_number(b) → a=b)"
+        },
+        {
+          "id": "TH141 target_errno 022",
+          "purpose": "pin THEDOM",
+          "assertion": "th_error_number(THEDOM)=cf_u(1)"
+        },
+        {
+          "id": "TH141 target_errno 023",
+          "purpose": "pin THEILSEQ",
+          "assertion": "th_error_number(THEILSEQ)=cf_u(2)"
+        },
+        {
+          "id": "TH141 target_errno 024",
+          "purpose": "pin THERANGE",
+          "assertion": "th_error_number(THERANGE)=cf_u(3)"
+        },
+        {
+          "id": "TH141 target_errno 025",
+          "purpose": "pin THEINVAL",
+          "assertion": "th_error_number(THEINVAL)=cf_u(4)"
+        },
+        {
+          "id": "TH141 target_errno 026",
+          "purpose": "pin THENOMEM",
+          "assertion": "th_error_number(THENOMEM)=cf_u(5)"
+        },
+        {
+          "id": "TH141 target_errno 027",
+          "purpose": "pin THE2BIG",
+          "assertion": "th_error_number(THE2BIG)=cf_u(6)"
+        },
+        {
+          "id": "TH141 target_errno 028",
+          "purpose": "modifiable protected int lvalue admitted",
+          "assertion": "th_errno_lvalue(TDInt,cf_yes(),cf_yes(),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 029",
+          "purpose": "wrong errno kind refused",
+          "assertion": "¬th_errno_lvalue(TDLong,cf_yes(),cf_yes(),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 030",
+          "purpose": "wrong errno modifiable refused",
+          "assertion": "¬th_errno_lvalue(TDInt,cf_no(),cf_yes(),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 031",
+          "purpose": "wrong errno protected refused",
+          "assertion": "¬th_errno_lvalue(TDInt,cf_yes(),cf_no(),cf_yes())"
+        },
+        {
+          "id": "TH141 target_errno 032",
+          "purpose": "wrong errno current refused",
+          "assertion": "¬th_errno_lvalue(TDInt,cf_yes(),cf_yes(),cf_no())"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_target_configuration",
+      "import": "anka110_target_configuration_core.kleis",
+      "cases": [
+        {
+          "id": "TH141 target_configuration 001",
+          "purpose": "THUnknown rendered as THPresenceMacro",
+          "assertion": "th_config_macro(THUnknown,THPresenceMacro)=THUnresolved"
+        },
+        {
+          "id": "TH141 target_configuration 002",
+          "purpose": "THUnknown rendered as THNumericMacro",
+          "assertion": "th_config_macro(THUnknown,THNumericMacro)=THUnresolved"
+        },
+        {
+          "id": "TH141 target_configuration 003",
+          "purpose": "THAbsent rendered as THPresenceMacro",
+          "assertion": "th_config_macro(THAbsent,THPresenceMacro)=THUndefine"
+        },
+        {
+          "id": "TH141 target_configuration 004",
+          "purpose": "THAbsent rendered as THNumericMacro",
+          "assertion": "th_config_macro(THAbsent,THNumericMacro)=THDefineZero"
+        },
+        {
+          "id": "TH141 target_configuration 005",
+          "purpose": "THPresent rendered as THPresenceMacro",
+          "assertion": "th_config_macro(THPresent,THPresenceMacro)=THDefineOne"
+        },
+        {
+          "id": "TH141 target_configuration 006",
+          "purpose": "THPresent rendered as THNumericMacro",
+          "assertion": "th_config_macro(THPresent,THNumericMacro)=THDefineOne"
+        },
+        {
+          "id": "TH141 target_configuration 007",
+          "purpose": "THHeaderEvidence verified target fact accepted",
+          "assertion": "th_fact(THObservation(pp_id(1),THHeaderEvidence,THPresent,pp_yes()),pp_id(1),THHeaderEvidence)=THPresent"
+        },
+        {
+          "id": "TH141 target_configuration 008",
+          "purpose": "THRuntimeEvidence verified target fact accepted",
+          "assertion": "th_fact(THObservation(pp_id(1),THRuntimeEvidence,THPresent,pp_yes()),pp_id(1),THRuntimeEvidence)=THPresent"
+        },
+        {
+          "id": "TH141 target_configuration 009",
+          "purpose": "THCompilerEvidence verified target fact accepted",
+          "assertion": "th_fact(THObservation(pp_id(1),THCompilerEvidence,THPresent,pp_yes()),pp_id(1),THCompilerEvidence)=THPresent"
+        },
+        {
+          "id": "TH141 target_configuration 010",
+          "purpose": "header existence is not runtime evidence",
+          "assertion": "th_fact(THObservation(pp_id(1),THHeaderEvidence,THPresent,pp_yes()),pp_id(1),THRuntimeEvidence)=THUnknown"
+        },
+        {
+          "id": "TH141 target_configuration 011",
+          "purpose": "host configure cannot establish target fact",
+          "assertion": "th_fact(THObservation(pp_id(2),THRuntimeEvidence,THPresent,pp_yes()),pp_id(1),THRuntimeEvidence)=THUnknown"
+        },
+        {
+          "id": "TH141 target_configuration 012",
+          "purpose": "unchecked absence is unknown",
+          "assertion": "th_fact(THObservation(pp_id(1),THHeaderEvidence,THAbsent,pp_no()),pp_id(1),THHeaderEvidence)=THUnknown"
+        },
+        {
+          "id": "TH141 target_configuration 013",
+          "purpose": "unknown target evidence stays unknown",
+          "assertion": "th_fact(THObservation(pp_id(1),THHeaderEvidence,THUnknown,pp_yes()),pp_id(1),THHeaderEvidence)=THUnknown"
+        },
+        {
+          "id": "TH141 target_configuration 014",
+          "purpose": "empty target identity refused",
+          "assertion": "th_fact(THObservation(pp_id(0),THHeaderEvidence,THPresent,pp_yes()),pp_id(0),THHeaderEvidence)=THUnknown"
+        },
+        {
+          "id": "TH141 target_configuration 015",
+          "purpose": "requested UTF-8/NLS cannot use THUnknown",
+          "assertion": "¬th_feature_ready(pp_yes(),THUnknown)"
+        },
+        {
+          "id": "TH141 target_configuration 016",
+          "purpose": "requested UTF-8/NLS cannot use THAbsent",
+          "assertion": "¬th_feature_ready(pp_yes(),THAbsent)"
+        },
+        {
+          "id": "TH141 target_configuration 017",
+          "purpose": "verified runtime can fulfill intent",
+          "assertion": "th_feature_ready(pp_yes(),THPresent)"
+        },
+        {
+          "id": "TH141 target_configuration 018",
+          "purpose": "explicitly unselected feature does not claim availability",
+          "assertion": "th_feature_ready(pp_no(),THUnknown)"
+        },
+        {
+          "id": "TH141 target_configuration 019",
+          "purpose": "known target compatibility helper accepted",
+          "assertion": "th_helper_ready(pp_yes(),pp_yes(),pp_no(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_configuration 020",
+          "purpose": "helper prerequisite 0 refused",
+          "assertion": "¬th_helper_ready(pp_no(),pp_yes(),pp_no(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_configuration 021",
+          "purpose": "helper prerequisite 1 refused",
+          "assertion": "¬th_helper_ready(pp_yes(),pp_no(),pp_no(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_configuration 022",
+          "purpose": "helper prerequisite 2 refused",
+          "assertion": "¬th_helper_ready(pp_yes(),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_configuration 023",
+          "purpose": "helper prerequisite 3 refused",
+          "assertion": "¬th_helper_ready(pp_yes(),pp_yes(),pp_no(),pp_no())"
+        },
+        {
+          "id": "TH141 target_configuration 024",
+          "purpose": "canonical order admits next entry",
+          "assertion": "th_next_slot(pp_u(10),pp_u(11))"
+        },
+        {
+          "id": "TH141 target_configuration 025",
+          "purpose": "duplicate config entry refused",
+          "assertion": "¬th_next_slot(pp_u(10),pp_u(10))"
+        },
+        {
+          "id": "TH141 target_configuration 026",
+          "purpose": "out-of-order entry refused",
+          "assertion": "¬th_next_slot(pp_u(10),pp_u(9))"
+        },
+        {
+          "id": "TH141 target_configuration 027",
+          "purpose": "unknown required slot prevents publication",
+          "assertion": "¬th_config_complete(pp_yes(),THUnresolved)"
+        },
+        {
+          "id": "TH141 target_configuration 028",
+          "purpose": "known absence resolves slot",
+          "assertion": "th_config_complete(pp_yes(),THUndefine)"
+        },
+        {
+          "id": "TH141 target_configuration 029",
+          "purpose": "optional unselected slot can remain unresolved",
+          "assertion": "th_config_complete(pp_no(),THUnresolved)"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_line_syntax",
+      "import": "anka110_line_syntax_core.kleis",
+      "cases": [
+        {
+          "id": "TH141 line_syntax 001",
+          "purpose": "line number boundary 1",
+          "assertion": "th_decimal_complete(THDecimal(pp_u(1),pp_yes(),pp_no()))"
+        },
+        {
+          "id": "TH141 line_syntax 002",
+          "purpose": "line number boundary 2147483647",
+          "assertion": "th_decimal_complete(THDecimal(pp_u(2147483647),pp_yes(),pp_no()))"
+        },
+        {
+          "id": "TH141 line_syntax 003",
+          "purpose": "line number boundary 0",
+          "assertion": "¬th_decimal_complete(THDecimal(pp_u(0),pp_yes(),pp_no()))"
+        },
+        {
+          "id": "TH141 line_syntax 004",
+          "purpose": "line number boundary 2147483648",
+          "assertion": "¬th_decimal_complete(THDecimal(pp_u(2147483648),pp_yes(),pp_no()))"
+        },
+        {
+          "id": "TH141 line_syntax 005",
+          "purpose": "empty numeric token refused",
+          "assertion": "¬th_decimal_complete(th_decimal_initial())"
+        },
+        {
+          "id": "TH141 line_syntax 006",
+          "purpose": "non-digit byte 43 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(43))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 007",
+          "purpose": "non-digit byte 45 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(45))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 008",
+          "purpose": "non-digit byte 39 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(39))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 009",
+          "purpose": "non-digit byte 95 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(95))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 010",
+          "purpose": "non-digit byte 120 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(120))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 011",
+          "purpose": "non-digit byte 85 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(85))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 012",
+          "purpose": "non-digit byte 32 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(32))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 013",
+          "purpose": "non-digit byte 256 refused",
+          "assertion": "th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(256))=THDecimal(pp_u(1),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 014",
+          "purpose": "leading zero digit sequence uses decimal",
+          "assertion": "th_decimal_step(THDecimal(pp_u(0),pp_yes(),pp_no()),pp_u(56))=THDecimal(pp_u(8),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 line_syntax 015",
+          "purpose": "last legal decimal digit accepted",
+          "assertion": "th_decimal_step(THDecimal(pp_u(214748364),pp_yes(),pp_no()),pp_u(55))=THDecimal(pp_u(2147483647),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 line_syntax 016",
+          "purpose": "last overflow digit rejected before multiply",
+          "assertion": "th_decimal_step(THDecimal(pp_u(214748364),pp_yes(),pp_no()),pp_u(56))=THDecimal(pp_u(214748364),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 017",
+          "purpose": "full-width malformed accumulator cannot wrap",
+          "assertion": "th_decimal_step(THDecimal(pp_max(),pp_yes(),pp_no()),pp_u(48))=THDecimal(pp_max(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 018",
+          "purpose": "error is sticky",
+          "assertion": "(∀ v : BitVec64 . ∀ b : BitVec64 . th_decimal_step(THDecimal(v,pp_yes(),pp_yes()),b)=THDecimal(v,pp_yes(),pp_yes()))"
+        },
+        {
+          "id": "TH141 line_syntax 019",
+          "purpose": "operand 18",
+          "assertion": "th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberOnly,pp_yes(),pp_no(),pp_no())"
+        },
+        {
+          "id": "TH141 line_syntax 020",
+          "purpose": "operand 19",
+          "assertion": "th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 021",
+          "purpose": "operand 20",
+          "assertion": "¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THBadLineForm,pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 022",
+          "purpose": "operand 21",
+          "assertion": "¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_yes(),pp_no(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 023",
+          "purpose": "operand 22",
+          "assertion": "¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 line_syntax 024",
+          "purpose": "operand 23",
+          "assertion": "¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_no(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 025",
+          "purpose": "macro operands expanded for active non-direct form",
+          "assertion": "th_line_should_expand(pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 line_syntax 026",
+          "purpose": "inactive line does not expand macros",
+          "assertion": "¬th_line_should_expand(pp_no(),pp_no())"
+        },
+        {
+          "id": "TH141 line_syntax 027",
+          "purpose": "direct valid form does not rescan",
+          "assertion": "¬th_line_should_expand(pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 line_syntax 028",
+          "purpose": "logical filename byte allowed 34",
+          "assertion": "th_filename_byte(pp_u(34))"
+        },
+        {
+          "id": "TH141 line_syntax 029",
+          "purpose": "logical filename byte allowed 92",
+          "assertion": "th_filename_byte(pp_u(92))"
+        },
+        {
+          "id": "TH141 line_syntax 030",
+          "purpose": "logical filename byte allowed 196",
+          "assertion": "th_filename_byte(pp_u(196))"
+        },
+        {
+          "id": "TH141 line_syntax 031",
+          "purpose": "logical filename byte allowed 176",
+          "assertion": "th_filename_byte(pp_u(176))"
+        },
+        {
+          "id": "TH141 line_syntax 032",
+          "purpose": "embedded NUL refused",
+          "assertion": "¬th_filename_byte(pp_u(0))"
+        },
+        {
+          "id": "TH141 line_syntax 033",
+          "purpose": "byte overflow refused",
+          "assertion": "¬th_filename_byte(pp_u(256))"
+        },
+        {
+          "id": "TH141 line_syntax 034",
+          "purpose": "decimal decoder symbolic successful step bound",
+          "assertion": "(∀ v : BitVec64 . ∀ c : BitVec64 . bvule(v,pp_u(214748363)) ∧ bvule(pp_u(48),c) ∧ bvule(c,pp_u(57)) → th_decimal_step(THDecimal(v,pp_yes(),pp_no()),c)=THDecimal(bvadd(bvmul(v,pp_u(10)),bvsub(c,pp_u(48))),pp_yes(),pp_no()))"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_line_locations",
+      "import": "anka110_line_locations_core.kleis",
+      "cases": [
+        {
+          "id": "TH141 line_locations 001",
+          "purpose": "plural.c directive maps following source line",
+          "assertion": "th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(5),pp_u(1))"
+        },
+        {
+          "id": "TH141 line_locations 002",
+          "purpose": "number-only retains logical filename",
+          "assertion": "th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(42),pp_no(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(42))"
+        },
+        {
+          "id": "TH141 line_locations 003",
+          "purpose": "inactive keeps ordinary next-line state",
+          "assertion": "th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_no(),pp_yes(),pp_u(1),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))"
+        },
+        {
+          "id": "TH141 line_locations 004",
+          "purpose": "invalid keeps ordinary next-line state",
+          "assertion": "th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_no(),pp_u(1),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))"
+        },
+        {
+          "id": "TH141 line_locations 005",
+          "purpose": "zero keeps ordinary next-line state",
+          "assertion": "th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(0),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))"
+        },
+        {
+          "id": "TH141 line_locations 006",
+          "purpose": "out of range keeps ordinary next-line state",
+          "assertion": "th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(2147483648),pp_yes(),pp_id(5))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))"
+        },
+        {
+          "id": "TH141 line_locations 007",
+          "purpose": "remap cannot change physical member",
+          "assertion": "(∀ s : THLocation . ∀ n : BitVec64 . ∀ label : BitVec(256) . th_physical(th_line_apply(s,pp_yes(),pp_yes(),n,pp_yes(),label))=th_physical(s))"
+        },
+        {
+          "id": "TH141 line_locations 008",
+          "purpose": "remap cannot change physical byte offset",
+          "assertion": "(∀ s : THLocation . ∀ n : BitVec64 . ∀ label : BitVec(256) . th_offset(th_line_apply(s,pp_yes(),pp_yes(),n,pp_yes(),label))=th_offset(s))"
+        },
+        {
+          "id": "TH141 line_locations 009",
+          "purpose": "include remains bound to physical requester",
+          "assertion": "th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1))=PPHeaderRequest(pp_id(1),pp_id(7),pp_u(1),pp_id(2),pp_u(3))"
+        },
+        {
+          "id": "TH141 line_locations 010",
+          "purpose": "original authorized include still resolves",
+          "assertion": "pp_header_resolve(th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1)),PPHeaderBinding(pp_id(1),pp_id(7),pp_u(1),pp_id(8),pp_id(2),pp_u(3)),pp_u(1),pp_id(8),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 line_locations 011",
+          "purpose": "logical filename cannot borrow header binding",
+          "assertion": "¬pp_header_resolve(th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1)),PPHeaderBinding(pp_id(5),pp_id(7),pp_u(1),pp_id(8),pp_id(2),pp_u(3)),pp_u(1),pp_id(8),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 line_locations 012",
+          "purpose": "line builtin uses invocation presumed line",
+          "assertion": "th_builtin(THBuiltinLine,th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)))=THLineToken(pp_u(1))"
+        },
+        {
+          "id": "TH141 line_locations 013",
+          "purpose": "file builtin uses presumed label",
+          "assertion": "th_builtin(THBuiltinFile,th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)))=THFileToken(pp_id(5))"
+        },
+        {
+          "id": "TH141 line_locations 014",
+          "purpose": "spliced physical newline still advances presumed line",
+          "assertion": "th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_u(2),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(102),pp_u(77),pp_id(4),pp_u(77))"
+        },
+        {
+          "id": "TH141 line_locations 015",
+          "purpose": "CRLF consumes two bytes and one line",
+          "assertion": "th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_u(2),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(102),pp_u(77),pp_id(4),pp_u(77))"
+        },
+        {
+          "id": "TH141 line_locations 016",
+          "purpose": "block-comment newlines count",
+          "assertion": "th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_u(20),pp_u(3))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(120),pp_u(79),pp_id(4),pp_u(79))"
+        },
+        {
+          "id": "TH141 line_locations 017",
+          "purpose": "logical line counter uses full width after maximum directive",
+          "assertion": "th_location_advance(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(0),pp_u(1),pp_id(4),pp_u(2147483647)),pp_u(1),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(1),pp_u(2),pp_id(4),pp_u(2147483648))"
+        },
+        {
+          "id": "TH141 line_locations 018",
+          "purpose": "counter overflow refused",
+          "assertion": "¬th_location_room(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_max(),pp_u(1),pp_id(4),pp_u(1)),pp_u(1),pp_u(1))"
+        },
+        {
+          "id": "TH141 line_locations 019",
+          "purpose": "include return restores entire saved parent",
+          "assertion": "th_include_return(THIncludeFrame(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),THPhysical(pp_id(9),pp_id(2),pp_u(3))),THLocation(THPhysical(pp_id(9),pp_id(2),pp_u(3)),pp_u(99),pp_u(4),pp_id(5),pp_u(900)),pp_yes())=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76))"
+        },
+        {
+          "id": "TH141 line_locations 020",
+          "purpose": "unbalanced child cannot return",
+          "assertion": "¬th_include_return_ok(THIncludeFrame(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),THPhysical(pp_id(9),pp_id(2),pp_u(3))),THLocation(THPhysical(pp_id(9),pp_id(2),pp_u(3)),pp_u(99),pp_u(4),pp_id(5),pp_u(900)),pp_no())"
+        },
+        {
+          "id": "TH141 line_locations 021",
+          "purpose": "wrong physical child cannot pop frame",
+          "assertion": "¬th_include_return_ok(THIncludeFrame(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),THPhysical(pp_id(9),pp_id(2),pp_u(3))),THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes())"
+        },
+        {
+          "id": "TH141 line_locations 022",
+          "purpose": "same logical label does not identify same physical file",
+          "assertion": "th_include_request(THLocation(THPhysical(pp_id(9),pp_id(2),pp_u(3)),pp_u(99),pp_u(4),pp_id(5),pp_u(900)),pp_id(7),pp_u(1))≠th_include_request(th_line_apply(THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(100),pp_u(76),pp_id(4),pp_u(76)),pp_yes(),pp_yes(),pp_u(1),pp_yes(),pp_id(5)),pp_id(7),pp_u(1))"
+        },
+        {
+          "id": "TH141 line_locations 023",
+          "purpose": "included source begins at its own line one",
+          "assertion": "th_location_initial(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_id(4))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(0),pp_u(1),pp_id(4),pp_u(1))"
+        },
+        {
+          "id": "TH141 line_locations 024",
+          "purpose": "next ordinary line increments remapped line",
+          "assertion": "th_location_advance(th_line_apply(th_location_initial(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_id(4)),pp_yes(),pp_yes(),pp_u(42),pp_yes(),pp_id(5)),pp_u(4),pp_u(1))=THLocation(THPhysical(pp_id(1),pp_id(2),pp_u(3)),pp_u(4),pp_u(2),pp_id(5),pp_u(43))"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_target_header_resources",
+      "import": "anka110_target_header_fixtures.kleis",
+      "cases": [
+        {
+          "id": "TH141 target_header_resources 001",
+          "purpose": "exact multidimensional budget accepted",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(10),pp_u(1),pp_u(10),pp_u(1),pp_u(10),pp_u(10),pp_no()),th_test_policy())=THUsage(pp_u(100),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000),pp_u(1000),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_resources 002",
+          "purpose": "name bytes independent one-over refusal",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(11),pp_u(1),pp_u(10),pp_u(1),pp_u(10),pp_u(10),pp_no()),th_test_policy())=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 003",
+          "purpose": "location records independent one-over refusal",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(10),pp_u(2),pp_u(10),pp_u(1),pp_u(10),pp_u(10),pp_no()),th_test_policy())=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 004",
+          "purpose": "generated bytes independent one-over refusal",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(10),pp_u(1),pp_u(11),pp_u(1),pp_u(10),pp_u(10),pp_no()),th_test_policy())=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 005",
+          "purpose": "schema entries independent one-over refusal",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(10),pp_u(1),pp_u(10),pp_u(2),pp_u(10),pp_u(10),pp_no()),th_test_policy())=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 006",
+          "purpose": "workspace bytes independent one-over refusal",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(10),pp_u(1),pp_u(10),pp_u(1),pp_u(11),pp_u(10),pp_no()),th_test_policy())=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 007",
+          "purpose": "work steps independent one-over refusal",
+          "assertion": "th_reserve(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(10),pp_u(1),pp_u(10),pp_u(1),pp_u(10),pp_u(11),pp_no()),th_test_policy())=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 008",
+          "purpose": "full-width addition refuses before wrap",
+          "assertion": "¬th_budget_fits(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),THUsage(pp_u(18446744073709551615),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_no()),th_test_policy())"
+        },
+        {
+          "id": "TH141 target_header_resources 009",
+          "purpose": "failure remains sticky after budget raise",
+          "assertion": "th_reserve(THUsage(pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_yes()),THUsage(pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_no()),th_test_policy())=THUsage(pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 010",
+          "purpose": "failed reservations can release real scratch only",
+          "assertion": "th_release_workspace(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_yes()),pp_u(100))=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1890),pp_u(990),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_resources 011",
+          "purpose": "release preserves cumulative work",
+          "assertion": "th_release_workspace(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),pp_u(1990))=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(0),pp_u(990),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_resources 012",
+          "purpose": "invalid over-release preserves state",
+          "assertion": "th_release_workspace(THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no()),pp_u(1991))=THUsage(pp_u(90),pp_u(9),pp_u(990),pp_u(19),pp_u(1990),pp_u(990),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_resources 013",
+          "purpose": "policy chain exact",
+          "assertion": "th_policy_chain(th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy())"
+        },
+        {
+          "id": "TH141 target_header_resources 014",
+          "purpose": "generator cannot silently use another limit",
+          "assertion": "¬th_policy_chain(th_test_policy(),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000)),th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy())"
+        },
+        {
+          "id": "TH141 target_header_resources 015",
+          "purpose": "bundle cannot silently use another limit",
+          "assertion": "¬th_policy_chain(th_test_policy(),th_test_policy(),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000)),th_test_policy(),th_test_policy(),th_test_policy())"
+        },
+        {
+          "id": "TH141 target_header_resources 016",
+          "purpose": "preprocessor cannot silently use another limit",
+          "assertion": "¬th_policy_chain(th_test_policy(),th_test_policy(),th_test_policy(),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000)),th_test_policy(),th_test_policy())"
+        },
+        {
+          "id": "TH141 target_header_resources 017",
+          "purpose": "compiler cannot silently use another limit",
+          "assertion": "¬th_policy_chain(th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy(),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000)),th_test_policy())"
+        },
+        {
+          "id": "TH141 target_header_resources 018",
+          "purpose": "receipt cannot silently use another limit",
+          "assertion": "¬th_policy_chain(th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy(),th_test_policy(),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000)))"
+        },
+        {
+          "id": "TH141 target_header_resources 019",
+          "purpose": "zero name budget rejected",
+          "assertion": "¬th_policy_ok(THPolicy(th_test_base(),pp_u(0),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000)))"
+        },
+        {
+          "id": "TH141 target_header_resources 020",
+          "purpose": "zero records budget rejected",
+          "assertion": "¬th_policy_ok(THPolicy(th_test_base(),pp_u(100),pp_u(0),pp_u(1000),pp_u(20),pp_u(2000)))"
+        },
+        {
+          "id": "TH141 target_header_resources 021",
+          "purpose": "zero generated budget rejected",
+          "assertion": "¬th_policy_ok(THPolicy(th_test_base(),pp_u(100),pp_u(10),pp_u(0),pp_u(20),pp_u(2000)))"
+        },
+        {
+          "id": "TH141 target_header_resources 022",
+          "purpose": "zero schema budget rejected",
+          "assertion": "¬th_policy_ok(THPolicy(th_test_base(),pp_u(100),pp_u(10),pp_u(1000),pp_u(0),pp_u(2000)))"
+        },
+        {
+          "id": "TH141 target_header_resources 023",
+          "purpose": "zero workspace budget rejected",
+          "assertion": "¬th_policy_ok(THPolicy(th_test_base(),pp_u(100),pp_u(10),pp_u(1000),pp_u(20),pp_u(0)))"
+        },
+        {
+          "id": "TH141 target_header_resources 024",
+          "purpose": "large explicit name policy accepts beyond 4096",
+          "assertion": "th_budget_fits(THUsage(pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_no()),THUsage(pp_u(70000),pp_u(1),pp_u(70000),pp_u(1),pp_u(140000),pp_u(100),pp_no()),THPolicy(th_test_base(),pp_u(100000),pp_u(1000),pp_u(100000),pp_u(1000),pp_u(200000)))"
+        },
+        {
+          "id": "TH141 target_header_resources 025",
+          "purpose": "small name policy cannot borrow output capacity",
+          "assertion": "¬th_budget_fits(THUsage(pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_u(0),pp_no()),THUsage(pp_u(101),pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_u(1),pp_no()),th_test_policy())"
+        }
+      ]
+    },
+    {
+      "stem": "anka110_target_header_publication",
+      "import": "anka110_target_header_fixtures.kleis",
+      "cases": [
+        {
+          "id": "TH141 target_header_publication 001",
+          "purpose": "exact verified generated header admitted",
+          "assertion": "th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 002",
+          "purpose": "unresolved required slot refused",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_no(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 003",
+          "purpose": "unverified generator refused",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_no(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 004",
+          "purpose": "stale inputs refused",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 005",
+          "purpose": "partial or mutable header refused",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_no(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 006",
+          "purpose": "partial or mutable header refused",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_no()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 007",
+          "purpose": "upstream bytes change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(99),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 008",
+          "purpose": "Anka port revision change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 009",
+          "purpose": "template change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(99),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 010",
+          "purpose": "generator change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(99),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 011",
+          "purpose": "ABI change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(99),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 012",
+          "purpose": "features change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(99),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 013",
+          "purpose": "dependencies change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(99),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 014",
+          "purpose": "compiler change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(99),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 015",
+          "purpose": "facts change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(99),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 016",
+          "purpose": "bindings change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(99),th_test_policy()),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 017",
+          "purpose": "policy change invalidates generated cache",
+          "assertion": "¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000))),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 018",
+          "purpose": "generated header uses ordinary authorized binding",
+          "assertion": "th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 019",
+          "purpose": "foreign requester refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(9),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 020",
+          "purpose": "delimiter swap refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 021",
+          "purpose": "duplicate binding refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(2),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 022",
+          "purpose": "member bytes changed refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(99),pp_yes(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 023",
+          "purpose": "mutable member refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_no(),pp_yes(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 024",
+          "purpose": "no authority refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_no(),pp_no())"
+        },
+        {
+          "id": "TH141 target_header_publication 025",
+          "purpose": "ambient fallback refuses generated header",
+          "assertion": "¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 026",
+          "purpose": "text and map publish together",
+          "assertion": "th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes())"
+        },
+        {
+          "id": "TH141 target_header_publication 027",
+          "purpose": "partial preprocessing preserves previous publication",
+          "assertion": "th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_no(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=th_test_old()"
+        },
+        {
+          "id": "TH141 target_header_publication 028",
+          "purpose": "unverified map preserves previous publication",
+          "assertion": "th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_no(),pp_yes(),pp_yes(),pp_yes())=th_test_old()"
+        },
+        {
+          "id": "TH141 target_header_publication 029",
+          "purpose": "policy mismatch preserves previous publication",
+          "assertion": "th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes())=th_test_old()"
+        },
+        {
+          "id": "TH141 target_header_publication 030",
+          "purpose": "revoked input preserves previous publication",
+          "assertion": "th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_yes())=th_test_old()"
+        },
+        {
+          "id": "TH141 target_header_publication 031",
+          "purpose": "resource exhaustion preserves previous publication",
+          "assertion": "th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no())=th_test_old()"
+        },
+        {
+          "id": "TH141 target_header_publication 032",
+          "purpose": "paired text and map admitted",
+          "assertion": "th_mapped_admit(THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()),pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe())"
+        },
+        {
+          "id": "TH141 target_header_publication 033",
+          "purpose": "wrong source text refused",
+          "assertion": "¬th_mapped_admit(THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()),pp_id(99),pp_id(13),th_test_lineage(),th_test_recipe())"
+        },
+        {
+          "id": "TH141 target_header_publication 034",
+          "purpose": "wrong location map refused",
+          "assertion": "¬th_mapped_admit(THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()),pp_id(12),pp_id(99),th_test_lineage(),th_test_recipe())"
+        },
+        {
+          "id": "TH141 target_header_publication 035",
+          "purpose": "diagnostic prefix never a compiler input",
+          "assertion": "¬th_mapped_admit(th_test_candidate(),pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe())"
+        }
+      ]
+    }
+  ]
+}

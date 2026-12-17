@@ -1,5 +1,10 @@
 # /lib
 
+TH141 `errno.c` supplies the protected `errno.h` accessor using TC140 per-execution
+static storage. Link one provider with all consumers; it is not host errno or a
+general TLS implementation. [Validation status](../../docs/TARGET_HEADERS_RUNTIME.md):
+native checks pass, protected guest acceptance remains pending.
+
 **TC139 accepted scope, 2026-12-15:** `dirent.c` provides `opendir`, `anka_opendir_at`, `readdir`, `rewinddir`, `closedir`, explicit per-stream error access, and protected path resolution/open. Link the actual module and authorize its headers; this is not a complete POSIX/errno or stdio implementation.
 
 [Scope and tests](../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.

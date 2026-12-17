@@ -169,6 +169,7 @@ pub struct RebuildReceipt {
     pub target_profile: u64,
     pub source_bundle: SourceBundle,
     pub effective_source: Vec<u8>,
+    pub source_map: super::source_bundle::SourceMap,
     pub compiler_image: AnkaldLinkedImage,
     pub preprocessor_image: CompiledCImage,
     pub linker_image: CompiledCImage,
@@ -181,6 +182,7 @@ struct Binding {
     linker: CompiledCImage,
     bundle: SourceBundle,
     source: Vec<u8>,
+    source_map: super::source_bundle::SourceMap,
 }
 
 struct PublishedRebuild {
@@ -248,7 +250,7 @@ impl RebuildArtifactStore {
         let binding = Binding {
             origin_compiler_key: producer.cc2_1_key, compiler: compiler.clone(),
             preprocessor: preprocessor.clone(), linker: linker.clone(),
-            bundle: bundle.clone(), source: effective.bytes,
+            bundle: bundle.clone(), source: effective.bytes, source_map: effective.source_map,
         };
         if role == RebuildAdmissionRole::ClosedTranslationUnit {
             self.publish(expected_epoch, output, binding, publication)
@@ -291,6 +293,9 @@ impl RebuildArtifactStore {
             }
             RebuildAdmissionRole::LinkedImage => return Err(CompilerAdapterError::InvalidProtectedManifest),
         }
+        if !binding.source_map.matches(&binding.bundle,&binding.source) {
+            return Err(CompilerAdapterError::PublicationRejected);
+        }
         let profile_key = output.profile_key;
         let bytes = std::mem::take(&mut output.bytes);
         let artifact_key = publish_bytes(&mut output, "rebuilt-aom", &bytes)?;
@@ -304,7 +309,7 @@ impl RebuildArtifactStore {
             origin_compiler_key: binding.origin_compiler_key, compiler_key: output.compiler_key,
             source_key: output.source_key, profile_key, artifact_key,
             source_offset: 8, artifact_length: bytes.len() as u64, target_profile: 2,
-            source_bundle: binding.bundle, effective_source: binding.source,
+            source_bundle: binding.bundle, effective_source: binding.source, source_map:binding.source_map,
             compiler_image: binding.compiler, preprocessor_image: binding.preprocessor,
             linker_image: binding.linker,
         };
@@ -436,7 +441,7 @@ mod tests {
         let tool = CompiledCImage { bytes: vec![0; 8], code_size: 8, lit_start: 0,
             function_count: 1, process_slots_observed: 1 };
         let binding = Binding { origin_compiler_key: output.compiler_key, compiler,
-            preprocessor: tool.clone(), linker: tool, bundle, source };
+            preprocessor: tool.clone(), linker: tool, source_map:super::super::source_bundle::SourceMap::fixture(&bundle,&source), bundle, source };
         (output, binding)
     }
 

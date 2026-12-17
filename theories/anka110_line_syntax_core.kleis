@@ -1,0 +1,29 @@
+// TH141: #line decimal token decoder and exact post-expansion operand shape.
+import "anka110_preprocessing_core.kleis"
+data THDecimal = THDecimal(value : BitVec64, seen : Bool, error : Bool)
+define th_decimal_initial() : THDecimal = THDecimal(pp_u(0),pp_no(),pp_no())
+// 2147483647 is the C #line language bound, not a configurable work quota.
+define th_decimal_step(s : THDecimal, byte : BitVec64) : THDecimal = match s {
+    THDecimal(v,seen,e) => if e then s else
+        if bvule(pp_u(48),byte) ∧ bvule(byte,pp_u(57)) then
+            let digit = bvsub(byte,pp_u(48)) in
+            if bvule(v,bvudiv(bvsub(pp_u(2147483647),digit),pp_u(10)))
+            then THDecimal(bvadd(bvmul(v,pp_u(10)),digit),pp_yes(),pp_no())
+            else THDecimal(v,seen,pp_yes())
+        else THDecimal(v,seen,pp_yes())
+}
+define th_decimal_complete(s : THDecimal) : Bool = match s {
+    THDecimal(v,seen,e) => seen ∧ ¬e ∧ v≠pp_u(0) ∧ bvule(v,pp_u(2147483647))
+}
+data THLineForm = THNumberOnly | THNumberFile | THBadLineForm
+// The caller supplies the fully expanded token sequence when the direct form
+// does not match. No expression evaluator, adjacent literal concatenation,
+// GNU '# number flags', wide literal, or trailing token acceptance is implied.
+define th_line_operand(number : THDecimal, form : THLineForm,
+    tokens_complete : Bool, ordinary_filename : Bool, filename_valid : Bool) : Bool =
+    th_decimal_complete(number) ∧ tokens_complete ∧
+    (form=THNumberOnly ∨ (form=THNumberFile ∧ ordinary_filename ∧ filename_valid))
+define th_line_should_expand(active : Bool, direct_matches : Bool) : Bool = active ∧ ¬direct_matches
+// Filename is a logical label. Decoder must preserve selected TC134 UTF-8 byte
+// spelling/escapes and reject embedded NUL; no path normalization or lookup.
+define th_filename_byte(byte : BitVec64) : Bool = bvult(pp_u(0),byte) ∧ bvule(byte,pp_u(255))

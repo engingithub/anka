@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "anka_port_revision": 1,
+  "name": "anka-th141-target-header-profile",
+  "abi": {
+    "char_bytes": 1,
+    "short_bytes": 2,
+    "int_bytes": 8,
+    "long_bytes": 8,
+    "long_long_bytes": 8,
+    "pointer_bytes": 16,
+    "size_t": "unsigned long",
+    "ptrdiff_t": "long",
+    "ssize_t": "long",
+    "off_t": "long",
+    "ino_t": "unsigned long"
+  },
+  "slots": [
+    {
+      "name": "HAVE_ERRNO_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/errno.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_STDDEF_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/stddef.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_SYS_TYPES_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/sys/types.h",
+      "value": "1"
+    },
+    {
+      "name": "SIZEOF_INT",
+      "kind": "abi",
+      "state": "present",
+      "style": "numeric",
+      "provider": "config/target-headers.json",
+      "value": "8"
+    },
+    {
+      "name": "SIZEOF_LONG",
+      "kind": "abi",
+      "state": "present",
+      "style": "numeric",
+      "provider": "config/target-headers.json",
+      "value": "8"
+    },
+    {
+      "name": "SIZEOF_VOID_P",
+      "kind": "abi",
+      "state": "present",
+      "style": "numeric",
+      "provider": "config/target-headers.json",
+      "value": "16"
+    },
+    {
+      "name": "_GL_GNUC_PREREQ",
+      "kind": "compiler",
+      "state": "present",
+      "style": "helper",
+      "provider": "userspace/system/compiler/ankapp.c",
+      "value": "0",
+      "parameters": [
+        "major",
+        "minor"
+      ]
+    }
+  ],
+  "unresolved_runtime": [
+    "locale",
+    "wide characters",
+    "NLS catalogs",
+    "curses",
+    "regex library"
+  ],
+  "note": "Partial target header facts only. Full upstream configuration remains blocked; no host configure cache."
+}

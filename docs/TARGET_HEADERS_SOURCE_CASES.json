@@ -1,0 +1,419 @@
+{
+  "phase": "TH141",
+  "status": "implementation obligations; not executed",
+  "cases": [
+    {
+      "id": "TH141-S001",
+      "area": "types",
+      "source": "#include <sys/types.h>\n#include <stddef.h>\nint main(void){size_t n=3; ssize_t s=-1; off_t o=2147483648L; return (sizeof(n)==8)&&(s<0)&&(o>2147483647L);}\n",
+      "expected": "Both AnkaCC paths compile/link and return 1 with the real target headers."
+    },
+    {
+      "id": "TH141-S002",
+      "area": "types",
+      "source": "#include <sys/types.h>\n#include <stddef.h>\n#include <sys/types.h>\nsize_t bytes(size_t n){return n;}\n",
+      "expected": "Repeated headers and either include order resolve one unsigned-long size_t; no distinct alias tags."
+    },
+    {
+      "id": "TH141-S003",
+      "area": "types",
+      "source": "#include <sys/types.h>\nunsigned long f(size_t n){return n;}\n",
+      "expected": "Matches unsigned-long declaration in another module; same-width unsigned-int declaration must fail public-type validation."
+    },
+    {
+      "id": "TH141-S004",
+      "area": "types",
+      "source": "#include <sys/types.h>\nint main(void){off_t n=0; return sizeof(n);}\n",
+      "expected": "Anka return is 8 independent of host long/int/pointer sizes. Backend length 2^63 cannot be imported into off_t by wrapping."
+    },
+    {
+      "id": "TH141-S005",
+      "area": "types",
+      "source": "#include <stdint.h>\nuintptr_t f(void *p){return (uintptr_t)p;}\n",
+      "expected": "Current selected profile provides no uintptr_t round-trip promise. Cannot bypass the existing pointer-to-integer rejection by adding a typedef."
+    },
+    {
+      "id": "TH141-S006",
+      "area": "errno",
+      "source": "#include <errno.h>\nint main(void){int old=errno; errno=EINVAL; int *p=&errno; *p=0; return (old==0)&&(errno==0);}\n",
+      "expected": "Real protected int lvalue; main context starts at zero; return 1. No process-wide host errno alias."
+    },
+    {
+      "id": "TH141-S007",
+      "area": "errno",
+      "source": "#include <errno.h>\nint main(void){errno=-1; return errno==-1;}\n",
+      "expected": "Caller store is ordinary signed-int assignment; do not restrict callers to the positive library error namespace."
+    },
+    {
+      "id": "TH141-S008",
+      "area": "errno",
+      "source": "#include <errno.h>\n#if EDOM <= 0 || EILSEQ <= 0 || ERANGE <= 0 || EDOM == EILSEQ || EDOM == ERANGE || EILSEQ == ERANGE\n#error invalid error namespace\n#endif\nint main(void){return EINVAL==4 && ENOMEM==5 && E2BIG==6;}\n",
+      "expected": "Preprocesses and returns 1 under Anka error namespace version 1; values are not host errno numbers."
+    },
+    {
+      "id": "TH141-S009",
+      "area": "errno",
+      "source": "#include <errno.h>\nint mark(void){errno=ENOMEM;return errno;}\n",
+      "expected": "Two concurrent contexts, nested calls and separate TUs see their own shared-per-context cell; interleaving and rescheduling preserve both values.",
+      "setup": {
+        "contexts": 2,
+        "separate_instances": true,
+        "checks": [
+          "same-context modules share cell",
+          "foreign task refused",
+          "retired epoch refused",
+          "late completion refused",
+          "fresh task zeroed"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S010",
+      "area": "errno",
+      "source": "#include <errno.h>\nint saved(void){errno=EINVAL;return errno;}\n",
+      "expected": "Success/EOF preserves the value for adapters promising preservation; failure sets an appropriate positive number. Existing stream error indicators remain intact; an errno declaration alone must not advertise that adapter change."
+    },
+    {
+      "id": "TH141-S011",
+      "area": "line",
+      "source": "#line 1 \"plural.y\"\nint n=__LINE__;\nchar f[]=__FILE__;\n",
+      "expected": "n==1; f equals plural.y plus NUL. Physical origin remains the distributed plural.c member and original physical byte offset."
+    },
+    {
+      "id": "TH141-S012",
+      "area": "line",
+      "source": "#line 42\nint a=__LINE__;\nint b=__LINE__;\n",
+      "expected": "a==42, b==43; existing presumed filename retained."
+    },
+    {
+      "id": "TH141-S013",
+      "area": "line",
+      "source": "#define N 73\n#define F \"generated.y\"\n#line N F\nint n=__LINE__;\n",
+      "expected": "Normal PP136 expansion yields one decimal token plus one ordinary filename token; n==73."
+    },
+    {
+      "id": "TH141-S014",
+      "area": "line",
+      "source": "#define L __LINE__\n#line 91 \"generated.y\"\nint n=L;\n",
+      "expected": "Builtin uses macro invocation location: n==91, not the line where L was defined."
+    },
+    {
+      "id": "TH141-S015",
+      "area": "line",
+      "source": "#line 008 \"leading.y\"\nint n=__LINE__;\n",
+      "expected": "n==8. #line digit sequence is decimal, not an octal C integer literal."
+    },
+    {
+      "id": "TH141-S016",
+      "area": "line",
+      "source": "#line 2147483647\nint a=__LINE__;\nint b=__LINE__;\n",
+      "expected": "Maximum directive accepted; next ordinary line is tracked without a 31-bit wrap; selected 64-bit builtin literal can represent 2147483648."
+    },
+    {
+      "id": "TH141-S017",
+      "area": "line",
+      "source": "#line 0\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S018",
+      "area": "line",
+      "source": "#line 2147483648\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S019",
+      "area": "line",
+      "source": "#line 184467440737095516160\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S020",
+      "area": "line",
+      "source": "#line -1\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S021",
+      "area": "line",
+      "source": "#line +1\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S022",
+      "area": "line",
+      "source": "#line 0x10\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S023",
+      "area": "line",
+      "source": "#line 1U\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S024",
+      "area": "line",
+      "source": "#line 1'024\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S025",
+      "area": "line",
+      "source": "#line 1+2\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S026",
+      "area": "line",
+      "source": "#line 1 \"a\" \"b\"\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S027",
+      "area": "line",
+      "source": "#line 1 L\"wide\"\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S028",
+      "area": "line",
+      "source": "#line 1 \"a\" junk\nint n;\n",
+      "expected": "Active directive diagnosed; no partial effective source or location map published. Do not reinterpret as an integer expression or concatenate filename tokens."
+    },
+    {
+      "id": "TH141-S029",
+      "area": "line",
+      "source": "#if 0\n#line NOT_DEFINED(bad) junk\n#endif\nint n=__LINE__;\n",
+      "expected": "No operand macro expansion or #line semantic error in inactive group; ordinary physical line accounting continues (n==4). Lexical validity and conditional balance still required."
+    },
+    {
+      "id": "TH141-S030",
+      "area": "line",
+      "source": "#line 9 \"İzmir.y\"\nchar f[]=__FILE__;\n",
+      "expected": "UTF-8 logical label preserved exactly, with a single escaped ordinary string token; no locale-dependent normalization."
+    },
+    {
+      "id": "TH141-S031",
+      "area": "line",
+      "source": "#line 9 \"a\\\\b\\\"c.y\"\nchar f[]=__FILE__;\n",
+      "expected": "Selected ordinary-literal decoder preserves backslash and quote; __FILE__ re-escapes them to one valid token."
+    },
+    {
+      "id": "TH141-S032",
+      "area": "line",
+      "source": "#line 9 \"\"\nchar f[]=__FILE__;\n",
+      "expected": "Empty logical filename is valid and serializes as an empty ordinary string literal."
+    },
+    {
+      "id": "TH141-S033",
+      "area": "line",
+      "source": "#line 9 \"bad\\0name\"\n",
+      "expected": "Selected Anka diagnostic-label profile refuses embedded NUL explicitly; no truncated-label alias."
+    },
+    {
+      "id": "TH141-S034",
+      "area": "line",
+      "source": "#line 10 \"x.y\"\nint n=__LINE__ + \\\n0;\nint m=__LINE__;\n",
+      "expected": "n==10, m==12; removed splice still counts its phase-1 newline."
+    },
+    {
+      "id": "TH141-S035",
+      "area": "line",
+      "source": "#line 10 \"x.y\"\n/* first\nsecond */ int n=__LINE__;\n",
+      "expected": "n==11; comment removal preserves source-line provenance."
+    },
+    {
+      "id": "TH141-S036",
+      "area": "line",
+      "source": "# 10 \"x.y\" 1\n",
+      "expected": "GNU numeric linemarker extension is outside this initial profile and must diagnose, not impersonate supported #line."
+    },
+    {
+      "id": "TH141-S037",
+      "area": "authority",
+      "source": "#line 1 \"trusted/config.h\"\n#include \"private.h\"\n",
+      "expected": "Lookup uses the original immutable requester and exact delimiter/spelling; logical label cannot acquire another member binding.",
+      "setup": {
+        "authorized_for": "different physical member only"
+      }
+    },
+    {
+      "id": "TH141-S038",
+      "area": "authority",
+      "source": "#line 100 \"parent.y\"\n#include \"child.h\"\nint n=__LINE__;\n",
+      "expected": "Child starts at its own line 1; child #line is local; parent resumes at 101 after include.",
+      "setup": {
+        "child.h": "#line 500 \"child.y\"\nint child_line=__LINE__;\n"
+      }
+    },
+    {
+      "id": "TH141-S039",
+      "area": "authority",
+      "source": "#line 1 \"../../etc/passwd\"\nchar name[]=__FILE__;\n",
+      "expected": "Logical text only; no host lookup or path traversal. Quotes/angles still select distinct authorized header-binding keys."
+    },
+    {
+      "id": "TH141-S040",
+      "area": "configuration",
+      "source": "#include \"config.h\"\n#if HAVE_ERRNO_H\n#include <errno.h>\n#endif\n",
+      "expected": "Published production config requires complete checked selected slots; header availability differs from errno runtime or regex runtime acceptance. Unknown is not silently false."
+    },
+    {
+      "id": "TH141-S041",
+      "area": "configuration",
+      "source": "#include \"config.h\"\n#if _GL_GNUC_PREREQ(10,0)\nint path=1;\n#else\nint path=0;\n#endif\n",
+      "expected": "Required helper macro is generated from reviewed target compatibility semantics. It cannot inherit the host compiler version or an unresolved template substitution."
+    },
+    {
+      "id": "TH141-S042",
+      "area": "configuration",
+      "source": "#include \"config.h\"\nint c=SIZEOF_INT; int p=SIZEOF_VOID_P;\n",
+      "expected": "Selected generated sizes are 8 and 16. Presence-style false macros must be undefined; numeric-style false macros are 0 as declared by each template schema."
+    },
+    {
+      "id": "TH141-S043",
+      "area": "configuration",
+      "source": "#include \"config.h\"\n#include <iconv.h>\n",
+      "expected": "An uninstantiated iconv.h.in is not a header. Verified generated header binds original template, upstream version, port revision, generator, dependency/provider choices, target facts and effective policy."
+    },
+    {
+      "id": "TH141-S044",
+      "area": "configuration",
+      "source": "#include \"config.h\"\n",
+      "expected": "Changing any recipe input prevents cache reuse; missing selected Unicode/NLS facts prevent production publication. Existing diagnostic profiles may retain explicitly unresolved facts and cannot count as production builds."
+    },
+    {
+      "id": "TH141-S045",
+      "area": "resources",
+      "source": "#line 100 \"generated.y\"\nint n=__LINE__;\n",
+      "expected": "Run exact-limit and one-over refusals for name_bytes; preserve previous publication, exact original location, and cumulative work. No silent truncation or automatic policy widening.",
+      "setup": {
+        "dimension": "name_bytes",
+        "profiles": [
+          "exact fit",
+          "one short",
+          "explicit larger selection"
+        ],
+        "paths": [
+          "native Stage-3",
+          "native ABI-2",
+          "guest preprocessing",
+          "compiler service",
+          "retry/publication"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S046",
+      "area": "resources",
+      "source": "#line 100 \"generated.y\"\nint n=__LINE__;\n",
+      "expected": "Run exact-limit and one-over refusals for location_records; preserve previous publication, exact original location, and cumulative work. No silent truncation or automatic policy widening.",
+      "setup": {
+        "dimension": "location_records",
+        "profiles": [
+          "exact fit",
+          "one short",
+          "explicit larger selection"
+        ],
+        "paths": [
+          "native Stage-3",
+          "native ABI-2",
+          "guest preprocessing",
+          "compiler service",
+          "retry/publication"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S047",
+      "area": "resources",
+      "source": "#line 100 \"generated.y\"\nint n=__LINE__;\n",
+      "expected": "Run exact-limit and one-over refusals for generated_bytes; preserve previous publication, exact original location, and cumulative work. No silent truncation or automatic policy widening.",
+      "setup": {
+        "dimension": "generated_bytes",
+        "profiles": [
+          "exact fit",
+          "one short",
+          "explicit larger selection"
+        ],
+        "paths": [
+          "native Stage-3",
+          "native ABI-2",
+          "guest preprocessing",
+          "compiler service",
+          "retry/publication"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S048",
+      "area": "resources",
+      "source": "#line 100 \"generated.y\"\nint n=__LINE__;\n",
+      "expected": "Run exact-limit and one-over refusals for schema_entries; preserve previous publication, exact original location, and cumulative work. No silent truncation or automatic policy widening.",
+      "setup": {
+        "dimension": "schema_entries",
+        "profiles": [
+          "exact fit",
+          "one short",
+          "explicit larger selection"
+        ],
+        "paths": [
+          "native Stage-3",
+          "native ABI-2",
+          "guest preprocessing",
+          "compiler service",
+          "retry/publication"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S049",
+      "area": "resources",
+      "source": "#line 100 \"generated.y\"\nint n=__LINE__;\n",
+      "expected": "Run exact-limit and one-over refusals for workspace_bytes; preserve previous publication, exact original location, and cumulative work. No silent truncation or automatic policy widening.",
+      "setup": {
+        "dimension": "workspace_bytes",
+        "profiles": [
+          "exact fit",
+          "one short",
+          "explicit larger selection"
+        ],
+        "paths": [
+          "native Stage-3",
+          "native ABI-2",
+          "guest preprocessing",
+          "compiler service",
+          "retry/publication"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S050",
+      "area": "resources",
+      "source": "#line 100 \"generated.y\"\nint n=__LINE__;\n",
+      "expected": "Run exact-limit and one-over refusals for work_steps; preserve previous publication, exact original location, and cumulative work. No silent truncation or automatic policy widening.",
+      "setup": {
+        "dimension": "work_steps",
+        "profiles": [
+          "exact fit",
+          "one short",
+          "explicit larger selection"
+        ],
+        "paths": [
+          "native Stage-3",
+          "native ABI-2",
+          "guest preprocessing",
+          "compiler service",
+          "retry/publication"
+        ]
+      }
+    },
+    {
+      "id": "TH141-S051",
+      "area": "resources",
+      "source": "#line 100 \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.y\"\nchar name[]=__FILE__;\n",
+      "expected": "Selected larger name/output/workspace policies admit the entire 5002-byte label; explicitly smaller name policy refuses before copy. This fixture size is not a production cap."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+// TH141: 31 positive witnesses. No axioms.
+import "anka110_target_types_core.kleis"
+
+// THSize canonical kind
+example "TH141 target_types 001" {
+    assert(th_alias(THSize)=TDULong)
+}
+
+// THSize exact public alias accepted
+example "TH141 target_types 002" {
+    assert(th_type_export(THSize,TDInteger(TDULong),cf_id(1),cf_id(1)))
+}
+
+// THDifference canonical kind
+example "TH141 target_types 003" {
+    assert(th_alias(THDifference)=TDLong)
+}
+
+// THDifference exact public alias accepted
+example "TH141 target_types 004" {
+    assert(th_type_export(THDifference,TDInteger(TDLong),cf_id(1),cf_id(1)))
+}
+
+// THSignedSize canonical kind
+example "TH141 target_types 005" {
+    assert(th_alias(THSignedSize)=TDLong)
+}
+
+// THSignedSize exact public alias accepted
+example "TH141 target_types 006" {
+    assert(th_type_export(THSignedSize,TDInteger(TDLong),cf_id(1),cf_id(1)))
+}
+
+// THOffset canonical kind
+example "TH141 target_types 007" {
+    assert(th_alias(THOffset)=TDLong)
+}
+
+// THOffset exact public alias accepted
+example "TH141 target_types 008" {
+    assert(th_type_export(THOffset,TDInteger(TDLong),cf_id(1),cf_id(1)))
+}
+
+// THInode canonical kind
+example "TH141 target_types 009" {
+    assert(th_alias(THInode)=TDULong)
+}
+
+// THInode exact public alias accepted
+example "TH141 target_types 010" {
+    assert(th_type_export(THInode,TDInteger(TDULong),cf_id(1),cf_id(1)))
+}
+
+// same width but wrong rank is incompatible
+example "TH141 target_types 011" {
+    assert(¬th_type_export(THOffset,TDInteger(TDInt),cf_id(1),cf_id(1)))
+}
+
+// signed size_t refused
+example "TH141 target_types 012" {
+    assert(¬th_type_export(THSize,TDInteger(TDLong),cf_id(1),cf_id(1)))
+}
+
+// pointer cannot stand in for offset
+example "TH141 target_types 013" {
+    assert(¬th_type_export(THOffset,TDPointer(TDInteger(TDChar)),cf_id(1),cf_id(1)))
+}
+
+// header ABI substitution refused
+example "TH141 target_types 014" {
+    assert(¬th_type_export(THSize,TDInteger(TDULong),cf_id(1),cf_id(2)))
+}
+
+// missing selected ABI refused
+example "TH141 target_types 015" {
+    assert(¬th_type_export(THSize,TDInteger(TDULong),cf_id(0),cf_id(0)))
+}
+
+// shared size_t agrees across headers
+example "TH141 target_types 016" {
+    assert(th_shared_alias(THSize,TDInteger(TDULong),TDInteger(TDULong)))
+}
+
+// same width conflicting alias refused
+example "TH141 target_types 017" {
+    assert(¬th_shared_alias(THSize,TDInteger(TDULong),TDInteger(TDUInt)))
+}
+
+// signed count boundary 0
+example "TH141 target_types 018" {
+    assert(th_signed_count(cf_u(0))=THCount(cf_u(0)))
+}
+
+// signed count boundary 1
+example "TH141 target_types 019" {
+    assert(th_signed_count(cf_u(1))=THCount(cf_u(1)))
+}
+
+// signed count boundary 2147483648
+example "TH141 target_types 020" {
+    assert(th_signed_count(cf_u(2147483648))=THCount(cf_u(2147483648)))
+}
+
+// signed count boundary 9223372036854775807
+example "TH141 target_types 021" {
+    assert(th_signed_count(cf_u(9223372036854775807))=THCount(cf_u(9223372036854775807)))
+}
+
+// signed count overflow 9223372036854775808
+example "TH141 target_types 022" {
+    assert(th_signed_count(cf_u(9223372036854775808))=THCountOverflow)
+}
+
+// signed count overflow 18446744073709551615
+example "TH141 target_types 023" {
+    assert(th_signed_count(cf_u(18446744073709551615))=THCountOverflow)
+}
+
+// all offset aliases remain 64-bit signed
+example "TH141 target_types 024" {
+    assert((∀ a : THAlias . (a=THOffset ∨ a=THSignedSize ∨ a=THDifference) → (td_width(th_alias(a))=cf_u(64) ∧ ¬td_unsigned(th_alias(a)))))
+}
+
+// unimplemented integer pointer round-trip not advertised
+example "TH141 target_types 025" {
+    assert(¬th_pointer_integer_export(cf_no(),cf_yes(),cf_yes()))
+}
+
+// selected profile forbids integer pointer round-trip
+example "TH141 target_types 026" {
+    assert(¬th_pointer_integer_export(cf_yes(),cf_yes(),cf_no()))
+}
+
+// int size comes from TC137
+example "TH141 target_types 027" {
+    assert(th_sizeof(THIntegerSize(TDInt))=cf_u(8))
+}
+
+// long size comes from TC137
+example "TH141 target_types 028" {
+    assert(th_sizeof(THIntegerSize(TDLong))=cf_u(8))
+}
+
+// short size comes from TC137
+example "TH141 target_types 029" {
+    assert(th_sizeof(THIntegerSize(TDShort))=cf_u(2))
+}
+
+// char size comes from TC137
+example "TH141 target_types 030" {
+    assert(th_sizeof(THIntegerSize(TDChar))=cf_u(1))
+}
+
+// protected pointer size is not host LP64
+example "TH141 target_types 031" {
+    assert(th_sizeof(THProtectedPointerSize)=cf_u(16))
+}

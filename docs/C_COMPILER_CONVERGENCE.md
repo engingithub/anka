@@ -1,5 +1,15 @@
 # Guest C compatibility and protected-library roadmap
 
+**TH141 implementation checkpoint, 2026-12-16:** [target headers/configuration and
+line control](TARGET_HEADERS_RUNTIME.md) implement the selected partial headers,
+protected errno accessor, truthful fact generation and bound PP136 source maps.
+Both native compiler paths and the 101-test native runner pass. The refreshed
+191-unit dependency audit advances the concrete blockers. The laptop build,
+37 focused tests, fixed point and ABI-2 continuation now pass; Stage-3 passed in
+the preceding run. [Acceptance by run](TARGET_HEADERS_ACCEPTANCE.md) records
+source identities and the 478.52-second continuation. Full ordinary regression
+passed on 2026-12-17: 2,468 passed, zero failed, 42 ignored in 2,714.86 seconds.
+
 **TC140 implementation checkpoint, 2026-12-15:** [globals/static storage and
 linkage](STATIC_STORAGE_RUNTIME.md) now extend both compilers, AOM, the guest
 linker and protected loaders. Native diagnostics pass, including declaration,

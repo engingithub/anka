@@ -1,0 +1,177 @@
+// TH141: 35 positive witnesses. No axioms.
+import "anka110_target_header_fixtures.kleis"
+
+// exact verified generated header admitted
+example "TH141 target_header_publication 001" {
+    assert(th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// unresolved required slot refused
+example "TH141 target_header_publication 002" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_no(),pp_yes(),pp_yes()))
+}
+
+// unverified generator refused
+example "TH141 target_header_publication 003" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_no(),pp_yes()))
+}
+
+// stale inputs refused
+example "TH141 target_header_publication 004" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_no()))
+}
+
+// partial or mutable header refused
+example "TH141 target_header_publication 005" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_no(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// partial or mutable header refused
+example "TH141 target_header_publication 006" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_no()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// upstream bytes change invalidates generated cache
+example "TH141 target_header_publication 007" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(99),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// Anka port revision change invalidates generated cache
+example "TH141 target_header_publication 008" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(1),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// template change invalidates generated cache
+example "TH141 target_header_publication 009" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(99),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// generator change invalidates generated cache
+example "TH141 target_header_publication 010" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(99),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// ABI change invalidates generated cache
+example "TH141 target_header_publication 011" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(99),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// features change invalidates generated cache
+example "TH141 target_header_publication 012" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(99),pp_id(6),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// dependencies change invalidates generated cache
+example "TH141 target_header_publication 013" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(99),pp_id(7),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// compiler change invalidates generated cache
+example "TH141 target_header_publication 014" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(99),pp_id(8),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// facts change invalidates generated cache
+example "TH141 target_header_publication 015" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(99),pp_id(9),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// bindings change invalidates generated cache
+example "TH141 target_header_publication 016" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(99),th_test_policy()),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// policy change invalidates generated cache
+example "TH141 target_header_publication 017" {
+    assert(¬th_generated_admit(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),THRecipe(pp_id(1),pp_u(0),pp_id(2),pp_id(3),pp_id(4),pp_id(5),pp_id(6),pp_id(7),pp_id(8),pp_id(9),THPolicy(th_test_base(),pp_u(101),pp_u(10),pp_u(1000),pp_u(20),pp_u(2000))),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// generated header uses ordinary authorized binding
+example "TH141 target_header_publication 018" {
+    assert(th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no()))
+}
+
+// foreign requester refuses generated header
+example "TH141 target_header_publication 019" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(9),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no()))
+}
+
+// delimiter swap refuses generated header
+example "TH141 target_header_publication 020" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(0),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no()))
+}
+
+// duplicate binding refuses generated header
+example "TH141 target_header_publication 021" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(2),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_no()))
+}
+
+// member bytes changed refuses generated header
+example "TH141 target_header_publication 022" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(99),pp_yes(),pp_yes(),pp_no()))
+}
+
+// mutable member refuses generated header
+example "TH141 target_header_publication 023" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_no(),pp_yes(),pp_no()))
+}
+
+// no authority refuses generated header
+example "TH141 target_header_publication 024" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_no(),pp_no()))
+}
+
+// ambient fallback refuses generated header
+example "TH141 target_header_publication 025" {
+    assert(¬th_generated_header(THGenerated(th_test_recipe(),pp_id(20),pp_yes(),pp_yes()),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),PPHeaderRequest(pp_id(1),pp_id(2),pp_u(1),pp_id(3),pp_u(4)),PPHeaderBinding(pp_id(1),pp_id(2),pp_u(1),pp_id(5),pp_id(3),pp_u(4)),pp_u(1),pp_id(5),pp_id(20),pp_yes(),pp_yes(),pp_yes()))
+}
+
+// text and map publish together
+example "TH141 target_header_publication 026" {
+    assert(th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()))
+}
+
+// partial preprocessing preserves previous publication
+example "TH141 target_header_publication 027" {
+    assert(th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_no(),pp_yes(),pp_yes(),pp_yes(),pp_yes())=th_test_old())
+}
+
+// unverified map preserves previous publication
+example "TH141 target_header_publication 028" {
+    assert(th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_no(),pp_yes(),pp_yes(),pp_yes())=th_test_old())
+}
+
+// policy mismatch preserves previous publication
+example "TH141 target_header_publication 029" {
+    assert(th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_no(),pp_yes(),pp_yes())=th_test_old())
+}
+
+// revoked input preserves previous publication
+example "TH141 target_header_publication 030" {
+    assert(th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),pp_no(),pp_yes())=th_test_old())
+}
+
+// resource exhaustion preserves previous publication
+example "TH141 target_header_publication 031" {
+    assert(th_mapped_publish(th_test_old(),th_test_candidate(),th_test_lineage(),th_test_recipe(),pp_yes(),pp_yes(),pp_yes(),pp_yes(),pp_no())=th_test_old())
+}
+
+// paired text and map admitted
+example "TH141 target_header_publication 032" {
+    assert(th_mapped_admit(THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()),pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe()))
+}
+
+// wrong source text refused
+example "TH141 target_header_publication 033" {
+    assert(¬th_mapped_admit(THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()),pp_id(99),pp_id(13),th_test_lineage(),th_test_recipe()))
+}
+
+// wrong location map refused
+example "TH141 target_header_publication 034" {
+    assert(¬th_mapped_admit(THMapped(pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe(),pp_yes()),pp_id(12),pp_id(99),th_test_lineage(),th_test_recipe()))
+}
+
+// diagnostic prefix never a compiler input
+example "TH141 target_header_publication 035" {
+    assert(¬th_mapped_admit(th_test_candidate(),pp_id(12),pp_id(13),th_test_lineage(),th_test_recipe()))
+}

@@ -1,0 +1,39 @@
+// TH141: immutable generated inputs and output/map pair publication.
+import "anka110_target_header_resources_core.kleis"
+import "anka110_preprocessing_headers_core.kleis"
+// Full identities denote exact compared inputs; no collision-freedom axiom.
+data THRecipe = THRecipe(upstream : BitVec(256), port_revision : BitVec64,
+    template : BitVec(256), generator : BitVec(256), abi : BitVec(256),
+    features : BitVec(256), dependencies : BitVec(256), compiler : BitVec(256),
+    facts : BitVec(256), bindings : BitVec(256), policy : THPolicy)
+define th_recipe_ok(r : THRecipe) : Bool = match r {
+    THRecipe(u,v,t,g,a,f,d,c,e,b,p) => u≠pp_id(0) ∧ t≠pp_id(0) ∧ g≠pp_id(0) ∧
+        a≠pp_id(0) ∧ f≠pp_id(0) ∧ d≠pp_id(0) ∧ c≠pp_id(0) ∧ e≠pp_id(0) ∧
+        b≠pp_id(0) ∧ th_policy_ok(p) }
+data THGenerated = THGenerated(recipe : THRecipe, bytes : BitVec(256),
+    complete : Bool, immutable : Bool)
+define th_generated_admit(g : THGenerated, selected : THRecipe,
+    slots_resolved : Bool, generation_verified : Bool, current : Bool) : Bool =
+    match g { THGenerated(r,b,c,i) => th_recipe_ok(r) ∧ r=selected ∧ b≠pp_id(0) ∧ c ∧ i ∧
+        slots_resolved ∧ generation_verified ∧ current }
+// Generated filenames are subject to EXACTLY the same PP136 authorization.
+define th_generated_header(g : THGenerated, selected : THRecipe,
+    slots_resolved : Bool, generation_verified : Bool, current : Bool,
+    request : PPHeaderRequest, binding : PPHeaderBinding, matches : BitVec64,
+    member : BitVec(256), member_bytes : BitVec(256), readonly : Bool, authority : Bool, ambient : Bool) : Bool =
+    th_generated_admit(g,selected,slots_resolved,generation_verified,current) ∧
+    (match g { THGenerated(r,b,c,i) => b=member_bytes }) ∧
+    pp_header_resolve(request,binding,matches,member,readonly,authority,ambient)
+// A sealed map is tied to this exact effective source AND immutable PP lineage.
+data THMapped = THMapped(text : BitVec(256), map : BitVec(256), lineage : PPLineage,
+    recipe : THRecipe, committed : Bool)
+define th_mapped_publish(old : THMapped, candidate : THMapped,
+    selected_lineage : PPLineage, selected_recipe : THRecipe,
+    complete : Bool, map_verified : Bool, policies_match : Bool,
+    authorized_current : Bool, budgets_ok : Bool) : THMapped = match candidate {
+    THMapped(t,m,l,r,c) => if ¬c ∧ t≠pp_id(0) ∧ m≠pp_id(0) ∧ l=selected_lineage ∧
+        r=selected_recipe ∧ th_recipe_ok(r) ∧ complete ∧ map_verified ∧ policies_match ∧ authorized_current ∧ budgets_ok
+        then THMapped(t,m,l,r,pp_yes()) else old }
+define th_mapped_admit(product : THMapped, text : BitVec(256), map : BitVec(256),
+    lineage : PPLineage, recipe : THRecipe) : Bool = match product {
+    THMapped(t,m,l,r,c) => c ∧ t=text ∧ m=map ∧ l=lineage ∧ r=recipe }

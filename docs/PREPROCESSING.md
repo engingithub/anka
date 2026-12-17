@@ -1,5 +1,11 @@
 # PP136 — preprocessing contracts for nano
 
+**TH141 implementation follow-up, 2026-12-16:** [line control](TARGET_HEADERS_RUNTIME.md)
+adds `#line`, `__LINE__`/`__FILE__`, physical/logical token maps and selected map/name
+budgets. Current manifest version 141 and `TH141B1` bundle identity replace the
+previous transport. Native checks pass; the updated guest path awaits laptop
+acceptance. The historical PP136 results below retain their original scope.
+
 **2026-12-13: accepted formal contracts; implementation supplied.** The guest C
 engine and immutable transport implement this selected profile. The original
 142 native checks and the added fixture check pass. The reported library
@@ -189,7 +195,7 @@ publication. Diagnostic prefixes must not enter either compiler profile.
 Predefined target/configuration macros must be explicit and deterministic.
 Do not define host OS macros, fabricate feature-availability probes, or manufacture
 `config.h` to conceal missing target dependencies. Context-sensitive predefined
-names, `#line`, `_Pragma`/pragmas, trigraphs, digraph spelling, implementation
+names, `_Pragma`/pragmas, trigraphs, digraph spelling, implementation
 extensions and complete generated gnulib headers are not earned by these proofs.
 Active unsupported constructs need explicit diagnostics; needed nano dependencies
 must remain visible in the baseline rather than being removed from the target.

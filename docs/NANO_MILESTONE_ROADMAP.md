@@ -1,6 +1,20 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current step: regex dependencies pinned and measured, 2026-12-16
+## Current step: TH141 accepted, ready for commit/PR, 2026-12-17
+
+[Target headers and line control](TARGET_HEADERS_RUNTIME.md) are implemented.
+All 101 native checks pass. The [refreshed dependency audit](TARGET_HEADERS_REGEX_RESULTS.md)
+now reaches `<limits.h>` in regex/gettext `plural.c` and `<signal.h>` in all sixteen
+nano units. [Laptop acceptance](TARGET_HEADERS_ACCEPTANCE.md) now passes
+the Rust build, 37 focused tests, exact fixed point and ABI-2 continuation in
+478.52 seconds. Stage-3 passed in the earlier run. Full ordinary regression now
+passes: **2,468 passed, zero failed, 42 ignored in 2,714.86 seconds**. Merge is
+not yet recorded. [Timing evidence](TARGET_HEADERS_REGRESSION_TIMING.md) identifies
+repeated fixed-point setup and preprocessing as the next performance investigation.
+Complete generated package headers and the remaining target/runtime/C
+requirements remain open; the library build is not yet accepted.
+
+## Regex dependencies pinned and measured, 2026-12-16
 
 Validated producer reuse is accepted and developer-confirmed merged; its
 [measured TC140 run](PRODUCER_REUSE_ACCEPTANCE.md) preserves fresh-instance
@@ -18,9 +32,10 @@ pointer and allocation requirements. These are measured diagnostics, not guest
 library acceptance. Generated configuration and the exact active portability
 closure remain open; full UTF-8/NLS/editor intent is retained.
 
-Next: complete real target headers/configuration and scope the remaining C/call
-contracts from this evidence, then protected realloc and Unicode/locale/NLS
-services. Preserve the existing directory/file adapters and the separate backend
+That baseline motivated TH141. Its implementation and refreshed audit above
+supersede those first blockers. After guest acceptance, select the next missing
+target headers/generated package configuration and remaining C/call contracts
+from the new evidence, followed by protected realloc and Unicode/locale/NLS services. Preserve the existing directory/file adapters and the separate backend
 mutation gaps. The historical checkpoints below retain their original results.
 
 ## TC140 acceptance checkpoint, 2026-12-16

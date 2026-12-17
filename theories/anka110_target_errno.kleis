@@ -1,0 +1,162 @@
+// TH141: 32 positive witnesses. No axioms.
+import "anka110_target_errno_core.kleis"
+
+// new execution context starts with zero errno
+example "TH141 target_errno 001" {
+    assert(th_errno_initial(THContext(cf_id(1),cf_u(2),cf_u(3)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(0),cf_yes()))
+}
+
+// current context can access cell
+example "TH141 target_errno 002" {
+    assert(th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes()))
+}
+
+// foreign application cannot access errno
+example "TH141 target_errno 003" {
+    assert(¬th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(4),cf_u(2),cf_u(3)),cf_yes()))
+}
+
+// foreign application cannot update errno
+example "TH141 target_errno 004" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(4),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// other thread cannot access errno
+example "TH141 target_errno 005" {
+    assert(¬th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(4),cf_u(3)),cf_yes()))
+}
+
+// other thread cannot update errno
+example "TH141 target_errno 006" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(4),cf_u(3)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// recycled task epoch cannot access errno
+example "TH141 target_errno 007" {
+    assert(¬th_errno_access(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(4)),cf_yes()))
+}
+
+// recycled task epoch cannot update errno
+example "TH141 target_errno 008" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(4)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// missing authority preserves errno
+example "TH141 target_errno 009" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_no(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// caller can store int bits 0
+example "TH141 target_errno 010" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THCallerStore(cf_u(0)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(0),cf_yes()))
+}
+
+// caller can store int bits 1
+example "TH141 target_errno 011" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THCallerStore(cf_u(1)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(1),cf_yes()))
+}
+
+// caller can store int bits 18446744073709551615
+example "TH141 target_errno 012" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THCallerStore(cf_u(18446744073709551615)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(18446744073709551615),cf_yes()))
+}
+
+// failure reports positive errno
+example "TH141 target_errno 013" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(5)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(5),cf_yes()))
+}
+
+// library cannot clear errno
+example "TH141 target_errno 014" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(0)))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// library cannot report negative errno
+example "TH141 target_errno 015" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_max()))=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// success or EOF preserve when contract says preserve
+example "TH141 target_errno 016" {
+    assert(th_errno_apply(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THPreserve)=THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes()))
+}
+
+// retirement prevents all access
+example "TH141 target_errno 017" {
+    assert((∀ s : THErrno . ∀ c : THContext . ¬th_errno_access(th_errno_retire(s),c,cf_yes())))
+}
+
+// late completion cannot revive retired context
+example "TH141 target_errno 018" {
+    assert(th_errno_apply(th_errno_retire(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())),THContext(cf_id(1),cf_u(2),cf_u(3)),cf_yes(),THReport(cf_u(5)))=th_errno_retire(THErrno(THContext(cf_id(1),cf_u(2),cf_u(3)),cf_u(9),cf_yes())))
+}
+
+// invalid context epoch denied
+example "TH141 target_errno 019" {
+    assert(¬th_errno_access(th_errno_initial(THContext(cf_id(1),cf_u(0),cf_u(0))),THContext(cf_id(1),cf_u(0),cf_u(0)),cf_yes()))
+}
+
+// minimum error numbers are positive int
+example "TH141 target_errno 020" {
+    assert((∀ e : THErrorName . bvsgt(th_error_number(e),cf_u(0)) ∧ td_value(TDInt,th_error_number(e))))
+}
+
+// minimum error namespace is injective
+example "TH141 target_errno 021" {
+    assert((∀ a : THErrorName . ∀ b : THErrorName . th_error_number(a)=th_error_number(b) → a=b))
+}
+
+// pin THEDOM
+example "TH141 target_errno 022" {
+    assert(th_error_number(THEDOM)=cf_u(1))
+}
+
+// pin THEILSEQ
+example "TH141 target_errno 023" {
+    assert(th_error_number(THEILSEQ)=cf_u(2))
+}
+
+// pin THERANGE
+example "TH141 target_errno 024" {
+    assert(th_error_number(THERANGE)=cf_u(3))
+}
+
+// pin THEINVAL
+example "TH141 target_errno 025" {
+    assert(th_error_number(THEINVAL)=cf_u(4))
+}
+
+// pin THENOMEM
+example "TH141 target_errno 026" {
+    assert(th_error_number(THENOMEM)=cf_u(5))
+}
+
+// pin THE2BIG
+example "TH141 target_errno 027" {
+    assert(th_error_number(THE2BIG)=cf_u(6))
+}
+
+// modifiable protected int lvalue admitted
+example "TH141 target_errno 028" {
+    assert(th_errno_lvalue(TDInt,cf_yes(),cf_yes(),cf_yes()))
+}
+
+// wrong errno kind refused
+example "TH141 target_errno 029" {
+    assert(¬th_errno_lvalue(TDLong,cf_yes(),cf_yes(),cf_yes()))
+}
+
+// wrong errno modifiable refused
+example "TH141 target_errno 030" {
+    assert(¬th_errno_lvalue(TDInt,cf_no(),cf_yes(),cf_yes()))
+}
+
+// wrong errno protected refused
+example "TH141 target_errno 031" {
+    assert(¬th_errno_lvalue(TDInt,cf_yes(),cf_no(),cf_yes()))
+}
+
+// wrong errno current refused
+example "TH141 target_errno 032" {
+    assert(¬th_errno_lvalue(TDInt,cf_yes(),cf_yes(),cf_no()))
+}

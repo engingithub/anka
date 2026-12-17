@@ -52,6 +52,9 @@ wrong_tiny_mode
             self.assertIn(('definitions.h', 60, 'config.h', '@anka/config.h'), bindings)
             self.assertNotIn(('main.c', 60, 'config.h', '@anka/config.h'), bindings)
             self.assertNotIn(('definitions.h', 34, 'config.h', '@anka/config.h'), bindings)
+            receipt=json.loads(members['@anka/config-receipt.json'])
+            self.assertEqual(receipt['generation']['bindings'],[list(e) for e in bindings])
+            self.assertFalse(any(e[3]=='@anka/config-receipt.json' for e in bindings))
             r = self.engine.run(source.read_bytes(), members.items(), root=source.name,
                                 bindings=bindings, predefines=predefines)
             self.assertEqual(r.status, 0)
@@ -69,11 +72,12 @@ wrong_tiny_mode
             self.assertEqual(r.offset, members['definitions.h'].index(b'<config.h>'))
 
     def test_unknown_config_slots_stay_unresolved(self):
-        decisions = configuration_slots('#undef ENABLE_UTF8\n#undef HAVE_STRING_H\n#undef SIZEOF_LONG\n', self.profile)
+        decisions = configuration_slots('#undef ENABLE_UTF8\n#undef HAVE_STRING_H\n#undef SIZEOF_WCHAR_T\n', self.profile)
         self.assertIn('requested', decisions['ENABLE_UTF8'])
         self.assertIn('header exists', decisions['HAVE_STRING_H'])
-        self.assertIn('unresolved', decisions['SIZEOF_LONG'])
-        self.assertNotIn(b'#define SIZEOF_LONG', header(self.profile))
+        self.assertIn('unresolved', decisions['SIZEOF_WCHAR_T'])
+        self.assertNotIn(b'#define SIZEOF_WCHAR_T', header(self.profile))
+        self.assertIn(b'#define SIZEOF_LONG 8', header(self.profile))
 
     def test_changed_scope_or_unverified_header_is_rejected(self):
         for group, name, value in [('feature_defines', 'ENABLE_UTF8', '0'),

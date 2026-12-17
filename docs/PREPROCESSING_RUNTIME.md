@@ -1,5 +1,11 @@
 # PP136 preprocessing implementation
 
+**TH141 transport update:** [line control and retained source maps](TARGET_HEADERS_RUNTIME.md)
+are now implemented and pass native checks. The current manifest is version 141,
+result size 96 bytes and canonical bundle `TH141B1` with 21 policy fields. New
+map/name buffers and retained copies are charged. Rust/guest acceptance for this
+update remains pending; older accepted results below describe PP136.
+
 2026-12-13: implementation supplied; native validation and the remaining P107
 guest regression passed. The accepted Kleis contracts remain 235 positive
 witnesses and 235 explicitly disproved hostile witnesses. Dedicated PP136
@@ -185,7 +191,7 @@ redefinition/undefinition. `SourceBundle::new` materializes the established quot
 exact-member-name interface for every requester; it grants no angle headers.
 Large/restricted bundles should supply explicit bindings rather than an all-pairs
 list. Duplicate binding keys are rejected. Canonical publication bytes now include
-all 19 policy fields, bindings and the predefines selection (`PP136B1`). Stage-3
+all 21 policy fields, bindings and the predefines selection (`TH141B1`). Stage-3
 receipts retain the complete immutable bundle; ordinary ABI-2 publication seals
 its canonical bytes.
 
@@ -212,6 +218,8 @@ also required. There is no truncation or implicit host repair.
 | 14 / 15 / 16 | Workspace / semantic work / token spelling exhausted |
 | 17 / 18 / 19 / 20 | Macro count / parameters / conditionals / expansion depth |
 | 22 | Active `#error` |
+| 24 | TH141 malformed active `#line` |
+| 25 / 26 / 27 | Location-record budget / logical-name budget / location overflow |
 
 The result records first-error member and physical byte offset, output length,
 semantic work and arena peak. Partial output is diagnostic only. The existing
@@ -219,7 +227,7 @@ execution watchdog records phase, process state and PC, with configurable silenc
 startup and phase deadlines. A timeout is not itself evidence of an infinite loop.
 
 This selected profile does not claim complete ISO preprocessing. Dynamic standard
-predefines (`__LINE__`, `__FILE__`, dates/times), `#line`, pragmas, trigraphs,
+date/time predefines, pragmas, trigraphs,
 digraphs, UCN identifiers, GNU variadic extensions and C23 `__VA_OPT__` are not
 implemented. Selected predefined names must be supplied explicitly. Controlling
 character constants use the selected ASCII escape profile; ordinary UTF-8 string

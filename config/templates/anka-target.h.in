@@ -1,0 +1,11 @@
+/* Generated Anka target facts. Availability of a header is not a libc runtime claim. */
+#ifndef ANKA_TARGET_FACTS_H
+#define ANKA_TARGET_FACTS_H 1
+@HAVE_ERRNO_H@
+@HAVE_STDDEF_H@
+@HAVE_SYS_TYPES_H@
+@SIZEOF_INT@
+@SIZEOF_LONG@
+@SIZEOF_VOID_P@
+@_GL_GNUC_PREREQ@
+#endif

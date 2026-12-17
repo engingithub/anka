@@ -4,14 +4,14 @@
 
 ## Current target audit, 2026-12-16
 
-TC140 global/static storage and linkage is accepted and developer-confirmed
-merged. The [regex dependency baseline](REGEX_DEPENDENCIES.md) pins nano's actual
-bundled implementation, gettext 1.0 and libiconv 1.19.1. It attempts 175
-library/support candidates plus all sixteen editor units through native PP136
-and AnkaCC diagnostics. Authorizing the actual `regex.h` advances each editor
-unit to `sys/types.h`; regex itself stops at `errno.h`. Production-profile header
-availability remains unchanged. Bitfields, unions, cleanup jumps, five-argument
-calls, protected callbacks and realloc are concrete remaining work.
+TC140 and producer reuse are merged. [TH141 implementation](TARGET_HEADERS_RUNTIME.md)
+now supplies the initial target headers, protected errno accessor, generated
+facts and `#line` source maps. All 101 native checks pass; Rust and protected
+guest acceptance remain pending. The [fresh pinned dependency audit](TARGET_HEADERS_REGEX_RESULTS.md)
+advances regex/gettext `plural.c` to `<limits.h>` and all sixteen editor units to
+`<signal.h>`. Complete package-generated headers, Unicode/locale/NLS services,
+bitfields, unions, cleanup jumps, five-argument calls, protected callbacks and
+realloc remain concrete work. Upstream versions and full editor intent are unchanged.
 
 The preceding TC139 checkpoint is retained below:
 

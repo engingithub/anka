@@ -1,0 +1,12 @@
+#ifndef ANKA_ERRNO_H
+#define ANKA_ERRNO_H 1
+/* Anka error namespace v1. These are not host errno or backend wire statuses. */
+#define EDOM 1
+#define EILSEQ 2
+#define ERANGE 3
+#define EINVAL 4
+#define ENOMEM 5
+#define E2BIG 6
+int *__anka_errno_location(void);
+#define errno (*__anka_errno_location())
+#endif

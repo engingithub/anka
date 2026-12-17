@@ -21,7 +21,9 @@ def load_profile(path):
     allowed = {'HAVE_STDLIB_H': 'userspace/include/stdlib.h',
                'HAVE_STRING_H': 'userspace/include/string.h',
                'HAVE_STRINGS_H': 'userspace/include/strings.h',
-               'HAVE_DIRENT_H': 'userspace/include/dirent.h'}
+               'HAVE_DIRENT_H': 'userspace/include/dirent.h',
+               'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_STDDEF_H':'userspace/include/stddef.h',
+               'HAVE_SYS_TYPES_H':'userspace/include/sys/types.h'}
     if p['available_header_defines'] != allowed:
         raise ValueError('available headers changed; inspect the new implementation first')
     for file in allowed.values():
@@ -54,7 +56,9 @@ def header(profile):
     for name in sorted(profile['available_header_defines']):
         lines.append('#define ' + name + ' 1')
     lines += ['#endif', '']
-    return '\n'.join(lines).encode()
+    from anka_target_headers import generate
+    facts,_=generate()
+    return facts+'\n'.join(lines).encode()
 
 
 def bundle(source, profile):
@@ -65,7 +69,7 @@ def bundle(source, profile):
     # The pinned release tarball's non-git revision rule produces an empty file.
     members['revision.h'] = b''
     for file in profile['available_header_defines'].values():
-        members['@anka/' + Path(file).name] = (ROOT / file).read_bytes()
+        members['@anka/' + Path(file).relative_to('userspace/include').as_posix()] = (ROOT / file).read_bytes()
     bindings = []
     for requester, data in {root: source.read_bytes(), **members}.items():
         for opening, name in re.findall(rb'^\s*#\s*include\s*([<"])([^>"\r\n]+)[>"]', data, re.M):
@@ -74,7 +78,10 @@ def bundle(source, profile):
             if target in members:
                 bindings.append((requester, opening[0], name, target))
     predefines = ''.join('#define ' + n + ' ' + v + '\n' for n, v in sorted(profile['predefines'].items())).encode()
-    return members, sorted(set(bindings)), predefines
+    bindings=sorted(set(bindings))
+    from anka_target_headers import diagnostic_bundle_receipt
+    members['@anka/config-receipt.json']=diagnostic_bundle_receipt(members['@anka/config.h'],bindings)
+    return members, bindings, predefines
 
 
 def configuration_slots(template, profile):
@@ -90,5 +97,9 @@ def configuration_slots(template, profile):
         groups[name] = 'header absent in current userspace/include'
     for name in profile['feature_undefines']:
         groups[name] = 'disabled by agreed build selection'
+    from anka_target_headers import reviewed_profile
+    for slot in reviewed_profile()['slots']:
+        if slot['kind'] in ('abi','compiler'):
+            groups[slot['name']]='reviewed Anka target '+slot['kind']+' fact'
     names = sorted(set(re.findall(r'^#undef\s+(\w+)', template, re.M)))
     return {name: groups.get(name, 'unresolved target/gnulib configure decision') for name in names}

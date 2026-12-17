@@ -1,5 +1,11 @@
 # Third-party libraries and Anka ports
 
+**TH141 generation implementation, 2026-12-16:** [target configuration](TARGET_HEADERS_RUNTIME.md)
+now renders reviewed Anka facts with exact dependency/port/provider identities,
+required-slot checks and explicit diagnostic mode. Unknown upstream template
+slots remain errors. The refreshed native audit preserves all upstream pins;
+complete package configurations and guest library builds remain blocked.
+
 Decision recorded **2026-12-15**, after the developer confirmed TC139 merged.
 This is the dependency-management plan for the [nano milestone](NANO_MILESTONE_ROADMAP.md).
 The initial decision established the policy. The **2026-12-16

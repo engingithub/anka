@@ -1,0 +1,28 @@
+// TH141: selected target header ABI. Definitions only; not installed headers.
+import "anka110_types_core.kleis"
+data THAlias = THSize | THDifference | THSignedSize | THOffset | THInode
+define th_alias(a : THAlias) : TDIntKind = match a {
+    THSize => td_size_type() | THDifference => td_difference_type() |
+    THSignedSize => TDLong | THOffset => TDLong | THInode => TDULong
+}
+// These are canonical aliases, including rank, not width-only compatibility.
+define th_type_export(a : THAlias, actual : TDType, selected : BitVec(256),
+    header : BitVec(256)) : Bool = selected≠cf_id(0) ∧ selected=header ∧
+    actual=TDInteger(th_alias(a))
+// Cross-header/cross-module declarations must name the same canonical type.
+define th_shared_alias(a : THAlias, left : TDType, right : TDType) : Bool =
+    left=TDInteger(th_alias(a)) ∧ right=left
+// Generated ABI sizes come from the target profile, never host sizeof.
+data THSizeQuery = THIntegerSize(kind : TDIntKind) | THProtectedPointerSize
+define th_sizeof(q : THSizeQuery) : BitVec64 = match q {
+    THIntegerSize(k) => td_bytes(k) | THProtectedPointerSize => cf_u(16)
+}
+// Checked unsigned backend length -> signed off_t/ssize_t, no silent wrap.
+data THCount = THCount(value : BitVec64) | THCountOverflow
+define th_signed_count(n : BitVec64) : THCount =
+    if bvule(n,cf_u(9223372036854775807)) then THCount(n) else THCountOverflow
+// An integer value is never a replacement for a protected pointer carrier.
+// intptr_t/uintptr_t are omitted in this profile, not aliased to 64-bit long.
+define th_pointer_integer_export(roundtrip_implemented : Bool,
+    roundtrip_verified : Bool, selected_profile_allows : Bool) : Bool =
+    roundtrip_implemented ∧ roundtrip_verified ∧ selected_profile_allows

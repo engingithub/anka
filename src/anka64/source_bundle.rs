@@ -48,13 +48,15 @@ const MAN_RESULT_VADDR: usize = 64;
 const MAN_PREFIX_SIZE: usize = 256;
 const MEMBER_DESCRIPTOR_SIZE: usize = 32;
 const BINDING_DESCRIPTOR_SIZE: usize = 40;
-const RESULT_SIZE: u64 = 64;
+const RESULT_SIZE: u64 = 96;
 const RESULT_STATUS: u64 = 0;
 const RESULT_OUTPUT_LEN: u64 = 8;
 mod policy;
 #[cfg(test)]
 mod pp136_tests;
 pub use policy::PreprocessingPolicy;
+mod locations;
+pub use locations::{SourceMap, SourceLocation};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SourceBundleMember {
@@ -168,7 +170,7 @@ impl SourceBundle {
         // Construction and consuming builders validate all private fields.
         // This immutable size query must not allocate before quota admission.
         let overflow=||SourceBundleError::Policy("canonical bundle size overflow".into());
-        let mut size=8usize+19*8+24;
+        let mut size=8usize+21*8+24;
         for s in [self.root_name.as_bytes(),self.predefines().unwrap_or("").as_bytes()] {
             size=size.checked_add(8).and_then(|n|n.checked_add(s.len())).ok_or_else(overflow)?;
         }
@@ -188,10 +190,10 @@ impl SourceBundle {
         if out.capacity()>size {return Err(SourceBundleError::Policy("canonical capacity exceeds reservation".into()));}
         fn word(out:&mut Vec<u8>,n:u64){out.extend_from_slice(&n.to_le_bytes());}
         fn field(out:&mut Vec<u8>,b:&[u8]){word(out,b.len() as u64);out.extend_from_slice(b);}
-        out.extend_from_slice(b"PP136B1\0");
+        out.extend_from_slice(b"TH141B1\0");
         for n in self.policy.words(){word(&mut out,n);}
         field(&mut out,self.root_name.as_bytes());field(&mut out,self.predefines().unwrap_or("").as_bytes());
-        word(&mut out,self.len() as u64);word(&mut out,self.bindings.len() as u64);word(&mut out,136);
+        word(&mut out,self.len() as u64);word(&mut out,self.bindings.len() as u64);word(&mut out,141);
         for m in self.members(){field(&mut out,m.logical_name.as_bytes());field(&mut out,&m.bytes);}
         for b in &self.bindings {field(&mut out,b.requester.as_bytes());word(&mut out,b.delimiter as u64);
             field(&mut out,b.spelling.as_bytes());field(&mut out,b.target.as_bytes());}
@@ -282,6 +284,7 @@ fn validate_logical_name(name: &str) -> Result<(), SourceBundleError> {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PreprocessedSource {
     pub bytes: Vec<u8>,
+    pub source_map: SourceMap,
     /// Ordinary userspace closure witness: only ankapp runs; it cannot spawn
     /// or execute the source it produces.
     pub process_slots_observed: usize,
@@ -385,7 +388,7 @@ fn machine_geometry(image_len:u64,bundle:&SourceBundle,capacity:u64)->Result<(u6
     if capacity==0 || capacity>p.output_bytes {return Err(AnkaPreprocessError::StoragePolicy);}
     let page=|n:u64|n.checked_add(4095).map(|n|n&!4095).ok_or(AnkaPreprocessError::SizeOverflow);
     let mut pool=0u64;
-    for n in [image_len,word_backing_len(manifest_semantic_len(bundle)?)?,capacity,p.workspace_bytes,RESULT_SIZE]
+    for n in [image_len,word_backing_len(manifest_semantic_len(bundle)?)?,capacity,p.workspace_bytes,p.location_records*64,p.logical_name_bytes,RESULT_SIZE]
         .into_iter().chain(bundle.members().map(|m|m.bytes.len().max(1) as u64)) {
         pool=pool.checked_add(page(n)?).ok_or(AnkaPreprocessError::SizeOverflow)?;
     }
@@ -459,6 +462,8 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
         .map_err(AnkaPreprocessError::VirtualLayout)?;
     let workspace_map = vlb.reserve(policy.workspace_bytes)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
+    let locations_map=vlb.reserve(policy.location_records*64).map_err(AnkaPreprocessError::VirtualLayout)?;
+    let names_map=vlb.reserve(word_backing_len(policy.logical_name_bytes as usize)?).map_err(AnkaPreprocessError::VirtualLayout)?;
     let result_map = vlb.reserve(RESULT_SIZE)
         .map_err(AnkaPreprocessError::VirtualLayout)?;
     let stack_map = vlb.reserve(policy.stack_bytes)
@@ -482,9 +487,10 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     put_u64(&mut manifest, MAN_WORKSPACE_VADDR, workspace_map.base);
     put_u64(&mut manifest, MAN_WORKSPACE_CAPACITY, policy.workspace_bytes);
     put_u64(&mut manifest, MAN_RESULT_VADDR, result_map.base);
-    for (at,n) in [(72,136),(80,policy.source_bytes),(88,policy.token_bytes),(96,policy.macro_count),
+    for (at,n) in [(72,141),(80,policy.source_bytes),(88,policy.token_bytes),(96,policy.macro_count),
         (104,policy.parameter_count),(112,policy.include_depth),(120,policy.conditional_depth),
-        (128,policy.expansion_depth),(136,*semantic_remaining),(168,policy.name_bytes),(176,policy.member_count)] {
+        (128,policy.expansion_depth),(136,*semantic_remaining),(168,policy.name_bytes),(176,policy.member_count),
+        (184,policy.logical_name_bytes),(192,policy.location_records),(200,locations_map.base),(208,names_map.base)] {
         put_u64(&mut manifest,at,n);
     }
     let member_index:BTreeMap<&str,u64>=bundle.members().enumerate()
@@ -529,6 +535,8 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     let manifest_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-manifest", manifest_size)?;
     let output_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-output", output_backing)?;
     let workspace_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-workspace", policy.workspace_bytes)?;
+    let locations_obj=allocate_placed(&mut fabric,&mut placement,"ankapp-locations",policy.location_records*64)?;
+    let names_obj=allocate_placed(&mut fabric,&mut placement,"ankapp-names",word_backing_len(policy.logical_name_bytes as usize)?)?;
     let result_obj = allocate_placed(&mut fabric, &mut placement, "ankapp-result", RESULT_SIZE)?;
     let mut member_objects = Vec::with_capacity(bundle.len());
     for (index, backing) in member_backing.iter().copied().enumerate() {
@@ -549,6 +557,7 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
         .chain(std::iter::once(manifest_obj))
         .chain(std::iter::once(output_obj))
         .chain(std::iter::once(workspace_obj))
+        .chain([locations_obj,names_obj])
         .chain(std::iter::once(result_obj))
         .chain(member_objects.iter().copied())
     {
@@ -566,6 +575,8 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     initialize_exact(&mut fabric, output_obj, &[])?;
     initialize_exact(&mut fabric, workspace_obj, &[])?;
     initialize_exact(&mut fabric, result_obj, &[])?;
+    initialize_exact(&mut fabric, locations_obj, &[])?;
+    initialize_exact(&mut fabric, names_obj, &[])?;
     for ((object, member), _backing) in member_objects.iter().copied()
         .zip(bundle.members())
         .zip(member_backing.iter())
@@ -580,6 +591,8 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
         .expect("placed output remains PM-owned").base;
     let result_phys = placement.allocated_extent(result_obj)
         .expect("placed result remains PM-owned").base;
+    let locations_phys=placement.allocated_extent(locations_obj).unwrap().base;
+    let names_phys=placement.allocated_extent(names_obj).unwrap().base;
     let member_phys: Vec<u64> = member_objects.iter().map(|object| {
         placement.allocated_extent(*object).expect("placed source remains PM-owned").base
     }).collect();
@@ -588,12 +601,16 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
         BootGrant { obj: manifest_obj, offset: 0, size: manifest_size, perms: Permissions::READ },
         BootGrant { obj: output_obj, offset: 0, size: output_backing, perms: Permissions::RW },
         BootGrant { obj: workspace_obj, offset: 0, size: policy.workspace_bytes, perms: Permissions::RW },
+        BootGrant { obj: locations_obj, offset:0, size:policy.location_records*64, perms:Permissions::RW },
+        BootGrant { obj: names_obj, offset:0, size:word_backing_len(policy.logical_name_bytes as usize)?, perms:Permissions::RW },
         BootGrant { obj: result_obj, offset: 0, size: RESULT_SIZE, perms: Permissions::RW },
     ];
     let mut maps = vec![
         BootMap { vaddr: ANKAPP_MANIFEST_VADDR, size: manifest_size, obj: manifest_obj, obj_offset: 0 },
         BootMap { vaddr: output_map.base, size: output_backing, obj: output_obj, obj_offset: 0 },
         BootMap { vaddr: workspace_map.base, size: policy.workspace_bytes, obj: workspace_obj, obj_offset: 0 },
+        BootMap { vaddr: locations_map.base,size:policy.location_records*64,obj:locations_obj,obj_offset:0 },
+        BootMap { vaddr: names_map.base,size:word_backing_len(policy.logical_name_bytes as usize)?,obj:names_obj,obj_offset:0 },
         BootMap { vaddr: result_map.base, size: RESULT_SIZE, obj: result_obj, obj_offset: 0 },
     ];
     for (((object, map), backing), _member) in member_objects.iter()
@@ -669,7 +686,7 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
     let ordinary=matches!(init.result,Some(super::os::ProcessResult::Exited(_)));
     if !ordinary {return Err(AnkaPreprocessError::PreprocessorDidNotExit);}
 
-    for object in [output_obj, workspace_obj, result_obj] {
+    for object in [output_obj, workspace_obj, result_obj, locations_obj, names_obj] {
         if kernel.fabric.objects.get(&object).map(|o| o.state) != Some(ObjectState::Active) {
             return Err(AnkaPreprocessError::TransportObjectStateChanged);
         }
@@ -714,15 +731,31 @@ fn run_ankapp_attempt_profile(preprocessor_image:&[u8],bundle:&SourceBundle,capa
             read_u64_physical(&kernel.fabric,result_phys,16) as i64,
             read_u64_physical(&kernel.fabric,result_phys,24),read_u64_physical(&kernel.fabric,result_phys,32),
             read_u64_physical(&kernel.fabric,result_phys,40));
+        #[cfg(test)] {
+            let line=read_u64_physical(&kernel.fabric,result_phys,72);
+            let at=read_u64_physical(&kernel.fabric,result_phys,80);
+            let len=read_u64_physical(&kernel.fabric,result_phys,88);
+            if line>0 && at<=policy.logical_name_bytes && len<=policy.logical_name_bytes-at {
+                eprintln!("TH141 diagnostic: presumed_name={:?} presumed_line={line}; physical member/offset above remain authoritative",
+                    String::from_utf8_lossy(kernel.fabric.read_physical(names_phys+at,len)));
+            }
+        }
         // Only an ordinary matching capacity exit with full output and verified
         // immutable transport can authorize growth. No fault/syntax retry.
         *retryable=growth::capacity_reply(ordinary,exit_code,status,output_len,capacity);
         return Err(AnkaPreprocessError::PreprocessorRejected(
             if status!=0 {status} else {exit_code}));
     }
+    let count=read_u64_physical(&kernel.fabric,result_phys,48);
+    let names_len=read_u64_physical(&kernel.fabric,result_phys,56);
+    if count>policy.location_records || names_len>policy.logical_name_bytes {
+        return Err(AnkaPreprocessError::InvalidResultGeometry);
+    }
     let bytes = kernel.fabric.read_physical(output_phys, output_len).to_vec();
+    let source_map=SourceMap::from_parts(bundle,&bytes,
+        kernel.fabric.read_physical(locations_phys,count*64),kernel.fabric.read_physical(names_phys,names_len))?;
     Ok(PreprocessedSource {
-        bytes,
+        bytes, source_map,
         process_slots_observed: kernel.processes.len(),
     })
 }

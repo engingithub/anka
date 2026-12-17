@@ -1,7 +1,8 @@
 //! TC140 lifetime/initialization checks against the actual Fabric and core.
 use super::*;
 use crate::anka64::pointer_frames::ValidatedPointerProgram;
-fn fixture()->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){
+fn fixture()->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){fixture_value(42)}
+fn fixture_value(value:u64)->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){
     let (mut f,text,_,domain,c)=setup();f.register_agent(c.agent,AgentKind::Cpu(CoreId(0)),domain);
     let mut a=Asm64::new();a.pframe(0);a.nop();a.movi(R0,29);a.nop();a.trap(0);a.nop();
     a.pmov(R4,R0);a.nop();a.punframe();a.nop();a.ret();a.nop();
@@ -9,7 +10,7 @@ fn fixture()->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){
     let mut meta=Vec::new();
     let mut put=|words:&[u64]|{for n in words{meta.extend(n.to_le_bytes());}};
     put(&[1345400887,4,48,1,0,48,16,0,0,4,1]);
-    put(&[0,8,8,1,0,0,42]);
+    put(&[0,8,8,1,0,0,value]);
     put(&[1,16,16,0,1,1,0,0,0,0,0,0,0,8]); // const pointer -> scalar
     put(&[2,16,16,1,1,1,0,0,0,0,2,0,0,16]); // self pointer
     put(&[3,16,16,1,1,0,0,0,0]); // semantic null
@@ -84,4 +85,29 @@ fn tc140_static_manifest_geometry_and_views_are_checked(){
     let exact=&meta[..72+p.statics.wire_bytes.len()];
     assert_eq!(crate::anka64::static_storage::StaticManifest::image_backing_bytes(exact,limits).unwrap(),64);
     assert!(crate::anka64::static_storage::StaticManifest::image_backing_bytes(exact,small).is_err());
+}
+
+#[test]
+fn th141_errno_storage_context_isolation_and_retirement(){
+    let (mut f,mut a,program,text)=fixture_value(0);
+    let data=f.alloc_object("errno-peer-stack",0x1000,ObjectKind::Memory);f.place_object(data,0x20000);
+    let domain=f.create_domain();f.grant(domain,text,0,0x1000,Permissions::RX).unwrap();
+    f.grant(domain,data,0,0x1000,Permissions::RW).unwrap();
+    let mut b=Anka64Core::new(AgentId(2),domain);f.register_agent(b.agent,AgentKind::Cpu(CoreId(1)),domain);
+    b.address_map.add(0,0x1000,text);b.address_map.add(0x8000,0x1000,data);
+    a.admit_pointer_program(&mut f,program.clone(),0,0x8000,0x9000).unwrap();
+    b.admit_pointer_program(&mut f,program,0,0x8000,0x9000).unwrap();
+    let saved=a.static_pointers[0];
+    a.install_pointer(R4,Some(saved)).unwrap();b.install_pointer(R4,Some(b.static_pointers[0])).unwrap();
+    assert_eq!(a.pointer_read(&mut f,R4,Width::Double).unwrap(),0u64.to_le_bytes());
+    assert_eq!(b.pointer_read(&mut f,R4,Width::Double).unwrap(),0u64.to_le_bytes());
+    a.pointer_write(&mut f,R4,Width::Double,4u64.to_le_bytes().to_vec()).unwrap();
+    b.pointer_write(&mut f,R4,Width::Double,5u64.to_le_bytes().to_vec()).unwrap();
+    assert_eq!(a.pointer_read(&mut f,R4,Width::Double).unwrap(),4u64.to_le_bytes());
+    assert_eq!(b.pointer_read(&mut f,R4,Width::Double).unwrap(),5u64.to_le_bytes());
+    b.install_pointer(R6,Some(saved)).unwrap();assert!(b.pointer_read(&mut f,R6,Width::Double).is_err());
+    a.retire_all_pointer_frames(&mut f);
+    assert!(a.pointer_write(&mut f,R4,Width::Double,6u64.to_le_bytes().to_vec()).is_err());
+    assert_eq!(b.pointer_read(&mut f,R4,Width::Double).unwrap(),5u64.to_le_bytes());
+    b.retire_all_pointer_frames(&mut f);
 }

@@ -1,0 +1,35 @@
+// TH141: errno is an int lvalue in the current protected execution context.
+import "anka110_types_core.kleis"
+data THContext = THContext(instance : BitVec(256), task : BitVec64, epoch : BitVec64)
+define th_context_ok(c : THContext) : Bool = match c {
+    THContext(i,t,e) => i≠cf_id(0) ∧ e≠cf_u(0)
+}
+data THErrno = THErrno(context : THContext, value : BitVec64, live : Bool)
+define th_errno_initial(c : THContext) : THErrno = THErrno(c,cf_u(0),cf_yes())
+define th_errno_access(s : THErrno, current : THContext, authorized : Bool) : Bool =
+    match s { THErrno(c,v,l) => l ∧ authorized ∧ th_context_ok(c) ∧ c=current }
+data THErrnoEffect = THPreserve | THReport(value : BitVec64) | THCallerStore(value : BitVec64)
+// A library report must be positive int. Caller writes may include zero or -1.
+// Successful calls preserve errno here unless their documented contract selects
+// a nonzero report. Success alone does not mean errno==0 or imply failure.
+define th_errno_apply(s : THErrno, current : THContext, authorized : Bool,
+    effect : THErrnoEffect) : THErrno = match s { THErrno(c,v,l) =>
+    if ¬th_errno_access(s,current,authorized) then s else match effect {
+        THPreserve => s |
+        THReport(n) => if bvsgt(n,cf_u(0)) then THErrno(c,n,l) else s |
+        THCallerStore(n) => THErrno(c,n,l)
+    }
+}
+define th_errno_retire(s : THErrno) : THErrno = match s {
+    THErrno(c,v,l) => THErrno(c,v,cf_no())
+}
+// Version 1 minimum error namespace: selected Anka values, NOT host errno ABI.
+data THErrorName = THEDOM | THEILSEQ | THERANGE | THEINVAL | THENOMEM | THE2BIG
+define th_error_number(n : THErrorName) : BitVec64 = match n {
+    THEDOM => cf_u(1) | THEILSEQ => cf_u(2) | THERANGE => cf_u(3) |
+    THEINVAL => cf_u(4) | THENOMEM => cf_u(5) | THE2BIG => cf_u(6)
+}
+// Syntax/ABI evidence required for the eventual header macro/accessor lowering.
+define th_errno_lvalue(kind : TDIntKind, modifiable : Bool,
+    protected_reference : Bool, current : Bool) : Bool =
+    kind=TDInt ∧ modifiable ∧ protected_reference ∧ current

@@ -16,6 +16,7 @@ Bundle lookup names are file basenames; includes must use those exact names.\n\
 --frame supplies one 1..1514-byte virtual NIC frame; requires --run. Stdout is committed TX only.\n\
 --tcp-replay requires --run and two roots (TCP, HTTP). Stdout is u16-BE-length-prefixed TX frames.\n\
 --storage-profile selects immutable accounted storage ceilings from a version=1 file.\n\
+Otherwise ANKA_COMPILER_STORAGE_CONFIG selects that file; an unset variable keeps the default.\n\
 Bootstraps accepted tools once per invocation. No source is compiled by the host.";
 fn fail(e:impl std::fmt::Debug)->String {format!("{e:?}")}
 struct Options {storage:Option<String>,roots:Vec<String>,includes:Vec<String>,run:bool,capacity:u64,input:Option<String>,frame:Option<String>,replay:Option<String>}
@@ -62,7 +63,7 @@ pub fn command(args:&[String])->i32 {
 }
 fn execute(args:&[String])->Result<i32,String> {
     let o=options(args)?;
-    let storage=match o.storage.as_deref() {Some(path)=>CompilerStorageProfile::load(path)?,None=>CompilerStorageProfile::default()};
+    let storage=match o.storage.as_deref() {Some(path)=>CompilerStorageProfile::load(path)?,None=>CompilerStorageProfile::from_environment()?};
     eprintln!("Rebuild storage profile: {storage:?}");
     let replay=o.replay.as_deref().map(tcp_replay::Replay::load).transpose()?;
     let input=if let Some(path)=&o.input {

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TC139 working tree over uploaded 2026-12-15 source; see toolchain hashes",
+  "anka_revision": "TH141 target header implementation; exact toolchain identities recorded by each audit",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -54,7 +54,10 @@
     "HAVE_STDLIB_H": "userspace/include/stdlib.h",
     "HAVE_STRING_H": "userspace/include/string.h",
     "HAVE_STRINGS_H": "userspace/include/strings.h",
-    "HAVE_DIRENT_H": "userspace/include/dirent.h"
+    "HAVE_DIRENT_H": "userspace/include/dirent.h",
+    "HAVE_ERRNO_H": "userspace/include/errno.h",
+    "HAVE_STDDEF_H": "userspace/include/stddef.h",
+    "HAVE_SYS_TYPES_H": "userspace/include/sys/types.h"
   },
   "absent_header_macros": [
     "HAVE_LIMITS_H",
@@ -76,14 +79,19 @@
       "char_signed": false,
       "int_bytes": 8,
       "int_signed": true,
-      "protected_data_pointer_bytes": 16
+      "protected_data_pointer_bytes": 16,
+      "short_bytes": 2,
+      "long_bytes": 8,
+      "long_long_bytes": 8,
+      "size_t": "unsigned long",
+      "ptrdiff_t": "long",
+      "ssize_t": "long",
+      "off_t": "long",
+      "ino_t": "unsigned long"
     },
     "unresolved": [
-      "short/long/unsigned ranks and conversions",
-      "bool and enum representation",
-      "size_t/ptrdiff_t/ssize_t",
       "wchar_t/wint_t/mbstate_t",
-      "sig_atomic_t/off_t/time_t",
+      "sig_atomic_t/time_t",
       "function pointer representation",
       "floating-point types"
     ],

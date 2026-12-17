@@ -28,6 +28,8 @@ pub(crate) mod nano_adapters_tests;
 pub(crate) mod static_storage_tests;
 #[cfg(test)]
 mod pp136_tests;
+#[cfg(test)]
+mod target_headers_tests;
 use super::ankald::{publish_linked_image, run_ankald, AnkaldError, AnkaldPublishError, LinkedArtifactKey};
 use super::cc2_fixed_point::{Cc2FixedPointError, Cc2FixedPointWitness};
 use super::dev_compiler::{compile_application_aom_with_linked_compiler, DevelopmentCompileError};

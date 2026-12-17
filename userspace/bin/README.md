@@ -1,5 +1,10 @@
 # /bin
 
+TH141 `target_headers_probe.c` checks target widths, generated line origins and
+cross-module errno access, returning 42. Both compiler profiles compile/link it
+natively. [Guest run instructions](../../docs/TARGET_HEADERS_RUNTIME.md) validate
+protected execution and fresh state on repeated launches.
+
 **TC139 accepted scope, 2026-12-15:** `nano_adapter_probe.c` exercises nested arrays, delegated path walking, two independent directory streams, EOF, rewind and close. Dedicated guest tests add stale-borrow and row-bound faults; both guest paths passed on the laptop.
 
 [Scope and tests](../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.

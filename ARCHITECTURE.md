@@ -1,5 +1,15 @@
 # Anka Project and Anka64 Architectural Principles
 
+**TH141 implementation, 2026-12-16:** [target headers/configuration](docs/TARGET_HEADERS_RUNTIME.md)
+reuse TC137 types, TC140 per-execution static storage and PP136 authorized bundles.
+Presumed line labels remain separate from physical source authority. Current
+transport version 141 binds effective source and location maps through receipts
+and service publication. Native checks, the laptop fixed point and Stage-3 pass.
+The ABI-2 service now passes with [explicit profile selection](docs/TARGET_HEADERS_STORAGE_FIX.md);
+[acceptance](docs/TARGET_HEADERS_ACCEPTANCE.md) records both fresh launches,
+authorization refusal and zero remaining transient storage. Full ordinary regression
+passed on 2026-12-17: 2,468 passed, zero failed, 42 ignored in 2,714.86 seconds.
+
 **TC140 accepted, 2026-12-16:** [static storage](docs/STATIC_STORAGE_RUNTIME.md)
 adds per-instance identities and private initialized backing, AOM v3 data/internal
 symbols and protected manifest v4. All identities precede pointer relocation;

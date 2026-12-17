@@ -1,5 +1,15 @@
 # Anka64 guest toolchain
 
+**TH141 implementation checkpoint, 2026-12-16:** [target headers and line control](../../../docs/TARGET_HEADERS_RUNTIME.md)
+add real partial headers, protected errno, generated facts and PP136 logical maps.
+Current manifest version 141 uses a 96-byte result and separate map/name buffers;
+the bundle identity includes all 21 policy words. CC_B compiles the exact updated
+preprocessor natively. Both AnkaCC profiles compile/link the native probe. The
+laptop build, 37 focused checks, exact fixed point and ABI-2 continuation pass.
+Stage-3 passed in the preceding run. [Acceptance](../../../docs/TARGET_HEADERS_ACCEPTANCE.md)
+records the 478.52-second continuation. Full ordinary regression passed on
+2026-12-17: 2,468 passed, zero failed, 42 ignored in 2,714.86 seconds.
+
 **TC140 accepted, 2026-12-16:** [static storage/linkage](../../../docs/STATIC_STORAGE_RUNTIME.md)
 adds file-scope objects, static locals/functions, extern resolution, tentative
 completion and protected initialization. AOM v3/manifest v4, guest linking and

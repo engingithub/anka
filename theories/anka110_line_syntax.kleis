@@ -1,0 +1,172 @@
+// TH141: 34 positive witnesses. No axioms.
+import "anka110_line_syntax_core.kleis"
+
+// line number boundary 1
+example "TH141 line_syntax 001" {
+    assert(th_decimal_complete(THDecimal(pp_u(1),pp_yes(),pp_no())))
+}
+
+// line number boundary 2147483647
+example "TH141 line_syntax 002" {
+    assert(th_decimal_complete(THDecimal(pp_u(2147483647),pp_yes(),pp_no())))
+}
+
+// line number boundary 0
+example "TH141 line_syntax 003" {
+    assert(¬th_decimal_complete(THDecimal(pp_u(0),pp_yes(),pp_no())))
+}
+
+// line number boundary 2147483648
+example "TH141 line_syntax 004" {
+    assert(¬th_decimal_complete(THDecimal(pp_u(2147483648),pp_yes(),pp_no())))
+}
+
+// empty numeric token refused
+example "TH141 line_syntax 005" {
+    assert(¬th_decimal_complete(th_decimal_initial()))
+}
+
+// non-digit byte 43 refused
+example "TH141 line_syntax 006" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(43))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 45 refused
+example "TH141 line_syntax 007" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(45))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 39 refused
+example "TH141 line_syntax 008" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(39))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 95 refused
+example "TH141 line_syntax 009" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(95))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 120 refused
+example "TH141 line_syntax 010" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(120))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 85 refused
+example "TH141 line_syntax 011" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(85))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 32 refused
+example "TH141 line_syntax 012" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(32))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// non-digit byte 256 refused
+example "TH141 line_syntax 013" {
+    assert(th_decimal_step(THDecimal(pp_u(1),pp_yes(),pp_no()),pp_u(256))=THDecimal(pp_u(1),pp_yes(),pp_yes()))
+}
+
+// leading zero digit sequence uses decimal
+example "TH141 line_syntax 014" {
+    assert(th_decimal_step(THDecimal(pp_u(0),pp_yes(),pp_no()),pp_u(56))=THDecimal(pp_u(8),pp_yes(),pp_no()))
+}
+
+// last legal decimal digit accepted
+example "TH141 line_syntax 015" {
+    assert(th_decimal_step(THDecimal(pp_u(214748364),pp_yes(),pp_no()),pp_u(55))=THDecimal(pp_u(2147483647),pp_yes(),pp_no()))
+}
+
+// last overflow digit rejected before multiply
+example "TH141 line_syntax 016" {
+    assert(th_decimal_step(THDecimal(pp_u(214748364),pp_yes(),pp_no()),pp_u(56))=THDecimal(pp_u(214748364),pp_yes(),pp_yes()))
+}
+
+// full-width malformed accumulator cannot wrap
+example "TH141 line_syntax 017" {
+    assert(th_decimal_step(THDecimal(pp_max(),pp_yes(),pp_no()),pp_u(48))=THDecimal(pp_max(),pp_yes(),pp_yes()))
+}
+
+// error is sticky
+example "TH141 line_syntax 018" {
+    assert((∀ v : BitVec64 . ∀ b : BitVec64 . th_decimal_step(THDecimal(v,pp_yes(),pp_yes()),b)=THDecimal(v,pp_yes(),pp_yes())))
+}
+
+// operand 18
+example "TH141 line_syntax 019" {
+    assert(th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberOnly,pp_yes(),pp_no(),pp_no()))
+}
+
+// operand 19
+example "TH141 line_syntax 020" {
+    assert(th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_yes(),pp_yes(),pp_yes()))
+}
+
+// operand 20
+example "TH141 line_syntax 021" {
+    assert(¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THBadLineForm,pp_yes(),pp_yes(),pp_yes()))
+}
+
+// operand 21
+example "TH141 line_syntax 022" {
+    assert(¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_yes(),pp_no(),pp_yes()))
+}
+
+// operand 22
+example "TH141 line_syntax 023" {
+    assert(¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_yes(),pp_yes(),pp_no()))
+}
+
+// operand 23
+example "TH141 line_syntax 024" {
+    assert(¬th_line_operand(THDecimal(pp_u(1),pp_yes(),pp_no()),THNumberFile,pp_no(),pp_yes(),pp_yes()))
+}
+
+// macro operands expanded for active non-direct form
+example "TH141 line_syntax 025" {
+    assert(th_line_should_expand(pp_yes(),pp_no()))
+}
+
+// inactive line does not expand macros
+example "TH141 line_syntax 026" {
+    assert(¬th_line_should_expand(pp_no(),pp_no()))
+}
+
+// direct valid form does not rescan
+example "TH141 line_syntax 027" {
+    assert(¬th_line_should_expand(pp_yes(),pp_yes()))
+}
+
+// logical filename byte allowed 34
+example "TH141 line_syntax 028" {
+    assert(th_filename_byte(pp_u(34)))
+}
+
+// logical filename byte allowed 92
+example "TH141 line_syntax 029" {
+    assert(th_filename_byte(pp_u(92)))
+}
+
+// logical filename byte allowed 196
+example "TH141 line_syntax 030" {
+    assert(th_filename_byte(pp_u(196)))
+}
+
+// logical filename byte allowed 176
+example "TH141 line_syntax 031" {
+    assert(th_filename_byte(pp_u(176)))
+}
+
+// embedded NUL refused
+example "TH141 line_syntax 032" {
+    assert(¬th_filename_byte(pp_u(0)))
+}
+
+// byte overflow refused
+example "TH141 line_syntax 033" {
+    assert(¬th_filename_byte(pp_u(256)))
+}
+
+// decimal decoder symbolic successful step bound
+example "TH141 line_syntax 034" {
+    assert((∀ v : BitVec64 . ∀ c : BitVec64 . bvule(v,pp_u(214748363)) ∧ bvule(pp_u(48),c) ∧ bvule(c,pp_u(57)) → th_decimal_step(THDecimal(v,pp_yes(),pp_no()),c)=THDecimal(bvadd(bvmul(v,pp_u(10)),bvsub(c,pp_u(48))),pp_yes(),pp_no())))
+}
