@@ -2,7 +2,9 @@
 
 **Subsequent laptop result:** the corrected build and all 129 focused tests
 [pass](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md). The original failure and
-correction below are retained as history; full ordinary regression remains open.
+correction below are retained as history. The later
+[full ordinary regression](CHECKED_ADDRESSING_ACCEPTANCE.md) also passes:
+2,476 passed, zero failed, 42 ignored.
 
 Recorded 2026-12-17 from `Archive(20261217-211406).zip` and
 `test-output-anka110-checked-addressing.txt.zip`. All 33 files named by the

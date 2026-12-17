@@ -6,7 +6,8 @@ object offsets and one unambiguous mapping for the entire operand. Fetch and
 protected mapping share the resolver. Overflow refuses before an operand
 transaction. The contract passes formal checks, and the
 [corrected laptop build and 129 focused tests](docs/CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md)
-pass. Full ordinary regression remains open.
+pass. The [full ordinary regression](docs/CHECKED_ADDRESSING_ACCEPTANCE.md)
+also passes: 2,476 passed, zero failed, 42 ignored in 2,789.68 seconds.
 
 **Future security work (2026-12-17):** the
 [post-quantum migration plan](docs/POST_QUANTUM_MIGRATION.md) separates TLS key

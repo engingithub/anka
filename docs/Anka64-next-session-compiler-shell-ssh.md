@@ -3,7 +3,9 @@
 **Immediate handoff, 2026-12-17:** [checked addressing](CHECKED_ADDRESSING.md)
 is implemented with 104/104 Kleis witnesses and 90 passing Python checks. The
 [corrected laptop build and 129 focused tests](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md)
-pass. Run the full ordinary regression before merge. The preceding
+pass. The [full ordinary regression](CHECKED_ADDRESSING_ACCEPTANCE.md) also
+passes: 2,476 passed, zero failed, 42 ignored in 2,789.68 seconds. Prepare the PR;
+merge is not yet recorded. The preceding
 [header guest continuation](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md) passed in
 498.57 seconds. After this correction, return to measured nano union/ctype/locale gaps.
 

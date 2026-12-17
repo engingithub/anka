@@ -30,7 +30,10 @@ The source chain is the previously supplied archive plus the delivered build
 correction. No new source archive accompanied this result, so a fresh whole-tree
 source comparison is not claimed. This acceptance update changes documentation only.
 
-**Full ordinary regression remains required before merge:**
+**Subsequent full ordinary regression:** the developer reports
+[2,476 passed, zero failed and 42 ignored](CHECKED_ADDRESSING_ACCEPTANCE.md)
+in 2,789.68 seconds, watchdog exit 0. The separate full-run evidence closes
+the remaining gate. Reproduction command:
 
 ```sh
 bash scripts/check-anka110-checked-addressing-runtime.sh --full-regression

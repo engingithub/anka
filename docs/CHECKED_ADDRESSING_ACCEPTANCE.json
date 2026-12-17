@@ -1,0 +1,24 @@
+{
+  "code_changes": [],
+  "date": "2026-12-17",
+  "earlier_evidence": {
+    "focused": "CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.json",
+    "formal": "CHECKED_ADDRESSING_CHECKS.log",
+    "headers": "DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.json"
+  },
+  "evidence_source": "developer-supplied test summary in conversation; full transcript not attached",
+  "failed": 0,
+  "filtered_out": 0,
+  "fresh_source_hash_comparison": false,
+  "ignored": 42,
+  "ignored_tests_run": false,
+  "laptop_log": "/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/regressions.log",
+  "measured": 0,
+  "merge_status": "not yet confirmed",
+  "new_source_archive_supplied": false,
+  "passed": 2476,
+  "selector": "--full-regression",
+  "test_seconds": 2789.68,
+  "watchdog_exit": 0,
+  "watchdog_seconds": 2789.724
+}

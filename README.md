@@ -4,7 +4,9 @@
 now covers byte/halfword/64-bit loads and stores, `xchg`, and fetch, with one
 checked map resolver. **104/104 Kleis witnesses, 90 Python checks and
 [129 focused Rust tests](docs/CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md) pass.**
-The Rust build passes; the full ordinary regression remains before merge.
+The Rust build and [full ordinary regression](docs/CHECKED_ADDRESSING_ACCEPTANCE.md)
+pass: **2,476 passed, zero failed, 42 ignored** in 2,789.68 seconds. Ready for PR;
+merge is not yet recorded.
 
 Future work: [post-quantum migration for TLS, boot identity and
 Keycloak](docs/POST_QUANTUM_MIGRATION.md), including Kleis contracts and

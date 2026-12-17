@@ -5249,7 +5249,8 @@ lasting purpose. This entry supersedes the five Phase 10.6/10.7 patch-note files
 > extends checked addressing to the wider scalar operations and `xchg`, and
 > shares whole-span/unique-map validation with fetch and protected pointers.
 > Its corrected Rust build and 129 focused tests now pass on the laptop;
-> [full ordinary regression remains open](docs/CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md).
+> [full ordinary regression also passes](docs/CHECKED_ADDRESSING_ACCEPTANCE.md):
+> 2,476 passed, zero failed, 42 ignored.
 
 **Decision before implementation.** Add native zero-extending byte loads and
 low-byte stores to the ISA, with encodings chosen only after decoder review.

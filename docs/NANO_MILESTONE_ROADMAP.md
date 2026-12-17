@@ -16,7 +16,9 @@ Immediate next step: accept the [checked-addressing correction](CHECKED_ADDRESSI
 so wider scalar loads/stores and `xchg` reject overflow consistently with bytes.
 The implementation, 104/104 formal witnesses and
 [129 focused Rust tests](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md) pass;
-the full ordinary regression remains for the laptop. Then select union/protected-union
+the [full ordinary regression](CHECKED_ADDRESSING_ACCEPTANCE.md) also passes:
+2,476 passed, zero failed, 42 ignored in 2,789.68 seconds. This is ready for PR
+and merge review. After merging, select union/protected-union
 semantics and character-classification / locale contracts from these failures.
 Full NLS/UTF-8 intent, existing
 file/directory backends and the separate mutation gaps are preserved. Library

@@ -8,7 +8,9 @@ address-wrap inconsistency before further compiler/library work.
 closes the initial 13 compiler diagnostics. The corrected build and
 [129 focused Rust tests](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md) now pass:
 112 core tests, including all eight new addressing tests, and 17 mapping tests.
-Full ordinary regression remains before merge.
+The subsequent [full ordinary regression](CHECKED_ADDRESSING_ACCEPTANCE.md)
+also passes: **2,476 passed, zero failed, 42 ignored** in 2,789.68 seconds.
+This closes the remaining regression gate; merge is not yet recorded.
 
 ## Cause and implementation
 

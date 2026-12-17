@@ -1,6 +1,6 @@
 # Acceptance records
 
-## Checked scalar addressing — focused acceptance, 2026-12-17
+## Checked scalar addressing — full ordinary regression accepted, 2026-12-17
 
 [Scope and commands](CHECKED_ADDRESSING.md): 104 positive/104 explicitly
 disproved hostile Kleis witnesses, 85 gate checks and five runner checks pass.
@@ -10,7 +10,9 @@ build failed before execution with 13 visibility/assertion diagnostics. The
 [build correction](CHECKED_ADDRESSING_BUILD_FIX.md) fixes their two causes;
 the subsequent [laptop continuation](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md)
 passes the corrected build, **112 core tests and 17 mapping tests**, including
-all eight new addressing tests. Full ordinary regression has not been supplied.
+all eight new addressing tests. The developer subsequently reports
+[full ordinary regression acceptance](CHECKED_ADDRESSING_ACCEPTANCE.md):
+**2,476 passed, zero failed, 42 ignored in 2,789.68 seconds**, watchdog exit 0.
 Header acceptance below remains evidence for the preceding revision.
 
 ## TH141 limits/dependency continuation — native and formal, 2026-12-17
