@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "anka_port_revision": 1,
+  "scope": "Partial target package headers. Runtime providers and full configurations remain blocked.",
+  "headers": [
+    {
+      "name": "iconv.h",
+      "package": "gnu-libiconv",
+      "archive": "libiconv",
+      "template": "include/iconv.h.in",
+      "template_sha256": "eeecdd8d98e9a189201a99299e094e149ca14a246e90d848507d30815d4bf8e4",
+      "template_bytes": 9741,
+      "output": "include/iconv.h",
+      "slots": [
+        {
+          "name": "BROKEN_WCHAR_H",
+          "kind": "selection",
+          "state": "present",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json"
+        },
+        {
+          "name": "DLL_VARIABLE",
+          "kind": "selection",
+          "state": "present",
+          "style": "token",
+          "value": "",
+          "provider": "config/dependency-headers.json"
+        },
+        {
+          "name": "EILSEQ",
+          "kind": "abi",
+          "state": "present",
+          "style": "token",
+          "value": "2",
+          "provider": "userspace/include/errno.h"
+        },
+        {
+          "name": "ICONV_CONST",
+          "kind": "abi",
+          "state": "present",
+          "style": "token",
+          "value": "",
+          "provider": "config/dependency-headers.json"
+        },
+        {
+          "name": "USE_MBSTATE_T",
+          "kind": "abi",
+          "state": "unknown",
+          "style": "token"
+        }
+      ]
+    },
+    {
+      "name": "libgnuintl.h",
+      "package": "gnu-gettext",
+      "archive": "gettext",
+      "template": "gettext-runtime/intl/libgnuintl.in.h",
+      "template_sha256": "a51e9539a6052ce168f05f2b160317c8e3909e8a1cfc861119e8b52669e2ce82",
+      "template_bytes": 41444,
+      "output": "gettext-runtime/intl/libgnuintl.h",
+      "slots": [
+        {
+          "name": "ENHANCE_LOCALE_FUNCS",
+          "kind": "selection",
+          "state": "present",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json"
+        },
+        {
+          "name": "HAVE_ASPRINTF",
+          "kind": "runtime",
+          "state": "absent",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json",
+          "evidence_kind": "reviewed-absence"
+        },
+        {
+          "name": "HAVE_NEWLOCALE",
+          "kind": "runtime",
+          "state": "absent",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json",
+          "evidence_kind": "reviewed-absence"
+        },
+        {
+          "name": "HAVE_POSIX_PRINTF",
+          "kind": "runtime",
+          "state": "absent",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json",
+          "evidence_kind": "reviewed-absence"
+        },
+        {
+          "name": "HAVE_SNPRINTF",
+          "kind": "runtime",
+          "state": "absent",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json",
+          "evidence_kind": "reviewed-absence"
+        },
+        {
+          "name": "HAVE_WPRINTF",
+          "kind": "runtime",
+          "state": "absent",
+          "style": "token",
+          "value": "0",
+          "provider": "config/dependency-headers.json",
+          "evidence_kind": "reviewed-absence"
+        }
+      ]
+    },
+    {
+      "name": "localcharset.h",
+      "package": "gnu-libiconv",
+      "archive": "libiconv",
+      "template": "libcharset/include/localcharset.h.in",
+      "template_sha256": "0b4a5f58ff92aa8906541c761534855d7695542309c6b37760c769aba996ff4a",
+      "template_bytes": 6137,
+      "output": "libcharset/include/localcharset.h",
+      "slots": []
+    }
+  ],
+  "decisions": {
+    "runtime_absence": "Current target has no printf/asprintf/snprintf/wprintf/newlocale provider. These remain requirements; no NLS feature is disabled.",
+    "ENHANCE_LOCALE_FUNCS": "No locale object provider to enhance yet. Locale support remains required.",
+    "DLL_VARIABLE": "Static Anka linkage; no Windows DLL import/export annotation.",
+    "ICONV_CONST": "GNU libiconv mutable input cursor declaration; this does not authorize arbitrary mutation or casts.",
+    "BROKEN_WCHAR_H": "Anka does not select the Tru64/BSD header-order workaround. This does not assert wchar.h availability.",
+    "USE_MBSTATE_T": "Unresolved: must be selected with the future wchar_t/mbstate_t representation, including iconv_allocation_t size.",
+    "EILSEQ": "Exact Anka errno namespace constant, independent of host errno."
+  }
+}

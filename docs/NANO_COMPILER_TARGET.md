@@ -2,14 +2,15 @@
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-## Current target audit, 2026-12-16
+## Current target audit, 2026-12-17
 
-TC140 and producer reuse are merged. [TH141 implementation](TARGET_HEADERS_RUNTIME.md)
-now supplies the initial target headers, protected errno accessor, generated
-facts and `#line` source maps. All 101 native checks pass; Rust and protected
-guest acceptance remain pending. The [fresh pinned dependency audit](TARGET_HEADERS_REGEX_RESULTS.md)
-advances regex/gettext `plural.c` to `<limits.h>` and all sixteen editor units to
-`<signal.h>`. Complete package-generated headers, Unicode/locale/NLS services,
+TC140, producer reuse and the first TH141 implementation are merged; TH141's
+Rust, guest and full-suite acceptance is recorded in [the accepted run](TARGET_HEADERS_ACCEPTANCE.md).
+The new [limits/dependency continuation](DEPENDENCY_HEADERS.md) passes 116 native
+checks and 235 positive/235 hostile witnesses, with its [extended guest integration](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+now passing on the laptop in 498.57 seconds. The [fresh pinned audit](DEPENDENCY_HEADERS_AUDIT.md)
+reaches `ctype.h` in regex, compiler rejection of `union` in gettext `plural.c`,
+and `signal.h` in all sixteen editor units. Complete package-generated headers, Unicode/locale/NLS services,
 bitfields, unions, cleanup jumps, five-argument calls, protected callbacks and
 realloc remain concrete work. Upstream versions and full editor intent are unchanged.
 

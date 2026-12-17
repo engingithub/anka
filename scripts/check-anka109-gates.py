@@ -68,6 +68,7 @@ STRING_SEMANTICS_PAIRS = ('anka110_strings_literals', 'anka110_strings_lowering'
                           'anka110_strings_memory', 'anka110_strings_copy',
                           'anka110_strings_tokenize', 'anka110_strings_duplicate',
                           'anka110_strings_returns', 'anka110_strings_calls')
+CHECKED_ADDRESSING_PAIRS = ('anka110_checked_addressing', 'anka110_checked_mapping')
 TARGET_HEADER_PAIRS = ('anka110_target_types', 'anka110_target_errno', 'anka110_target_configuration', 'anka110_line_syntax', 'anka110_line_locations', 'anka110_target_header_resources', 'anka110_target_header_publication')
 PRODUCER_REUSE_PAIRS = ('anka110_producer_reuse',)
 STATIC_STORAGE_PAIRS = ('anka110_static_symbols', 'anka110_static_storage', 'anka110_static_initialization', 'anka110_static_relocations', 'anka110_static_lifetime', 'anka110_static_publication', 'anka110_static_resources', 'anka110_static_transport')
@@ -133,6 +134,7 @@ def main():
     selection.add_argument('--only-cpu-division', action='store_true', help='TC133 checked CPU DIV/REM instruction refinement; formal only')
     selection.add_argument('--only-string-foundations', action='store_true', help='TC134 C byte-literal layout and authenticated bounded lifetime; formal only')
     selection.add_argument('--only-string-semantics', action='store_true', help='TC134 literal decoder/lowering and byte-string library semantics; formal only')
+    selection.add_argument('--only-checked-addressing', action='store_true', help='checked scalar addressing, full ranges and unambiguous mappings')
     selection.add_argument('--only-target-headers', action='store_true', help='TH141 target headers, errno, generated configuration, line control and policy; formal only')
     selection.add_argument('--only-producer-reuse', action='store_true', help='TC140 immutable producer reuse with fresh admission; formal only')
     selection.add_argument('--only-static-storage', action='store_true', help='TC140 globals/static storage, linkage, protected initialization and instance publication; formal only')
@@ -207,6 +209,7 @@ def main():
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
              COMPILER_TRACE_PAIRS if args.only_compiler_trace else
              CPU_DIVISION_PAIRS if args.only_cpu_division else
+             CHECKED_ADDRESSING_PAIRS if args.only_checked_addressing else
              TARGET_HEADER_PAIRS if args.only_target_headers else
              PRODUCER_REUSE_PAIRS if args.only_producer_reuse else
              STATIC_STORAGE_PAIRS if args.only_static_storage else
@@ -239,7 +242,7 @@ def main():
              BOOT_IDENTITY_PAIRS if args.only_boot_identity else
              PROVIDER_CHECKPOINT_PAIRS if args.only_provider_checkpoint else
              SETUP_HANDOFF_PAIRS if args.only_setup_handoff else
-             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS + PRODUCER_REUSE_PAIRS + TARGET_HEADER_PAIRS)
+             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS + PRODUCER_REUSE_PAIRS + TARGET_HEADER_PAIRS + CHECKED_ADDRESSING_PAIRS)
     for stem in pairs:
         for hostile in (False, True):
             path = root / 'theories' / (stem + ('_false_witnesses' if hostile else '') + '.kleis')

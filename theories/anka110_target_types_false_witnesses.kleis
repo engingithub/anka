@@ -1,4 +1,4 @@
-// TH141: 31 hostile negations. No axioms.
+// TH141: 56 hostile negations. No axioms.
 import "anka110_target_types_core.kleis"
 
 // THSize canonical kind
@@ -154,4 +154,129 @@ example "TH141 target_types 030" {
 // protected pointer size is not host LP64
 example "TH141 target_types 031" {
     assert(¬(th_sizeof(THProtectedPointerSize)=cf_u(16)))
+}
+
+// TDChar exact integer limits and promoted macro type
+example "TH141 target_types 032" {
+    assert(¬(th_limit_export(TDChar,cf_u(0),cf_u(255),TDInt)))
+}
+
+// TDChar maximum is representable
+example "TH141 target_types 033" {
+    assert(¬(td_value(TDChar,th_limit_max(TDChar))))
+}
+
+// TDSChar exact integer limits and promoted macro type
+example "TH141 target_types 034" {
+    assert(¬(th_limit_export(TDSChar,cf_u(18446744073709551488),cf_u(127),TDInt)))
+}
+
+// TDSChar maximum is representable
+example "TH141 target_types 035" {
+    assert(¬(td_value(TDSChar,th_limit_max(TDSChar))))
+}
+
+// TDUChar exact integer limits and promoted macro type
+example "TH141 target_types 036" {
+    assert(¬(th_limit_export(TDUChar,cf_u(0),cf_u(255),TDInt)))
+}
+
+// TDUChar maximum is representable
+example "TH141 target_types 037" {
+    assert(¬(td_value(TDUChar,th_limit_max(TDUChar))))
+}
+
+// TDShort exact integer limits and promoted macro type
+example "TH141 target_types 038" {
+    assert(¬(th_limit_export(TDShort,cf_u(18446744073709518848),cf_u(32767),TDInt)))
+}
+
+// TDShort maximum is representable
+example "TH141 target_types 039" {
+    assert(¬(td_value(TDShort,th_limit_max(TDShort))))
+}
+
+// TDUShort exact integer limits and promoted macro type
+example "TH141 target_types 040" {
+    assert(¬(th_limit_export(TDUShort,cf_u(0),cf_u(65535),TDInt)))
+}
+
+// TDUShort maximum is representable
+example "TH141 target_types 041" {
+    assert(¬(td_value(TDUShort,th_limit_max(TDUShort))))
+}
+
+// TDInt exact integer limits and promoted macro type
+example "TH141 target_types 042" {
+    assert(¬(th_limit_export(TDInt,cf_u(9223372036854775808),cf_u(9223372036854775807),TDInt)))
+}
+
+// TDInt maximum is representable
+example "TH141 target_types 043" {
+    assert(¬(td_value(TDInt,th_limit_max(TDInt))))
+}
+
+// TDUInt exact integer limits and promoted macro type
+example "TH141 target_types 044" {
+    assert(¬(th_limit_export(TDUInt,cf_u(0),cf_u(18446744073709551615),TDUInt)))
+}
+
+// TDUInt maximum is representable
+example "TH141 target_types 045" {
+    assert(¬(td_value(TDUInt,th_limit_max(TDUInt))))
+}
+
+// TDLong exact integer limits and promoted macro type
+example "TH141 target_types 046" {
+    assert(¬(th_limit_export(TDLong,cf_u(9223372036854775808),cf_u(9223372036854775807),TDLong)))
+}
+
+// TDLong maximum is representable
+example "TH141 target_types 047" {
+    assert(¬(td_value(TDLong,th_limit_max(TDLong))))
+}
+
+// TDULong exact integer limits and promoted macro type
+example "TH141 target_types 048" {
+    assert(¬(th_limit_export(TDULong,cf_u(0),cf_u(18446744073709551615),TDULong)))
+}
+
+// TDULong maximum is representable
+example "TH141 target_types 049" {
+    assert(¬(td_value(TDULong,th_limit_max(TDULong))))
+}
+
+// TDLongLong exact integer limits and promoted macro type
+example "TH141 target_types 050" {
+    assert(¬(th_limit_export(TDLongLong,cf_u(9223372036854775808),cf_u(9223372036854775807),TDLongLong)))
+}
+
+// TDLongLong maximum is representable
+example "TH141 target_types 051" {
+    assert(¬(td_value(TDLongLong,th_limit_max(TDLongLong))))
+}
+
+// TDULongLong exact integer limits and promoted macro type
+example "TH141 target_types 052" {
+    assert(¬(th_limit_export(TDULongLong,cf_u(0),cf_u(18446744073709551615),TDULongLong)))
+}
+
+// TDULongLong maximum is representable
+example "TH141 target_types 053" {
+    assert(¬(td_value(TDULongLong,th_limit_max(TDULongLong))))
+}
+
+// host 32-bit int limits refused
+example "TH141 target_types 054" {
+    assert(¬(¬th_limit_export(TDInt,cf_u(18446744071562067968),cf_u(2147483647),TDInt)))
+}
+
+// same width unsigned long is not unsigned int macro type
+example "TH141 target_types 055" {
+    assert(¬(¬th_limit_export(TDUInt,cf_u(0),cf_max(),TDULong)))
+}
+
+// unsigned short limit has promoted int type
+example "TH141 target_types 056" {
+    assert(¬(¬th_limit_export(TDUShort,cf_u(0),cf_u(65535),TDUShort)))
 }

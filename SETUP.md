@@ -1,5 +1,11 @@
 # Installing and booting Anka64
 
+Future work: [post-quantum migration](docs/POST_QUANTUM_MIGRATION.md) will require
+an authorized credential transition that preserves installation identity,
+revocation and consumed attempts. This is not an instruction to regenerate
+keys, repeat enrollment or change installed selections. Nano remains the current
+priority; the accepted setup and boot procedures below remain current.
+
 <a id="hosted-boot-accepted"></a>
 ## Current state: real hosted boot acceptance passed — 2026-12-05
 

@@ -1,6 +1,14 @@
 # Nano 9.3: concrete Anka gaps
 
-**TH141 implementation checkpoint, 2026-12-16:** [headers, configuration and
+**Current TH141 continuation, 2026-12-17:** [limits and dependency headers](DEPENDENCY_HEADERS.md)
+pass 116 native checks and 235 positive/235 hostile formal witnesses. The
+[191-unit audit](DEPENDENCY_HEADERS_AUDIT.md) advances regex to `ctype.h`,
+gettext `plural.c` to unsupported `union`, gettext generated-header consumers
+to `locale.h`, and libcharset to `stdio.h`. `iconv.h` needs a multibyte-state
+contract; nano still reaches `signal.h`. The [updated guest integration](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md) passes
+in 498.57 seconds with an exact fixed point and both compiler profiles.
+
+**Earlier TH141 implementation checkpoint, 2026-12-16:** [headers, configuration and
 line control](TARGET_HEADERS_RUNTIME.md) pass 101 native checks. The refreshed
 191-unit audit advances regex/gettext `plural.c` to `<limits.h>` and every nano
 unit to `<signal.h>`. Canonical aliases, errno and bound `#line` maps are implemented;
@@ -80,7 +88,7 @@ are Stage-3 / ABI-2. A refusal alone does not establish a protection conflict.
 
 | Gap | Concrete evidence | Required work / acceptance | Kleis |
 |---|---|---|---|
-| G01 — Target headers and configuration | TH141 real partial headers and line control advance the pinned audit to `regex.c:66` / `plural.c:258` `<limits.h>` and all 16 nano units to `definitions.h:64` `<signal.h>`. | Complete required target interfaces and real gnulib/gettext/iconv configurations without claiming absent runtime services. | [TH141](TARGET_HEADERS.md): 210 positive/210 hostile proofs; [implementation](TARGET_HEADERS_RUNTIME.md): 101 earlier native checks; laptop build, 37 focused tests, fixed point and ABI-2 pass; earlier Stage-3 pass; full ordinary regression 2,468 passed, zero failed, 42 ignored. |
+| G01 — Target headers and configuration | TH141 continuation supplies integer `limits.h`, gettext `libgnuintl.h` and libcharset `localcharset.h`. Regex now reaches `ctype.h`; gettext `plural.c` reaches unsupported `union`; nano still reaches `signal.h`. | Complete required interfaces and real configurations; resolve locale/wchar/mbstate contracts before generating `iconv.h`. Do not claim absent runtime services. | [Continuation](DEPENDENCY_HEADERS.md): 235 positive/235 hostile witnesses, 116 native checks; updated guest probe pending. Earlier merged TH141 guest/full-suite acceptance remains separate. |
 | G02 — Types, qualifiers and declaration forms | `definitions.h:280` uses `typedef enum {...} name`; `:472` uses inline `typedef struct`. The TC137 paired probes now accept these forms, qualifiers, integer types and multiple declarators. TC139 now compiles/links the nested-array and anonymous public-record cases natively. | Preserve accepted widths, ranks, promotions, conversions, qualifiers and enum constant expressions. Complete the remaining declarators and real target typedefs. No textual erasure of `const`/`volatile` or signed-int stand-in for `size_t`. | TC137 implemented and accepted; TC139 array/declarator and public-record compatibility lowering has native, focused Rust and dedicated guest acceptance. The final P107 continuation closes the reported regression. |
 | G03 — Remaining expressions and control flow | Nano uses `for` (`chars.c:306`), `do` macro (`definitions.h:100`), switch, break/continue, `?:` (`nano.c:77`), `++` (`nano.c:193`), compound assignment (`definitions.h:105`), casts. The historical audit rejected control-flow/compound/increment probes; TC138 now accepts them in native diagnostics and dedicated guest suites; the TC139 native audit now records these accepted forms. Integer casts and unary `!`/`~` now pass in both paths. | Refresh the paired probes and full-source diagnostics after TC138; retain evaluation order, single evaluation of update lvalues, control-transfer and checked-arithmetic regressions. | [TC138](CONTROL_FLOW.md): eight formal pairs verified; implementation and both guest paths accepted; native audit refreshed under TC139. Reuses existing integer/protection contracts. |
 | G04 — Integer literal correctness | Additional grammar controls: TC137 now evaluates `0644` as 420, rejects invalid `09`, and accepts `42U`. Hex `0x2a` works. These controls are **not claimed as direct octal/suffix uses in the 16 editor units**. | Preserve accepted token bases, invalid digits, suffix/type selection and boundary values. PP136's `#if` evaluator is separate from the C lexer. | TC137 formal, native and dedicated guest acceptance passed; reported regressions closed. |

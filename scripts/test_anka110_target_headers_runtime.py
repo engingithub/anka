@@ -8,7 +8,7 @@ from pathlib import Path
 from anka_preprocessing_native import Engine, ROOT
 from test_anka110_preprocessing import tokens
 
-HEADERS=('errno.h','stddef.h','sys/types.h')
+HEADERS=('errno.h','limits.h','stddef.h','sys/types.h')
 
 def header_bundle(source):
     members={'@anka/'+n:(ROOT/'userspace/include'/n).read_bytes() for n in HEADERS}

@@ -1,8 +1,11 @@
 # Anka64 userspace source tree
 
-TH141 adds real `include/errno.h`, `include/stddef.h`, partial `include/sys/types.h`,
-`lib/errno.c` and `bin/target_headers_probe.c`. [Native checks pass](../docs/TARGET_HEADERS_RUNTIME.md);
-Rust and protected guest acceptance remain pending.
+TH141's initial headers, protected errno and source maps passed the
+[laptop guest/full-suite acceptance](../docs/TARGET_HEADERS_ACCEPTANCE.md).
+The [new continuation](../docs/DEPENDENCY_HEADERS.md) adds `include/limits.h`
+and extends `bin/target_headers_probe.c`. Native/formal checks pass; this
+expanded probe now [passes both guest paths](../docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+with the exact fixed point in 498.57 seconds. `MB_LEN_MAX` remains unresolved.
 
 **TC140 accepted, 2026-12-16:** [globals and static storage](../docs/STATIC_STORAGE_RUNTIME.md)
 now have compiler/linker/loader support and passing native diagnostics. Per-instance

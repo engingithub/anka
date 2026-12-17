@@ -26,3 +26,14 @@ define th_signed_count(n : BitVec64) : THCount =
 define th_pointer_integer_export(roundtrip_implemented : Bool,
     roundtrip_verified : Bool, selected_profile_allows : Bool) : Bool =
     roundtrip_implemented ∧ roundtrip_verified ∧ selected_profile_allows
+
+// Integer limit expressions have the promoted type required by <limits.h>.
+// Values retain the TC137 two's-complement scalar representation.
+define th_limit_type(k : TDIntKind) : TDIntKind = td_promote(k)
+define th_limit_min(k : TDIntKind) : BitVec64 =
+    if td_unsigned(k) then cf_u(0) else td_repr(k,td_signbit(k))
+define th_limit_max(k : TDIntKind) : BitVec64 =
+    if td_unsigned(k) then td_mask(k) else bvsub(td_signbit(k),cf_u(1))
+define th_limit_export(k : TDIntKind, low : BitVec64, high : BitVec64,
+    expression_type : TDIntKind) : Bool =
+    low=th_limit_min(k) ∧ high=th_limit_max(k) ∧ expression_type=th_limit_type(k)

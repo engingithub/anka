@@ -1,0 +1,1469 @@
+
+Kleis:anka enginatik$
+Kleis:anka enginatik$
+Kleis:anka enginatik$ unzip -o "$HOME/Downloads/anka110-checked-addressing-build-fix.zip" \
+>   -d /Users/enginatik/git/cee/anka &&
+> cd /Users/enginatik/git/cee/anka &&
+> touch src/lib.rs &&
+> bash scripts/check-anka110-checked-addressing-runtime.sh --focused
+Archive:  /Users/enginatik/Downloads/anka110-checked-addressing-build-fix.zip
+  inflating: /Users/enginatik/git/cee/anka/docs/ACCEPTANCE.md
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING.md
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING_BUILD_FAILURE.log
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING_BUILD_FIX.json
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING_BUILD_FIX.md
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/core/addressing.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/core/tests/addressing.rs
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/build.log
+[host watchdog] command=cargo test --release --lib --no-run
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+   Compiling anka v0.1.0 (/Users/enginatik/git/cee/anka)
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: associated functions `new_with_registry` and `new_with_resources` are never used
+  --> src/anka64/os/compiler_retry/service.rs:80:19
+   |
+47 | impl RebuildService {
+   | ------------------- associated functions in this implementation
+...
+80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^
+...
+84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:130:22
+    |
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     --------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+130 -     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+130 +     Artifact(&'a[u8],()),
+    |
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: constant `CCA_FUNC_COUNT` is never used
+  --> src/anka64/bootstrap_tests.rs:27:11
+   |
+27 |     const CCA_FUNC_COUNT: u64 = 45;
+   |           ^^^^^^^^^^^^^^
+
+warning: field `funcs` is never read
+    --> src/anka64/bootstrap_tests.rs:9818:9
+     |
+9810 |     struct CompileArtifact {
+     |            --------------- field in this struct
+...
+9818 |         funcs: u64,
+     |         ^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/ipv4_icmp_tests.rs:84:5
+   |
+81 | struct NetRun {
+   |        ------ field in this struct
+...
+84 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/udp_tests.rs:68:5
+   |
+65 | struct NetRun {
+   |        ------ field in this struct
+...
+68 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/tcp_tests.rs:67:5
+   |
+64 | struct NetRun {
+   |        ------ field in this struct
+...
+67 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: method `lease` is never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- method in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+
+warning: method `shutdown` is never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:136:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ method in this implementation
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:41
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                               --------- ^^^^^
+   |                               |
+   |                               field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(()), Configuration, Storage(ap::Error), Io, Closed }
+   |
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:72
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                                                                ------- ^^^^^^^^^
+   |                                                                |
+   |                                                                field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(()), Io, Closed }
+   |
+
+warning: methods `refresh` and `verify` are never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:82:19
+   |
+56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+   | ------------------------------------------- methods in this implementation
+...
+82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+   |                   ^^^^^^^
+...
+87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+   |                   ^^^^^^
+
+warning: method `prepare_verified` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- method in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `generation`, `revision`, `request`, and `count` are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:50:9
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^                        ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `object`, `kind`, and `name` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                   ----- fields in this struct                                           ^^^^^^^^
+78 |     pub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |                                             ^^^^^^         ^^^^          ^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:88:100
+   |
+88 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:94:108
+   |
+94 | pub(crate) struct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Arc<()>}
+   |                   ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:312:18
+    |
+312 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 37 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 17.18s
+  Executable unittests src/lib.rs (target/compiler-division-build/release/deps/anka-23aeee31d3f5212f)
+[host watchdog] exit=0 elapsed=17.197s log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/build.log
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/core.log
+[host watchdog] command=cargo test --release --lib anka64::core:: -- --nocapture --test-threads=1
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: associated functions `new_with_registry` and `new_with_resources` are never used
+  --> src/anka64/os/compiler_retry/service.rs:80:19
+   |
+47 | impl RebuildService {
+   | ------------------- associated functions in this implementation
+...
+80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^
+...
+84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:130:22
+    |
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     --------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+130 -     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+130 +     Artifact(&'a[u8],()),
+    |
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: constant `CCA_FUNC_COUNT` is never used
+  --> src/anka64/bootstrap_tests.rs:27:11
+   |
+27 |     const CCA_FUNC_COUNT: u64 = 45;
+   |           ^^^^^^^^^^^^^^
+
+warning: field `funcs` is never read
+    --> src/anka64/bootstrap_tests.rs:9818:9
+     |
+9810 |     struct CompileArtifact {
+     |            --------------- field in this struct
+...
+9818 |         funcs: u64,
+     |         ^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/ipv4_icmp_tests.rs:84:5
+   |
+81 | struct NetRun {
+   |        ------ field in this struct
+...
+84 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/udp_tests.rs:68:5
+   |
+65 | struct NetRun {
+   |        ------ field in this struct
+...
+68 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/tcp_tests.rs:67:5
+   |
+64 | struct NetRun {
+   |        ------ field in this struct
+...
+67 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: method `lease` is never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- method in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+
+warning: method `shutdown` is never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:136:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ method in this implementation
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:41
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                               --------- ^^^^^
+   |                               |
+   |                               field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(()), Configuration, Storage(ap::Error), Io, Closed }
+   |
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:72
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                                                                ------- ^^^^^^^^^
+   |                                                                |
+   |                                                                field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(()), Io, Closed }
+   |
+
+warning: methods `refresh` and `verify` are never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:82:19
+   |
+56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+   | ------------------------------------------- methods in this implementation
+...
+82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+   |                   ^^^^^^^
+...
+87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+   |                   ^^^^^^
+
+warning: method `prepare_verified` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- method in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `generation`, `revision`, `request`, and `count` are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:50:9
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^                        ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `object`, `kind`, and `name` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                   ----- fields in this struct                                           ^^^^^^^^
+78 |     pub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |                                             ^^^^^^         ^^^^          ^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:88:100
+   |
+88 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:94:108
+   |
+94 | pub(crate) struct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Arc<()>}
+   |                   ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:312:18
+    |
+312 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 37 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running unittests src/lib.rs (target/compiler-division-build/release/deps/anka-23aeee31d3f5212f)
+
+running 112 tests
+test anka64::core::local_initialization_tests::c5_http_frame_budget_checks_pending_locals_before_entry ... ok
+test anka64::core::local_initialization_tests::r1_failed_frame_capacity_preserves_cursor_registers_and_dirty_storage ... protected frame capacity: requested=2 slots=1 available=1 scopes=1 next_scope=1 revision=0
+ok
+test anka64::core::local_initialization_tests::r1_fresh_local_reads_zero_and_retired_register_alias_stays_dead ... ok
+test anka64::core::local_initialization_tests::r1_nested_entry_preserves_register_arguments_kinds_and_parent_storage ... ok
+test anka64::core::local_initialization_tests::r1_nested_event_restore_does_not_scrub_or_release_suspended_frame ... ok
+test anka64::core::local_initialization_tests::r1_stack_generation_change_cannot_rebind_existing_admission ... ok
+test anka64::core::local_initialization_tests::tc135_nested_stack_exhaustion_preserves_parent_and_reclaims_identities ... ok
+test anka64::core::local_initialization_tests::tc135_selected_pending_depth_and_local_peaks_are_independent ... ok
+test anka64::core::tests::addressing::checked_addressing_cpu_mapping_failures_leave_no_operand_transaction ... ok
+test anka64::core::tests::addressing::checked_addressing_cpu_valid_offsets_aliases_and_exact_widths ... ok
+test anka64::core::tests::addressing::checked_addressing_cpu_wrap_cannot_reach_an_authorized_destination ... ok
+test anka64::core::tests::addressing::checked_addressing_fetch_requires_complete_unique_nonwrapping_span ... ok
+test anka64::core::tests::addressing::checked_addressing_keeps_write_only_and_stale_authority_checks ... ok
+test anka64::core::tests::addressing::checked_addressing_map_boundaries_overlap_and_object_offset ... ok
+test anka64::core::tests::addressing::checked_addressing_shared_pointer_and_scalar_mapping_reject_ambiguity ... ok
+test anka64::core::tests::addressing::checked_addressing_signed_displacements_match_wide_integer_oracle ... ok
+test anka64::core::tests::division_remainder::tc133_cpu_aliases_snapshot_both_sources ... ok
+test anka64::core::tests::division_remainder::tc133_cpu_fault_preserves_destination_pointer_kind ... ok
+test anka64::core::tests::division_remainder::tc133_cpu_rejects_both_lanes_of_live_or_stale_tagged_operands ... ok
+test anka64::core::tests::division_remainder::tc133_cpu_success_is_scalar_and_clears_only_destination_kind ... ok
+test anka64::core::tests::division_remainder::tc133_cpu_values_and_precise_faults ... ok
+test anka64::core::tests::integers::tc137_checked_integer_encoding_rejects_reserved_function_bits ... ok
+test anka64::core::tests::integers::tc137_halfword_storage_preserves_adjacent_bytes_and_zero_extends ... ok
+test anka64::core::tests::integers::tc137_integer_cpu_rejects_tagged_lanes_before_arithmetic ... ok
+test anka64::core::tests::integers::tc137_integer_cpu_values_aliases_and_fault_atomicity ... ok
+test anka64::core::tests::p107_byte_address_arithmetic_rejects_overflow_and_underflow ... ok
+test anka64::core::tests::p107_byte_ambiguous_mapping_and_object_offset_overflow_reject ... ok
+test anka64::core::tests::p107_byte_capability_bound_and_one_past_mapping_reject ... ok
+test anka64::core::tests::p107_byte_denied_load_and_store_leave_state_and_no_prepared_data ... ok
+test anka64::core::tests::p107_byte_load_last_authorized_byte_zero_extends_exact_transaction ... ok
+test anka64::core::tests::p107_byte_stale_generation_faults_before_backing_read ... ok
+test anka64::core::tests::p107_byte_store_write_only_truncates_and_preserves_neighbors ... ok
+test anka64::core::tests::p107_dma_span_atomic_and_bootstrap_writes_invalidate_pointer_cells ... ok
+test anka64::core::tests::p107_encoded_cmp_preserves_kind_and_mov_clears_it ... ok
+test anka64::core::tests::p107_encoded_frames_transport_call_spill_and_retire_escape ... ok
+test anka64::core::tests::p107_event_context_identity_rejects_other_thread_but_allows_cpu_migration ... ok
+test anka64::core::tests::p107_event_encoded_trap_eret_restore_pointer_and_fault_without_pop ... ok
+test anka64::core::tests::p107_event_irq_restores_complete_image_and_discards_handler_authority ... ok
+test anka64::core::tests::p107_event_nested_interrupt_restores_handler_then_user_image ... ok
+test anka64::core::tests::p107_event_rejects_profile_upgrade_before_issuing_local_pointer ... ok
+test anka64::core::tests::p107_event_restore_does_not_revive_expired_allocation ... ok
+test anka64::core::tests::p107_event_syscall_exports_only_explicit_scalars_and_clears_pair_kind ... ok
+test anka64::core::tests::p107_event_wrong_domain_tampered_header_and_replay_are_no_ops ... ok
+test anka64::core::tests::p107_frame_binding_rejects_context_change_and_shared_stack ... ok
+test anka64::core::tests::p107_frame_capacity_failure_and_duplicate_entry_are_atomic ... protected frame capacity: requested=2 slots=1 available=1 scopes=1 next_scope=1 revision=0
+ok
+test anka64::core::tests::p107_frame_event_image_restores_cursor_and_scope_ownership ... ok
+test anka64::core::tests::p107_interleaved_context_frames_do_not_share_lifo_order ... ok
+test anka64::core::tests::p107_manifest_and_pointer_word_hostile_cases_reject ... ok
+test anka64::core::tests::p107_pointer_backing_regrant_does_not_revive_old_identity ... ok
+test anka64::core::tests::p107_pointer_cells_reject_ambiguous_mapping_without_destination_mutation ... ok
+test anka64::core::tests::p107_pointer_null_transport_and_denied_issuance_are_atomic ... ok
+test anka64::core::tests::p107_protected_pointer_transport_traverses_spills_and_rejects_escape ... ok
+test anka64::core::tests::p107_raw_memory_alias_write_clears_kind_and_failed_write_preserves_it ... ok
+test anka64::core::tests::p107_raw_register_write_cannot_preserve_or_forge_kind ... ok
+test anka64::core::tests::p108_input_span_requires_writable_descriptor_even_for_empty_range ... ok
+test anka64::core::tests::p108_syscall_range_rejects_foreign_owner_and_stale_zero_length ... ok
+test anka64::core::tests::p1_forty_two_plus_ten ... P1: 42 + 10 = 52
+ok
+test anka64::core::tests::p21_hostile_lr_corruption ... P21: hostile LR corruption → ControlFlowViolation ✓
+     attacker had: aligned ✓ sealed ✓ RX ✓ known-address ✓
+     attacker lacked: return authority minted by CALL
+     Rule 29: an executable address is not control-flow authority
+ok
+test anka64::core::tests::p22_ret_without_call ... P22: RET without CALL → ControlFlowViolation ✓
+ok
+test anka64::core::tests::p23_legitimate_call_ret_with_return_stack ... P23: legitimate CALL/RET = 42, return stack empty ✓
+ok
+test anka64::core::tests::p24_failed_ret_preserves_return_stack ... P24: failed RET preserved R (depth=1), second RET succeeded ✓
+     fault atomicity: faulting RET ⟹ R' = R
+ok
+test anka64::core::tests::p25_illegal_instruction_faults ... P25: illegal opcode → IllegalInstruction fault ✓
+     (was StepResult::Halted before disambiguation)
+ok
+test anka64::core::tests::p2_sum_one_to_ten ... P2: sum(1..10) = 55
+ok
+test anka64::core::tests::p3_call_ret ... P3: add(40, 2) = 42
+ok
+test anka64::core::tests::p4_store_and_load ... P4: store 0x7EEF, load 0x7EEF
+ok
+test anka64::core::tests::p5_protection_legal_and_illegal ... P5: legal load = 42, illegal read = NoCapability ✓
+ok
+test anka64::core::tests::p6_trap_and_eret ... P6: trap handler ran (R0=1), returned to user (R3=99)
+ok
+test anka64::core::tests::p7_revocation_faults ... P7: authorize → revoke → commit faulted (StaleGeneration) ✓
+ok
+test anka64::core::tests::p8_two_agents_same_fabric ... P8: CPU0 wrote 42, DMA0 read 42, DMA0 wrote 99 ✓
+ok
+test anka64::core::tests::p90b_coalesce_pending ... ok
+test anka64::core::tests::p90b_deliver_device_cause_unified ... ok
+test anka64::core::tests::p90b_deliver_empty_pending_noop ... ok
+test anka64::core::tests::p90b_deliver_masked_preserves_pending ... ok
+test anka64::core::tests::p90b_deliver_pending_enabled ... ok
+test anka64::core::tests::p90b_deliver_then_return ... ok
+test anka64::core::tests::p90b_no_double_delivery ... ok
+test anka64::core::tests::p90b_pending_survives_eret ... ok
+test anka64::core::tests::p90b_pending_survives_masked_handler ... ok
+test anka64::core::tests::p91a_alternation_four_deliveries ... ok
+test anka64::core::tests::p91a_both_pending_turn_device ... ok
+test anka64::core::tests::p91a_both_pending_turn_timer ... ok
+test anka64::core::tests::p91a_bounded_service_two_deliveries ... ok
+test anka64::core::tests::p91a_coalesce_device ... ok
+test anka64::core::tests::p91a_dual_pending_sequential_delivery ... ok
+test anka64::core::tests::p91a_lone_device_ignores_turn ... ok
+test anka64::core::tests::p91a_lone_source_no_turn_wait ... ok
+test anka64::core::tests::p91a_lone_timer_ignores_turn ... ok
+test anka64::core::tests::p91a_masked_both_preserved ... ok
+test anka64::core::tests::p91a_post_device_independent ... ok
+test anka64::core::tests::p91a_post_timer_independent ... ok
+test anka64::core::tests::p9_mul_through_description ... P9: 6 × 7 = 42 (MUL through description) ✓
+    disassembly: mul r2, r0, r1
+ok
+test anka64::core::tests::sc110_core_double_load_zero_allocation_and_exact_value ... ok
+test anka64::core::tests::sc110_core_fetch_and_byte_load_use_inline_without_allocation ... ok
+test anka64::core::tests::sc110_core_protected_local_scalar_read_uses_inline ... ok
+test anka64::core::tests::static_storage::tc140_denial_and_changed_sealed_plan_do_not_admit ... TC135 aggregate budget denied: retained=0/16777216 scratch=4720/1
+ok
+test anka64::core::tests::static_storage::tc140_simultaneous_instances_have_distinct_storage_and_identity ... ok
+test anka64::core::tests::static_storage::tc140_static_manifest_geometry_and_views_are_checked ... ok
+test anka64::core::tests::static_storage::tc140_static_state_survives_frames_and_is_revoked_on_death ... ok
+test anka64::core::tests::static_storage::th141_errno_storage_context_isolation_and_retirement ... ok
+test anka64::core::tests::strings::tc134_empty_spans_authenticate_without_byte_rights ... ok
+test anka64::core::tests::strings::tc134_literal_image_bytes_and_generation_are_pinned ... ok
+test anka64::core::tests::strings::tc134_literal_pointer_survives_frame_return_but_not_process_retirement ... ok
+test anka64::core::tests::strings::tc134_string_access_rejects_partial_and_stale_pointer_cells ... ok
+test anka64::core::tests::strings::tc134_token_cursor_is_context_owned_single_use_and_does_not_extend_lifetime ... ok
+test anka64::core::tests::strings::tc134_write_only_byte_destination_and_revalidation ... ok
+test anka64::core::tests::structures::tc135_confidentiality_zero_fill_does_not_initialize_automatic_members ... TC135 aggregate budget denied: retained=120/16777216 scratch=4208/1
+ok
+test anka64::core::tests::structures::tc135_copy_preserves_a_stale_pointer_without_reviving_it ... ok
+test anka64::core::tests::structures::tc135_late_leaf_denial_preserves_entire_destination_and_tags ... ok
+test anka64::core::tests::structures::tc135_member_view_preserves_identity_and_cannot_widen ... ok
+test anka64::core::tests::structures::tc135_partial_overlap_is_refused_before_first_write ... ok
+test anka64::core::tests::structures::tc135_shape_rejects_malformed_partial_and_overlapping_pointer_leaves ... ok
+test anka64::core::tests::structures::tc135_tracking_refusal_preserves_storage_and_retirement_reuses_capacity ... TC135 aggregate tracking denied: objects=1/1 bytes=120 requested=32 limit=16777216
+TC135 aggregate tracking denied: objects=1/1 bytes=120 requested=32 limit=16777216
+TC135 aggregate tracking denied: objects=1/1 bytes=120 requested=32 limit=16777216
+ok
+
+test result: ok. 112 passed; 0 failed; 0 ignored; 0 measured; 2406 filtered out; finished in 0.03s
+
+[host watchdog] exit=0 elapsed=0.244s log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/core.log
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/mappings.log
+[host watchdog] command=cargo test --release --lib anka64::os::tests::p84b -- --nocapture --test-threads=1
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: associated functions `new_with_registry` and `new_with_resources` are never used
+  --> src/anka64/os/compiler_retry/service.rs:80:19
+   |
+47 | impl RebuildService {
+   | ------------------- associated functions in this implementation
+...
+80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^
+...
+84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:130:22
+    |
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     --------         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+130 -     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+130 +     Artifact(&'a[u8],()),
+    |
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: constant `CCA_FUNC_COUNT` is never used
+  --> src/anka64/bootstrap_tests.rs:27:11
+   |
+27 |     const CCA_FUNC_COUNT: u64 = 45;
+   |           ^^^^^^^^^^^^^^
+
+warning: field `funcs` is never read
+    --> src/anka64/bootstrap_tests.rs:9818:9
+     |
+9810 |     struct CompileArtifact {
+     |            --------------- field in this struct
+...
+9818 |         funcs: u64,
+     |         ^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/ipv4_icmp_tests.rs:84:5
+   |
+81 | struct NetRun {
+   |        ------ field in this struct
+...
+84 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/udp_tests.rs:68:5
+   |
+65 | struct NetRun {
+   |        ------ field in this struct
+...
+68 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: field `buffer` is never read
+  --> src/anka64/tcp_tests.rs:67:5
+   |
+64 | struct NetRun {
+   |        ------ field in this struct
+...
+67 |     buffer: ObjectId,
+   |     ^^^^^^
+
+warning: method `lease` is never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- method in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+
+warning: method `shutdown` is never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:136:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ method in this implementation
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:41
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                               --------- ^^^^^
+   |                               |
+   |                               field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(()), Configuration, Storage(ap::Error), Io, Closed }
+   |
+
+warning: field `0` is never read
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:72
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                                                                ------- ^^^^^^^^^
+   |                                                                |
+   |                                                                field in this variant
+   |
+   = note: `BridgeError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+46 - pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+46 + pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(()), Io, Closed }
+   |
+
+warning: methods `refresh` and `verify` are never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:82:19
+   |
+56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+   | ------------------------------------------- methods in this implementation
+...
+82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+   |                   ^^^^^^^
+...
+87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+   |                   ^^^^^^
+
+warning: method `prepare_verified` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- method in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `generation`, `revision`, `request`, and `count` are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:50:9
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^                        ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `object`, `kind`, and `name` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | pub(crate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                   ----- fields in this struct                                           ^^^^^^^^
+78 |     pub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |                                             ^^^^^^         ^^^^          ^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:88:100
+   |
+88 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:94:108
+   |
+94 | pub(crate) struct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Arc<()>}
+   |                   ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash:Id,attempt:Id,incar...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: constant `SOURCE` is never used
+   --> src/anka64/static_storage/fixtures.rs:312:18
+    |
+312 | pub(super) const SOURCE:&str="struct Node {int n;struct Node *next;};struct Node node={42,&node};const char * const names[2]={\"one...
+    |                  ^^^^^^
+
+warning: `anka` (lib test) generated 37 warnings (run `cargo fix --lib -p anka --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running unittests src/lib.rs (target/compiler-division-build/release/deps/anka-23aeee31d3f5212f)
+
+running 17 tests
+test anka64::os::tests::p84b1_adjacent_map_no_stitch ... 8.4b.1-15: adjacent_map_no_stitch → MAX ✓
+ok
+test anka64::os::tests::p84b1_custom_spawn_layout ... 8.4b.1-12: custom_spawn_layout → 0xCAFE ✓
+ok
+test anka64::os::tests::p84b1_layout_reserved_rejected ... 8.4b.1-13: layout_reserved_rejected → MAX ✓
+ok
+test anka64::os::tests::p84b1_layout_stack_too_small ... 8.4b.1-14: layout_stack_too_small → MAX ✓
+ok
+test anka64::os::tests::p84b1_map_vaddr_overflow ... 8.4b.1-16: map_vaddr_overflow → MAX ✓
+ok
+test anka64::os::tests::p84b_attenuated_grant ... Process 1 faulted: WrongPermission obj=ObjectId(2) off=0x0 kind=Write pc=0x8
+8.4b-3: attenuated_grant → ProtectionFault ✓
+ok
+test anka64::os::tests::p84b_default_spawn_env ... 8.4b-10: default_spawn_env → 77 ✓
+ok
+test anka64::os::tests::p84b_default_spawn_ignores_r4_r6 ... 8.4b-10b: default_spawn_ignores_r4_r6 → 55 ✓
+ok
+test anka64::os::tests::p84b_descriptor_byte_overflow ... 8.4b-7: descriptor_byte_overflow → MAX ✓
+ok
+test anka64::os::tests::p84b_descriptor_table_cross_mapping ... 8.4b-8: descriptor_table_cross_mapping → MAX ✓
+ok
+test anka64::os::tests::p84b_escalation_rejected ... 8.4b-4: escalation_rejected → MAX ✓
+ok
+test anka64::os::tests::p84b_invalid_permission_bits ... 8.4b-9: invalid_permission_bits → MAX ✓
+ok
+test anka64::os::tests::p84b_map_overlaps_code_rejected ... 8.4b-6: map_overlaps_code_rejected → MAX ✓
+ok
+test anka64::os::tests::p84b_map_without_grant_rejected ... 8.4b-5: map_without_grant_rejected → MAX ✓
+ok
+test anka64::os::tests::p84b_nonzero_reserved_rejected ... 8.4b-11: nonzero_reserved → MAX ✓
+ok
+test anka64::os::tests::p84b_spawn_with_grant ... 8.4b-1: spawn_with_grant → 0xBEEF ✓
+ok
+test anka64::os::tests::p84b_spawn_with_rws_grant ... 8.4b-2: spawn_with_rws_grant → 99 ✓
+ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 2501 filtered out; finished in 0.00s
+
+[host watchdog] exit=0 elapsed=0.028s log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/mappings.log
+Selected checked-addressing checks completed (--focused). Retain logs with this source revision.
+Kleis:anka enginatik$

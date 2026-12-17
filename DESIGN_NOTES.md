@@ -1,5 +1,28 @@
 # Design Notes
 
+**Decision recorded 2026-12-17 — close the address-wrap inconsistency next:**
+following [header guest acceptance](docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md),
+extend the byte-address rule to wider loads/stores and `xchg`. The
+[shared checked resolver](docs/CHECKED_ADDRESSING.md) also covers fetch, object
+offsets and ambiguous mappings. Architectural address bounds are fixed; no
+resource ceiling or policy default is changed. Nano remains the priority.
+
+**Decision recorded 2026-12-17 — post-quantum work is deferred:** preserve nano
+as the current milestone. The [migration plan](docs/POST_QUANTUM_MIGRATION.md)
+records separate TLS, Keycloak and boot-identity tracks, Kleis-first contracts,
+profile-aware configurable resource limits, and authorized key rotation that
+preserves enrollment, revocation and consumed boot attempts. It extends the
+existing remote TLS and boot-readiness plans; it does not change current
+cryptographic profiles or schedule a new prerequisite for nano.
+
+**TH141 continuation decision, 2026-12-17:** [limits and package headers](docs/DEPENDENCY_HEADERS.md)
+use the target integer ABI and actual pinned templates. Gettext/libiconv retain
+their upstream versions; their Anka generation recipes advance to port revision
+1. A diagnostic may publish individually complete headers with an explicit
+unresolved-header record; production and strict generation refuse that gap.
+No guessed `USE_MBSTATE_T`, `MB_LEN_MAX` or host runtime provider is supplied.
+Generation work and retained metadata share cumulative selected budgets.
+
 **TH141 implementation decision, 2026-12-16:** [target headers](docs/TARGET_HEADERS_RUNTIME.md)
 reuse protected static lifetimes for the errno accessor. The preprocessor retains
 physical origins and presumed labels separately. Reviewed configuration preserves
@@ -5221,6 +5244,12 @@ in delivery messages or commit history. Separate documents require a distinct,
 lasting purpose. This entry supersedes the five Phase 10.6/10.7 patch-note files.
 
 ## DN-49: Byte Instructions Must Preserve Exact Fabric Data Spans (Phase 10.7)
+
+> Historical byte-only checkpoint. The [2026-12-17 correction](docs/CHECKED_ADDRESSING.md)
+> extends checked addressing to the wider scalar operations and `xchg`, and
+> shares whole-span/unique-map validation with fetch and protected pointers.
+> Its corrected Rust build and 129 focused tests now pass on the laptop;
+> [full ordinary regression remains open](docs/CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md).
 
 **Decision before implementation.** Add native zero-extending byte loads and
 low-byte stores to the ISA, with encodings chosen only after decoder review.

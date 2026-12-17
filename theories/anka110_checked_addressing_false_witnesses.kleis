@@ -1,0 +1,270 @@
+// Executable checked-addressing contract; not a proof of all Rust code.
+import "anka110_checked_addressing_core.kleis"
+
+example "address width 1 base 0 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(0),ca_u(1))))
+}
+
+example "address width 1 base 8 displacement -8" {
+    assert(¬(ca_address_ok(ca_u(8),bvsub(ca_u(0),ca_u(8)),ca_u(1))))
+}
+
+example "address width 1 base 0 displacement -1" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(1)),ca_u(1))))
+}
+
+example "address width 1 base 18446744073709551615 displacement 1" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(1),ca_u(1))))
+}
+
+example "address width 1 base 18446744073709551615 displacement 17" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(17),ca_u(1))))
+}
+
+example "address width 1 base 0 displacement -16" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(16)),ca_u(1))))
+}
+
+example "address width 1 base 18446744073709551614 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(18446744073709551614),ca_u(0),ca_u(1))))
+}
+
+example "address width 1 base 18446744073709551615 displacement 0" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(0),ca_u(1))))
+}
+
+example "address width 1 base 9223372036854775808 displacement -9223372036854775808" {
+    assert(¬(ca_address_ok(ca_u(9223372036854775808),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(1))))
+}
+
+example "address width 1 base 9223372036854775807 displacement -9223372036854775808" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775807),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(1))))
+}
+
+example "address width 1 base 0 displacement 9223372036854775807" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(9223372036854775807),ca_u(1))))
+}
+
+example "address width 1 base 9223372036854775808 displacement 9223372036854775807" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775808),ca_u(9223372036854775807),ca_u(1))))
+}
+
+example "address width 2 base 0 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(0),ca_u(2))))
+}
+
+example "address width 2 base 8 displacement -8" {
+    assert(¬(ca_address_ok(ca_u(8),bvsub(ca_u(0),ca_u(8)),ca_u(2))))
+}
+
+example "address width 2 base 0 displacement -1" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(1)),ca_u(2))))
+}
+
+example "address width 2 base 18446744073709551615 displacement 1" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(1),ca_u(2))))
+}
+
+example "address width 2 base 18446744073709551615 displacement 17" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(17),ca_u(2))))
+}
+
+example "address width 2 base 0 displacement -16" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(16)),ca_u(2))))
+}
+
+example "address width 2 base 18446744073709551613 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(18446744073709551613),ca_u(0),ca_u(2))))
+}
+
+example "address width 2 base 18446744073709551614 displacement 0" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551614),ca_u(0),ca_u(2))))
+}
+
+example "address width 2 base 9223372036854775808 displacement -9223372036854775808" {
+    assert(¬(ca_address_ok(ca_u(9223372036854775808),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(2))))
+}
+
+example "address width 2 base 9223372036854775807 displacement -9223372036854775808" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775807),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(2))))
+}
+
+example "address width 2 base 0 displacement 9223372036854775807" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(9223372036854775807),ca_u(2))))
+}
+
+example "address width 2 base 9223372036854775808 displacement 9223372036854775807" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775808),ca_u(9223372036854775807),ca_u(2))))
+}
+
+example "address width 4 base 0 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(0),ca_u(4))))
+}
+
+example "address width 4 base 8 displacement -8" {
+    assert(¬(ca_address_ok(ca_u(8),bvsub(ca_u(0),ca_u(8)),ca_u(4))))
+}
+
+example "address width 4 base 0 displacement -1" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(1)),ca_u(4))))
+}
+
+example "address width 4 base 18446744073709551615 displacement 1" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(1),ca_u(4))))
+}
+
+example "address width 4 base 18446744073709551615 displacement 17" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(17),ca_u(4))))
+}
+
+example "address width 4 base 0 displacement -16" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(16)),ca_u(4))))
+}
+
+example "address width 4 base 18446744073709551611 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(18446744073709551611),ca_u(0),ca_u(4))))
+}
+
+example "address width 4 base 18446744073709551612 displacement 0" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551612),ca_u(0),ca_u(4))))
+}
+
+example "address width 4 base 9223372036854775808 displacement -9223372036854775808" {
+    assert(¬(ca_address_ok(ca_u(9223372036854775808),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(4))))
+}
+
+example "address width 4 base 9223372036854775807 displacement -9223372036854775808" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775807),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(4))))
+}
+
+example "address width 4 base 0 displacement 9223372036854775807" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(9223372036854775807),ca_u(4))))
+}
+
+example "address width 4 base 9223372036854775808 displacement 9223372036854775807" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775808),ca_u(9223372036854775807),ca_u(4))))
+}
+
+example "address width 8 base 0 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(0),ca_u(8))))
+}
+
+example "address width 8 base 8 displacement -8" {
+    assert(¬(ca_address_ok(ca_u(8),bvsub(ca_u(0),ca_u(8)),ca_u(8))))
+}
+
+example "address width 8 base 0 displacement -1" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(1)),ca_u(8))))
+}
+
+example "address width 8 base 18446744073709551615 displacement 1" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(1),ca_u(8))))
+}
+
+example "address width 8 base 18446744073709551615 displacement 17" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551615),ca_u(17),ca_u(8))))
+}
+
+example "address width 8 base 0 displacement -16" {
+    assert(¬(¬ca_address_ok(ca_u(0),bvsub(ca_u(0),ca_u(16)),ca_u(8))))
+}
+
+example "address width 8 base 18446744073709551607 displacement 0" {
+    assert(¬(ca_address_ok(ca_u(18446744073709551607),ca_u(0),ca_u(8))))
+}
+
+example "address width 8 base 18446744073709551608 displacement 0" {
+    assert(¬(¬ca_address_ok(ca_u(18446744073709551608),ca_u(0),ca_u(8))))
+}
+
+example "address width 8 base 9223372036854775808 displacement -9223372036854775808" {
+    assert(¬(ca_address_ok(ca_u(9223372036854775808),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(8))))
+}
+
+example "address width 8 base 9223372036854775807 displacement -9223372036854775808" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775807),bvsub(ca_u(0),ca_u(9223372036854775808)),ca_u(8))))
+}
+
+example "address width 8 base 0 displacement 9223372036854775807" {
+    assert(¬(ca_address_ok(ca_u(0),ca_u(9223372036854775807),ca_u(8))))
+}
+
+example "address width 8 base 9223372036854775808 displacement 9223372036854775807" {
+    assert(¬(¬ca_address_ok(ca_u(9223372036854775808),ca_u(9223372036854775807),ca_u(8))))
+}
+
+example "unsupported scalar width 0" {
+    assert(¬(¬ca_address_ok(ca_u(0),ca_u(0),ca_u(0))))
+}
+
+example "unsupported scalar width 3" {
+    assert(¬(¬ca_address_ok(ca_u(0),ca_u(0),ca_u(3))))
+}
+
+example "unsupported scalar width 16" {
+    assert(¬(¬ca_address_ok(ca_u(0),ca_u(0),ca_u(16))))
+}
+
+example "positive signed addition agrees with monotonicity" {
+    assert(¬(∀ b : BitVec64 . ∀ d : BitVec64 . ¬ca_negative(d) → (ca_add_ok(b,d) ↔ bvuge(ca_effective(b,d),b))))
+}
+
+example "negative signed addition agrees with monotonicity" {
+    assert(¬(∀ b : BitVec64 . ∀ d : BitVec64 . ca_negative(d) → (ca_add_ok(b,d) ↔ bvule(ca_effective(b,d),b))))
+}
+
+example "admitted span end cannot wrap" {
+    assert(¬(∀ a : BitVec64 . ∀ n : BitVec64 . ca_span(a,n) → bvugt(bvadd(a,n),a)))
+}
+
+example "admitted signed addition is reversible" {
+    assert(¬(∀ b : BitVec64 . ∀ d : BitVec64 . ca_add_ok(b,d) → bvsub(ca_effective(b,d),d)=b))
+}
+
+example "separate mapping authority current False True True" {
+    assert(¬(¬ca_commit(ca_u(128),ca_u(0),ca_u(8),false,true,true)))
+}
+
+example "separate mapping authority current True False True" {
+    assert(¬(¬ca_commit(ca_u(128),ca_u(0),ca_u(8),true,false,true)))
+}
+
+example "separate mapping authority current True True False" {
+    assert(¬(¬ca_commit(ca_u(128),ca_u(0),ca_u(8),true,true,false)))
+}
+
+example "separate mapping authority current True True True" {
+    assert(¬(ca_commit(ca_u(128),ca_u(0),ca_u(8),true,true,true)))
+}
+
+example "overflow cannot issue even when mapped" {
+    assert(¬(¬ca_issue(ca_max(),ca_u(17),ca_u(8),true)))
+}
+
+example "underflow cannot commit even with authority" {
+    assert(¬(¬ca_commit(ca_u(0),bvnot(ca_u(15)),ca_u(8),true,true,true)))
+}
+
+example "refusal preserves all projected destination bits" {
+    assert(¬(∀ old : BitVec64 . ∀ value : BitVec64 . ∀ selected : Bool . ca_write(old,value,false,selected)=old))
+}
+
+example "refusal preserves pointer kind" {
+    assert(¬(∀ old : Bool . ∀ destination : Bool . ca_tag(old,false,destination)=old))
+}
+
+example "refusal preserves pc" {
+    assert(¬(∀ old : BitVec64 . ca_pc(old,false)=old))
+}
+
+example "other register is preserved on successful load" {
+    assert(¬(∀ old : BitVec64 . ∀ value : BitVec64 . ca_write(old,value,true,false)=old))
+}
+
+example "successful destination has exact bits" {
+    assert(¬(∀ old : BitVec64 . ∀ value : BitVec64 . ca_write(old,value,true,true)=value))
+}
+
+example "successful destination clears scalar pair kind" {
+    assert(¬(∀ old : Bool . ¬ca_tag(old,true,true)))
+}

@@ -1,5 +1,31 @@
 # Acceptance records
 
+## Checked scalar addressing — focused acceptance, 2026-12-17
+
+[Scope and commands](CHECKED_ADDRESSING.md): 104 positive/104 explicitly
+disproved hostile Kleis witnesses, 85 gate checks and five runner checks pass.
+Eight new Rust tests and core/spawn regressions are selected by the focused
+runner. The supplied laptop run passed the formal/Python gate, but its Rust
+build failed before execution with 13 visibility/assertion diagnostics. The
+[build correction](CHECKED_ADDRESSING_BUILD_FIX.md) fixes their two causes;
+the subsequent [laptop continuation](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md)
+passes the corrected build, **112 core tests and 17 mapping tests**, including
+all eight new addressing tests. Full ordinary regression has not been supplied.
+Header acceptance below remains evidence for the preceding revision.
+
+## TH141 limits/dependency continuation — native and formal, 2026-12-17
+
+[Implementation and commands](DEPENDENCY_HEADERS.md) record **116 passing native
+checks**, **235 positive/235 explicitly disproved hostile Kleis witnesses**,
+81 gate checks and five formal-manifest checks. The refreshed 191-unit source
+audit advances regex to `ctype.h`, gettext `plural.c` to compiler rejection of
+`union`, and generated-header consumers to real locale/stdio gaps. Full library
+configurations and `iconv.h` remain incomplete. [Verification identities](DEPENDENCY_HEADERS_VERIFICATION.json)
+bind this run. The modified TH141 guest probe has compiled/linked through both
+native adapters. The [supplied laptop continuation](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+now passes the Rust build, exact fixed point and both protected guest paths in
+498.57 seconds. The earlier full-suite acceptance below does not cover this revision.
+
 ## TH141 full ordinary regression accepted — 2026-12-17
 
 The [full laptop transcript](TARGET_HEADERS_REGRESSION.log) records **2,468 passed,
@@ -10,8 +36,8 @@ source hashes still match. No code or policy was changed for this record.
 
 [Acceptance by run](TARGET_HEADERS_ACCEPTANCE.md) retains the previous 37 focused
 passes, the explicitly selected ABI-2 continuation and the earlier Stage-3/line
-results. The 42 ignored tests are not counted as passes. TH141 is ready for a
-feature-branch commit and PR; merge is not yet recorded.
+results. The 42 ignored tests are not counted as passes. TH141 was subsequently confirmed merged by the developer; the
+limits/dependency continuation above has its own acceptance record.
 
 [Timing analysis](TARGET_HEADERS_REGRESSION_TIMING.md) finds six complete compiler
 fixed-point constructions contributing 2,061.322 seconds of recorded phases,

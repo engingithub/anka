@@ -1,0 +1,48 @@
+{
+  "build": {
+    "command": "cargo test --release --lib --no-run",
+    "exit": 0,
+    "watchdog_seconds": 17.197
+  },
+  "code_changes_in_acceptance_update": [],
+  "compiler_fixed_point": "not selected",
+  "core": {
+    "failed": 0,
+    "filtered_out": 2406,
+    "ignored": 0,
+    "passed": 112,
+    "test_seconds": 0.03,
+    "watchdog_seconds": 0.244
+  },
+  "date": "2026-12-17",
+  "delivered_patch_sha256": "025a0d5c8c5fee8f16d34c2a9306d6aac5b62cf83dc99a787438bb6a8d327eb7",
+  "full_regression": "not run by this command; no new result supplied",
+  "log_archive": {
+    "name": "test-output-aanka110-checked-addressing-build-fix.txt.zip",
+    "sha256": "a51cd5851322c5faaad36e0e052e685d372168f8fd13776049f55e4fe320652a"
+  },
+  "mappings": {
+    "failed": 0,
+    "filtered_out": 2501,
+    "ignored": 0,
+    "passed": 17,
+    "test_seconds": 0.0,
+    "watchdog_seconds": 0.028
+  },
+  "new_addressing_tests_passed": [
+    "anka64::core::tests::addressing::checked_addressing_cpu_mapping_failures_leave_no_operand_transaction",
+    "anka64::core::tests::addressing::checked_addressing_cpu_valid_offsets_aliases_and_exact_widths",
+    "anka64::core::tests::addressing::checked_addressing_cpu_wrap_cannot_reach_an_authorized_destination",
+    "anka64::core::tests::addressing::checked_addressing_fetch_requires_complete_unique_nonwrapping_span",
+    "anka64::core::tests::addressing::checked_addressing_keeps_write_only_and_stale_authority_checks",
+    "anka64::core::tests::addressing::checked_addressing_map_boundaries_overlap_and_object_offset",
+    "anka64::core::tests::addressing::checked_addressing_shared_pointer_and_scalar_mapping_reject_ambiguity",
+    "anka64::core::tests::addressing::checked_addressing_signed_displacements_match_wide_integer_oracle"
+  ],
+  "normalization": "trailing whitespace only",
+  "recorded_patch_application": "anka110-checked-addressing-build-fix.zip",
+  "retained_log_sha256": "9dbb2e7947804587444ff53c4aad59e5e253efd9da1e2f517fa62a2c676cf41f",
+  "scope": "supplied laptop --focused run after build correction",
+  "source_evidence": "Prior supplied source archive plus delivered build correction. Transcript records applying that ZIP; no new source archive accompanies this focused result.",
+  "supplied_log_sha256": "daa8908684ed004e302dc2dc81ebd6e06719c6b6b948c4907c99a10ef19ff25e"
+}

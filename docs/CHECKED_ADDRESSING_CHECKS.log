@@ -1,0 +1,105 @@
+test_bootstrap_table_selector_is_exact_and_registered_once (__main__.GateChecks.test_bootstrap_table_selector_is_exact_and_registered_once) ... ok
+test_bootstrap_table_unknown_is_not_accepted (__main__.GateChecks.test_bootstrap_table_unknown_is_not_accepted) ... ok
+test_checked_addressing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_checked_addressing_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_checked_addressing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_checked_addressing_selector_is_exact_exclusive_and_registered_once) ... ok
+test_checked_addressing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_checked_addressing_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_comment_selector_and_default_sweep_include_exact_pair (__main__.GateChecks.test_comment_selector_and_default_sweep_include_exact_pair) ... ok
+test_comment_selector_rejects_incomplete_or_unknown_proof (__main__.GateChecks.test_comment_selector_rejects_incomplete_or_unknown_proof) ... ok
+test_comparisons_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_comparisons_selector_is_exact_exclusive_and_registered) ... ok
+test_comparisons_unknown_cannot_pass (__main__.GateChecks.test_comparisons_unknown_cannot_pass) ... ok
+test_compiler_trace_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_compiler_trace_selector_is_exact_exclusive_and_registered) ... ok
+test_compiler_trace_unknown_cannot_pass (__main__.GateChecks.test_compiler_trace_unknown_cannot_pass) ... ok
+test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_control_flow_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_control_flow_selector_is_exact_exclusive_and_registered_once) ... ok
+test_control_flow_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_control_flow_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_cpu_division_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_cpu_division_refuses_incomplete_or_uncertain_evidence) ... ok
+test_cpu_division_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_cpu_division_selector_is_exact_exclusive_and_registered) ... ok
+test_default_sweep_includes_new_pairs_once (__main__.GateChecks.test_default_sweep_includes_new_pairs_once) ... ok
+test_directories_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_directories_selector_is_exact_exclusive_and_registered) ... ok
+test_directories_unknown_cannot_pass (__main__.GateChecks.test_directories_unknown_cannot_pass) ... ok
+test_division_remainder_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_division_remainder_refuses_incomplete_or_uncertain_evidence) ... ok
+test_division_remainder_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_division_remainder_selector_is_exact_exclusive_and_registered) ... ok
+test_duplicate_or_empty_witness_set_rejected_before_solver (__main__.GateChecks.test_duplicate_or_empty_witness_set_rejected_before_solver) ... ok
+test_each_checked_addressing_pair_fails_closed (__main__.GateChecks.test_each_checked_addressing_pair_fails_closed) ... ok
+test_each_control_flow_pair_fails_closed (__main__.GateChecks.test_each_control_flow_pair_fails_closed) ... ok
+test_each_nano_adapters_pair_fails_closed (__main__.GateChecks.test_each_nano_adapters_pair_fails_closed) ... ok
+test_each_preprocessing_pair_fails_closed (__main__.GateChecks.test_each_preprocessing_pair_fails_closed) ... ok
+test_each_producer_reuse_pair_fails_closed (__main__.GateChecks.test_each_producer_reuse_pair_fails_closed) ... ok
+test_each_static_storage_pair_fails_closed (__main__.GateChecks.test_each_static_storage_pair_fails_closed) ... ok
+test_each_string_semantic_pair_fails_closed (__main__.GateChecks.test_each_string_semantic_pair_fails_closed) ... ok
+test_each_structure_pair_fails_closed (__main__.GateChecks.test_each_structure_pair_fails_closed) ... ok
+test_each_target_headers_pair_fails_closed (__main__.GateChecks.test_each_target_headers_pair_fails_closed) ... ok
+test_each_types_pair_fails_closed (__main__.GateChecks.test_each_types_pair_fails_closed) ... ok
+test_file_snapshots_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_snapshots_selector_is_exact_exclusive_and_registered) ... ok
+test_file_snapshots_unknown_cannot_pass (__main__.GateChecks.test_file_snapshots_unknown_cannot_pass) ... ok
+test_file_tools_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_tools_selector_is_exact_exclusive_and_registered) ... ok
+test_file_tools_unknown_cannot_pass (__main__.GateChecks.test_file_tools_unknown_cannot_pass) ... ok
+test_generic_failure_is_not_a_hostile_disproof (__main__.GateChecks.test_generic_failure_is_not_a_hostile_disproof) ... ok
+test_guest_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_guest_files_selector_is_exact_exclusive_and_registered) ... ok
+test_guest_files_unknown_cannot_pass (__main__.GateChecks.test_guest_files_unknown_cannot_pass) ... ok
+test_import_error_cannot_hide_behind_success_summary (__main__.GateChecks.test_import_error_cannot_hide_behind_success_summary) ... ok
+test_main_entry_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_main_entry_selector_is_exact_exclusive_and_registered) ... ok
+test_main_entry_unknown_cannot_pass (__main__.GateChecks.test_main_entry_unknown_cannot_pass) ... ok
+test_missing_disproof_is_rejected (__main__.GateChecks.test_missing_disproof_is_rejected) ... ok
+test_missing_solver_fails_closed (__main__.GateChecks.test_missing_solver_fails_closed) ... ok
+test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_nano_adapters_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_nano_adapters_selector_is_exact_exclusive_and_registered_once) ... ok
+test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_ordinary_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_ordinary_files_selector_is_exact_exclusive_and_registered) ... ok
+test_ordinary_files_unknown_cannot_pass (__main__.GateChecks.test_ordinary_files_unknown_cannot_pass) ... ok
+test_positive_exit_zero_requires_all_examples (__main__.GateChecks.test_positive_exit_zero_requires_all_examples) ... ok
+test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_preprocessing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_preprocessing_selector_is_exact_exclusive_and_registered_once) ... ok
+test_preprocessing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_preprocessing_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_producer_reuse_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_producer_reuse_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_producer_reuse_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_producer_reuse_selector_is_exact_exclusive_and_registered_once) ... ok
+test_producer_reuse_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_producer_reuse_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_selector_is_exclusive (__main__.GateChecks.test_selector_is_exclusive) ... ok
+test_selects_exactly_three_positive_hostile_pairs (__main__.GateChecks.test_selects_exactly_three_positive_hostile_pairs) ... ok
+test_short_circuit_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_short_circuit_selector_is_exact_exclusive_and_registered) ... ok
+test_short_circuit_unknown_cannot_pass (__main__.GateChecks.test_short_circuit_unknown_cannot_pass) ... ok
+test_static_storage_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_static_storage_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_static_storage_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_static_storage_selector_is_exact_exclusive_and_registered_once) ... ok
+test_static_storage_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_static_storage_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_storage_profiles_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_storage_profiles_selector_is_exact_exclusive_and_registered) ... ok
+test_storage_profiles_unknown_cannot_pass (__main__.GateChecks.test_storage_profiles_unknown_cannot_pass) ... ok
+test_string_foundations_refuse_incomplete_or_uncertain_evidence (__main__.GateChecks.test_string_foundations_refuse_incomplete_or_uncertain_evidence) ... ok
+test_string_foundations_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_string_foundations_selector_is_exact_exclusive_and_registered) ... ok
+test_string_semantics_and_combined_selectors_are_exact (__main__.GateChecks.test_string_semantics_and_combined_selectors_are_exact) ... ok
+test_string_semantics_default_registration_is_once (__main__.GateChecks.test_string_semantics_default_registration_is_once) ... ok
+test_structure_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_structure_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_structures_integration_selector_is_exact_and_exclusive (__main__.GateChecks.test_structures_integration_selector_is_exact_and_exclusive) ... ok
+test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_structures_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_structures_selector_is_exact_exclusive_and_registered_once) ... ok
+test_subscript_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_subscript_selector_is_exact_exclusive_and_registered) ... ok
+test_subscript_unknown_cannot_pass (__main__.GateChecks.test_subscript_unknown_cannot_pass) ... ok
+test_target_headers_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_target_headers_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_target_headers_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_target_headers_selector_is_exact_exclusive_and_registered_once) ... ok
+test_target_headers_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_target_headers_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_timeout_fails_closed (__main__.GateChecks.test_timeout_fails_closed) ... ok
+test_types_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_types_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_types_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_types_selector_is_exact_exclusive_and_registered_once) ... ok
+test_types_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_types_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_unary_minus_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_unary_minus_selector_is_exact_exclusive_and_registered) ... ok
+test_unary_minus_unknown_cannot_pass (__main__.GateChecks.test_unary_minus_unknown_cannot_pass) ... ok
+test_unknown_is_not_a_hostile_disproof (__main__.GateChecks.test_unknown_is_not_a_hostile_disproof) ... ok
+
+----------------------------------------------------------------------
+Ran 85 tests in 2.901s
+
+OK
+test_default_and_focused_compile_all_tests_before_core_and_mapping_checks (__main__.Runner.test_default_and_focused_compile_all_tests_before_core_and_mapping_checks) ... ok
+test_explicit_policies_and_build_directory_are_preserved (__main__.Runner.test_explicit_policies_and_build_directory_are_preserved) ... ok
+test_failure_stops_before_later_work (__main__.Runner.test_failure_stops_before_later_work) ... ok
+test_full_regression_is_an_explicit_separate_selection (__main__.Runner.test_full_regression_is_an_explicit_separate_selection) ... ok
+test_invalid_selection_does_no_work (__main__.Runner.test_invalid_selection_does_no_work) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.098s
+
+OK
+PASS: anka110_checked_addressing.kleis: 67 positive witnesses
+PASS: anka110_checked_addressing_false_witnesses.kleis: 67/67 explicitly disproved
+PASS: anka110_checked_mapping.kleis: 37 positive witnesses
+PASS: anka110_checked_mapping_false_witnesses.kleis: 37/37 explicitly disproved
+Checked-addressing formal gates passed. Rust conformance remains a separate check.

@@ -1,5 +1,13 @@
 # Guest C compatibility and protected-library roadmap
 
+**TH141 continuation, 2026-12-17:** [integer limits and package headers](DEPENDENCY_HEADERS.md)
+pass both native compiler/linker paths and extend the Kleis model to 235 matched
+witness pairs. The real gettext `plural.c` now reaches unsupported `union`;
+regex reaches `ctype.h`. Header generation preserves exact versions, authority
+and cumulative configurable budgets. The [extended laptop probe](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md) now passes
+the exact fixed point and both guest profiles in 498.57 seconds. Compiler
+implementation and fixed-point source bytes are unchanged.
+
 **TH141 implementation checkpoint, 2026-12-16:** [target headers/configuration and
 line control](TARGET_HEADERS_RUNTIME.md) implement the selected partial headers,
 protected errno accessor, truthful fact generation and bound PP136 source maps.

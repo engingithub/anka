@@ -1,0 +1,197 @@
+{
+  "baseline": {
+    "archive": "Archive(20261217-194001).zip",
+    "merged_th141": "584245086e79a7d896b378d0485dd576908c645b",
+    "sha256": "5e033f1216c1b71054d998837bf5bb92079b7510cf6fb92624dc0bcec0319c24"
+  },
+  "changed_file_sha256_excluding_this_receipt": {
+    "ARCHITECTURE.md": "4a2f1ccc04758300c3888dd626e56fd230f3df2fe07af0bd94bdde55866909ee",
+    "DESIGN_NOTES.md": "3e4875c8530a77e457375338884f24ec49551675646505655a62270e26f65a7e",
+    "README.md": "87faa4b6729234e171042fba8aa98d185faae7b1bace79c76c3804696774a472",
+    "config/dependency-headers.json": "43d22b90ae4b2de95652d35ed97a091074b2894cf749edf686f5d0efa5f56bbd",
+    "config/nano-target.json": "d10d08e11505b435d8ad1626dc3b89890db4d8efcd170fcc47464bde4675ad50",
+    "config/target-headers.json": "d97ccf188c042328d798bd84a5ab17ab007a866cd8e77d41b3003bf7d3191fa6",
+    "config/templates/anka-target.h.in": "7fed3f13e6663afbe14982e2bbafd65c04fba6071f942fb7bf187963135e0dc5",
+    "docs/ACCEPTANCE.md": "77fb5bcfd6f0babf1512bc9a678592cae1e3b28a2b7890451dfb729bae1e7597",
+    "docs/Anka64-next-session-compiler-shell-ssh.md": "3219419fcda280c52cf501e8c07f6d25bc4d55d2b5c0af0ca48cbc58e992a0bd",
+    "docs/C_COMPILER_CONVERGENCE.md": "3bbc0bef97e9a8d416633851dd97ee71acd9ae992d350e7ffbe1d8c6c107d589",
+    "docs/DEPENDENCY_HEADERS.md": "3171b8b48e456f71f836d15fcc38837444ded5e3e4be18697bb225bdf1e95534",
+    "docs/DEPENDENCY_HEADERS_AUDIT.json": "9d49e63a22310f37a774a98a0e8f049b255ccb62e441f90338ab1e3ff7beb8e5",
+    "docs/DEPENDENCY_HEADERS_AUDIT.log": "fe1715a43aea2cd06a5aea68036cac1fcc0db9544804afe1b90241fe08cb2038",
+    "docs/DEPENDENCY_HEADERS_AUDIT.md": "6d8a63445cd575da96f043d06a48c449d1433687f6542ddd1801256f0f0096e2",
+    "docs/DEPENDENCY_HEADERS_KLEIS.log": "7d5ee794df4b2d6037fc3d9e0e0903ecf43501f4a456f487229f0bf99fcda87f",
+    "docs/DEPENDENCY_HEADERS_NATIVE.log": "bfd84778beb0c2bf34448fc75ac7bcffe116120ded20dd559aa29b1fbcfbbb9c",
+    "docs/NANO_COMPILER_TARGET.md": "84f929527bc0ba0a15004d4c5b78c0575c63c023d898ad1e5f88381342532c7f",
+    "docs/NANO_GAPS.md": "a1220a4054404ef21df5a16d84a4c2f53ed5c3abf00157249cfcd0998429492c",
+    "docs/NANO_MILESTONE_ROADMAP.md": "cee86ecfea4cd5d8ede64d286a126e46db4bac82c307a452eea7f62dca7336ad",
+    "docs/REGEX_DEPENDENCIES.md": "81df9277f20b1c503cf7a719b1a31c6b072d34df06535d3aec7bbd726fb63039",
+    "docs/TARGET_HEADERS.md": "19bc0f8747620c106c31f285eb7e4e9d1a442219f4b71d678e55abb82546c09d",
+    "docs/TARGET_HEADERS_CASES.json": "4dac4006286cc692585b9fccb257c0affded76a75650c14e59e7fae7abf7ef20",
+    "docs/TARGET_HEADERS_RUNTIME.md": "5f87221621457d2b4609bbc1f223e9a03e0a71d7b021dfdf78f68778a988fc46",
+    "scripts/anka_dependency_headers.py": "77f105d8c0b93e120a239cc3f8de8c49677011adcc27464d6f726b0029baa217",
+    "scripts/anka_nano_target.py": "be5c7445a58b4a961ca74936675b764dbdd67813f43b77110d2447551beecd3b",
+    "scripts/anka_regex_audit.py": "d540279490a22258071cd23d1bf4ba7b9ac84557f15268043e53d1329faffbb1",
+    "scripts/anka_target_headers.py": "5f5945cb1b4154454568e3e0499c4252c049b5eeb314a917f18c391212b2ebba",
+    "scripts/audit-anka110-regex.py": "c9988e99d6ca96a17569a153e0b2a08d0f108b2be2eb6075568e64084bb0ebd9",
+    "scripts/check-anka110-target-headers-runtime.sh": "ca059de51b45e4b74b6811793bbf14a3e7296152490e03e24035e1f8cb8a401c",
+    "scripts/generate-anka110-target-configuration.py": "c690dd8c833629e4ff8414ba4417385d6863cafdb592747b21235458ae7610cc",
+    "scripts/test_anka110_dependency_headers.py": "73e0ad94c46069fb724bb967fb884c9402b7542575ecc1fee425e08ef95812cc",
+    "scripts/test_anka110_nano_target.py": "f2460bdd1758f5f89db679f030fe33452a83396fe7a1b2e0435af852f6b7033f",
+    "scripts/test_anka110_regex_audit.py": "0b0d27012a1f8ca0da958a2ebfd4c813204fdc8f405fe9bdbbd874add322f325",
+    "scripts/test_anka110_target_headers_runtime.py": "c04ef798648869fe7616e629287da5902a31b364679664300c2342ea876acbf8",
+    "scripts/test_anka110_target_limits.py": "7522693920e59aa4616e0c9bb22a4ef6fc1385025b27b3e5f11629bb571731ba",
+    "src/anka64/userspace_rebuild/target_headers_tests.rs": "184bdd57e017518750cecdff595d6b676435f80a973417b4ca157422f2117912",
+    "theories/anka110_target_types.kleis": "0ff1548a711c934b3344c54a033728ffba369a4c8fbf27d5cd55cceec029401f",
+    "theories/anka110_target_types_core.kleis": "b89d5913442f434f8022bb3f98c9aa0848cd4ffe293385af7fb90cec1ea2c287",
+    "theories/anka110_target_types_false_witnesses.kleis": "0d7b5ca948e64314d0713c6f8e5460c40e4b5b37439adff7fad53ebe2a20238a",
+    "third_party/README.md": "28e45a890bf8fd8e9acffb3dbe6f4cf7fca5bece32313a6e86f233548f7ce9d3",
+    "third_party/dependencies.lock.json": "a172358c62de92dcf839efbf7e0b1f5efb7920c70623b0e8379f85ed383cf048",
+    "third_party/gnu-gettext/README.md": "474fb82fab32e16484e56822614123533aa9d7ac29ad1eb24d5abf3399494481",
+    "third_party/gnu-gettext/build.json": "a6e3b6e50a94f205a99ae22f72edefc76d967cf05ae82945d109c7bbc52d4320",
+    "third_party/gnu-libiconv/README.md": "5ce61cea32e2c14004ceb55ea8996b605e119881b24f78b447722b2729e8d80c",
+    "third_party/gnu-libiconv/build.json": "59a77f68670a0c9ee5c879d1da2a840913c3fdadb34e03cd8f5ecf99d2e9f1e6",
+    "userspace/README.md": "9f62ffbf803414933aa66ba5d0eb49e57c0ad1c6f77ac6707feebbe98735ee8d",
+    "userspace/bin/target_headers_probe.c": "3c1283d182041808ad9a23dae8d521b37c1abf748787e0ee69ccf8d146d5e68c",
+    "userspace/include/limits.h": "4397899c632b1a204e1b398bef22db5a1d2cb9f7738bf42f11c4a59f7cc2643e",
+    "userspace/system/compiler/README.md": "6d24f87ebd7a226bfeb7ecb4d02661315e53ab32e9146ca86df7bac90d67169a"
+  },
+  "date": "2026-12-17",
+  "dependency_audit": {
+    "minimized_probes": 20,
+    "resource_refusals": 0,
+    "source_stable": true,
+    "status": "diagnostics complete; library builds blocked",
+    "units": 191,
+    "worker_failures": 0
+  },
+  "formal": {
+    "explicit_hostile_disproofs": 235,
+    "gate_checks": 81,
+    "kleis_sha256": "6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3",
+    "kleis_version": "kleis 1.0.0",
+    "manifest_checks": 5,
+    "pairs": [
+      {
+        "hostile": 56,
+        "hostile_file": "anka110_target_types_false_witnesses.kleis",
+        "positive": 56,
+        "positive_file": "anka110_target_types.kleis"
+      },
+      {
+        "hostile": 32,
+        "hostile_file": "anka110_target_errno_false_witnesses.kleis",
+        "positive": 32,
+        "positive_file": "anka110_target_errno.kleis"
+      },
+      {
+        "hostile": 29,
+        "hostile_file": "anka110_target_configuration_false_witnesses.kleis",
+        "positive": 29,
+        "positive_file": "anka110_target_configuration.kleis"
+      },
+      {
+        "hostile": 34,
+        "hostile_file": "anka110_line_syntax_false_witnesses.kleis",
+        "positive": 34,
+        "positive_file": "anka110_line_syntax.kleis"
+      },
+      {
+        "hostile": 24,
+        "hostile_file": "anka110_line_locations_false_witnesses.kleis",
+        "positive": 24,
+        "positive_file": "anka110_line_locations.kleis"
+      },
+      {
+        "hostile": 25,
+        "hostile_file": "anka110_target_header_resources_false_witnesses.kleis",
+        "positive": 25,
+        "positive_file": "anka110_target_header_resources.kleis"
+      },
+      {
+        "hostile": 35,
+        "hostile_file": "anka110_target_header_publication_false_witnesses.kleis",
+        "positive": 35,
+        "positive_file": "anka110_target_header_publication.kleis"
+      }
+    ],
+    "positive": 235,
+    "status": "passed"
+  },
+  "generation_usage": {
+    "generated_bytes": 47830,
+    "policy": {
+      "generated_bytes": 8388608,
+      "schema_entries": 4096,
+      "version": 1,
+      "work_steps": 100000000,
+      "workspace_bytes": 33554432
+    },
+    "schema_entries": 19,
+    "work": 190547,
+    "workspace_peak": 152879
+  },
+  "guest_acceptance": {
+    "command": "bash scripts/check-anka110-target-headers-runtime.sh --guest-only",
+    "full_rust_regression": "not run",
+    "prior_merged_result": "2468 passed, 0 failed, 42 ignored; not evidence for this continuation",
+    "rust_build": "not run",
+    "status": "not run"
+  },
+  "native": {
+    "scope": "PP136 and both AnkaCC/linker native diagnostics; scalar diagnostic execution is not protected guest execution",
+    "status": "passed",
+    "suites": [
+      {
+        "seconds": 0.056,
+        "tests": 5
+      },
+      {
+        "seconds": 1.402,
+        "tests": 8
+      },
+      {
+        "seconds": 4.144,
+        "tests": 4
+      },
+      {
+        "seconds": 28.254,
+        "tests": 9
+      },
+      {
+        "seconds": 3.599,
+        "tests": 19
+      },
+      {
+        "seconds": 1.668,
+        "tests": 21
+      },
+      {
+        "seconds": 1.167,
+        "tests": 15
+      },
+      {
+        "seconds": 0.152,
+        "tests": 6
+      },
+      {
+        "seconds": 1.181,
+        "tests": 6
+      },
+      {
+        "seconds": 2.523,
+        "tests": 7
+      },
+      {
+        "seconds": 3.192,
+        "tests": 12
+      },
+      {
+        "seconds": 0.124,
+        "tests": 4
+      }
+    ],
+    "tests": 116
+  },
+  "phase": "TH141 limits and dependency-header continuation",
+  "schema": 1
+}

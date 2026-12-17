@@ -71,14 +71,14 @@ def limits(path=None):
     return selected
 
 
-def read_archive(path, pin, selected):
+def read_archive(path, pin, selected, *, only=None):
     path = Path(path)
     if path.stat().st_size > selected['archive_bytes']:
         raise ValueError('archive_bytes policy refuses ' + path.name)
     payload = path.read_bytes()
     if sha(payload) != pin['sha256']:
         raise ValueError('archive SHA-256 mismatch: ' + path.name)
-    files, total, count = {}, 0, 0
+    files, total, count, seen = {}, 0, 0, set()
     with tarfile.open(path) as archive:
         for item in archive:
             count += 1
@@ -94,9 +94,13 @@ def read_archive(path, pin, selected):
             if total > selected['expanded_bytes']:
                 raise ValueError('expanded_bytes policy exceeded')
             relative = str(PurePosixPath(*name.parts[1:]))
-            if relative in files:
+            if relative in seen:
                 raise ValueError('duplicate archive file: ' + relative)
-            files[relative] = archive.extractfile(item).read()
+            seen.add(relative)
+            if only is None or relative in only:
+                files[relative] = archive.extractfile(item).read()
+    if only is not None and set(only)-files.keys():
+        raise ValueError('missing pinned archive members: '+','.join(sorted(set(only)-files.keys())))
     return files
 
 
@@ -171,8 +175,20 @@ def diagnostic_config():
 '''
 
 
-def make_bundle(files, root, recipe, config=None):
+def make_bundle(files, root, recipe, config=None, *, generated_headers=None, generation=None):
     inputs = dict(files)
+    if (generated_headers is None)!=(generation is None):
+        raise ValueError('generated headers require their exact generation receipt')
+    if generated_headers is not None:
+        package=recipe['package']
+        permitted={row['output'] for row in generation['headers']
+                   if row['package']==package and row['status']=='generated'}
+        if set(generated_headers)!=permitted:raise ValueError('generated header selection mismatch')
+        for name,data in generated_headers.items():
+            if name in inputs:raise ValueError('generated header would overwrite an upstream member: '+name)
+            if generation['outputs_sha256'].get(package+'/'+name)!=sha(data):
+                raise ValueError('generated header digest mismatch: '+name)
+        inputs.update(generated_headers)
     inputs['@anka/config.h'] = diagnostic_config() if config is None else config
     for p in (ROOT / 'userspace/include').rglob('*.h'):
         inputs['@anka/' + p.relative_to(ROOT / 'userspace/include').as_posix()] = p.read_bytes()
@@ -205,6 +221,11 @@ def make_bundle(files, root, recipe, config=None):
     if '@anka/config.h' in members:
         from anka_target_headers import diagnostic_bundle_receipt
         members['@anka/config-receipt.json']=diagnostic_bundle_receipt(members['@anka/config.h'],edges)
+    if generation is not None:
+        from anka_target_headers import canonical
+        members['@anka/dependency-headers-receipt.json']=canonical(dict(
+            generation=generation,bindings=[list(e) for e in edges],
+            assembled_config_sha256=sha(inputs['@anka/config.h'])))
     return members, edges, missing
 
 

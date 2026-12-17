@@ -1,6 +1,12 @@
 # Regex and NLS dependency baseline
 
-**TH141 follow-up, 2026-12-16:** the [refreshed implementation audit](TARGET_HEADERS_REGEX_RESULTS.md)
+**Current continuation, 2026-12-17:** [limits and pinned package generation](DEPENDENCY_HEADERS.md)
+advance the [191-unit audit](DEPENDENCY_HEADERS_AUDIT.md) to `ctype.h` in regex,
+compiler rejection of `union` in gettext `plural.c`, and real locale/stdio gaps
+after generated headers. `iconv.h` still lacks a reviewed multibyte-state choice.
+Gettext/libiconv port revisions are now 1; exact upstream pins remain unchanged.
+
+**Earlier TH141 follow-up, 2026-12-16:** the [refreshed implementation audit](TARGET_HEADERS_REGEX_RESULTS.md)
 supersedes the first blockers below: regex/gettext `plural.c` now reach
 `<limits.h>` and nano reaches `<signal.h>`. Header, line-control and partial fact
 generation code is implemented and passes native checks. Library configurations

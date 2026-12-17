@@ -1,5 +1,28 @@
 # Anka Project and Anka64 Architectural Principles
 
+**Checked addressing, 2026-12-17:** [the CPU correction](docs/CHECKED_ADDRESSING.md)
+requires nonwrapping effective addresses, representable exclusive ends, checked
+object offsets and one unambiguous mapping for the entire operand. Fetch and
+protected mapping share the resolver. Overflow refuses before an operand
+transaction. The contract passes formal checks, and the
+[corrected laptop build and 129 focused tests](docs/CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md)
+pass. Full ordinary regression remains open.
+
+**Future security work (2026-12-17):** the
+[post-quantum migration plan](docs/POST_QUANTUM_MIGRATION.md) separates TLS key
+establishment, peer/token authentication and boot-credential migration. It
+requires Kleis contracts and configurable resource policies across every
+producer and consumer. Nano 9.3 remains the current priority; no cryptographic
+profile or installed authority changes are introduced by this plan.
+
+**TH141 continuation, 2026-12-17:** [integer limits and dependency generation](docs/DEPENDENCY_HEADERS.md)
+derive limits from TC137's target model. Package templates use exact upstream
+identities and reviewed facts, with one cumulative generation budget. Generated
+members require the existing explicit include bindings; unknown multibyte ABI
+slots remain blockers. Native/formal checks and the [extended laptop guest probe](docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+pass, including the exact fixed point and both guest profiles. The header
+continuation itself changed no compiler, ISA or fabric implementation.
+
 **TH141 implementation, 2026-12-16:** [target headers/configuration](docs/TARGET_HEADERS_RUNTIME.md)
 reuse TC137 types, TC140 per-execution static storage and PP136 authorized bundles.
 Presumed line labels remain separate from physical source authority. Current

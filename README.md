@@ -1,6 +1,24 @@
 # Anka64
 
-**TH141 implementation checkpoint, 2026-12-16:** [target headers and line control](docs/TARGET_HEADERS_RUNTIME.md)
+**Immediate correction, 2026-12-17:** [checked scalar addressing](docs/CHECKED_ADDRESSING.md)
+now covers byte/halfword/64-bit loads and stores, `xchg`, and fetch, with one
+checked map resolver. **104/104 Kleis witnesses, 90 Python checks and
+[129 focused Rust tests](docs/CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md) pass.**
+The Rust build passes; the full ordinary regression remains before merge.
+
+Future work: [post-quantum migration for TLS, boot identity and
+Keycloak](docs/POST_QUANTUM_MIGRATION.md), including Kleis contracts and
+configurable resource limits. **Nano 9.3 remains the current priority.**
+
+**TH141 continuation, 2026-12-17:** [integer limits and dependency headers](docs/DEPENDENCY_HEADERS.md)
+add Anka-correct `limits.h` and pinned gettext/libcharset header generation with
+cumulative configurable budgets. All 116 native checks and 235 positive/235
+hostile Kleis witnesses pass. Regex now reaches `ctype.h`; gettext `plural.c`
+reaches the compiler's unsupported `union`. The [laptop continuation](docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+passes the fixed point and both guest paths in 498.57 seconds; `iconv.h` still
+requires a multibyte-state contract.
+
+**Earlier TH141 implementation checkpoint, 2026-12-16:** [target headers and line control](docs/TARGET_HEADERS_RUNTIME.md)
 now provide `errno.h`, partial `sys/types.h`, canonical `stddef.h`, generated target
 facts and PP136 `#line`/`__LINE__`/`__FILE__` with bound source maps. All 101 native
 checks pass. The pinned audit advances regex/gettext to `limits.h` and nano to

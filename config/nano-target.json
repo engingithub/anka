@@ -57,10 +57,10 @@
     "HAVE_DIRENT_H": "userspace/include/dirent.h",
     "HAVE_ERRNO_H": "userspace/include/errno.h",
     "HAVE_STDDEF_H": "userspace/include/stddef.h",
-    "HAVE_SYS_TYPES_H": "userspace/include/sys/types.h"
+    "HAVE_SYS_TYPES_H": "userspace/include/sys/types.h",
+    "HAVE_LIMITS_H": "userspace/include/limits.h"
   },
   "absent_header_macros": [
-    "HAVE_LIMITS_H",
     "HAVE_SYS_PARAM_H",
     "HAVE_LIBINTL_H",
     "HAVE_PWD_H",

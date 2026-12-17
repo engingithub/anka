@@ -1,0 +1,19 @@
+import "anka110_checked_addressing_core.kleis"
+// Mathematical overlap with a possibly overflowing map. An overflowing high
+// map extends beyond the address space; it never wraps around to address zero.
+define cm_overlap(a : BitVec64,n : BitVec64,v : BitVec64,s : BitVec64) : Bool =
+    ca_span(a,n) ∧ s≠ca_u(0) ∧ bvult(v,bvadd(a,n)) ∧
+    (¬ca_span(v,s) ∨ bvugt(bvadd(v,s),a))
+define cm_offset(a : BitVec64,v : BitVec64,o : BitVec64) : BitVec64 =
+    bvadd(o,bvsub(a,v))
+define cm_entry(a : BitVec64,n : BitVec64,v : BitVec64,s : BitVec64,o : BitVec64) : Bool =
+    ca_span(a,n) ∧ ca_span(v,s) ∧ bvuge(a,v) ∧
+    bvule(bvadd(a,n),bvadd(v,s)) ∧
+    bvule(bvsub(a,v),bvsub(ca_max(),o)) ∧ ca_span(cm_offset(a,v,o),n)
+// Two-entry refinement of the map scan: exactly one whole-span entry, and no
+// second intersecting entry (partial overlaps and same-object aliases count).
+// Repeated application is the obligation of the Rust map scan, tested there.
+define cm_pair(a : BitVec64,n : BitVec64,v : BitVec64,s : BitVec64,o : BitVec64,
+               w : BitVec64,t : BitVec64,p : BitVec64) : Bool =
+    (cm_entry(a,n,v,s,o) ∧ ¬cm_overlap(a,n,w,t)) ∨
+    (cm_entry(a,n,w,t,p) ∧ ¬cm_overlap(a,n,v,s))

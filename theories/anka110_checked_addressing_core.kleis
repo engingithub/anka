@@ -1,0 +1,30 @@
+// Checked CPU effective addresses. Definitions only: no assumed safety axioms.
+define ca_u(n : ℕ) : BitVec64 = bvconst(n,64)
+define ca_max() : BitVec64 = bvnot(ca_u(0))
+define ca_negative(d : BitVec64) : Bool = bvslt(d,ca_u(0))
+define ca_effective(b : BitVec64,d : BitVec64) : BitVec64 = bvadd(b,d)
+// Negative displacements are two's-complement signed values. Their unsigned
+// magnitude is representable even for INT64_MIN; do not negate a signed minimum.
+define ca_add_ok(b : BitVec64,d : BitVec64) : Bool =
+    if ca_negative(d) then bvuge(b,bvsub(ca_u(0),d))
+    else bvule(d,bvsub(ca_max(),b))
+define ca_span(a : BitVec64,n : BitVec64) : Bool =
+    n≠ca_u(0) ∧ bvule(n,bvsub(ca_max(),a))
+define ca_width(n : BitVec64) : Bool =
+    n=ca_u(1) ∨ n=ca_u(2) ∨ n=ca_u(4) ∨ n=ca_u(8)
+define ca_address_ok(b : BitVec64,d : BitVec64,n : BitVec64) : Bool =
+    ca_width(n) ∧ ca_add_ok(b,d) ∧ ca_span(ca_effective(b,d),n)
+// A memory request is issued only after translation. Fabric authorization and
+// commit remain distinct; a successful fetch is not an operand transaction.
+define ca_issue(b : BitVec64,d : BitVec64,n : BitVec64,mapped : Bool) : Bool =
+    ca_address_ok(b,d,n) ∧ mapped
+define ca_commit(b : BitVec64,d : BitVec64,n : BitVec64,mapped : Bool,
+                 authorized : Bool,current : Bool) : Bool =
+    ca_issue(b,d,n,mapped) ∧ authorized ∧ current
+// Projection of a destination (register or memory cell) at retirement.
+define ca_write(old : BitVec64,value : BitVec64,commit : Bool,selected : Bool) : BitVec64 =
+    if commit ∧ selected then value else old
+define ca_pc(old : BitVec64,commit : Bool) : BitVec64 =
+    if commit then bvadd(old,ca_u(4)) else old
+define ca_tag(old : Bool,commit : Bool,destination : Bool) : Bool =
+    if commit ∧ destination then false else old

@@ -39,7 +39,9 @@ def policy(overrides=None):
     return p
 
 class Budget:
-    def __init__(self,p):self.p=p;self.work=0;self.peak=0
+    def __init__(self,p):
+        self.p=p;self.work=0;self.peak=0
+        self.generated=0;self.entries=0;self.retained=0
     def use(self,n):
         if n<0 or n>self.p['work_steps']-self.work:raise ValueError('generation work_steps exhausted')
         self.work+=n
@@ -48,17 +50,18 @@ class Budget:
         self.peak=max(self.peak,n)
 
 
-def render(template,slots,selected=None):
+def render(template,slots,selected=None,*,budget=None):
     """All placeholders required; unknown is not false. No partial header returned.
 
     Templates use whole-line directive slots or token slots explicitly selected
     by the schema. Unused facts are allowed, unsorted/duplicate facts are not.
     """
-    p=policy(selected);b=Budget(p)
-    if len(slots)>p['schema_entries']:raise ValueError('generation schema_entries exhausted')
+    p=policy(selected);b=budget if budget is not None else Budget(p)
+    if b.p!=p:raise ValueError('generation policy differs from selected aggregate budget')
+    if len(slots)>p['schema_entries']-b.entries:raise ValueError('generation schema_entries exhausted')
     names=[s['name'] for s in slots]
     if names!=sorted(set(names)):raise ValueError('schema must be uniquely sorted')
-    b.reserve(len(template)+len(canonical(slots)));b.use(len(template)+len(slots))
+    b.reserve(b.retained+len(template)+len(canonical(slots)));b.use(len(template)+len(slots))
     values={}
     for s in slots:
         required={'name','kind','state','style'}
@@ -70,7 +73,10 @@ def render(template,slots,selected=None):
             raise ValueError('invalid fact kind/state')
         if style not in ('presence','numeric','helper','token'):raise ValueError('invalid macro style')
         # Evidence kinds are explicit; a header provider is never runtime evidence.
-        if kind=='runtime' and s.get('evidence_kind')!='guest-runtime':raise ValueError('runtime fact requires guest-runtime evidence')
+        if kind=='runtime':
+            evidence=s.get('evidence_kind')
+            if state=='present' and evidence!='guest-runtime':raise ValueError('runtime fact requires guest-runtime evidence')
+            if state=='absent' and evidence!='reviewed-absence':raise ValueError('runtime absence requires reviewed-absence evidence')
         if state=='unknown':continue
         if not s.get('provider'):raise ValueError('resolved fact lacks a provider')
         value=s.get('value','1') if state=='present' else '0'
@@ -93,10 +99,11 @@ def render(template,slots,selected=None):
     # Compute exact result size before building it. Selected limit does not grow.
     length=len(template)
     for m in PLACEHOLDER.finditer(template):length+=len(values[m[1].decode()])-len(m[0])
-    if length>p['generated_bytes']:raise ValueError('generation generated_bytes exhausted')
-    b.reserve(len(template)+len(canonical(slots))+sum(map(len,values.values()))+length);b.use(length)
+    if length>p['generated_bytes']-b.generated:raise ValueError('generation generated_bytes exhausted')
+    b.reserve(b.retained+len(template)+len(canonical(slots))+sum(map(len,values.values()))+length);b.use(length)
     output=PLACEHOLDER.sub(lambda m:values[m[1].decode()],template)
     if PLACEHOLDER.search(output):raise ValueError('unresolved output placeholder')
+    b.generated+=length;b.entries+=len(slots);b.retained+=length
     return output,dict(policy=p,work=b.work,workspace_peak=b.peak)
 
 
@@ -106,7 +113,8 @@ def reviewed_profile():
     abi={'char_bytes':1,'short_bytes':2,'int_bytes':8,'long_bytes':8,'long_long_bytes':8,'pointer_bytes':16,
          'size_t':'unsigned long','ptrdiff_t':'long','ssize_t':'long','off_t':'long','ino_t':'unsigned long'}
     if p['abi']!=abi:raise ValueError('unreviewed target ABI')
-    expected={'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_STDDEF_H':'userspace/include/stddef.h','HAVE_SYS_TYPES_H':'userspace/include/sys/types.h'}
+    expected={'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_LIMITS_H':'userspace/include/limits.h',
+              'HAVE_STDDEF_H':'userspace/include/stddef.h','HAVE_SYS_TYPES_H':'userspace/include/sys/types.h'}
     widths={'SIZEOF_INT':'8','SIZEOF_LONG':'8','SIZEOF_VOID_P':'16'}
     if set(s['name'] for s in p['slots'])!=set(expected)|set(widths)|{'_GL_GNUC_PREREQ'}:raise ValueError('unreviewed target facts')
     for s in p['slots']:
@@ -114,7 +122,7 @@ def reviewed_profile():
         if s['state']!='present':raise ValueError('reviewed target fact state mismatch')
         if s['style']!=('presence' if n in expected else 'numeric' if n in widths else 'helper'):
             raise ValueError('reviewed target fact style mismatch')
-        if n in expected and (s['kind']!='header' or s['provider']!=expected[n] or not (ROOT/expected[n]).is_file()):raise ValueError('unverified target header')
+        if n in expected and (s['kind']!='header' or s['value']!='1' or s['provider']!=expected[n] or not (ROOT/expected[n]).is_file()):raise ValueError('unverified target header')
         if n in widths and (s['kind']!='abi' or s['value']!=widths[n]):raise ValueError('target ABI mismatch')
         if n=='_GL_GNUC_PREREQ' and (s['kind']!='compiler' or s['value']!='0' or s['parameters']!=['major','minor']):raise ValueError('AnkaCC is not GCC')
     return p

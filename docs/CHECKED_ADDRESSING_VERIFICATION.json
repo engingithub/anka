@@ -1,0 +1,110 @@
+{
+  "acceptance_remaining": [
+    "laptop focused Rust build/core/mapping checks",
+    "laptop full ordinary regression"
+  ],
+  "baseline_archive": {
+    "name": "Archive(20261217-205034).zip",
+    "sha256": "8fde085ec30bcc1a70c0ee0ef40bce7e84a63447fd3efd6892ed64165447a46d"
+  },
+  "changed_file_sha256_excluding_this_receipt": {
+    "ARCHITECTURE.md": "2dac5261cfef9570e352521d7e35a4456b273c9d0625d3938be7cab50fb51b84",
+    "DESIGN_NOTES.md": "c653af369e2d0b1641f9f597765caf6c13b7880cd2a50d58f17d82800fe0502c",
+    "README.md": "5119fd63fda7eaeb809680ae68da797406df8c38eb874c36d8b089d7152d1585",
+    "docs/ACCEPTANCE.md": "11280e3ee25185f482bd8dd08dabe22451024e7019d22202d88c955c186046a2",
+    "docs/Anka64-next-session-compiler-shell-ssh.md": "da122942757c48eed11908612e97b8062363c50575fc86f3474e34aeeaac0519",
+    "docs/CHECKED_ADDRESSING.md": "558cb7390daa03c8a26e7a36fb9b46317b58b076e0176021962162e785a002ff",
+    "docs/CHECKED_ADDRESSING_CHECKS.log": "20ac271920f4997c60a903a23fa9e238840f31daf1b5c79bcf7cb288a5ff8057",
+    "docs/C_COMPILER_CONVERGENCE.md": "252f9b0e513425124f971ff8dbb6f5f56c7cc6af9b4aa9508efc616214f865a6",
+    "docs/DEPENDENCY_HEADERS.md": "54e4fa96b46982bc69eb7f578c3b8e03eda835de697386744b67380687e269dd",
+    "docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.json": "7be55fffb891956e8867a753bfa044cc940ecdff4ed22441b838140d8a241115",
+    "docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.log": "3280069ba71404875888a4e82d43b6a48713b3cdaca838d1f2e81059a5485f7e",
+    "docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md": "ecd83fd2e31e86caea1145309dde31ed801cffabf441c3d25150b48a23c3a661",
+    "docs/NANO_COMPILER_TARGET.md": "7e2cb35de1a74b93e55569a58034bb4c127821c810f4c3513cbe1c683f270ef4",
+    "docs/NANO_GAPS.md": "eb5bb3077cd640b1308d57a267bc81aab7df98c3e60884baa54d930299212ca9",
+    "docs/NANO_MILESTONE_ROADMAP.md": "c6ded0b286a0758632e218b18658f8edba5b0a776d90baa56394f7817e0e8f6f",
+    "docs/TARGET_HEADERS.md": "180568a417182af0119296bef1d5087d5be561bc431e7940694d18411c05876b",
+    "docs/TARGET_HEADERS_RUNTIME.md": "ead10727cf583ad5c381160af7d213f2dbc32e35f99629d5b1239d669dc72c7d",
+    "scripts/check-anka109-gates.py": "c7000e64dcae8eebd1095be84bca541240fd0b36b8dda41f136b450fe5770e0e",
+    "scripts/check-anka110-checked-addressing-runtime.sh": "50419826c08bb8d7f9c22606f5bead7d29c516d77b1508726087a9329d36485b",
+    "scripts/check-anka110-checked-addressing.sh": "7c3ee981aa1a7a8feb927120532da67e45d5af1b7fd723325d9ba4036ad64686",
+    "scripts/test_anka110_checked_addressing_runner.py": "c4bd1a5b1d4fe04d4bc4ff5c58b5cbaa890a7af60498656b846214d863e63944",
+    "scripts/test_anka110_compiler_foundations.py": "216ba50e90778ee79446bad6f6e2048f9fcf220ce9dbfc4b31264eeafd91ad5a",
+    "src/anka64/core.rs": "257f72f35c9aed032e242558f09c72617dce954543c08f3a7ee95fb775b43c63",
+    "src/anka64/core/addressing.rs": "12714f514347cfd6bd340d1715fe0e0834cffa2375afa7874157e245d4d28498",
+    "src/anka64/core/tests/addressing.rs": "9e394a7547c24b9a550baac0f08766fa34ee07bc11e36d1bea4e25216925a319",
+    "theories/anka110_checked_addressing.kleis": "b196b897d889644a5eb15d3c7ab549a23b3322c8c3fbea53ba61da1286631e9f",
+    "theories/anka110_checked_addressing_core.kleis": "f96bd31bdc66ddc34aafbabc30cf7876c647c8c65c0c58842a9e531288982319",
+    "theories/anka110_checked_addressing_false_witnesses.kleis": "380834c709ba67fc368ba347d503ed7073b23099f8850ab5e1767a616976464d",
+    "theories/anka110_checked_mapping.kleis": "b28ab122b790dc3b268ec70bdc8d5aeed2de767858e24e62687761bb20a85c35",
+    "theories/anka110_checked_mapping_core.kleis": "eff6d1509e204365beced60956e471b346506887a5d881d08b44af5dea938c9c",
+    "theories/anka110_checked_mapping_false_witnesses.kleis": "17790c963e08118333f68af584d5bc738a4c75c94744c93bbec86d39faf4ee06",
+    "userspace/README.md": "008af8d851ff01e2471ed72aaf405059f9529a1233f490a442329c605c5031c8",
+    "userspace/system/compiler/README.md": "ec3c5f8663ca708ff18fb0cf382773e4028af9245de2e6cf9a0cdaf508628e0f"
+  },
+  "checks": {
+    "command": "KLEIS_BIN=<recorded executable> bash scripts/check-anka110-checked-addressing.sh",
+    "exit": 0,
+    "explicit_hostile_disproofs": 104,
+    "gate_tests": 85,
+    "git_diff_check": "passed",
+    "new_document_links": "passed",
+    "pairs": {
+      "anka110_checked_addressing": 67,
+      "anka110_checked_mapping": 37
+    },
+    "positive_witnesses": 104,
+    "private_helper_references": "all updated; no byte_request references remain; this is not type checking",
+    "python_3_9_syntax": "passed",
+    "runner_tests": 5,
+    "rust_build": "not run",
+    "rust_execution": "not run",
+    "shell_syntax": "passed"
+  },
+  "date": "2026-12-17",
+  "environment": {
+    "imports": "relative sibling theory files, no standard library imports",
+    "kleis_root_environment": null,
+    "kleis_sha256": "6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3",
+    "kleis_version": "kleis 1.0.0",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "focused_selection": [
+    "all library test bodies compiled, including ignored",
+    "anka64::core::",
+    "anka64::os::tests::p84b"
+  ],
+  "oracle_combinations": 1440,
+  "representation": {
+    "address_bits": 64,
+    "exclusive_end_must_be_representable": true,
+    "operand_bytes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "signed_displacement_bits": 18,
+    "zero_length_admitted": false
+  },
+  "resource_review": {
+    "compiler_and_linker_sources": "unchanged",
+    "new_allocations_in_resolver": 0,
+    "new_limits": [],
+    "policies": "unchanged, existing selections reach runtime command",
+    "scan": "one pass over existing map, constant auxiliary storage",
+    "wire_versions": "unchanged"
+  },
+  "rust_tests_supplied": [
+    "checked_addressing_signed_displacements_match_wide_integer_oracle",
+    "checked_addressing_cpu_wrap_cannot_reach_an_authorized_destination",
+    "checked_addressing_cpu_valid_offsets_aliases_and_exact_widths",
+    "checked_addressing_map_boundaries_overlap_and_object_offset",
+    "checked_addressing_cpu_mapping_failures_leave_no_operand_transaction",
+    "checked_addressing_keeps_write_only_and_stale_authority_checks",
+    "checked_addressing_fetch_requires_complete_unique_nonwrapping_span",
+    "checked_addressing_shared_pointer_and_scalar_mapping_reject_ambiguity"
+  ],
+  "scope": "Checked scalar addresses and shared mapping; header acceptance recorded separately"
+}

@@ -1,0 +1,54 @@
+{
+  "after_fix": {
+    "review": "all scalar_request caller modules, exact error assertions and success payload checked; not a compiler/typecheck result",
+    "rust_build": "not run",
+    "rust_tests": "not run"
+  },
+  "changed_file_sha256_excluding_this_receipt": {
+    "docs/ACCEPTANCE.md": "281058dde9889212b5bb8753d4312fa8fa70e4c8ca73bc57ad01e2343f6880c8",
+    "docs/CHECKED_ADDRESSING.md": "ffd61a7152afbd8d4de5c1902d2ac51bbe658eb984c3b9fd9089b761dcdb67ec",
+    "docs/CHECKED_ADDRESSING_BUILD_FAILURE.log": "a4ea3027255483d8101f01a53301d551af9d189a8da4ffd4b49d0ff173792455",
+    "docs/CHECKED_ADDRESSING_BUILD_FIX.md": "c30f312b784d2e9ccec7570522b19f63eb10c0a59dcc93933a6cb0a8ea33fab8",
+    "src/anka64/core/addressing.rs": "5bdb7265712076012bd35017f69d5b59c2d79702f06cfb4ecad0685f18830c51",
+    "src/anka64/core/tests/addressing.rs": "8bb22c5df5a18d8f8b1fe29d7874c7a7ad7eb8c00c7aeffb51b10cd1ef17e916"
+  },
+  "date": "2026-12-17",
+  "kleis_sources_unchanged": [
+    "theories/anka110_checked_addressing.kleis",
+    "theories/anka110_checked_addressing_core.kleis",
+    "theories/anka110_checked_addressing_false_witnesses.kleis",
+    "theories/anka110_checked_mapping.kleis",
+    "theories/anka110_checked_mapping_core.kleis",
+    "theories/anka110_checked_mapping_false_witnesses.kleis"
+  ],
+  "laptop_log_archive": {
+    "name": "test-output-anka110-checked-addressing.txt.zip",
+    "sha256": "96953f15ff2be35e9e6facb80233f9e61dfe812e0517526f26ddf71d6be2440d"
+  },
+  "log_normalization": "trailing whitespace removed; original supplied bytes not changed",
+  "new_formal_work": "not required: unchanged address, mapping and state contracts; visibility/assertions only",
+  "normalized_log_sha256": "a4ea3027255483d8101f01a53301d551af9d189a8da4ffd4b49d0ff173792455",
+  "prior_delivery_manifest_matches": 33,
+  "source_archive": {
+    "name": "Archive(20261217-211406).zip",
+    "sha256": "adbba13f2467ec3614558d2daab867417691fb683a57236597cb9773aee26c15"
+  },
+  "source_before_sha256": {
+    "docs/ACCEPTANCE.md": "11280e3ee25185f482bd8dd08dabe22451024e7019d22202d88c955c186046a2",
+    "docs/CHECKED_ADDRESSING.md": "558cb7390daa03c8a26e7a36fb9b46317b58b076e0176021962162e785a002ff",
+    "src/anka64/core/addressing.rs": "12714f514347cfd6bd340d1715fe0e0834cffa2375afa7874157e245d4d28498",
+    "src/anka64/core/tests/addressing.rs": "9e394a7547c24b9a550baac0f08766fa34ee07bc11e36d1bea4e25216925a319"
+  },
+  "supplied_laptop_results": {
+    "E0369": 2,
+    "E0624": 11,
+    "build_watchdog_seconds": 6.01,
+    "gate_tests_passed": 85,
+    "hostile_disproofs": 104,
+    "positive_witnesses": 104,
+    "runner_tests_passed": 5,
+    "rust_build_exit": 101,
+    "rust_tests_executed": 0
+  },
+  "supplied_log_sha256": "8ed9da650c14e5a19f21663cde3ba8b8c637db0050c39be0ba718c38a4cb2615"
+}

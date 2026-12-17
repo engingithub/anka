@@ -9,6 +9,8 @@ case "$mode" in --native|--rust|--guest-only|--abi2-only|--focused-only|--full-r
 if [[ "$mode" == --native || "$mode" == --rust ]]; then
   python3 scripts/test_anka110_target_headers.py
   python3 scripts/test_anka110_target_configuration.py
+  python3 scripts/test_anka110_target_limits.py
+  python3 scripts/test_anka110_dependency_headers.py
   python3 scripts/test_anka110_target_headers_runtime.py
   python3 scripts/test_anka110_preprocessing.py
   python3 scripts/test_anka110_compiler_comments.py

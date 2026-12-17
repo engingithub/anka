@@ -1,5 +1,12 @@
 # TH141 implementation: target headers and line control
 
+**Continuation, 2026-12-17:** [integer limits and dependency headers](DEPENDENCY_HEADERS.md)
+add `limits.h`, real gettext/libcharset template generation and cumulative
+selected budgets. All 116 current native checks and 235 positive/235 hostile
+Kleis witnesses pass. The [expanded guest probe](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md) now passes
+on the laptop in 498.57 seconds, including the exact fixed point and both guest
+profiles. The full-suite result below covers the earlier merged revision.
+
 **Full ordinary regression accepted, 2026-12-17:** 2,468 passed, zero failed,
 42 ignored in 2,714.86 seconds; watchdog exit 0. The
 [timing record](TARGET_HEADERS_REGRESSION_TIMING.md) attributes 75.93% of elapsed
@@ -126,7 +133,7 @@ malformed `#line` is 24. Existing output retry status 7 remains distinct.
 
 ## Generated configuration boundary
 
-The small `anka-target.h` template contains only the three real header-presence
+The small `anka-target.h` template contains only the four real header-presence
 facts, int/long/pointer sizes 8/8/16, and `_GL_GNUC_PREREQ(major,minor)=0`.
 AnkaCC is not advertised as GCC. Unknown template slots are errors. Known-absent
 presence macros become `#undef`, while numeric facts may become `0`.
@@ -150,7 +157,8 @@ python3 scripts/generate-anka110-target-configuration.py \
   --diagnostic --output target/th141-generated-diagnostic
 ```
 
-This does not complete upstream `config.h`, `libgnuintl.h`, `iconv.h` or Unicode
+The continuation now generates `libgnuintl.h` and `localcharset.h` from pinned
+templates. It does not complete upstream `config.h`, `iconv.h` or Unicode
 templates. Required unresolved package slots remain blockers. Target library
 code must still compile with AnkaCC; no host library is linked into the guest.
 
@@ -174,7 +182,7 @@ source identities and selected capacities. The updated preprocessor emits
 not a predicted guest elapsed time. The later laptop log separately confirms
 CC2_1 = CC2_2 at 764936 code/backing bytes, entry 445832.
 
-The [refreshed pinned audit](TARGET_HEADERS_REGEX_RESULTS.md) covers 191 complete
+The [earlier pinned audit](TARGET_HEADERS_REGEX_RESULTS.md) covers 191 complete
 source units/candidates and 20 paired compiler probes. `plural.c` and `regex.c`
 advance to `<limits.h>`; all 16 nano units advance to `definitions.h:64`
 `<signal.h>`. Generated gettext/iconv headers, Unicode/locale interfaces and

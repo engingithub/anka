@@ -1,6 +1,28 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current step: TH141 accepted, ready for commit/PR, 2026-12-17
+## Current step: checked addressing after header acceptance, 2026-12-17
+
+The [TH141 continuation](DEPENDENCY_HEADERS.md) supplies `limits.h`, generated
+gettext/libcharset headers and cumulative policy-bound generation receipts.
+All 116 native checks and 235 positive/235 hostile Kleis witnesses pass. The
+updated guest integration [passes on the laptop](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+in 498.57 seconds, including the exact fixed point and both profiles. The [fresh pinned audit](DEPENDENCY_HEADERS_AUDIT.md)
+now reaches `ctype.h` in regex and an unsupported `union` in gettext `plural.c`.
+Thirteen gettext units reach `locale.h`; libcharset reaches `stdio.h`.
+`iconv.h` still needs a reviewed wchar/mbstate ABI. All sixteen nano units still
+reach `signal.h`.
+
+Immediate next step: accept the [checked-addressing correction](CHECKED_ADDRESSING.md)
+so wider scalar loads/stores and `xchg` reject overflow consistently with bytes.
+The implementation, 104/104 formal witnesses and
+[129 focused Rust tests](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md) pass;
+the full ordinary regression remains for the laptop. Then select union/protected-union
+semantics and character-classification / locale contracts from these failures.
+Full NLS/UTF-8 intent, existing
+file/directory backends and the separate mutation gaps are preserved. Library
+linking and the interactive editor milestone remain open.
+
+## Earlier checkpoint: TH141 accepted and merged, 2026-12-17
 
 [Target headers and line control](TARGET_HEADERS_RUNTIME.md) are implemented.
 All 101 native checks pass. The [refreshed dependency audit](TARGET_HEADERS_REGEX_RESULTS.md)
@@ -8,11 +30,21 @@ now reaches `<limits.h>` in regex/gettext `plural.c` and `<signal.h>` in all six
 nano units. [Laptop acceptance](TARGET_HEADERS_ACCEPTANCE.md) now passes
 the Rust build, 37 focused tests, exact fixed point and ABI-2 continuation in
 478.52 seconds. Stage-3 passed in the earlier run. Full ordinary regression now
-passes: **2,468 passed, zero failed, 42 ignored in 2,714.86 seconds**. Merge is
-not yet recorded. [Timing evidence](TARGET_HEADERS_REGRESSION_TIMING.md) identifies
+passes: **2,468 passed, zero failed, 42 ignored in 2,714.86 seconds**. TH141 is
+merged to main, confirmed by the developer and commit `584245086e79a7d896b378d0485dd576908c645b`.
+[Timing evidence](TARGET_HEADERS_REGRESSION_TIMING.md) identifies
 repeated fixed-point setup and preprocessing as the next performance investigation.
 Complete generated package headers and the remaining target/runtime/C
 requirements remain open; the library build is not yet accepted.
+
+## Deferred security work: post-quantum migration
+
+The [TLS, boot identity and Keycloak migration plan](POST_QUANTUM_MIGRATION.md)
+records future Kleis contracts, authenticated credential transitions and
+configurable resource limits across the full path. **Nano 9.3 remains the current
+priority.** Post-quantum implementation is not a prerequisite or an additional
+acceptance gate for this milestone; current cryptographic profiles remain in
+place until a separately reviewed migration is accepted.
 
 ## Regex dependencies pinned and measured, 2026-12-16
 

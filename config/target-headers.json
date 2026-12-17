@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "anka_port_revision": 1,
+  "anka_port_revision": 2,
   "name": "anka-th141-target-header-profile",
   "abi": {
     "char_bytes": 1,
@@ -22,6 +22,14 @@
       "state": "present",
       "style": "presence",
       "provider": "userspace/include/errno.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_LIMITS_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/limits.h",
       "value": "1"
     },
     {

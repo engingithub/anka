@@ -29,7 +29,7 @@ class TargetChecks(unittest.TestCase):
 #if ENABLE_UTF8 && ENABLE_NLS && ENABLE_BROWSER && ENABLE_MOUSE
 requested
 #endif
-#ifdef HAVE_LIMITS_H
+#ifdef HAVE_SIGNAL_H
 wrong_header_claim
 #endif
 #ifdef NANO_TINY

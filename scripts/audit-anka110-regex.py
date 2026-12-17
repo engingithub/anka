@@ -35,6 +35,7 @@ def worker(job):
     pre = Engine()
     compilers = None
     rows = []
+    dependency_generation=None;generated_headers=None
     try:
         if job['kind'] == 'probes':
             compilers = Compilers(selected)
@@ -52,6 +53,10 @@ def worker(job):
         else:
             recipe = job['recipe']
             files = read_archive(job['archive_path'], job['pin'], selected)
+            if recipe.get('generated_headers'):
+                from anka_dependency_headers import generate_dependency_headers,package_members
+                generated,dependency_generation=generate_dependency_headers(job['dependency_archives'])
+                generated_headers=package_members(generated,dependency_generation,recipe['package'])
             for unit in recipe['translation_units']:
                 name = unit['file']
                 if sha(files[name]) != unit['sha256']:
@@ -64,7 +69,8 @@ def worker(job):
                     config = header(target)
                     predefines = ''.join('#define '+k+' '+v+'\n' for k,v in sorted(target['predefines'].items())).encode()
                     files = dict(files, **{'src/revision.h':b''})
-                members, bindings, missing = make_bundle(files,name,recipe,config)
+                members, bindings, missing = make_bundle(files,name,recipe,config,
+                    generated_headers=generated_headers,generation=dependency_generation)
                 row = dict(unit, bundle_bytes=sum(map(len,members.values())),
                            bundle_members=len(members), bindings=len(bindings),
                            member_sha256={n:sha(b) for n,b in sorted(members.items())},
@@ -102,7 +108,7 @@ def worker(job):
                 print('%s: %s -> %s' % (job['package'],name,row['preprocessing'].get('status')),file=sys.stderr,flush=True)
         from anka_target_headers import generate
         _,generation=generate()
-        return dict(rows=rows,target_header_generation=generation,preprocessing_policy=policy(),
+        return dict(rows=rows,target_header_generation=generation,dependency_header_generation=dependency_generation,preprocessing_policy=policy(),
                     compiler_policy=selected_policy('ANKA_COMPILER_RUN_CONFIG','compiler-run.conf'),
                     structures_policy=selected_policy('ANKA_STRUCTURES_CONFIG','structures.conf'),
                     partial_config_sha256=sha(config if job['kind']=='nano-headers' else diagnostic_config()))
@@ -215,6 +221,8 @@ def main():
         if kind!='probes':
             key='nano' if kind=='nano-headers' else lock['packages'][name]['archive']
             job.update(recipe=recipes[name],pin=lock['archives'][key],archive_path=str(archives[key].resolve()))
+            if recipes[name].get('generated_headers'):
+                job['dependency_archives']={k:str(v.resolve()) for k,v in archives.items() if k in ('gettext','libiconv')}
         job_path=output/(name+'-request.json');dump(job_path,job)
         destination=output/(name+'.json');log=output/(name+'.log')
         print('Running '+name+' native diagnostics...',flush=True)

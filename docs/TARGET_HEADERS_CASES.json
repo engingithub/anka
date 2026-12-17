@@ -160,6 +160,131 @@
           "id": "TH141 target_types 031",
           "purpose": "protected pointer size is not host LP64",
           "assertion": "th_sizeof(THProtectedPointerSize)=cf_u(16)"
+        },
+        {
+          "id": "TH141 target_types 032",
+          "purpose": "TDChar exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDChar,cf_u(0),cf_u(255),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 033",
+          "purpose": "TDChar maximum is representable",
+          "assertion": "td_value(TDChar,th_limit_max(TDChar))"
+        },
+        {
+          "id": "TH141 target_types 034",
+          "purpose": "TDSChar exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDSChar,cf_u(18446744073709551488),cf_u(127),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 035",
+          "purpose": "TDSChar maximum is representable",
+          "assertion": "td_value(TDSChar,th_limit_max(TDSChar))"
+        },
+        {
+          "id": "TH141 target_types 036",
+          "purpose": "TDUChar exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDUChar,cf_u(0),cf_u(255),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 037",
+          "purpose": "TDUChar maximum is representable",
+          "assertion": "td_value(TDUChar,th_limit_max(TDUChar))"
+        },
+        {
+          "id": "TH141 target_types 038",
+          "purpose": "TDShort exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDShort,cf_u(18446744073709518848),cf_u(32767),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 039",
+          "purpose": "TDShort maximum is representable",
+          "assertion": "td_value(TDShort,th_limit_max(TDShort))"
+        },
+        {
+          "id": "TH141 target_types 040",
+          "purpose": "TDUShort exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDUShort,cf_u(0),cf_u(65535),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 041",
+          "purpose": "TDUShort maximum is representable",
+          "assertion": "td_value(TDUShort,th_limit_max(TDUShort))"
+        },
+        {
+          "id": "TH141 target_types 042",
+          "purpose": "TDInt exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDInt,cf_u(9223372036854775808),cf_u(9223372036854775807),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 043",
+          "purpose": "TDInt maximum is representable",
+          "assertion": "td_value(TDInt,th_limit_max(TDInt))"
+        },
+        {
+          "id": "TH141 target_types 044",
+          "purpose": "TDUInt exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDUInt,cf_u(0),cf_u(18446744073709551615),TDUInt)"
+        },
+        {
+          "id": "TH141 target_types 045",
+          "purpose": "TDUInt maximum is representable",
+          "assertion": "td_value(TDUInt,th_limit_max(TDUInt))"
+        },
+        {
+          "id": "TH141 target_types 046",
+          "purpose": "TDLong exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDLong,cf_u(9223372036854775808),cf_u(9223372036854775807),TDLong)"
+        },
+        {
+          "id": "TH141 target_types 047",
+          "purpose": "TDLong maximum is representable",
+          "assertion": "td_value(TDLong,th_limit_max(TDLong))"
+        },
+        {
+          "id": "TH141 target_types 048",
+          "purpose": "TDULong exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDULong,cf_u(0),cf_u(18446744073709551615),TDULong)"
+        },
+        {
+          "id": "TH141 target_types 049",
+          "purpose": "TDULong maximum is representable",
+          "assertion": "td_value(TDULong,th_limit_max(TDULong))"
+        },
+        {
+          "id": "TH141 target_types 050",
+          "purpose": "TDLongLong exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDLongLong,cf_u(9223372036854775808),cf_u(9223372036854775807),TDLongLong)"
+        },
+        {
+          "id": "TH141 target_types 051",
+          "purpose": "TDLongLong maximum is representable",
+          "assertion": "td_value(TDLongLong,th_limit_max(TDLongLong))"
+        },
+        {
+          "id": "TH141 target_types 052",
+          "purpose": "TDULongLong exact integer limits and promoted macro type",
+          "assertion": "th_limit_export(TDULongLong,cf_u(0),cf_u(18446744073709551615),TDULongLong)"
+        },
+        {
+          "id": "TH141 target_types 053",
+          "purpose": "TDULongLong maximum is representable",
+          "assertion": "td_value(TDULongLong,th_limit_max(TDULongLong))"
+        },
+        {
+          "id": "TH141 target_types 054",
+          "purpose": "host 32-bit int limits refused",
+          "assertion": "¬th_limit_export(TDInt,cf_u(18446744071562067968),cf_u(2147483647),TDInt)"
+        },
+        {
+          "id": "TH141 target_types 055",
+          "purpose": "same width unsigned long is not unsigned int macro type",
+          "assertion": "¬th_limit_export(TDUInt,cf_u(0),cf_max(),TDULong)"
+        },
+        {
+          "id": "TH141 target_types 056",
+          "purpose": "unsigned short limit has promoted int type",
+          "assertion": "¬th_limit_export(TDUShort,cf_u(0),cf_u(65535),TDUShort)"
         }
       ]
     },

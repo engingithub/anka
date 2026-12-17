@@ -10,12 +10,13 @@ const SOURCES:[&[u8];3]=[
 ];
 fn bundle(source:&[u8])->SourceBundle {
     let headers=[("errno.h",include_bytes!("../../../userspace/include/errno.h").as_slice()),
+        ("limits.h",include_bytes!("../../../userspace/include/limits.h").as_slice()),
         ("stddef.h",include_bytes!("../../../userspace/include/stddef.h").as_slice()),
         ("sys/types.h",include_bytes!("../../../userspace/include/sys/types.h").as_slice())];
     let mut members=vec![SourceBundleMember::new("/main.c",source.to_vec()).unwrap()];
     for (name,bytes) in headers {members.push(SourceBundleMember::new(name,bytes.to_vec()).unwrap());}
     let mut edges=Vec::new();
-    for name in ["errno.h","stddef.h","sys/types.h"] {edges.push(HeaderBinding {requester:"/main.c".into(),delimiter:60,spelling:name.into(),target:name.into()});}
+    for name in ["errno.h","limits.h","stddef.h","sys/types.h"] {edges.push(HeaderBinding {requester:"/main.c".into(),delimiter:60,spelling:name.into(),target:name.into()});}
     edges.push(HeaderBinding {requester:"sys/types.h".into(),delimiter:60,spelling:"stddef.h".into(),target:"stddef.h".into()});
     SourceBundle::authorized("/main.c",members,PreprocessingPolicy::from_environment().unwrap(),edges,None).unwrap()
 }

@@ -33,29 +33,29 @@
   "gnu_regex_commit_note": "No separate gnulib release or commit is invented; all bundled source is identified by the nano archive and file hashes.",
   "packages": {
     "gnu-gettext": {
-      "anka_port_revision": 0,
+      "anka_port_revision": 1,
       "archive": "gettext",
       "build_recipe": "third_party/gnu-gettext/build.json",
-      "build_recipe_sha256": "4ed5d478800c77732a769fc549256bc880048102ca3e314714f931a0b5a62a8c",
+      "build_recipe_sha256": "a6e3b6e50a94f205a99ae22f72edefc76d967cf05ae82945d109c7bbc52d4320",
       "dependencies": [
         "gnu-libiconv",
         "anka-runtime"
       ],
       "patches": [],
-      "source_pin_only": true,
+      "source_pin_only": false,
       "upstream_project": "GNU gettext libintl",
       "upstream_version": "1.0"
     },
     "gnu-libiconv": {
-      "anka_port_revision": 0,
+      "anka_port_revision": 1,
       "archive": "libiconv",
       "build_recipe": "third_party/gnu-libiconv/build.json",
-      "build_recipe_sha256": "29610abda42e04fe52abafd6976ad9950224412022c46d3a3d5511281e2c52e1",
+      "build_recipe_sha256": "59a77f68670a0c9ee5c879d1da2a840913c3fdadb34e03cd8f5ecf99d2e9f1e6",
       "dependencies": [
         "anka-runtime"
       ],
       "patches": [],
-      "source_pin_only": true,
+      "source_pin_only": false,
       "upstream_project": "GNU libiconv",
       "upstream_version": "1.19.1"
     },

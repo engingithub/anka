@@ -1,5 +1,11 @@
 # EP110 enrollment authority and independent record-provider contract
 
+Future work: [post-quantum migration](docs/POST_QUANTUM_MIGRATION.md) covers
+provider TLS, signed enrollment records, root/key rotation and recovery, with
+Kleis contracts and configurable resource policies. Credential migration must
+preserve current authority, revocations and consumed boot attempts. No provider
+state or protocol changes are made now; nano remains the current priority.
+
 ## Current integration status (2026-12-05)
 
 The provider now also hosts SU116 exact live publication and the HB117 serialized boot lane. Machine peer, full record/image/runtime scope, current grant generation, finite work and one-use consumption are enforced. Reference SQLite remains outside guest snapshots, not outside whole-host rollback.

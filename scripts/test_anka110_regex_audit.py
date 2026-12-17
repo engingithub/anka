@@ -79,13 +79,13 @@ class AuditChecks(unittest.TestCase):
     def test_recipe_and_existing_nano_pin_match(self):
         lock=json.loads((ROOT/'third_party/dependencies.lock.json').read_text())
         self.assertEqual(lock['archives']['nano']['sha256'],json.loads((ROOT/'config/nano-baseline.json').read_text())['source_sha256'])
-        for p in lock['packages'].values():
+        for name,p in lock['packages'].items():
             data=(ROOT/p['build_recipe']).read_bytes()
             self.assertEqual(sha(data),p['build_recipe_sha256'])
             recipe=json.loads(data)
             self.assertEqual(len({r['file'] for r in recipe['translation_units']}),len(recipe['translation_units']))
             self.assertFalse(recipe['configuration_complete'])
-            self.assertEqual(p['anka_port_revision'],0)
+            self.assertEqual(p['anka_port_revision'],0 if name=='gnu-regex' else 1)
             self.assertEqual(p['patches'],[])
 
 

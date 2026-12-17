@@ -1,0 +1,150 @@
+// Executable checked-addressing contract; not a proof of all Rust code.
+import "anka110_checked_mapping_core.kleis"
+
+example "entry geometry 00" {
+    assert(cm_entry(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "entry geometry 01" {
+    assert(cm_entry(ca_u(107),ca_u(1),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "entry geometry 02" {
+    assert(¬cm_entry(ca_u(107),ca_u(2),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "entry geometry 03" {
+    assert(¬cm_entry(ca_u(100),ca_u(0),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "entry geometry 04" {
+    assert(¬cm_entry(ca_u(99),ca_u(2),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "entry geometry 05" {
+    assert(¬cm_entry(ca_u(108),ca_u(1),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "entry geometry 06" {
+    assert(¬cm_entry(ca_u(100),ca_u(8),ca_u(100),ca_u(0),ca_u(32)))
+}
+
+example "entry geometry 07" {
+    assert(cm_entry(ca_u(18446744073709551607),ca_u(8),ca_u(18446744073709551607),ca_u(8),ca_u(18446744073709551607)))
+}
+
+example "entry geometry 08" {
+    assert(¬cm_entry(ca_u(18446744073709551608),ca_u(8),ca_u(18446744073709551608),ca_u(8),ca_u(0)))
+}
+
+example "entry geometry 09" {
+    assert(¬cm_entry(ca_u(100),ca_u(1),ca_u(100),ca_u(8),ca_u(18446744073709551615)))
+}
+
+example "entry geometry 10" {
+    assert(¬cm_entry(ca_u(101),ca_u(1),ca_u(100),ca_u(8),ca_u(18446744073709551615)))
+}
+
+example "entry geometry 11" {
+    assert(cm_entry(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(18446744073709551607)))
+}
+
+example "entry geometry 12" {
+    assert(¬cm_entry(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(18446744073709551608)))
+}
+
+example "entry geometry 13" {
+    assert(¬cm_entry(ca_u(18446744073709551609),ca_u(4),ca_u(18446744073709551611),ca_u(8),ca_u(0)))
+}
+
+example "second map 00 reversed False" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(104),ca_u(1),ca_u(36)))
+}
+
+example "second map 00 reversed True" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(104),ca_u(1),ca_u(36),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 01 reversed False" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 01 reversed True" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 02 reversed False" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(108),ca_u(8),ca_u(40)))
+}
+
+example "second map 02 reversed True" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(108),ca_u(8),ca_u(40),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 03 reversed False" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(0),ca_u(0),ca_u(0)))
+}
+
+example "second map 03 reversed True" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(0),ca_u(0),ca_u(0),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 04 reversed False" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(18446744073709551611),ca_u(8),ca_u(0)))
+}
+
+example "second map 04 reversed True" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(18446744073709551611),ca_u(8),ca_u(0),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 05 reversed False" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(92),ca_u(8),ca_u(0)))
+}
+
+example "second map 05 reversed True" {
+    assert(cm_pair(ca_u(100),ca_u(8),ca_u(92),ca_u(8),ca_u(0),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 06 reversed False" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(99),ca_u(2),ca_u(0)))
+}
+
+example "second map 06 reversed True" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(99),ca_u(2),ca_u(0),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "second map 07 reversed False" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(101),ca_u(8),ca_u(0)))
+}
+
+example "second map 07 reversed True" {
+    assert(¬cm_pair(ca_u(100),ca_u(8),ca_u(101),ca_u(8),ca_u(0),ca_u(100),ca_u(8),ca_u(32)))
+}
+
+example "adjacent same object cannot stitch" {
+    assert(¬cm_pair(ca_u(104),ca_u(8),ca_u(100),ca_u(8),ca_u(32),ca_u(108),ca_u(8),ca_u(40)))
+}
+
+example "high malformed map never aliases zero" {
+    assert(¬cm_overlap(ca_u(0),ca_u(8),bvsub(ca_max(),ca_u(4)),ca_u(8)))
+}
+
+example "high malformed intersecting map is detected" {
+    assert(cm_overlap(bvsub(ca_max(),ca_u(6)),ca_u(4),bvsub(ca_max(),ca_u(4)),ca_u(8)))
+}
+
+example "entry preserves relative offset" {
+    assert(∀ a : BitVec64 . ∀ n : BitVec64 . ∀ v : BitVec64 . ∀ s : BitVec64 . ∀ o : BitVec64 . cm_entry(a,n,v,s,o) → bvsub(cm_offset(a,v,o),o)=bvsub(a,v))
+}
+
+example "admitted entry has representable object end" {
+    assert(∀ a : BitVec64 . ∀ n : BitVec64 . ∀ v : BitVec64 . ∀ s : BitVec64 . ∀ o : BitVec64 . cm_entry(a,n,v,s,o) → ca_span(cm_offset(a,v,o),n))
+}
+
+example "contained entry necessarily overlaps" {
+    assert(∀ a : BitVec64 . ∀ n : BitVec64 . ∀ v : BitVec64 . ∀ s : BitVec64 . ∀ o : BitVec64 . cm_entry(a,n,v,s,o) → cm_overlap(a,n,v,s))
+}
+
+example "two overlapping entries are refused" {
+    assert(∀ a : BitVec64 . ∀ n : BitVec64 . ∀ v : BitVec64 . ∀ s : BitVec64 . ∀ o : BitVec64 . ∀ w : BitVec64 . ∀ t : BitVec64 . ∀ p : BitVec64 . (cm_overlap(a,n,v,s) ∧ cm_overlap(a,n,w,t)) → ¬cm_pair(a,n,v,s,o,w,t,p))
+}

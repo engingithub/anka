@@ -1,0 +1,359 @@
+
+Kleis:anka enginatik$ unzip -o "$HOME/Downloads/anka110-checked-addressing.zip" \
+>   -d /Users/enginatik/git/cee/anka &&
+> cd /Users/enginatik/git/cee/anka &&
+> touch src/lib.rs &&
+> bash scripts/check-anka110-checked-addressing.sh &&
+> bash scripts/check-anka110-checked-addressing-runtime.sh --focused
+Archive:  /Users/enginatik/Downloads/anka110-checked-addressing.zip
+  inflating: /Users/enginatik/git/cee/anka/ARCHITECTURE.md
+  inflating: /Users/enginatik/git/cee/anka/DESIGN_NOTES.md
+  inflating: /Users/enginatik/git/cee/anka/README.md
+  inflating: /Users/enginatik/git/cee/anka/docs/ACCEPTANCE.md
+  inflating: /Users/enginatik/git/cee/anka/docs/Anka64-next-session-compiler-shell-ssh.md
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING.md
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING_CHECKS.log
+  inflating: /Users/enginatik/git/cee/anka/docs/CHECKED_ADDRESSING_VERIFICATION.json
+  inflating: /Users/enginatik/git/cee/anka/docs/C_COMPILER_CONVERGENCE.md
+  inflating: /Users/enginatik/git/cee/anka/docs/DEPENDENCY_HEADERS.md
+  inflating: /Users/enginatik/git/cee/anka/docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.json
+  inflating: /Users/enginatik/git/cee/anka/docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.log
+  inflating: /Users/enginatik/git/cee/anka/docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_COMPILER_TARGET.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_GAPS.md
+  inflating: /Users/enginatik/git/cee/anka/docs/NANO_MILESTONE_ROADMAP.md
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS.md
+  inflating: /Users/enginatik/git/cee/anka/docs/TARGET_HEADERS_RUNTIME.md
+  inflating: /Users/enginatik/git/cee/anka/scripts/check-anka109-gates.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/check-anka110-checked-addressing-runtime.sh
+  inflating: /Users/enginatik/git/cee/anka/scripts/check-anka110-checked-addressing.sh
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_checked_addressing_runner.py
+  inflating: /Users/enginatik/git/cee/anka/scripts/test_anka110_compiler_foundations.py
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/core.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/core/addressing.rs
+  inflating: /Users/enginatik/git/cee/anka/src/anka64/core/tests/addressing.rs
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_checked_addressing.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_checked_addressing_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_checked_addressing_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_checked_mapping.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_checked_mapping_core.kleis
+  inflating: /Users/enginatik/git/cee/anka/theories/anka110_checked_mapping_false_witnesses.kleis
+  inflating: /Users/enginatik/git/cee/anka/userspace/README.md
+  inflating: /Users/enginatik/git/cee/anka/userspace/system/compiler/README.md
+test_bootstrap_table_selector_is_exact_and_registered_once (__main__.GateChecks) ... ok
+test_bootstrap_table_unknown_is_not_accepted (__main__.GateChecks) ... ok
+test_checked_addressing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_checked_addressing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_checked_addressing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_comment_selector_and_default_sweep_include_exact_pair (__main__.GateChecks) ... ok
+test_comment_selector_rejects_incomplete_or_unknown_proof (__main__.GateChecks) ... ok
+test_comparisons_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_comparisons_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_compiler_trace_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_compiler_trace_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_control_flow_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_control_flow_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_cpu_division_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks) ... ok
+test_cpu_division_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_default_sweep_includes_new_pairs_once (__main__.GateChecks) ... ok
+test_directories_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_directories_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_division_remainder_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks) ... ok
+test_division_remainder_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_duplicate_or_empty_witness_set_rejected_before_solver (__main__.GateChecks) ... ok
+test_each_checked_addressing_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_control_flow_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_nano_adapters_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_preprocessing_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_producer_reuse_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_static_storage_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_string_semantic_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_structure_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_target_headers_pair_fails_closed (__main__.GateChecks) ... ok
+test_each_types_pair_fails_closed (__main__.GateChecks) ... ok
+test_file_snapshots_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_file_snapshots_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_file_tools_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_file_tools_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_generic_failure_is_not_a_hostile_disproof (__main__.GateChecks) ... ok
+test_guest_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_guest_files_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_import_error_cannot_hide_behind_success_summary (__main__.GateChecks) ... ok
+test_main_entry_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_main_entry_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_missing_disproof_is_rejected (__main__.GateChecks) ... ok
+test_missing_solver_fails_closed (__main__.GateChecks) ... ok
+test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_nano_adapters_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_ordinary_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_ordinary_files_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_positive_exit_zero_requires_all_examples (__main__.GateChecks) ... ok
+test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_preprocessing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_preprocessing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_producer_reuse_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_producer_reuse_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_producer_reuse_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_selector_is_exclusive (__main__.GateChecks) ... ok
+test_selects_exactly_three_positive_hostile_pairs (__main__.GateChecks) ... ok
+test_short_circuit_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_short_circuit_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_static_storage_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_static_storage_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_static_storage_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_storage_profiles_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_storage_profiles_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_string_foundations_refuse_incomplete_or_uncertain_evidence (__main__.GateChecks) ... ok
+test_string_foundations_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_string_semantics_and_combined_selectors_are_exact (__main__.GateChecks) ... ok
+test_string_semantics_default_registration_is_once (__main__.GateChecks) ... ok
+test_structure_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_structures_integration_selector_is_exact_and_exclusive (__main__.GateChecks) ... ok
+test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_structures_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_subscript_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_subscript_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_target_headers_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_target_headers_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_target_headers_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_timeout_fails_closed (__main__.GateChecks) ... ok
+test_types_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks) ... ok
+test_types_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks) ... ok
+test_types_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks) ... ok
+test_unary_minus_selector_is_exact_exclusive_and_registered (__main__.GateChecks) ... ok
+test_unary_minus_unknown_cannot_pass (__main__.GateChecks) ... ok
+test_unknown_is_not_a_hostile_disproof (__main__.GateChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 85 tests in 1.580s
+
+OK
+test_default_and_focused_compile_all_tests_before_core_and_mapping_checks (__main__.Runner) ... ok
+test_explicit_policies_and_build_directory_are_preserved (__main__.Runner) ... ok
+test_failure_stops_before_later_work (__main__.Runner) ... ok
+test_full_regression_is_an_explicit_separate_selection (__main__.Runner) ... ok
+test_invalid_selection_does_no_work (__main__.Runner) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.445s
+
+OK
+PASS: anka110_checked_addressing.kleis: 67 positive witnesses
+PASS: anka110_checked_addressing_false_witnesses.kleis: 67/67 explicitly disproved
+PASS: anka110_checked_mapping.kleis: 37 positive witnesses
+PASS: anka110_checked_mapping_false_witnesses.kleis: 37/37 explicitly disproved
+Checked-addressing formal gates passed. Rust conformance remains a separate check.
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/build.log
+[host watchdog] command=cargo test --release --lib --no-run
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+   Compiling anka v0.1.0 (/Users/enginatik/git/cee/anka)
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:1414:28
+     |
+1414 |           let request = self.scalar_request(base, displacement, width, kind)?;
+     |                              ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:1422:28
+     |
+1422 |           let request = self.scalar_request(base, displacement, width, AccessKind::Write)?;
+     |                              ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:1430:28
+     |
+1430 |           let request = self.scalar_request(base, displacement, width, AccessKind::Atomic)?;
+     |                              ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+  --> src/anka64/core/tests/addressing.rs:65:21
+   |
+65 |               let r=c.scalar_request(base,displacement,width,kind);
+   |                       ^^^^^^^^^^^^^^ private method
+   |
+  ::: src/anka64/core/addressing.rs:35:5
+   |
+35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+   | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+  --> src/anka64/core/tests/addressing.rs:85:23
+   |
+85 |           let request=c.scalar_request(wrapped,0,op.width(),op.kind()).unwrap();
+   |                         ^^^^^^^^^^^^^^ private method
+   |
+  ::: src/anka64/core/addressing.rs:35:5
+   |
+35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+   | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+   --> src/anka64/core/tests/addressing.rs:206:15
+    |
+206 |       assert!(c.scalar_request(0x8000,0,Width::Word,AccessKind::Read).is_err());
+    |                 ^^^^^^^^^^^^^^ private method
+    |
+   ::: src/anka64/core/addressing.rs:35:5
+    |
+ 35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+ 36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+    | |_____________________________________________________________________________- private method defined here
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(state::ObjectId, u64), core::PointerMachineError>`
+   --> src/anka64/core/tests/addressing.rs:207:5
+    |
+207 |     assert_eq!(c.checked_pointer_mapping(0x8000,4),Err(PointerMachineError::Unmapped));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(state::ObjectId, u64), core::PointerMachineError>
+    |     Result<(state::ObjectId, u64), core::PointerMachineError>
+    |
+note: an implementation of `PartialEq` might be missing for `core::PointerMachineError`
+   --> src/anka64/core.rs:280:1
+    |
+280 | pub(crate) enum PointerMachineError {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `core::PointerMachineError` with `#[derive(PartialEq)]`
+   --> src/anka64/core.rs:280:1
+    |
+280 + #[derive(PartialEq)]
+281 | pub(crate) enum PointerMachineError {
+    |
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(state::ObjectId, u64), core::PointerMachineError>`
+   --> src/anka64/core/tests/addressing.rs:209:5
+    |
+209 |     assert_eq!(c.checked_pointer_mapping(0x8004,4),Ok((data,4)));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(state::ObjectId, u64), core::PointerMachineError>
+    |     Result<(state::ObjectId, u64), core::PointerMachineError>
+    |
+note: an implementation of `PartialEq` might be missing for `core::PointerMachineError`
+   --> src/anka64/core.rs:280:1
+    |
+280 | pub(crate) enum PointerMachineError {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ must implement `PartialEq`
+help: consider annotating `core::PointerMachineError` with `#[derive(PartialEq)]`
+   --> src/anka64/core.rs:280:1
+    |
+280 + #[derive(PartialEq)]
+281 | pub(crate) enum PointerMachineError {
+    |
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:2120:22
+     |
+2120 |           assert!(core.scalar_request(u64::MAX, 1, Width::Byte, AccessKind::Read).is_err());
+     |                        ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:2121:22
+     |
+2121 |           assert!(core.scalar_request(0, -1, Width::Byte, AccessKind::Write).is_err());
+     |                        ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:2122:24
+     |
+2122 |           let req = core.scalar_request(0x8001, -1, Width::Byte, AccessKind::Write).unwrap();
+     |                          ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:2131:22
+     |
+2131 |           assert!(core.scalar_request(0x8000, 0, Width::Byte, AccessKind::Read).is_err());
+     |                        ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+error[E0624]: method `scalar_request` is private
+    --> src/anka64/core.rs:2134:22
+     |
+2134 |           assert!(core.scalar_request(0x20001, 0, Width::Byte, AccessKind::Write).is_err());
+     |                        ^^^^^^^^^^^^^^ private method
+     |
+    ::: src/anka64/core/addressing.rs:35:5
+     |
+  35 | /     fn scalar_request(&self, base: u64, displacement: i64, width: Width,
+  36 | |                       kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
+     | |_____________________________________________________________________________- private method defined here
+
+Some errors have detailed explanations: E0369, E0624.
+For more information about an error, try `rustc --explain E0369`.
+warning: `anka` (lib test) generated 4 warnings
+error: could not compile `anka` (lib test) due to 13 previous errors; 4 warnings emitted
+[host watchdog] exit=101 elapsed=6.010s log=/Users/enginatik/git/cee/anka/target/checked-addressing-acceptance/build.log
+Kleis:anka enginatik$

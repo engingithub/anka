@@ -1,5 +1,12 @@
 # TH141 — target headers, generated configuration and line control
 
+**Continuation, 2026-12-17:** [integer limits and pinned dependency headers](DEPENDENCY_HEADERS.md)
+extend `target_types` to 56 positive/56 hostile witnesses. All seven current
+pairs pass **235 positive/235 explicit hostile disproofs**. Native checks pass;
+the subsequent [guest continuation](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+passes in 498.57 seconds with both compiler profiles. The original 210/210 result below
+is retained as historical evidence.
+
 Recorded **2026-12-16** against merged main
 `3e3c619005d5dbedb3c8b16af3f8eb0926da90d0`. The supplied
 `Archive(20261217-013250).zip` matches all 1,430 comparable repository files.
@@ -34,7 +41,7 @@ backend. Truncation, atomic append and replacement rename remain separate gaps.
 
 | Pair (`anka110_…`) | Positive / hostile | Contract |
 |---|---:|---|
-| `target_types` | 31 / 31 | Canonical aliases, exact ABI identity, target sizes, checked signed counts |
+| `target_types` | 56 / 56 | Canonical aliases, exact ABI identity, target sizes, checked signed counts, integer bounds and promoted limit-macro types |
 | `target_errno` | 32 / 32 | Context/epoch isolation, writes, retirement, error namespace, int lvalue |
 | `target_configuration` | 29 / 29 | Unknown/absent/present facts, evidence kinds, macro style, required slots |
 | `line_syntax` | 34 / 34 | Decimal decoding, overflow, expanded operand shape, selected filename profile |
@@ -109,7 +116,7 @@ Access and completion both recheck the current context and epoch. Retirement
 denies subsequent access; a delayed operation cannot update a reused task's
 cell. `&errno`, accessor results, aliases and returned-pointer lifetime must use
 the existing protected-reference machinery. The model establishes the context
-transition contract; actual tag/epoch invalidation has focused Rust tests awaiting laptop execution.
+transition contract; actual tag/epoch invalidation passed the original TH141 laptop acceptance.
 No general C TLS implementation or threading API is claimed by this work.
 
 ## Generated target configuration

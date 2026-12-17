@@ -1,5 +1,10 @@
 # Keycloak deployment for Anka64 setup
 
+Future work: [post-quantum migration](docs/POST_QUANTUM_MIGRATION.md) records
+separate transport, token-signature and holder-proof requirements, exact
+provider/profile validation and resource limits. It does not change the current
+RS256 deployment or authorize realm/key changes. Nano remains the active priority.
+
 ## Current integration status (2026-12-05)
 
 Existing Keycloak administration remains exclusively an operator prerequisite. SU116 consumes one live person/holder flow; HB117 normal boot uses the enrolled machine certificate and current Anka permission, with no browser or realm mutation. Person revocation is not automatically a machine-grant revocation.

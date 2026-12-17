@@ -23,6 +23,7 @@ def load_profile(path):
                'HAVE_STRINGS_H': 'userspace/include/strings.h',
                'HAVE_DIRENT_H': 'userspace/include/dirent.h',
                'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_STDDEF_H':'userspace/include/stddef.h',
+               'HAVE_LIMITS_H':'userspace/include/limits.h',
                'HAVE_SYS_TYPES_H':'userspace/include/sys/types.h'}
     if p['available_header_defines'] != allowed:
         raise ValueError('available headers changed; inspect the new implementation first')

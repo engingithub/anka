@@ -1,5 +1,12 @@
 # Anka64 guest toolchain
 
+**TH141 continuation, 2026-12-17:** [integer limits and package headers](../../../docs/DEPENDENCY_HEADERS.md)
+reuse both compiler profiles and PP136 unchanged. Native checks compile/link
+the expanded header probe; the existing guest acceptance runs it through both
+profiles using one compiler lineage. Pinned package generation has cumulative
+configurable budgets and explicit unresolved slots. The [laptop continuation](../../../docs/DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+passes the exact fixed point and both guest profiles in 498.57 seconds.
+
 **TH141 implementation checkpoint, 2026-12-16:** [target headers and line control](../../../docs/TARGET_HEADERS_RUNTIME.md)
 add real partial headers, protected errno, generated facts and PP136 logical maps.
 Current manifest version 141 uses a 96-byte result and separate map/name buffers;

@@ -2,7 +2,12 @@
   "archive": "libiconv",
   "configuration_complete": false,
   "diagnostic_config": "scripts/anka_regex_audit.py:diagnostic_config",
-  "generated_inputs": "config.h and required gnulib wrappers must come from Anka target decisions; templates are not usable headers",
+  "generated_headers": {
+    "generator": "scripts/anka_dependency_headers.py",
+    "manifest": "config/dependency-headers.json",
+    "status": "partial; unresolved headers remain unavailable; declarations do not establish runtime providers"
+  },
+  "generated_inputs": "Selected exact upstream templates use reviewed Anka facts and a bound receipt; complete config.h, wide-character ABI and runtime services remain open.",
   "include_directories": [
     "lib",
     "include",
@@ -13,7 +18,7 @@
   "recipe": "PP136 -> AnkaCC Stage-3 and ABI-2 -> guest linker -> protected guest tests; this audit stops and records the first blocking phase",
   "schema": 1,
   "source_scope": "target library source list from lib/Makefile.in; command-line tools excluded",
-  "status": "pinned sources; target configuration/build blocked",
+  "status": "pinned sources with partial Anka header generation; target library build blocked",
   "translation_units": [
     {
       "bytes": 19208,

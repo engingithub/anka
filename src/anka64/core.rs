@@ -10,6 +10,7 @@
 //! dispatches on the semantic tag, not a hand-written match of
 //! each opcode.
 
+mod addressing;
 mod control_flow;
 use super::desc::{Sem, AluOp, FlagEffect as DescFlagEffect};
 use super::fabric::Fabric;
@@ -96,38 +97,7 @@ impl AddressMap {
     }
 
     pub fn resolve(&self, addr: u64) -> Option<(ObjectId, u64)> {
-        for e in &self.entries {
-            if addr >= e.virt_base && addr < e.virt_base + e.size {
-                return Some((e.object, e.obj_offset + (addr - e.virt_base)));
-            }
-        }
-        None
-    }
-
-    /// Resolve a virtual range [vaddr, vaddr+size) and prove that
-    /// the entire range falls within exactly one AddressMapEntry.
-    ///
-    /// Returns (ObjectId, base_obj_offset) on success.
-    /// Unlike resolving two endpoints and comparing, this checks
-    /// structural containment: it finds the unique entry whose
-    /// [virt_base, virt_base+size) contains the requested range.
-    /// Adjacent entries mapping contiguous portions of the same
-    /// object cannot be stitched together.
-    pub fn resolve_range_single_entry(
-        &self, vaddr: u64, size: u64,
-    ) -> Option<(ObjectId, u64)> {
-        if size == 0 {
-            return None;
-        }
-        let last = vaddr.checked_add(size - 1)?;
-        for e in &self.entries {
-            let entry_end = e.virt_base.checked_add(e.size)?;
-            if vaddr >= e.virt_base && last < entry_end {
-                let obj_offset = e.obj_offset + (vaddr - e.virt_base);
-                return Some((e.object, obj_offset));
-            }
-        }
-        None
+        self.resolve_range_single_entry(addr, 1)
     }
 }
 
@@ -806,18 +776,8 @@ impl Anka64Core {
     }
 
     fn checked_pointer_mapping(&self, address: u64, length: u64) -> Result<(ObjectId, u64), PointerMachineError> {
-        let end = address.checked_add(length).filter(|_| length != 0).ok_or(PointerMachineError::Unmapped)?;
-        let mut selected = None;
-        for entry in &self.address_map.entries {
-            let entry_end = entry.virt_base.checked_add(entry.size).ok_or(PointerMachineError::Unmapped)?;
-            if address < entry_end && entry.virt_base < end {
-                if selected.is_some() || address < entry.virt_base || end > entry_end { return Err(PointerMachineError::Unmapped); }
-                let offset = entry.obj_offset.checked_add(address - entry.virt_base).ok_or(PointerMachineError::Unmapped)?;
-                offset.checked_add(length).ok_or(PointerMachineError::Unmapped)?;
-                selected = Some((entry.object, offset));
-            }
-        }
-        selected.ok_or(PointerMachineError::Unmapped)
+        self.address_map.resolve_range_single_entry(address, length)
+            .ok_or(PointerMachineError::Unmapped)
     }
 
     fn pointer_cell_request(&self, address: u64, kind: AccessKind) -> Result<MemoryRequest, PointerMachineError> {
@@ -1063,7 +1023,7 @@ impl Anka64Core {
         }
 
         // 1. Fetch (through fabric)
-        let word = match self.fabric_read(fabric, self.pc, Width::Word, AccessKind::Fetch) {
+        let word = match self.fabric_read(fabric, self.pc, 0, Width::Word, AccessKind::Fetch) {
             Ok(bytes) => u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]),
             Err(fault) => return StepResult::Fault(fault),
         };
@@ -1089,6 +1049,7 @@ impl Anka64Core {
         }
 
         // 3. Execute (semantic dispatch)
+        // The successful four-byte fetch proved this exclusive end representable.
         let mut next_pc = self.pc + 4;
 
         if self.pointer_frames.is_some() && matches!(insn.desc.semantics,Sem::Load|Sem::Store|Sem::LoadByte|Sem::StoreByte|Sem::LoadHalf|Sem::StoreHalf|Sem::Xchg) {
@@ -1174,54 +1135,30 @@ impl Anka64Core {
             Sem::Mov  => { self.write_register(insn.rd as usize, self.r[insn.rs1 as usize]); }
             Sem::Movi => { self.write_register(insn.rd as usize, insn.imm as u64); }
 
-            // ─── Memory (one transaction per instruction) ───────
-            Sem::Load => {
-                let addr = self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64);
-                match self.fabric_read(fabric, addr, Width::Double, AccessKind::Read) {
+            // ─── Memory (one operand transaction after fetch) ───
+            Sem::Load | Sem::LoadHalf | Sem::LoadByte => {
+                let width = match insn.desc.semantics {
+                    Sem::LoadByte => Width::Byte, Sem::LoadHalf => Width::Half,
+                    _ => Width::Double,
+                };
+                match self.fabric_read(fabric, self.r[insn.rs1 as usize], insn.imm, width, AccessKind::Read) {
                     Ok(bytes) => {
-                        self.write_register(insn.rd as usize, u64::from_le_bytes(
-                            [bytes[0], bytes[1], bytes[2], bytes[3],
-                             bytes[4], bytes[5], bytes[6], bytes[7]]));
+                        let mut value = [0u8; 8];
+                        value[..width.bytes() as usize].copy_from_slice(&bytes);
+                        self.write_register(insn.rd as usize, u64::from_le_bytes(value));
                     }
                     Err(fault) => return StepResult::Fault(fault),
                 }
             }
-            Sem::Store => {
-                let addr = self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64);
-                let data = self.r[insn.rd as usize].to_le_bytes().to_vec();
-                match self.fabric_write(fabric, addr, Width::Double, data) {
+            Sem::Store | Sem::StoreHalf | Sem::StoreByte => {
+                let width = match insn.desc.semantics {
+                    Sem::StoreByte => Width::Byte, Sem::StoreHalf => Width::Half,
+                    _ => Width::Double,
+                };
+                let data = self.r[insn.rd as usize].to_le_bytes()[..width.bytes() as usize].to_vec();
+                match self.fabric_write(fabric, self.r[insn.rs1 as usize], insn.imm, width, data) {
                     Ok(()) => {}
                     Err(fault) => return StepResult::Fault(fault),
-                }
-            }
-            Sem::LoadHalf | Sem::StoreHalf => {
-                let address=self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64);
-                if insn.desc.semantics==Sem::LoadHalf {
-                    match self.fabric_read(fabric,address,Width::Half,AccessKind::Read) {
-                        Ok(bytes)=>self.write_register(insn.rd as usize,u16::from_le_bytes([bytes[0],bytes[1]]) as u64),
-                        Err(fault)=>return StepResult::Fault(fault),
-                    }
-                } else if let Err(fault)=self.fabric_write(fabric,address,Width::Half,
-                    (self.r[insn.rd as usize] as u16).to_le_bytes().to_vec()) {
-                    return StepResult::Fault(fault);
-                }
-            }
-            Sem::LoadByte | Sem::StoreByte => {
-                let kind = if insn.desc.semantics == Sem::LoadByte { AccessKind::Read } else { AccessKind::Write };
-                let request = match self.byte_request(self.r[insn.rs1 as usize], insn.imm, kind) {
-                    Ok(request) => request,
-                    Err(fault) => return StepResult::Fault(fault),
-                };
-                if kind == AccessKind::Read {
-                    match fabric.execute_cpu_read(request) {
-                        Ok(bytes) => self.write_register(insn.rd as usize, u64::from(bytes[0])),
-                        Err(fault) => return StepResult::Fault(fault),
-                    }
-                } else {
-                    let data = vec![self.r[insn.rd as usize] as u8];
-                    if let Err(fault) = fabric.execute_write(request, data) {
-                        return StepResult::Fault(fault);
-                    }
                 }
             }
             Sem::Lea => {
@@ -1229,9 +1166,8 @@ impl Anka64Core {
                     self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64));
             }
             Sem::Xchg => {
-                let addr = self.r[insn.rs1 as usize].wrapping_add(insn.imm as u64);
                 let new_val = self.r[insn.rd as usize].to_le_bytes().to_vec();
-                match self.fabric_atomic_xchg(fabric, addr, Width::Double, new_val) {
+                match self.fabric_atomic_xchg(fabric, self.r[insn.rs1 as usize], insn.imm, Width::Double, new_val) {
                     Ok(old_bytes) => {
                         self.write_register(insn.rd as usize, u64::from_le_bytes(
                             [old_bytes[0], old_bytes[1], old_bytes[2], old_bytes[3],
@@ -1471,106 +1407,28 @@ impl Anka64Core {
         }
     }
 
-    /// Resolve only the operand byte; no enclosing-word read or wrapping address.
-    fn byte_request(&self, base: u64, displacement: i64, kind: AccessKind) -> Result<MemoryRequest, FaultRecord> {
-        let address = base.checked_add_signed(displacement);
-        let resolved = address.and_then(|addr| {
-            let mut selected = None;
-            for entry in &self.address_map.entries {
-                if let Some(relative) = addr.checked_sub(entry.virt_base) {
-                    if relative < entry.size {
-                        if selected.is_some() { return None; }
-                        selected = Some((entry.object, entry.obj_offset.checked_add(relative)?));
-                    }
-                }
-            }
-            selected
-        });
-        let (object, offset) = resolved.ok_or_else(|| FaultRecord {
-            agent: self.agent, domain: self.domain, privilege: self.privilege,
-            transaction: TransactionId(0), object: ObjectId(0), generation: None,
-            offset: address.unwrap_or(base), width: Width::Byte, length: 1,
-            kind, pc: Some(self.pc), reason: FaultReason::TranslationFault,
-        })?;
-        Ok(self.make_request(object, offset, Width::Byte, kind))
-    }
-
     fn fabric_read(
-        &self,
-        fabric: &mut Fabric,
-        addr: u64,
-        width: Width,
-        kind: AccessKind,
+        &self, fabric: &mut Fabric, base: u64, displacement: i64,
+        width: Width, kind: AccessKind,
     ) -> Result<ReadPayload, FaultRecord> {
-        let (object, offset) = self.address_map.resolve(addr)
-            .ok_or_else(|| FaultRecord {
-                agent: self.agent,
-                domain: self.domain,
-                privilege: self.privilege,
-                transaction: TransactionId(0),
-                object: ObjectId(0),
-                generation: None,
-                offset: addr,
-                width,
-                length: width.bytes(),
-                kind,
-                pc: Some(self.pc),
-                reason: FaultReason::TranslationFault,
-            })?;
-        let req = self.make_request(object, offset, width, kind);
-        fabric.execute_cpu_read(req)
+        let request = self.scalar_request(base, displacement, width, kind)?;
+        fabric.execute_cpu_read(request)
     }
 
     fn fabric_write(
-        &self,
-        fabric: &mut Fabric,
-        addr: u64,
-        width: Width,
-        data: Vec<u8>,
+        &self, fabric: &mut Fabric, base: u64, displacement: i64,
+        width: Width, data: Vec<u8>,
     ) -> Result<(), FaultRecord> {
-        let (object, offset) = self.address_map.resolve(addr)
-            .ok_or_else(|| FaultRecord {
-                agent: self.agent,
-                domain: self.domain,
-                privilege: self.privilege,
-                transaction: TransactionId(0),
-                object: ObjectId(0),
-                generation: None,
-                offset: addr,
-                width,
-                length: width.bytes(),
-                kind: AccessKind::Write,
-                pc: Some(self.pc),
-                reason: FaultReason::TranslationFault,
-            })?;
-        let req = self.make_request(object, offset, width, AccessKind::Write);
-        fabric.execute_write(req, data)
+        let request = self.scalar_request(base, displacement, width, AccessKind::Write)?;
+        fabric.execute_write(request, data)
     }
 
     fn fabric_atomic_xchg(
-        &self,
-        fabric: &mut Fabric,
-        addr: u64,
-        width: Width,
-        new_value: Vec<u8>,
+        &self, fabric: &mut Fabric, base: u64, displacement: i64,
+        width: Width, new_value: Vec<u8>,
     ) -> Result<Vec<u8>, FaultRecord> {
-        let (object, offset) = self.address_map.resolve(addr)
-            .ok_or_else(|| FaultRecord {
-                agent: self.agent,
-                domain: self.domain,
-                privilege: self.privilege,
-                transaction: TransactionId(0),
-                object: ObjectId(0),
-                generation: None,
-                offset: addr,
-                width,
-                length: width.bytes(),
-                kind: AccessKind::Atomic,
-                pc: Some(self.pc),
-                reason: FaultReason::TranslationFault,
-            })?;
-        let req = self.make_request(object, offset, width, AccessKind::Atomic);
-        fabric.execute_atomic_xchg(req, new_value)
+        let request = self.scalar_request(base, displacement, width, AccessKind::Atomic)?;
+        fabric.execute_atomic_xchg(request, new_value)
     }
 
     // ───────────── Flag helpers ──────────────────────────────────
@@ -1617,6 +1475,7 @@ impl Anka64Core {
 
 #[cfg(test)]
 mod tests {
+    mod addressing;
     mod division_remainder;
     mod integers;
     mod strings;
@@ -1855,7 +1714,7 @@ mod tests {
         core.pointer_load(&mut fabric, R0, 0x8000).unwrap();
         // Even an unchanged byte write through an alias destroys pointer kind.
         let byte = core.r[R4 as usize].to_le_bytes()[0];
-        core.fabric_write(&mut fabric, 0xa000, Width::Byte, vec![byte]).unwrap();
+        core.fabric_write(&mut fabric, 0xa000, 0, Width::Byte, vec![byte]).unwrap();
         let before = core.r;
         assert!(matches!(core.pointer_load(&mut fabric, R0, 0x8000), Err(PointerMachineError::Fabric(_))));
         assert_eq!(core.r, before);
@@ -2258,9 +2117,9 @@ mod tests {
     #[test]
     fn p107_byte_address_arithmetic_rejects_overflow_and_underflow() {
         let (_, _, _, _, core) = setup();
-        assert!(core.byte_request(u64::MAX, 1, AccessKind::Read).is_err());
-        assert!(core.byte_request(0, -1, AccessKind::Write).is_err());
-        let req = core.byte_request(0x8001, -1, AccessKind::Write).unwrap();
+        assert!(core.scalar_request(u64::MAX, 1, Width::Byte, AccessKind::Read).is_err());
+        assert!(core.scalar_request(0, -1, Width::Byte, AccessKind::Write).is_err());
+        let req = core.scalar_request(0x8001, -1, Width::Byte, AccessKind::Write).unwrap();
         assert_eq!(req.offset, 0);
         assert_eq!(req.length, 1);
     }
@@ -2269,10 +2128,10 @@ mod tests {
     fn p107_byte_ambiguous_mapping_and_object_offset_overflow_reject() {
         let (_, _, data, _, mut core) = setup();
         core.address_map.add(0x8000, 1, data);
-        assert!(core.byte_request(0x8000, 0, AccessKind::Read).is_err());
+        assert!(core.scalar_request(0x8000, 0, Width::Byte, AccessKind::Read).is_err());
         let (_, _, data, _, mut core) = setup();
         core.address_map.add_at(0x20000, 2, data, u64::MAX);
-        assert!(core.byte_request(0x20001, 0, AccessKind::Write).is_err());
+        assert!(core.scalar_request(0x20001, 0, Width::Byte, AccessKind::Write).is_err());
     }
 
     // ═══════════════════════════════════════════════════════════

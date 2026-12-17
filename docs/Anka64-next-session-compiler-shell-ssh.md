@@ -1,20 +1,35 @@
 # Anka64 next-session note: compiler, development shell and remote sessions
 
+**Immediate handoff, 2026-12-17:** [checked addressing](CHECKED_ADDRESSING.md)
+is implemented with 104/104 Kleis witnesses and 90 passing Python checks. The
+[corrected laptop build and 129 focused tests](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md)
+pass. Run the full ordinary regression before merge. The preceding
+[header guest continuation](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md) passed in
+498.57 seconds. After this correction, return to measured nano union/ctype/locale gaps.
+
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 Recorded: 2026-12-06. Discussion seed for the next session, not an approved implementation specification.
 
 ## Current checkpoint, updated 2026-12-17
 
-**Current implementation:** [TH141 target headers/configuration and `#line`](TARGET_HEADERS_RUNTIME.md).
+**Current continuation:** [TH141 limits and dependency headers](DEPENDENCY_HEADERS.md)
+adds integer `limits.h` and pinned gettext/libcharset header generation. All
+116 native checks and 235 positive/235 hostile Kleis witnesses pass. The [supplied laptop continuation](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
+now passes the build, exact fixed point and expanded probe through both profiles
+in 498.57 seconds. The refreshed audit
+exposes `ctype.h`, gettext's `union`, locale/stdio services and the unresolved
+iconv multibyte-state choice. Nano still reaches `signal.h`; it remains priority.
+
+**Earlier accepted implementation:** [TH141 target headers/configuration and `#line`](TARGET_HEADERS_RUNTIME.md).
 The earlier 101 native checks and Stage-3 launches pass. The new laptop run
 passes the Rust build, 37 focused tests, exact fixed point and ABI-2 continuation
 in 478.52 seconds. [Evidence by run](TARGET_HEADERS_ACCEPTANCE.md) preserves the
 separate scopes. Full ordinary regression now passes: 2,468 passed, zero failed,
-42 ignored in 2,714.86 seconds. TH141 is ready for commit/PR; merge is not yet
-recorded. [Timing evidence](TARGET_HEADERS_REGRESSION_TIMING.md) identifies six
+42 ignored in 2,714.86 seconds. TH141 is merged by developer confirmation.
+[Timing evidence](TARGET_HEADERS_REGRESSION_TIMING.md) identifies six
 fixed-point constructions as 75.93% of suite elapsed and preserves the cold/mutation
-controls required by any future setup reuse. The refreshed dependency audit advances regex/gettext to
+controls required by any future setup reuse. That earlier dependency audit advanced regex/gettext to
 `limits.h` and all sixteen nano units to `signal.h`. Remaining generated package
 configuration and C/runtime gaps stay explicit.
 
