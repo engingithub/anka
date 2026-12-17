@@ -1,0 +1,419 @@
+{
+  "archive": "nano",
+  "configuration_complete": false,
+  "diagnostic_config": "scripts/anka_regex_audit.py:diagnostic_config",
+  "generated_inputs": "config.h and required gnulib wrappers must come from Anka target decisions; templates are not usable headers",
+  "include_directories": [
+    "lib"
+  ],
+  "included_implementation_files": [
+    {
+      "file": "lib/regex_internal.c",
+      "sha256": "09636f42e4d43a7dcfef0cd5e5c2607751a6c3a3b1bc8a4b1043b6d11f8d3f28"
+    },
+    {
+      "file": "lib/regcomp.c",
+      "sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004"
+    },
+    {
+      "file": "lib/regexec.c",
+      "sha256": "467a6a3a671bdae2606593bc8219dfbb60995a10a7775efb841eaac616e0f327"
+    }
+  ],
+  "nano_header_probe_units": [
+    {
+      "bytes": 22255,
+      "file": "src/browser.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    {
+      "bytes": 15589,
+      "file": "src/chars.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730"
+    },
+    {
+      "bytes": 12292,
+      "file": "src/color.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a"
+    },
+    {
+      "bytes": 23657,
+      "file": "src/cut.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13"
+    },
+    {
+      "bytes": 76650,
+      "file": "src/files.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    {
+      "bytes": 60938,
+      "file": "src/global.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74"
+    },
+    {
+      "bytes": 19864,
+      "file": "src/help.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67"
+    },
+    {
+      "bytes": 17899,
+      "file": "src/history.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    {
+      "bytes": 22527,
+      "file": "src/move.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a"
+    },
+    {
+      "bytes": 73494,
+      "file": "src/nano.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783"
+    },
+    {
+      "bytes": 23995,
+      "file": "src/prompt.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d"
+    },
+    {
+      "bytes": 48748,
+      "file": "src/rcfile.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    {
+      "bytes": 32184,
+      "file": "src/search.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535"
+    },
+    {
+      "bytes": 95354,
+      "file": "src/text.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    {
+      "bytes": 14298,
+      "file": "src/utils.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55"
+    },
+    {
+      "bytes": 114000,
+      "file": "src/winio.c",
+      "role": "exact nano source with authorized bundled regex header; diagnostic configuration only",
+      "sha256": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+    }
+  ],
+  "package": "gnu-regex",
+  "recipe": "PP136 -> AnkaCC Stage-3 and ABI-2 -> guest linker -> protected guest tests; this audit stops and records the first blocking phase",
+  "schema": 1,
+  "selection": {
+    "included_regex": true,
+    "large_offsets": true,
+    "locale_policy": "unresolved",
+    "nls_required": true,
+    "threading_policy": "unresolved; no single-thread exemption is claimed",
+    "utf8_required": true,
+    "wide_character_abi": "unresolved"
+  },
+  "source_scope": "regex plus bundled allocation, Unicode and conditional locale/locking support",
+  "status": "pinned sources; target configuration/build blocked",
+  "translation_units": [
+    {
+      "bytes": 3162,
+      "file": "lib/regex.c",
+      "role": "selected library/support source",
+      "sha256": "5480f6df554fa3a913f02a1eb952f37858a4649f024ff26532a3c8f6082123b8"
+    },
+    {
+      "bytes": 3114,
+      "file": "lib/btoc32.c",
+      "role": "selected library/support source",
+      "sha256": "19f6e6733d6000322dd356801d4f4e832007bac308be52120456c7003bcd09a2"
+    },
+    {
+      "bytes": 1174,
+      "file": "lib/c32_apply_type_test.c",
+      "role": "selected library/support source",
+      "sha256": "76b53c59763a40bd3b8459578ccdca1274ec72669ed8138636a26ca879ae0c9a"
+    },
+    {
+      "bytes": 2736,
+      "file": "lib/c32_get_type_test.c",
+      "role": "selected library/support source",
+      "sha256": "15c9f8294b0b64c8f9ea2a9840557681a0ce4b466b40f4f7f0f1a908677b369d"
+    },
+    {
+      "bytes": 968,
+      "file": "lib/c32isalnum.c",
+      "role": "selected library/support source",
+      "sha256": "f97c020e7ca3e912bc2a3d1e1356c6acb1e6b8d89234606eb337309e295ea801"
+    },
+    {
+      "bytes": 966,
+      "file": "lib/c32isalpha.c",
+      "role": "selected library/support source",
+      "sha256": "6435dfb78703b36e32b4b035a1ac259e47a295c8c4bb653f9a4616e89ecb4d75"
+    },
+    {
+      "bytes": 961,
+      "file": "lib/c32isblank.c",
+      "role": "selected library/support source",
+      "sha256": "8d2e1659ae3860b1f82983ca9dad2188640661793f8c666968c87d322a792d2b"
+    },
+    {
+      "bytes": 975,
+      "file": "lib/c32iscntrl.c",
+      "role": "selected library/support source",
+      "sha256": "ecbe866a434a008f5eadf713c7cfce4863feb7cd0037bfa18f07002d6d34b1c3"
+    },
+    {
+      "bytes": 963,
+      "file": "lib/c32isdigit.c",
+      "role": "selected library/support source",
+      "sha256": "fa17757d0fe6efacdf2e50b3d5de2f026baf57a2b0843ca4f7a64f1c9033ddf5"
+    },
+    {
+      "bytes": 963,
+      "file": "lib/c32isgraph.c",
+      "role": "selected library/support source",
+      "sha256": "4c2cede87fcb725651e6262892eb9b44f03fb529856b71472bd3c70e743c26e7"
+    },
+    {
+      "bytes": 965,
+      "file": "lib/c32islower.c",
+      "role": "selected library/support source",
+      "sha256": "72493c166e09a47a19b0afb3a33abfe15ac23ba15000613f314b11d9fea1d694"
+    },
+    {
+      "bytes": 965,
+      "file": "lib/c32isprint.c",
+      "role": "selected library/support source",
+      "sha256": "79bb495e68579c4347f461730286013ee488ae36cd865a8bfe31532a37a87ed7"
+    },
+    {
+      "bytes": 989,
+      "file": "lib/c32ispunct.c",
+      "role": "selected library/support source",
+      "sha256": "a15f1567ed532dc949a988ec54f28fdde13526b6fa3621666a93eff7bd0f3836"
+    },
+    {
+      "bytes": 967,
+      "file": "lib/c32isspace.c",
+      "role": "selected library/support source",
+      "sha256": "92a7a865dfe4cf60a7cc030f138835e5749236ba49f70c4f2248e14ca1a5ffca"
+    },
+    {
+      "bytes": 965,
+      "file": "lib/c32isupper.c",
+      "role": "selected library/support source",
+      "sha256": "e551c7023ff6077fc96f082f300d71609ae3257fa964838a172e20d75e511b10"
+    },
+    {
+      "bytes": 979,
+      "file": "lib/c32isxdigit.c",
+      "role": "selected library/support source",
+      "sha256": "3197ddd780a5fb01337ef2c21d2687739c875f5e800caee71f7351f4d6ea051f"
+    },
+    {
+      "bytes": 5504,
+      "file": "lib/c32rtomb.c",
+      "role": "selected library/support source",
+      "sha256": "3de3423a1d7672bc8c7e807de8f470ae85078e27c86b12a7b52fb913b108ef52"
+    },
+    {
+      "bytes": 958,
+      "file": "lib/c32tolower.c",
+      "role": "selected library/support source",
+      "sha256": "f076e610a60768d71526b2a442dc66cb952f41f8ea3da4e0c7bb385d5fcbbf38"
+    },
+    {
+      "bytes": 958,
+      "file": "lib/c32toupper.c",
+      "role": "selected library/support source",
+      "sha256": "838e8c45ace378e37c5749f4f38ff6295587a0707df5e3f4618049ad875cdb70"
+    },
+    {
+      "bytes": 1293,
+      "file": "lib/malloc/dynarray_at_failure.c",
+      "role": "selected library/support source",
+      "sha256": "a6fc69bafbf953a961268f3eb90ea7d9ebd927c80ab7aeef51f70b4a597f8390"
+    },
+    {
+      "bytes": 2375,
+      "file": "lib/malloc/dynarray_emplace_enlarge.c",
+      "role": "selected library/support source",
+      "sha256": "4db8d9968fd713e44c7c03e5505b6004d033d503fa3e1ae44cba8150ae0e6d54"
+    },
+    {
+      "bytes": 2200,
+      "file": "lib/malloc/dynarray_finalize.c",
+      "role": "selected library/support source",
+      "sha256": "eb724badd2ad871d0af0d38814fdfd8ecb5b055a3a32d0eb4fbebd6a3f5a5318"
+    },
+    {
+      "bytes": 2112,
+      "file": "lib/malloc/dynarray_resize.c",
+      "role": "selected library/support source",
+      "sha256": "19ba0bd01fa01dae997e7eb6c82bbb29a6d40e8c5948dce0846292859eaccf84"
+    },
+    {
+      "bytes": 1456,
+      "file": "lib/malloc/dynarray_resize_clear.c",
+      "role": "selected library/support source",
+      "sha256": "60620888d1e3917ad45442b35b3d81876e4656158e899aff86171d236fc77182"
+    },
+    {
+      "bytes": 13519,
+      "file": "lib/mbrtoc32.c",
+      "role": "selected library/support source",
+      "sha256": "17831b41354e1ff864678c794037c591f03708ce9284f5266d2c52c14cced14e"
+    },
+    {
+      "bytes": 17244,
+      "file": "lib/glthread/lock.c",
+      "role": "conditional portability candidate",
+      "sha256": "5a59ea9f6c81dadc874b05596d11e994f07e7c878d4d5d45e46d90d2e3368237"
+    },
+    {
+      "bytes": 2421,
+      "file": "lib/glthread/once.c",
+      "role": "conditional portability candidate",
+      "sha256": "011e0954907815a4d12a61bf1b48bd5a7a2dd817bb19e5d4e015815dbf4b5b85"
+    },
+    {
+      "bytes": 1122,
+      "file": "lib/iswctype.c",
+      "role": "conditional portability candidate",
+      "sha256": "2b931756df67f502e7630776cc1601f8cbdfaf64913783fedc02fea3b6395bad"
+    },
+    {
+      "bytes": 38598,
+      "file": "lib/localcharset.c",
+      "role": "conditional portability candidate",
+      "sha256": "21a7983ac9cb358733c99fe3dac1f4649f8d91a03a7f6d6b2de28b6198bc65ba"
+    },
+    {
+      "bytes": 9927,
+      "file": "lib/mbrtowc.c",
+      "role": "conditional portability candidate",
+      "sha256": "306f2c5150b1ceb08fbfbaa340537494429ff5e31cd1a0e5788e78d85d242ae3"
+    },
+    {
+      "bytes": 2393,
+      "file": "lib/mbsinit.c",
+      "role": "conditional portability candidate",
+      "sha256": "61db625379c3f1f5bc11517b3ccd6a772c2c97c15ecd1046e3cb069c3f0adcfb"
+    },
+    {
+      "bytes": 1036,
+      "file": "lib/unicase/tolower.c",
+      "role": "conditional portability candidate",
+      "sha256": "8f76c5a14cf0eb0a9d306e24b790aa51d55a8f88487104105ab545e45689fda7"
+    },
+    {
+      "bytes": 1036,
+      "file": "lib/unicase/toupper.c",
+      "role": "conditional portability candidate",
+      "sha256": "bd24ebde14fcc9b7ff6f3bc70f1e69d891e03e129d3db3da599f4cf7e704bd25"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_alnum.c",
+      "role": "conditional portability candidate",
+      "sha256": "b91efaf48c7251235ce3faa0fde1119f6e75f8064d6ac038868604d9b5f7eaeb"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_alpha.c",
+      "role": "conditional portability candidate",
+      "sha256": "f58836ad5ec9c5bf78c94bb32a10e7cd4bdf35c28a0c031d65aff405910376b4"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_blank.c",
+      "role": "conditional portability candidate",
+      "sha256": "e392334870b5c8d0e5952c6b9d1c9258e7a50737e8f6be8751cd12e125ec875c"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_cntrl.c",
+      "role": "conditional portability candidate",
+      "sha256": "5f7d74e6cb5f94d70dd3bcb0af0ef55e59dcd0a3494dc22df7d369a57c61ab52"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_digit.c",
+      "role": "conditional portability candidate",
+      "sha256": "eafba46a8cc9a6711b66926fe4100aa571b52a67ef0c6b8894d9466fbc0834fa"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_graph.c",
+      "role": "conditional portability candidate",
+      "sha256": "1715d022947ec67c1477075d58425902b4f71606f5afe493d10e317ebd363f95"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_lower.c",
+      "role": "conditional portability candidate",
+      "sha256": "030d85a6fc84025206e35abe9e48b634b083ae9063a29b900e9bb78f1e4bb2bc"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_print.c",
+      "role": "conditional portability candidate",
+      "sha256": "dc4688a226efcc8be757ca06b9167b065db74c85bcf036052dbdd4030552e822"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_punct.c",
+      "role": "conditional portability candidate",
+      "sha256": "25c3b2b89426af7dc7e4e0c5fff9289ded100308296036a7c4bc6896818f705e"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_space.c",
+      "role": "conditional portability candidate",
+      "sha256": "c009bdcd5ff6ddfeb1f7ab4eee8114d25745e2c78b9686c9436fa1c666609994"
+    },
+    {
+      "bytes": 1071,
+      "file": "lib/unictype/ctype_upper.c",
+      "role": "conditional portability candidate",
+      "sha256": "0176bc0b4a0b390d31b16086c3d075aecffe426526d83cea9d66d6cc959f5585"
+    },
+    {
+      "bytes": 1075,
+      "file": "lib/unictype/ctype_xdigit.c",
+      "role": "conditional portability candidate",
+      "sha256": "818509a52fb8900b03601adba2acdae247bca4015da227fb8dab2d35575a941e"
+    },
+    {
+      "bytes": 2853,
+      "file": "lib/wcrtomb.c",
+      "role": "conditional portability candidate",
+      "sha256": "6ed957b8e5f01a9bf9ffbb16f948700243eb0ace90f7f4314a740e7cdfb4576e"
+    },
+    {
+      "bytes": 935,
+      "file": "lib/wctype.c",
+      "role": "conditional portability candidate",
+      "sha256": "58d99bed0734c75af2762817e176bf860b489bd865b9df7345cafa0331039a7b"
+    }
+  ]
+}

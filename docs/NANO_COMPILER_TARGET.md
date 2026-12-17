@@ -2,7 +2,18 @@
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-## Current target audit, 2026-12-15
+## Current target audit, 2026-12-16
+
+TC140 global/static storage and linkage is accepted and developer-confirmed
+merged. The [regex dependency baseline](REGEX_DEPENDENCIES.md) pins nano's actual
+bundled implementation, gettext 1.0 and libiconv 1.19.1. It attempts 175
+library/support candidates plus all sixteen editor units through native PP136
+and AnkaCC diagnostics. Authorizing the actual `regex.h` advances each editor
+unit to `sys/types.h`; regex itself stops at `errno.h`. Production-profile header
+availability remains unchanged. Bitfields, unions, cleanup jumps, five-argument
+calls, protected callbacks and realloc are concrete remaining work.
+
+The preceding TC139 checkpoint is retained below:
 
 [Target configuration](NANO_TARGET_CONFIGURATION.md) and the
 [TC139 audit](NANO_ADAPTER_TARGET_AUDIT.md) record 35/45 accepted paired native
@@ -42,11 +53,10 @@ records the agreed order:
 
 1. Maintain the established pinned baseline and partial target audit; supply real
    target headers and advance each translation unit's first-blocker record.
-2. Preserve accepted PP136 preprocessing and TC137 types/integers; complete
-   remaining declarations, expressions and control flow from actual nano source.
-3. Implement globals/static storage with per-instance initialization, linkage and
-   protected lifetime. This is the next major protected-storage feature.
-4. Implement authenticated callbacks and typed variadic calls.
+2. Preserve accepted PP136, TC137 types/integers, TC138 control flow and TC139
+   declarators; complete additional forms exposed by the actual library sources.
+3. Preserve accepted TC140 globals/static storage, initialization and linkage.
+4. Implement extended fixed calls, authenticated callbacks and typed variadics.
 5. Complete required library/file adapters and the browser-terminal/curses path,
    then demonstrate protected open/edit/save/close/reopen acceptance.
 
@@ -57,7 +67,7 @@ pipeline accounting are part of its design.
 
 ## Short list of C gaps
 
-Updated 2026-12-15 after TC138 merge and TC139 focused acceptance. This is the current short working list, not an exhaustive
+Updated 2026-12-16 after TC140 acceptance and the regex dependency audit. This is the current short working list, not an exhaustive
 language audit or a claim that every form in a partial area is unsupported.
 
 | Area | Missing or incomplete work |
@@ -65,9 +75,9 @@ language audit or a claim that every form in a partial area is unsupported.
 | Division and remainder | Binary `/` and `%` now emit checked CPU `DIV`/`REM` in both compiler paths. [TC133](DIVISION_REMAINDER.md) passed laptop formal/native, CPU, Stage-3 and repaired ABI-2 execution. [Focused runtime acceptance](DIVISION_REMAINDER_RUNTIME.md#final-focused-laptop-acceptance) now includes complete C5/GF130 and TC126 passes. The subsequent full release suite passed 2,339/0/25 in 513.04s and merge to main is developer-confirmed. TC138 implements and accepts compound `/=` and `%=` in both guest paths. |
 | C string integration | Phase 7 already implements and tests length-based UTF-8 literals, read-only storage and guest output. TC134 extends that foundation into protected Stage-3/ABI-2 and implements the specified [C escapes, initialization and protected library semantics](STRINGS_SEMANTICS.md). [Existing tests and CPU review](STRINGS_CPU_REVIEW.md). |
 | Struct objects and aggregates | [TC135 implementation](STRUCTURES_RUNTIME.md) extends existing struct support with local/nested objects, initialization, typed assignment, protected member views and Stage-3 parity. TC135 and its integration follow-up passed complete acceptance and are merged. Fixed arrays of pointers/structures, nested/designated initialization and structure/array `sizeof` are supported. Aggregate arguments/results by value remain separate work. |
-| Globals and static objects | Per-instance storage, initialization, linkage and lifetime. |
+| Globals and static objects | TC140 per-instance storage, initialization, linkage and lifetime are accepted. Preserve isolation and publication evidence. |
 | Types and expressions | TC137 implements widths/ranks/conversions, qualifiers, integer casts, lexical block declarations, typedef/enum forms and integer tokens. TC138 control flow/operators are accepted; TC139 implements nested array declarators/typedefs and anonymous public-record compatibility, with both guest paths accepted and the reported P107 regression closed. Retain scalar/structure/array `sizeof` support. |
-| Function pointers and calls | Authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
+| Function pointers and calls | Extended fixed arguments (`regexec` needs five), authenticated indirect calls/callbacks, aggregate arguments/results and variadic transport. |
 | Preprocessor | PP136 macros, conditionals, continuations and authorized header resolution are implemented and merged. Target config/header availability and gnulib-specific preprocessing requirements remain audit items; see the current target configuration. |
 
 Division/remainder and **TC134 C strings are accepted and merged**. Strings closed
@@ -78,7 +88,8 @@ The [nano inventory](NANO_STRING_INVENTORY.md),
 [runtime ledger](STRINGS_RUNTIME.md) remain the string baseline. Locale/C23 and
 terminal dependencies are still open.
 
-Next are the remaining concrete nano dependencies, starting with the `regex.h` blocker, and global/static storage and linkage work. TC139 acceptance is recorded above.
+Next are the pinned regex/NLS target headers and remaining source-derived C/call
+and runtime requirements. TC139 and TC140 acceptance are recorded above.
 TC135 is accepted and merged, including its integration/current-request follow-up.
 [Recorded acceptance](STRUCTURES_WORK_STATUS.md#final-laptop-acceptance) includes
 2,400 library passes and all ten selected guest tests. Existing C3.3–C3.5 behavior

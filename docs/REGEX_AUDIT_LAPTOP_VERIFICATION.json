@@ -1,0 +1,65 @@
+{
+  "baseline_and_laptop_markdown_sha256": "21c9685fb2ac1bf22a7cd685988169892d1fed2f38a2d11165755e0458d9bdea",
+  "baseline_archive": {
+    "filename": "anka110-regex-dependency-audit.zip",
+    "sha256": "76e08424b2db486d69a557bd56d5cf8dde77f95836b13278c4cf2c0d8bf0c09c"
+  },
+  "baseline_results_sha256": "c92c5766d10bc6719d62c34439d7803b38ba5083cf85b47ff6bb2a015dbc4e3d",
+  "comparison": {
+    "all_remaining_fields_equal": true,
+    "archive_pins_equal": true,
+    "ignored_values": [
+      "top-level platform",
+      "top-level python",
+      "packages.*.rows.*.diagnostic_seconds"
+    ],
+    "markdown_byte_identical": true,
+    "normalized_values": [
+      "selected_policy_sha256 keys: absolute paths to unique filenames"
+    ],
+    "policy_hashes_equal_after_path_normalization": true,
+    "selected_limits_equal": true,
+    "source_hash_count": 102,
+    "source_hashes_equal": true
+  },
+  "fresh_run_performed_by_reviewer": false,
+  "git_commit_identity": "not supplied; exact recorded input hashes identify this run",
+  "guest_execution": "not run",
+  "harness_tests": {
+    "evidence": "developer-pasted console output; separate from uploaded reports",
+    "failed": 0,
+    "passed": 12,
+    "seconds": 1.454
+  },
+  "input_archive": {
+    "filename": "anka110-regex-audit-laptop.zip",
+    "sha256": "e655b0a2911cd0eaa428656d4658ec5b08171798783b15f7ce9bc37bc589f47b"
+  },
+  "laptop_results_sha256": "6f210e4963307876b22ce46c5a9979c1132de6941901bc55cf97dcfff642f44f",
+  "libraries_buildable": false,
+  "library_linking": "not run",
+  "minimized_probes": {
+    "accepted_both": 5,
+    "rejected_both": 15,
+    "total": 20
+  },
+  "package_rows": {
+    "gnu-gettext": 125,
+    "gnu-libiconv": 3,
+    "gnu-regex": 47,
+    "nano-with-regex-header": 16
+  },
+  "recorded_date": "2026-12-16",
+  "resource_refusals": 0,
+  "runtime_environment": {
+    "overrides": {},
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "schema": 1,
+  "scope": "Native regex dependency audit reproduced on the developer laptop; no guest/library build acceptance",
+  "source_stable": true,
+  "status": "verified_match",
+  "user_run_directory": "/Users/enginatik/git/cee/anka/target/regex-audit/run-30kwlm08",
+  "worker_failures": 0
+}

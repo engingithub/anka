@@ -1,0 +1,767 @@
+{
+  "archive": "gettext",
+  "configuration_complete": false,
+  "diagnostic_config": "scripts/anka_regex_audit.py:diagnostic_config",
+  "generated_inputs": "config.h and required gnulib wrappers must come from Anka target decisions; templates are not usable headers",
+  "include_directories": [
+    "gettext-runtime/intl",
+    "gettext-runtime/intl/gnulib-lib"
+  ],
+  "package": "gnu-gettext",
+  "recipe": "PP136 -> AnkaCC Stage-3 and ABI-2 -> guest linker -> protected guest tests; this audit stops and records the first blocking phase",
+  "schema": 1,
+  "source_scope": "LIBINTLSOURCES plus conservative bundled portability-helper inventory; tools excluded",
+  "status": "pinned sources; target configuration/build blocked",
+  "translation_units": [
+    {
+      "bytes": 11295,
+      "file": "gettext-runtime/intl/bindtextdom.c",
+      "role": "selected library/support source",
+      "sha256": "5e957529b802dbeb01e35749e394be71050d91626c0adcb4c85e5ec19082213c"
+    },
+    {
+      "bytes": 1800,
+      "file": "gettext-runtime/intl/dcgettext.c",
+      "role": "selected library/support source",
+      "sha256": "7173d6cfd542fbad24a0ebf3f646a3c8ee2f4c542184da47c40b7792ebb9831a"
+    },
+    {
+      "bytes": 1758,
+      "file": "gettext-runtime/intl/dgettext.c",
+      "role": "selected library/support source",
+      "sha256": "aac8dae440388efb4e77a8bd9fd36cf21d2a488e48a601ffebda238db5807e21"
+    },
+    {
+      "bytes": 1872,
+      "file": "gettext-runtime/intl/gettext.c",
+      "role": "selected library/support source",
+      "sha256": "e6837f3745b7b48420ae71ddc977271c122bb08cde4a432ce045a74fa559f72f"
+    },
+    {
+      "bytes": 6582,
+      "file": "gettext-runtime/intl/finddomain.c",
+      "role": "selected library/support source",
+      "sha256": "e4822309c14831d1db1df4be4ac4244f1367d7df8b3393f52a38e6d54abc57d5"
+    },
+    {
+      "bytes": 1585,
+      "file": "gettext-runtime/intl/hash-string.c",
+      "role": "selected library/support source",
+      "sha256": "f31b0d8a20ed4854b6db02859207e76dcff16b34a59ed6ba987a327ab3b1f143"
+    },
+    {
+      "bytes": 32148,
+      "file": "gettext-runtime/intl/loadmsgcat.c",
+      "role": "selected library/support source",
+      "sha256": "11dd7679776b12dfd81db5aff3bc92404a510475278ac57e3b8da9b972ada161"
+    },
+    {
+      "bytes": 11954,
+      "file": "gettext-runtime/intl/localealias.c",
+      "role": "selected library/support source",
+      "sha256": "0d5de9fcac79431dfb88136030793fd11f1601cd8f4c4a6cd79bc748e7ed477b"
+    },
+    {
+      "bytes": 3521,
+      "file": "gettext-runtime/intl/textdomain.c",
+      "role": "selected library/support source",
+      "sha256": "be5e8a20648336f4e0135b4e5c2fb1900f3f40bb433fb9d002a4b067a97f81f5"
+    },
+    {
+      "bytes": 11107,
+      "file": "gettext-runtime/intl/l10nflist.c",
+      "role": "selected library/support source",
+      "sha256": "bb2b66f6ff5773b4583e97cf07c1cc565539f9e138c5fc01b9a736b833a501fb"
+    },
+    {
+      "bytes": 4481,
+      "file": "gettext-runtime/intl/explodename.c",
+      "role": "selected library/support source",
+      "sha256": "0956f2f3ad73d78ca36fe5b8405a6a5b2474a15d591c8d0f6adbdf9c0979a0be"
+    },
+    {
+      "bytes": 45904,
+      "file": "gettext-runtime/intl/dcigettext.c",
+      "role": "selected library/support source",
+      "sha256": "45207e8ae3149af68a73de267e46ec05a996d6b0ca0fee0ed8f9e56f7e5de6b4"
+    },
+    {
+      "bytes": 1833,
+      "file": "gettext-runtime/intl/dcngettext.c",
+      "role": "selected library/support source",
+      "sha256": "a5ebac1e0d033c57170aa5d0b30ef963a82b7c129df7fefc732fc439ca223399"
+    },
+    {
+      "bytes": 1875,
+      "file": "gettext-runtime/intl/dngettext.c",
+      "role": "selected library/support source",
+      "sha256": "5816bbf1cc0804f21aaf5c52229873d9a14908379ad51668ca5c16dc362ac4ca"
+    },
+    {
+      "bytes": 1960,
+      "file": "gettext-runtime/intl/ngettext.c",
+      "role": "selected library/support source",
+      "sha256": "4061c4a0decac29f5e15a9e1b37e8d9995e0ee6b917ae753afcd0f690e12c07a"
+    },
+    {
+      "bytes": 49416,
+      "file": "gettext-runtime/intl/plural.c",
+      "role": "selected library/support source",
+      "sha256": "2f761e4e86275032ddbd75f4ab213fffe6390f516e3ea8c8a8038006c2aaa641"
+    },
+    {
+      "bytes": 2947,
+      "file": "gettext-runtime/intl/plural-exp.c",
+      "role": "selected library/support source",
+      "sha256": "ba388d99ad0e0ec67e66cfa45afbdd4a89f3c35818bc9074c6ce4094b784b55e"
+    },
+    {
+      "bytes": 15327,
+      "file": "gettext-runtime/intl/langprefs.c",
+      "role": "selected library/support source",
+      "sha256": "e0a3a60070779dfe50113595a78ceb59d6ac1b7097ef6a7a1a53da4261066ac6"
+    },
+    {
+      "bytes": 3869,
+      "file": "gettext-runtime/intl/log.c",
+      "role": "selected library/support source",
+      "sha256": "19f2cc431c91a92625e0d5b3cb76f66065d213db659f880e1f384d1694bc98b0"
+    },
+    {
+      "bytes": 11886,
+      "file": "gettext-runtime/intl/printf.c",
+      "role": "selected library/support source",
+      "sha256": "7469470e6ff858f5a0a94344a471e123acecad22d1ef1fa07c4f5a740d395e2d"
+    },
+    {
+      "bytes": 68512,
+      "file": "gettext-runtime/intl/setlocale.c",
+      "role": "selected library/support source",
+      "sha256": "a0b8d5fe3729a53261525de57e10e19724124f4552759c4bda349ff63a4340d8"
+    },
+    {
+      "bytes": 963,
+      "file": "gettext-runtime/intl/version.c",
+      "role": "selected library/support source",
+      "sha256": "64f2f8c10203a064b5dc43280c3904dee49f8fbb672c7a75aa78cec166666454"
+    },
+    {
+      "bytes": 1005,
+      "file": "gettext-runtime/intl/osdep.c",
+      "role": "selected library/support source",
+      "sha256": "7a09684e010c5b9bfa0a748e0e168a5b87de366a0fa64322b2b5575a821df587"
+    },
+    {
+      "bytes": 4603,
+      "file": "gettext-runtime/intl/intl-compat.c",
+      "role": "selected library/support source",
+      "sha256": "ee3fd9137424b4e06938b3ee93522e73ed22ce0e97f29b464b9c6bbc447bf58e"
+    },
+    {
+      "bytes": 960,
+      "file": "gettext-runtime/intl/compat.c",
+      "role": "selected library/support source",
+      "sha256": "998ee18536880d9967b6bf467f9a18246375f7793bf6f76028bdc0e90c0e92cc"
+    },
+    {
+      "bytes": 1085,
+      "file": "gettext-runtime/intl/gnulib-lib/asnprintf.c",
+      "role": "conditional portability candidate",
+      "sha256": "4b076e720e09318521af95a5440964cc9b8cfabd9162bca85f0b292cf434f318"
+    },
+    {
+      "bytes": 1082,
+      "file": "gettext-runtime/intl/gnulib-lib/asnwprintf.c",
+      "role": "conditional portability candidate",
+      "sha256": "c653ff75152ac769c4a131a65f36cc0fe8011f03269f4ea6e88c03541ec58437"
+    },
+    {
+      "bytes": 968,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isalnum.c",
+      "role": "conditional portability candidate",
+      "sha256": "f97c020e7ca3e912bc2a3d1e1356c6acb1e6b8d89234606eb337309e295ea801"
+    },
+    {
+      "bytes": 966,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isalpha.c",
+      "role": "conditional portability candidate",
+      "sha256": "6435dfb78703b36e32b4b035a1ac259e47a295c8c4bb653f9a4616e89ecb4d75"
+    },
+    {
+      "bytes": 961,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isblank.c",
+      "role": "conditional portability candidate",
+      "sha256": "8d2e1659ae3860b1f82983ca9dad2188640661793f8c666968c87d322a792d2b"
+    },
+    {
+      "bytes": 975,
+      "file": "gettext-runtime/intl/gnulib-lib/c32iscntrl.c",
+      "role": "conditional portability candidate",
+      "sha256": "ecbe866a434a008f5eadf713c7cfce4863feb7cd0037bfa18f07002d6d34b1c3"
+    },
+    {
+      "bytes": 963,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isdigit.c",
+      "role": "conditional portability candidate",
+      "sha256": "fa17757d0fe6efacdf2e50b3d5de2f026baf57a2b0843ca4f7a64f1c9033ddf5"
+    },
+    {
+      "bytes": 963,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isgraph.c",
+      "role": "conditional portability candidate",
+      "sha256": "4c2cede87fcb725651e6262892eb9b44f03fb529856b71472bd3c70e743c26e7"
+    },
+    {
+      "bytes": 965,
+      "file": "gettext-runtime/intl/gnulib-lib/c32islower.c",
+      "role": "conditional portability candidate",
+      "sha256": "72493c166e09a47a19b0afb3a33abfe15ac23ba15000613f314b11d9fea1d694"
+    },
+    {
+      "bytes": 965,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isprint.c",
+      "role": "conditional portability candidate",
+      "sha256": "79bb495e68579c4347f461730286013ee488ae36cd865a8bfe31532a37a87ed7"
+    },
+    {
+      "bytes": 989,
+      "file": "gettext-runtime/intl/gnulib-lib/c32ispunct.c",
+      "role": "conditional portability candidate",
+      "sha256": "a15f1567ed532dc949a988ec54f28fdde13526b6fa3621666a93eff7bd0f3836"
+    },
+    {
+      "bytes": 967,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isspace.c",
+      "role": "conditional portability candidate",
+      "sha256": "92a7a865dfe4cf60a7cc030f138835e5749236ba49f70c4f2248e14ca1a5ffca"
+    },
+    {
+      "bytes": 965,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isupper.c",
+      "role": "conditional portability candidate",
+      "sha256": "e551c7023ff6077fc96f082f300d71609ae3257fa964838a172e20d75e511b10"
+    },
+    {
+      "bytes": 979,
+      "file": "gettext-runtime/intl/gnulib-lib/c32isxdigit.c",
+      "role": "conditional portability candidate",
+      "sha256": "3197ddd780a5fb01337ef2c21d2687739c875f5e800caee71f7351f4d6ea051f"
+    },
+    {
+      "bytes": 958,
+      "file": "gettext-runtime/intl/gnulib-lib/c32tolower.c",
+      "role": "conditional portability candidate",
+      "sha256": "f076e610a60768d71526b2a442dc66cb952f41f8ea3da4e0c7bb385d5fcbbf38"
+    },
+    {
+      "bytes": 3335,
+      "file": "gettext-runtime/intl/gnulib-lib/c32width.c",
+      "role": "conditional portability candidate",
+      "sha256": "517d5da74865290efa1992e43ee1379f5dd25dfc9c668acec8f5f9cb4e6b2caa"
+    },
+    {
+      "bytes": 4610,
+      "file": "gettext-runtime/intl/gnulib-lib/float.c",
+      "role": "conditional portability candidate",
+      "sha256": "42b8bc573b30cb131c842836b152cabb8fbed0b9cccf725ba92896ae2326b064"
+    },
+    {
+      "bytes": 1523,
+      "file": "gettext-runtime/intl/gnulib-lib/free.c",
+      "role": "conditional portability candidate",
+      "sha256": "d03c04a43e77a60b61896b13b50e2041becddcdbf93f64c895f72f293d36be48"
+    },
+    {
+      "bytes": 4348,
+      "file": "gettext-runtime/intl/gnulib-lib/frexp.c",
+      "role": "conditional portability candidate",
+      "sha256": "44622db8d030629d80694cadb6b0d9d0d482e7f0e9493eb43cb5d27b5b0cecd7"
+    },
+    {
+      "bytes": 1024,
+      "file": "gettext-runtime/intl/gnulib-lib/frexpl.c",
+      "role": "conditional portability candidate",
+      "sha256": "9b8cd4cbbc8c4b3379240057ee1b279fc5b31f95ed45014d10f37cfd067f5d66"
+    },
+    {
+      "bytes": 3094,
+      "file": "gettext-runtime/intl/gnulib-lib/fseterr.c",
+      "role": "conditional portability candidate",
+      "sha256": "f5bfcf73a1aa263710baa1b3ed87608b61456da887169360c74ca5a9b09b7efe"
+    },
+    {
+      "bytes": 3298,
+      "file": "gettext-runtime/intl/gnulib-lib/getcwd-lgpl.c",
+      "role": "conditional portability candidate",
+      "sha256": "0a2f32d4b088815f6d38c27172837bf1373911a412f52bd0213cfa59ab4cb5aa"
+    },
+    {
+      "bytes": 22477,
+      "file": "gettext-runtime/intl/gnulib-lib/getlocalename_l-unsafe.c",
+      "role": "conditional portability candidate",
+      "sha256": "400d781c70f8380ac63e93b0ea9646ebe5f7b675df8270fa1009281e70dc5922"
+    },
+    {
+      "bytes": 17224,
+      "file": "gettext-runtime/intl/gnulib-lib/glthread/lock.c",
+      "role": "conditional portability candidate",
+      "sha256": "c4247087e1b0e9e51f4d9ee672406cf95ae286b365784be90c5907e8a04037fd"
+    },
+    {
+      "bytes": 2401,
+      "file": "gettext-runtime/intl/gnulib-lib/glthread/once.c",
+      "role": "conditional portability candidate",
+      "sha256": "0d079f37595f094998964f91bb229a33efcf1849bc49835c0a0142aa6781c6e7"
+    },
+    {
+      "bytes": 2640,
+      "file": "gettext-runtime/intl/gnulib-lib/glthread/threadlib.c",
+      "role": "conditional portability candidate",
+      "sha256": "261b487f0e7a24507b744963e444b6ac630e588341b67a76f97364afb95fa231"
+    },
+    {
+      "bytes": 1478,
+      "file": "gettext-runtime/intl/gnulib-lib/hard-locale.c",
+      "role": "conditional portability candidate",
+      "sha256": "14d0533a8f967cc1ff1ca161d4e86cc6ac71e8d13388d7e5797326859ab18a39"
+    },
+    {
+      "bytes": 6974,
+      "file": "gettext-runtime/intl/gnulib-lib/isnan.c",
+      "role": "conditional portability candidate",
+      "sha256": "4d45b6fe98e936411cf1636e5f055b4ba7f10949d5bc34cb7ce522dd652f3f7e"
+    },
+    {
+      "bytes": 841,
+      "file": "gettext-runtime/intl/gnulib-lib/isnand.c",
+      "role": "conditional portability candidate",
+      "sha256": "76c2014d9a6c2bef6b990db02289bc57614395dc16e7f69601ae029cd8be528c"
+    },
+    {
+      "bytes": 865,
+      "file": "gettext-runtime/intl/gnulib-lib/isnanf.c",
+      "role": "conditional portability candidate",
+      "sha256": "9e7d6a14a04e9e57afe773d7d491d167086d30d087bff54e4984d1ce4d2c5ced"
+    },
+    {
+      "bytes": 871,
+      "file": "gettext-runtime/intl/gnulib-lib/isnanl.c",
+      "role": "conditional portability candidate",
+      "sha256": "e3fa821245bdf4bca49c93e253ff72aa0bd08d9b1bbc9e41b66ce111f7ba326f"
+    },
+    {
+      "bytes": 891,
+      "file": "gettext-runtime/intl/gnulib-lib/iswblank.c",
+      "role": "conditional portability candidate",
+      "sha256": "80133e110463ff6370af16cc0dbebe1635a45425ab3121ecfec7962ea342097d"
+    },
+    {
+      "bytes": 892,
+      "file": "gettext-runtime/intl/gnulib-lib/iswdigit.c",
+      "role": "conditional portability candidate",
+      "sha256": "c7af78d1ef3f17c933b425884188649864a96ec341fdfcb56d8612fab549d9a6"
+    },
+    {
+      "bytes": 1047,
+      "file": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+      "role": "conditional portability candidate",
+      "sha256": "ea1e8cbb5f0fabc7c2329e6829ec5e76bc80605bddd1b6a102c1dc296c30bc38"
+    },
+    {
+      "bytes": 1132,
+      "file": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+      "role": "conditional portability candidate",
+      "sha256": "9801afb1fb5d3fbae28cb2a4e67046c07350c028d073ea1391142b53156ff412"
+    },
+    {
+      "bytes": 1050,
+      "file": "gettext-runtime/intl/gnulib-lib/itold.c",
+      "role": "conditional portability candidate",
+      "sha256": "2c03b0d8b687d75715e1c9927eb314aaecd45eb1705eb85ea266c04be90819fb"
+    },
+    {
+      "bytes": 2704,
+      "file": "gettext-runtime/intl/gnulib-lib/lc-charset-dispatch.c",
+      "role": "conditional portability candidate",
+      "sha256": "bda1878afdaccd61ed3f9bd88c9352bf2e4662fcf0482d0060cafd0035b1474f"
+    },
+    {
+      "bytes": 38600,
+      "file": "gettext-runtime/intl/gnulib-lib/localcharset.c",
+      "role": "conditional portability candidate",
+      "sha256": "533dba5878a272e7dadcaa0e70e684e850df023c9ce0af1d025e9f8d832b558b"
+    },
+    {
+      "bytes": 4332,
+      "file": "gettext-runtime/intl/gnulib-lib/localeconv.c",
+      "role": "conditional portability candidate",
+      "sha256": "8b0774e3a191bffde47d36f79007dee830261256afc7c66633f47bb6f2ddf58b"
+    },
+    {
+      "bytes": 1927,
+      "file": "gettext-runtime/intl/gnulib-lib/localename-environ.c",
+      "role": "conditional portability candidate",
+      "sha256": "1be081408323e7a9977b9b1b85a4b26d5c202cae57416ee35df71dd0d68c10d8"
+    },
+    {
+      "bytes": 1494,
+      "file": "gettext-runtime/intl/gnulib-lib/localename-table.c",
+      "role": "conditional portability candidate",
+      "sha256": "d56676897d288f510042f3ebb37f1292c530028c2381b88c30a879639c6f5c59"
+    },
+    {
+      "bytes": 88082,
+      "file": "gettext-runtime/intl/gnulib-lib/localename-unsafe.c",
+      "role": "conditional portability candidate",
+      "sha256": "ac7cc053fcf561911f514c54406fb0d96e6787f69508b661c9eac4a67f17e619"
+    },
+    {
+      "bytes": 2664,
+      "file": "gettext-runtime/intl/gnulib-lib/localename.c",
+      "role": "conditional portability candidate",
+      "sha256": "9d362440f18bfb198edb048717a68d336c731f77ed799b9031c20d7a093ca97d"
+    },
+    {
+      "bytes": 859,
+      "file": "gettext-runtime/intl/gnulib-lib/math.c",
+      "role": "conditional portability candidate",
+      "sha256": "4e1a44df85a4c33ce8d228a7107e2ac08ac626de64dc15ba2316011f6fff3539"
+    },
+    {
+      "bytes": 839,
+      "file": "gettext-runtime/intl/gnulib-lib/mbchar.c",
+      "role": "conditional portability candidate",
+      "sha256": "8ba40ee8ff7413815743c0f3bdcce61234239c318b074c9f00f4f92bc4f4d181"
+    },
+    {
+      "bytes": 880,
+      "file": "gettext-runtime/intl/gnulib-lib/mbiterf.c",
+      "role": "conditional portability candidate",
+      "sha256": "4813e8e80cd636357d503d144335eedaa430b5364c95555bf46ed58c4a45c216"
+    },
+    {
+      "bytes": 7187,
+      "file": "gettext-runtime/intl/gnulib-lib/mbrtoc32.c",
+      "role": "conditional portability candidate",
+      "sha256": "dd1c33df3d79a19f6a921c978ed90faba57dd458313a70abeab25abd505895d4"
+    },
+    {
+      "bytes": 3765,
+      "file": "gettext-runtime/intl/gnulib-lib/mbrtowc.c",
+      "role": "conditional portability candidate",
+      "sha256": "f2c7f60e305a88d8ec54ff5510c1987e0a9d13f253dd2c8494e1a73c63893376"
+    },
+    {
+      "bytes": 2393,
+      "file": "gettext-runtime/intl/gnulib-lib/mbsinit.c",
+      "role": "conditional portability candidate",
+      "sha256": "61db625379c3f1f5bc11517b3ccd6a772c2c97c15ecd1046e3cb069c3f0adcfb"
+    },
+    {
+      "bytes": 1714,
+      "file": "gettext-runtime/intl/gnulib-lib/mbsnlen.c",
+      "role": "conditional portability candidate",
+      "sha256": "15c0ebabacd8c4e01efa1f7d0620f89d0fb7de2e5c454fe4b3674c2b448fe63c"
+    },
+    {
+      "bytes": 935,
+      "file": "gettext-runtime/intl/gnulib-lib/mbszero.c",
+      "role": "conditional portability candidate",
+      "sha256": "46ae1069f4d754e96fefa01486968efbaf4e11740156b10a623a7e3b8af139ed"
+    },
+    {
+      "bytes": 4495,
+      "file": "gettext-runtime/intl/gnulib-lib/mbtowc-lock.c",
+      "role": "conditional portability candidate",
+      "sha256": "8ac0d5eb7780d36cb214cfd3c5e065f26888c5570cc8168cc8a8e54673e5e0bd"
+    },
+    {
+      "bytes": 6044,
+      "file": "gettext-runtime/intl/gnulib-lib/memchr.c",
+      "role": "conditional portability candidate",
+      "sha256": "355910165c00189d0d6eaf0340df4d5b7d1d1db4d5feca12fe1558132eab137e"
+    },
+    {
+      "bytes": 11337,
+      "file": "gettext-runtime/intl/gnulib-lib/printf-args.c",
+      "role": "conditional portability candidate",
+      "sha256": "76974ceca7fcfdc7a3f52d90d63106bf1d781500d025be7d3b8f004d20c490fa"
+    },
+    {
+      "bytes": 5345,
+      "file": "gettext-runtime/intl/gnulib-lib/printf-frexp.c",
+      "role": "conditional portability candidate",
+      "sha256": "071d8167eda2e2fd642524d14308b51f625b1f64b6e1e5761acb66ea6a73a6d6"
+    },
+    {
+      "bytes": 1106,
+      "file": "gettext-runtime/intl/gnulib-lib/printf-frexpl.c",
+      "role": "conditional portability candidate",
+      "sha256": "590f6d0e0155d3052e9da179aa7a14003255a2118b4ba4fe7a20aedce5c7cdfe"
+    },
+    {
+      "bytes": 25977,
+      "file": "gettext-runtime/intl/gnulib-lib/printf-parse.c",
+      "role": "conditional portability candidate",
+      "sha256": "a745929b5fd9c891ecb622926847382d5add6aa535fca6bccb99f123b324f419"
+    },
+    {
+      "bytes": 5566,
+      "file": "gettext-runtime/intl/gnulib-lib/pthread-once.c",
+      "role": "conditional portability candidate",
+      "sha256": "fb165f8b95b0a585c260c56a888ece143ef7795d964682ee3079fec6e3eb6a59"
+    },
+    {
+      "bytes": 7127,
+      "file": "gettext-runtime/intl/gnulib-lib/setlocale-fixes.c",
+      "role": "conditional portability candidate",
+      "sha256": "d6635c444844887e35293c765522a545d07cc94063cc4e453ca34210e5af5957"
+    },
+    {
+      "bytes": 4545,
+      "file": "gettext-runtime/intl/gnulib-lib/setlocale-lock.c",
+      "role": "conditional portability candidate",
+      "sha256": "3148b40c095b73649663a1e31e595aeb267e09b7fd09ec71963e487e6248b4f4"
+    },
+    {
+      "bytes": 4060,
+      "file": "gettext-runtime/intl/gnulib-lib/setlocale_null-unlocked.c",
+      "role": "conditional portability candidate",
+      "sha256": "4e562e44837b890a99cd09ec5fd13480dcd3098c52728fac8cdbda54e0eb4218"
+    },
+    {
+      "bytes": 8028,
+      "file": "gettext-runtime/intl/gnulib-lib/setlocale_null.c",
+      "role": "conditional portability candidate",
+      "sha256": "3fc0f57f512bee029acd3d85839b74b568086005cf08ad72b5a42dc135c938b7"
+    },
+    {
+      "bytes": 2108,
+      "file": "gettext-runtime/intl/gnulib-lib/signbitd.c",
+      "role": "conditional portability candidate",
+      "sha256": "3d3aff4550833b087218b7e4952342e8a93b8523647a3dd98196cd8e38392bf6"
+    },
+    {
+      "bytes": 2116,
+      "file": "gettext-runtime/intl/gnulib-lib/signbitf.c",
+      "role": "conditional portability candidate",
+      "sha256": "ec7f5f9321d1559ca11d8f4d5b2ef5722ff9c77d7c892329814767df98a485c2"
+    },
+    {
+      "bytes": 2157,
+      "file": "gettext-runtime/intl/gnulib-lib/signbitl.c",
+      "role": "conditional portability candidate",
+      "sha256": "1a68fa9f07d8337932cc7b8e2829010b19a6c6619f8e25395e646752bb243ee1"
+    },
+    {
+      "bytes": 4880,
+      "file": "gettext-runtime/intl/gnulib-lib/stdio-consolesafe.c",
+      "role": "conditional portability candidate",
+      "sha256": "a0ad1050ccbfd756a3ea18f51ae0c803f8d73be065acdf329737123ec6e7b609"
+    },
+    {
+      "bytes": 5926,
+      "file": "gettext-runtime/intl/gnulib-lib/stdio-read.c",
+      "role": "conditional portability candidate",
+      "sha256": "51ea8266346426f732dba0cfade896e5d0cabbdb082a742641d2f8a8fa9638c4"
+    },
+    {
+      "bytes": 7744,
+      "file": "gettext-runtime/intl/gnulib-lib/stdio-write.c",
+      "role": "conditional portability candidate",
+      "sha256": "468da31c99317e1e5957c2bafe30d880e90d0de81b012047959aa488006a64ed"
+    },
+    {
+      "bytes": 846,
+      "file": "gettext-runtime/intl/gnulib-lib/stdlib.c",
+      "role": "conditional portability candidate",
+      "sha256": "143ac3c9032abda8dc9ee4718fbf594c57f22c3742cdffad7962a3d6451a702a"
+    },
+    {
+      "bytes": 838,
+      "file": "gettext-runtime/intl/gnulib-lib/string.c",
+      "role": "conditional portability candidate",
+      "sha256": "b61b150bc1974a0370008a8aa1778fa7d99a8730d4d9c5e46dfb72f6e4d7100d"
+    },
+    {
+      "bytes": 1188,
+      "file": "gettext-runtime/intl/gnulib-lib/strncpy.c",
+      "role": "conditional portability candidate",
+      "sha256": "d012b87bb7999b93b1de53bd4b6acb8490c8c067296c6520154b5c10d9f61aaa"
+    },
+    {
+      "bytes": 21690,
+      "file": "gettext-runtime/intl/gnulib-lib/tsearch.c",
+      "role": "conditional portability candidate",
+      "sha256": "a16f5508a2dcc506dbb12b0abedf08bed79bdb44f92b5d30398110f2b4d3f238"
+    },
+    {
+      "bytes": 1036,
+      "file": "gettext-runtime/intl/gnulib-lib/unicase/tolower.c",
+      "role": "conditional portability candidate",
+      "sha256": "8f76c5a14cf0eb0a9d306e24b790aa51d55a8f88487104105ab545e45689fda7"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_alnum.c",
+      "role": "conditional portability candidate",
+      "sha256": "b91efaf48c7251235ce3faa0fde1119f6e75f8064d6ac038868604d9b5f7eaeb"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_alpha.c",
+      "role": "conditional portability candidate",
+      "sha256": "f58836ad5ec9c5bf78c94bb32a10e7cd4bdf35c28a0c031d65aff405910376b4"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_blank.c",
+      "role": "conditional portability candidate",
+      "sha256": "e392334870b5c8d0e5952c6b9d1c9258e7a50737e8f6be8751cd12e125ec875c"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_cntrl.c",
+      "role": "conditional portability candidate",
+      "sha256": "5f7d74e6cb5f94d70dd3bcb0af0ef55e59dcd0a3494dc22df7d369a57c61ab52"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_digit.c",
+      "role": "conditional portability candidate",
+      "sha256": "eafba46a8cc9a6711b66926fe4100aa571b52a67ef0c6b8894d9466fbc0834fa"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_graph.c",
+      "role": "conditional portability candidate",
+      "sha256": "1715d022947ec67c1477075d58425902b4f71606f5afe493d10e317ebd363f95"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_lower.c",
+      "role": "conditional portability candidate",
+      "sha256": "030d85a6fc84025206e35abe9e48b634b083ae9063a29b900e9bb78f1e4bb2bc"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_print.c",
+      "role": "conditional portability candidate",
+      "sha256": "dc4688a226efcc8be757ca06b9167b065db74c85bcf036052dbdd4030552e822"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_punct.c",
+      "role": "conditional portability candidate",
+      "sha256": "25c3b2b89426af7dc7e4e0c5fff9289ded100308296036a7c4bc6896818f705e"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_space.c",
+      "role": "conditional portability candidate",
+      "sha256": "c009bdcd5ff6ddfeb1f7ab4eee8114d25745e2c78b9686c9436fa1c666609994"
+    },
+    {
+      "bytes": 1071,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_upper.c",
+      "role": "conditional portability candidate",
+      "sha256": "0176bc0b4a0b390d31b16086c3d075aecffe426526d83cea9d66d6cc959f5585"
+    },
+    {
+      "bytes": 1075,
+      "file": "gettext-runtime/intl/gnulib-lib/unictype/ctype_xdigit.c",
+      "role": "conditional portability candidate",
+      "sha256": "818509a52fb8900b03601adba2acdae247bca4015da227fb8dab2d35575a941e"
+    },
+    {
+      "bytes": 865,
+      "file": "gettext-runtime/intl/gnulib-lib/unistd.c",
+      "role": "conditional portability candidate",
+      "sha256": "5b1bce7f351b3ba5dedfe9f83a2e86d295cd7d0d57da21f301cb8b07850adf23"
+    },
+    {
+      "bytes": 3333,
+      "file": "gettext-runtime/intl/gnulib-lib/uniwidth/width.c",
+      "role": "conditional portability candidate",
+      "sha256": "127d542c509781fc1d0547c36c062f7b928cdc0b0542fd4ef9463b0407acd4f5"
+    },
+    {
+      "bytes": 324394,
+      "file": "gettext-runtime/intl/gnulib-lib/vasnprintf.c",
+      "role": "conditional portability candidate",
+      "sha256": "bdcfcbce4facc722ae55375a1918ca12deddb6e79d04244efd905f651ffe7bce"
+    },
+    {
+      "bytes": 823,
+      "file": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+      "role": "conditional portability candidate",
+      "sha256": "608b66d0221cc5748f6357edca292ffd5fa3f623566e489f38e3e94c0ba4042d"
+    },
+    {
+      "bytes": 918,
+      "file": "gettext-runtime/intl/gnulib-lib/wctype-h.c",
+      "role": "conditional portability candidate",
+      "sha256": "4ef94cd9323251e9435f4b7fc4d5ebd0a5d17fa16d37cfc23a9fe147004c1734"
+    },
+    {
+      "bytes": 2172,
+      "file": "gettext-runtime/intl/gnulib-lib/wcwidth.c",
+      "role": "conditional portability candidate",
+      "sha256": "c39c4cdf6519303ecf3e76f45ff029883476b2536501f90c42a3494872e4ca01"
+    },
+    {
+      "bytes": 3742,
+      "file": "gettext-runtime/intl/gnulib-lib/wgetcwd-lgpl.c",
+      "role": "conditional portability candidate",
+      "sha256": "29f06e71ddf600fbbf03d5008ad94ca220b72b6cffff0faeec723e61be40789e"
+    },
+    {
+      "bytes": 3525,
+      "file": "gettext-runtime/intl/gnulib-lib/windows-mutex.c",
+      "role": "conditional portability candidate",
+      "sha256": "a92de5d724d00fd50f4aa4b718e4a1bc4c28d6f9874931aaeb239df892cc1312"
+    },
+    {
+      "bytes": 4816,
+      "file": "gettext-runtime/intl/gnulib-lib/windows-once.c",
+      "role": "conditional portability candidate",
+      "sha256": "01568be1c90f931fcdf56b81b799bd7875ceb33779535e53f3fa30935aa0d3be"
+    },
+    {
+      "bytes": 3426,
+      "file": "gettext-runtime/intl/gnulib-lib/windows-recmutex.c",
+      "role": "conditional portability candidate",
+      "sha256": "647aa06ece28ad09af138c636a8c27ebd1e1a4c53d49456dbbcc215bc2c46442"
+    },
+    {
+      "bytes": 11902,
+      "file": "gettext-runtime/intl/gnulib-lib/windows-rwlock.c",
+      "role": "conditional portability candidate",
+      "sha256": "0bcfe36114a37a751f8dcc954cf01c00054c84df261d336f9e4166ab5ffd834d"
+    },
+    {
+      "bytes": 895,
+      "file": "gettext-runtime/intl/gnulib-lib/wmemcpy.c",
+      "role": "conditional portability candidate",
+      "sha256": "5261f9cd60910fa76d4123d48463da3e2af5650aea3ec63f835b2dcf90f126ad"
+    },
+    {
+      "bytes": 895,
+      "file": "gettext-runtime/intl/gnulib-lib/wmemset.c",
+      "role": "conditional portability candidate",
+      "sha256": "d2f756ba17f7cab7cb2c851eac77dc537238aecef4673d2239650254b53712db"
+    },
+    {
+      "bytes": 1145,
+      "file": "gettext-runtime/intl/gnulib-lib/wprintf-parse.c",
+      "role": "conditional portability candidate",
+      "sha256": "0a6bb6f2b9d2ef03637a5b43cf24383aa1b5ff76ae4bee133febbd446a420f22"
+    },
+    {
+      "bytes": 835,
+      "file": "gettext-runtime/intl/gnulib-lib/xsize.c",
+      "role": "conditional portability candidate",
+      "sha256": "719072007bd914a225dec2e45e2562da6477f9aaa8c7af1dae261a3d14242c58"
+    }
+  ]
+}

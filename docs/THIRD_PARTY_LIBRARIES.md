@@ -2,8 +2,10 @@
 
 Decision recorded **2026-12-15**, after the developer confirmed TC139 merged.
 This is the dependency-management plan for the [nano milestone](NANO_MILESTONE_ROADMAP.md).
-It does not select new library versions, introduce a package manager or claim
-that the dependencies build today.
+The initial decision established the policy. The **2026-12-16
+[regex dependency baseline](REGEX_DEPENDENCIES.md)** now pins the nano-bundled
+GNU regex snapshot, gettext 1.0 and libiconv 1.19.1 and records actual native
+preprocessing/compiler diagnostics. Complete target builds remain blocked.
 
 ## Build target and provenance
 
@@ -51,12 +53,12 @@ These paths are host-side build organization. They neither define a guest
 filesystem hierarchy nor grant header, file or execution authority. Keep
 logical source-bundle names and admitted artifact identities distinct.
 
-This packet creates the directory README only. The lockfile, recipes and build
-helper follow the actual dependency inventory. Do not create fictitious versions
-or empty implementations to make a manifest look complete. Existing nano
-configuration files remain authoritative until their identity fields are
-deliberately migrated to or referenced by the lockfile; avoid two independent
-version selections for the same source.
+The lockfile, per-file source recipes and reproducible diagnostic helper are now
+present for regex/NLS dependencies. Conditional candidates remain distinct from
+required link objects; generated target configuration is incomplete. Existing
+nano configuration files remain authoritative, and the audit checks their source
+pin against the lockfile. No fictitious versions or empty implementations are
+introduced to make the inventory look complete.
 
 ## Manifest and build identity
 
@@ -118,5 +120,8 @@ may expose new compiler requirements and therefore influence implementation orde
 The final milestone remains guest-built nano performing protected interactive
 open/edit/save/reopen through the documented browser terminal.
 
-Next compiler work is the [TC140 global/static-storage contract](STATIC_STORAGE.md).
-The current real-header blocker is recorded in the [nano gap list](NANO_GAPS.md).
+TC140 globals/static storage is accepted and developer-confirmed merged. The
+[dependency audit](REGEX_DEPENDENCIES.md) identifies target headers, regex C
+constructs, extended calls and protected realloc as concrete next work. The
+[nano gap list](NANO_GAPS.md) distinguishes the production-profile blocker from
+the isolated real-regex-header diagnostic.

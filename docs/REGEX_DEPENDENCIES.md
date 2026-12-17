@@ -1,0 +1,229 @@
+# Regex and NLS dependency baseline
+
+Recorded **2026-12-16**, after the developer confirmed producer reuse merged.
+This checkpoint pins upstream sources and records their first failures through
+the available native PP136/AnkaCC diagnostic path. It changes no compiler, ISA,
+fabric or runtime implementation and claims no guest library acceptance.
+
+## Laptop verification, 2026-12-16
+
+The developer's `run-30kwlm08` reproduces this baseline: all 102 input hashes,
+archive pins, policies and diagnostic outcomes match. The generated Markdown
+is byte-for-byte identical. Twelve harness checks passed in 1.454 seconds;
+there were no worker failures or resource refusals. [Retained laptop evidence
+and exact comparison](REGEX_AUDIT_LAPTOP_ACCEPTANCE.md) remain distinct from
+future guest library acceptance. No correction or rerun is required.
+
+## Source decision
+
+Use **GNU regex as bundled in nano 9.3**. Nano already contains this implementation
+and its gnulib integration. Its `lib/Makefile.am:2233–2243` builds `lib/regex.c`,
+which includes `regex_internal.c`, `regcomp.c` and `regexec.c`. Those three files
+are included implementation pieces, not three additional link objects.
+`m4/regex.m4` records the bundled selection and large-offset interface. Nano's
+`configure.ac:524–529` uses `REG_EXTENDED` with this implementation; it does not
+assume the unsupported `REG_ENHANCED` extension.
+
+Keep the full UTF-8/NLS editor target. Pin external gettext's **libintl runtime**
+and GNU libiconv as its encoding dependency. These are source selections for the
+Anka port, not claims that they already compile together on Anka.
+
+| Package | Exact upstream identity | Selected role |
+|---|---|---|
+| GNU regex / bundled gnulib | nano **9.3** archive snapshot | Regex, public header, allocation and Unicode/locale support |
+| GNU gettext | **1.0** | libintl runtime and bundled portability candidates; host tools excluded |
+| GNU libiconv | **1.19.1** | Encoding library and libcharset; command-line tool excluded |
+| Anka runtime | Current source hashes in the report | Existing protected allocation, strings and adapters; remaining libc/locale services are gaps |
+
+The [lockfile](../third_party/dependencies.lock.json) records origin URLs, archive
+hashes, dependency edges and recipe hashes. Each package has a source recipe with
+per-file hashes and independent **Anka port revision 0**, with no patches.
+No separate gnulib release or commit was established: its containing archive
+and file hashes identify each bundled snapshot. Preserve upstream versions,
+licenses and notices when subsequent port patches are introduced.
+
+| Archive | SHA-256 |
+|---|---|
+| `nano-9.3.tar.xz` | `a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d` |
+| `gettext-1.0.tar.xz` | `71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7` |
+| `libiconv-1.19.1.tar.gz` | `9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab` |
+
+The archives were downloaded from their official HTTPS origins and matched to
+these content hashes. Detached upstream signatures were not verified. The nano
+hash also matches the existing baseline/target pin. Optional downloads are
+hash-checked before cache publication and retained under ignored
+`third_party/distfiles/`; the patch contains no pristine upstream archive.
+
+## Dependency scope and unresolved configuration
+
+The selected graph is regex → libintl → libiconv, with each layer also depending
+on Anka's runtime and applicable bundled gnulib support. This does not select a
+complete libc, curses implementation or all remaining nano dependencies.
+
+| Inventory | Translation-unit candidates | Selection evidence |
+|---|---:|---|
+| Regex and nano-bundled support | 47 | One regex unit, five dynarray helpers, Unicode conversion/classification, conditional locale/locking helpers |
+| gettext libintl and support | 125 | 25 runtime units from `LIBINTLSOURCES`, including distributed generated `plural.c`; 100 conservative portability candidates |
+| libiconv/libcharset | 3 | `lib/iconv.c`, `libcharset/lib/localcharset.c`, `lib/compat.c` from `lib/Makefile.in` |
+| Nano with the actual bundled regex header | 16 | Existing editor source manifest; diagnostic header binding only |
+
+There are **175 library/support candidates and 16 editor units**. Recipe rows
+distinguish runtime sources from conditional candidates. Bundled Windows support
+is inventoried, but a missing `windows.h` is not an Anka runtime requirement.
+The exact active portability closure depends on target configuration; do not
+link all candidates indiscriminately.
+
+Generated `config.h`, `iconv.h`, `localcharset.h`, `libgnuintl.h`, gnulib wrappers
+and dynarray headers still require Anka target decisions and their real generation
+rules. Uninstantiated `.in.h` templates do not count as headers. Wide-character
+ABI, locale/codeset behavior and locking/threading policy remain unresolved.
+No single-thread or ASCII-only exemption is selected. Nano and gettext bundle
+different gnulib snapshots; the eventual link must select providers for overlapping
+exports, including localcharset and Unicode helpers, without duplicate definitions.
+
+## What actually ran
+
+The audit executes the existing PP136 preprocessor and both actual AnkaCC C
+implementations through native diagnostic adapters. The host C compiler builds
+the adapters; it does not compile the imported library code. Each full unit goes
+through PP136 first. A refusal stops that unit; partial preprocessing output is
+never submitted as a successful compilation input.
+
+The library diagnostic configuration states known selections only: NLS stays
+enabled, bundled regex uses large offsets, and existing Anka headers can be
+bound. No host `sizeof`, host configure cache, fabricated types or header stubs
+are imported. Normal preprocessor handling of an undefined configuration macro
+is not evidence that the corresponding target feature is absent. Empty or
+platform-disabled output cannot establish a successful port.
+
+The [JSON results](REGEX_AUDIT_RESULTS.json) retain source, recipe and adapter
+hashes, effective policies, header member hashes, physical source locations,
+compiler cursors, statuses and timings. Input hashes were stable across the run.
+The [generated summary](REGEX_AUDIT_RESULTS.md) lists first preprocessing blockers
+and all minimized probes.
+
+| Group | PP136 refused | Nonempty units reaching both AnkaCC paths | Empty under partial configuration |
+|---|---:|---:|---:|
+| Regex/support, 47 | 47 | 0 | 0 |
+| gettext/support, 125 | 114 | 8 | 3 |
+| libiconv/libcharset, 3 | 3 | 0 | 0 |
+| Nano header diagnostic, 16 | 16 | 0 | 0 |
+
+Of gettext's eight compiled inputs, **`gettext-runtime/intl/hash-string.c`
+passes both native parsers/emitters**. Seven receive diagnostics. Five report
+status 15 at end of input after configuration-dependent bodies; these are not
+seven newly established language gaps. The other two stop at unresolved
+`_GL_ATTRIBUTE_CONST` and a `size_t` declaration. Actual cursors are preserved.
+
+No Rust build, guest execution, library link, compiler fixed-point test or complete
+nano build ran. No regex header was installed into `userspace/include`;
+production `config/nano-target.json` is unchanged.
+
+## Concrete first blockers
+
+| Source/input | First observed blocker | Consequence |
+|---|---|---|
+| `lib/regex.c` and dynarray helpers | `lib/libc-config.h:42`, `<errno.h>`; PP136 status 2 | Supply the real target error interface |
+| All 16 nano units with bundled `regex.h` authorized | `lib/regex.h:23`, `<sys/types.h>`; status 2 | Target offset/type definitions are next |
+| gettext runtime | `stddef.h`, `stdio.h`, `assert.h`, `ctype.h`, `sys/types.h`, `locale.h`, generated `libgnuintl.h` | Actual target ABI and services are needed, beyond declarations |
+| Distributed `plural.c:75` | `#line 1 "plural.y"`; status 6 | PP136 does not yet accept this source-location directive |
+| Two gettext printf-support candidates | `vasnprintf.c:68`, `_GL_GNUC_PREREQ (10, 0)`; status 11 | Missing generated compiler-feature configuration, not evidence that ordinary macro expansion is broken |
+| libiconv `lib/iconv.c:20`, `lib/compat.c:20` | Generated `<iconv.h>`; status 2 | Generate the header from explicit Anka target choices |
+| libcharset `lib/localcharset.c:23` | Generated `localcharset.h`; status 2 | Complete target interface and provider selection |
+| Unicode helpers | `uchar.h`, `wchar.h`, `wctype.h`, generated Unicode headers | Define wide-character/locale interfaces and compile selected implementations |
+
+The original production-profile nano audit still reports missing `regex.h`.
+The new diagnostic authorizes the actual pinned header only for this experiment
+and reaches `sys/types.h`. Neither result means regex is available at runtime.
+
+## C and protected-runtime gaps exposed by the source
+
+Twenty small probes isolate source forms and controls: six pass and fourteen
+are rejected, with matching Stage-3/ABI-2 statuses. They supplement full-source
+failures; they do not replace them.
+
+| Construct | Stage-3 / ABI-2 status | Source relevance / required behavior |
+|---|---|---|
+| Scalar bitfields | 10 / 10 | `regex.h` pattern-buffer flags; layout, access and public compatibility |
+| Scalar and pointer-bearing unions | 10 / 10 | `regex_internal.h:354` token union; preserve pointer kinds and lifetime |
+| Cleanup `goto` | 9 / 9 | `regcomp.c:785` and other cleanup paths; preserve lexical lifetime on transfer |
+| `static inline` | 10 / 10 | Regex helpers; retain linkage rather than blindly removing the keyword |
+| `restrict` parameter spelling | 12 / 12 | `_Restrict_` configuration; deliberate macro and qualifier treatment |
+| Five fixed parameters | 12 / 12; four pass | Public `regexec` has five arguments; extend both compiler paths and ABI validation |
+| Function pointers | 10 / 10 | Classification callback route in `c32_apply_type_test.c`; protected execution authority |
+| Pointer difference/ordering | 9 / 9 | String cursors; same-live-object semantics and rejection cases |
+| Compound literals | 9 / 9 | `malloc/dynarray-skeleton.c:469`; typed aggregate initialization/copy |
+| Wide-character literals | 9 / 9 | `WIDE_NEWLINE_CHAR` in `regex_internal.h:120`; selected wide-character ABI |
+| Static assertions | 10 / 10 | Conditional gnulib route; fallback configuration remains unresolved |
+| Variadic declarations | 10 / 10 | libintl formatting/diagnostics; typed argument transport |
+
+Scalar code, four-argument calls, `void` results, a `void *` realloc declaration/call
+and comma expressions pass the controls. A deliberately invalid pointer-to-integer
+probe is rejected; it is a protection control, not an allegation of an upstream cast.
+
+`realloc` declaration syntax passing does **not** provide a realloc runtime.
+Regex reallocates pointer-bearing token/state collections (for example
+`regex_internal.c:1402,1413,1416,1567`) as well as scalar/byte storage. Preserve
+typed references, aliases, lifetime and the original allocation on failure.
+Byte `memmove` remains appropriate for character buffers; its mere presence is
+not a capability violation. Pointer-bearing aggregates need existing typed-copy
+machinery and an explicitly specified relocation path.
+
+Five arguments is an ABI/parser boundary, not a resource quota to raise in
+isolation. Unsupported C does not by itself establish a security conflict.
+
+## Resource preflight and reproducible command
+
+[regex-audit.json](../config/regex-audit.json) independently configures archive
+bytes, expanded bytes, member count, download/worker deadlines, compiler source
+and output, native memory, ABI workspace and table reservations. Select a file
+with `--config` or `ANKA_REGEX_AUDIT_CONFIG`; override a numeric field with
+`ANKA_REGEX_AUDIT_<UPPERCASE_FIELD>`. Output/memory/workspace reservations must
+be page aligned. Existing preprocessing, compiler-run and structures policies
+are also validated and recorded; a source override does not silently raise
+output, scratch, table or work budgets.
+
+Defaults are 1 MiB compiler source, 1 MiB output, 16 MiB native memory,
+2 MiB ABI workspace and 2,048 ABI table entries. Each package/probe worker has
+a configurable 180-second deadline and per-unit progress. The largest observed
+conservative source bundle was **5,654,506 bytes**, within the selected 8 MiB
+PP136 source policy. The observed first blockers are not resource refusals.
+The native transport test accepts 70,000 bytes and separately refuses that source
+under a selected 65,536-byte ceiling before writing outside the reservation.
+
+Run with Python 3 and a host C compiler for the native adapters:
+
+```sh
+python3 scripts/test_anka110_regex_audit.py &&
+python3 scripts/audit-anka110-regex.py \
+  --nano-archive "$HOME/Downloads/nano-9.3.tar.xz" --fetch
+```
+
+`--fetch` obtains only missing pinned archives. Offline, put all three under
+`third_party/distfiles/` or select `--archives-dir` and omit `--fetch`. A bad hash
+is an error, not permission to substitute another release. Each run uses a fresh
+directory under `target/regex-audit/`; `--output` must name a new directory.
+**Exit zero means the diagnostic record completed, including known blockers;
+it does not mean the libraries build.**
+
+The [harness log](REGEX_AUDIT_CHECKS.log) records **12 passing checks** in 3.520
+seconds here, including real native adapters, header authorization, corruption
+and selected-limit refusals. Durations on another host are not promised.
+No long Rust test run is required to reproduce this audit.
+
+## Next implementation decisions
+
+1. Complete real target scalar/offset/error definitions, generated header rules
+   and PP136 `#line` behavior. Rerun full sources to advance their first blockers.
+2. Scope the next C contracts around confirmed regex forms: bitfields/unions,
+   cleanup jumps, five-argument calls and protected callbacks. Include both
+   compiler paths, public metadata and guest transport from the outset.
+3. Supply protected realloc and selected Unicode/locale/libintl services;
+   resolve duplicate gnulib providers without discarding encoding or NLS behavior.
+4. Compile/link selected actual sources with AnkaCC and run regex, encoding and
+   catalog tests in fresh guest instances before claiming availability.
+
+This inventory adds no Kleis theory: it measures existing behavior. New language,
+call, relocation and service semantics need contracts before implementation.
+Catalog file access must reuse DR132/GF130/FS129 authority. Truncation, atomic
+append and replacement rename remain separate backend gaps.

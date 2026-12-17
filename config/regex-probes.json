@@ -1,0 +1,162 @@
+[
+  {
+    "id": "baseline",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "accepted control",
+    "source": "int main(){return 42;}\n",
+    "upstream_file": "src/nano.c"
+  },
+  {
+    "id": "scalar_bitfield",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regex.h: struct re_pattern_buffer flag fields",
+    "source": "struct Flags{unsigned active:1;};int main(){struct Flags f={0};return 0;}\n",
+    "upstream_file": "lib/regex.h"
+  },
+  {
+    "id": "scalar_union",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regex_internal.h:354 token union",
+    "source": "union U{int index;char byte;};int main(){union U u;return 0;}\n",
+    "upstream_file": "lib/regex_internal.h"
+  },
+  {
+    "id": "pointer_union",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regex_internal.h:354 pointer-bearing union",
+    "source": "union U{char *p;int n;};int main(){union U u;return 0;}\n",
+    "upstream_file": "lib/regex_internal.h"
+  },
+  {
+    "id": "goto_cleanup",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regcomp.c:785 cleanup goto",
+    "source": "int f(int n){if(n)goto done;return 1;done:return 0;}int main(){return f(1);}\n",
+    "upstream_file": "lib/regcomp.c"
+  },
+  {
+    "id": "static_inline",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regex_internal.h:721 inline helpers",
+    "source": "static inline int f(int x){return x;}int main(){return f(42);}\n",
+    "upstream_file": "lib/regex_internal.h"
+  },
+  {
+    "id": "restrict_parameter",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regex.h: _Restrict_ expansion depends on compiler feature configuration",
+    "source": "int f(char *restrict p){return p[0];}int main(){return 0;}\n",
+    "upstream_file": "lib/regex.h"
+  },
+  {
+    "id": "five_parameters",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "five-argument regexec; scalar stand-ins isolate arity",
+    "source": "int regexec(int a,int b,int c,int d,int e){return a;}int main(){return 0;}\n",
+    "upstream_file": "lib/regexec.c"
+  },
+  {
+    "id": "four_parameters",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "four-argument admitted control",
+    "source": "int f(int a,int b,int c,int d){return a;}int main(){return f(42,0,0,0);}\n",
+    "upstream_file": "lib/regexec.c"
+  },
+  {
+    "id": "function_pointer",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/c32_apply_type_test.c:37 property(wc)",
+    "source": "int classify(int c){return c;}int main(){int (*p)(int)=classify;return p(42);}\n",
+    "upstream_file": "lib/c32_apply_type_test.c"
+  },
+  {
+    "id": "pointer_difference",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "string cursor difference; compatible pointee types",
+    "source": "int f(char *a,char *b){return a-b;}int main(){return 0;}\n",
+    "upstream_file": "lib/regex_internal.c"
+  },
+  {
+    "id": "pointer_order",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "cursor ordering",
+    "source": "int f(char *a,char *b){return a<b;}int main(){return 0;}\n",
+    "upstream_file": "lib/regexec.c"
+  },
+  {
+    "id": "void_pointer_realloc_declaration",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "syntax acceptance does not supply realloc implementation",
+    "source": "void *realloc(void *p,unsigned long n);int main(){char *p=0;p=realloc(p,16);return 0;}\n",
+    "upstream_file": "lib/regex_internal.h"
+  },
+  {
+    "id": "pointer_to_integer",
+    "kind": "capability rejection control",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "negative capability control, not an allegation of an upstream pointer cast",
+    "source": "unsigned long f(char *p){return (unsigned long)p;}int main(){return 0;}\n",
+    "upstream_file": "lib/regexec.c"
+  },
+  {
+    "id": "compound_literal",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/malloc/dynarray-skeleton.c:469 DYNARRAY_FINAL_TYPE compound literal",
+    "source": "struct S{int n;};int main(){struct S s;s=(struct S){42};return s.n;}\n",
+    "upstream_file": "lib/malloc/dynarray-skeleton.c"
+  },
+  {
+    "id": "void_result",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "void helper definition control",
+    "source": "void f(){return;}int main(){f();return 0;}\n",
+    "upstream_file": "lib/malloc/dynarray_resize_clear.c"
+  },
+  {
+    "id": "static_assert",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/verify.h: conditional static-assert route; fallback selection unresolved",
+    "source": "_Static_assert(sizeof(int)==8,\"int\");int main(){return 0;}\n",
+    "upstream_file": "lib/verify.h"
+  },
+  {
+    "id": "wide_character_literal",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "lib/regex_internal.h:120 WIDE_NEWLINE_CHAR",
+    "source": "int main(){return L'\\n';}\n",
+    "upstream_file": "lib/regex_internal.h"
+  },
+  {
+    "id": "variadic_declaration",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "libintl formatting and diagnostics",
+    "source": "int f(char *fmt,...);int main(){return 0;}\n",
+    "upstream_file": "lib/gettext.h"
+  },
+  {
+    "id": "comma_expression",
+    "kind": "minimized feature diagnostic",
+    "note": "Expected status is recorded after running both real compiler sources; this is not full-unit acceptance.",
+    "origin": "expression syntax used by imported support",
+    "source": "int main(){int a=0;return (a=1,a+1);}\n",
+    "upstream_file": "lib/intprops.h"
+  }
+]

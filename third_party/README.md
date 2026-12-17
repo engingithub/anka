@@ -4,18 +4,20 @@ The adopted [library/dependency plan](../docs/THIRD_PARTY_LIBRARIES.md) keeps ex
 upstream versions and Anka adaptation revisions separate. All selected target
 libraries and generated C must compile through AnkaCC.
 
-Planned checked-in contents are `dependencies.lock.json` and one package
-directory containing `build.json`, `patches/` and a provenance/port README.
-Recipes reference the existing target feature and resource configurations.
+The [lockfile](dependencies.lock.json) now pins nano 9.3's bundled GNU regex,
+GNU gettext 1.0's libintl runtime and GNU libiconv 1.19.1. Package directories
+contain per-file source recipes and provenance/status notes. All three have
+Anka port revision 0 and no patches. A standalone gnulib version is not invented.
 
-Verified original archives belong in an ignored `distfiles/` cache with a
-separate offline backup. Working source and build outputs belong under
-`target/deps/<name>/`. Add the cache ignore rule when the cache is introduced.
+Verified original archives belong in the ignored `distfiles/` cache with an
+offline backup. The audit can fetch only pinned official archives with `--fetch`,
+checking SHA-256 before cache publication. Outputs go to fresh
+`target/regex-audit/` directories; future full build trees use `target/deps/<name>/`.
 
-This documentation packet does not fetch or vendor any new library, choose
-unresolved versions, or implement the build helper. Nano 9.3 is already pinned
-in the existing baseline/target configurations; its bundled gnulib source stays
-identified by that archive until a separately justified source selection changes it.
+The [regex audit](../docs/REGEX_DEPENDENCIES.md) ran 175 library/support candidates
+and all 16 nano units through the available native preprocessing/compiler path.
+Target configuration, generated headers, compiler/runtime gaps and exact
+conditional object selection remain open. Source pins are not build acceptance.
 
 Anka-owned adapters remain in `userspace/include/` and `userspace/lib/`.
 Upstream capability-related changes are reviewed patches with exact invariants

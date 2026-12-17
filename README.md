@@ -1,5 +1,12 @@
 # Anka64
 
+**Regex dependency baseline, 2026-12-16:** nano 9.3's bundled GNU regex,
+gettext 1.0 and libiconv 1.19.1 now have exact source pins and per-file recipes.
+[The native audit](docs/REGEX_DEPENDENCIES.md) attempts 175 library/support
+candidates and sixteen editor units, records concrete header/C/runtime blockers,
+and preserves full UTF-8/NLS intent. Twelve harness checks pass. This is source
+and diagnostic evidence; the libraries are not yet linked or guest accepted.
+
 **TC140 accepted, 2026-12-16:** globals, static locals, internal/external
 linkage and protected data initialization are implemented across both C compilers,
 AOM, guest linking, validation and instance loading. **The laptop ABI-2 service

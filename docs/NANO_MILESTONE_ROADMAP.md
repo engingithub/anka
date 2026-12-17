@@ -1,6 +1,29 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current step: TC140 accepted; target dependencies next, 2026-12-16
+## Current step: regex dependencies pinned and measured, 2026-12-16
+
+Validated producer reuse is accepted and developer-confirmed merged; its
+[measured TC140 run](PRODUCER_REUSE_ACCEPTANCE.md) preserves fresh-instance
+isolation. Continue the nano dependency work using the
+[new regex/NLS baseline](REGEX_DEPENDENCIES.md): nano 9.3's bundled GNU regex,
+gettext 1.0 and libiconv 1.19.1, with exact archives, per-file hashes and separate
+Anka port revision 0. No upstream sources are patched.
+
+The native audit attempts 175 library/support candidates and all 16 editor units.
+Regex itself stops at `errno.h`; authorizing its real bundled public header
+advances the sixteen editor units to `sys/types.h`. One complete gettext helper
+passes both AnkaCC native adapters. Twenty isolated forms/controls expose
+bitfields, unions, cleanup `goto`, five-argument calls and additional declarator,
+pointer and allocation requirements. These are measured diagnostics, not guest
+library acceptance. Generated configuration and the exact active portability
+closure remain open; full UTF-8/NLS/editor intent is retained.
+
+Next: complete real target headers/configuration and scope the remaining C/call
+contracts from this evidence, then protected realloc and Unicode/locale/NLS
+services. Preserve the existing directory/file adapters and the separate backend
+mutation gaps. The historical checkpoints below retain their original results.
+
+## TC140 acceptance checkpoint, 2026-12-16
 
 [TC140](STATIC_STORAGE_RUNTIME.md) implements global/static objects, linkage,
 constant initialization and protected per-instance lifetime across both compilers,
@@ -14,7 +37,7 @@ closes the last known test blocker. The developer confirmed TC140 merged into
 `main` on 2026-12-16; no new test run is implied by that confirmation.
 Formal verification remains 301 positive/301 hostile witnesses and 73 gate checks.
 
-The refreshed [native audit](STATIC_STORAGE_NANO_AUDIT.md) measures the new
+The TC140 [native audit](STATIC_STORAGE_NANO_AUDIT.md) measures the new
 compiler support; all 16 full nano units still stop at missing `regex.h`.
 Continue the [dependency plan](THIRD_PARTY_LIBRARIES.md): pin upstream versions,
 keep Anka port revisions distinct and build all selected target libraries with
@@ -131,8 +154,9 @@ The configured baseline, PP136 and the delivered TC137 scope have acceptance
 evidence. TC138 control flow, TC139 arrays/adapters and now
 [TC140 globals/static storage](STATIC_STORAGE_ACCEPTANCE.md) have dedicated guest
 acceptance. Continue the pinned target dependency/header inventory and measured
-remaining C/runtime gaps. Complete nano translation units still stop at the
-missing `regex.h` dependency in the current native audit.
+remaining C/runtime gaps. The production profile still lacks `regex.h`; the
+[isolated pinned-header audit](REGEX_DEPENDENCIES.md) advances all sixteen units
+to missing `sys/types.h`. Neither is a successful complete translation unit.
 
 ## Build manifest and blocker ledger
 

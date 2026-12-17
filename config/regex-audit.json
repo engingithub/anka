@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "archive_bytes": 67108864,
+  "expanded_bytes": 268435456,
+  "archive_members": 50000,
+  "download_timeout_seconds": 30,
+  "worker_timeout_seconds": 180,
+  "compiler_source_bytes": 1048576,
+  "compiler_output_bytes": 1048576,
+  "native_memory_bytes": 16777216,
+  "abi_workspace_bytes": 2097152,
+  "abi_table_entries": 2048,
+  "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits."
+}

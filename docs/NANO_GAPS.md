@@ -1,5 +1,15 @@
 # Nano 9.3: concrete Anka gaps
 
+**Regex dependency audit, 2026-12-16:** [pinned sources and measured results](REGEX_DEPENDENCIES.md)
+cover nano-bundled GNU regex, gettext 1.0 and libiconv 1.19.1: 175 library/support
+candidates plus sixteen editor units. With real bundled `regex.h` authorized for
+the diagnostic, all editor units reach its missing `sys/types.h`; production
+header availability is unchanged. Regex's own first blocker is `errno.h`.
+Source-derived probes confirm bitfields, unions, cleanup `goto`, five-argument
+calls, callback and pointer-operation gaps. Generated configuration and protected
+realloc/locale/NLS services remain open. One full gettext helper compiles through
+both native AnkaCC adapters; no library is linked or guest accepted.
+
 **TC140 implementation update, 2026-12-15:** G06 has verified
 [static-storage/linkage contracts](STATIC_STORAGE.md): 301 positive/301 hostile
 witnesses and 73 gate checks. [Implementation](STATIC_STORAGE_RUNTIME.md) now
@@ -34,8 +44,8 @@ stops at the unavailable `dirent.h`. These remain native diagnostics, not a
 successful guest nano build. Compiler/source hashes identify the working tree.
 
 TC139 implements the measured G02 array declarators/typedefs and public record
-compatibility; both dedicated guest paths and the final P107 continuation passed. Global/static storage and linkage
-remain G06. TC137 guest acceptance and all six reported library regressions are
+compatibility; both dedicated guest paths and the final P107 continuation passed.
+G06 global/static storage and linkage is now accepted through TC140. TC137 guest acceptance and all six reported library regressions are
 closed. Pursue the remaining source-derived blockers without disabling nano features.
 
 ## Existing support to preserve
@@ -60,7 +70,7 @@ are Stage-3 / ABI-2. A refusal alone does not establish a protection conflict.
 
 | Gap | Concrete evidence | Required work / acceptance | Kleis |
 |---|---|---|---|
-| G01 — Target headers and configuration | All 16 full units stop at `definitions.h:63` `<regex.h>` (PP status 2) after the real partial `dirent.h`. The same header unconditionally includes regex, signal, stdlib, stat and curses headers. | Bind real headers to implemented adapters; preserve full UTF-8/NLS/editor intent. Track config/gnulib unknowns. Advance every full unit and record the next actual blocker. | Reuse PP136 header lookup; TC139 now formalizes exact header/ABI binding and truthful API availability. Path/directory headers and adapters passed both guest paths; the remaining headers stay open. |
+| G01 — Target headers and configuration | Production profile lacks `regex.h`; the pinned-header diagnostic advances all 16 units to `lib/regex.h:23` `<sys/types.h>` (PP status 2). Regex's own source stops at `errno.h`. Generated gnulib/gettext/iconv headers remain unresolved. | Bind real headers to implemented adapters; preserve full UTF-8/NLS/editor intent. Complete target configuration and PP136 `#line` behavior, then advance full-source diagnostics. | Reuse PP136 lookup and TC139 header/ABI binding. New runtime semantics require contracts; source inventory itself does not. |
 | G02 — Types, qualifiers and declaration forms | `definitions.h:280` uses `typedef enum {...} name`; `:472` uses inline `typedef struct`. The TC137 paired probes now accept these forms, qualifiers, integer types and multiple declarators. TC139 now compiles/links the nested-array and anonymous public-record cases natively. | Preserve accepted widths, ranks, promotions, conversions, qualifiers and enum constant expressions. Complete the remaining declarators and real target typedefs. No textual erasure of `const`/`volatile` or signed-int stand-in for `size_t`. | TC137 implemented and accepted; TC139 array/declarator and public-record compatibility lowering has native, focused Rust and dedicated guest acceptance. The final P107 continuation closes the reported regression. |
 | G03 — Remaining expressions and control flow | Nano uses `for` (`chars.c:306`), `do` macro (`definitions.h:100`), switch, break/continue, `?:` (`nano.c:77`), `++` (`nano.c:193`), compound assignment (`definitions.h:105`), casts. The historical audit rejected control-flow/compound/increment probes; TC138 now accepts them in native diagnostics and dedicated guest suites; the TC139 native audit now records these accepted forms. Integer casts and unary `!`/`~` now pass in both paths. | Refresh the paired probes and full-source diagnostics after TC138; retain evaluation order, single evaluation of update lvalues, control-transfer and checked-arithmetic regressions. | [TC138](CONTROL_FLOW.md): eight formal pairs verified; implementation and both guest paths accepted; native audit refreshed under TC139. Reuses existing integer/protection contracts. |
 | G04 — Integer literal correctness | Additional grammar controls: TC137 now evaluates `0644` as 420, rejects invalid `09`, and accepts `42U`. Hex `0x2a` works. These controls are **not claimed as direct octal/suffix uses in the 16 editor units**. | Preserve accepted token bases, invalid digits, suffix/type selection and boundary values. PP136's `#if` evaluator is separate from the C lexer. | TC137 formal, native and dedicated guest acceptance passed; reported regressions closed. |
@@ -72,6 +82,13 @@ are Stage-3 / ABI-2. A refusal alone does not establish a protection conflict.
 | G10 — File/directory and process adapters | `browser.c:56,84,401` readdir/opendir; `files.c` file streams/stat/temp/rename; `text.c` tool execution; getenv/pwd calls and NLS data lookup. | TC139 delegated paths, independent streams and explicit EOF/error/borrow handling passed both guest paths. File streams, seek/metadata bridges and process services remain; truncate, atomic append and replacement rename are distinct backend gaps. Define authorized tool launch/pipes/wait, identity/environment and resource paths. Saving already exists; stream/POSIX integration is the gap. | TC139 formalizes path/stream/metadata adapter refinements over existing file/directory contracts. Process services and new backend mutation semantics remain separate. |
 | G11 — Unicode and interactive terminal | `chars.c` uses wide character classification/width; `nano.c:1863` locale/codeset; curses APIs are used throughout winio. | UTF-8 decoding, multibyte conversion, character width/case/locale and real curses behavior over authenticated browser sessions; input, resize, rendering, disconnect/reconnect and cleanup. Byte strings alone do not provide this. | Yes for new runtime/session semantics; preserve previously documented browser-terminal requirements. |
 | G12 — Source/resources and complete build | TC137 carries four configurable source roles through both paths. Guest probes exceed the former 64-KiB and one-MiB ceilings. Full nano includes libraries beyond the 16 editor units. | Preserve accepted source admission, immutable policy and accounting. Measure effective nano source, tables, artifacts and live usage after headers work. Finish real guest build and interactive save/reopen acceptance. | TC137 source-policy/transport implementation and dedicated guest acceptance passed. Complete nano build and workload measurements remain open. |
+
+The regex inventory adds concrete cases to G02/G03: scalar bitfields,
+pointer-bearing unions, cleanup jumps, inline/restrict forms, compound and wide
+literals. G07 now has an immediate public-library example: `regexec` needs five
+fixed arguments. G08 includes reallocating token/state collections containing
+protected pointers. The [probe ledger](REGEX_AUDIT_RESULTS.md) distinguishes
+actual refusals, accepted controls and conditional configuration choices.
 
 ## Historical resource audit and current replacement
 

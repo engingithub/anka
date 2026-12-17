@@ -1,0 +1,81 @@
+{
+  "anka_runtime": {
+    "owner": "Anka",
+    "status": "partial libc: missing headers, allocation/locale/stdio services remain concrete blockers",
+    "version": "current Anka source identities in audit results"
+  },
+  "archives": {
+    "gettext": {
+      "archive": "gettext-1.0.tar.xz",
+      "bytes": 10721600,
+      "root": "gettext-1.0",
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7",
+      "url": "https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.xz",
+      "verification": "HTTPS origin download and pinned SHA-256; detached signature not verified in this audit"
+    },
+    "libiconv": {
+      "archive": "libiconv-1.19.1.tar.gz",
+      "bytes": 5895620,
+      "root": "libiconv-1.19.1",
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
+      "url": "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz",
+      "verification": "HTTPS origin download and pinned SHA-256; detached signature not verified in this audit"
+    },
+    "nano": {
+      "archive": "nano-9.3.tar.xz",
+      "bytes": 1776496,
+      "root": "nano-9.3",
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+      "url": "https://www.nano-editor.org/dist/v9/nano-9.3.tar.xz",
+      "verification": "HTTPS origin download and pinned SHA-256; detached signature not verified in this audit"
+    }
+  },
+  "gnu_regex_commit_note": "No separate gnulib release or commit is invented; all bundled source is identified by the nano archive and file hashes.",
+  "packages": {
+    "gnu-gettext": {
+      "anka_port_revision": 0,
+      "archive": "gettext",
+      "build_recipe": "third_party/gnu-gettext/build.json",
+      "build_recipe_sha256": "4ed5d478800c77732a769fc549256bc880048102ca3e314714f931a0b5a62a8c",
+      "dependencies": [
+        "gnu-libiconv",
+        "anka-runtime"
+      ],
+      "patches": [],
+      "source_pin_only": true,
+      "upstream_project": "GNU gettext libintl",
+      "upstream_version": "1.0"
+    },
+    "gnu-libiconv": {
+      "anka_port_revision": 0,
+      "archive": "libiconv",
+      "build_recipe": "third_party/gnu-libiconv/build.json",
+      "build_recipe_sha256": "29610abda42e04fe52abafd6976ad9950224412022c46d3a3d5511281e2c52e1",
+      "dependencies": [
+        "anka-runtime"
+      ],
+      "patches": [],
+      "source_pin_only": true,
+      "upstream_project": "GNU libiconv",
+      "upstream_version": "1.19.1"
+    },
+    "gnu-regex": {
+      "anka_port_revision": 0,
+      "archive": "nano",
+      "build_recipe": "third_party/gnu-regex/build.json",
+      "build_recipe_sha256": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+      "dependencies": [
+        "gnu-gettext",
+        "anka-runtime"
+      ],
+      "patches": [],
+      "source_pin_only": true,
+      "upstream_commit": null,
+      "upstream_project": "GNU regex / gnulib snapshot bundled by GNU nano",
+      "upstream_version": "nano-9.3 bundled snapshot"
+    }
+  },
+  "preservation": "Preserve upstream versions and notices. Anka port revision is separate; zero patches in this baseline.",
+  "schema": 1,
+  "scope": "nano 9.3 regex and NLS dependency source baseline; not a completed target configuration"
+}

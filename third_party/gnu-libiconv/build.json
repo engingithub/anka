@@ -1,0 +1,37 @@
+{
+  "archive": "libiconv",
+  "configuration_complete": false,
+  "diagnostic_config": "scripts/anka_regex_audit.py:diagnostic_config",
+  "generated_inputs": "config.h and required gnulib wrappers must come from Anka target decisions; templates are not usable headers",
+  "include_directories": [
+    "lib",
+    "include",
+    "libcharset/include",
+    "libcharset/lib"
+  ],
+  "package": "gnu-libiconv",
+  "recipe": "PP136 -> AnkaCC Stage-3 and ABI-2 -> guest linker -> protected guest tests; this audit stops and records the first blocking phase",
+  "schema": 1,
+  "source_scope": "target library source list from lib/Makefile.in; command-line tools excluded",
+  "status": "pinned sources; target configuration/build blocked",
+  "translation_units": [
+    {
+      "bytes": 19208,
+      "file": "lib/iconv.c",
+      "role": "selected library/support source",
+      "sha256": "7c563fb5e731f7ba9fcd794d1e953cbb989030da8c769c214d8af8554a725fa1"
+    },
+    {
+      "bytes": 38640,
+      "file": "libcharset/lib/localcharset.c",
+      "role": "selected library/support source",
+      "sha256": "10270c96352c5f1d34a80bfdb3f8d6e5d5c7835e9427f6c2cbaa114e22020894"
+    },
+    {
+      "bytes": 1079,
+      "file": "lib/compat.c",
+      "role": "selected library/support source",
+      "sha256": "1798743831f704fdae30190d8700c43d2849798be2cb30b4b8fc5587f306cd52"
+    }
+  ]
+}
