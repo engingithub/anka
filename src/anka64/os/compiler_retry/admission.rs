@@ -32,10 +32,14 @@ impl Kernel {
         authority.ok_or(CompilerAdmissionError::Authority)?;
         if self.compiler_admission.is_some() {return Err(CompilerAdmissionError::Configured);}
         if slots==0 || slots>8 || base%4096!=0 || image.entry!=0
-            || image.code_size==0 || image.lit_start!=image.code_size
-            || image.bytes.len()>self.fabric.compiler_run_config.producer_output_bytes || image.code_size>=image.bytes.len() as u64
+            || image.code_size==0 || image.code_size.checked_add(7).map(|n|n & !7)!=Some(image.lit_start)
+            || image.bytes.len()>self.fabric.compiler_run_config.producer_output_bytes || image.lit_start>=image.bytes.len() as u64
             || self.fabric.timer.is_some() || !self.device_registry.devices.is_empty()
             || self.fabric.agents.values().any(|a|!matches!(a.kind,AgentKind::Cpu(_))) {
+            return Err(CompilerAdmissionError::Geometry);
+        }
+        if image.code_size % 4 != 0
+            || image.bytes[image.code_size as usize..image.lit_start as usize].iter().any(|&b| b != 0) {
             return Err(CompilerAdmissionError::Geometry);
         }
         let static_bytes=crate::anka64::static_storage::StaticManifest::image_backing_bytes(

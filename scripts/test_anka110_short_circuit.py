@@ -62,7 +62,7 @@ def native_shifts(text):
 def execute(code,limit=100000,*,entry=0,extra_spans=(),syscall_handler=None):
     """Small diagnostic interpreter for emitted integer probes, not an ISA oracle."""
     reg=[0]*16;reg[15]=0x80000;reg[14]=MASK
-    mem={};pc=entry;cmp=0;steps=0
+    mem={};pc=entry;cmp=0;ucmp=0;steps=0
     spans=((0x70000,0x90000),)+tuple(extra_spans)
     while steps<limit:
         steps+=1
@@ -106,6 +106,7 @@ def execute(code,limit=100000,*,entry=0,extra_spans=(),syscall_handler=None):
         elif op in (9,21):
             right=signed(b) if op==9 else imm
             cmp=(signed(a)>right)-(signed(a)<right)
+            ucmp=(a>(right&MASK))-(a<(right&MASK))
         elif op in (23,31,32,33,36,37):
             at=(a+imm)&MASK;size=1 if op in (36,37) else 2 if op in (23,31) else 8
             if at%size or not any(lo<=at and at+size<=hi for lo,hi in spans):raise MemoryError(at)
@@ -113,7 +114,7 @@ def execute(code,limit=100000,*,entry=0,extra_spans=(),syscall_handler=None):
             else:
                 for i in range(size):mem[at+i]=(reg[rd]>>(8*i))&255
         elif op==48:
-            yes={0:cmp==0,1:cmp!=0,2:cmp<0,3:cmp>=0,4:cmp<=0,5:cmp>0,15:True}[rd]
+            yes={0:cmp==0,1:cmp!=0,2:cmp<0,3:cmp>=0,4:cmp<=0,5:cmp>0,6:ucmp<0,7:ucmp>=0,8:ucmp<=0,9:ucmp>0,15:True}[rd]
             if yes:nxt=pc+jump
         elif op==50:reg[14]=pc+4;nxt=pc+jump
         elif op==56:
@@ -146,7 +147,7 @@ class NativeLogic(unittest.TestCase):
         # Adapt the dependency closure of the actual ABI-2 lowering helpers.
         # This tracks new canonical type helpers without duplicating their semantics.
         available=set(re.findall(r'int (\w+)\([^;{}]*\)\s*\{',abi))
-        selected=set();pending=['qbinary','qboolpatch','qbooltruth','qcfpatch']
+        selected=set();pending=['qbinary','qboolpatch','qbooltruth','qcfpatch','qpatch','qipatch','q36']
         while pending:
             name=pending.pop()
             if name in selected or name in ('qptr','qdir','q3'):continue
@@ -154,6 +155,7 @@ class NativeLogic(unittest.TestCase):
             pending.extend(n for n in re.findall(r'\b(q\w+)\s*\(',function(abi,name))
                            if n in available and n not in selected)
         abodies='\n'.join(function(abi,n) for n in sorted(selected))
+        abodies=abodies.replace('void *raw=*(cx+26);','void *raw=(char*)memory+73728;')
         aprotos='\n'.join(m[0].rsplit('{',1)[0]+';' for m in re.finditer(r'int \w+\([^;{}]*\)\s*\{',abodies))
         abodies=re.sub(r'\bint\b','word',native_shifts(aprotos+'\n'+abodies))
         abodies=re.sub(r'\b(\d+)\b',r'\1LL',abodies)
@@ -169,6 +171,8 @@ word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 typedef struct __attribute__((packed)) { word value; } Cell;
 static Cell *cell(word a){assert(a>=0 && a<=16777208);return (Cell*)((char*)memory+a);}
 #define M(a) (cell(a)->value)
+word ankastore32(word a,word v){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n=(uint32_t)v;memcpy((char*)memory+a,&n,4);return 0;}
+word ankaload32(word a){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n;memcpy(&n,(char*)memory+a,4);return n;}
 word tc_syscall(word a,word b,word c,word d){(void)b;(void)c;(void)d;assert(a==5);sealed=1;return 0;}
 void tc_put(word a,word v){M(a)=v;}
 word tc_get(word a){return M(a);}
@@ -254,12 +258,13 @@ word tc_sealed(void){return sealed;}
         data=data.raw
         offset,length=struct.unpack_from('<QQ',data,56)
         magic,version,code_size,count=struct.unpack_from('<QQQQ',data,offset)
-        self.assertEqual((magic,version),(1345400887,2))
+        self.assertEqual((magic,version),(1345400887,6))
         cursor=offset+32;by_entry={}
         for _ in range(count):
             entry,end,size,locals_count=struct.unpack_from('<QQQQ',data,cursor)
             by_entry[entry]=locals_count;cursor+=32+locals_count*32
-        self.assertEqual(cursor,offset+length)
+        self.assertEqual(cursor+24,offset+length)
+        self.assertEqual(data[cursor:cursor+24],bytes(24))
         table=self.lib.tc_get(73224);names={}
         for i in range(self.lib.tc_get(49240)):
             base=table+i*80

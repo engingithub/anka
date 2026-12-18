@@ -1,8 +1,12 @@
 # TC143: compact 32-bit instruction emission
 
 Decision recorded **2026-12-18**, America/Chicago, after the developer confirmed
-TC142 merged to main. **Formal contracts are implemented; compact compiler
-emission and its guest acceptance are not implemented by this packet.**
+TC142 merged to main. **Compact compiler/linker/validation implementation now
+has passing formal, native and laptop functional acceptance**, including the
+exact fixed point, both guest paths and the reported full regression: 2,503 passed,
+zero failed, 45 ignored. [Acceptance evidence](COMPACT_EMISSION_ACCEPTANCE.md)
+keeps the runs distinct. Merge and controlled benchmark measurements are not yet recorded.
+See [implementation and commands](COMPACT_EMISSION_RUNTIME.md).
 
 ## Decision and scope
 
@@ -29,7 +33,7 @@ pass over published artifacts.
 ## Evidence motivating the decision
 
 The developer supplied these benchmark counts. They were not rerun for this
-formal packet, and apply to these workloads, not every Anka64 program.
+implementation packet, and apply to these workloads, not every Anka64 program.
 
 | Workload | Executed instructions | Padding NOPs | NOP share |
 | --- | ---: | ---: | ---: |
@@ -51,21 +55,21 @@ allocation and bootstrap costs must be measured again on the implementation.
 | --- | --- | --- |
 | Instruction and code address | Four-byte word and alignment | Register/ABI scalar width remains 64 bits |
 | Code patch | Exactly four owned, writable bytes | No eight-byte overwrite or read beyond a four-byte capability |
-| BCC/CALL displacement | Signed 22-bit word displacement; target = current PC + displacement × 4 | `CALL_PC20` is an existing misleading name, not the encoding width |
+| BCC/CALL displacement | Signed 22-bit word displacement; target = current PC + displacement × 4 | The wire relocation kind stays 1; the Rust name is now `CALL_PC22` |
 | CALL continuation | PC + 4, inside the caller's protected frame | No PC + 8 convention |
 | PFRAME ordinal | Unsigned 26-bit immediate, checked after frame-table rebasing | Operator limits cannot enlarge an ISA field |
 | AOM records | Header 112, symbol 160, relocation record 48 bytes | The relocation **patch width** becomes 4; its record size does not |
 | Metadata/data alignment | Keep required eight-byte alignment and protected pair layout | Never change every `+8`, word store, or `%8` mechanically |
 | Odd instruction count | Code length can be 4 modulo 8 | Required zero section padding lies outside executable code |
-| Proposed format identity | AOM version 4, protected manifest version 6, model layout ID 143 | These are fixed format identities, not resource-policy knobs |
+| Current format identity | AOM version 4, protected manifest version 6, model layout ID 143 | These are fixed format identities, not resource-policy knobs |
 
-The current source accepts AOM versions 1/2/3 and protected manifests 2/3/5. The
-new identifiers above describe a coordinated migration. This packet does not
-change any serializer or parser. The implementation must use one current compact
-format throughout, reject stale/mixed representations, and update all tests and
-receipts that bind it. There is no requirement to support old padded artifacts.
-The predecessor can execute the bootstrap while constructing a new producer;
-that does not make an old-format output a valid compact artifact.
+Serializers and parsers now require AOM v4 and protected manifest v6, including
+zero literal/static counts. Old AOM versions 1/2/3 and manifests 2/3/5 are rejected.
+ATY1 public-type evidence retains its independent version 4. Current receipts
+bind the compact identity and selected large-application output budget. Historical
+frozen bootstrap tests retain their original source; the active development and
+self-build paths emit compact code. A padded historical artifact is not admitted
+as a current compact AOM.
 
 For AOM, `rodata_offset = align8(112 + code_size)` accommodates an odd instruction
 count while keeping metadata records aligned. For a linked image with literals,
@@ -129,7 +133,7 @@ and fresh-instance isolation rules.
 
 The Kleis model checks this acceptance predicate, including a mismatch in the
 last byte, entry/segment mismatches, changed inputs and incomplete lineage. It
-**does not prove that the future C implementation reaches a fixed point**. The
+**does not prove that the C implementation reaches a fixed point**. The
 actual self-compilation gate is still required before acceptance.
 
 ## Resource and failure contracts
@@ -211,8 +215,12 @@ cheap boundary and format checks before the expensive self-builds.
 6. Run applicable regressions and the full ordinary suite on the developer Mac.
    Record exact revision/configuration and retained results before acceptance.
 
-This delivery changes no production Rust/C, runtime policy defaults or compiler
-bytes. It runs no Rust build, guest self-compilation or nano acceptance.
+The implementation changes production Rust/C and generated native fixtures. The
+fixed-point comparator and existing numeric policy defaults remain unchanged;
+the formerly constant large-application output allowance is now a required policy
+field. Formal and native checks have run. Rust compilation, guest self-compilation
+and nano acceptance have not run here. The implementation also corrects the
+formal RET opcode from 51 to the actual ISA opcode 56 and reruns all 190 pairs.
 
 ```sh
 bash scripts/check-anka110-compact.sh

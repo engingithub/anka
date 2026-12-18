@@ -92,7 +92,7 @@ test_unions_locale_witness_pairs_are_nonempty_unique_and_matched (__main__.GateC
 test_unknown_is_not_a_hostile_disproof (__main__.GateChecks.test_unknown_is_not_a_hostile_disproof) ... ok
 
 ----------------------------------------------------------------------
-Ran 92 tests in 3.416s
+Ran 92 tests in 3.441s
 
 OK
 test_check_is_read_only (__main__.CompactChecks.test_check_is_read_only) ... ok
@@ -101,7 +101,7 @@ test_invalid_runner_selector_stops_before_tools (__main__.CompactChecks.test_inv
 test_unknown_missing_empty_and_duplicate_cases_are_refused (__main__.CompactChecks.test_unknown_missing_empty_and_duplicate_cases_are_refused) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.044s
+Ran 4 tests in 0.041s
 
 OK
 PASS: anka110_compact_layout.kleis: 31 positive witnesses

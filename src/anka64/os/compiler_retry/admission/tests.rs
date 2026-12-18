@@ -13,9 +13,9 @@ fn kernel(limit:u64)->Kernel {
     let mut k=Kernel::new(f);k.enable_heap_service(limit).unwrap();k
 }
 fn image()->AnkaldLinkedImage {
-    let mut a=Asm64::new();a.pframe(0);a.punframe();a.ret();let mut bytes=a.to_bytes();
-    for w in [1345400887u64,2,12,1,0,12,16,0] {bytes.extend_from_slice(&w.to_le_bytes());}
-    AnkaldLinkedImage{bytes,code_size:12,lit_start:12,entry:0,process_slots_observed:1}
+    let mut a=Asm64::new();a.pframe(0);a.punframe();a.ret();let mut bytes=a.to_bytes();bytes.resize(16,0);
+    for w in [1345400887u64,6,12,1,0,12,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+    AnkaldLinkedImage{bytes,code_size:12,lit_start:16,entry:0,process_slots_observed:1}
 }
 fn configured(slots:usize)->Kernel {
     let mut k=kernel(0x3000000);k.configure_compiler_admission(&image(),0x10000,slots,
@@ -84,7 +84,7 @@ fn c2_admission_generic_scheduler_cannot_bypass_compile_only_route() {
 fn c2_admission_recursive_execution_has_a_finite_metadata_boundary() {
     let mut k=kernel(0x3000000);let mut a=Asm64::new();
     a.pframe(0);a.call(-1);a.punframe();a.ret();let mut bytes=a.to_bytes();
-    for w in [1345400887u64,2,16,1,0,16,16,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+    for w in [1345400887u64,6,16,1,0,16,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
     let recursive=AnkaldLinkedImage{bytes,code_size:16,lit_start:16,entry:0,process_slots_observed:1};
     let auth=DeveloperExecutionAuthority::provision();
     k.configure_compiler_admission(&recursive,0x10000,1,Some(&auth)).unwrap();

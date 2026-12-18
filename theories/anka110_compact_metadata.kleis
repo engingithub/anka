@@ -67,11 +67,11 @@ example "CE143-metadata-return-outside-frame" {
 }
 
 example "CE143-metadata-unframe-ret" {
-    assert(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(3087007744),ce_u(3422552064)) ∧ ce_terminal(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(16)))
+    assert(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(3087007744),ce_u(3758096384)) ∧ ce_terminal(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(16)))
 }
 
 example "CE143-metadata-ret-without-unframe" {
-    assert(¬(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(0),ce_u(3422552064))))
+    assert(¬(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(0),ce_u(3758096384))))
 }
 
 example "CE143-metadata-static-recipe" {

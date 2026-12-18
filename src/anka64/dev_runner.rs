@@ -418,7 +418,7 @@ fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric
         artifact.logical_size,
         config.virtual_limit,
     ).map_err(DevelopmentRunError::VirtualLayout)?;
-    let static_bytes=if artifact.lit_start==artifact.code_size && artifact.lit_start!=0 {
+    let static_bytes=if artifact.code_size.checked_add(7).map(|n|n & !7)==Some(artifact.lit_start) && artifact.lit_start!=0 {
         let physical=fabric.physical_base(artifact.key.object).ok_or(DevelopmentRunError::ArtifactPlacementMissing)?;
         let metadata=fabric.read_physical(physical+artifact.lit_start,artifact.logical_size-artifact.lit_start);
         super::static_storage::StaticManifest::image_backing_bytes(metadata,fabric.structure_limits)
@@ -711,7 +711,7 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         kernel.select_direct_application_entry(artifact.key.object,artifact.key.generation,
             artifact.code_size,artifact.logical_size,artifact.lit_start,artifact.entry)
     } else { Ok(()) };
-    if (callable_entry && artifact.lit_start!=artifact.code_size) || entry_selection.is_err() {
+    if (callable_entry && artifact.code_size.checked_add(7).map(|n|n & !7)!=Some(artifact.lit_start)) || entry_selection.is_err() {
         teardown_sealed_transient(&mut kernel.fabric,placement,control_obj);
         teardown_sealed_transient(&mut kernel.fabric,placement,supervisor_obj);
         *fabric=kernel.into_fabric();

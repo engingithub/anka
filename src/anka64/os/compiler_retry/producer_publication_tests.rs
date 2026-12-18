@@ -8,6 +8,7 @@ use crate::anka64::ankald::LinkedArtifactKey;
 use crate::anka64::compiler_adapter::{RebuildAdmissionRole,RebuildPublicationAuthority};
 use crate::anka64::source_bundle::{SourceBundle,SourceBundleMember,run_ankapp};
 use crate::anka64::fabric::HeapWorkLimits;
+use crate::anka64::isa::Asm64;
 use crate::anka64::placement::{PhysicalExtent,VirtualExtent};
 use crate::anka64::scoped_pointers::heap::HeapPlacementLimits;
 
@@ -50,30 +51,67 @@ fn admit(k:&mut Kernel,image:&AnkaldLinkedImage,existing:Option<LinkedArtifactKe
 {
     let domain=k.fabric.create_domain();let agent=AgentId(200+k.processes.len() as u64);
     k.fabric.register_agent(agent,AgentKind::Cpu(CoreId(0)),domain);
-    let size=(image.code_size+16+4095)&!4095;
+    assert_eq!(image.lit_start,(image.code_size+7)&!7);
+    assert!(image.bytes[image.code_size as usize..image.lit_start as usize].iter().all(|&b|b==0));
+    assert!(image.bytes.len()<=k.fabric.compiler_run_config.producer_output_bytes);
+    let size=(image.bytes.len() as u64).checked_add(16+4095).unwrap() & !4095;
     let code=&image.bytes[..image.code_size as usize];
     let compiler=if let Some(key)=existing {
         assert_eq!(k.fabric.objects[&key.object].generation,key.generation);
+        assert_eq!(k.fabric.objects[&key.object].size,size);
+        assert_eq!(k.fabric.objects[&key.object].state,crate::anka64::state::ObjectState::Sealed);
         let at=k.fabric.translate(key.object,0).unwrap();
-        assert_eq!(k.fabric.read_physical(at,image.code_size),code);
+        assert_eq!(k.fabric.read_physical(at,image.bytes.len() as u64),image.bytes);
         k.fabric.grant(domain,key.object,0,size,Permissions::RX).unwrap();key
     } else {
         let object=k.fabric.alloc_object("c25c-cc2",size,ObjectKind::Memory);
-        k.fabric.place_object(object,0x10000);k.fabric.write_physical(0x10000,code);
+        assert!(k.fabric.place_object(object,0x10000));k.fabric.write_physical(0x10000,&image.bytes);
         install_trap_handler(&mut k.fabric,0x10000,size);seal_code_object(&mut k.fabric,object,domain);
         LinkedArtifactKey {object,generation:k.fabric.objects[&object].generation}
     };
     let custodian=k.compiler_candidate_custodian().unwrap();
     k.fabric.grant(custodian.domain,compiler.object,0,size,Permissions::READ).unwrap();
     let mut core=Anka64Core::new(agent,domain);core.address_map.add(0,size,compiler.object);core.trap_vector=size-16;
-    let at=0x100000+k.processes.len() as u64*0x100000;
+    // Complete protected metadata can cross the former 1-MiB stack start.
+    // Derive disjoint stack placement; leave the provenance arena at 12 MiB.
+    let first_stack=0x10000u64.checked_add(size).and_then(|n|n.checked_add(0xfffff)).unwrap() & !0xfffff;
+    let at=first_stack+k.processes.len() as u64*0x100000;
     assert!(at+0x100000<=0xc00000,"bounded fixture stack arena exhausted");
     let stack=k.fabric.alloc_object("c25c-stack",0x100000,ObjectKind::Memory);
-    k.fabric.place_object(stack,at);k.fabric.grant(domain,stack,0,0x100000,Permissions::RW).unwrap();
+    assert!(k.fabric.place_object(stack,at));k.fabric.grant(domain,stack,0,0x100000,Permissions::RW).unwrap();
     core.address_map.add(0x1000000,0x100000,stack);
     let program=ValidatedPointerProgram::from_image(code,&image.bytes[image.lit_start as usize..]).unwrap().unwrap();
     core.admit_pointer_program(&mut k.fabric,program,0,0x1000000,0x1100000).unwrap();
     (k.spawn(core),compiler)
+}
+
+#[test]
+fn tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks() {
+    // Cross the old stack start with valid instructions, without building CC2.
+    // Both fixtures have odd code lengths and an aligned v6 metadata trailer.
+    for nops in [0, 0x40000] {
+        let mut asm=Asm64::new();asm.pframe(0);
+        for _ in 0..nops {asm.nop();}
+        asm.punframe();asm.ret();
+        let mut bytes=asm.to_bytes();let code_size=bytes.len() as u64;
+        let lit_start=(code_size+7)&!7;bytes.resize(lit_start as usize,0);
+        bytes.extend([1345400887u64,6,code_size,1,0,code_size,16,0,0,0,0]
+            .into_iter().flat_map(u64::to_le_bytes));
+        let image=AnkaldLinkedImage {bytes,code_size,lit_start,entry:0,process_slots_observed:0};
+        let mut k=kernel();
+        let (first,key)=admit(&mut k,&image,None);
+        let (second,reused)=admit(&mut k,&image,Some(key));
+        assert_eq!(key,reused);
+        let image_base=k.fabric.translate(key.object,0).unwrap();
+        assert_eq!(k.fabric.read_physical(image_base,image.bytes.len() as u64),image.bytes);
+        let stack_at=|process:ProcessKey| {
+            let (object,offset)=k.processes[process.slot].core.address_map.resolve(0x1000000).unwrap();
+            k.fabric.translate(object,offset).unwrap()
+        };
+        assert!(stack_at(first)>=image_base+k.fabric.objects[&key.object].size);
+        assert!(stack_at(second)>=stack_at(first)+0x100000);
+        assert_ne!(k.processes[first.slot].core.domain,k.processes[second.slot].core.domain);
+    }
 }
 
 fn sealed(k:&mut Kernel,cursor:&mut u64,bytes:&[u8]) -> LinkedArtifactKey {

@@ -12,7 +12,8 @@ impl Kernel {
     /// guest linker entry to one sealed publication, including its generation.
     pub(crate) fn select_callable_application_entry(&mut self,object:ObjectId,
         generation:Generation,code_size:u64,image_size:u64,entry:u64)->Result<(),()> {
-        self.select_application_entry(object,generation,code_size,image_size,code_size,entry,true)
+        let lit_start=code_size.checked_add(7).ok_or(())? & !7;
+        self.select_application_entry(object,generation,code_size,image_size,lit_start,entry,true)
     }
 
     /// Raw process entry keeps its explicit-exit ABI; it receives no CALL token.
@@ -34,11 +35,12 @@ impl Kernel {
         let base=self.fabric.translate(object,0).ok_or(())?;
         if base.checked_add(image_size).is_none_or(|n|n>self.fabric.mem_size()as u64) {return Err(());}
         let bytes=self.fabric.read_physical(base,image_size);
+        if callable && bytes[code_size as usize..lit_start as usize].iter().any(|&b|b!=0){return Err(());}
         let metadata=if lit_start==0 {&[][..]} else {&bytes[lit_start as usize..]};
         let program=crate::anka64::pointer_frames::ValidatedPointerProgram::from_image(
             &bytes[..code_size as usize],metadata).map_err(|_|())?;
         if let Some(program)=program {
-            if entry%8!=0 || !program.frames.iter().any(|frame|frame.entry==entry) {return Err(());}
+            if entry%4!=0 || !program.frames.iter().any(|frame|frame.entry==entry) {return Err(());}
         } else if callable {return Err(());}
         self.application_entry_binding=Some(ApplicationEntry {
             object,generation,code_size,image_size,lit_start,entry,callable});
@@ -79,7 +81,7 @@ mod tests {
         let mut a=Asm64::new();a.pframe(0);a.nop();a.movi(R0,42);a.nop();
         a.punframe();a.nop();a.ret();a.nop();
         let code=a.to_bytes();let n=code.len()as u64;let mut bytes=code;
-        for w in [1345400887u64,2,n,1,0,n,16,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+        for w in [1345400887u64,6,n,1,0,n,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
         let mut f=Fabric::new(65536);let object=f.alloc_object("entry",bytes.len()as u64,ObjectKind::Memory);
         f.place_object(object,4096);assert!(f.initialize_object(object,0,&bytes));assert!(f.seal_object(object));
         let generation=f.objects[&object].generation;let mut k=Kernel::new(f);
@@ -144,7 +146,7 @@ mod tc123_tests {
             a.punframe();a.nop();a.ret();a.nop();
         }
         let mut bytes=a.to_bytes();let code_size=bytes.len()as u64;
-        for w in [1345400887u64,2,code_size,2,0,32,16,0,32,64,16,0] {
+        for w in [1345400887u64,6,code_size,2,0,32,16,0,32,64,16,0,0,0,0] {
             bytes.extend_from_slice(&w.to_le_bytes());
         }
         AnkaldLinkedImage{bytes,code_size,lit_start:code_size,entry:32,process_slots_observed:1}
@@ -212,7 +214,7 @@ mod tc123_tests {
         a.pframe(1);a.nop();a.movi(R1,23);a.nop();a.movi(R0,SYS_EXIT as i32);a.nop();
         a.trap(0);a.nop();a.punframe();a.nop();a.ret();a.nop();
         let mut bytes=a.to_bytes();let n=bytes.len()as u64;
-        for w in [1345400887u64,2,n,2,0,32,16,0,32,n,16,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+        for w in [1345400887u64,6,n,2,0,32,16,0,32,n,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
         let image=AnkaldLinkedImage{bytes,code_size:n,lit_start:n,entry:32,process_slots_observed:1};
         let mut f=Fabric::with_application_heap(0x1000000).unwrap();
         let mut p=PhysicalPlacementManager::new(0x10000,0x700000).unwrap();

@@ -14,14 +14,14 @@ CASES=json.loads((ROOT/'docs/STATIC_STORAGE_SOURCE_CASES.json').read_text())['ca
 
 def static_manifest(meta):
     magic,version,size,count=struct.unpack_from('<4Q',meta)
-    assert magic==1345400887 and version in (2,3,5)
+    assert magic==1345400887 and version==6
     at=32
     for _ in range(count):at+=32+word(meta,at+24)*32
-    if version>=3:
+    if version==6:
         n=word(meta,at);at+=8
         for _ in range(n):at+=16+((word(meta,at+8)+7)&~7)
     objects=[];sites=[]
-    if version==5:
+    if version==6:
         n,ns=struct.unpack_from('<2Q',meta,at);at+=16
         for _ in range(n):
             start=at;sym,length,alignment,rights,nc,nr,recipe=struct.unpack_from('<7Q',meta,at);at+=56
@@ -48,7 +48,7 @@ class StaticStorage(unittest.TestCase):
     def link(self,modules):
         result=self.c.entry.link(modules,3)
         self.assertEqual(result[0],0)
-        objects,sites=static_manifest(result[3][result[2]:])
+        objects,sites=static_manifest(result[3][(result[2]+7)&~7:])
         for i,o in enumerate(objects):
             self.assertEqual(o['symbol'],i)
             self.assertEqual(len(set(o['cells'])),len(o['cells']))

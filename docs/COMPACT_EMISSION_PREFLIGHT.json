@@ -1,0 +1,219 @@
+{
+  "task": "TC143",
+  "evidence": "actual native C producers/linker; Rust execution and exact guest fixed point pending",
+  "compiler_policy": {
+    "version": 4,
+    "quantum": 100000,
+    "compile_dispatches": 4000000000,
+    "link_dispatches": 4000000000,
+    "bootstrap_source_bytes": 262144,
+    "producer_source_bytes": 262144,
+    "application_source_bytes": 1048576,
+    "service_source_bytes": 4194304,
+    "bootstrap_output_bytes": 2097152,
+    "producer_output_bytes": 4194304,
+    "application_output_bytes": 1048576,
+    "large_application_output_bytes": 2097152,
+    "bootstrap_functions": 256,
+    "bootstrap_fixups": 4096,
+    "control_depth": 256,
+    "expression_depth": 256,
+    "case_labels": 8192,
+    "control_fixups": 32768,
+    "control_work": 10000000,
+    "bootstrap_table_bytes": 1048576,
+    "bootstrap_aliases": 256,
+    "bootstrap_locals": 2048,
+    "bootstrap_enums": 1024,
+    "workspace_bytes": 1048576,
+    "service_jobs": 2,
+    "service_retries": 8,
+    "service_cleanup_rounds": 65536,
+    "service_provenance_objects": 256
+  },
+  "structure_policy": {
+    "version": 1,
+    "object_bytes": 1048576,
+    "frame_bytes": 131056,
+    "array_elements": 65536,
+    "shape_records": 2048,
+    "nesting": 64,
+    "tracked_objects": 4096,
+    "tracked_bytes": 16777216,
+    "scratch_bytes": 4194304,
+    "compiler_stack_bytes": 1048576,
+    "call_depth": 128,
+    "application_live_locals": 4096,
+    "compiler_live_locals": 16384
+  },
+  "linker_memory_policy": {
+    "application": {
+      "ram_bytes": 16777216,
+      "virtual_bytes": 8388608,
+      "placement_base": 65536,
+      "placement_bytes": 7340032,
+      "stack_bytes": 16384
+    },
+    "producer": {
+      "ram_bytes": 33554432,
+      "virtual_bytes": 33554432,
+      "placement_base": 65536,
+      "placement_bytes": 25165824,
+      "stack_bytes": 16384
+    }
+  },
+  "artifacts": {
+    "ankacc2_stage3.c": {
+      "source_bytes": 107649,
+      "sha256": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+      "bootstrap_code_bytes": 288032,
+      "bootstrap_functions": 221,
+      "instructions": {
+        "count": 72008,
+        "nops": 0,
+        "off22_min_words": -70635,
+        "off22_max_words": 47847,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 154487,
+      "bootstrap_output_headroom": 1809120,
+      "bootstrap_function_headroom": 35
+    },
+    "ankacc2_abi2.c": {
+      "source_bytes": 163421,
+      "sha256": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089"
+    },
+    "ankapp.c": {
+      "source_bytes": 59469,
+      "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+      "bootstrap_code_bytes": 107180,
+      "bootstrap_functions": 80,
+      "instructions": {
+        "count": 26795,
+        "nops": 0,
+        "off22_min_words": -26606,
+        "off22_max_words": 20349,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 202667,
+      "bootstrap_output_headroom": 1989972,
+      "bootstrap_function_headroom": 176
+    },
+    "ankald.c": {
+      "source_bytes": 31282,
+      "sha256": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a",
+      "bootstrap_code_bytes": 84888,
+      "bootstrap_functions": 73,
+      "instructions": {
+        "count": 21222,
+        "nops": 0,
+        "off22_min_words": -21099,
+        "off22_max_words": 13214,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 230854,
+      "bootstrap_output_headroom": 2012264,
+      "bootstrap_function_headroom": 183
+    },
+    "abi2_protected": {
+      "aom_bytes": 1425288,
+      "code_bytes": 637240,
+      "image_bytes": 1260976,
+      "entry": 0,
+      "functions": 228,
+      "maximum_function_locals": 1382,
+      "compiler_admission_end": 3424256,
+      "lit_start": 637240,
+      "alignment_gap": 0,
+      "instructions": {
+        "count": 159310,
+        "nops": 0,
+        "off22_min_words": -153868,
+        "off22_max_words": 136476,
+        "maximum_pframe_ordinal": 227
+      },
+      "aom_sha256": "7d90aa64d7e52b3ccc26a1b490b1c8f63a1997b6c45588e44feb23524e553098",
+      "image_sha256": "8705d0ad3face8cbae06ffceb163d069567b17892d0f2066587cee19f9f9e633",
+      "source_headroom": 98715,
+      "output_headroom": 2769016,
+      "bootstrap_table_bytes_required": 307200,
+      "bootstrap_table_headroom": 741376,
+      "function_headroom": 28,
+      "locals_headroom": 666,
+      "service_input_pool_start": 4194304,
+      "service_tools_backing_estimate": 655360,
+      "linker_transport": {
+        "control_bytes": 168,
+        "scratch_bytes": 4275864,
+        "placed_bytes": 5791744,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 5791744,
+        "virtual_end": 5943296,
+        "placement_headroom": 19374080,
+        "kernel_physical_end": 25251840
+      },
+      "linker_at_selected_artifact_ceilings": {
+        "control_bytes": 168,
+        "scratch_bytes": 12582912,
+        "placed_bytes": 18878464,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 18878464,
+        "virtual_end": 19030016,
+        "placement_headroom": 6287360,
+        "kernel_physical_end": 25251840
+      }
+    }
+  },
+  "sha256": {
+    "config/compiler-run.conf": "cb23ebeb5d88c6e64ce2f7507fdcab13f3887f06c382c46d1989f9224dc63b62",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+    "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309",
+    "scripts/preflight-anka110-static-storage.py": "929585f634cdaebebdad84f87790f1179fc1a21c94d594b5a780724904bb3832",
+    "src/anka64/os/compiler_retry/admission.rs": "59f90633a578a77e73230e08d944bed89c88dc34822c7cc16a5793594beeb0b4",
+    "scripts/anka_linker_memory.py": "5dd8966f0062f02621f4a81a9d490764836f2aa958c186533dbe710ce21b95d7",
+    "src/anka64/os/compiler_retry/service.rs": "3ac289da9582b605bcdd1c8bca5733654d8e10bc0f2bde04b9c05c1a6bd9a995",
+    "src/anka64/ankald.rs": "e58b4fc801d0f45d892d6274c136879a866a4561981844d8b1dc088e17288a4d",
+    "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+    "src/anka64/ankald/storage.rs": "e808e174c65b396c383448b29e7a595aef68aeb1f5e12906a274702ccf6d4698"
+  },
+  "wire": {
+    "instruction_bytes": 4,
+    "aom_version": 4,
+    "manifest_version": 6,
+    "metadata_alignment": 8,
+    "off22_words": [
+      -2097152,
+      2097151
+    ],
+    "pframe_ordinal_bits": 26
+  },
+  "fixed_point_comparator_sha256": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+  "selected_files": {
+    "ANKA_COMPILER_RUN_CONFIG": {
+      "path": "/workspace/scratch/853e8b799f66/anka-tc143-implementation/config/compiler-run.conf",
+      "sha256": "cb23ebeb5d88c6e64ce2f7507fdcab13f3887f06c382c46d1989f9224dc63b62"
+    },
+    "ANKA_STRUCTURES_CONFIG": {
+      "path": "/workspace/scratch/853e8b799f66/anka-tc143-implementation/config/structures.conf",
+      "sha256": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2"
+    },
+    "ANKA_PREPROCESSING_CONFIG": {
+      "path": "/workspace/scratch/853e8b799f66/anka-tc143-implementation/config/preprocessing.conf",
+      "sha256": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304"
+    },
+    "ANKA_LINKER_MEMORY_CONFIG": {
+      "path": "/workspace/scratch/853e8b799f66/anka-tc143-implementation/config/linker-memory.conf",
+      "sha256": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309"
+    },
+    "ANKA_COMPILER_SERVICE_MEMORY_CONFIG": {
+      "path": "/workspace/scratch/853e8b799f66/anka-tc143-implementation/config/compiler-service-memory.conf",
+      "sha256": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db"
+    },
+    "ANKA_COMPILER_STORAGE_CONFIG": {
+      "path": "/workspace/scratch/853e8b799f66/anka-tc143-implementation/config/compiler-storage-large.conf",
+      "sha256": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea"
+    }
+  },
+  "passed": true
+}

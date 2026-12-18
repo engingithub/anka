@@ -52,7 +52,8 @@ pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits
     bytes.extend(source.words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(run.control_words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend([run.service_jobs as u64,run.service_retries as u64,run.service_cleanup_rounds as u64,run.service_provenance_objects as u64].into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend(locale.binding_words().into_iter().flat_map(u64::to_le_bytes));bytes
+    bytes.extend(locale.binding_words().into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend([143u64,4,6,run.large_application_output_bytes as u64].into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
 /// Provisioned by explicit developer policy, independently of execution rights.
@@ -365,7 +366,8 @@ fn publish_read_only(fabric: &mut Fabric, placement: &mut PhysicalPlacementManag
     let selected=fabric.compiler_run_config;
     let bound=selected.application_source_bytes.max(selected.application_output_bytes)
         .max(selected.bootstrap_source_bytes).max(selected.producer_source_bytes).max(selected.service_source_bytes)
-        .max(selected.bootstrap_output_bytes).max(selected.producer_output_bytes);
+        .max(selected.bootstrap_output_bytes).max(selected.producer_output_bytes)
+        .max(selected.large_application_output_bytes);
     if bytes.is_empty() || bytes.len() > bound {
         return Err(CompilerAdapterError::PublicationRejected);
     }
@@ -392,13 +394,13 @@ mod tests {
 
     pub(super) fn tiny_aom() -> Vec<u8> {
         let mut asm = Asm64::new();
-        // Publication admits a protected relocatable module: every instruction
-        // has an eight-byte slot, and each frame has a function symbol.
+        // Explicit NOPs remain legal instructions. This historical fixture
+        // retains them; every frame still has a function symbol.
         asm.pframe(0); asm.nop(); asm.movi(R0, 0); asm.nop();
         asm.punframe(); asm.nop(); asm.ret(); asm.nop();
         let code = asm.to_bytes();
         let code_size = code.len() as u64;
-        let metadata: Vec<u8> = [1345400887u64, 2, code_size, 1, 0, code_size, 16, 0]
+        let metadata: Vec<u8> = [1345400887u64,6, code_size, 1, 0, code_size, 16, 0,0,0,0]
             .iter().flat_map(|word| word.to_le_bytes()).collect();
         let bytes = super::super::ankald_tests::protected_test_aom(
             &code, &metadata, &[("main", 1, 0, &[])], &[]);

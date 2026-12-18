@@ -1,0 +1,341 @@
+$ python3 scripts/test_anka110_compact_regressions.py
+test_every_rust_hostile_linker_case_including_cases_after_first_failure (__main__.CompactRegressionChecks.test_every_rust_hostile_linker_case_including_cases_after_first_failure) ... ok
+test_exact_rust_fixtures_link_with_current_static_trailer (__main__.CompactRegressionChecks.test_exact_rust_fixtures_link_with_current_static_trailer) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.947s
+
+OK
+
+exit=0
+
+$ python3 scripts/test_anka110_compact_runner.py
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_patch_guards_execute_at_zero_and_relocated -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc143_seed_layout_relocates_growth_without_moving_fixed_data -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_image_policy_refuses_before_execution -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-13: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-14: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-15: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-16: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+TC143 focused-17: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch -- --exact --nocapture --test-threads=1
+TC143 focused-18: cargo test --release --lib anka64::os::compiler_retry::producer_tests::publication_tests::tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks -- --exact --nocapture --test-threads=1
+TC143 focused-19: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_renews_retires_and_resumes_the_saved_frame -- --exact --nocapture --test-threads=1
+TC143 focused-20: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied -- --exact --nocapture --test-threads=1
+TC143 focused-21: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes -- --exact --nocapture --test-threads=1
+TC143 focused-22: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment -- --exact --nocapture --test-threads=1
+TC143 focused-23: cargo test --release --lib anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation -- --exact --nocapture --test-threads=1
+TC143 focused-24: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-25: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write -- --exact --nocapture --test-threads=1
+TC143 focused-26: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric -- --exact --nocapture --test-threads=1
+TC143 focused-27: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output -- --exact --nocapture --test-threads=1
+TC143 focused-28: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-29: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents -- --exact --nocapture --test-threads=1
+TC143 focused-30: cargo test --release --lib anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work -- --exact --nocapture --test-threads=1
+TC143 focused-31: cargo test --release --lib anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call -- --exact --nocapture --test-threads=1
+TC143 focused-32: cargo test --release --lib anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots -- --exact --nocapture --test-threads=1
+TC143 focused-33: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image -- --exact --nocapture --test-threads=1
+TC143 p107: cargo test --release --lib anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address -- --exact --nocapture --test-threads=1
+Selected TC143 checks passed: /tmp/tmp1000wvws/target/compact-acceptance/result-regression-fixes-only.json
+Keep this evidence with the same source revision; full acceptance also requires the other selected suites.
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_patch_guards_execute_at_zero_and_relocated -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc143_seed_layout_relocates_growth_without_moving_fixed_data -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_image_policy_refuses_before_execution -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-13: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-14: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-15: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-16: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+TC143 focused-17: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch -- --exact --nocapture --test-threads=1
+TC143 focused-18: cargo test --release --lib anka64::os::compiler_retry::producer_tests::publication_tests::tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks -- --exact --nocapture --test-threads=1
+TC143 focused-19: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_renews_retires_and_resumes_the_saved_frame -- --exact --nocapture --test-threads=1
+TC143 focused-20: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied -- --exact --nocapture --test-threads=1
+TC143 focused-21: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes -- --exact --nocapture --test-threads=1
+TC143 focused-22: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment -- --exact --nocapture --test-threads=1
+TC143 focused-23: cargo test --release --lib anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation -- --exact --nocapture --test-threads=1
+TC143 focused-24: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-25: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write -- --exact --nocapture --test-threads=1
+TC143 focused-26: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric -- --exact --nocapture --test-threads=1
+TC143 focused-27: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output -- --exact --nocapture --test-threads=1
+TC143 focused-28: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-29: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents -- --exact --nocapture --test-threads=1
+TC143 focused-30: cargo test --release --lib anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work -- --exact --nocapture --test-threads=1
+TC143 focused-31: cargo test --release --lib anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call -- --exact --nocapture --test-threads=1
+TC143 focused-32: cargo test --release --lib anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots -- --exact --nocapture --test-threads=1
+TC143 focused-33: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image -- --exact --nocapture --test-threads=1
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_patch_guards_execute_at_zero_and_relocated -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc143_seed_layout_relocates_growth_without_moving_fixed_data -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_image_policy_refuses_before_execution -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-13: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-14: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-15: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-16: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+TC143 focused-17: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch -- --exact --nocapture --test-threads=1
+TC143 focused-18: cargo test --release --lib anka64::os::compiler_retry::producer_tests::publication_tests::tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks -- --exact --nocapture --test-threads=1
+TC143 focused-19: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_renews_retires_and_resumes_the_saved_frame -- --exact --nocapture --test-threads=1
+TC143 focused-20: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied -- --exact --nocapture --test-threads=1
+TC143 focused-21: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes -- --exact --nocapture --test-threads=1
+TC143 focused-22: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment -- --exact --nocapture --test-threads=1
+TC143 focused-23: cargo test --release --lib anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation -- --exact --nocapture --test-threads=1
+TC143 focused-24: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-25: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write -- --exact --nocapture --test-threads=1
+TC143 focused-26: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric -- --exact --nocapture --test-threads=1
+TC143 focused-27: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output -- --exact --nocapture --test-threads=1
+TC143 focused-28: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-29: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents -- --exact --nocapture --test-threads=1
+TC143 focused-30: cargo test --release --lib anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work -- --exact --nocapture --test-threads=1
+TC143 focused-31: cargo test --release --lib anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call -- --exact --nocapture --test-threads=1
+TC143 focused-32: cargo test --release --lib anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots -- --exact --nocapture --test-threads=1
+TC143 focused-33: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image -- --exact --nocapture --test-threads=1
+TC143 seed: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+TC143 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_guest_compilers_unions_locales -- --exact --ignored --nocapture --test-threads=1
+Selected TC143 checks passed: /tmp/tmpkp43gjs4/target/compact-acceptance/result-guest-only.json
+Keep this evidence with the same source revision; full acceptance also requires the other selected suites.
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 native-test_anka110_compact_regressions: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_regressions.py
+native diagnostics passed
+
+TC143 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_patch_guards_execute_at_zero_and_relocated -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc143_seed_layout_relocates_growth_without_moving_fixed_data -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_image_policy_refuses_before_execution -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-13: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-14: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-15: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-16: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+TC143 focused-17: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch -- --exact --nocapture --test-threads=1
+TC143 focused-18: cargo test --release --lib anka64::os::compiler_retry::producer_tests::publication_tests::tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks -- --exact --nocapture --test-threads=1
+TC143 focused-19: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_renews_retires_and_resumes_the_saved_frame -- --exact --nocapture --test-threads=1
+TC143 focused-20: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied -- --exact --nocapture --test-threads=1
+TC143 focused-21: cargo test --release --lib anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes -- --exact --nocapture --test-threads=1
+TC143 focused-22: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment -- --exact --nocapture --test-threads=1
+TC143 focused-23: cargo test --release --lib anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation -- --exact --nocapture --test-threads=1
+TC143 focused-24: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-25: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write -- --exact --nocapture --test-threads=1
+TC143 focused-26: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric -- --exact --nocapture --test-threads=1
+TC143 focused-27: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output -- --exact --nocapture --test-threads=1
+TC143 focused-28: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments -- --exact --nocapture --test-threads=1
+TC143 focused-29: cargo test --release --lib anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents -- --exact --nocapture --test-threads=1
+TC143 focused-30: cargo test --release --lib anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work -- --exact --nocapture --test-threads=1
+TC143 focused-31: cargo test --release --lib anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call -- --exact --nocapture --test-threads=1
+TC143 focused-32: cargo test --release --lib anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots -- --exact --nocapture --test-threads=1
+TC143 focused-33: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image -- --exact --nocapture --test-threads=1
+test_every_guest_selection_preflights_builds_and_checks_short_cases_first (__main__.CompactRunner.test_every_guest_selection_preflights_builds_and_checks_short_cases_first) ... ok
+test_no_later_guest_runs_after_preflight_build_or_exact_test_failure (__main__.CompactRunner.test_no_later_guest_runs_after_preflight_build_or_exact_test_failure) ... native diagnostics passed
+
+TC143 failed preflight: /tmp/tmph7ptkprj/target/compact-acceptance/preflight.log
+build stopped
+
+TC143 failed build: /tmp/tmpmuywemtc/target/compact-acceptance/build.log
+
+TC143 failed focused-01: /tmp/tmp24bggd7c/target/compact-acceptance/focused-01.log
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC143 failed focused-01: /tmp/tmp3b4_lid8/target/compact-acceptance/focused-01.log
+ok
+test_operator_policy_and_deadline_values_are_preserved (__main__.CompactRunner.test_operator_policy_and_deadline_values_are_preserved) ... ok
+test_regression_continuation_checks_every_short_case_before_p107 (__main__.CompactRunner.test_regression_continuation_checks_every_short_case_before_p107) ... running 1 test
+test anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch ... FAILED
+test result: FAILED. 0 passed; 1 failed;
+
+TC143 failed focused-17: /tmp/tmpt1g4sy65/target/compact-acceptance/focused-17.log
+Collecting the remaining independent short regressions.
+TC143 focused checks failed; expensive suites were not started.
+ok
+test_seed_encoding_and_placement_checks_precede_real_bootstrap (__main__.CompactRunner.test_seed_encoding_and_placement_checks_precede_real_bootstrap) ... ok
+test_success_is_source_bound_and_never_claims_full_acceptance (__main__.CompactRunner.test_success_is_source_bound_and_never_claims_full_acceptance) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.114s
+
+OK
+
+exit=0
+
+$ python3 scripts/test_anka110_compact_runtime.py
+test_bootstrap_intrinsics_never_enter_protected_c (__main__.CompactRuntime.test_bootstrap_intrinsics_never_enter_protected_c) ... ok
+test_call_patches_use_all_22_bits_and_refuse_the_next_word (__main__.CompactRuntime.test_call_patches_use_all_22_bits_and_refuse_the_next_word) ... ok
+test_forward_call_to_four_mod_eight_definition (__main__.CompactRuntime.test_forward_call_to_four_mod_eight_definition) ... ok
+test_isa_ret_contract_matches_the_instruction_table (__main__.CompactRuntime.test_isa_ret_contract_matches_the_instruction_table) ... ok
+test_last_four_byte_slot_and_patch_preserve_neighbor (__main__.CompactRuntime.test_last_four_byte_slot_and_patch_preserve_neighbor) ... ok
+test_no_padding_nops_and_exact_four_byte_code_in_both_producers (__main__.CompactRuntime.test_no_padding_nops_and_exact_four_byte_code_in_both_producers) ... ok
+test_odd_module_boundaries_rebase_calls_and_protected_literals (__main__.CompactRuntime.test_odd_module_boundaries_rebase_calls_and_protected_literals) ... ok
+test_old_versions_and_eight_byte_relocations_are_refused (__main__.CompactRuntime.test_old_versions_and_eight_byte_relocations_are_refused) ... ok
+test_selected_large_profile_refuses_then_accepts_identical_bytes (__main__.CompactRuntime.test_selected_large_profile_refuses_then_accepts_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.885s
+
+OK
+
+exit=0
+
+$ python3 scripts/test_anka110_main_entry.py
+TC135 native producer link: aom=1425288 image=1260976 frames=228 memory_accesses=2853407
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (__main__.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (__main__.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (__main__.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (__main__.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.500s
+
+OK
+
+exit=0
+
+$ python3 scripts/test_anka110_compiler_output_retry.py
+test_actual_p107_publication_sources_retry_and_capacity_independence (__main__.OutputRetry.test_actual_p107_publication_sources_retry_and_capacity_independence) ... ok
+test_checked_need_overflow_bad_geometry_and_first_error (__main__.OutputRetry.test_checked_need_overflow_bad_geometry_and_first_error) ... ok
+test_each_tail_allocator_checks_exact_fit_and_one_word_short (__main__.OutputRetry.test_each_tail_allocator_checks_exact_fit_and_one_word_short) ... ok
+test_later_p107_function_table_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... ok
+test_source_and_representation_refusals_do_not_become_output_retry (__main__.OutputRetry.test_source_and_representation_refusals_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.963s
+
+OK
+
+exit=0
+

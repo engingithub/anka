@@ -1,12 +1,22 @@
-# LLVM support after working nano
+# LLVM support as one future self-hosting option
 
-Decision recorded: 2026-12-12. Status: **deferred future work**.
+Decision recorded: 2026-12-12; clarified 2026-12-18.
+Status: **candidate route; implementation deferred behind nano**.
+
+The [self-hosting options decision](SELF_HOSTING_OPTIONS.md) retains two routes:
+an AnkaCC-rooted GCC bootstrap and a host-built LLVM/Clang cross-compiler followed
+by a native compiler port. Neither is selected or implemented. This document
+records the LLVM candidate's integration questions, not an exclusive choice.
+Planning and source-based feasibility audits may proceed now; nano remains the
+immediate implementation priority. FPGA execution requires compatible Anka64
+binaries and protection semantics, not a particular compiler ancestry.
 
 ## Agreed sequence
 
 Continue developing the native Anka C compiler and its libraries, with the ISA
 and memory fabric evolving alongside the language. First make the supplied
-GNU nano 9.3 work on Anka64. Begin the LLVM project after that milestone.
+GNU nano 9.3 work on Anka64. Schedule the selected additional toolchain
+implementation after that milestone; retain both bootstrap routes for evaluation.
 
 Nano provides an external workload against which to establish the language,
 protected ABI and runtime requirements. Designing an LLVM target while those
@@ -58,8 +68,9 @@ the [file/directory roadmap](ORDINARY_FILES_ROADMAP.md) for storage integration.
 
 ## Design questions retained for the later LLVM project
 
-These are questions and acceptance requirements to revisit against the actual
-nano-capable Anka implementation, not a selected LLVM ABI or implementation plan.
+These are questions and acceptance requirements for current feasibility planning
+and later verification against the nano-capable Anka implementation. No LLVM ABI
+or implementation plan is selected.
 
 | Boundary | Work to establish before accepting LLVM-generated programs |
 |---|---|
@@ -84,7 +95,7 @@ an LLVM version. The exploratory `p200:128:128:128:64` / `ni:200` proposal is
 not an adopted Anka ABI. Read the current ISA description instead of relying on
 an instruction count from an earlier discussion.
 
-## Candidate sequence after nano acceptance
+## Candidate sequence if the LLVM route is selected after nano acceptance
 
 1. Audit the accepted Anka ABI, ISA and fabric behavior; formalize the LLVM
    boundary in Kleis, including allowed optimizations and hostile cases.

@@ -56,6 +56,10 @@ fn p108_producer_output_capture_rejects_retired_owner_even_for_empty_output() {
 }
 
 fn probe() -> (AnkaldLinkedImage, u64) {
+    probe_geometry(false)
+}
+
+fn probe_geometry(odd: bool) -> (AnkaldLinkedImage, u64) {
     let mut a = Asm64::new();
     a.pframe(0); a.nop();
     a.plocal(R4, 0); a.nop(); a.pstore(R0, R4, 0); a.nop();
@@ -68,11 +72,14 @@ fn probe() -> (AnkaldLinkedImage, u64) {
     let child = a.here();
     a.pframe(1); a.nop();
     a.movi(R0, 0); a.nop(); a.movi(R2, 0); a.nop();
-    a.punframe(); a.nop(); a.ret(); a.nop();
+    a.punframe(); a.nop(); a.ret();
+    if !odd { a.nop(); }
     let mut code = a.to_bytes();
     code[call as usize*4..call as usize*4+4].copy_from_slice(&((50u32 << 26) | (child-call) as u32).to_le_bytes());
     let len = code.len() as u64;
-    let mut words = vec![1345400887, 2, len, 2];
+    let lit_start = (len + 7) & !7;
+    code.resize(lit_start as usize, 0);
+    let mut words = vec![1345400887, 6, len, 2];
     // Native metadata inspection reports 174 entry locals; the larger 588-local
     // nested frame also exercises live parent storage and saved pointer pairs.
     for (entry, end, size, count) in [(0, child as u64*4, 2144, 174),
@@ -81,9 +88,26 @@ fn probe() -> (AnkaldLinkedImage, u64) {
         words.extend([0, 16, 16, 3, 16, 16, 16, 3]);
         for i in 2..count { words.extend([32+(i-2)*8, 8, 8, 1]); }
     }
+    words.extend_from_slice(&[0,0,0]);
     code.extend(words.iter().flat_map(|word: &u64| word.to_le_bytes()));
-    (AnkaldLinkedImage { bytes: code, code_size: len, lit_start: len,
+    (AnkaldLinkedImage { bytes: code, code_size: len, lit_start,
         entry: 0, process_slots_observed: 1 }, stop)
+}
+
+#[test]
+fn tc143_producer_fixture_loads_complete_sealed_image_before_dispatch() {
+    for odd in [false, true] {
+        let (image, _) = probe_geometry(odd);
+        assert_eq!(image.code_size % 8, if odd { 4 } else { 0 });
+        // This trailer lies well beyond the code-only page used by the old
+        // fixture. Admission must bind the actual complete immutable image.
+        assert!(image.bytes.len() > 4096);
+        let (k, key) = machine(&image);
+        assert_eq!(k.fabric.read_physical(0x10000, image.bytes.len() as u64), image.bytes);
+        assert!(k.processes[key.slot].core.trap_vector >= image.bytes.len() as u64);
+        assert_eq!(k.processes[key.slot].core.pc, 0);
+        assert_eq!(k.processes[key.slot].state, ProcessState::Running);
+    }
 }
 
 #[test]

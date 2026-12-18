@@ -16,7 +16,7 @@ class Unions(structures.Structures):
                 code,_=sections(module)
                 # ISA PointerWidth: scalar destination <= R12, protected base
                 # is an even pair <= R10, rs2 is zero, func selects 1/2/4/8 bytes.
-                for pc in range(0,len(code),8):
+                for pc in range(0,len(code),4):
                     word=struct.unpack_from('<I',code,pc)[0]
                     if word>>26 not in (42,43):continue
                     self.assertLessEqual((word>>22)&15,12,(profile,value,pc))
@@ -80,7 +80,7 @@ class Unions(structures.Structures):
                 self.assertEqual(status,0,(profile,case['name']))
                 linked=self.c.entry.link([module],3)
                 self.assertEqual(linked[0],0,(profile,case['name']))
-                objects,_=static_manifest(linked[3][linked[2]:])
+                objects,_=static_manifest(linked[3][(linked[2]+7)&~7:])
                 if case['name'] in ('named union array','pointer first initializer','designated initializer'):
                     self.assertTrue(any(o['union_recipe'] for o in objects))
                     if case['name']=='designated initializer':

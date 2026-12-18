@@ -1,12 +1,15 @@
 # Anka64 next-session note: compiler, development shell and remote sessions
 
-**Next task: TC143 compact emission, 2026-12-18.** TC142 is merged to main
-by developer confirmation. [The decision and Kleis contracts](COMPACT_EMISSION.md)
-advance four-byte instruction emission ahead of further nano dependency work.
-Relocations, protected metadata and exact CC2_1/CC2_2 byte/geometry equality are
-mandatory. This is a formal-only packet; production compilers still emit padded
-slots. General peepholes/register allocation remain post-nano. See the
-[integration inventory](COMPACT_EMISSION_INTEGRATION.md).
+**TC143 functional acceptance complete, 2026-12-18; merge not yet recorded.**
+[Compact emission](COMPACT_EMISSION_RUNTIME.md) uses four-byte instructions
+through active CC_B, Stage-3, ABI-2, AOM v4, manifest v6 and the guest linker.
+The [laptop acceptance record](COMPACT_EMISSION_ACCEPTANCE.md) combines the
+successful guest/fixed-point run, all 33 corrected focused checks and P107, and
+the developer-reported full regression: **2,503 passed, zero failed, 45 ignored
+in 1,726.00 seconds**. The exact comparator remains unchanged. All 15 earlier
+regression failures are closed. Retain the per-selection evidence; the original
+three performance benchmarks remain to be repeated. Nano is the next priority;
+general peepholes/register allocation remain post-nano.
 
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](UNIONS_LOCALE_RUNTIME.md)
 pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
@@ -96,8 +99,11 @@ remain separate backend gaps; the full nano build is still open.
 
 **Sequencing decision, 2026-12-12:** continue native C, library, ISA and fabric
 work toward a running nano 9.3 with protected open/edit/save/reopen acceptance.
-Begin LLVM work after nano works. [LLVM future work](LLVM_FUTURE_WORK.md) retains
-the integration questions without selecting a target ABI or starting a backend.
+The [2026-12-18 clarification](SELF_HOSTING_OPTIONS.md) retains two future routes:
+AnkaCC-rooted GCC and a host-built LLVM/Clang cross-compiler followed by a native
+port. Neither is selected or implemented. Feasibility planning may proceed now;
+compiler-port implementation follows nano. [LLVM future work](LLVM_FUTURE_WORK.md)
+retains the candidate integration questions without selecting a target ABI.
 
 **RTL future work, 2026-12-14:** [the recorded bring-up plan](RTL_FUTURE_WORK.md)
 starts with clock-level Kleis contracts and a small fabric prototype before a

@@ -77,7 +77,7 @@ class DivisionRemainder(unittest.TestCase):
                     lib.tc_put(73728,emitted[0]);lib.tc_put(49224,4)
                 self.assertEqual(lib.tc_get(49176),0)
                 n=lib.tc_get(49224);out=ctypes.create_string_buffer(n);lib.tc_copy(out,n)
-                self.assertEqual(n,16 if profile=='abi2' else 4)
+                self.assertEqual(n,8 if profile=='abi2' else 4)
                 self.assertFalse(any(w>>26 in (48,50,57) for w in struct.unpack('<'+'I'*(n//4),out.raw)))
                 for a,b in pairs:
                     code=load(6 if profile=='abi2' else 5,a)+load(4,b)+out.raw+suffix

@@ -1,4 +1,4 @@
-//! Anka Object Module (AOM) v1/v2 parser and structural validator.
+//! Anka Object Module (AOM) v4 compact parser and structural validator.
 //!
 //! Phase 10.3 freezes the first byte-level object format.  AOM is deliberately
 //! small: one code section, an optional read-only-data section, a fixed-width
@@ -6,9 +6,7 @@
 //! representation only; parsing a valid module grants no execution authority.
 
 pub const AOM_MAGIC: [u8; 8] = *b"ANKAOM1\0";
-pub const AOM_VERSION: u64 = 1;
-pub const AOM_TYPED_VERSION: u64 = 2;
-pub const AOM_STATIC_VERSION: u64 = 3;
+pub const AOM_VERSION: u64 = 4;
 pub const AOM_SYMBOL_DATA: u64 = 2;
 pub const AOM_BINDING_INTERNAL: u64 = 3;
 pub const AOM_SECTION_STATIC: u64 = 3;
@@ -21,7 +19,7 @@ pub const AOM_SECTION_RODATA: u64 = 2;
 pub const AOM_BINDING_EXPORT: u64 = 1;
 pub const AOM_BINDING_IMPORT: u64 = 2;
 pub const AOM_SYMBOL_FUNCTION: u64 = 1;
-pub const AOM_RELOC_CALL_PC20: u64 = 1;
+pub const AOM_RELOC_CALL_PC22: u64 = 1;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AomHeader {
@@ -72,7 +70,7 @@ pub struct AomRelocation {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AomModule {
-    /// Exact ATY1 trailer for v2; empty for v1. No execution authority.
+    /// Exact ATY1 trailer when present. No execution authority.
     pub interface: Vec<u8>,
     pub header: AomHeader,
     pub code: Vec<u8>,
@@ -131,7 +129,7 @@ impl AomModule {
             return Err(AomError::BadMagic);
         }
         let version = read_u64(bytes, 8)?;
-        if !matches!(version,AOM_VERSION|AOM_TYPED_VERSION|AOM_STATIC_VERSION) {
+        if version != AOM_VERSION {
             return Err(AomError::UnsupportedVersion(version));
         }
         let header_size = read_u64(bytes, 16)?;
@@ -156,11 +154,11 @@ impl AomModule {
         if header.total_size != bytes.len() as u64 {
             return Err(AomError::BadTotalSize);
         }
-        if header.code_offset != AOM_HEADER_SIZE || (header.code_size == 0 && version!=AOM_STATIC_VERSION) || header.code_size % 8 != 0 {
+        if header.code_offset != AOM_HEADER_SIZE || header.code_size % 4 != 0 {
             return Err(AomError::BadSectionBounds);
         }
         if !aligned(header.code_offset, header.code_align)
-            || header.code_align < 8
+            || header.code_align != 4
             || !aligned(header.rodata_offset, header.rodata_align)
             || header.rodata_align < 8
             || !aligned(header.symbol_offset, 8)
@@ -175,7 +173,9 @@ impl AomModule {
             .ok_or(AomError::BadSectionBounds)?;
         let rodata_end = header.rodata_offset.checked_add(header.rodata_size)
             .ok_or(AomError::BadSectionBounds)?;
-        if header.rodata_offset < code_end || header.symbol_offset < rodata_end {
+        let literal_start=code_end.checked_add(7).ok_or(AomError::BadSectionBounds)? & !7;
+        if header.rodata_offset != literal_start || header.symbol_offset < rodata_end
+            || bytes[code_end as usize..literal_start as usize].iter().any(|&b|b!=0) {
             return Err(AomError::BadSectionBounds);
         }
 
@@ -190,19 +190,18 @@ impl AomModule {
             .ok_or(AomError::BadTableGeometry)?;
         let expected_total = header.relocation_offset.checked_add(relocation_bytes)
             .ok_or(AomError::BadTableGeometry)?;
-        if (version == AOM_VERSION && expected_total != header.total_size)
-            || expected_total > header.total_size {
+        if expected_total > header.total_size {
             return Err(AomError::BadTableGeometry);
         }
 
-        let interface = if version >= AOM_TYPED_VERSION {
+        let interface = if expected_total < header.total_size {
             let offset=usize::try_from(expected_total).map_err(|_|AomError::BadInterface)?;
             let trailer=bytes.get(offset..).ok_or(AomError::BadInterface)?;
             if read_u64(trailer,32).map_err(|_|AomError::BadInterface)?==0 {return Err(AomError::BadInterface);}
             trailer
         } else { &[] };
         let public_type = |t:u64| portable_public_type(t)
-            || (version>=AOM_TYPED_VERSION && t%1000==4 && t/1000>0 && t/1000<=63);
+            || (t%1000==4 && t/1000>0 && t/1000<=63);
         let mut symbols = Vec::new();
         for index in 0..header.symbol_count {
             let base_u64 = header.symbol_offset + index * AOM_SYMBOL_SIZE;
@@ -236,14 +235,13 @@ impl AomModule {
             let size = read_u64(bytes, base + 104)?;
             let return_type = read_u64(bytes, base + 112)?;
             let argc = read_u64(bytes, base + 120)?;
-            if (kind != AOM_SYMBOL_FUNCTION && !(version==AOM_STATIC_VERSION && kind==AOM_SYMBOL_DATA)) || argc > 4 || !public_type(return_type)
+            if (kind != AOM_SYMBOL_FUNCTION && kind!=AOM_SYMBOL_DATA) || argc > 4 || !public_type(return_type)
                 || (kind==AOM_SYMBOL_DATA && (argc!=0 || return_type<1000)) {
                 return Err(AomError::BadSymbol);
             }
             match binding {
                 AOM_BINDING_EXPORT | AOM_BINDING_INTERNAL => {
-                    if (binding==AOM_BINDING_INTERNAL && version!=AOM_STATIC_VERSION)
-                        || (kind==AOM_SYMBOL_FUNCTION && (section != AOM_SECTION_CODE || value >= header.code_size || value % 8 != 0 || size!=0))
+                    if (kind==AOM_SYMBOL_FUNCTION && (section != AOM_SECTION_CODE || value >= header.code_size || value % 4 != 0 || size!=0))
                         || (kind==AOM_SYMBOL_DATA && (section!=AOM_SECTION_STATIC || value!=index || size==0)) {
                         return Err(AomError::BadSymbol);
                     }
@@ -293,9 +291,9 @@ impl AomModule {
                 addend: read_u64(bytes, base + 40)? as i64,
             };
             if relocation.section != AOM_SECTION_CODE
-                || relocation.width != 8
-                || relocation.kind != AOM_RELOC_CALL_PC20
-                || relocation.offset % 8 != 0
+                || relocation.width != 4
+                || relocation.kind != AOM_RELOC_CALL_PC22
+                || relocation.offset % 4 != 0
                 || (match relocation.offset.checked_add(relocation.width) {
                     Some(end) => end > header.code_size,
                     None => true,
@@ -309,7 +307,8 @@ impl AomModule {
             relocations.push(relocation);
         }
 
-        if version>=AOM_TYPED_VERSION {
+        if interface.is_empty() && symbols.iter().any(|s| !portable_public_type(s.return_type) || s.parameter_types.iter().any(|&t|!portable_public_type(t))) { return Err(AomError::BadInterface); }
+        if !interface.is_empty() {
             use super::compiler_adapter::interfaces::{TypeEvidence,TypeLimits,TypeWork};
             let selected=super::compiler_run_config::CompilerRunConfig::from_environment()
                 .map_err(|_|AomError::BadInterface)?;

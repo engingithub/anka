@@ -14,17 +14,18 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def manifest(code, metadata):
     magic,version,size,count=struct.unpack_from('<4Q',metadata)
-    assert magic==1345400887 and version in (2,3) and size==len(code)
+    assert magic==1345400887 and version==6 and size==len(code)
     at=32;frames=[]
     for _ in range(count):
         entry,end,extent,n=struct.unpack_from('<4Q',metadata,at)
         frames.append((entry,end,extent));at+=32+n*32
     literals=[]
-    if version==3:
+    if version==6:
         n=word(metadata,at);at+=8
         for _ in range(n):
             site,length=struct.unpack_from('<2Q',metadata,at);at+=16
             literals.append((site,metadata[at:at+length],at));at+=(length+7)&~7
+    assert metadata[at:at+16]==bytes(16);at+=16
     assert at==len(metadata)
     return frames,literals
 
@@ -74,7 +75,7 @@ class StringCompilerChecks(unittest.TestCase):
                 code,meta=sections(b);_,lits=manifest(code,meta)
                 self.assertEqual([x[1] for x in lits],[want])
                 site=lits[0][0];self.assertEqual(code[site:site+4],struct.pack('<I',57<<26))
-                self.assertEqual(code[site-8:site-4],struct.pack('<I',(22<<26)|29))
+                self.assertEqual(code[site-4:site],struct.pack('<I',(22<<26)|29))
 
     def test_sizeof_initialization_and_address_of_array(self):
         for src in ['int main(){char s[]="a\\0b";return sizeof(s);}',
@@ -123,7 +124,7 @@ class StringCompilerChecks(unittest.TestCase):
             e,app=self.compile(src,profile);self.assertEqual(e,0)
             for modules in ([app,lib],[lib,app]):
                 status,_,size,linked=self.entry.link(modules);self.assertEqual(status,0)
-                _,lits=manifest(linked[:size],linked[size:]);self.assertEqual([x[1] for x in lits],
+                _,lits=manifest(linked[:size],linked[(size+7)&~7:]);self.assertEqual([x[1] for x in lits],
                     [b'aabc\0',struct.pack('<6Q',135,32,1,0,32,0)+b'\0'])
         self.ok('int f(char *a,char *b,char *c,char *d){return a[0]+b[0]+c[0]+d[0];}'
                 'int main(){return f("a","b","c","d");}')

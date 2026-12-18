@@ -1,0 +1,82 @@
+TC143 acceptance excerpts, 2026-12-18 America/Chicago.
+These are selected supplied results, not a complete test trace.
+
+Earlier corrected focused continuation:
+[host watchdog] exit=0 elapsed=17.904s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/build.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.239s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-01.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.01s
+[host watchdog] exit=0 elapsed=0.038s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-02.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.027s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-03.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.026s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-04.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.027s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-05.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.026s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-06.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.027s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-07.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.026s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-08.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.028s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-09.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.026s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-10.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.027s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-11.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.026s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-12.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.026s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-13.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.027s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-14.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.01s
+[host watchdog] exit=0 elapsed=0.042s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-15.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.031s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-16.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.028s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-17.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.02s
+[host watchdog] exit=0 elapsed=0.050s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-18.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.028s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-19.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.030s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-20.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.01s
+[host watchdog] exit=0 elapsed=0.033s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-21.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.029s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-22.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.028s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-23.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.029s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-24.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.029s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-25.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.030s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-26.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.036s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-27.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.032s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-28.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.029s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-29.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 0.00s
+[host watchdog] exit=0 elapsed=0.029s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-30.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 10.50s
+[host watchdog] exit=0 elapsed=10.531s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-31.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 2.36s
+[host watchdog] exit=0 elapsed=2.391s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-32.log
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 2.33s
+[host watchdog] exit=0 elapsed=2.360s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/focused-33.log
+CC2 fixed-point: CC2_1 linked (code=417824 backing=417824 entry=249856)
+CC2 fixed-point: CC2_2 linked (code=417824 backing=417824 entry=249856)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2547 filtered out; finished in 397.05s
+[host watchdog] exit=0 elapsed=397.107s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/p107.log
+Selected TC143 checks passed: /Users/enginatik/git/cee/anka/target/compact-acceptance/result-regression-fixes-only.json
+
+Latest developer-supplied full-regression summary:
+test result: ok. 2503 passed; 0 failed; 45 ignored; 0 measured; 0 filtered out; finished in 1726.00s
+[host watchdog] exit=0 elapsed=1726.056s log=/Users/enginatik/git/cee/anka/target/compact-acceptance/regressions.log
+Selected TC143 checks passed: /Users/enginatik/git/cee/anka/target/compact-acceptance/result-full-regression.json
+Keep this evidence with the same source revision; full acceptance also requires the other selected suites.

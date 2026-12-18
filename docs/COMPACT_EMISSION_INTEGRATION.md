@@ -3,8 +3,15 @@
 Audited against the supplied current archive plus the accepted TC142 fixture
 and documentation overlays; identifiers and source hashes are in
 [COMPACT_EMISSION_VERIFICATION.json](COMPACT_EMISSION_VERIFICATION.json).
-This is the implementation checklist, not a claim that these consumers have
-already migrated. The [contract and decision](COMPACT_EMISSION.md) are authoritative.
+The table records the pre-migration conventions that guided the implementation.
+All listed current production paths have now been migrated. Historical frozen
+bootstrap sources stay explicit exceptions; their padded output is not current AOM.
+[Implementation verification](COMPACT_EMISSION_IMPLEMENTATION_VERIFICATION.json)
+binds the initial implementation source and policy hashes. The subsequent
+[seed correction](COMPACT_EMISSION_SEED_FIX.md) records the laptop's first failure
+and the corrected source hashes. [Laptop functional acceptance](COMPACT_EMISSION_ACCEPTANCE.md)
+now closes the corrected focused checks, guest paths and full regression. The
+[contract and decision](COMPACT_EMISSION.md) are authoritative.
 
 | Producer/consumer | Observed convention | Required compact change |
 | --- | --- | --- |
@@ -21,6 +28,27 @@ already migrated. The [contract and decision](COMPACT_EMISSION.md) are authorita
 | `src/anka64/os/compiler_retry/{capture,loader,publication}.rs`, `service.rs`, published execution | Checked artifact capture, frozen policies, publication and reuse | Validate the actual new format at each use; retain selected limits, source/configuration binding, sealing and fresh admission |
 | `src/anka64/cc2_fixed_point.rs` and `userspace_rebuild.rs` | Complete self-build lineage and exact bytes/code/literal/entry comparison | Keep comparison unchanged; rebuild both generations, update only format-dependent fixtures and evidence |
 | `src/anka64/isa.rs`, `core.rs` | Four-byte fetch; signed OFF22; CALL saves PC +4 | Keep semantics unchanged; test exact boundaries and current-PC origin |
+
+## Additional findings resolved during implementation
+
+- ABI-2 packs function address and flags in one word. Clearing three bits rounded
+  valid compact targets down by four bytes; it now clears only the two tag bits.
+- Core literal/static admission added offsets directly to code length. It now
+  uses `align8(code_size)`, with short 20-byte literal and 44-byte static code tests.
+- Protected v6 always carries literal/static counts, including zeros. Streaming
+  capture and handwritten fixtures now agree with the full parser.
+- All CALL code patches are four bytes. Metadata/data words stay eight bytes;
+  public type evidence keeps its independent ATY1 version.
+- The large-application 2 MiB ceiling was outside configuration. Its required
+  selected field now reaches linker controls, validation, machine charging and
+  producer identity. No default budget was increased.
+- The active bootstrap needs four-byte raw construction access. Trusted-only
+  `ankaload32`/`ankastore32` lower to existing halfword instructions; protected C
+  cannot invoke them. No ISA instruction or arbitrary binary rewrite was added.
+- The seed's OFF22 bounds must be constructed within IMM18 and its three-register
+  expression backend. Its relative control flow also permits code placement
+  beyond the old zero-base window, using the existing selected image budget and
+  placement manager. The focused sequence checks these before a guest rebuild.
 
 ## Representation review
 

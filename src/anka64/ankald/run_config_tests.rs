@@ -2,6 +2,15 @@ use super::*;
 use crate::anka64::isa::{Asm64, Cond, R0, R1, R2};
 
 #[test]
+fn tc143_linker_profile_uses_the_passed_selection() {
+    let config=CompilerRunConfig{application_output_bytes:4096,producer_output_bytes:8192,
+        large_application_output_bytes:12288,..CompilerRunConfig::default()};
+    assert_eq!(LinkProfile::Application.limit_for(config),4096);
+    assert_eq!(LinkProfile::CompilerAbi2.limit_for(config),8192);
+    assert_eq!(LinkProfile::LargeApplication.limit_for(config),12288);
+}
+
+#[test]
 fn tc140_linker_memory_large_transport_reaches_guest_in_both_modes() {
     // Real placement/boot/guest execution, without rebuilding the C compiler.
     let mut asm = Asm64::new();

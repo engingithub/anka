@@ -60,6 +60,8 @@ mod ankacc2_tests;
 #[cfg(test)]
 mod aom_tests;
 #[cfg(test)]
+mod compact_tests;
+#[cfg(test)]
 mod ankald_tests;
 #[cfg(test)]
 mod source_bundle_tests;

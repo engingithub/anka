@@ -17,16 +17,16 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     for _ in 0..slots { a.nop(); a.nop(); }
     a.punframe(); a.nop(); a.ret(); a.nop();
     let code = a.to_bytes();
-    let metadata: Vec<u8> = [1345400887u64, 2, code.len() as u64, 1,
-        0, code.len() as u64, 16, 0].into_iter().flat_map(u64::to_le_bytes).collect();
+    let metadata: Vec<u8> = [1345400887u64,6, code.len() as u64, 1,
+        0, code.len() as u64, 16, 0,0,0,0].into_iter().flat_map(u64::to_le_bytes).collect();
     let symbols = 1 + u64::from(import);
     let rodata = AOM_HEADER_SIZE + code.len() as u64;
     let symbol_start = rodata + metadata.len() as u64;
     let relocation_start = symbol_start + symbols * AOM_SYMBOL_SIZE;
     let total = relocation_start + u64::from(import) * AOM_RELOCATION_SIZE;
     let mut bytes = AOM_MAGIC.to_vec();
-    for word in [1, AOM_HEADER_SIZE, total, AOM_HEADER_SIZE, code.len() as u64,
-        8, rodata, metadata.len() as u64, 8, symbol_start, symbols,
+    for word in [4, AOM_HEADER_SIZE, total, AOM_HEADER_SIZE, code.len() as u64,
+        4, rodata, metadata.len() as u64, 8, symbol_start, symbols,
         relocation_start, u64::from(import)] { bytes.extend(word.to_le_bytes()); }
     bytes.extend(code); bytes.extend(metadata);
     for index in 0..symbols {
@@ -38,7 +38,7 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
             0, 0, 1, 0, 0, 0, 0, 0] { bytes.extend(word.to_le_bytes()); }
     }
     if import {
-        for word in [AOM_SECTION_CODE, 8, 8, AOM_RELOC_CALL_PC20, 1, 0] {
+        for word in [AOM_SECTION_CODE, 8, 4, AOM_RELOC_CALL_PC22, 1, 0] {
             bytes.extend(word.to_le_bytes());
         }
     }
@@ -46,7 +46,7 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     bytes
 }
 
-// Real v3 manifest in a small executable module: no compiler construction is
+// Current v6 manifest in a small executable module: no compiler construction is
 // needed to exercise the capture and published-module admission boundary.
 pub(crate) fn literal_aom() -> Vec<u8> {
     fn put(bytes:&mut [u8],at:usize,value:u64) {bytes[at..at+8].copy_from_slice(&value.to_le_bytes());}
@@ -54,20 +54,20 @@ pub(crate) fn literal_aom() -> Vec<u8> {
     let metadata=u64::from_le_bytes(bytes[56..64].try_into().unwrap()) as usize;
     let symbols=u64::from_le_bytes(bytes[80..88].try_into().unwrap());
     let relocations=u64::from_le_bytes(bytes[96..104].try_into().unwrap());
-    bytes[120..124].copy_from_slice(&((22u32<<26)|29).to_le_bytes());
+    bytes[124..128].copy_from_slice(&((22u32<<26)|29).to_le_bytes());
     bytes[128..132].copy_from_slice(&(57u32<<26).to_le_bytes());
     let mut tail:Vec<u8>=[1u64,16,4].into_iter().flat_map(u64::to_le_bytes).collect();
     tail.extend_from_slice(b"abc\0\0\0\0\0");
-    bytes.splice(metadata+64..metadata+64,tail);
+    bytes.splice(metadata+64..metadata+72,tail);
     let total=bytes.len() as u64;
-    put(&mut bytes,24,total);put(&mut bytes,64,96);
-    put(&mut bytes,80,symbols+32);put(&mut bytes,96,relocations+32);
-    put(&mut bytes,metadata+8,3);
+    put(&mut bytes,24,total);put(&mut bytes,64,112);
+    put(&mut bytes,80,symbols+24);put(&mut bytes,96,relocations+24);
+    put(&mut bytes,metadata+8,6);
     bytes
 }
 
 #[test]
-fn tc134_literal_capture_accepts_v3_and_preserves_legacy_v2() {
+fn tc134_literal_capture_accepts_current_literal_and_literal_free_manifests() {
     for bytes in [aom(false,2),literal_aom()] {
         assert!(bounded_manifest(&bytes).is_some());
         admit(&bytes,RebuildAdmissionRole::RelocatableModule,16384).unwrap();
@@ -95,12 +95,17 @@ fn tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation() {
         assert!(bounded_manifest(&bad).is_none(),"offset={offset} value={value}");
         assert_eq!(admit(&bad,RebuildAdmissionRole::RelocatableModule,16384),Err(CompilerCaptureError::Admission));
     }
-    // Geometry alone is not admission: invalid site, terminator or padding.
-    for offset in [metadata+72,metadata+91,metadata+92,120] {
+    // Geometry alone is not admission: invalid literal site, terminator, data
+    // padding or PFRAME index. An adjacent instruction is not NOP padding.
+    for offset in [metadata+72,metadata+91,metadata+92,112] {
         let mut bad=bytes.clone();bad[offset]^=1;
         assert!(bounded_manifest(&bad).is_some());
-        assert_eq!(admit(&bad,RebuildAdmissionRole::RelocatableModule,16384),Err(CompilerCaptureError::Admission));
+        assert_eq!(admit(&bad,RebuildAdmissionRole::RelocatableModule,16384),Err(CompilerCaptureError::Admission),
+            "corrupted byte offset={offset}");
     }
+    let mut adjacent = bytes.clone();
+    adjacent[120..124].copy_from_slice(&((22u32<<26)|(4<<22)|42).to_le_bytes());
+    admit(&adjacent,RebuildAdmissionRole::RelocatableModule,16384).unwrap();
     for end in 0..bytes.len() {
         assert!(admit(&bytes[..end],RebuildAdmissionRole::RelocatableModule,16384).is_err());
     }
@@ -345,7 +350,7 @@ pub(crate) fn typed_aom() -> Vec<u8> {
     let n=tail.len() as u64;tail[16..24].copy_from_slice(&n.to_le_bytes());
     let at=parsed.header.symbol_offset as usize+160+112;
     bytes[at..at+8].copy_from_slice(&1004u64.to_le_bytes());bytes.extend(tail);
-    let n=bytes.len() as u64;bytes[8..16].copy_from_slice(&2u64.to_le_bytes());bytes[24..32].copy_from_slice(&n.to_le_bytes());
+    let n=bytes.len() as u64;bytes[8..16].copy_from_slice(&4u64.to_le_bytes());bytes[24..32].copy_from_slice(&n.to_le_bytes());
     ValidatedPointerModule::from_aom(&bytes).unwrap();bytes
 }
 
@@ -371,12 +376,12 @@ pub(crate) fn tc123_nonzero_main_aom()->Vec<u8> {
         a.punframe();a.nop();a.ret();a.nop();
     }
     let code=a.to_bytes();let code_size=code.len()as u64;
-    let metadata:Vec<u8>=[1345400887u64,2,code_size,2,0,32,16,0,32,64,16,0]
+    let metadata:Vec<u8>=[1345400887u64,6,code_size,2,0,32,16,0,32,64,16,0,0,0,0]
         .into_iter().flat_map(u64::to_le_bytes).collect();
     let rodata=AOM_HEADER_SIZE+code_size;let symbol_start=rodata+metadata.len()as u64;
     let total=symbol_start+2*AOM_SYMBOL_SIZE;
     let mut bytes=AOM_MAGIC.to_vec();
-    for word in [1,AOM_HEADER_SIZE,total,AOM_HEADER_SIZE,code_size,8,rodata,metadata.len()as u64,
+    for word in [4,AOM_HEADER_SIZE,total,AOM_HEADER_SIZE,code_size,4,rodata,metadata.len()as u64,
         8,symbol_start,2,total,0] {bytes.extend(word.to_le_bytes());}
     bytes.extend(code);bytes.extend(metadata);
     for (name,entry) in [(b"fake",0u64),(b"main",32u64)] {
@@ -394,8 +399,8 @@ fn tc142_capture_preflight_accepts_current_union_wire_and_rejects_old_static_wir
     for case in CASES {for bytes in case.modules {
         assert_eq!(super::bounded_manifest(bytes),Some(()),"{}",case.name);
         let start=u64::from_le_bytes(bytes[56..64].try_into().unwrap()) as usize;
-        if bytes[start+8..start+16]==5u64.to_le_bytes(){
-            let mut changed=bytes.to_vec();changed[start+8..start+16].copy_from_slice(&4u64.to_le_bytes());
+        if bytes[start+8..start+16]==6u64.to_le_bytes(){
+            let mut changed=bytes.to_vec();changed[start+8..start+16].copy_from_slice(&5u64.to_le_bytes());
             assert_eq!(super::bounded_manifest(&changed),None);
         }
     }}

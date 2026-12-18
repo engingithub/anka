@@ -112,11 +112,17 @@ fn machine_with_fabric(image: &AnkaldLinkedImage, fabric: Fabric) -> (Kernel, Pr
     let code = &image.bytes[..image.code_size as usize];
     let program = ValidatedPointerProgram::from_image(code,
         &image.bytes[image.lit_start as usize..]).unwrap().unwrap();
-    let size = (image.code_size + 16 + 4095) & !4095;
-    assert!(size < k.fabric.compiler_run_config.producer_output_bytes as u64);
+    // Admission authenticates literal/static wire bytes as well as instructions.
+    // Keep the complete immutable image mapped; place the trap after its tail.
+    assert_eq!(image.lit_start, (image.code_size + 7) & !7);
+    assert!(image.bytes[image.code_size as usize..image.lit_start as usize]
+        .iter().all(|&b| b == 0));
+    assert!(image.bytes.len() <= k.fabric.compiler_run_config.producer_output_bytes);
+    let size = (image.bytes.len() as u64).checked_add(16 + 4095).unwrap() & !4095;
+    assert!(0x10000 + size <= 0x200000, "fixture image overlaps its stack");
     let object = k.fabric.alloc_object("protected-cc2", size, ObjectKind::Memory);
-    k.fabric.place_object(object, 0x10000);
-    k.fabric.write_physical(0x10000, code);
+    assert!(k.fabric.place_object(object, 0x10000));
+    k.fabric.write_physical(0x10000, &image.bytes);
     install_trap_handler(&mut k.fabric, 0x10000, size);
     seal_code_object(&mut k.fabric, object, domain);
     let mut core = Anka64Core::new(agent, domain);

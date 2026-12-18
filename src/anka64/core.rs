@@ -432,11 +432,14 @@ impl Anka64Core {
     pub fn admit_frame_image(&mut self, fabric: &mut Fabric, code: &[u8], metadata: &[u8],
         stack_low: u64, stack_high: u64) -> Result<(), super::pointer_frames::FrameError> {
         use super::pointer_frames::{FrameError, ValidatedPointerProgram};
-        if self.pc != 0 || self.halted || metadata.get(8..16) != Some(&2u64.to_le_bytes()[..]) {
+        if self.pc != 0 || self.halted || metadata.get(8..16) != Some(&6u64.to_le_bytes()[..]) {
             return Err(FrameError::Manifest);
         }
         let program = ValidatedPointerProgram::from_image(code, metadata)?
             .ok_or(FrameError::Manifest)?;
+        if !program.literals.is_empty() || !program.statics.objects.is_empty() || !program.statics.sites.is_empty() {
+            return Err(FrameError::Manifest);
+        }
         self.admit_pointer_program(fabric, program, 0, stack_low, stack_high)
             .map_err(|_| FrameError::Context)
     }
@@ -463,6 +466,7 @@ impl Anka64Core {
         if obj.state!=ObjectState::Sealed { return Err(fail()); }
         let generation=obj.generation;
         let physical=fabric.translate(object,offset).ok_or_else(fail)?;
+        let metadata_start=(program.code.len() as u64).checked_add(7).ok_or_else(fail)? & !7;
         if physical.checked_add(program.code.len() as u64).is_none_or(|n| n>fabric.mem_size() as u64)
             || fabric.read_physical(physical,program.code.len() as u64)!=program.code { return Err(fail()); }
         let (stack_object,stack_offset)=self.checked_pointer_mapping(stack_low,stack_high-stack_low)?;
@@ -476,7 +480,7 @@ impl Anka64Core {
         let mut registrations=Vec::new();
         registrations.try_reserve_exact(program.literals.len()).map_err(|_|fail())?;
         for literal in &program.literals {
-            let relative=(program.code.len() as u64).checked_add(literal.offset).ok_or_else(fail)?;
+            let relative=metadata_start.checked_add(literal.offset).ok_or_else(fail)?;
             let address=code_base.checked_add(relative).ok_or_else(fail)?;
             let at=offset.checked_add(relative).ok_or_else(fail)?;
             let length=literal.bytes.len() as u64;
@@ -491,7 +495,7 @@ impl Anka64Core {
         let automatic_low=stack_low.checked_add(static_bytes).ok_or_else(fail)?;
         if automatic_low>=stack_high {return Err(fail());}
         if !program.statics.wire_bytes.is_empty() {
-            let relative=(program.code.len() as u64).checked_add(program.statics.wire_offset as u64).ok_or_else(fail)?;
+            let relative=metadata_start.checked_add(program.statics.wire_offset as u64).ok_or_else(fail)?;
             let length=program.statics.wire_bytes.len() as u64;
             let address=code_base.checked_add(relative).ok_or_else(fail)?;
             let at=offset.checked_add(relative).ok_or_else(fail)?;

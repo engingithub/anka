@@ -1,14 +1,16 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Next task: TC143 compact instruction emission, 2026-12-18
+## TC143 functional acceptance complete; resume nano blockers, 2026-12-18
 
 [TC143](COMPACT_EMISSION.md) is the narrow, approved pre-nano emission change
 motivated by measured padding NOPs. Its Kleis contracts cover compact layout,
 four-byte patches, OFF22 relocations, protected metadata, linking, configurable
-resources, exact fixed-point acceptance and publication. Production implementation
-and the actual compact self-build remain outstanding. The
-[integration checklist](COMPACT_EMISSION_INTEGRATION.md) requires the unchanged
-full-byte/code/literal/entry comparison for CC2_1 and CC2_2.
+resources, exact fixed-point acceptance and publication. [Laptop functional
+acceptance](COMPACT_EMISSION_ACCEPTANCE.md) now covers both guest paths, the exact
+fixed point, all 33 corrected focused checks and P107, and the reported ordinary
+regression: **2,503 passed, zero failed, 45 ignored in 1,726.00 seconds**.
+The full-byte/code/literal/entry comparison remains unchanged. Merge is not yet
+recorded; the original three benchmark workloads remain a performance follow-up.
 
 ## Accepted baseline: TC142 merged, 2026-12-18
 
@@ -31,7 +33,17 @@ become complete guest-built libraries/programs.
 After TC143 compact emission: advance the measured stdio/signal, remaining C/call and generated-configuration
 blockers, starting from the pinned dependency audit and existing protected services. Preserve
 UTF-8/NLS intent and the distinct truncation, append and replacement-rename
-backends. LLVM, RTL, post-quantum and general peephole/register-allocation work stay deferred behind nano.
+backends. Additional compiler-port, RTL, post-quantum and general
+peephole/register-allocation implementation stay deferred behind nano.
+
+## Future self-hosting: retain two options
+
+The [2026-12-18 decision](SELF_HOSTING_OPTIONS.md) retains an AnkaCC-rooted GCC
+bootstrap and a host-built LLVM/Clang cross-compiler followed by native rebuilding.
+Neither route is selected or implemented. Feasibility planning and compiler-contract
+work may proceed now to inform the evolving ISA, ABI and fabric. These are future
+toolchain choices, not additional prerequisites for nano or a claim that an
+Anka64 cross-compiler already exists.
 
 ## Earlier checkpoint: TH141 accepted and merged, 2026-12-17
 
@@ -346,7 +358,9 @@ floating-point/threading work and a permanent ISA freeze are not prerequisites;
 any such facility actually required by the selected nano build remains a visible
 dependency.
 
-Begin [LLVM work](LLVM_FUTURE_WORK.md) after this milestone. Broad userspace
+Begin implementation of the selected [self-hosting route](SELF_HOSTING_OPTIONS.md)
+after this milestone; [LLVM](LLVM_FUTURE_WORK.md) is one candidate. Planning may
+proceed earlier. Broad userspace
 modernization retains its [existing checkpoint](STRINGS.md#userspace-modernization-checkpoint):
 strings, the core type model, aggregates and static storage working together with
 a stable protected calling/storage ABI. That cleanup need not wait for all of C

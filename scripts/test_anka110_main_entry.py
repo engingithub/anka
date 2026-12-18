@@ -14,6 +14,11 @@ from test_anka110_short_circuit import native_shifts
 from test_anka110_bootstrap_tables import native_memory
 
 ROOT=Path(__file__).resolve().parents[1]
+RUN_PATH=Path(os.environ.get('ANKA_COMPILER_RUN_CONFIG',ROOT/'config/compiler-run.conf'))
+RUN_POLICY={k:int(v) for k,v in (line.split('=',1) for line in RUN_PATH.read_text().splitlines()
+    if line and not line.startswith('#'))}
+NATIVE_BYTES=0x400000+max(RUN_POLICY[k] for k in
+    ('producer_output_bytes','application_output_bytes','large_application_output_bytes'))
 
 def word(data,at):return struct.unpack_from('<Q',data,at)[0]
 def symbols(aom):
@@ -43,18 +48,21 @@ class EntryChecks(unittest.TestCase):
 #include <string.h>
 #include <assert.h>
 typedef int64_t word;
-static word memory[1048576];static word accesses;
+static word memory[TC_LINK_WORDS];static word accesses;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
-static word *cell(word a){assert(a>=0 && a<=8388600 && a%8==0);accesses++;return &memory[a/8];}
+static word *cell(word a){assert(a>=0 && a<=sizeof(memory)-8 && a%8==0);accesses++;return &memory[a/8];}
 #define M(a) (*cell(a))
+word ankastore32(word a,word v){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n=(uint32_t)v;memcpy((char*)memory+a,&n,4);return 0;}
+word ankaload32(word a){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n;memcpy(&n,(char*)memory+a,4);return n;}
 void reset(void){memset(memory,0,sizeof(memory));accesses=0;}
 word memory_accesses(void){return accesses;}
 void put(word a,word v){M(a)=v;}
 word get(word a){return M(a);}
-void load(word a,const char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy((char*)memory+a,p,n);}
-void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(char*)memory+a,n);}
+void load(word a,const char *p,word n){assert(a>=0 && n>=0 && a+n<=sizeof(memory));memcpy((char*)memory+a,p,n);}
+void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=sizeof(memory));memcpy(p,(char*)memory+a,n);}
 '''
+        pre=pre.replace('TC_LINK_WORDS',str((NATIVE_BYTES+7)//8))
         code=pre+re.sub(r'\bint\b','word',prototypes)+'\n'+bodies
         p=Path(cls.temp.name);(p/'link.c').write_text(code)
         cp=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'link.c'),'-o',str(p/'link.so')],capture_output=True,text=True)
@@ -69,15 +77,19 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
         n=self.compiler.lib.tc_get(49224);buf=ctypes.create_string_buffer(n);self.compiler.lib.tc_copy(buf,n)
         return buf.raw
 
-    def link(self,modules,profile=0,entry=b'main',capacity=1048576,type_work=None):
+    def link(self,modules,profile=0,entry=b'main',capacity=None,type_work=None):
+        limit=RUN_POLICY['producer_output_bytes' if profile==2 else
+            'large_application_output_bytes' if profile==3 else 'application_output_bytes']
+        if capacity is None:capacity=limit
+        if capacity> NATIVE_BYTES-0x400000:raise ValueError('selected output exceeds native linker backing')
         if type_work is None:
-            policy=dict(line.split('=',1) for line in (ROOT/'config/compiler-run.conf').read_text().splitlines() if line and not line.startswith('#'))
-            type_work=int(policy['control_work'])
+            type_work=RUN_POLICY['control_work']
         lib=self.linker;lib.reset();d=0x30000;ep=0x31000;out=0x400000;at=0x40000
         for i,m in enumerate(modules):
+            if at+((len(m)+4095)&~4095)>out:raise ValueError('native linker input backing exhausted before copy')
             lib.load(at,m,len(m));lib.put(d+16*i,at);lib.put(d+16*i+8,len(m));at+=(len(m)+4095)&~4095
         lib.load(ep,entry,len(entry))
-        for off,v in [(72,len(modules)),(80,d),(88,out),(96,capacity),(104,ep),(112,len(entry)),(160,profile),(168,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(176,4194304 if profile==2 else 2097152 if profile==3 else 1048576),(184,140),(192,type_work)]:lib.put(131000+off,v)
+        for off,v in [(72,len(modules)),(80,d),(88,out),(96,capacity),(104,ep),(112,len(entry)),(160,profile),(168,limit),(176,limit),(184,143),(192,type_work)]:lib.put(131000+off,v)
         self.assertEqual(lib.get(out),0)
         # Independently exercise the current control ABI against the C producer.
         # Reply words and the private remaining-work word are mutable; request
@@ -127,7 +139,7 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
                 supplied=self.compile(provider,protected)
                 caller=self.compile(consumer,protected)
                 hostile=self.compile(wrong_tag,protected)
-                self.assertEqual(word(supplied,8),2)
+                self.assertEqual(word(supplied,8),4)
                 at=word(supplied,96)+word(supplied,104)*48
                 self.assertEqual(supplied[at:at+8],b'ANKATY1\0')
                 profile=3 if protected else 0
@@ -184,11 +196,11 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
         n=self.compiler.lib.tc_get(49224)
         data=ctypes.create_string_buffer(n);self.compiler.lib.tc_copy(data,n)
         aom=data.raw
-        status,entry,code,image=self.link([aom],profile=2,capacity=4194304)
+        status,entry,code,image=self.link([aom],profile=2)
         self.assertEqual(status,0);self.assertEqual(entry,0)
         self.assertEqual(code,word(aom,40))
         self.assertEqual(image[:code],aom[word(aom,32):word(aom,32)+code])
-        self.assertEqual(word(image,code+24),len(frames))
+        self.assertEqual(word(image,((code+7)&~7)+24),len(frames))
         # Deterministic diagnostic cost, not an admission limit. The former
         # nested prefix walks took 13,832,720 accesses for this 914,752-byte AOM;
         # a sequential frame walk takes 2,654,300. Leave room for source growth.
@@ -211,7 +223,7 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=8388608);memcpy(p,(
     def test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection(self):
         aom=self.compile('int first(){return 1;}int second(){return first();}int main(){return second();}')
         code_start,code_size=word(aom,32),word(aom,40)
-        call=next(pc for pc in range(0,code_size,8) if (word(aom,code_start+pc)&0xffffffff)>>26==50)
+        call=next(pc for pc in range(0,code_size,4) if struct.unpack_from('<I',aom,code_start+pc)[0]>>26==50)
         changes=[]
         for target in (8,code_size):
             changed=bytearray(aom)

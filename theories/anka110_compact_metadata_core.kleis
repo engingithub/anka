@@ -16,7 +16,7 @@ define ce_return(f : CEFrame,call : BitVec64,return_pc : BitVec64) =
  ce_in_frame(f,call) ∧ ce_add_ok(call,ce_u(4)) ∧ return_pc=bvadd(call,ce_u(4)) ∧ ce_in_frame(f,return_pc)
 define ce_exit(f : CEFrame,unframe : BitVec64,ret : BitVec64,uw : BitVec64,rw : BitVec64) =
  ce_in_frame(f,unframe) ∧ ce_in_frame(f,ret) ∧ ce_add_ok(unframe,ce_u(4)) ∧ ret=bvadd(unframe,ce_u(4)) ∧
- uw=bvshl(ce_u(46),ce_u(26)) ∧ rw=bvshl(ce_u(51),ce_u(26))
+ uw=bvshl(ce_u(46),ce_u(26)) ∧ rw=bvshl(ce_u(56),ce_u(26))
 define ce_terminal(f : CEFrame,ret : BitVec64) = match f { CEFrame(o,a,b,s) => ce_in_frame(f,ret) ∧ bvadd(ret,ce_u(4))=b }
 // Literal/static runtime recipes locate the preceding MOVI r0 exactly one
 // instruction before SYS. 'mode' is supplied by the already supported protocol.

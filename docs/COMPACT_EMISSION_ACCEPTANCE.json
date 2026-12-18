@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "task": "TC143 compact emission",
+  "date": "2026-12-18",
+  "timezone": "America/Chicago",
+  "status": "functional acceptance complete across laptop runs; merge not yet recorded",
+  "input_archive": {
+    "file": "Archive(20261218-234733).zip",
+    "sha256": "c2efe1e3bb55c0a7b30892823ff41248ffde28fb46acb787c53f3355675b3dc7",
+    "bytes": 23256794
+  },
+  "prior_corrected_archive": {
+    "file": "Archive(20261218-221610).zip",
+    "sha256": "664cfeb1ba9b52cae6ea61e05c0f9deb32154d0ed9326b12fdc2f50364fa2759",
+    "bytes": 23256794
+  },
+  "archive_comparison": {
+    "project_file_count": 1821,
+    "file_set_equal": true,
+    "all_project_file_bytes_equal": true,
+    "excluded": "__MACOSX entries and directory records; ZIP container metadata not compared"
+  },
+  "focused_evidence": {
+    "file": "tc143-regression-fix-laptop-output.txt",
+    "sha256": "e41ce4fe7a82c2fa8451f22916fc4622d8530c41b903443ef5c670bb9967cf2b",
+    "bytes": 1224592
+  },
+  "full_regression_evidence": {
+    "file": "Pasted markdown(9).md",
+    "sha256": "bd0ab498b1dfe1fde1dba55957a74fd47c5553ab9b1e4c6544e7e7de075c2ad1",
+    "bytes": 14153
+  },
+  "focused": {
+    "short_exact_tests_passed": 33,
+    "p107_passed": true,
+    "p107_seconds": 397.05,
+    "watchdog_exit": 0,
+    "watchdog_seconds": 397.107
+  },
+  "fixed_point": {
+    "passed": true,
+    "code_size": 417824,
+    "backing_bytes": 417824,
+    "entry": 249856,
+    "comparator_sha256": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "comparator_unchanged": true
+  },
+  "earlier_guest_evidence": {
+    "guest_selection_passed": true,
+    "guest_test_seconds": 2917.36,
+    "exact_fixed_point_passed": true,
+    "cc2_generations": {
+      "code_size": 417824,
+      "backing_bytes": 417824,
+      "entry": 249856
+    },
+    "full_regression": {
+      "passed": 2486,
+      "failed": 15,
+      "ignored": 45,
+      "seconds": 1634.94
+    },
+    "failures": [
+      "anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call",
+      "anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots",
+      "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image",
+      "anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes",
+      "anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents",
+      "anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work",
+      "anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address"
+    ],
+    "scope_note": "Historical failed full-regression result remains in this source record; superseded by full_regression below."
+  },
+  "full_regression": {
+    "passed": 2503,
+    "failed": 0,
+    "ignored": 45,
+    "measured": 0,
+    "filtered_out": 0,
+    "seconds": 1726.0,
+    "watchdog_exit": 0,
+    "watchdog_seconds": 1726.056,
+    "evidence_kind": "developer-supplied terminal summary",
+    "complete_log_inspected": false,
+    "result_json_inspected": false,
+    "reported_log": "target/compact-acceptance/regressions.log",
+    "reported_result": "target/compact-acceptance/result-full-regression.json"
+  },
+  "unchanged_production_sha256_verified": {
+    "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "src/anka64/core.rs": "d8cdb56f01663c7860bf14de0445dcc0388c43b0b93f67368c7c7dd5b5fa9ebc",
+    "src/anka64/pointer_frames.rs": "c447c9bcd64344fc412a5141394816a54bf1863ddc5b9a012ef3306921de2176",
+    "src/anka64/guest_compiler/canonical_source.rs": "61a964adadfacdd14ef6399246369f15e4110e54771857491cd1873721bd61af",
+    "userspace/system/compiler/ankacc2_stage3.c": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+    "userspace/system/compiler/ankacc2_abi2.c": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089",
+    "userspace/system/compiler/ankald.c": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a"
+  },
+  "rust_run_here": false,
+  "source_or_configuration_changes_in_this_delivery": false,
+  "remaining": [
+    "commit/push/PR/merge not recorded",
+    "controlled rerun of original three instruction-count benchmarks",
+    "nano and dependency build acceptance"
+  ]
+}

@@ -52,7 +52,7 @@ def generate(check=False):
                 filename=profile+'-'+name+'.aom';files[filename]=module;members=[filename]+(libs if name=='complete' else [m for m in libs if m.endswith(('-errno.aom','-locale.aom','-ctype.aom'))] if needs else [])
                 result=u.c.entry.link([files[m] for m in members],3)
                 if result[0]:raise AssertionError((profile,name,'link',result[0]))
-                objects,_=static_manifest(result[3][result[2]:])
+                objects,_=static_manifest(result[3][(result[2]+7)&~7:])
                 if name.startswith('static_alias') or name=='nested_static_alias':assert any(any(o['guards']) for o in objects),(profile,name)
                 records.append((profile+'/'+name,members,fault))
                 evidence.append({'name':profile+'/'+name,'modules':len(members),'source_bytes':len(expanded),'code_bytes':result[2],'image_bytes':len(result[3]),'static_bytes':sum(o['length'] for o in objects),'expected_fault':fault})

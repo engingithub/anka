@@ -9,7 +9,7 @@ use std::sync::OnceLock;
 
 use super::aom::{
     AomError, AomModule, AOM_BINDING_EXPORT, AOM_BINDING_IMPORT,
-    AOM_HEADER_SIZE, AOM_RELOC_CALL_PC20, AOM_SECTION_CODE,
+    AOM_HEADER_SIZE, AOM_RELOC_CALL_PC22, AOM_SECTION_CODE,
 };
 use super::dev_compiler::{
     bootstrap_extended_ccb, compile_c_to_aom_stage3, compile_c_with_extended_ccb,
@@ -115,8 +115,8 @@ fn p103_separate_caller_translation_unit_emits_import_and_typed_relocation() {
     assert_eq!(addone.parameter_types, vec![1]);
     assert_eq!(caller.relocations.len(), 1);
     let relocation = &caller.relocations[0];
-    assert_eq!(relocation.kind, AOM_RELOC_CALL_PC20);
-    assert_eq!(relocation.width, 8);
+    assert_eq!(relocation.kind, AOM_RELOC_CALL_PC22);
+    assert_eq!(relocation.width, 4);
     assert_eq!(relocation.section, AOM_SECTION_CODE);
     assert_eq!(caller.symbols[relocation.symbol_index as usize].name, "addone");
 }
@@ -177,7 +177,7 @@ fn p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal() {
     let object = compile_aom(
         "struct item{int x;};int expose(struct item *p){return 0;}"
     ).expect("TC135 permits public structure pointers with canonical evidence");
-    assert_eq!(u64::from_le_bytes(object.bytes[8..16].try_into().unwrap()), 2);
+    assert_eq!(u64::from_le_bytes(object.bytes[8..16].try_into().unwrap()), 4);
     let provider = AomModule::parse(&object.bytes).unwrap();
     assert_eq!(provider.symbol("expose").unwrap().parameter_types, vec![1004]);
     assert!(!provider.interface.is_empty());
@@ -212,8 +212,8 @@ fn p103_parser_rejects_unknown_version_and_bad_relocation_bounds() {
     ).expect("valid object before mutation");
 
     let mut bad_version = object.bytes.clone();
-    bad_version[8..16].copy_from_slice(&4u64.to_le_bytes());
-    assert_eq!(AomModule::parse(&bad_version), Err(AomError::UnsupportedVersion(4)));
+    bad_version[8..16].copy_from_slice(&5u64.to_le_bytes());
+    assert_eq!(AomModule::parse(&bad_version), Err(AomError::UnsupportedVersion(5)));
 
     let parsed = AomModule::parse(&object.bytes).expect("valid object");
     let mut bad_relocation = object.bytes.clone();

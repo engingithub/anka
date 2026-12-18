@@ -1,0 +1,223 @@
+{
+  "task": "TC143 compact emission regression correction",
+  "date": "2026-12-18",
+  "timezone": "America/Chicago",
+  "status": "correction ready; Rust validation pending",
+  "input_archive": {
+    "file": "Archive(20261218-202216).zip",
+    "sha256": "d8545c362d419a4123457cbc2b2f105b224811711287b50d472bd8d0b9895961"
+  },
+  "input_log": {
+    "file": "test-output-aanka110-compact-runtime.txt.zip",
+    "sha256": "103fb4a24f92d3d45b57dc818c5a89542381038342f6c994363be0275702d498"
+  },
+  "laptop_evidence": {
+    "guest_selection_passed": true,
+    "guest_test_seconds": 2917.36,
+    "exact_fixed_point_passed": true,
+    "cc2_generations": {
+      "code_size": 417824,
+      "backing_bytes": 417824,
+      "entry": 249856
+    },
+    "full_regression": {
+      "passed": 2486,
+      "failed": 15,
+      "ignored": 45,
+      "seconds": 1634.94
+    },
+    "failures": [
+      "anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call",
+      "anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots",
+      "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image",
+      "anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes",
+      "anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents",
+      "anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work",
+      "anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address"
+    ]
+  },
+  "correction": {
+    "rust_built_here": false,
+    "rust_tests_run_here": false,
+    "numeric_policy_limits_changed": false,
+    "short_rust_checks_selected": 33,
+    "short_regression_checks": [
+      "anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch",
+      "anka64::os::compiler_retry::producer_tests::publication_tests::tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_renews_retires_and_resumes_the_saved_frame",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_keeps_uninitialized_and_stale_reads_denied",
+      "anka64::os::compiler_retry::admission::tests::lifetime::tc138_compiler_lifetime_dispatch_rejects_invalid_selectors_and_other_aggregate_modes",
+      "anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment",
+      "anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_preserves_every_instruction_and_heap_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_trace_collection_refuses_live_work_and_non_cpu_agents",
+      "anka64::userspace_rebuild::malloc_tests::p107_concurrent_fixture_bounds_trace_with_increasing_work",
+      "anka64::ankald_tests::p104_real_stage3_modules_link_inside_anka_and_patch_exact_call",
+      "anka64::ankald_tests::p108_protected_link_guest_rejects_bad_frame_and_relocation_slots",
+      "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image"
+    ],
+    "expensive_continuation": "anka64::userspace_rebuild::tests::p107_concrete_cc2_rebuild_runs_typed_pointer_and_rejects_raw_address",
+    "unreached_problem_also_corrected": "P107 publication helper copied code only and its fixed first stack would overlap the complete image"
+  },
+  "native_checks": {
+    "passed": 34,
+    "commands": [
+      {
+        "command": [
+          "python3",
+          "scripts/test_anka110_compact_regressions.py"
+        ],
+        "exit": 0,
+        "seconds": 2.051
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/test_anka110_compact_runner.py"
+        ],
+        "exit": 0,
+        "seconds": 0.224
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/test_anka110_compact_runtime.py"
+        ],
+        "exit": 0,
+        "seconds": 3.041
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/test_anka110_main_entry.py"
+        ],
+        "exit": 0,
+        "seconds": 1.588
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/test_anka110_compiler_output_retry.py"
+        ],
+        "exit": 0,
+        "seconds": 6.16
+      }
+    ],
+    "log": "docs/COMPACT_EMISSION_REGRESSION_NATIVE.log"
+  },
+  "unchanged_production_sha256": {
+    "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "src/anka64/core.rs": "d8cdb56f01663c7860bf14de0445dcc0388c43b0b93f67368c7c7dd5b5fa9ebc",
+    "src/anka64/pointer_frames.rs": "c447c9bcd64344fc412a5141394816a54bf1863ddc5b9a012ef3306921de2176",
+    "src/anka64/guest_compiler/canonical_source.rs": "61a964adadfacdd14ef6399246369f15e4110e54771857491cd1873721bd61af",
+    "userspace/system/compiler/ankacc2_stage3.c": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+    "userspace/system/compiler/ankacc2_abi2.c": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089",
+    "userspace/system/compiler/ankald.c": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a"
+  },
+  "changed_files": {
+    "ARCHITECTURE.md": {
+      "before_sha256": "ef2e9cb31bb238d0f4064214c1feb3f48eda12f9cbde7adfa9dfd9464c49e1ec",
+      "after_sha256": "aeb688a52183eb2fa0d9d3f161a2abde5ef9d3ee3a3df890b4e31679670b51e2"
+    },
+    "PERFORMANCE.md": {
+      "before_sha256": "7890aecb1136854ff085de4aa9ac9ba01f2f115285c2d833156682102deb8ec7",
+      "after_sha256": "fc144e2a50c9fe9fcbc6733e75dfb382656264a660192b50ecb4c1a2ab7e8087"
+    },
+    "README.md": {
+      "before_sha256": "e6ad84c9b6b900840a3d4e88f36d06204c7d8808f039a5904897edcaf696f83b",
+      "after_sha256": "1d1fbe3672e6434c591306f6001edc9f5ae989d9dac7a4c7f8f9dcf494d03fbd"
+    },
+    "docs/ACCEPTANCE.md": {
+      "before_sha256": "0e8184150182318de1a4e306b1025f316dafe91a1f94502769cabd5ce7f1db6b",
+      "after_sha256": "0c0bcaf31100419e1ae803376d59b5ea3e14d75ed53c44a18ddb37a09939535f"
+    },
+    "docs/Anka64-next-session-compiler-shell-ssh.md": {
+      "before_sha256": "2df7c24ed555ae6aa986effefb0c85291473252c1f2bbd02a6804e1fba5518f7",
+      "after_sha256": "b9cd5db682cebd65aaf32c219f6e37fadc8870bdfc29580851c7bdf5ed726cb7"
+    },
+    "docs/COMPACT_EMISSION_REGRESSION_FIX.md": {
+      "before_sha256": null,
+      "after_sha256": "0001f06df349927723aa421107d109d9b9f548bb030e447f76b49d081bfc5dc0"
+    },
+    "docs/COMPACT_EMISSION_REGRESSION_NATIVE.log": {
+      "before_sha256": null,
+      "after_sha256": "bb2ec1c9c000701fef21961b4534fa2b79c46b994ce4b2be345c7de1c3444178"
+    },
+    "docs/COMPACT_EMISSION_RUNTIME.md": {
+      "before_sha256": "c144d53c16ff7300695afa75be468b2611d0a20bb18e3b4cee98df41543bc8b2",
+      "after_sha256": "17ef2a1a3df58a766fc3d8e96a8b6597974f5dcbc83ac3d628581e7236a96e62"
+    },
+    "docs/C_COMPILER_CONVERGENCE.md": {
+      "before_sha256": "f45d79f488d675863cffc9779fa47b81fe5e8ac77beaaf7e2823fc2e13660dfd",
+      "after_sha256": "730bfd659ca8f6f97f556c2597e6d354b596251ae1e6f631f545bf7438f98aec"
+    },
+    "docs/NANO_GAPS.md": {
+      "before_sha256": "deba6a622b9ebb118802cb4e979c9f1e068895c4bbed39ce27d32b8dee56d1f1",
+      "after_sha256": "667bb46c350791edde0537c744159454abfa935936f42a5a348f72bd20c18154"
+    },
+    "scripts/anka_compact_runtime.py": {
+      "before_sha256": "b30dd7f2934e4971990e0dca879a883d055c7e39a308ab25e28b6d9630e78c42",
+      "after_sha256": "2f5fbb14f5c1906eb9868c3aae0a2f4ce55edd59a746ed37f8f66b1982375d7d"
+    },
+    "scripts/test_anka110_compact_regressions.py": {
+      "before_sha256": null,
+      "after_sha256": "5e405291acd42d53ea950eb951f27d40d38214537001406d5c442bd0e5405a9a"
+    },
+    "scripts/test_anka110_compact_runner.py": {
+      "before_sha256": "364cd0d68bf1e6d1dcd2db763da1b2f2cd339b3a472e8f9c1f63383234bdf5ab",
+      "after_sha256": "759b504cb4d2709a4d7afbd43e9e86ff7d29afb5e996d9da2b9d274046609926"
+    },
+    "src/anka64/ankald_tests.rs": {
+      "before_sha256": "f7d541800e6ec13e12b7a502dd8dda5678bdbec9dd45ea23af44f9195bf95e65",
+      "after_sha256": "e058776f36399b9f6621217bfc59c9eae92542356f55d868f2a5beb9c1382add"
+    },
+    "src/anka64/compiler_adapter/protected_modules.rs": {
+      "before_sha256": "55df7ede4a731a15046a8df0e8fad365f33b87a8bba49afa2feabb4b9f937a9c",
+      "after_sha256": "be9141c0daff115af64fcb47ae8f27bac7ddb01da6ca7ceea279cfb9631b8a39"
+    },
+    "src/anka64/dev_compiler.rs": {
+      "before_sha256": "f5e1ee52a6505abb197715a13c1e1245547089393df804536b6e6d745cd457a6",
+      "after_sha256": "939779bc7d63f71a351e852d0fa407eb5e9c25c561dd3887902df1b135a13af5"
+    },
+    "src/anka64/os/compiler_retry/admission/tests/lifetime.rs": {
+      "before_sha256": "ae30caeb805739dfdd3f3ad56b029f26c082b3f43472f994af956b2eb9ac2d18",
+      "after_sha256": "52a8a6e703347c466a91db559e71b738455e43270c09ee598849affbb10dde7c"
+    },
+    "src/anka64/os/compiler_retry/capture/tests.rs": {
+      "before_sha256": "e667585bdf1916041d1f4b6be9d94e63fc83dac5a2afdff033e565ad58e2f0d5",
+      "after_sha256": "f194ef20ae95f3de970ab337ebc8b7ea43072e3b3812f9f47e55240695ef468d"
+    },
+    "src/anka64/os/compiler_retry/producer_entry_tests.rs": {
+      "before_sha256": "0278e12bddb21f08ea6d52ff4a42a0edd9459a23b25740a4b4b04485f0d62ce2",
+      "after_sha256": "749a4fab0f516e1d3f04b617e1e13f1b85095be4e67c8fdf573c61c324dbe234"
+    },
+    "src/anka64/os/compiler_retry/producer_publication_tests.rs": {
+      "before_sha256": "91ec1148eb1b50d2c58ff65b24a66eb33a18fbc272ebcd478b28276cf7e20e1c",
+      "after_sha256": "b2670bcefaee1a71d515edf757840b73bb1119a49fa4d79155475b8dd36e4ab4"
+    },
+    "src/anka64/os/compiler_retry/producer_tests.rs": {
+      "before_sha256": "1764a9c388a10d8d32b6199df7b760fead83061d6c6b0b56be9499c19bc2628c",
+      "after_sha256": "4b6c61ce5566ed2d8f44c9b0dec7686c9881acd87403fbe9587c20d75a730b89"
+    },
+    "src/anka64/userspace_rebuild/malloc_tests.rs": {
+      "before_sha256": "d79e4779004083bd5532357f421cc1e60d13a943e7199a0a40ce161753640098",
+      "after_sha256": "ff5e6db27a972657a698d2536f7ae16a48193a808bafed33bf79e947d2135135"
+    },
+    "userspace/system/compiler/README.md": {
+      "before_sha256": "6296fcbd60e47a8356f8981490567e7f6d4e6da09c7531fffdcc0e905f9b4b47",
+      "after_sha256": "91ce092c617419e9d704e52ff29d818c1a6683b88e346cd6fc6850f5714f8ee1"
+    }
+  }
+}

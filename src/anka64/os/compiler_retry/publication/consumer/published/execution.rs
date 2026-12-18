@@ -31,7 +31,8 @@ impl Drop for LinkedCompilerRunReport<'_> {
     }
 }
 pub(super) fn machine_charge(image:usize,config:DevelopmentRunConfig)->Result<u64,CompilerLinkError> {
-    if image==0 || image>0x200000 || config.quantum==0 || config.max_rounds==0
+    let policy=crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().map_err(|_|CompilerLinkError::Binding)?;
+    if image==0 || image>policy.large_application_output_bytes.max(policy.application_output_bytes) || config.quantum==0 || config.max_rounds==0
         || config.dispatch_budget().is_err()
         || config.virtual_limit==0 || config.virtual_limit>0x1000000 || config.virtual_limit%4096!=0
         || config.supervisor_stack_size==0 || config.supervisor_stack_size%4096!=0 || config.supervisor_stack_size>=config.virtual_limit
@@ -87,8 +88,8 @@ impl Kernel {
         let record=&self.compiler_publications.links[&epoch];
         let image=record.image.as_ref().ok_or(CompilerLinkError::Binding)?;
         let profile=record.profile;
-        let limit=match profile {ApplicationLinkProfile::Standard=>0x100000,ApplicationLinkProfile::Large=>0x200000};
-        if image.entry>=image.code_size || image.entry%8!=0 || image.code_size==0 || image.lit_start!=image.code_size
+        let limit=profile.module_limit();
+        if image.entry>=image.code_size || image.entry%4!=0 || image.code_size==0 || image.code_size.checked_add(7).map(|n|n & !7)!=Some(image.lit_start)
             || image.lit_start>=image.bytes.len() as u64 || image.bytes.len() as u64>limit {
             return Err(CompilerLinkError::Binding);
         }

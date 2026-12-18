@@ -1,0 +1,236 @@
+Rust was not compiled or executed in this validation. Runner tests use inert subprocesses; printed Cargo commands are selection checks only.
+
+== native compact emission ==
+test_bootstrap_intrinsics_never_enter_protected_c (__main__.CompactRuntime.test_bootstrap_intrinsics_never_enter_protected_c) ... ok
+test_call_patches_use_all_22_bits_and_refuse_the_next_word (__main__.CompactRuntime.test_call_patches_use_all_22_bits_and_refuse_the_next_word) ... ok
+test_forward_call_to_four_mod_eight_definition (__main__.CompactRuntime.test_forward_call_to_four_mod_eight_definition) ... ok
+test_isa_ret_contract_matches_the_instruction_table (__main__.CompactRuntime.test_isa_ret_contract_matches_the_instruction_table) ... ok
+test_last_four_byte_slot_and_patch_preserve_neighbor (__main__.CompactRuntime.test_last_four_byte_slot_and_patch_preserve_neighbor) ... ok
+test_no_padding_nops_and_exact_four_byte_code_in_both_producers (__main__.CompactRuntime.test_no_padding_nops_and_exact_four_byte_code_in_both_producers) ... ok
+test_odd_module_boundaries_rebase_calls_and_protected_literals (__main__.CompactRuntime.test_odd_module_boundaries_rebase_calls_and_protected_literals) ... ok
+test_old_versions_and_eight_byte_relocations_are_refused (__main__.CompactRuntime.test_old_versions_and_eight_byte_relocations_are_refused) ... ok
+test_selected_large_profile_refuses_then_accepts_identical_bytes (__main__.CompactRuntime.test_selected_large_profile_refuses_then_accepts_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.700s
+
+OK
+
+== native bootstrap source ==
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.192s
+
+OK
+
+== runner selection ==
+test_every_guest_selection_preflights_builds_and_checks_short_cases_first (__main__.CompactRunner.test_every_guest_selection_preflights_builds_and_checks_short_cases_first) ... ok
+test_no_later_guest_runs_after_preflight_build_or_exact_test_failure (__main__.CompactRunner.test_no_later_guest_runs_after_preflight_build_or_exact_test_failure) ... TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 stopped at preflight: /tmp/tmpi8ybi14k/target/compact-acceptance/preflight.log
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+build stopped
+
+TC143 stopped at build: /tmp/tmpkwyl72us/target/compact-acceptance/build.log
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+
+TC143 stopped at focused-01: /tmp/tmphuyvc5ty/target/compact-acceptance/focused-01.log
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC143 stopped at focused-01: /tmp/tmp5bi_y0_c/target/compact-acceptance/focused-01.log
+ok
+test_operator_policy_and_deadline_values_are_preserved (__main__.CompactRunner.test_operator_policy_and_deadline_values_are_preserved) ... ok
+test_seed_encoding_and_placement_checks_precede_real_bootstrap (__main__.CompactRunner.test_seed_encoding_and_placement_checks_precede_real_bootstrap) ... ok
+test_success_is_source_bound_and_never_claims_full_acceptance (__main__.CompactRunner.test_success_is_source_bound_and_never_claims_full_acceptance) ... TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_patch_guards_execute_at_zero_and_relocated -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc143_seed_layout_relocates_growth_without_moving_fixed_data -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_image_policy_refuses_before_execution -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-13: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-14: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-15: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-16: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+TC143 seed: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+TC143 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_guest_compilers_unions_locales -- --exact --ignored --nocapture --test-threads=1
+Selected TC143 checks passed: /tmp/tmppnep1r51/target/compact-acceptance/result-guest-only.json
+Keep this evidence with the same source revision; full acceptance also requires the other selected suites.
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_active_seed_encoding_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_patch_guards_execute_at_zero_and_relocated -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::dev_compiler::virtual_layout_tests::tc143_seed_layout_relocates_growth_without_moving_fixed_data -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc143_seed_image_policy_refuses_before_execution -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-13: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-14: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-15: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-16: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+OK
+
+== native complete-tool preflight ==
+{
+  "ankacc2_stage3.c": {
+    "source_bytes": 107649,
+    "sha256": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+    "bootstrap_code_bytes": 288032,
+    "bootstrap_functions": 221,
+    "instructions": {
+      "count": 72008,
+      "nops": 0,
+      "off22_min_words": -70635,
+      "off22_max_words": 47847,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 154487,
+    "bootstrap_output_headroom": 1809120,
+    "bootstrap_function_headroom": 35
+  },
+  "ankacc2_abi2.c": {
+    "source_bytes": 163421,
+    "sha256": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089"
+  },
+  "ankapp.c": {
+    "source_bytes": 59469,
+    "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+    "bootstrap_code_bytes": 107180,
+    "bootstrap_functions": 80,
+    "instructions": {
+      "count": 26795,
+      "nops": 0,
+      "off22_min_words": -26606,
+      "off22_max_words": 20349,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 202667,
+    "bootstrap_output_headroom": 1989972,
+    "bootstrap_function_headroom": 176
+  },
+  "ankald.c": {
+    "source_bytes": 31282,
+    "sha256": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a",
+    "bootstrap_code_bytes": 84888,
+    "bootstrap_functions": 73,
+    "instructions": {
+      "count": 21222,
+      "nops": 0,
+      "off22_min_words": -21099,
+      "off22_max_words": 13214,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 230854,
+    "bootstrap_output_headroom": 2012264,
+    "bootstrap_function_headroom": 183
+  },
+  "abi2_protected": {
+    "aom_bytes": 1425288,
+    "code_bytes": 637240,
+    "image_bytes": 1260976,
+    "entry": 0,
+    "functions": 228,
+    "maximum_function_locals": 1382,
+    "compiler_admission_end": 3424256,
+    "lit_start": 637240,
+    "alignment_gap": 0,
+    "instructions": {
+      "count": 159310,
+      "nops": 0,
+      "off22_min_words": -153868,
+      "off22_max_words": 136476,
+      "maximum_pframe_ordinal": 227
+    },
+    "aom_sha256": "7d90aa64d7e52b3ccc26a1b490b1c8f63a1997b6c45588e44feb23524e553098",
+    "image_sha256": "8705d0ad3face8cbae06ffceb163d069567b17892d0f2066587cee19f9f9e633",
+    "source_headroom": 98715,
+    "output_headroom": 2769016,
+    "bootstrap_table_bytes_required": 307200,
+    "bootstrap_table_headroom": 741376,
+    "function_headroom": 28,
+    "locals_headroom": 666,
+    "service_input_pool_start": 4194304,
+    "service_tools_backing_estimate": 655360,
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 4275864,
+      "placed_bytes": 5791744,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 5791744,
+      "virtual_end": 5943296,
+      "placement_headroom": 19374080,
+      "kernel_physical_end": 25251840
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 12582912,
+      "placed_bytes": 18878464,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 18878464,
+      "virtual_end": 19030016,
+      "placement_headroom": 6287360,
+      "kernel_physical_end": 25251840
+    }
+  }
+}
+TC143 native resource preflight passed: /workspace/scratch/853e8b799f66/tc143-seed-native-preflight.json

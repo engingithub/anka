@@ -37,8 +37,7 @@ impl StaticManifest {
         let mut at=0;
         if word(bytes,&mut at)?!=1345400887 {return Err(FrameError::Manifest);}
         let version=word(bytes,&mut at)?;
-        if matches!(version,2|3){return Ok(0);}
-        if version!=5{return Err(FrameError::Manifest);}
+        if version!=6{return Err(FrameError::Manifest);}
         word(bytes,&mut at)?;let frames=word(bytes,&mut at)?;
         if frames>bytes.len() as u64/32{return Err(FrameError::Geometry);}
         for _ in 0..frames {skip(&mut at,3,8,bytes.len())?;let n=word(bytes,&mut at)?;skip(&mut at,n,32,bytes.len())?;}
@@ -123,10 +122,10 @@ impl StaticManifest {
         for _ in 0..references {
             let r=StaticSite{site:word(bytes,at)?,target:word(bytes,at)?};
             let pc=usize::try_from(r.site).map_err(|_|FrameError::Geometry)?;
-            if r.site<8 || r.site%8!=0 || !sites.insert(r.site)
-                || !frames.iter().any(|f|f.entry<r.site && r.site.checked_add(8).is_some_and(|n|n<=f.end))
+            if r.site<4 || r.site%4!=0 || !sites.insert(r.site)
+                || !frames.iter().any(|f|f.entry<r.site && r.site.checked_add(4).is_some_and(|n|n<=f.end))
                 || code.get(pc..pc+4)!=Some(&(57u32<<26).to_le_bytes()[..])
-                || code.get(pc-8..pc-4)!=Some(&((22u32<<26)|29).to_le_bytes()[..]) {return Err(FrameError::Manifest);}
+                || code.get(pc-4..pc)!=Some(&((22u32<<26)|29).to_le_bytes()[..]) {return Err(FrameError::Manifest);}
             plan.sites.push(r);
         }
         plan.wire_offset=start;plan.wire_bytes=bytes[start..*at].to_vec();Ok(plan)

@@ -37,7 +37,7 @@ fn typed(mut bytes:Vec<u8>,tag:&str,complete:bool,field_name:&str) -> Vec<u8> {
     }
     let size=trailer.len() as u64;set_word(&mut trailer,16,size);
     bytes.extend(trailer);let size=bytes.len() as u64;
-    set_word(&mut bytes,8,2);set_word(&mut bytes,24,size);bytes
+    set_word(&mut bytes,8,4);set_word(&mut bytes,24,size);bytes
 }
 
 #[test]
@@ -123,11 +123,11 @@ fn c4_real_large_application_link_and_load() {
     code[16..20].copy_from_slice(&branch.to_le_bytes());
     let mut epilogue=Asm64::new();epilogue.punframe();epilogue.nop();epilogue.ret();epilogue.nop();
     code[size-16..].copy_from_slice(&epilogue.to_bytes());
-    let metadata:Vec<u8>=[1345400887u64,2,size as u64,1,0,size as u64,16,0]
+    let metadata:Vec<u8>=[1345400887u64,6,size as u64,1,0,size as u64,16,0,0,0,0]
         .into_iter().flat_map(u64::to_le_bytes).collect();
     let bytes=protected_test_aom(&code,&metadata,&[("main",1,0,&[])],&[]);
     assert!(ValidatedPointerModule::from_aom(&bytes).is_err());
-    let module=ValidatedPointerModule::from_aom_with_limit(&bytes,ankald::LARGE_APPLICATION_LIMIT).unwrap();
+    let module=ValidatedPointerModule::from_aom_with_limit(&bytes,ankald::large_application_limit()).unwrap();
     assert!(ankald::run_protected_ankald(&[],std::slice::from_ref(&module)).is_err());
     let image=ankald::run_large_protected_ankald(&ankald_image().bytes,&[module]).unwrap();
     assert_eq!(image.code_size,size as u64);assert_eq!(&image.bytes[..size],code);

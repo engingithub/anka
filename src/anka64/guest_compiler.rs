@@ -46,6 +46,18 @@ pub(crate) fn call_stmt(name: &str, args: Vec<Expr>) -> Stmt {
     Stmt::Expr(Expr::Call(name.into(), args))
 }
 
+// OFF22 bounds do not fit MOVI's signed 18-bit literal field. Construct them
+// using small literals, and keep the offset in a local: this expression needs
+// exactly the three scratch registers available to the seed backend.
+fn seed_offset_out_of_range(offset: VarId) -> Expr {
+    let min = binop(BinOp::Shl, lit(-1), lit((OFF22_BITS - 1) as i64));
+    let max = binop(BinOp::Sub,
+        binop(BinOp::Shl, lit(1), lit((OFF22_BITS - 1) as i64)), lit(1));
+    binop(BinOp::Or,
+        binop(BinOp::Lt, var(offset), min),
+        binop(BinOp::Lt, max, var(offset)))
+}
+
 /// Inclusive range predicate: lo ≤ x ≤ hi.
 ///
 /// One definition of character-class membership.  Never use a one-sided
@@ -92,8 +104,10 @@ pub(crate) fn enc_s(opcode: i64) -> Expr {
 //   Code  ≺  Source  ≺  Workspace  ≺  Output  ≺  Stack
 //
 // TEXT_SIZE = align_up(compiled_bytes, 0x1000).
-// TEXT_SIZE: page-aligned upper bound on the HOST compiler (CC_A, ~27KB).
-// The test `text_size_is_derived` enforces TEXT_SIZE = align_up(CC_A, 0x1000).
+// TEXT_SIZE: page-aligned bound on the frozen host-built CC_A (~27KB).
+// The historical `text_size_is_derived` test enforces this frozen geometry.
+// The active development seed uses the same fixed data ABI but may occupy an
+// allocated code suffix once it outgrows the zero-base window (dev_compiler.rs).
 //
 // The canonical compiler binary (CC_B, ~57KB) runs at a SEPARATE virtual
 // base address (CCB_CODE_BASE = 0x30000) so its code does not overlap with
@@ -342,7 +356,7 @@ fn expr_stack_restore() -> Vec<Stmt> {
 /// `second_skip_cond`: BCC condition to skip MOVI 1 for the second variant.
 /// Uses var(1) to determine which operator was saved.
 fn emit_cmp_sequence(first_tok: i64, first_skip_cond: i64,
-                     second_skip_cond: i64) -> Vec<Stmt> {
+                     second_skip_cond: i64, compact: bool) -> Vec<Stmt> {
     vec![
         call_stmt("emit", vec![
             enc_r(OP_CMP, 0, GEN_R5, GEN_R4)]),
@@ -351,9 +365,9 @@ fn emit_cmp_sequence(first_tok: i64, first_skip_cond: i64,
         Stmt::If(
             binop(BinOp::Eq, var(1), lit(first_tok)),
             vec![call_stmt("emit", vec![
-                enc_b(first_skip_cond, lit(4))])],
+                enc_b(first_skip_cond, lit(if compact { 2 } else { 4 }))])],
             vec![call_stmt("emit", vec![
-                enc_b(second_skip_cond, lit(4))])],
+                enc_b(second_skip_cond, lit(if compact { 2 } else { 4 }))])],
         ),
         call_stmt("emit", vec![
             enc_i(OP_MOVI, GEN_R4, 0, lit(1))]),
@@ -1309,7 +1323,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
             Stmt::VarDecl(3, Type::Int, Some(deref(lit(WS_LIT_POS)))),
             // Underflow guard: if (lp < 8) { error; }
             Stmt::If(
-                binop(BinOp::Lt, var(3), lit(8)),
+                binop(BinOp::Lt, var(3), lit(if source_controls { 4 } else { 8 })),
                 vec![
                     deref_assign(lit(WS_ERROR), lit(1)),
                     Stmt::Return(lit(0)),
@@ -1319,7 +1333,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
             // Width-safe collision: if (lp - 8 < pos) { error; }
             Stmt::If(
                 binop(BinOp::Lt,
-                    binop(BinOp::Sub, var(3), lit(8)),
+                    binop(BinOp::Sub, var(3), lit(if source_controls { 4 } else { 8 })),
                     var(1)),
                 vec![
                     deref_assign(lit(WS_ERROR), lit(1)),
@@ -1332,11 +1346,13 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
                     binop(BinOp::Shl,
                         binop(BinOp::Shl, lit(OP_NOP), lit(26)),
                         lit(32))))),
-            deref_assign(
-                binop(BinOp::Add, lit(LAYOUT_OUT), var(1)),
-                var(2)),
+            if source_controls {
+                call_stmt("ankastore32", vec![binop(BinOp::Add, lit(LAYOUT_OUT), var(1)), var(0)])
+            } else {
+                deref_assign(binop(BinOp::Add, lit(LAYOUT_OUT), var(1)), var(2))
+            },
             deref_assign(lit(WS_OUT_POS),
-                binop(BinOp::Add, var(1), lit(8))),
+                binop(BinOp::Add, var(1), lit(if source_controls { 4 } else { 8 }))),
             Stmt::Return(lit(0)),
         ],
     };
@@ -1572,7 +1588,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
     };
 
     // ─── patch_call(call_pos, func_addr) ───────────
-    let fn_patch_call = Function {
+    let mut fn_patch_call = Function {
         name: "patch_call".into(),
         params: vec![(0, Type::Int), (1, Type::Int)],
         ret_type: Type::Int,
@@ -1595,9 +1611,11 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
                     binop(BinOp::Shl,
                         binop(BinOp::Shl, lit(OP_NOP), lit(26)),
                         lit(32))))),
-            deref_assign(
-                binop(BinOp::Add, lit(LAYOUT_OUT), var(0)),
-                var(4)),
+            if source_controls {
+                call_stmt("ankastore32", vec![binop(BinOp::Add, lit(LAYOUT_OUT), var(0)), var(3)])
+            } else {
+                deref_assign(binop(BinOp::Add, lit(LAYOUT_OUT), var(0)), var(4))
+            },
             Stmt::Return(lit(0)),
         ],
     };
@@ -1646,7 +1664,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
     };
 
     // ─── patch_branch(pos, cond, target) ───────────
-    let fn_patch_branch = Function {
+    let mut fn_patch_branch = Function {
         name: "patch_branch".into(),
         params: vec![(0, Type::Int), (1, Type::Int), (2, Type::Int)],
         ret_type: Type::Int,
@@ -1655,9 +1673,15 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
         ],
         body: vec![
             Stmt::VarDecl(3, Type::Int, Some(
-                binop(BinOp::Shr,
+                if source_controls {
+                    // Divide the nonnegative, aligned positions before taking
+                    // their difference, so the checked displacement is signed.
+                    binop(BinOp::Sub,
+                        binop(BinOp::Shr, var(2), lit(2)),
+                        binop(BinOp::Shr, var(0), lit(2)))
+                } else { binop(BinOp::Shr,
                     binop(BinOp::Sub, var(2), var(0)),
-                    lit(2)))),
+                    lit(2)) })),
             Stmt::VarDecl(4, Type::Int, Some(
                 binop(BinOp::Or,
                     binop(BinOp::Or,
@@ -1671,12 +1695,37 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
                     binop(BinOp::Shl,
                         binop(BinOp::Shl, lit(OP_NOP), lit(26)),
                         lit(32))))),
-            deref_assign(
-                binop(BinOp::Add, lit(LAYOUT_OUT), var(0)),
-                var(5)),
+            if source_controls {
+                call_stmt("ankastore32", vec![binop(BinOp::Add, lit(LAYOUT_OUT), var(0)), var(4)])
+            } else {
+                deref_assign(binop(BinOp::Add, lit(LAYOUT_OUT), var(0)), var(5))
+            },
             Stmt::Return(lit(0)),
         ],
     };
+
+    if source_controls {
+        for (function, target, offset) in [(&mut fn_patch_call, 1, 2), (&mut fn_patch_branch, 2, 3)] {
+            let reject = |condition| Stmt::If(condition,
+                vec![deref_assign(lit(WS_ERROR), lit(1)), Stmt::Return(lit(0))], vec![]);
+            // The first original statement initializes the displacement local.
+            // Check it before encoding or writing the instruction.
+            function.body.insert(1, reject(seed_offset_out_of_range(offset)));
+            // Separate geometry checks keep every expression within the seed's
+            // scratch-register capacity. OR combines sign/alignment bits without
+            // adding nested comparisons or evaluating the displacement twice.
+            let positions = binop(BinOp::Or, var(0), var(target));
+            function.body.splice(0..0, [
+                reject(binop(BinOp::Or,
+                    binop(BinOp::Lt, positions.clone(), lit(0)),
+                    binop(BinOp::Ne, binop(BinOp::And, positions, lit(3)), lit(0)))),
+                reject(binop(BinOp::Or,
+                    binop(BinOp::Lt, deref(lit(WS_OUT_POS)), lit(4)),
+                    binop(BinOp::Lt,
+                        binop(BinOp::Sub, deref(lit(WS_OUT_POS)), lit(4)), var(0)))),
+            ]);
+        }
+    }
 
     // ─── compile_call(ns, nl) ──────────────────────
     // Shared call-expression compiler used by both
@@ -1684,7 +1733,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
     // At entry, current token is '('.
     // Params: ns(0)=name_start, nl(1)=name_len
     // Locals: argc(2), code_pos(3)
-    let fn_compile_call = Function {
+    let mut fn_compile_call = Function {
         name: "compile_call".into(),
         params: vec![(0, Type::Int), (1, Type::Int)],
         ret_type: Type::Int,
@@ -1776,6 +1825,32 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
             Stmt::Return(lit(0)),
         ],
     };
+
+    if source_controls {
+        let at = fn_compile_call.body.len() - 5;
+        fn_compile_call.body.insert(at, Stmt::If(
+            binop(BinOp::Eq,var(1),lit(10)),
+            vec![kw_byte_chain(0, &[97,110,107,97,108,111,97,100,51,50],
+                Stmt::If(binop(BinOp::Eq,var(2),lit(1)),vec![
+                    call_stmt("emit",vec![enc_i(23,4,0,lit(0))]),
+                    call_stmt("emit",vec![enc_i(23,1,0,lit(2))]),
+                    call_stmt("emit",vec![enc_i(OP_MOVI,2,0,lit(16))]),
+                    call_stmt("emit",vec![enc_r(OP_SHL,1,1,2)]),
+                    call_stmt("emit",vec![enc_r(OP_OR,4,4,1)]),
+                    Stmt::Return(lit(0)),
+                ],vec![deref_assign(lit(WS_ERROR),lit(1)),Stmt::Return(lit(0))]))],vec![]));
+        fn_compile_call.body.insert(at, Stmt::If(
+            binop(BinOp::Eq,var(1),lit(11)),
+            vec![kw_byte_chain(0, &[97,110,107,97,115,116,111,114,101,51,50],
+                Stmt::If(binop(BinOp::Eq,var(2),lit(2)),vec![
+                    call_stmt("emit",vec![enc_i(31,1,0,lit(0))]),
+                    call_stmt("emit",vec![enc_i(OP_MOVI,2,0,lit(16))]),
+                    call_stmt("emit",vec![enc_r(OP_SHR,1,1,2)]),
+                    call_stmt("emit",vec![enc_i(31,1,0,lit(2))]),
+                    call_stmt("emit",vec![enc_i(OP_MOVI,GEN_R4,0,lit(0))]),
+                    Stmt::Return(lit(0)),
+                ],vec![deref_assign(lit(WS_ERROR),lit(1)),Stmt::Return(lit(0))]))],vec![]));
+    }
 
     // ─── compile_primary() ─────────────────────────
     // Source-slice version: saves name_start/name_len
@@ -2300,7 +2375,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
                     inner.extend(emit_cmp_sequence(
                         TOK_LT, COND_GE,   // < skips on GE
                         COND_GT,            // <= skips on GT
-                    ));
+                        source_controls));
                     inner
                 },
             ));
@@ -2337,7 +2412,7 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
                     inner.extend(emit_cmp_sequence(
                         TOK_EQEQ, COND_NE,  // == skips on NE
                         COND_EQ,             // != skips on EQ
-                    ));
+                        source_controls));
                     inner
                 },
             ));
@@ -2542,8 +2617,13 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
                             binop(BinOp::Sub,
                                 deref(lit(WS_OUT_POS)), var(3)),
                             lit(2)))),
-                    call_stmt("emit", vec![
-                        enc_b(COND_AL, var(1))]),
+                    if source_controls {
+                        Stmt::If(seed_offset_out_of_range(1),
+                            vec![deref_assign(lit(WS_ERROR),lit(1)),Stmt::Return(lit(0))],
+                            vec![call_stmt("emit",vec![enc_b(COND_AL,var(1))])])
+                    } else {
+                        call_stmt("emit", vec![enc_b(COND_AL,var(1))])
+                    },
                     call_stmt("patch_branch", vec![
                         var(4), lit(COND_EQ),
                         deref(lit(WS_OUT_POS))]),
@@ -2822,29 +2902,41 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
 
             // Instruction 0: SUBI SP, SP, frame_size
             assign(2, enc_i(OP_SUBI, GEN_SP, GEN_SP, var(5))),
-            assign(2, binop(BinOp::Or, var(2), var(3))),
-            deref_assign(var(1), var(2)),
+            if source_controls {
+                call_stmt("ankastore32", vec![var(1),var(2)])
+            } else {
+                deref_assign(var(1),binop(BinOp::Or,var(2),var(3)))
+            },
 
             // Instruction 1: ST LR, [SP, frame_size - 8]
-            assign(1, binop(BinOp::Add, var(1), lit(8))),
+            assign(1, binop(BinOp::Add, var(1), lit(if source_controls { 4 } else { 8 }))),
             assign(2, enc_i(OP_ST, GEN_LR, GEN_SP,
                 binop(BinOp::Sub, var(5), lit(8)))),
-            assign(2, binop(BinOp::Or, var(2), var(3))),
-            deref_assign(var(1), var(2)),
+            if source_controls {
+                call_stmt("ankastore32", vec![var(1),var(2)])
+            } else {
+                deref_assign(var(1),binop(BinOp::Or,var(2),var(3)))
+            },
 
             // Instruction 2: ST FP, [SP, frame_size - 16]
-            assign(1, binop(BinOp::Add, var(1), lit(8))),
+            assign(1, binop(BinOp::Add, var(1), lit(if source_controls { 4 } else { 8 }))),
             assign(2, enc_i(OP_ST, GEN_FP, GEN_SP,
                 binop(BinOp::Sub, var(5), lit(16)))),
-            assign(2, binop(BinOp::Or, var(2), var(3))),
-            deref_assign(var(1), var(2)),
+            if source_controls {
+                call_stmt("ankastore32", vec![var(1),var(2)])
+            } else {
+                deref_assign(var(1),binop(BinOp::Or,var(2),var(3)))
+            },
 
             // Instruction 3: ADDI FP, SP, frame_size - 16
-            assign(1, binop(BinOp::Add, var(1), lit(8))),
+            assign(1, binop(BinOp::Add, var(1), lit(if source_controls { 4 } else { 8 }))),
             assign(2, enc_i(OP_ADDI, GEN_FP, GEN_SP,
                 binop(BinOp::Sub, var(5), lit(16)))),
-            assign(2, binop(BinOp::Or, var(2), var(3))),
-            deref_assign(var(1), var(2)),
+            if source_controls {
+                call_stmt("ankastore32", vec![var(1),var(2)])
+            } else {
+                deref_assign(var(1),binop(BinOp::Or,var(2),var(3)))
+            },
 
             // ─── Return-path closure (6B.4.4) ──────────
             Stmt::If(

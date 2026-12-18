@@ -189,7 +189,10 @@ fn spawn(
     serial: u64,
 ) -> ProcessKey {
     assert_eq!(image.entry, 0);
-    assert!(image.code_size < 0x10000);
+    assert!(image.bytes.len() < 0x10000, "fixture image overlaps its stack");
+    assert_eq!(image.lit_start, (image.code_size + 7) & !7);
+    assert!(image.bytes[image.code_size as usize..image.lit_start as usize]
+        .iter().all(|&b| b == 0));
     let code = &image.bytes[..image.code_size as usize];
     let program =
         ValidatedPointerProgram::from_image(code, &image.bytes[image.lit_start as usize..])
@@ -202,12 +205,12 @@ fn spawn(
     let base = 0x10000 + serial * 0x40000;
     let code_obj =
         k.fabric
-            .alloc_object("malloc-client-code", code.len() as u64, ObjectKind::Memory);
+            .alloc_object("malloc-client-code", image.bytes.len() as u64, ObjectKind::Memory);
     assert!(k.fabric.place_object(code_obj, base));
-    k.fabric.write_physical(base, code);
+    k.fabric.write_physical(base, &image.bytes);
     assert!(k.fabric.seal_object(code_obj));
     k.fabric
-        .grant(domain, code_obj, 0, code.len() as u64, Permissions::RX);
+        .grant(domain, code_obj, 0, image.bytes.len() as u64, Permissions::RX);
     let stack = k
         .fabric
         .alloc_object("malloc-client-stack", 0x10000, ObjectKind::Memory);
@@ -227,7 +230,7 @@ fn spawn(
     k.fabric
         .grant(domain, trap, 0, trap_bytes.len() as u64, Permissions::RX);
     let mut core = Anka64Core::new(agent, domain);
-    core.address_map.add(0, code.len() as u64, code_obj);
+    core.address_map.add(0, image.bytes.len() as u64, code_obj);
     core.address_map.add(0x20000, 0x10000, stack);
     core.address_map.add(0x40000, trap_bytes.len() as u64, trap);
     core.trap_vector = 0x40000;
@@ -341,12 +344,16 @@ fn p107_concurrent_fixture_bounds_trace_with_increasing_work() {
         // Direct process entry has no CALL return authority. Exit via the real
         // syscall, retaining the required (unreached) manifest RET epilogue.
         a.movi(R0, 0); a.nop(); a.movi(R1, 42); a.nop(); a.trap(0); a.nop();
-        a.punframe(); a.nop(); a.ret(); a.nop();
+        a.punframe(); a.nop(); a.ret();
+        if iterations == 128 { a.nop(); } // exercise both code/metadata alignments
         let mut bytes = a.to_bytes();
         let code_size = bytes.len() as u64;
-        bytes.extend([1345400887u64, 2, code_size, 1, 0, code_size, 16, 0]
+        assert_eq!(code_size % 8, if iterations == 128 { 0 } else { 4 });
+        let lit_start = (code_size + 7) & !7;
+        bytes.resize(lit_start as usize, 0);
+        bytes.extend([1345400887u64,6, code_size, 1, 0, code_size, 16, 0,0,0,0]
             .into_iter().flat_map(u64::to_le_bytes));
-        let image = AnkaldLinkedImage { bytes, code_size, lit_start: code_size,
+        let image = AnkaldLinkedImage { bytes, code_size, lit_start,
             entry: 0, process_slots_observed: 0 };
         let mut k = Kernel::new(concurrent_fabric());
         k.enable_heap_service(8192).unwrap();

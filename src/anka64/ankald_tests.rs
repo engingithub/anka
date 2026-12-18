@@ -2,7 +2,7 @@
 
 use std::sync::OnceLock;
 
-use super::aom::{AomModule, AOM_RELOC_CALL_PC20};
+use super::aom::{AomModule, AOM_RELOC_CALL_PC22};
 use super::ankald::{
     link_and_publish_with_ankald, publish_linked_image, run_ankald,
     AnkaldError, AnkaldLinkPublishError,
@@ -98,16 +98,17 @@ fn add_rodata(module: &[u8], data: &[u8]) -> Vec<u8> {
 // bootstrap. The separate p107 acceptance covers exact self-hosted production.
 pub(crate) fn protected_test_aom(code: &[u8], metadata: &[u8],
     symbols: &[(&str, u64, u64, &[u64])], relocations: &[(u64, u64)]) -> Vec<u8> {
-    let rodata = 112 + code.len() as u64;
+    let rodata = (112 + code.len() as u64 + 7) & !7;
     let syms = rodata + metadata.len() as u64;
     let relocs = syms + symbols.len() as u64 * 160;
     let total = relocs + relocations.len() as u64 * 48;
     let mut bytes = b"ANKAOM1\0".to_vec();
-    for word in [1, 112, total, 112, code.len() as u64, 8, rodata,
+    for word in [4, 112, total, 112, code.len() as u64, 4, rodata,
         metadata.len() as u64, 8, syms, symbols.len() as u64, relocs, relocations.len() as u64] {
         bytes.extend_from_slice(&word.to_le_bytes());
     }
     bytes.extend_from_slice(code);
+    bytes.resize(rodata as usize,0);
     bytes.extend_from_slice(metadata);
     for &(name, binding, value, params) in symbols {
         bytes.extend_from_slice(&(name.len() as u64).to_le_bytes());
@@ -119,7 +120,7 @@ pub(crate) fn protected_test_aom(code: &[u8], metadata: &[u8],
         for i in 0..4 { bytes.extend_from_slice(&params.get(i).copied().unwrap_or(0).to_le_bytes()); }
     }
     for &(offset, symbol) in relocations {
-        for word in [1, offset, 8, 1, symbol, 0] { bytes.extend_from_slice(&word.to_le_bytes()); }
+        for word in [1, offset, 4, 1, symbol, 0] { bytes.extend_from_slice(&word.to_le_bytes()); }
     }
     bytes
 }
@@ -132,15 +133,15 @@ pub(crate) fn protected_test_modules() -> Vec<super::pointer_frames::ValidatedPo
     caller.call(6); caller.nop(); caller.punframe(); caller.nop(); caller.ret(); caller.nop();
     caller.pframe(0); caller.nop(); caller.plocal(8, 0); caller.nop();
     caller.punframe(); caller.nop(); caller.ret(); caller.nop();
-    let metadata: Vec<u8> = [1345400887u64, 2, 72, 2,
-        40, 72, 16, 1, 0, 16, 16, 3, 0, 40, 16, 1, 0, 4, 1, 1]
+    let metadata: Vec<u8> = [1345400887u64,6, 72, 2,
+        40, 72, 16, 1, 0, 16, 16, 3, 0, 40, 16, 1, 0, 4, 1, 1,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let caller = protected_test_aom(&caller.to_bytes(), &metadata,
         &[("tail", 1, 40, &[1]), ("touch", 2, 0, &[1002, 1]), ("main", 1, 0, &[])], &[(8, 1)]);
     let mut callee = Asm64::new();
     callee.pframe(0); callee.nop(); callee.call(0); callee.nop(); callee.plocal(8, 0); callee.nop();
     callee.punframe(); callee.nop(); callee.ret(); callee.nop();
-    let metadata: Vec<u8> = [1345400887u64, 2, 40, 1, 0, 40, 16, 1, 0, 16, 16, 3]
+    let metadata: Vec<u8> = [1345400887u64,6, 40, 1, 0, 40, 16, 1, 0, 16, 16, 3,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let callee = protected_test_aom(&callee.to_bytes(), &metadata,
         &[("touch", 1, 0, &[1002, 1]), ("tail", 2, 0, &[1])], &[(8, 1)]);
@@ -157,7 +158,7 @@ fn p108_protected_link_merges_frames_and_resolves_both_call_directions() {
     use super::pointer_frames::ValidatedPointerProgram;
     let inputs = protected_test_modules();
     let image = run_protected_ankald(&ankald_image().bytes, &inputs).unwrap();
-    assert_eq!((image.code_size, image.lit_start, image.entry, image.bytes.len()), (112, 112, 0, 336));
+    assert_eq!((image.code_size, image.lit_start, image.entry, image.bytes.len()), (112, 112, 0, 360));
     let program = ValidatedPointerProgram::from_image(&image.bytes[..112], &image.bytes[112..]).unwrap().unwrap();
     assert_eq!(program.frames.iter().map(|f| f.entry).collect::<Vec<_>>(), [40, 0, 72]);
     assert_eq!(program.frames[2].locals, inputs[1].frames()[0].locals);
@@ -216,7 +217,10 @@ fn p108_protected_link_guest_rejects_bad_frame_and_relocation_slots() {
     for (offset, value) in [(112, (44u64 << 26) | (63u64 << 58)),
         (rodata + 24, 1), (rodata + 32, 8), (reloc + 8, 0), (reloc + 40, 1),
         (112 + 8, (50u64 << 26) | 1 | (63u64 << 58)),
-        (112 + 16, (50u64 << 26) | 1 | (63u64 << 58)), (112 + 8, 50u64 << 26)] {
+        (112 + 16, (50u64 << 26) | 1 | (63u64 << 58)),
+        // The adjacent word is an instruction, not mandatory NOP padding.
+        // A forged frame entry remains invalid independently of that layout.
+        (112 + 8, (50u64 << 26) | (((44u64 << 26) | 2) << 32))] {
         let mut bad = inputs[0].bytes().to_vec(); set_word(&mut bad, offset, value);
         assert_eq!(run_ankald(&ankald_image().bytes, &[&bad, inputs[1].bytes()], "main"),
             Err(AnkaldError::LinkerRejected(9)), "offset={offset} value={value}");
@@ -242,7 +246,7 @@ fn p108_protected_link_checks_every_guest_patch_and_metadata_field() {
     for (pc, word) in [(8, (50u32 << 26) | 8), // valid frame, wrong imported function
         (16, (50u32 << 26) | 0x3ffffc), // changed internal CALL, still valid code
         (88, (45u32 << 26) | (6 << 22)), // legal PLOCAL with changed destination
-        (76, (63u32 << 26) | 1)] { // noncanonical padding
+        (76, (63u32 << 26) | 1)] { // changed explicit instruction, even if semantically a NOP
         let mut changed = image.clone();
         changed.bytes[pc..pc+4].copy_from_slice(&word.to_le_bytes());
         assert_eq!(validate_protected_link_result(&inputs, &changed), Err(AnkaldError::InvalidProtectedResult));
@@ -265,7 +269,7 @@ fn p108_protected_link_limits_combined_image_before_execution() {
     let limit = super::compiler_run_config::CompilerRunConfig::from_environment().unwrap().application_output_bytes;
     // Repeated modules isolate geometry preflight; the empty tool is a sentinel
     // proving refusal occurs before any attempt to execute a linker.
-    let per_module = inputs[0].module().code.len() + inputs[0].module().rodata.len() - 32;
+    let per_module = inputs[0].module().code.len() + inputs[0].module().rodata.len() - 56;
     let count = limit / per_module + 1;
     assert_eq!(run_protected_ankald(&[], &vec![inputs[0].clone(); count]), Err(AnkaldError::InvalidProtectedLayout));
     let size = (limit / 5) & !7usize;
@@ -274,12 +278,12 @@ fn p108_protected_link_limits_combined_image_before_execution() {
     code[size-16..size-12].copy_from_slice(&(46u32 << 26).to_le_bytes());
     let mut ending = super::isa::Asm64::new(); ending.ret();
     code[size-8..size-4].copy_from_slice(&ending.to_bytes());
-    let metadata: Vec<u8> = [1345400887u64, 2, size as u64, 1, 0, size as u64, 16, 0]
+    let metadata: Vec<u8> = [1345400887u64,6, size as u64, 1, 0, size as u64, 16, 0,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let bytes = protected_test_aom(&code, &metadata, &[("main", 1, 0, &[])], &[]);
     let module = ValidatedPointerModule::from_aom(&bytes).unwrap();
     assert!(5 * size <= limit);
-    assert!(5 * (size + 32) + 32 > limit, "metadata must put the combined image over policy");
+    assert!(5 * (size + 32) + 56 > limit, "metadata must put the combined image over policy");
     assert_eq!(run_protected_ankald(&[], &vec![module; 5]), Err(AnkaldError::InvalidProtectedLayout));
 }
 
@@ -296,10 +300,11 @@ fn tc140_protected_link_frame_count_is_bounded_by_image_geometry() {
         asm.pframe(index as u32); asm.nop(); asm.punframe(); asm.nop(); asm.ret(); asm.nop();
     }
     let code = asm.to_bytes();
-    let mut words = vec![1345400887u64, 2, code.len() as u64, count as u64];
+    let mut words = vec![1345400887u64, 6, code.len() as u64, count as u64];
     for index in 0..count {
         words.extend_from_slice(&[(index * 24) as u64, ((index + 1) * 24) as u64, 16, 0]);
     }
+    words.extend_from_slice(&[0,0,0]);
     let metadata: Vec<u8> = words.iter().flat_map(|word| word.to_le_bytes()).collect();
     let names: Vec<_> = (0..count).map(|index|
         if index == 0 { "main".to_owned() } else { format!("function{index}") }).collect();
@@ -352,12 +357,14 @@ fn p104_real_stage3_modules_link_inside_anka_and_patch_exact_call() {
     assert_eq!(linked.entry, caller_parsed.symbol("main").unwrap().value);
 
     let relocation = &caller_parsed.relocations[0];
-    assert_eq!(relocation.kind, AOM_RELOC_CALL_PC20);
+    assert_eq!(relocation.kind, AOM_RELOC_CALL_PC22);
+    assert_eq!(relocation.width, 4);
     let patch = relocation.offset as usize;
     let word = u32::from_le_bytes(linked.bytes[patch..patch + 4].try_into().unwrap());
-    let pad = u32::from_le_bytes(linked.bytes[patch + 4..patch + 8].try_into().unwrap());
     assert_eq!(word >> 26, 50);
-    assert_eq!(pad >> 26, 63);
+    assert_eq!(&linked.bytes[..patch], &caller_parsed.code[..patch]);
+    assert_eq!(&linked.bytes[patch + 4..caller_parsed.code.len()],
+        &caller_parsed.code[patch + 4..], "CALL patch must preserve every neighboring instruction");
     let disp = sign_extend_22(word);
     let resolved = i128::from(relocation.offset) + i128::from(disp) * 4;
     let caller_code = caller_parsed.header.code_size;
@@ -498,7 +505,7 @@ fn compiler_producer_link_fixture(size: usize, parameters: &[u64]) -> Vec<u8> {
     code[size-16..size-12].copy_from_slice(&(46u32 << 26).to_le_bytes());
     let mut ending = super::isa::Asm64::new(); ending.ret();
     code[size-8..size-4].copy_from_slice(&ending.to_bytes());
-    let metadata: Vec<u8> = [1345400887u64, 2, size as u64, 1, 0, size as u64, 16, 0]
+    let metadata: Vec<u8> = [1345400887u64,6, size as u64, 1, 0, size as u64, 16, 0,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     protected_test_aom(&code, &metadata, &[("main", 1, 0, parameters)], &[])
 }

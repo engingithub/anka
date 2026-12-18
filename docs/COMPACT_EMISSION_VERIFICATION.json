@@ -3,7 +3,7 @@
   "task": "TC143",
   "date": "2026-12-18",
   "timezone": "America/Chicago",
-  "status": "formal contracts verified; production implementation and actual compact fixed point outstanding",
+  "status": "formal contracts verified after RET opcode correction; implementation delivered; actual compact guest fixed point outstanding",
   "baseline": {
     "inputs_in_application_order": [
       {
@@ -46,10 +46,10 @@
   "compact_integrity_tests": 4,
   "log": {
     "path": "docs/COMPACT_EMISSION_KLEIS.log",
-    "sha256": "c52982e2cc3e9923dbd7e6732b07e492e7261b37945c0294d76f106c7f7c0b72"
+    "sha256": "3d4801d7ef712d4798423de86bd51af4f9822905c47992255c7d403cf5e78b5c"
   },
   "proof_inputs": {
-    "docs/COMPACT_EMISSION_CASES.json": "2a513aeba3152c84ef72a9d183579f44fcafe8fa09ae37a79c5658ca28c41838",
+    "docs/COMPACT_EMISSION_CASES.json": "8997cad7d5cdb18305a9cbf66d55dcdfdd46ac95ef048a75d3dc1a192fe6f7fe",
     "scripts/check-anka109-gates.py": "32d4a27a03a5d648ad9360f0379e7bd6bbdc3fd543326a3a24b53983d3e285f3",
     "scripts/check-anka110-compact.sh": "03d53eac63e4654a3ea4d5d9224f866141a8c53d735f1392669a181db8961d99",
     "scripts/generate-anka110-compact.py": "d0e6ef82c112d34093708e6b9699aca39bb6b189f2218488cb1dcb09c1b4eddb",
@@ -65,9 +65,9 @@
     "theories/anka110_compact_linking.kleis": "12aeb36a42c3c62230088d4066ad8bfe7820cae2c36312b3a194d94cbca7f9c7",
     "theories/anka110_compact_linking_core.kleis": "5bef4692ad2ba916efe5964fc5f9b9e83aad7783c0aea34e2620516e61d2ce3d",
     "theories/anka110_compact_linking_false_witnesses.kleis": "7470f0c23ad8aee7def8b3ad9bfd116c3b325141b2c10ea960c94f63b628bd1c",
-    "theories/anka110_compact_metadata.kleis": "571f91037d503bd580c6c9fe8532ae4fd1a4b34b47b8daa04040003613955af3",
-    "theories/anka110_compact_metadata_core.kleis": "dfa1291265efed04de6c467bd32c94612a550694612221b72dcb48be5ecd177f",
-    "theories/anka110_compact_metadata_false_witnesses.kleis": "1555c24cfec249dbadf8c322b19e4519e31cfbbf941408b3169d41436a7cbf3d",
+    "theories/anka110_compact_metadata.kleis": "7f308a691b2bcd1b6ff6e42fc5084626a8d981a242d70455622482e2c031a726",
+    "theories/anka110_compact_metadata_core.kleis": "d1c35e5400b0b29326ee64285321a43b20307a1714430f3fea4e711bdeb12f86",
+    "theories/anka110_compact_metadata_false_witnesses.kleis": "23ad17e15ba1a0ebc2260b84f71f557df106e08fd5b3cb14d3bdd876edc0be30",
     "theories/anka110_compact_patches.kleis": "bdf67ec8c27c894f608cf24750b617ab6c46c8bfc86d6374ac729f257001eb7e",
     "theories/anka110_compact_patches_core.kleis": "44d68cd27a747df1f64883ec227936b1206f737db6c6d15c60980201bef4a94a",
     "theories/anka110_compact_patches_false_witnesses.kleis": "d3591a3aa2ee34bbbf6201360f4d6919e4e658c7e8924bcde348be01a8ed351d",
@@ -109,5 +109,7 @@
     "Stage-3 and ABI-2 fresh guest acceptance",
     "same-source runtime measurements",
     "developer local Rust build and regressions"
-  ]
+  ],
+  "previous_formal_log_sha256": "c52982e2cc3e9923dbd7e6732b07e492e7261b37945c0294d76f106c7f7c0b72",
+  "correction": "RET opcode 51 corrected to actual ISA opcode 56; all 190 positive/hostile pairs rerun"
 }

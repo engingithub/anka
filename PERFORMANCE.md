@@ -7,8 +7,18 @@ executed instructions, including 593,313 padding NOPs (48.59%). Removing those
 executions alone would leave 627,670 instructions; the count ratio is 1.9453,
 not a measured wall-time gain. [TC143](docs/COMPACT_EMISSION.md) advances compact
 four-byte emission before nano, with coordinated relocation/protected metadata
-migration and the existing exact compiler fixed-point gate. This packet supplies
-formal contracts only. Measure the implemented path against the same workloads.
+migration and the existing exact compiler fixed-point gate. The implementation's
+[native preflight](docs/COMPACT_EMISSION_PREFLIGHT.json) observes zero NOPs in the
+complete emitted preprocessor, linker, Stage-3 compiler and protected ABI-2 compiler.
+These are static instruction counts, not an execution profile. The supplied laptop
+log now passes exact compact self-build and the combined Stage-3/ABI-2 guest test
+in 2,917.36 seconds. The corrected 33-test focused continuation and P107
+(397.05 seconds) now pass. The developer reports the full ordinary suite passed:
+2,503 passed, zero failed, 45 ignored in 1,726.00 seconds (28m46s).
+[Functional acceptance](docs/COMPACT_EMISSION_ACCEPTANCE.md) is complete across
+these runs. Suite durations are not a controlled speedup measurement.
+The original three benchmark workloads still need rerunning. See
+[runtime checks](docs/COMPACT_EMISSION_RUNTIME.md).
 The `q0`/`rb`/`wb` byte-helper rewrites remain separate follow-up work. General
 peepholes/register allocation still follow nano.
 

@@ -3,13 +3,17 @@ use super::*;
 use crate::anka64::pointer_frames::ValidatedPointerProgram;
 fn fixture()->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){fixture_value(42)}
 fn fixture_value(value:u64)->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){
+    fixture_geometry(value,false)
+}
+fn fixture_geometry(value:u64,odd:bool)->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId){
     let (mut f,text,_,domain,c)=setup();f.register_agent(c.agent,AgentKind::Cpu(CoreId(0)),domain);
-    let mut a=Asm64::new();a.pframe(0);a.nop();a.movi(R0,29);a.nop();a.trap(0);a.nop();
+    let mut a=Asm64::new();a.pframe(0);a.nop();a.nop();a.movi(R0,29);a.trap(0);a.nop();
     a.pmov(R4,R0);a.nop();a.punframe();a.nop();a.ret();a.nop();
-    let code=a.to_bytes();
+    let mut code=a.to_bytes();if odd {code.truncate(44);}
+    let length=code.len() as u64;
     let mut meta=Vec::new();
     let mut put=|words:&[u64]|{for n in words{meta.extend(n.to_le_bytes());}};
-    put(&[1345400887,5,48,1,0,48,16,0,0,4,1]);
+    put(&[1345400887,6,length,1,0,length,16,0,0,4,1]);
     put(&[0,8,8,1,0,0,0,value]);
     put(&[1,16,16,0,1,1,0,0,0,0,0,0,0,0,8,0]); // const pointer -> scalar
     put(&[2,16,16,1,1,1,0,0,0,0,0,2,0,0,16,0]); // self pointer
@@ -18,6 +22,16 @@ fn fixture_value(value:u64)->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId
     let program=ValidatedPointerProgram::from_image(&code,&meta).unwrap().unwrap();
     f.write_physical(0,&code);f.write_physical(48,&meta);seal_text(&mut f,text,domain);
     (f,c,program,text)
+}
+#[test]
+fn tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count(){
+    let (mut f,mut c,program,_)=fixture_geometry(42,true);
+    assert_eq!(program.code.len(),44);
+    c.admit_pointer_program(&mut f,program,0,0x8000,0x9000).unwrap();
+    c.install_pointer(R4,Some(c.static_pointers[0])).unwrap();
+    assert_eq!(c.pointer_read(&mut f,R4,Width::Double).unwrap(),42u64.to_le_bytes());
+    c.retire_all_pointer_frames(&mut f);
+    assert!(c.pointer_read(&mut f,R4,Width::Double).is_err());
 }
 #[test]
 fn tc140_static_state_survives_frames_and_is_revoked_on_death(){

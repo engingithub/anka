@@ -8,15 +8,19 @@ execution path becomes accepted. The first implementation step now has
 producer reuse, Kleis refinement checks and preserved fresh-realm admission.
 TC140 completes in 441.46 seconds against the historical 3,547.45 seconds, with
 one producer build and every original workload case. No JIT, QEMU target,
-persistent artifact cache or guest compiler optimization is implemented.
+persistent artifact cache is implemented by that producer-reuse work.
+TC143 compact guest emission is accepted separately below.
 
-## Compact emission comes next, 2026-12-18
+## Compact emission functional acceptance, 2026-12-18
 
 The developer confirmed TC142 merged. Its ordinary suite passes 2,490 tests,
 zero failed, 45 ignored in 3,365.09 seconds. The subsequent benchmark identifies
-48.59% executed padding NOPs. [TC143](COMPACT_EMISSION.md) now makes compact
-emission the next focused task, improving the guest program independently of
-host translation. Kleis contracts precede implementation and measured runtime.
+48.59% executed padding NOPs. [TC143](COMPACT_EMISSION.md) changes the guest program
+independently of host translation. [Functional acceptance](COMPACT_EMISSION_ACCEPTANCE.md)
+now includes exact self-build, both guest paths, corrected focused checks and the
+reported full suite: 2,503 passed, zero failed, 45 ignored in 1,726.00 seconds.
+The original three benchmark workloads still need a controlled rerun; this suite
+duration is not a measured speedup against the historical suite.
 The exact fixed-point gate remains unchanged; this is no JIT/QEMU implementation.
 
 ## Earlier regression evidence, 2026-12-17

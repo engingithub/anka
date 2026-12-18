@@ -290,7 +290,7 @@ fn compile_linked_aom_with_capacity(
     capacity: u64, source_limit: u64,
 ) -> Result<CompiledAomModule, DevelopmentCompileError> {
     if image.code_size == 0 || image.code_size > image.bytes.len() as u64
-        || image.entry >= image.code_size || image.entry % 8 != 0
+        || image.entry >= image.code_size || image.entry % 4 != 0
         || (image.lit_start != 0 && (image.lit_start < image.code_size
             || image.lit_start >= image.bytes.len() as u64))
     {
@@ -304,22 +304,22 @@ fn compile_linked_aom_with_capacity(
 
 fn compile_c_with_compiler_image(
     compiler_image: &[u8],
-    seed_at_zero: bool,
+    bootstrap_seed: bool,
     source: &[u8],
     output_limit: u64,
 ) -> Result<CompiledCImage, DevelopmentCompileError> {
-    compile_c_with_geometry(compiler_image, seed_at_zero, source, output_limit, None, 0)
+    compile_c_with_geometry(compiler_image, bootstrap_seed, source, output_limit, None, 0)
 }
 
 fn compile_c_with_geometry(
     compiler_image: &[u8],
-    seed_at_zero: bool,
+    bootstrap_seed: bool,
     source: &[u8],
     output_limit: u64,
     linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64,
 ) -> Result<CompiledCImage, DevelopmentCompileError> {
-    run_compiler(compiler_image, seed_at_zero, source, output_limit, linked,
+    run_compiler(compiler_image, bootstrap_seed, source, output_limit, linked,
         compiler_profile, false).map(|run| run.image)
 }
 
@@ -331,7 +331,7 @@ struct CompilerRun {
 pub(crate) fn compile_for_adapter(image: &super::ankald::AnkaldLinkedImage,
     source: &[u8]) -> Result<super::compiler_adapter::CompilerOutput, DevelopmentCompileError> {
     if image.code_size == 0 || image.code_size > image.bytes.len() as u64
-        || image.entry >= image.code_size || image.entry % 8 != 0
+        || image.entry >= image.code_size || image.entry % 4 != 0
         || (image.lit_start == 0 && image.code_size != image.bytes.len() as u64)
         || (image.lit_start != 0 && (image.lit_start < image.code_size
             || image.lit_start >= image.bytes.len() as u64)) {
@@ -341,10 +341,10 @@ pub(crate) fn compile_for_adapter(image: &super::ankald::AnkaldLinkedImage,
         Some(image), 2, true)?.adapter.ok_or(DevelopmentCompileError::AdapterStateChanged)
 }
 
-fn run_compiler(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+fn run_compiler(compiler_image: &[u8], bootstrap_seed: bool, source: &[u8],
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool) -> Result<CompilerRun, DevelopmentCompileError> {
-    run_compiler_with_tables(compiler_image,seed_at_zero,source,output_limit,linked,
+    run_compiler_with_tables(compiler_image,bootstrap_seed,source,output_limit,linked,
         compiler_profile,strict_adapter,BootstrapTables::compiler())
 }
 
@@ -355,28 +355,28 @@ pub fn compile_c_with_bootstrap_tables(compiler_image: &[u8], source: &[u8],
         None,0,false,tables).map(|r|r.image)
 }
 
-fn run_compiler_with_tables(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+fn run_compiler_with_tables(compiler_image: &[u8], bootstrap_seed: bool, source: &[u8],
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables)
     -> Result<CompilerRun, DevelopmentCompileError> {
-    run_compiler_with_source_limit(compiler_image, seed_at_zero, source, output_limit,
+    run_compiler_with_source_limit(compiler_image, bootstrap_seed, source, output_limit,
         linked, compiler_profile, strict_adapter, tables,
-        if seed_at_zero || compiler_profile==1 {CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?.bootstrap_source_bytes as u64}
+        if bootstrap_seed || compiler_profile==1 {CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?.bootstrap_source_bytes as u64}
         else if compiler_profile==3 {producer_source_size()} else {application_source_size()})
 }
 
 // Every invocation selects one source role from the complete compiler policy.
 // Producer construction and ordinary applications retain distinct semantics.
-fn run_compiler_with_source_limit(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+fn run_compiler_with_source_limit(compiler_image: &[u8], bootstrap_seed: bool, source: &[u8],
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables, source_limit: u64)
     -> Result<CompilerRun, DevelopmentCompileError> {
     let config = CompilerRunConfig::from_environment().map_err(DevelopmentCompileError::InvalidRunConfig)?;
-    run_compiler_with_config(compiler_image, seed_at_zero, source, output_limit, linked,
+    run_compiler_with_config(compiler_image, bootstrap_seed, source, output_limit, linked,
         compiler_profile, strict_adapter, tables, source_limit, config)
 }
 
-fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &[u8],
+fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source: &[u8],
     output_limit: u64, linked: Option<&super::ankald::AnkaldLinkedImage>,
     compiler_profile: u64, strict_adapter: bool, tables: BootstrapTables, source_limit: u64,
     config: CompilerRunConfig) -> Result<CompilerRun, DevelopmentCompileError> {
@@ -385,7 +385,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     let mut debug = super::execution_debug::ExecutionDebug::new("compile")
         .map_err(DevelopmentCompileError::ExecutionDiagnostic)?;
     #[cfg(test)]
-    if debug.enabled() { eprintln!("[DEBUG guest] phase=compile {} source_bytes={} source_limit={source_limit} seed_at_zero={seed_at_zero} output_capacity={output_limit}",
+    if debug.enabled() { eprintln!("[DEBUG guest] phase=compile {} source_bytes={} source_limit={source_limit} bootstrap_seed={bootstrap_seed} output_capacity={output_limit}",
         work.detail("compile"), source.len()); }
     if compiler_image.is_empty() {
         return Err(DevelopmentCompileError::EmptyCompilerImage);
@@ -393,7 +393,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     if compiler_image.len() > config.bootstrap_output_bytes {
         return Err(DevelopmentCompileError::CompilerImageTooLarge);
     }
-    if seed_at_zero {
+    if bootstrap_seed {
         let selected = config.admit_bootstrap_source(source.len())
             .map_err(DevelopmentCompileError::InvalidRunConfig)?;
         if source_limit != selected {
@@ -416,7 +416,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     }
 
     let source_size = compiler_source_backing_size(source.len())?;
-    let layout = compiler_virtual_layout_with_tables(compiler_image.len(), seed_at_zero, output_limit,source_size,tables)?;
+    let layout = compiler_virtual_layout_with_tables(compiler_image.len(), bootstrap_seed, output_limit,source_size,tables)?;
 
     let mut fabric = Fabric::new(DEVELOPMENT_COMPILER_RAM);
     fabric.compiler_source_policy = config.source_policy();
@@ -547,8 +547,8 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
         return Err(DevelopmentCompileError::InitializationRejected);
     }
 
-    if seed_at_zero || strict_adapter || source_size>SOURCE_SIZE as u64 {
-        let payload_limit = if seed_at_zero { source_size.min(source_limit)-8 } else { source_size-8 };
+    if bootstrap_seed || strict_adapter || source_size>SOURCE_SIZE as u64 {
+        let payload_limit = if bootstrap_seed { source_size.min(source_limit)-8 } else { source_size-8 };
         for (at,value) in [(WS_SELECTED_SOURCE_BASE as u64,layout.source_base),
                           (WS_SELECTED_SOURCE_LIMIT as u64,payload_limit)] {
             if !fabric.initialize_object(workspace_obj,at-LAYOUT_WS as u64,&value.to_le_bytes()) {
@@ -882,14 +882,14 @@ fn allocate_placed(
 
 // This launcher is mapped at zero. AOM main is an ordinary function, so CALL
 // must mint return authority. Its signed B-format range comes from the ISA;
-// compiler-entry alignment remains the stricter existing eight-byte contract.
+// compiler entries follow the architectural four-byte instruction alignment.
 fn linked_compiler_launcher(code_base: u64, entry: u64)
     -> Result<Vec<u8>, DevelopmentCompileError> {
     let target = code_base.checked_add(entry)
         .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
     let word_offset = i32::try_from(target / 4)
         .map_err(|_| DevelopmentCompileError::InvalidOutputGeometry)?;
-    if target % 8 != 0 || !super::isa::fits_off22(word_offset as i64) {
+    if target % 4 != 0 || !super::isa::fits_off22(word_offset as i64) {
         return Err(DevelopmentCompileError::InvalidOutputGeometry);
     }
     let mut launcher = super::isa::Asm64::new();
@@ -914,16 +914,16 @@ struct CompilerVirtualLayout {
 }
 
 fn compiler_virtual_layout(
-    compiler_len: usize, seed_at_zero: bool, output_size: u64,
+    compiler_len: usize, bootstrap_seed: bool, output_size: u64,
 ) -> Result<CompilerVirtualLayout, DevelopmentCompileError> {
-    compiler_virtual_layout_with_source(compiler_len,seed_at_zero,output_size,SOURCE_SIZE as u64)
+    compiler_virtual_layout_with_source(compiler_len,bootstrap_seed,output_size,SOURCE_SIZE as u64)
 }
-fn compiler_virtual_layout_with_source(compiler_len:usize,seed_at_zero:bool,output_size:u64,source_size:u64)
+fn compiler_virtual_layout_with_source(compiler_len:usize,bootstrap_seed:bool,output_size:u64,source_size:u64)
     -> Result<CompilerVirtualLayout,DevelopmentCompileError> {
-    compiler_virtual_layout_with_tables(compiler_len,seed_at_zero,output_size,source_size,
+    compiler_virtual_layout_with_tables(compiler_len,bootstrap_seed,output_size,source_size,
         BootstrapTables::compiler())
 }
-fn compiler_virtual_layout_with_tables(compiler_len:usize,seed_at_zero:bool,output_size:u64,
+fn compiler_virtual_layout_with_tables(compiler_len:usize,bootstrap_seed:bool,output_size:u64,
     source_size:u64,tables:BootstrapTables) -> Result<CompilerVirtualLayout,DevelopmentCompileError> {
     let output_end = (LAYOUT_OUT as u64).checked_add(output_size)
         .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
@@ -947,12 +947,11 @@ fn compiler_virtual_layout_with_tables(compiler_len:usize,seed_at_zero:bool,outp
     if source_size>SOURCE_SIZE as u64 { child.reserve(source_size).map_err(DevelopmentCompileError::Placement)?; }
     let child_tables=child.reserve(tables.capacity()).map_err(DevelopmentCompileError::Placement)?;
     if child_tables.base!=tables_base {return Err(DevelopmentCompileError::InvalidBootstrapTables);}
-    // CC_A uses absolute code addresses and stays below the fixed source ABI.
-    // CC_B/CC2 use relative control flow and can occupy an allocated suffix.
-    let child_code = if seed_at_zero {
-        if compiler_len as u64 > LAYOUT_SRC as u64 {
-            return Err(DevelopmentCompileError::InvalidOutputGeometry);
-        }
+    // All three producers use PC-relative CALL/BCC and register-based returns.
+    // Keep a small seed at zero; reserve a disjoint suffix when it outgrows that
+    // window. Only data addresses are fixed by the bootstrap ABI. Image size is
+    // admitted against the selected bootstrap_output_bytes before this layout.
+    let child_code = if bootstrap_seed && compiler_len as u64 <= LAYOUT_SRC as u64 {
         0
     } else {
         child.reserve(compiler_len as u64)
@@ -1073,14 +1072,14 @@ mod virtual_layout_tests {
     #[test]
     fn tc135_linked_launcher_checks_actual_call_range_and_alignment() {
         use super::super::isa::{decode, OFF22_MAX};
-        let last_aligned = (OFF22_MAX as u64 * 4) & !7;
-        for target in [0, (1 << 21) - 8, 1 << 21, 2_288_600, last_aligned] {
+        let last_aligned = OFF22_MAX as u64 * 4;
+        for target in [0, 4, (1 << 21) - 4, 1 << 21, (1 << 21) + 4, 2_288_600, last_aligned] {
             let bytes = linked_compiler_launcher(target, 0).unwrap();
             let call = decode(u32::from_le_bytes(bytes[..4].try_into().unwrap()));
             assert_eq!(call.desc.name, "call");
             assert_eq!(call.imm * 4, target as i64);
         }
-        for target in [1, 4, (1 << 21) + 4, last_aligned + 8, u64::MAX - 7] {
+        for target in [1, 2, 3, 6, last_aligned + 4, last_aligned + 8, u64::MAX - 3] {
             assert!(matches!(linked_compiler_launcher(target, 0),
                 Err(DevelopmentCompileError::InvalidOutputGeometry)), "target={target}");
         }
@@ -1276,11 +1275,29 @@ mod virtual_layout_tests {
         assert!(layout.source_base+application_source_size()<=layout.child_code);
     }
     #[test]
-    fn seed_layout_keeps_absolute_code_below_source_and_stack_above_output() {
+    fn tc143_seed_layout_relocates_growth_without_moving_fixed_data() {
         let layout = compiler_virtual_layout(0x6000, true, development_compiler_output_size()).unwrap();
         assert_eq!(layout.child_code, 0);
         assert!(layout.child_stack >= LAYOUT_OUT as u64 + development_compiler_output_size());
-        assert!(compiler_virtual_layout(LAYOUT_SRC as usize + 1, true, OUTPUT_SIZE as u64).is_err());
+        let tables = BootstrapTables::compiler();
+        for source_size in [SOURCE_SIZE as u64, SOURCE_SIZE as u64 + PLACEMENT_PAGE_SIZE] {
+            for bytes in [LAYOUT_SRC as usize, LAYOUT_SRC as usize + 4, LAYOUT_WS as usize + 4] {
+                let layout = compiler_virtual_layout_with_tables(bytes, true,
+                    development_compiler_output_size(), source_size, tables).unwrap();
+                if bytes <= LAYOUT_SRC as usize {
+                    assert_eq!(layout.child_code, 0);
+                } else {
+                    assert_eq!(layout.child_code, layout.parent_code);
+                    assert!(layout.child_code >= layout.tables_base + tables.capacity());
+                }
+                assert_eq!(layout.source_base == LAYOUT_SRC as u64, source_size <= SOURCE_SIZE as u64);
+                assert!(layout.child_code + bytes as u64 <= layout.child_stack);
+                assert!(layout.child_stack + layout.child_stack_size <= layout.child_trap);
+                assert!(layout.parent_code + bytes as u64 <= layout.parent_stack);
+            }
+        }
+        assert!(compiler_virtual_layout(COMPILER_VIRTUAL_LIMIT as usize, true,
+            OUTPUT_SIZE as u64).is_err());
     }
 }
 

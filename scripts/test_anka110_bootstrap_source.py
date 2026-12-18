@@ -47,7 +47,11 @@ def generated_parser():
         else:
             pieces.append(fragments(name)[0])
     source = ''.join(pieces)
-    changes = [(fragments('canonical_nexttoken')[0], extended_lexer()),
+    changes = [(fragments('canonical_emit')[0], fragments('compact_emit')[0]),
+               (fragments('canonical_encb')[0], fragments('compact_encb')[0]),
+               (fragments('canonical_patchbranch')[0], fragments('compact_patchbranch')[0]),
+               (fragments('canonical_patchcall')[0], fragments('compact_patchcall')[0]),
+               (fragments('canonical_nexttoken')[0], extended_lexer()),
                (fragments('canonical_compilemult')[0], fragments('extended_compilemult')[0]),
                (fragments('canonical_compilerel')[0], fragments('extended_compilerel')[0]),
                (fragments('canonical_compilebitand')[0],
@@ -59,6 +63,14 @@ def generated_parser():
     for old, new in changes:
         assert source.count(old) == 1
         source = source.replace(old, new)
+    for cond in range(6):
+        source=source.replace(f'emit(encb({cond}, 4));',f'emit(encb({cond}, 2));')
+    for old,new in re.findall(r'\.replace\(\"([^\"]*)\", \"([^\"]*)\"\)',body('compact_compilefuncdef')):
+        assert source.count(old)==1,(old,source.count(old))
+        source=source.replace(old,new)
+    marker=f'int pos = *{constant("WS_OUT_POS")}; emit({constant("OP_CALL")} << 26);'
+    assert source.count(marker)==1
+    source=source.replace(marker,fragments('compact_builtin')[0]+marker)
     marker=f'if (*{constant("WS_TOK_TYPE")} != {constant("TOK_LBRACE")}) {{ *{constant("WS_ERROR")} = 1; }} nexttoken(); addfunc(ns, fnl, pc); '
     assert source.count(marker)==1
     source=source.replace(marker,f'if (*{constant("WS_TOK_TYPE")} == {constant("TOK_SEMI")}) {{ nexttoken(); return 0; }} '+marker)
@@ -107,6 +119,8 @@ static word *cell(word a){assert(a>=0 && a<sizeof(memory) && a%8==0);return &mem
 word tc_shr(word a,word b){return (word)((uint64_t)a>>(b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a<<(b&63));}
 word syscall(word n,word a,word b,word c){assert(n==5);return 0;}
+word ankastore32(word a,word v){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n=(uint32_t)v;memcpy((char*)memory+a,&n,4);return 0;}
+word ankaload32(word a){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n;memcpy(&n,(char*)memory+a,4);return n;}
 void reset(void){memset(memory,0,sizeof(memory));}
 void put(word a,word v){M(a)=v;}
 word get(word a){return M(a);}
@@ -180,7 +194,14 @@ void load(word a,const char *s,word n){assert(a>=0 && a+n<sizeof(memory));memcpy
         error,position,used=self.compile(source)
         self.assertEqual(error,0,f'error={error} source_position={position} near={source[max(0,position-80):position+80]!r}')
         self.assertEqual(position,len(source))
-        self.assertGreater(used,131072)  # Exercises the old manifest overlap.
+        self.assertGreater(used,0)
+        # Compact code is smaller; keep the old 128 KiB overlap boundary covered
+        # with real emitted statements instead of assuming the tool's size.
+        large=source+b'\nint capacityprobe(){int x=0;'+b'x=x+1;'*1200+b'return x;}\n'
+        error,position,used=self.compile(large)
+        self.assertEqual(error,0,(error,position))
+        self.assertEqual(position,len(large))
+        self.assertGreater(used,131072)
         self.assertLessEqual(used,1048576)  # PP136 immutable manifest ABI anchor.
 
     def test_bootstrap_rejects_standalone_block_without_exhausting_output(self):

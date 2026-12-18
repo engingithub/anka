@@ -4,7 +4,7 @@
 
 The developer's three benchmarks attribute 593,313 of 1,220,983 executed
 instructions (48.59%) to padding NOPs. Make [compact emission](docs/COMPACT_EMISSION.md)
-the next focused task. Keep the ISA's four-byte width, current-PC OFF22 encoding
+the current focused task. Keep the ISA's four-byte width, current-PC OFF22 encoding
 and PC+4 CALL continuation; migrate AOM/manifest versions and all emitter/linker/
 validator consumers coherently. Preserve genuine instructions, protected metadata,
 selected resource accounting and the **unchanged exact compiler fixed-point
@@ -12,8 +12,22 @@ comparison**, including full bytes, code size, literal boundary and entry.
 
 This is a measured exception to the post-nano optimization schedule. General
 peephole/register allocation, byte-helper rewrites and host translation remain
-separate work. The Kleis contracts and integration checklist precede production
-implementation; no runtime speedup or compact fixed point is claimed here.
+separate work. The [implementation and resource preflight](docs/COMPACT_EMISSION_RUNTIME.md)
+are delivered, with native conformance and the corrected Kleis RET contract passing.
+The fixed-point comparator remains byte-for-byte unchanged. [Laptop functional
+acceptance](docs/COMPACT_EMISSION_ACCEPTANCE.md) now includes both guest paths, the
+exact fixed point, all 33 corrected focused checks and P107, and the reported
+full regression: 2,503 passed, zero failed, 45 ignored in 1,726.00 seconds.
+The original three benchmarks still need a controlled rerun; merge is not recorded.
+
+The migration preserves eight-byte metadata alignment independently of four-byte
+code: an odd instruction count inserts a zero gap outside code, and admission
+uses that aligned base for literals and static initialization. Four-byte CALL
+fixups preserve the adjacent instruction. The ABI-2 function table now preserves
+address bit 2 when removing its two tag bits. AOM v4 and manifest v6 are current;
+stale padded formats fail admission. Large-application output moves from a hidden
+2 MiB constant into the required `large_application_output_bytes` policy field,
+with its original default and binding in producer identity.
 
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](docs/UNIONS_LOCALE_RUNTIME.md)
 pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
@@ -140,14 +154,16 @@ open/edit/save/close/reopen. LLVM follows working nano.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](docs/STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-**Compiler direction, 2026-12-12: working nano before LLVM.** Continue improving
-native C and its libraries, with the ISA and memory fabric evolving alongside
-them. First compile, link and run nano 9.3 with interactive protected
-open/edit/save/reopen acceptance; begin LLVM work afterward. The
-[future-work decision](docs/LLVM_FUTURE_WORK.md) preserves the pointer, optimizer,
-fabric and ABI questions for that later project. No LLVM data layout or target
-ABI is selected now. Nano acceptance is the milestone; full C23 completion or a
-permanent ISA freeze is not required.
+**Compiler direction, clarified 2026-12-18: nano first, two future bootstrap routes.**
+Retain an AnkaCC-rooted GCC bootstrap and a host-built LLVM/Clang cross-compiler
+followed by a native port. [The options and selection evidence](docs/SELF_HOSTING_OPTIONS.md)
+record both without choosing or implementing either. FPGA execution requires
+compatible Anka64 artifacts; an ancestry rooted in AnkaCC is a separate objective.
+Planning and source-based feasibility audits may proceed while the ISA, ABI and
+fabric evolve. Native C and its libraries continue toward nano 9.3's protected
+open/edit/save/reopen milestone; additional toolchain implementation follows nano.
+The [LLVM candidate](docs/LLVM_FUTURE_WORK.md) retains its integration questions.
+Full C23 completion or a permanent ISA freeze is not required.
 
 **Internal compatibility decision, 2026-12-12:** Anka has no deployed-client
 obligation to retain obsolete compiler-request formats. Change the producer,

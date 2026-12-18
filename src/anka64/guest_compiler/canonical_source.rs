@@ -874,6 +874,10 @@ fn extended_stmt_prelude() -> String {
     // generated C itself uses only seed syntax. Parse shifts before relations,
     // relations before equality, then bitwise AND/OR as required by C.
     for (old, new) in [
+        (canonical_emit(), compact_emit()),
+        (canonical_encb(), compact_encb()),
+        (canonical_patchbranch(), compact_patchbranch()),
+        (canonical_patchcall(), compact_patchcall()),
         (canonical_nexttoken(), extended_nexttoken()),
         (canonical_compilemult(), extended_compilemult()),
         (canonical_compilerel(), extended_compilerel()),
@@ -885,6 +889,13 @@ fn extended_stmt_prelude() -> String {
         assert_eq!(source.matches(&old).count(), 1);
         source = source.replacen(&old, &new, 1);
     }
+    for cond in [0,1,2,3,4,5] {
+        source = source.replace(&format!("emit(encb({cond}, 4));"),
+            &format!("emit(encb({cond}, 2));"));
+    }
+    let marker = ["int pos = *",&WS_OUT_POS.to_string(),"; emit(",&OP_CALL.to_string()," << 26);"].concat();
+    assert_eq!(source.matches(&marker).count(),1);
+    source=source.replace(&marker,&(compact_builtin()+&marker));
     let deferred = "addfixup(pos, ns, nl, argc);";
     assert_eq!(source.matches(deferred).count(), 1);
     let eager = format!(
@@ -904,8 +915,8 @@ fn extended_stmt_prelude() -> String {
     // Keep these guards out of the frozen canonical fixed-point source.
     let guard = format!(
         "if (*{e} != 0) {{ return 0; }} \
-         if ((pos < 0) | (*{op} < 8) | (*{lp} < *{op}) | \
-             ((*{op} - 8) < pos) | ((pos & 7) != 0)) {{ \
+         if ((pos < 0) | (*{op} < 4) | (*{lp} < *{op}) | \
+             ((*{op} - 4) < pos) | ((pos & 3) != 0)) {{ \
          *{e} = 1; return 0; }} ",
         e = WS_ERROR, op = WS_OUT_POS, lp = WS_LIT_POS);
     for signature in ["int patchbranch(int pos, int cond, int target) { ",
@@ -940,7 +951,7 @@ fn extended_symbol_source() -> String {
 
 pub(crate) fn extended_compiler_source() -> String {
     let mut source = format!("{}{}{}{}{}", bootstrap_table_source(),
-        extended_stmt_prelude(), canonical_compilefuncdef(),
+        extended_stmt_prelude(), compact_compilefuncdef(),
         canonical_findmain(), extended_compilermain());
     // TC137 helper declarations precede definitions for mutual recursive type/ICE parsing.
     // CC_B still resolves calls against actual definitions and their arities.
@@ -1587,4 +1598,70 @@ mod table_profile_tests {
         assert!(source.contains("base = *73264 +"));
         assert!(bootstrap_table_source().starts_with("int btinit()"));
     }
+}
+
+// TC143: four-byte private-output writes. The trusted bootstrap recognizes
+// ankastore32 and lowers it to two existing STH instructions. No raw-address
+// operation is exposed to protected C applications.
+fn compact_emit() -> String {
+    format!("int emit(int word) {{ int pos = *{op}; int lp = *{lp}; \
+        if ((pos < 0) | ((pos & 3) != 0) | (lp < 4)) {{ *{e}=1; return 0; }} \
+        if (lp-4 < pos) {{ *{e}=1; return 0; }} \
+        ankastore32({out}+pos,word); *{op}=pos+4; return 0; }} ",
+        op=WS_OUT_POS,lp=WS_LIT_POS,e=WS_ERROR,out=LAYOUT_OUT)
+}
+fn compact_patchbranch() -> String {
+    format!("int patchbranch(int pos, int cond, int target) {{ \
+        int disp = (target >> 2) - (pos >> 2); \
+        if ((target < 0) | ((target & 3) != 0) | (disp < (0-(1<<21))) | ((1<<21)-1 < disp)) {{ *{e}=1; return 0; }} \
+        int word = ({bcc} << 26) | (cond << 22) | ((disp << 42) >> 42); \
+        ankastore32({out}+pos,word); return 0; }} ",
+        e=WS_ERROR,bcc=OP_BCC,out=LAYOUT_OUT)
+}
+fn compact_patchcall() -> String {
+    format!("int patchcall(int pos, int addr) {{ \
+        int disp = (addr >> 2) - (pos >> 2); \
+        if ((addr < 0) | ((addr & 3) != 0) | (disp < (0-(1<<21))) | ((1<<21)-1 < disp)) {{ *{e}=1; return 0; }} \
+        int word = ({call} << 26) | ((disp << 42) >> 42); \
+        ankastore32({out}+pos,word); return 0; }} ",
+        e=WS_ERROR,call=OP_CALL,out=LAYOUT_OUT)
+}
+fn compact_builtin() -> String {
+    format!("if ((nl == 11) & (readbyte(ns)==97) & (readbyte(ns+1)==110) & \
+      (readbyte(ns+2)==107) & (readbyte(ns+3)==97) & (readbyte(ns+4)==115) & \
+      (readbyte(ns+5)==116) & (readbyte(ns+6)==111) & (readbyte(ns+7)==114) & \
+      (readbyte(ns+8)==101) & (readbyte(ns+9)==51) & (readbyte(ns+10)==50)) {{ \
+      if (argc != 2) {{ *{e}=1; return 0; }} \
+      emit(enci(31,1,0,0)); emit(enci(22,2,0,16)); emit(encr(7,1,1,2)); \
+      emit(enci(31,1,0,2)); emit(enci(22,4,0,0)); return 0; }} \
+      if ((nl==10) & (readbyte(ns)==97) & (readbyte(ns+1)==110) & \
+      (readbyte(ns+2)==107) & (readbyte(ns+3)==97) & (readbyte(ns+4)==108) & \
+      (readbyte(ns+5)==111) & (readbyte(ns+6)==97) & (readbyte(ns+7)==100) & \
+      (readbyte(ns+8)==51) & (readbyte(ns+9)==50)) {{ \
+      if (argc!=1) {{ *{e}=1; return 0; }} \
+      emit(enci(23,4,0,0)); emit(enci(23,1,0,2)); emit(enci(22,2,0,16)); \
+      emit(encr(6,1,1,2)); emit(encr(4,4,4,1)); return 0; }} ", e=WS_ERROR)
+}
+fn compact_compilefuncdef() -> String {
+    let source = canonical_compilefuncdef();
+    for marker in ["int npad = (63 << 26) << 32;",
+        "*base = enci(17, 15, 15, fs) | npad;",
+        "*(base + 8) = enci(33, 14, 15, fs - 8) | npad;",
+        "*(base + 16) = enci(33, 13, 15, fs - 16) | npad;",
+        "*(base + 24) = enci(16, 13, 15, fs - 16) | npad;"] {
+        assert_eq!(source.matches(marker).count(), 1, "compact prologue marker: {marker}");
+    }
+    canonical_compilefuncdef()
+        .replace("int npad = (63 << 26) << 32;", "")
+        .replace("*base = enci(17, 15, 15, fs) | npad;", "ankastore32(base,enci(17,15,15,fs));")
+        .replace("*(base + 8) = enci(33, 14, 15, fs - 8) | npad;", "ankastore32(base+4,enci(33,14,15,fs-8));")
+        .replace("*(base + 16) = enci(33, 13, 15, fs - 16) | npad;", "ankastore32(base+8,enci(33,13,15,fs-16));")
+        .replace("*(base + 24) = enci(16, 13, 15, fs - 16) | npad;", "ankastore32(base+12,enci(16,13,15,fs-16));")
+}
+
+fn compact_encb() -> String {
+    format!("int encb(int cond, int disp) {{ \
+        if ((disp < (0-(1<<21))) | ((1<<21)-1 < disp)) {{ *{e}=1; return 0; }} \
+        return ({bcc} << 26) | (cond << 22) | ((disp << 42) >> 42); }} ",
+        e=WS_ERROR,bcc=OP_BCC)
 }

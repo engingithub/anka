@@ -1,10 +1,13 @@
 # Native compiler optimization and compact emission
 
 **Updated 2026-12-18:** [TC143 compact emission](COMPACT_EMISSION.md) is now the
-next pre-nano task, after the developer measured 48.59% padding NOPs in three
+current pre-nano task, after the developer measured 48.59% padding NOPs in three
 compiler/linker workloads. Its formal contracts preserve relocations, protected
 metadata and the exact full-byte/geometry compiler fixed point. No general
-optimizer or compact runtime implementation is delivered by those contracts.
+optimizer is delivered. The [compact implementation](COMPACT_EMISSION_RUNTIME.md)
+passes native conformance and preflight; [laptop functional acceptance](COMPACT_EMISSION_ACCEPTANCE.md)
+now covers the exact fixed point, both guest paths and the full regression.
+The original three benchmark workloads still require a controlled rerun.
 Byte-helper rewrites are separate measured work.
 
 Original general-optimizer decision: 2026-12-14, America/Chicago. First complete the [upstream nano milestone](NANO_MILESTONE_ROADMAP.md):

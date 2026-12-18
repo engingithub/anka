@@ -1,0 +1,682 @@
+TC143 native implementation verification, 2026-12-18, America/Chicago.
+No Rust compilation or Rust tests ran. Runner unit tests use inert subprocesses.
+
+=== native-test_anka110_compact_runtime (exit 0) ===
+test_bootstrap_intrinsics_never_enter_protected_c (__main__.CompactRuntime.test_bootstrap_intrinsics_never_enter_protected_c) ... ok
+test_call_patches_use_all_22_bits_and_refuse_the_next_word (__main__.CompactRuntime.test_call_patches_use_all_22_bits_and_refuse_the_next_word) ... ok
+test_forward_call_to_four_mod_eight_definition (__main__.CompactRuntime.test_forward_call_to_four_mod_eight_definition) ... ok
+test_isa_ret_contract_matches_the_instruction_table (__main__.CompactRuntime.test_isa_ret_contract_matches_the_instruction_table) ... ok
+test_last_four_byte_slot_and_patch_preserve_neighbor (__main__.CompactRuntime.test_last_four_byte_slot_and_patch_preserve_neighbor) ... ok
+test_no_padding_nops_and_exact_four_byte_code_in_both_producers (__main__.CompactRuntime.test_no_padding_nops_and_exact_four_byte_code_in_both_producers) ... ok
+test_odd_module_boundaries_rebase_calls_and_protected_literals (__main__.CompactRuntime.test_odd_module_boundaries_rebase_calls_and_protected_literals) ... ok
+test_old_versions_and_eight_byte_relocations_are_refused (__main__.CompactRuntime.test_old_versions_and_eight_byte_relocations_are_refused) ... ok
+test_selected_large_profile_refuses_then_accepts_identical_bytes (__main__.CompactRuntime.test_selected_large_profile_refuses_then_accepts_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.041s
+
+OK
+
+=== native-test_anka110_compact_runner (exit 0) ===
+test_every_guest_selection_preflights_builds_and_checks_short_cases_first (__main__.CompactRunner.test_every_guest_selection_preflights_builds_and_checks_short_cases_first) ... ok
+test_no_later_guest_runs_after_preflight_build_or_exact_test_failure (__main__.CompactRunner.test_no_later_guest_runs_after_preflight_build_or_exact_test_failure) ... TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 stopped at preflight: /tmp/tmp5czlhfbw/target/compact-acceptance/preflight.log
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+build stopped
+
+TC143 stopped at build: /tmp/tmpvbfrmlo3/target/compact-acceptance/build.log
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+
+TC143 stopped at focused-01: /tmp/tmpia60ut9i/target/compact-acceptance/focused-01.log
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC143 stopped at focused-01: /tmp/tmptb3ta_ha/target/compact-acceptance/focused-01.log
+ok
+test_operator_policy_and_deadline_values_are_preserved (__main__.CompactRunner.test_operator_policy_and_deadline_values_are_preserved) ... ok
+test_success_is_source_bound_and_never_claims_full_acceptance (__main__.CompactRunner.test_success_is_source_bound_and_never_claims_full_acceptance) ... TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+TC143 seed: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+TC143 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_guest_compilers_unions_locales -- --exact --ignored --nocapture --test-threads=1
+Selected TC143 checks passed: /tmp/tmppdfeuhuo/target/compact-acceptance/result-guest-only.json
+Keep this evidence with the same source revision; full acceptance also requires the other selected suites.
+TC143 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+native diagnostics passed
+
+TC143 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-compact.py
+native diagnostics passed
+
+TC143 build: cargo test --release --lib --no-run
+TC143 focused-01: cargo test --release --lib anka64::compiler_run_config::tests::tc143_large_application_budget_is_required_and_independent -- --exact --nocapture --test-threads=1
+TC143 focused-02: cargo test --release --lib anka64::ankald::run_config_tests::tc143_linker_profile_uses_the_passed_selection -- --exact --nocapture --test-threads=1
+TC143 focused-03: cargo test --release --lib anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders -- --exact --nocapture --test-threads=1
+TC143 focused-04: cargo test --release --lib anka64::compact_tests::tc143_wire_version_width_and_alignment_are_not_backward_compatible -- --exact --nocapture --test-threads=1
+TC143 focused-05: cargo test --release --lib anka64::compact_tests::tc143_linked_call_neighbor_gap_and_frame_corruption_are_refused -- --exact --nocapture --test-threads=1
+TC143 focused-06: cargo test --release --lib anka64::compact_tests::tc143_compact_format_and_large_budget_are_bound_to_producer_identity -- --exact --nocapture --test-threads=1
+TC143 focused-07: cargo test --release --lib anka64::core::tests::strings::tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-08: cargo test --release --lib anka64::core::tests::static_storage::tc143_static_admission_uses_aligned_metadata_after_odd_instruction_count -- --exact --nocapture --test-threads=1
+TC143 focused-09: cargo test --release --lib anka64::cc2_fixed_point::tests::p106_fixed_point_requires_bytes_and_all_execution_geometry -- --exact --nocapture --test-threads=1
+TC143 focused-10: cargo test --release --lib anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-11: cargo test --release --lib anka64::userspace_rebuild::target_headers_tests::th141_target_headers_storage_preflight -- --exact --nocapture --test-threads=1
+TC143 focused-12: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.024s
+
+OK
+
+=== native-test_anka110_bootstrap_source (exit 0) ===
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.194s
+
+OK
+
+=== native-test_anka110_main_entry (exit 0) ===
+test_changed_symbol_entry_cannot_select_interior_or_metadata (__main__.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (__main__.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (__main__.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (__main__.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (__main__.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (__main__.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (__main__.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... ok
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (__main__.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (__main__.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (__main__.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (__main__.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.204s
+
+OK
+TC135 native producer link: aom=1425288 image=1260976 frames=228 memory_accesses=2853407
+
+=== native-test_anka110_compiler_output_bounds (exit 0) ===
+test_abi2_control_flow_exhaustion_does_not_patch_past_output (__main__.OutputBounds.test_abi2_control_flow_exhaustion_does_not_patch_past_output) ... ok
+test_abi2_producer_fits_its_construction_input_and_publication_bounds (__main__.OutputBounds.test_abi2_producer_fits_its_construction_input_and_publication_bounds) ... ok
+test_exact_self_source_honors_selected_named_local_capacity (__main__.OutputBounds.test_exact_self_source_honors_selected_named_local_capacity) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.750s
+
+OK
+
+=== native-test_anka110_compiler_output_retry (exit 0) ===
+test_actual_p107_publication_sources_retry_and_capacity_independence (__main__.OutputRetry.test_actual_p107_publication_sources_retry_and_capacity_independence) ... ok
+test_checked_need_overflow_bad_geometry_and_first_error (__main__.OutputRetry.test_checked_need_overflow_bad_geometry_and_first_error) ... ok
+test_each_tail_allocator_checks_exact_fit_and_one_word_short (__main__.OutputRetry.test_each_tail_allocator_checks_exact_fit_and_one_word_short) ... ok
+test_later_p107_function_table_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... ok
+test_source_and_representation_refusals_do_not_become_output_retry (__main__.OutputRetry.test_source_and_representation_refusals_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.070s
+
+OK
+
+=== native-test_anka110_short_circuit (exit 0) ===
+test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes (__main__.NativeLogic.test_both_boolean_emitters_match_and_pointer_truth_uses_both_lanes) ... ok
+test_comments_cannot_join_logical_tokens (__main__.NativeLogic.test_comments_cannot_join_logical_tokens) ... ok
+test_control_patch_matches_b_format_and_refuses_out_of_range (__main__.NativeLogic.test_control_patch_matches_b_format_and_refuses_out_of_range) ... ok
+test_eager_binary_helper_keeps_scalar_ops_and_type_rejections (__main__.NativeLogic.test_eager_binary_helper_keeps_scalar_ops_and_type_rejections) ... ok
+test_left_to_right_effects_and_calls_execute_once (__main__.NativeLogic.test_left_to_right_effects_and_calls_execute_once) ... ok
+test_output_exhaustion_never_seals (__main__.NativeLogic.test_output_exhaustion_never_seals) ... ok
+test_patch_checks_unemitted_misaligned_and_overflow_slots (__main__.NativeLogic.test_patch_checks_unemitted_misaligned_and_overflow_slots) ... ok
+test_recursive_parser_frame_stays_small (__main__.NativeLogic.test_recursive_parser_frame_stays_small) ... ok
+test_short_circuit_skips_fault_but_selected_and_bitwise_do_not (__main__.NativeLogic.test_short_circuit_skips_fault_but_selected_and_bitwise_do_not) ... ok
+test_skipped_rhs_still_requires_syntax_and_types (__main__.NativeLogic.test_skipped_rhs_still_requires_syntax_and_types) ... ok
+test_standalone_rust_probes_exit_instead_of_returning_from_entry (__main__.NativeLogic.test_standalone_rust_probes_exit_instead_of_returning_from_entry) ... ok
+test_truth_tables_precedence_and_normalization (__main__.NativeLogic.test_truth_tables_precedence_and_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.808s
+
+OK
+
+=== native-test_anka110_division_remainder (exit 0) ===
+test_abi2_self_source_and_parser_frame_bound (__main__.DivisionRemainder.test_abi2_self_source_and_parser_frame_bound) ... ok
+test_char_promotion_and_scalar_loads (__main__.DivisionRemainder.test_char_promotion_and_scalar_loads) ... ok
+test_comments_and_malformed_tokens (__main__.DivisionRemainder.test_comments_and_malformed_tokens) ... ok
+test_cpu_opcode_contract_matches_both_emitters (__main__.DivisionRemainder.test_cpu_opcode_contract_matches_both_emitters) ... ok
+test_direct_instructions_match_oracle_and_have_no_loop (__main__.DivisionRemainder.test_direct_instructions_match_oracle_and_have_no_loop) ... ok
+test_exact_laptop_fixtures (__main__.DivisionRemainder.test_exact_laptop_fixtures) ... ok
+test_exhaustion_never_seals_partial_arithmetic (__main__.DivisionRemainder.test_exhaustion_never_seals_partial_arithmetic) ... ok
+test_faults_and_short_circuit (__main__.DivisionRemainder.test_faults_and_short_circuit) ... ok
+test_once_left_to_right_operands_and_live_values (__main__.DivisionRemainder.test_once_left_to_right_operands_and_live_values) ... ok
+test_parser_signed_boundaries_in_all_profiles (__main__.DivisionRemainder.test_parser_signed_boundaries_in_all_profiles) ... ok
+test_precedence_associativity_parentheses_and_nested_calls (__main__.DivisionRemainder.test_precedence_associativity_parentheses_and_nested_calls) ... ok
+test_reject_nonscalars_including_skipped_operands (__main__.DivisionRemainder.test_reject_nonscalars_including_skipped_operands) ... ok
+test_rvalue_and_null_provenance (__main__.DivisionRemainder.test_rvalue_and_null_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.739s
+
+OK
+
+=== native-test_anka110_types (exit 0) ===
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.226s
+
+OK
+P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+
+=== native-test_anka110_control_flow (exit 0) ===
+test_compiled_branches_remain_inside_their_functions (__main__.ControlFlow.test_compiled_branches_remain_inside_their_functions) ... ok
+test_complete_guest_probe_and_fault_sources (__main__.ControlFlow.test_complete_guest_probe_and_fault_sources) ... ok
+test_invalid_control_and_operands_fail_closed (__main__.ControlFlow.test_invalid_control_and_operands_fail_closed) ... ok
+test_p107_local_initialization_sources_preprocess_compile_and_link (__main__.ControlFlow.test_p107_local_initialization_sources_preprocess_compile_and_link) ... ok
+test_protected_values_compile_and_link (__main__.ControlFlow.test_protected_values_compile_and_link) ... ok
+test_rust_bootstrap_probe_seals_output_and_propagates_refusal (__main__.ControlFlow.test_rust_bootstrap_probe_seals_output_and_propagates_refusal) ... ok
+test_scalar_execution_and_both_module_paths (__main__.ControlFlow.test_scalar_execution_and_both_module_paths) ... ok
+test_selected_budgets_exact_boundary_and_refusal (__main__.ControlFlow.test_selected_budgets_exact_boundary_and_refusal) ... ok
+test_workspace_selection_crosses_old_one_mib_cap (__main__.ControlFlow.test_workspace_selection_crosses_old_one_mib_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.226s
+
+OK
+
+=== native-test_anka110_structures_compiler (exit 0) ===
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.Structures.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.Structures.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Structures.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Structures.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Structures.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Structures.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Structures.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Structures.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Structures.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Structures.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Structures.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.732s
+
+OK
+
+=== native-test_anka110_subscript (exit 0) ===
+test_abi2_struct_field_chains (__main__.SubscriptChecks.test_abi2_struct_field_chains) ... ok
+test_address_only_and_short_circuit_still_typecheck (__main__.SubscriptChecks.test_address_only_and_short_circuit_still_typecheck) ... ok
+test_byte_probe_checks_target_width_not_pointer_local_load (__main__.SubscriptChecks.test_byte_probe_checks_target_width_not_pointer_local_load) ... ok
+test_capacity_failure_never_reports_an_image (__main__.SubscriptChecks.test_capacity_failure_never_reports_an_image) ... ok
+test_exact_laptop_fixtures_compile_in_both_compilers (__main__.SubscriptChecks.test_exact_laptop_fixtures_compile_in_both_compilers) ... ok
+test_malformed_types_non_lvalues_and_unsupported_declarations (__main__.SubscriptChecks.test_malformed_types_non_lvalues_and_unsupported_declarations) ... ok
+test_p107_all_remaining_invalid_lists_reach_compiler_rejection (__main__.SubscriptChecks.test_p107_all_remaining_invalid_lists_reach_compiler_rejection) ... ok
+test_p107_later_pointer_and_typed_io_rejections (__main__.SubscriptChecks.test_p107_later_pointer_and_typed_io_rejections) ... ok
+test_parenthesized_pointer_arithmetic_and_calls (__main__.SubscriptChecks.test_parenthesized_pointer_arithmetic_and_calls) ... ok
+test_pointer_load_store_and_scalar_width_opcodes (__main__.SubscriptChecks.test_pointer_load_store_and_scalar_width_opcodes) ... ok
+test_raw_emitted_execution_scaling_precedence_and_effects (__main__.SubscriptChecks.test_raw_emitted_execution_scaling_precedence_and_effects) ... ok
+test_reads_writes_pointer_elements_and_single_element_arrays (__main__.SubscriptChecks.test_reads_writes_pointer_elements_and_single_element_arrays) ... ok
+test_recursive_frame_and_bootstrap_profile_stay_bounded (__main__.SubscriptChecks.test_recursive_frame_and_bootstrap_profile_stay_bounded) ... ok
+test_stage3_self_source_and_bootstrap_named_locals (__main__.SubscriptChecks.test_stage3_self_source_and_bootstrap_named_locals) ... ok
+test_tc135_pointer_arrays_are_typed_aggregate_storage (__main__.SubscriptChecks.test_tc135_pointer_arrays_are_typed_aggregate_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.086s
+
+OK
+
+=== native-test_anka110_strings_compiler (exit 0) ===
+test_all_library_functions_compile_and_link_with_six_argument_lanes (__main__.StringCompilerChecks.test_all_library_functions_compile_and_link_with_six_argument_lanes) ... ok
+test_decoding_exact_payload_and_one_terminator (__main__.StringCompilerChecks.test_decoding_exact_payload_and_one_terminator) ... ok
+test_diagnostics_and_no_partial_publication (__main__.StringCompilerChecks.test_diagnostics_and_no_partial_publication) ... ok
+test_linker_rejects_malformed_or_redirected_literal_records (__main__.StringCompilerChecks.test_linker_rejects_malformed_or_redirected_literal_records) ... ok
+test_literal_relocations_follow_module_permutation (__main__.StringCompilerChecks.test_literal_relocations_follow_module_permutation) ... ok
+test_real_guest_acceptance_sources_compile_in_both_producers (__main__.StringCompilerChecks.test_real_guest_acceptance_sources_compile_in_both_producers) ... ok
+test_sizeof_does_not_require_or_relocate_unevaluated_external_calls (__main__.StringCompilerChecks.test_sizeof_does_not_require_or_relocate_unevaluated_external_calls) ... ok
+test_sizeof_initialization_and_address_of_array (__main__.StringCompilerChecks.test_sizeof_initialization_and_address_of_array) ... ok
+test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile (__main__.StringCompilerChecks.test_stage3_remains_within_ccb_seed_numeric_and_syntax_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.830s
+
+OK
+
+=== native-test_anka110_static_storage (exit 0) ===
+test_all_formal_source_cases_in_both_producers_and_both_module_orders (__main__.StaticStorage.test_all_formal_source_cases_in_both_producers_and_both_module_orders) ... ok
+test_callable_entry_inputs_follow_exact_preprocessing (__main__.StaticStorage.test_callable_entry_inputs_follow_exact_preprocessing) ... TC140 execution inputs match both native producers after exact preprocessing.
+ok
+test_complete_self_source_compiles_with_selected_arenas (__main__.StaticStorage.test_complete_self_source_compiles_with_selected_arenas) ... ok
+test_initializer_and_linkage_errors_publish_no_module (__main__.StaticStorage.test_initializer_and_linkage_errors_publish_no_module) ... ok
+test_parenthesized_addresses_member_arrays_and_named_nulls (__main__.StaticStorage.test_parenthesized_addresses_member_arrays_and_named_nulls) ... ok
+test_private_record_tags_do_not_create_public_identity (__main__.StaticStorage.test_private_record_tags_do_not_create_public_identity) ... ok
+test_relocations_reject_bad_bounds_cells_and_targets (__main__.StaticStorage.test_relocations_reject_bad_bounds_cells_and_targets) ... ok
+test_rust_schema_fixture_matches_current_emitter_and_guest_cases (__main__.StaticStorage.test_rust_schema_fixture_matches_current_emitter_and_guest_cases) ... ok
+test_selected_work_exhaustion_has_no_linked_output (__main__.StaticStorage.test_selected_work_exhaustion_has_no_linked_output) ... ok
+test_templates_nulls_const_and_one_past (__main__.StaticStorage.test_templates_nulls_const_and_one_past) ... ok
+test_unused_extern_and_private_names (__main__.StaticStorage.test_unused_extern_and_private_names) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.886s
+
+OK
+
+=== native-test_anka110_unions_locale_compiler (exit 0) ===
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.Unions.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.Unions.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Unions.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Unions.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Unions.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Unions.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Unions.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Unions.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Unions.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Unions.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Unions.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+test_tc142_anonymous_nested_union_and_wrong_tag (__main__.Unions.test_tc142_anonymous_nested_union_and_wrong_tag) ... ok
+test_tc142_bool_representation_guard_obeys_pointer_operand_encoding (__main__.Unions.test_tc142_bool_representation_guard_obeys_pointer_operand_encoding) ... ok
+test_tc142_large_array_selected_policy_and_no_expression_packing (__main__.Unions.test_tc142_large_array_selected_policy_and_no_expression_packing) ... ok
+test_tc142_layout_arithmetic_ceiling_tracks_selected_array_count (__main__.Unions.test_tc142_layout_arithmetic_ceiling_tracks_selected_array_count) ... ok
+test_tc142_union_access_initialization_copy_and_static_recipe_compile (__main__.Unions.test_tc142_union_access_initialization_copy_and_static_recipe_compile) ... ok
+test_tc142_union_layout_and_public_identity (__main__.Unions.test_tc142_union_layout_and_public_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.595s
+
+OK
+
+=== native-test_anka110_unions_locale_runtime (exit 0) ===
+test_failed_build_or_missing_named_pass_stops_before_guest (__main__.Runner.test_failed_build_or_missing_named_pass_stops_before_guest) ... TC142 build: cargo test --release --lib --no-run
+build failure
+
+TC142 failed build; stopped before later stages. /tmp/tmpwvgn7_mg/target/unions-locale-acceptance/build.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+CC_A bootstrap failed
+
+TC142 failed seed-bootstrap; stopped before later stages. /tmp/tmp9ebbwat7/target/unions-locale-acceptance/seed-bootstrap.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC142 failed seed-bootstrap; stopped before later stages. /tmp/tmpn4voxxbe/target/unions-locale-acceptance/seed-bootstrap.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+
+TC142 failed seed-bootstrap; stopped before later stages. /tmp/tmppkzyr_3m/target/unions-locale-acceptance/seed-bootstrap.log
+ok
+test_failed_focused_regression_stops_before_the_long_suite (__main__.Runner.test_failed_focused_regression_stops_before_the_long_suite) ... TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 focused-01: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+global staging preflight failed
+
+TC142 failed focused-01; stopped before later stages. /tmp/tmpeu5nz6s6/target/unions-locale-acceptance/focused-01.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 focused-01: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC142 failed focused-01; stopped before later stages. /tmp/tmpa1x4xnlv/target/unions-locale-acceptance/focused-01.log
+ok
+test_guest_deadline_policy_and_operator_overrides_are_independent (__main__.Runner.test_guest_deadline_policy_and_operator_overrides_are_independent) ... ok
+test_guest_policy_reaches_only_guest_and_is_recorded (__main__.Runner.test_guest_policy_reaches_only_guest_and_is_recorded) ... TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-02: cargo test --release --lib anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-03: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-04: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-05: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-06: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-07: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-08: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-09: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales -- --exact --ignored --nocapture --test-threads=1
+TC142 guest phase deadline: 1789s
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+Selected TC142 checks completed (--abi2-only). Retain logs and /tmp/tmpybf0k3cb/target/unions-locale-acceptance/result-abi2-only.json with this source revision.
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-02: cargo test --release --lib anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-03: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-04: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-05: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-06: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-07: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-08: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-09: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales -- --exact --ignored --nocapture --test-threads=1
+TC142 guest phase deadline: 47s
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+ok
+test_invalid_deadline_configuration_is_rejected (__main__.Runner.test_invalid_deadline_configuration_is_rejected) ... ok
+test_invalid_policy_stops_before_build (__main__.Runner.test_invalid_policy_stops_before_build) ... ok
+test_modes_build_before_exact_guests_and_do_not_select_unrequested_work (__main__.Runner.test_modes_build_before_exact_guests_and_do_not_select_unrequested_work) ... ok
+test_operator_values_are_never_replaced_or_clamped (__main__.Runner.test_operator_values_are_never_replaced_or_clamped) ... ok
+test_regression_continuation_is_exact_and_avoids_guest_bootstrap (__main__.Runner.test_regression_continuation_is_exact_and_avoids_guest_bootstrap) ... ok
+test_unicode_identity_and_generated_recipe_are_current (__main__.Runner.test_unicode_identity_and_generated_recipe_are_current) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.030s
+
+OK
+Selected TC142 checks completed (--abi2-only). Retain logs and /tmp/tmpt9jmzqdx/target/unions-locale-acceptance/result-abi2-only.json with this source revision.
+
+=== preflight (exit 0) ===
+{
+  "ankacc2_stage3.c": {
+    "source_bytes": 107649,
+    "sha256": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+    "bootstrap_code_bytes": 288032,
+    "bootstrap_functions": 221,
+    "instructions": {
+      "count": 72008,
+      "nops": 0,
+      "off22_min_words": -70635,
+      "off22_max_words": 47847,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 154487,
+    "bootstrap_output_headroom": 1809120,
+    "bootstrap_function_headroom": 35
+  },
+  "ankacc2_abi2.c": {
+    "source_bytes": 163421,
+    "sha256": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089"
+  },
+  "ankapp.c": {
+    "source_bytes": 59469,
+    "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+    "bootstrap_code_bytes": 107180,
+    "bootstrap_functions": 80,
+    "instructions": {
+      "count": 26795,
+      "nops": 0,
+      "off22_min_words": -26606,
+      "off22_max_words": 20349,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 202667,
+    "bootstrap_output_headroom": 1989972,
+    "bootstrap_function_headroom": 176
+  },
+  "ankald.c": {
+    "source_bytes": 31282,
+    "sha256": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a",
+    "bootstrap_code_bytes": 84888,
+    "bootstrap_functions": 73,
+    "instructions": {
+      "count": 21222,
+      "nops": 0,
+      "off22_min_words": -21099,
+      "off22_max_words": 13214,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 230854,
+    "bootstrap_output_headroom": 2012264,
+    "bootstrap_function_headroom": 183
+  },
+  "abi2_protected": {
+    "aom_bytes": 1425288,
+    "code_bytes": 637240,
+    "image_bytes": 1260976,
+    "entry": 0,
+    "functions": 228,
+    "maximum_function_locals": 1382,
+    "compiler_admission_end": 3424256,
+    "lit_start": 637240,
+    "alignment_gap": 0,
+    "instructions": {
+      "count": 159310,
+      "nops": 0,
+      "off22_min_words": -153868,
+      "off22_max_words": 136476,
+      "maximum_pframe_ordinal": 227
+    },
+    "aom_sha256": "7d90aa64d7e52b3ccc26a1b490b1c8f63a1997b6c45588e44feb23524e553098",
+    "image_sha256": "8705d0ad3face8cbae06ffceb163d069567b17892d0f2066587cee19f9f9e633",
+    "source_headroom": 98715,
+    "output_headroom": 2769016,
+    "bootstrap_table_bytes_required": 307200,
+    "bootstrap_table_headroom": 741376,
+    "function_headroom": 28,
+    "locals_headroom": 666,
+    "service_input_pool_start": 4194304,
+    "service_tools_backing_estimate": 655360,
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 4275864,
+      "placed_bytes": 5791744,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 5791744,
+      "virtual_end": 5943296,
+      "placement_headroom": 19374080,
+      "kernel_physical_end": 25251840
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 12582912,
+      "placed_bytes": 18878464,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 18878464,
+      "virtual_end": 19030016,
+      "placement_headroom": 6287360,
+      "kernel_physical_end": 25251840
+    }
+  }
+}
+TC143 native resource preflight passed: /workspace/scratch/853e8b799f66/anka-tc143-implementation/target/compact-acceptance/preflight.json
+
+=== static-fixtures (exit 0) ===
+TC140 execution inputs match both native producers after exact preprocessing.
+
+=== compact-fixtures (exit 0) ===
+TC143 compact static-storage fixtures match the current native producer and linker.
+
+=== union-fixtures (exit 0) ===
+TC142 native fixture: stage3 union_assignment
+TC142 native fixture: stage3 invalid_bool
+TC142 native fixture: stage3 valid_bool_zero
+TC142 native fixture: stage3 valid_bool_one
+TC142 native fixture: stage3 typed_null
+TC142 native fixture: stage3 scalar_cannot_forge
+TC142 native fixture: stage3 inactive_pointer
+TC142 native fixture: stage3 static_alias
+TC142 native fixture: stage3 static_alias_switch
+TC142 native fixture: stage3 nested_static_alias
+TC142 native fixture: stage3 saved_pointee
+TC142 native fixture: stage3 common_prefix
+TC142 native fixture: stage3 nested_initializer
+TC142 native fixture: stage3 array_initializer
+TC142 native fixture: stage3 record_initializer
+TC142 native fixture: stage3 saved_member_alias
+TC142 native fixture: stage3 outside_common_prefix
+TC142 native fixture: stage3 adjacent_plain_leaves
+TC142 native fixture: stage3 complete
+TC142 native fixture: stage3 invalid_ctype
+TC142 native fixture: stage3 readonly_query
+TC142 native fixture: stage3 expired_query
+TC142 native fixture: stage3 expired_locale
+TC142 native fixture: abi2 union_assignment
+TC142 native fixture: abi2 invalid_bool
+TC142 native fixture: abi2 valid_bool_zero
+TC142 native fixture: abi2 valid_bool_one
+TC142 native fixture: abi2 typed_null
+TC142 native fixture: abi2 scalar_cannot_forge
+TC142 native fixture: abi2 inactive_pointer
+TC142 native fixture: abi2 static_alias
+TC142 native fixture: abi2 static_alias_switch
+TC142 native fixture: abi2 nested_static_alias
+TC142 native fixture: abi2 saved_pointee
+TC142 native fixture: abi2 common_prefix
+TC142 native fixture: abi2 nested_initializer
+TC142 native fixture: abi2 array_initializer
+TC142 native fixture: abi2 record_initializer
+TC142 native fixture: abi2 saved_member_alias
+TC142 native fixture: abi2 outside_common_prefix
+TC142 native fixture: abi2 adjacent_plain_leaves
+TC142 native fixture: abi2 complete
+TC142 native fixture: abi2 invalid_ctype
+TC142 native fixture: abi2 readonly_query
+TC142 native fixture: abi2 expired_query
+TC142 native fixture: abi2 expired_locale

@@ -106,7 +106,7 @@ pub struct Program {
 // compiled from a statement root (dest = R0 or R4).
 // ───────────────────────────────────────────────────────────────────
 
-const SCRATCH_REGS: usize = 3;
+pub(crate) const SCRATCH_REGS: usize = 3;
 
 /// Number of scratch registers needed to evaluate `expr` without
 /// clobbering a live intermediate.
@@ -458,9 +458,25 @@ impl Compiler {
                 if argc > 0 {
                     self.asm.addi(SP, SP, (argc * 8) as i32);
                 }
-                let call_pos = self.asm.here();
-                self.asm.call(0); // placeholder
-                self.call_fixups.push((call_pos as usize, name.clone()));
+                if name == "ankastore32" {
+                    // TC143 trusted construction primitive. Exactly four bytes;
+                    // the compiler checks the complete private output extent first.
+                    assert_eq!(args.len(), 2);
+                    self.asm.sth(1, 0, 0);
+                    self.asm.movi(2, 16);
+                    self.asm.shr(1, 1, 2);
+                    self.asm.sth(1, 0, 2);
+                    self.asm.movi(0, 0);
+                } else if name == "ankaload32" {
+                    assert_eq!(args.len(),1);
+                    self.asm.ldh(4,0,0); self.asm.ldh(1,0,2);
+                    self.asm.movi(2,16); self.asm.shl(1,1,2);
+                    self.asm.or(0,4,1);
+                } else {
+                    let call_pos = self.asm.here();
+                    self.asm.call(0); // placeholder
+                    self.call_fixups.push((call_pos as usize, name.clone()));
+                }
                 if dest != R0 {
                     self.asm.mov(dest, R0);
                 }
@@ -523,7 +539,9 @@ impl Compiler {
     }
 
     fn patch_branch(&mut self, word_idx: usize, target: i32) {
-        let offset = target - word_idx as i32;
+        let site = i64::try_from(word_idx).expect("instruction index exceeds signed address range");
+        let offset = i64::from(target) - site;
+        assert!(super::isa::fits_off22(offset), "branch/call exceeds signed OFF22 range");
         // Re-encode the branch at word_idx with the correct offset
         let old = self.asm.words_mut()[word_idx];
         let opcode_and_cond = old & 0xFFC00000; // preserve opcode + cond

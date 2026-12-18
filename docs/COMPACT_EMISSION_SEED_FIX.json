@@ -1,0 +1,101 @@
+{
+  "task": "TC143 seed encoding and placement correction",
+  "date": "2026-12-18",
+  "timezone": "America/Chicago",
+  "input_archive": {
+    "filename": "Archive(20261218-163445).zip",
+    "sha256": "d03ba18bc1a522ef17609afa34ceab7cc51230fadbeb01e284cdb82d079a9cc9"
+  },
+  "input_failure_log": {
+    "filename": "test-output-anka110-compact-emission-implementation.txt.zip",
+    "sha256": "ba63eb4b2341f9a964f1e9ec81dfd8db5f63b94e3bd8dc2da5cb037c4dd38889"
+  },
+  "developer_previous_revision": {
+    "rust_build_passed": true,
+    "focused_tests_before_failure": 9,
+    "failed_test": "anka64::dev_compiler::seed_source_tests::pp136_bootstrap_selected_source_preflight",
+    "error": "constant -2097152 does not fit signed 18-bit immediate",
+    "guest_bootstrap_reached": false
+  },
+  "corrections": [
+    "Construct both OFF22 bounds with IMM18-sized operands",
+    "Split seed guards to fit three scratch registers",
+    "Allocate a disjoint code suffix for a seed beyond the old 28 KiB window",
+    "Audit the actual AST and run short encoding/patch/layout checks before guest rebuilds"
+  ],
+  "local_checks": [
+    {
+      "label": "native compact emission",
+      "passed": 9,
+      "failed": 0,
+      "log_sha256": "0d07a8262180c7d1c016ccb0f7e0c253ce0e40411c202a7af2e25335d395aca0"
+    },
+    {
+      "label": "native bootstrap source",
+      "passed": 6,
+      "failed": 0,
+      "log_sha256": "bb3da567f1020047ce08f0f7918d63867c55cde270603dca9e0266dde781b29f"
+    },
+    {
+      "label": "runner selection",
+      "passed": 5,
+      "failed": 0,
+      "log_sha256": "371a5d6478650c9ae393d886664b58ed1c77c6aeec5cc415af5f3ebc1b24b09d"
+    }
+  ],
+  "local_test_total": 20,
+  "native_tool_preflight_passed": true,
+  "native_preflight_sha256": "bee4c6b2319addc3e9bd6b87f0c206839371f71a7df9ffa302f460a8caade06d",
+  "rust_compile_run_here": false,
+  "rust_tests_run_here": false,
+  "rust_formatter_available": false,
+  "corrected_rust_acceptance": "pending developer Mac",
+  "exact_guest_fixed_point": "pending",
+  "full_acceptance": false,
+  "changed_files": {
+    "docs/COMPACT_EMISSION_INTEGRATION.md": {
+      "before": "e4cea510b20e270df9b3f615806b1904249fcf0b043252f969bef1bd75a42427",
+      "after": "c2e5ffebd748b18c65e4f5c86750709040db76c9a0397e83bfb102d19671bb51"
+    },
+    "docs/COMPACT_EMISSION_RUNTIME.md": {
+      "before": "b3377677d011068512e8cf824ec738361b4d0925bd35407c2cc019190e4afa3b",
+      "after": "c144d53c16ff7300695afa75be468b2611d0a20bb18e3b4cee98df41543bc8b2"
+    },
+    "scripts/anka_compact_runtime.py": {
+      "before": "08994baa02663c90ae91763459d86b08092a19845a71a2082e429b2b1f88f5ea",
+      "after": "b30dd7f2934e4971990e0dca879a883d055c7e39a308ab25e28b6d9630e78c42"
+    },
+    "scripts/test_anka110_compact_runner.py": {
+      "before": "4be2f053e4fda87c8bf8c4cc077b1eb6d148b0c3eaceb34520bf3735e705077c",
+      "after": "364cd0d68bf1e6d1dcd2db763da1b2f2cd339b3a472e8f9c1f63383234bdf5ab"
+    },
+    "src/anka64/cc.rs": {
+      "before": "feabbf836e7d6e84e79b82a99cf7dd1030f0ffed52ff7b5518d40d825a2d00e0",
+      "after": "f05ad14281a15d137fa1364afca99dfd17ca4e705628e71d1fb111f410e50164"
+    },
+    "src/anka64/dev_compiler.rs": {
+      "before": "b7c6f13fb170c74ff899461a5a938878736f0904acdbdd0a143747465f95bc38",
+      "after": "f5e1ee52a6505abb197715a13c1e1245547089393df804536b6e6d745cd457a6"
+    },
+    "src/anka64/dev_compiler/seed_source_tests.rs": {
+      "before": "bf5deb13270e8e1bc6b53e44196d17f18d8ad181c2c58cfc450e3ee55b6d4a20",
+      "after": "2ced17f22d0957dc757b76d9b53a2b87a9f36869b957596e8119c7139096ba66"
+    },
+    "src/anka64/guest_compiler.rs": {
+      "before": "7eb72e522ab34429504dd4946c739605abd14dddb72c5cfe498e59a6b0734546",
+      "after": "622ac30fa0153f4c05f5114885237339adb151d9a9634a6606f5adf246d9c912"
+    }
+  },
+  "unchanged": {
+    "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "src/anka64/guest_compiler/canonical_source.rs": "61a964adadfacdd14ef6399246369f15e4110e54771857491cd1873721bd61af",
+    "userspace/system/compiler/ankacc2_stage3.c": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+    "userspace/system/compiler/ankacc2_abi2.c": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089",
+    "userspace/system/compiler/ankald.c": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a",
+    "config/compiler-run.conf": "cb23ebeb5d88c6e64ce2f7507fdcab13f3887f06c382c46d1989f9224dc63b62"
+  },
+  "new_evidence": {
+    "docs/COMPACT_EMISSION_SEED_FIX.md": "4d6a12f2650e697df611d5835b93d2f3e4b3f1297433a984d82864a104e1c19a",
+    "docs/COMPACT_EMISSION_SEED_FIX_NATIVE.log": "f8bcd4b644f4469c080d47ec489d2d88cba43fa3a8daf7f4561925c41156c170"
+  }
+}

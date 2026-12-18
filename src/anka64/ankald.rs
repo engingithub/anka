@@ -56,14 +56,17 @@ enum LinkProfile { Application, CompilerAbi2, LargeApplication }
 impl LinkProfile {
     fn wire(self) -> u64 { match self { Self::Application => 0, Self::CompilerAbi2 => 2, Self::LargeApplication => 3 } }
     fn module_limit(self) -> u64 {
+        self.limit_for(CompilerRunConfig::from_environment().expect("compiler policy"))
+    }
+    fn limit_for(self, config: CompilerRunConfig) -> u64 {
         match self {
-            Self::Application => super::dev_compiler::development_compiler_output_size(),
-            Self::CompilerAbi2 => CompilerRunConfig::from_environment().expect("compiler policy").producer_output_bytes as u64,
-            Self::LargeApplication => LARGE_APPLICATION_LIMIT,
+            Self::Application => config.application_output_bytes as u64,
+            Self::CompilerAbi2 => config.producer_output_bytes as u64,
+            Self::LargeApplication => config.large_application_output_bytes as u64,
         }
     }
     fn image_limit(self) -> u64 {
-        match self {Self::CompilerAbi2=>self.module_limit(),Self::LargeApplication=>LARGE_APPLICATION_LIMIT,Self::Application=>self.module_limit()}
+        match self {Self::CompilerAbi2=>self.module_limit(),Self::LargeApplication=>large_application_limit(),Self::Application=>self.module_limit()}
     }
     fn entry_parameters(self) -> &'static [u64] {
         match self { Self::Application | Self::LargeApplication => &[], Self::CompilerAbi2 => &[2001, 1001] }
@@ -415,9 +418,9 @@ fn run_ankald_process_with_memory(linker_image:&[u8], inputs:&[&[u8]], entry_nam
     put_u64(&mut control, CTRL_ENTRY_LEN, entry_name.len() as u64);
     put_u64(&mut control, CTRL_STATUS as usize, u64::MAX);
     put_u64(&mut control, CTRL_LINK_PROFILE, profile.wire());
-    put_u64(&mut control,96,profile.module_limit());
-    put_u64(&mut control,104,profile.image_limit());
-    put_u64(&mut control,112,140);
+    put_u64(&mut control,96,profile.limit_for(config));
+    put_u64(&mut control,104,profile.limit_for(config));
+    put_u64(&mut control,112,143);
     put_u64(&mut control,CTRL_WORK_LIMIT,config.control_work as u64);
     for (index, (map, bytes)) in input_maps.iter().zip(inputs.iter()).enumerate() {
         let base = CTRL_PREFIX_SIZE + index * MODULE_DESCRIPTOR_SIZE;
@@ -579,14 +582,14 @@ fn run_ankald_process_with_memory(linker_image:&[u8], inputs:&[&[u8]], entry_nam
     let entry = read_u64_physical(&kernel.fabric, control_phys, CTRL_ENTRY);
     let image_size = read_u64_physical(&kernel.fabric, control_phys, CTRL_IMAGE_SIZE);
     if code_size == 0 || code_size > image_size || image_size > scratch_size
-        || entry >= code_size || entry & 7 != 0
+        || entry >= code_size || entry & 3 != 0
         || (lit_start == 0 && image_size != code_size)
         || (lit_start != 0 && (lit_start < code_size || lit_start >= image_size))
     {
         return Err(AnkaldError::InvalidResultGeometry);
     }
 
-    if bounded && image_size>profile.image_limit() {return Err(AnkaldError::InvalidResultGeometry);}
+    if bounded && image_size>profile.limit_for(config) {return Err(AnkaldError::InvalidResultGeometry);}
     let image_len = usize::try_from(image_size).map_err(|_| AnkaldError::SizeOverflow)?;
     let bytes = if bounded {
         let mut bytes=Vec::new();
@@ -607,7 +610,7 @@ fn run_ankald_process_with_memory(linker_image:&[u8], inputs:&[&[u8]], entry_nam
         linker_key, input_keys, scratch_key, control_key })
 }
 
-pub(crate) const LARGE_APPLICATION_LIMIT: u64 = 2 * 1024 * 1024;
+pub(crate) fn large_application_limit() -> u64 { CompilerRunConfig::from_environment().expect("compiler policy").large_application_output_bytes as u64 }
 
 fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -> Result<(u64, u64, usize), AnkaldError> {
     if inputs.is_empty() { return Err(AnkaldError::EmptyInput); }
@@ -620,8 +623,7 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
     let mut code = 0u64;
     let literal_count:usize=inputs.iter().map(|i|i.literals().len()).sum();
     if literal_count as u64>profile.image_limit()/24 {return Err(AnkaldError::InvalidProtectedLayout);}
-    let static_format=inputs.iter().any(|i|!i.statics().wire_bytes.is_empty());
-    let mut metadata = 32u64 + u64::from(literal_count!=0 || static_format)*8 + u64::from(static_format)*16;
+    let mut metadata = 56u64; // v6 frame, literal and static counts, including zero counts
     let mut frames = 0usize;
     for input in inputs {
         let module = input.module();
@@ -631,10 +633,10 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
             return Err(AnkaldError::InvalidProtectedLayout);
         }
         code = code.checked_add(module.code.len() as u64).ok_or(AnkaldError::InvalidProtectedLayout)?;
-        metadata = metadata.checked_add(module.rodata.len() as u64 - 32 - u64::from(!input.literals().is_empty() || !input.statics().wire_bytes.is_empty())*8 - u64::from(!input.statics().wire_bytes.is_empty())*16)
+        metadata = metadata.checked_add(module.rodata.len() as u64 - 56)
             .ok_or(AnkaldError::InvalidProtectedLayout)?;
         frames = frames.checked_add(input.frames().len()).ok_or(AnkaldError::InvalidProtectedLayout)?;
-        if frames as u64 > metadata/32 || code.checked_add(metadata).is_none_or(|n| n > profile.image_limit()) {
+        if frames as u64 > metadata/32 || code.checked_add(7).map(|n|n & !7).and_then(|n|n.checked_add(metadata)).is_none_or(|n| n > profile.image_limit()) {
             return Err(AnkaldError::InvalidProtectedLayout);
         }
     }
@@ -657,12 +659,15 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
 
     let (code_size, metadata_size, frame_count) = protected_geometry(inputs, profile)?;
     let reject = || AnkaldError::InvalidProtectedResult;
-    if image.code_size != code_size || image.lit_start != code_size || image.entry >= code_size || image.entry % 8 != 0
+    let literal_start=code_size.checked_add(7).ok_or_else(reject)? & !7;
+    if image.code_size != code_size || image.lit_start != literal_start || image.entry >= code_size || image.entry % 4 != 0
         || (profile == LinkProfile::CompilerAbi2 && image.entry != 0)
-        || image.bytes.len() as u64 != code_size + metadata_size || image.process_slots_observed != 1 {
+        || image.bytes.len() as u64 != literal_start + metadata_size || image.process_slots_observed != 1 {
         return Err(reject());
     }
-    let (code, metadata) = image.bytes.split_at(code_size as usize);
+    let code=&image.bytes[..code_size as usize];
+    if image.bytes[code_size as usize..literal_start as usize].iter().any(|&b|b!=0){return Err(reject());}
+    let metadata=&image.bytes[literal_start as usize..];
     let program = ValidatedPointerProgram::from_image(code, metadata)
         .map_err(|_| reject())?.ok_or_else(reject)?;
     if program.frames.len() != frame_count
@@ -706,16 +711,17 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
         }
         literal_prefix+=input.literals().len();
         let relocations: BTreeMap<_, _> = module.relocations.iter().map(|r| (r.offset, r)).collect();
-        for (index, original) in module.code.chunks_exact(8).enumerate() {
-            let offset = index as u64 * 8;
+        for (index, original) in module.code.chunks_exact(4).enumerate() {
+            let offset = index as u64 * 4;
             let pc = base + offset;
-            let before = u64::from_le_bytes(original.try_into().unwrap());
-            let after = u64::from_le_bytes(code[pc as usize..pc as usize+8].try_into().unwrap());
+            let before = u32::from_le_bytes(original.try_into().unwrap());
+            let after = u32::from_le_bytes(code[pc as usize..pc as usize+4].try_into().unwrap());
             if decode(before as u32).desc.semantics == Sem::PointerFrame {
-                let mapped = (before & 0x3ffffff) + prefix as u64;
-                if after != ((before & !0x3ffffff) | mapped) { return Err(reject()); }
+                let mapped = u64::from(before & 0x3ffffff) + prefix as u64;
+                if mapped >= 1 << 26 {return Err(reject());}
+                if after != ((before & !0x3ffffff) | mapped as u32) { return Err(reject()); }
             } else if let Some(relocation) = relocations.get(&offset) {
-                if after >> 32 != before >> 32 || after as u32 & !0x3fffff != 50 << 26 {
+                if after & !0x3fffff != 50 << 26 {
                     return Err(reject());
                 }
                 let decoded = decode(after as u32);
