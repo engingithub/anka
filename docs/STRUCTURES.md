@@ -138,8 +138,10 @@ implementation work, not supplied by the Boolean admission contract.
 
 TC137 subsequently implements qualifiers and additional declaration/type forms;
 see [current coverage](TYPES_INTEGERS_RUNTIME.md#implemented-behavior).
-Unions, bit-fields, flexible array members, anonymous members, global/static
-storage, callbacks and variadic transport remain separate work.
+Global/static storage is implemented through TC140. [TC142](UNIONS_LOCALE.md) now
+formalizes unions; their implementation remains next. Bit-fields, flexible array
+members, promoted anonymous members, callbacks and variadic transport remain
+separate work.
 Unsupported syntax must be rejected clearly, including in nonexecuted branches.
 This boundary does not classify ordinary upstream C as a protection violation.
 

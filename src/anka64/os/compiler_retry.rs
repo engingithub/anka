@@ -50,6 +50,7 @@ pub(crate) struct CompilerOutputAttempt {
     loaded_source: Option<ScopedPointer>,
     structure_policy: Option<crate::anka64::structures::StructureLimits>,
     source_policy: Option<crate::anka64::compiler_run_config::CompilerSourcePolicy>,
+    locale_policy: Option<crate::anka64::os::locales::LocaleLimits>,
     run_policy: Option<crate::anka64::compiler_run_config::CompilerRunConfig>,
     // Trusted loader token, used only for read-only failure diagnostics in tests.
     #[cfg(test)]
@@ -152,6 +153,7 @@ impl Kernel {
             structure_policy: None,
             source_policy: None,
             run_policy: None,
+            locale_policy: None,
             #[cfg(test)]
             diagnostic_workspace: None,
             workspace_directory: None,

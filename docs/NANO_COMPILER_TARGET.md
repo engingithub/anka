@@ -1,5 +1,16 @@
 # GNU nano 9.3 as the protected C compiler target
 
+**TC142 accepted, 2026-12-18:** [unions, character classes and locale support](UNIONS_LOCALE_RUNTIME.md)
+pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
+modules and all 22 ABI-2 modules, with two fresh linked runs per profile. The
+[corrected full ordinary regression](UNIONS_LOCALE_ACCEPTANCE.md) passes
+**2,490 tests, zero failed, 45 ignored in 3,365.09 seconds**. ABI-2 previously
+passed in 3,098.55 seconds. The inherited oversized-fixture quota is corrected
+using the existing configurable storage profile; explicit owner/global denials
+remain tested. TC142 runtime acceptance is complete. Nano remains the priority;
+the next measured blockers include stdio/signal, generated configuration and
+remaining C/call support. Complete upstream dependency builds remain open.
+
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
 ## Current target audit, 2026-12-17

@@ -24,7 +24,7 @@ def load_profile(path):
                'HAVE_DIRENT_H': 'userspace/include/dirent.h',
                'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_STDDEF_H':'userspace/include/stddef.h',
                'HAVE_LIMITS_H':'userspace/include/limits.h',
-               'HAVE_SYS_TYPES_H':'userspace/include/sys/types.h'}
+               'HAVE_SYS_TYPES_H':'userspace/include/sys/types.h','HAVE_CTYPE_H':'userspace/include/ctype.h','HAVE_LOCALE_H':'userspace/include/locale.h','HAVE_LANGINFO_H':'userspace/include/langinfo.h','HAVE_WCHAR_H':'userspace/include/wchar.h','HAVE_WCTYPE_H':'userspace/include/wctype.h'}
     if p['available_header_defines'] != allowed:
         raise ValueError('available headers changed; inspect the new implementation first')
     for file in allowed.values():

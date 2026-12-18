@@ -342,6 +342,7 @@ impl Anka64Core {
     pub(crate) fn syscall_read_span(&self, fabric: &Fabric,
         pointer: super::scoped_pointers::ScopedPointer, length: u64)
         -> Result<(ObjectId, u64), PointerMachineError> {
+        fabric.check_union_access(pointer,length,false,false).map_err(|_|PointerMachineError::MissingKind)?;
         if fabric.scoped_pointers.is_heap_pointer(pointer) {
             let owner=self.heap_owner().map_err(PointerMachineError::Heap)?;
             fabric.check_heap_application_span(owner,self.agent,pointer,length,false).map_err(PointerMachineError::Heap)?;
@@ -365,6 +366,7 @@ impl Anka64Core {
     pub(crate) fn syscall_write_span(&self, fabric: &Fabric,
         pointer: super::scoped_pointers::ScopedPointer, length: u64)
         -> Result<(ObjectId, u64), PointerMachineError> {
+        fabric.check_union_access(pointer,length,true,false).map_err(|_|PointerMachineError::MissingKind)?;
         if fabric.scoped_pointers.is_heap_pointer(pointer) {
             let owner=self.heap_owner().map_err(PointerMachineError::Heap)?;
             fabric.check_heap_application_span(owner,self.agent,pointer,length,true).map_err(PointerMachineError::Heap)?;
@@ -424,6 +426,31 @@ impl Anka64Core {
     }
 
     /// Trusted loader admission. Manifest bytes cannot be supplied by user registers.
+    /// Trusted VM loader for frame-only images. Reuse the canonical parser
+    /// and sealed-code/stack binding without exposing pointer issuance.
+    #[cfg(feature = "qemu-frames")]
+    pub fn admit_frame_image(&mut self, fabric: &mut Fabric, code: &[u8], metadata: &[u8],
+        stack_low: u64, stack_high: u64) -> Result<(), super::pointer_frames::FrameError> {
+        use super::pointer_frames::{FrameError, ValidatedPointerProgram};
+        if self.pc != 0 || self.halted || metadata.get(8..16) != Some(&2u64.to_le_bytes()[..]) {
+            return Err(FrameError::Manifest);
+        }
+        let program = ValidatedPointerProgram::from_image(code, metadata)?
+            .ok_or(FrameError::Manifest)?;
+        self.admit_pointer_program(fabric, program, 0, stack_low, stack_high)
+            .map_err(|_| FrameError::Context)
+    }
+
+    /// Tagged register pairs (bit i denotes r[2i..2i+2]) and live frame depth.
+    /// A retained tag alone does not imply a live allocation.
+    #[cfg(feature = "qemu-frames")]
+    pub fn frame_observation(&self) -> Option<(u8, usize)> {
+        let frames = self.pointer_frames.as_ref()?;
+        let mask = self.pointer_pairs.iter().enumerate()
+            .fold(0u8, |bits, (i, p)| bits | (u8::from(p.is_some()) << i));
+        Some((mask, frames.active.len()))
+    }
+
     pub(crate) fn admit_pointer_program(&mut self, fabric:&mut Fabric,
         program:super::pointer_frames::ValidatedPointerProgram, code_base:u64,
         stack_low:u64, stack_high:u64) -> Result<(),PointerMachineError> {
@@ -813,6 +840,7 @@ impl Anka64Core {
 
     fn pointer_read_payload(&mut self, fabric: &mut Fabric, start: u8, width: Width) -> Result<ReadPayload, PointerMachineError> {
         let pointer = self.authenticated_pointer(fabric, start)?.ok_or(PointerMachineError::MissingKind)?;
+        fabric.check_union_access(pointer,width.bytes(),false,false).map_err(|_|PointerMachineError::MissingKind)?;
         if fabric.scoped_pointers.is_heap_pointer(pointer) {
             let mut bytes=vec![0; width.bytes() as usize];
             fabric.read_heap_bytes(self.heap_owner().map_err(PointerMachineError::Heap)?,self.agent,pointer,&mut bytes).map_err(PointerMachineError::Heap)?;
@@ -827,15 +855,18 @@ impl Anka64Core {
 
     pub(crate) fn pointer_write(&self, fabric: &mut Fabric, start: u8, width: Width, data: Vec<u8>) -> Result<(), PointerMachineError> {
         let pointer = self.authenticated_pointer(fabric, start)?.ok_or(PointerMachineError::MissingKind)?;
+        fabric.check_union_access(pointer,width.bytes(),true,false).map_err(|_|PointerMachineError::MissingKind)?;
         if fabric.scoped_pointers.is_heap_pointer(pointer) {
             if data.len() as u64 != width.bytes() { return Err(PointerMachineError::MissingKind); }
-            return fabric.write_heap_bytes(self.heap_owner().map_err(PointerMachineError::Heap)?,self.agent,pointer,&data).map_err(PointerMachineError::Heap);
+            fabric.write_heap_bytes(self.heap_owner().map_err(PointerMachineError::Heap)?,self.agent,pointer,&data).map_err(PointerMachineError::Heap)?;
+            fabric.commit_union_write(pointer,width.bytes(),false);return Ok(());
         }
         let address = fabric.scoped_pointers.resolve(pointer, self.domain.0, width.bytes(), true).map_err(PointerMachineError::Pointer)?;
         let (object, offset) = self.checked_pointer_mapping(address, width.bytes())?;
         if fabric.scoped_pointer_backing(pointer, self.domain)? != (object, offset) { return Err(PointerMachineError::Unmapped); }
         let request = self.make_request(object, offset, width, AccessKind::Write);
-        fabric.execute_write(request, data).map_err(PointerMachineError::Fabric)
+        fabric.execute_write(request, data).map_err(PointerMachineError::Fabric)?;
+        fabric.commit_union_write(pointer,width.bytes(),false);Ok(())
     }
 
     pub fn new(agent: AgentId, domain: DomainId) -> Self {
@@ -1001,12 +1032,19 @@ impl Anka64Core {
     pub fn step(&mut self, fabric: &mut Fabric) -> StepResult {
         if self.halted { return StepResult::Halted; }
 
+        match self.fetch_word(fabric) {
+            Ok(word) => self.execute_fetched(fabric, word),
+            Err(result) => result,
+        }
+    }
+
+    fn fetch_word(&self, fabric: &mut Fabric) -> Result<u32, StepResult> {
         // 0. PC alignment — 32-bit fixed-width ISA.
         // Without this, attacker-controlled LR can point to byte offsets
         // inside existing instructions, creating overlapping instruction
         // streams that bypass code sealing.
         if self.pc & 3 != 0 {
-            return StepResult::Fault(FaultRecord {
+            return Err(StepResult::Fault(FaultRecord {
                 agent: self.agent,
                 domain: self.domain,
                 privilege: self.privilege,
@@ -1019,15 +1057,17 @@ impl Anka64Core {
                 kind: AccessKind::Fetch,
                 pc: Some(self.pc),
                 reason: FaultReason::AlignmentFault,
-            });
+            }));
         }
 
         // 1. Fetch (through fabric)
-        let word = match self.fabric_read(fabric, self.pc, 0, Width::Word, AccessKind::Fetch) {
-            Ok(bytes) => u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]),
-            Err(fault) => return StepResult::Fault(fault),
-        };
+        match self.fabric_read(fabric, self.pc, 0, Width::Word, AccessKind::Fetch) {
+            Ok(bytes) => Ok(u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]])),
+            Err(fault) => Err(StepResult::Fault(fault)),
+        }
+    }
 
+    fn execute_fetched(&mut self, fabric: &mut Fabric, word: u32) -> StepResult {
         // 2. Decode (table-driven)
         let insn = decode(word);
 
@@ -1481,6 +1521,7 @@ mod tests {
     mod strings;
     mod static_storage;
     mod structures;
+    mod unions;
     use super::*;
     use super::super::fabric::Fabric;
 
@@ -3253,3 +3294,6 @@ mod tests {
 
 #[cfg(test)]
 mod local_initialization_tests;
+
+#[cfg(feature = "qemu-kernel")]
+pub mod dispatch;

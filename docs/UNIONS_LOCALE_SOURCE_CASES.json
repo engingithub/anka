@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "implementation obligations; these sources have NOT been accepted by AnkaCC in this delivery",
+  "cases": [
+    {
+      "name": "scalar union",
+      "source": "union U { int n; unsigned char b; }; int main(void) { union U u; u.n=65; return u.b; }",
+      "expectation": "scalar active/inactive read over initialized plain bytes under selected little-endian representation"
+    },
+    {
+      "name": "pointer union",
+      "source": "union U { int n; char *p; }; int main(void) { union U u; char c=65; u.p=&c; return *u.p; }",
+      "expectation": "typed pointer preserved; backend lifetime checked"
+    },
+    {
+      "name": "no pointer forging",
+      "source": "union U { int n; char *p; }; int main(void) { union U u; u.n=0; return *u.p; }",
+      "expectation": "reject inactive pointer read; numeric zero is not typed null"
+    },
+    {
+      "name": "gettext expression",
+      "source": "struct E { int nargs; union { unsigned long num; struct E *args[3]; } val; };",
+      "expectation": "anonymous union type with named val; active pointer array; no unsafe memcpy"
+    },
+    {
+      "name": "regex token",
+      "source": "struct T { union { unsigned char c; void *sbcset; int idx; } opr; int tag; };",
+      "expectation": "guest tag not authenticated active-member metadata"
+    },
+    {
+      "name": "named union array",
+      "source": "union U { int n; char *p; }; union U a[4];",
+      "expectation": "per-element active shadow, first-member zero initialization through TC140"
+    },
+    {
+      "name": "pointer first initializer",
+      "source": "union U { char *p; int n; }; union U u = { 0 };",
+      "expectation": "typed null first member"
+    },
+    {
+      "name": "designated initializer",
+      "source": "union U { int n; char *p; }; union U u = { .p = 0 };",
+      "expectation": "selected member typed null; correct static relocation/map"
+    },
+    {
+      "name": "typed union copy",
+      "source": "union U { int n; char *p; }; int main(void) { union U a; union U b; char c=42; a.p=&c; b=a; return *b.p; }",
+      "expectation": "active shape shallow copy; independent backing; no ownership transfer"
+    },
+    {
+      "name": "array boundary",
+      "source": "int unicode_map[4736];",
+      "expectation": "requires selected capacity AND coordinated wider type representation"
+    },
+    {
+      "name": "ctype eof",
+      "source": "#include <ctype.h>\nint main(void) { return isalpha(-1) || tolower(-1)!=-1; }",
+      "expectation": "EOF false and unchanged, no array access"
+    },
+    {
+      "name": "ctype invalid",
+      "source": "#include <ctype.h>\nint main(void) { return isalpha(-2); }",
+      "expectation": "invalid input diagnosed before lookup, no out of bounds"
+    },
+    {
+      "name": "locale query",
+      "source": "#include <locale.h>\nint main(void) { return setlocale(LC_CTYPE, 0)==0; }",
+      "expectation": "read-only instance-owned query; query has no selection change"
+    },
+    {
+      "name": "locale utf8",
+      "source": "#include <locale.h>\nint main(void) { return setlocale(LC_CTYPE, \"C.UTF-8\")==0; }",
+      "expectation": "entire profile/data/resources admitted before commit"
+    },
+    {
+      "name": "union common initial sequence",
+      "source": "struct A { int tag; char *p; }; struct B { int tag; char *p; int n; }; union U { struct A a; struct B b; };",
+      "expectation": "visible complete union, prefix types/alignments/offsets checked; pointer kind retained"
+    },
+    {
+      "name": "split utf8",
+      "source": "#include <wchar.h>\nint main(void) { mbstate_t s={0}; wchar_t w; mbrtowc(&w,\"\\xc4\",1,&s); return mbrtowc(&w,\"\\xb0\",1,&s)!=1; }",
+      "expectation": "first call incomplete, second call returns1 and yields U+0130"
+    }
+  ]
+}

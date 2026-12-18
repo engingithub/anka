@@ -38,13 +38,13 @@ impl Kernel {
         if self.processes[idx].core.protected_application() {
             return self.processes[idx].core.protected_syscall_image().is_some_and(|(w,_)|
                 if self.application_run.as_ref().is_some_and(|r|r.socket) {
-                    matches!(w[0],SYS_SOCKET_RECV|SYS_SOCKET_SEND|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE)
+                    matches!(w[0],SYS_SOCKET_RECV|SYS_SOCKET_SEND|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE)
                         || (w[0]==SYS_SOCKET_SHUT_WR && self.application_select(idx))
                         || (w[0]==SYS_READ_BYTES && self.application_artifact_input(idx))
                         || (w[0]==SYS_WRITE && self.application_download_output(idx,w[4]))
                         || (w[0]==SYS_EXIT && self.socket_exit_drained(idx))
                 } else {
-                    matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE)
+                    matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE)
                         || (matches!(w[0],SYS_FILE_REF|SYS_FILE_IO|SYS_FILE_RESULT)
                             && (self.guest_file_binding_current(idx) || self.guest_directory_binding_current(idx)))
                 });

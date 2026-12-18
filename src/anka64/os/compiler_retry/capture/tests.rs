@@ -3,6 +3,12 @@ use super::super::tests::{budget, client, machine, quiet, release};
 use crate::anka64::aom::*;
 use crate::anka64::compiler_adapter::resources::COMPILER_RESOURCE_MAGIC;
 
+// Test fixtures use the actual capture reservation formula, not a copied
+// estimate that could drift when capture/parser accounting changes.
+pub(crate) fn staging_charge(used:u64,capacity:u64)->u64 {
+    super::capture_charge(used,capacity).expect("valid capture fixture geometry")
+}
+
 // Canonical single-frame AOM. Optional unresolved import requires module role.
 pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     let mut a = Asm64::new();
@@ -380,4 +386,17 @@ pub(crate) fn tc123_nonzero_main_aom()->Vec<u8> {
         }
     }
     ValidatedPointerModule::from_aom(&bytes).unwrap();bytes
+}
+
+#[test]
+fn tc142_capture_preflight_accepts_current_union_wire_and_rejects_old_static_wire(){
+    use crate::anka64::userspace_rebuild::unions_locale_fixtures::CASES;
+    for case in CASES {for bytes in case.modules {
+        assert_eq!(super::bounded_manifest(bytes),Some(()),"{}",case.name);
+        let start=u64::from_le_bytes(bytes[56..64].try_into().unwrap()) as usize;
+        if bytes[start+8..start+16]==5u64.to_le_bytes(){
+            let mut changed=bytes.to_vec();changed[start+8..start+16].copy_from_slice(&4u64.to_le_bytes());
+            assert_eq!(super::bounded_manifest(&changed),None);
+        }
+    }}
 }

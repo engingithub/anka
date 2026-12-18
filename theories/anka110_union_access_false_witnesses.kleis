@@ -1,0 +1,115 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_union_access_core.kleis"
+
+example "active pointer" {
+    assert(¬(ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "inactive pointer denied" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "scalar never pointer" {
+    assert(¬(¬ux_read(SGScalar(cf_id(42)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "null typed pointer" {
+    assert(¬(ux_read(SGNull,SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "pointer never scalar" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGPlain,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "uninitialized denied" {
+    assert(¬(¬ux_read(SGUnset,SGPlain,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "common initial pointer" {
+    assert(¬(ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "past common prefix" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "common invisible definition" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "incompatible common type" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "dead backing" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "read revoked" {
+    assert(¬(¬ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "any overlapping byte invalidates kind" {
+    assert(¬(∀ v : SGValue . ux_byte_write(v,cf_yes())=SGUnset))
+}
+
+example "disjoint byte preserves exact leaf" {
+    assert(¬(∀ v : SGValue . ux_byte_write(v,cf_no())=v))
+}
+
+example "switch removes inactive tail pointer" {
+    assert(¬(ux_switch_leaf(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)),cf_no(),cf_yes())=SGUnset))
+}
+
+example "typed switch can store authenticated pointer" {
+    assert(¬(ux_switch_leaf(SGScalar(cf_id(42)),SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_yes(),cf_yes())=SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5))))
+}
+
+example "untyped switch does not install pointer" {
+    assert(¬(ux_switch_leaf(SGScalar(cf_id(42)),SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_yes(),cf_no())=SGUnset))
+}
+
+example "plain pun" {
+    assert(¬(ux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "pointer pun refused" {
+    assert(¬(¬ux_plain_pun(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "null bits not data" {
+    assert(¬(¬ux_plain_pun(SGNull,cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "uninitialized pun" {
+    assert(¬(¬ux_plain_pun(SGScalar(cf_id(42)),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "padding pun" {
+    assert(¬(¬ux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "out of bounds pun" {
+    assert(¬(¬ux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "trap representation pun" {
+    assert(¬(¬ux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "captured pointee survives union overwrite" {
+    assert(¬(ux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(3),cf_u(8),cf_yes(),cf_yes())))
+}
+
+example "stale generation does not revive" {
+    assert(¬(¬ux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(4),cf_u(8),cf_yes(),cf_yes())))
+}
+
+example "revoked pointee" {
+    assert(¬(¬ux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(3),cf_u(8),cf_no(),cf_yes())))
+}
+
+example "no forged authority" {
+    assert(¬(¬ux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(3),cf_u(8),cf_yes(),cf_no())))
+}

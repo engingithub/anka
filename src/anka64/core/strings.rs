@@ -7,6 +7,7 @@ impl Anka64Core {
     /// Nonempty spans reject any protected cell, including partial/stale tags.
     pub(crate) fn string_span(&self, fabric: &Fabric, p: ScopedPointer,
         length: u64, write: bool) -> Result<(ObjectId,u64),PointerMachineError> {
+        fabric.check_union_access(p,length,write,false).map_err(|_|PointerMachineError::MissingKind)?;
         if length > i64::MAX as u64 { return Err(PointerMachineError::MissingKind); }
         if fabric.scoped_pointers.is_heap_pointer(p) {
             return fabric.check_heap_string_span(self.heap_owner().map_err(PointerMachineError::Heap)?,
@@ -33,7 +34,7 @@ impl Anka64Core {
             let owner=self.heap_owner().map_err(PointerMachineError::Heap)?;
             if let Some(byte)=write {
                 fabric.write_heap_bytes(owner,self.agent,p,&[byte]).map_err(PointerMachineError::Heap)?;
-                return Ok(0);
+                fabric.commit_union_write(p,1,false);return Ok(0);
             }
             let mut bytes=[0];
             fabric.read_heap_bytes(owner,self.agent,p,&mut bytes).map_err(PointerMachineError::Heap)?;
@@ -44,7 +45,7 @@ impl Anka64Core {
         req.context.privilege=Privilege::User;
         if let Some(byte)=write {
             fabric.execute_write(req,vec![byte]).map_err(PointerMachineError::Fabric)?;
-            Ok(0)
+            fabric.commit_union_write(p,1,false);Ok(0)
         } else {
             let bytes=fabric.execute_cpu_read(req).map_err(PointerMachineError::Fabric)?;
             Ok(bytes[0])

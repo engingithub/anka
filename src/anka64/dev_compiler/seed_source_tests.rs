@@ -2,6 +2,60 @@
 use super::*;
 
 #[test]
+fn tc142_active_seed_arithmetic_and_exact_ccb_bootstrap() {
+    // This is the preceding bootstrap edge, not CC_B compiling Stage-3. The
+    // shared BT121 initializer contains division before CC_B exists.
+    let config = CompilerRunConfig::from_environment().unwrap();
+    let seed = cc::compile(&build_6b4_compiler_with_source_controls()).to_bytes();
+    assert!(seed.len() <= LAYOUT_SRC as usize, "active seed overlaps its source window");
+    let compile_seed = |source: &[u8]| {
+        let limit = config.admit_bootstrap_source(source.len()).unwrap();
+        run_compiler_with_config(&seed, true, source, bootstrap_compiler_output_size(),
+            None, 0, false, BootstrapTables::compiler(), limit, config)
+            .expect("active CC_A must compile the complete source").image
+    };
+    // Use the real bridge again to execute the emitted instructions and publish
+    // a sentinel. This requires no application compiler or fixed-point rebuild.
+    let source = br#"
+int take(int n){*73736=*73736+1;return n;}
+int main(){
+int hi=((1<<62)-1)+(1<<62);int lo=1<<63;int q=0;int r=0;
+*73736=0;q=take(84)/take(2);r=take(85)%take(43);
+if((q!=42)|(r!=42)|(*73736!=4)){return 1;}
+if((20/3*2!=12)|(20/3/2!=3)|(20%6/2!=1)|(20/(8/2)!=5)){return 2;}
+if(((0-7)/3!=(0-2))|((0-7)%3!=(0-1))|(7/(0-3)!=(0-2))|(7%(0-3)!=1)){return 3;}
+if((lo/1!=lo)|(lo%1!=0)|(lo/lo!=1)|(hi/lo!=0)|(hi%lo!=hi)){return 4;}
+if((hi/((1<<30))!=((1<<33)-1))|(hi%((1<<30))!=((1<<30)-1))){return 5;}
+*73728=42;*49224=8;return syscall(5,73728,0,0);
+}
+"#;
+    let image = compile_seed(source);
+    for opcode in [12, 13] {
+        assert!(image.bytes.chunks_exact(4).any(|word|
+            u32::from_le_bytes(word.try_into().unwrap()) >> 26 == opcode),
+            "active seed must emit the checked CPU opcode {opcode}");
+    }
+    let output = compile_c_with_ccb(&image.bytes, b"probe").unwrap();
+    assert_eq!(output.bytes, 42u64.to_le_bytes());
+    for expression in ["7/0", "7%0", "(1<<63)/(0-1)", "(1<<63)%(0-1)"] {
+        let source = format!("int main(){{*73728={expression};*49224=8;return syscall(5,73728,0,0);}}");
+        let image = compile_seed(source.as_bytes());
+        assert!(matches!(compile_c_with_ccb(&image.bytes, b"probe"),
+            Err(DevelopmentCompileError::CompilerFault(_))), "{expression}");
+    }
+    // Compile every byte of today's generated CC_B with the actual seed. Then
+    // execute that exact image, including its shared initializer and policy.
+    let exact_source = extended_compiler_source();
+    let ccb = compile_seed(exact_source.as_bytes());
+    assert_eq!(ccb.lit_start, 0);
+    let probe = compile_c_with_extended_ccb(&ccb.bytes, source).unwrap();
+    assert_eq!(compile_c_with_ccb(&probe.bytes, b"probe").unwrap().bytes,
+        42u64.to_le_bytes());
+    eprintln!("TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes={} source_bytes={} ccb_bytes={}",
+        seed.len(), exact_source.len(), ccb.bytes.len());
+}
+
+#[test]
 fn pp136_bootstrap_selected_source_preflight() {
     let config = CompilerRunConfig::from_environment().expect("invalid ANKA_COMPILER_RUN_CONFIG");
     let source = extended_compiler_source();

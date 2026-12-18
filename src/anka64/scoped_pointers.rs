@@ -33,9 +33,12 @@ pub struct ScopedPointer {
     // Root tokens use the full registry bounds; member views can only narrow.
     view_start: u64,
     view_end: u64,
+    union_guard: u64,
 }
 
 impl ScopedPointer {
+    pub(crate) fn union_guard(self)->u64 {self.union_guard}
+    pub(crate) fn with_union_guard(self,id:u64)->Self {Self{union_guard:id,..self}}
     /// ABI payload only. Reconstructing these integers does not reconstruct kind.
     pub(crate) fn contains(self, position: u64, length: u64) -> bool {
         position >= self.view_start && position <= self.view_end
@@ -147,6 +150,7 @@ pub struct ScopedPointers {
 }
 
 impl ScopedPointers {
+    pub(crate) fn identity_is_live(&self,p:ScopedPointer)->bool {self.slots.get(p.slot).is_some_and(|s|s.generation==p.generation && s.state==SlotState::Live)}
     /// Compatibility constructor for the existing local-only machine profile.
     /// Heap owners/jobs remain disabled until the complete service is connected.
     pub fn new(capacity: usize) -> Self {
@@ -278,7 +282,7 @@ impl ScopedPointers {
         Ok(ScopedPointer {
             slot,
             generation,
-            position: 0, view_start: 0, view_end: u64::MAX
+            position: 0, view_start: 0, view_end: u64::MAX, union_guard: 0
         })
     }
 

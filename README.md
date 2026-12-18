@@ -1,5 +1,16 @@
 # Anka64
 
+**TC142 accepted, 2026-12-18:** [unions, character classes and locale support](docs/UNIONS_LOCALE_RUNTIME.md)
+pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
+modules and all 22 ABI-2 modules, with two fresh linked runs per profile. The
+[corrected full ordinary regression](docs/UNIONS_LOCALE_ACCEPTANCE.md) passes
+**2,490 tests, zero failed, 45 ignored in 3,365.09 seconds**. ABI-2 previously
+passed in 3,098.55 seconds. The inherited oversized-fixture quota is corrected
+using the existing configurable storage profile; explicit owner/global denials
+remain tested. TC142 runtime acceptance is complete. Nano remains the priority;
+the next measured blockers include stdio/signal, generated configuration and
+remaining C/call support. Complete upstream dependency builds remain open.
+
 **Immediate correction, 2026-12-17:** [checked scalar addressing](docs/CHECKED_ADDRESSING.md)
 now covers byte/halfword/64-bit loads and stores, `xchg`, and fetch, with one
 checked map resolver. **104/104 Kleis witnesses, 90 Python checks and

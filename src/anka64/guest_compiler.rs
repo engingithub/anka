@@ -250,8 +250,8 @@ pub(crate) const TOK_SYSRET: i64 = 29;  // sysret keyword (9.3e.2)
 // Active CC_B comparisons; the historical AST/canonical seed stays frozen.
 pub(crate) const TOK_GT: i64 = 30;      // >
 pub(crate) const TOK_GE: i64 = 31;      // >=
-pub(crate) const TOK_DIV: i64 = 32;     // / in the active extended bootstrap
-pub(crate) const TOK_REM: i64 = 33;     // % in the active extended bootstrap
+pub(crate) const TOK_DIV: i64 = 32;     // / in active CC_A and extended CC_B
+pub(crate) const TOK_REM: i64 = 33;     // % in active CC_A and extended CC_B
 
 
 // ─── ISA encoding constants ──────────────────────
@@ -264,6 +264,8 @@ pub(crate) const OP_SHR: i64  = 7;
 pub(crate) const OP_CMP: i64  = 9;
 pub(crate) const OP_MOV: i64  = 10;   // 0x0A
 pub(crate) const OP_MUL: i64  = 11;   // 0x0B
+pub(crate) const OP_DIV: i64  = 12;   // checked signed CPU division
+pub(crate) const OP_REM: i64  = 13;   // checked signed CPU remainder
 pub(crate) const OP_ADDI: i64 = 16;   // 0x10
 pub(crate) const OP_SUBI: i64 = 17;   // 0x11
 pub(crate) const OP_CMPI: i64 = 21;   // 0x15
@@ -1024,7 +1026,15 @@ fn set_type_and_return(tok: i64) -> Vec<Stmt> {
 /// Multi-char operators (==, !=, <=, <<, >>) are recognized before
 /// their single-character prefixes.
 pub(crate) fn guest_next_token() -> Function {
-    Function {
+    guest_next_token_profile(false)
+}
+
+// The frozen construction witnesses retain their original lexer. Active CC_A
+// must admit the arithmetic used by the shared BT121 initializer, before CC_B
+// exists. This changes token admission only; the emitted DIV/REM are checked
+// CPU instructions, with no software arithmetic implementation.
+fn guest_next_token_profile(arithmetic: bool) -> Function {
+    let mut function = Function {
         name: "next_token".into(),
         params: vec![],
         ret_type: Type::Int,
@@ -1148,7 +1158,17 @@ pub(crate) fn guest_next_token() -> Function {
             deref_assign(lit(WS_TOK_TYPE), lit(TOK_EOF)),
             Stmt::Return(lit(0)),
         ],
+    };
+    if arithmetic {
+        // Insert after the initial peek, before ordinary token dispatch.
+        let tokens = [(47, TOK_DIV), (37, TOK_REM)].map(|(ch, token)| {
+            Stmt::If(binop(BinOp::Eq, var(0), lit(ch)),
+                vec![Stmt::Return(call("set_char_token", vec![lit(token), lit(ch)]))],
+                vec![])
+        });
+        function.body.splice(3..3, tokens);
     }
+    function
 }
 
 /// find_main() — scan function table for "main" by source bytes.
@@ -1263,8 +1283,9 @@ pub fn build_6b4_compiler() -> Program {
     build_6b4_compiler_profile(false)
 }
 
-/// Active seed construction uses the same source controls as its successors.
-/// The loader must initialize both words; there is no fixed-window fallback.
+/// Active seed construction uses selected source controls and checked DIV/REM
+/// lowering. The loader must initialize both source words; no fixed-window
+/// fallback is selected by this entry.
 pub(crate) fn build_6b4_compiler_with_source_controls() -> Program {
     build_6b4_compiler_profile(true)
 }
@@ -2055,27 +2076,54 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
     };
 
     // ─── compile_mult() ────────────────────────────
-    // multiplicative → unary {* unary}
+    // Frozen witness: unary {* unary}. Active seed: unary {(*|/|%) unary}.
     let fn_compile_mult = Function {
         name: "compile_mult".into(),
         params: vec![],
         ret_type: Type::Int,
-        locals: vec![(0, Type::Int)],
+        // Slot 0 belongs to expr_stack_save/restore. Keep the operator in a
+        // separate local so nested operands cannot turn DIV into REM or MUL.
+        locals: if source_controls { vec![(0, Type::Int), (1, Type::Int)] }
+            else { vec![(0, Type::Int)] },
         body: {
             let mut b = vec![
                 call_stmt("compile_unary", vec![]),
                 Stmt::VarDecl(0, Type::Int, Some(lit(0))),
             ];
+            if source_controls {
+                b.push(Stmt::VarDecl(1, Type::Int, Some(lit(0))));
+            }
+            let mut condition = binop(BinOp::Eq,
+                deref(lit(WS_TOK_TYPE)), lit(TOK_STAR));
+            if source_controls {
+                for token in [TOK_DIV, TOK_REM] {
+                    condition = binop(BinOp::Or, condition,
+                        binop(BinOp::Eq, deref(lit(WS_TOK_TYPE)), lit(token)));
+                }
+            }
             b.push(Stmt::While(
-                binop(BinOp::Eq,
-                    deref(lit(WS_TOK_TYPE)), lit(TOK_STAR)),
+                condition,
                 {
-                    let mut inner = vec![call_stmt("next_token", vec![])];
+                    let mut inner = Vec::new();
+                    if source_controls {
+                        inner.push(assign(1, deref(lit(WS_TOK_TYPE))));
+                    }
+                    inner.push(call_stmt("next_token", vec![]));
                     inner.extend(expr_stack_save());
                     inner.push(call_stmt("compile_unary", vec![]));
                     inner.extend(expr_stack_restore());
-                    inner.push(call_stmt("emit", vec![
-                        enc_r(OP_MUL, GEN_R4, GEN_R5, GEN_R4)]));
+                    let multiply = call_stmt("emit", vec![
+                        enc_r(OP_MUL, GEN_R4, GEN_R5, GEN_R4)]);
+                    if source_controls {
+                        inner.push(Stmt::If(binop(BinOp::Eq, var(1), lit(TOK_STAR)),
+                            vec![multiply],
+                            vec![Stmt::If(binop(BinOp::Eq, var(1), lit(TOK_DIV)),
+                                vec![call_stmt("emit", vec![enc_r(OP_DIV, GEN_R4, GEN_R5, GEN_R4)])],
+                                vec![call_stmt("emit", vec![enc_r(OP_REM, GEN_R4, GEN_R5, GEN_R4)])])]
+                        ));
+                    } else {
+                        inner.push(multiply);
+                    }
                     inner
                 },
             ));
@@ -2919,7 +2967,13 @@ fn build_6b4_compiler_profile(source_controls: bool) -> Program {
     };
 
     let mut functions = vec![fn_main];
-    functions.extend(guest_lexer());
+    let mut lexer = guest_lexer();
+    if source_controls {
+        let next = lexer.iter_mut().find(|f| f.name == "next_token")
+            .expect("CC_A lexer entry");
+        *next = guest_next_token_profile(true);
+    }
+    functions.extend(lexer);
     functions.extend(vec![
         fn_compile_call, fn_compile_primary, fn_compile_unary,
         fn_compile_mult, fn_compile_add, fn_compile_shift,

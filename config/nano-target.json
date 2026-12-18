@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TH141 target header implementation; exact toolchain identities recorded by each audit",
+  "anka_revision": "TC142 implementation; guest runtime acceptance pending",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -58,7 +58,12 @@
     "HAVE_ERRNO_H": "userspace/include/errno.h",
     "HAVE_STDDEF_H": "userspace/include/stddef.h",
     "HAVE_SYS_TYPES_H": "userspace/include/sys/types.h",
-    "HAVE_LIMITS_H": "userspace/include/limits.h"
+    "HAVE_LIMITS_H": "userspace/include/limits.h",
+    "HAVE_CTYPE_H": "userspace/include/ctype.h",
+    "HAVE_LOCALE_H": "userspace/include/locale.h",
+    "HAVE_LANGINFO_H": "userspace/include/langinfo.h",
+    "HAVE_WCHAR_H": "userspace/include/wchar.h",
+    "HAVE_WCTYPE_H": "userspace/include/wctype.h"
   },
   "absent_header_macros": [
     "HAVE_SYS_PARAM_H",
@@ -68,9 +73,7 @@
     "HAVE_TERMIOS_H",
     "HAVE_NCURSES_H",
     "HAVE_CURSES_H",
-    "HAVE_STDINT_H",
-    "HAVE_WCHAR_H",
-    "HAVE_WCTYPE_H"
+    "HAVE_STDINT_H"
   ],
   "data_model": {
     "verified_current": {
@@ -87,10 +90,14 @@
       "ptrdiff_t": "long",
       "ssize_t": "long",
       "off_t": "long",
-      "ino_t": "unsigned long"
+      "ino_t": "unsigned long",
+      "wchar_t": "int",
+      "wint_t": "int",
+      "wchar_t_bytes": 8,
+      "wint_t_bytes": 8,
+      "mbstate_t_bytes": 64
     },
     "unresolved": [
-      "wchar_t/wint_t/mbstate_t",
       "sig_atomic_t/time_t",
       "function pointer representation",
       "floating-point types"

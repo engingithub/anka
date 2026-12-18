@@ -1,0 +1,162 @@
+Selected excerpts; full input log SHA-256 is recorded in the verification JSON.
+
+[DEBUG guest] phase=compile scope-ended elapsed=0.000s timed_out=false
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2530 filtered out; finished in 0.71s
+
+[host watchdog] exit=0 elapsed=0.930s log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/seed-bootstrap.log
+mit=1048576 seed_at_zero=false output_capacity=81920
+[DEBUG guest] phase=compile terminal compile_dispatches=400000/4000000000 quantum=100000 scheduler_rounds=4 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=0/5 output_cursor=8/81920 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=0.000s timed_out=false
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2530 filtered out; finished in 0.71s
+
+[host watchdog] exit=0 elapsed=0.930s log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/seed-bootstrap.log
+
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/focused-01.log
+[host watchdog] command=cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+warning: unused import: `ValidatedPointerProgram`
+[DEBUG guest] phase=compile scope-ended elapsed=0.000s timed_out=false
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2530 filtered out; finished in 0.71s
+
+[host watchdog] exit=0 elapsed=0.930s log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/seed-bootstrap.log
+
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/focused-01.log
+[host watchdog] command=cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+[DEBUG guest] phase=application scope-ended elapsed=0.000s timed_out=false
+TC142 protected execution: stage3/invalid_bool
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=13 source_limit=1048576 seed_at_zero=false output_capacity=1048576
+[DEBUG guest] phase=compile terminal compile_dispatches=200000/4000000000 quantum=100000 scheduler_rounds=2 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=13/13 output_cursor=3520/1048576 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=0.001s timed_out=false
+
+thread 'anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances' (38261489) panicked at src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs:9:120:
+called `Result::unwrap()` on an `Err` value: InvalidProtectedManifest
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+TC142 protected execution: stage3/typed_null
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=13 source_limit=1048576 seed_at_zero=false output_capacity=1048576
+[DEBUG guest] phase=compile terminal compile_dispatches=200000/4000000000 quantum=100000 scheduler_rounds=2 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=13/13 output_cursor=4856/1048576 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=0.001s timed_out=false
+[DEBUG guest] phase=link begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=1 input_bytes=[4856]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 200704, virtual_end: 352256, publication_bytes: 24576 }
+[DEBUG guest] phase=link terminal link_dispatches=1000000/4000000000 quantum=100000 scheduler_rounds=10 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=0.067s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=application scope-ended elapsed=0.000s timed_out=false
+TC142 protected execution: stage3/saved_pointee
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=13 source_limit=1048576 seed_at_zero=false output_capacity=1048576
+[DEBUG guest] phase=compile terminal compile_dispatches=200000/4000000000 quantum=100000 scheduler_rounds=2 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=13/13 output_cursor=3992/1048576 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=0.001s timed_out=false
+[DEBUG guest] phase=link begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=1 input_bytes=[3992]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 192512, virtual_end: 344064, publication_bytes: 20480 }
+[DEBUG guest] phase=link terminal link_dispatches=900000/4000000000 quantum=100000 scheduler_rounds=9 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=0.063s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(300s)
+protected pointer fault: pc=0x420: missing pointer kind
+Process 2 faulted: ControlFlowViolation obj=ObjectId(0) off=0x420 kind=Fetch pc=0x420
+[DEBUG guest] phase=application scope-ended elapsed=0.000s timed_out=false
+
+thread 'anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances' (38261489) panicked at src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs:25:96:
+assertion `left == right` failed: stage3/saved_pointee
+  left: ProtectionFault
+ right: Exited(42)
+TC142 protected execution: stage3/common_prefix
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(300s)
+ right: Exited(42)
+TC142 protected execution: stage3/common_prefix
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=compile compile_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG source_bytes=13 source_limit=1048576 seed_at_zero=false output_capacity=1048576
+[DEBUG guest] phase=compile terminal compile_dispatches=200000/4000000000 quantum=100000 scheduler_rounds=2 policy=ANKA_COMPILER_RUN_CONFIG source_cursor=13/13 output_cursor=3992/1048576 exit=0 error=0
+TC138 compiler resources: control_peak=0/256 expression_peak=0/256 cases=0/8192 fixups=0/32768 comparison_work=0/10000000
+[DEBUG guest] phase=compile scope-ended elapsed=0.001s timed_out=false
+[DEBUG guest] phase=link begin interval=5s timeout=Some(300s)
+[DEBUG guest] phase=link link_dispatches=0/4000000000 quantum=100000 scheduler_rounds=0 policy=ANKA_COMPILER_RUN_CONFIG modules=1 input_bytes=[3992]
+[DEBUG guest] phase=link memory_policy=ANKA_LINKER_MEMORY_CONFIG profile=application selected=LinkerMemory { ram_bytes: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 192512, virtual_end: 344064, publication_bytes: 20480 }
+[DEBUG guest] phase=link terminal link_dispatches=900000/4000000000 quantum=100000 scheduler_rounds=9 policy=ANKA_COMPILER_RUN_CONFIG modules=1 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=0.062s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(300s)
+protected pointer fault: pc=0x4d0: missing pointer kind
+Process 2 faulted: ControlFlowViolation obj=ObjectId(0) off=0x4d0 kind=Fetch pc=0x4d0
+[DEBUG guest] phase=application scope-ended elapsed=0.000s timed_out=false
+
+thread 'anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances' (38261489) panicked at src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs:25:96:
+assertion `left == right` failed: stage3/common_prefix
+  left: ProtectionFault
+ right: Exited(42)
+TC142 protected execution: stage3/adjacent_plain_leaves
+[DEBUG guest] phase=compile begin interval=5s timeout=Some(300s)
+thread 'anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances' (38261489) panicked at src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs:30:5:
+TC142 failed execution cases: ["stage3/invalid_bool", "stage3/saved_pointee", "stage3/common_prefix", "abi2/invalid_bool", "abi2/saved_pointee", "abi2/common_prefix"]
+FAILED
+
+failures:
+
+failures:
+    anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2530 filtered out; finished in 53.69s
+
+error: test failed, to rerun pass `--lib`
+[host watchdog] exit=101 elapsed=53.729s log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/focused-09.log
+es: 16777216, virtual_bytes: 8388608, placement_base: 65536, placement_bytes: 7340032, stack_bytes: 16384 } required=MemoryRequirements { placed_bytes: 462848, virtual_end: 614400, publication_bytes: 217088 }
+[DEBUG guest] phase=link terminal link_dispatches=18700000/4000000000 quantum=100000 scheduler_rounds=187 policy=ANKA_COMPILER_RUN_CONFIG modules=4 entry=main exit=0
+[DEBUG guest] phase=link scope-ended elapsed=1.266s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(300s)
+protected pointer fault: pc=0x110: pointer registry: Stale
+Process 2 faulted: ControlFlowViolation obj=ObjectId(0) off=0x110 kind=Fetch pc=0x110
+[DEBUG guest] phase=application scope-ended elapsed=0.003s timed_out=false
+[DEBUG guest] phase=application begin interval=5s timeout=Some(300s)
+protected pointer fault: pc=0x110: pointer registry: Stale
+Process 2 faulted: ControlFlowViolation obj=ObjectId(0) off=0x110 kind=Fetch pc=0x110
+thread 'anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances' (38261489) panicked at src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs:30:5:
+TC142 failed execution cases: ["stage3/invalid_bool", "stage3/saved_pointee", "stage3/common_prefix", "abi2/invalid_bool", "abi2/saved_pointee", "abi2/common_prefix"]
+FAILED
+
+failures:
+
+failures:
+    anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2530 filtered out; finished in 53.69s
+
+error: test failed, to rerun pass `--lib`
+[host watchdog] exit=101 elapsed=53.729s log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/focused-09.log
+
+TC142 failed focused-09; stopped before later stages. /Users/enginatik/git/cee/anka/target/unions-locale-acceptance/focused-09.log
+Kleis:anka enginatik$ pwd
+/Users/enginatik/git/cee/anka
+Kleis:anka enginatik$ unzip -o "$HOME/Downloads/anka-block-device-dma13-width-fix.zip" \
+>   -d /Users/enginatik/git/cee/anka
+Archive:  /Users/enginatik/Downloads/anka-block-device-dma13-width-fix.zip
+  inflating: /Users/enginatik/git/cee/anka/theories/anka_block_device.kleis
+Kleis:anka enginatik$

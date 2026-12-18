@@ -1,5 +1,45 @@
 # Anka64 laptop performance baseline
 
+## TC142 complete ABI-2 timing, 2026-12-18
+
+The [latest laptop run](docs/UNIONS_LOCALE_PUBLICATION_FIX.json) passes all 22
+ABI-2 modules and two fresh linked runs in **3,098.55 seconds**. Summed module
+compile/publication time is **2,350.763 seconds** and preprocessing/submit time is
+**286.821 seconds**; fixed-point construction, producer construction, linking and
+other setup account for the rest. `tolower.c` terminates after 325.093 seconds;
+`toupper.c`, compiled first, takes 208.143 seconds. Wall-time variation must not be
+confused with guest instruction counts or RTL performance.
+
+The formerly questioned preprocessing finishes in 146.754 seconds, producing
+106,433 bytes during a file-tools regression's compiler fixed-point construction.
+The earlier full regression finished in 2,828.53 seconds with 2,486 passes and
+three fixture quota failures. After the [correction](docs/UNIONS_LOCALE_PUBLICATION_FIX.md),
+the [accepted ordinary regression](docs/UNIONS_LOCALE_ACCEPTANCE.md) passes
+**2,490 tests, zero failed, 45 ignored in 3,365.09 seconds** (56 minutes 5.09 seconds).
+The watchdog reports 3,382.778 seconds and exit 0. The correction changes test
+profile selection and makes six boundary checks precede long runs; it does not
+alter interpreter or guest performance. These are different test outcomes, not
+a controlled performance comparison. The supplied final excerpt provides totals;
+per-test cost attribution for this accepted run requires its complete retained log.
+
+
+## TC142 Unicode guest build timing, 2026-12-17
+
+The supplied combined guest run stopped after **3,232.19 seconds** at the
+300-second ABI-2 `toupper.c` phase deadline. Before it stopped, the exact fixed
+point and all Stage-3 libraries passed; ABI-2 published 17 modules. Those 17
+compile/publication phases total **1,800.731 seconds**, excluding preprocessing.
+`tolower.c` consumed 291.805 seconds, `print.c` 281.663 and `graph.c` 267.352.
+[Per-module measurements and input hashes](docs/UNIONS_LOCALE_RUNTIME_TIMEOUT.json)
+separate this observed interpreter cost from instruction counts and future RTL.
+
+The [continuation](docs/UNIONS_LOCALE_RUNTIME_TIMEOUT.md) selects an explicit
+TC142 guest wall budget and exposes source/output/work progress, with the failing
+module first and original link order preserved. It does not implement host
+acceleration or alter guest compiler optimization. This is the historical failed
+run; the completed ABI-2 and full-suite results are recorded above.
+
+
 ## Host acceleration evaluation before nano, 2026-12-16
 
 The [host execution plan](docs/HOST_EXECUTION_ACCELERATION.md) separates test

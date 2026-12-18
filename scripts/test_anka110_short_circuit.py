@@ -208,7 +208,7 @@ word tc_sealed(void){return sealed;}
             self.lib.tc_put(69600+8*i,getattr(self,"control_limits",None)[i] if getattr(self,"control_limits",None) is not None else int(policy[key]))
         for i,v in enumerate(header()):self.lib.tc_put(BASE+8*i,v)
 
-    def compile(self,s,capacity=262144,protected=False,structures=None,counts=(256,2048,1024)):
+    def compile(self,s,capacity=262144,protected=False,structures=None,counts=(256,2048,1024),source_limit=None):
         self.reset();s=s.encode() if isinstance(s,str) else s;self.lib.tc_put(68472,capacity)
         # Output is based at 73728. A 1-MiB output arena crosses the original
         # BT121 table base; backwards frame/literal records use its far end.
@@ -219,6 +219,11 @@ word tc_sealed(void){return sealed;}
         self.lib.tc_put(73216,tables_at)
         for i,v in enumerate(words):self.lib.tc_put(tables_at+8*i,v)
         self.lib.tc_put(68480,2 if protected else 0)
+        policy=dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))
+        selected=int(policy["application_source_bytes"]) if source_limit is None else source_limit
+        if selected<=0 or len(s)>selected or selected+8388616>16777216:
+            raise ValueError("native source policy or backing capacity refused before copy")
+        self.lib.tc_put(68488,8388608);self.lib.tc_put(68496,selected)
         self.lib.tc_compile(s,len(s));error=self.lib.tc_get(49176)
         if error:
             self.assertEqual(self.lib.tc_sealed(),0);return error,b''

@@ -1,0 +1,27 @@
+multibyte-original.kleis exit=1
+❌ closed two byte let
+   Assertion unknown: Could not evaluate: Non-exhaustive match: no pattern matched the scrutinee
+
+❌ 0/1 examples passed (1 failed)
+
+
+multibyte-control.kleis exit=0
+✅ quantified two byte let
+
+✅ 1 example passed
+
+
+wide-operation-original.kleis exit=1
+❌ operation preserves 256 bit sort
+   Assertion unknown: Quantified assertion could not be verified (Z3 unavailable or inconclusive)
+
+❌ 0/1 examples passed (1 failed)
+
+   🔧 Declaring typed function: tc142_property : Int × (_ BitVec 64) → Bool
+
+wide-operation-control.kleis exit=0
+✅ operation preserves 256 bit sort
+
+✅ 1 example passed
+
+   🔧 Declaring typed function: tc142_property : TC142Identity × (_ BitVec 64) → Bool

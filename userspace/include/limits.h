@@ -2,7 +2,7 @@
 #define ANKA_LIMITS_H 1
 /* TC137 integer model: unsigned plain char; 16-bit short; 64-bit int/long.
  * These are type bounds, not configurable allocation or compiler budgets.
- * Multibyte locale bounds (MB_LEN_MAX) await the target locale contract. */
+ * TC142 supports one-byte C and up to four-byte UTF-8 encodings. */
 #define CHAR_BIT 8
 #define SCHAR_MIN (-127 - 1)
 #define SCHAR_MAX 127
@@ -21,4 +21,5 @@
 #define LLONG_MIN (-9223372036854775807LL - 1LL)
 #define LLONG_MAX 9223372036854775807LL
 #define ULLONG_MAX 18446744073709551615ULL
+#define MB_LEN_MAX 4
 #endif

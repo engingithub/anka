@@ -1,0 +1,54 @@
+import "anka110_compiler_foundations_core.kleis"
+data LXCategory = LXCtype | LXCollate | LXNumeric | LXMonetary | LXTime | LXMessages | LXAll
+data LXName = LXC | LXPosix | LXUtf8 | LXEmpty | LXUnknown
+// C/POSIX normalize to 1; exact C.UTF-8 to 2. No host fallback or guessed alias.
+define lx_resolve(n : LXName,environment : BitVec64,authorized : Bool) = match n {
+    LXC => cf_u(1) | LXPosix => cf_u(1) | LXUtf8 => cf_u(2) |
+    LXEmpty => if authorized then environment else cf_u(0) | LXUnknown => cf_u(0)
+}
+data LXSelection = LXSelection(ctype : BitVec64,collate : BitVec64,numeric : BitVec64,
+    monetary : BitVec64,time : BitVec64,messages : BitVec64)
+data LXState = LXState(owner : BitVec(256),generation : BitVec64,selection : LXSelection)
+define lx_owner(s : LXState) = match s { LXState(o,g,c) => o }
+define lx_generation(s : LXState) = match s { LXState(o,g,c) => g }
+define lx_selection(s : LXState) = match s { LXState(o,g,c) => c }
+define lx_c() = LXSelection(cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_u(1),cf_u(1))
+define lx_registered(p : BitVec64) = p=cf_u(1) ∨ p=cf_u(2)
+define lx_known(s : LXSelection) = match s { LXSelection(a,b,d,e,f,h) =>
+    lx_registered(a) ∧ lx_registered(b) ∧ lx_registered(d) ∧
+    lx_registered(e) ∧ lx_registered(f) ∧ lx_registered(h) }
+define lx_get(s : LXSelection,c : LXCategory) = match s { LXSelection(a,b,d,e,f,h) => match c {
+    LXCtype => a | LXCollate => b | LXNumeric => d | LXMonetary => e |
+    LXTime => f | LXMessages => h | LXAll => cf_u(0) } }
+define lx_replace(s : LXSelection,c : LXCategory,p : BitVec64) = match s { LXSelection(a,b,d,e,f,h) =>
+    LXSelection(if c=LXCtype ∨ c=LXAll then p else a,
+        if c=LXCollate ∨ c=LXAll then p else b,if c=LXNumeric ∨ c=LXAll then p else d,
+        if c=LXMonetary ∨ c=LXAll then p else e,if c=LXTime ∨ c=LXAll then p else f,
+        if c=LXMessages ∨ c=LXAll then p else h) }
+data LXResult = LXResult(ok : Bool,state : LXState)
+define lx_result_state(r : LXResult) = match r { LXResult(v,s) => s }
+define lx_result_ok(r : LXResult) = match r { LXResult(v,s) => v }
+// LC_ALL publication is one state transition, including ALL selected category
+// resources. manifest means verified data/profile for every selected category.
+// Saved mixed-category restore strings decode to a complete selection; the
+// same all-or-nothing commit applies, never sequential visible setlocale calls.
+define lx_commit(s : LXState,next : LXSelection,caller : BitVec(256),epoch : BitVec64,
+    manifest : Bool,resources : Bool,current : Bool,query : Bool) =
+    if caller=lx_owner(s) ∧ caller≠cf_id(0) ∧ epoch=lx_generation(s) ∧ current ∧
+       (query ∨ (manifest ∧ lx_known(next) ∧ resources ∧ lx_generation(s)≠cf_max()))
+    then LXResult(cf_yes(),if query then s else LXState(caller,bvadd(epoch,cf_u(1)),next))
+    else LXResult(cf_no(),s)
+// Borrowed setlocale/localeconv/nl_langinfo storage is read-only and owner/epoch
+// scoped. Copying text to caller storage before a change preserves a restore name.
+define lx_borrow(s : LXState,owner : BitVec(256),epoch : BitVec64,current : Bool,write : Bool) =
+    current ∧ ¬write ∧ owner≠cf_id(0) ∧ owner=lx_owner(s) ∧ epoch=lx_generation(s)
+// A call pins the entire immutable locale descriptor for its duration. Old data
+// is retained/charged until the last in-flight call releases it; no midcall mix.
+define lx_snapshot(selected : BitVec(256),pinned : BitVec(256),data_live : Bool) =
+    data_live ∧ cf_profile(selected,pinned,cf_yes())
+// C and C.UTF-8 share C numeric/monetary conventions. localeconv returns a
+// protected read-only lconv record with protected pointers to these strings.
+// Codes here are observations: decimal point '.', empty strings and CHAR_MAX.
+data LXConvention = LXDecimalPoint | LXEmptyString | LXUnavailableMonetary
+define lx_convention(c : LXConvention) = match c {
+    LXDecimalPoint => cf_u(46) | LXEmptyString => cf_u(0) | LXUnavailableMonetary => cf_u(255) }

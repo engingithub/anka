@@ -1,0 +1,253 @@
+{
+  "task": "TC142 active CC_A arithmetic bootstrap correction",
+  "prepared_date": "2026-12-17",
+  "input_archives": {
+    "Archive(20261218-004450).zip": {
+      "bytes": 23024124,
+      "sha256": "0a855e66bf4111164413bd80c9cf4666887d2ebfbed89efd2e6e16b5dd796015"
+    },
+    "test-output-aanka110-unions-locale-build-fix.txt.zip": {
+      "bytes": 9818,
+      "sha256": "16553921b02fe4f780223b804a6b93230a4b6ccb824d3b7cc802593937f8aea7"
+    }
+  },
+  "laptop_input_evidence": {
+    "rust_build": "passed",
+    "focused_checks_01_through_08": "passed",
+    "focused_check_09": "shared CC_A bootstrap rejected before fixture execution",
+    "error": 1,
+    "source_bytes": 20686,
+    "zero_based_source_cursor": 785,
+    "output_cursor": 5032,
+    "output_capacity": 2097152,
+    "log_sha256": "80016b56d9e2bbbcdcead88abb06ffec1338884fff6b50a0601bd4277eef3e06"
+  },
+  "root_cause": "Shared BT121 initializer introduced /; active CC_A scanner/parser lacked division and remainder although CC_B and later stages supported both.",
+  "correction": "Active seed recognizes / and %, preserves operator in a distinct local, emits existing checked CPU DIV/REM. Frozen construction witnesses remain unchanged. No resource ceilings increased.",
+  "validation": {
+    "native_tests_passed": 215,
+    "native_tests_failed": 0,
+    "fixture_cases_byte_exact": 32,
+    "full_compiler_native_preflight": "passed",
+    "revised_rust_build": "not run here",
+    "active_ast_seed_and_protected_execution": "pending laptop run",
+    "guest_fixed_point_and_full_regression": "pending laptop run",
+    "checks": [
+      {
+        "name": "native-test_anka110_bootstrap_comparisons",
+        "exit": 0,
+        "passed": true,
+        "tests": 7,
+        "log_sha256": "0b26fb5c11e02998a15ff3a2b6ceba4af1b85db1115eb444d2d781936caba217"
+      },
+      {
+        "name": "native-test_anka110_bootstrap_tables",
+        "exit": 0,
+        "passed": true,
+        "tests": 10,
+        "log_sha256": "f1b2ac7f111e5b7b2cb8e5b2d30b77140922969a01636f12a44812763e363bc4"
+      },
+      {
+        "name": "native-test_anka110_bootstrap_source",
+        "exit": 0,
+        "passed": true,
+        "tests": 6,
+        "log_sha256": "c21c5fb15f0a144409a48bde5b146f8d2406924b569676d161af23afddade238"
+      },
+      {
+        "name": "native-test_anka110_unions_locale",
+        "exit": 0,
+        "passed": true,
+        "tests": 9,
+        "log_sha256": "e5d0662b0d6cbf4a57e57ee6de0bc96ed806048036ae8b92a8b2adef479c4161"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_compiler",
+        "exit": 0,
+        "passed": true,
+        "tests": 16,
+        "log_sha256": "e92e3386ea2728359a730c521d198e691e300743b7d16ec62d88498a0cb63e28"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_library",
+        "exit": 0,
+        "passed": true,
+        "tests": 6,
+        "log_sha256": "f4f4162b8a8eed1f385a5abab2fa6f46962584ab02113c7620a46e67db2966c5"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_runtime",
+        "exit": 0,
+        "passed": true,
+        "tests": 4,
+        "log_sha256": "d80a2eadc836544093d052f4f91a525c441a09e968fc7fa39448facbdbafcf4f"
+      },
+      {
+        "name": "native-test_anka110_static_storage",
+        "exit": 0,
+        "passed": true,
+        "tests": 11,
+        "log_sha256": "7a32d03de6a53dad6dd87915bd1fa8d22f3d95ce8be3ad727d6b313d012bb73a"
+      },
+      {
+        "name": "native-test_anka110_structures_compiler",
+        "exit": 0,
+        "passed": true,
+        "tests": 11,
+        "log_sha256": "9db2cc4d248e7cb922780daa7f696e3e6c0da073d6794ac857336fa583f89ff6"
+      },
+      {
+        "name": "native-test_anka110_compiler_foundations",
+        "exit": 0,
+        "passed": true,
+        "tests": 89,
+        "log_sha256": "470f0a3bde4f885cb7b66972509d679cc24d5e215cd64236686e557d2e1cc3d7"
+      },
+      {
+        "name": "native-test_anka110_target_configuration",
+        "exit": 0,
+        "passed": true,
+        "tests": 8,
+        "log_sha256": "27ff26609684e1e8a22a2b7c1ecfff141878d3f9c6b97d31983d1f9703a32424"
+      },
+      {
+        "name": "native-test_anka110_target_headers_runtime",
+        "exit": 0,
+        "passed": true,
+        "tests": 19,
+        "log_sha256": "73f4da44b7a387764e049acbcd590695fa99cdf196f437aea36be08c7967b322"
+      },
+      {
+        "name": "native-test_anka110_nano_target",
+        "exit": 0,
+        "passed": true,
+        "tests": 6,
+        "log_sha256": "c3e6da46c28ab70c12c8d5d658ac46526368edcfa90f260c2ce7272588ed4841"
+      },
+      {
+        "name": "native-test_anka110_regex_audit",
+        "exit": 0,
+        "passed": true,
+        "tests": 13,
+        "log_sha256": "ee8c948aa1e2013a6ac40e88d115b60e8dfc3cab036f1bb99d24810de9613b62"
+      },
+      {
+        "name": "fixture-check",
+        "exit": 0,
+        "passed": true,
+        "tests": null,
+        "log_sha256": "a51aa0728f6151ea3bdd414ec723cb2eedf8740acf3eb59274ee265318baf128"
+      },
+      {
+        "name": "compiler-preflight",
+        "exit": 0,
+        "passed": true,
+        "tests": null,
+        "log_sha256": "2d54b2fbcf60fa653b14c1619b91a94936e1dd9038ed1d896cdd209e7dd278e8"
+      }
+    ],
+    "native_log_sha256": "868379305a07a132677be5409a958426c94e1ca4b532b0f909d8fdba3941633c"
+  },
+  "continuation": [
+    "bash scripts/check-anka110-unions-locale-runtime.sh --focused-only",
+    "bash scripts/check-anka110-unions-locale-runtime.sh --guest-only",
+    "bash scripts/check-anka110-unions-locale-runtime.sh --full-regression"
+  ],
+  "changes": [
+    {
+      "path": "ARCHITECTURE.md",
+      "before_sha256": "5b65bb9274816fdea233b520a2dd01324faf64aeaa9d650d319542491a4c164b",
+      "after_sha256": "b13257e7f65f541e894144f1d04e6bf722a4847a254f1d7e0b6eb845681d11e6"
+    },
+    {
+      "path": "DESIGN_NOTES.md",
+      "before_sha256": "a25986a60491955b2ff1480431d0d6135a84fb60eca9bd2b5d688d9ac2dccc11",
+      "after_sha256": "884e1b409e5fcf55b515e77a5165f36e40acd497012d7a2d894e9f01f9840ba4"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "3220b36b3f31638759df42cecb2697c69508ce5e7f45d57dc291eb5639ba7d92",
+      "after_sha256": "cfff33845cdd42e987448eff1b623f933051eeed8c837bca8796ffd0c29737f0"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "before_sha256": "ababcbeab136dce0215e22c50d6654e9606cfe15d2afbc9facdab775b9d4dedb",
+      "after_sha256": "38ec18762a188031930c809bc7ef3f1a728456f2434f83c11b46b37de9a924bd"
+    },
+    {
+      "path": "docs/Anka64-next-session-compiler-shell-ssh.md",
+      "before_sha256": "bda4c2e23112975724d0f6bb2ce292c3133567e006fe8513115b3bf579329e77",
+      "after_sha256": "8aa5f156aeb7bae7f153caf7c089aadc07e7ed77a48d1d1a4658696660ef0f72"
+    },
+    {
+      "path": "docs/C_COMPILER_CONVERGENCE.md",
+      "before_sha256": "e40b77f1ebd8dee77216384fd2e6701dbc24635ba4db961d4164922d28ff2ef8",
+      "after_sha256": "707cabe3e51bc1ec08256a0c7b784f2c497be3ba615d70d20f7d8474af7679a8"
+    },
+    {
+      "path": "docs/NANO_COMPILER_TARGET.md",
+      "before_sha256": "c3d642f92b9a19aea191409a245669fe5027b24c8d878054ed16d51be6784ddf",
+      "after_sha256": "46b690893aa33cd3ef665923242a95884b1e2fc58d5096442d367269a45a1310"
+    },
+    {
+      "path": "docs/NANO_GAPS.md",
+      "before_sha256": "dac2eab87ec55c960651867adacfd9751025793a507a4ee131d675c8ad3f3333",
+      "after_sha256": "79a15795b907c7f97841165886e7fd3dc6eb8aefab820495cbe69ba2491fe597"
+    },
+    {
+      "path": "docs/UNIONS_LOCALE_BOOTSTRAP_FIX.md",
+      "before_sha256": null,
+      "after_sha256": "e4b1a2b16cdda3a1d6509a59da812d20a1088e2ae92cc2a437b284b2e6225da4"
+    },
+    {
+      "path": "docs/UNIONS_LOCALE_BOOTSTRAP_FIX_NATIVE.log",
+      "before_sha256": null,
+      "after_sha256": "868379305a07a132677be5409a958426c94e1ca4b532b0f909d8fdba3941633c"
+    },
+    {
+      "path": "docs/UNIONS_LOCALE_RUNTIME.md",
+      "before_sha256": "5ab2875fc55eb2bedd3c2f9aeec92ea20dbb9cc39b047fb90057c9578dd79713",
+      "after_sha256": "b7bc9088c2e2555c28c82586d3cda5c41d0a2ebca23d4aa86a3161c05fa62b48"
+    },
+    {
+      "path": "scripts/anka_unions_locale_runtime.py",
+      "before_sha256": "d54d95e6448ee0b795b55be67302e2e178e295251c3273ccc99514af5ab7980f",
+      "after_sha256": "cfd5bbcf7ba1db300ad66fdc5ab73a88e4505ef5b0b9234963c189951c34e3cc"
+    },
+    {
+      "path": "scripts/test_anka110_bootstrap_comparisons.py",
+      "before_sha256": "ed88c675fa982ebb6b4ddf84a125791f3cdc18a3402565357887d5dbc80b65f3",
+      "after_sha256": "6dc08fb3228fe6b138d09df1382c3a41984ff224a246cc803c5a9be60ecd0ade"
+    },
+    {
+      "path": "scripts/test_anka110_unions_locale_runtime.py",
+      "before_sha256": "501017ff0d8dad191c36171efd21a6668ebbc8da494cd21853c32a67f7f020d6",
+      "after_sha256": "68eb2469ffbfb6aa8419768cd65fcf9156fc424f01bca48e89b97aff417aa057"
+    },
+    {
+      "path": "src/anka64/compiler_adapter/protected_modules/tests/static_storage_execution_tests.rs",
+      "before_sha256": "ebbc3874281f507f3dbed2886eaacb0030b219e4d587d50da214df7e87c772f2",
+      "after_sha256": "4b3df92f325768b52a87175da89f4bc31ddd3a4f9a874fbceb739ae726a5d874"
+    },
+    {
+      "path": "src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs",
+      "before_sha256": "b8e45a7c05432d47f2da2e245a3164682e28125c6a4af2f92141d39ae9a3283b",
+      "after_sha256": "b575741b9d0390beba092e26c7e69421357d6d8da968286cfc11c77ba14649aa"
+    },
+    {
+      "path": "src/anka64/dev_compiler/seed_source_tests.rs",
+      "before_sha256": "cec53c06116c67546aadc0252c85b7c7e7a5f6ab979e3ca8e424cfbc8805262a",
+      "after_sha256": "bf5deb13270e8e1bc6b53e44196d17f18d8ad181c2c58cfc450e3ee55b6d4a20"
+    },
+    {
+      "path": "src/anka64/guest_compiler.rs",
+      "before_sha256": "cb6c973c371beac47cdd6a75aeea02d2a4ea696b7f525cf88c8fe8b6d1e8df27",
+      "after_sha256": "ade1d130fc1bdf7b661c151058f9d41cdaeb0758a517e8e40e35ca72acf7ad36"
+    },
+    {
+      "path": "userspace/system/compiler/README.md",
+      "before_sha256": "993b420c42c3cbe7cdd736172e23b218ebd1a6f368dfb88f4f306a424d4fc9cb",
+      "after_sha256": "f00ae49c3c87fe36b0bb350ddf2bd7f2e50d84ee7aeda288185727b997eb023b"
+    }
+  ]
+}

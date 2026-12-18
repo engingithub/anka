@@ -1,0 +1,92 @@
+[
+  {
+    "name": "errno",
+    "profile": "stage3",
+    "status": 0,
+    "bytes": 1856,
+    "sha256": "1442232e38f8224c84f09995975177415741cfd118d83621d0577952cd34cb02",
+    "source_sha256": "613acd474a3467deb1e9dc65ba3642b9bdfa529ca8ca51fc6e35d9a3eb7ee766",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "errno",
+    "profile": "abi2",
+    "status": 0,
+    "bytes": 1856,
+    "sha256": "1442232e38f8224c84f09995975177415741cfd118d83621d0577952cd34cb02",
+    "source_sha256": "613acd474a3467deb1e9dc65ba3642b9bdfa529ca8ca51fc6e35d9a3eb7ee766",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "ctype",
+    "profile": "stage3",
+    "status": 0,
+    "bytes": 38528,
+    "sha256": "b3d99cc416cd34870e220a6ce966232964bf14cf3a9f3b9048fa93a36b515ad7",
+    "source_sha256": "987072aa877a3879db0734ae773d99ebc44ab579413717180b1be693c86f7ad8",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "ctype",
+    "profile": "abi2",
+    "status": 0,
+    "bytes": 38528,
+    "sha256": "b3d99cc416cd34870e220a6ce966232964bf14cf3a9f3b9048fa93a36b515ad7",
+    "source_sha256": "987072aa877a3879db0734ae773d99ebc44ab579413717180b1be693c86f7ad8",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "locale",
+    "profile": "stage3",
+    "status": 0,
+    "bytes": 25528,
+    "sha256": "699e068304f397f8bbd35f1b373d570a6073e4454285ceab74874338469be25e",
+    "source_sha256": "83bc6b8a97151692d0012d5e4ab2684cc0218333c0ac7f984384ad0d0c5216a4",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "locale",
+    "profile": "abi2",
+    "status": 0,
+    "bytes": 25528,
+    "sha256": "699e068304f397f8bbd35f1b373d570a6073e4454285ceab74874338469be25e",
+    "source_sha256": "83bc6b8a97151692d0012d5e4ab2684cc0218333c0ac7f984384ad0d0c5216a4",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "wctype",
+    "profile": "stage3",
+    "status": 0,
+    "bytes": 96328,
+    "sha256": "5442c111480adf6f001ecad89813f46f477290c92ae518e1f5df84e1633b5159",
+    "source_sha256": "b8e7015d45583c617e6b7bd8eae48cda17e17343721cbaafbefa18bdbd68a6ed",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "wctype",
+    "profile": "abi2",
+    "status": 0,
+    "bytes": 96328,
+    "sha256": "5442c111480adf6f001ecad89813f46f477290c92ae518e1f5df84e1633b5159",
+    "source_sha256": "b8e7015d45583c617e6b7bd8eae48cda17e17343721cbaafbefa18bdbd68a6ed",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "multibyte",
+    "profile": "stage3",
+    "status": 0,
+    "bytes": 75344,
+    "sha256": "478ebc872d8b0ca470ab554d9b0a6d45286d3e9e2d40a9938867c4604154652e",
+    "source_sha256": "097882f9d871d9c5790d25aa26b1d91dbc4bd50dcc73006d80e821cd4768116b",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  },
+  {
+    "name": "multibyte",
+    "profile": "abi2",
+    "status": 0,
+    "bytes": 75344,
+    "sha256": "478ebc872d8b0ca470ab554d9b0a6d45286d3e9e2d40a9938867c4604154652e",
+    "source_sha256": "097882f9d871d9c5790d25aa26b1d91dbc4bd50dcc73006d80e821cd4768116b",
+    "evidence": "actual native AnkaCC emitter; linked in generated fixtures; no Rust execution"
+  }
+]

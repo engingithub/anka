@@ -15,8 +15,10 @@ pub(crate) struct AggregateRegion {
     pub(super) storage:AggregateStorage,
 }
 #[derive(Debug)]
-pub(crate) struct AggregateShape {pub(crate) size:usize, leaves:Vec<(usize,usize,bool)>}
+pub(crate) struct AggregateShape {pub(crate) size:usize, leaves:Vec<(usize,usize,bool)>,union_selection:bool}
 impl AggregateShape {
+    pub(super) fn union_selection(size:usize,leaves:Vec<(usize,usize,bool)>)->Self {Self{size,leaves,union_selection:true}}
+    pub(crate) fn leaves(&self)->&[(usize,usize,bool)] {&self.leaves}
     fn header(bytes:&[u8], limits:super::super::structures::StructureLimits)->Result<(usize,usize),()> {
         fn word(bytes:&[u8],at:usize)->Result<usize,()> {
             usize::try_from(u64::from_le_bytes(bytes.get(at..at+8).ok_or(())?.try_into().map_err(|_|())?)).map_err(|_|())
@@ -43,7 +45,7 @@ impl AggregateShape {
                 || (kind==1 && (length!=16 || offset%16!=0)) {return Err(());}
             end=offset+length;leaves.push((offset,length,kind==1));
         }
-        Ok(Self {size,leaves})
+        Ok(Self {size,leaves,union_selection:false})
     }
     fn pointer_at(&self,offset:usize)->bool {
         self.leaves.binary_search_by_key(&offset,|l|l.0).ok().is_some_and(|i|self.leaves[i].2)
@@ -67,8 +69,9 @@ impl Fabric {
     pub(crate) fn aggregate_bytes(&self,region:AggregateRegion)->Result<&[u8],()> {
         self.memory.get(region.base..region.base.checked_add(region.length).ok_or(())?).ok_or(())
     }
-    fn aggregate_retained_bytes(&self)->Result<usize,()> {
+    pub(super) fn aggregate_retained_bytes(&self)->Result<usize,()> {
         let records=self.aggregate_init.capacity().checked_mul(std::mem::size_of::<AggregateInitialization>()).ok_or(())?;
+        let records=records.checked_add(self.union_accounted_bytes()).ok_or(())?;
         self.aggregate_init.iter().try_fold(records,|n,r|n.checked_add(r.initialized.capacity())).ok_or(())
     }
     /// Descriptor bytes are borrowed, not copied. Leaves, payload, tags and the
@@ -136,9 +139,10 @@ impl Fabric {
         let record_bytes=std::mem::size_of::<AggregateInitialization>();
         let extra_record=if self.aggregate_init.len()==self.aggregate_init.capacity(){record_bytes}else{0};
         let requested=region.length.checked_add(extra_record).ok_or(())?;
-        if self.aggregate_init.len()>=self.structure_limits.tracked_objects
+        let objects=self.aggregate_init.len().checked_add(self.union_states.len()).and_then(|n|n.checked_add(self.union_views.len())).ok_or(())?;
+        if objects>=self.structure_limits.tracked_objects
             || used.checked_add(requested).is_none_or(|n|n>self.structure_limits.tracked_bytes) {
-            eprintln!("TC135 aggregate tracking denied: objects={}/{} bytes={} requested={} limit={}",self.aggregate_init.len(),self.structure_limits.tracked_objects,used,region.length,self.structure_limits.tracked_bytes);
+            eprintln!("TC135 aggregate tracking denied: objects={}/{} bytes={} requested={} limit={}",objects,self.structure_limits.tracked_objects,used,region.length,self.structure_limits.tracked_bytes);
             return Err(());
         }
         let new_capacity=self.aggregate_init.len().checked_add(1).ok_or(())?;
@@ -165,6 +169,7 @@ impl Fabric {
         for r in &mut self.aggregate_init {if r.pointer==old {r.pointer=new;}}
     }
     pub(super) fn prune_aggregate_initialization(&mut self) {
+        self.prune_unions();
         let registry=&self.scoped_pointers;
         self.aggregate_init.retain(|r|registry.read_span(r.pointer,r.domain.0,r.context,0).is_ok());
     }
@@ -205,8 +210,14 @@ impl Fabric {
         }
     }
     pub(crate) fn aggregate_copy(&mut self,dst:AggregateRegion,src:Option<AggregateRegion>,shape:&AggregateShape)->Result<(),()> {
+        self.aggregate_copy_mode(dst,src,shape,shape.union_selection)
+    }
+    pub(crate) fn aggregate_copy_selected(&mut self,dst:AggregateRegion,src:Option<AggregateRegion>,shape:&AggregateShape)->Result<(),()> {
+        self.aggregate_copy_mode(dst,src,shape,true)
+    }
+    fn aggregate_copy_mode(&mut self,dst:AggregateRegion,src:Option<AggregateRegion>,shape:&AggregateShape,union_selection:bool)->Result<(),()> {
         if dst.length!=shape.size || src.is_some_and(|r|r.length!=shape.size)
-            || !self.aggregate_tags_fit(dst,shape) {return Err(());}
+            || (!union_selection && !self.aggregate_tags_fit(dst,shape)) {return Err(());}
         if let Some(src)=src {
             if (dst.base!=src.base && dst.base<src.base+src.length && src.base<dst.base+dst.length)
                 || !self.aggregate_tags_fit(src,shape) {return Err(());}
@@ -254,6 +265,10 @@ impl Fabric {
         }
         // Every denial and every allocation is above. Padding is untouched.
         self.pointer_cells=replacement;
+        self.invalidate_union_pointer_cells(dst.base,dst.length);
+        if union_selection {if let AggregateStorage::Heap{first,alignment}=dst.storage {
+            for i in 0..(alignment+dst.length+15)/16 {self.aggregate_heap_set(first+i,None);}
+        }}
         for (&(offset,length,pointer),tag) in shape.leaves.iter().zip(tags) {
             self.memory[dst.base+offset..dst.base+offset+length].copy_from_slice(&bytes[offset..offset+length]);
             if pointer {

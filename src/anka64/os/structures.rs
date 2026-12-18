@@ -25,6 +25,23 @@ impl Kernel {
                     let p=core.aggregate_view(&self.fabric,dst,w[4],w[6])?;
                     return core.commit_aggregate_view(w,k,p);
                 },
+                6=>{
+                    if k[2].is_some(){return Err(());}
+                    let descriptor=pointer(&w,&k,6)?;
+                    let header=core.aggregate_region(&self.fabric,descriptor,24,false)?;
+                    let bytes=self.fabric.aggregate_bytes(header)?;
+                    let size=u64::from_le_bytes(bytes[8..16].try_into().map_err(|_|())?);
+                    let count=u64::from_le_bytes(bytes[16..24].try_into().map_err(|_|())?);
+                    if count==0 || count>self.fabric.structure_limits.shape_records as u64 {return Err(());}
+                    let length=count.checked_mul(24).and_then(|n|n.checked_add(25)).ok_or(())?;
+                    core.string_span(&self.fabric,descriptor,length,false).map_err(|_|())?;
+                    let desc=core.aggregate_region(&self.fabric,descriptor,length,false)?;
+                    if length>self.fabric.structure_limits.scratch_bytes as u64{return Err(());}
+                    let bytes=self.fabric.aggregate_bytes(desc)?.to_vec();
+                    let region=core.aggregate_region(&self.fabric,dst,size,false)?;
+                    let view=self.fabric.union_view(dst,core.domain,core.context_identity(),region,&bytes,w[4] as usize)?;
+                    return core.commit_aggregate_view(w,k,view);
+                },
                 2|3=>{
                     let descriptor=pointer(&w,&k,6)?;
                     core.string_span(&self.fabric,descriptor,24,false).map_err(|_|())?;
@@ -35,12 +52,27 @@ impl Kernel {
                     let length=count.checked_mul(24).and_then(|n|n.checked_add(25)).ok_or(())?;
                     core.string_span(&self.fabric,descriptor,length,false).map_err(|_|())?;
                     let region=core.aggregate_region(&self.fabric,descriptor,length,false)?;
+                    let magic=u64::from_le_bytes(self.fabric.aggregate_bytes(region)?[0..8].try_into().map_err(|_|())?);
+                    if magic==142 {
+                        let raw=self.fabric.aggregate_bytes(region)?;
+                        let size=u64::from_le_bytes(raw[8..16].try_into().map_err(|_|())?);
+                        if length>self.fabric.structure_limits.scratch_bytes as u64{return Err(());}
+                        let bytes=raw.to_vec();
+                        let target=core.aggregate_region(&self.fabric,dst,size,true)?;
+                        let src=if w[1]==3 {let p=pointer(&w,&k,4)?;self.fabric.check_union_active(p)?;Some(core.aggregate_region(&self.fabric,p,size,false)?)}else{if k[2].is_some(){return Err(());}None};
+                        self.fabric.union_aggregate_copy(dst,core.domain,core.context_identity(),target,src,&bytes)?;
+                    } else {
                     self.fabric.with_aggregate_shape(core.context_identity(),region,|fabric,shape| {
-                        let dst=core.aggregate_region(fabric,dst,shape.size as u64,true)?;
+                        let target=core.aggregate_region(fabric,dst,shape.size as u64,true)?;
+                        if w[1]==3 {fabric.check_union_active(pointer(&w,&k,4)?)?;}
                         let src=if w[1]==3 {Some(core.aggregate_region(fabric,pointer(&w,&k,4)?,shape.size as u64,false)?)}
                             else {if k[2].is_some(){return Err(());}None};
-                        fabric.aggregate_copy(dst,src,shape)
+                        if dst.union_guard()!=0 {
+                            fabric.aggregate_copy_selected(target,src,shape)?;
+                            fabric.commit_union_copy(dst,shape.size,shape.leaves());Ok(())
+                        }else{fabric.aggregate_copy(target,src,shape)}
                     })?;
+                    }
                 },
                 _=>return Err(()),
             }

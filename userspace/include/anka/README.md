@@ -1,5 +1,8 @@
 # /include/anka
 
+**TC142 implementation, 2026-12-17:** TC142 `locale_types.h` defines protected locale/descriptor handles and the 64-byte, pointer-free multibyte state. The public ctype/locale/wctype/wchar/langinfo headers are under `/include`.
+[Scope, evidence and commands](../../../docs/UNIONS_LOCALE_RUNTIME.md).
+
 **TC139 accepted scope, 2026-12-15:** `path.h` declares bounded `anka_path_resolve`, `anka_path_open` and `anka_path_limit`. Absolute paths use the supplied delegated root; relative paths require a retained resolver scope. `../dirent.h` exposes independent stream records, with no numeric descriptor or host-path authority.
 
 [Scope and tests](../../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.

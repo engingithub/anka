@@ -73,6 +73,19 @@
       "upstream_commit": null,
       "upstream_project": "GNU regex / gnulib snapshot bundled by GNU nano",
       "upstream_version": "nano-9.3 bundled snapshot"
+    },
+    "gnu-unicode": {
+      "anka_port_revision": 1,
+      "archive": "nano",
+      "build_recipe": "third_party/gnu-unicode/build.json",
+      "build_recipe_sha256": "a23e9531bdfe5363838674fb761b34b3744bb4c743778e46a486ff51830bc47d",
+      "dependencies": [],
+      "patches": [
+        "typed table lookup transformation in scripts/generate-anka110-unicode.py"
+      ],
+      "source_pin_only": false,
+      "upstream_project": "GNU gnulib Unicode tables in nano",
+      "upstream_version": "nano 9.3 / Unicode 17.0.0"
     }
   },
   "preservation": "Preserve upstream versions and notices. Anka port revision is separate; zero patches in this baseline.",

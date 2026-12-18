@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "anka_port_revision": 2,
+  "anka_port_revision": 3,
   "name": "anka-th141-target-header-profile",
   "abi": {
     "char_bytes": 1,
@@ -13,9 +13,20 @@
     "ptrdiff_t": "long",
     "ssize_t": "long",
     "off_t": "long",
-    "ino_t": "unsigned long"
+    "ino_t": "unsigned long",
+    "wchar_t": "int",
+    "wint_t": "int",
+    "mbstate_t_bytes": 64
   },
   "slots": [
+    {
+      "name": "HAVE_CTYPE_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/ctype.h",
+      "value": "1"
+    },
     {
       "name": "HAVE_ERRNO_H",
       "kind": "header",
@@ -25,11 +36,27 @@
       "value": "1"
     },
     {
+      "name": "HAVE_LANGINFO_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/langinfo.h",
+      "value": "1"
+    },
+    {
       "name": "HAVE_LIMITS_H",
       "kind": "header",
       "state": "present",
       "style": "presence",
       "provider": "userspace/include/limits.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_LOCALE_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/locale.h",
       "value": "1"
     },
     {
@@ -46,6 +73,22 @@
       "state": "present",
       "style": "presence",
       "provider": "userspace/include/sys/types.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_WCHAR_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/wchar.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_WCTYPE_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/wctype.h",
       "value": "1"
     },
     {
@@ -73,6 +116,22 @@
       "value": "16"
     },
     {
+      "name": "SIZEOF_WCHAR_T",
+      "kind": "abi",
+      "state": "present",
+      "style": "numeric",
+      "provider": "userspace/include/anka/locale_types.h",
+      "value": "8"
+    },
+    {
+      "name": "SIZEOF_WINT_T",
+      "kind": "abi",
+      "state": "present",
+      "style": "numeric",
+      "provider": "userspace/include/anka/locale_types.h",
+      "value": "8"
+    },
+    {
       "name": "_GL_GNUC_PREREQ",
       "kind": "compiler",
       "state": "present",
@@ -86,8 +145,8 @@
     }
   ],
   "unresolved_runtime": [
-    "locale",
-    "wide characters",
+    "TC142 guest acceptance",
+    "national locale data",
     "NLS catalogs",
     "curses",
     "regex library"

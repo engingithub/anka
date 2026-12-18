@@ -1,0 +1,292 @@
+// Q06.4a. Every example must be explicitly disproved by Z3.
+import "anka110_interactive_console.kleis"
+
+// Binding and saved syscall authority
+example "hostile: charged duplex queues fit exactly" {
+    assert(¬(ic_bind(bvconst(4096,64),bvconst(4096,64),bvconst(64,64),bvconst(8256,64),bvconst(8256,64),sk_true())))
+}
+example "hostile: oversized backing rejected" {
+    assert(ic_bind(bvconst(65537,64),bvconst(1,64),bvconst(1,64),bvconst(70000,64),bvconst(70000,64),sk_true()))
+}
+example "hostile: owner short by one byte" {
+    assert(ic_bind(bvconst(4096,64),bvconst(4096,64),bvconst(64,64),bvconst(8255,64),bvconst(8256,64),sk_true()))
+}
+example "hostile: unpublished backing has no authority" {
+    assert(ic_bind(bvconst(1,64),bvconst(1,64),bvconst(1,64),bvconst(3,64),bvconst(3,64),sk_false()))
+}
+example "hostile: read requires writable destination" {
+    assert(¬(ic_admit(sk_true(),sk_true(),bvconst(20,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_true(),sk_false(),sk_true(),sk_false())))
+}
+example "hostile: read cannot borrow output authority" {
+    assert(ic_admit(sk_true(),sk_true(),bvconst(20,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_false(),sk_true(),sk_true(),sk_true()))
+}
+example "hostile: write requires readable source" {
+    assert(¬(ic_admit(sk_false(),sk_true(),bvconst(1,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_false(),sk_true(),sk_false(),sk_true())))
+}
+example "hostile: write rejects tagged length" {
+    assert(ic_admit(sk_false(),sk_true(),bvconst(1,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(1,8),sk_false(),sk_true(),sk_false(),sk_true()))
+}
+example "hostile: wrong syscall number denied" {
+    assert(ic_admit(sk_true(),sk_true(),bvconst(1,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_true(),sk_true(),sk_true(),sk_true()))
+}
+example "hostile: stale stream ticket denies access" {
+    assert(ic_admit(sk_true(),sk_ticket(sk_true(),sk_true(),sk_true(),bvconst(5,64),bvconst(6,64)),bvconst(20,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_true(),sk_false(),sk_true(),sk_false()))
+}
+
+// RX delivery, EOF and consumption
+example "hostile: empty open read suspends" {
+    assert(¬(ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_false())=ic_wait()))
+}
+example "hostile: empty closed read returns EOF" {
+    assert(¬(ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_true())=sk_zero()))
+}
+example "hostile: zero length does not wait" {
+    assert(¬(ic_read(sk_true(),bvconst(8,64),sk_zero(),sk_zero(),sk_false())=sk_zero()))
+}
+example "hostile: zero length does not waive authority" {
+    assert(¬(ic_read(sk_false(),bvconst(8,64),sk_zero(),sk_zero(),sk_false())=sk_error()))
+}
+example "hostile: invalid destination rejected at EOF" {
+    assert(¬(ic_read(sk_false(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_true())=sk_error()))
+}
+example "hostile: invalid destination preserves queue" {
+    assert(¬(ic_after(sk_true(),bvconst(3,64),sk_true(),ic_read(sk_false(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_true())=bvconst(3,64)))
+}
+example "hostile: short read before EOF" {
+    assert(¬(ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_true())=bvconst(3,64)))
+}
+example "hostile: partial read leaves suffix" {
+    assert(¬(ic_after(sk_true(),bvconst(8,64),sk_true(),ic_read(sk_true(),bvconst(8,64),bvconst(8,64),bvconst(3,64),sk_false()),sk_true())=bvconst(5,64)))
+}
+example "hostile: 4096 byte read allowed" {
+    assert(¬(ic_read(sk_true(),bvconst(4096,64),bvconst(4096,64),bvconst(4096,64),sk_false())=bvconst(4096,64)))
+}
+example "hostile: 4097 byte read denied" {
+    assert(¬(ic_read(sk_true(),bvconst(8192,64),bvconst(8192,64),bvconst(4097,64),sk_false())=sk_error()))
+}
+example "hostile: copy failure preserves queued bytes" {
+    assert(¬(ic_after(sk_true(),bvconst(3,64),sk_true(),ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_false())=bvconst(3,64)))
+}
+example "hostile: copy failure reports error" {
+    assert(¬(ic_return(ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_false())=sk_error()))
+}
+example "hostile: oversized fragment preserves occupancy" {
+    assert(¬(ic_add(ic_offer(sk_true(),sk_false(),bvconst(8,64),bvconst(7,64),bvconst(2,64),bvconst(7,64),bvconst(32,64)),bvconst(7,64),bvconst(2,64))=bvconst(7,64)))
+}
+example "hostile: rejected fragment cannot publish FIN" {
+    assert(sk_fin_after(sk_false(),ic_offer(sk_true(),sk_false(),bvconst(8,64),bvconst(7,64),bvconst(2,64),bvconst(7,64),bvconst(32,64)),sk_true()))
+}
+example "hostile: accepted final fragment drains before EOF" {
+    assert(¬(ic_read(sk_true(),bvconst(8,64),ic_add(ic_offer(sk_true(),sk_false(),bvconst(8,64),sk_zero(),bvconst(3,64),sk_zero(),bvconst(3,64)),sk_zero(),bvconst(3,64)),bvconst(4,64),sk_true())=bvconst(3,64)))
+}
+example "hostile: FIN still fits at full budget" {
+    assert(¬(sk_fin_after(sk_false(),ic_offer(sk_true(),sk_false(),bvconst(8,64),bvconst(8,64),sk_zero(),bvconst(8,64),bvconst(8,64)),sk_true())))
+}
+example "hostile: later bytes cannot reopen EOF" {
+    assert(ic_offer(sk_true(),sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),bvconst(2,64),bvconst(8,64)))
+}
+example "hostile: RX drain cannot restore session budget" {
+    assert(ic_offer(sk_true(),sk_false(),bvconst(8,64),sk_zero(),bvconst(1,64),bvconst(8,64),bvconst(8,64)))
+}
+
+// TX backpressure and host acknowledgements
+example "hostile: full output suspends" {
+    assert(¬(ic_write(sk_true(),bvconst(8,64),bvconst(8,64),bvconst(1,64),bvconst(8,64),bvconst(16,64))=ic_wait()))
+}
+example "hostile: partial room cannot expose a prefix" {
+    assert(¬(ic_after(sk_false(),bvconst(7,64),sk_false(),ic_write(sk_true(),bvconst(8,64),bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(16,64)),sk_true())=bvconst(7,64)))
+}
+example "hostile: impossible write fails immediately" {
+    assert(¬(ic_write(sk_true(),bvconst(8,64),sk_zero(),bvconst(9,64),sk_zero(),bvconst(16,64))=sk_error()))
+}
+example "hostile: queue space independent of session credit" {
+    assert(¬(ic_write(sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),bvconst(16,64),bvconst(16,64))=sk_error()))
+}
+example "hostile: write quota cannot wrap" {
+    assert(¬(ic_write(sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),sk_error(),sk_error())=sk_error()))
+}
+example "hostile: zero write at full capacity" {
+    assert(¬(ic_write(sk_true(),bvconst(8,64),bvconst(8,64),sk_zero(),bvconst(8,64),bvconst(8,64))=sk_zero()))
+}
+example "hostile: maximum write succeeds" {
+    assert(¬(ic_write(sk_true(),bvconst(4096,64),sk_zero(),bvconst(4096,64),sk_zero(),bvconst(4096,64))=bvconst(4096,64)))
+}
+example "hostile: above maximum write fails" {
+    assert(¬(ic_write(sk_true(),bvconst(8192,64),sk_zero(),bvconst(4097,64),sk_zero(),bvconst(8192,64))=sk_error()))
+}
+example "hostile: partial host acceptance retains suffix" {
+    assert(¬(ic_drop(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(8,64),bvconst(3,64)),bvconst(8,64),bvconst(3,64))=bvconst(5,64)))
+}
+example "hostile: duplicate host ack rejected" {
+    assert(ic_drain(sk_true(),bvconst(13,64),bvconst(10,64),bvconst(5,64),bvconst(3,64)))
+}
+example "hostile: host cannot overdrain" {
+    assert(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(3,64),bvconst(4,64)))
+}
+example "hostile: drained space reopens whole write" {
+    assert(¬(ic_write(sk_true(),bvconst(8,64),ic_drop(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(8,64),bvconst(3,64)),bvconst(8,64),bvconst(3,64)),bvconst(3,64),bvconst(8,64),bvconst(16,64))=bvconst(3,64)))
+}
+example "hostile: final write failure publishes nothing" {
+    assert(¬(ic_after(sk_false(),bvconst(5,64),sk_true(),ic_write(sk_true(),bvconst(8,64),bvconst(5,64),bvconst(3,64),bvconst(8,64),bvconst(16,64)),sk_false())=bvconst(5,64)))
+}
+
+// Wait matching, wakeup and lifecycle
+example "hostile: exact wait matches" {
+    assert(¬(ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64))))
+}
+example "hostile: slot reuse rejects prior generation" {
+    assert(ic_match(sk_true(),sk_same(bvconst(2,64),bvconst(2,64),bvconst(1,32),bvconst(2,32),bvconst(3,64),bvconst(3,64),bvconst(4,64),bvconst(4,64)),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)))
+}
+example "hostile: foreign epoch ignored" {
+    assert(ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(8,64),bvconst(1,64),bvconst(1,64)))
+}
+example "hostile: request counter never wraps" {
+    assert(ic_fresh(sk_error(),sk_zero()))
+}
+example "hostile: stale wake leaves frame pending" {
+    assert(¬(ic_pending(sk_true(),ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(2,64),bvconst(1,64)),sk_true(),sk_false(),bvconst(3,64))))
+}
+example "hostile: spurious wake leaves frame pending" {
+    assert(¬(ic_pending(sk_true(),sk_true(),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),sk_false()))))
+}
+example "hostile: data resumes blocked call" {
+    assert(¬(ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),bvconst(2,64),bvconst(3,64),sk_false()))))
+}
+example "hostile: EOF resumes blocked call" {
+    assert(¬(ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(3,64),sk_true()))))
+}
+example "hostile: duplicate wake after completion ignored" {
+    assert(ic_match(ic_pending(sk_true(),sk_true(),sk_true(),sk_false(),bvconst(3,64)),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)))
+}
+example "hostile: revoked destination completes with error" {
+    assert(¬(ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_false(),bvconst(8,64),bvconst(2,64),bvconst(3,64),sk_false())) ∧ (ic_return(ic_read(sk_false(),bvconst(8,64),bvconst(2,64),bvconst(3,64),sk_false()),sk_true())=sk_error())))
+}
+example "hostile: foreign frame aborts" {
+    assert(¬(ic_abort(sk_true(),sk_false(),sk_false())))
+}
+example "hostile: disconnect clears pending wait" {
+    assert(ic_pending(sk_true(),sk_true(),sk_true(),sk_true(),ic_wait()))
+}
+example "hostile: cancellation never copies" {
+    assert(¬(ic_after(sk_true(),bvconst(3,64),ic_resume(sk_true(),sk_true(),sk_true(),bvconst(3,64)),bvconst(3,64),sk_true())=bvconst(3,64)))
+}
+example "hostile: blocked process not runnable" {
+    assert(ic_runnable(sk_true(),sk_true()))
+}
+example "hostile: only unresolved console parks VM" {
+    assert(¬(ic_park(sk_false(),sk_false(),sk_false(),sk_true())))
+}
+example "hostile: runnable sibling proceeds" {
+    assert(ic_park(sk_true(),sk_false(),sk_false(),sk_true()))
+}
+example "hostile: ready completion precedes park" {
+    assert(ic_park(sk_false(),sk_true(),sk_false(),sk_true()))
+}
+example "hostile: autonomous device progresses first" {
+    assert(ic_park(sk_false(),sk_false(),sk_true(),sk_true()))
+}
+example "hostile: no external wait means stop" {
+    assert(ic_park(sk_false(),sk_false(),sk_false(),sk_false()))
+}
+example "hostile: exit waits for output drain" {
+    assert(ic_exit(sk_true(),sk_false(),bvconst(1,64)))
+}
+example "hostile: exit after final acknowledgement" {
+    assert(¬(ic_exit(sk_true(),sk_false(),ic_drop(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(3,64),bvconst(3,64)),bvconst(3,64),bvconst(3,64)))))
+}
+example "hostile: pending wait prevents refund" {
+    assert(¬(ic_release(bvconst(1,64),bvconst(1,64),bvconst(8,64),sk_false(),sk_true(),sk_true(),sk_true(),sk_true())=sk_zero()))
+}
+example "hostile: dirty backing prevents refund" {
+    assert(¬(ic_release(bvconst(1,64),bvconst(1,64),bvconst(8,64),sk_false(),sk_false(),sk_true(),sk_false(),sk_true())=sk_zero()))
+}
+example "hostile: retired session refunds exact charge" {
+    assert(¬(ic_release(bvconst(1,64),bvconst(1,64),bvconst(8,64),sk_false(),sk_false(),sk_true(),sk_true(),sk_true())=bvconst(8,64)))
+}
+example "hostile: new epoch requires clean retirement" {
+    assert(¬(sc_rebind(bvconst(7,64),bvconst(8,64),sk_zero(),sk_zero(),sk_true(),sk_true())))
+}
+
+// Ordered stream observations and parked counters
+example "hostile: fresh fragment after partial drain" {
+    assert(¬(ic_ingress(sk_true(),bvconst(10,64),sk_false(),bvconst(8,64),bvconst(3,64),bvconst(2,64),bvconst(10,64),bvconst(12,64))))
+}
+example "hostile: replayed input rejected despite free space" {
+    assert(ic_ingress(sk_true(),bvconst(7,64),sk_false(),bvconst(8,64),sk_zero(),bvconst(2,64),bvconst(10,64),bvconst(12,64)))
+}
+example "hostile: gap in input rejected" {
+    assert(ic_ingress(sk_true(),bvconst(11,64),sk_false(),bvconst(8,64),sk_zero(),bvconst(2,64),bvconst(10,64),bvconst(12,64)))
+}
+example "hostile: stale producer cannot close current input" {
+    assert(ic_ingress(sk_false(),bvconst(10,64),sk_false(),bvconst(8,64),sk_zero(),sk_zero(),bvconst(10,64),bvconst(12,64)))
+}
+example "hostile: read suffix starts at next ordered byte" {
+    assert(¬(ic_source(bvconst(10,64),ic_after(sk_true(),bvconst(6,64),sk_true(),ic_read(sk_true(),bvconst(8,64),bvconst(6,64),bvconst(2,64),sk_false()),sk_true()),sk_zero())=bvconst(6,64)))
+}
+example "hostile: append keeps prior FIFO head" {
+    assert(¬(ic_source(ic_add(sk_true(),bvconst(10,64),bvconst(2,64)),ic_add(sk_true(),bvconst(4,64),bvconst(2,64)),sk_zero())=bvconst(6,64)))
+}
+example "hostile: host drain keeps TX suffix in order" {
+    assert(¬(ic_source(bvconst(12,64),ic_drop(ic_drain(sk_true(),bvconst(6,64),bvconst(6,64),bvconst(6,64),bvconst(2,64)),bvconst(6,64),bvconst(2,64)),bvconst(1,64))=bvconst(9,64)))
+}
+example "hostile: past live suffix has no byte" {
+    assert(¬(ic_source(bvconst(10,64),bvconst(4,64),bvconst(4,64))=sk_error()))
+}
+example "hostile: successful binary read includes NUL" {
+    assert(¬(ic_byte(bvconst(16,64),bvconst(16,64),bvconst(1,64),sk_true(),sk_true(),bvconst(0,8),bvconst(255,8))=bvconst(0,8)))
+}
+example "hostile: short read leaves destination tail unchanged" {
+    assert(¬(ic_byte(bvconst(16,64),bvconst(17,64),bvconst(1,64),sk_true(),sk_true(),bvconst(0,8),bvconst(255,8))=bvconst(255,8)))
+}
+example "hostile: overlap clears physical pointer kind" {
+    assert(¬(ic_tag(bvconst(31,64),bvconst(16,64),bvconst(1,64),sk_true(),sk_true(),bvconst(1,8))=bvconst(0,8)))
+}
+example "hostile: copy failure preserves physical kind" {
+    assert(¬(ic_tag(bvconst(31,64),bvconst(16,64),bvconst(1,64),sk_true(),sk_false(),bvconst(1,8))=bvconst(1,8)))
+}
+example "hostile: parking freezes guest counter" {
+    assert(¬(ic_tick(bvconst(42,64),ic_park(sk_false(),sk_false(),sk_false(),sk_true()),sk_false())=bvconst(42,64)))
+}
+example "hostile: committed execution advances guest counter" {
+    assert(¬(ic_tick(bvconst(42,64),ic_park(sk_true(),sk_false(),sk_false(),sk_true()),sk_true())=bvconst(43,64)))
+}
+
+// Composed wakeups
+example "hostile: open read waits then commits a short final fragment" {
+    assert(¬(ic_after(sk_true(),bvconst(3,64),ic_resume(ic_match(ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_false())=ic_wait(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_true())),ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_true()),sk_true())=sk_zero()))
+}
+example "hostile: partial drain keeps whole write suspended" {
+    assert(¬(ic_pending(sk_true(),ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(2,64),bvconst(2,64)),sk_true(),sk_false(),ic_write(sk_true(),bvconst(8,64),ic_drop(ic_drain(sk_true(),sk_zero(),sk_zero(),bvconst(8,64),bvconst(1,64)),bvconst(8,64),bvconst(1,64)),bvconst(3,64),bvconst(8,64),bvconst(16,64)))))
+}
+example "hostile: revoked rights on wake preserve input" {
+    assert(¬(ic_after(sk_true(),bvconst(3,64),ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_false(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false())),ic_read(sk_false(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_true())=bvconst(3,64)))
+}
+example "hostile: late disconnect cannot cancel fresh request" {
+    assert(ic_abort(ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(2,64),bvconst(1,64)),sk_true(),sk_true()))
+}
+
+// Quantified safety laws
+example "hostile: accepted ingress never wraps or exceeds capacity" {
+    assert(¬(∀(c : BitVec64,u : BitVec64,n : BitVec64). ic_room(c,u,n) → (bvuge(bvadd(u,n),u) ∧ bvule(bvadd(u,n),c))))
+}
+example "hostile: reads never consume more than available" {
+    assert(¬(∀(u : BitVec64,n : BitVec64). bvule(ic_count(sk_true(),ic_read(sk_true(),bvconst(65536,64),u,n,sk_false()),sk_true()),u)))
+}
+example "hostile: no partial write commitment" {
+    assert(¬(∀(u : BitVec64,n : BitVec64). (ic_count(sk_true(),ic_write(sk_true(),bvconst(65536,64),u,n,sk_zero(),bvconst(65536,64)),sk_true())=sk_zero()) ∨ (ic_count(sk_true(),ic_write(sk_true(),bvconst(65536,64),u,n,sk_zero(),bvconst(65536,64)),sk_true())=n)))
+}
+example "hostile: failed copy always preserves occupancy" {
+    assert(¬(∀(u : BitVec64,n : BitVec64). ic_after(sk_true(),u,sk_true(),n,sk_false())=u))
+}
+example "hostile: pending wait cannot resume twice" {
+    assert(¬(∀ n : BitVec64 . ic_resume(sk_true(),sk_true(),sk_false(),n) → ¬ic_match(ic_pending(sk_true(),sk_true(),sk_true(),sk_false(),n),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64))))
+}
+example "hostile: in range FIFO source precedes total" {
+    assert(¬(∀(t : BitVec64,u : BitVec64,i : BitVec64). (bvule(u,t) ∧ bvult(i,u)) → bvult(ic_source(t,u,i),t)))
+}
+example "hostile: cancellation excludes event return" {
+    assert(¬(∀ n : BitVec64 . ¬ic_resume(sk_true(),sk_true(),sk_true(),n)))
+}
+example "hostile: unmatched completion cannot copy" {
+    assert(¬(∀ n : BitVec64 . ic_count(ic_resume(sk_false(),sk_true(),sk_false(),n),n,sk_true())=sk_zero()))
+}

@@ -7,7 +7,7 @@
 //! See DN-71 for the wire format and remaining integration acceptance.
 
 pub const TYPE_MAGIC: &[u8; 8] = b"ANKATY1\0";
-pub const TYPE_VERSION: u64 = 3;
+pub const TYPE_VERSION: u64 = 4;
 pub const HEADER_BYTES: usize = 40;
 pub const DECL_BYTES: usize = 112;
 pub const FIELD_BYTES: usize = 176;
@@ -171,11 +171,11 @@ impl<'a> TypeEvidence<'a> {
             fields = fields.checked_add(d.count()).ok_or(TypeError::Limit)?;
             if fields > limits.fields { return Err(TypeError::Limit); }
             let complete = word(d.raw,64)?;
-            if complete > 1 || d.kind()>2 || (d.kind()==0)!=identifier(d.name()) {
+            if complete > 1 || d.kind()>4 || matches!(d.kind(),0|3)!=identifier(d.name()) {
                 return Err(TypeError::Type);
             }
             if d.kind()==2 && d.count()!=1 {return Err(TypeError::Type);}
-            if d.kind()==1 && !d.complete() {return Err(TypeError::Incomplete);}
+            if matches!(d.kind(),1|4) && !d.complete() {return Err(TypeError::Incomplete);}
             if complete == 0 && d.kind()!=2 {
                 if d.size() != 0 || d.alignment() != 0 || d.count() != 0 || d.rank() != 0 {
                     return Err(TypeError::Incomplete);
@@ -219,13 +219,14 @@ impl<'a> TypeEvidence<'a> {
                 rank = rank.max(child_rank.checked_add(1).ok_or(TypeError::Cycle)?);
                 let offset = word(f,160)?;
                 let count = word(f,168)?;
-                if (count == 0 && (d.kind()!=2 || d.complete())) || offset != align(used,a)? {
+                if (count == 0 && (d.kind()!=2 || d.complete())) || offset != if d.kind()>=3 {0} else {align(used,a)?} {
                     return Err(TypeError::Layout);
                 }
                 if d.kind()==2 && (offset!=0 || &f[..8]!=b"element\0" || f[8..64].iter().any(|&c|c!=0)
                     || d.complete()!=(count!=0)) {return Err(TypeError::Layout);}
-                used = offset.checked_add(size.checked_mul(count).ok_or(TypeError::Layout)?)
+                let next = offset.checked_add(size.checked_mul(count).ok_or(TypeError::Layout)?)
                     .filter(|&n| n <= SIGNED_MAX).ok_or(TypeError::Layout)?;
+                used = if d.kind()>=3 {used.max(next)} else {next};
                 alignment = alignment.max(a);
             }
             if d.size() != align(used,alignment)? || d.alignment() != alignment || d.rank() != rank {
@@ -288,6 +289,11 @@ impl<'a> TypeEvidence<'a> {
     /// here; recursive data graphs do not recursively expand their pointees.
     pub(crate) fn static_shape(&self, index:usize, work:&mut TypeWork)
         -> Result<(u64,u64,bool,Vec<u64>),TypeError> {
+        self.static_shape_selected(index,work,&[])
+    }
+    pub(crate) fn static_shape_selected(&self,index:usize,work:&mut TypeWork,selections:&[(u64,u64,usize)])
+        ->Result<(u64,u64,bool,Vec<u64>),TypeError> {
+        let mut selection=0;
         if index as u64>=self.functions {return Err(TypeError::Signature);}
         let f=self.function(index as u64);
         if word(f,72)?!=0 {return Err(TypeError::Signature);}
@@ -324,19 +330,25 @@ impl<'a> TypeEvidence<'a> {
             if r.kind()!=4 {continue;}
             let d=self.find(r.tag(),work)?.ok_or(TypeError::Type)?;
             if !d.complete(){return Err(TypeError::Incomplete);}
-            for i in 0..d.count(){
+            let chosen=if d.kind()>=3 {
+                let &(offset,length,member)=selections.get(selection).ok_or(TypeError::Layout)?;selection+=1;
+                if offset!=base || length!=d.size() || member as u64>=d.count(){return Err(TypeError::Layout);}Some(member as u64)
+            }else{None};
+            for i in (0..d.count()).rev(){
+                if chosen.is_some_and(|member|member!=i){continue;}
                 work.take(1)?;let f=d.field(i);let child=Ref{raw:&f[64..160]};
                 let (stride,_)=geometry(child,child.depth(),work)?;
                 let count=word(f,168)?;work.take(count)?;
                 let count=usize::try_from(count).map_err(|_|TypeError::Limit)?;
                 todo.try_reserve(count).map_err(|_|TypeError::Limit)?;
-                for j in 0..count {
+                for j in (0..count).rev() {
                     let offset=(j as u64).checked_mul(stride).and_then(|n|n.checked_add(word(f,160).ok()?))
                         .and_then(|n|n.checked_add(base)).ok_or(TypeError::Layout)?;
                     todo.push((child,child.depth(),offset));
                 }
             }
         }
+        if selection!=selections.len(){return Err(TypeError::Layout);}
         cells.sort_unstable();Ok((size,alignment,!readonly,cells))
     }
 
@@ -385,7 +397,7 @@ impl<'a> TypeEvidence<'a> {
         let mut i=0;
         while i<queue.len() {
             work.take(1)?;let (a,b)=queue[i];i+=1;
-            if a.kind()!=b.kind() || (a.kind()==0 && a.name()!=b.name()) {return Ok(false);}
+            if a.kind()!=b.kind() || (matches!(a.kind(),0|3) && a.name()!=b.name()) {return Ok(false);}
             if a.kind()!=2 && (!a.complete() || !b.complete()) {continue;}
             if a.count()!=b.count() || (a.complete() && b.complete()
                 && (a.size()!=b.size() || a.alignment()!=b.alignment())) {return Ok(false);}
@@ -453,7 +465,7 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
                 for peer in &modules[..i] {
                     work.take(1)?;
                     if let Some(b) = peer.find(a.name(),work)? {
-                        if a.kind()==0 && a.complete() && b.complete() {
+                        if matches!(a.kind(),0|3) && a.complete() && b.complete() {
                             work.take(a.count().max(b.count()))?;
                             if !m.same_record(a,peer,b,work)? { return Err(TypeError::Conflict); }
                         }
@@ -524,7 +536,7 @@ pub(crate) fn validate_link_modules(modules: &[&crate::anka64::aom::AomModule]) 
                 for peer in views[..i].iter().flatten() {
                     if let Some(b)=peer.find(a.name(),&mut work)? {
                         work.take(a.count().max(b.count()))?;
-                        if a.kind()==0 && a.complete() && b.complete() && m.public_reaches(a,&mut work)? && peer.public_reaches(b,&mut work)? && !m.same_record(a,peer,b,&mut work)? {return Err(TypeError::Conflict);}
+                        if matches!(a.kind(),0|3) && a.complete() && b.complete() && m.public_reaches(a,&mut work)? && peer.public_reaches(b,&mut work)? && !m.same_record(a,peer,b,&mut work)? {return Err(TypeError::Conflict);}
                     }
                 }
             }

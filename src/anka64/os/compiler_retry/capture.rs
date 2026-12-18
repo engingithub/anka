@@ -160,10 +160,10 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
     let size = usize::try_from(word(bytes, 64)?).ok()?;
     let metadata = bytes.get(start..start.checked_add(size)?)?;
     let version = word(metadata, 8)?;
-    if word(metadata, 0)? != 1345400887 || !matches!(version, 2 | 3 | 4)
+    if word(metadata, 0)? != 1345400887 || !matches!(version, 2 | 3 | 5)
         || word(metadata, 16)? != code { return None; }
     let count = word(metadata, 24)?;
-    if (count == 0 && (version!=4 || code!=0)) || count > metadata.len() as u64/32 { return None; }
+    if (count == 0 && (version!=5 || code!=0)) || count > metadata.len() as u64/32 { return None; }
     let mut cursor = 32usize;
     let mut scanned = 0u64;
     for _ in 0..count {
@@ -182,7 +182,7 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
     // literal bytes as more frame records. Version 2 permits no such tail.
     if version >= 3 {
         let literals = word(metadata, cursor)?;
-        if (literals == 0 && version!=4) || literals > metadata.len() as u64/24 { return None; }
+        if (literals == 0 && version!=5) || literals > metadata.len() as u64/24 { return None; }
         cursor = cursor.checked_add(8)?;
         for _ in 0..literals {
             let length = word(metadata, cursor.checked_add(8)?)?;
@@ -192,7 +192,7 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
             if cursor > metadata.len() { return None; }
         }
     }
-    if version==4 {
+    if version==5 {
         crate::anka64::static_storage::StaticManifest::image_backing_bytes(metadata,crate::anka64::structures::StructureLimits::from_environment().ok()?).ok()?;
         return Some(());
     }

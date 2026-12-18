@@ -5,6 +5,10 @@ edition = "2024"
 license-file = "LICENSE"
 description = "Anka – MC68000 CPU emulator with bitvector semantics"
 
+[features]
+qemu-frames = []
+qemu-kernel = ["qemu-frames"]
+
 [dependencies]
 libc = "0.2"
 

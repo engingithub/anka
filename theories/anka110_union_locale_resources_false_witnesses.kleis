@@ -1,0 +1,87 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_union_locale_resources_core.kleis"
+
+example "exact peak" {
+    assert(¬(rx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(2),cf_u(20))))
+}
+
+example "retained counts" {
+    assert(¬(¬rx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_u(20))))
+}
+
+example "zero remaining" {
+    assert(¬(rx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(0),cf_u(18))))
+}
+
+example "existing overflow" {
+    assert(¬(¬rx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(0),cf_u(17))))
+}
+
+example "reserve peak once" {
+    assert(¬(rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(2),cf_u(3),cf_u(20))=RXAccount(cf_u(10),cf_u(5),cf_u(5),cf_u(17))))
+}
+
+example "failed quota preserves all" {
+    assert(¬(rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_u(3),cf_u(20))=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))))
+}
+
+example "work refusal preserves all" {
+    assert(¬(rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(2),cf_u(21),cf_u(20))=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))))
+}
+
+example "higher selected quota admits same request" {
+    assert(¬(rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_u(3),cf_u(21))=RXAccount(cf_u(10),cf_u(5),cf_u(6),cf_u(17))))
+}
+
+example "overflow does not produce headroom" {
+    assert(¬(¬rx_fits(RXAccount(cf_max(),cf_u(1),cf_u(0),cf_u(20)),cf_u(1),cf_max())))
+}
+
+example "fresh ticket releases staged amount" {
+    assert(¬(rx_release(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_yes())=RXAccount(cf_u(10),cf_u(5),cf_u(0),cf_u(20))))
+}
+
+example "replayed ticket does not release" {
+    assert(¬(rx_release(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_no())=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))))
+}
+
+example "overrelease does not refund" {
+    assert(¬(rx_release(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(4),cf_yes())=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))))
+}
+
+example "wide policy does not enlarge wire" {
+    assert(¬(¬rx_wire(cf_u(65536),cf_u(1048576),cf_u(65535))))
+}
+
+example "policy independent wire admission" {
+    assert(¬(rx_wire(cf_u(1024),cf_u(4096),cf_u(65535)) ∧ ¬rx_wire(cf_u(1024),cf_u(1023),cf_u(65535))))
+}
+
+example "profile substitution at producer" {
+    assert(¬(¬rx_bound(cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_yes())))
+}
+
+example "profile substitution at capture" {
+    assert(¬(¬rx_bound(cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_yes())))
+}
+
+example "profile substitution at linker" {
+    assert(¬(¬rx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_yes())))
+}
+
+example "profile substitution at loader" {
+    assert(¬(¬rx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_yes())))
+}
+
+example "profile substitution at receipt" {
+    assert(¬(¬rx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_yes())))
+}
+
+example "full profile propagated" {
+    assert(¬(rx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_yes())))
+}
+
+example "partial completion denied" {
+    assert(¬(¬rx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_no())))
+}

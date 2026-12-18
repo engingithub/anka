@@ -75,8 +75,8 @@ wrong_tiny_mode
         decisions = configuration_slots('#undef ENABLE_UTF8\n#undef HAVE_STRING_H\n#undef SIZEOF_WCHAR_T\n', self.profile)
         self.assertIn('requested', decisions['ENABLE_UTF8'])
         self.assertIn('header exists', decisions['HAVE_STRING_H'])
-        self.assertIn('unresolved', decisions['SIZEOF_WCHAR_T'])
-        self.assertNotIn(b'#define SIZEOF_WCHAR_T', header(self.profile))
+        self.assertNotIn('unresolved', decisions['SIZEOF_WCHAR_T'])
+        self.assertIn(b'#define SIZEOF_WCHAR_T 8', header(self.profile))
         self.assertIn(b'#define SIZEOF_LONG 8', header(self.profile))
 
     def test_changed_scope_or_unverified_header_is_rejected(self):

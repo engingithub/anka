@@ -1,0 +1,261 @@
+{
+  "status": "native producer diagnostics; no guest execution",
+  "units": [
+    {
+      "path": "userspace/lib/unicode/alnum.c",
+      "sha256": "37185f5c2deea4a371fc0b339d38deac22d4989d7ab596787ece7f245e97638f",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 21256,
+          "table_bytes": 11688
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 21256,
+          "table_bytes": 11688
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/alpha.c",
+      "sha256": "f9827ed370a953cdbc3763da5bd6c657a8c8f42147c6763addf1dc6df634cf25",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 21256,
+          "table_bytes": 11688
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 21256,
+          "table_bytes": 11688
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/blank.c",
+      "sha256": "6ddbe0887d5a2b42937e3193ee5b0b41a4ed14c73445388d18da6b9a6052e57c",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 10064,
+          "table_bytes": 784
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 10064,
+          "table_bytes": 784
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/cntrl.c",
+      "sha256": "c2c5e7e1a187d690b22cee05cbb26fc79763922a4a61040a5d271a0f071e30e1",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 9808,
+          "table_bytes": 528
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 9808,
+          "table_bytes": 528
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/digit.c",
+      "sha256": "e8c6cbcddaef8eeeff4f367474d54b2d9b3a72e519873ccba8d251c56caa2e51",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 9680,
+          "table_bytes": 400
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 9680,
+          "table_bytes": 400
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/graph.c",
+      "sha256": "ea22ccd1097c8f46f0e28904b1b2dbf0f651b8a0b5782bb29bc0500647e6168c",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 23024,
+          "table_bytes": 13456
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 23024,
+          "table_bytes": 13456
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/lower.c",
+      "sha256": "18e083bd708dfc9434584e267cd1ed37b37e909e5d77041316ab8b67b7173baa",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 12408,
+          "table_bytes": 2840
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 12408,
+          "table_bytes": 2840
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/print.c",
+      "sha256": "e6a8995641fc292150fe83eb5afb1e395a1281a4fa157401b8d6b6418a0026ad",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 23024,
+          "table_bytes": 13456
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 23024,
+          "table_bytes": 13456
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/punct.c",
+      "sha256": "4e659e9acac58265b88a2a5a0b65e3803e2c7d57e1ec7e0b77eb11822fa3e490",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 20464,
+          "table_bytes": 10896
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 20464,
+          "table_bytes": 10896
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/space.c",
+      "sha256": "f55b956a23e35afdaf3aacce059d4a670927e882e1908827e6ecf86e39eb0d5f",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 10064,
+          "table_bytes": 784
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 10064,
+          "table_bytes": 784
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/tolower.c",
+      "sha256": "1a36985cd699869810b036dbda974236962e299603304ff070340731cc73ad34",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 47560,
+          "table_bytes": 39952
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 47560,
+          "table_bytes": 39952
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/toupper.c",
+      "sha256": "3d0c6f4e20f6fe269f3659f90749e1cf4a80cbe21bd787e9c9e80ab08ffcac47",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 54728,
+          "table_bytes": 47120
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 54728,
+          "table_bytes": 47120
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/upper.c",
+      "sha256": "3a48989cd5aa7572b1eff998998571b8ab0a04ea3fbea246c5c3a0f816e12514",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 12280,
+          "table_bytes": 2712
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 12280,
+          "table_bytes": 2712
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/width.c",
+      "sha256": "be9aa7bad1e09a653b0a0b6a815df4478d48086e170fc151cb382d1decb50b13",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 15800,
+          "table_bytes": 3448
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 15800,
+          "table_bytes": 3448
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/width2.c",
+      "sha256": "ac38b1e77e3cc772ad2ce7c46e9eabdede7ea380ef7ea8e46e0ee02b03d59e44",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 13960,
+          "table_bytes": 4392
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 13960,
+          "table_bytes": 4392
+        }
+      }
+    },
+    {
+      "path": "userspace/lib/unicode/xdigit.c",
+      "sha256": "de824e8e28a5bf377919c473c8ea5d4071d7148f4090eace91f3aa707721d8a9",
+      "profiles": {
+        "stage3": {
+          "status": 0,
+          "bytes": 9680,
+          "table_bytes": 400
+        },
+        "abi2": {
+          "status": 0,
+          "bytes": 9680,
+          "table_bytes": 400
+        }
+      }
+    }
+  ]
+}

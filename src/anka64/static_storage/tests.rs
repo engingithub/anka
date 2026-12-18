@@ -20,9 +20,9 @@ fn tc140_type_graph_prevents_template_rights_and_pointer_cell_substitution(){
     let m=ValidatedPointerModule::from_aom(fixtures::MODULE).unwrap();
     let base=m.module().header.rodata_offset as usize;
     let trailer=base+m.statics().wire_offset;let first=trailer+16;
-    // First object: 48-byte descriptor + 32-byte template + one cell + one relocation.
-    let second=first+48+32+8+40;
-    for (at,value) in [(first+16,8),(second+24,1),(first+48+32,0),(first+48+16,7)] {
+    // First object: 56-byte descriptor + 32-byte template + one cell + one relocation.
+    let second=first+56+32+8+48;
+    for (at,value) in [(first+16,8),(second+24,1),(first+56+32,0),(first+56+16,7)] {
         let mut b=fixtures::MODULE.to_vec();put(&mut b,at,value);
         assert!(ValidatedPointerModule::from_aom(&b).is_err(),"offset={at} value={value}");
     }
@@ -36,7 +36,7 @@ fn tc140_link_result_rejects_changed_templates_and_wrong_target_choice(){
     // The only function is main, emitted first and selected at code offset zero.
     validate_application_link_result(&[m.clone()],&image,ApplicationLinkProfile::Standard).unwrap();
     let p=ValidatedPointerProgram::from_image(&image.bytes[..fixtures::CODE_SIZE],&image.bytes[fixtures::CODE_SIZE..]).unwrap().unwrap();
-    let template=fixtures::CODE_SIZE+p.statics.wire_offset+16+48;
+    let template=fixtures::CODE_SIZE+p.statics.wire_offset+16+56;
     for at in [template,template+32+8+8] {
         let mut changed=image.clone();changed.bytes[at]^=1;
         assert!(validate_application_link_result(&[m.clone()],&changed,ApplicationLinkProfile::Standard).is_err());

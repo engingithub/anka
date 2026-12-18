@@ -1,28 +1,27 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current step: checked addressing after header acceptance, 2026-12-17
+## Current checkpoint: TC142 accepted, 2026-12-18
 
-The [TH141 continuation](DEPENDENCY_HEADERS.md) supplies `limits.h`, generated
-gettext/libcharset headers and cumulative policy-bound generation receipts.
-All 116 native checks and 235 positive/235 hostile Kleis witnesses pass. The
-updated guest integration [passes on the laptop](DEPENDENCY_HEADERS_LAPTOP_ACCEPTANCE.md)
-in 498.57 seconds, including the exact fixed point and both profiles. The [fresh pinned audit](DEPENDENCY_HEADERS_AUDIT.md)
-now reaches `ctype.h` in regex and an unsupported `union` in gettext `plural.c`.
-Thirteen gettext units reach `locale.h`; libcharset reaches `stdio.h`.
-`iconv.h` still needs a reviewed wchar/mbstate ABI. All sixteen nano units still
-reach `signal.h`.
+[TC142 runtime implementation](UNIONS_LOCALE_RUNTIME.md) adds unions to both
+compilers, protected member/copy/static-relocation handling, character/locale
+headers and services, and 16 typed Unicode 17.0.0 table modules. Native and focused
+checks, the exact fixed point and both complete guest library builds pass. The
+[corrected ordinary regression](UNIONS_LOCALE_ACCEPTANCE.md) passes **2,490 tests,
+zero failed, 45 ignored in 3,365.09 seconds**. Its six focused publication
+prerequisites also pass. The [storage-profile correction](UNIONS_LOCALE_PUBLICATION_FIX.md)
+closes the fixture failures without changing production compiler/runtime code.
+TC142 runtime acceptance is complete; commit and merge remain separate steps.
 
-Immediate next step: accept the [checked-addressing correction](CHECKED_ADDRESSING.md)
-so wider scalar loads/stores and `xchg` reject overflow consistently with bytes.
-The implementation, 104/104 formal witnesses and
-[129 focused Rust tests](CHECKED_ADDRESSING_FOCUSED_ACCEPTANCE.md) pass;
-the [full ordinary regression](CHECKED_ADDRESSING_ACCEPTANCE.md) also passes:
-2,476 passed, zero failed, 42 ignored in 2,789.68 seconds. This is ready for PR
-and merge review. After merging, select union/protected-union
-semantics and character-classification / locale contracts from these failures.
-Full NLS/UTF-8 intent, existing
-file/directory backends and the separate mutation gaps are preserved. Library
-linking and the interactive editor milestone remain open.
+The [207-unit dependency audit](UNIONS_LOCALE_DEPENDENCY_AUDIT.md) compiles all 16
+ported Unicode units with both native AnkaCC profiles. Regex now reaches
+`stdio.h`; all 16 nano units still reach `signal.h`. Generated package
+configuration remains incomplete. Gettext, libiconv, regex and nano have not
+become complete guest-built libraries/programs.
+
+Next: advance the measured stdio/signal, remaining C/call and generated-configuration
+blockers, starting from the pinned dependency audit and existing protected services. Preserve
+UTF-8/NLS intent and the distinct truncation, append and replacement-rename
+backends. LLVM, RTL, post-quantum and optimizer work stay deferred behind nano.
 
 ## Earlier checkpoint: TH141 accepted and merged, 2026-12-17
 

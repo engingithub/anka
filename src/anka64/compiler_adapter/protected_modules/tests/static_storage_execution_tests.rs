@@ -45,6 +45,8 @@ fn tc140_entry_callable_and_direct_remain_distinct_and_receipt_bound() {
 fn tc140_entry_all_native_emitted_cases_execute_before_fixed_point() {
     let execution = DeveloperExecutionAuthority::provision();
     let mut failures = Vec::new();
+    // Shared bootstrap failure must stop once, before independent case checks.
+    let _ = ankald_image();
     for case in execution_cases::CASES {
         eprintln!("TC140 entry preflight: {}", case.label);
         // Each case owns an isolated store. Collect independent failures, so a

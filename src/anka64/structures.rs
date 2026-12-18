@@ -35,7 +35,7 @@ impl StructureLimits {
         if v.iter().any(Option::is_none) { return Err("structures policy: missing key".into()); }
         let [version,object_bytes,frame_bytes,array_elements,shape_records,nesting,tracked_objects,tracked_bytes,scratch_bytes,compiler_stack_bytes,call_depth,application_live_locals,compiler_live_locals]=v.map(Option::unwrap);
         if version!=1 || [object_bytes,frame_bytes,array_elements,shape_records,nesting,tracked_objects,tracked_bytes,scratch_bytes].contains(&0)
-            || object_bytes>((i64::MAX as usize >> 12)-15) || frame_bytes>131056 || array_elements>4095
+            || array_elements.checked_add(1).and_then(|n|(i64::MAX as usize).checked_div(n)).and_then(|n|n.checked_sub(15)).is_none_or(|n|object_bytes>n) || frame_bytes>131056 || array_elements>1073741823
             || shape_records>(65535-25)/24 || nesting>4096 || frame_bytes%16!=0
             || compiler_stack_bytes<4096 || compiler_stack_bytes>0x1000000 || compiler_stack_bytes%4096!=0
             || call_depth==0 || call_depth>u32::MAX as usize
@@ -76,11 +76,11 @@ mod tests {
     #[test]
     fn tc135_policy_is_strict_and_shared_with_compiler_headers() {
         let p=StructureLimits::parse(PROFILE).unwrap();
-        assert_eq!(p.compiler_words(),[1048576,131056,4095,2048,64]);
+        assert_eq!(p.compiler_words(),[1048576,131056,65536,2048,64]);
         for text in [PROFILE.replace("version=1","version=2"),PROFILE.replace("version=1",""),
             PROFILE.replace("object_bytes=1048576","object_bytes=0"),
             PROFILE.replace("frame_bytes=131056","frame_bytes=131072"),
-            PROFILE.replace("array_elements=4095","array_elements=4096"),
+            PROFILE.replace("array_elements=65536","array_elements=1073741824"),
             PROFILE.replace("shape_records=2048","shape_records=2730"),
             PROFILE.replace("compiler_stack_bytes=1048576","compiler_stack_bytes=4097"),
             PROFILE.replace("tracked_bytes=16777216","tracked_bytes=1"),

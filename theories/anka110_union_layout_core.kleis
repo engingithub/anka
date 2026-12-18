@@ -1,0 +1,36 @@
+// TC142. Definitions only. Fold validated member layouts; no runtime changes.
+import "anka110_compiler_foundations_core.kleis"
+data UXLayout = UXLayout(size : BitVec64, align : BitVec64, count : BitVec64, ok : Bool)
+define ux_size(s : UXLayout) = match s { UXLayout(z,a,n,v) => z }
+define ux_align(s : UXLayout) = match s { UXLayout(z,a,n,v) => a }
+define ux_count(s : UXLayout) = match s { UXLayout(z,a,n,v) => n }
+define ux_ok(s : UXLayout) = match s { UXLayout(z,a,n,v) => v }
+define ux_max(a : BitVec64,b : BitVec64) = if bvuge(a,b) then a else b
+define ux_start() = UXLayout(cf_u(0),cf_u(1),cf_u(0),cf_yes())
+// Member-count and byte ceilings are selected policy, separate from wire limits.
+// 'complete' includes no by-value recursion, non-VLA, named/resolved member.
+define ux_member(s : UXLayout,z : BitVec64,a : BitVec64,complete : Bool,
+    members : BitVec64,bytes : BitVec64) =
+    if ux_ok(s) ∧ complete ∧ z≠cf_u(0) ∧ cf_alignment(a) ∧
+       bvule(z,bytes) ∧ bvult(ux_count(s),members) ∧ ux_count(s)≠cf_max()
+    then UXLayout(ux_max(ux_size(s),z),ux_max(ux_align(s),a),bvadd(ux_count(s),cf_u(1)),cf_yes())
+    else UXLayout(ux_size(s),ux_align(s),ux_count(s),cf_no())
+define ux_finish_ok(s : UXLayout,policy : BitVec64,wire : BitVec64) =
+    ux_ok(s) ∧ ux_count(s)≠cf_u(0) ∧ cf_alignment(ux_align(s)) ∧
+    bvule(ux_size(s),policy) ∧ bvule(cf_padding(ux_size(s),ux_align(s)),bvsub(policy,ux_size(s))) ∧
+    bvule(ux_size(s),wire) ∧ bvule(cf_padding(ux_size(s),ux_align(s)),bvsub(wire,ux_size(s)))
+define ux_extent(s : UXLayout) = cf_start(ux_size(s),ux_align(s))
+// All union alternatives start at zero. A member view keeps its OWN extent.
+define ux_member_view(offset : BitVec64,width : BitVec64,member : BitVec64,total : BitVec64) =
+    bvule(member,total) ∧ cf_span(offset,width,member)
+// Common initial sequence fold stops permanently at the first incompatible leaf.
+data UXPrefix = UXPrefix(length : BitVec64, open : Bool)
+define ux_prefix_next(p : UXPrefix,left : BitVec(256),right : BitVec(256),
+    la : BitVec64,ra : BitVec64,lo : BitVec64,ro : BitVec64) = match p {
+    UXPrefix(n,o) => if o ∧ left≠cf_id(0) ∧ left=right ∧ la=ra ∧ lo=ro ∧ n≠cf_max()
+        then UXPrefix(bvadd(n,cf_u(1)),cf_yes()) else UXPrefix(n,cf_no())
+}
+// Anonymous UNION TYPES with named objects/members are in scope (regex opr).
+// Anonymous promoted members, bitfields and aggregate-by-value calls are not.
+define ux_initializer(member : BitVec64,count : BitVec64,explicit : Bool) =
+    count≠cf_u(0) ∧ (if explicit then bvult(member,count) else member=cf_u(0))

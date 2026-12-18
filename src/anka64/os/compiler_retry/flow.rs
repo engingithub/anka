@@ -41,6 +41,16 @@ pub(crate) enum CompilerFlowProgress {
 }
 
 impl CompilerPublicationFlow {
+    #[cfg(test)]
+    pub(super) fn diagnostic_attempt(&self) -> (&'static str, Option<&CompilerOutputAttempt>) {
+        match &self.stage {
+            Stage::Executing(attempt) => ("executing", Some(attempt)),
+            Stage::Cleaning(_) => ("cleaning", None),
+            Stage::Retained(_) => ("publishing", None),
+            Stage::Finished => ("finished", None),
+        }
+    }
+
     pub(super) fn retain_retry_provenance(&mut self) -> PublicationKey {
         self.retain_retry_pin=true; self.frozen
     }

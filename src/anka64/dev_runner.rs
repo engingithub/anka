@@ -154,6 +154,8 @@ const MOVI_MAX: u64 = 0x1_FFFF;
 
 #[derive(Debug)]
 struct PreparedRun {
+    #[cfg(feature = "qemu-kernel")]
+    dispatch: Option<super::core::dispatch::Driver>,
     artifact: DevelopmentArtifact,
     supervisor_obj: ObjectId,
     control_obj: ObjectId,
@@ -205,6 +207,27 @@ pub fn run_registered_artifact_with_config(
     let prepared = prepare_run(
         registry, authority, fabric, placement, selector, config,
     )?;
+    execute_prepared_run(fabric, placement, prepared, config, None, false, false)
+}
+
+/// Development bytecode only. The callback may suspend the child while the
+/// ordinary runner retains exclusive ownership of scheduling and teardown.
+#[cfg(feature = "qemu-kernel")]
+pub fn run_registered_stepped(
+    registry: &DevelopmentArtifactRegistry,
+    authority: &DeveloperExecutionAuthority,
+    fabric: &mut Fabric,
+    placement: &mut PhysicalPlacementManager,
+    selector: &str,
+    config: DevelopmentRunConfig,
+    resume: impl FnMut(super::core::dispatch::Instruction) -> super::core::dispatch::Completion + Send + 'static,
+) -> Result<DevelopmentRunReport, DevelopmentRunError> {
+    let artifact = resolve_artifact(registry, fabric, selector)?;
+    if artifact.kind != super::dev_shell::DevelopmentArtifactKind::Bytecode || artifact.entry != 0 {
+        return Err(DevelopmentRunError::InvalidArtifactGeometry);
+    }
+    let mut prepared = prepare_run(registry, authority, fabric, placement, selector, config)?;
+    prepared.dispatch = Some(super::core::dispatch::Driver::new(prepared.artifact.key, prepared.artifact.code_size, resume));
     execute_prepared_run(fabric, placement, prepared, config, None, false, false)
 }
 
@@ -575,6 +598,8 @@ fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric
     };
 
     Ok(PreparedRun {
+        #[cfg(feature = "qemu-kernel")]
+        dispatch: None,
         artifact,
         supervisor_obj,
         control_obj,
@@ -644,6 +669,8 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         return Err(DevelopmentRunError::SocketProvisionRejected);
     }
     let PreparedRun {
+        #[cfg(feature = "qemu-kernel")]
+        dispatch,
         artifact,
         supervisor_obj,
         control_obj,
@@ -674,6 +701,8 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
     let owned_fabric = std::mem::replace(fabric, Fabric::new(0));
     let mut kernel = Kernel::new(owned_fabric);
     kernel.next_phys = kernel_phys_base;
+    #[cfg(feature = "qemu-kernel")]
+    { kernel.dispatch = dispatch; }
 
     let entry_selection = if callable_entry {
         kernel.select_callable_application_entry(artifact.key.object,artifact.key.generation,
@@ -1253,3 +1282,10 @@ mod tests {
         fs::remove_file(path).unwrap();
     }
 }
+
+#[cfg(feature = "qemu-kernel")]
+mod linked_dispatch;
+#[cfg(feature = "qemu-kernel")]
+pub use linked_dispatch::{ConsoleInput, run_development_console_stepped, run_development_modules_stepped};
+#[cfg(feature = "qemu-kernel")]
+pub(crate) use linked_dispatch::{Resume,run_callable_stepped};

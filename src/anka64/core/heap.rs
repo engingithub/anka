@@ -96,7 +96,7 @@ impl Anka64Core {
                 .map(|_| ())
         }
     }
-    pub(super) fn add_application_pointer(
+    pub(crate) fn add_application_pointer(
         &self,
         fabric: &Fabric,
         pointer: ScopedPointer,
@@ -130,6 +130,8 @@ impl Anka64Core {
         let p = self
             .authenticated_pointer(fabric, base)?
             .ok_or(PointerMachineError::MissingKind)?;
+        let checked=self.add_application_pointer(fabric,p,displacement)?;
+        fabric.check_union_access(checked,16,false,true).map_err(|_|PointerMachineError::MissingKind)?;
         if fabric.scoped_pointers.is_heap_pointer(p) {
             Self::pointer_pair_index(dst)?;
             let p = self.add_application_pointer(fabric, p, displacement)?;
@@ -156,6 +158,8 @@ impl Anka64Core {
         let p = self
             .authenticated_pointer(fabric, base)?
             .ok_or(PointerMachineError::MissingKind)?;
+        let checked=self.add_application_pointer(fabric,p,displacement)?;
+        fabric.check_union_access(checked,16,true,true).map_err(|_|PointerMachineError::MissingKind)?;
         if fabric.scoped_pointers.is_heap_pointer(p) {
             let source = self.authenticated_pointer(fabric, src)?;
             let p = self.add_application_pointer(fabric, p, displacement)?;
@@ -166,10 +170,12 @@ impl Anka64Core {
                     p,
                     source,
                 )
-                .map_err(PointerMachineError::Heap)
+                .map_err(PointerMachineError::Heap)?;
+            fabric.commit_union_write(checked,16,true);Ok(())
         } else {
             let address = self.pointer_address(fabric, base, displacement, true)?;
-            self.pointer_store(fabric, src, address)
+            self.pointer_store(fabric, src, address)?;
+            fabric.commit_union_write(checked,16,true);Ok(())
         }
     }
 }

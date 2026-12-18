@@ -1,0 +1,62 @@
+{
+  "task": "TC142",
+  "date": "2026-12-18",
+  "status": "runtime_acceptance_complete",
+  "accepted": true,
+  "evidence_basis": "developer-supplied final laptop summary; prior guest and formal evidence retained separately",
+  "full_regression": {
+    "selector": "--full-regression",
+    "passed": 2490,
+    "failed": 0,
+    "ignored": 45,
+    "measured": 0,
+    "filtered_out": 0,
+    "seconds": 3365.09,
+    "watchdog_exit": 0,
+    "watchdog_seconds": 3382.778,
+    "selection_completed": true,
+    "full_log_path": "/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/regressions.log",
+    "runner_result_path": "/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/result-full-regression.json",
+    "full_log_received": false,
+    "runner_result_json_received": false,
+    "commit": null
+  },
+  "focused_publication": {
+    "count": 6,
+    "passed": true,
+    "basis": "completed --full-regression selector requires all six exact prerequisites before the sweep"
+  },
+  "prior_evidence": {
+    "record": "UNIONS_LOCALE_PUBLICATION_FIX.json",
+    "stage3_modules": 22,
+    "abi2_modules": 22,
+    "abi2_seconds": 3098.55,
+    "linked_runs_per_profile": 2,
+    "exit_status": 42,
+    "fixed_point_code_backing_bytes": 823248,
+    "fixed_point_entry": 492392,
+    "formal_positive_witnesses": 311,
+    "formal_hostile_disproofs": 311
+  },
+  "correction_package": {
+    "name": "anka110-unions-locale-publication-fixture-fix.zip",
+    "sha256": "035bbbc14b02c9449c8ecfc4cc94fc08e88fbfde70cc533d95cf6ad46979068d",
+    "bytes": 808168,
+    "production_code_changed": false
+  },
+  "summary_excerpt_sha256": "3b03697e16fdd137f7287be7de5eced5e6a5ee1de567c6605055c12fa81fa200",
+  "delivery": {
+    "documentation_only": true,
+    "rust_tests_run_remotely": false,
+    "rerun_required_for_documentation": false,
+    "commit_and_merge_confirmed": false
+  },
+  "remaining_nano_work": [
+    "stdio and signal headers/providers from the pinned audit",
+    "generated package configuration",
+    "remaining C/call support",
+    "complete guest builds of pinned upstream dependencies",
+    "file-stream integration and distinct truncation, atomic append, replacement rename backends",
+    "interactive nano acceptance"
+  ]
+}

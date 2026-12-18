@@ -1,0 +1,25 @@
+import "anka110_structures_copy_core.kleis"
+data UXValue = UXValue(active : BitVec64,image : SGImage)
+data UXDestination = UXDestination(value : UXValue,work : BitVec64)
+define ux_active(v : UXValue) = match v { UXValue(a,i) => a }
+define ux_image(v : UXValue) = match v { UXValue(a,i) => i }
+define ux_value(d : UXDestination) = match d { UXDestination(v,w) => v }
+define ux_work(d : UXDestination) = match d { UXDestination(v,w) => w }
+// Canonical descriptors include record KIND, member order/name/type, alignment,
+// alternatives and pointer maps. Equal total sizeof is insufficient.
+define ux_compatible(left_union : Bool,right_union : Bool,left : BitVec(256),right : BitVec(256)) =
+    left_union ∧ right_union ∧ left≠cf_id(0) ∧ left=right
+define ux_assign(src : UXValue,dst : UXDestination,kinds : SGKinds,leaves : BitVec64,
+    members : BitVec64,cost : BitVec64,compatible : Bool,read : Bool,write : Bool,
+    ranges : Bool,custody : Bool) =
+    if compatible ∧ read ∧ write ∧ ranges ∧ custody ∧ bvult(ux_active(src),members) ∧
+       sg_typed(ux_image(src),kinds,leaves) ∧ cost≠cf_u(0) ∧ bvule(cost,ux_work(dst))
+    then UXDestination(src,bvsub(ux_work(dst),cost)) else dst
+// Typed zero initialization chooses FIRST member; only its leaves are initialized.
+// Layout supplies scalar zero / typed null via sg_zero; inactive pointer tags absent.
+define ux_zero_leaf(kind : SGKind,first_member : Bool) = if first_member then sg_zero(kind) else SGUnset
+// Image artifacts carry layout and relocation recipes, never active live grants.
+define ux_publication(layout : BitVec(256),loaded : BitVec(256),profile : BitVec(256),
+    receipt : BitVec(256),version_supported : Bool,complete : Bool,relocations : Bool,
+    contains_live_grant : Bool) = version_supported ∧ complete ∧ relocations ∧ ¬contains_live_grant ∧
+    cf_profile(layout,loaded,cf_yes()) ∧ cf_profile(profile,receipt,cf_yes())

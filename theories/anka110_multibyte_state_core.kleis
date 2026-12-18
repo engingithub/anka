@@ -1,0 +1,67 @@
+// Reuse TC134 UTF-8 validity transitions, then accumulate a Unicode scalar.
+// Models one byte at a time; mbrtowc loops stop at first completion/error/n.
+import "anka110_strings_literals_core.kleis"
+import "anka110_compiler_foundations_core.kleis"
+data MXState = MXState(utf : SLUtf,scalar : BitVec64)
+define mx_utf(s : MXState) = match s { MXState(u,c) => u }
+define mx_scalar(s : MXState) = match s { MXState(u,c) => c }
+define mx_initial() = MXState(sl_utf_initial(),cf_u(0))
+define mx_between(c : BitVec64,a : BitVec64,b : BitVec64) = bvuge(c,a) ∧ bvule(c,b)
+define mx_valid(s : MXState) =
+    let u = mx_utf(s) in let c = mx_scalar(s) in
+    sl_utf_valid(u) ∧ ¬sl_utf_bad(u) ∧
+    (if sl_remaining(u)=cf_u(0) then
+        bvule(c,cf_u(1114111)) ∧ ¬mx_between(c,cf_u(55296),cf_u(57343))
+    else if sl_remaining(u)=cf_u(3) then
+        (c=cf_u(0) ∧ sl_low(u)=cf_u(144) ∧ sl_high(u)=cf_u(191)) ∨
+        (mx_between(c,cf_u(1),cf_u(3)) ∧ sl_low(u)=cf_u(128) ∧ sl_high(u)=cf_u(191)) ∨
+        (c=cf_u(4) ∧ sl_low(u)=cf_u(128) ∧ sl_high(u)=cf_u(143))
+    else if sl_remaining(u)=cf_u(2) then
+        (c=cf_u(0) ∧ sl_low(u)=cf_u(160) ∧ sl_high(u)=cf_u(191)) ∨
+        (c=cf_u(13) ∧ sl_low(u)=cf_u(128) ∧ sl_high(u)=cf_u(159)) ∨
+        (mx_between(c,cf_u(1),cf_u(271)) ∧ c≠cf_u(13) ∧ sl_low(u)=cf_u(128) ∧ sl_high(u)=cf_u(191))
+    else (mx_between(c,cf_u(2),cf_u(863)) ∨ mx_between(c,cf_u(896),cf_u(17407))) ∧
+        sl_low(u)=cf_u(128) ∧ sl_high(u)=cf_u(191))
+define mx_first(c : BitVec64) = if bvult(c,cf_u(128)) then c else
+    if bvult(c,cf_u(224)) then bvand(c,cf_u(31)) else
+    if bvult(c,cf_u(240)) then bvand(c,cf_u(15)) else bvand(c,cf_u(7))
+define mx_step(s : MXState,c : BitVec64) =
+    let u = if mx_valid(s) then sl_raw_utf(mx_utf(s),c) else sl_utf_error() in
+    MXState(u,if sl_utf_bad(u) then cf_u(0) else
+        if sl_remaining(mx_utf(s))=cf_u(0) then mx_first(c)
+        else bvor(bvshl(mx_scalar(s),cf_u(6)),bvand(c,cf_u(63))))
+define mx_scalar_valid(c : BitVec64) = bvule(c,cf_u(1114111)) ∧
+    ¬(bvuge(c,cf_u(55296)) ∧ bvule(c,cf_u(57343)))
+define mx_complete(s : MXState) = sl_source_complete(mx_utf(s)) ∧ mx_scalar_valid(mx_scalar(s))
+// Untrusted mbstate bytes are decoded/validated; a host pointer is never stored
+// in mbstate_t. This model's token is an immutable encoding-profile identity,
+// not authority. Zero initialized state binds to the currently selected profile.
+define mx_resume(partial : Bool,saved : BitVec(256),selected : BitVec(256),valid_state : Bool) =
+    valid_state ∧ selected≠cf_id(0) ∧ (¬partial ∨ saved=selected)
+data MXStatus = MXIncomplete | MXInvalid | MXNull | MXCharacter
+define mx_status(s : MXState,used : BitVec64) =
+    if sl_utf_bad(mx_utf(s)) then MXInvalid else
+    if used=cf_u(0) ∨ sl_remaining(mx_utf(s))≠cf_u(0) then MXIncomplete else
+    if mx_scalar(s)=cf_u(0) then MXNull else MXCharacter
+// used is bytes examined IN THIS CALL (not previous fragments); at most n.
+define mx_return(status : MXStatus,used : BitVec64) = match status {
+    MXInvalid => cf_max() | MXIncomplete => bvsub(cf_max(),cf_u(1)) |
+    MXNull => cf_u(0) | MXCharacter => used }
+// No publication on error/incomplete; bounded output writes use whole scalar.
+define mx_publish(status : MXStatus,old : BitVec64,decoded : BitVec64) =
+    if status=MXNull ∨ status=MXCharacter then decoded else old
+define mx_c_byte(c : BitVec64) = bvule(c,cf_u(127))
+// Stateless UTF-8 encoder; reuse TC134's count/packing, guarded against surrogates.
+define mx_encode_ok(c : BitVec64,available : BitVec64,utf8 : Bool) =
+    mx_scalar_valid(c) ∧ (utf8 ∨ mx_c_byte(c)) ∧ bvule(sl_utf_count(c),available)
+data MXCall = MXCall(decoder : MXState,used : BitVec64,status : MXStatus)
+define mx_call_start(saved : MXState) = MXCall(saved,cf_u(0),MXIncomplete)
+define mx_call_used(c : MXCall) = match c { MXCall(d,n,s) => n }
+define mx_call_status(c : MXCall) = match c { MXCall(d,n,s) => s }
+// An input byte is supplied only after current protected read validation.
+// Terminal statuses, exhausted n and denied reads perform no further transition.
+define mx_call_step(call : MXCall,byte : BitVec64,n : BitVec64,readable : Bool) = match call {
+    MXCall(d,used,status) => if readable ∧ status=MXIncomplete ∧ bvult(used,n) then
+        let next = mx_step(d,byte) in let consumed = bvadd(used,cf_u(1)) in
+        MXCall(next,consumed,mx_status(next,consumed)) else call
+}

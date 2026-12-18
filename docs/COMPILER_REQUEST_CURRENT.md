@@ -4,7 +4,10 @@
 1,216 bytes. Workspace-directory schema 2 carries a frozen byte ceiling;
 control budgets and the run-policy workspace ceiling occupy words 144–151.
 [Implementation, word layout and passed laptop acceptance](CONTROL_FLOW_RUNTIME.md)
-supersede earlier geometry. ATY1 type evidence remains version 2.
+supersede earlier request geometry. TC142 uses ATY1 type evidence version 4
+and static manifest version 5; the request remains profile 4/1,216 bytes.
+Locale policy and Unicode identity join the sealed policy evidence.
+[TC142 validation status](UNIONS_LOCALE_RUNTIME.md) is separate from prior acceptance.
 
 
 Decision and correction: 2026-12-12, based on `Archive(20261212-220256).zip`.

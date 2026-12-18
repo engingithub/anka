@@ -175,6 +175,31 @@ def diagnostic_config():
 '''
 
 
+def selected_port_sources(files, recipe, pin, root=ROOT):
+    """Only the explicitly pinned Unicode port may add repository source units."""
+    if 'source_mode' not in recipe:
+        return files
+    if recipe['source_mode'] != 'pinned-anka-unicode-port' or recipe['package'] != 'gnu-unicode':
+        raise ValueError('unknown source port recipe')
+    manifest=json.loads((root/recipe['source_manifest']).read_text())
+    if manifest['archive_sha256']!=pin['sha256'] or manifest['anka_port_revision']!=recipe['anka_port_revision']:
+        raise ValueError('Unicode port archive/revision mismatch')
+    if sha((root/recipe['generator']).read_bytes())!=recipe['generator_sha256']:
+        raise ValueError('Unicode port generator changed')
+    for source in manifest['sources']:
+        if sha(files[source['source']])!=source['sha256']:raise ValueError('Unicode upstream source changed')
+    selected=dict(files)
+    allowed={item['path']:item['sha256'] for item in manifest['generated']}
+    for unit in recipe['translation_units']:
+        name=unit['file']
+        if name not in allowed or not name.startswith('userspace/lib/unicode/') or '..' in Path(name).parts:
+            raise ValueError('Unicode port source scope')
+        data=(root/name).read_bytes()
+        if sha(data)!=allowed[name] or sha(data)!=unit['sha256']:raise ValueError('Unicode port source changed')
+        selected[name]=data
+    return selected
+
+
 def make_bundle(files, root, recipe, config=None, *, generated_headers=None, generation=None):
     inputs = dict(files)
     if (generated_headers is None)!=(generation is None):

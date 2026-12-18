@@ -1,5 +1,8 @@
 # Regex and NLS dependency baseline
 
+**TC142 implementation, 2026-12-17:** TC142 refreshes the dependency audit to 207 units, including the 16 pinned Unicode port modules. Regex now reaches `stdio.h`; nano still reaches `signal.h`. Full gettext/libiconv/regex configurations and guest library builds remain blocked.
+[Scope, evidence and commands](UNIONS_LOCALE_RUNTIME.md).
+
 **Current continuation, 2026-12-17:** [limits and pinned package generation](DEPENDENCY_HEADERS.md)
 advance the [191-unit audit](DEPENDENCY_HEADERS_AUDIT.md) to `ctype.h` in regex,
 compiler rejection of `union` in gettext `plural.c`, and real locale/stdio gaps

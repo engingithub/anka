@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "archive": "nano",
+  "upstream_version": "9.3",
+  "unicode_version": "17.0.0",
+  "anka_port_revision": 1,
+  "source_manifest": "userspace/lib/unicode/manifest.json",
+  "profile_identity": "userspace/lib/unicode/profile.json",
+  "generator": "scripts/generate-anka110-unicode.py",
+  "translation_units": [
+    {
+      "file": "userspace/lib/unicode/alnum.c",
+      "bytes": 41614,
+      "sha256": "8c30b614eb541a00148ce6ad123bb1697817ea53a6835770136fd42517b6939d",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/alpha.c",
+      "bytes": 41614,
+      "sha256": "c928a5059552095ff4c4e9c15ac0ede5285e71707d176cc5372ba8065726f27d",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/blank.c",
+      "bytes": 4174,
+      "sha256": "ac910aecf3885291ceac5de71b251624713b83581a1d814e519bfb34c7c8ca01",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/cntrl.c",
+      "bytes": 3630,
+      "sha256": "a1db85ffdf38415ef980157ef126a1cbca3547917c2dc2b4a85471991d360baf",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/digit.c",
+      "bytes": 3358,
+      "sha256": "e11a413d89d060cb2c2c6663211f72384928088aede1813eb4c1a70eab1db6de",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/graph.c",
+      "bytes": 54202,
+      "sha256": "85ae15e6477b6a41829ee932731603948adf1c635d1f75fdb7401d1828dda96a",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/lower.c",
+      "bytes": 9448,
+      "sha256": "958fd707bf7f862fa54d184af47760e25acd82c19611021c24f53a8e3683bfe0",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/print.c",
+      "bytes": 54202,
+      "sha256": "2b2532fc517265968996002c0474b9306b1b6c6094e620397dca76030d31079f",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/punct.c",
+      "bytes": 35194,
+      "sha256": "09d9258f80e728c7b20aa84966f5d97b591bdc37f135e84ca0f776d56efb129f",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/space.c",
+      "bytes": 4174,
+      "sha256": "5110c0e24185a06dfe50df6660f035b5e7751aa569465750d1efb7680a53cd7a",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/tolower.c",
+      "bytes": 44637,
+      "sha256": "1a36985cd699869810b036dbda974236962e299603304ff070340731cc73ad34",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/toupper.c",
+      "bytes": 51417,
+      "sha256": "3d0c6f4e20f6fe269f3659f90749e1cf4a80cbe21bd787e9c9e80ab08ffcac47",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/upper.c",
+      "bytes": 9176,
+      "sha256": "3e9869496880a9d6675cbb52f91f1a7896c0b79a71fe02bc2ac67044a139f4a2",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/width.c",
+      "bytes": 33039,
+      "sha256": "be9aa7bad1e09a653b0a0b6a815df4478d48086e170fc151cb382d1decb50b13",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/width2.c",
+      "bytes": 24022,
+      "sha256": "579d2735300be868a65df5780e87def156900ba4e0eacb1db6747c1e4adf74ef",
+      "role": "Anka port of pinned GNU Unicode source"
+    },
+    {
+      "file": "userspace/lib/unicode/xdigit.c",
+      "bytes": 3364,
+      "sha256": "cda76d8a89fd7d27a47027ce51dc2bc7c8f4b8fba5ff14eeb5cee42d02d99049",
+      "role": "Anka port of pinned GNU Unicode source"
+    }
+  ],
+  "dependencies": [],
+  "host_library_fallback": false,
+  "acceptance": "Both AnkaCC native emitters and linker; guest compiler/runtime pending",
+  "package": "gnu-unicode",
+  "configuration_complete": false,
+  "include_directories": [],
+  "source_mode": "pinned-anka-unicode-port",
+  "generator_sha256": "7e8e91f831fb29c5ef8ad5e42ad7268f809f06b9350a91c135addc9f258cd49a"
+}

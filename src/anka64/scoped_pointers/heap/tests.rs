@@ -53,7 +53,7 @@ fn published(t: &mut ScopedPointers, r: HeapReservation) -> ScopedPointer {
     ScopedPointer {
         slot: r.slot,
         generation: r.generation,
-        position: 0, view_start: 0, view_end: u64::MAX
+        position: 0, view_start: 0, view_end: u64::MAX, union_guard: 0
     }
 }
 
@@ -275,7 +275,7 @@ fn a21_reserved_heap_never_resolves_as_local_authority() {
     let counterfeit = ScopedPointer {
         slot: r.slot,
         generation: r.generation,
-        position: 0, view_start: 0, view_end: u64::MAX
+        position: 0, view_start: 0, view_end: u64::MAX, union_guard: 0
     };
     assert_eq!(
         t.resolve(counterfeit, 7, 1, false),

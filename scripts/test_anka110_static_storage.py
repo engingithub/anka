@@ -14,22 +14,26 @@ CASES=json.loads((ROOT/'docs/STATIC_STORAGE_SOURCE_CASES.json').read_text())['ca
 
 def static_manifest(meta):
     magic,version,size,count=struct.unpack_from('<4Q',meta)
-    assert magic==1345400887 and version in (2,3,4)
+    assert magic==1345400887 and version in (2,3,5)
     at=32
     for _ in range(count):at+=32+word(meta,at+24)*32
     if version>=3:
         n=word(meta,at);at+=8
         for _ in range(n):at+=16+((word(meta,at+8)+7)&~7)
     objects=[];sites=[]
-    if version==4:
+    if version==5:
         n,ns=struct.unpack_from('<2Q',meta,at);at+=16
         for _ in range(n):
-            start=at;sym,length,alignment,rights,nc,nr=struct.unpack_from('<6Q',meta,at);at+=48
+            start=at;sym,length,alignment,rights,nc,nr,recipe=struct.unpack_from('<7Q',meta,at);at+=56
             data=meta[at:at+length];at+=(length+7)&~7
             cells=[word(meta,at+i*8) for i in range(nc)];at+=nc*8
-            reloc_at=at;rels=[struct.unpack_from('<5Q',meta,at+i*40) for i in range(nr)];at+=nr*40
+            reloc_at=at;rels=[];guards=[]
+            for _ in range(nr):
+                rels.append(struct.unpack_from('<5Q',meta,at));nb=word(meta,at+40);at+=48
+                guards.append(meta[at:at+nb]);at+=nb
+            union_recipe=meta[at:at+recipe];at+=(recipe+7)&~7
             objects.append(dict(at=start,symbol=sym,length=length,alignment=alignment,writable=rights,
-                data=data,cells=cells,relocations=rels,reloc_at=reloc_at))
+                data=data,cells=cells,union_recipe=union_recipe,relocations=rels,guards=guards,reloc_at=reloc_at))
         for _ in range(ns):sites.append(struct.unpack_from('<2Q',meta,at));at+=16
     assert at==len(meta),(at,len(meta));return objects,sites
 
@@ -104,7 +108,7 @@ class StaticStorage(unittest.TestCase):
             module=self.compile(source,profile);_,meta=sections(module);objects,_=static_manifest(meta)
             o=objects[1];base=word(module,56);r=base+o['reloc_at']
             for at,value in [(r,8),(r+8,0),(r+16,32),(r+24,8),(r+32,24),(r+32,0),
-                             (base+o['at']+48,123),(base+o['at']+16,3)]:
+                             (base+o['at']+56,123),(base+o['at']+16,3)]:
                 with self.subTest(profile=profile,at=at,value=value):
                     b=bytearray(module);struct.pack_into('<Q',b,at,value)
                     status,_,_,out=self.c.entry.link([bytes(b)],3);self.assertNotEqual(status,0);self.assertEqual(out,b'')

@@ -1,0 +1,103 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Formal semantic witnesses; compiler/runtime conformance is separate.
+import "anka110_union_layout_core.kleis"
+
+example "overlapping members 1 8 align 1 8" {
+    assert(let a = ux_member(ux_start(),cf_u(1),cf_u(1),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) ∧ ux_extent(b)=cf_u(8))
+}
+
+example "overlapping members 8 16 align 8 16" {
+    assert(let a = ux_member(ux_start(),cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(16),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) ∧ ux_extent(b)=cf_u(16))
+}
+
+example "overlapping members 8 48 align 8 16" {
+    assert(let a = ux_member(ux_start(),cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(48),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) ∧ ux_extent(b)=cf_u(48))
+}
+
+example "overlapping members 17 8 align 1 8" {
+    assert(let a = ux_member(ux_start(),cf_u(17),cf_u(1),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) ∧ ux_extent(b)=cf_u(24))
+}
+
+example "overlapping members 16 16 align 16 16" {
+    assert(let a = ux_member(ux_start(),cf_u(16),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(16),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) ∧ ux_extent(b)=cf_u(16))
+}
+
+example "zero size" {
+    assert(¬ux_ok(ux_member(ux_start(),cf_u(0),cf_u(1),cf_yes(),cf_u(9),cf_u(100))))
+}
+
+example "nonpower alignment" {
+    assert(¬ux_ok(ux_member(ux_start(),cf_u(8),cf_u(3),cf_yes(),cf_u(9),cf_u(100))))
+}
+
+example "incomplete by value" {
+    assert(¬ux_ok(ux_member(ux_start(),cf_u(8),cf_u(8),cf_no(),cf_u(9),cf_u(100))))
+}
+
+example "member policy" {
+    assert(¬ux_ok(ux_member(ux_start(),cf_u(8),cf_u(8),cf_yes(),cf_u(0),cf_u(100))))
+}
+
+example "object policy" {
+    assert(¬ux_ok(ux_member(ux_start(),cf_u(200),cf_u(8),cf_yes(),cf_u(9),cf_u(100))))
+}
+
+example "empty union refused" {
+    assert(¬ux_finish_ok(ux_start(),cf_u(100),cf_u(100)))
+}
+
+example "padding overflow refused" {
+    assert(¬ux_finish_ok(UXLayout(cf_max(),cf_u(16),cf_u(1),cf_yes()),cf_max(),cf_max()))
+}
+
+example "wire not enlarged by policy" {
+    assert(¬ux_finish_ok(UXLayout(cf_u(65536),cf_u(16),cf_u(2),cf_yes()),cf_u(1048576),cf_u(65535)))
+}
+
+example "own extent" {
+    assert(ux_member_view(cf_u(0),cf_u(1),cf_u(1),cf_u(16)))
+}
+
+example "no widening from sibling" {
+    assert(¬ux_member_view(cf_u(1),cf_u(1),cf_u(1),cf_u(16)))
+}
+
+example "last byte" {
+    assert(ux_member_view(cf_u(15),cf_u(1),cf_u(16),cf_u(16)))
+}
+
+example "one past denied" {
+    assert(¬ux_member_view(cf_u(16),cf_u(1),cf_u(16),cf_u(16)))
+}
+
+example "wrapped offset" {
+    assert(¬ux_member_view(cf_u(18446744073709551615),cf_u(2),cf_u(16),cf_u(16)))
+}
+
+example "default first" {
+    assert(ux_initializer(cf_u(0),cf_u(3),cf_no()))
+}
+
+example "default not last" {
+    assert(¬ux_initializer(cf_u(2),cf_u(3),cf_no()))
+}
+
+example "designated last" {
+    assert(ux_initializer(cf_u(2),cf_u(3),cf_yes()))
+}
+
+example "excess initializer" {
+    assert(¬ux_initializer(cf_u(3),cf_u(3),cf_yes()))
+}
+
+example "common sequence closes on first mismatch" {
+    assert(let a = ux_prefix_next(UXPrefix(cf_u(0),cf_yes()),cf_id(4),cf_id(5),cf_u(8),cf_u(8),cf_u(0),cf_u(0)) in ux_prefix_next(a,cf_id(4),cf_id(4),cf_u(8),cf_u(8),cf_u(8),cf_u(8))=UXPrefix(cf_u(0),cf_no()))
+}
+
+example "common pointer field type and offset match" {
+    assert(ux_prefix_next(UXPrefix(cf_u(1),cf_yes()),cf_id(9),cf_id(9),cf_u(16),cf_u(16),cf_u(16),cf_u(16))=UXPrefix(cf_u(2),cf_yes()))
+}
+
+example "array stride is padded union extent" {
+    assert(cf_array(cf_u(3),cf_u(32),cf_u(96)) ∧ ¬cf_array(cf_u(3),cf_u(32),cf_u(95)))
+}

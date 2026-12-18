@@ -491,3 +491,9 @@ mod tests {
         assert!(rejection_failures.is_empty(),"P107 protected rejection failures:\n{}",rejection_failures.join("\n"));
     }
 }
+
+#[cfg(test)]
+pub(crate) mod unions_locale_fixtures;
+
+#[cfg(test)]
+mod unions_locale_tests;

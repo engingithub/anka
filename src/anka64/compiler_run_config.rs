@@ -305,11 +305,11 @@ mod tc137_tests {
             assert!(CompilerRunConfig::parse(&format!("{DEFAULT_POLICY}\n{}",lines[i])).is_err());
         }
         let source=p.source_policy();let shape=crate::anka64::structures::StructureLimits::from_environment().unwrap();
-        let before=crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,source,p);
+        let before=crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,source,p,crate::anka64::os::locales::LocaleLimits::selected().unwrap());
         let mut next=p;next.application_source_bytes+=8;
-        assert_ne!(before,crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,next.source_policy(),next));
+        assert_ne!(before,crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,next.source_policy(),next,crate::anka64::os::locales::LocaleLimits::selected().unwrap()));
         next=p;next.producer_output_bytes+=4096;
-        assert_ne!(before,crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,source,next));
+        assert_ne!(before,crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,source,next,crate::anka64::os::locales::LocaleLimits::selected().unwrap()));
     }
 }
 
@@ -320,7 +320,7 @@ mod control_tests {
     fn tc138_control_and_bootstrap_selections_are_required_and_bound() {
         let p=CompilerRunConfig::default();
         let shape=crate::anka64::structures::StructureLimits::default();
-        let binding=|p:CompilerRunConfig|crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,p.source_policy(),p);
+        let binding=|p:CompilerRunConfig|crate::anka64::compiler_adapter::profile_bytes_for_policy(shape,p.source_policy(),p,crate::anka64::os::locales::LocaleLimits::selected().unwrap());
         for key in ["control_depth","expression_depth","case_labels","control_fixups","control_work",
             "bootstrap_table_bytes","bootstrap_aliases","bootstrap_locals","bootstrap_enums","workspace_bytes","service_jobs","service_retries","service_cleanup_rounds","service_provenance_objects"] {
             let line=DEFAULT_POLICY.lines().find(|l|l.starts_with(&format!("{key}="))).unwrap();

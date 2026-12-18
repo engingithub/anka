@@ -1,0 +1,262 @@
+{
+  "task": "TC142",
+  "date": "2026-12-17",
+  "inputs": [
+    {
+      "filename": "tc142-runtime-laptop-output.txt",
+      "sha256": "427b170d6293b4275e6797a06097b89a1485a58c3c45fd72f931237c1855620d",
+      "bytes": 448882
+    },
+    {
+      "filename": "tc142-execution-laptop-output.txt",
+      "sha256": "071a904fc846f993f246c28c1e2c251e65b1f19f9b7fbd2f55f42f4a95597986",
+      "bytes": 526899
+    },
+    {
+      "filename": "Archive(20261218-054658).zip",
+      "sha256": "f651d337edec651b0c5254c3bc438cade68efedb32d8828802b696f33655ee6e",
+      "bytes": 23098343
+    },
+    {
+      "filename": "test-output-aanka110-unions-locale-runtime.txt.zip",
+      "sha256": "54690a2b577770abec386ffdc41fa13cedab008d8f89bb82cb9ab6f721a46190",
+      "bytes": 30884
+    }
+  ],
+  "previous_focused": {
+    "passed": true,
+    "protected_cases": [
+      "abi2/adjacent_plain_leaves",
+      "abi2/array_initializer",
+      "abi2/common_prefix",
+      "abi2/complete",
+      "abi2/expired_locale",
+      "abi2/expired_query",
+      "abi2/inactive_pointer",
+      "abi2/invalid_bool",
+      "abi2/invalid_ctype",
+      "abi2/nested_initializer",
+      "abi2/nested_static_alias",
+      "abi2/outside_common_prefix",
+      "abi2/readonly_query",
+      "abi2/record_initializer",
+      "abi2/saved_member_alias",
+      "abi2/saved_pointee",
+      "abi2/scalar_cannot_forge",
+      "abi2/static_alias",
+      "abi2/static_alias_switch",
+      "abi2/typed_null",
+      "abi2/union_assignment",
+      "abi2/valid_bool_one",
+      "abi2/valid_bool_zero",
+      "stage3/adjacent_plain_leaves",
+      "stage3/array_initializer",
+      "stage3/common_prefix",
+      "stage3/complete",
+      "stage3/expired_locale",
+      "stage3/expired_query",
+      "stage3/inactive_pointer",
+      "stage3/invalid_bool",
+      "stage3/invalid_ctype",
+      "stage3/nested_initializer",
+      "stage3/nested_static_alias",
+      "stage3/outside_common_prefix",
+      "stage3/readonly_query",
+      "stage3/record_initializer",
+      "stage3/saved_member_alias",
+      "stage3/saved_pointee",
+      "stage3/scalar_cannot_forge",
+      "stage3/static_alias",
+      "stage3/static_alias_switch",
+      "stage3/typed_null",
+      "stage3/union_assignment",
+      "stage3/valid_bool_one",
+      "stage3/valid_bool_zero"
+    ],
+    "protected_execution_seconds": 51.9
+  },
+  "guest_run": {
+    "passed": false,
+    "elapsed_seconds": 3232.19,
+    "fixed_point": {
+      "passed": true,
+      "code_bytes": 823248,
+      "backing_bytes": 823248,
+      "entry": 492392
+    },
+    "stage3": {
+      "modules": 22,
+      "linked": true,
+      "fresh_runs": 2,
+      "exit_status": 42,
+      "application_seconds": [
+        0.021,
+        0.03
+      ]
+    },
+    "abi2": {
+      "published": 17,
+      "total": 22,
+      "failed_module": 18,
+      "reason": "ANKA_DEBUG_TIMEOUT_SECS=300",
+      "source_progress_observed": false,
+      "modules": [
+        {
+          "module": 1,
+          "source": "userspace/bin/unions_locale_probe.c",
+          "preprocess_seconds": 5.237,
+          "compile_publish_seconds": 47.368,
+          "outcome": "published"
+        },
+        {
+          "module": 2,
+          "source": "userspace/lib/errno.c",
+          "preprocess_seconds": 0.244,
+          "compile_publish_seconds": 0.681,
+          "outcome": "published"
+        },
+        {
+          "module": 3,
+          "source": "userspace/lib/ctype.c",
+          "preprocess_seconds": 2.881,
+          "compile_publish_seconds": 32.194,
+          "outcome": "published"
+        },
+        {
+          "module": 4,
+          "source": "userspace/lib/locale.c",
+          "preprocess_seconds": 2.726,
+          "compile_publish_seconds": 25.88,
+          "outcome": "published"
+        },
+        {
+          "module": 5,
+          "source": "userspace/lib/wctype.c",
+          "preprocess_seconds": 8.14,
+          "compile_publish_seconds": 133.143,
+          "outcome": "published"
+        },
+        {
+          "module": 6,
+          "source": "userspace/lib/multibyte.c",
+          "preprocess_seconds": 6.828,
+          "compile_publish_seconds": 87.55,
+          "outcome": "published"
+        },
+        {
+          "module": 7,
+          "source": "userspace/lib/unicode/alnum.c",
+          "preprocess_seconds": 25.537,
+          "compile_publish_seconds": 183.32,
+          "outcome": "published"
+        },
+        {
+          "module": 8,
+          "source": "userspace/lib/unicode/alpha.c",
+          "preprocess_seconds": 25.643,
+          "compile_publish_seconds": 165.6,
+          "outcome": "published"
+        },
+        {
+          "module": 9,
+          "source": "userspace/lib/unicode/blank.c",
+          "preprocess_seconds": 2.715,
+          "compile_publish_seconds": 20.309,
+          "outcome": "published"
+        },
+        {
+          "module": 10,
+          "source": "userspace/lib/unicode/cntrl.c",
+          "preprocess_seconds": 2.441,
+          "compile_publish_seconds": 16.579,
+          "outcome": "published"
+        },
+        {
+          "module": 11,
+          "source": "userspace/lib/unicode/digit.c",
+          "preprocess_seconds": 2.296,
+          "compile_publish_seconds": 17.995,
+          "outcome": "published"
+        },
+        {
+          "module": 12,
+          "source": "userspace/lib/unicode/graph.c",
+          "preprocess_seconds": 33.271,
+          "compile_publish_seconds": 267.352,
+          "outcome": "published"
+        },
+        {
+          "module": 13,
+          "source": "userspace/lib/unicode/lower.c",
+          "preprocess_seconds": 5.764,
+          "compile_publish_seconds": 39.987,
+          "outcome": "published"
+        },
+        {
+          "module": 14,
+          "source": "userspace/lib/unicode/print.c",
+          "preprocess_seconds": 33.064,
+          "compile_publish_seconds": 281.663,
+          "outcome": "published"
+        },
+        {
+          "module": 15,
+          "source": "userspace/lib/unicode/punct.c",
+          "preprocess_seconds": 20.834,
+          "compile_publish_seconds": 165.332,
+          "outcome": "published"
+        },
+        {
+          "module": 16,
+          "source": "userspace/lib/unicode/space.c",
+          "preprocess_seconds": 2.809,
+          "compile_publish_seconds": 23.973,
+          "outcome": "published"
+        },
+        {
+          "module": 17,
+          "source": "userspace/lib/unicode/tolower.c",
+          "preprocess_seconds": 31.021,
+          "compile_publish_seconds": 291.805,
+          "outcome": "published"
+        },
+        {
+          "module": 18,
+          "source": "userspace/lib/unicode/toupper.c",
+          "preprocess_seconds": 38.131,
+          "compile_publish_seconds": 300.0,
+          "outcome": "phase_timeout"
+        }
+      ]
+    },
+    "full_regression_started": false
+  },
+  "correction": {
+    "guest_phase_timeout_secs": 1200,
+    "policy_file": "config/unions-locale-acceptance.json",
+    "policy_environment": "ANKA_TC142_ACCEPTANCE_CONFIG",
+    "explicit_timeout_environment": "ANKA_DEBUG_TIMEOUT_SECS",
+    "first_abi2_module": "userspace/lib/unicode/toupper.c",
+    "all_modules_required": 22,
+    "original_link_order_preserved": true,
+    "compiler_dispatch_and_memory_limits_changed": false,
+    "compiler_source_sha256": {
+      "userspace/system/compiler/ankacc2_stage3.c": "35dd6a63163218db99736cf4f3a47048b53d5383b566d277ffd844805f6becbb",
+      "userspace/system/compiler/ankacc2_abi2.c": "b0ca9fd7d1ae5fdd86ed08c6747c2d04910b848786258218986524b02715ed72",
+      "userspace/system/compiler/ankapp.c": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+      "userspace/system/compiler/ankald.c": "f2bca86fbd616c281bd4faf1e524e50f4113ff7db010de7905cffb2441a05044"
+    }
+  },
+  "validation": {
+    "runner_python_tests": 8,
+    "watchdog_python_tests": 14,
+    "remote_rust_build_or_tests": false,
+    "revised_rust_acceptance": "pending laptop",
+    "abi2_acceptance": "pending",
+    "full_regression": "pending",
+    "checks_log": "docs/UNIONS_LOCALE_RUNTIME_TIMEOUT_CHECKS.log",
+    "checks_log_sha256": "b7d98d6d9db1d32feeef291777d836397410d1e2a9239d0835bde1a95491f613",
+    "python_3_9_syntax": "passed for both changed Python modules",
+    "exact_rust_selectors": "all five ABI-2 prerequisites/guest selectors resolve uniquely in source; execution pending"
+  }
+}

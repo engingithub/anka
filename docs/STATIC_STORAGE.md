@@ -1,5 +1,10 @@
 # TC140: global/static storage and linkage
 
+TC142 updates the current public type wire to version 4 and static manifest to
+version 5 for union kinds, initialization and member-guard relocation recipes.
+[Implementation and validation status](UNIONS_LOCALE_RUNTIME.md) supersede the
+wire descriptions below; earlier acceptance remains evidence for its own revision.
+
 **Implementation follow-up, 2026-12-15:** [current implementation and laptop
 acceptance](STATIC_STORAGE_RUNTIME.md) are supplied. Native diagnostics, the
 exact fixed point and ABI-2 service suite pass. All six ordinary-suite failures

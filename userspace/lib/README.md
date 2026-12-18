@@ -1,9 +1,12 @@
 # /lib
 
+**TC142 implementation, 2026-12-17:** TC142 supplies `ctype.c`, `locale.c`, `wctype.c`, `multibyte.c` and 16 pinned Unicode 17.0.0 table modules. Link the exact selected providers and the existing `errno.c`. Native compilation/linking and algorithm checks pass; protected guest execution remains pending.
+[Scope, evidence and commands](../../docs/UNIONS_LOCALE_RUNTIME.md).
+
 TH141 `errno.c` supplies the protected `errno.h` accessor using TC140 per-execution
 static storage. Link one provider with all consumers; it is not host errno or a
 general TLS implementation. [Validation status](../../docs/TARGET_HEADERS_RUNTIME.md):
-native checks pass, protected guest acceptance remains pending.
+TH141 protected guest acceptance passed; TC142 revalidation remains pending.
 
 **TC139 accepted scope, 2026-12-15:** `dirent.c` provides `opendir`, `anka_opendir_at`, `readdir`, `rewinddir`, `closedir`, explicit per-stream error access, and protected path resolution/open. Link the actual module and authorize its headers; this is not a complete POSIX/errno or stdio implementation.
 

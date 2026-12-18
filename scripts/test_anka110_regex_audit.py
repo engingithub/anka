@@ -10,10 +10,34 @@ import unittest
 from unittest.mock import patch
 
 from anka_regex_audit import (ROOT, Compilers, acquire, diagnostic_config,
-                             includes, limits, make_bundle, read_archive, sha)
+                             includes, limits, make_bundle, read_archive, sha, selected_port_sources)
 
 
 class AuditChecks(unittest.TestCase):
+    def test_unicode_port_requires_exact_sources_generator_and_revision(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);unit='userspace/lib/unicode/alpha.c'
+            (root/unit).parent.mkdir(parents=True);(root/unit).write_bytes(b'int alpha;')
+            (root/'generator.py').write_bytes(b'# pinned generator\n')
+            manifest={'archive_sha256':'a'*64,'anka_port_revision':1,
+                      'sources':[{'source':'lib/alpha.h','sha256':sha(b'upstream')}],
+                      'generated':[{'path':unit,'sha256':sha((root/unit).read_bytes())}]}
+            (root/'manifest.json').write_text(json.dumps(manifest))
+            recipe={'package':'gnu-unicode','source_mode':'pinned-anka-unicode-port',
+                    'source_manifest':'manifest.json','anka_port_revision':1,
+                    'generator':'generator.py','generator_sha256':sha((root/'generator.py').read_bytes()),
+                    'translation_units':[{'file':unit,'sha256':sha((root/unit).read_bytes())}]}
+            files={'lib/alpha.h':b'upstream'};pin={'sha256':'a'*64}
+            self.assertEqual(selected_port_sources(files,recipe,pin,root)[unit],b'int alpha;')
+            for changed in [dict(recipe,anka_port_revision=2),dict(recipe,package='unrelated'),
+                            dict(recipe,generator_sha256='0'*64),
+                            dict(recipe,translation_units=[{'file':'../escape','sha256':'0'*64}])]:
+                with self.assertRaises(ValueError):selected_port_sources(files,changed,pin,root)
+            with self.assertRaisesRegex(ValueError,'upstream'):
+                selected_port_sources({'lib/alpha.h':b'changed'},recipe,pin,root)
+            (root/unit).write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'source changed'):selected_port_sources(files,recipe,pin,root)
+
     def test_archive_identity_and_resource_refusals_precede_use(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory)/'source.tar'
@@ -86,7 +110,7 @@ class AuditChecks(unittest.TestCase):
             self.assertEqual(len({r['file'] for r in recipe['translation_units']}),len(recipe['translation_units']))
             self.assertFalse(recipe['configuration_complete'])
             self.assertEqual(p['anka_port_revision'],0 if name=='gnu-regex' else 1)
-            self.assertEqual(p['patches'],[])
+            self.assertEqual(p['patches'],['typed table lookup transformation in scripts/generate-anka110-unicode.py'] if name=='gnu-unicode' else [])
 
 
 class NativeTransportChecks(unittest.TestCase):

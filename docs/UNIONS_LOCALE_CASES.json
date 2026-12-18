@@ -1,0 +1,1270 @@
+{
+  "schema": 1,
+  "status": "formal contracts; not runtime acceptance",
+  "families": {
+    "union_layout": [
+      {
+        "name": "overlapping members 1 8 align 1 8",
+        "assert": "let a = ux_member(ux_start(),cf_u(1),cf_u(1),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) \u2227 ux_extent(b)=cf_u(8)"
+      },
+      {
+        "name": "overlapping members 8 16 align 8 16",
+        "assert": "let a = ux_member(ux_start(),cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(16),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) \u2227 ux_extent(b)=cf_u(16)"
+      },
+      {
+        "name": "overlapping members 8 48 align 8 16",
+        "assert": "let a = ux_member(ux_start(),cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(48),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) \u2227 ux_extent(b)=cf_u(48)"
+      },
+      {
+        "name": "overlapping members 17 8 align 1 8",
+        "assert": "let a = ux_member(ux_start(),cf_u(17),cf_u(1),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(8),cf_u(8),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) \u2227 ux_extent(b)=cf_u(24)"
+      },
+      {
+        "name": "overlapping members 16 16 align 16 16",
+        "assert": "let a = ux_member(ux_start(),cf_u(16),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in let b = ux_member(a,cf_u(16),cf_u(16),cf_yes(),cf_u(9),cf_u(4096)) in ux_finish_ok(b,cf_u(4096),cf_u(65535)) \u2227 ux_extent(b)=cf_u(16)"
+      },
+      {
+        "name": "zero size",
+        "assert": "\u00acux_ok(ux_member(ux_start(),cf_u(0),cf_u(1),cf_yes(),cf_u(9),cf_u(100)))"
+      },
+      {
+        "name": "nonpower alignment",
+        "assert": "\u00acux_ok(ux_member(ux_start(),cf_u(8),cf_u(3),cf_yes(),cf_u(9),cf_u(100)))"
+      },
+      {
+        "name": "incomplete by value",
+        "assert": "\u00acux_ok(ux_member(ux_start(),cf_u(8),cf_u(8),cf_no(),cf_u(9),cf_u(100)))"
+      },
+      {
+        "name": "member policy",
+        "assert": "\u00acux_ok(ux_member(ux_start(),cf_u(8),cf_u(8),cf_yes(),cf_u(0),cf_u(100)))"
+      },
+      {
+        "name": "object policy",
+        "assert": "\u00acux_ok(ux_member(ux_start(),cf_u(200),cf_u(8),cf_yes(),cf_u(9),cf_u(100)))"
+      },
+      {
+        "name": "empty union refused",
+        "assert": "\u00acux_finish_ok(ux_start(),cf_u(100),cf_u(100))"
+      },
+      {
+        "name": "padding overflow refused",
+        "assert": "\u00acux_finish_ok(UXLayout(cf_max(),cf_u(16),cf_u(1),cf_yes()),cf_max(),cf_max())"
+      },
+      {
+        "name": "wire not enlarged by policy",
+        "assert": "\u00acux_finish_ok(UXLayout(cf_u(65536),cf_u(16),cf_u(2),cf_yes()),cf_u(1048576),cf_u(65535))"
+      },
+      {
+        "name": "own extent",
+        "assert": "ux_member_view(cf_u(0),cf_u(1),cf_u(1),cf_u(16))"
+      },
+      {
+        "name": "no widening from sibling",
+        "assert": "\u00acux_member_view(cf_u(1),cf_u(1),cf_u(1),cf_u(16))"
+      },
+      {
+        "name": "last byte",
+        "assert": "ux_member_view(cf_u(15),cf_u(1),cf_u(16),cf_u(16))"
+      },
+      {
+        "name": "one past denied",
+        "assert": "\u00acux_member_view(cf_u(16),cf_u(1),cf_u(16),cf_u(16))"
+      },
+      {
+        "name": "wrapped offset",
+        "assert": "\u00acux_member_view(cf_u(18446744073709551615),cf_u(2),cf_u(16),cf_u(16))"
+      },
+      {
+        "name": "default first",
+        "assert": "ux_initializer(cf_u(0),cf_u(3),cf_no())"
+      },
+      {
+        "name": "default not last",
+        "assert": "\u00acux_initializer(cf_u(2),cf_u(3),cf_no())"
+      },
+      {
+        "name": "designated last",
+        "assert": "ux_initializer(cf_u(2),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "excess initializer",
+        "assert": "\u00acux_initializer(cf_u(3),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "common sequence closes on first mismatch",
+        "assert": "let a = ux_prefix_next(UXPrefix(cf_u(0),cf_yes()),cf_id(4),cf_id(5),cf_u(8),cf_u(8),cf_u(0),cf_u(0)) in ux_prefix_next(a,cf_id(4),cf_id(4),cf_u(8),cf_u(8),cf_u(8),cf_u(8))=UXPrefix(cf_u(0),cf_no())"
+      },
+      {
+        "name": "common pointer field type and offset match",
+        "assert": "ux_prefix_next(UXPrefix(cf_u(1),cf_yes()),cf_id(9),cf_id(9),cf_u(16),cf_u(16),cf_u(16),cf_u(16))=UXPrefix(cf_u(2),cf_yes())"
+      },
+      {
+        "name": "array stride is padded union extent",
+        "assert": "cf_array(cf_u(3),cf_u(32),cf_u(96)) \u2227 \u00accf_array(cf_u(3),cf_u(32),cf_u(95))"
+      }
+    ],
+    "union_access": [
+      {
+        "name": "active pointer",
+        "assert": "ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "inactive pointer denied",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_yes(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "scalar never pointer",
+        "assert": "\u00acux_read(SGScalar(cf_id(42)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "null typed pointer",
+        "assert": "ux_read(SGNull,SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "pointer never scalar",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGPlain,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "uninitialized denied",
+        "assert": "\u00acux_read(SGUnset,SGPlain,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_no(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "common initial pointer",
+        "assert": "ux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "past common prefix",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(1),cf_u(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "common invisible definition",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_no(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "incompatible common type",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(1),cf_u(0),cf_u(1),cf_yes(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "dead backing",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_no(),cf_yes())"
+      },
+      {
+        "name": "read revoked",
+        "assert": "\u00acux_read(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGProtected,cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "any overlapping byte invalidates kind",
+        "assert": "\u2200 v : SGValue . ux_byte_write(v,cf_yes())=SGUnset"
+      },
+      {
+        "name": "disjoint byte preserves exact leaf",
+        "assert": "\u2200 v : SGValue . ux_byte_write(v,cf_no())=v"
+      },
+      {
+        "name": "switch removes inactive tail pointer",
+        "assert": "ux_switch_leaf(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)),cf_no(),cf_yes())=SGUnset"
+      },
+      {
+        "name": "typed switch can store authenticated pointer",
+        "assert": "ux_switch_leaf(SGScalar(cf_id(42)),SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_yes(),cf_yes())=SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5))"
+      },
+      {
+        "name": "untyped switch does not install pointer",
+        "assert": "ux_switch_leaf(SGScalar(cf_id(42)),SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_yes(),cf_no())=SGUnset"
+      },
+      {
+        "name": "plain pun",
+        "assert": "ux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "pointer pun refused",
+        "assert": "\u00acux_plain_pun(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "null bits not data",
+        "assert": "\u00acux_plain_pun(SGNull,cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "uninitialized pun",
+        "assert": "\u00acux_plain_pun(SGScalar(cf_id(42)),cf_no(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "padding pun",
+        "assert": "\u00acux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "out of bounds pun",
+        "assert": "\u00acux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_yes(),cf_no(),cf_yes())"
+      },
+      {
+        "name": "trap representation pun",
+        "assert": "\u00acux_plain_pun(SGScalar(cf_id(42)),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "captured pointee survives union overwrite",
+        "assert": "ux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(3),cf_u(8),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "stale generation does not revive",
+        "assert": "\u00acux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(4),cf_u(8),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "revoked pointee",
+        "assert": "\u00acux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(3),cf_u(8),cf_no(),cf_yes())"
+      },
+      {
+        "name": "no forged authority",
+        "assert": "\u00acux_pointee(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),cf_id(7),cf_u(3),cf_u(8),cf_yes(),cf_no())"
+      }
+    ],
+    "union_copy": [
+      {
+        "name": "copy active shape and shallow pointer exactly",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),cf_u(6))"
+      },
+      {
+        "name": "type mismatch",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "no read",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "no write",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "partial overlap",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "unstable source",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "invalid active member",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(1),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "budget exhausted",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(11),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "zero cost denied",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "uninitialized active pointer copy denied",
+        "assert": "ux_assign(UXValue(cf_u(1),SGTwo(SGUnset,SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))"
+      },
+      {
+        "name": "self overlap admitted",
+        "assert": "sg_copy_ranges(cf_yes(),cf_u(0),cf_u(0),cf_u(16),cf_u(16))"
+      },
+      {
+        "name": "partial overlap rejected",
+        "assert": "\u00acsg_copy_ranges(cf_yes(),cf_u(0),cf_u(8),cf_u(16),cf_u(24))"
+      },
+      {
+        "name": "first pointer typed null",
+        "assert": "ux_zero_leaf(SGProtected,cf_yes())=SGNull"
+      },
+      {
+        "name": "inactive pointer uninitialized",
+        "assert": "ux_zero_leaf(SGProtected,cf_no())=SGUnset"
+      },
+      {
+        "name": "exact union identity",
+        "assert": "ux_compatible(cf_yes(),cf_yes(),cf_id(2),cf_id(2))"
+      },
+      {
+        "name": "struct is not union",
+        "assert": "\u00acux_compatible(cf_yes(),cf_no(),cf_id(2),cf_id(2))"
+      },
+      {
+        "name": "same sizeof not identity",
+        "assert": "\u00acux_compatible(cf_yes(),cf_yes(),cf_id(2),cf_id(3))"
+      },
+      {
+        "name": "unknown identity",
+        "assert": "\u00acux_compatible(cf_yes(),cf_yes(),cf_id(0),cf_id(0))"
+      },
+      {
+        "name": "current image",
+        "assert": "ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "layout swapped",
+        "assert": "\u00acux_publication(cf_id(1),cf_id(3),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "profile swapped",
+        "assert": "\u00acux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(3),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "unknown version",
+        "assert": "\u00acux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "partial image",
+        "assert": "\u00acux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "bad relocation",
+        "assert": "\u00acux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_no())"
+      },
+      {
+        "name": "live grants never serialized",
+        "assert": "\u00acux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      }
+    ],
+    "character_classes": [
+      {
+        "name": "CXAlnum complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlnum,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(287948901175001088),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlnum complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlnum,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(576460743847706622),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlnum complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlnum,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlnum complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlnum,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlnum EOF false",
+        "assert": "\u00accx_class(CXAlnum,cx_eof())"
+      },
+      {
+        "name": "CXAlpha complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlpha,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlpha complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlpha,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(576460743847706622),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlpha complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlpha,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlpha complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXAlpha,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXAlpha EOF false",
+        "assert": "\u00accx_class(CXAlpha,cx_eof())"
+      },
+      {
+        "name": "CXBlank complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXBlank,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(4294967808),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXBlank complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXBlank,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXBlank complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXBlank,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXBlank complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXBlank,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXBlank EOF false",
+        "assert": "\u00accx_class(CXBlank,cx_eof())"
+      },
+      {
+        "name": "CXControl complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXControl,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(4294967295),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXControl complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXControl,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(9223372036854775808),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXControl complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXControl,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXControl complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXControl,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXControl EOF false",
+        "assert": "\u00accx_class(CXControl,cx_eof())"
+      },
+      {
+        "name": "CXDigit complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXDigit,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(287948901175001088),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXDigit complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXDigit,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXDigit complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXDigit,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXDigit complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXDigit,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXDigit EOF false",
+        "assert": "\u00accx_class(CXDigit,cx_eof())"
+      },
+      {
+        "name": "CXGraph complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXGraph,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(18446744065119617024),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXGraph complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXGraph,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(9223372036854775807),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXGraph complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXGraph,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXGraph complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXGraph,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXGraph EOF false",
+        "assert": "\u00accx_class(CXGraph,cx_eof())"
+      },
+      {
+        "name": "CXLower complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXLower,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXLower complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXLower,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(576460743713488896),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXLower complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXLower,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXLower complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXLower,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXLower EOF false",
+        "assert": "\u00accx_class(CXLower,cx_eof())"
+      },
+      {
+        "name": "CXPrint complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPrint,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(18446744069414584320),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPrint complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPrint,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(9223372036854775807),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPrint complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPrint,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPrint complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPrint,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPrint EOF false",
+        "assert": "\u00accx_class(CXPrint,cx_eof())"
+      },
+      {
+        "name": "CXPunct complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPunct,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(18158795163944615936),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPunct complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPunct,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(8646911293007069185),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPunct complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPunct,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPunct complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXPunct,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXPunct EOF false",
+        "assert": "\u00accx_class(CXPunct,cx_eof())"
+      },
+      {
+        "name": "CXSpace complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXSpace,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(4294983168),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXSpace complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXSpace,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXSpace complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXSpace,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXSpace complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXSpace,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXSpace EOF false",
+        "assert": "\u00accx_class(CXSpace,cx_eof())"
+      },
+      {
+        "name": "CXUpper complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXUpper,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXUpper complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXUpper,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(134217726),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXUpper complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXUpper,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXUpper complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXUpper,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXUpper EOF false",
+        "assert": "\u00accx_class(CXUpper,cx_eof())"
+      },
+      {
+        "name": "CXXdigit complete byte block 0",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXXdigit,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(287948901175001088),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXXdigit complete byte block 1",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXXdigit,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(541165879422),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXXdigit complete byte block 2",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXXdigit,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXXdigit complete byte block 3",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(64)) \u2192 (cx_class(CXXdigit,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))"
+      },
+      {
+        "name": "CXXdigit EOF false",
+        "assert": "\u00accx_class(CXXdigit,cx_eof())"
+      },
+      {
+        "name": "EOF not array index",
+        "assert": "\u00accx_index(cx_eof())"
+      },
+      {
+        "name": "negative nonEOF invalid",
+        "assert": "\u00accx_input(bvsub(cf_u(0),cf_u(2)))"
+      },
+      {
+        "name": "256 invalid",
+        "assert": "\u00accx_input(cf_u(256))"
+      },
+      {
+        "name": "byte 255 valid",
+        "assert": "cx_input(cf_u(255))"
+      },
+      {
+        "name": "EOF mappings unchanged",
+        "assert": "cx_tolower(cx_eof())=cx_eof() \u2227 cx_toupper(cx_eof())=cx_eof()"
+      },
+      {
+        "name": "lowercase arithmetic exact",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(26)) \u2192 cx_tolower(bvadd(cf_u(65),i))=bvadd(cf_u(97),i)"
+      },
+      {
+        "name": "uppercase arithmetic exact",
+        "assert": "\u2200 i : BitVec64 . bvult(i,cf_u(26)) \u2192 cx_toupper(bvadd(cf_u(97),i))=bvadd(cf_u(65),i)"
+      },
+      {
+        "name": "nonletters unchanged",
+        "assert": "\u2200 c : BitVec64 . (\u00accx_upper(c) \u2227 \u00accx_lower(c)) \u2192 (cx_tolower(c)=c \u2227 cx_toupper(c)=c)"
+      },
+      {
+        "name": "errno preserved",
+        "assert": "\u2200 e : BitVec64 . cx_test(CXAlpha,cf_u(65),e)=CXResult(cf_yes(),cf_u(1),e)"
+      }
+    ],
+    "locale_selection": [
+      {
+        "name": "C",
+        "assert": "lx_resolve(LXC,cf_u(0),cf_no())=cf_u(1)"
+      },
+      {
+        "name": "POSIX",
+        "assert": "lx_resolve(LXPosix,cf_u(0),cf_no())=cf_u(1)"
+      },
+      {
+        "name": "UTF8",
+        "assert": "lx_resolve(LXUtf8,cf_u(0),cf_no())=cf_u(2)"
+      },
+      {
+        "name": "empty authorized",
+        "assert": "lx_resolve(LXEmpty,cf_u(2),cf_yes())=cf_u(2)"
+      },
+      {
+        "name": "empty denied",
+        "assert": "lx_resolve(LXEmpty,cf_u(2),cf_no())=cf_u(0)"
+      },
+      {
+        "name": "unknown locale",
+        "assert": "lx_resolve(LXUnknown,cf_u(1),cf_yes())=cf_u(0)"
+      },
+      {
+        "name": "ctype change preserves LXCollate",
+        "assert": "lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXCollate)=cf_u(1)"
+      },
+      {
+        "name": "ctype change preserves LXNumeric",
+        "assert": "lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXNumeric)=cf_u(1)"
+      },
+      {
+        "name": "ctype change preserves LXMonetary",
+        "assert": "lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXMonetary)=cf_u(1)"
+      },
+      {
+        "name": "ctype change preserves LXTime",
+        "assert": "lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXTime)=cf_u(1)"
+      },
+      {
+        "name": "ctype change preserves LXMessages",
+        "assert": "lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXMessages)=cf_u(1)"
+      },
+      {
+        "name": "ctype change takes effect",
+        "assert": "lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXCtype)=cf_u(2)"
+      },
+      {
+        "name": "all categories change together",
+        "assert": "lx_replace(lx_c(),LXAll,cf_u(2))=LXSelection(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2))"
+      },
+      {
+        "name": "successful commit increments epoch",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_yes(),LXState(cf_id(1),cf_u(8),lx_replace(lx_c(),LXCtype,cf_u(2))))"
+      },
+      {
+        "name": "wrong owner",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(2),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c()))"
+      },
+      {
+        "name": "stale epoch",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c()))"
+      },
+      {
+        "name": "missing data",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_no(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c()))"
+      },
+      {
+        "name": "budget refused",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_yes(),cf_no(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c()))"
+      },
+      {
+        "name": "revoked instance",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_yes(),cf_yes(),cf_no(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c()))"
+      },
+      {
+        "name": "query does not mutate",
+        "assert": "lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_no(),cf_no(),cf_yes(),cf_yes())=LXResult(cf_yes(),LXState(cf_id(1),cf_u(7),lx_c()))"
+      },
+      {
+        "name": "epoch never wraps",
+        "assert": "let s = LXState(cf_id(1),cf_max(),lx_c()) in lx_commit(s,lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_max(),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),s)"
+      },
+      {
+        "name": "current borrowed text",
+        "assert": "lx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(7),cf_yes(),cf_no())"
+      },
+      {
+        "name": "stale borrowed text",
+        "assert": "\u00aclx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(6),cf_yes(),cf_no())"
+      },
+      {
+        "name": "cross-instance borrowed text",
+        "assert": "\u00aclx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(2),cf_u(7),cf_yes(),cf_no())"
+      },
+      {
+        "name": "borrow read-only",
+        "assert": "\u00aclx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(7),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "borrow cannot outlive process",
+        "assert": "\u00aclx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(7),cf_no(),cf_no())"
+      },
+      {
+        "name": "pinned call descriptor",
+        "assert": "lx_snapshot(cf_id(3),cf_id(3),cf_yes()) \u2227 \u00aclx_snapshot(cf_id(3),cf_id(4),cf_yes())"
+      },
+      {
+        "name": "unknown profile cannot be committed",
+        "assert": "let s = LXState(cf_id(1),cf_u(7),lx_c()) in lx_commit(s,lx_replace(lx_c(),LXCtype,cf_u(99)),cf_id(1),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),s)"
+      },
+      {
+        "name": "C numeric and monetary conventions",
+        "assert": "lx_convention(LXDecimalPoint)=cf_u(46) \u2227 lx_convention(LXEmptyString)=cf_u(0) \u2227 lx_convention(LXUnavailableMonetary)=cf_u(255)"
+      }
+    ],
+    "multibyte_state": [
+      {
+        "name": "ASCII",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(65)) in mx_complete(s1) \u2227 mx_scalar(s1)=cf_u(65))"
+      },
+      {
+        "name": "NUL",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(0)) in mx_complete(s1) \u2227 mx_scalar(s1)=cf_u(0))"
+      },
+      {
+        "name": "Turkish capital dotted I",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(196)) in let s2 = mx_step(s1,cf_u(176)) in mx_complete(s2) \u2227 mx_scalar(s2)=cf_u(304))"
+      },
+      {
+        "name": "euro",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(226)) in let s2 = mx_step(s1,cf_u(130)) in let s3 = mx_step(s2,cf_u(172)) in mx_complete(s3) \u2227 mx_scalar(s3)=cf_u(8364))"
+      },
+      {
+        "name": "emoji",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(240)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(152)) in let s4 = mx_step(s3,cf_u(128)) in mx_complete(s4) \u2227 mx_scalar(s4)=cf_u(128512))"
+      },
+      {
+        "name": "highest scalar",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(244)) in let s2 = mx_step(s1,cf_u(143)) in let s3 = mx_step(s2,cf_u(191)) in let s4 = mx_step(s3,cf_u(191)) in mx_complete(s4) \u2227 mx_scalar(s4)=cf_u(1114111))"
+      },
+      {
+        "name": "before surrogate",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(237)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(191)) in mx_complete(s3) \u2227 mx_scalar(s3)=cf_u(55295))"
+      },
+      {
+        "name": "after surrogate",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(238)) in let s2 = mx_step(s1,cf_u(128)) in let s3 = mx_step(s2,cf_u(128)) in mx_complete(s3) \u2227 mx_scalar(s3)=cf_u(57344))"
+      },
+      {
+        "name": "overlong lead",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(192)) in let s2 = mx_step(s1,cf_u(128)) in sl_utf_bad(mx_utf(s2)))"
+      },
+      {
+        "name": "overlong three",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(224)) in let s2 = mx_step(s1,cf_u(128)) in let s3 = mx_step(s2,cf_u(128)) in sl_utf_bad(mx_utf(s3)))"
+      },
+      {
+        "name": "surrogate",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(237)) in let s2 = mx_step(s1,cf_u(160)) in let s3 = mx_step(s2,cf_u(128)) in sl_utf_bad(mx_utf(s3)))"
+      },
+      {
+        "name": "out of Unicode",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(244)) in let s2 = mx_step(s1,cf_u(144)) in let s3 = mx_step(s2,cf_u(128)) in let s4 = mx_step(s3,cf_u(128)) in sl_utf_bad(mx_utf(s4)))"
+      },
+      {
+        "name": "orphan continuation",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(128)) in sl_utf_bad(mx_utf(s1)))"
+      },
+      {
+        "name": "bad second",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(194)) in let s2 = mx_step(s1,cf_u(65)) in sl_utf_bad(mx_utf(s2)))"
+      },
+      {
+        "name": "bad fourth",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(240)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(152)) in let s4 = mx_step(s3,cf_u(65)) in sl_utf_bad(mx_utf(s4)))"
+      },
+      {
+        "name": "obsolete five bytes",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(248)) in sl_utf_bad(mx_utf(s1)))"
+      },
+      {
+        "name": "incomplete [196]",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(196)) in mx_status(s1,cf_u(1))=MXIncomplete)"
+      },
+      {
+        "name": "incomplete [226, 130]",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(226)) in let s2 = mx_step(s1,cf_u(130)) in mx_status(s2,cf_u(2))=MXIncomplete)"
+      },
+      {
+        "name": "incomplete [240, 159, 152]",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(240)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(152)) in mx_status(s3,cf_u(3))=MXIncomplete)"
+      },
+      {
+        "name": "empty call incomplete",
+        "assert": "mx_status(mx_initial(),cf_u(0))=MXIncomplete"
+      },
+      {
+        "name": "six bytes Izmir with shared lets",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let s1 = mx_step(seed,cf_u(196)) in let s2 = mx_step(s1,cf_u(176)) in let s3 = mx_step(s2,cf_u(122)) in let s4 = mx_step(s3,cf_u(109)) in let s5 = mx_step(s4,cf_u(105)) in let s6 = mx_step(s5,cf_u(114)) in mx_complete(s6) \u2227 mx_scalar(s6)=cf_u(114))"
+      },
+      {
+        "name": "resume returns bytes this call",
+        "assert": "mx_return(MXCharacter,cf_u(1))=cf_u(1)"
+      },
+      {
+        "name": "incomplete return sentinel",
+        "assert": "mx_return(MXIncomplete,cf_u(1))=bvsub(cf_max(),cf_u(1))"
+      },
+      {
+        "name": "error return sentinel",
+        "assert": "mx_return(MXInvalid,cf_u(1))=cf_max()"
+      },
+      {
+        "name": "NUL return zero",
+        "assert": "mx_return(MXNull,cf_u(1))=cf_u(0)"
+      },
+      {
+        "name": "error preserves output",
+        "assert": "\u2200 old : BitVec64 . mx_publish(MXInvalid,old,cf_u(65))=old"
+      },
+      {
+        "name": "incomplete preserves output",
+        "assert": "\u2200 old : BitVec64 . mx_publish(MXIncomplete,old,cf_u(65))=old"
+      },
+      {
+        "name": "partial locale mismatch rejected",
+        "assert": "\u00acmx_resume(cf_yes(),cf_id(1),cf_id(2),cf_yes())"
+      },
+      {
+        "name": "zero state binds locale",
+        "assert": "mx_resume(cf_no(),cf_id(0),cf_id(2),cf_yes())"
+      },
+      {
+        "name": "forged accumulator refused",
+        "assert": "\u00acmx_valid(MXState(SLUtf(cf_u(1),cf_u(128),cf_u(191),cf_no()),cf_max()))"
+      },
+      {
+        "name": "encode euro",
+        "assert": "mx_encode_ok(cf_u(8364),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "output too short",
+        "assert": "\u00acmx_encode_ok(cf_u(8364),cf_u(2),cf_yes())"
+      },
+      {
+        "name": "surrogate encode",
+        "assert": "\u00acmx_encode_ok(cf_u(55296),cf_u(4),cf_yes())"
+      },
+      {
+        "name": "C ASCII",
+        "assert": "mx_encode_ok(cf_u(65),cf_u(1),cf_no())"
+      },
+      {
+        "name": "C rejects multibyte",
+        "assert": "\u00acmx_encode_ok(cf_u(304),cf_u(4),cf_no())"
+      },
+      {
+        "name": "NUL needs one byte",
+        "assert": "\u00acmx_encode_ok(cf_u(0),cf_u(0),cf_yes())"
+      },
+      {
+        "name": "UTF8 transition preserves reachable state or rejects",
+        "assert": "\u2200 s : MXState . \u2200 b : BitVec64 . mx_valid(s) \u2192 (let next = mx_step(s,b) in sl_utf_bad(mx_utf(next)) \u2228 mx_valid(next))"
+      },
+      {
+        "name": "split call counts only continuation bytes",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let first = mx_step(seed,cf_u(196)) in let call = mx_call_start(first) in let done = mx_call_step(call,cf_u(176),cf_u(1),cf_yes()) in mx_call_status(done)=MXCharacter \u2227 mx_call_used(done)=cf_u(1))"
+      },
+      {
+        "name": "complete call stops before next character",
+        "assert": "\u2200 seed : MXState . seed=mx_initial() \u2192 (let call = mx_call_start(seed) in let done = mx_call_step(call,cf_u(65),cf_u(2),cf_yes()) in mx_call_step(done,cf_u(66),cf_u(2),cf_yes())=done)"
+      },
+      {
+        "name": "n zero no input read",
+        "assert": "\u2200 call : MXCall . mx_call_step(call,cf_u(65),cf_u(0),cf_yes())=call"
+      },
+      {
+        "name": "denied protected input preserves state",
+        "assert": "\u2200 call : MXCall . mx_call_step(call,cf_u(65),cf_u(8),cf_no())=call"
+      },
+      {
+        "name": "encoded euro exact bytes",
+        "assert": "sl_utf_word(cf_u(8364))=cf_u(11305698) \u2227 sl_utf_count(cf_u(8364))=cf_u(3)"
+      }
+    ],
+    "wide_character": [
+      {
+        "name": "target wide types",
+        "assert": "wx_wchar()=TDInt \u2227 wx_wint()=TDInt \u2227 wx_char32()=TDUInt \u2227 td_bytes(wx_wchar())=cf_u(8)"
+      },
+      {
+        "name": "WEOF not scalar",
+        "assert": "\u00acwx_scalar(wx_weof())"
+      },
+      {
+        "name": "scalar boundary 0",
+        "assert": "wx_scalar(cf_u(0))"
+      },
+      {
+        "name": "scalar boundary 55295",
+        "assert": "wx_scalar(cf_u(55295))"
+      },
+      {
+        "name": "scalar boundary 55296",
+        "assert": "\u00acwx_scalar(cf_u(55296))"
+      },
+      {
+        "name": "scalar boundary 57343",
+        "assert": "\u00acwx_scalar(cf_u(57343))"
+      },
+      {
+        "name": "scalar boundary 57344",
+        "assert": "wx_scalar(cf_u(57344))"
+      },
+      {
+        "name": "scalar boundary 1114111",
+        "assert": "wx_scalar(cf_u(1114111))"
+      },
+      {
+        "name": "scalar boundary 1114112",
+        "assert": "\u00acwx_scalar(cf_u(1114112))"
+      },
+      {
+        "name": "ASCII agrees in both locales",
+        "assert": "\u2200 c : BitVec64 . bvult(c,cf_u(128)) \u2192 (wx_class(cf_yes(),cf_id(2),CXAlpha,c)=cx_class(CXAlpha,c))"
+      },
+      {
+        "name": "C locale not Unicode alpha",
+        "assert": "\u00acwx_class(cf_no(),cf_id(2),CXAlpha,cf_u(304))"
+      },
+      {
+        "name": "Unicode classification uses exact table observation",
+        "assert": "wx_class(cf_yes(),cf_id(2),CXAlpha,cf_u(304))=wx_property(WXTable(cf_id(2)),CXAlpha,cf_u(304))"
+      },
+      {
+        "name": "no table no high classification",
+        "assert": "\u00acwx_class(cf_yes(),cf_id(0),CXAlpha,cf_u(304))"
+      },
+      {
+        "name": "WEOF no property lookup",
+        "assert": "\u00acwx_class(cf_yes(),cf_id(2),CXAlpha,wx_weof())"
+      },
+      {
+        "name": "WEOF maps unchanged",
+        "assert": "wx_map(cf_yes(),cf_id(2),cf_yes(),wx_weof())=wx_weof()"
+      },
+      {
+        "name": "simple map only scalar result",
+        "assert": "\u2200 m : BitVec64 . wx_mapping(WXTable(cf_id(2)),cf_yes(),cf_u(304))=m \u2192 (wx_map(cf_yes(),cf_id(2),cf_yes(),cf_u(304))= (if wx_scalar(m) then m else cf_u(304)))"
+      },
+      {
+        "name": "ASCII upper to lower",
+        "assert": "wx_map(cf_yes(),cf_id(2),cf_yes(),cf_u(73))=cf_u(105)"
+      },
+      {
+        "name": "descriptor stale locale denied",
+        "assert": "\u00acwx_descriptor(cf_yes(),cf_yes(),cf_id(1),cf_id(2),cf_u(4),cf_u(4))"
+      },
+      {
+        "name": "descriptor unknown name denied",
+        "assert": "\u00acwx_descriptor(cf_yes(),cf_no(),cf_id(1),cf_id(1),cf_u(4),cf_u(4))"
+      },
+      {
+        "name": "descriptor stale generation denied",
+        "assert": "\u00acwx_descriptor(cf_yes(),cf_yes(),cf_id(1),cf_id(1),cf_u(4),cf_u(5))"
+      },
+      {
+        "name": "descriptor current allowed",
+        "assert": "wx_descriptor(cf_yes(),cf_yes(),cf_id(1),cf_id(1),cf_u(4),cf_u(4))"
+      },
+      {
+        "name": "NUL zero width",
+        "assert": "wx_width(cf_u(0),cf_no(),cf_id(0))=cf_u(0)"
+      },
+      {
+        "name": "nonprintable no width",
+        "assert": "wx_width(cf_u(7),cf_no(),cf_id(2))=cf_max()"
+      },
+      {
+        "name": "width reads pinned observation",
+        "assert": "wx_columns(WXTable(cf_id(2)),cf_u(19968))=cf_u(2) \u2192 wx_width(cf_u(19968),cf_yes(),cf_id(2))=cf_u(2)"
+      },
+      {
+        "name": "UTF8 four C one",
+        "assert": "wx_mb_max(cf_yes())=cf_u(4) \u2227 wx_mb_max(cf_no())=cf_u(1)"
+      },
+      {
+        "name": "protected descriptor",
+        "assert": "wx_descriptor_live(cf_id(1),cf_id(1),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "foreign descriptor",
+        "assert": "\u00acwx_descriptor_live(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "forged descriptor",
+        "assert": "\u00acwx_descriptor_live(cf_id(1),cf_id(1),cf_no(),cf_yes(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "dead descriptor",
+        "assert": "\u00acwx_descriptor_live(cf_id(1),cf_id(1),cf_yes(),cf_no(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "mismatched descriptor description",
+        "assert": "\u00acwx_descriptor_live(cf_id(1),cf_id(1),cf_yes(),cf_yes(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "wide decimal digits remain ASCII",
+        "assert": "\u00acwx_class(cf_yes(),cf_id(2),CXDigit,cf_u(1633))"
+      },
+      {
+        "name": "wide hex digits remain ASCII",
+        "assert": "\u00acwx_class(cf_yes(),cf_id(2),CXXdigit,cf_u(65313))"
+      }
+    ],
+    "union_locale_resources": [
+      {
+        "name": "exact peak",
+        "assert": "rx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(2),cf_u(20))"
+      },
+      {
+        "name": "retained counts",
+        "assert": "\u00acrx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_u(20))"
+      },
+      {
+        "name": "zero remaining",
+        "assert": "rx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(0),cf_u(18))"
+      },
+      {
+        "name": "existing overflow",
+        "assert": "\u00acrx_fits(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(0),cf_u(17))"
+      },
+      {
+        "name": "reserve peak once",
+        "assert": "rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(2),cf_u(3),cf_u(20))=RXAccount(cf_u(10),cf_u(5),cf_u(5),cf_u(17))"
+      },
+      {
+        "name": "failed quota preserves all",
+        "assert": "rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_u(3),cf_u(20))=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))"
+      },
+      {
+        "name": "work refusal preserves all",
+        "assert": "rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(2),cf_u(21),cf_u(20))=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))"
+      },
+      {
+        "name": "higher selected quota admits same request",
+        "assert": "rx_reserve(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_u(3),cf_u(21))=RXAccount(cf_u(10),cf_u(5),cf_u(6),cf_u(17))"
+      },
+      {
+        "name": "overflow does not produce headroom",
+        "assert": "\u00acrx_fits(RXAccount(cf_max(),cf_u(1),cf_u(0),cf_u(20)),cf_u(1),cf_max())"
+      },
+      {
+        "name": "fresh ticket releases staged amount",
+        "assert": "rx_release(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_yes())=RXAccount(cf_u(10),cf_u(5),cf_u(0),cf_u(20))"
+      },
+      {
+        "name": "replayed ticket does not release",
+        "assert": "rx_release(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(3),cf_no())=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))"
+      },
+      {
+        "name": "overrelease does not refund",
+        "assert": "rx_release(RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20)),cf_u(4),cf_yes())=RXAccount(cf_u(10),cf_u(5),cf_u(3),cf_u(20))"
+      },
+      {
+        "name": "wide policy does not enlarge wire",
+        "assert": "\u00acrx_wire(cf_u(65536),cf_u(1048576),cf_u(65535))"
+      },
+      {
+        "name": "policy independent wire admission",
+        "assert": "rx_wire(cf_u(1024),cf_u(4096),cf_u(65535)) \u2227 \u00acrx_wire(cf_u(1024),cf_u(1023),cf_u(65535))"
+      },
+      {
+        "name": "profile substitution at producer",
+        "assert": "\u00acrx_bound(cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_yes())"
+      },
+      {
+        "name": "profile substitution at capture",
+        "assert": "\u00acrx_bound(cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_yes())"
+      },
+      {
+        "name": "profile substitution at linker",
+        "assert": "\u00acrx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_yes())"
+      },
+      {
+        "name": "profile substitution at loader",
+        "assert": "\u00acrx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_yes())"
+      },
+      {
+        "name": "profile substitution at receipt",
+        "assert": "\u00acrx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_yes())"
+      },
+      {
+        "name": "full profile propagated",
+        "assert": "rx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_yes())"
+      },
+      {
+        "name": "partial completion denied",
+        "assert": "\u00acrx_bound(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_no())"
+      }
+    ],
+    "unicode_tables": [
+      {
+        "name": "bitmap data bit 31 works in int64",
+        "assert": "ut_member(cf_u(2147483648),cf_u(31))"
+      },
+      {
+        "name": "bitmap index rolls at 32 not 64",
+        "assert": "ut_bit(cf_u(32))=cf_u(0) \u2227 ut_slot(cf_u(32))=cf_u(1)"
+      },
+      {
+        "name": "64th bit cannot be table payload",
+        "assert": "\u00acut_word(cf_u(9223372036854775808))"
+      },
+      {
+        "name": "bitmap bit bounds",
+        "assert": "\u2200 c : BitVec64 . bvult(ut_bit(c),cf_u(32)) \u2227 bvult(ut_slot(c),cf_u(16))"
+      },
+      {
+        "name": "table count 4736 accepted with enough wire and policy",
+        "assert": "ut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(37888),cf_u(8192),cf_u(65535))"
+      },
+      {
+        "name": "old 4095 wire is distinct blocker",
+        "assert": "\u00acut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(37888),cf_u(8192),cf_u(4095))"
+      },
+      {
+        "name": "raising only wire not policy insufficient",
+        "assert": "\u00acut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(37888),cf_u(4095),cf_u(65535))"
+      },
+      {
+        "name": "host-sized buffer insufficient",
+        "assert": "\u00acut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(18944),cf_u(8192),cf_u(65535))"
+      },
+      {
+        "name": "last entry index excluded",
+        "assert": "\u00acut_access(cf_u(4736),cf_u(4736),cf_u(8),cf_u(37888),cf_u(8192),cf_u(65535))"
+      },
+      {
+        "name": "overflow product denied",
+        "assert": "\u00acut_access(cf_u(0),cf_max(),cf_u(8),cf_max(),cf_max(),cf_max())"
+      },
+      {
+        "name": "upstream source mismatch refused",
+        "assert": "\u00acut_identity(cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1))"
+      },
+      {
+        "name": "Unicode version mismatch refused",
+        "assert": "\u00acut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1))"
+      },
+      {
+        "name": "ABI mismatch refused",
+        "assert": "\u00acut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1))"
+      },
+      {
+        "name": "generator mismatch refused",
+        "assert": "\u00acut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1))"
+      },
+      {
+        "name": "produced bytes mismatch refused",
+        "assert": "\u00acut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2))"
+      },
+      {
+        "name": "exact data receipt",
+        "assert": "ut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1))"
+      }
+    ],
+    "locale_handles": [
+      {
+        "name": "valid locale handle",
+        "assert": "lh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "foreign owner",
+        "assert": "\u00aclh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(2),cf_u(3),cf_yes())"
+      },
+      {
+        "name": "stale locale generation",
+        "assert": "\u00aclh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(4),cf_yes())"
+      },
+      {
+        "name": "forged locale handle",
+        "assert": "\u00aclh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_no())"
+      },
+      {
+        "name": "mask zero",
+        "assert": "lh_mask(cf_u(0))"
+      },
+      {
+        "name": "all masks",
+        "assert": "lh_mask(cf_u(63))"
+      },
+      {
+        "name": "unknown mask",
+        "assert": "\u00aclh_mask(cf_u(64))"
+      },
+      {
+        "name": "mask zero preserves selection",
+        "assert": "lh_select(lx_c(),cf_u(0),cf_u(2))=lx_c()"
+      },
+      {
+        "name": "CTYPE mask leaves numeric alone",
+        "assert": "let s = lh_select(lx_c(),cf_u(1),cf_u(2)) in lx_get(s,LXCtype)=cf_u(2) \u2227 lx_get(s,LXNumeric)=cf_u(1)"
+      },
+      {
+        "name": "independent locale duplicate",
+        "assert": "lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(6),cf_yes(),cf_yes(),cf_yes())=LHCreated(LHHandle(cf_id(1),cf_u(6),cf_u(1),lx_c(),cf_yes(),cf_no()))"
+      },
+      {
+        "name": "duplicate global becomes ordinary",
+        "assert": "lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes()),cf_id(1),cf_u(3),cf_u(6),cf_yes(),cf_yes(),cf_yes())=LHCreated(LHHandle(cf_id(1),cf_u(6),cf_u(1),lx_c(),cf_yes(),cf_no()))"
+      },
+      {
+        "name": "duplicate identity must be fresh",
+        "assert": "lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(5),cf_yes(),cf_yes(),cf_yes())=LHRefused"
+      },
+      {
+        "name": "duplicate quota denial",
+        "assert": "lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(6),cf_yes(),cf_no(),cf_yes())=LHRefused"
+      },
+      {
+        "name": "newlocale admitted with unbound base",
+        "assert": "lh_new_ok(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(0))"
+      },
+      {
+        "name": "newlocale cannot consume bound base",
+        "assert": "\u00aclh_new_ok(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(1))"
+      },
+      {
+        "name": "global not newlocale base",
+        "assert": "\u00aclh_new_ok(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes()),cf_id(1),cf_u(3),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(0))"
+      },
+      {
+        "name": "free invalidates handle",
+        "assert": "\u00aclh_live(lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(0),cf_u(0),cf_yes()))"
+      },
+      {
+        "name": "bound locale cannot be freed",
+        "assert": "lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(1),cf_u(0),cf_yes())=LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "pinned data cannot be freed",
+        "assert": "lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(0),cf_u(1),cf_yes())=LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no())"
+      },
+      {
+        "name": "global cannot be freed",
+        "assert": "lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes()),cf_id(1),cf_u(3),cf_u(0),cf_u(0),cf_yes())=LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes())"
+      },
+      {
+        "name": "free remains idempotently dead",
+        "assert": "\u2200 h : LHHandle . \u00aclh_live(h) \u2192 lh_free(h,cf_id(1),cf_u(3),cf_u(0),cf_u(0),cf_yes())=h"
+      },
+      {
+        "name": "uselocale query does not mutate",
+        "assert": "lh_context_select(cf_u(4),LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_yes(),cf_yes())=cf_u(4)"
+      },
+      {
+        "name": "uselocale sets own context",
+        "assert": "lh_context_select(cf_u(4),LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_no(),cf_yes())=cf_u(5)"
+      },
+      {
+        "name": "uselocale foreign handle refused",
+        "assert": "lh_context_select(cf_u(4),LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(2),cf_u(3),cf_no(),cf_yes())=cf_u(4)"
+      }
+    ]
+  }
+}

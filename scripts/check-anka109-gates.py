@@ -27,6 +27,7 @@ VERIFIER_PAIRS = ('anka110_caller_verifier',)
 STORAGE_VERIFIER_PAIRS = ('anka110_storage_verifier',)
 
 
+INTERACTIVE_CONSOLE_PAIRS = ('anka110_interactive_console',)
 SOCKET_CAPACITY_PAIRS = ('anka110_socket_capacity',)
 
 
@@ -68,6 +69,7 @@ STRING_SEMANTICS_PAIRS = ('anka110_strings_literals', 'anka110_strings_lowering'
                           'anka110_strings_memory', 'anka110_strings_copy',
                           'anka110_strings_tokenize', 'anka110_strings_duplicate',
                           'anka110_strings_returns', 'anka110_strings_calls')
+UNIONS_LOCALE_PAIRS = ('anka110_union_layout', 'anka110_union_access', 'anka110_union_copy', 'anka110_character_classes', 'anka110_locale_selection', 'anka110_multibyte_state', 'anka110_wide_character', 'anka110_union_locale_resources', 'anka110_unicode_tables', 'anka110_locale_handles')
 CHECKED_ADDRESSING_PAIRS = ('anka110_checked_addressing', 'anka110_checked_mapping')
 TARGET_HEADER_PAIRS = ('anka110_target_types', 'anka110_target_errno', 'anka110_target_configuration', 'anka110_line_syntax', 'anka110_line_locations', 'anka110_target_header_resources', 'anka110_target_header_publication')
 PRODUCER_REUSE_PAIRS = ('anka110_producer_reuse',)
@@ -109,6 +111,7 @@ def main():
     selection.add_argument('--only-peer-binder', action='store_true', help='run E7 connection-bound caller admission')
     selection.add_argument('--only-caller-verifier', action='store_true', help='run E9 caller verifier evidence derivation')
     selection.add_argument('--only-storage-verifier', action='store_true', help='run E11 storage server verification before send and at EOF')
+    selection.add_argument('--only-interactive-console', action='store_true', help='Q06.4 protected interactive console semantics')
     selection.add_argument('--only-socket-capacity', action='store_true', help='run configurable typed socket capacity refinement')
     selection.add_argument('--only-outbound-select', action='store_true', help='active storage connection and write-half-close')
     selection.add_argument('--only-stored-launch', action='store_true', help='ordinary live and post-reboot durable-image launch')
@@ -134,6 +137,7 @@ def main():
     selection.add_argument('--only-cpu-division', action='store_true', help='TC133 checked CPU DIV/REM instruction refinement; formal only')
     selection.add_argument('--only-string-foundations', action='store_true', help='TC134 C byte-literal layout and authenticated bounded lifetime; formal only')
     selection.add_argument('--only-string-semantics', action='store_true', help='TC134 literal decoder/lowering and byte-string library semantics; formal only')
+    selection.add_argument('--only-unions-locale', action='store_true', help='TC142 unions, byte/wide classification, locale and multibyte state; formal only')
     selection.add_argument('--only-checked-addressing', action='store_true', help='checked scalar addressing, full ranges and unambiguous mappings')
     selection.add_argument('--only-target-headers', action='store_true', help='TH141 target headers, errno, generated configuration, line control and policy; formal only')
     selection.add_argument('--only-producer-reuse', action='store_true', help='TC140 immutable producer reuse with fresh admission; formal only')
@@ -186,6 +190,7 @@ def main():
              EVIDENCE_PAIRS if args.only_evidence else PROVIDER_PAIRS if args.only_provider else GUARDED_PAIRS if args.only_guarded_transport else
              BINDER_PAIRS if args.only_peer_binder else VERIFIER_PAIRS if args.only_caller_verifier else
              STORAGE_VERIFIER_PAIRS if args.only_storage_verifier else
+             INTERACTIVE_CONSOLE_PAIRS if args.only_interactive_console else
              SOCKET_CAPACITY_PAIRS if args.only_socket_capacity else
              OUTBOUND_SELECT_PAIRS if args.only_outbound_select else
              STORED_LAUNCH_PAIRS if args.only_stored_launch else
@@ -209,6 +214,7 @@ def main():
              SETUP_ENROLLMENT_PAIRS if args.only_setup_enrollment else
              COMPILER_TRACE_PAIRS if args.only_compiler_trace else
              CPU_DIVISION_PAIRS if args.only_cpu_division else
+             UNIONS_LOCALE_PAIRS if args.only_unions_locale else
              CHECKED_ADDRESSING_PAIRS if args.only_checked_addressing else
              TARGET_HEADER_PAIRS if args.only_target_headers else
              PRODUCER_REUSE_PAIRS if args.only_producer_reuse else
@@ -242,7 +248,7 @@ def main():
              BOOT_IDENTITY_PAIRS if args.only_boot_identity else
              PROVIDER_CHECKPOINT_PAIRS if args.only_provider_checkpoint else
              SETUP_HANDOFF_PAIRS if args.only_setup_handoff else
-             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS + PRODUCER_REUSE_PAIRS + TARGET_HEADER_PAIRS + CHECKED_ADDRESSING_PAIRS)
+             T1_PAIRS + T2_PAIRS + BACKEND_PAIRS + PROTOCOL_PAIRS + EVIDENCE_PAIRS + PROVIDER_PAIRS + GUARDED_PAIRS + BINDER_PAIRS + VERIFIER_PAIRS + STORAGE_VERIFIER_PAIRS + SOCKET_CAPACITY_PAIRS + INTERACTIVE_CONSOLE_PAIRS + OUTBOUND_SELECT_PAIRS + STORED_LAUNCH_PAIRS + ARTIFACT_STORAGE_PAIRS + COMPILER_STORAGE_BINDING_PAIRS + ARTIFACT_TRANSFER_PAIRS + ARTIFACT_TRANSPORT_PAIRS + GUEST_ARTIFACT_PAIRS + STORED_RETRIEVAL_PAIRS + ARTIFACT_READ_PAIRS + GUEST_DOWNLOAD_PAIRS + STORED_RESTART_PAIRS + SCALAR_READ_PAIRS + KEYCLOAK_ADAPTER_PAIRS + SERIALIZED_AUTHORITY_PAIRS + KEYCLOAK_CONTROL_PAIRS + LOCAL_GRANTS_PAIRS + BOOT_READINESS_PAIRS + INSTALLATION_ENROLLMENT_PAIRS + ENROLLMENT_PROVIDER_PAIRS + SETUP_ENROLLMENT_PAIRS + SETUP_HANDOFF_PAIRS + PROVIDER_CHECKPOINT_PAIRS + BOOT_IDENTITY_PAIRS + RUNTIME_MIGRATION_PAIRS + HOSTED_BOOT_PAIRS + COMPILER_FOUNDATION_PAIRS + COMPILER_COMMENT_PAIRS + BOOTSTRAP_TABLE_PAIRS + SHORT_CIRCUIT_PAIRS + COMPILER_TRACE_PAIRS + SUBSCRIPT_PAIRS + MAIN_ENTRY_PAIRS + UNARY_MINUS_PAIRS + STORAGE_PROFILE_PAIRS + COMPARISON_PAIRS + ORDINARY_FILE_PAIRS + FILE_SNAPSHOT_PAIRS + GUEST_FILE_PAIRS + FILE_TOOL_PAIRS + DIRECTORY_PAIRS + DIVISION_REMAINDER_PAIRS + CPU_DIVISION_PAIRS + STRING_FOUNDATION_PAIRS + STRING_SEMANTICS_PAIRS + STRUCTURE_PAIRS + PREPROCESSING_PAIRS + TYPE_INTEGER_PAIRS + CONTROL_FLOW_PAIRS + NANO_ADAPTER_PAIRS + STATIC_STORAGE_PAIRS + PRODUCER_REUSE_PAIRS + TARGET_HEADER_PAIRS + CHECKED_ADDRESSING_PAIRS + UNIONS_LOCALE_PAIRS)
     for stem in pairs:
         for hostile in (False, True):
             path = root / 'theories' / (stem + ('_false_witnesses' if hostile else '') + '.kleis')

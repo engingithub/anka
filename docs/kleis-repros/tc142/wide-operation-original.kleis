@@ -1,0 +1,7 @@
+operation tc142_property : BitVec(256) × BitVec64 → Bool
+define tc142_id(n : ℕ) = bvconst(n,256)
+define tc142_u(n : ℕ) = bvconst(n,64)
+define tc142_guard(id : BitVec(256)) : Bool = if id=tc142_id(1) then tc142_property(id,tc142_u(65)) else false
+example "operation preserves 256 bit sort" {
+ assert(∀ id : BitVec(256) . id=tc142_id(1) → tc142_guard(id)=tc142_property(tc142_id(1),tc142_u(65)))
+}

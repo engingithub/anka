@@ -43,7 +43,7 @@ pub struct ValidatedPointerProgram {
     pub(crate) statics:StaticManifest,
 }
 impl ValidatedPointerProgram {
-    /// Canonical frame/literal/static manifests, versions 2, 3 and 4. Exact consumption only.
+    /// Canonical frame/literal/static manifests, versions 2, 3 and 5. Exact consumption only.
     /// Returns None for raw bootstrap code; protected opcodes still cannot execute
     /// without successful trusted admission.
     pub(crate) fn from_image(code:&[u8],metadata:&[u8]) -> Result<Option<Self>,FrameError> {
@@ -64,9 +64,9 @@ impl ValidatedPointerProgram {
         if metadata.len()<8 || u64::from_le_bytes(metadata[..8].try_into().unwrap())!=1345400887 {return Err(FrameError::Manifest);}
         let mut at=8;
         let version=word(metadata,&mut at)?;
-        if !matches!(version,2|3|4) || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
+        if !matches!(version,2|3|5) || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
         let count=word(metadata,&mut at)?;
-        if (count==0 && (version!=4 || !code.is_empty()))||count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
+        if (count==0 && (version!=5 || !code.is_empty()))||count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
         let mut frames=Vec::new();
         for _ in 0..count {
             let entry=word(metadata,&mut at)?;let end=word(metadata,&mut at)?;let size=word(metadata,&mut at)?;
@@ -86,7 +86,7 @@ impl ValidatedPointerProgram {
         let mut sites=BTreeSet::new();
         if version>=3 {
             let count=word(metadata,&mut at)?;
-            if (count==0 && version!=4) || count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
+            if (count==0 && version!=5) || count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
             for _ in 0..count {
                 let site=word(metadata,&mut at)?;
                 let length=word(metadata,&mut at)?;
@@ -110,7 +110,7 @@ impl ValidatedPointerProgram {
                 at=padded;
             }
         }
-        let statics=if version==4 {StaticManifest::parse(metadata,&mut at,code,&frames,&mut sites)?}else{StaticManifest::default()};
+        let statics=if version==5 {StaticManifest::parse(metadata,&mut at,code,&frames,&mut sites)?}else{StaticManifest::default()};
         if at!=metadata.len() {return Err(FrameError::Geometry);}
         Ok((frames,literals,statics))
     }

@@ -96,9 +96,9 @@ every consumer. See [TC137 transport](TYPES_INTEGERS_RUNTIME.md) and the
 
 | Policy key | Default | Consumer / boundary |
 |---|---:|---|
-| `object_bytes` | 1,048,576 | Complete compiler layouts and runtime aggregate spans; configurable above 1 MiB. Signed layout arithmetic admits at most `2^51-16`, keeping a 12-bit count product plus a prior extent nonwrapping. Physical allocation remains a separate bound. |
+| `object_bytes` | 1,048,576 | Complete compiler layouts and runtime aggregate spans; configurable above 1 MiB. TC142 admits at most `floor(INT64_MAX / (array_elements + 1)) - 15`, keeping the selected count product, prior extent and alignment nonwrapping. Physical allocation remains a separate bound. |
 | `frame_bytes` | 131,056 | Complete rounded frame including its 16-byte header; constrained by the current signed instruction immediate. |
-| `array_elements` | 4,095 | Packed 12-bit array count. |
+| `array_elements` | 65,536 | TC142 canonical array count; 30-bit representation ceiling, separate from selected object/storage budgets. |
 | `shape_records` | 2,048 | Compiler and runtime leaf descriptors; maximum 2,729 under the existing 65,535-byte literal format. |
 | `nesting` | 64 | Layout depth, initializer recursion and descriptor traversal; maximum 4,096 in the current profile. |
 | `tracked_objects` | 4,096 | Simultaneously retained automatic aggregate roots. |

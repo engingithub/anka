@@ -1,5 +1,10 @@
 # TC140 globals, static storage and linkage implementation
 
+TC142 updates the current public type wire to version 4 and static manifest to
+version 5 for union kinds, initialization and member-guard relocation recipes.
+[Implementation and validation status](UNIONS_LOCALE_RUNTIME.md) supersede the
+wire descriptions below; earlier acceptance remains evidence for its own revision.
+
 Implementation accepted: 2026-12-16. [Consolidated evidence](STATIC_STORAGE_ACCEPTANCE.md). Both compiler sources, the guest linker,
 Rust validators, publication/capture consumers and protected loading paths are
 updated. Native diagnostics pass. The earlier laptop log confirms the memory

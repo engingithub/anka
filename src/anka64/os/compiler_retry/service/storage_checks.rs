@@ -32,6 +32,16 @@ pub(crate) fn preflight(registry:CompilerRegistryConfig,profile:CompilerStorageP
 }
 
 impl RebuildService {
+    /// Resolve the current job inside the service boundary. A successful poll
+    /// consumes the handle; callers report completion instead of reading it.
+    pub(crate) fn diagnostic_progress(&self,handle:ServiceJobHandle)->String {
+        if let Err(e)=self.check(handle) {return format!("job_unavailable={e}");}
+        let job=self.jobs[handle.slot].as_ref().unwrap();
+        let state=self.kernel.compiler_job_diagnostic(&job.handle)
+            .unwrap_or_else(|e|format!("diagnostic_unavailable={e:?}"));
+        format!("polls={} retries={} {state}",job.polls,job.retries)
+    }
+
     /// Log read-only counters and return only the live transient byte count.
     /// Resolving the account may initialize it, so this requires mutable custody.
     pub(crate) fn storage_checkpoint(&mut self,label:&str)->Result<u64,String> {

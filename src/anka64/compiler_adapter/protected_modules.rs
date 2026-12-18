@@ -110,6 +110,23 @@ impl RebuildArtifactStore {
     fn run_linked_entry(&mut self, expected: &LinkedRebuildReceipt,
         execution: Option<&DeveloperExecutionAuthority>, callable: bool)
         -> Result<DevelopmentRunReport, CompilerAdapterError> {
+        self.run_linked_inner(expected, execution, callable, #[cfg(feature = "qemu-kernel")] None)
+    }
+
+    /// Keep the complete publication and profile checks on the stepped path.
+    #[cfg(feature = "qemu-kernel")]
+    pub fn run_linked_c_application_stepped(&mut self, expected: &LinkedRebuildReceipt,
+        execution: Option<&DeveloperExecutionAuthority>,
+        resume: impl FnMut(super::super::core::dispatch::Instruction)
+            -> super::super::core::dispatch::Completion + Send + 'static)
+        -> Result<DevelopmentRunReport, CompilerAdapterError> {
+        self.run_linked_inner(expected, execution, true, Some(Box::new(resume)))
+    }
+
+    fn run_linked_inner(&mut self, expected: &LinkedRebuildReceipt,
+        execution: Option<&DeveloperExecutionAuthority>, callable: bool,
+        #[cfg(feature = "qemu-kernel")] resume: Option<super::super::dev_runner::Resume>)
+        -> Result<DevelopmentRunReport, CompilerAdapterError> {
         execution.ok_or(CompilerAdapterError::ExecutionAuthorityRequired)?;
         self.validate_linked_execution(expected)?;
         let record = self.linked_records.get_mut(&expected.epoch)
@@ -126,6 +143,12 @@ impl RebuildArtifactStore {
         if callable {
             let config = super::super::dev_runner::DevelopmentRunConfig::from_environment()
                 .map_err(|error| CompilerAdapterError::Run(DevelopmentRunError::InvalidRunConfiguration(error)))?;
+            #[cfg(feature = "qemu-kernel")]
+            if let Some(resume) = resume {
+                return super::super::dev_runner::run_callable_stepped(
+                    &registry, execution.unwrap(), &mut record.fabric, &mut record.placement,
+                    config, resume, None).map_err(CompilerAdapterError::Run);
+            }
             super::super::dev_runner::run_registered_c_application_with_config(
                 &registry, execution, &mut record.fabric, &mut record.placement,
                 "rebuilt-application", config).map_err(CompilerAdapterError::Run)
@@ -141,7 +164,7 @@ impl RebuildArtifactStore {
             .ok_or(CompilerAdapterError::BindingChanged)?;
         let receipt = &record.receipt;
         if receipt != expected || self.linked_image(expected.epoch).is_none()
-            || profile_bytes_for_policy(record.fabric.structure_limits, record.fabric.compiler_source_policy, record.fabric.compiler_run_config)!=profile_bytes()
+            || profile_bytes_for_policy(record.fabric.structure_limits, record.fabric.compiler_source_policy, record.fabric.compiler_run_config,record.fabric.locale_limits)!=profile_bytes()
             || receipt.context == 0 || receipt.process_slot != 0 || receipt.process_generation == 0
             || receipt.dependencies.is_empty() || receipt.dependencies.len() > 4096
             || sealed_bytes(&record.fabric, &record.placement, receipt.linker_key)
@@ -229,7 +252,7 @@ impl RebuildArtifactStore {
             || sealed_bytes(&record.fabric, &record.placement, receipt.profile_key)
                 != Some(profile_bytes().as_slice())
             || sealed_bytes(&record.fabric, &record.placement, receipt.profile_key)
-                != Some(profile_bytes_for_policy(record.fabric.structure_limits, record.fabric.compiler_source_policy, record.fabric.compiler_run_config).as_slice())
+                != Some(profile_bytes_for_policy(record.fabric.structure_limits, record.fabric.compiler_source_policy, record.fabric.compiler_run_config,record.fabric.locale_limits).as_slice())
             || !record.fabric.compiler_trace_safe(receipt.artifact_key.object) {
             return Err(CompilerAdapterError::DependencyChanged);
         }
@@ -298,7 +321,7 @@ fn validate_link_binding(request: &FrozenModuleLink, modules: &[ValidatedPointer
     output: &AnkaldOutput) -> Result<(), CompilerAdapterError> {
     let reject = || CompilerAdapterError::BindingChanged;
     if output.link_profile != request.profile.wire()
-        || profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config)!=profile_bytes()
+        || profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config,output.fabric.locale_limits)!=profile_bytes()
         || output.context == 0 || output.process_slot != 0 || output.process_generation == 0
         || !output.fabric.domains.contains_key(&output.domain)
         || request.dependencies.iter().any(|d| d.receipt.context == output.context)
@@ -348,6 +371,7 @@ mod tests {
     use super::super::super::ankald_tests::{ankald_image, protected_test_modules};
 
     mod static_storage_execution_tests;
+    mod unions_locale_execution_tests;
 
     // The short ABI producers are publication-boundary fixtures, not CC2
     // lineage substitutes. The long p107 test covers the public compile API

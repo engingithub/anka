@@ -492,7 +492,7 @@ fn run_compiler_with_config(compiler_image: &[u8], seed_at_zero: bool, source: &
     // Bind immutable configuration before launch. It is not mapped into the
     // compiler; mutable workspace controls are checked against this profile.
     let profile_key = if strict_adapter {
-        let bytes = super::compiler_adapter::profile_bytes_for_policy(fabric.structure_limits, fabric.compiler_source_policy, fabric.compiler_run_config);
+        let bytes = super::compiler_adapter::profile_bytes_for_policy(fabric.structure_limits, fabric.compiler_source_policy, fabric.compiler_run_config,fabric.locale_limits);
         let object = allocate_placed(&mut fabric, &mut placement, "rebuild-profile", bytes.len() as u64)?;
         if !fabric.zero_object_extent(object) || !fabric.initialize_object(object, 0, &bytes)
             || !fabric.seal_object(object) {

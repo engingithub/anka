@@ -1,0 +1,76 @@
+Verbatim excerpts from the uploaded laptop run; see JSON for complete input hashes.
+
+=== ABI-2 guest acceptance ===
+TC142 ABI-2 module 18/22 userspace/lib/unicode/toupper.c build_order=1/22
+TC142 ABI-2 completed userspace/lib/unicode/toupper.c: preprocess_submit_secs=37.076 compile_publish_secs=208.143 polls=2472084
+TC142 ABI-2 module 1/22 userspace/bin/unions_locale_probe.c build_order=2/22
+TC142 ABI-2 completed userspace/bin/unions_locale_probe.c: preprocess_submit_secs=5.124 compile_publish_secs=56.528 polls=637737
+TC142 ABI-2 module 2/22 userspace/lib/errno.c build_order=3/22
+TC142 ABI-2 completed userspace/lib/errno.c: preprocess_submit_secs=0.247 compile_publish_secs=0.618 polls=7935
+TC142 ABI-2 module 3/22 userspace/lib/ctype.c build_order=4/22
+TC142 ABI-2 completed userspace/lib/ctype.c: preprocess_submit_secs=2.879 compile_publish_secs=37.019 polls=355977
+TC142 ABI-2 module 4/22 userspace/lib/locale.c build_order=5/22
+TC142 ABI-2 completed userspace/lib/locale.c: preprocess_submit_secs=2.669 compile_publish_secs=22.777 polls=220578
+TC142 ABI-2 module 5/22 userspace/lib/wctype.c build_order=6/22
+TC142 ABI-2 completed userspace/lib/wctype.c: preprocess_submit_secs=8.028 compile_publish_secs=116.916 polls=1294531
+TC142 ABI-2 module 6/22 userspace/lib/multibyte.c build_order=7/22
+TC142 ABI-2 completed userspace/lib/multibyte.c: preprocess_submit_secs=6.327 compile_publish_secs=98.104 polls=696109
+TC142 ABI-2 module 7/22 userspace/lib/unicode/alnum.c build_order=8/22
+TC142 ABI-2 completed userspace/lib/unicode/alnum.c: preprocess_submit_secs=24.859 compile_publish_secs=158.443 polls=1356350
+TC142 ABI-2 module 8/22 userspace/lib/unicode/alpha.c build_order=9/22
+TC142 ABI-2 completed userspace/lib/unicode/alpha.c: preprocess_submit_secs=24.568 compile_publish_secs=190.243 polls=1356350
+TC142 ABI-2 module 9/22 userspace/lib/unicode/blank.c build_order=10/22
+TC142 ABI-2 completed userspace/lib/unicode/blank.c: preprocess_submit_secs=2.646 compile_publish_secs=17.976 polls=146802
+TC142 ABI-2 module 10/22 userspace/lib/unicode/cntrl.c build_order=11/22
+TC142 ABI-2 completed userspace/lib/unicode/cntrl.c: preprocess_submit_secs=2.353 compile_publish_secs=18.645 polls=129918
+TC142 ABI-2 module 11/22 userspace/lib/unicode/digit.c build_order=12/22
+TC142 ABI-2 completed userspace/lib/unicode/digit.c: preprocess_submit_secs=2.244 compile_publish_secs=16.568 polls=121476
+TC142 ABI-2 module 12/22 userspace/lib/unicode/graph.c build_order=13/22
+TC142 ABI-2 completed userspace/lib/unicode/graph.c: preprocess_submit_secs=32.534 compile_publish_secs=240.341 polls=1782867
+TC142 ABI-2 module 13/22 userspace/lib/unicode/lower.c build_order=14/22
+TC142 ABI-2 completed userspace/lib/unicode/lower.c: preprocess_submit_secs=5.709 compile_publish_secs=45.673 polls=315508
+TC142 ABI-2 module 14/22 userspace/lib/unicode/print.c build_order=15/22
+TC142 ABI-2 completed userspace/lib/unicode/print.c: preprocess_submit_secs=32.678 compile_publish_secs=255.531 polls=1782867
+TC142 ABI-2 module 15/22 userspace/lib/unicode/punct.c build_order=16/22
+TC142 ABI-2 completed userspace/lib/unicode/punct.c: preprocess_submit_secs=20.559 compile_publish_secs=183.823 polls=1147474
+TC142 ABI-2 module 16/22 userspace/lib/unicode/space.c build_order=17/22
+TC142 ABI-2 completed userspace/lib/unicode/space.c: preprocess_submit_secs=2.675 compile_publish_secs=21.704 polls=146802
+TC142 ABI-2 module 17/22 userspace/lib/unicode/tolower.c build_order=18/22
+TC142 ABI-2 completed userspace/lib/unicode/tolower.c: preprocess_submit_secs=30.811 compile_publish_secs=325.093 polls=2057340
+TC142 ABI-2 module 19/22 userspace/lib/unicode/upper.c build_order=19/22
+TC142 ABI-2 completed userspace/lib/unicode/upper.c: preprocess_submit_secs=5.578 compile_publish_secs=49.142 polls=307057
+TC142 ABI-2 module 20/22 userspace/lib/unicode/width.c build_order=20/22
+TC142 ABI-2 completed userspace/lib/unicode/width.c: preprocess_submit_secs=19.986 compile_publish_secs=137.749 polls=1238525
+TC142 ABI-2 module 21/22 userspace/lib/unicode/width2.c build_order=21/22
+TC142 ABI-2 completed userspace/lib/unicode/width2.c: preprocess_submit_secs=15.035 compile_publish_secs=132.404 polls=802751
+TC142 ABI-2 module 22/22 userspace/lib/unicode/xdigit.c build_order=22/22
+TC142 ABI-2 completed userspace/lib/unicode/xdigit.c: preprocess_submit_secs=2.236 compile_publish_secs=17.323 polls=121629
+TC142 complete: StorageUsage { owner_limit: 536870912, owner_used: 351727616, retained_limit: 402653184, retained_used: 351727616, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 479577312 }
+TC142 selected guest acceptance passed: Stage-3=false, ABI-2=true
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2533 filtered out; finished in 3098.55s
+TC142 complete: StorageUsage { owner_limit: 536870912, owner_used: 351727616, retained_limit: 402653184, retained_used: 351727616, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 479577312 }
+TC142 selected guest acceptance passed: Stage-3=false, ABI-2=true
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2533 filtered out; finished in 3098.55s
+Selected TC142 checks completed (--abi2-only). Retain logs and /Users/enginatik/git/cee/anka/target/unions-locale-acceptance/result-abi2-only.json with this source revision.
+
+=== Previously questioned preprocessing ===
+PP136 attempt: status=0 capacity=262136 output=106433 dispatched=2186900000 dispatch_remaining=29813100000 semantic_work=1027750 semantic_remaining=98972250 workspace_peak=23244920
+[DEBUG guest] phase=preprocess scope-ended elapsed=146.754s timed_out=false
+
+=== Full regression failures ===
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage ...
+thread 'anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage' (38966559) panicked at src/anka64/os/compiler_retry/publication/oversized_tests.rs:101:5:
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail ...
+thread 'anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail' (38966560) panicked at src/anka64/os/compiler_retry/publication/oversized_tests.rs:122:99:
+called `Result::unwrap()` on an `Err` value: Runtime(Heap(Capacity(GlobalBytes)))
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only ...
+thread 'anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only' (38966561) panicked at src/anka64/os/compiler_retry/capture/tests.rs:128:61:
+called `Result::unwrap()` on an `Err` value: Runtime(Heap(Capacity(GlobalBytes)))
+    anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage
+    anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail
+    anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only
+test result: FAILED. 2486 passed; 3 failed; 45 ignored; 0 measured; 0 filtered out; finished in 2828.53s
+    anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage
+    anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail
+    anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only
+test result: FAILED. 2486 passed; 3 failed; 45 ignored; 0 measured; 0 filtered out; finished in 2828.53s

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "phase": "TC142",
+  "status": "formal-only; not consumed by the current runtime",
+  "source_language": "current Anka protected C profile; N1570 baseline with explicit protection refinements",
+  "unicode": {
+    "version": "17.0.0",
+    "provider": "gnulib snapshot bundled with pinned nano 9.3",
+    "manifest": "docs/UNIONS_LOCALE_SOURCE_INVENTORY.json",
+    "host_fallback": false,
+    "bitmap_payload_bits": 32,
+    "simple_mapping_only": true,
+    "grapheme_layout": "separate future interface"
+  },
+  "target_abi": {
+    "wchar_t": "int (signed 64-bit, 8-byte alignment)",
+    "wint_t": "int (signed 64-bit, WEOF=-1)",
+    "char32_t": "unsigned int (64-bit carrier, Unicode scalar domain)",
+    "mbstate_t": {
+      "size_bytes": 64,
+      "alignment_bytes": 8,
+      "fields": [
+        "format:u64",
+        "scalar_prefix:u64",
+        "remaining:u64",
+        "next_byte_bounds:u64",
+        "ctype_profile_id:256bits"
+      ],
+      "all_zero": "initial",
+      "partial_format": 1,
+      "live_pointers": false
+    },
+    "wctype_t": "protected pointer to immutable private descriptor, typed null on unknown name",
+    "wctrans_t": "protected pointer to immutable private descriptor, typed null on unknown name",
+    "MB_LEN_MAX": 4,
+    "configuration_truth": "do not publish header support before implementation, layout checks and conformance",
+    "locale_t": "protected pointer to private immutable descriptor, with owner/generation and typed GLOBAL marker; no integer-to-pointer sentinel"
+  },
+  "locales": {
+    "startup": "C",
+    "names": [
+      "C",
+      "POSIX",
+      "C.UTF-8"
+    ],
+    "default_request_empty": "only explicitly supplied instance locale configuration",
+    "unknown": "return typed null, preserve all categories",
+    "categories": [
+      "LC_CTYPE",
+      "LC_COLLATE",
+      "LC_NUMERIC",
+      "LC_MONETARY",
+      "LC_TIME",
+      "LC_MESSAGES"
+    ],
+    "C.UTF-8": "Unicode LC_CTYPE, other categories retain C conventions; UTF-8 codeset; no automatic national tailoring",
+    "NLS": "gettext/catalog/codeset integration remains required; never disable nano NLS/UTF8 to claim acceptance",
+    "queries": "protected read-only owner/epoch views, caller can copy to retain strings",
+    "POSIX_handles": "newlocale/duplocale/uselocale/freelocale contracts preserve source on failure, fresh result identity, context isolation and pinned/active handle lifetime"
+  },
+  "resources": [
+    {
+      "name": "union_members",
+      "unit": "records",
+      "consumers": [
+        "both compilers",
+        "type canonicalizer",
+        "AOM validator",
+        "linker",
+        "loader"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "union_bytes",
+      "unit": "bytes",
+      "consumers": [
+        "layout",
+        "local/static/heap materialization",
+        "copy staging"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "shape_records_and_depth",
+      "unit": "records/depth",
+      "consumers": [
+        "both compilers",
+        "public type graph",
+        "protected registries"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "array_elements",
+      "unit": "elements",
+      "consumers": [
+        "both compilers",
+        "encoded type descriptors",
+        "AOM",
+        "linker",
+        "loader"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "locale_table_bytes",
+      "unit": "bytes",
+      "consumers": [
+        "table generation",
+        "loader",
+        "shared data custody"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "locale_instances_and_descriptors",
+      "unit": "slots",
+      "consumers": [
+        "instance setup",
+        "wctype/wctrans cache",
+        "cleanup"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "locale_name_and_query_bytes",
+      "unit": "bytes",
+      "consumers": [
+        "setlocale",
+        "localeconv",
+        "nl_langinfo",
+        "snapshot storage"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "live_retained_and_staging_bytes",
+      "unit": "bytes",
+      "consumers": [
+        "locale commit",
+        "in-flight snapshots",
+        "union copy",
+        "owner accounting"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "work_steps",
+      "unit": "steps",
+      "consumers": [
+        "table validation",
+        "copy",
+        "multibyte conversion",
+        "generation"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    },
+    {
+      "name": "source_output_workspace_execution",
+      "unit": "existing selected profiles",
+      "consumers": [
+        "request",
+        "producer",
+        "capture",
+        "guest linker",
+        "publication",
+        "loader",
+        "runner"
+      ],
+      "requirement": "validated selected policy, checked arithmetic, no clamping; exact profile bound to artifact/receipt"
+    }
+  ],
+  "implementation_traps": [
+    "tolower.h level3[37 << 7] has 4736 int entries, 37888 Anka bytes. Both compilers and structures.rs enforce 4095; private type consumers extract array count with (type >> 34) & 4095. This is a 12-bit representation migration as well as configurable policy, not a larger-timeout fix.",
+    "bitmap_lookup casts a whole struct to several scalar pointer types. Preserve capability bounds via typed component arrays or validated typed views; do not broaden arbitrary casts.",
+    "Union assignment copies active pointer cells with provenance, clears inactive overlapping metadata, and never uses generic memcpy as authority transport.",
+    "Generated iconv_allocation_t contains protected void pointers and mbstate_t; USE_MBSTATE_T and size checks must follow actual target layout and pointer-map validation, not host configure.",
+    "No runtime limits or header availability are changed by this formal delivery."
+  ]
+}

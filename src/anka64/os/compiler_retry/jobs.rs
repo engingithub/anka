@@ -103,6 +103,34 @@ impl Kernel {
         self.check_compiler_job(h)?;Ok(self.compiler_jobs.records[&h.reservation.incarnation()].progress())
     }
 
+    /// Read the current attempt, including after a retry. Return scalar text,
+    /// never authority or cached workspace pointers from a retired process.
+    /// The caller invokes this only at its diagnostic reporting interval.
+    #[cfg(test)]
+    pub(crate) fn compiler_job_diagnostic(&self,h:&CompilerJobHandle)->Result<String,CompilerJobError> {
+        self.check_compiler_job(h)?;
+        let job=&self.compiler_jobs.records[&h.reservation.incarnation()];
+        let Stage::Running(flow)=&job.stage else {return Ok(format!("state={:?}",job.progress()));};
+        let (stage,attempt)=flow.diagnostic_attempt();
+        let Some(attempt)=attempt else {return Ok(format!("state={stage}"));};
+        let work=attempt.budget.as_ref().map(OutputRetryBudget::spent_work);
+        let mut text=format!("state={stage} process={:?} reserved_work={work:?}",attempt.owner.process);
+        if let Some(pointer)=attempt.diagnostic_workspace {
+            // Current ABI-2 workspace header: cursor, length, error and output
+            // cursor. Heap ownership, permission and lifetime checks still apply.
+            let mut bytes=[0u8;80];
+            match self.fabric.read_heap_bytes(attempt.owner,attempt.agent,pointer,&mut bytes) {
+                Ok(())=>{
+                    let word=|i:usize|u64::from_le_bytes(bytes[i*8..i*8+8].try_into().unwrap());
+                    text.push_str(&format!(" source_cursor={} source_length={} compiler_error={} output_cursor={}",
+                        word(0),word(1),word(3),word(9)));
+                },
+                Err(e)=>text.push_str(&format!(" workspace_unavailable={e:?}")),
+            }
+        } else {text.push_str(" workspace_unavailable=not-loaded");}
+        Ok(text)
+    }
+
     /// Read-only planning information. The non-Clone retry budget stays private
     /// to the job; callers cannot reset work, exchange sources, or replay it.
     pub(crate) fn compiler_job_retry_plan(&self,h:&CompilerJobHandle)

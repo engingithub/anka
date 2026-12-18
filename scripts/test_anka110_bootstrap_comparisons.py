@@ -23,6 +23,11 @@ ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = (ROOT / 'src/anka64/guest_compiler/canonical_source.rs').read_text()
 CONSTANTS = dict(re.findall(r'const (\w+): i64\s*=\s*([^;]+);',
                            (ROOT / 'src/anka64/guest_compiler.rs').read_text()))
+RUN_POLICY = Path(os.environ.get('ANKA_COMPILER_RUN_CONFIG', ROOT/'config/compiler-run.conf'))
+SOURCE_CAPACITY = int(dict(line.split('=', 1) for line in RUN_POLICY.read_text().splitlines()
+                           if line and not line.startswith('#'))['bootstrap_source_bytes'])
+if SOURCE_CAPACITY <= 8:
+    raise ValueError('bootstrap_source_bytes must include a payload and its 8-byte envelope')
 
 
 def constant(expression):
@@ -117,7 +122,7 @@ class BootstrapComparisons(unittest.TestCase):
 #include <assert.h>
 typedef int64_t word;
 static word memory[262144];
-static unsigned char input[65536];
+static unsigned char input[TC_SOURCE_CAPACITY];
 #define M(a) memory[(a)/8]
 word tc_shr(word a,word b){return (word)((uint64_t)a>>(b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a<<(b&63));}
@@ -134,7 +139,7 @@ word compileprimary(void){
   nexttoken();return 0;}
  M(49176)=1;M(49184)=0;return 0;
 }
-void reset(const char *s,word n){assert(n<=65536);memset(memory,0,sizeof(memory));
+void reset(const char *s,word n){assert(n>=0 && n<=sizeof(input)-8);memset(memory,0,sizeof(memory));
  memcpy(input,s,n);M(49160)=n;M(49232)=-2048;M(68456)=262144;}
 word token(word seed){if(seed)seednexttoken();else nexttoken();return M(49184);}
 word error(void){return M(49176);}
@@ -145,7 +150,7 @@ word expression(char *out){nexttoken();compileexpr();
  word n=M(49224);memcpy(out,(char*)memory+73728,n);return n;}
 '''
         path = Path(cls.temp.name)
-        code = pre + prototypes.replace('int ', 'word ') + source + post
+        code = pre.replace('TC_SOURCE_CAPACITY', str(SOURCE_CAPACITY)) + prototypes.replace('int ', 'word ') + source + post
         # Avoid libc symbol interposition (notably the old regex advance()).
         functions = set(re.findall(r'\b(?:word|void) (\w+)\s*\(', code))
         code = re.sub(r'\b(' + '|'.join(sorted(functions)) + r')\b', r'ccb_\1', code)
@@ -240,11 +245,25 @@ word expression(char *out){nexttoken();compileexpr();
             source = (directory/name).read_text()
             self.assertEqual(self.scan(source)[1], 0, name)
             self.assertEqual(self.lib.position(), len(source.encode()))
-        stage = (directory/'ankacc2_stage3.c').read_text()
-        self.assertIn('*(rec+8)-1>count', stage)
+        # Keep the original comparison regression independent of whichever new
+        # construct happens to occur first in today's complete compiler source.
+        stage = 'int f(int rec,int count){return *(rec+8)-1>count;}'
         self.assertNotEqual(self.scan(stage, seed=True)[1], 0)
         pos = self.lib.position()
         self.assertIn('*(rec+8)-1>count', stage[pos-20:pos+20])
+
+    def test_tc142_shared_initializer_exposes_the_preceding_seed_edge(self):
+        # Rust bootstrap_table_source prepends this exact byte slice to CC_B.
+        # The old seed fails on its division token, while the extended language
+        # admits it. The actual active AST seed is exercised by the Rust test.
+        source=(ROOT/'userspace/system/compiler/ankacc2_stage3.c').read_text()
+        source=source[source.index('int btinit(){'):]
+        source=source[:source.index('int qsglimit(')]
+        check_seed_literals(source)
+        self.assertNotEqual(self.scan(source,seed=True)[1],0)
+        self.assertEqual(self.lib.position(),source.index('/'))
+        self.assertEqual(self.scan(source)[1],0)
+        self.assertEqual(self.lib.position(),len(source))
 
     def test_extended_compiler_fragments_still_scan_with_frozen_seed(self):
         for source in (extended_lexer(), fragments('extended_compilerel')[0],fragments('extended_compilemult')[0]):

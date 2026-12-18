@@ -275,6 +275,17 @@ impl DevelopmentArtifactLoader {
         )
     }
 
+    /// Same ingress checks as file import for a host-owned bytecode buffer.
+    #[cfg(feature = "qemu-kernel")]
+    pub fn import_bytecode_buffer(
+        &mut self, authority: &DeveloperIngressAuthority, fabric: &mut Fabric,
+        placement: &mut PhysicalPlacementManager, name: &str, bytes: &[u8],
+    ) -> Result<ArtifactKey, DevelopmentShellError> {
+        self.preflight_ingress(Some(authority), name)?;
+        self.import_artifact_bytes(fabric, placement, name, bytes,
+            DevelopmentArtifactKind::Bytecode, bytes.len() as u64, 0, None)
+    }
+
     /// Compile one host C source file through the real self-hosted CC_B and
     /// register the resulting sealed executable artifact.
     ///

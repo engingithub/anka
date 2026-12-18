@@ -1,0 +1,27 @@
+import "anka110_structures_values_core.kleis"
+// This is protected shadow state, not a trusted interpretation of a guest tag.
+// Arrays/nested aggregates apply these leaf laws at arbitrary validated indices.
+define ux_read(v : SGValue,kind : SGKind,active : BitVec64,requested : BitVec64,
+    index : BitVec64,prefix : BitVec64,visible : Bool,common_layout : Bool,
+    live : Bool,read : Bool) = live ∧ read ∧ sg_fits(kind,v) ∧
+    (active=requested ∨ (visible ∧ common_layout ∧ bvult(index,prefix)))
+// An ordinary byte write invalidates EVERY overlapping protected cell, including
+// inactive alternative cells. Nonoverlapping leaves preserve their exact value.
+define ux_byte_write(v : SGValue,overlap : Bool) = if overlap then SGUnset else v
+// Switching alternatives invalidates old alternative-only leaves. Common fields
+// survive only through a validated typed write/copy, never an inferred C tag.
+define ux_switch_leaf(old : SGValue,fresh : SGValue,in_new : Bool,typed : Bool) =
+    if in_new ∧ typed then fresh else SGUnset
+// Plain integer punning is allowed only over initialized, plain, nonpadding
+// bytes, with a valid TC137 target representation. It cannot decode pointer cells.
+define ux_plain_pun(v : SGValue,initialized : Bool,padding_free : Bool,
+    span : Bool,representation : Bool) = initialized ∧ padding_free ∧ span ∧ representation ∧
+    match v { SGScalar(b) => cf_yes() | SGNull => cf_no() |
+        SGPointer(p,f) => cf_no() | SGUnset => cf_no() }
+// Captured pointer values keep their pointee provenance after a union overwrite.
+// A pointer TO a union member instead rechecks backing lifetime and active view.
+define ux_pointee(v : SGValue,id : BitVec(256),gen : BitVec64,extent : BitVec64,
+    current : Bool,authentic : Bool) = match v {
+    SGPointer(p,f) => cp_live(p,id,gen,extent,cf_u(1),cf_u(1),current,authentic) |
+    SGScalar(b) => cf_no() | SGNull => cf_no() | SGUnset => cf_no()
+}

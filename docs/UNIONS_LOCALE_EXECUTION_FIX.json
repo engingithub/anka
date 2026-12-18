@@ -1,0 +1,324 @@
+{
+  "task": "TC142 execution correction",
+  "date": "2026-12-17",
+  "source_archive": "Archive(20261218-042921).zip",
+  "source_archive_sha256": "60a3262ec41395d9bcbf2d02766e7fbcc6bf779781260b887c45dbef20b73f8d",
+  "laptop_input_log_sha256": "490e1fc53b9f7fd1b131a4096971b05fcdcaecacd411feee72499af65b06d664",
+  "laptop_previous_revision": {
+    "rust_build_passed": true,
+    "active_seed_bootstrap_passed": true,
+    "focused_first_eight_passed": true,
+    "fixture_cases": 32,
+    "failed_cases": [
+      "stage3/invalid_bool",
+      "stage3/saved_pointee",
+      "stage3/common_prefix",
+      "abi2/invalid_bool",
+      "abi2/saved_pointee",
+      "abi2/common_prefix"
+    ],
+    "fixture_seconds": 53.69
+  },
+  "current_revision": {
+    "native_passed": true,
+    "native_tests": 216,
+    "native_fixtures": 46,
+    "checks": [
+      {
+        "name": "native-test_anka110_bootstrap_comparisons",
+        "passed": true,
+        "exit": 0,
+        "tests": 7,
+        "sha256": "32695aaf278cf34dfe9a9dc023d721a86b9eab320eeec86ad6ba291f7cb59306"
+      },
+      {
+        "name": "native-test_anka110_bootstrap_tables",
+        "passed": true,
+        "exit": 0,
+        "tests": 10,
+        "sha256": "f2a26d524911edbdea253c1a5dbf81a383be7a1a9adf9237706375fdaba54fab"
+      },
+      {
+        "name": "native-test_anka110_bootstrap_source",
+        "passed": true,
+        "exit": 0,
+        "tests": 6,
+        "sha256": "559164a026678a572894f9b8178aba3f961bb481514d4f87c3e6a404a0368697"
+      },
+      {
+        "name": "native-test_anka110_unions_locale",
+        "passed": true,
+        "exit": 0,
+        "tests": 9,
+        "sha256": "2b3bf5bf3bebda381ae1d0ed3fecdea1b858026c923fa517633e233234c35f79"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_compiler",
+        "passed": true,
+        "exit": 0,
+        "tests": 17,
+        "sha256": "7b034b1a838f3fcb1d2b670a16cd3e651e3141e3cf1abfc22adf43c745bb7c0f"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_library",
+        "passed": true,
+        "exit": 0,
+        "tests": 6,
+        "sha256": "08fb080b18421a2a5e72299695c800287764e782410701005a9da608663eed0e"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_runtime",
+        "passed": true,
+        "exit": 0,
+        "tests": 4,
+        "sha256": "048ccb18217210362a0ba2faedd8927f2d1d113b720621bf62a36a6f178a5a30"
+      },
+      {
+        "name": "native-test_anka110_static_storage",
+        "passed": true,
+        "exit": 0,
+        "tests": 11,
+        "sha256": "796ae82954231cdfb0e45d916bb4d86e9a4eecc95d9f57fa1133b4cac014bb31"
+      },
+      {
+        "name": "native-test_anka110_structures_compiler",
+        "passed": true,
+        "exit": 0,
+        "tests": 11,
+        "sha256": "b8013d64cc88c55519c70896733359798aa5c9cbc2eeebb5b973453eb7f485f9"
+      },
+      {
+        "name": "native-test_anka110_compiler_foundations",
+        "passed": true,
+        "exit": 0,
+        "tests": 89,
+        "sha256": "cfaa7f22d02d87b52f067d8550cce5c8fd253238841d8db69240ea33bac02d4e"
+      },
+      {
+        "name": "native-test_anka110_target_configuration",
+        "passed": true,
+        "exit": 0,
+        "tests": 8,
+        "sha256": "40e21558660ce44a00b30766289430910537d037dada95cdbe6772eff10b61e7"
+      },
+      {
+        "name": "native-test_anka110_target_headers_runtime",
+        "passed": true,
+        "exit": 0,
+        "tests": 19,
+        "sha256": "7adc278e5a37fb19335d96aa66da0edfe57072b2716839ca49eff0aeb8e2342d"
+      },
+      {
+        "name": "native-test_anka110_nano_target",
+        "passed": true,
+        "exit": 0,
+        "tests": 6,
+        "sha256": "2b1950054368bb793bbbb5fcea3ab956e83dc6b80eb829c0352076139525d5ef"
+      },
+      {
+        "name": "native-test_anka110_regex_audit",
+        "passed": true,
+        "exit": 0,
+        "tests": 13,
+        "sha256": "a7559a0ab6b9f008e65a3fa91bda0d4bdcd6ca5825ee968862914485a52d2380"
+      },
+      {
+        "name": "fixture-check",
+        "passed": true,
+        "exit": 0,
+        "tests": 0,
+        "sha256": "9338268277d8748593f8712466c001e0613e283107a7e0b1b573385be2338c59"
+      },
+      {
+        "name": "compiler-preflight",
+        "passed": true,
+        "exit": 0,
+        "tests": 0,
+        "sha256": "dca95ce7763110b28301aae7b7cd20c2ba4e6e8dbda0dfe049ab6dc2428b022b"
+      }
+    ],
+    "tc140_execution_fixtures_unchanged": true,
+    "rust_build_run_here": false,
+    "rust_execution_run_here": false,
+    "guest_fixed_point_accepted": false,
+    "full_regression_accepted": false,
+    "changed_code_sha256": {
+      "scripts/anka_unions_locale_runtime.py": "b4a5236e99e15aab30a2ed78f5ba4235cd80e5a8978dc3806da7ee47acd8b0c9",
+      "scripts/generate-anka110-unions-locale-execution.py": "5be82a70ad438266a4dbbcde814ed388e69a62a464d3883db190304a2e882fb9",
+      "scripts/test_anka110_unions_locale_compiler.py": "fb1ddd385afaded6a2cf4fe66505b276dc7ea594009d9d5a1fd317711aa827c5",
+      "scripts/test_anka110_unions_locale_runtime.py": "61d346e63373d06ae1d7b46b105174a29df51bb9fa9d8437eb0293ccb707f3b6",
+      "src/anka64/compiler_adapter/protected_modules/tests/unions_locale_execution_tests.rs": "7d8c312ed5168454abddf3a8a967cd977e7fe78e3cc2369e81da9599d1e85bb1",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-adjacent_plain_leaves.aom": "66076de4d2de335b663c27ba95b88ebb9a3bfcb451a2dad38971f30b83ab9759",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-array_initializer.aom": "905fc8eb1a127f083eb6d701d88aba8c10e32a3186d88991813502b3a1a8d77a",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-common_prefix.aom": "cf6420e8d5c75b986debf605f3de585f9e23cc820b800e58d0757dd7fc3cf74b",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-complete.aom": "a80a44760910e074b502311268123067b35a32f5ece14f8801abac51714e23f3",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-inactive_pointer.aom": "7f9d6f8e3187c7146f90976542f41a1dc004d104558a31f26bb1a29d9aca0562",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-invalid_bool.aom": "dc6342a417195e9c33266c26936908d8b392f93f8035349df2523e3a331dd77e",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-nested_initializer.aom": "30de4f9e3b50a2e7dc0866001ba765d150ab2f9f358e582600f41d56359ac5e6",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-outside_common_prefix.aom": "dbda470ef6fedb4201fda1713c96a47a6cf4be3f78fb2d1e55036dea6895228b",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-record_initializer.aom": "bffb7577db5a0f1dda1188df3503118d2024e98ceff3f1ab079134b95182234b",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-saved_member_alias.aom": "3a9d42409ba7cb72f0971a36dcb5898fb46aa3394f9c9da71f6af2f8fb824cb7",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-saved_pointee.aom": "dd008cd1d1cf70bbb6a357b7193e7cbb69e210a30c568ea9c903366b3491b258",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-scalar_cannot_forge.aom": "a1e3c2cec27c58245cee95c5ba02b05f79cd08cb75828db84b2818fa8aff80b7",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-union_assignment.aom": "dfa15a5f811841a7be12ff5255f5b1f5af2dcf8b850f70ca0d220c4ba84c667f",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-valid_bool_one.aom": "d830009f2ee93850a7c6d630bf861d6fcaa166d7386bd7216ce61cb3d24feeb2",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/abi2-valid_bool_zero.aom": "5bf38486045c05079947b1b5fef8d1be017b93cc3ca9e24ff7ac49a741738681",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/manifest.json": "7deba67b5237ffac14774fd4bef0ce6f3721d2a535e5d01b9625d9fb6e17d608",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/mod.rs": "dd067c45a3a466f6954f97376f29beb3bc7c88a567b1cacd8e6ba6a1ae9ef452",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-adjacent_plain_leaves.aom": "66076de4d2de335b663c27ba95b88ebb9a3bfcb451a2dad38971f30b83ab9759",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-array_initializer.aom": "905fc8eb1a127f083eb6d701d88aba8c10e32a3186d88991813502b3a1a8d77a",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-common_prefix.aom": "cf6420e8d5c75b986debf605f3de585f9e23cc820b800e58d0757dd7fc3cf74b",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-complete.aom": "a80a44760910e074b502311268123067b35a32f5ece14f8801abac51714e23f3",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-inactive_pointer.aom": "7f9d6f8e3187c7146f90976542f41a1dc004d104558a31f26bb1a29d9aca0562",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-invalid_bool.aom": "dc6342a417195e9c33266c26936908d8b392f93f8035349df2523e3a331dd77e",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-nested_initializer.aom": "30de4f9e3b50a2e7dc0866001ba765d150ab2f9f358e582600f41d56359ac5e6",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-outside_common_prefix.aom": "dbda470ef6fedb4201fda1713c96a47a6cf4be3f78fb2d1e55036dea6895228b",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-record_initializer.aom": "bffb7577db5a0f1dda1188df3503118d2024e98ceff3f1ab079134b95182234b",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-saved_member_alias.aom": "3a9d42409ba7cb72f0971a36dcb5898fb46aa3394f9c9da71f6af2f8fb824cb7",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-saved_pointee.aom": "dd008cd1d1cf70bbb6a357b7193e7cbb69e210a30c568ea9c903366b3491b258",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-scalar_cannot_forge.aom": "a1e3c2cec27c58245cee95c5ba02b05f79cd08cb75828db84b2818fa8aff80b7",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-union_assignment.aom": "dfa15a5f811841a7be12ff5255f5b1f5af2dcf8b850f70ca0d220c4ba84c667f",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-valid_bool_one.aom": "d830009f2ee93850a7c6d630bf861d6fcaa166d7386bd7216ce61cb3d24feeb2",
+      "src/anka64/userspace_rebuild/unions_locale_fixtures/stage3-valid_bool_zero.aom": "5bf38486045c05079947b1b5fef8d1be017b93cc3ca9e24ff7ac49a741738681",
+      "userspace/system/compiler/ankacc2_abi2.c": "b0ca9fd7d1ae5fdd86ed08c6747c2d04910b848786258218986524b02715ed72",
+      "userspace/system/compiler/ankacc2_stage3.c": "35dd6a63163218db99736cf4f3a47048b53d5383b566d277ffd844805f6becbb"
+    },
+    "isa_operand_regression": {
+      "original_invalid_bool_base_register": 12,
+      "corrected_illegal_pointer_bases": [],
+      "profiles": [
+        "stage3",
+        "abi2"
+      ]
+    }
+  },
+  "resource_preflight": {
+    "task": "TC140",
+    "evidence": "native diagnostics; no Rust/guest execution",
+    "compiler_policy": {
+      "version": 4,
+      "quantum": 100000,
+      "compile_dispatches": 4000000000,
+      "link_dispatches": 4000000000,
+      "bootstrap_source_bytes": 262144,
+      "producer_source_bytes": 262144,
+      "application_source_bytes": 1048576,
+      "service_source_bytes": 4194304,
+      "bootstrap_output_bytes": 2097152,
+      "producer_output_bytes": 4194304,
+      "application_output_bytes": 1048576,
+      "bootstrap_functions": 256,
+      "bootstrap_fixups": 4096,
+      "control_depth": 256,
+      "expression_depth": 256,
+      "case_labels": 8192,
+      "control_fixups": 32768,
+      "control_work": 10000000,
+      "bootstrap_table_bytes": 1048576,
+      "bootstrap_aliases": 256,
+      "bootstrap_locals": 2048,
+      "bootstrap_enums": 1024,
+      "workspace_bytes": 1048576,
+      "service_jobs": 2,
+      "service_retries": 8,
+      "service_cleanup_rounds": 65536,
+      "service_provenance_objects": 256
+    },
+    "structure_policy": {
+      "version": 1,
+      "object_bytes": 1048576,
+      "frame_bytes": 131056,
+      "array_elements": 65536,
+      "shape_records": 2048,
+      "nesting": 64,
+      "tracked_objects": 4096,
+      "tracked_bytes": 16777216,
+      "scratch_bytes": 4194304,
+      "compiler_stack_bytes": 1048576,
+      "call_depth": 128,
+      "application_live_locals": 4096,
+      "compiler_live_locals": 16384
+    },
+    "linker_memory_policy": {
+      "application": {
+        "ram_bytes": 16777216,
+        "virtual_bytes": 8388608,
+        "placement_base": 65536,
+        "placement_bytes": 7340032,
+        "stack_bytes": 16384
+      },
+      "producer": {
+        "ram_bytes": 33554432,
+        "virtual_bytes": 33554432,
+        "placement_base": 65536,
+        "placement_bytes": 25165824,
+        "stack_bytes": 16384
+      }
+    },
+    "artifacts": {
+      "ankacc2_stage3.c": {
+        "source_bytes": 106433,
+        "sha256": "35dd6a63163218db99736cf4f3a47048b53d5383b566d277ffd844805f6becbb",
+        "bootstrap_code_bytes": 566184
+      },
+      "ankacc2_abi2.c": {
+        "source_bytes": 163076,
+        "sha256": "b0ca9fd7d1ae5fdd86ed08c6747c2d04910b848786258218986524b02715ed72"
+      },
+      "ankapp.c": {
+        "source_bytes": 59469,
+        "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+        "bootstrap_code_bytes": 214360
+      },
+      "ankald.c": {
+        "source_bytes": 31469,
+        "sha256": "f2bca86fbd616c281bd4faf1e524e50f4113ff7db010de7905cffb2441a05044",
+        "bootstrap_code_bytes": 171032
+      },
+      "abi2_protected": {
+        "aom_bytes": 2061664,
+        "code_bytes": 1276824,
+        "image_bytes": 1899512,
+        "entry": 0,
+        "functions": 225,
+        "maximum_function_locals": 1382,
+        "compiler_admission_end": 4063232,
+        "service_input_pool_start": 4194304,
+        "service_tools_backing_estimate": 1126400,
+        "linker_transport": {
+          "control_bytes": 168,
+          "scratch_bytes": 6184992,
+          "placed_bytes": 8429568,
+          "publication_bytes": 0,
+          "placement_peak_bytes": 8429568,
+          "virtual_end": 8581120,
+          "placement_headroom": 16736256,
+          "kernel_physical_end": 25251840
+        },
+        "linker_at_selected_artifact_ceilings": {
+          "control_bytes": 168,
+          "scratch_bytes": 12582912,
+          "placed_bytes": 18878464,
+          "publication_bytes": 0,
+          "placement_peak_bytes": 18878464,
+          "virtual_end": 19030016,
+          "placement_headroom": 6287360,
+          "kernel_physical_end": 25251840
+        }
+      }
+    },
+    "sha256": {
+      "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+      "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+      "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+      "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309",
+      "scripts/preflight-anka110-static-storage.py": "113737b844ad33792d029ea5cfd5ac23246a7dc81bedf7907dbc0e0c6832148e",
+      "src/anka64/os/compiler_retry/admission.rs": "a92ac21c4d89a4b302371a92d98e4db82be54c08da7cc8398696149ea73ff8ff",
+      "scripts/anka_linker_memory.py": "5dd8966f0062f02621f4a81a9d490764836f2aa958c186533dbe710ce21b95d7",
+      "src/anka64/os/compiler_retry/service.rs": "3ac289da9582b605bcdd1c8bca5733654d8e10bc0f2bde04b9c05c1a6bd9a995",
+      "src/anka64/ankald.rs": "0a50c265aae576a6e1505165a649383e1c5830b7863459c8e46f55c9fdd34cb1",
+      "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+      "src/anka64/ankald/storage.rs": "e808e174c65b396c383448b29e7a595aef68aeb1f5e12906a274702ccf6d4698"
+    }
+  }
+}

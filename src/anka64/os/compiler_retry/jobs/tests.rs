@@ -91,6 +91,39 @@ fn c5_job_retry_keeps_pin_source_and_exact_budget_until_resume() {
     assert!(k.resume_compiler_job(&h,fresh,plan,Some(&auth)).is_err());
     k.cancel_compiler_job(&h).unwrap();quiet(&mut k);
 }
+
+#[test]
+fn tc142_job_diagnostics_follow_current_attempt_without_advancing_work() {
+    let mut k=machine();let(a,i,program)=capacity(&mut k);let code=i.compiler;
+    let owner=a.owner;let agent=a.agent;let workspace=a.diagnostic_workspace.unwrap();
+    let auth=RebuildPublicationAuthority::provision();
+    let h=k.begin_compiler_job(a,i,&AOM_MAGIC,Some(&auth)).unwrap();
+    let mut header=[0u8;80];
+    for (index,value) in [(0,7u64),(1,8),(9,112)] {
+        header[index*8..index*8+8].copy_from_slice(&value.to_le_bytes());
+    }
+    k.fabric.write_heap_bytes(owner,agent,workspace,&header).unwrap();
+    let pc=k.processes[owner.process.slot].core.pc;
+    let first=k.compiler_job_diagnostic(&h).unwrap();
+    assert!(first.contains("state=executing"),"{first}");
+    assert!(first.contains("source_cursor=7 source_length=8 compiler_error=0 output_cursor=112"),"{first}");
+    assert_eq!(k.compiler_job_diagnostic(&h).unwrap(),first,"diagnostics must not reserve work");
+    assert_eq!(k.processes[owner.process.slot].core.pc,pc);
+    assert!(machine().compiler_job_diagnostic(&h).is_err(),"foreign job must not be read");
+    assert_eq!(wait(&mut k,&h,&auth),CompilerJobProgress::NeedsProcess);
+    assert_eq!(k.compiler_job_diagnostic(&h).unwrap(),"state=NeedsProcess");
+    assert!(k.fabric.read_heap_bytes(owner,agent,workspace,&mut header).is_err());
+    let (words,directory)=k.compiler_job_retry_plan(&h).unwrap();
+    let bytes:Vec<u8>=words.into_iter().chain(directory.unwrap()).flat_map(u64::to_le_bytes).collect();
+    let plan=sealed(&mut k,&bytes);let fresh=resumed_process(&mut k,code,program);
+    k.resume_compiler_job(&h,fresh,plan,Some(&auth)).unwrap();
+    let next=k.compiler_job_diagnostic(&h).unwrap();
+    assert!(next.contains(&format!("process={fresh:?}")),"{next}");
+    assert!(next.contains("source_cursor=0 source_length=0"),"new workspace must be read: {next}");
+    assert!(!next.contains("workspace_unavailable"),"{next}");
+    k.cancel_compiler_job(&h).unwrap();quiet(&mut k);
+    assert!(k.compiler_job_diagnostic(&h).is_err(),"disposed handle must not be read");
+}
 #[test]
 fn c5_job_changed_provenance_cannot_cross_retry_gap() {
     let mut k=machine();let(a,i,program)=capacity(&mut k);let code=i.compiler;let source=i.source;

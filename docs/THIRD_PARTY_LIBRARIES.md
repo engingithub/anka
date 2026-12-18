@@ -1,5 +1,8 @@
 # Third-party libraries and Anka ports
 
+**TC142 implementation, 2026-12-17:** TC142 records GNU Unicode table port revision 1, sourced from the pinned nano 9.3 archive. The original table geometry remains 32 bits per bitmap word; the generated port uses typed component accesses with Anka 64-bit integers. All 16 port units compile in both native AnkaCC profiles; complete package and guest-build acceptance are separate.
+[Scope, evidence and commands](UNIONS_LOCALE_RUNTIME.md).
+
 **TH141 generation implementation, 2026-12-16:** [target configuration](TARGET_HEADERS_RUNTIME.md)
 now renders reviewed Anka facts with exact dependency/port/provider identities,
 required-slot checks and explicit diagnostic mode. Unknown upstream template

@@ -4,13 +4,16 @@ use super::pointer_frames::{FrameError, FrameManifest};
 use super::aom::AOM_SYMBOL_DATA;
 
 #[derive(Debug,Clone,PartialEq,Eq)]
+pub(crate) struct StaticUnionGuard {pub offset:u64,pub member:usize,pub descriptor:Vec<u8>}
+#[derive(Debug,Clone,PartialEq,Eq)]
 pub(crate) struct StaticRelocation {
-    pub cell:u64, pub target:u64, pub position:u64, pub base:u64, pub length:u64,
+    pub cell:u64, pub target:u64, pub position:u64, pub base:u64, pub length:u64, pub guards:Vec<StaticUnionGuard>,
 }
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub(crate) struct StaticObject {
     pub symbol:u64, pub alignment:u64, pub writable:bool, pub bytes:Vec<u8>,
     pub pointer_cells:Vec<u64>, pub relocations:Vec<StaticRelocation>,
+    pub union_recipe:Vec<u8>,
 }
 #[derive(Debug,Clone,PartialEq,Eq)]
 pub(crate) struct StaticSite { pub site:u64, pub target:u64 }
@@ -35,7 +38,7 @@ impl StaticManifest {
         if word(bytes,&mut at)?!=1345400887 {return Err(FrameError::Manifest);}
         let version=word(bytes,&mut at)?;
         if matches!(version,2|3){return Ok(0);}
-        if version!=4{return Err(FrameError::Manifest);}
+        if version!=5{return Err(FrameError::Manifest);}
         word(bytes,&mut at)?;let frames=word(bytes,&mut at)?;
         if frames>bytes.len() as u64/32{return Err(FrameError::Geometry);}
         for _ in 0..frames {skip(&mut at,3,8,bytes.len())?;let n=word(bytes,&mut at)?;skip(&mut at,n,32,bytes.len())?;}
@@ -50,9 +53,12 @@ impl StaticManifest {
             if n==0 || n>limits.object_bytes as u64{return Err(FrameError::Capacity);}
             total=total.checked_add(n.checked_add(15).ok_or(FrameError::Geometry)?&!15).ok_or(FrameError::Geometry)?;
             if total>limits.tracked_bytes as u64{return Err(FrameError::Capacity);}
-            skip(&mut at,2,8,bytes.len())?;let cells=word(bytes,&mut at)?;let rels=word(bytes,&mut at)?;
+            skip(&mut at,2,8,bytes.len())?;let cells=word(bytes,&mut at)?;let rels=word(bytes,&mut at)?;let recipe=word(bytes,&mut at)?;
             skip(&mut at,n.checked_add(7).ok_or(FrameError::Geometry)?&!7,1,bytes.len())?;
-            skip(&mut at,cells,8,bytes.len())?;skip(&mut at,rels,40,bytes.len())?;
+            skip(&mut at,cells,8,bytes.len())?;
+            if rels>bytes.len() as u64/48{return Err(FrameError::Geometry);}
+            for _ in 0..rels {skip(&mut at,5,8,bytes.len())?;let guards=word(bytes,&mut at)?;skip(&mut at,guards,1,bytes.len())?;}
+            skip(&mut at,recipe.checked_add(7).ok_or(FrameError::Geometry)?&!7,1,bytes.len())?;
         }
         skip(&mut at,sites,16,bytes.len())?;
         if at!=bytes.len(){return Err(FrameError::Geometry);}Ok(total)
@@ -64,7 +70,7 @@ impl StaticManifest {
         let mut plan=Self::default();let mut symbols=BTreeSet::new();
         for _ in 0..objects {
             let symbol=word(bytes,at)?;let length=word(bytes,at)?;let alignment=word(bytes,at)?;
-            let rights=word(bytes,at)?;let cells=word(bytes,at)?;let relocs=word(bytes,at)?;
+            let rights=word(bytes,at)?;let cells=word(bytes,at)?;let relocs=word(bytes,at)?;let recipe_bytes=word(bytes,at)?;
             if length==0 || length>i64::MAX as u64 || !alignment.is_power_of_two() || alignment>16
                 || rights>1 || !symbols.insert(symbol) || cells>length/16 || relocs>cells {
                 return Err(FrameError::Manifest);
@@ -82,12 +88,37 @@ impl StaticManifest {
             }
             let mut occupied=BTreeSet::new();let mut relocations=Vec::new();
             for _ in 0..relocs {
-                let r=StaticRelocation{cell:word(bytes,at)?,target:word(bytes,at)?,position:word(bytes,at)?,base:word(bytes,at)?,length:word(bytes,at)?};
+                let mut r=StaticRelocation{cell:word(bytes,at)?,target:word(bytes,at)?,position:word(bytes,at)?,base:word(bytes,at)?,length:word(bytes,at)?,guards:Vec::new()};
                 if r.length==0 || !offsets.contains(&r.cell) || !occupied.insert(r.cell) || r.position<r.base
                     || r.base.checked_add(r.length).is_none_or(|end|r.position>end) {return Err(FrameError::Manifest);}
+                let guard_bytes=word(bytes,at)?;
+                let guard_end=usize::try_from(guard_bytes).ok().and_then(|n|at.checked_add(n)).filter(|&n|n<=bytes.len()).ok_or(FrameError::Geometry)?;
+                let limits=super::structures::StructureLimits::from_environment().map_err(|_|FrameError::Capacity)?;
+                if guard_bytes%8!=0 || guard_bytes>limits.scratch_bytes as u64{return Err(FrameError::Capacity);}
+                while *at<guard_end {
+                    if r.guards.len()>=limits.nesting{return Err(FrameError::Capacity);}
+                    let offset=word(bytes,at)?;let member=usize::try_from(word(bytes,at)?).map_err(|_|FrameError::Geometry)?;
+                    let length=usize::try_from(word(bytes,at)?).map_err(|_|FrameError::Geometry)?;
+                    let end=at.checked_add(length).filter(|&n|n<=guard_end).ok_or(FrameError::Geometry)?;
+                    let descriptor=bytes[*at..end].to_vec();
+                    let padded=end.checked_add(7).filter(|&n|n&!7<=guard_end).ok_or(FrameError::Geometry)?&!7;
+                    if bytes[end..padded].iter().any(|&b|b!=0){return Err(FrameError::Manifest);}
+                    super::fabric::UnionSchema::decode(&descriptor,limits).map_err(|_|FrameError::Manifest)?;
+                    r.guards.push(StaticUnionGuard{offset,member,descriptor});*at=padded;
+                }
                 relocations.push(r);
             }
-            plan.objects.push(StaticObject{symbol,alignment,writable:rights==1,bytes:template,pointer_cells,relocations});
+            let end=usize::try_from(recipe_bytes).ok().and_then(|n|at.checked_add(n)).ok_or(FrameError::Geometry)?;
+            let union_recipe=bytes.get(*at..end).ok_or(FrameError::Geometry)?.to_vec();
+            let padded=end.checked_add(7).ok_or(FrameError::Geometry)?&!7;
+            if bytes.get(end..padded).ok_or(FrameError::Geometry)?.iter().any(|b|*b!=0){return Err(FrameError::Manifest);}
+            *at=padded;
+            if !union_recipe.is_empty() {
+                let limits=super::structures::StructureLimits::from_environment().map_err(|_|FrameError::Capacity)?;
+                let schema=super::fabric::UnionSchema::decode(&union_recipe,limits).map_err(|_|FrameError::Manifest)?;
+                if schema.size!=length as usize || schema.initial_pointer_cells().map_err(|_|FrameError::Manifest)?!=pointer_cells.iter().copied().collect::<BTreeSet<_>>() {return Err(FrameError::Manifest);}
+            }
+            plan.objects.push(StaticObject{symbol,alignment,writable:rights==1,bytes:template,pointer_cells,relocations,union_recipe});
         }
         for _ in 0..references {
             let r=StaticSite{site:word(bytes,at)?,target:word(bytes,at)?};
@@ -114,7 +145,10 @@ impl StaticManifest {
         for o in &self.objects {
             let s=data(o.symbol).ok_or(FrameError::Manifest)?;
             if s.is_import() || s.value!=o.symbol || s.size!=o.bytes.len() as u64 {return Err(FrameError::Manifest);}
-            let (size,alignment,writable,cells)=types.static_shape(o.symbol as usize,&mut work).map_err(|_|FrameError::Manifest)?;
+            let selections=if o.union_recipe.is_empty(){Vec::new()}else{
+                super::fabric::UnionSchema::decode(&o.union_recipe,super::structures::StructureLimits::from_environment().map_err(|_|FrameError::Capacity)?)
+                    .and_then(|s|s.initial_selections()).map_err(|_|FrameError::Manifest)?};
+            let (size,alignment,writable,cells)=types.static_shape_selected(o.symbol as usize,&mut work,&selections).map_err(|_|FrameError::Manifest)?;
             let mut actual=o.pointer_cells.clone();actual.sort_unstable();
             if size!=s.size || alignment!=o.alignment || writable!=o.writable || cells!=actual {return Err(FrameError::Manifest);}
             for r in &o.relocations {data(r.target).ok_or(FrameError::Manifest)?;}
@@ -128,6 +162,11 @@ impl StaticManifest {
             for r in &o.relocations {
                 let target=self.objects.get(r.target as usize).ok_or(FrameError::Manifest)?;
                 if r.base.checked_add(r.length).is_none_or(|n|n>target.bytes.len() as u64) {return Err(FrameError::Manifest);}
+                if !r.guards.is_empty() {
+                    let limits=super::structures::StructureLimits::from_environment().map_err(|_|FrameError::Capacity)?;
+                    let schema=super::fabric::UnionSchema::decode(&target.union_recipe,limits).map_err(|_|FrameError::Manifest)?;
+                    schema.validate_static_alias(&r.guards,r.base,r.length,limits).map_err(|_|FrameError::Manifest)?;
+                }
             }
         }
         for r in &self.sites {self.objects.get(r.target as usize).ok_or(FrameError::Manifest)?;}

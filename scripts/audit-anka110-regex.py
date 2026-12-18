@@ -18,7 +18,7 @@ import time
 
 from anka_regex_audit import (ROOT, Compilers, acquire, diagnostic_config, dump,
                              limits, make_bundle, read_archive, sha, uncomment,
-                             selected_policy)
+                             selected_policy, selected_port_sources)
 
 
 def source_site(data, offset):
@@ -52,7 +52,7 @@ def worker(job):
                 rows.append(row)
         else:
             recipe = job['recipe']
-            files = read_archive(job['archive_path'], job['pin'], selected)
+            files = selected_port_sources(read_archive(job['archive_path'], job['pin'], selected),recipe,job['pin'])
             if recipe.get('generated_headers'):
                 from anka_dependency_headers import generate_dependency_headers,package_members
                 generated,dependency_generation=generate_dependency_headers(job['dependency_archives'])
@@ -197,7 +197,7 @@ def main():
     inputs += sorted((ROOT/'userspace/system/compiler').glob('*.c'))
     inputs += sorted((ROOT/'userspace/include').rglob('*.h'))
     inputs += sorted((ROOT/'config').rglob('*'))
-    inputs += sorted((ROOT/'userspace/lib').glob('*.c'))
+    inputs += sorted((ROOT/'userspace/lib').rglob('*.c'))
     policy_files=[Path(os.environ.get(env,ROOT/'config'/name)) for env,name in
         [('ANKA_COMPILER_RUN_CONFIG','compiler-run.conf'),('ANKA_STRUCTURES_CONFIG','structures.conf'),
          ('ANKA_PREPROCESSING_CONFIG','preprocessing.conf')]]

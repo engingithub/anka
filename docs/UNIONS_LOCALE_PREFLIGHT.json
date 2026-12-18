@@ -1,0 +1,130 @@
+{
+  "task": "TC142",
+  "evidence": "native diagnostics; no Rust/guest execution",
+  "compiler_policy": {
+    "version": 4,
+    "quantum": 100000,
+    "compile_dispatches": 4000000000,
+    "link_dispatches": 4000000000,
+    "bootstrap_source_bytes": 262144,
+    "producer_source_bytes": 262144,
+    "application_source_bytes": 1048576,
+    "service_source_bytes": 4194304,
+    "bootstrap_output_bytes": 2097152,
+    "producer_output_bytes": 4194304,
+    "application_output_bytes": 1048576,
+    "bootstrap_functions": 256,
+    "bootstrap_fixups": 4096,
+    "control_depth": 256,
+    "expression_depth": 256,
+    "case_labels": 8192,
+    "control_fixups": 32768,
+    "control_work": 10000000,
+    "bootstrap_table_bytes": 1048576,
+    "bootstrap_aliases": 256,
+    "bootstrap_locals": 2048,
+    "bootstrap_enums": 1024,
+    "workspace_bytes": 1048576,
+    "service_jobs": 2,
+    "service_retries": 8,
+    "service_cleanup_rounds": 65536,
+    "service_provenance_objects": 256
+  },
+  "structure_policy": {
+    "version": 1,
+    "object_bytes": 1048576,
+    "frame_bytes": 131056,
+    "array_elements": 65536,
+    "shape_records": 2048,
+    "nesting": 64,
+    "tracked_objects": 4096,
+    "tracked_bytes": 16777216,
+    "scratch_bytes": 4194304,
+    "compiler_stack_bytes": 1048576,
+    "call_depth": 128,
+    "application_live_locals": 4096,
+    "compiler_live_locals": 16384
+  },
+  "linker_memory_policy": {
+    "application": {
+      "ram_bytes": 16777216,
+      "virtual_bytes": 8388608,
+      "placement_base": 65536,
+      "placement_bytes": 7340032,
+      "stack_bytes": 16384
+    },
+    "producer": {
+      "ram_bytes": 33554432,
+      "virtual_bytes": 33554432,
+      "placement_base": 65536,
+      "placement_bytes": 25165824,
+      "stack_bytes": 16384
+    }
+  },
+  "artifacts": {
+    "ankacc2_stage3.c": {
+      "source_bytes": 106259,
+      "sha256": "60de6013ff0a6788e90f1b369a65c379a89a411c0ac0b9a2f07e1ee464727364",
+      "bootstrap_code_bytes": 566088
+    },
+    "ankacc2_abi2.c": {
+      "source_bytes": 162875,
+      "sha256": "1d321fece838d6a4216cf857579e4b19fb4c3ee3020759aede0adc9b380427c5"
+    },
+    "ankapp.c": {
+      "source_bytes": 59469,
+      "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+      "bootstrap_code_bytes": 214360
+    },
+    "ankald.c": {
+      "source_bytes": 31469,
+      "sha256": "f2bca86fbd616c281bd4faf1e524e50f4113ff7db010de7905cffb2441a05044",
+      "bootstrap_code_bytes": 171032
+    },
+    "abi2_protected": {
+      "aom_bytes": 2060568,
+      "code_bytes": 1276144,
+      "image_bytes": 1898416,
+      "entry": 0,
+      "functions": 225,
+      "maximum_function_locals": 1382,
+      "compiler_admission_end": 4063232,
+      "service_input_pool_start": 4194304,
+      "service_tools_backing_estimate": 1126400,
+      "linker_transport": {
+        "control_bytes": 168,
+        "scratch_bytes": 6181704,
+        "placed_bytes": 8425472,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 8425472,
+        "virtual_end": 8577024,
+        "placement_headroom": 16740352,
+        "kernel_physical_end": 25251840
+      },
+      "linker_at_selected_artifact_ceilings": {
+        "control_bytes": 168,
+        "scratch_bytes": 12582912,
+        "placed_bytes": 18878464,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 18878464,
+        "virtual_end": 19030016,
+        "placement_headroom": 6287360,
+        "kernel_physical_end": 25251840
+      }
+    }
+  },
+  "sha256": {
+    "config/compiler-run.conf": "f0359ce23a1a2179e69bfc843dfdf0562cc3c68867d214003c23d26296dfc0dc",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+    "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309",
+    "scripts/preflight-anka110-static-storage.py": "113737b844ad33792d029ea5cfd5ac23246a7dc81bedf7907dbc0e0c6832148e",
+    "src/anka64/os/compiler_retry/admission.rs": "a92ac21c4d89a4b302371a92d98e4db82be54c08da7cc8398696149ea73ff8ff",
+    "scripts/anka_linker_memory.py": "5dd8966f0062f02621f4a81a9d490764836f2aa958c186533dbe710ce21b95d7",
+    "src/anka64/os/compiler_retry/service.rs": "3ac289da9582b605bcdd1c8bca5733654d8e10bc0f2bde04b9c05c1a6bd9a995",
+    "src/anka64/ankald.rs": "0a50c265aae576a6e1505165a649383e1c5830b7863459c8e46f55c9fdd34cb1",
+    "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+    "src/anka64/ankald/storage.rs": "e808e174c65b396c383448b29e7a595aef68aeb1f5e12906a274702ccf6d4698"
+  },
+  "measurement_tool": "scripts/preflight-anka110-static-storage.py (reused full compiler/source/transport measurement)"
+}

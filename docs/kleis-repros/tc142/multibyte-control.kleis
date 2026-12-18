@@ -1,0 +1,2 @@
+import "../../../theories/anka110_multibyte_state_core.kleis"
+example "quantified two byte let" { assert(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(196)) in let s2 = mx_step(s1,cf_u(176)) in mx_complete(s2) ∧ mx_scalar(s2)=cf_u(304))) }

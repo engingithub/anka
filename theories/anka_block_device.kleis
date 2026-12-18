@@ -633,7 +633,7 @@ define recyclable_generation(g : BitVec32) = ¬(g = GEN_MAX)
 
 example "DMA-13: recycled object generation rejects stale delegated DMA" {
     assert(
-        ∀(g : BitVec32).
+        ∀(g : BitVec64).
         ∀(deleg : Bool). ∀(payload : Bool). ∀(bounds : Bool).
             ¬dma_commit_allowed(g,next_object_generation(g),deleg,payload,bounds)
     )

@@ -62,7 +62,7 @@ impl Kernel {
     }
 }
 
-fn launcher(pc:u64,target:u64)->Result<[u8;16],()> {
+pub(crate) fn launcher(pc:u64,target:u64)->Result<[u8;16],()> {
     let delta=target as i128-pc as i128;
     let words=delta/4;
     if pc%4!=0 || target%4!=0 || delta%4!=0

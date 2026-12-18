@@ -1,0 +1,119 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Formal semantic witnesses; compiler/runtime conformance is separate.
+import "anka110_locale_selection_core.kleis"
+
+example "C" {
+    assert(lx_resolve(LXC,cf_u(0),cf_no())=cf_u(1))
+}
+
+example "POSIX" {
+    assert(lx_resolve(LXPosix,cf_u(0),cf_no())=cf_u(1))
+}
+
+example "UTF8" {
+    assert(lx_resolve(LXUtf8,cf_u(0),cf_no())=cf_u(2))
+}
+
+example "empty authorized" {
+    assert(lx_resolve(LXEmpty,cf_u(2),cf_yes())=cf_u(2))
+}
+
+example "empty denied" {
+    assert(lx_resolve(LXEmpty,cf_u(2),cf_no())=cf_u(0))
+}
+
+example "unknown locale" {
+    assert(lx_resolve(LXUnknown,cf_u(1),cf_yes())=cf_u(0))
+}
+
+example "ctype change preserves LXCollate" {
+    assert(lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXCollate)=cf_u(1))
+}
+
+example "ctype change preserves LXNumeric" {
+    assert(lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXNumeric)=cf_u(1))
+}
+
+example "ctype change preserves LXMonetary" {
+    assert(lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXMonetary)=cf_u(1))
+}
+
+example "ctype change preserves LXTime" {
+    assert(lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXTime)=cf_u(1))
+}
+
+example "ctype change preserves LXMessages" {
+    assert(lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXMessages)=cf_u(1))
+}
+
+example "ctype change takes effect" {
+    assert(lx_get(lx_replace(lx_c(),LXCtype,cf_u(2)),LXCtype)=cf_u(2))
+}
+
+example "all categories change together" {
+    assert(lx_replace(lx_c(),LXAll,cf_u(2))=LXSelection(cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2),cf_u(2)))
+}
+
+example "successful commit increments epoch" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_yes(),LXState(cf_id(1),cf_u(8),lx_replace(lx_c(),LXCtype,cf_u(2)))))
+}
+
+example "wrong owner" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(2),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c())))
+}
+
+example "stale epoch" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(6),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c())))
+}
+
+example "missing data" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_no(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c())))
+}
+
+example "budget refused" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_yes(),cf_no(),cf_yes(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c())))
+}
+
+example "revoked instance" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_yes(),cf_yes(),cf_no(),cf_no())=LXResult(cf_no(),LXState(cf_id(1),cf_u(7),lx_c())))
+}
+
+example "query does not mutate" {
+    assert(lx_commit(LXState(cf_id(1),cf_u(7),lx_c()),lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_u(7),cf_no(),cf_no(),cf_yes(),cf_yes())=LXResult(cf_yes(),LXState(cf_id(1),cf_u(7),lx_c())))
+}
+
+example "epoch never wraps" {
+    assert(let s = LXState(cf_id(1),cf_max(),lx_c()) in lx_commit(s,lx_replace(lx_c(),LXCtype,cf_u(2)),cf_id(1),cf_max(),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),s))
+}
+
+example "current borrowed text" {
+    assert(lx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(7),cf_yes(),cf_no()))
+}
+
+example "stale borrowed text" {
+    assert(¬lx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(6),cf_yes(),cf_no()))
+}
+
+example "cross-instance borrowed text" {
+    assert(¬lx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(2),cf_u(7),cf_yes(),cf_no()))
+}
+
+example "borrow read-only" {
+    assert(¬lx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(7),cf_yes(),cf_yes()))
+}
+
+example "borrow cannot outlive process" {
+    assert(¬lx_borrow(LXState(cf_id(1),cf_u(7),lx_c()),cf_id(1),cf_u(7),cf_no(),cf_no()))
+}
+
+example "pinned call descriptor" {
+    assert(lx_snapshot(cf_id(3),cf_id(3),cf_yes()) ∧ ¬lx_snapshot(cf_id(3),cf_id(4),cf_yes()))
+}
+
+example "unknown profile cannot be committed" {
+    assert(let s = LXState(cf_id(1),cf_u(7),lx_c()) in lx_commit(s,lx_replace(lx_c(),LXCtype,cf_u(99)),cf_id(1),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_no())=LXResult(cf_no(),s))
+}
+
+example "C numeric and monetary conventions" {
+    assert(lx_convention(LXDecimalPoint)=cf_u(46) ∧ lx_convention(LXEmptyString)=cf_u(0) ∧ lx_convention(LXUnavailableMonetary)=cf_u(255))
+}

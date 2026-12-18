@@ -1,5 +1,8 @@
 # /bin
 
+**TC142 implementation, 2026-12-17:** `unions_locale_probe.c` exercises union copying and aliases, Unicode classes/case/width, split UTF-8, locale handles and fresh-instance static state. Expected guest exit is 42; guest acceptance remains pending.
+[Scope, evidence and commands](../../docs/UNIONS_LOCALE_RUNTIME.md).
+
 TH141 `target_headers_probe.c` checks target widths, generated line origins and
 cross-module errno access, returning 42. Both compiler profiles compile/link it
 natively. [Guest run instructions](../../docs/TARGET_HEADERS_RUNTIME.md) validate

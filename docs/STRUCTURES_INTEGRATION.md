@@ -1,5 +1,10 @@
 # TC135 concrete integration contracts
 
+TC142 updates the current public type wire to version 4 and static manifest to
+version 5 for union kinds, initialization and member-guard relocation recipes.
+[Implementation and validation status](UNIONS_LOCALE_RUNTIME.md) supersede the
+wire descriptions below; earlier acceptance remains evidence for its own revision.
+
 **Proof-version note, 2026-12-13:** the TC135 transport pair below still models
 profile 2/1,088 bytes. It records the earlier accepted contract, not the current
 wire format. TC137's source-transport pair models policy/lineage equality across

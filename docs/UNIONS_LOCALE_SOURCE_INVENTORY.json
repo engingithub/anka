@@ -1,0 +1,1245 @@
+{
+  "archives": {
+    "gettext": {
+      "archive": "gettext-1.0.tar.xz",
+      "bytes": 10721600,
+      "root": "gettext-1.0",
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+    },
+    "libiconv": {
+      "archive": "libiconv-1.19.1.tar.gz",
+      "bytes": 5895620,
+      "root": "libiconv-1.19.1",
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
+    },
+    "nano": {
+      "archive": "nano-9.3.tar.xz",
+      "bytes": 1776496,
+      "root": "nano-9.3",
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+    }
+  },
+  "caveat": "Lexical occurrences include comments/inactive branches; not an active dependency closure. Array geometry uses the selected Anka integer model; not a successful AnkaCC build.",
+  "files": {
+    "gettext/gettext-runtime/intl/gnulib-lib/getlocalename_l-unsafe.c": {
+      "bytes": 22477,
+      "sha256": "400d781c70f8380ac63e93b0ea9646ebe5f7b675df8270fa1009281e70dc5922",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "gettext/gettext-runtime/intl/gnulib-lib/localename-unsafe.c": {
+      "bytes": 88082,
+      "sha256": "ac7cc053fcf561911f514c54406fb0d96e6787f69508b661c9eac4a67f17e619",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "gettext/gettext-runtime/intl/plural-exp.h": {
+      "bytes": 4507,
+      "sha256": "d31cda24fca38acfe85809522e2470b33bf122f3352b4f4d03edca4904ba866a",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "gettext/gettext-runtime/intl/plural.c": {
+      "bytes": 49416,
+      "sha256": "2f761e4e86275032ddbd75f4ab213fffe6390f516e3ea8c8a8038006c2aaa641",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "gettext/gettext-runtime/intl/plural.y": {
+      "bytes": 7297,
+      "sha256": "23156fb9be5baa167181383f94fd89963ad8e830fb95b64df4ddbed830c77927",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "libiconv/include/iconv.h.in": {
+      "bytes": 9741,
+      "sha256": "eeecdd8d98e9a189201a99299e094e149ca14a246e90d848507d30815d4bf8e4",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "libiconv/lib/iconv.c": {
+      "bytes": 19208,
+      "sha256": "7c563fb5e731f7ba9fcd794d1e953cbb989030da8c769c214d8af8554a725fa1",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "libiconv/lib/loop_wchar.h": {
+      "bytes": 15220,
+      "sha256": "9df5a2034b469a9fea2c001d39c8c27cad4d2fabe359180ef9d11ae0a7be1309",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/locale.in.h": {
+      "bytes": 15476,
+      "sha256": "3c6ac4d16305f875284d2e040f33ecf5bc23f53bb6caf15d6df54529f9dde6e7",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/nl_langinfo.c": {
+      "bytes": 17256,
+      "sha256": "923015b5ec515ea62674e11919a9812fae98480d58c8c09de8fbd5b595746a87",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/regcomp.c": {
+      "bytes": 112448,
+      "sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/regex_internal.c": {
+      "bytes": 48929,
+      "sha256": "09636f42e4d43a7dcfef0cd5e5c2607751a6c3a3b1bc8a4b1043b6d11f8d3f28",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/regex_internal.h": {
+      "bytes": 23848,
+      "sha256": "79403219994590bc17f99f3c4fdfea814ad08c58b9c689d1c2aedde8add7d0de",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/regexec.c": {
+      "bytes": 130464,
+      "sha256": "467a6a3a671bdae2606593bc8219dfbb60995a10a7775efb841eaac616e0f327",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/unicase/simple-mapping.h": {
+      "bytes": 1413,
+      "sha256": "ab4b1048625db5db59e3341269d8408d5d9632ccba9eb31499661e8533cfcb8a",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/unicase/tolower.h": {
+      "bytes": 44407,
+      "sha256": "4482376e6ff3cfde9ef7b94326a64e9e394fae167d2ac00b311cfd4a4f5d7da1",
+      "table_arrays": [
+        {
+          "elements": 2,
+          "field": "level1",
+          "target_storage_bytes": 16,
+          "type": "int"
+        },
+        {
+          "elements": 1024,
+          "field": "level2",
+          "target_storage_bytes": 2048,
+          "type": "short"
+        },
+        {
+          "elements": 4736,
+          "field": "level3",
+          "target_storage_bytes": 37888,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unicase/toupper.h": {
+      "bytes": 51187,
+      "sha256": "4c7e33a5fa960ca33f68bd4f5e02f79ef5ee73684299fff5ffa8ffef931ab807",
+      "table_arrays": [
+        {
+          "elements": 2,
+          "field": "level1",
+          "target_storage_bytes": 16,
+          "type": "int"
+        },
+        {
+          "elements": 1024,
+          "field": "level2",
+          "target_storage_bytes": 2048,
+          "type": "short"
+        },
+        {
+          "elements": 5632,
+          "field": "level3",
+          "target_storage_bytes": 45056,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/bitmap.h": {
+      "bytes": 1730,
+      "sha256": "74e043cc5acddbb777ef70db94aabc7381298182aa7969febaffb22438cde90a",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/unictype/ctype_alnum.h": {
+      "bytes": 41138,
+      "sha256": "cde0689c9df62c2074413687a2329f8c46b8f31e7ba39b253b2741f3eb870f5c",
+      "table_arrays": [
+        {
+          "elements": 4,
+          "field": "level1",
+          "target_storage_bytes": 32,
+          "type": "int"
+        },
+        {
+          "elements": 512,
+          "field": "level2",
+          "target_storage_bytes": 1024,
+          "type": "short"
+        },
+        {
+          "elements": 1328,
+          "field": "level3",
+          "target_storage_bytes": 10624,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_alpha.h": {
+      "bytes": 41138,
+      "sha256": "8e6825c2b5a48b9f47809f9e76c3a528432d18295dfe26000518349a3b44654f",
+      "table_arrays": [
+        {
+          "elements": 4,
+          "field": "level1",
+          "target_storage_bytes": 32,
+          "type": "int"
+        },
+        {
+          "elements": 512,
+          "field": "level2",
+          "target_storage_bytes": 1024,
+          "type": "short"
+        },
+        {
+          "elements": 1328,
+          "field": "level3",
+          "target_storage_bytes": 10624,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_blank.h": {
+      "bytes": 3698,
+      "sha256": "51f423514bcb234cf548fdf2ed5220d07491ae38e56f93d46abda05211efff9f",
+      "table_arrays": [
+        {
+          "elements": 1,
+          "field": "level1",
+          "target_storage_bytes": 8,
+          "type": "int"
+        },
+        {
+          "elements": 128,
+          "field": "level2",
+          "target_storage_bytes": 256,
+          "type": "short"
+        },
+        {
+          "elements": 64,
+          "field": "level3",
+          "target_storage_bytes": 512,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_cntrl.h": {
+      "bytes": 3154,
+      "sha256": "0c3cc44ae6ce320c20ab21a8f9c0caea25e027010ab24d62081d9bf2846d50a4",
+      "table_arrays": [
+        {
+          "elements": 1,
+          "field": "level1",
+          "target_storage_bytes": 8,
+          "type": "int"
+        },
+        {
+          "elements": 128,
+          "field": "level2",
+          "target_storage_bytes": 256,
+          "type": "short"
+        },
+        {
+          "elements": 32,
+          "field": "level3",
+          "target_storage_bytes": 256,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_digit.h": {
+      "bytes": 2882,
+      "sha256": "0447d10d1fcd724525ad78169659aa8ef4202162474f244af80dda9d92b53fbd",
+      "table_arrays": [
+        {
+          "elements": 1,
+          "field": "level1",
+          "target_storage_bytes": 8,
+          "type": "int"
+        },
+        {
+          "elements": 128,
+          "field": "level2",
+          "target_storage_bytes": 256,
+          "type": "short"
+        },
+        {
+          "elements": 16,
+          "field": "level3",
+          "target_storage_bytes": 128,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_graph.h": {
+      "bytes": 53723,
+      "sha256": "032a9e69e3df1943a3f6db82cbb569770347001ef359a6fca597cce3abf91e61",
+      "table_arrays": [
+        {
+          "elements": 17,
+          "field": "level1",
+          "target_storage_bytes": 136,
+          "type": "int"
+        },
+        {
+          "elements": 768,
+          "field": "level2",
+          "target_storage_bytes": 1536,
+          "type": "short"
+        },
+        {
+          "elements": 1472,
+          "field": "level3",
+          "target_storage_bytes": 11776,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_lower.h": {
+      "bytes": 8972,
+      "sha256": "3ab0caa3533679d977751bddd9c0636951d7209bc3cf70d0f769be2a01756b1d",
+      "table_arrays": [
+        {
+          "elements": 2,
+          "field": "level1",
+          "target_storage_bytes": 16,
+          "type": "int"
+        },
+        {
+          "elements": 256,
+          "field": "level2",
+          "target_storage_bytes": 512,
+          "type": "short"
+        },
+        {
+          "elements": 288,
+          "field": "level3",
+          "target_storage_bytes": 2304,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_print.h": {
+      "bytes": 53723,
+      "sha256": "0627960e4a5d546b177e0e4396b46cbffc4755a96fa0f6ae45cd165be558a0b8",
+      "table_arrays": [
+        {
+          "elements": 17,
+          "field": "level1",
+          "target_storage_bytes": 136,
+          "type": "int"
+        },
+        {
+          "elements": 768,
+          "field": "level2",
+          "target_storage_bytes": 1536,
+          "type": "short"
+        },
+        {
+          "elements": 1472,
+          "field": "level3",
+          "target_storage_bytes": 11776,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_punct.h": {
+      "bytes": 34715,
+      "sha256": "504ac74913bec7c1d03815321155899d4ab7efdc00fcf0c225d70364e7662a6a",
+      "table_arrays": [
+        {
+          "elements": 17,
+          "field": "level1",
+          "target_storage_bytes": 136,
+          "type": "int"
+        },
+        {
+          "elements": 512,
+          "field": "level2",
+          "target_storage_bytes": 1024,
+          "type": "short"
+        },
+        {
+          "elements": 1216,
+          "field": "level3",
+          "target_storage_bytes": 9728,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_space.h": {
+      "bytes": 3698,
+      "sha256": "2102d4f704b8762446fc1a778333e52bb126449b0eb261b19c29eef7c16f2cf8",
+      "table_arrays": [
+        {
+          "elements": 1,
+          "field": "level1",
+          "target_storage_bytes": 8,
+          "type": "int"
+        },
+        {
+          "elements": 128,
+          "field": "level2",
+          "target_storage_bytes": 256,
+          "type": "short"
+        },
+        {
+          "elements": 64,
+          "field": "level3",
+          "target_storage_bytes": 512,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_upper.h": {
+      "bytes": 8700,
+      "sha256": "f524efe84d98c6beefedc71b613925a00ee7c7ab965310ce7a0416c51542529b",
+      "table_arrays": [
+        {
+          "elements": 2,
+          "field": "level1",
+          "target_storage_bytes": 16,
+          "type": "int"
+        },
+        {
+          "elements": 256,
+          "field": "level2",
+          "target_storage_bytes": 512,
+          "type": "short"
+        },
+        {
+          "elements": 272,
+          "field": "level3",
+          "target_storage_bytes": 2176,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/unictype/ctype_xdigit.h": {
+      "bytes": 2883,
+      "sha256": "e2f6d622e1511d81062f936ded6a43a9fcca258fca14134f3466cb8edc139258",
+      "table_arrays": [
+        {
+          "elements": 1,
+          "field": "level1",
+          "target_storage_bytes": 8,
+          "type": "int"
+        },
+        {
+          "elements": 128,
+          "field": "level2",
+          "target_storage_bytes": 256,
+          "type": "short"
+        },
+        {
+          "elements": 16,
+          "field": "level3",
+          "target_storage_bytes": 128,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/uniwidth/width.c": {
+      "bytes": 3313,
+      "sha256": "a4f6a792dcbb5e598ab2a8a1fb8b9807b2c9b8eecac0e33eacf8def7801d3710",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/lib/uniwidth/width0.h": {
+      "bytes": 32302,
+      "sha256": "ae8e792de793f5b2b8c288ea3b657d769cbc5d6328521b6d34fba1b6e74d5802",
+      "table_arrays": [],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/lib/uniwidth/width2.h": {
+      "bytes": 23553,
+      "sha256": "a7b79e3632bc8c3f7d9579e4e77a5c0a212df31d0babfa77f13034e9136ea286",
+      "table_arrays": [
+        {
+          "elements": 4,
+          "field": "level1",
+          "target_storage_bytes": 32,
+          "type": "int"
+        },
+        {
+          "elements": 384,
+          "field": "level2",
+          "target_storage_bytes": 768,
+          "type": "short"
+        },
+        {
+          "elements": 448,
+          "field": "level3",
+          "target_storage_bytes": 3584,
+          "type": "int"
+        }
+      ],
+      "unicode_versions": [
+        "17.0.0"
+      ]
+    },
+    "nano/src/chars.c": {
+      "bytes": 15589,
+      "sha256": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/src/nano.c": {
+      "bytes": 73494,
+      "sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+      "table_arrays": [],
+      "unicode_versions": []
+    },
+    "nano/src/winio.c": {
+      "bytes": 114000,
+      "sha256": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8",
+      "table_arrays": [],
+      "unicode_versions": []
+    }
+  },
+  "occurrences": {
+    "gettext/gettext-runtime/intl/gnulib-lib/getlocalename_l-unsafe.c": [
+      {
+        "line": 33,
+        "token": "setlocale"
+      }
+    ],
+    "gettext/gettext-runtime/intl/gnulib-lib/localename-unsafe.c": [
+      {
+        "line": 1137,
+        "token": "setlocale"
+      },
+      {
+        "line": 1139,
+        "token": "setlocale"
+      },
+      {
+        "line": 2713,
+        "token": "setlocale"
+      },
+      {
+        "line": 2717,
+        "token": "setlocale"
+      },
+      {
+        "line": 2718,
+        "token": "setlocale"
+      },
+      {
+        "line": 2735,
+        "token": "setlocale"
+      },
+      {
+        "line": 2759,
+        "token": "setlocale"
+      },
+      {
+        "line": 2761,
+        "token": "setlocale"
+      },
+      {
+        "line": 2765,
+        "token": "setlocale"
+      },
+      {
+        "line": 2776,
+        "token": "setlocale"
+      },
+      {
+        "line": 2783,
+        "token": "setlocale"
+      },
+      {
+        "line": 2786,
+        "token": "setlocale"
+      },
+      {
+        "line": 2788,
+        "token": "setlocale"
+      },
+      {
+        "line": 2790,
+        "token": "setlocale"
+      },
+      {
+        "line": 2792,
+        "token": "setlocale"
+      },
+      {
+        "line": 2794,
+        "token": "setlocale"
+      },
+      {
+        "line": 2797,
+        "token": "setlocale"
+      },
+      {
+        "line": 2799,
+        "token": "setlocale"
+      },
+      {
+        "line": 2802,
+        "token": "setlocale"
+      },
+      {
+        "line": 2809,
+        "token": "setlocale"
+      },
+      {
+        "line": 2837,
+        "token": "setlocale"
+      },
+      {
+        "line": 2840,
+        "token": "setlocale"
+      },
+      {
+        "line": 2843,
+        "token": "setlocale"
+      },
+      {
+        "line": 2847,
+        "token": "setlocale"
+      },
+      {
+        "line": 2922,
+        "token": "setlocale"
+      }
+    ],
+    "gettext/gettext-runtime/intl/plural-exp.h": [
+      {
+        "line": 64,
+        "token": "union"
+      }
+    ],
+    "gettext/gettext-runtime/intl/plural.c": [
+      {
+        "line": 512,
+        "token": "union"
+      },
+      {
+        "line": 519,
+        "token": "union"
+      },
+      {
+        "line": 1075,
+        "token": "union"
+      },
+      {
+        "line": 1076,
+        "token": "union"
+      }
+    ],
+    "gettext/gettext-runtime/intl/plural.y": [
+      {
+        "line": 48,
+        "token": "union"
+      }
+    ],
+    "libiconv/lib/loop_wchar.h": [
+      {
+        "line": 40,
+        "token": "mbrtowc"
+      },
+      {
+        "line": 40,
+        "token": "mbrtowc"
+      },
+      {
+        "line": 41,
+        "token": "mbsinit"
+      },
+      {
+        "line": 43,
+        "token": "mbsinit"
+      },
+      {
+        "line": 45,
+        "token": "mbsinit"
+      },
+      {
+        "line": 149,
+        "token": "wcrtomb"
+      },
+      {
+        "line": 241,
+        "token": "mbsinit"
+      },
+      {
+        "line": 244,
+        "token": "wcrtomb"
+      },
+      {
+        "line": 343,
+        "token": "mbrtowc"
+      }
+    ],
+    "nano/lib/locale.in.h": [
+      {
+        "line": 252,
+        "token": "localeconv"
+      },
+      {
+        "line": 253,
+        "token": "localeconv"
+      },
+      {
+        "line": 256,
+        "token": "localeconv"
+      },
+      {
+        "line": 257,
+        "token": "localeconv"
+      },
+      {
+        "line": 259,
+        "token": "localeconv"
+      },
+      {
+        "line": 260,
+        "token": "localeconv"
+      },
+      {
+        "line": 261,
+        "token": "localeconv"
+      },
+      {
+        "line": 261,
+        "token": "localeconv"
+      },
+      {
+        "line": 265,
+        "token": "localeconv"
+      },
+      {
+        "line": 269,
+        "token": "localeconv"
+      },
+      {
+        "line": 270,
+        "token": "localeconv"
+      },
+      {
+        "line": 274,
+        "token": "localeconv"
+      },
+      {
+        "line": 275,
+        "token": "localeconv"
+      },
+      {
+        "line": 276,
+        "token": "localeconv"
+      },
+      {
+        "line": 285,
+        "token": "setlocale"
+      },
+      {
+        "line": 286,
+        "token": "setlocale"
+      },
+      {
+        "line": 289,
+        "token": "setlocale"
+      },
+      {
+        "line": 291,
+        "token": "setlocale"
+      },
+      {
+        "line": 294,
+        "token": "setlocale"
+      },
+      {
+        "line": 296,
+        "token": "setlocale"
+      },
+      {
+        "line": 297,
+        "token": "setlocale"
+      },
+      {
+        "line": 297,
+        "token": "setlocale"
+      },
+      {
+        "line": 301,
+        "token": "setlocale"
+      },
+      {
+        "line": 305,
+        "token": "setlocale"
+      },
+      {
+        "line": 305,
+        "token": "setlocale"
+      },
+      {
+        "line": 306,
+        "token": "setlocale"
+      }
+    ],
+    "nano/lib/nl_langinfo.c": [
+      {
+        "line": 1,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 62,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 65,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 117,
+        "token": "setlocale"
+      },
+      {
+        "line": 120,
+        "token": "setlocale"
+      },
+      {
+        "line": 128,
+        "token": "setlocale"
+      },
+      {
+        "line": 147,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 149,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 151,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 153,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 154,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 171,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 172,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 173,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 284,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 367,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 374,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 381,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 393,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 395,
+        "token": "localeconv"
+      },
+      {
+        "line": 397,
+        "token": "localeconv"
+      },
+      {
+        "line": 400,
+        "token": "localeconv"
+      },
+      {
+        "line": 402,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 509,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 560,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 575,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 577,
+        "token": "localeconv"
+      },
+      {
+        "line": 580,
+        "token": "localeconv"
+      },
+      {
+        "line": 582,
+        "token": "localeconv"
+      },
+      {
+        "line": 584,
+        "token": "localeconv"
+      },
+      {
+        "line": 586,
+        "token": "localeconv"
+      },
+      {
+        "line": 588,
+        "token": "localeconv"
+      },
+      {
+        "line": 590,
+        "token": "localeconv"
+      },
+      {
+        "line": 592,
+        "token": "localeconv"
+      },
+      {
+        "line": 594,
+        "token": "localeconv"
+      },
+      {
+        "line": 596,
+        "token": "localeconv"
+      },
+      {
+        "line": 598,
+        "token": "localeconv"
+      },
+      {
+        "line": 600,
+        "token": "localeconv"
+      },
+      {
+        "line": 602,
+        "token": "localeconv"
+      },
+      {
+        "line": 604,
+        "token": "localeconv"
+      },
+      {
+        "line": 606,
+        "token": "localeconv"
+      },
+      {
+        "line": 608,
+        "token": "nl_langinfo"
+      }
+    ],
+    "nano/lib/regcomp.c": [
+      {
+        "line": 869,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 959,
+        "token": "isalnum"
+      },
+      {
+        "line": 3545,
+        "token": "isalnum"
+      },
+      {
+        "line": 3547,
+        "token": "iscntrl"
+      },
+      {
+        "line": 3549,
+        "token": "islower"
+      },
+      {
+        "line": 3551,
+        "token": "isspace"
+      },
+      {
+        "line": 3553,
+        "token": "isalpha"
+      },
+      {
+        "line": 3555,
+        "token": "isdigit"
+      },
+      {
+        "line": 3557,
+        "token": "isprint"
+      },
+      {
+        "line": 3559,
+        "token": "isupper"
+      },
+      {
+        "line": 3561,
+        "token": "isblank"
+      },
+      {
+        "line": 3563,
+        "token": "isgraph"
+      },
+      {
+        "line": 3565,
+        "token": "ispunct"
+      },
+      {
+        "line": 3567,
+        "token": "isxdigit"
+      }
+    ],
+    "nano/lib/regex_internal.c": [
+      {
+        "line": 297,
+        "token": "mbsinit"
+      },
+      {
+        "line": 540,
+        "token": "toupper"
+      },
+      {
+        "line": 733,
+        "token": "mbrtowc"
+      },
+      {
+        "line": 859,
+        "token": "islower"
+      },
+      {
+        "line": 1106,
+        "token": "union"
+      },
+      {
+        "line": 1159,
+        "token": "union"
+      }
+    ],
+    "nano/lib/regex_internal.h": [
+      {
+        "line": 78,
+        "token": "isblank"
+      },
+      {
+        "line": 79,
+        "token": "isblank"
+      },
+      {
+        "line": 80,
+        "token": "isblank"
+      },
+      {
+        "line": 146,
+        "token": "iswalnum"
+      },
+      {
+        "line": 147,
+        "token": "iswctype"
+      },
+      {
+        "line": 148,
+        "token": "towlower"
+      },
+      {
+        "line": 149,
+        "token": "towupper"
+      },
+      {
+        "line": 151,
+        "token": "mbrtowc"
+      },
+      {
+        "line": 152,
+        "token": "wcrtomb"
+      },
+      {
+        "line": 354,
+        "token": "union"
+      },
+      {
+        "line": 371,
+        "token": "union"
+      },
+      {
+        "line": 511,
+        "token": "isalnum"
+      },
+      {
+        "line": 711,
+        "token": "union"
+      }
+    ],
+    "nano/lib/regexec.c": [
+      {
+        "line": 2359,
+        "token": "union"
+      }
+    ],
+    "nano/src/chars.c": [
+      {
+        "line": 41,
+        "token": "iswalpha"
+      },
+      {
+        "line": 43,
+        "token": "isalpha"
+      },
+      {
+        "line": 57,
+        "token": "iswalnum"
+      },
+      {
+        "line": 59,
+        "token": "isalnum"
+      },
+      {
+        "line": 75,
+        "token": "iswblank"
+      },
+      {
+        "line": 77,
+        "token": "isblank"
+      },
+      {
+        "line": 102,
+        "token": "iswpunct"
+      },
+      {
+        "line": 104,
+        "token": "ispunct"
+      },
+      {
+        "line": 224,
+        "token": "wcwidth"
+      },
+      {
+        "line": 245,
+        "token": "wcwidth"
+      },
+      {
+        "line": 331,
+        "token": "wcwidth"
+      },
+      {
+        "line": 442,
+        "token": "towlower"
+      },
+      {
+        "line": 442,
+        "token": "towlower"
+      }
+    ],
+    "nano/src/nano.c": [
+      {
+        "line": 1315,
+        "token": "toupper"
+      },
+      {
+        "line": 1863,
+        "token": "setlocale"
+      },
+      {
+        "line": 1863,
+        "token": "nl_langinfo"
+      },
+      {
+        "line": 1866,
+        "token": "setlocale"
+      },
+      {
+        "line": 2527,
+        "token": "isalpha"
+      }
+    ],
+    "nano/src/winio.c": [
+      {
+        "line": 1459,
+        "token": "isxdigit"
+      },
+      {
+        "line": 1911,
+        "token": "wcwidth"
+      }
+    ]
+  },
+  "phase": "TC142 formal-only source inventory",
+  "schema": 1,
+  "unicode_version": "17.0.0"
+}

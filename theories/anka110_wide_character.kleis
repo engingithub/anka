@@ -1,0 +1,131 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Formal semantic witnesses; compiler/runtime conformance is separate.
+import "anka110_wide_character_core.kleis"
+
+example "target wide types" {
+    assert(wx_wchar()=TDInt ∧ wx_wint()=TDInt ∧ wx_char32()=TDUInt ∧ td_bytes(wx_wchar())=cf_u(8))
+}
+
+example "WEOF not scalar" {
+    assert(¬wx_scalar(wx_weof()))
+}
+
+example "scalar boundary 0" {
+    assert(wx_scalar(cf_u(0)))
+}
+
+example "scalar boundary 55295" {
+    assert(wx_scalar(cf_u(55295)))
+}
+
+example "scalar boundary 55296" {
+    assert(¬wx_scalar(cf_u(55296)))
+}
+
+example "scalar boundary 57343" {
+    assert(¬wx_scalar(cf_u(57343)))
+}
+
+example "scalar boundary 57344" {
+    assert(wx_scalar(cf_u(57344)))
+}
+
+example "scalar boundary 1114111" {
+    assert(wx_scalar(cf_u(1114111)))
+}
+
+example "scalar boundary 1114112" {
+    assert(¬wx_scalar(cf_u(1114112)))
+}
+
+example "ASCII agrees in both locales" {
+    assert(∀ c : BitVec64 . bvult(c,cf_u(128)) → (wx_class(cf_yes(),cf_id(2),CXAlpha,c)=cx_class(CXAlpha,c)))
+}
+
+example "C locale not Unicode alpha" {
+    assert(¬wx_class(cf_no(),cf_id(2),CXAlpha,cf_u(304)))
+}
+
+example "Unicode classification uses exact table observation" {
+    assert(wx_class(cf_yes(),cf_id(2),CXAlpha,cf_u(304))=wx_property(WXTable(cf_id(2)),CXAlpha,cf_u(304)))
+}
+
+example "no table no high classification" {
+    assert(¬wx_class(cf_yes(),cf_id(0),CXAlpha,cf_u(304)))
+}
+
+example "WEOF no property lookup" {
+    assert(¬wx_class(cf_yes(),cf_id(2),CXAlpha,wx_weof()))
+}
+
+example "WEOF maps unchanged" {
+    assert(wx_map(cf_yes(),cf_id(2),cf_yes(),wx_weof())=wx_weof())
+}
+
+example "simple map only scalar result" {
+    assert(∀ m : BitVec64 . wx_mapping(WXTable(cf_id(2)),cf_yes(),cf_u(304))=m → (wx_map(cf_yes(),cf_id(2),cf_yes(),cf_u(304))= (if wx_scalar(m) then m else cf_u(304))))
+}
+
+example "ASCII upper to lower" {
+    assert(wx_map(cf_yes(),cf_id(2),cf_yes(),cf_u(73))=cf_u(105))
+}
+
+example "descriptor stale locale denied" {
+    assert(¬wx_descriptor(cf_yes(),cf_yes(),cf_id(1),cf_id(2),cf_u(4),cf_u(4)))
+}
+
+example "descriptor unknown name denied" {
+    assert(¬wx_descriptor(cf_yes(),cf_no(),cf_id(1),cf_id(1),cf_u(4),cf_u(4)))
+}
+
+example "descriptor stale generation denied" {
+    assert(¬wx_descriptor(cf_yes(),cf_yes(),cf_id(1),cf_id(1),cf_u(4),cf_u(5)))
+}
+
+example "descriptor current allowed" {
+    assert(wx_descriptor(cf_yes(),cf_yes(),cf_id(1),cf_id(1),cf_u(4),cf_u(4)))
+}
+
+example "NUL zero width" {
+    assert(wx_width(cf_u(0),cf_no(),cf_id(0))=cf_u(0))
+}
+
+example "nonprintable no width" {
+    assert(wx_width(cf_u(7),cf_no(),cf_id(2))=cf_max())
+}
+
+example "width reads pinned observation" {
+    assert(wx_columns(WXTable(cf_id(2)),cf_u(19968))=cf_u(2) → wx_width(cf_u(19968),cf_yes(),cf_id(2))=cf_u(2))
+}
+
+example "UTF8 four C one" {
+    assert(wx_mb_max(cf_yes())=cf_u(4) ∧ wx_mb_max(cf_no())=cf_u(1))
+}
+
+example "protected descriptor" {
+    assert(wx_descriptor_live(cf_id(1),cf_id(1),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "foreign descriptor" {
+    assert(¬wx_descriptor_live(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "forged descriptor" {
+    assert(¬wx_descriptor_live(cf_id(1),cf_id(1),cf_no(),cf_yes(),cf_yes(),cf_yes()))
+}
+
+example "dead descriptor" {
+    assert(¬wx_descriptor_live(cf_id(1),cf_id(1),cf_yes(),cf_no(),cf_yes(),cf_yes()))
+}
+
+example "mismatched descriptor description" {
+    assert(¬wx_descriptor_live(cf_id(1),cf_id(1),cf_yes(),cf_yes(),cf_yes(),cf_no()))
+}
+
+example "wide decimal digits remain ASCII" {
+    assert(¬wx_class(cf_yes(),cf_id(2),CXDigit,cf_u(1633)))
+}
+
+example "wide hex digits remain ASCII" {
+    assert(¬wx_class(cf_yes(),cf_id(2),CXXdigit,cf_u(65313)))
+}

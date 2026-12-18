@@ -37,6 +37,7 @@ impl Fabric {
                 let offset=frame.offset+relative;
                 let region=self.local_aggregate_region(frame.object,offset,o.bytes.len() as u64).map_err(|_|bad())?;
                 self.register_aggregate(p,frame.context.domain,owner,region).map_err(|_|bad())?;
+                self.install_union_recipe(p,frame.context.domain,owner,region,&o.union_recipe).map_err(|_|bad())?;
                 relative+=(o.bytes.len() as u64+15)&!15;
             }
             // Resolve every authenticated view before installing template bytes.
@@ -46,7 +47,17 @@ impl Fabric {
                 for r in &o.relocations {
                     let target=pointers[r.target as usize];
                     self.scoped_pointers.read_span(target,frame.context.domain.0,owner,r.base+r.length).map_err(E::Pointer)?;
-                    let view=target.narrow(r.base,r.length).map_err(E::Pointer)?;
+                    let mut view=target;let mut previous=0;
+                    for step in &r.guards {
+                        let schema=super::UnionSchema::decode(&step.descriptor,self.structure_limits).map_err(|_|bad())?;
+                        let offset=step.offset.checked_sub(previous).ok_or_else(bad)?;
+                        view=view.narrow(offset,schema.size as u64).map_err(E::Pointer)?;
+                        let target_offset=plan.objects[..r.target as usize].iter().map(|o|(o.bytes.len() as u64+15)&!15).sum::<u64>();
+                        let region=self.local_aggregate_region(frame.object,frame.offset+target_offset+step.offset,schema.size as u64).map_err(|_|bad())?;
+                        view=self.union_view(view,frame.context.domain,owner,region,&step.descriptor,step.member).map_err(|_|bad())?;
+                        previous=step.offset;
+                    }
+                    let view=view.narrow(r.base.checked_sub(previous).ok_or_else(bad)?,r.length).map_err(E::Pointer)?;
                     let p=self.scoped_pointers.add(view,frame.context.domain.0,(r.position-r.base) as i64).map_err(E::Pointer)?;
                     cells.push((frame.offset+relative+r.cell,p));
                 }

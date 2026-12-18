@@ -16,6 +16,8 @@ use super::state::*;
 mod heap;
 mod local_frames;
 mod structures;
+mod unions;
+pub(crate) use unions::UnionSchema;
 mod static_storage;
 pub(crate) use structures::{AggregateRegion, AggregateShape};
 mod compiler_trace;
@@ -91,7 +93,11 @@ pub struct Fabric {
     pub(crate) scoped_pointers: super::scoped_pointers::ScopedPointers,
     pointer_stack_objects: BTreeMap<ObjectId,(u64,DomainId)>,
     aggregate_init: Vec<structures::AggregateInitialization>,
+    union_states: Vec<unions::UnionState>,
+    union_views: Vec<unions::UnionView>,
+    next_union_identity:u64,
     aggregate_scratch: Option<(u64,usize)>,
+    pub(crate) locale_limits: super::os::locales::LocaleLimits,
     pub(crate) structure_limits: super::structures::StructureLimits,
     pub(crate) compiler_run_config: super::compiler_run_config::CompilerRunConfig,
     pub(crate) compiler_source_policy: super::compiler_run_config::CompilerSourcePolicy,
@@ -142,7 +148,9 @@ impl Fabric {
             scoped_pointers,
             pointer_stack_objects: Default::default(),
             aggregate_init: Vec::new(),
+            union_states:Vec::new(),union_views:Vec::new(),next_union_identity:0,
             aggregate_scratch: None,
+            locale_limits:super::os::locales::LocaleLimits::selected().expect("invalid locale policy"),
             structure_limits: super::structures::StructureLimits::from_environment().expect("invalid structures policy"),
             compiler_source_policy, compiler_run_config,
             pointer_cells: BTreeMap::new(),
@@ -1601,6 +1609,7 @@ impl Fabric {
         if length == 0 { return; }
         let end = base.checked_add(length).expect("validated physical span");
         self.mark_aggregate_initialized(base, length);
+        self.invalidate_union_pointer_cells(base as usize,length as usize);
         let placement = &self.placement;
         self.pointer_cells.retain(|(object, _, offset), _| {
             let Some(cell) = placement.get(object).and_then(|p| p.checked_add(*offset)) else { return false; };

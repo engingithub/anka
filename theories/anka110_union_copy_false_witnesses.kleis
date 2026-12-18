@@ -1,0 +1,103 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_union_copy_core.kleis"
+
+example "copy active shape and shallow pointer exactly" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),cf_u(6))))
+}
+
+example "type mismatch" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "no read" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "no write" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "partial overlap" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "unstable source" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "invalid active member" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(1),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "budget exhausted" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(11),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "zero cost denied" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGPointer(CPPointer(cf_id(7),cf_u(3),cf_u(0),cf_u(8),cf_u(0),cf_u(1)),cf_u(5)),SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(0),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "uninitialized active pointer copy denied" {
+    assert(¬(ux_assign(UXValue(cf_u(1),SGTwo(SGUnset,SGScalar(cf_id(42)))),UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10)),SGTwoKinds(SGProtected,SGPlain),cf_u(2),cf_u(3),cf_u(4),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())=UXDestination(UXValue(cf_u(0),SGTwo(SGScalar(cf_id(42)),SGScalar(cf_id(42)))),cf_u(10))))
+}
+
+example "self overlap admitted" {
+    assert(¬(sg_copy_ranges(cf_yes(),cf_u(0),cf_u(0),cf_u(16),cf_u(16))))
+}
+
+example "partial overlap rejected" {
+    assert(¬(¬sg_copy_ranges(cf_yes(),cf_u(0),cf_u(8),cf_u(16),cf_u(24))))
+}
+
+example "first pointer typed null" {
+    assert(¬(ux_zero_leaf(SGProtected,cf_yes())=SGNull))
+}
+
+example "inactive pointer uninitialized" {
+    assert(¬(ux_zero_leaf(SGProtected,cf_no())=SGUnset))
+}
+
+example "exact union identity" {
+    assert(¬(ux_compatible(cf_yes(),cf_yes(),cf_id(2),cf_id(2))))
+}
+
+example "struct is not union" {
+    assert(¬(¬ux_compatible(cf_yes(),cf_no(),cf_id(2),cf_id(2))))
+}
+
+example "same sizeof not identity" {
+    assert(¬(¬ux_compatible(cf_yes(),cf_yes(),cf_id(2),cf_id(3))))
+}
+
+example "unknown identity" {
+    assert(¬(¬ux_compatible(cf_yes(),cf_yes(),cf_id(0),cf_id(0))))
+}
+
+example "current image" {
+    assert(¬(ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "layout swapped" {
+    assert(¬(¬ux_publication(cf_id(1),cf_id(3),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "profile swapped" {
+    assert(¬(¬ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(3),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "unknown version" {
+    assert(¬(¬ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "partial image" {
+    assert(¬(¬ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_no())))
+}
+
+example "bad relocation" {
+    assert(¬(¬ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_no())))
+}
+
+example "live grants never serialized" {
+    assert(¬(¬ux_publication(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}

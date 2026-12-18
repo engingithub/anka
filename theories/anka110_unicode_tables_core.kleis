@@ -1,0 +1,22 @@
+// Pinned gnulib bitmap format uses 32 DATA bits per word even when target
+// unsigned int has 64 bits. These shifts are format geometry, not resource knobs.
+import "anka110_compiler_foundations_core.kleis"
+define ut_word(w : BitVec64) = bvule(w,cf_u(4294967295))
+define ut_bit(c : BitVec64) = bvand(c,cf_u(31))
+define ut_slot(c : BitVec64) = bvand(bvlshr(c,cf_u(5)),cf_u(15))
+define ut_member(w : BitVec64,c : BitVec64) =
+    ut_word(w) ∧ bvand(bvlshr(w,ut_bit(c)),cf_u(1))=cf_u(1)
+// Typed array access uses target element storage bytes, not the table's bit
+// packing or the host sizeof(int). Validate before multiplication/addressing.
+define ut_access(index : BitVec64,count : BitVec64,stride : BitVec64,
+    extent : BitVec64,policy : BitVec64,wire : BitVec64) =
+    stride≠cf_u(0) ∧ bvult(index,count) ∧ bvule(count,policy) ∧ bvule(count,wire) ∧
+    cf_array(count,stride,extent)
+// Port/regeneration identity keeps upstream source, Unicode version, algorithm,
+// target ABI and produced bytes distinct. No ambient host tables are accepted.
+define ut_identity(source : BitVec(256),pinned_source : BitVec(256),
+    unicode : BitVec(256),selected_unicode : BitVec(256),abi : BitVec(256),selected_abi : BitVec(256),
+    algorithm : BitVec(256),selected_algorithm : BitVec(256),bytes : BitVec(256),receipt : BitVec(256)) =
+    cf_profile(source,pinned_source,cf_yes()) ∧ cf_profile(unicode,selected_unicode,cf_yes()) ∧
+    cf_profile(abi,selected_abi,cf_yes()) ∧ cf_profile(algorithm,selected_algorithm,cf_yes()) ∧
+    cf_profile(bytes,receipt,cf_yes())

@@ -1,6 +1,7 @@
 //! A2.3.2: synchronous, bounded initialization under one exclusive Fabric
 //! borrow. Implements a23_chunk/a23_dirty and init108 byte/tag/prefix effects.
 //! Completion does not publish anything or permit reclaiming attached storage.
+mod locale;
 use super::*;
 use std::ops::Range;
 

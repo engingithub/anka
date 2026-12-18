@@ -1,0 +1,185 @@
+=== Prior focused laptop run ===
+TC142 build: cargo test --release --lib --no-run
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.71s
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.71s
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.02s
+TC142 focused-02: cargo test --release --lib anka64::os::compiler_retry::capture::tests::tc142_capture_preflight_accepts_current_union_wire_and_rejects_old_static_wire -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+TC142 focused-03: cargo test --release --lib anka64::core::tests::unions::tc142_union_zero_scalar_never_forges_typed_null -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+TC142 focused-04: cargo test --release --lib anka64::core::tests::unions::tc142_union_byte_overwrite_destroys_null_marker_and_copy_denial_is_atomic -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+TC142 focused-05: cargo test --release --lib anka64::core::tests::unions::tc142_union_resource_refusal_never_changes_bytes -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+TC142 focused-06: cargo test --release --lib anka64::os::locales::tests::tc142_locale_policy_is_explicit_validated_and_publication_bound -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.00s
+TC142 focused-07: cargo test --release --lib anka64::os::locales::tests::tc142_locale_handles_are_owned_immutable_consumed_and_bounded -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+TC142 focused-08: cargo test --release --lib anka64::os::locales::tests::tc142_locale_query_is_readonly_revoked_and_failed_update_preserves_selection -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.02s
+TC142 focused-09: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_fixture_modules_pass_protected_admission -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+TC142 focused-10: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances -- --exact --nocapture --test-threads=1
+TC142 protected execution: stage3/union_assignment
+TC142 protected execution: stage3/invalid_bool
+TC142 protected execution: stage3/valid_bool_zero
+TC142 protected execution: stage3/valid_bool_one
+TC142 protected execution: stage3/typed_null
+TC142 protected execution: stage3/scalar_cannot_forge
+TC142 protected execution: stage3/inactive_pointer
+TC142 protected execution: stage3/static_alias
+TC142 protected execution: stage3/static_alias_switch
+TC142 protected execution: stage3/nested_static_alias
+TC142 protected execution: stage3/saved_pointee
+TC142 protected execution: stage3/common_prefix
+TC142 protected execution: stage3/nested_initializer
+TC142 protected execution: stage3/array_initializer
+TC142 protected execution: stage3/record_initializer
+TC142 protected execution: stage3/saved_member_alias
+TC142 protected execution: stage3/outside_common_prefix
+TC142 protected execution: stage3/adjacent_plain_leaves
+TC142 protected execution: stage3/complete
+TC142 protected execution: stage3/invalid_ctype
+TC142 protected execution: stage3/readonly_query
+TC142 protected execution: stage3/expired_query
+TC142 protected execution: stage3/expired_locale
+TC142 protected execution: abi2/union_assignment
+TC142 protected execution: abi2/invalid_bool
+TC142 protected execution: abi2/valid_bool_zero
+TC142 protected execution: abi2/valid_bool_one
+TC142 protected execution: abi2/typed_null
+TC142 protected execution: abi2/scalar_cannot_forge
+TC142 protected execution: abi2/inactive_pointer
+TC142 protected execution: abi2/static_alias
+TC142 protected execution: abi2/static_alias_switch
+TC142 protected execution: abi2/nested_static_alias
+TC142 protected execution: abi2/saved_pointee
+TC142 protected execution: abi2/common_prefix
+TC142 protected execution: abi2/nested_initializer
+TC142 protected execution: abi2/array_initializer
+TC142 protected execution: abi2/record_initializer
+TC142 protected execution: abi2/saved_member_alias
+TC142 protected execution: abi2/outside_common_prefix
+TC142 protected execution: abi2/adjacent_plain_leaves
+TC142 protected execution: abi2/complete
+TC142 protected execution: abi2/invalid_ctype
+TC142 protected execution: abi2/readonly_query
+TC142 protected execution: abi2/expired_query
+TC142 protected execution: abi2/expired_locale
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 51.90s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 51.90s
+TC142 focused-11: cargo test --release --lib anka64::compiler_adapter::protected_modules::tests::static_storage_execution_tests::tc140_entry_all_native_emitted_cases_execute_before_fixed_point -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 5.59s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 5.59s
+Selected TC142 checks completed (--focused-only). Retain logs and /Users/enginatik/git/cee/anka/target/unions-locale-acceptance/result-focused-only.json with this source revision.
+=== Combined guest laptop run ===
+TC142 build: cargo test --release --lib --no-run
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.64s
+TC142 active CC_A: checked arithmetic, faults and complete CC_B bootstrap passed; seed_bytes=27860 source_bytes=20686 ccb_bytes=83304
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.64s
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.02s
+TC142 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_guest_compilers_unions_locales -- --exact --ignored --nocapture --test-threads=1
+CC2 fixed-point: CC2_0 ready (code=566184 backing=566184)
+CC2 fixed-point: CC2_1 linked (code=823248 backing=823248 entry=492392)
+CC2 fixed-point: CC2_2 linked (code=823248 backing=823248 entry=492392)
+TC142 Stage-3 module 1/22
+TC142 Stage-3 module 2/22
+TC142 Stage-3 module 3/22
+TC142 Stage-3 module 4/22
+TC142 Stage-3 module 5/22
+TC142 Stage-3 module 6/22
+TC142 Stage-3 module 7/22
+TC142 Stage-3 module 8/22
+TC142 Stage-3 module 9/22
+TC142 Stage-3 module 10/22
+TC142 Stage-3 module 11/22
+TC142 Stage-3 module 12/22
+TC142 Stage-3 module 13/22
+TC142 Stage-3 module 14/22
+TC142 Stage-3 module 15/22
+TC142 Stage-3 module 16/22
+TC142 Stage-3 module 17/22
+TC142 Stage-3 module 18/22
+TC142 Stage-3 module 19/22
+TC142 Stage-3 module 20/22
+TC142 Stage-3 module 21/22
+TC142 Stage-3 module 22/22
+TC142 ABI-2 module 1/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 130572288, retained_limit: 402653184, retained_used: 130572288, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 258421984 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=47.368s timed_out=false
+TC142 ABI-2 module 2/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 139079680, retained_limit: 402653184, retained_used: 139079680, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 266929376 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=0.681s timed_out=false
+TC142 ABI-2 module 3/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 147271680, retained_limit: 402653184, retained_used: 147271680, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 275121376 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=32.194s timed_out=false
+TC142 ABI-2 module 4/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 155668480, retained_limit: 402653184, retained_used: 155668480, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 283518176 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=25.880s timed_out=false
+TC142 ABI-2 module 5/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 164007936, retained_limit: 402653184, retained_used: 164007936, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 291857632 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=133.143s timed_out=false
+TC142 ABI-2 module 6/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 172748800, retained_limit: 402653184, retained_used: 172748800, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 300598496 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=87.550s timed_out=false
+TC142 ABI-2 module 7/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 181411840, retained_limit: 402653184, retained_used: 181411840, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 309261536 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=183.320s timed_out=false
+TC142 ABI-2 module 8/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 191180800, retained_limit: 402653184, retained_used: 191180800, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 319030496 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=165.600s timed_out=false
+TC142 ABI-2 module 9/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 200949760, retained_limit: 402653184, retained_used: 200949760, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 328799456 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=20.309s timed_out=false
+TC142 ABI-2 module 10/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 209309696, retained_limit: 402653184, retained_used: 209309696, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 337159392 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=16.579s timed_out=false
+TC142 ABI-2 module 11/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 217649152, retained_limit: 402653184, retained_used: 217649152, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 345498848 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=17.995s timed_out=false
+TC142 ABI-2 module 12/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 225980416, retained_limit: 402653184, retained_used: 225980416, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 353830112 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=267.352s timed_out=false
+TC142 ABI-2 module 13/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 236294144, retained_limit: 402653184, retained_used: 236294144, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 364143840 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=39.987s timed_out=false
+TC142 ABI-2 module 14/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 244850688, retained_limit: 402653184, retained_used: 244850688, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 372700384 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=281.663s timed_out=false
+TC142 ABI-2 module 15/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 255164416, retained_limit: 402653184, retained_used: 255164416, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 383014112 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=165.332s timed_out=false
+TC142 ABI-2 module 16/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 264679424, retained_limit: 402653184, retained_used: 264679424, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 392529120 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=23.973s timed_out=false
+TC142 ABI-2 module 17/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 273039360, retained_limit: 402653184, retained_used: 273039360, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 400889056 }
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=291.805s timed_out=false
+TC142 ABI-2 module 18/22
+TC142 before module: StorageUsage { owner_limit: 536870912, owner_used: 283373568, retained_limit: 402653184, retained_used: 283373568, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 411223264 }
+[DEBUG guest] TIMEOUT phase=tc142-abi2 exceeded ANKA_DEBUG_TIMEOUT_SECS=300 after 300.000s; see preceding process/frame diagnostics
+called `Result::unwrap()` on an `Err` value: "phase=tc142-abi2 exceeded ANKA_DEBUG_TIMEOUT_SECS=300 after 300.000s; see preceding process/frame diagnostics"
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=300.000s timed_out=true
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 3232.19s
+[DEBUG guest] TIMEOUT phase=tc142-abi2 exceeded ANKA_DEBUG_TIMEOUT_SECS=300 after 300.000s; see preceding process/frame diagnostics
+called `Result::unwrap()` on an `Err` value: "phase=tc142-abi2 exceeded ANKA_DEBUG_TIMEOUT_SECS=300 after 300.000s; see preceding process/frame diagnostics"
+[DEBUG guest] phase=tc142-abi2 scope-ended elapsed=300.000s timed_out=true
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 3232.19s
+TC142 failed guest; stopped before later stages. /Users/enginatik/git/cee/anka/target/unions-locale-acceptance/guest.log

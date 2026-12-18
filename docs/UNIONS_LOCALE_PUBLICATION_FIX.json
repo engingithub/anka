@@ -1,0 +1,228 @@
+{
+  "task": "TC142",
+  "date": "2026-12-18",
+  "inputs": [
+    {
+      "filename": "Archive(20261218-085936).zip",
+      "sha256": "42fbcbfab4ded305c8a9f1998f3f3dd8a8a93e384c2b915270a1994ec250d8a1",
+      "bytes": 23115795
+    },
+    {
+      "filename": "test-output-anka110-unions-locale-runtime-deadline-fix.txt.zip",
+      "sha256": "b0f334d8cbf733ad12f7215acce2e22b8eb57884b4a852693c7c64e05b0fde64",
+      "bytes": 366487
+    },
+    {
+      "filename": "tc142-deadline-laptop-output.txt",
+      "sha256": "918dd9b16639a35303afbb06d9e908a8b5c2d08e77e7ff3609465ef7328ecbeb",
+      "bytes": 3452526
+    }
+  ],
+  "overall_accepted": false,
+  "laptop_guest": {
+    "abi2_passed": true,
+    "elapsed_seconds": 3098.55,
+    "modules": 22,
+    "application_runs": 2,
+    "exit_status": 42,
+    "transient_bytes_at_completion": 0,
+    "stage3_previously_passed": true,
+    "fixed_point_code_bytes": 823248,
+    "compile_publish_seconds": 2350.763,
+    "preprocess_submit_seconds": 286.821,
+    "module_timings": [
+      {
+        "source": "userspace/lib/unicode/toupper.c",
+        "preprocess_submit_seconds": 37.076,
+        "compile_publish_seconds": 208.143,
+        "polls": 2472084
+      },
+      {
+        "source": "userspace/bin/unions_locale_probe.c",
+        "preprocess_submit_seconds": 5.124,
+        "compile_publish_seconds": 56.528,
+        "polls": 637737
+      },
+      {
+        "source": "userspace/lib/errno.c",
+        "preprocess_submit_seconds": 0.247,
+        "compile_publish_seconds": 0.618,
+        "polls": 7935
+      },
+      {
+        "source": "userspace/lib/ctype.c",
+        "preprocess_submit_seconds": 2.879,
+        "compile_publish_seconds": 37.019,
+        "polls": 355977
+      },
+      {
+        "source": "userspace/lib/locale.c",
+        "preprocess_submit_seconds": 2.669,
+        "compile_publish_seconds": 22.777,
+        "polls": 220578
+      },
+      {
+        "source": "userspace/lib/wctype.c",
+        "preprocess_submit_seconds": 8.028,
+        "compile_publish_seconds": 116.916,
+        "polls": 1294531
+      },
+      {
+        "source": "userspace/lib/multibyte.c",
+        "preprocess_submit_seconds": 6.327,
+        "compile_publish_seconds": 98.104,
+        "polls": 696109
+      },
+      {
+        "source": "userspace/lib/unicode/alnum.c",
+        "preprocess_submit_seconds": 24.859,
+        "compile_publish_seconds": 158.443,
+        "polls": 1356350
+      },
+      {
+        "source": "userspace/lib/unicode/alpha.c",
+        "preprocess_submit_seconds": 24.568,
+        "compile_publish_seconds": 190.243,
+        "polls": 1356350
+      },
+      {
+        "source": "userspace/lib/unicode/blank.c",
+        "preprocess_submit_seconds": 2.646,
+        "compile_publish_seconds": 17.976,
+        "polls": 146802
+      },
+      {
+        "source": "userspace/lib/unicode/cntrl.c",
+        "preprocess_submit_seconds": 2.353,
+        "compile_publish_seconds": 18.645,
+        "polls": 129918
+      },
+      {
+        "source": "userspace/lib/unicode/digit.c",
+        "preprocess_submit_seconds": 2.244,
+        "compile_publish_seconds": 16.568,
+        "polls": 121476
+      },
+      {
+        "source": "userspace/lib/unicode/graph.c",
+        "preprocess_submit_seconds": 32.534,
+        "compile_publish_seconds": 240.341,
+        "polls": 1782867
+      },
+      {
+        "source": "userspace/lib/unicode/lower.c",
+        "preprocess_submit_seconds": 5.709,
+        "compile_publish_seconds": 45.673,
+        "polls": 315508
+      },
+      {
+        "source": "userspace/lib/unicode/print.c",
+        "preprocess_submit_seconds": 32.678,
+        "compile_publish_seconds": 255.531,
+        "polls": 1782867
+      },
+      {
+        "source": "userspace/lib/unicode/punct.c",
+        "preprocess_submit_seconds": 20.559,
+        "compile_publish_seconds": 183.823,
+        "polls": 1147474
+      },
+      {
+        "source": "userspace/lib/unicode/space.c",
+        "preprocess_submit_seconds": 2.675,
+        "compile_publish_seconds": 21.704,
+        "polls": 146802
+      },
+      {
+        "source": "userspace/lib/unicode/tolower.c",
+        "preprocess_submit_seconds": 30.811,
+        "compile_publish_seconds": 325.093,
+        "polls": 2057340
+      },
+      {
+        "source": "userspace/lib/unicode/upper.c",
+        "preprocess_submit_seconds": 5.578,
+        "compile_publish_seconds": 49.142,
+        "polls": 307057
+      },
+      {
+        "source": "userspace/lib/unicode/width.c",
+        "preprocess_submit_seconds": 19.986,
+        "compile_publish_seconds": 137.749,
+        "polls": 1238525
+      },
+      {
+        "source": "userspace/lib/unicode/width2.c",
+        "preprocess_submit_seconds": 15.035,
+        "compile_publish_seconds": 132.404,
+        "polls": 802751
+      },
+      {
+        "source": "userspace/lib/unicode/xdigit.c",
+        "preprocess_submit_seconds": 2.236,
+        "compile_publish_seconds": 17.323,
+        "polls": 121629
+      }
+    ]
+  },
+  "questioned_preprocessing": {
+    "enclosing_test": "anka64::guest_files_demo::file_tools_tests::ft131_real_guest_tools_binary_eof_authority_output_and_cleanup",
+    "input_role": "exact Stage-3 compiler source during fixed-point construction",
+    "completed": true,
+    "status": 0,
+    "seconds": 146.754,
+    "output_bytes": 106433,
+    "dispatches": 2186900000,
+    "semantic_work": 1027750,
+    "workspace_peak_bytes": 23244920
+  },
+  "laptop_full_regression": {
+    "passed": 2486,
+    "failed": 3,
+    "ignored": 45,
+    "seconds": 2828.53,
+    "failures": [
+      "c26_oversized_capture_still_validates_last_symbol_and_refunds_stage",
+      "c26_oversized_closed_capture_excludes_unused_arena_tail",
+      "c26_oversized_publication_exact_bytes_independent_capacities_and_read_only"
+    ]
+  },
+  "cause": {
+    "fixture_global_bytes": 67108864,
+    "fixture_heap_pool_bytes": 16777216,
+    "protected_shadow_cells": 1048576,
+    "pointer_metadata_growth": "TC142 added a protected union_guard to ScopedPointer; the fixed shadow table charges Option<ScopedPointer> per cell",
+    "host_cell_size": "queried using size_of at runtime; no fixed host-size assumption in correction",
+    "aom_bytes": 264360,
+    "capture_staging_bytes": 8463616,
+    "page_rounded_capture_staging_bytes": 8466432,
+    "observed_errors": [
+      "GlobalBytes",
+      "expected Admission assertion not reached"
+    ]
+  },
+  "correction": {
+    "selected_profile": "ANKA_COMPILER_STORAGE_CONFIG",
+    "default_global_bytes": 536870912,
+    "acceptance_global_bytes": 1073741824,
+    "valid_fixture_owner_limit_bytes": 16777216,
+    "intentional_owner_denial_bytes": 1048576,
+    "production_changed": false,
+    "compiler_or_library_changed": false,
+    "existing_config_defaults_changed": false,
+    "source_policy_change": "fixture global quota now reads the existing selected compiler storage profile",
+    "focused_selector": "--regression-fixes-only",
+    "focused_rust_checks": 6,
+    "guest_rerun_required": false
+  },
+  "validation": {
+    "python_runner_tests": 10,
+    "python_runner_passed": true,
+    "checks_log": "docs/UNIONS_LOCALE_PUBLICATION_FIX_CHECKS.log",
+    "checks_log_sha256": "2cff72b3813b7c470b80c3d1461a3a335a2606932a7d7a6ad76fcd91e66800b8",
+    "python_3_9_syntax": "passed",
+    "remote_rust_build_or_tests": false,
+    "revised_rust_focused": "pending laptop",
+    "full_regression": "pending laptop"
+  }
+}

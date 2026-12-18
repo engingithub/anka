@@ -194,7 +194,7 @@ fn a22_complete_reservation_commits_once_with_exact_four_record_identity() {
     let pointer = ScopedPointer {
         slot: r.slot,
         generation: r.generation,
-        position: 0, view_start: 0, view_end: u64::MAX
+        position: 0, view_start: 0, view_end: u64::MAX, union_guard: 0
     };
     assert_eq!(t.resolve(pointer, 7, 1, false), Err(PointerError::Stale));
     assert_eq!(t.backing(pointer), None);

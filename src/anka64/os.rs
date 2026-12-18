@@ -23,6 +23,7 @@ pub(crate) mod typed_socket;
 pub(crate) mod guest_files;
 mod strings;
 mod structures;
+pub(crate) mod locales;
 pub(crate) mod guest_directories;
 mod cleanup_workers;
 mod heap_context;
@@ -31,6 +32,8 @@ mod heap_application;
 use heap_application::{HeapService, HeapFreeWait};
 mod heap_work;
 mod application_entry;
+#[cfg(feature = "qemu-kernel")]
+pub(crate) use application_entry::launcher;
 pub(crate) mod compiler_retry;
 pub(crate) mod preprocessor_transport;
 pub(crate) mod application_run;
@@ -72,6 +75,8 @@ pub const SYS_BYTE_CHECK:u64=30;
 pub const SYS_BYTE_PAIR:u64=31;
 pub const SYS_STRING_STATE:u64=32;
 pub const SYS_AGGREGATE:u64=33;
+pub const SYS_LOCALE_REF:u64=34;
+pub const SYS_LOCALE_VALUE:u64=35;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -1071,9 +1076,12 @@ impl DeviceRegistry {
 }
 
 pub struct Kernel {
+    #[cfg(feature = "qemu-kernel")]
+    pub(crate) dispatch: Option<super::core::dispatch::Driver>,
     socket_endpoint: Option<typed_socket::Endpoint>,
     guest_files: Option<guest_files::Service>,
     guest_directories: Option<guest_directories::Service>,
+    locale_instances:Vec<locales::Instance>,
     application_entry_binding: Option<application_entry::ApplicationEntry>,
     compiler_jobs: compiler_retry::jobs::CompilerJobs,
     compiler_admission: Option<compiler_retry::admission::CompilerAdmission>,
@@ -1134,6 +1142,7 @@ impl Kernel {
             socket_endpoint: None,
             guest_files: None,
             guest_directories: None,
+            locale_instances:Vec::new(),
             application_entry_binding: None,
             compiler_jobs: Default::default(),
             compiler_admission: None,
@@ -1146,6 +1155,8 @@ impl Kernel {
             fabric,
             processes: Vec::new(),
             byte_output: Vec::new(),
+            #[cfg(feature = "qemu-kernel")]
+            dispatch: None,
             application_run: None,
             mailboxes: Vec::new(),
             current: 0,
@@ -2524,7 +2535,23 @@ impl Kernel {
             }
 
             // ── Execute one instruction ───────────────────────────
+            #[cfg(not(feature = "qemu-kernel"))]
             let result = self.processes[idx].core.step(&mut self.fabric);
+            #[cfg(feature = "qemu-kernel")]
+            let result = match &mut self.dispatch {
+                Some(driver) if self.processes[idx].parent == Some(ProcessKey {
+                    slot: 0, generation: self.processes[0].generation,
+                }) => {
+                    let proc = &mut self.processes[idx];
+                    let key = ProcessKey { slot: idx, generation: proc.generation };
+                    let Some(result) = driver.step(key, &mut proc.core, &mut self.fabric) else {
+                        self.finish_process(idx, ProcessResult::ProtectionFault);
+                        return false;
+                    };
+                    result
+                }
+                _ => self.processes[idx].core.step(&mut self.fabric),
+            };
             match result {
                 super::core::StepResult::Continue => {
                     // ── Committed: tick devices, route assertions ──
@@ -2808,6 +2835,7 @@ impl Kernel {
                     } else {self.resume_from_trap(idx);}
                 },
                 SYS_AGGREGATE => self.handle_guest_aggregate(idx,words,kinds),
+                SYS_LOCALE_REF|SYS_LOCALE_VALUE => self.handle_locale(idx,words,kinds),
                 SYS_BYTE_CHECK | SYS_BYTE_PAIR | SYS_STRING_STATE => self.handle_guest_string(idx,words,kinds),
                 SYS_FILE_REF | SYS_FILE_IO | SYS_FILE_RESULT => {
                     if self.guest_directories.is_some(){self.handle_guest_directory(idx,words,kinds)}else{self.handle_guest_file(idx,words,kinds)}

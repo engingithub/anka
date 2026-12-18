@@ -9,11 +9,11 @@ fn fixture_value(value:u64)->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId
     let code=a.to_bytes();
     let mut meta=Vec::new();
     let mut put=|words:&[u64]|{for n in words{meta.extend(n.to_le_bytes());}};
-    put(&[1345400887,4,48,1,0,48,16,0,0,4,1]);
-    put(&[0,8,8,1,0,0,value]);
-    put(&[1,16,16,0,1,1,0,0,0,0,0,0,0,8]); // const pointer -> scalar
-    put(&[2,16,16,1,1,1,0,0,0,0,2,0,0,16]); // self pointer
-    put(&[3,16,16,1,1,0,0,0,0]); // semantic null
+    put(&[1345400887,5,48,1,0,48,16,0,0,4,1]);
+    put(&[0,8,8,1,0,0,0,value]);
+    put(&[1,16,16,0,1,1,0,0,0,0,0,0,0,0,8,0]); // const pointer -> scalar
+    put(&[2,16,16,1,1,1,0,0,0,0,0,2,0,0,16,0]); // self pointer
+    put(&[3,16,16,1,1,0,0,0,0,0]); // semantic null
     put(&[16,0]);drop(put);
     let program=ValidatedPointerProgram::from_image(&code,&meta).unwrap().unwrap();
     f.write_physical(0,&code);f.write_physical(48,&meta);seal_text(&mut f,text,domain);

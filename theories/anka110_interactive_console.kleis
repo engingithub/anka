@@ -1,0 +1,397 @@
+// Q06.4a. Local interactive byte console, one protected child, one outstanding
+// syscall. Specification only. Q06.3 immutable input and final output stay separate.
+// The kernel serializes these transitions. The host exchanges copied bytes and
+// opaque identifiers only. No borrowed guest pointer survives a scheduler turn.
+import "anka110_socket_capacity.kleis"
+
+// Reuse charged queue geometry and incarnation checks. Do not inherit the
+// socket ABI's 1024-byte limit or expose its retry sentinel in a guest register.
+define ic_chunk() = bvconst(4096,64)
+define ic_limit() = bvconst(65536,64)
+define ic_bind(rx : BitVec64,tx : BitVec64,meta : BitVec64,owner : BitVec64,global_free : BitVec64,ready : Bool) =
+    ready ∧ sc_admit(rx,tx,meta,ic_limit(),owner,global_free)
+define ic_room(cap : BitVec64,used : BitVec64,n : BitVec64) =
+    bvule(used,cap) ∧ bvule(n,bvsub(cap,used))
+// Host ingress charges a cumulative RX budget. FIN is accepted atomically
+// with its fragment. At the budget boundary a zero-byte FIN remains possible.
+define ic_offer(ticket : Bool,fin : Bool,cap : BitVec64,used : BitVec64,n : BitVec64,total : BitVec64,budget : BitVec64) =
+    bvule(cap,ic_limit()) ∧ sc_delivery(ticket,fin,cap,used,n) ∧ ic_room(budget,total,n)
+// The offered offset must equal all previously admitted input, including
+// bytes already consumed. Reject duplicates even after space reopens.
+define ic_ingress(ticket : Bool,offset : BitVec64,fin : Bool,cap : BitVec64,used : BitVec64,
+    n : BitVec64,total : BitVec64,budget : BitVec64) =
+    (offset=total) ∧ bvule(used,total) ∧ ic_offer(ticket,fin,cap,used,n,total,budget)
+define ic_add(accepted : Bool,used : BitVec64,n : BitVec64) =
+    if accepted then bvadd(used,n) else used
+// A host acknowledges only the prefix actually accepted. Draining TX does
+// not restore cumulative credit. Old acknowledgements cannot drain twice.
+define ic_drain(ticket : Bool,expected : BitVec64,offset : BitVec64,used : BitVec64,n : BitVec64) =
+    ticket ∧ (expected=offset) ∧ bvule(n,used) ∧ bvule(used,ic_limit()) ∧ sc_fit(offset,n)
+define ic_drop(accepted : Bool,used : BitVec64,n : BitVec64) =
+    if accepted then bvsub(used,n) else used
+
+// Full span certificates come from in108_destination / io108_buffer or
+// protected heap equivalents, on the saved frame, including zero and EOF.
+define ic_admit(rx : Bool,current : Bool,number : BitVec64,reserved : BitVec64,flags : BitVec64,
+    k01 : BitVec8,k45 : BitVec8,rx_right : Bool,tx_right : Bool,writable : Bool,readable : Bool) =
+    current ∧ (if rx then (rx_right ∧ writable ∧ in108_abi(number,reserved,flags,k01,k45))
+        else (tx_right ∧ readable ∧ io108_abi(number,reserved,flags,k01,k45)))
+
+// Internal plan. WAIT preserves the trap. ERROR returns -1. Successful
+// writes are whole calls. A permanently impossible write must never wait.
+// EOF half-closes input only, and queued input takes priority over EOF.
+define ic_wait() = sk_again()
+define ic_read(ok : Bool,cap : BitVec64,used : BitVec64,n : BitVec64,fin : Bool) =
+    if ¬ok ∨ (cap=sk_zero()) ∨ bvugt(cap,ic_limit()) ∨ bvugt(used,cap) ∨ bvugt(n,ic_chunk()) then sk_error()
+    else if n=sk_zero() then sk_zero()
+    else if used=sk_zero() then (if fin then sk_zero() else ic_wait())
+    else sk_min(n,used)
+define ic_write(ok : Bool,cap : BitVec64,used : BitVec64,n : BitVec64,total : BitVec64,budget : BitVec64) =
+    if ¬ok ∨ (cap=sk_zero()) ∨ bvugt(cap,ic_limit()) ∨ bvugt(used,cap) ∨ bvugt(n,ic_chunk())
+        ∨ bvugt(n,cap) ∨ ¬ic_room(budget,total,n) then sk_error()
+    else if ic_room(cap,used,n) then n else ic_wait()
+
+// The offer is ordered. The waiter is keyed independently of transport
+// offsets. Fresh nonzero sequence numbers cannot wrap within a session.
+define ic_fresh(previous : BitVec64,next : BitVec64) = bvugt(next,previous)
+define ic_match(pending : Bool,same_owner : Bool,epoch : BitVec64,event : BitVec64,
+    request : BitVec64,reply : BitVec64) =
+    pending ∧ same_owner ∧ bvugt(epoch,sk_zero()) ∧ (epoch=event)
+    ∧ bvugt(request,sk_zero()) ∧ (request=reply)
+// Re-evaluate the plan on wake, using current queue counts and authority.
+// Unmatched events leave the outstanding frame untouched. Cancellation,
+// disconnect or loss of frame ownership terminates without an event return.
+// Revoked buffer rights return -1 through a still authentic frame.
+define ic_abort(hit : Bool,frame : Bool,cancel : Bool) = hit ∧ (cancel ∨ ¬frame)
+define ic_resume(hit : Bool,frame : Bool,cancel : Bool,plan : BitVec64) =
+    hit ∧ frame ∧ ¬cancel ∧ ¬(plan=ic_wait())
+define ic_pending(pending : Bool,hit : Bool,frame : Bool,cancel : Bool,plan : BitVec64) =
+    pending ∧ ¬ic_abort(hit,frame,cancel) ∧ ¬ic_resume(hit,frame,cancel,plan)
+// Only a resume writes R0 and consumes the saved trap exactly once.
+// A final Fabric copy failure consumes no bytes and publishes no prefix.
+define ic_return(plan : BitVec64,copied : Bool) =
+    if plan=sk_zero() then sk_zero()
+    else if copied ∧ bvule(plan,ic_chunk()) then plan else sk_error()
+define ic_count(resume : Bool,plan : BitVec64,copied : Bool) =
+    if resume ∧ bvule(ic_return(plan,copied),ic_chunk()) then plan else sk_zero()
+define ic_after(rx : Bool,used : BitVec64,resume : Bool,plan : BitVec64,copied : Bool) =
+    if rx then bvsub(used,ic_count(resume,plan,copied)) else bvadd(used,ic_count(resume,plan,copied))
+
+// Logical FIFO positions in a well-formed stream. Total counts accepted
+// bytes monotonically. A successful partial transfer advances the head.
+// A query outside the live suffix has no source (the reserved error index).
+define ic_source(total : BitVec64,used : BitVec64,index : BitVec64) =
+    if bvule(used,total) ∧ bvult(index,used) then bvadd(bvsub(total,used),index) else sk_error()
+define ic_byte(base : BitVec64,query : BitVec64,plan : BitVec64,resume : Bool,copied : Bool,
+    staged : BitVec8,old : BitVec8) =
+    in108_byte(bvconst(1,8),base,ic_count(resume,plan,copied),query,staged,old)
+define ic_tag(base : BitVec64,cell : BitVec64,plan : BitVec64,resume : Bool,copied : Bool,old : BitVec8) =
+    in108_tag(bvconst(1,8),base,ic_count(resume,plan,copied),cell,old)
+
+// Extend the existing scheduler selector after resolution and cleanup.
+// Waiting for host readiness consumes no instructions or guest timer ticks.
+define ic_runnable(otherwise_ready : Bool,pending : Bool) = otherwise_ready ∧ ¬pending
+define ic_park(runnable : Bool,resolvable : Bool,autonomous : Bool,external_wait : Bool) =
+    external_wait ∧ ¬runnable ∧ ¬resolvable ∧ ¬autonomous
+// Project one scheduler decision onto the instruction or timer counter.
+// An external readiness notification alone is not a committed instruction.
+define ic_tick(before : BitVec64,parked : Bool,committed : Bool) =
+    if committed ∧ ¬parked then bvadd(before,bvconst(1,64)) else before
+// A clean exit drains committed TX before publishing the final status.
+// Cancellation may discard private queues after invalidation. Already
+// acknowledged external bytes cannot be retracted. Refund follows scrub.
+define ic_exit(exited : Bool,pending : Bool,tx : BitVec64) =
+    exited ∧ ¬pending ∧ (tx=sk_zero())
+define ic_release(key : BitVec64,event : BitVec64,debt : BitVec64,live : Bool,pending : Bool,
+    dropped : Bool,scrubbed : Bool,release_ok : Bool) =
+    sc_refund(key,event,debt,¬live ∧ ¬pending ∧ dropped ∧ scrubbed,release_ok)
+
+// Binding and saved syscall authority
+example "charged duplex queues fit exactly" {
+    assert(ic_bind(bvconst(4096,64),bvconst(4096,64),bvconst(64,64),bvconst(8256,64),bvconst(8256,64),sk_true()))
+}
+example "oversized backing rejected" {
+    assert(¬ic_bind(bvconst(65537,64),bvconst(1,64),bvconst(1,64),bvconst(70000,64),bvconst(70000,64),sk_true()))
+}
+example "owner short by one byte" {
+    assert(¬ic_bind(bvconst(4096,64),bvconst(4096,64),bvconst(64,64),bvconst(8255,64),bvconst(8256,64),sk_true()))
+}
+example "unpublished backing has no authority" {
+    assert(¬ic_bind(bvconst(1,64),bvconst(1,64),bvconst(1,64),bvconst(3,64),bvconst(3,64),sk_false()))
+}
+example "read requires writable destination" {
+    assert(ic_admit(sk_true(),sk_true(),bvconst(20,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_true(),sk_false(),sk_true(),sk_false()))
+}
+example "read cannot borrow output authority" {
+    assert(¬ic_admit(sk_true(),sk_true(),bvconst(20,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_false(),sk_true(),sk_true(),sk_true()))
+}
+example "write requires readable source" {
+    assert(ic_admit(sk_false(),sk_true(),bvconst(1,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_false(),sk_true(),sk_false(),sk_true()))
+}
+example "write rejects tagged length" {
+    assert(¬ic_admit(sk_false(),sk_true(),bvconst(1,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(1,8),sk_false(),sk_true(),sk_false(),sk_true()))
+}
+example "wrong syscall number denied" {
+    assert(¬ic_admit(sk_true(),sk_true(),bvconst(1,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_true(),sk_true(),sk_true(),sk_true()))
+}
+example "stale stream ticket denies access" {
+    assert(¬ic_admit(sk_true(),sk_ticket(sk_true(),sk_true(),sk_true(),bvconst(5,64),bvconst(6,64)),bvconst(20,64),sk_zero(),sk_zero(),bvconst(0,8),bvconst(0,8),sk_true(),sk_false(),sk_true(),sk_false()))
+}
+
+// RX delivery, EOF and consumption
+example "empty open read suspends" {
+    assert(ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_false())=ic_wait())
+}
+example "empty closed read returns EOF" {
+    assert(ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_true())=sk_zero())
+}
+example "zero length does not wait" {
+    assert(ic_read(sk_true(),bvconst(8,64),sk_zero(),sk_zero(),sk_false())=sk_zero())
+}
+example "zero length does not waive authority" {
+    assert(ic_read(sk_false(),bvconst(8,64),sk_zero(),sk_zero(),sk_false())=sk_error())
+}
+example "invalid destination rejected at EOF" {
+    assert(ic_read(sk_false(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_true())=sk_error())
+}
+example "invalid destination preserves queue" {
+    assert(ic_after(sk_true(),bvconst(3,64),sk_true(),ic_read(sk_false(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_true())=bvconst(3,64))
+}
+example "short read before EOF" {
+    assert(ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_true())=bvconst(3,64))
+}
+example "partial read leaves suffix" {
+    assert(ic_after(sk_true(),bvconst(8,64),sk_true(),ic_read(sk_true(),bvconst(8,64),bvconst(8,64),bvconst(3,64),sk_false()),sk_true())=bvconst(5,64))
+}
+example "4096 byte read allowed" {
+    assert(ic_read(sk_true(),bvconst(4096,64),bvconst(4096,64),bvconst(4096,64),sk_false())=bvconst(4096,64))
+}
+example "4097 byte read denied" {
+    assert(ic_read(sk_true(),bvconst(8192,64),bvconst(8192,64),bvconst(4097,64),sk_false())=sk_error())
+}
+example "copy failure preserves queued bytes" {
+    assert(ic_after(sk_true(),bvconst(3,64),sk_true(),ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_false())=bvconst(3,64))
+}
+example "copy failure reports error" {
+    assert(ic_return(ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_false())=sk_error())
+}
+example "oversized fragment preserves occupancy" {
+    assert(ic_add(ic_offer(sk_true(),sk_false(),bvconst(8,64),bvconst(7,64),bvconst(2,64),bvconst(7,64),bvconst(32,64)),bvconst(7,64),bvconst(2,64))=bvconst(7,64))
+}
+example "rejected fragment cannot publish FIN" {
+    assert(¬sk_fin_after(sk_false(),ic_offer(sk_true(),sk_false(),bvconst(8,64),bvconst(7,64),bvconst(2,64),bvconst(7,64),bvconst(32,64)),sk_true()))
+}
+example "accepted final fragment drains before EOF" {
+    assert(ic_read(sk_true(),bvconst(8,64),ic_add(ic_offer(sk_true(),sk_false(),bvconst(8,64),sk_zero(),bvconst(3,64),sk_zero(),bvconst(3,64)),sk_zero(),bvconst(3,64)),bvconst(4,64),sk_true())=bvconst(3,64))
+}
+example "FIN still fits at full budget" {
+    assert(sk_fin_after(sk_false(),ic_offer(sk_true(),sk_false(),bvconst(8,64),bvconst(8,64),sk_zero(),bvconst(8,64),bvconst(8,64)),sk_true()))
+}
+example "later bytes cannot reopen EOF" {
+    assert(¬ic_offer(sk_true(),sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),bvconst(2,64),bvconst(8,64)))
+}
+example "RX drain cannot restore session budget" {
+    assert(¬ic_offer(sk_true(),sk_false(),bvconst(8,64),sk_zero(),bvconst(1,64),bvconst(8,64),bvconst(8,64)))
+}
+
+// TX backpressure and host acknowledgements
+example "full output suspends" {
+    assert(ic_write(sk_true(),bvconst(8,64),bvconst(8,64),bvconst(1,64),bvconst(8,64),bvconst(16,64))=ic_wait())
+}
+example "partial room cannot expose a prefix" {
+    assert(ic_after(sk_false(),bvconst(7,64),sk_false(),ic_write(sk_true(),bvconst(8,64),bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(16,64)),sk_true())=bvconst(7,64))
+}
+example "impossible write fails immediately" {
+    assert(ic_write(sk_true(),bvconst(8,64),sk_zero(),bvconst(9,64),sk_zero(),bvconst(16,64))=sk_error())
+}
+example "queue space independent of session credit" {
+    assert(ic_write(sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),bvconst(16,64),bvconst(16,64))=sk_error())
+}
+example "write quota cannot wrap" {
+    assert(ic_write(sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),sk_error(),sk_error())=sk_error())
+}
+example "zero write at full capacity" {
+    assert(ic_write(sk_true(),bvconst(8,64),bvconst(8,64),sk_zero(),bvconst(8,64),bvconst(8,64))=sk_zero())
+}
+example "maximum write succeeds" {
+    assert(ic_write(sk_true(),bvconst(4096,64),sk_zero(),bvconst(4096,64),sk_zero(),bvconst(4096,64))=bvconst(4096,64))
+}
+example "above maximum write fails" {
+    assert(ic_write(sk_true(),bvconst(8192,64),sk_zero(),bvconst(4097,64),sk_zero(),bvconst(8192,64))=sk_error())
+}
+example "partial host acceptance retains suffix" {
+    assert(ic_drop(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(8,64),bvconst(3,64)),bvconst(8,64),bvconst(3,64))=bvconst(5,64))
+}
+example "duplicate host ack rejected" {
+    assert(¬ic_drain(sk_true(),bvconst(13,64),bvconst(10,64),bvconst(5,64),bvconst(3,64)))
+}
+example "host cannot overdrain" {
+    assert(¬ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(3,64),bvconst(4,64)))
+}
+example "drained space reopens whole write" {
+    assert(ic_write(sk_true(),bvconst(8,64),ic_drop(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(8,64),bvconst(3,64)),bvconst(8,64),bvconst(3,64)),bvconst(3,64),bvconst(8,64),bvconst(16,64))=bvconst(3,64))
+}
+example "final write failure publishes nothing" {
+    assert(ic_after(sk_false(),bvconst(5,64),sk_true(),ic_write(sk_true(),bvconst(8,64),bvconst(5,64),bvconst(3,64),bvconst(8,64),bvconst(16,64)),sk_false())=bvconst(5,64))
+}
+
+// Wait matching, wakeup and lifecycle
+example "exact wait matches" {
+    assert(ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)))
+}
+example "slot reuse rejects prior generation" {
+    assert(¬ic_match(sk_true(),sk_same(bvconst(2,64),bvconst(2,64),bvconst(1,32),bvconst(2,32),bvconst(3,64),bvconst(3,64),bvconst(4,64),bvconst(4,64)),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)))
+}
+example "foreign epoch ignored" {
+    assert(¬ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(8,64),bvconst(1,64),bvconst(1,64)))
+}
+example "request counter never wraps" {
+    assert(¬ic_fresh(sk_error(),sk_zero()))
+}
+example "stale wake leaves frame pending" {
+    assert(ic_pending(sk_true(),ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(2,64),bvconst(1,64)),sk_true(),sk_false(),bvconst(3,64)))
+}
+example "spurious wake leaves frame pending" {
+    assert(ic_pending(sk_true(),sk_true(),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(1,64),sk_false())))
+}
+example "data resumes blocked call" {
+    assert(ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),bvconst(2,64),bvconst(3,64),sk_false())))
+}
+example "EOF resumes blocked call" {
+    assert(ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(3,64),sk_true())))
+}
+example "duplicate wake after completion ignored" {
+    assert(¬ic_match(ic_pending(sk_true(),sk_true(),sk_true(),sk_false(),bvconst(3,64)),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)))
+}
+example "revoked destination completes with error" {
+    assert(ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_false(),bvconst(8,64),bvconst(2,64),bvconst(3,64),sk_false())) ∧ (ic_return(ic_read(sk_false(),bvconst(8,64),bvconst(2,64),bvconst(3,64),sk_false()),sk_true())=sk_error()))
+}
+example "foreign frame aborts" {
+    assert(ic_abort(sk_true(),sk_false(),sk_false()))
+}
+example "disconnect clears pending wait" {
+    assert(¬ic_pending(sk_true(),sk_true(),sk_true(),sk_true(),ic_wait()))
+}
+example "cancellation never copies" {
+    assert(ic_after(sk_true(),bvconst(3,64),ic_resume(sk_true(),sk_true(),sk_true(),bvconst(3,64)),bvconst(3,64),sk_true())=bvconst(3,64))
+}
+example "blocked process not runnable" {
+    assert(¬ic_runnable(sk_true(),sk_true()))
+}
+example "only unresolved console parks VM" {
+    assert(ic_park(sk_false(),sk_false(),sk_false(),sk_true()))
+}
+example "runnable sibling proceeds" {
+    assert(¬ic_park(sk_true(),sk_false(),sk_false(),sk_true()))
+}
+example "ready completion precedes park" {
+    assert(¬ic_park(sk_false(),sk_true(),sk_false(),sk_true()))
+}
+example "autonomous device progresses first" {
+    assert(¬ic_park(sk_false(),sk_false(),sk_true(),sk_true()))
+}
+example "no external wait means stop" {
+    assert(¬ic_park(sk_false(),sk_false(),sk_false(),sk_false()))
+}
+example "exit waits for output drain" {
+    assert(¬ic_exit(sk_true(),sk_false(),bvconst(1,64)))
+}
+example "exit after final acknowledgement" {
+    assert(ic_exit(sk_true(),sk_false(),ic_drop(ic_drain(sk_true(),bvconst(10,64),bvconst(10,64),bvconst(3,64),bvconst(3,64)),bvconst(3,64),bvconst(3,64))))
+}
+example "pending wait prevents refund" {
+    assert(ic_release(bvconst(1,64),bvconst(1,64),bvconst(8,64),sk_false(),sk_true(),sk_true(),sk_true(),sk_true())=sk_zero())
+}
+example "dirty backing prevents refund" {
+    assert(ic_release(bvconst(1,64),bvconst(1,64),bvconst(8,64),sk_false(),sk_false(),sk_true(),sk_false(),sk_true())=sk_zero())
+}
+example "retired session refunds exact charge" {
+    assert(ic_release(bvconst(1,64),bvconst(1,64),bvconst(8,64),sk_false(),sk_false(),sk_true(),sk_true(),sk_true())=bvconst(8,64))
+}
+example "new epoch requires clean retirement" {
+    assert(sc_rebind(bvconst(7,64),bvconst(8,64),sk_zero(),sk_zero(),sk_true(),sk_true()))
+}
+
+// Ordered stream observations and parked counters
+example "fresh fragment after partial drain" {
+    assert(ic_ingress(sk_true(),bvconst(10,64),sk_false(),bvconst(8,64),bvconst(3,64),bvconst(2,64),bvconst(10,64),bvconst(12,64)))
+}
+example "replayed input rejected despite free space" {
+    assert(¬ic_ingress(sk_true(),bvconst(7,64),sk_false(),bvconst(8,64),sk_zero(),bvconst(2,64),bvconst(10,64),bvconst(12,64)))
+}
+example "gap in input rejected" {
+    assert(¬ic_ingress(sk_true(),bvconst(11,64),sk_false(),bvconst(8,64),sk_zero(),bvconst(2,64),bvconst(10,64),bvconst(12,64)))
+}
+example "stale producer cannot close current input" {
+    assert(¬ic_ingress(sk_false(),bvconst(10,64),sk_false(),bvconst(8,64),sk_zero(),sk_zero(),bvconst(10,64),bvconst(12,64)))
+}
+example "read suffix starts at next ordered byte" {
+    assert(ic_source(bvconst(10,64),ic_after(sk_true(),bvconst(6,64),sk_true(),ic_read(sk_true(),bvconst(8,64),bvconst(6,64),bvconst(2,64),sk_false()),sk_true()),sk_zero())=bvconst(6,64))
+}
+example "append keeps prior FIFO head" {
+    assert(ic_source(ic_add(sk_true(),bvconst(10,64),bvconst(2,64)),ic_add(sk_true(),bvconst(4,64),bvconst(2,64)),sk_zero())=bvconst(6,64))
+}
+example "host drain keeps TX suffix in order" {
+    assert(ic_source(bvconst(12,64),ic_drop(ic_drain(sk_true(),bvconst(6,64),bvconst(6,64),bvconst(6,64),bvconst(2,64)),bvconst(6,64),bvconst(2,64)),bvconst(1,64))=bvconst(9,64))
+}
+example "past live suffix has no byte" {
+    assert(ic_source(bvconst(10,64),bvconst(4,64),bvconst(4,64))=sk_error())
+}
+example "successful binary read includes NUL" {
+    assert(ic_byte(bvconst(16,64),bvconst(16,64),bvconst(1,64),sk_true(),sk_true(),bvconst(0,8),bvconst(255,8))=bvconst(0,8))
+}
+example "short read leaves destination tail unchanged" {
+    assert(ic_byte(bvconst(16,64),bvconst(17,64),bvconst(1,64),sk_true(),sk_true(),bvconst(0,8),bvconst(255,8))=bvconst(255,8))
+}
+example "overlap clears physical pointer kind" {
+    assert(ic_tag(bvconst(31,64),bvconst(16,64),bvconst(1,64),sk_true(),sk_true(),bvconst(1,8))=bvconst(0,8))
+}
+example "copy failure preserves physical kind" {
+    assert(ic_tag(bvconst(31,64),bvconst(16,64),bvconst(1,64),sk_true(),sk_false(),bvconst(1,8))=bvconst(1,8))
+}
+example "parking freezes guest counter" {
+    assert(ic_tick(bvconst(42,64),ic_park(sk_false(),sk_false(),sk_false(),sk_true()),sk_false())=bvconst(42,64))
+}
+example "committed execution advances guest counter" {
+    assert(ic_tick(bvconst(42,64),ic_park(sk_true(),sk_false(),sk_false(),sk_true()),sk_true())=bvconst(43,64))
+}
+
+// Composed wakeups
+example "open read waits then commits a short final fragment" {
+    assert(ic_after(sk_true(),bvconst(3,64),ic_resume(ic_match(ic_read(sk_true(),bvconst(8,64),sk_zero(),bvconst(4,64),sk_false())=ic_wait(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)),sk_true(),sk_false(),ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_true())),ic_read(sk_true(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_true()),sk_true())=sk_zero())
+}
+example "partial drain keeps whole write suspended" {
+    assert(ic_pending(sk_true(),ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(2,64),bvconst(2,64)),sk_true(),sk_false(),ic_write(sk_true(),bvconst(8,64),ic_drop(ic_drain(sk_true(),sk_zero(),sk_zero(),bvconst(8,64),bvconst(1,64)),bvconst(8,64),bvconst(1,64)),bvconst(3,64),bvconst(8,64),bvconst(16,64))))
+}
+example "revoked rights on wake preserve input" {
+    assert(ic_after(sk_true(),bvconst(3,64),ic_resume(sk_true(),sk_true(),sk_false(),ic_read(sk_false(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false())),ic_read(sk_false(),bvconst(8,64),bvconst(3,64),bvconst(4,64),sk_false()),sk_true())=bvconst(3,64))
+}
+example "late disconnect cannot cancel fresh request" {
+    assert(¬ic_abort(ic_match(sk_true(),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(2,64),bvconst(1,64)),sk_true(),sk_true()))
+}
+
+// Quantified safety laws
+example "accepted ingress never wraps or exceeds capacity" {
+    assert(∀(c : BitVec64,u : BitVec64,n : BitVec64). ic_room(c,u,n) → (bvuge(bvadd(u,n),u) ∧ bvule(bvadd(u,n),c)))
+}
+example "reads never consume more than available" {
+    assert(∀(u : BitVec64,n : BitVec64). bvule(ic_count(sk_true(),ic_read(sk_true(),bvconst(65536,64),u,n,sk_false()),sk_true()),u))
+}
+example "no partial write commitment" {
+    assert(∀(u : BitVec64,n : BitVec64). (ic_count(sk_true(),ic_write(sk_true(),bvconst(65536,64),u,n,sk_zero(),bvconst(65536,64)),sk_true())=sk_zero()) ∨ (ic_count(sk_true(),ic_write(sk_true(),bvconst(65536,64),u,n,sk_zero(),bvconst(65536,64)),sk_true())=n))
+}
+example "failed copy always preserves occupancy" {
+    assert(∀(u : BitVec64,n : BitVec64). ic_after(sk_true(),u,sk_true(),n,sk_false())=u)
+}
+example "pending wait cannot resume twice" {
+    assert(∀ n : BitVec64 . ic_resume(sk_true(),sk_true(),sk_false(),n) → ¬ic_match(ic_pending(sk_true(),sk_true(),sk_true(),sk_false(),n),sk_true(),bvconst(7,64),bvconst(7,64),bvconst(1,64),bvconst(1,64)))
+}
+example "in range FIFO source precedes total" {
+    assert(∀(t : BitVec64,u : BitVec64,i : BitVec64). (bvule(u,t) ∧ bvult(i,u)) → bvult(ic_source(t,u,i),t))
+}
+example "cancellation excludes event return" {
+    assert(∀ n : BitVec64 . ¬ic_resume(sk_true(),sk_true(),sk_true(),n))
+}
+example "unmatched completion cannot copy" {
+    assert(∀ n : BitVec64 . ic_count(ic_resume(sk_false(),sk_true(),sk_false(),n),n,sk_true())=sk_zero())
+}

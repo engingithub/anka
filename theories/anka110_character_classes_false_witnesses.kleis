@@ -1,0 +1,279 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_character_classes_core.kleis"
+
+example "CXAlnum complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlnum,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(287948901175001088),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlnum complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlnum,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(576460743847706622),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlnum complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlnum,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlnum complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlnum,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlnum EOF false" {
+    assert(¬(¬cx_class(CXAlnum,cx_eof())))
+}
+
+example "CXAlpha complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlpha,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlpha complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlpha,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(576460743847706622),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlpha complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlpha,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlpha complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXAlpha,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXAlpha EOF false" {
+    assert(¬(¬cx_class(CXAlpha,cx_eof())))
+}
+
+example "CXBlank complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXBlank,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(4294967808),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXBlank complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXBlank,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXBlank complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXBlank,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXBlank complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXBlank,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXBlank EOF false" {
+    assert(¬(¬cx_class(CXBlank,cx_eof())))
+}
+
+example "CXControl complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXControl,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(4294967295),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXControl complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXControl,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(9223372036854775808),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXControl complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXControl,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXControl complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXControl,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXControl EOF false" {
+    assert(¬(¬cx_class(CXControl,cx_eof())))
+}
+
+example "CXDigit complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXDigit,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(287948901175001088),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXDigit complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXDigit,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXDigit complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXDigit,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXDigit complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXDigit,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXDigit EOF false" {
+    assert(¬(¬cx_class(CXDigit,cx_eof())))
+}
+
+example "CXGraph complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXGraph,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(18446744065119617024),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXGraph complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXGraph,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(9223372036854775807),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXGraph complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXGraph,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXGraph complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXGraph,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXGraph EOF false" {
+    assert(¬(¬cx_class(CXGraph,cx_eof())))
+}
+
+example "CXLower complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXLower,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXLower complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXLower,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(576460743713488896),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXLower complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXLower,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXLower complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXLower,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXLower EOF false" {
+    assert(¬(¬cx_class(CXLower,cx_eof())))
+}
+
+example "CXPrint complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPrint,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(18446744069414584320),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPrint complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPrint,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(9223372036854775807),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPrint complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPrint,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPrint complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPrint,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPrint EOF false" {
+    assert(¬(¬cx_class(CXPrint,cx_eof())))
+}
+
+example "CXPunct complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPunct,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(18158795163944615936),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPunct complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPunct,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(8646911293007069185),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPunct complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPunct,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPunct complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXPunct,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXPunct EOF false" {
+    assert(¬(¬cx_class(CXPunct,cx_eof())))
+}
+
+example "CXSpace complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXSpace,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(4294983168),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXSpace complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXSpace,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXSpace complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXSpace,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXSpace complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXSpace,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXSpace EOF false" {
+    assert(¬(¬cx_class(CXSpace,cx_eof())))
+}
+
+example "CXUpper complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXUpper,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXUpper complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXUpper,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(134217726),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXUpper complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXUpper,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXUpper complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXUpper,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXUpper EOF false" {
+    assert(¬(¬cx_class(CXUpper,cx_eof())))
+}
+
+example "CXXdigit complete byte block 0" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXXdigit,bvadd(cf_u(0),i)) = (bvand(bvlshr(cf_u(287948901175001088),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXXdigit complete byte block 1" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXXdigit,bvadd(cf_u(64),i)) = (bvand(bvlshr(cf_u(541165879422),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXXdigit complete byte block 2" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXXdigit,bvadd(cf_u(128),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXXdigit complete byte block 3" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(64)) → (cx_class(CXXdigit,bvadd(cf_u(192),i)) = (bvand(bvlshr(cf_u(0),i),cf_u(1))=cf_u(1)))))
+}
+
+example "CXXdigit EOF false" {
+    assert(¬(¬cx_class(CXXdigit,cx_eof())))
+}
+
+example "EOF not array index" {
+    assert(¬(¬cx_index(cx_eof())))
+}
+
+example "negative nonEOF invalid" {
+    assert(¬(¬cx_input(bvsub(cf_u(0),cf_u(2)))))
+}
+
+example "256 invalid" {
+    assert(¬(¬cx_input(cf_u(256))))
+}
+
+example "byte 255 valid" {
+    assert(¬(cx_input(cf_u(255))))
+}
+
+example "EOF mappings unchanged" {
+    assert(¬(cx_tolower(cx_eof())=cx_eof() ∧ cx_toupper(cx_eof())=cx_eof()))
+}
+
+example "lowercase arithmetic exact" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(26)) → cx_tolower(bvadd(cf_u(65),i))=bvadd(cf_u(97),i)))
+}
+
+example "uppercase arithmetic exact" {
+    assert(¬(∀ i : BitVec64 . bvult(i,cf_u(26)) → cx_toupper(bvadd(cf_u(97),i))=bvadd(cf_u(65),i)))
+}
+
+example "nonletters unchanged" {
+    assert(¬(∀ c : BitVec64 . (¬cx_upper(c) ∧ ¬cx_lower(c)) → (cx_tolower(c)=c ∧ cx_toupper(c)=c)))
+}
+
+example "errno preserved" {
+    assert(¬(∀ e : BitVec64 . cx_test(CXAlpha,cf_u(65),e)=CXResult(cf_yes(),cf_u(1),e)))
+}

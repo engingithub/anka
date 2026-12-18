@@ -1,0 +1,19 @@
+{
+  "task": "TC142 build correction",
+  "date": "2026-12-17",
+  "input_archive": "Archive 2.zip",
+  "input_archive_sha256": "77a59ad2cfe7351718ee01ccb1373e77cac43e0cffbfa9c581dea56164dff63d",
+  "source": "src/anka64/fabric/unions.rs",
+  "before_sha256": "516e483344eb4737bd139ef9fb3910582c473a42f19ae48af3c29290d86e8cc5",
+  "after_sha256": "d8eaf39bb88e368d687c76895418396ab8bd65ab8f6085b7be3036cfa4a8fe2a",
+  "change": "Parenthesize the usize cast before the strict less-than comparison; preserve the overlap condition and tag clearing.",
+  "verification": {
+    "only_expected_source_replacement": true,
+    "rust_source_files_scanned": 401,
+    "remaining_cast_before_less_than_matches": [],
+    "zip_integrity": "checked at packaging",
+    "rust_build": "not run; cargo/rustc/rustfmt unavailable in this workspace",
+    "guest_tests": "not run"
+  },
+  "user_reported_failure": "Rust parser interpreted length as usize<i*16+16 as generic arguments; build exit 101."
+}

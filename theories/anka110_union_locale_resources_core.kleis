@@ -1,0 +1,27 @@
+import "anka110_compiler_foundations_core.kleis"
+// One resource class per account: bytes, slots and work are checked separately.
+// Includes staging, retained old locale snapshots, concurrent calls and metadata.
+data RXAccount = RXAccount(live : BitVec64,retained : BitVec64,staged : BitVec64,work : BitVec64)
+define rx_live(a : RXAccount) = match a { RXAccount(l,r,s,w) => l }
+define rx_retained(a : RXAccount) = match a { RXAccount(l,r,s,w) => r }
+define rx_staged(a : RXAccount) = match a { RXAccount(l,r,s,w) => s }
+define rx_work(a : RXAccount) = match a { RXAccount(l,r,s,w) => w }
+define rx_fits(a : RXAccount,add : BitVec64,limit : BitVec64) =
+    bvule(rx_live(a),limit) ∧ bvule(rx_retained(a),bvsub(limit,rx_live(a))) ∧
+    bvule(rx_staged(a),bvsub(bvsub(limit,rx_live(a)),rx_retained(a))) ∧
+    bvule(add,bvsub(bvsub(bvsub(limit,rx_live(a)),rx_retained(a)),rx_staged(a)))
+define rx_reserve(a : RXAccount,add : BitVec64,cost : BitVec64,limit : BitVec64) =
+    if add≠cf_u(0) ∧ cost≠cf_u(0) ∧ rx_fits(a,add,limit) ∧ bvule(cost,rx_work(a))
+    then RXAccount(rx_live(a),rx_retained(a),bvadd(rx_staged(a),add),bvsub(rx_work(a),cost)) else a
+// Release tickets are consumed by the existing owner ledger, never guest booleans.
+define rx_release(a : RXAccount,amount : BitVec64,live_ticket : Bool) =
+    if live_ticket ∧ bvule(amount,rx_staged(a)) then
+        RXAccount(rx_live(a),rx_retained(a),bvsub(rx_staged(a),amount),rx_work(a)) else a
+define rx_wire(request : BitVec64,selected : BitVec64,encoded : BitVec64) =
+    request≠cf_u(0) ∧ bvule(request,selected) ∧ bvule(request,encoded)
+// Profile identity includes all budget values, widths, source/header/tool hashes,
+// Unicode table manifest, union ABI version and locale selection; not version text.
+define rx_bound(frozen : BitVec(256),producer : BitVec(256),capture : BitVec(256),
+    linker : BitVec(256),loader : BitVec(256),receipt : BitVec(256),complete : Bool) =
+    complete ∧ frozen≠cf_id(0) ∧ frozen=producer ∧ frozen=capture ∧
+    frozen=linker ∧ frozen=loader ∧ frozen=receipt

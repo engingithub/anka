@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "provider": "gnulib in GNU nano",
+  "upstream_version": "9.3",
+  "unicode_version": "17.0.0",
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "anka_port_revision": 1,
+  "host_unicode_fallback": false,
+  "bitmap_payload_bits": 32,
+  "sources": [
+    {
+      "source": "lib/unictype/ctype_alnum.h",
+      "sha256": "cde0689c9df62c2074413687a2329f8c46b8f31e7ba39b253b2741f3eb870f5c"
+    },
+    {
+      "source": "lib/unictype/ctype_alpha.h",
+      "sha256": "8e6825c2b5a48b9f47809f9e76c3a528432d18295dfe26000518349a3b44654f"
+    },
+    {
+      "source": "lib/unictype/ctype_blank.h",
+      "sha256": "51f423514bcb234cf548fdf2ed5220d07491ae38e56f93d46abda05211efff9f"
+    },
+    {
+      "source": "lib/unictype/ctype_cntrl.h",
+      "sha256": "0c3cc44ae6ce320c20ab21a8f9c0caea25e027010ab24d62081d9bf2846d50a4"
+    },
+    {
+      "source": "lib/unictype/ctype_digit.h",
+      "sha256": "0447d10d1fcd724525ad78169659aa8ef4202162474f244af80dda9d92b53fbd"
+    },
+    {
+      "source": "lib/unictype/ctype_graph.h",
+      "sha256": "032a9e69e3df1943a3f6db82cbb569770347001ef359a6fca597cce3abf91e61"
+    },
+    {
+      "source": "lib/unictype/ctype_lower.h",
+      "sha256": "3ab0caa3533679d977751bddd9c0636951d7209bc3cf70d0f769be2a01756b1d"
+    },
+    {
+      "source": "lib/unictype/ctype_print.h",
+      "sha256": "0627960e4a5d546b177e0e4396b46cbffc4755a96fa0f6ae45cd165be558a0b8"
+    },
+    {
+      "source": "lib/unictype/ctype_punct.h",
+      "sha256": "504ac74913bec7c1d03815321155899d4ab7efdc00fcf0c225d70364e7662a6a"
+    },
+    {
+      "source": "lib/unictype/ctype_space.h",
+      "sha256": "2102d4f704b8762446fc1a778333e52bb126449b0eb261b19c29eef7c16f2cf8"
+    },
+    {
+      "source": "lib/unictype/ctype_upper.h",
+      "sha256": "f524efe84d98c6beefedc71b613925a00ee7c7ab965310ce7a0416c51542529b"
+    },
+    {
+      "source": "lib/unictype/ctype_xdigit.h",
+      "sha256": "e2f6d622e1511d81062f936ded6a43a9fcca258fca14134f3466cb8edc139258"
+    },
+    {
+      "source": "lib/uniwidth/width2.h",
+      "sha256": "a7b79e3632bc8c3f7d9579e4e77a5c0a212df31d0babfa77f13034e9136ea286"
+    },
+    {
+      "source": "lib/unicase/tolower.h",
+      "sha256": "4482376e6ff3cfde9ef7b94326a64e9e394fae167d2ac00b311cfd4a4f5d7da1"
+    },
+    {
+      "source": "lib/unicase/toupper.h",
+      "sha256": "4c7e33a5fa960ca33f68bd4f5e02f79ef5ee73684299fff5ffa8ffef931ab807"
+    },
+    {
+      "source": "lib/uniwidth/width0.h",
+      "sha256": "ae8e792de793f5b2b8c288ea3b657d769cbc5d6328521b6d34fba1b6e74d5802"
+    }
+  ],
+  "generated": [
+    {
+      "path": "userspace/lib/unicode/alnum.c",
+      "sha256": "8c30b614eb541a00148ce6ad123bb1697817ea53a6835770136fd42517b6939d"
+    },
+    {
+      "path": "userspace/lib/unicode/alpha.c",
+      "sha256": "c928a5059552095ff4c4e9c15ac0ede5285e71707d176cc5372ba8065726f27d"
+    },
+    {
+      "path": "userspace/lib/unicode/blank.c",
+      "sha256": "ac910aecf3885291ceac5de71b251624713b83581a1d814e519bfb34c7c8ca01"
+    },
+    {
+      "path": "userspace/lib/unicode/cntrl.c",
+      "sha256": "a1db85ffdf38415ef980157ef126a1cbca3547917c2dc2b4a85471991d360baf"
+    },
+    {
+      "path": "userspace/lib/unicode/digit.c",
+      "sha256": "e11a413d89d060cb2c2c6663211f72384928088aede1813eb4c1a70eab1db6de"
+    },
+    {
+      "path": "userspace/lib/unicode/graph.c",
+      "sha256": "85ae15e6477b6a41829ee932731603948adf1c635d1f75fdb7401d1828dda96a"
+    },
+    {
+      "path": "userspace/lib/unicode/lower.c",
+      "sha256": "958fd707bf7f862fa54d184af47760e25acd82c19611021c24f53a8e3683bfe0"
+    },
+    {
+      "path": "userspace/lib/unicode/print.c",
+      "sha256": "2b2532fc517265968996002c0474b9306b1b6c6094e620397dca76030d31079f"
+    },
+    {
+      "path": "userspace/lib/unicode/punct.c",
+      "sha256": "09d9258f80e728c7b20aa84966f5d97b591bdc37f135e84ca0f776d56efb129f"
+    },
+    {
+      "path": "userspace/lib/unicode/space.c",
+      "sha256": "5110c0e24185a06dfe50df6660f035b5e7751aa569465750d1efb7680a53cd7a"
+    },
+    {
+      "path": "userspace/lib/unicode/tolower.c",
+      "sha256": "1a36985cd699869810b036dbda974236962e299603304ff070340731cc73ad34"
+    },
+    {
+      "path": "userspace/lib/unicode/toupper.c",
+      "sha256": "3d0c6f4e20f6fe269f3659f90749e1cf4a80cbe21bd787e9c9e80ab08ffcac47"
+    },
+    {
+      "path": "userspace/lib/unicode/upper.c",
+      "sha256": "3e9869496880a9d6675cbb52f91f1a7896c0b79a71fe02bc2ac67044a139f4a2"
+    },
+    {
+      "path": "userspace/lib/unicode/width.c",
+      "sha256": "be9aa7bad1e09a653b0a0b6a815df4478d48086e170fc151cb382d1decb50b13"
+    },
+    {
+      "path": "userspace/lib/unicode/width2.c",
+      "sha256": "579d2735300be868a65df5780e87def156900ba4e0eacb1db6747c1e4adf74ef"
+    },
+    {
+      "path": "userspace/lib/unicode/xdigit.c",
+      "sha256": "cda76d8a89fd7d27a47027ce51dc2bc7c8f4b8fba5ff14eeb5cee42d02d99049"
+    }
+  ]
+}

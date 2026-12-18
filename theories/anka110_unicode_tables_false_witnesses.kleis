@@ -1,0 +1,67 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_unicode_tables_core.kleis"
+
+example "bitmap data bit 31 works in int64" {
+    assert(¬(ut_member(cf_u(2147483648),cf_u(31))))
+}
+
+example "bitmap index rolls at 32 not 64" {
+    assert(¬(ut_bit(cf_u(32))=cf_u(0) ∧ ut_slot(cf_u(32))=cf_u(1)))
+}
+
+example "64th bit cannot be table payload" {
+    assert(¬(¬ut_word(cf_u(9223372036854775808))))
+}
+
+example "bitmap bit bounds" {
+    assert(¬(∀ c : BitVec64 . bvult(ut_bit(c),cf_u(32)) ∧ bvult(ut_slot(c),cf_u(16))))
+}
+
+example "table count 4736 accepted with enough wire and policy" {
+    assert(¬(ut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(37888),cf_u(8192),cf_u(65535))))
+}
+
+example "old 4095 wire is distinct blocker" {
+    assert(¬(¬ut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(37888),cf_u(8192),cf_u(4095))))
+}
+
+example "raising only wire not policy insufficient" {
+    assert(¬(¬ut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(37888),cf_u(4095),cf_u(65535))))
+}
+
+example "host-sized buffer insufficient" {
+    assert(¬(¬ut_access(cf_u(4735),cf_u(4736),cf_u(8),cf_u(18944),cf_u(8192),cf_u(65535))))
+}
+
+example "last entry index excluded" {
+    assert(¬(¬ut_access(cf_u(4736),cf_u(4736),cf_u(8),cf_u(37888),cf_u(8192),cf_u(65535))))
+}
+
+example "overflow product denied" {
+    assert(¬(¬ut_access(cf_u(0),cf_max(),cf_u(8),cf_max(),cf_max(),cf_max())))
+}
+
+example "upstream source mismatch refused" {
+    assert(¬(¬ut_identity(cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1))))
+}
+
+example "Unicode version mismatch refused" {
+    assert(¬(¬ut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1))))
+}
+
+example "ABI mismatch refused" {
+    assert(¬(¬ut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1),cf_id(1),cf_id(1))))
+}
+
+example "generator mismatch refused" {
+    assert(¬(¬ut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2),cf_id(1),cf_id(1))))
+}
+
+example "produced bytes mismatch refused" {
+    assert(¬(¬ut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(2))))
+}
+
+example "exact data receipt" {
+    assert(¬(ut_identity(cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1),cf_id(1))))
+}

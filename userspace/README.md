@@ -1,5 +1,8 @@
 # Anka64 userspace source tree
 
+**TC142 implementation, 2026-12-17:** TC142 adds protected unions and the character/locale library, including the pinned Unicode table port. Both native compiler profiles pass; Rust and guest acceptance remain pending.
+[Scope, evidence and commands](../docs/UNIONS_LOCALE_RUNTIME.md).
+
 TH141's initial headers, protected errno and source maps passed the
 [laptop guest/full-suite acceptance](../docs/TARGET_HEADERS_ACCEPTANCE.md).
 The [new continuation](../docs/DEPENDENCY_HEADERS.md) adds `include/limits.h`

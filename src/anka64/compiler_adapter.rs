@@ -36,9 +36,10 @@ const COPY_LIMIT: u64 = 65536;
 pub(crate) fn profile_bytes() -> Vec<u8> {
     profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"),
         super::compiler_run_config::CompilerSourcePolicy::selected().expect("invalid compiler source policy"),
-        super::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy"))
+        super::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy"),
+        super::os::locales::LocaleLimits::selected().expect("invalid locale policy"))
 }
-pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits, source:super::compiler_run_config::CompilerSourcePolicy, run:super::compiler_run_config::CompilerRunConfig)->Vec<u8> {
+pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits, source:super::compiler_run_config::CompilerSourcePolicy, run:super::compiler_run_config::CompilerRunConfig, locale:super::os::locales::LocaleLimits)->Vec<u8> {
     let mut bytes:Vec<u8>=[4u64,2,run.application_output_bytes as u64,
         super::dev_compiler::bootstrap_tables::TABLE_VERSION,run.bootstrap_functions as u64,
         run.bootstrap_fixups as u64,run.bootstrap_table_bytes as u64,
@@ -50,7 +51,8 @@ pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits
     bytes.extend([run.bootstrap_aliases as u64,run.bootstrap_locals as u64,run.bootstrap_enums as u64].into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(source.words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(run.control_words().into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend([run.service_jobs as u64,run.service_retries as u64,run.service_cleanup_rounds as u64,run.service_provenance_objects as u64].into_iter().flat_map(u64::to_le_bytes));bytes
+    bytes.extend([run.service_jobs as u64,run.service_retries as u64,run.service_cleanup_rounds as u64,run.service_provenance_objects as u64].into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend(locale.binding_words().into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
 /// Provisioned by explicit developer policy, independently of execution rights.
@@ -341,7 +343,7 @@ fn validate_binding(output: &CompilerOutput, binding: &Binding) -> Result<(), Co
         || sealed_bytes(&output.fabric, &output.placement, output.compiler_key) != Some(binding.compiler.bytes.as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key) != Some(profile_bytes().as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key)
-            != Some(profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config).as_slice())
+            != Some(profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config,output.fabric.locale_limits).as_slice())
         || !output.fabric.compiler_trace_safe(output.arena_key.object)
         || !exact_read_grant(&output.fabric, output.reader, output.arena_key, output.bytes.len() as u64)
         || sealed_bytes(&output.fabric, &output.placement, output.arena_key)

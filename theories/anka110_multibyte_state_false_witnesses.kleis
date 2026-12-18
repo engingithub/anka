@@ -1,0 +1,171 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_multibyte_state_core.kleis"
+
+example "ASCII" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(65)) in mx_complete(s1) ∧ mx_scalar(s1)=cf_u(65))))
+}
+
+example "NUL" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(0)) in mx_complete(s1) ∧ mx_scalar(s1)=cf_u(0))))
+}
+
+example "Turkish capital dotted I" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(196)) in let s2 = mx_step(s1,cf_u(176)) in mx_complete(s2) ∧ mx_scalar(s2)=cf_u(304))))
+}
+
+example "euro" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(226)) in let s2 = mx_step(s1,cf_u(130)) in let s3 = mx_step(s2,cf_u(172)) in mx_complete(s3) ∧ mx_scalar(s3)=cf_u(8364))))
+}
+
+example "emoji" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(240)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(152)) in let s4 = mx_step(s3,cf_u(128)) in mx_complete(s4) ∧ mx_scalar(s4)=cf_u(128512))))
+}
+
+example "highest scalar" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(244)) in let s2 = mx_step(s1,cf_u(143)) in let s3 = mx_step(s2,cf_u(191)) in let s4 = mx_step(s3,cf_u(191)) in mx_complete(s4) ∧ mx_scalar(s4)=cf_u(1114111))))
+}
+
+example "before surrogate" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(237)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(191)) in mx_complete(s3) ∧ mx_scalar(s3)=cf_u(55295))))
+}
+
+example "after surrogate" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(238)) in let s2 = mx_step(s1,cf_u(128)) in let s3 = mx_step(s2,cf_u(128)) in mx_complete(s3) ∧ mx_scalar(s3)=cf_u(57344))))
+}
+
+example "overlong lead" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(192)) in let s2 = mx_step(s1,cf_u(128)) in sl_utf_bad(mx_utf(s2)))))
+}
+
+example "overlong three" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(224)) in let s2 = mx_step(s1,cf_u(128)) in let s3 = mx_step(s2,cf_u(128)) in sl_utf_bad(mx_utf(s3)))))
+}
+
+example "surrogate" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(237)) in let s2 = mx_step(s1,cf_u(160)) in let s3 = mx_step(s2,cf_u(128)) in sl_utf_bad(mx_utf(s3)))))
+}
+
+example "out of Unicode" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(244)) in let s2 = mx_step(s1,cf_u(144)) in let s3 = mx_step(s2,cf_u(128)) in let s4 = mx_step(s3,cf_u(128)) in sl_utf_bad(mx_utf(s4)))))
+}
+
+example "orphan continuation" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(128)) in sl_utf_bad(mx_utf(s1)))))
+}
+
+example "bad second" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(194)) in let s2 = mx_step(s1,cf_u(65)) in sl_utf_bad(mx_utf(s2)))))
+}
+
+example "bad fourth" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(240)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(152)) in let s4 = mx_step(s3,cf_u(65)) in sl_utf_bad(mx_utf(s4)))))
+}
+
+example "obsolete five bytes" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(248)) in sl_utf_bad(mx_utf(s1)))))
+}
+
+example "incomplete [196]" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(196)) in mx_status(s1,cf_u(1))=MXIncomplete)))
+}
+
+example "incomplete [226, 130]" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(226)) in let s2 = mx_step(s1,cf_u(130)) in mx_status(s2,cf_u(2))=MXIncomplete)))
+}
+
+example "incomplete [240, 159, 152]" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(240)) in let s2 = mx_step(s1,cf_u(159)) in let s3 = mx_step(s2,cf_u(152)) in mx_status(s3,cf_u(3))=MXIncomplete)))
+}
+
+example "empty call incomplete" {
+    assert(¬(mx_status(mx_initial(),cf_u(0))=MXIncomplete))
+}
+
+example "six bytes Izmir with shared lets" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let s1 = mx_step(seed,cf_u(196)) in let s2 = mx_step(s1,cf_u(176)) in let s3 = mx_step(s2,cf_u(122)) in let s4 = mx_step(s3,cf_u(109)) in let s5 = mx_step(s4,cf_u(105)) in let s6 = mx_step(s5,cf_u(114)) in mx_complete(s6) ∧ mx_scalar(s6)=cf_u(114))))
+}
+
+example "resume returns bytes this call" {
+    assert(¬(mx_return(MXCharacter,cf_u(1))=cf_u(1)))
+}
+
+example "incomplete return sentinel" {
+    assert(¬(mx_return(MXIncomplete,cf_u(1))=bvsub(cf_max(),cf_u(1))))
+}
+
+example "error return sentinel" {
+    assert(¬(mx_return(MXInvalid,cf_u(1))=cf_max()))
+}
+
+example "NUL return zero" {
+    assert(¬(mx_return(MXNull,cf_u(1))=cf_u(0)))
+}
+
+example "error preserves output" {
+    assert(¬(∀ old : BitVec64 . mx_publish(MXInvalid,old,cf_u(65))=old))
+}
+
+example "incomplete preserves output" {
+    assert(¬(∀ old : BitVec64 . mx_publish(MXIncomplete,old,cf_u(65))=old))
+}
+
+example "partial locale mismatch rejected" {
+    assert(¬(¬mx_resume(cf_yes(),cf_id(1),cf_id(2),cf_yes())))
+}
+
+example "zero state binds locale" {
+    assert(¬(mx_resume(cf_no(),cf_id(0),cf_id(2),cf_yes())))
+}
+
+example "forged accumulator refused" {
+    assert(¬(¬mx_valid(MXState(SLUtf(cf_u(1),cf_u(128),cf_u(191),cf_no()),cf_max()))))
+}
+
+example "encode euro" {
+    assert(¬(mx_encode_ok(cf_u(8364),cf_u(3),cf_yes())))
+}
+
+example "output too short" {
+    assert(¬(¬mx_encode_ok(cf_u(8364),cf_u(2),cf_yes())))
+}
+
+example "surrogate encode" {
+    assert(¬(¬mx_encode_ok(cf_u(55296),cf_u(4),cf_yes())))
+}
+
+example "C ASCII" {
+    assert(¬(mx_encode_ok(cf_u(65),cf_u(1),cf_no())))
+}
+
+example "C rejects multibyte" {
+    assert(¬(¬mx_encode_ok(cf_u(304),cf_u(4),cf_no())))
+}
+
+example "NUL needs one byte" {
+    assert(¬(¬mx_encode_ok(cf_u(0),cf_u(0),cf_yes())))
+}
+
+example "UTF8 transition preserves reachable state or rejects" {
+    assert(¬(∀ s : MXState . ∀ b : BitVec64 . mx_valid(s) → (let next = mx_step(s,b) in sl_utf_bad(mx_utf(next)) ∨ mx_valid(next))))
+}
+
+example "split call counts only continuation bytes" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let first = mx_step(seed,cf_u(196)) in let call = mx_call_start(first) in let done = mx_call_step(call,cf_u(176),cf_u(1),cf_yes()) in mx_call_status(done)=MXCharacter ∧ mx_call_used(done)=cf_u(1))))
+}
+
+example "complete call stops before next character" {
+    assert(¬(∀ seed : MXState . seed=mx_initial() → (let call = mx_call_start(seed) in let done = mx_call_step(call,cf_u(65),cf_u(2),cf_yes()) in mx_call_step(done,cf_u(66),cf_u(2),cf_yes())=done)))
+}
+
+example "n zero no input read" {
+    assert(¬(∀ call : MXCall . mx_call_step(call,cf_u(65),cf_u(0),cf_yes())=call))
+}
+
+example "denied protected input preserves state" {
+    assert(¬(∀ call : MXCall . mx_call_step(call,cf_u(65),cf_u(8),cf_no())=call))
+}
+
+example "encoded euro exact bytes" {
+    assert(¬(sl_utf_word(cf_u(8364))=cf_u(11305698) ∧ sl_utf_count(cf_u(8364))=cf_u(3)))
+}

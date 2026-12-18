@@ -898,9 +898,9 @@ fn validate_static_link_result(inputs:&[ValidatedPointerModule],after:&super::st
     };
     for (index,((module,before),got)) in originals.iter().zip(&after.objects).enumerate() {
         if got.symbol!=index as u64 || before.bytes!=got.bytes || before.alignment!=got.alignment
-            || before.writable!=got.writable || before.pointer_cells!=got.pointer_cells || before.relocations.len()!=got.relocations.len() {return Err(reject());}
+            || before.writable!=got.writable || before.pointer_cells!=got.pointer_cells || before.union_recipe!=got.union_recipe || before.relocations.len()!=got.relocations.len() {return Err(reject());}
         for (a,b) in before.relocations.iter().zip(&got.relocations) {
-            if a.cell!=b.cell || a.position!=b.position || a.base!=b.base || a.length!=b.length {return Err(reject());}
+            if a.cell!=b.cell || a.position!=b.position || a.base!=b.base || a.length!=b.length || a.guards!=b.guards {return Err(reject());}
             selected(*module,a.target,b.target)?;
         }
     }

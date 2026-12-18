@@ -1,0 +1,40 @@
+import "anka110_character_classes_core.kleis"
+import "anka110_types_core.kleis"
+// Selected TC142 ABI follows TC137 integer kinds, not host sizeof.
+// wchar_t and wint_t are signed int64; char32_t is unsigned int64.
+define wx_wchar() = TDInt
+define wx_wint() = TDInt
+define wx_char32() = TDUInt
+define wx_weof() = cf_max()
+define wx_scalar(c : BitVec64) = bvule(c,cf_u(1114111)) ∧
+    ¬cx_between(c,cf_u(55296),cf_u(57343))
+// Abstract observations of EXACT PINNED bundled Unicode 17.0.0 tables. No axioms
+// invent table contents; concrete data fixtures have separate source hashes.
+data WXTable = WXTable(identity : BitVec(256))
+operation wx_property : WXTable × CXClass × BitVec64 → Bool
+operation wx_mapping : WXTable × Bool × BitVec64 → BitVec64
+operation wx_columns : WXTable × BitVec64 → BitVec64
+define wx_class(utf8 : Bool,table : BitVec(256),k : CXClass,c : BitVec64) =
+    wx_scalar(c) ∧ (if bvult(c,cf_u(128)) ∨ k=CXDigit ∨ k=CXXdigit then cx_class(k,c) else
+        utf8 ∧ table≠cf_id(0) ∧ wx_property(WXTable(table),k,c))
+// One-input/one-output simple case mapping. Full case folding, normalization,
+// and multi-character mappings are DIFFERENT interfaces (e.g. sharp s -> ss).
+define wx_map(utf8 : Bool,table : BitVec(256),lower : Bool,c : BitVec64) =
+    if bvult(c,cf_u(128)) then (if lower then cx_tolower(c) else cx_toupper(c)) else
+    if ¬wx_scalar(c) ∨ ¬utf8 ∨ table=cf_id(0) then c else
+    let mapped = wx_mapping(WXTable(table),lower,c) in if wx_scalar(mapped) then mapped else c
+// wctype/wctrans descriptors are validated kind/name IDs bound to a locale
+// snapshot; they are not executable function addresses or forged pointers.
+define wx_descriptor(kind_known : Bool,name_known : Bool,locale : BitVec(256),
+    current_locale : BitVec(256),generation : BitVec64,current : BitVec64) =
+    kind_known ∧ name_known ∧ cf_profile(locale,current_locale,cf_yes()) ∧ generation=current
+define wx_descriptor_live(owner : BitVec(256),caller : BitVec(256),authentic : Bool,
+    live : Bool,read_only : Bool,description_valid : Bool) =
+    owner≠cf_id(0) ∧ owner=caller ∧ authentic ∧ live ∧ read_only ∧ description_valid
+// Width has an explicit policy/table identity; byte count is unrelated. Width -1
+// rejects nonprintables, 0/1/2 are columns. Grapheme sequence width is separate.
+define wx_width(c : BitVec64,printable : Bool,table : BitVec(256)) =
+    if c=cf_u(0) then cf_u(0) else if ¬wx_scalar(c) ∨ ¬printable ∨ table=cf_id(0)
+    then cf_max() else let w = wx_columns(WXTable(table),c) in if bvule(w,cf_u(2)) then w else cf_max()
+// MB_LEN_MAX=4 for the admitted C + UTF-8 codecs; not a configurable byte buffer.
+define wx_mb_max(utf8 : Bool) = if utf8 then cf_u(4) else cf_u(1)

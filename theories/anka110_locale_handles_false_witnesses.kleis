@@ -1,0 +1,99 @@
+// TC142 generated from docs/UNIONS_LOCALE_CASES.json.
+// Hostile assertions must be explicitly disproved.
+import "anka110_locale_handles_core.kleis"
+
+example "valid locale handle" {
+    assert(¬(lh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_yes())))
+}
+
+example "foreign owner" {
+    assert(¬(¬lh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(2),cf_u(3),cf_yes())))
+}
+
+example "stale locale generation" {
+    assert(¬(¬lh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(4),cf_yes())))
+}
+
+example "forged locale handle" {
+    assert(¬(¬lh_use(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_no())))
+}
+
+example "mask zero" {
+    assert(¬(lh_mask(cf_u(0))))
+}
+
+example "all masks" {
+    assert(¬(lh_mask(cf_u(63))))
+}
+
+example "unknown mask" {
+    assert(¬(¬lh_mask(cf_u(64))))
+}
+
+example "mask zero preserves selection" {
+    assert(¬(lh_select(lx_c(),cf_u(0),cf_u(2))=lx_c()))
+}
+
+example "CTYPE mask leaves numeric alone" {
+    assert(¬(let s = lh_select(lx_c(),cf_u(1),cf_u(2)) in lx_get(s,LXCtype)=cf_u(2) ∧ lx_get(s,LXNumeric)=cf_u(1)))
+}
+
+example "independent locale duplicate" {
+    assert(¬(lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(6),cf_yes(),cf_yes(),cf_yes())=LHCreated(LHHandle(cf_id(1),cf_u(6),cf_u(1),lx_c(),cf_yes(),cf_no()))))
+}
+
+example "duplicate global becomes ordinary" {
+    assert(¬(lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes()),cf_id(1),cf_u(3),cf_u(6),cf_yes(),cf_yes(),cf_yes())=LHCreated(LHHandle(cf_id(1),cf_u(6),cf_u(1),lx_c(),cf_yes(),cf_no()))))
+}
+
+example "duplicate identity must be fresh" {
+    assert(¬(lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(5),cf_yes(),cf_yes(),cf_yes())=LHRefused))
+}
+
+example "duplicate quota denial" {
+    assert(¬(lh_duplicate(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(6),cf_yes(),cf_no(),cf_yes())=LHRefused))
+}
+
+example "newlocale admitted with unbound base" {
+    assert(¬(lh_new_ok(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(0))))
+}
+
+example "newlocale cannot consume bound base" {
+    assert(¬(¬lh_new_ok(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(1))))
+}
+
+example "global not newlocale base" {
+    assert(¬(¬lh_new_ok(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes()),cf_id(1),cf_u(3),cf_u(1),cf_u(2),cf_yes(),cf_yes(),cf_yes(),cf_u(0))))
+}
+
+example "free invalidates handle" {
+    assert(¬(¬lh_live(lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(0),cf_u(0),cf_yes()))))
+}
+
+example "bound locale cannot be freed" {
+    assert(¬(lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(1),cf_u(0),cf_yes())=LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no())))
+}
+
+example "pinned data cannot be freed" {
+    assert(¬(lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_u(0),cf_u(1),cf_yes())=LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no())))
+}
+
+example "global cannot be freed" {
+    assert(¬(lh_free(LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes()),cf_id(1),cf_u(3),cf_u(0),cf_u(0),cf_yes())=LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_yes())))
+}
+
+example "free remains idempotently dead" {
+    assert(¬(∀ h : LHHandle . ¬lh_live(h) → lh_free(h,cf_id(1),cf_u(3),cf_u(0),cf_u(0),cf_yes())=h))
+}
+
+example "uselocale query does not mutate" {
+    assert(¬(lh_context_select(cf_u(4),LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_yes(),cf_yes())=cf_u(4)))
+}
+
+example "uselocale sets own context" {
+    assert(¬(lh_context_select(cf_u(4),LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(1),cf_u(3),cf_no(),cf_yes())=cf_u(5)))
+}
+
+example "uselocale foreign handle refused" {
+    assert(¬(lh_context_select(cf_u(4),LHHandle(cf_id(1),cf_u(5),cf_u(3),lx_c(),cf_yes(),cf_no()),cf_id(2),cf_u(3),cf_no(),cf_yes())=cf_u(4)))
+}

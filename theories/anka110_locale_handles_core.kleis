@@ -1,0 +1,45 @@
+// POSIX locale_t is an opaque protected descriptor, never (locale_t)-1 bits.
+import "anka110_locale_selection_core.kleis"
+data LHHandle = LHHandle(owner : BitVec(256),id : BitVec64,generation : BitVec64,
+    selection : LXSelection,live : Bool,global : Bool)
+define lh_owner(h : LHHandle) = match h { LHHandle(o,i,g,s,l,a) => o }
+define lh_id(h : LHHandle) = match h { LHHandle(o,i,g,s,l,a) => i }
+define lh_gen(h : LHHandle) = match h { LHHandle(o,i,g,s,l,a) => g }
+define lh_selection(h : LHHandle) = match h { LHHandle(o,i,g,s,l,a) => s }
+define lh_live(h : LHHandle) = match h { LHHandle(o,i,g,s,l,a) => l }
+define lh_global(h : LHHandle) = match h { LHHandle(o,i,g,s,l,a) => a }
+define lh_use(h : LHHandle,caller : BitVec(256),generation : BitVec64,authentic : Bool) =
+    authentic ∧ lh_live(h) ∧ lh_id(h)≠cf_u(0) ∧ caller≠cf_id(0) ∧
+    lh_owner(h)=caller ∧ lh_gen(h)=generation
+// Six category mask bits are a format, not a resource limit; mask zero is valid.
+define lh_mask(m : BitVec64) = bvand(m,bvnot(cf_u(63)))=cf_u(0)
+define lh_has(m : BitVec64,b : BitVec64) = bvand(m,b)≠cf_u(0)
+define lh_select(s : LXSelection,m : BitVec64,p : BitVec64) = match s { LXSelection(a,b,c,d,e,f) =>
+    LXSelection(if lh_has(m,cf_u(1)) then p else a,if lh_has(m,cf_u(2)) then p else b,
+        if lh_has(m,cf_u(4)) then p else c,if lh_has(m,cf_u(8)) then p else d,
+        if lh_has(m,cf_u(16)) then p else e,if lh_has(m,cf_u(32)) then p else f) }
+data LHResult = LHCreated(value : LHHandle) | LHRefused
+// The registry supplies a fresh identity. Duplication shares immutable table data,
+// not mutable selection/ownership. Duplicating GLOBAL snapshots its current value.
+define lh_duplicate(h : LHHandle,caller : BitVec(256),generation : BitVec64,
+    fresh_id : BitVec64,fresh : Bool,resources : Bool,authentic : Bool) =
+    if lh_use(h,caller,generation,authentic) ∧ fresh ∧ resources ∧
+       fresh_id≠cf_u(0) ∧ fresh_id≠lh_id(h)
+    then LHCreated(LHHandle(caller,fresh_id,cf_u(1),lh_selection(h),cf_yes(),cf_no())) else LHRefused
+// newlocale success replaces/consumes the supplied ordinary base atomically.
+// Caller must use the returned handle. Failure leaves base and bindings intact.
+define lh_new_ok(h : LHHandle,caller : BitVec(256),generation : BitVec64,mask : BitVec64,
+    profile : BitVec64,fresh : Bool,resources : Bool,authentic : Bool,bound : BitVec64) =
+    lh_use(h,caller,generation,authentic) ∧ ¬lh_global(h) ∧ lh_mask(mask) ∧
+    lx_registered(profile) ∧ fresh ∧ resources ∧ bound=cf_u(0)
+// Zero base uses a fresh initial C selection, not a fabricated null object.
+// Active bindings or in-flight pins prevent destruction; release can be retried.
+define lh_free(h : LHHandle,caller : BitVec(256),generation : BitVec64,
+    bound : BitVec64,pins : BitVec64,authentic : Bool) =
+    if lh_use(h,caller,generation,authentic) ∧ ¬lh_global(h) ∧ bound=cf_u(0) ∧ pins=cf_u(0)
+    then LHHandle(lh_owner(h),lh_id(h),lh_gen(h),lh_selection(h),cf_no(),cf_no()) else h
+// uselocale changes only the specified execution context. Null queries return
+// the current handle without mutation; GLOBAL is a trusted typed library object.
+define lh_context_select(previous : BitVec64,h : LHHandle,caller : BitVec(256),
+    generation : BitVec64,query : Bool,authentic : Bool) =
+    if query then previous else if lh_use(h,caller,generation,authentic) then lh_id(h) else previous

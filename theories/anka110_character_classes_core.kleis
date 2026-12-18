@@ -1,0 +1,31 @@
+// Exact ASCII C/POSIX byte semantics. C.UTF-8 byte functions use the same table;
+// bytes >=128 are UTF-8 code units, not independent Unicode letters.
+import "anka110_compiler_foundations_core.kleis"
+data CXClass = CXAlnum | CXAlpha | CXBlank | CXControl | CXDigit | CXGraph |
+    CXLower | CXPrint | CXPunct | CXSpace | CXUpper | CXXdigit
+define cx_between(c : BitVec64,a : BitVec64,b : BitVec64) = bvuge(c,a) ∧ bvule(c,b)
+define cx_eof() = cf_max()
+define cx_input(c : BitVec64) = bvule(c,cf_u(255)) ∨ c=cx_eof()
+define cx_upper(c : BitVec64) = cx_between(c,cf_u(65),cf_u(90))
+define cx_lower(c : BitVec64) = cx_between(c,cf_u(97),cf_u(122))
+define cx_alpha(c : BitVec64) = cx_upper(c) ∨ cx_lower(c)
+define cx_digit(c : BitVec64) = cx_between(c,cf_u(48),cf_u(57))
+define cx_class(k : CXClass,c : BitVec64) = cx_input(c) ∧ c≠cx_eof() ∧ match k {
+    CXAlnum => cx_alpha(c) ∨ cx_digit(c) | CXAlpha => cx_alpha(c) |
+    CXBlank => c=cf_u(9) ∨ c=cf_u(32) |
+    CXControl => bvule(c,cf_u(31)) ∨ c=cf_u(127) | CXDigit => cx_digit(c) |
+    CXGraph => cx_between(c,cf_u(33),cf_u(126)) | CXLower => cx_lower(c) |
+    CXPrint => cx_between(c,cf_u(32),cf_u(126)) |
+    CXPunct => cx_between(c,cf_u(33),cf_u(126)) ∧ ¬cx_alpha(c) ∧ ¬cx_digit(c) |
+    CXSpace => cx_between(c,cf_u(9),cf_u(13)) ∨ c=cf_u(32) |
+    CXUpper => cx_upper(c) |
+    CXXdigit => cx_digit(c) ∨ cx_between(c,cf_u(65),cf_u(70)) ∨ cx_between(c,cf_u(97),cf_u(102))
+}
+define cx_tolower(c : BitVec64) = if cx_upper(c) then bvadd(c,cf_u(32)) else c
+define cx_toupper(c : BitVec64) = if cx_lower(c) then bvsub(c,cf_u(32)) else c
+// Invalid C inputs are diagnosed before lookup. 'false' classification alone
+// is not successful handling of such a call. Normal calls preserve errno.
+data CXResult = CXResult(valid : Bool,value : BitVec64,errno : BitVec64)
+define cx_test(k : CXClass,c : BitVec64,errno : BitVec64) =
+    CXResult(cx_input(c),if cx_class(k,c) then cf_u(1) else cf_u(0),errno)
+define cx_index(c : BitVec64) = bvule(c,cf_u(255))

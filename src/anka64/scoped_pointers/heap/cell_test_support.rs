@@ -22,7 +22,7 @@ pub(crate) fn token(r: HeapReservation, position: u64) -> ScopedPointer {
     ScopedPointer {
         slot: r.slot,
         generation: r.generation,
-        position, view_start: 0, view_end: u64::MAX,
+        position, view_start: 0, view_end: u64::MAX, union_guard: 0,
     }
 }
 

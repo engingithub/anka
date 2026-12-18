@@ -1,0 +1,8 @@
+# Developer-supplied final laptop output, 2026-12-18.
+# This is the supplied summary excerpt, not the full regression log.
+
+test result: ok. 2490 passed; 0 failed; 45 ignored; 0 measured; 0 filtered out; finished in 3365.09s
+
+[host watchdog] exit=0 elapsed=3382.778s log=/Users/enginatik/git/cee/anka/target/unions-locale-acceptance/regressions.log
+
+Selected TC142 checks completed (--full-regression). Retain logs and /Users/enginatik/git/cee/anka/target/unions-locale-acceptance/result-full-regression.json with this source revision.

@@ -1,0 +1,177 @@
+Python acceptance-runner tests. Cargo subprocess fixtures are inert; no Rust build or tests ran here.
+
+test_failed_build_or_missing_named_pass_stops_before_guest (__main__.Runner.test_failed_build_or_missing_named_pass_stops_before_guest) ... TC142 build: cargo test --release --lib --no-run
+build failure
+
+TC142 failed build; stopped before later stages. /tmp/tmpszwou3h7/target/unions-locale-acceptance/build.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+CC_A bootstrap failed
+
+TC142 failed seed-bootstrap; stopped before later stages. /tmp/tmpgrnnuxg4/target/unions-locale-acceptance/seed-bootstrap.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC142 failed seed-bootstrap; stopped before later stages. /tmp/tmpuyj5s6jk/target/unions-locale-acceptance/seed-bootstrap.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+
+TC142 failed seed-bootstrap; stopped before later stages. /tmp/tmpyk13ifpc/target/unions-locale-acceptance/seed-bootstrap.log
+ok
+test_failed_focused_regression_stops_before_the_long_suite (__main__.Runner.test_failed_focused_regression_stops_before_the_long_suite) ... TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 focused-01: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+global staging preflight failed
+
+TC142 failed focused-01; stopped before later stages. /tmp/tmpv4yjoth5/target/unions-locale-acceptance/focused-01.log
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 focused-01: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 0 tests
+test result: ok. 0 passed; 0 failed;
+
+TC142 failed focused-01; stopped before later stages. /tmp/tmpf20lhuk_/target/unions-locale-acceptance/focused-01.log
+ok
+test_guest_deadline_policy_and_operator_overrides_are_independent (__main__.Runner.test_guest_deadline_policy_and_operator_overrides_are_independent) ... ok
+test_guest_policy_reaches_only_guest_and_is_recorded (__main__.Runner.test_guest_policy_reaches_only_guest_and_is_recorded) ... TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-02: cargo test --release --lib anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-03: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-04: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-05: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-06: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-07: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-08: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-09: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales -- --exact --ignored --nocapture --test-threads=1
+TC142 guest phase deadline: 1789s
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+Selected TC142 checks completed (--abi2-only). Retain logs and /tmp/tmpfoo0fpdn/target/unions-locale-acceptance/result-abi2-only.json with this source revision.
+TC142 build: cargo test --release --lib --no-run
+build complete
+
+TC142 seed-bootstrap: cargo test --release --lib anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::dev_compiler::seed_source_tests::tc142_active_seed_arithmetic_and_exact_ccb_bootstrap ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-01: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_locale_storage_preflight ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-02: cargo test --release --lib anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::jobs::tests::tc142_job_diagnostics_follow_current_attempt_without_advancing_work ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-03: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_library_build_order_preserves_link_inputs ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-04: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::tc142_oversized_capture_global_boundary_preserves_owner_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-05: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_does_not_admit_linked_image_role ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-06: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_quota_denial_preserves_previous_publication ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-07: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_capture_still_validates_last_symbol_and_refunds_stage ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-08: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_closed_capture_excludes_unused_arena_tail ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 focused-09: cargo test --release --lib anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only -- --exact --nocapture --test-threads=1
+running 1 test
+test anka64::os::compiler_retry::publication::tests::oversized_tests::c26_oversized_publication_exact_bytes_independent_capacities_and_read_only ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+TC142 guest: cargo test --release --lib anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales -- --exact --ignored --nocapture --test-threads=1
+TC142 guest phase deadline: 47s
+running 1 test
+test anka64::userspace_rebuild::unions_locale_tests::tc142_abi2_unions_locales ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 0.01s
+
+ok
+test_invalid_deadline_configuration_is_rejected (__main__.Runner.test_invalid_deadline_configuration_is_rejected) ... ok
+test_invalid_policy_stops_before_build (__main__.Runner.test_invalid_policy_stops_before_build) ... ok
+test_modes_build_before_exact_guests_and_do_not_select_unrequested_work (__main__.Runner.test_modes_build_before_exact_guests_and_do_not_select_unrequested_work) ... ok
+test_operator_values_are_never_replaced_or_clamped (__main__.Runner.test_operator_values_are_never_replaced_or_clamped) ... ok
+test_regression_continuation_is_exact_and_avoids_guest_bootstrap (__main__.Runner.test_regression_continuation_is_exact_and_avoids_guest_bootstrap) ... ok
+test_unicode_identity_and_generated_recipe_are_current (__main__.Runner.test_unicode_identity_and_generated_recipe_are_current) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.116s
+
+OK
+Selected TC142 checks completed (--abi2-only). Retain logs and /tmp/tmpf_uak97r/target/unions-locale-acceptance/result-abi2-only.json with this source revision.

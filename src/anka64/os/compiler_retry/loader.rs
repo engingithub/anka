@@ -171,6 +171,7 @@ impl Kernel {
                 structure_policy: Some(self.fabric.structure_limits),
                 source_policy: Some(self.fabric.compiler_source_policy),
                 run_policy: Some(self.fabric.compiler_run_config),
+                locale_policy: Some(self.fabric.locale_limits),
                 #[cfg(test)]
                 diagnostic_workspace: Some(workspace.pointer),
                 workspace_directory: Some(directory),
