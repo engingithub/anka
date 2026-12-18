@@ -1,0 +1,127 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_compact_layout_core.kleis"
+
+example "CE143-layout-emit-at-0" {
+    assert(¬(ce_emit(CEEmit(ce_u(0),ce_u(0),ce_yes()),ce_u(0),ce_u(4))=CEEmit(ce_u(4),ce_u(1),ce_yes())))
+}
+
+example "CE143-layout-emit-at-4" {
+    assert(¬(ce_emit(CEEmit(ce_u(4),ce_u(0),ce_yes()),ce_u(0),ce_u(8))=CEEmit(ce_u(8),ce_u(1),ce_yes())))
+}
+
+example "CE143-layout-emit-at-12" {
+    assert(¬(ce_emit(CEEmit(ce_u(12),ce_u(0),ce_yes()),ce_u(0),ce_u(16))=CEEmit(ce_u(16),ce_u(1),ce_yes())))
+}
+
+example "CE143-layout-instruction-is-32-bits" {
+    assert(¬(¬(ce_emit_ok(CEEmit(ce_u(0),ce_u(0),ce_yes()),ce_u(4294967296),ce_u(8)))))
+}
+
+example "CE143-layout-unaligned-1" {
+    assert(¬(ce_emit(CEEmit(ce_u(1),ce_u(0),ce_yes()),ce_u(1),ce_u(20))=CEEmit(ce_u(1),ce_u(0),ce_yes())))
+}
+
+example "CE143-layout-unaligned-2" {
+    assert(¬(ce_emit(CEEmit(ce_u(2),ce_u(0),ce_yes()),ce_u(1),ce_u(20))=CEEmit(ce_u(2),ce_u(0),ce_yes())))
+}
+
+example "CE143-layout-unaligned-3" {
+    assert(¬(ce_emit(CEEmit(ce_u(3),ce_u(0),ce_yes()),ce_u(1),ce_u(20))=CEEmit(ce_u(3),ce_u(0),ce_yes())))
+}
+
+example "CE143-layout-short-output-preserved" {
+    assert(¬(ce_emit(CEEmit(ce_u(4),ce_u(1),ce_yes()),ce_u(1),ce_u(7))=CEEmit(ce_u(4),ce_u(1),ce_yes())))
+}
+
+example "CE143-layout-inactive-output-preserved" {
+    assert(¬(ce_emit(CEEmit(ce_u(4),ce_u(1),ce_no()),ce_u(1),ce_u(8))=CEEmit(ce_u(4),ce_u(1),ce_no())))
+}
+
+example "CE143-layout-position-overflow" {
+    assert(¬(¬(ce_emit_ok(CEEmit(bvsub(ce_max(),ce_u(3)),ce_u(0),ce_yes()),ce_u(1),ce_max()))))
+}
+
+example "CE143-layout-count-overflow" {
+    assert(¬(¬(ce_emit_ok(CEEmit(ce_u(0),ce_max(),ce_yes()),ce_u(1),ce_u(4)))))
+}
+
+example "CE143-layout-envelope-0" {
+    assert(¬(ce_envelope(ce_u(0),ce_u(112),ce_u(112),ce_u(112),ce_u(112))))
+}
+
+example "CE143-layout-envelope-4" {
+    assert(¬(ce_envelope(ce_u(4),ce_u(120),ce_u(120),ce_u(120),ce_u(120))))
+}
+
+example "CE143-layout-envelope-8" {
+    assert(¬(ce_envelope(ce_u(8),ce_u(120),ce_u(120),ce_u(120),ce_u(120))))
+}
+
+example "CE143-layout-envelope-12" {
+    assert(¬(ce_envelope(ce_u(12),ce_u(128),ce_u(128),ce_u(128),ce_u(128))))
+}
+
+example "CE143-layout-rodata-not-four-aligned" {
+    assert(¬(¬(ce_envelope(ce_u(4),ce_u(116),ce_u(120),ce_u(120),ce_u(120)))))
+}
+
+example "CE143-layout-packed-labels" {
+    assert(¬(ce_order(CEPacked,ce_u(1),ce_u(3),ce_u(12)) ∧ ce_pc(CEPacked,ce_u(3))=ce_u(12)))
+}
+
+example "CE143-layout-label-multiply-overflow" {
+    assert(¬(¬(ce_boundary(CEPacked,ce_u(4611686018427387904),ce_u(0)))))
+}
+
+example "CE143-layout-new-format" {
+    assert(¬(ce_format(ce_u(4),ce_u(6),ce_u(4))))
+}
+
+example "CE143-layout-old-format" {
+    assert(¬(¬(ce_format(ce_u(3),ce_u(5),ce_u(8)))))
+}
+
+example "CE143-layout-only-proven-padding" {
+    assert(¬(ce_drop(CESlotPadding,ce_no(),ce_no(),ce_no())))
+}
+
+example "CE143-layout-keep-CEInstruction" {
+    assert(¬(¬(ce_drop(CEInstruction,ce_no(),ce_no(),ce_no()))))
+}
+
+example "CE143-layout-keep-CEReservedFixup" {
+    assert(¬(¬(ce_drop(CEReservedFixup,ce_no(),ce_no(),ce_no()))))
+}
+
+example "CE143-layout-keep-CESectionPadding" {
+    assert(¬(¬(ce_drop(CESectionPadding,ce_no(),ce_no(),ce_no()))))
+}
+
+example "CE143-layout-referenced-padding-0" {
+    assert(¬(¬(ce_drop(CESlotPadding,ce_yes(),ce_no(),ce_no()))))
+}
+
+example "CE143-layout-referenced-padding-1" {
+    assert(¬(¬(ce_drop(CESlotPadding,ce_no(),ce_yes(),ce_no()))))
+}
+
+example "CE143-layout-referenced-padding-2" {
+    assert(¬(¬(ce_drop(CESlotPadding,ce_no(),ce_no(),ce_yes()))))
+}
+
+example "CE143-layout-ordinary-word-preserved" {
+    assert(¬(ce_unfixed_slots(CEFixture(ce_u(18158513697557839879),ce_u(100),ce_u(0)),CEFixture(ce_u(7),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_yes())))
+}
+
+example "CE143-layout-intentional-NOP-preserved" {
+    assert(¬(ce_unfixed_slots(CEFixture(ce_u(18158513701785698304),ce_u(100),ce_u(0)),CEFixture(ce_u(4227858432),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_yes())))
+}
+
+example "CE143-layout-unmarked-extra-instruction" {
+    assert(¬(¬ce_unfixed_slots(CEFixture(ce_u(4294967303),ce_u(100),ce_u(0)),CEFixture(ce_u(7),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_yes())))
+}
+
+example "CE143-layout-referenced-slot-not-removable" {
+    assert(¬(¬ce_unfixed_slots(CEFixture(ce_u(18158513697557839879),ce_u(100),ce_u(0)),CEFixture(ce_u(7),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_no())))
+}

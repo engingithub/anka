@@ -1,5 +1,20 @@
 # Design Notes
 
+## TC143 decision: compact instruction emission before nano, 2026-12-18
+
+The developer's three benchmarks attribute 593,313 of 1,220,983 executed
+instructions (48.59%) to padding NOPs. Make [compact emission](docs/COMPACT_EMISSION.md)
+the next focused task. Keep the ISA's four-byte width, current-PC OFF22 encoding
+and PC+4 CALL continuation; migrate AOM/manifest versions and all emitter/linker/
+validator consumers coherently. Preserve genuine instructions, protected metadata,
+selected resource accounting and the **unchanged exact compiler fixed-point
+comparison**, including full bytes, code size, literal boundary and entry.
+
+This is a measured exception to the post-nano optimization schedule. General
+peephole/register allocation, byte-helper rewrites and host translation remain
+separate work. The Kleis contracts and integration checklist precede production
+implementation; no runtime speedup or compact fixed point is claimed here.
+
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](docs/UNIONS_LOCALE_RUNTIME.md)
 pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
 modules and all 22 ABI-2 modules, with two fresh linked runs per profile. The

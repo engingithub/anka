@@ -1,0 +1,107 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_compact_fixed_point_core.kleis"
+
+example "CE143-fixed_point-exact-success" {
+    assert(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes())))
+}
+
+example "CE143-fixed_point-reject-first-byte" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(8),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-last-byte" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(8)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-length" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(25),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-code" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-literal-start" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-entry" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(8),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-layout" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(142)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-equal-bytes-different-code" {
+    assert(¬(¬(ce_artifact_equal(CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(8),ce_u(4),ce_u(143))))))
+}
+
+example "CE143-fixed_point-equal-bytes-different-lit" {
+    assert(¬(¬(ce_artifact_equal(CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(16),ce_u(4),ce_u(143))))))
+}
+
+example "CE143-fixed_point-reject-source" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(7)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-source-length" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(15),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-environment" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(3),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-policy" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(3),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-reject-input-format" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(142)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-first-incomplete" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_no(),ce_yes(),ce_yes()))))
+}
+
+example "CE143-fixed_point-second-incomplete" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_no(),ce_yes()))))
+}
+
+example "CE143-fixed_point-wrong-lineage" {
+    assert(¬(¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_no()))))
+}
+
+example "CE143-fixed_point-all-stages-bound" {
+    assert(¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143))))
+}
+
+example "CE143-fixed_point-mixed-seed" {
+    assert(¬(¬(ce_pipeline(ce_u(142),ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143)))))
+}
+
+example "CE143-fixed_point-mixed-stage3" {
+    assert(¬(¬(ce_pipeline(ce_u(143),ce_u(142),ce_u(143),ce_u(143),ce_u(143),ce_u(143)))))
+}
+
+example "CE143-fixed_point-mixed-abi2" {
+    assert(¬(¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(142),ce_u(143),ce_u(143),ce_u(143)))))
+}
+
+example "CE143-fixed_point-mixed-linker" {
+    assert(¬(¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(142),ce_u(143),ce_u(143)))))
+}
+
+example "CE143-fixed_point-mixed-loader" {
+    assert(¬(¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(142),ce_u(143)))))
+}
+
+example "CE143-fixed_point-mixed-policy" {
+    assert(¬(¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(142)))))
+}
+
+example "CE143-fixed_point-all-byte-reflexivity" {
+    assert(¬(∀ s : CEBytes . ∀ n : BitVec64 . ce_bytes_equal(s,s,n)))
+}

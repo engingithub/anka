@@ -1,7 +1,13 @@
-# Native compiler optimization after nano
+# Native compiler optimization and compact emission
 
-Decision: 2026-12-14, America/Chicago. **Future work; no optimizer is implemented
-by this document.** First complete the [upstream nano milestone](NANO_MILESTONE_ROADMAP.md):
+**Updated 2026-12-18:** [TC143 compact emission](COMPACT_EMISSION.md) is now the
+next pre-nano task, after the developer measured 48.59% padding NOPs in three
+compiler/linker workloads. Its formal contracts preserve relocations, protected
+metadata and the exact full-byte/geometry compiler fixed point. No general
+optimizer or compact runtime implementation is delivered by those contracts.
+Byte-helper rewrites are separate measured work.
+
+Original general-optimizer decision: 2026-12-14, America/Chicago. First complete the [upstream nano milestone](NANO_MILESTONE_ROADMAP.md):
 guest build and interactive protected open/edit/save/close/reopen. Then improve
 the native compiler in measured performance cycles. This work can proceed
 independently of [LLVM](LLVM_FUTURE_WORK.md); it does not require an LLVM backend.
@@ -12,7 +18,8 @@ The [host execution evaluation](HOST_EXECUTION_ACCELERATION.md), recorded
 2026-12-16, may precede nano. Reusing an exactly identified producer artifact or
 executing Anka64 through a verified ARM64 translator changes test setup or host
 execution. It must preserve guest code, authority, accounting and fixed-point
-artifacts. This is distinct from optimizing what AnkaCC emits, which remains
+artifacts. This is distinct from changing what AnkaCC emits. TC143 compact emission is the
+approved pre-nano exception; general peepholes and register allocation remain
 post-nano work under this document's per-mode acceptance rules.
 
 ## Placement in the compiler

@@ -1,5 +1,13 @@
 # Anka Project and Anka64 Architectural Principles
 
+**Next task: TC143 compact emission, 2026-12-18.** TC142 is merged to main
+by developer confirmation. [The decision and Kleis contracts](docs/COMPACT_EMISSION.md)
+advance four-byte instruction emission ahead of further nano dependency work.
+Relocations, protected metadata and exact CC2_1/CC2_2 byte/geometry equality are
+mandatory. This is a formal-only packet; production compilers still emit padded
+slots. General peepholes/register allocation remain post-nano. See the
+[integration inventory](docs/COMPACT_EMISSION_INTEGRATION.md).
+
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](docs/UNIONS_LOCALE_RUNTIME.md)
 pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
 modules and all 22 ABI-2 modules, with two fresh linked runs per profile. The
@@ -8,7 +16,7 @@ modules and all 22 ABI-2 modules, with two fresh linked runs per profile. The
 passed in 3,098.55 seconds. The inherited oversized-fixture quota is corrected
 using the existing configurable storage profile; explicit owner/global denials
 remain tested. TC142 runtime acceptance is complete. Nano remains the priority;
-the next measured blockers include stdio/signal, generated configuration and
+after compact emission, measured dependency blockers include stdio/signal, generated configuration and
 remaining C/call support. Complete upstream dependency builds remain open.
 
 **Checked addressing, 2026-12-17:** [the CPU correction](docs/CHECKED_ADDRESSING.md)

@@ -1,0 +1,87 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Formal contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_compact_patches_core.kleis"
+
+example "CE143-patches-four-byte-object" {
+    assert(ce_patch_ok(ce_u(0),ce_u(4),ce_u(4294967295),ce_no(),ce_yes()))
+}
+
+example "CE143-patches-last-word" {
+    assert(ce_patch_ok(ce_u(4),ce_u(8),ce_u(1),ce_no(),ce_yes()))
+}
+
+example "CE143-patches-short-span-0" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(0),ce_u(1),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-short-span-1" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(1),ce_u(1),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-short-span-2" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(2),ce_u(1),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-short-span-3" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(3),ce_u(1),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-unaligned" {
+    assert(¬(ce_patch_ok(ce_u(2),ce_u(8),ce_u(1),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-sealed" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(4),ce_u(1),ce_yes(),ce_yes())))
+}
+
+example "CE143-patches-unowned" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(4),ce_u(1),ce_no(),ce_no())))
+}
+
+example "CE143-patches-oversized-word" {
+    assert(¬(ce_patch_ok(ce_u(0),ce_u(8),ce_u(4294967296),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-low-lane-preserves-next" {
+    assert(ce_lane(ce_u(1234605616436508552),ce_u(0),ce_u(2864434397))=ce_u(1234605617868164317))
+}
+
+example "CE143-patches-high-lane-preserves-prev" {
+    assert(ce_lane(ce_u(1234605616436508552),ce_u(4),ce_u(2864434397))=ce_u(12302652058085259144))
+}
+
+example "CE143-patches-little-endian-0" {
+    assert(ce_byte(ce_u(2864434397),ce_u(0))=ce_u(221))
+}
+
+example "CE143-patches-little-endian-1" {
+    assert(ce_byte(ce_u(2864434397),ce_u(1))=ce_u(204))
+}
+
+example "CE143-patches-little-endian-2" {
+    assert(ce_byte(ce_u(2864434397),ce_u(2))=ce_u(187))
+}
+
+example "CE143-patches-little-endian-3" {
+    assert(ce_byte(ce_u(2864434397),ce_u(3))=ce_u(170))
+}
+
+example "CE143-patches-outside-unchanged" {
+    assert(∀ old : BitVec64 . ∀ q : BitVec64 . (bvult(q,ce_u(4)) ∨ bvuge(q,ce_u(8))) → ce_patched_byte(old,q,ce_u(4),ce_u(7),ce_yes())=old)
+}
+
+example "CE143-patches-refusal-unchanged" {
+    assert(∀ old : BitVec64 . ∀ q : BitVec64 . ce_patched_byte(old,q,ce_u(4),ce_u(7),ce_no())=old)
+}
+
+example "CE143-patches-exact-four-byte-write" {
+    assert(ce_patch_relation(CEFixture(ce_u(0),ce_u(1000),ce_u(0)),CEFixture(ce_u(2864434397),ce_u(1000),ce_u(0)),ce_u(4),ce_u(0),ce_u(2864434397),ce_no(),ce_yes()))
+}
+
+example "CE143-patches-neighbor-corruption-rejected" {
+    assert(¬(ce_patch_relation(CEFixture(ce_u(0),ce_u(1000),ce_u(0)),CEFixture(ce_u(4294967297),ce_u(1000),ce_u(0)),ce_u(8),ce_u(0),ce_u(1),ce_no(),ce_yes())))
+}
+
+example "CE143-patches-universal-neighbor-lane" {
+    assert(∀ old : BitVec64 . ∀ w : BitVec64 . ce_word(w) → bvlshr(ce_lane(old,ce_u(0),w),ce_u(32))=bvlshr(old,ce_u(32)))
+}

@@ -1,0 +1,99 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Formal contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_compact_linking_core.kleis"
+
+example "CE143-linking-append-0" {
+    assert(ce_append_ok(ce_u(4),ce_u(0),ce_u(4)))
+}
+
+example "CE143-linking-append-4" {
+    assert(ce_append_ok(ce_u(4),ce_u(4),ce_u(8)))
+}
+
+example "CE143-linking-append-12" {
+    assert(ce_append_ok(ce_u(4),ce_u(12),ce_u(16)))
+}
+
+example "CE143-linking-short-output" {
+    assert(¬(ce_append_ok(ce_u(4),ce_u(8),ce_u(11))))
+}
+
+example "CE143-linking-wrapping-append" {
+    assert(¬(ce_append_ok(bvsub(ce_max(),ce_u(3)),ce_u(4),ce_max())))
+}
+
+example "CE143-linking-rebase-at-four" {
+    assert(ce_rebase_ok(ce_u(12),ce_u(4),ce_u(8),ce_u(20)))
+}
+
+example "CE143-linking-local-one-past" {
+    assert(¬(ce_rebase_ok(ce_u(12),ce_u(8),ce_u(8),ce_u(24))))
+}
+
+example "CE143-linking-rebase-overflow" {
+    assert(¬(ce_rebase_ok(bvsub(ce_max(),ce_u(3)),ce_u(4),ce_u(8),ce_max())))
+}
+
+example "CE143-linking-frame-index-max" {
+    assert(ce_frame_index(ce_u(1),ce_u(2),ce_u(67108862)) ∧ ce_pframe(ce_u(67108862),ce_u(1))=ce_u(3019898879))
+}
+
+example "CE143-linking-frame-index-overflow" {
+    assert(¬(ce_frame_index(ce_u(1),ce_u(2),ce_u(67108863))))
+}
+
+example "CE143-linking-frame-index-count" {
+    assert(¬(ce_frame_index(ce_u(2),ce_u(2),ce_u(0))))
+}
+
+example "CE143-linking-no-literals" {
+    assert(ce_linked_geometry(ce_u(12),ce_u(0),ce_u(4),ce_u(12)))
+}
+
+example "CE143-linking-aligned-literals" {
+    assert(ce_linked_geometry(ce_u(8),ce_u(8),ce_u(4),ce_u(16)))
+}
+
+example "CE143-linking-odd-literals" {
+    assert(ce_linked_geometry(ce_u(12),ce_u(16),ce_u(4),ce_u(24)))
+}
+
+example "CE143-linking-entry-in-gap" {
+    assert(¬(ce_linked_geometry(ce_u(12),ce_u(16),ce_u(12),ce_u(24))))
+}
+
+example "CE143-linking-unaligned-data" {
+    assert(¬(ce_linked_geometry(ce_u(12),ce_u(12),ce_u(4),ce_u(24))))
+}
+
+example "CE143-linking-missing-gap" {
+    assert(¬(ce_linked_geometry(ce_u(12),ce_u(16),ce_u(4),ce_u(12))))
+}
+
+example "CE143-linking-extra-no-literals" {
+    assert(¬(ce_linked_geometry(ce_u(12),ce_u(0),ce_u(4),ce_u(16))))
+}
+
+example "CE143-linking-no-code" {
+    assert(¬(ce_linked_geometry(ce_u(0),ce_u(8),ce_u(0),ce_u(16))))
+}
+
+example "CE143-linking-gap-zero" {
+    assert(ce_gap_byte(ce_u(12),ce_u(12),ce_u(16),ce_u(0)))
+}
+
+example "CE143-linking-gap-not-executable" {
+    assert(¬(ce_instruction(ce_u(12),ce_u(12))))
+}
+
+example "CE143-linking-nonzero-gap" {
+    assert(¬(ce_gap_byte(ce_u(12),ce_u(12),ce_u(16),ce_u(1))))
+}
+
+example "CE143-linking-metadata-site-rebase" {
+    assert(ce_merge_record(ce_u(4),ce_u(16),ce_u(12),CEFixture(ce_u(7),ce_u(1000),ce_u(0)),CEFixture(ce_u(7),ce_u(1000),ce_u(0)),ce_u(8)))
+}
+
+example "CE143-linking-literal-payload-changed" {
+    assert(¬(ce_merge_record(ce_u(4),ce_u(16),ce_u(12),CEFixture(ce_u(7),ce_u(1000),ce_u(0)),CEFixture(ce_u(8),ce_u(1000),ce_u(0)),ce_u(8))))
+}

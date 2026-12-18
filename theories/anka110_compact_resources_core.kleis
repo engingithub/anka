@@ -1,0 +1,17 @@
+// Policy ceilings are inputs. Encoding widths and instruction stride are fixed.
+import "anka110_compact_core.kleis"
+data CEBudget = CEBudget(output : BitVec64,workspace : BitVec64,labels : BitVec64,fixups : BitVec64,metadata : BitVec64,work : BitVec64)
+data CEUse = CEUse(output : BitVec64,workspace : BitVec64,labels : BitVec64,fixups : BitVec64,metadata : BitVec64,work : BitVec64)
+define ce_policy(p : CEBudget) = match p { CEBudget(o,s,l,f,m,w) =>
+ o≠ce_u(0) ∧ s≠ce_u(0) ∧ l≠ce_u(0) ∧ f≠ce_u(0) ∧ m≠ce_u(0) ∧ w≠ce_u(0) ∧
+ bvule(o,ce_host_max()) ∧ bvule(s,ce_host_max()) ∧ bvule(l,ce_host_max()) ∧ bvule(f,ce_host_max()) ∧ bvule(m,ce_host_max()) ∧ bvule(w,ce_host_max()) }
+define ce_room(used : BitVec64,request : BitVec64,limit : BitVec64) = bvule(used,limit) ∧ bvule(request,bvsub(limit,used))
+define ce_reserve_ok(u : CEUse,r : CEUse,p : CEBudget) = ce_policy(p) ∧ match u { CEUse(a,b,c,d,e,f) => match r { CEUse(g,h,i,j,k,l) => match p { CEBudget(o,s,n,t,m,w) =>
+ ce_room(a,g,o) ∧ ce_room(b,h,s) ∧ ce_room(c,i,n) ∧ ce_room(d,j,t) ∧ ce_room(e,k,m) ∧ ce_room(f,l,w) } } }
+define ce_reserve(u : CEUse,r : CEUse,p : CEBudget) : CEUse = if ce_reserve_ok(u,r,p) then match u { CEUse(a,b,c,d,e,f) => match r { CEUse(g,h,i,j,k,l) => CEUse(bvadd(a,g),bvadd(b,h),bvadd(c,i),bvadd(d,j),bvadd(e,k),bvadd(f,l)) } } else u
+// Charge live map, label, fixup, byte buffer, metadata and shadow capacities
+// together. Rows/bytes are not interchanged; rounding uses checked addition.
+define ce_table_fit(rows : BitVec64,stride : BitVec64,limit : BitVec64) =
+ stride≠ce_u(0) ∧ ce_mul_ok(rows,stride) ∧ bvule(bvmul(rows,stride),limit)
+define ce_live_peak(a : BitVec64,b : BitVec64,c : BitVec64,limit : BitVec64) =
+ ce_room(a,b,limit) ∧ ce_room(bvadd(a,b),c,limit)

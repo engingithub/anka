@@ -1,5 +1,17 @@
 # Anka64 laptop performance baseline
 
+## Compact emission decision, 2026-12-18
+
+The developer's compile-main/compile-transform/link benchmark reports 1,220,983
+executed instructions, including 593,313 padding NOPs (48.59%). Removing those
+executions alone would leave 627,670 instructions; the count ratio is 1.9453,
+not a measured wall-time gain. [TC143](docs/COMPACT_EMISSION.md) advances compact
+four-byte emission before nano, with coordinated relocation/protected metadata
+migration and the existing exact compiler fixed-point gate. This packet supplies
+formal contracts only. Measure the implemented path against the same workloads.
+The `q0`/`rb`/`wb` byte-helper rewrites remain separate follow-up work. General
+peepholes/register allocation still follow nano.
+
 ## TC142 complete ABI-2 timing, 2026-12-18
 
 The [latest laptop run](docs/UNIONS_LOCALE_PUBLICATION_FIX.json) passes all 22

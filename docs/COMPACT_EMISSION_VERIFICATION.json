@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "task": "TC143",
+  "date": "2026-12-18",
+  "timezone": "America/Chicago",
+  "status": "formal contracts verified; production implementation and actual compact fixed point outstanding",
+  "baseline": {
+    "inputs_in_application_order": [
+      {
+        "name": "Archive(20261218-085936).zip",
+        "sha256": "42fbcbfab4ded305c8a9f1998f3f3dd8a8a93e384c2b915270a1994ec250d8a1"
+      },
+      {
+        "name": "anka110-unions-locale-publication-fixture-fix.zip",
+        "sha256": "035bbbc14b02c9449c8ecfc4cc94fc08e88fbfde70cc533d95cf6ad46979068d"
+      },
+      {
+        "name": "anka110-unions-locale-accepted-docs.zip",
+        "sha256": "3d367078ebce442dcc99a4975e37a4bad772cc0926deb62758a544d8b50a0b3e"
+      }
+    ],
+    "merge": "TC142 merged to main by developer confirmation; no git revision invented"
+  },
+  "solver": {
+    "file": "kleis-linux-x86_64(8)",
+    "version_output": "kleis 1.0.0",
+    "sha256": "6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3",
+    "timeout_seconds_per_file": 120,
+    "external_kleis_root": null
+  },
+  "command": "KLEIS_BIN=<supplied Linux Kleis build> bash scripts/check-anka110-compact.sh",
+  "exit_code": 0,
+  "positive_witnesses": 190,
+  "explicit_hostile_disproofs": 190,
+  "families": {
+    "compact_layout": 31,
+    "compact_patches": 21,
+    "compact_relocations": 27,
+    "compact_metadata": 23,
+    "compact_linking": 24,
+    "compact_resources": 18,
+    "compact_fixed_point": 26,
+    "compact_publication": 20
+  },
+  "gate_runner_tests": 92,
+  "compact_integrity_tests": 4,
+  "log": {
+    "path": "docs/COMPACT_EMISSION_KLEIS.log",
+    "sha256": "c52982e2cc3e9923dbd7e6732b07e492e7261b37945c0294d76f106c7f7c0b72"
+  },
+  "proof_inputs": {
+    "docs/COMPACT_EMISSION_CASES.json": "2a513aeba3152c84ef72a9d183579f44fcafe8fa09ae37a79c5658ca28c41838",
+    "scripts/check-anka109-gates.py": "32d4a27a03a5d648ad9360f0379e7bd6bbdc3fd543326a3a24b53983d3e285f3",
+    "scripts/check-anka110-compact.sh": "03d53eac63e4654a3ea4d5d9224f866141a8c53d735f1392669a181db8961d99",
+    "scripts/generate-anka110-compact.py": "d0e6ef82c112d34093708e6b9699aca39bb6b189f2218488cb1dcb09c1b4eddb",
+    "scripts/test_anka110_compact.py": "d3dc2ae4ffeb2504f4749e4a52e16a45435e1e96413df5d33d0f8d04178c070e",
+    "scripts/test_anka110_compiler_foundations.py": "44b1a31e7b6027179a062d888795313be86e59550d669d042c46c461cb4bd23b",
+    "theories/anka110_compact_core.kleis": "b49130feb52dc9da00fe7ef376f943b937d9376b7c6e47cc516747c84dfe8b0b",
+    "theories/anka110_compact_fixed_point.kleis": "057376f5451ee4f025a8d95f93de99174c247b42200ab5f20c73425aecbbf618",
+    "theories/anka110_compact_fixed_point_core.kleis": "528223994bd768353897d9e99a20b2c16c82372a491d9c51d1a21ac6698a83cd",
+    "theories/anka110_compact_fixed_point_false_witnesses.kleis": "1e690917322c4c5a07b8f9725905967baa2323736c50e753f5a0b5fc31a99732",
+    "theories/anka110_compact_layout.kleis": "d0be8ad85785c2e7930f9d5fdaa7199ad9457d6c412623f3a7053d1dccd54b6f",
+    "theories/anka110_compact_layout_core.kleis": "b8a958529a69592cc3673ed044afbcc763854dcf619f366da4929b9d02e5c9cb",
+    "theories/anka110_compact_layout_false_witnesses.kleis": "78e9f39482d5401b35d1ece6fc16325cb0424e10ed8ea94a2d6132750f0fe9a9",
+    "theories/anka110_compact_linking.kleis": "12aeb36a42c3c62230088d4066ad8bfe7820cae2c36312b3a194d94cbca7f9c7",
+    "theories/anka110_compact_linking_core.kleis": "5bef4692ad2ba916efe5964fc5f9b9e83aad7783c0aea34e2620516e61d2ce3d",
+    "theories/anka110_compact_linking_false_witnesses.kleis": "7470f0c23ad8aee7def8b3ad9bfd116c3b325141b2c10ea960c94f63b628bd1c",
+    "theories/anka110_compact_metadata.kleis": "571f91037d503bd580c6c9fe8532ae4fd1a4b34b47b8daa04040003613955af3",
+    "theories/anka110_compact_metadata_core.kleis": "dfa1291265efed04de6c467bd32c94612a550694612221b72dcb48be5ecd177f",
+    "theories/anka110_compact_metadata_false_witnesses.kleis": "1555c24cfec249dbadf8c322b19e4519e31cfbbf941408b3169d41436a7cbf3d",
+    "theories/anka110_compact_patches.kleis": "bdf67ec8c27c894f608cf24750b617ab6c46c8bfc86d6374ac729f257001eb7e",
+    "theories/anka110_compact_patches_core.kleis": "44d68cd27a747df1f64883ec227936b1206f737db6c6d15c60980201bef4a94a",
+    "theories/anka110_compact_patches_false_witnesses.kleis": "d3591a3aa2ee34bbbf6201360f4d6919e4e658c7e8924bcde348be01a8ed351d",
+    "theories/anka110_compact_publication.kleis": "9c1c854bab62866b318fd5d3d27b703d258f882c88f9055ef719c7be3664d7f2",
+    "theories/anka110_compact_publication_core.kleis": "d96494e04d4d30311aa95d7096385de643ac5350d596a3b1a2fe3bd6c59673ea",
+    "theories/anka110_compact_publication_false_witnesses.kleis": "72f38597c010977c3235f6f3be7bedeadc30945cd45d7de8cad78168fe4030f3",
+    "theories/anka110_compact_relocations.kleis": "9949063d9af8701b95cea35ea27bf9399316b3a4fe54abcd12c2e3479724be68",
+    "theories/anka110_compact_relocations_core.kleis": "e54e4b823cc0633daf75e3ac4e85dc172b4f4ca618b42a44969c1644b3df9bc3",
+    "theories/anka110_compact_relocations_false_witnesses.kleis": "cee61b8992da4e8f10312a39fad8701c44f21e871135d9fd27e1b33ac346dc9c",
+    "theories/anka110_compact_resources.kleis": "94a011b26c8b0040d6007a480d610a6a674c562e8701411c4c6a5417b7c27b4d",
+    "theories/anka110_compact_resources_core.kleis": "b459818add51cba2f4ed88524685d167d5b468deaacbf70cfe6ad029ede38cb2",
+    "theories/anka110_compact_resources_false_witnesses.kleis": "69ddd3af20b9df3aa49182604409a062eb0d9108b1ae08771e49feafbe232866",
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f"
+  },
+  "audited_source_hashes": {
+    "src/anka64/isa.rs": "995f05960fd090d0a0300f5a8b5b4ed873f62de3ff12c544fb41e9d72022be6b",
+    "src/anka64/core.rs": "13d8d8b0542a91e7696140fd81620640fd57298c63bee36170b4400fad73e0c1",
+    "src/anka64/guest_compiler/canonical_source.rs": "dfbbdaac3a30e14013cdb749ebb0047304133a80c899cb214e8b0f3ad17b3f7d",
+    "src/anka64/aom.rs": "bdfa6ba946319d8c55e353313d203a9b3c09aef552ff70942d476147de591384",
+    "src/anka64/pointer_frames.rs": "5025b6a01849fc05e1394f552514760e1decd505fdbc64a58bbdbb3c3c6a9efc",
+    "src/anka64/ankald.rs": "0a50c265aae576a6e1505165a649383e1c5830b7863459c8e46f55c9fdd34cb1",
+    "src/anka64/dev_compiler.rs": "92ea762f69ead7cc4527c84565f3238d1a0d36168e75df05721f98f8b031085a",
+    "src/anka64/compiler_adapter.rs": "d6106d659a3c5c37e2add8b1b5339ebeff8b2969492d03cdd95ab707e0e952b7",
+    "src/anka64/compiler_adapter/protected_modules.rs": "fc3d66ded3981bf415b98a0776f912edb552b9366921f7d4863ffc97085a9172",
+    "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "userspace/system/compiler/ankacc2_stage3.c": "35dd6a63163218db99736cf4f3a47048b53d5383b566d277ffd844805f6becbb",
+    "userspace/system/compiler/ankacc2_abi2.c": "b0ca9fd7d1ae5fdd86ed08c6747c2d04910b848786258218986524b02715ed72",
+    "userspace/system/compiler/ankald.c": "f2bca86fbd616c281bd4faf1e524e50f4113ff7db010de7905cffb2441a05044"
+  },
+  "unchanged_production_source_config_files_checked": 607,
+  "runtime_rust_c_changes": false,
+  "rust_compilation_or_tests_run": false,
+  "compact_guest_fixed_point_run": false,
+  "benchmark_origin": "user-supplied three workloads; not rerun by this packet",
+  "performance_speedup_claim": null,
+  "remaining_acceptance": [
+    "coherent compiler/linker/parser/validator migration",
+    "exact CC2_1/CC2_2 full bytes plus code_size/lit_start/entry",
+    "Stage-3 and ABI-2 fresh guest acceptance",
+    "same-source runtime measurements",
+    "developer local Rust build and regressions"
+  ]
+}

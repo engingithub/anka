@@ -1,0 +1,95 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Formal contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_compact_metadata_core.kleis"
+
+example "CE143-metadata-entry-at-four" {
+    assert(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(20)))
+}
+
+example "CE143-metadata-empty" {
+    assert(¬(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(4),cf_id(2)),ce_u(8))))
+}
+
+example "CE143-metadata-cross-end" {
+    assert(¬(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(24),cf_id(2)),ce_u(20))))
+}
+
+example "CE143-metadata-unaligned" {
+    assert(¬(ce_frame(CEFrame(cf_id(1),ce_u(2),ce_u(20),cf_id(2)),ce_u(20))))
+}
+
+example "CE143-metadata-null-owner" {
+    assert(¬(ce_frame(CEFrame(cf_id(0),ce_u(4),ce_u(20),cf_id(2)),ce_u(20))))
+}
+
+example "CE143-metadata-null-scope" {
+    assert(¬(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(0)),ce_u(20))))
+}
+
+example "CE143-metadata-same-frame-branch" {
+    assert(ce_branch_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(16)))
+}
+
+example "CE143-metadata-cross-frame-branch" {
+    assert(¬(ce_branch_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(20))))
+}
+
+example "CE143-metadata-adjacent-frames" {
+    assert(ce_frame_order(CEFrame(cf_id(1),ce_u(0),ce_u(12),cf_id(2)),CEFrame(cf_id(3),ce_u(12),ce_u(24),cf_id(4))))
+}
+
+example "CE143-metadata-overlapping-frames" {
+    assert(¬(ce_frame_order(CEFrame(cf_id(1),ce_u(0),ce_u(16),cf_id(2)),CEFrame(cf_id(3),ce_u(12),ce_u(24),cf_id(4)))))
+}
+
+example "CE143-metadata-remapped-frame" {
+    assert(ce_remap_frame(CEFrame(cf_id(1),ce_u(8),ce_u(40),cf_id(2)),CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),CEPadded,CEPacked,ce_u(1),ce_u(5)))
+}
+
+example "CE143-metadata-scope-substitution" {
+    assert(¬(ce_remap_frame(CEFrame(cf_id(1),ce_u(8),ce_u(40),cf_id(2)),CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(3)),CEPadded,CEPacked,ce_u(1),ce_u(5))))
+}
+
+example "CE143-metadata-stale-frame-end" {
+    assert(¬(ce_remap_frame(CEFrame(cf_id(1),ce_u(8),ce_u(40),cf_id(2)),CEFrame(cf_id(1),ce_u(4),ce_u(40),cf_id(2)),CEPadded,CEPacked,ce_u(1),ce_u(5))))
+}
+
+example "CE143-metadata-return-plus-four" {
+    assert(ce_return(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(12)))
+}
+
+example "CE143-metadata-return-plus-eight" {
+    assert(¬(ce_return(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(16))))
+}
+
+example "CE143-metadata-return-outside-frame" {
+    assert(¬(ce_return(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(16),ce_u(20))))
+}
+
+example "CE143-metadata-unframe-ret" {
+    assert(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(3087007744),ce_u(3422552064)) ∧ ce_terminal(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(16)))
+}
+
+example "CE143-metadata-ret-without-unframe" {
+    assert(¬(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(0),ce_u(3422552064))))
+}
+
+example "CE143-metadata-static-recipe" {
+    assert(ce_recipe(CEFrame(cf_id(1),ce_u(0),ce_u(20),cf_id(2)),ce_u(8),ce_u(4),ce_u(3825205248),ce_u(1476395037),ce_u(29)))
+}
+
+example "CE143-metadata-old-recipe-spacing" {
+    assert(¬(ce_recipe(CEFrame(cf_id(1),ce_u(0),ce_u(20),cf_id(2)),ce_u(8),ce_u(0),ce_u(3825205248),ce_u(1476395037),ce_u(29))))
+}
+
+example "CE143-metadata-payload-preserved" {
+    assert(ce_metadata_payload(CEFixture(ce_u(1),ce_u(1000),ce_u(0)),CEFixture(ce_u(1),ce_u(1000),ce_u(0)),ce_u(16),ce_u(16)))
+}
+
+example "CE143-metadata-last-record-changed" {
+    assert(¬(ce_metadata_payload(CEFixture(ce_u(1),ce_u(15),ce_u(2)),CEFixture(ce_u(1),ce_u(15),ce_u(3)),ce_u(16),ce_u(16))))
+}
+
+example "CE143-metadata-record-tail-truncated" {
+    assert(¬(ce_metadata_payload(CEFixture(ce_u(1),ce_u(1000),ce_u(0)),CEFixture(ce_u(1),ce_u(1000),ce_u(0)),ce_u(16),ce_u(8))))
+}

@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "task": "TC143",
+  "status": "formal contracts; implementation acceptance separate",
+  "families": {
+    "compact_layout": [
+      {
+        "name": "CE143-layout-emit-at-0",
+        "assert": "ce_emit(CEEmit(ce_u(0),ce_u(0),ce_yes()),ce_u(0),ce_u(4))=CEEmit(ce_u(4),ce_u(1),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-emit-at-4",
+        "assert": "ce_emit(CEEmit(ce_u(4),ce_u(0),ce_yes()),ce_u(0),ce_u(8))=CEEmit(ce_u(8),ce_u(1),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-emit-at-12",
+        "assert": "ce_emit(CEEmit(ce_u(12),ce_u(0),ce_yes()),ce_u(0),ce_u(16))=CEEmit(ce_u(16),ce_u(1),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-instruction-is-32-bits",
+        "assert": "¬(ce_emit_ok(CEEmit(ce_u(0),ce_u(0),ce_yes()),ce_u(4294967296),ce_u(8)))"
+      },
+      {
+        "name": "CE143-layout-unaligned-1",
+        "assert": "ce_emit(CEEmit(ce_u(1),ce_u(0),ce_yes()),ce_u(1),ce_u(20))=CEEmit(ce_u(1),ce_u(0),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-unaligned-2",
+        "assert": "ce_emit(CEEmit(ce_u(2),ce_u(0),ce_yes()),ce_u(1),ce_u(20))=CEEmit(ce_u(2),ce_u(0),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-unaligned-3",
+        "assert": "ce_emit(CEEmit(ce_u(3),ce_u(0),ce_yes()),ce_u(1),ce_u(20))=CEEmit(ce_u(3),ce_u(0),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-short-output-preserved",
+        "assert": "ce_emit(CEEmit(ce_u(4),ce_u(1),ce_yes()),ce_u(1),ce_u(7))=CEEmit(ce_u(4),ce_u(1),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-inactive-output-preserved",
+        "assert": "ce_emit(CEEmit(ce_u(4),ce_u(1),ce_no()),ce_u(1),ce_u(8))=CEEmit(ce_u(4),ce_u(1),ce_no())"
+      },
+      {
+        "name": "CE143-layout-position-overflow",
+        "assert": "¬(ce_emit_ok(CEEmit(bvsub(ce_max(),ce_u(3)),ce_u(0),ce_yes()),ce_u(1),ce_max()))"
+      },
+      {
+        "name": "CE143-layout-count-overflow",
+        "assert": "¬(ce_emit_ok(CEEmit(ce_u(0),ce_max(),ce_yes()),ce_u(1),ce_u(4)))"
+      },
+      {
+        "name": "CE143-layout-envelope-0",
+        "assert": "ce_envelope(ce_u(0),ce_u(112),ce_u(112),ce_u(112),ce_u(112))"
+      },
+      {
+        "name": "CE143-layout-envelope-4",
+        "assert": "ce_envelope(ce_u(4),ce_u(120),ce_u(120),ce_u(120),ce_u(120))"
+      },
+      {
+        "name": "CE143-layout-envelope-8",
+        "assert": "ce_envelope(ce_u(8),ce_u(120),ce_u(120),ce_u(120),ce_u(120))"
+      },
+      {
+        "name": "CE143-layout-envelope-12",
+        "assert": "ce_envelope(ce_u(12),ce_u(128),ce_u(128),ce_u(128),ce_u(128))"
+      },
+      {
+        "name": "CE143-layout-rodata-not-four-aligned",
+        "assert": "¬(ce_envelope(ce_u(4),ce_u(116),ce_u(120),ce_u(120),ce_u(120)))"
+      },
+      {
+        "name": "CE143-layout-packed-labels",
+        "assert": "ce_order(CEPacked,ce_u(1),ce_u(3),ce_u(12)) ∧ ce_pc(CEPacked,ce_u(3))=ce_u(12)"
+      },
+      {
+        "name": "CE143-layout-label-multiply-overflow",
+        "assert": "¬(ce_boundary(CEPacked,ce_u(4611686018427387904),ce_u(0)))"
+      },
+      {
+        "name": "CE143-layout-new-format",
+        "assert": "ce_format(ce_u(4),ce_u(6),ce_u(4))"
+      },
+      {
+        "name": "CE143-layout-old-format",
+        "assert": "¬(ce_format(ce_u(3),ce_u(5),ce_u(8)))"
+      },
+      {
+        "name": "CE143-layout-only-proven-padding",
+        "assert": "ce_drop(CESlotPadding,ce_no(),ce_no(),ce_no())"
+      },
+      {
+        "name": "CE143-layout-keep-CEInstruction",
+        "assert": "¬(ce_drop(CEInstruction,ce_no(),ce_no(),ce_no()))"
+      },
+      {
+        "name": "CE143-layout-keep-CEReservedFixup",
+        "assert": "¬(ce_drop(CEReservedFixup,ce_no(),ce_no(),ce_no()))"
+      },
+      {
+        "name": "CE143-layout-keep-CESectionPadding",
+        "assert": "¬(ce_drop(CESectionPadding,ce_no(),ce_no(),ce_no()))"
+      },
+      {
+        "name": "CE143-layout-referenced-padding-0",
+        "assert": "¬(ce_drop(CESlotPadding,ce_yes(),ce_no(),ce_no()))"
+      },
+      {
+        "name": "CE143-layout-referenced-padding-1",
+        "assert": "¬(ce_drop(CESlotPadding,ce_no(),ce_yes(),ce_no()))"
+      },
+      {
+        "name": "CE143-layout-referenced-padding-2",
+        "assert": "¬(ce_drop(CESlotPadding,ce_no(),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-layout-ordinary-word-preserved",
+        "assert": "ce_unfixed_slots(CEFixture(ce_u(18158513697557839879),ce_u(100),ce_u(0)),CEFixture(ce_u(7),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-intentional-NOP-preserved",
+        "assert": "ce_unfixed_slots(CEFixture(ce_u(18158513701785698304),ce_u(100),ce_u(0)),CEFixture(ce_u(4227858432),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-unmarked-extra-instruction",
+        "assert": "¬ce_unfixed_slots(CEFixture(ce_u(4294967303),ce_u(100),ce_u(0)),CEFixture(ce_u(7),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_yes())"
+      },
+      {
+        "name": "CE143-layout-referenced-slot-not-removable",
+        "assert": "¬ce_unfixed_slots(CEFixture(ce_u(18158513697557839879),ce_u(100),ce_u(0)),CEFixture(ce_u(7),ce_u(100),ce_u(0)),ce_u(1),ce_u(8),ce_u(4),ce_no())"
+      }
+    ],
+    "compact_patches": [
+      {
+        "name": "CE143-patches-four-byte-object",
+        "assert": "ce_patch_ok(ce_u(0),ce_u(4),ce_u(4294967295),ce_no(),ce_yes())"
+      },
+      {
+        "name": "CE143-patches-last-word",
+        "assert": "ce_patch_ok(ce_u(4),ce_u(8),ce_u(1),ce_no(),ce_yes())"
+      },
+      {
+        "name": "CE143-patches-short-span-0",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(0),ce_u(1),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-short-span-1",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(1),ce_u(1),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-short-span-2",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(2),ce_u(1),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-short-span-3",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(3),ce_u(1),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-unaligned",
+        "assert": "¬(ce_patch_ok(ce_u(2),ce_u(8),ce_u(1),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-sealed",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(4),ce_u(1),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-unowned",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(4),ce_u(1),ce_no(),ce_no()))"
+      },
+      {
+        "name": "CE143-patches-oversized-word",
+        "assert": "¬(ce_patch_ok(ce_u(0),ce_u(8),ce_u(4294967296),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-low-lane-preserves-next",
+        "assert": "ce_lane(ce_u(1234605616436508552),ce_u(0),ce_u(2864434397))=ce_u(1234605617868164317)"
+      },
+      {
+        "name": "CE143-patches-high-lane-preserves-prev",
+        "assert": "ce_lane(ce_u(1234605616436508552),ce_u(4),ce_u(2864434397))=ce_u(12302652058085259144)"
+      },
+      {
+        "name": "CE143-patches-little-endian-0",
+        "assert": "ce_byte(ce_u(2864434397),ce_u(0))=ce_u(221)"
+      },
+      {
+        "name": "CE143-patches-little-endian-1",
+        "assert": "ce_byte(ce_u(2864434397),ce_u(1))=ce_u(204)"
+      },
+      {
+        "name": "CE143-patches-little-endian-2",
+        "assert": "ce_byte(ce_u(2864434397),ce_u(2))=ce_u(187)"
+      },
+      {
+        "name": "CE143-patches-little-endian-3",
+        "assert": "ce_byte(ce_u(2864434397),ce_u(3))=ce_u(170)"
+      },
+      {
+        "name": "CE143-patches-outside-unchanged",
+        "assert": "∀ old : BitVec64 . ∀ q : BitVec64 . (bvult(q,ce_u(4)) ∨ bvuge(q,ce_u(8))) → ce_patched_byte(old,q,ce_u(4),ce_u(7),ce_yes())=old"
+      },
+      {
+        "name": "CE143-patches-refusal-unchanged",
+        "assert": "∀ old : BitVec64 . ∀ q : BitVec64 . ce_patched_byte(old,q,ce_u(4),ce_u(7),ce_no())=old"
+      },
+      {
+        "name": "CE143-patches-exact-four-byte-write",
+        "assert": "ce_patch_relation(CEFixture(ce_u(0),ce_u(1000),ce_u(0)),CEFixture(ce_u(2864434397),ce_u(1000),ce_u(0)),ce_u(4),ce_u(0),ce_u(2864434397),ce_no(),ce_yes())"
+      },
+      {
+        "name": "CE143-patches-neighbor-corruption-rejected",
+        "assert": "¬(ce_patch_relation(CEFixture(ce_u(0),ce_u(1000),ce_u(0)),CEFixture(ce_u(4294967297),ce_u(1000),ce_u(0)),ce_u(8),ce_u(0),ce_u(1),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-patches-universal-neighbor-lane",
+        "assert": "∀ old : BitVec64 . ∀ w : BitVec64 . ce_word(w) → bvlshr(ce_lane(old,ce_u(0),w),ce_u(32))=bvlshr(old,ce_u(32))"
+      }
+    ],
+    "compact_relocations": [
+      {
+        "name": "CE143-relocations-zero",
+        "assert": "ce_distance_ok(ce_u(4),ce_u(4)) ∧ ce_target(ce_u(4),ce_call(ce_u(4),ce_u(4)))=ce_u(4)"
+      },
+      {
+        "name": "CE143-relocations-forward",
+        "assert": "ce_distance_ok(ce_u(4),ce_u(12)) ∧ ce_target(ce_u(4),ce_call(ce_u(4),ce_u(12)))=ce_u(12)"
+      },
+      {
+        "name": "CE143-relocations-backward",
+        "assert": "ce_distance_ok(ce_u(12),ce_u(4)) ∧ ce_target(ce_u(12),ce_call(ce_u(12),ce_u(4)))=ce_u(4)"
+      },
+      {
+        "name": "CE143-relocations-max-forward",
+        "assert": "ce_distance_ok(ce_u(0),ce_u(8388604)) ∧ ce_target(ce_u(0),ce_call(ce_u(0),ce_u(8388604)))=ce_u(8388604)"
+      },
+      {
+        "name": "CE143-relocations-max-backward",
+        "assert": "ce_distance_ok(ce_u(8388608),ce_u(0)) ∧ ce_target(ce_u(8388608),ce_call(ce_u(8388608),ce_u(0)))=ce_u(0)"
+      },
+      {
+        "name": "CE143-relocations-too-far-forward",
+        "assert": "¬(ce_distance_ok(ce_u(0),ce_u(8388608)))"
+      },
+      {
+        "name": "CE143-relocations-too-far-backward",
+        "assert": "¬(ce_distance_ok(ce_u(8388612),ce_u(0)))"
+      },
+      {
+        "name": "CE143-relocations-unaligned-site",
+        "assert": "¬(ce_distance_ok(ce_u(2),ce_u(8)))"
+      },
+      {
+        "name": "CE143-relocations-unaligned-target",
+        "assert": "¬(ce_distance_ok(ce_u(4),ce_u(6)))"
+      },
+      {
+        "name": "CE143-relocations-pc-is-current",
+        "assert": "ce_disp(ce_u(4),ce_u(12))=ce_u(2)"
+      },
+      {
+        "name": "CE143-relocations-condition-preserved",
+        "assert": "bvlshr(bvand(ce_branch(ce_u(9),ce_u(12),ce_u(4)),ce_u(62914560)),ce_u(22))=ce_u(9)"
+      },
+      {
+        "name": "CE143-relocations-reserved-condition",
+        "assert": "¬(ce_condition(ce_u(10)))"
+      },
+      {
+        "name": "CE143-relocations-unconditional-condition",
+        "assert": "ce_condition(ce_u(15))"
+      },
+      {
+        "name": "CE143-relocations-resolved-import",
+        "assert": "ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no())"
+      },
+      {
+        "name": "CE143-relocations-eight-byte-width",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(8),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-wrong-opcode",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3221225472),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-wrong-symbol",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(3),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-wrong-type",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(3),ce_yes(),ce_yes(),ce_u(0),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-not-entry",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_no(),ce_yes(),ce_u(0),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-duplicate-definition",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_no(),ce_u(0),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-unsupported-addend",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(4),ce_no()))"
+      },
+      {
+        "name": "CE143-relocations-sealed-image",
+        "assert": "¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_yes()))"
+      },
+      {
+        "name": "CE143-relocations-reencode-label",
+        "assert": "ce_label_branch(CEPacked,ce_u(1),ce_u(3),ce_u(16),ce_u(15),ce_branch(ce_u(15),ce_u(4),ce_u(12)))"
+      },
+      {
+        "name": "CE143-relocations-old-displacement-rejected",
+        "assert": "¬(ce_label_branch(CEPacked,ce_u(1),ce_u(3),ce_u(16),ce_u(15),ce_branch(ce_u(15),ce_u(8),ce_u(24))))"
+      },
+      {
+        "name": "CE143-relocations-one-past-not-target",
+        "assert": "¬(ce_label_branch(CEPacked,ce_u(1),ce_u(4),ce_u(16),ce_u(15),ce_branch(ce_u(15),ce_u(4),ce_u(16))))"
+      },
+      {
+        "name": "CE143-relocations-universal-call-roundtrip",
+        "assert": "∀ site : BitVec64 . ∀ target : BitVec64 . ce_distance_ok(site,target) → ce_target(site,ce_call(site,target))=target"
+      },
+      {
+        "name": "CE143-relocations-universal-branch-roundtrip",
+        "assert": "∀ site : BitVec64 . ∀ target : BitVec64 . ∀ condition : BitVec64 . (ce_distance_ok(site,target) ∧ ce_condition(condition)) → ce_target(site,ce_branch(condition,site,target))=target"
+      }
+    ],
+    "compact_metadata": [
+      {
+        "name": "CE143-metadata-entry-at-four",
+        "assert": "ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(20))"
+      },
+      {
+        "name": "CE143-metadata-empty",
+        "assert": "¬(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(4),cf_id(2)),ce_u(8)))"
+      },
+      {
+        "name": "CE143-metadata-cross-end",
+        "assert": "¬(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(24),cf_id(2)),ce_u(20)))"
+      },
+      {
+        "name": "CE143-metadata-unaligned",
+        "assert": "¬(ce_frame(CEFrame(cf_id(1),ce_u(2),ce_u(20),cf_id(2)),ce_u(20)))"
+      },
+      {
+        "name": "CE143-metadata-null-owner",
+        "assert": "¬(ce_frame(CEFrame(cf_id(0),ce_u(4),ce_u(20),cf_id(2)),ce_u(20)))"
+      },
+      {
+        "name": "CE143-metadata-null-scope",
+        "assert": "¬(ce_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(0)),ce_u(20)))"
+      },
+      {
+        "name": "CE143-metadata-same-frame-branch",
+        "assert": "ce_branch_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(16))"
+      },
+      {
+        "name": "CE143-metadata-cross-frame-branch",
+        "assert": "¬(ce_branch_frame(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(20)))"
+      },
+      {
+        "name": "CE143-metadata-adjacent-frames",
+        "assert": "ce_frame_order(CEFrame(cf_id(1),ce_u(0),ce_u(12),cf_id(2)),CEFrame(cf_id(3),ce_u(12),ce_u(24),cf_id(4)))"
+      },
+      {
+        "name": "CE143-metadata-overlapping-frames",
+        "assert": "¬(ce_frame_order(CEFrame(cf_id(1),ce_u(0),ce_u(16),cf_id(2)),CEFrame(cf_id(3),ce_u(12),ce_u(24),cf_id(4))))"
+      },
+      {
+        "name": "CE143-metadata-remapped-frame",
+        "assert": "ce_remap_frame(CEFrame(cf_id(1),ce_u(8),ce_u(40),cf_id(2)),CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),CEPadded,CEPacked,ce_u(1),ce_u(5))"
+      },
+      {
+        "name": "CE143-metadata-scope-substitution",
+        "assert": "¬(ce_remap_frame(CEFrame(cf_id(1),ce_u(8),ce_u(40),cf_id(2)),CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(3)),CEPadded,CEPacked,ce_u(1),ce_u(5)))"
+      },
+      {
+        "name": "CE143-metadata-stale-frame-end",
+        "assert": "¬(ce_remap_frame(CEFrame(cf_id(1),ce_u(8),ce_u(40),cf_id(2)),CEFrame(cf_id(1),ce_u(4),ce_u(40),cf_id(2)),CEPadded,CEPacked,ce_u(1),ce_u(5)))"
+      },
+      {
+        "name": "CE143-metadata-return-plus-four",
+        "assert": "ce_return(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(12))"
+      },
+      {
+        "name": "CE143-metadata-return-plus-eight",
+        "assert": "¬(ce_return(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(8),ce_u(16)))"
+      },
+      {
+        "name": "CE143-metadata-return-outside-frame",
+        "assert": "¬(ce_return(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(16),ce_u(20)))"
+      },
+      {
+        "name": "CE143-metadata-unframe-ret",
+        "assert": "ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(3087007744),ce_u(3422552064)) ∧ ce_terminal(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(16))"
+      },
+      {
+        "name": "CE143-metadata-ret-without-unframe",
+        "assert": "¬(ce_exit(CEFrame(cf_id(1),ce_u(4),ce_u(20),cf_id(2)),ce_u(12),ce_u(16),ce_u(0),ce_u(3422552064)))"
+      },
+      {
+        "name": "CE143-metadata-static-recipe",
+        "assert": "ce_recipe(CEFrame(cf_id(1),ce_u(0),ce_u(20),cf_id(2)),ce_u(8),ce_u(4),ce_u(3825205248),ce_u(1476395037),ce_u(29))"
+      },
+      {
+        "name": "CE143-metadata-old-recipe-spacing",
+        "assert": "¬(ce_recipe(CEFrame(cf_id(1),ce_u(0),ce_u(20),cf_id(2)),ce_u(8),ce_u(0),ce_u(3825205248),ce_u(1476395037),ce_u(29)))"
+      },
+      {
+        "name": "CE143-metadata-payload-preserved",
+        "assert": "ce_metadata_payload(CEFixture(ce_u(1),ce_u(1000),ce_u(0)),CEFixture(ce_u(1),ce_u(1000),ce_u(0)),ce_u(16),ce_u(16))"
+      },
+      {
+        "name": "CE143-metadata-last-record-changed",
+        "assert": "¬(ce_metadata_payload(CEFixture(ce_u(1),ce_u(15),ce_u(2)),CEFixture(ce_u(1),ce_u(15),ce_u(3)),ce_u(16),ce_u(16)))"
+      },
+      {
+        "name": "CE143-metadata-record-tail-truncated",
+        "assert": "¬(ce_metadata_payload(CEFixture(ce_u(1),ce_u(1000),ce_u(0)),CEFixture(ce_u(1),ce_u(1000),ce_u(0)),ce_u(16),ce_u(8)))"
+      }
+    ],
+    "compact_linking": [
+      {
+        "name": "CE143-linking-append-0",
+        "assert": "ce_append_ok(ce_u(4),ce_u(0),ce_u(4))"
+      },
+      {
+        "name": "CE143-linking-append-4",
+        "assert": "ce_append_ok(ce_u(4),ce_u(4),ce_u(8))"
+      },
+      {
+        "name": "CE143-linking-append-12",
+        "assert": "ce_append_ok(ce_u(4),ce_u(12),ce_u(16))"
+      },
+      {
+        "name": "CE143-linking-short-output",
+        "assert": "¬(ce_append_ok(ce_u(4),ce_u(8),ce_u(11)))"
+      },
+      {
+        "name": "CE143-linking-wrapping-append",
+        "assert": "¬(ce_append_ok(bvsub(ce_max(),ce_u(3)),ce_u(4),ce_max()))"
+      },
+      {
+        "name": "CE143-linking-rebase-at-four",
+        "assert": "ce_rebase_ok(ce_u(12),ce_u(4),ce_u(8),ce_u(20))"
+      },
+      {
+        "name": "CE143-linking-local-one-past",
+        "assert": "¬(ce_rebase_ok(ce_u(12),ce_u(8),ce_u(8),ce_u(24)))"
+      },
+      {
+        "name": "CE143-linking-rebase-overflow",
+        "assert": "¬(ce_rebase_ok(bvsub(ce_max(),ce_u(3)),ce_u(4),ce_u(8),ce_max()))"
+      },
+      {
+        "name": "CE143-linking-frame-index-max",
+        "assert": "ce_frame_index(ce_u(1),ce_u(2),ce_u(67108862)) ∧ ce_pframe(ce_u(67108862),ce_u(1))=ce_u(3019898879)"
+      },
+      {
+        "name": "CE143-linking-frame-index-overflow",
+        "assert": "¬(ce_frame_index(ce_u(1),ce_u(2),ce_u(67108863)))"
+      },
+      {
+        "name": "CE143-linking-frame-index-count",
+        "assert": "¬(ce_frame_index(ce_u(2),ce_u(2),ce_u(0)))"
+      },
+      {
+        "name": "CE143-linking-no-literals",
+        "assert": "ce_linked_geometry(ce_u(12),ce_u(0),ce_u(4),ce_u(12))"
+      },
+      {
+        "name": "CE143-linking-aligned-literals",
+        "assert": "ce_linked_geometry(ce_u(8),ce_u(8),ce_u(4),ce_u(16))"
+      },
+      {
+        "name": "CE143-linking-odd-literals",
+        "assert": "ce_linked_geometry(ce_u(12),ce_u(16),ce_u(4),ce_u(24))"
+      },
+      {
+        "name": "CE143-linking-entry-in-gap",
+        "assert": "¬(ce_linked_geometry(ce_u(12),ce_u(16),ce_u(12),ce_u(24)))"
+      },
+      {
+        "name": "CE143-linking-unaligned-data",
+        "assert": "¬(ce_linked_geometry(ce_u(12),ce_u(12),ce_u(4),ce_u(24)))"
+      },
+      {
+        "name": "CE143-linking-missing-gap",
+        "assert": "¬(ce_linked_geometry(ce_u(12),ce_u(16),ce_u(4),ce_u(12)))"
+      },
+      {
+        "name": "CE143-linking-extra-no-literals",
+        "assert": "¬(ce_linked_geometry(ce_u(12),ce_u(0),ce_u(4),ce_u(16)))"
+      },
+      {
+        "name": "CE143-linking-no-code",
+        "assert": "¬(ce_linked_geometry(ce_u(0),ce_u(8),ce_u(0),ce_u(16)))"
+      },
+      {
+        "name": "CE143-linking-gap-zero",
+        "assert": "ce_gap_byte(ce_u(12),ce_u(12),ce_u(16),ce_u(0))"
+      },
+      {
+        "name": "CE143-linking-gap-not-executable",
+        "assert": "¬(ce_instruction(ce_u(12),ce_u(12)))"
+      },
+      {
+        "name": "CE143-linking-nonzero-gap",
+        "assert": "¬(ce_gap_byte(ce_u(12),ce_u(12),ce_u(16),ce_u(1)))"
+      },
+      {
+        "name": "CE143-linking-metadata-site-rebase",
+        "assert": "ce_merge_record(ce_u(4),ce_u(16),ce_u(12),CEFixture(ce_u(7),ce_u(1000),ce_u(0)),CEFixture(ce_u(7),ce_u(1000),ce_u(0)),ce_u(8))"
+      },
+      {
+        "name": "CE143-linking-literal-payload-changed",
+        "assert": "¬(ce_merge_record(ce_u(4),ce_u(16),ce_u(12),CEFixture(ce_u(7),ce_u(1000),ce_u(0)),CEFixture(ce_u(8),ce_u(1000),ce_u(0)),ce_u(8)))"
+      }
+    ],
+    "compact_resources": [
+      {
+        "name": "CE143-resources-all-exact-limits",
+        "assert": "ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))"
+      },
+      {
+        "name": "CE143-resources-output-failure-atomic",
+        "assert": "¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(5),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(5),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))"
+      },
+      {
+        "name": "CE143-resources-output-selected-increase",
+        "assert": "ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(5),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(17),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))"
+      },
+      {
+        "name": "CE143-resources-workspace-failure-atomic",
+        "assert": "¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(65),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(65),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))"
+      },
+      {
+        "name": "CE143-resources-workspace-selected-increase",
+        "assert": "ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(65),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(129),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))"
+      },
+      {
+        "name": "CE143-resources-labels-failure-atomic",
+        "assert": "¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(5),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(5),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))"
+      },
+      {
+        "name": "CE143-resources-labels-selected-increase",
+        "assert": "ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(5),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(9),ce_u(8),ce_u(64),ce_u(100)))"
+      },
+      {
+        "name": "CE143-resources-fixups-failure-atomic",
+        "assert": "¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(5),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(5),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))"
+      },
+      {
+        "name": "CE143-resources-fixups-selected-increase",
+        "assert": "ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(5),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(9),ce_u(64),ce_u(100)))"
+      },
+      {
+        "name": "CE143-resources-metadata-failure-atomic",
+        "assert": "¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(33),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(33),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))"
+      },
+      {
+        "name": "CE143-resources-metadata-selected-increase",
+        "assert": "ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(33),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(65),ce_u(100)))"
+      },
+      {
+        "name": "CE143-resources-work-failure-atomic",
+        "assert": "¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(21)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(21)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))"
+      },
+      {
+        "name": "CE143-resources-work-selected-increase",
+        "assert": "ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(21)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(101)))"
+      },
+      {
+        "name": "CE143-resources-zero-policy",
+        "assert": "¬(ce_policy(CEBudget(ce_u(0),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))))"
+      },
+      {
+        "name": "CE143-resources-rows-are-not-bytes",
+        "assert": "¬ce_table_fit(ce_u(4),ce_u(16),ce_u(63)) ∧ ce_table_fit(ce_u(4),ce_u(16),ce_u(64))"
+      },
+      {
+        "name": "CE143-resources-row-product-overflow",
+        "assert": "¬(ce_table_fit(ce_u(1152921504606846976),ce_u(16),ce_max()))"
+      },
+      {
+        "name": "CE143-resources-coexistent-map-and-shadow",
+        "assert": "¬ce_live_peak(ce_u(64),ce_u(64),ce_u(16),ce_u(128)) ∧ ce_live_peak(ce_u(64),ce_u(64),ce_u(16),ce_u(144))"
+      },
+      {
+        "name": "CE143-resources-add-overflow",
+        "assert": "¬(ce_room(ce_max(),ce_u(1),ce_max()))"
+      }
+    ],
+    "compact_fixed_point": [
+      {
+        "name": "CE143-fixed_point-exact-success",
+        "assert": "ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes())"
+      },
+      {
+        "name": "CE143-fixed_point-reject-first-byte",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(8),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-last-byte",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(8)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-length",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(25),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-code",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-literal-start",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-entry",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(8),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-layout",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(142)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-equal-bytes-different-code",
+        "assert": "¬(ce_artifact_equal(CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(8),ce_u(4),ce_u(143))))"
+      },
+      {
+        "name": "CE143-fixed_point-equal-bytes-different-lit",
+        "assert": "¬(ce_artifact_equal(CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(8),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(8),ce_u(16),ce_u(4),ce_u(143))))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-source",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(7)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-source-length",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(15),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-environment",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(3),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-policy",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(3),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-reject-input-format",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(142)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-first-incomplete",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_no(),ce_yes(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-second-incomplete",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_no(),ce_yes()))"
+      },
+      {
+        "name": "CE143-fixed_point-wrong-lineage",
+        "assert": "¬(ce_fixed_point(CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEInputs(CEFixture(ce_u(3),ce_u(15),ce_u(6)),ce_u(16),cf_id(1),cf_id(2),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_yes(),ce_yes(),ce_no()))"
+      },
+      {
+        "name": "CE143-fixed_point-all-stages-bound",
+        "assert": "ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143))"
+      },
+      {
+        "name": "CE143-fixed_point-mixed-seed",
+        "assert": "¬(ce_pipeline(ce_u(142),ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143)))"
+      },
+      {
+        "name": "CE143-fixed_point-mixed-stage3",
+        "assert": "¬(ce_pipeline(ce_u(143),ce_u(142),ce_u(143),ce_u(143),ce_u(143),ce_u(143)))"
+      },
+      {
+        "name": "CE143-fixed_point-mixed-abi2",
+        "assert": "¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(142),ce_u(143),ce_u(143),ce_u(143)))"
+      },
+      {
+        "name": "CE143-fixed_point-mixed-linker",
+        "assert": "¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(142),ce_u(143),ce_u(143)))"
+      },
+      {
+        "name": "CE143-fixed_point-mixed-loader",
+        "assert": "¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(142),ce_u(143)))"
+      },
+      {
+        "name": "CE143-fixed_point-mixed-policy",
+        "assert": "¬(ce_pipeline(ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(143),ce_u(142)))"
+      },
+      {
+        "name": "CE143-fixed_point-all-byte-reflexivity",
+        "assert": "∀ s : CEBytes . ∀ n : BitVec64 . ce_bytes_equal(s,s,n)"
+      }
+    ],
+    "compact_publication": [
+      {
+        "name": "CE143-publication-accepted",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(6),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-authorization-refusal",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_no(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-records-refusal",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_no(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-fixups-refusal",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_no(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-resources-refusal",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_no(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-completion-refusal",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_no(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-freshness-refusal",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_no())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-stale-epoch",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(4),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-wrong-owner",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(2),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-changed-byte",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(8)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-changed-entry",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(8),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-bad-layout",
+        "assert": "ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(142)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-epoch-overflow",
+        "assert": "ce_publish(CEPublication(ce_u(18446744073709551615),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_max(),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(18446744073709551615),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))"
+      },
+      {
+        "name": "CE143-publication-observations-match",
+        "assert": "ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)))"
+      },
+      {
+        "name": "CE143-publication-different-return",
+        "assert": "¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(43),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))"
+      },
+      {
+        "name": "CE143-publication-different-fault",
+        "assert": "¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(1),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))"
+      },
+      {
+        "name": "CE143-publication-different-data-tail",
+        "assert": "¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(3)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))"
+      },
+      {
+        "name": "CE143-publication-different-authority",
+        "assert": "¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(4),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))"
+      },
+      {
+        "name": "CE143-publication-different-required-event",
+        "assert": "¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(5),ce_u(1000),ce_u(0)),ce_u(8))))"
+      },
+      {
+        "name": "CE143-publication-different-event-length",
+        "assert": "¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(7))))"
+      }
+    ]
+  }
+}

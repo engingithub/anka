@@ -1,0 +1,44 @@
+// Sequential four-byte emission. Data alignment is not executed padding.
+import "anka110_compact_core.kleis"
+data CEEmit = CEEmit(pos : BitVec64,words : BitVec64,live : Bool)
+define ce_emit_ok(s : CEEmit,w : BitVec64,limit : BitVec64) = match s {
+ CEEmit(p,n,v) => v ∧ ce_word(w) ∧ ce_aligned(p,ce_u(4)) ∧ ce_span(p,ce_u(4),limit) ∧ n≠ce_max()
+}
+define ce_emit(s : CEEmit,w : BitVec64,limit : BitVec64) : CEEmit = match s {
+ CEEmit(p,n,v) => if ce_emit_ok(s,w,limit) then CEEmit(bvadd(p,ce_u(4)),bvadd(n,ce_u(1)),v) else s
+}
+define ce_envelope(code : BitVec64,rodata : BitVec64,symbols : BitVec64,relocs : BitVec64,total : BitVec64) =
+ ce_aligned(code,ce_u(4)) ∧ ce_add_ok(ce_u(112),code) ∧
+ ce_align_ok(bvadd(ce_u(112),code),ce_u(8),total) ∧
+ rodata=ce_align(bvadd(ce_u(112),code),ce_u(8)) ∧
+ ce_aligned(symbols,ce_u(8)) ∧ ce_aligned(relocs,ce_u(8)) ∧
+ bvule(rodata,symbols) ∧ bvule(symbols,relocs) ∧ bvule(relocs,total)
+// A layout map is constructed from logical instruction labels. This is not a
+// rule that erases arbitrary NOP opcodes or divides arbitrary old addresses by 2.
+operation ce_plan_pc : BitVec64 × BitVec64 → BitVec64
+data CEMap = CEPacked | CEPadded | CEPlan(key : BitVec64)
+define ce_pc(m : CEMap,i : BitVec64) : BitVec64 = match m {
+ CEPacked => bvmul(i,ce_u(4)) | CEPadded => bvmul(i,ce_u(8)) | CEPlan(k) => ce_plan_pc(k,i)
+}
+define ce_ordinal(m : CEMap,i : BitVec64) = match m {
+ CEPacked => ce_mul_ok(i,ce_u(4)) | CEPadded => ce_mul_ok(i,ce_u(8)) | CEPlan(k) => ce_yes()
+}
+define ce_boundary(m : CEMap,i : BitVec64,end : BitVec64) = ce_ordinal(m,i) ∧ ce_aligned(ce_pc(m,i),ce_u(4)) ∧ bvule(ce_pc(m,i),end)
+define ce_order(m : CEMap,i : BitVec64,j : BitVec64,end : BitVec64) =
+ bvult(i,j) ∧ ce_boundary(m,i,end) ∧ ce_boundary(m,j,end) ∧ bvult(ce_pc(m,i),ce_pc(m,j))
+// Origins distinguish redundant slot padding from actual instructions and
+// reserved fixups. Padding can disappear only with no entry/branch/metadata use.
+data CEOrigin = CEInstruction | CESlotPadding | CEReservedFixup | CESectionPadding
+define ce_drop(o : CEOrigin,target : Bool,metadata : Bool,unresolved : Bool) =
+ o=CESlotPadding ∧ ¬target ∧ ¬metadata ∧ ¬unresolved
+define ce_read_word(s : CEBytes,p : BitVec64) = bvor(bvor(ce_at(s,p),bvshl(ce_at(s,bvadd(p,ce_u(1))),ce_u(8))),
+ bvor(bvshl(ce_at(s,bvadd(p,ce_u(2))),ce_u(16)),bvshl(ce_at(s,bvadd(p,ce_u(3))),ce_u(24))))
+// Pre-fixup instruction correspondence only: preserve each logical instruction,
+// even an intentional NOP. Branch operands and metadata are resolved separately
+// from labels AFTER layout. This is not byte equality of final linked programs.
+define ce_unfixed_slots(old : CEBytes,new : CEBytes,count : BitVec64,old_size : BitVec64,new_size : BitVec64,padding_unreferenced : Bool) =
+ padding_unreferenced ∧ ce_mul_ok(count,ce_u(8)) ∧ ce_mul_ok(count,ce_u(4)) ∧
+ old_size=bvmul(count,ce_u(8)) ∧ new_size=bvmul(count,ce_u(4)) ∧
+ (∀ i : BitVec64 . bvult(i,count) →
+  (ce_read_word(old,bvmul(i,ce_u(8)))=ce_read_word(new,bvmul(i,ce_u(4))) ∧
+   ce_read_word(old,bvadd(bvmul(i,ce_u(8)),ce_u(4)))=bvshl(ce_u(63),ce_u(26))))

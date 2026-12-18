@@ -1,0 +1,13 @@
+// Exact four-byte writes: no implicit eight-byte access at the final word.
+import "anka110_compact_core.kleis"
+define ce_patch_ok(at : BitVec64,extent : BitVec64,w : BitVec64,sealed : Bool,owned : Bool) =
+ ¬sealed ∧ owned ∧ ce_instruction(at,extent) ∧ ce_word(w)
+define ce_byte(w : BitVec64,index : BitVec64) = bvand(bvlshr(w,bvmul(index,ce_u(8))),ce_u(255))
+define ce_patched_byte(old : BitVec64,q : BitVec64,at : BitVec64,w : BitVec64,ok : Bool) =
+ if ok ∧ bvuge(q,at) ∧ bvult(bvsub(q,at),ce_u(4)) then ce_byte(w,bvsub(q,at)) else old
+define ce_patch_relation(before : CEBytes,after : CEBytes,extent : BitVec64,at : BitVec64,w : BitVec64,sealed : Bool,owned : Bool) =
+ ∀ q : BitVec64 . bvult(q,extent) → ce_at(after,q)=ce_patched_byte(ce_at(before,q),q,at,w,ce_patch_ok(at,extent,w,sealed,owned))
+// Eight-byte windows are TEST observations of two adjacent instructions, not
+// permission for a bootstrap emitter to read/write beyond its admitted span.
+define ce_lane(old : BitVec64,at : BitVec64,w : BitVec64) =
+ bvor(bvand(old,bvnot(bvshl(ce_u(4294967295),bvmul(at,ce_u(8))))),bvshl(bvand(w,ce_u(4294967295)),bvmul(at,ce_u(8))))

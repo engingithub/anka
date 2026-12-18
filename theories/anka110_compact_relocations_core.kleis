@@ -1,0 +1,31 @@
+// B and CALL use the same signed 22-bit displacement in 4-byte units.
+// Origin is the current instruction, NOT next PC. CALL returns to PC+4.
+import "anka110_compact_patches_core.kleis"
+import "anka110_compact_layout_core.kleis"
+define ce_distance_ok(site : BitVec64,target : BitVec64) =
+ ce_aligned(site,ce_u(4)) ∧ ce_aligned(target,ce_u(4)) ∧
+ (if bvuge(target,site) then bvule(bvlshr(bvsub(target,site),ce_u(2)),ce_u(2097151))
+ else bvule(bvlshr(bvsub(site,target),ce_u(2)),ce_u(2097152)))
+define ce_disp(site : BitVec64,target : BitVec64) =
+ if bvuge(target,site) then bvlshr(bvsub(target,site),ce_u(2))
+ else bvsub(ce_u(0),bvlshr(bvsub(site,target),ce_u(2)))
+define ce_condition(c : BitVec64) = bvule(c,ce_u(9)) ∨ c=ce_u(15)
+define ce_branch(c : BitVec64,site : BitVec64,target : BitVec64) =
+ bvor(bvor(bvshl(ce_u(48),ce_u(26)),bvshl(c,ce_u(22))),bvand(ce_disp(site,target),ce_u(4194303)))
+define ce_call(site : BitVec64,target : BitVec64) = bvor(bvshl(ce_u(50),ce_u(26)),bvand(ce_disp(site,target),ce_u(4194303)))
+define ce_decode(w : BitVec64) = bvashr(bvshl(bvand(w,ce_u(4194303)),ce_u(42)),ce_u(42))
+define ce_target(site : BitVec64,w : BitVec64) = bvadd(site,bvmul(ce_decode(w),ce_u(4)))
+define ce_reloc(site : BitVec64,extent : BitVec64,width : BitVec64,original : BitVec64,target : BitVec64,
+ import_id : BitVec(256),export_id : BitVec(256),import_type : BitVec(256),export_type : BitVec(256),
+ target_entry : Bool,unique : Bool,addend : BitVec64,sealed : Bool) =
+ ce_patch_ok(site,extent,original,sealed,ce_yes()) ∧ width=ce_u(4) ∧
+ original=bvshl(ce_u(50),ce_u(26)) ∧ ce_distance_ok(site,target) ∧
+ import_id≠cf_id(0) ∧ import_id=export_id ∧ import_type≠cf_id(0) ∧ import_type=export_type ∧
+ target_entry ∧ unique ∧ addend=ce_u(0)
+// Resolve logical labels against the selected layout before encoding. A source
+// displacement cannot be reused after variable-sized sequences change layout.
+define ce_label_branch(m : CEMap,site_label : BitVec64,target_label : BitVec64,code : BitVec64,c : BitVec64,w : BitVec64) =
+ ce_boundary(m,site_label,code) ∧ ce_boundary(m,target_label,code) ∧
+ ce_instruction(ce_pc(m,site_label),code) ∧ ce_instruction(ce_pc(m,target_label),code) ∧
+ ce_condition(c) ∧ ce_distance_ok(ce_pc(m,site_label),ce_pc(m,target_label)) ∧
+ w=ce_branch(c,ce_pc(m,site_label),ce_pc(m,target_label))

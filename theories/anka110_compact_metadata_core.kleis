@@ -1,0 +1,29 @@
+// Per-record obligations; the implementation validates EVERY record, count,
+// ordering and exact consumed manifest length. No metadata validator is waived.
+import "anka110_compact_layout_core.kleis"
+data CEFrame = CEFrame(owner : BitVec(256),entry : BitVec64,end : BitVec64,scope : BitVec(256))
+define ce_frame(f : CEFrame,code : BitVec64) = match f {
+ CEFrame(o,a,b,s) => o≠cf_id(0) ∧ s≠cf_id(0) ∧ ce_instruction(a,code) ∧ ce_aligned(b,ce_u(4)) ∧ bvult(a,b) ∧ bvule(b,code)
+}
+define ce_in_frame(f : CEFrame,p : BitVec64) = match f { CEFrame(o,a,b,s) => bvuge(p,a) ∧ ce_instruction(p,b) }
+define ce_branch_frame(f : CEFrame,site : BitVec64,target : BitVec64) = ce_in_frame(f,site) ∧ ce_in_frame(f,target)
+define ce_frame_order(a : CEFrame,b : CEFrame) = match a { CEFrame(o,x,y,s) => match b { CEFrame(p,u,v,t) => bvule(y,u) } }
+define ce_remap_frame(a : CEFrame,b : CEFrame,old : CEMap,new : CEMap,first : BitVec64,last : BitVec64) =
+ match a { CEFrame(o,x,y,s) => match b { CEFrame(p,u,v,t) =>
+ o=p ∧ s=t ∧ ce_order(old,first,last,y) ∧ ce_order(new,first,last,v) ∧
+ x=ce_pc(old,first) ∧ y=ce_pc(old,last) ∧ u=ce_pc(new,first) ∧ v=ce_pc(new,last) } }
+define ce_return(f : CEFrame,call : BitVec64,return_pc : BitVec64) =
+ ce_in_frame(f,call) ∧ ce_add_ok(call,ce_u(4)) ∧ return_pc=bvadd(call,ce_u(4)) ∧ ce_in_frame(f,return_pc)
+define ce_exit(f : CEFrame,unframe : BitVec64,ret : BitVec64,uw : BitVec64,rw : BitVec64) =
+ ce_in_frame(f,unframe) ∧ ce_in_frame(f,ret) ∧ ce_add_ok(unframe,ce_u(4)) ∧ ret=bvadd(unframe,ce_u(4)) ∧
+ uw=bvshl(ce_u(46),ce_u(26)) ∧ rw=bvshl(ce_u(51),ce_u(26))
+define ce_terminal(f : CEFrame,ret : BitVec64) = match f { CEFrame(o,a,b,s) => ce_in_frame(f,ret) ∧ bvadd(ret,ce_u(4))=b }
+// Literal/static runtime recipes locate the preceding MOVI r0 exactly one
+// instruction before SYS. 'mode' is supplied by the already supported protocol.
+define ce_recipe(f : CEFrame,site : BitVec64,prefix : BitVec64,sw : BitVec64,mw : BitVec64,mode : BitVec64) =
+ ce_in_frame(f,site) ∧ ce_in_frame(f,prefix) ∧ ce_add_ok(prefix,ce_u(4)) ∧ site=bvadd(prefix,ce_u(4)) ∧
+ bvule(mode,ce_u(131071)) ∧ sw=bvshl(ce_u(57),ce_u(26)) ∧ mw=bvor(bvshl(ce_u(22),ce_u(26)),mode)
+// Relayout changes code addresses only; local shapes, pair kinds, scopes,
+// literal bytes and static object/relocation descriptors retain exact identity.
+define ce_metadata_payload(before : CEBytes,after : CEBytes,old_size : BitVec64,new_size : BitVec64) =
+ old_size=new_size ∧ ce_bytes_equal(before,after,old_size)

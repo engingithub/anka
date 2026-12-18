@@ -1,0 +1,17 @@
+// Exact extensional bytes and segment/entry geometry, never digest equality.
+// This specifies the required gate. It does NOT prove convergence of C code.
+import "anka110_compact_linking_core.kleis"
+data CEArtifact = CEArtifact(bytes : CEBytes,length : BitVec64,code : BitVec64,lit : BitVec64,entry : BitVec64,layout : BitVec64)
+data CEInputs = CEInputs(source : CEBytes,length : BitVec64,environment : BitVec(256),policy : BitVec(256),layout : BitVec64)
+define ce_artifact_valid(a : CEArtifact) = match a { CEArtifact(b,n,c,l,e,f) => f=ce_u(143) ∧ ce_linked_geometry(c,l,e,n) }
+define ce_artifact_equal(a : CEArtifact,b : CEArtifact) = match a { CEArtifact(x,n,c,l,e,f) => match b { CEArtifact(y,m,d,k,r,g) =>
+ n=m ∧ c=d ∧ l=k ∧ e=r ∧ f=g ∧ ce_bytes_equal(x,y,n) } }
+define ce_inputs_equal(a : CEInputs,b : CEInputs) = match a { CEInputs(x,n,e,p,f) => match b { CEInputs(y,m,h,q,g) =>
+ n≠ce_u(0) ∧ n=m ∧ e≠cf_id(0) ∧ e=h ∧ p≠cf_id(0) ∧ p=q ∧ f=ce_u(143) ∧ f=g ∧ ce_bytes_equal(x,y,n) } }
+define ce_fixed_point(i : CEInputs,j : CEInputs,a : CEArtifact,b : CEArtifact,first_finished : Bool,second_finished : Bool,exact_lineage : Bool) =
+ first_finished ∧ second_finished ∧ exact_lineage ∧ ce_inputs_equal(i,j) ∧ ce_artifact_valid(a) ∧ ce_artifact_valid(b) ∧ ce_artifact_equal(a,b)
+// Provenance includes every stage's selected compact format. Construction may
+// execute the accepted predecessor, but no stale padded intermediate is admitted
+// as a new compact artifact and no host byte surgery may manufacture equality.
+define ce_pipeline(seed : BitVec64,stage3 : BitVec64,abi2 : BitVec64,linker : BitVec64,loader : BitVec64,policy : BitVec64) =
+ seed=ce_u(143) ∧ stage3=seed ∧ abi2=seed ∧ linker=seed ∧ loader=seed ∧ policy=seed

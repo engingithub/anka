@@ -1,0 +1,75 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_compact_resources_core.kleis"
+
+example "CE143-resources-all-exact-limits" {
+    assert(¬(ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))))
+}
+
+example "CE143-resources-output-failure-atomic" {
+    assert(¬(¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(5),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(5),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))))
+}
+
+example "CE143-resources-output-selected-increase" {
+    assert(¬(ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(5),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(17),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))))
+}
+
+example "CE143-resources-workspace-failure-atomic" {
+    assert(¬(¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(65),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(65),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))))
+}
+
+example "CE143-resources-workspace-selected-increase" {
+    assert(¬(ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(65),ce_u(4),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(129),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))))
+}
+
+example "CE143-resources-labels-failure-atomic" {
+    assert(¬(¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(5),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(5),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))))
+}
+
+example "CE143-resources-labels-selected-increase" {
+    assert(¬(ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(5),ce_u(4),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(9),ce_u(8),ce_u(64),ce_u(100)))))
+}
+
+example "CE143-resources-fixups-failure-atomic" {
+    assert(¬(¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(5),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(5),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))))
+}
+
+example "CE143-resources-fixups-selected-increase" {
+    assert(¬(ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(5),ce_u(32),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(9),ce_u(64),ce_u(100)))))
+}
+
+example "CE143-resources-metadata-failure-atomic" {
+    assert(¬(¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(33),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(33),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))))
+}
+
+example "CE143-resources-metadata-selected-increase" {
+    assert(¬(ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(33),ce_u(20)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(65),ce_u(100)))))
+}
+
+example "CE143-resources-work-failure-atomic" {
+    assert(¬(¬ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(21)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))) ∧ ce_reserve(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(21)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100)))=CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80))))
+}
+
+example "CE143-resources-work-selected-increase" {
+    assert(¬(ce_reserve_ok(CEUse(ce_u(12),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(80)),CEUse(ce_u(4),ce_u(64),ce_u(4),ce_u(4),ce_u(32),ce_u(21)),CEBudget(ce_u(16),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(101)))))
+}
+
+example "CE143-resources-zero-policy" {
+    assert(¬(¬(ce_policy(CEBudget(ce_u(0),ce_u(128),ce_u(8),ce_u(8),ce_u(64),ce_u(100))))))
+}
+
+example "CE143-resources-rows-are-not-bytes" {
+    assert(¬(¬ce_table_fit(ce_u(4),ce_u(16),ce_u(63)) ∧ ce_table_fit(ce_u(4),ce_u(16),ce_u(64))))
+}
+
+example "CE143-resources-row-product-overflow" {
+    assert(¬(¬(ce_table_fit(ce_u(1152921504606846976),ce_u(16),ce_max()))))
+}
+
+example "CE143-resources-coexistent-map-and-shadow" {
+    assert(¬(¬ce_live_peak(ce_u(64),ce_u(64),ce_u(16),ce_u(128)) ∧ ce_live_peak(ce_u(64),ce_u(64),ce_u(16),ce_u(144))))
+}
+
+example "CE143-resources-add-overflow" {
+    assert(¬(¬(ce_room(ce_max(),ce_u(1),ce_max()))))
+}

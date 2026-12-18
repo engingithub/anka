@@ -1,6 +1,16 @@
 # Anka64 milestone: upstream nano 9.3
 
-## Current checkpoint: TC142 accepted, 2026-12-18
+## Next task: TC143 compact instruction emission, 2026-12-18
+
+[TC143](COMPACT_EMISSION.md) is the narrow, approved pre-nano emission change
+motivated by measured padding NOPs. Its Kleis contracts cover compact layout,
+four-byte patches, OFF22 relocations, protected metadata, linking, configurable
+resources, exact fixed-point acceptance and publication. Production implementation
+and the actual compact self-build remain outstanding. The
+[integration checklist](COMPACT_EMISSION_INTEGRATION.md) requires the unchanged
+full-byte/code/literal/entry comparison for CC2_1 and CC2_2.
+
+## Accepted baseline: TC142 merged, 2026-12-18
 
 [TC142 runtime implementation](UNIONS_LOCALE_RUNTIME.md) adds unions to both
 compilers, protected member/copy/static-relocation handling, character/locale
@@ -10,7 +20,7 @@ checks, the exact fixed point and both complete guest library builds pass. The
 zero failed, 45 ignored in 3,365.09 seconds**. Its six focused publication
 prerequisites also pass. The [storage-profile correction](UNIONS_LOCALE_PUBLICATION_FIX.md)
 closes the fixture failures without changing production compiler/runtime code.
-TC142 runtime acceptance is complete; commit and merge remain separate steps.
+TC142 runtime acceptance is complete and the developer confirmed it merged to main.
 
 The [207-unit dependency audit](UNIONS_LOCALE_DEPENDENCY_AUDIT.md) compiles all 16
 ported Unicode units with both native AnkaCC profiles. Regex now reaches
@@ -18,10 +28,10 @@ ported Unicode units with both native AnkaCC profiles. Regex now reaches
 configuration remains incomplete. Gettext, libiconv, regex and nano have not
 become complete guest-built libraries/programs.
 
-Next: advance the measured stdio/signal, remaining C/call and generated-configuration
+After TC143 compact emission: advance the measured stdio/signal, remaining C/call and generated-configuration
 blockers, starting from the pinned dependency audit and existing protected services. Preserve
 UTF-8/NLS intent and the distinct truncation, append and replacement-rename
-backends. LLVM, RTL, post-quantum and optimizer work stay deferred behind nano.
+backends. LLVM, RTL, post-quantum and general peephole/register-allocation work stay deferred behind nano.
 
 ## Earlier checkpoint: TH141 accepted and merged, 2026-12-17
 
@@ -96,8 +106,9 @@ real target services are subsequent blockers. No complete nano build is claimed.
 may proceed before nano to improve development throughput. Measure redundant
 producer construction first; retain fresh per-case authority and the Rust
 reference. Host translation must preserve exact guest artifacts, architectural
-behavior and selected accounting. Native compiler optimization, LLVM and RTL
-hardware work retain their existing sequencing; no JIT is implemented here.
+behavior and selected accounting. General native compiler optimization, LLVM and RTL
+hardware work retain their sequencing, with TC143 compact emission the explicit
+pre-nano exception; no JIT is implemented here.
 
 ## TC139 accepted scope and next work, 2026-12-15
 

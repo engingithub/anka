@@ -1,0 +1,83 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_compact_publication_core.kleis"
+
+example "CE143-publication-accepted" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(6),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-authorization-refusal" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_no(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-records-refusal" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_no(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-fixups-refusal" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_no(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-resources-refusal" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_no(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-completion-refusal" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_no(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-freshness-refusal" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_no())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-stale-epoch" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(4),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-wrong-owner" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(2),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-changed-byte" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(8)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-changed-entry" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(8),ce_u(143)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-bad-layout" {
+    assert(¬(ce_publish(CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(142)),ce_u(5),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(5),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-epoch-overflow" {
+    assert(¬(ce_publish(CEPublication(ce_u(18446744073709551615),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),ce_max(),cf_id(1),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes(),ce_yes())=CEPublication(ce_u(18446744073709551615),CEArtifact(CEFixture(ce_u(7),ce_u(23),ce_u(9)),ce_u(24),ce_u(12),ce_u(16),ce_u(4),ce_u(143)),cf_id(1))))
+}
+
+example "CE143-publication-observations-match" {
+    assert(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)))))
+}
+
+example "CE143-publication-different-return" {
+    assert(¬(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(43),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))))
+}
+
+example "CE143-publication-different-fault" {
+    assert(¬(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(1),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))))
+}
+
+example "CE143-publication-different-data-tail" {
+    assert(¬(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(3)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))))
+}
+
+example "CE143-publication-different-authority" {
+    assert(¬(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(4),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8))))))
+}
+
+example "CE143-publication-different-required-event" {
+    assert(¬(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(5),ce_u(1000),ce_u(0)),ce_u(8))))))
+}
+
+example "CE143-publication-different-event-length" {
+    assert(¬(¬(ce_observations(CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(8)),CEObservation(ce_u(42),ce_u(0),CEFixture(ce_u(1),ce_u(15),ce_u(2)),ce_u(16),cf_id(3),CEFixture(ce_u(4),ce_u(1000),ce_u(0)),ce_u(7))))))
+}

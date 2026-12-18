@@ -10,7 +10,16 @@ TC140 completes in 441.46 seconds against the historical 3,547.45 seconds, with
 one producer build and every original workload case. No JIT, QEMU target,
 persistent artifact cache or guest compiler optimization is implemented.
 
-## Latest regression evidence, 2026-12-17
+## Compact emission comes next, 2026-12-18
+
+The developer confirmed TC142 merged. Its ordinary suite passes 2,490 tests,
+zero failed, 45 ignored in 3,365.09 seconds. The subsequent benchmark identifies
+48.59% executed padding NOPs. [TC143](COMPACT_EMISSION.md) now makes compact
+emission the next focused task, improving the guest program independently of
+host translation. Kleis contracts precede implementation and measured runtime.
+The exact fixed-point gate remains unchanged; this is no JIT/QEMU implementation.
+
+## Earlier regression evidence, 2026-12-17
 
 [TH141's full ordinary suite](TARGET_HEADERS_REGRESSION_TIMING.md) passes in
 2,714.86 seconds: 2,468 passed, zero failed, 42 ignored. Six complete fixed-point
@@ -38,8 +47,8 @@ prototype requirements are established. No implementation deadline or speedup is
 accepted from the supplied proposal.
 
 The [post-nano compiler optimization decision](NATIVE_COMPILER_OPTIMIZATION.md)
-still applies to peepholes, register allocation and changes to emitted Anka64
-programs. It does not require postponing useful test-harness or host-emulator
+still applies to general peepholes and register allocation. TC143 compact
+emission is now the explicit exception for emitted-code layout. It does not require postponing useful test-harness or host-emulator
 improvements. The [LLVM backend project](LLVM_FUTURE_WORK.md) remains after nano.
 Profiling and source inspection need no new semantic contract; new execution or
 artifact-reuse behavior requires the applicable Kleis contracts before acceptance.

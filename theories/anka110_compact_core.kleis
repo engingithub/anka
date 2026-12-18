@@ -1,0 +1,29 @@
+// TC143 definitions only. No axioms; implementation conformance is separate.
+// Offsets are unsigned bytes; signed PC displacements are two's-complement words.
+import "anka110_compiler_foundations_core.kleis"
+define ce_u(n : ℕ) = bvconst(n,64)
+define ce_yes() = ce_u(0)=ce_u(0)
+define ce_no() = ce_u(0)≠ce_u(0)
+define ce_max() = bvnot(ce_u(0))
+define ce_host_max() = bvlshr(ce_max(),ce_u(1))
+define ce_add_ok(a : BitVec64,b : BitVec64) = bvule(b,bvsub(ce_max(),a))
+define ce_mul_ok(a : BitVec64,b : BitVec64) = b=ce_u(0) ∨ bvule(a,bvudiv(ce_max(),b))
+define ce_aligned(n : BitVec64,a : BitVec64) = cf_alignment(a) ∧ bvand(n,bvsub(a,ce_u(1)))=ce_u(0)
+define ce_span(p : BitVec64,n : BitVec64,e : BitVec64) = n≠ce_u(0) ∧ bvule(p,e) ∧ bvule(n,bvsub(e,p))
+define ce_padding(p : BitVec64,a : BitVec64) = bvand(bvsub(ce_u(0),p),bvsub(a,ce_u(1)))
+define ce_align_ok(p : BitVec64,a : BitVec64,limit : BitVec64) = cf_alignment(a) ∧ bvule(p,limit) ∧ bvule(ce_padding(p,a),bvsub(limit,p))
+define ce_align(p : BitVec64,a : BitVec64) = bvadd(p,ce_padding(p,a))
+define ce_word(w : BitVec64) = bvule(w,ce_u(4294967295))
+define ce_instruction(p : BitVec64,e : BitVec64) = ce_aligned(p,ce_u(4)) ∧ ce_span(p,ce_u(4),e)
+// New object/manifest layout identifiers are a migration proposal, not runtime
+// defaults or operator knobs. Current AOM<=3/manifest<=5 remain unchanged here.
+define ce_format(aom : BitVec64,manifest : BitVec64,stride : BitVec64) = aom=ce_u(4) ∧ manifest=ce_u(6) ∧ stride=ce_u(4)
+// Symbolic arbitrary byte snapshots; handles are NOT digests or authority.
+// Fixture stores eight initial bytes plus one independently addressed tail byte.
+operation ce_store_byte : BitVec64 × BitVec64 → BitVec64
+data CEBytes = CEStore(key : BitVec64) | CEFixture(word : BitVec64,tail_at : BitVec64,tail : BitVec64)
+define ce_at(s : CEBytes,i : BitVec64) : BitVec64 = bvand(match s {
+ CEStore(k) => ce_store_byte(k,i) |
+ CEFixture(w,p,b) => if i=p then b else if bvult(i,ce_u(8)) then bvlshr(w,bvmul(i,ce_u(8))) else ce_u(0)
+},ce_u(255))
+define ce_bytes_equal(a : CEBytes,b : CEBytes,n : BitVec64) = ∀ i : BitVec64 . bvult(i,n) → ce_at(a,i)=ce_at(b,i)

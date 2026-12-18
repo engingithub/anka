@@ -1,0 +1,18 @@
+// Stable module order, four-byte code alignment and checked rebasing.
+import "anka110_compact_metadata_core.kleis"
+define ce_append_ok(cursor : BitVec64,bytes : BitVec64,limit : BitVec64) =
+ ce_aligned(cursor,ce_u(4)) ∧ ce_aligned(bytes,ce_u(4)) ∧ bvule(cursor,limit) ∧ bvule(bytes,bvsub(limit,cursor))
+define ce_rebase_ok(base : BitVec64,local : BitVec64,size : BitVec64,linked : BitVec64) =
+ ce_aligned(base,ce_u(4)) ∧ ce_instruction(local,size) ∧ ce_add_ok(base,local) ∧ ce_instruction(bvadd(base,local),linked)
+define ce_frame_index(local : BitVec64,count : BitVec64,prefix : BitVec64) =
+ bvult(local,count) ∧ ce_add_ok(prefix,local) ∧ bvule(bvadd(prefix,local),ce_u(67108863))
+define ce_pframe(prefix : BitVec64,local : BitVec64) = bvor(bvshl(ce_u(44),ce_u(26)),bvadd(prefix,local))
+define ce_linked_geometry(code : BitVec64,lit : BitVec64,entry : BitVec64,length : BitVec64) =
+ ce_aligned(code,ce_u(4)) ∧ ce_instruction(entry,code) ∧ bvule(code,length) ∧
+ (if lit=ce_u(0) then length=code else ce_align_ok(code,ce_u(8),length) ∧ lit=ce_align(code,ce_u(8)) ∧ bvult(lit,length))
+// Every gap byte is zero but is outside executable code. It is neither a NOP
+// instruction nor a legal branch target or protected return continuation.
+define ce_gap_byte(q : BitVec64,code : BitVec64,lit : BitVec64,value : BitVec64) =
+ (bvuge(q,code) ∧ bvult(q,lit)) → value=ce_u(0)
+define ce_merge_record(site : BitVec64,newsite : BitVec64,base : BitVec64,payload : CEBytes,newpayload : CEBytes,n : BitVec64) =
+ ce_add_ok(base,site) ∧ newsite=bvadd(base,site) ∧ ce_bytes_equal(payload,newpayload,n)

@@ -1,0 +1,111 @@
+// TC143 generated from docs/COMPACT_EMISSION_CASES.json.
+// Formal contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_compact_relocations_core.kleis"
+
+example "CE143-relocations-zero" {
+    assert(ce_distance_ok(ce_u(4),ce_u(4)) ∧ ce_target(ce_u(4),ce_call(ce_u(4),ce_u(4)))=ce_u(4))
+}
+
+example "CE143-relocations-forward" {
+    assert(ce_distance_ok(ce_u(4),ce_u(12)) ∧ ce_target(ce_u(4),ce_call(ce_u(4),ce_u(12)))=ce_u(12))
+}
+
+example "CE143-relocations-backward" {
+    assert(ce_distance_ok(ce_u(12),ce_u(4)) ∧ ce_target(ce_u(12),ce_call(ce_u(12),ce_u(4)))=ce_u(4))
+}
+
+example "CE143-relocations-max-forward" {
+    assert(ce_distance_ok(ce_u(0),ce_u(8388604)) ∧ ce_target(ce_u(0),ce_call(ce_u(0),ce_u(8388604)))=ce_u(8388604))
+}
+
+example "CE143-relocations-max-backward" {
+    assert(ce_distance_ok(ce_u(8388608),ce_u(0)) ∧ ce_target(ce_u(8388608),ce_call(ce_u(8388608),ce_u(0)))=ce_u(0))
+}
+
+example "CE143-relocations-too-far-forward" {
+    assert(¬(ce_distance_ok(ce_u(0),ce_u(8388608))))
+}
+
+example "CE143-relocations-too-far-backward" {
+    assert(¬(ce_distance_ok(ce_u(8388612),ce_u(0))))
+}
+
+example "CE143-relocations-unaligned-site" {
+    assert(¬(ce_distance_ok(ce_u(2),ce_u(8))))
+}
+
+example "CE143-relocations-unaligned-target" {
+    assert(¬(ce_distance_ok(ce_u(4),ce_u(6))))
+}
+
+example "CE143-relocations-pc-is-current" {
+    assert(ce_disp(ce_u(4),ce_u(12))=ce_u(2))
+}
+
+example "CE143-relocations-condition-preserved" {
+    assert(bvlshr(bvand(ce_branch(ce_u(9),ce_u(12),ce_u(4)),ce_u(62914560)),ce_u(22))=ce_u(9))
+}
+
+example "CE143-relocations-reserved-condition" {
+    assert(¬(ce_condition(ce_u(10))))
+}
+
+example "CE143-relocations-unconditional-condition" {
+    assert(ce_condition(ce_u(15)))
+}
+
+example "CE143-relocations-resolved-import" {
+    assert(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no()))
+}
+
+example "CE143-relocations-eight-byte-width" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(8),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no())))
+}
+
+example "CE143-relocations-wrong-opcode" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3221225472),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no())))
+}
+
+example "CE143-relocations-wrong-symbol" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(3),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_no())))
+}
+
+example "CE143-relocations-wrong-type" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(3),ce_yes(),ce_yes(),ce_u(0),ce_no())))
+}
+
+example "CE143-relocations-not-entry" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_no(),ce_yes(),ce_u(0),ce_no())))
+}
+
+example "CE143-relocations-duplicate-definition" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_no(),ce_u(0),ce_no())))
+}
+
+example "CE143-relocations-unsupported-addend" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(4),ce_no())))
+}
+
+example "CE143-relocations-sealed-image" {
+    assert(¬(ce_reloc(ce_u(4),ce_u(8),ce_u(4),ce_u(3355443200),ce_u(16),cf_id(1),cf_id(1),cf_id(2),cf_id(2),ce_yes(),ce_yes(),ce_u(0),ce_yes())))
+}
+
+example "CE143-relocations-reencode-label" {
+    assert(ce_label_branch(CEPacked,ce_u(1),ce_u(3),ce_u(16),ce_u(15),ce_branch(ce_u(15),ce_u(4),ce_u(12))))
+}
+
+example "CE143-relocations-old-displacement-rejected" {
+    assert(¬(ce_label_branch(CEPacked,ce_u(1),ce_u(3),ce_u(16),ce_u(15),ce_branch(ce_u(15),ce_u(8),ce_u(24)))))
+}
+
+example "CE143-relocations-one-past-not-target" {
+    assert(¬(ce_label_branch(CEPacked,ce_u(1),ce_u(4),ce_u(16),ce_u(15),ce_branch(ce_u(15),ce_u(4),ce_u(16)))))
+}
+
+example "CE143-relocations-universal-call-roundtrip" {
+    assert(∀ site : BitVec64 . ∀ target : BitVec64 . ce_distance_ok(site,target) → ce_target(site,ce_call(site,target))=target)
+}
+
+example "CE143-relocations-universal-branch-roundtrip" {
+    assert(∀ site : BitVec64 . ∀ target : BitVec64 . ∀ condition : BitVec64 . (ce_distance_ok(site,target) ∧ ce_condition(condition)) → ce_target(site,ce_branch(condition,site,target))=target)
+}

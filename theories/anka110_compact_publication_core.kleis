@@ -1,0 +1,19 @@
+// Validation gates are trusted checker outcomes, not guest-supplied booleans.
+// Exact artifact contents are bound again before seal/publication; no post-seal
+// patch, quota bypass, borrowed authority or acceptance of a partial artifact.
+import "anka110_compact_fixed_point_core.kleis"
+data CEPublication = CEPublication(epoch : BitVec64,image : CEArtifact,owner : BitVec(256))
+define ce_publish(old : CEPublication,checked : CEArtifact,actual : CEArtifact,expected : BitVec64,caller : BitVec(256),
+ authorized : Bool,all_records : Bool,all_fixups : Bool,resources : Bool,complete : Bool,current : Bool) : CEPublication = match old {
+ CEPublication(epoch,image,owner) =>
+ if epoch=expected ∧ epoch≠ce_max() ∧ owner≠cf_id(0) ∧ caller=owner ∧ authorized ∧ all_records ∧ all_fixups ∧ resources ∧ complete ∧ current ∧
+ ce_artifact_valid(actual) ∧ ce_artifact_equal(checked,actual)
+ then CEPublication(bvadd(epoch,ce_u(1)),actual,owner) else old
+}
+// Observations used by differential acceptance exclude numeric PC and timing;
+// register/data results, faults and authority effects must match under the
+// declared execution/environment model. Budget counters are still enforced,
+// not asserted equal between padded and compact runs. No event is elided here.
+data CEObservation = CEObservation(result : BitVec64,fault : BitVec64,data : CEBytes,length : BitVec64,authority : BitVec(256),events : CEBytes,event_bytes : BitVec64)
+define ce_observations(a : CEObservation,b : CEObservation) = match a { CEObservation(r,f,x,n,p,e,k) => match b { CEObservation(s,g,y,m,q,h,l) =>
+ r=s ∧ f=g ∧ n=m ∧ p=q ∧ k=l ∧ ce_bytes_equal(x,y,n) ∧ ce_bytes_equal(e,h,k) } }
