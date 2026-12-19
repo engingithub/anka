@@ -1,0 +1,37 @@
+test_changed_symbol_entry_cannot_select_interior_or_metadata (test_anka110_main_entry.EntryChecks.test_changed_symbol_entry_cannot_select_interior_or_metadata) ... ok
+test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract (test_anka110_main_entry.EntryChecks.test_compiler_tool_profile_keeps_distinct_two_pointer_entry_contract) ... ok
+test_import_only_main_and_wrong_name_are_not_entry (test_anka110_main_entry.EntryChecks.test_import_only_main_and_wrong_name_are_not_entry) ... ok
+test_missing_duplicate_and_bad_signature_main_rejected_before_output (test_anka110_main_entry.EntryChecks.test_missing_duplicate_and_bad_signature_main_rejected_before_output) ... ok
+test_module_permutations_rebase_main_and_call_without_reordering (test_anka110_main_entry.EntryChecks.test_module_permutations_rebase_main_and_call_without_reordering) ... ok
+test_output_capacity_and_unresolved_import_fail_before_output (test_anka110_main_entry.EntryChecks.test_output_capacity_and_unresolved_import_fail_before_output) ... ok
+test_public_struct_interface_requires_canonical_evidence (test_anka110_main_entry.EntryChecks.test_public_struct_interface_requires_canonical_evidence) ... 
+  test_public_struct_interface_requires_canonical_evidence (test_anka110_main_entry.EntryChecks.test_public_struct_interface_requires_canonical_evidence) (protected=False) ... FAIL
+  test_public_struct_interface_requires_canonical_evidence (test_anka110_main_entry.EntryChecks.test_public_struct_interface_requires_canonical_evidence) (protected=True) ... FAIL
+test_source_order_and_exact_selected_symbol_both_stage3_profiles (test_anka110_main_entry.EntryChecks.test_source_order_and_exact_selected_symbol_both_stage3_profiles) ... ok
+test_tc135_complete_producer_links_without_repeated_frame_prefix_scans (test_anka110_main_entry.EntryChecks.test_tc135_complete_producer_links_without_repeated_frame_prefix_scans) ... ok
+test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection (test_anka110_main_entry.EntryChecks.test_tc135_frame_walk_preserves_hostile_call_and_overlap_rejection) ... ok
+test_tc135_frame_walk_scaling (test_anka110_main_entry.EntryChecks.test_tc135_frame_walk_scaling) ... ok
+
+======================================================================
+FAIL: test_public_struct_interface_requires_canonical_evidence (test_anka110_main_entry.EntryChecks.test_public_struct_interface_requires_canonical_evidence) (protected=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/eatik_1/git/cee/anka/scripts/test_anka110_main_entry.py", line 142, in test_public_struct_interface_requires_canonical_evidence
+    self.assertEqual(word(supplied,8),4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 != 4
+
+======================================================================
+FAIL: test_public_struct_interface_requires_canonical_evidence (test_anka110_main_entry.EntryChecks.test_public_struct_interface_requires_canonical_evidence) (protected=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/eatik_1/git/cee/anka/scripts/test_anka110_main_entry.py", line 142, in test_public_struct_interface_requires_canonical_evidence
+    self.assertEqual(word(supplied,8),4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 != 4
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.736s
+
+FAILED (failures=2)
+TC135 native producer link: aom=1526200 image=1265904 frames=229 memory_accesses=2960388

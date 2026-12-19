@@ -1,0 +1,15 @@
+✅ EC144-1 zero arguments valid
+✅ EC144-2 four arguments valid
+✅ EC144-3 five arguments valid for regexec
+✅ EC144-4 eight arguments at upper bound
+✅ EC144-5 parameter register mapping 0..7
+✅ EC144-6 argument registers are distinct
+✅ EC144-7 signature matching for 5-argument functions
+✅ EC144-8 signature mismatch on arity rejected
+✅ EC144-9 signature mismatch on return type rejected
+✅ EC144-10 valid call site with 5 arguments
+✅ EC144-11 call site arity mismatch rejected
+✅ EC144-12 callee frame reservation includes parameter slots
+✅ EC144-13 caller preserves intermediate slots for 5 args
+
+✅ 13 examples passed

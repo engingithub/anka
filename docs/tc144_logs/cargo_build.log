@@ -1,0 +1,3371 @@
+   Compiling anka v0.1.0 (/Users/eatik_1/git/cee/anka)
+warning: unused import: `AggregateShape`
+  --> src/anka64/fabric.rs:22:46
+   |
+22 | pub(crate) use structures::{AggregateRegion, AggregateShape};
+   |                                              ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `STACK_SIZE`
+  --> src/anka64/dev_compiler.rs:20:66
+   |
+20 |     LAYOUT_OUT, LAYOUT_SRC, LAYOUT_WS, OUTPUT_SIZE, SOURCE_SIZE, STACK_SIZE,
+   |                                                                  ^^^^^^^^^^
+
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `canonical_source::canonical_compiler_source`
+  --> src/anka64/guest_compiler.rs:21:16
+   |
+21 | pub(crate) use canonical_source::canonical_compiler_source;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `DenyAll`
+ --> src/anka64/authority_persistence/protocol.rs:9:60
+  |
+9 | pub(crate) use dispatch::{dispatch,DispatchBudget,Verifier,DenyAll,ClientEvidence,ClientResult,accept_reply};
+  |                                                            ^^^^^^^
+
+warning: unused import: `encode`
+  --> src/anka64/authority_persistence/artifact/transfer.rs:12:63
+   |
+12 | pub(crate) use codec::{Operation,Request,Outcome,Reply,decode,encode,accept_reply,ServerEvidence,HEADER,MAX_REQU...
+   |                                                               ^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRe...
+  |                                                                                         ^^^^^^^^
+5 | ...::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,La...
+  |       ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/os/typed_socket.rs:95:39
+   |
+95 |         let epoch = NEXT_SOCKET_EPOCH.fetch_update(Ordering::Relaxed, Ordering::Relaxed,
+   |                                       ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+95 -         let epoch = NEXT_SOCKET_EPOCH.fetch_update(Ordering::Relaxed, Ordering::Relaxed,
+95 +         let epoch = NEXT_SOCKET_EPOCH.try_update(Ordering::Relaxed, Ordering::Relaxed,
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage/launch.rs:29:28
+   |
+29 |         let boot=NEXT_BOOT.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1)).unwrap_or(0);
+   |                            ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+29 -         let boot=NEXT_BOOT.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1)).unwrap_or(0);
+29 +         let boot=NEXT_BOOT.try_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1)).unwrap_or(0);
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u32>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:60:26
+   |
+60 |         let iss=NEXT_ISS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(8192)).map_err(err)?;
+   |                          ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+60 -         let iss=NEXT_ISS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(8192)).map_err(err)?;
+60 +         let iss=NEXT_ISS.try_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(8192)).map_err(err)?;
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/boot_readiness/owner.rs:45:28
+   |
+45 |         let owner = OWNERS.fetch_update(Ordering::SeqCst, Ordering::SeqCst,
+   |                            ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+45 -         let owner = OWNERS.fetch_update(Ordering::SeqCst, Ordering::SeqCst,
+45 +         let owner = OWNERS.try_update(Ordering::SeqCst, Ordering::SeqCst,
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/installation_enrollment/owner.rs:26:23
+   |
+26 |         let id = NEXT.fetch_update(Ordering::SeqCst,Ordering::SeqCst,|n| n.checked_add(1)).map_err(|_| ())?;
+   |                       ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+26 -         let id = NEXT.fetch_update(Ordering::SeqCst,Ordering::SeqCst,|n| n.checked_add(1)).map_err(|_| ())?;
+26 +         let id = NEXT.try_update(Ordering::SeqCst,Ordering::SeqCst,|n| n.checked_add(1)).map_err(|_| ())?;
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/authority_persistence/protocol/transport.rs:85:30
+   |
+85 |         let service=SERVICES.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1))
+   |                              ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+85 -         let service=SERVICES.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1))
+85 +         let service=SERVICES.try_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:93:32
+   |
+93 |         let service = SERVICES.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |                                ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+93 -         let service = SERVICES.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+93 +         let service = SERVICES.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:166:43
+    |
+166 |                         let id = CHANNELS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|v|v.checked_add(1))
+    |                                           ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+166 -                         let id = CHANNELS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|v|v.checked_add(1))
+166 +                         let id = CHANNELS.try_update(Ordering::Relaxed,Ordering::Relaxed,|v|v.checked_add(1))
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/authority_persistence/protocol/client.rs:55:17
+   |
+55 |     CONNECTIONS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1))
+   |                 ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+55 -     CONNECTIONS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1))
+55 +     CONNECTIONS.try_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/authority_persistence/evidence/registry.rs:53:27
+   |
+53 | ...   let id=REGISTRIES.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|v|v.checked_add(1)).map_err(|_|Registr...
+   |                         ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+53 -         let id=REGISTRIES.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|v|v.checked_add(1)).map_err(|_|RegistryError::Exhausted)?;
+53 +         let id=REGISTRIES.try_update(Ordering::Relaxed,Ordering::Relaxed,|v|v.checked_add(1)).map_err(|_|RegistryError::Exhausted)?;
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/anka64/authority_persistence/evidence/serialized_authority.rs:122:30
+    |
+122 |         let domain = DOMAINS.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |                              ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+122 -         let domain = DOMAINS.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+122 +         let domain = DOMAINS.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> src/anka64/authority_persistence/evidence/local_grants.rs:157:28
+    |
+157 |         let owner = OWNERS.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |                            ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+157 -         let owner = OWNERS.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+157 +         let owner = OWNERS.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/authority_persistence/artifact/transfer/transport.rs:48:19
+   |
+48 |         self.work.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_sub(1))
+   |                   ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+48 -         self.work.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_sub(1))
+48 +         self.work.try_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_sub(1))
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> src/anka64/authority_persistence/artifact/transfer/transport.rs:66:30
+   |
+66 | ...   let channel=CHANNELS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1)).map_err(|_|Tran...
+   |                            ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+66 -         let channel=CHANNELS.fetch_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1)).map_err(|_|TransportError::Capacity)?;
+66 +         let channel=CHANNELS.try_update(Ordering::Relaxed,Ordering::Relaxed,|n|n.checked_add(1)).map_err(|_|TransportError::Capacity)?;
+   |
+
+warning: methods `register_scoped_pointer` and `mem4` are never used
+    --> src/anka64/fabric.rs:1511:19
+     |
+ 124 | impl Fabric {
+     | ----------- methods in this implementation
+...
+1511 |     pub(crate) fn register_scoped_pointer(&mut self, scope: super::scoped_pointers::Scope,
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+1774 |     fn mem4(&self, addr: u64) -> [u8; 4] {
+     |        ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated functions `with_private_heap` and `with_private_heap_and_workers` are never used
+   --> src/anka64/fabric/heap.rs:214:19
+    |
+209 | impl Fabric {
+    | ----------- associated functions in this implementation
+...
+214 |     pub(crate) fn with_private_heap(
+    |                   ^^^^^^^^^^^^^^^^^
+...
+224 |     pub(crate) fn with_private_heap_and_workers(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `write_private_heap` and `validate_private_heap_initialization` are never used
+   --> src/anka64/fabric/heap/initialization.rs:210:19
+    |
+ 54 | impl Fabric {
+    | ----------- methods in this implementation
+...
+210 |     pub(crate) fn write_private_heap(
+    |                   ^^^^^^^^^^^^^^^^^^
+...
+255 |     pub(crate) fn validate_private_heap_initialization(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `version` is never used
+  --> src/anka64/fabric/heap/workers/cleanup.rs:27:19
+   |
+14 | impl HeapCleanupSnapshot {
+   | ------------------------ method in this implementation
+...
+27 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+
+warning: methods `revoke_heap_cleanup_job` and `recover_heap_cleanup_job` are never used
+  --> src/anka64/fabric/heap/workers/recovery.rs:8:19
+   |
+ 5 | impl Fabric {
+   | ----------- methods in this implementation
+...
+ 8 |     pub(crate) fn revoke_heap_cleanup_job(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+24 |     pub(crate) fn recover_heap_cleanup_job(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variant `Read` is never constructed
+  --> src/anka64/fabric/heap/work.rs:41:5
+   |
+40 | enum CpuAccess {
+   |      --------- variant in this enum
+41 |     Read,
+   |     ^^^^
+   |
+   = note: `CpuAccess` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Prepared`, `Committed`, and `Cancelled` are never constructed
+  --> src/anka64/fabric/heap/work.rs:82:5
+   |
+81 | enum CpuRequestState {
+   |      --------------- variants in this enum
+82 |     Prepared,
+   |     ^^^^^^^^
+83 |     Committed,
+   |     ^^^^^^^^^
+84 |     /// Concrete faulted terminal case: cancelled before execution began.
+85 |     Cancelled,
+   |     ^^^^^^^^^
+   |
+   = note: `CpuRequestState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `record` and `request` are never read
+   --> src/anka64/fabric/heap/work.rs:103:5
+    |
+102 | struct PreparedPair {
+    |        ------------ fields in this struct
+103 |     record: WorkRecord,
+    |     ^^^^^^
+104 |     request: CpuRequest,
+    |     ^^^^^^^
+
+warning: fields `revision` and `pair` are never read
+   --> src/anka64/fabric/heap/work.rs:108:5
+    |
+107 | struct Admission {
+    |        --------- fields in this struct
+108 |     revision: HeapWorkRevision,
+    |     ^^^^^^^^
+109 |     pair: PreparedPair,
+    |     ^^^^
+
+warning: methods `prepare` and `commit` are never used
+   --> src/anka64/fabric/heap/work.rs:216:8
+    |
+112 | impl HeapCpuWork {
+    | ---------------- methods in this implementation
+...
+216 |     fn prepare(
+    |        ^^^^^^^
+...
+273 |     fn commit(&mut self, plan: PreparedPair) -> HeapWorkTicket {
+    |        ^^^^^^
+
+warning: methods `prepare_heap_cpu_work`, `register_heap_cpu_read`, `register_heap_cpu_write`, `commit_heap_cpu_work`, and `validate_heap_work_ticket` are never used
+   --> src/anka64/fabric/heap/work.rs:294:8
+    |
+293 | impl Fabric {
+    | ----------- methods in this implementation
+294 |     fn prepare_heap_cpu_work(
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+349 |     pub(crate) fn register_heap_cpu_read(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+360 |     pub(crate) fn register_heap_cpu_write(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+...
+372 |     fn commit_heap_cpu_work(&mut self, plan: Admission) -> HeapWorkTicket {
+    |        ^^^^^^^^^^^^^^^^^^^^
+...
+389 |     pub(crate) fn validate_heap_work_ticket(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variants `Committed` and `Cancelled` are never constructed
+  --> src/anka64/fabric/heap/work/runtime.rs:18:5
+   |
+17 | pub(crate) enum HeapWorkOutcome {
+   |                 --------------- variants in this enum
+18 |     Committed,
+   |     ^^^^^^^^^
+19 |     Cancelled,
+   |     ^^^^^^^^^
+   |
+   = note: `HeapWorkOutcome` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: fields `record`, `span`, and `revision` are never read
+  --> src/anka64/fabric/heap/work/runtime.rs:23:5
+   |
+22 | struct EffectPlan {
+   |        ---------- fields in this struct
+23 |     record: WorkRecord,
+   |     ^^^^^^
+24 |     span: HeapSpan,
+   |     ^^^^
+25 |     revision: HeapWorkCleanupRevision,
+   |     ^^^^^^^^
+
+warning: fields `record`, `outcome`, and `revision` are never read
+  --> src/anka64/fabric/heap/work/runtime.rs:29:5
+   |
+28 | struct FinishPlan {
+   |        ---------- fields in this struct
+29 |     record: WorkRecord,
+   |     ^^^^^^
+30 |     outcome: HeapWorkOutcome,
+   |     ^^^^^^^
+31 |     revision: HeapWorkCleanupRevision,
+   |     ^^^^^^^^
+
+warning: multiple methods are never used
+   --> src/anka64/fabric/heap/work/runtime.rs:47:8
+    |
+ 46 | impl Fabric {
+    | ----------- methods in this implementation
+ 47 |     fn checked_work_record(&self, ticket: HeapWorkTicket) -> Result<WorkRecord, HeapError> {
+    |        ^^^^^^^^^^^^^^^^^^^
+...
+ 59 |     fn work_state(&self, record: WorkRecord) -> CpuRequestState {
+    |        ^^^^^^^^^^
+...
+ 75 |     fn require_prepared_work(&self, record: WorkRecord) -> Result<(), HeapError> {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+ 85 |     pub(crate) fn execute_heap_cpu_work(
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+128 |     pub(crate) fn cancel_heap_cpu_work(&mut self, ticket: HeapWorkTicket) -> Result<(), HeapError> {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+189 |     pub(crate) fn finish_heap_cpu_work(
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+222 |     pub(crate) fn heap_cleanup_ready(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/anka64/fabric/compiler_trace.rs:12:19
+   |
+10 | impl CompilerTraceConfig {
+   | ------------------------ associated function in this implementation
+11 |     pub(crate) const FAULTS: usize = 128;
+12 |     pub(crate) fn new(records: usize) -> Result<Self, ()> {
+   |                   ^^^
+
+warning: method `reservation_count` is never used
+   --> src/anka64/placement.rs:333:19
+    |
+130 | impl PhysicalPlacementManager {
+    | ----------------------------- method in this implementation
+...
+333 |     pub(crate) fn reservation_count(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^
+
+warning: method `reservation_count` is never used
+   --> src/anka64/placement.rs:494:19
+    |
+396 | impl VirtualLayoutBuilder {
+    | ------------------------- method in this implementation
+...
+494 |     pub(crate) fn reservation_count(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^
+
+warning: function `compile_protected_application_aom_with_linked_compiler` is never used
+   --> src/anka64/dev_compiler.rs:262:15
+    |
+262 | pub(crate) fn compile_protected_application_aom_with_linked_compiler(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compiler_virtual_layout` is never used
+   --> src/anka64/dev_compiler.rs:916:4
+    |
+916 | fn compiler_virtual_layout(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compiler_virtual_layout_with_source` is never used
+   --> src/anka64/dev_compiler.rs:921:4
+    |
+921 | fn compiler_virtual_layout_with_source(compiler_len:usize,bootstrap_seed:bool,output_size:u64,source_size:u64)
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `admit` is never used
+   --> src/anka64/compiler_run_config.rs:159:19
+    |
+147 | impl CompilerSourcePolicy {
+    | ------------------------- method in this implementation
+...
+159 |     pub(crate) fn admit(self, ceiling: u64, payload: usize) -> Result<(), String> {
+    |                   ^^^^^
+
+warning: function `validate_protected_link_result` is never used
+   --> src/anka64/ankald.rs:649:15
+    |
+649 | pub(crate) fn validate_protected_link_result(inputs: &[ValidatedPointerModule],
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `run_protected_ankald` is never used
+   --> src/anka64/ankald.rs:748:15
+    |
+748 | pub(crate) fn run_protected_ankald(linker_image: &[u8], inputs: &[ValidatedPointerModule])
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `run_protected_ankald_for_publication` is never used
+   --> src/anka64/ankald.rs:753:15
+    |
+753 | pub(crate) fn run_protected_ankald_for_publication(linker_image: &[u8], inputs: &[ValidatedPointerModule])
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `run_large_protected_ankald` is never used
+   --> src/anka64/ankald.rs:795:15
+    |
+795 | pub(crate) fn run_large_protected_ankald(linker_image: &[u8], inputs: &[ValidatedPointerModule])
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `maximum_charge` is never used
+  --> src/anka64/source_bundle/storage.rs:13:15
+   |
+13 | pub(crate) fn maximum_charge(bundle:&SourceBundle,policy:PreprocessGrowthPolicy)
+   |               ^^^^^^^^^^^^^^
+
+warning: method `register_local_pointer` is never used
+   --> src/anka64/core.rs:776:19
+    |
+301 | impl Anka64Core {
+    | --------------- method in this implementation
+...
+776 |     pub(crate) fn register_local_pointer(&mut self, fabric: &mut Fabric, scope: super::scoped_pointers::Scope,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `bind_socket`, `bind_socket_capacity`, and `close_drained_socket` are never used
+   --> src/anka64/os/typed_socket.rs:71:19
+    |
+ 67 | impl Kernel {
+    | ----------- methods in this implementation
+...
+ 71 |     pub(crate) fn bind_socket(&mut self, key: ProcessKey, rights: SocketRights)
+    |                   ^^^^^^^^^^^
+...
+ 77 |     pub(crate) fn bind_socket_capacity(&mut self, key: ProcessKey, rights: SocketRights,
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+168 |     pub(crate) fn close_drained_socket(&mut self,ticket:SocketTicket) -> Result<(),HeapError> {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/anka64/os/typed_socket/select/download.rs:15:19
+   |
+14 | impl Download{
+   | ------------- associated function in this implementation
+15 |     pub(crate) fn new(manifest:Manifest,limits:RetrievalLimits)->Result<Self,Error>{
+   |                   ^^^
+
+warning: field `pointer` is never read
+  --> src/anka64/os/locales.rs:15:59
+   |
+15 | struct Query {reservation:HeapReservation,object:ObjectId,pointer:ScopedPointer}
+   |        ----- field in this struct                         ^^^^^^^
+   |
+   = note: `Query` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `revoke_heap_cleanup` and `recover_heap_cleanup` are never used
+  --> src/anka64/os/cleanup_workers.rs:82:19
+   |
+ 9 | impl Kernel {
+   | ----------- methods in this implementation
+...
+82 |     pub(crate) fn revoke_heap_cleanup(
+   |                   ^^^^^^^^^^^^^^^^^^^
+...
+93 |     pub(crate) fn recover_heap_cleanup(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `heap_cleanup_ready`, `register_heap_cpu_read`, and `register_heap_cpu_write` are never used
+  --> src/anka64/os/heap_work.rs:14:19
+   |
+11 | impl Kernel {
+   | ----------- methods in this implementation
+...
+14 |     pub(crate) fn heap_cleanup_ready(
+   |                   ^^^^^^^^^^^^^^^^^^
+...
+29 |     pub(crate) fn register_heap_cpu_read(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+42 |     pub(crate) fn register_heap_cpu_write(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `CompilerSlice` is never used
+  --> src/anka64/os/compiler_retry.rs:69:17
+   |
+69 | pub(crate) enum CompilerSlice {
+   |                 ^^^^^^^^^^^^^
+
+warning: methods `bind_compiler_output_attempt` and `run_compiler_retry_slice` are never used
+   --> src/anka64/os/compiler_retry.rs:113:19
+    |
+ 86 | impl Kernel {
+    | ----------- methods in this implementation
+...
+113 |     pub(crate) fn bind_compiler_output_attempt(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+167 |     pub(crate) fn run_compiler_retry_slice(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `load_compiler_request` and `load_compiler_request_with_workspace` are never used
+  --> src/anka64/os/compiler_retry/loader.rs:53:19
+   |
+10 | impl Kernel {
+   | ----------- methods in this implementation
+...
+53 |     pub(crate) fn load_compiler_request(
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+62 |     pub(crate) fn load_compiler_request_with_workspace(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `load_compiler_input_with_workspace` is never used
+   --> src/anka64/os/compiler_retry/inputs.rs:149:19
+    |
+ 51 | impl Kernel {
+    | ----------- method in this implementation
+...
+149 |     pub(crate) fn load_compiler_input_with_workspace(&mut self,key: ProcessKey,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `bytes`, `context`, and `role` are never used
+  --> src/anka64/os/compiler_retry/capture.rs:42:19
+   |
+41 | impl CapturedCompilerOutput<'_> {
+   | ------------------------------- methods in this implementation
+42 |     pub(crate) fn bytes(&self) -> &[u8] { &self.bytes }
+   |                   ^^^^^
+43 |     pub(crate) fn context(&self) -> CompilerReplyContext { self.context }
+   |                   ^^^^^^^
+44 |     pub(crate) fn role(&self) -> RebuildAdmissionRole { self.role }
+   |                   ^^^^
+
+warning: fields `epoch`, `producer`, `context`, `object`, and `heap_generation` are never read
+  --> src/anka64/os/compiler_retry/publication.rs:90:16
+   |
+89 | pub(crate) struct CompilerPublicationReceipt<'a> {
+   |                   -------------------------- fields in this struct
+90 |     pub(crate) epoch: u64,
+   |                ^^^^^
+...
+94 |     pub(crate) producer: AllocationOwner,
+   |                ^^^^^^^^
+95 |     pub(crate) custodian: AllocationOwner,
+96 |     pub(crate) context: CompilerReplyContext,
+   |                ^^^^^^^
+97 |     pub(crate) object: ObjectId,
+   |                ^^^^^^
+98 |     pub(crate) heap_generation: u64,
+   |                ^^^^^^^^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:24:17
+   |
+24 |     Publication(PublicationError),
+   |     ----------- ^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+24 -     Publication(PublicationError),
+24 +     Publication(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:25:10
+   |
+25 |     Heap(HeapError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 -     Heap(HeapError),
+25 +     Heap(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:26:10
+   |
+26 |     Link(ankald::AnkaldError),
+   |     ---- ^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+26 -     Link(ankald::AnkaldError),
+26 +     Link(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:27:16
+   |
+27 |     Executable(ankald::AnkaldPublishError),
+   |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+27 -     Executable(ankald::AnkaldPublishError),
+27 +     Executable(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:28:14
+   |
+28 |     Register(crate::anka64::dev_shell::DevelopmentShellError),
+   |     -------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+28 -     Register(crate::anka64::dev_shell::DevelopmentShellError),
+28 +     Register(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:29:9
+   |
+29 |     Run(crate::anka64::dev_runner::DevelopmentRunError),
+   |     --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerLinkError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+29 -     Run(crate::anka64::dev_runner::DevelopmentRunError),
+29 +     Run(()),
+   |
+
+warning: methods `image`, `profile`, and `dependency_epochs` are never used
+  --> src/anka64/os/compiler_retry/publication/consumer.rs:58:19
+   |
+57 | impl CompilerLinkedOutput<'_> {
+   | ----------------------------- methods in this implementation
+58 |     pub(crate) fn image(&self) -> &AnkaldLinkedImage { self.inputs.image.as_ref().unwrap() }
+   |                   ^^^^^
+59 |     pub(crate) fn profile(&self) -> ApplicationLinkProfile { self.inputs.profile }
+   |                   ^^^^^^^
+60 |     pub(crate) fn dependency_epochs(&self) -> &[u64] { &self.inputs.epochs }
+   |                   ^^^^^^^^^^^^^^^^^
+
+warning: fields `epoch`, `role`, `owner`, `object`, `heap_generation`, and `permissions` are never read
+  --> src/anka64/os/compiler_retry/publication/consumer/published.rs:26:16
+   |
+25 | pub(crate) struct LinkedCompilerReceipt<'a> {
+   |                   --------------------- fields in this struct
+26 |     pub(crate) epoch: u64,
+   |                ^^^^^
+27 |     pub(crate) role: RebuildAdmissionRole,
+   |                ^^^^
+28 |     pub(crate) owner: AllocationOwner,
+   |                ^^^^^
+29 |     pub(crate) object: ObjectId,
+   |                ^^^^^^
+30 |     pub(crate) heap_generation: u64,
+   |                ^^^^^^^^^^^^^^^
+31 |     pub(crate) permissions: Permissions,
+   |                ^^^^^^^^^^^
+
+warning: methods `read_linked_compiler_publication` and `discard_linked_compiler_publication` are never used
+   --> src/anka64/os/compiler_retry/publication/consumer/published.rs:157:19
+    |
+105 | impl Kernel {
+    | ----------- methods in this implementation
+...
+157 |     pub(crate) fn read_linked_compiler_publication(&mut self,epoch:u64,offset:u64,bytes:&mut[u8])
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+174 |     pub(crate) fn discard_linked_compiler_publication(&mut self,epoch:u64,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `publication_epoch` and `profile` are never read
+  --> src/anka64/os/compiler_retry/publication/consumer/published/execution.rs:15:16
+   |
+14 | pub(crate) struct LinkedCompilerRunReport<'k> {
+   |                   ----------------------- fields in this struct
+15 |     pub(crate) publication_epoch:u64,
+   |                ^^^^^^^^^^^^^^^^^
+16 |     pub(crate) profile:ApplicationLinkProfile,
+   |                ^^^^^^^
+
+warning: methods `run_linked_compiler_publication_with_select` and `run_linked_compiler_publication_with_directories` are never used
+  --> src/anka64/os/compiler_retry/publication/consumer/published/execution.rs:68:19
+   |
+49 | impl Kernel {
+   | ----------- methods in this implementation
+...
+68 |     pub(crate) fn run_linked_compiler_publication_with_select(&mut self,epoch:u64,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+75 |     pub(crate) fn run_linked_compiler_publication_with_directories(&mut self,epoch:u64,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage.rs:36:51
+   |
+36 | pub(crate) enum CompilerStorageError {Publication(CompilerLinkError),Store(StoreError)}
+   |                                       ----------- ^^^^^^^^^^^^^^^^^
+   |                                       |
+   |                                       field in this variant
+   |
+   = note: `CompilerStorageError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+36 - pub(crate) enum CompilerStorageError {Publication(CompilerLinkError),Store(StoreError)}
+36 + pub(crate) enum CompilerStorageError {Publication(()),Store(StoreError)}
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage.rs:36:76
+   |
+36 | pub(crate) enum CompilerStorageError {Publication(CompilerLinkError),Store(StoreError)}
+   |                                                                      ----- ^^^^^^^^^^
+   |                                                                      |
+   |                                                                      field in this variant
+   |
+   = note: `CompilerStorageError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+36 - pub(crate) enum CompilerStorageError {Publication(CompilerLinkError),Store(StoreError)}
+36 + pub(crate) enum CompilerStorageError {Publication(CompilerLinkError),Store(())}
+   |
+
+warning: struct `CompiledPump` is never constructed
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage/download.rs:30:8
+   |
+30 | struct CompiledPump<'a>{epoch:u64,exec:&'a DeveloperExecutionAuthority}
+   |        ^^^^^^^^^^^^
+
+warning: method `download_stored_compiler_image` is never used
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage/download.rs:54:19
+   |
+50 | impl Kernel{
+   | ----------- method in this implementation
+...
+54 |     pub(crate) fn download_stored_compiler_image<'k>(&'k mut self,pump_epoch:u64,manifest:Manifest,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `id` is never used
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage/launch.rs:71:19
+   |
+70 | impl StoredLaunchReport<'_> {
+   | --------------------------- method in this implementation
+71 |     pub(crate) fn id(&self)->LaunchId {self.custody.id}
+   |                   ^^
+
+warning: method `launch` is never used
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage/launch.rs:91:19
+   |
+87 | impl<'k> RetrievedCompilerImage<'k> {
+   | ----------------------------------- method in this implementation
+...
+91 |     pub(crate) fn launch(self,policy:&Mutex<impl LaunchPolicy>,expected_revision:u64,config:DevelopmentRunConfig)
+   |                   ^^^^^^
+
+warning: methods `update` and `reserve` are never used
+  --> src/anka64/os/compiler_retry/publication/consumer/published/storage/restart.rs:71:19
+   |
+69 | impl<P:RestartEvidence> Authority<P> {
+   | ------------------------------------ methods in this implementation
+70 |     pub(crate) fn new(provider:P)->Self {Self{provider,active:None,session:None,connection_high:0,bound:None}}
+71 |     pub(crate) fn update<T>(&mut self,update:impl FnOnce(&mut P)->T)->T {update(&mut self.provider)}
+   |                   ^^^^^^
+72 |     pub(crate) fn reserve(&mut self,record:&mut impl DurableRecord<Id>,request:Request)->Result<Outcome,String> {
+   |                   ^^^^^^^
+
+warning: method `identity` is never used
+   --> src/anka64/os/compiler_retry/publication/consumer/published/storage/restart.rs:201:19
+    |
+143 | impl<P:RestartEvidence+'static> RestartGuest<P> {
+    | ----------------------------------------------- method in this implementation
+...
+201 |     pub(crate) fn identity(&self)->BootIdentity{self.identity}
+    |                   ^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:12:13
+   |
+12 |     Capture(CompilerCaptureError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 -     Capture(CompilerCaptureError),
+12 +     Capture(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:13:13
+   |
+13 |     Runtime(CompilerRuntimeError),
+   |     ------- ^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+13 -     Runtime(CompilerRuntimeError),
+13 +     Runtime(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:14:17
+   |
+14 |     Publication(PublicationError),
+   |     ----------- ^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+14 -     Publication(PublicationError),
+14 +     Publication(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/flow.rs:15:15
+   |
+15 |     Candidate(CompilerCandidateError),
+   |     --------- ^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerFlowError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+15 -     Candidate(CompilerCandidateError),
+15 +     Candidate(()),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:10
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |     ---- ^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(()), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:28
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                      ----- ^^^^^^^^^^^^^^^^^^
+   |                      |
+   |                      field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(()), Publication(PublicationError), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:61
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                 ----------- ^^^^^^^^^^^^^^^^
+   |                                                 |
+   |                                                 field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(()), Flow(CompilerFlowError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/jobs.rs:16:85
+   |
+16 |     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+   |                                                                                ---- ^^^^^^^^^^^^^^^^^
+   |                                                                                |
+   |                                                                                field in this variant
+   |
+   = note: `CompilerJobError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+16 -     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(CompilerFlowError),
+16 +     Heap(HeapError), Input(CompilerInputError), Publication(PublicationError), Flow(()),
+   |
+
+warning: method `compiler_job_status` is never used
+   --> src/anka64/os/compiler_retry/jobs.rs:102:19
+    |
+ 43 | impl Kernel {
+    | ----------- method in this implementation
+...
+102 |     pub(crate) fn compiler_job_status(&self,h:&CompilerJobHandle)->Result<CompilerJobProgress,CompilerJobError> {
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: field `storage_profile` is never read
+  --> src/anka64/os/compiler_retry/service.rs:40:5
+   |
+36 | pub(crate) struct RebuildService {
+   |                   -------------- field in this struct
+...
+40 |     storage_profile:CompilerStorageProfile,
+   |     ^^^^^^^^^^^^^^^
+
+warning: associated items `new_with_prepared_producer`, `new_with_registry`, `new_with_resources`, `run_with_directories`, and `run_with_socket` are never used
+   --> src/anka64/os/compiler_retry/service.rs:74:19
+    |
+ 47 | impl RebuildService {
+    | ------------------- associated items in this implementation
+...
+ 74 |     pub(crate) fn new_with_prepared_producer(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 80 |     pub(crate) fn new_with_registry(lineage: &cc2_fixed_point::Cc2FixedPointWitness,
+    |                   ^^^^^^^^^^^^^^^^^
+...
+ 84 |     pub(crate) fn new_with_resources(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
+    |                   ^^^^^^^^^^^^^^^^^^
+...
+240 |     pub(crate) fn run_with_directories(&mut self,epoch:u64,execution:&DeveloperExecutionAuthority,
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+254 |     pub(crate) fn run_with_socket(&mut self,epoch:u64,execution:&DeveloperExecutionAuthority,
+    |                   ^^^^^^^^^^^^^^^
+
+warning: field `1` is never read
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:131:26
+    |
+131 |     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+    |     --------             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+131 -     Download(ReadRequest,&'a crate::anka64::dev_runner::DeveloperInputAuthority,DownloadLane),
+131 +     Download(ReadRequest,(),DownloadLane),
+    |
+
+warning: variants `Select` and `Artifact` are never constructed
+   --> src/anka64/os/compiler_retry/service/frame_port/tcp/outbound.rs:129:5
+    |
+128 | pub(crate) enum StorageRequest<'a> {
+    |                 -------------- variants in this enum
+129 |     Select(Envelope),
+    |     ^^^^^^
+130 |     Artifact(&'a[u8],&'a crate::anka64::dev_runner::DeveloperInputAuthority),
+    |     ^^^^^^^^
+    |
+    = note: `StorageRequest` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: associated functions `application` and `single_job` are never used
+  --> src/anka64/os/compiler_retry/registry_config.rs:21:19
+   |
+12 | impl CompilerRegistryConfig {
+   | --------------------------- associated functions in this implementation
+...
+21 |     pub(crate) fn application() -> Self {
+   |                   ^^^^^^^^^^^
+...
+27 |     pub(crate) fn single_job(global_bytes: u64) -> Result<Self, String> {
+   |                   ^^^^^^^^^^
+
+warning: method `with_global` is never used
+  --> src/anka64/os/compiler_retry/storage_profile.rs:29:19
+   |
+16 | impl CompilerStorageProfile {
+   | --------------------------- method in this implementation
+...
+29 |     pub(crate) fn with_global(self,global:u64)->Result<Self,String> {
+   |                   ^^^^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:22
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                ----- ^^^^^^^^^^^^^^^^^^
+   |                |
+   |                field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(()), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:48
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                                           ---- ^^^^^^^^^
+   |                                           |
+   |                                           field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(CompilerInputError), Heap(()), Preprocess(AnkaPreprocessError),
+   |
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:10:71
+   |
+10 |     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+   |                                                            ---------- ^^^^^^^^^^^^^^^^^^^
+   |                                                            |
+   |                                                            field in this variant
+   |
+   = note: `CompilerPreprocessError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+10 -     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(AnkaPreprocessError),
+10 +     Authority, Input(CompilerInputError), Heap(HeapError), Preprocess(()),
+   |
+
+warning: fields `attempts`, `dispatched_budget`, and `output_capacity` are never read
+  --> src/anka64/os/compiler_retry/preprocess.rs:14:16
+   |
+12 | pub(crate) struct AdmittedPreprocessedSource {
+   |                   -------------------------- fields in this struct
+13 |     pub(crate) input:CompilerInputHandle,
+14 |     pub(crate) attempts:u32,
+   |                ^^^^^^^^
+15 |     pub(crate) dispatched_budget:u64,
+   |                ^^^^^^^^^^^^^^^^^
+16 |     pub(crate) output_capacity:u64,
+   |                ^^^^^^^^^^^^^^^
+
+warning: field `0` is never read
+  --> src/anka64/os/compiler_retry/admission.rs:12:95
+   |
+12 | pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+   |                                                                                          ---- ^^^^^^^^^
+   |                                                                                          |
+   |                                                                                          field in this variant
+   |
+   = note: `CompilerAdmissionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+12 - pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(HeapError)}
+12 + pub(crate) enum CompilerAdmissionError {Authority,Configured,Geometry,Storage,Busy,Stale,Heap(())}
+   |
+
+warning: method `configure_compiler_admission` is never used
+  --> src/anka64/os/compiler_retry/admission.rs:24:19
+   |
+20 | impl Kernel {
+   | ----------- method in this implementation
+...
+24 |     pub(crate) fn configure_compiler_admission(&mut self,image:&AnkaldLinkedImage,
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variants `WorkTickets` and `BackendRequests` are never constructed
+  --> src/anka64/scoped_pointers/heap.rs:68:5
+   |
+59 | pub(crate) enum Resource {
+   |                 -------- variants in this enum
+...
+68 |     WorkTickets,
+   |     ^^^^^^^^^^^
+69 |     BackendRequests,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `Resource` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variant `WorkState` is never constructed
+  --> src/anka64/scoped_pointers/heap.rs:93:5
+   |
+75 | pub(crate) enum HeapError {
+   |                 --------- variant in this enum
+...
+93 |     WorkState,
+   |     ^^^^^^^^^
+   |
+   = note: `HeapError` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `account_reserved_bytes` and `close_heap` are never used
+   --> src/anka64/scoped_pointers/heap.rs:279:19
+    |
+196 | impl ScopedPointers {
+    | ------------------- methods in this implementation
+...
+279 |     pub(crate) fn account_reserved_bytes(&self, token: OwnerAccount) -> Result<u64, HeapError> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+505 |     pub(crate) fn close_heap(
+    |                   ^^^^^^^^^^
+
+warning: variant `Revoking` is never constructed
+  --> src/anka64/scoped_pointers/heap/workers.rs:47:5
+   |
+42 | pub(super) enum JobLease {
+   |                 -------- variant in this enum
+...
+47 |     Revoking { epoch: u64, worker: CleanupWorker },
+   |     ^^^^^^^^
+   |
+   = note: `JobLease` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `lease` and `version` are never used
+  --> src/anka64/scoped_pointers/heap/workers/cleanup.rs:20:19
+   |
+19 | impl HeapCleanupStatus {
+   | ---------------------- methods in this implementation
+20 |     pub(crate) fn lease(self) -> CleanupLease {
+   |                   ^^^^^
+...
+33 |     pub(crate) fn version(self) -> u64 {
+   |                   ^^^^^^^
+
+warning: fields `closure`, `cleanup`, `prior`, `next_lease`, `next_version`, and `revision` are never read
+  --> src/anka64/scoped_pointers/heap/workers/recovery.rs:9:5
+   |
+ 8 | pub(crate) struct HeapWorkerRecoveryPlan {
+   |                   ---------------------- fields in this struct
+ 9 |     closure: HeapClosurePlan,
+   |     ^^^^^^^
+10 |     cleanup: usize,
+   |     ^^^^^^^
+11 |     prior: CleanupRecord,
+   |     ^^^^^
+12 |     next_lease: JobLease,
+   |     ^^^^^^^^^^
+13 |     next_version: u64,
+   |     ^^^^^^^^^^^^
+14 |     revision: u64,
+   |     ^^^^^^^^
+   |
+   = note: `HeapWorkerRecoveryPlan` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: method `closure` is never used
+  --> src/anka64/scoped_pointers/heap/workers/recovery.rs:18:19
+   |
+17 | impl HeapWorkerRecoveryPlan {
+   | --------------------------- method in this implementation
+18 |     pub(crate) fn closure(&self) -> &HeapClosurePlan {
+   |                   ^^^^^^^
+
+warning: methods `prepare_worker_transition`, `prepare_heap_worker_revoke`, `prepare_heap_worker_recovery`, and `commit_heap_worker_recovery` are never used
+   --> src/anka64/scoped_pointers/heap/workers/recovery.rs:24:8
+    |
+ 23 | impl ScopedPointers {
+    | ------------------- methods in this implementation
+ 24 |     fn prepare_worker_transition(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 90 |     pub(crate) fn prepare_heap_worker_revoke(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+ 98 |     pub(crate) fn prepare_heap_worker_recovery(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+108 |     pub(crate) fn commit_heap_worker_recovery(&mut self, plan: HeapWorkerRecoveryPlan) {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `0` is never read
+ --> src/anka64/scoped_pointers/heap/work.rs:6:36
+  |
+6 | pub(crate) struct HeapWorkRevision(u64);
+  |                   ---------------- ^^^
+  |                   |
+  |                   field in this struct
+  |
+  = help: consider removing this field
+  = note: `HeapWorkRevision` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+  --> src/anka64/scoped_pointers/heap/work.rs:10:43
+   |
+10 | pub(crate) struct HeapWorkCleanupRevision(u64);
+   |                   ----------------------- ^^^
+   |                   |
+   |                   field in this struct
+   |
+   = help: consider removing this field
+
+warning: methods `prepare_heap_work_cleanup_revision`, `commit_heap_work_cleanup_revision`, `prepare_heap_work_revision`, and `commit_heap_work_revision` are never used
+  --> src/anka64/scoped_pointers/heap/work.rs:13:19
+   |
+12 | impl ScopedPointers {
+   | ------------------- methods in this implementation
+13 |     pub(crate) fn prepare_heap_work_cleanup_revision(&self) -> HeapWorkCleanupRevision {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+17 |     pub(crate) fn commit_heap_work_cleanup_revision(&mut self, plan: HeapWorkCleanupRevision) {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+42 |     pub(crate) fn prepare_heap_work_revision(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+54 |     pub(crate) fn commit_heap_work_revision(&mut self, plan: HeapWorkRevision) {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `static_shape` is never used
+   --> src/anka64/compiler_adapter/interfaces.rs:290:19
+    |
+103 | impl<'a> TypeEvidence<'a> {
+    | ------------------------- method in this implementation
+...
+290 |     pub(crate) fn static_shape(&self, index:usize, work:&mut TypeWork)
+    |                   ^^^^^^^^^^^^
+
+warning: associated function `build` is never used
+  --> src/anka64/compiler_adapter/producer/prepared.rs:46:19
+   |
+45 | impl<'lineage> PreparedProducer<'lineage> {
+   | ----------------------------------------- associated function in this implementation
+46 |     pub(crate) fn build(lineage: &'lineage cc2_fixed_point::Cc2FixedPointWitness,
+   |                   ^^^^^
+
+warning: type alias `Context` is never used
+  --> src/anka64/authority_persistence.rs:27:17
+   |
+27 | pub(crate) type Context = TypedContext<u64>;
+   |                 ^^^^^^^
+
+warning: type alias `Access` is never used
+  --> src/anka64/authority_persistence.rs:28:17
+   |
+28 | pub(crate) type Access = TypedAccess<u64>;
+   |                 ^^^^^^
+
+warning: type alias `State` is never used
+  --> src/anka64/authority_persistence.rs:30:17
+   |
+30 | pub(crate) type State = TypedState<u64>;
+   |                 ^^^^^
+
+warning: type alias `Enrollment` is never used
+  --> src/anka64/authority_persistence.rs:31:17
+   |
+31 | pub(crate) type Enrollment = TypedEnrollment<u64>;
+   |                 ^^^^^^^^^^
+
+warning: methods `outcome` and `sequence` are never used
+  --> src/anka64/authority_persistence.rs:66:8
+   |
+65 | impl<I: Identity> TypedState<I> {
+   | ------------------------------- methods in this implementation
+66 |     fn outcome(&self) -> TypedOutcome<I> { TypedOutcome { revision:self.revision,value:self.value,boot:self.boot...
+   |        ^^^^^^^
+67 |     fn sequence(&self) -> u64 { self.last.map_or(0, |r| r.sequence) }
+   |        ^^^^^^^^
+
+warning: method `commit` is never used
+  --> src/anka64/authority_persistence.rs:81:8
+   |
+79 | pub(crate) trait DurableRecord<I: Identity = u64> {
+   |                  ------------- method in this trait
+80 |     fn load(&mut self, anchor:I, installation:I) -> Result<TypedState<I>,Error>;
+81 |     fn commit(&mut self, anchor:I, installation:I, before:&TypedState<I>, after:&TypedState<I>) -> Result<(),Err...
+   |        ^^^^^^
+
+warning: enum `Decision` is never used
+  --> src/anka64/authority_persistence.rs:95:6
+   |
+95 | enum Decision<I: Identity> { Replay(TypedOutcome<I>), Commit(TypedState<I>) }
+   |      ^^^^^^^^
+
+warning: function `prepare` is never used
+  --> src/anka64/authority_persistence.rs:96:4
+   |
+96 | fn prepare<I: Identity>(c:TypedContext<I>,s:&TypedState<I>,r:TypedRequest<I>,a:TypedAccess<I>,capacity:bool) -> ...
+   |    ^^^^^^^
+
+warning: function `transact` is never used
+   --> src/anka64/authority_persistence.rs:118:15
+    |
+118 | pub(crate) fn transact<I: Identity,B:DurableRecord<I>>(b:&mut B,c:TypedContext<I>,r:TypedRequest<I>,a:TypedAcce...
+    |               ^^^^^^^^
+
+warning: function `reserve_restart_boot` is never used
+   --> src/anka64/authority_persistence.rs:144:15
+    |
+144 | pub(crate) fn reserve_restart_boot<I: Identity,B:DurableRecord<I>>(b:&mut B,c:TypedContext<I>,r:TypedRequest<I>...
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `accepts_saved_context` is never used
+   --> src/anka64/authority_persistence.rs:172:19
+    |
+157 | impl BootLatch {
+    | -------------- method in this implementation
+...
+172 |     pub(crate) fn accepts_saved_context(&self,boot:u64)->bool {
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAGIC` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:11:7
+   |
+11 | const MAGIC:&[u8;8]=b"ANKAPS1\0";
+   |       ^^^^^
+
+warning: constant `WORDS` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:12:7
+   |
+12 | const WORDS:usize=17;
+   |       ^^^^^
+
+warning: constant `RECORD_BYTES` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:13:7
+   |
+13 | const RECORD_BYTES:usize=8+WORDS*8+8; // 152: magic, canonical words, CRC64-ECMA.
+   |       ^^^^^^^^^^^^
+
+warning: constant `HEAD` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:14:7
+   |
+14 | const HEAD:&str="record";
+   |       ^^^^
+
+warning: constant `PENDING` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:15:7
+   |
+15 | const PENDING:&str="pending";
+   |       ^^^^^^^
+
+warning: constant `LOCK` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:16:7
+   |
+16 | const LOCK:&str="writer.lock";
+   |       ^^^^
+
+warning: function `valid_state` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:59:4
+   |
+59 | fn valid_state(anchor:u64,installation:u64,s:&State)->bool {
+   |    ^^^^^^^^^^^
+
+warning: function `encode` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:70:4
+   |
+70 | fn encode(anchor:u64,installation:u64,s:&State)->Result<[u8;RECORD_BYTES],Error> {
+   |    ^^^^^^
+
+warning: function `decode` is never used
+  --> src/anka64/authority_persistence/file_backend.rs:83:4
+   |
+83 | fn decode(bytes:&[u8],anchor:u64,installation:u64)->Result<State,Error> {
+   |    ^^^^^^
+
+warning: function `valid_successor` is never used
+   --> src/anka64/authority_persistence/file_backend.rs:101:4
+    |
+101 | fn valid_successor(before:&State,after:&State)->bool {
+    |    ^^^^^^^^^^^^^^^
+
+warning: struct `FileRecord` is never constructed
+   --> src/anka64/authority_persistence/file_backend.rs:116:19
+    |
+116 | pub(crate) struct FileRecord {
+    |                   ^^^^^^^^^^
+
+warning: associated items `create`, `open`, `bound`, `read_head`, and `remove_pending` are never used
+   --> src/anka64/authority_persistence/file_backend.rs:125:19
+    |
+122 | impl FileRecord {
+    | --------------- associated items in this implementation
+...
+125 |     pub(crate) fn create(path:&Path,anchor:u64,installation:u64,initial:&State)->Result<Self,Error> {
+    |                   ^^^^^^
+...
+143 |     pub(crate) fn open(path:&Path,anchor:u64,installation:u64)->Result<Self,Error> {
+    |                   ^^^^
+...
+156 |     fn bound(&self,anchor:u64,installation:u64)->Result<(),Error> {
+    |        ^^^^^
+...
+161 |     fn read_head(&self)->Result<State,Error> {
+    |        ^^^^^^^^^
+...
+167 |     fn remove_pending(&self)->Result<(),Error> {
+    |        ^^^^^^^^^^^^^^
+
+warning: associated function `decode` is never used
+  --> src/anka64/authority_persistence/protocol/codec.rs:52:19
+   |
+51 | impl Envelope {
+   | ------------- associated function in this implementation
+52 |     pub(crate) fn decode(bytes:&[u8],ended:bool)->Result<Self,WireError>{
+   |                   ^^^^^^
+
+warning: method `encode` is never used
+  --> src/anka64/authority_persistence/protocol/codec.rs:73:19
+   |
+64 | impl Reply {
+   | ---------- method in this implementation
+...
+73 |     pub(crate) fn encode(self)->[u8;REPLY_BYTES]{
+   |                   ^^^^^^
+
+warning: trait `Verifier` is never used
+ --> src/anka64/authority_persistence/protocol/dispatch.rs:6:18
+  |
+6 | pub(crate) trait Verifier {
+  |                  ^^^^^^^^
+
+warning: struct `DenyAll` is never constructed
+  --> src/anka64/authority_persistence/protocol/dispatch.rs:10:19
+   |
+10 | pub(crate) struct DenyAll;
+   |                   ^^^^^^^
+
+warning: struct `DispatchBudget` is never constructed
+  --> src/anka64/authority_persistence/protocol/dispatch.rs:17:19
+   |
+17 | pub(crate) struct DispatchBudget {
+   |                   ^^^^^^^^^^^^^^
+
+warning: method `admissible` is never used
+  --> src/anka64/authority_persistence/protocol/dispatch.rs:22:19
+   |
+21 | impl DispatchBudget {
+   | ------------------- method in this implementation
+22 |     pub(crate) fn admissible(self)->bool {
+   |                   ^^^^^^^^^^
+
+warning: function `checked` is never used
+  --> src/anka64/authority_persistence/protocol/dispatch.rs:28:15
+   |
+28 | pub(super) fn checked<V:Verifier>(v:&mut V,peer:&V::Peer,r:Request)->Option<(Context,Access)> {
+   |               ^^^^^^^
+
+warning: function `status` is never used
+  --> src/anka64/authority_persistence/protocol/dispatch.rs:32:15
+   |
+32 | pub(super) fn status(e:Error)->Status {match e {
+   |               ^^^^^^
+
+warning: function `dispatch` is never used
+  --> src/anka64/authority_persistence/protocol/dispatch.rs:43:15
+   |
+43 | pub(crate) fn dispatch<B:DurableRecord,V:Verifier>(backend:&mut B,verifier:&mut V,peer:&V::Peer,
+   |               ^^^^^^^^
+
+warning: constant `CHARGE` is never used
+ --> src/anka64/authority_persistence/protocol/transport.rs:9:7
+  |
+9 | const CHARGE:u64=384; // Logical protocol charge, not allocator/socket RSS.
+  |       ^^^^^^
+
+warning: static `SERVICES` is never used
+  --> src/anka64/authority_persistence/protocol/transport.rs:10:8
+   |
+10 | static SERVICES:AtomicU64=AtomicU64::new(1);
+   |        ^^^^^^^^
+
+warning: struct `Reservation` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport.rs:13:8
+   |
+13 | struct Reservation<'a>{live:&'a mut usize,bytes:&'a mut u64,installed:bool}
+   |        ^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/anka64/authority_persistence/protocol/transport.rs:14:29
+   |
+14 | impl<'a> Reservation<'a>{fn new(live:&'a mut usize,bytes:&'a mut u64)->Self{
+   | ------------------------    ^^^
+   | |
+   | associated function in this implementation
+
+warning: struct `Config` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport.rs:19:19
+   |
+19 | pub(crate) struct Config {pub slots:usize,pub byte_limit:u64,pub work:u64,pub timeout:Duration}
+   |                   ^^^^^^
+
+warning: method `valid` is never used
+  --> src/anka64/authority_persistence/protocol/transport.rs:22:8
+   |
+21 | impl Config {
+   | ----------- method in this implementation
+22 |     fn valid(self)->bool{(1..=64).contains(&self.slots) && self.byte_limit>=CHARGE &&
+   |        ^^^^^
+
+warning: struct `Ticket` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport.rs:26:19
+   |
+26 | pub(crate) struct Ticket {service:u64,sequence:u64}
+   |                   ^^^^^^
+
+warning: struct `Poll` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport.rs:28:19
+   |
+28 | pub(crate) struct Poll {pub accepted:Option<Ticket>,pub closed:usize,pub live:usize}
+   |                   ^^^^
+
+warning: struct `Connection` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport.rs:29:8
+   |
+29 | struct Connection<S,P> {
+   |        ^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/anka64/authority_persistence/protocol/transport.rs:35:8
+   |
+34 | impl<S,P> Connection<S,P> {
+   | ------------------------- associated function in this implementation
+35 |     fn new(stream:S,peer:P,id:u64,deadline:Instant,work:u64)->Self{
+   |        ^^^
+
+warning: function `transient` is never used
+  --> src/anka64/authority_persistence/protocol/transport.rs:39:4
+   |
+39 | fn transient(e:&io::Error)->bool{matches!(e.kind(),io::ErrorKind::WouldBlock|io::ErrorKind::Interrupted)}
+   |    ^^^^^^^^^
+
+warning: function `step` is never used
+  --> src/anka64/authority_persistence/protocol/transport.rs:42:4
+   |
+42 | fn step<S:Read+Write,B:DurableRecord,V:Verifier>(c:&mut Connection<S,V::Peer>,
+   |    ^^^^
+
+warning: struct `Server` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport.rs:77:19
+   |
+77 | pub(crate) struct Server<B:DurableRecord,V:Verifier> {
+   |                   ^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/protocol/transport.rs:83:19
+    |
+ 82 | impl<B:DurableRecord,V:Verifier> Server<B,V> {
+    | -------------------------------------------- associated items in this implementation
+ 83 |     pub(crate) fn bind(address:SocketAddr,config:Config,backend:B,verifier:V)->io::Result<Self>{
+    |                   ^^^^
+...
+ 91 |     pub(crate) fn address(&self)->io::Result<SocketAddr>{self.listener.as_ref().ok_or_else(||io::Error::other("...
+    |                   ^^^^^^^
+ 92 |     pub(crate) fn usage(&self)->(usize,u64){(self.live,self.bytes)}
+    |                   ^^^^^
+ 93 |     fn remove(&mut self,i:usize)->bool{
+    |        ^^^^^^
+...
+ 96 |     pub(crate) fn cancel(&mut self,ticket:Ticket)->bool{
+    |                   ^^^^^^
+...
+100 |     pub(crate) fn shutdown(&mut self){self.listener.take();for i in 0..self.connections.len(){self.remove(i);}}
+    |                   ^^^^^^^^
+...
+104 |     pub(crate) fn poll<F:FnMut(SocketAddr)->Option<V::Peer>>(&mut self,bind_peer:&mut F,capacity:bool)->io::Res...
+    |                   ^^^^
+
+warning: static `CHANNELS` is never used
+ --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:8:8
+  |
+8 | static CHANNELS: AtomicU64 = AtomicU64::new(1);
+  |        ^^^^^^^^
+
+warning: constant `WRITE_QUANTUM` is never used
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:10:7
+   |
+10 | const WRITE_QUANTUM: usize = 64;
+   |       ^^^^^^^^^^^^^
+
+warning: struct `Channel` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:12:8
+   |
+12 | struct Channel {
+   |        ^^^^^^^
+
+warning: enum `Phase` is never used
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:26:6
+   |
+26 | enum Phase { Reading, Ready, Sending(PendingReply) }
+   |      ^^^^^
+
+warning: struct `Slot` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:27:8
+   |
+27 | struct Slot<P: CallerProvider> {
+   |        ^^^^
+
+warning: method `tick` is never used
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:46:8
+   |
+45 | impl<P: CallerProvider> Slot<P> {
+   | ------------------------------- method in this implementation
+46 |     fn tick<B: DurableRecord>(&mut self, backend: &mut B, admission: DispatchBudget, capacity: bool) -> bool {
+   |        ^^^^
+
+warning: struct `GuardedServer` is never constructed
+  --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:78:19
+   |
+78 | pub(crate) struct GuardedServer<B: DurableRecord, P: CallerProvider> {
+   |                   ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/protocol/transport/guarded_server.rs:89:19
+    |
+ 88 | impl<B: DurableRecord, P: CallerProvider> GuardedServer<B,P> {
+    | ------------------------------------------------------------ associated items in this implementation
+ 89 |     pub(crate) fn bind(address: SocketAddr, config: Config, backend: B, registry: Registry<P>) -> io::Result<Se...
+    |                   ^^^^
+...
+100 |     pub(crate) fn address(&self) -> io::Result<SocketAddr> {
+    |                   ^^^^^^^
+...
+103 |     pub(crate) fn usage(&self) -> (usize,u64) { (self.live,self.bytes) }
+    |                   ^^^^^
+...
+126 |     pub(crate) fn update(&self, c: Context) -> Result<u64,RegistryError> { self.registry.update(c) }
+    |                   ^^^^^^
+127 |     pub(crate) fn cancel(&mut self, ticket: Ticket) -> bool {
+    |                   ^^^^^^
+...
+136 |     pub(crate) fn shutdown(&mut self) {
+    |                   ^^^^^^^^
+...
+144 |     pub(crate) fn poll<F>(&mut self, binder: &mut F, capacity: bool) -> io::Result<Poll>
+    |                   ^^^^
+
+warning: struct `DenyServer` is never constructed
+  --> src/anka64/authority_persistence/protocol/client.rs:33:19
+   |
+33 | pub(crate) struct DenyServer;
+   |                   ^^^^^^^^^^
+
+warning: trait `Channel` is never used
+  --> src/anka64/authority_persistence/protocol/client.rs:37:18
+   |
+37 | pub(crate) trait Channel:Read+Write {
+   |                  ^^^^^^^
+
+warning: struct `Config` is never constructed
+  --> src/anka64/authority_persistence/protocol/client.rs:46:19
+   |
+46 | pub(crate) struct Config {pub work:u64,pub timeout:Duration}
+   |                   ^^^^^^
+
+warning: method `valid` is never used
+  --> src/anka64/authority_persistence/protocol/client.rs:48:16
+   |
+48 | impl Config{fn valid(self)->bool{(1..=512).contains(&self.work) && !self.timeout.is_zero() && self.timeout<=Dura...
+   | -----------    ^^^^^
+   | |
+   | method in this implementation
+
+warning: enum `Phase` is never used
+  --> src/anka64/authority_persistence/protocol/client.rs:50:6
+   |
+50 | enum Phase{Send,HalfClose,Receive,Terminal(ClientResult)}
+   |      ^^^^^
+
+warning: function `invalid` is never used
+  --> src/anka64/authority_persistence/protocol/client.rs:51:4
+   |
+51 | fn invalid()->io::Error{io::Error::new(io::ErrorKind::InvalidInput,"invalid client lifecycle/configuration")}
+   |    ^^^^^^^
+
+warning: function `transient` is never used
+  --> src/anka64/authority_persistence/protocol/client.rs:52:4
+   |
+52 | fn transient(e:&io::Error)->bool{matches!(e.kind(),io::ErrorKind::WouldBlock|io::ErrorKind::Interrupted)}
+   |    ^^^^^^^^^
+
+warning: function `bind` is never used
+  --> src/anka64/authority_persistence/protocol/client.rs:58:4
+   |
+58 | fn bind<S:Channel>(stream:&mut S)->io::Result<Binding>{
+   |    ^^^^
+
+warning: struct `Client` is never constructed
+  --> src/anka64/authority_persistence/protocol/client.rs:67:19
+   |
+67 | pub(crate) struct Client<S:Channel,V:ServerVerifier>{
+   |                   ^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/protocol/client.rs:73:19
+    |
+ 72 | impl<S:Channel,V:ServerVerifier> Client<S,V>{
+    | -------------------------------------------- associated items in this implementation
+ 73 |     pub(crate) fn start(stream:S,envelope:Envelope,config:Config,verifier:V)->io::Result<Self>{
+    |                   ^^^^^
+...
+ 77 |     fn start_until(mut stream:S,envelope:Envelope,work:u64,deadline:Instant,verifier:V)->io::Result<Self>{
+    |        ^^^^^^^^^^^
+...
+ 84 |     pub(crate) fn binding(&self)->Binding{self.binding}
+    |                   ^^^^^^^
+ 85 |     pub(crate) fn result(&self)->Option<ClientResult>{match self.phase{Phase::Terminal(r)=>Some(r),_=>None}}
+    |                   ^^^^^^
+ 86 |     fn finish(&mut self,r:ClientResult)->Option<ClientResult>{self.stream.take();self.phase=Phase::Terminal(r);...
+    |        ^^^^^^
+ 87 |     pub(crate) fn cancel(&mut self)->ClientResult{
+    |                   ^^^^^^
+...
+ 93 |     pub(crate) fn retry(&mut self,mut stream:S,correlation:u64)->io::Result<()>{
+    |                   ^^^^^
+...
+105 |     pub(crate) fn poll(&mut self)->Option<ClientResult>{
+    |                   ^^^^
+
+warning: associated function `connect` is never used
+   --> src/anka64/authority_persistence/protocol/client.rs:143:19
+    |
+140 | impl<V:ServerVerifier> Client<TcpStream,V>{
+    | ------------------------------------------ associated function in this implementation
+...
+143 |     pub(crate) fn connect(address:SocketAddr,envelope:Envelope,config:Config,verifier:V)->io::Result<Self>{
+    |                   ^^^^^^^
+
+warning: enum `DispatchError` is never used
+ --> src/anka64/authority_persistence/protocol/guarded.rs:8:17
+  |
+8 | pub(crate) enum DispatchError { Wire(WireError), Registry(RegistryError), Budget }
+  |                 ^^^^^^^^^^^^^
+
+warning: enum `DeliveryError` is never used
+  --> src/anka64/authority_persistence/protocol/guarded.rs:10:17
+   |
+10 | pub(crate) enum DeliveryError { Registry(RegistryError), Unbound, Closed, Io(io::Error) }
+   |                 ^^^^^^^^^^^^^
+
+warning: trait `ReplySink` is never used
+  --> src/anka64/authority_persistence/protocol/guarded.rs:13:18
+   |
+13 | pub(crate) trait ReplySink:Write { fn peer(&self)->Option<Handle> {None} }
+   |                  ^^^^^^^^^
+
+warning: struct `PendingReply` is never constructed
+  --> src/anka64/authority_persistence/protocol/guarded.rs:17:19
+   |
+17 | pub(crate) struct PendingReply { peer:Handle, envelope:Envelope, bytes:[u8;REPLY_BYTES], sent:usize, closed:bool }
+   |                   ^^^^^^^^^^^^
+
+warning: methods `complete`, `cancel`, and `write_once` are never used
+  --> src/anka64/authority_persistence/protocol/guarded.rs:21:19
+   |
+18 | impl PendingReply {
+   | ----------------- methods in this implementation
+...
+21 |     pub(crate) fn complete(&self)->bool {self.sent==REPLY_BYTES}
+   |                   ^^^^^^^^
+22 |     pub(crate) fn cancel(&mut self) {self.bytes.fill(0);self.closed=true;}
+   |                   ^^^^^^
+...
+25 |     pub(crate) fn write_once<P:CallerProvider,W:ReplySink>(&mut self,registry:&Registry<P>,budget:&mut UseBudget...
+   |                   ^^^^^^^^^^
+
+warning: function `dispatch` is never used
+  --> src/anka64/authority_persistence/protocol/guarded.rs:47:15
+   |
+47 | pub(crate) fn dispatch<B:DurableRecord,P:CallerProvider>(backend:&mut B,registry:&Registry<P>,peer:Handle,
+   |               ^^^^^^^^
+
+warning: enum `Kind` is never used
+  --> src/anka64/authority_persistence/evidence.rs:14:17
+   |
+14 | pub(crate) enum Kind { Person, Installation, Workload }
+   |                 ^^^^
+
+warning: enum `Role` is never used
+  --> src/anka64/authority_persistence/evidence.rs:16:17
+   |
+16 | pub(crate) enum Role { Caller, StorageServer }
+   |                 ^^^^
+
+warning: struct `Identity` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:19:19
+   |
+19 | pub(crate) struct Identity {
+   |                   ^^^^^^^^
+
+warning: struct `Permit` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:25:19
+   |
+25 | pub(crate) struct Permit {
+   |                   ^^^^^^
+
+warning: struct `Scope` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:33:19
+   |
+33 | pub(crate) struct Scope {
+   |                   ^^^^^
+
+warning: struct `BindingProof` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:39:19
+   |
+39 | pub(crate) struct BindingProof { pub scope: Scope, pub validated: Verdict }
+   |                   ^^^^^^^^^^^^
+
+warning: struct `Observation` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:41:19
+   |
+41 | pub(crate) struct Observation { pub scope: Scope, pub live: bool, pub channel: Verdict }
+   |                   ^^^^^^^^^^^
+
+warning: struct `Snapshot` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:43:19
+   |
+43 | pub(crate) struct Snapshot {
+   |                   ^^^^^^^^
+
+warning: function `window` is never used
+  --> src/anka64/authority_persistence/evidence.rs:47:4
+   |
+47 | fn window(now: u64, first: u64, until: u64) -> bool { first <= now && now < until }
+   |    ^^^^^^
+
+warning: function `shape` is never used
+  --> src/anka64/authority_persistence/evidence.rs:48:4
+   |
+48 | fn shape(r: Request) -> bool {
+   |    ^^^^^
+
+warning: function `admitted` is never used
+  --> src/anka64/authority_persistence/evidence.rs:52:4
+   |
+52 | fn admitted(s: Snapshot) -> bool {
+   |    ^^^^^^^^
+
+warning: function `namespace` is never used
+  --> src/anka64/authority_persistence/evidence.rs:68:4
+   |
+68 | fn namespace(s: Snapshot, r: Request) -> bool {
+   |    ^^^^^^^^^
+
+warning: function `caller` is never used
+  --> src/anka64/authority_persistence/evidence.rs:72:4
+   |
+72 | fn caller(s: Snapshot, r: Request) -> Option<Access> {
+   |    ^^^^^^
+
+warning: function `server` is never used
+  --> src/anka64/authority_persistence/evidence.rs:80:4
+   |
+80 | fn server(s: Snapshot, expected: u64, r: Request) -> bool {
+   |    ^^^^^^
+
+warning: struct `Seal` is never constructed
+  --> src/anka64/authority_persistence/evidence.rs:87:8
+   |
+87 | struct Seal { context: Context, identity: Identity, permit: Permit, scope: Scope }
+   |        ^^^^
+
+warning: associated items `new` and `current` are never used
+  --> src/anka64/authority_persistence/evidence.rs:89:8
+   |
+88 | impl Seal {
+   | --------- associated items in this implementation
+89 |     fn new(s: Snapshot) -> Self { Self { context:s.context, identity:s.identity, permit:s.permit, scope:s.observ...
+   |        ^^^
+90 |     fn current(&self, s: Snapshot) -> bool {
+   |        ^^^^^^^
+
+warning: trait `CallerProvider` is never used
+   --> src/anka64/authority_persistence/evidence.rs:100:18
+    |
+100 | pub(crate) trait CallerProvider {
+    |                  ^^^^^^^^^^^^^^
+
+warning: struct `DenyCallerProvider` is never constructed
+   --> src/anka64/authority_persistence/evidence.rs:104:19
+    |
+104 | pub(crate) struct DenyCallerProvider;
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: struct `CallerAdmission` is never constructed
+   --> src/anka64/authority_persistence/evidence.rs:108:19
+    |
+108 | pub(crate) struct CallerAdmission<P> { peer: P, seal: Seal }
+    |                   ^^^^^^^^^^^^^^^
+
+warning: struct `CallerAdapter` is never constructed
+   --> src/anka64/authority_persistence/evidence.rs:109:19
+    |
+109 | pub(crate) struct CallerAdapter<P: CallerProvider> { provider: P }
+    |                   ^^^^^^^^^^^^^
+
+warning: associated items `new` and `admit` are never used
+   --> src/anka64/authority_persistence/evidence.rs:111:19
+    |
+110 | impl<P: CallerProvider> CallerAdapter<P> {
+    | ---------------------------------------- associated items in this implementation
+111 |     pub(crate) fn new(provider: P) -> Self { Self { provider } }
+    |                   ^^^
+112 |     pub(crate) fn admit(&mut self, peer: P::Peer, request: Request) -> Option<CallerAdmission<P::Peer>> {
+    |                   ^^^^^
+
+warning: trait `StorageProvider` is never used
+   --> src/anka64/authority_persistence/evidence.rs:129:18
+    |
+129 | pub(crate) trait StorageProvider {
+    |                  ^^^^^^^^^^^^^^^
+
+warning: struct `DenyStorageProvider` is never constructed
+   --> src/anka64/authority_persistence/evidence.rs:132:19
+    |
+132 | pub(crate) struct DenyStorageProvider;
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ServerAdmission` is never constructed
+   --> src/anka64/authority_persistence/evidence.rs:134:8
+    |
+134 | struct ServerAdmission { stream: StreamBinding, seal: Seal }
+    |        ^^^^^^^^^^^^^^^
+
+warning: struct `StorageAdapter` is never constructed
+   --> src/anka64/authority_persistence/evidence.rs:138:19
+    |
+138 | pub(crate) struct StorageAdapter<P: StorageProvider> {
+    |                   ^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src/anka64/authority_persistence/evidence.rs:142:19
+    |
+141 | impl<P: StorageProvider> StorageAdapter<P> {
+    | ------------------------------------------ associated function in this implementation
+142 |     pub(crate) fn new(provider: P, expected_server: u64) -> Self { Self { provider, expected_server, active:Non...
+    |                   ^^^
+
+warning: static `REGISTRIES` is never used
+ --> src/anka64/authority_persistence/evidence/registry.rs:6:8
+  |
+6 | static REGISTRIES: AtomicU64 = AtomicU64::new(1);
+  |        ^^^^^^^^^^
+
+warning: constant `MAX_SLOTS` is never used
+ --> src/anka64/authority_persistence/evidence/registry.rs:7:7
+  |
+7 | const MAX_SLOTS: usize = 64;
+  |       ^^^^^^^^^
+
+warning: enum `RegistryError` is never used
+  --> src/anka64/authority_persistence/evidence/registry.rs:10:17
+   |
+10 | pub(crate) enum RegistryError { Denied, Busy, Poisoned, Capacity, Exhausted, Configuration }
+   |                 ^^^^^^^^^^^^^
+
+warning: struct `Config` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:12:19
+   |
+12 | pub(crate) struct Config { pub context:Context, pub runtime:u64, pub serial:u64, pub slots:usize }
+   |                   ^^^^^^
+
+warning: struct `RestartEvidence` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:15:19
+   |
+15 | pub(crate) struct RestartEvidence { pub fenced:Verdict, pub fresh:Verdict, pub drained:bool }
+   |                   ^^^^^^^^^^^^^^^
+
+warning: struct `Handle` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:18:19
+   |
+18 | pub(crate) struct Handle {
+   |                   ^^^^^^
+
+warning: struct `UseBudget` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:23:19
+   |
+23 | pub(crate) struct UseBudget { remaining:u64, deadline:u64 }
+   |                   ^^^^^^^^^
+
+warning: associated items `new`, `remaining`, and `spend_poll` are never used
+  --> src/anka64/authority_persistence/evidence/registry.rs:25:19
+   |
+24 | impl UseBudget {
+   | -------------- associated items in this implementation
+25 |     pub(crate) fn new(work:u64, deadline:u64) -> Result<Self,RegistryError> {
+   |                   ^^^
+...
+29 |     pub(crate) fn remaining(&self)->u64 {self.remaining}
+   |                   ^^^^^^^^^
+30 |     // Used by the transport only for a poll that did not enter with_caller.
+31 |     pub(crate) fn spend_poll(&mut self) -> bool {
+   |                   ^^^^^^^^^^
+
+warning: struct `Entry` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:37:8
+   |
+37 | struct Entry<T> { peer:T, seal:Seal }
+   |        ^^^^^
+
+warning: struct `Slot` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:38:8
+   |
+38 | struct Slot<T> { generation:u64, entry:Option<Entry<T>> }
+   |        ^^^^
+
+warning: struct `State` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:39:8
+   |
+39 | struct State<P:CallerProvider> {
+   |        ^^^^^
+
+warning: struct `Registry` is never constructed
+  --> src/anka64/authority_persistence/evidence/registry.rs:43:19
+   |
+43 | pub(crate) struct Registry<P:CallerProvider> { id:u64, state:Mutex<State<P>> }
+   |                   ^^^^^^^^
+
+warning: function `context_valid` is never used
+  --> src/anka64/authority_persistence/evidence/registry.rs:44:4
+   |
+44 | fn context_valid(c:Context)->bool {c.selected && c.anchor!=0 && c.installation!=0 && c.policy!=0 && c.challenge!=0}
+   |    ^^^^^^^^^^^^^
+
+warning: function `same_context` is never used
+  --> src/anka64/authority_persistence/evidence/registry.rs:45:4
+   |
+45 | fn same_context(a:Context,b:Context)->bool {
+   |    ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/evidence/registry.rs:49:19
+    |
+ 48 | impl<P:CallerProvider> Registry<P> {
+    | ---------------------------------- associated items in this implementation
+ 49 |     pub(crate) fn new(config:Config,provider:P)->Result<Self,RegistryError> {
+    |                   ^^^
+...
+ 57 |     fn lock(&self)->Result<MutexGuard<'_,State<P>>,RegistryError> {
+    |        ^^^^
+...
+ 64 |     fn snapshot_matches(s:&State<P>,v:Snapshot)->bool {
+    |        ^^^^^^^^^^^^^^^^
+...
+ 68 |     fn index(&self,s:&State<P>,h:Handle,current:bool)->Result<usize,RegistryError> {
+    |        ^^^^^
+...
+ 78 |     pub(crate) fn register(&self,peer:P::Peer,r:Request)->Result<Handle,RegistryError> {
+    |                   ^^^^^^^^
+...
+ 83 |     pub(crate) fn register_connection(&self,peer:P::Peer,r:Request,connection:u64)->Result<Handle,RegistryError> {
+    |                   ^^^^^^^^^^^^^^^^^^^
+...
+ 86 |     fn register_inner(&self,peer:P::Peer,r:Request,connection:Option<u64>)->Result<Handle,RegistryError> {
+    |        ^^^^^^^^^^^^^^
+...
+104 |     pub(crate) fn retire(&self,h:Handle)->Result<(),RegistryError> {
+    |                   ^^^^^^
+...
+109 |     pub(crate) fn update(&self,c:Context)->Result<u64,RegistryError> {
+    |                   ^^^^^^
+...
+118 |     pub(crate) fn restart(&self,c:Context,runtime:u64,e:RestartEvidence)->Result<u64,RegistryError> {
+    |                   ^^^^^^^
+...
+128 |     pub(crate) fn shutdown(&self)->Result<(),RegistryError> {
+    |                   ^^^^^^^^
+...
+131 |     pub(crate) fn acquire<'a>(&'a self,h:Handle,r:Request,budget:&'a mut UseBudget)->Result<UseGuard<'a,P>,Regi...
+    |                   ^^^^^^^
+
+warning: struct `UseGuard` is never constructed
+   --> src/anka64/authority_persistence/evidence/registry.rs:142:19
+    |
+142 | pub(crate) struct UseGuard<'a,P:CallerProvider> {
+    |                   ^^^^^^^^
+
+warning: methods `observe`, `with_caller`, `execute`, `disclose`, and `recognize_server` are never used
+   --> src/anka64/authority_persistence/evidence/registry.rs:146:8
+    |
+145 | impl<P:CallerProvider> UseGuard<'_,P> {
+    | ------------------------------------- methods in this implementation
+146 |     fn observe(&mut self)->Result<Snapshot,RegistryError> {
+    |        ^^^^^^^
+...
+159 |     fn with_caller<T>(&mut self,f:impl FnOnce(Context,Access)->T)->Result<T,RegistryError> {
+    |        ^^^^^^^^^^^
+...
+164 |     pub(crate) fn execute<B:super::super::DurableRecord>(&mut self,backend:&mut B,capacity:bool)
+    |                   ^^^^^^^
+...
+172 |     pub(crate) fn disclose<T>(&mut self,request:Request,write:impl FnOnce()->T)->Result<T,RegistryError> {
+    |                   ^^^^^^^^
+...
+176 |     pub(crate) fn recognize_server(&mut self,expected:u64)->Result<(),RegistryError> {
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `Transcript` is never constructed
+ --> src/anka64/authority_persistence/evidence/peer_binder.rs:7:19
+  |
+7 | pub(crate) struct Transcript {
+  |                   ^^^^^^^^^^
+
+warning: associated function `of` is never used
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:14:8
+   |
+13 | impl Transcript {
+   | --------------- associated function in this implementation
+14 |     fn of(scope: Scope) -> Self {
+   |        ^^
+
+warning: struct `KeyAssociation` is never constructed
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:22:19
+   |
+22 | pub(crate) struct KeyAssociation {
+   |                   ^^^^^^^^^^^^^^
+
+warning: struct `Signer` is never constructed
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:31:19
+   |
+31 | pub(crate) struct Signer {
+   |                   ^^^^^^
+
+warning: struct `CurrentEvidence` is never constructed
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:40:19
+   |
+40 | pub(crate) struct CurrentEvidence {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: trait `EvidenceSource` is never used
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:52:18
+   |
+52 | pub(crate) trait EvidenceSource {
+   |                  ^^^^^^^^^^^^^^
+
+warning: struct `BoundPeer` is never constructed
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:57:19
+   |
+57 | pub(crate) struct BoundPeer(Transcript);
+   |                   ^^^^^^^^^
+
+warning: struct `PeerBinder` is never constructed
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:59:19
+   |
+59 | pub(crate) struct PeerBinder<S>(S);
+   |                   ^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:61:19
+   |
+60 | impl<S> PeerBinder<S> {
+   | --------------------- associated function in this implementation
+61 |     pub(crate) fn new(source: S) -> Self { Self(source) }
+   |                   ^^^
+
+warning: method `poll_verified` is never used
+  --> src/anka64/authority_persistence/evidence/peer_binder.rs:88:19
+   |
+85 | impl<B: DurableRecord, S: EvidenceSource> GuardedServer<B, PeerBinder<S>> {
+   | ------------------------------------------------------------------------- method in this implementation
+...
+88 |     pub(crate) fn poll_verified<F>(&mut self, resolve: &mut F, capacity: bool) -> std::io::Result<Poll>
+   |                   ^^^^^^^^^^^^^
+
+warning: struct `Credential` is never constructed
+ --> src/anka64/authority_persistence/evidence/caller_verifier.rs:8:19
+  |
+8 | pub(crate) struct Credential {
+  |                   ^^^^^^^^^^
+
+warning: struct `Possession` is never constructed
+  --> src/anka64/authority_persistence/evidence/caller_verifier.rs:15:19
+   |
+15 | pub(crate) struct Possession {
+   |                   ^^^^^^^^^^
+
+warning: struct `Status` is never constructed
+  --> src/anka64/authority_persistence/evidence/caller_verifier.rs:20:19
+   |
+20 | pub(crate) struct Status {
+   |                   ^^^^^^
+
+warning: trait `LiveChannel` is never used
+  --> src/anka64/authority_persistence/evidence/caller_verifier.rs:27:18
+   |
+27 | pub(crate) trait LiveChannel {
+   |                  ^^^^^^^^^^^
+
+warning: trait `Statements` is never used
+  --> src/anka64/authority_persistence/evidence/caller_verifier.rs:33:18
+   |
+33 | pub(crate) trait Statements {
+   |                  ^^^^^^^^^^
+
+warning: trait `Authority` is never used
+  --> src/anka64/authority_persistence/evidence/caller_verifier.rs:39:18
+   |
+39 | pub(crate) trait Authority {
+   |                  ^^^^^^^^^
+
+warning: struct `CallerVerifier` is never constructed
+  --> src/anka64/authority_persistence/evidence/caller_verifier.rs:44:19
+   |
+44 | pub(crate) struct CallerVerifier<C, S, A> {
+   |                   ^^^^^^^^^^^^^^
+
+warning: struct `LiveStorage` is never constructed
+ --> src/anka64/authority_persistence/evidence/storage_verifier.rs:8:19
+  |
+8 | pub(crate) struct LiveStorage {
+  |                   ^^^^^^^^^^^
+
+warning: trait `StorageChannel` is never used
+  --> src/anka64/authority_persistence/evidence/storage_verifier.rs:16:18
+   |
+16 | pub(crate) trait StorageChannel {
+   |                  ^^^^^^^^^^^^^^
+
+warning: struct `ServerPossession` is never constructed
+  --> src/anka64/authority_persistence/evidence/storage_verifier.rs:24:19
+   |
+24 | pub(crate) struct ServerPossession {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: trait `ServerStatements` is never used
+  --> src/anka64/authority_persistence/evidence/storage_verifier.rs:27:18
+   |
+27 | pub(crate) trait ServerStatements {
+   |                  ^^^^^^^^^^^^^^^^
+
+warning: struct `StorageVerifier` is never constructed
+  --> src/anka64/authority_persistence/evidence/storage_verifier.rs:31:19
+   |
+31 | pub(crate) struct StorageVerifier<C,S,A> {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: associated function `adapter` is never used
+  --> src/anka64/authority_persistence/evidence/storage_verifier.rs:38:19
+   |
+36 | impl<C: StorageChannel,S: ServerStatements,A: Authority> StorageVerifier<C,S,A> {
+   | ------------------------------------------------------------------------------- associated function in this implementation
+37 |     /// The initiator configures the target. The peer cannot choose this value.
+38 |     pub(crate) fn adapter(runtime:u64, local:u64, expected_server:u64, channel:C, statements:S,
+   |                   ^^^^^^^
+
+warning: variant `EffectUncertain` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority.rs:30:75
+   |
+30 | pub(crate) enum Error { Configuration, Exhausted, Busy, Denied, Poisoned, EffectUncertain }
+   |                 ----- variant in this enum                                ^^^^^^^^^^^^^^^
+   |
+   = note: `Error` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: struct `Proposal` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority.rs:48:19
+   |
+48 | pub(crate) struct Proposal {
+   |                   ^^^^^^^^
+
+warning: methods `attest`, `fresh_incarnation`, and `candidate` are never used
+  --> src/anka64/authority_persistence/evidence/serialized_authority.rs:70:8
+   |
+68 | pub(crate) trait Evidence {
+   |                  -------- methods in this trait
+69 |     type Peer;
+70 |     fn attest(&mut self, _owner: View) -> Verdict { Verdict::Unknown }
+   |        ^^^^^^
+71 |     fn completion(&mut self, _change: Change) -> Option<Completion> { None }
+72 |     fn fresh_incarnation(&mut self, _owner: View, _new: u64) -> Verdict { Verdict::Unknown }
+   |        ^^^^^^^^^^^^^^^^^
+73 |     fn candidate(&mut self, _peer: &Self::Peer, _proposal: Proposal) -> Option<Candidate> { None }
+   |        ^^^^^^^^^
+
+warning: struct `DenyEvidence` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority.rs:75:19
+   |
+75 | pub(crate) struct DenyEvidence;
+   |                   ^^^^^^^^^^^^
+
+warning: method `slot` is never used
+   --> src/anka64/authority_persistence/evidence/serialized_authority.rs:103:8
+    |
+ 82 | impl View {
+    | --------- method in this implementation
+...
+103 |     fn slot(self, p: Proposal, c: Candidate, now: Now) -> bool {
+    |        ^^^^
+
+warning: methods `establish`, `recover`, and `attempt` are never used
+   --> src/anka64/authority_persistence/evidence/serialized_authority.rs:157:19
+    |
+114 | impl<P: Evidence, C: Clock> Coordinator<P, C> {
+    | --------------------------------------------- methods in this implementation
+...
+157 |     pub(crate) fn establish(&self) -> Result<(), Error> {
+    |                   ^^^^^^^^^
+...
+208 |     pub(crate) fn recover(&self, incarnation: u64) -> Result<(), Error> {
+    |                   ^^^^^^^
+...
+235 |     pub(crate) fn attempt<T>(
+    |                   ^^^^^^^
+
+warning: struct `Configuration` is never constructed
+ --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:7:19
+  |
+7 | pub(crate) struct Configuration {
+  |                   ^^^^^^^^^^^^^
+
+warning: struct `Token` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:13:19
+   |
+13 | pub(crate) struct Token {
+   |                   ^^^^^
+
+warning: struct `Mapping` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:20:19
+   |
+20 | pub(crate) struct Mapping {
+   |                   ^^^^^^^
+
+warning: struct `Scope` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:27:19
+   |
+27 | pub(crate) struct Scope {
+   |                   ^^^^^
+
+warning: struct `Status` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:34:19
+   |
+34 | pub(crate) struct Status {
+   |                   ^^^^^^
+
+warning: struct `Proof` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:39:19
+   |
+39 | pub(crate) struct Proof {
+   |                   ^^^^^
+
+warning: struct `Grant` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:44:19
+   |
+44 | pub(crate) struct Grant {
+   |                   ^^^^^
+
+warning: struct `Candidate` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:50:19
+   |
+50 | pub(crate) struct Candidate {
+   |                   ^^^^^^^^^
+
+warning: function `window` is never used
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:55:4
+   |
+55 | fn window(now: u64, first: u64, until: u64) -> bool { first <= now && now < until }
+   |    ^^^^^^
+
+warning: method `valid` is never used
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:58:19
+   |
+57 | impl Scope {
+   | ---------- method in this implementation
+58 |     pub(crate) fn valid(self) -> bool {
+   |                   ^^^^^
+
+warning: struct `IdentityEvidence` is never constructed
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:69:19
+   |
+69 | pub(crate) struct IdentityEvidence {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: method `valid` is never used
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:75:19
+   |
+74 | impl Configuration {
+   | ------------------ method in this implementation
+75 |     pub(crate) fn valid(self) -> bool {
+   |                   ^^^^^
+
+warning: method `valid` is never used
+  --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:83:19
+   |
+81 | impl IdentityEvidence {
+   | --------------------- method in this implementation
+82 |     /// kc110_preflight + mapping + scope + explicit local grant. No effect grant.
+83 |     pub(crate) fn valid(self, now: Now) -> bool {
+   |                   ^^^^^
+
+warning: method `valid` is never used
+   --> src/anka64/authority_persistence/evidence/serialized_authority/candidate.rs:105:19
+    |
+103 | impl Candidate {
+    | -------------- method in this implementation
+104 |     /// Complete kc110_candidate. Existing SA110 semantics are unchanged.
+105 |     pub(crate) fn valid(self, now: Now) -> bool {
+    |                   ^^^^^
+
+warning: static `OWNERS` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:24:8
+   |
+24 | static OWNERS: AtomicU64 = AtomicU64::new(1);
+   |        ^^^^^^
+
+warning: enum `Mode` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:27:17
+   |
+27 | pub(crate) enum Mode { Unissued, Issued, Revoked, Poisoned }
+   |                 ^^^^
+
+warning: enum `Error` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:29:17
+   |
+29 | pub(crate) enum Error { Configuration, Exhausted, Busy, Denied, Poisoned, EffectUncertain }
+   |                 ^^^^^
+
+warning: enum `Refresh` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:32:17
+   |
+32 | pub(crate) enum Refresh { Issued, Refreshed, Unavailable, Revoked }
+   |                 ^^^^^^^
+
+warning: struct `Config` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:37:19
+   |
+37 | pub(crate) struct Config {
+   |                   ^^^^^^
+
+warning: struct `View` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:44:19
+   |
+44 | pub(crate) struct View {
+   |                   ^^^^
+
+warning: struct `Query` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:53:19
+   |
+53 | pub(crate) struct Query {
+   |                   ^^^^^
+
+warning: struct `Observation` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:59:19
+   |
+59 | pub(crate) struct Observation {
+   |                   ^^^^^^^^^^^
+
+warning: struct `Completion` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:63:19
+   |
+63 | pub(crate) struct Completion {
+   |                   ^^^^^^^^^^
+
+warning: struct `Proposal` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:68:19
+   |
+68 | pub(crate) struct Proposal {
+   |                   ^^^^^^^^
+
+warning: struct `Possession` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:73:19
+   |
+73 | pub(crate) struct Possession {
+   |                   ^^^^^^^^^^
+
+warning: trait `Evidence` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:88:18
+   |
+88 | pub(crate) trait Evidence {
+   |                  ^^^^^^^^
+
+warning: struct `DenyEvidence` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:95:19
+   |
+95 | pub(crate) struct DenyEvidence;
+   |                   ^^^^^^^^^^^^
+
+warning: struct `Inner` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants.rs:98:8
+   |
+98 | struct Inner<P, C> {
+   |        ^^^^^
+
+warning: struct `Owner` is never constructed
+   --> src/anka64/authority_persistence/evidence/local_grants.rs:102:19
+    |
+102 | pub(crate) struct Owner<P, C> { inner: Mutex<Inner<P, C>> }
+    |                   ^^^^^
+
+warning: methods `clock_ok`, `integrity`, `usable`, `observe`, `cost`, and `matches` are never used
+   --> src/anka64/authority_persistence/evidence/local_grants.rs:105:8
+    |
+104 | impl View {
+    | --------- methods in this implementation
+105 |     fn clock_ok(self, now: Now) -> bool { now.wall >= self.last_wall && now.tick >= self.last_tick }
+    |        ^^^^^^^^
+106 |     fn integrity(self, now: Now) -> bool {
+    |        ^^^^^^^^^
+...
+111 |     fn usable(self, now: Now) -> bool {
+    |        ^^^^^^
+...
+115 |     fn observe(&mut self, now: Now) {
+    |        ^^^^^^^
+...
+120 |     fn cost(&mut self, now: Now) {
+    |        ^^^^
+...
+126 |     fn matches(self, p: Proposal, scope: Scope, now: Now) -> bool {
+    |        ^^^^^^^
+
+warning: methods `identity`, `candidate`, and `same_identity` are never used
+   --> src/anka64/authority_persistence/evidence/local_grants.rs:133:8
+    |
+132 | impl Observation {
+    | ---------------- methods in this implementation
+133 |     fn identity(self, c: Config, query: u64) -> IdentityEvidence {
+    |        ^^^^^^^^
+...
+137 |     fn candidate(self, c: Config, p: Possession) -> Candidate {
+    |        ^^^^^^^^^
+...
+142 |     fn same_identity(self, previous: Self) -> bool {
+    |        ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/evidence/local_grants.rs:148:19
+    |
+147 | impl<P: Evidence, C: Clock> Owner<P, C> {
+    | --------------------------------------- associated items in this implementation
+148 |     pub(crate) fn new(config: Config, source: P, mut clock: C) -> Result<Self, Error> {
+    |                   ^^^
+...
+166 |     fn lock(&self) -> Result<MutexGuard<'_, Inner<P, C>>, Error> {
+    |        ^^^^
+...
+172 |     pub(crate) fn view(&self) -> Result<View, Error> { Ok(self.lock()?.state) }
+    |                   ^^^^
+173 |     fn step(s: &mut Inner<P, C>) -> (View, Now) {
+    |        ^^^^
+...
+179 |     fn time(s: &mut Inner<P, C>) -> Now {
+    |        ^^^^
+...
+182 |     fn denied(s: &Inner<P, C>) -> Error {
+    |        ^^^^^^
+...
+185 |     fn close(s: &mut Inner<P, C>, revision: u64) {
+    |        ^^^^^
+...
+194 |     pub(crate) fn begin_query(&self) -> Result<Query, Error> {
+    |                   ^^^^^^^^^^^
+...
+208 |     pub(crate) fn complete(&self, requested: Query) -> Result<Refresh, Error> {
+    |                   ^^^^^^^^
+...
+235 |     pub(crate) fn revoke(&self) -> Result<(), Error> {
+    |                   ^^^^^^
+...
+243 |     pub(crate) fn restart(&self, incarnation: u64) -> Result<(), Error> {
+    |                   ^^^^^^^
+...
+261 |     pub(crate) fn attempt<T>(
+    |                   ^^^^^^^
+
+warning: struct `HostClock` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:17:19
+   |
+17 | pub(crate) struct HostClock { start: Instant }
+   |                   ^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:18:32
+   |
+18 | impl HostClock { pub(crate) fn new() -> Self { Self { start: Instant::now() } } }
+   | --------------                 ^^^
+   | |
+   | associated function in this implementation
+
+warning: struct `Profile` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:29:19
+   |
+29 | pub(crate) struct Profile {
+   |                   ^^^^^^^
+
+warning: struct `Channel` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:40:19
+   |
+40 | pub(crate) struct Channel { peer: u64, scope: Scope, holder: [u8; 32], binding: [u8; 32] }
+   |                   ^^^^^^^
+
+warning: associated function `from_authenticated_transport` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:42:19
+   |
+41 | impl Channel {
+   | ------------ associated function in this implementation
+42 |     pub(crate) fn from_authenticated_transport(peer: u64, scope: Scope, holder: [u8; 32], binding: [u8; 32]) -> ...
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `SharedClock` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:47:8
+   |
+47 | struct SharedClock<C>(Arc<Mutex<C>>);
+   |        ^^^^^^^^^^^
+
+warning: struct `Slots` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:53:8
+   |
+53 | struct Slots { completion: Option<Completion>, possession: Option<(Channel, Possession)> }
+   |        ^^^^^
+
+warning: struct `Mailbox` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:54:8
+   |
+54 | struct Mailbox(Arc<Mutex<Slots>>);
+   |        ^^^^^^^
+
+warning: struct `Revoker` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:70:19
+   |
+70 | pub(crate) struct Revoker<C>(Arc<Owner<Mailbox, SharedClock<C>>>);
+   |                   ^^^^^^^
+
+warning: method `revoke` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:71:43
+   |
+71 | impl<C: Clock> Revoker<C> { pub(crate) fn revoke(&self) -> Result<(), Error> { self.0.revoke() } }
+   | -------------------------                 ^^^^^^
+   | |
+   | method in this implementation
+
+warning: struct `Challenge` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:76:19
+   |
+76 | pub(crate) struct Challenge { proposal: Proposal, channel: Channel, record: Vec<u8> }
+   |                   ^^^^^^^^^
+
+warning: method `bytes` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:77:32
+   |
+77 | impl Challenge { pub(crate) fn bytes(&self) -> &[u8] { &self.record } }
+   | --------------                 ^^^^^
+   | |
+   | method in this implementation
+
+warning: struct `PreparedUse` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:81:19
+   |
+81 | pub(crate) struct PreparedUse { channel: Channel, proposal: Proposal, reply: Option<codec::Reply> }
+   |                   ^^^^^^^^^^^
+
+warning: struct `Adapter` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:83:19
+   |
+83 | pub(crate) struct Adapter<C> {
+   |                   ^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter.rs:93:19
+    |
+ 89 | impl<C: Clock> Adapter<C> {
+    | ------------------------- associated items in this implementation
+...
+ 93 |     pub(crate) fn new(config: Config, profile: Profile, clock: C) -> Result<Self, Error> {
+    |                   ^^^
+...
+109 |     pub(crate) fn revoker(&self) -> Revoker<C> { Revoker(self.owner.clone()) }
+    |                   ^^^^^^^
+110 |     pub(crate) fn view(&self) -> Result<View, Error> { self.owner.view() }
+    |                   ^^^^
+111 |     fn sample(&mut self) -> Result<Now, Error> {
+    |        ^^^^^^
+...
+123 |     fn clear(&self) -> Result<(), Error> {
+    |        ^^^^^
+...
+127 |     fn invoke(&mut self, record: &[u8], signature: &[u8]) -> Result<codec::Reply, ()> {
+    |        ^^^^^^
+...
+133 |     pub(crate) fn refresh(&mut self) -> Result<Refresh, Error> {
+    |                   ^^^^^^^
+...
+142 |     fn complete_refresh(&mut self, q: Query, reply: Result<codec::Reply, ()>) -> Result<Refresh, Error> {
+    |        ^^^^^^^^^^^^^^^^
+...
+177 |     pub(crate) fn prepare(&mut self, channel: Channel) -> Result<Challenge, Error> {
+    |                   ^^^^^^^
+...
+192 |     fn stage_possession(&self, channel: Channel, p: Proposal, r: codec::Reply) -> Result<(), Error> {
+    |        ^^^^^^^^^^^^^^^^
+...
+206 |     pub(crate) fn verify_use(&mut self, channel: Channel, challenge: Challenge, signature: &[u8])
+    |                   ^^^^^^^^^^
+...
+223 |     pub(crate) fn submit<T>(&mut self, prepared: PreparedUse,
+    |                   ^^^^^^
+...
+237 |     pub(crate) fn attempt<T>(&mut self, channel: Channel, challenge: Challenge, signature: &[u8],
+    |                   ^^^^^^^
+
+warning: constant `LIMIT` is never used
+ --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:2:18
+  |
+2 | pub(super) const LIMIT: usize = 24576;
+  |                  ^^^^^
+
+warning: function `valid_profile` is never used
+ --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:3:15
+  |
+3 | pub(super) fn valid_profile(p: &Profile) -> bool {
+  |               ^^^^^^^^^^^^^
+
+warning: function `query` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:10:15
+   |
+10 | pub(super) fn query(q: Query) -> [u64; 9] {
+   |               ^^^^^
+
+warning: function `proposal` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:13:15
+   |
+13 | pub(super) fn proposal(p: Proposal, c: Config) -> [u64; 9] {
+   |               ^^^^^^^^
+
+warning: function `scope_words` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:16:4
+   |
+16 | fn scope_words(s: Scope) -> [u64; 16] {
+   |    ^^^^^^^^^^^
+
+warning: function `record` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:24:15
+   |
+24 | pub(super) fn record(kind: u64, session: [u8; 32], correlation: [u64; 9], scope: Scope,
+   |               ^^^^^^
+
+warning: function `request` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:38:15
+   |
+38 | pub(super) fn request(record: &[u8], signature: &[u8]) -> Result<Vec<u8>, ()> {
+   |               ^^^^^^^
+
+warning: struct `Reply` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:44:19
+   |
+44 | pub(super) struct Reply { pub outcome: u64, pub times: [u64; 3], pub binding: [u8; 32] }
+   |                   ^^^^^
+
+warning: function `decode` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/codec.rs:45:15
+   |
+45 | pub(super) fn decode(record: &[u8], raw: &[u8]) -> Result<Reply, ()> {
+   |               ^^^^^^
+
+warning: struct `Group` is never constructed
+ --> src/anka64/authority_persistence/evidence/local_grants/adapter/process.rs:8:8
+  |
+8 | struct Group(Child);
+  |        ^^^^^
+
+warning: function `nonblocking` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/process.rs:15:4
+   |
+15 | fn nonblocking(fd: i32) -> Result<(), ()> {
+   |    ^^^^^^^^^^^
+
+warning: function `worker` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/process.rs:19:15
+   |
+19 | pub(super) fn worker(config: &Path, request: &[u8], reply_size: usize, deadline: Instant) -> Result<Vec<u8>, ()> {
+   |               ^^^^^^
+
+warning: function `hosted_holder` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/process.rs:27:15
+   |
+27 | pub(super) fn hosted_holder(config:&Path,record:&[u8],deadline:Instant)->Result<Vec<u8>,()>{
+   |               ^^^^^^^^^^^^^
+
+warning: function `capture` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/process.rs:37:15
+   |
+37 | pub(super) fn capture(mut command: Command, request: &[u8], reply_size: usize, deadline: Instant) -> Result<Vec<...
+   |               ^^^^^^^
+
+warning: trait `Transport` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:14:18
+   |
+14 | pub(crate) trait Transport {
+   |                  ^^^^^^^^^
+
+warning: struct `Registration` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:21:19
+   |
+21 | pub(crate) struct Registration {
+   |                   ^^^^^^^^^^^^
+
+warning: method `matches` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:26:8
+   |
+25 | impl Registration {
+   | ----------------- method in this implementation
+26 |     fn matches(self, config: Config) -> bool {
+   |        ^^^^^^^
+
+warning: struct `PendingReply` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:38:19
+   |
+38 | pub(crate) struct PendingReply {
+   |                   ^^^^^^^^^^^^
+
+warning: enum `BridgeError` is never used
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:46:17
+   |
+46 | pub(crate) enum BridgeError { Authority(Error), Configuration, Storage(ap::Error), Io, Closed }
+   |                 ^^^^^^^^^^^
+
+warning: struct `ReadBridge` is never constructed
+  --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:51:19
+   |
+51 | pub(crate) struct ReadBridge<C: Clock,T: Transport> {
+   |                   ^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:57:19
+    |
+ 56 | impl<C: Clock,T: Transport> ReadBridge<C,T> {
+    | ------------------------------------------- associated items in this implementation
+ 57 |     pub(crate) fn new(adapter: Adapter<C>, stream: TcpStream, mut transport: T,
+    |                   ^^^
+...
+ 72 |     fn close(&mut self) {
+    |        ^^^^^
+...
+ 80 |     pub(crate) fn revoker(&self) -> Revoker<C> { self.adapter.revoker() }
+    |                   ^^^^^^^
+ 81 |     pub(crate) fn view(&self) -> Result<View,Error> { self.adapter.view() }
+    |                   ^^^^
+ 82 |     pub(crate) fn refresh(&mut self) -> Result<Refresh,Error> { self.adapter.refresh() }
+    |                   ^^^^^^^
+ 83 |     pub(crate) fn prepare(&mut self) -> Result<Challenge,BridgeError> {
+    |                   ^^^^^^^
+...
+ 87 |     pub(crate) fn verify(&mut self, challenge: Challenge, signature: &[u8]) -> Result<PreparedUse,BridgeError> {
+    |                   ^^^^^^
+...
+ 92 |     pub(crate) fn intake(&mut self, prepared: PreparedUse) -> Result<bool,BridgeError> {
+    |                   ^^^^^^
+...
+117 |     pub(crate) fn dispatch(&mut self, prepared: PreparedUse, backend: &mut store::ArtifactStore,
+    |                   ^^^^^^^^
+...
+141 |     pub(crate) fn write(&mut self, prepared: PreparedUse, reply: &mut PendingReply,
+    |                   ^^^^^
+
+warning: method `same` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:173:8
+    |
+172 | impl Registration {
+    | ----------------- method in this implementation
+173 |     fn same(self,other:Self)->bool {
+    |        ^^^^
+
+warning: struct `ReadProjection` is never constructed
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:183:8
+    |
+183 | struct ReadProjection<'a,E> { registration: Registration, channel:u64, content:&'a mut E }
+    |        ^^^^^^^^^^^^^^
+
+warning: struct `HostedTransport` is never constructed
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:210:19
+    |
+210 | pub(crate) struct HostedTransport {
+    |                   ^^^^^^^^^^^^^^^
+
+warning: struct `HostedClient` is never constructed
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:222:19
+    |
+222 | pub(crate) struct HostedClient(TcpStream);
+    |                   ^^^^^^^^^^^^
+
+warning: method `finish_request` is never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:228:34
+    |
+228 | impl HostedClient {pub(crate) fn finish_request(&self)->io::Result<()>{self.0.shutdown(Shutdown::Write)}}
+    | -----------------                ^^^^^^^^^^^^^^
+    | |
+    | method in this implementation
+
+warning: associated items `prepare_verified` and `hosted` are never used
+   --> src/anka64/authority_persistence/evidence/local_grants/adapter/read_bridge.rs:234:19
+    |
+230 | impl<C:Clock> ReadBridge<C,HostedTransport> {
+    | ------------------------------------------- associated items in this implementation
+...
+234 |     pub(crate) fn prepare_verified(&mut self)->Result<PreparedUse,BridgeError>{
+    |                   ^^^^^^^^^^^^^^^^
+...
+244 |     pub(crate) fn hosted(adapter:Adapter<C>,registration:Registration)->Result<(Self,HostedClient),BridgeError>{
+    |                   ^^^^^^
+
+warning: variant `Retire` is never constructed
+  --> src/anka64/authority_persistence/artifact.rs:37:48
+   |
+37 | pub(crate) enum Action {Upload, Publish, Read, Retire}
+   |                 ------ variant in this enum    ^^^^^^
+   |
+   = note: `Action` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `retired` is never used
+  --> src/anka64/authority_persistence/artifact.rs:51:8
+   |
+48 | pub(crate) trait Evidence {
+   |                  -------- method in this trait
+...
+51 |     fn retired(&mut self,_scope:Scope)->Verdict {Verdict::Unknown}
+   |        ^^^^^^^
+
+warning: struct `Deny` is never constructed
+  --> src/anka64/authority_persistence/artifact.rs:53:19
+   |
+53 | pub(crate) struct Deny;
+   |                   ^^^^
+
+warning: struct `Usage` is never constructed
+  --> src/anka64/authority_persistence/artifact.rs:90:19
+   |
+90 | pub(crate) struct Usage {pub candidate:u64,pub service:u64,pub other:u64}
+   |                   ^^^^^
+
+warning: multiple associated items are never used
+   --> src/anka64/authority_persistence/artifact.rs:121:19
+    |
+105 | impl ArtifactStore {
+    | ------------------ associated items in this implementation
+...
+121 |     pub(crate) fn open(path:&Path,anchor:u64,installation:u64,boot:u64,limits:Limits)->Result<Self,Error> {
+    |                   ^^^^
+...
+170 |     pub(crate) fn usage(&self)->Result<Usage,Error> {
+    |                   ^^^^^
+...
+279 |     pub(crate) fn read(&mut self,c:Caller,offset:u64,len:usize,e:&mut impl Evidence)->Result<Vec<u8>,Error> {
+    |                   ^^^^
+...
+292 |     pub(crate) fn discard(&mut self,t:Ticket,e:&mut impl Evidence)->Result<(),Error> {
+    |                   ^^^^^^^
+...
+296 |     pub(crate) fn reap(&mut self,t:Ticket,e:&mut impl Evidence)->Result<(),Error> {
+    |                   ^^^^
+...
+301 |     fn start_delete(&mut self)->Result<(),Error> {
+    |        ^^^^^^^^^^^^
+...
+309 |     fn finish_delete(&mut self)->Result<(),Error> {
+    |        ^^^^^^^^^^^^^
+...
+329 |     fn recover_prefix(&mut self)->Result<(),Error> {
+    |        ^^^^^^^^^^^^^^
+
+warning: method `remaining` is never used
+  --> src/anka64/authority_persistence/artifact/transfer.rs:32:19
+   |
+27 | impl Budget {
+   | ----------- method in this implementation
+...
+32 |     pub(crate) fn remaining(&self)->(u64,u64) {(self.work,self.ingress)}
+   |                   ^^^^^^^^^
+
+warning: function `encode` is never used
+  --> src/anka64/authority_persistence/artifact/transfer/codec.rs:53:15
+   |
+53 | pub(crate) fn encode(r:&Request<'_>,out:&mut[u8])->Result<usize,Error> {
+   |               ^^^^^^
+
+warning: method `before_send` is never used
+  --> src/anka64/authority_persistence/artifact/transfer/read.rs:43:8
+   |
+42 | pub(crate) trait ReadServerEvidence {
+   |                  ------------------ method in this trait
+43 |     fn before_send(&mut self,_connection:u64,_request:&ReadRequest)->Verdict {Verdict::Unknown}
+   |        ^^^^^^^^^^^
+
+warning: constant `CHARGE` is never used
+ --> src/anka64/authority_persistence/artifact/transfer/read/client.rs:5:7
+  |
+5 | const CHARGE:u64=32768;
+  |       ^^^^^^
+
+warning: enum `State` is never used
+ --> src/anka64/authority_persistence/artifact/transfer/read/client.rs:7:6
+  |
+7 | enum State {Idle,Receiving,Complete,Closed}
+  |      ^^^^^
+
+warning: struct `ReadClient` is never constructed
+  --> src/anka64/authority_persistence/artifact/transfer/read/client.rs:11:19
+   |
+11 | pub(crate) struct ReadClient {
+   |                   ^^^^^^^^^^
+
+warning: multiple associated items are never used
+  --> src/anka64/authority_persistence/artifact/transfer/read/client.rs:16:19
+   |
+15 | impl ReadClient {
+   | --------------- associated items in this implementation
+16 |     pub(crate) fn new(request:ReadRequest,work:u64,timeout:Duration,reserved_scratch:u64)->Result<Self,Error> {
+   |                   ^^^
+...
+21 |     fn check_deadline(&mut self)->Result<(),Error> {
+   |        ^^^^^^^^^^^^^^
+...
+24 |     fn spend(&mut self)->Result<(),Error> {
+   |        ^^^^^
+...
+29 |     pub(crate) fn begin(&mut self,channel:u64,e:&mut impl ReadServerEvidence)->Result<(),Error> {
+   |                   ^^^^^
+...
+38 |     pub(crate) fn request_fragment(&mut self,channel:u64,offset:usize,count:usize,e:&mut impl ReadServerEvidence...
+   |                   ^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn receive(&mut self,channel:u64,bytes:&[u8],eof:bool,e:&mut impl ReadServerEvidence)->Result<boo...
+   |                   ^^^^^^^
+...
+60 |     pub(crate) fn payload(&mut self,e:&mut impl ReadServerEvidence)->Result<&[u8],Error> {
+   |                   ^^^^^^^
+...
+69 |     pub(crate) fn retry(&mut self,new_channel:u64,e:&mut impl ReadServerEvidence)->Result<(),Error> {
+   |                   ^^^^^
+...
+77 |     pub(crate) fn remaining(&self)->u64 {self.work}
+   |                   ^^^^^^^^^
+78 |     fn scrub_reply(&mut self) {
+   |        ^^^^^^^^^^^
+...
+81 |     pub(crate) fn close(&mut self) {
+   |                   ^^^^^
+
+warning: method `usage` is never used
+  --> src/anka64/authority_persistence/artifact/transfer/transport.rs:55:19
+   |
+41 | impl<P:TransportEvidence> Service<P> {
+   | ------------------------------------ method in this implementation
+...
+55 |     pub(crate) fn usage(&self)->Result<(usize,u64,u64,u64),TransportError> {
+   |                   ^^^^^
+
+warning: type alias `Outcome` is never used
+  --> src/anka64/authority_persistence/boot.rs:12:17
+   |
+12 | pub(crate) type Outcome = TypedOutcome<Id>;
+   |                 ^^^^^^^
+
+warning: constant `MAGIC` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:14:7
+   |
+14 | const MAGIC:&[u8;8]=b"ANKABW1\0";
+   |       ^^^^^
+
+warning: constant `RECORD_BYTES` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:15:7
+   |
+15 | const RECORD_BYTES:usize=392; // magic/version, complete 256-bit identities, counters, CRC.
+   |       ^^^^^^^^^^^^
+
+warning: constant `HEAD` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:16:7
+   |
+16 | const HEAD:&str="record";
+   |       ^^^^
+
+warning: constant `PENDING` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:17:7
+   |
+17 | const PENDING:&str="pending";
+   |       ^^^^^^^
+
+warning: constant `LOCK` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:18:7
+   |
+18 | const LOCK:&str="writer.lock";
+   |       ^^^^
+
+warning: function `io_error` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:23:15
+   |
+23 | pub(super) fn io_error(_:std::io::Error)->Error {Error::BackendUnavailable}
+   |               ^^^^^^^^
+
+warning: function `file_barrier` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:24:15
+   |
+24 | pub(super) fn file_barrier(file:&File)->Result<(),Error> {
+   |               ^^^^^^^^^^^^
+
+warning: function `dir_barrier` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:34:15
+   |
+34 | pub(super) fn dir_barrier(path:&Path)->Result<(),Error> {File::open(path).and_then(|f|f.sync_all()).map_err(io_e...
+   |               ^^^^^^^^^^^
+
+warning: function `regular` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:35:15
+   |
+35 | pub(super) fn regular(path:&Path)->Result<(),Error> {
+   |               ^^^^^^^
+
+warning: function `lock_file` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:40:15
+   |
+40 | pub(super) fn lock_file(path:&Path,create:bool)->Result<File,Error> {
+   |               ^^^^^^^^^
+
+warning: function `checksum` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:51:15
+   |
+51 | pub(super) fn checksum(bytes:&[u8])->u64 {
+   |               ^^^^^^^^
+
+warning: function `valid_state` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:59:4
+   |
+59 | fn valid_state(anchor:Id,installation:Id,s:&State)->bool {
+   |    ^^^^^^^^^^^
+
+warning: function `encode` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:70:4
+   |
+70 | fn encode(anchor:Id,installation:Id,s:&State)->Result<[u8;RECORD_BYTES],Error> {
+   |    ^^^^^^
+
+warning: function `decode` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:84:4
+   |
+84 | fn decode(bytes:&[u8],anchor:Id,installation:Id)->Result<State,Error> {
+   |    ^^^^^^
+
+warning: function `valid_successor` is never used
+   --> src/anka64/authority_persistence/boot/file.rs:100:4
+    |
+100 | fn valid_successor(before:&State,after:&State)->bool {
+    |    ^^^^^^^^^^^^^^^
+
+warning: struct `FileRecord` is never constructed
+   --> src/anka64/authority_persistence/boot/file.rs:115:19
+    |
+115 | pub(crate) struct FileRecord {
+    |                   ^^^^^^^^^^
+
+warning: associated items `create`, `open`, `bound`, `read_head`, and `remove_pending` are never used
+   --> src/anka64/authority_persistence/boot/file.rs:124:19
+    |
+121 | impl FileRecord {
+    | --------------- associated items in this implementation
+...
+124 |     pub(crate) fn create(path:&Path,anchor:Id,installation:Id,initial:&State)->Result<Self,Error> {
+    |                   ^^^^^^
+...
+142 |     pub(crate) fn open(path:&Path,anchor:Id,installation:Id)->Result<Self,Error> {
+    |                   ^^^^
+...
+155 |     fn bound(&self,anchor:Id,installation:Id)->Result<(),Error> {
+    |        ^^^^^
+...
+160 |     fn read_head(&self)->Result<State,Error> {
+    |        ^^^^^^^^^
+...
+166 |     fn remove_pending(&self)->Result<(),Error> {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `flock` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:19:24
+   |
+19 | unsafe extern "C" { fn flock(fd:i32,operation:i32)->i32; }
+   |                        ^^^^^
+
+warning: function `fcntl` is never used
+  --> src/anka64/authority_persistence/boot/file.rs:21:24
+   |
+21 | unsafe extern "C" { fn fcntl(fd:i32,command:i32,...)->i32; }
+   |                        ^^^^^
+
+warning: variant `Seek` is never constructed
+  --> src/anka64/authority_persistence/ordinary_file.rs:64:48
+   |
+64 | pub(crate) enum Action {Create,Open,Read,Write,Seek,Sync,Outcome}
+   |                 ------ variant in this enum    ^^^^
+   |
+   = note: `Action` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `seek` is never used
+   --> src/anka64/authority_persistence/ordinary_file.rs:195:19
+    |
+103 | impl OrdinaryFileStore {
+    | ---------------------- method in this implementation
+...
+195 |     pub(crate) fn seek(&mut self,h:&Handle,caller:Caller,position:u64,e:&mut impl Evidence)->Result<(),Error> {
+    |                   ^^^^
+
+warning: multiple fields are never read
+  --> src/anka64/authority_persistence/ordinary_file/snapshots.rs:49:65
+   |
+48 | pub(crate) struct Scope<'a> {
+   |                   ----- fields in this struct
+49 |     pub namespace:Namespace,pub actor:Actor,pub session:u64,pub action:Action,pub name:&'a str,
+   |                                                                 ^^^^^^
+50 |     pub generation:u64,pub revision:u64,pub version:u64,pub rights:u64,
+   |         ^^^^^^^^^^         ^^^^^^^^         ^^^^^^^
+51 |     pub request:u64,pub offset:u64,pub count:u64,
+   |         ^^^^^^^         ^^^^^^         ^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `revision`, `action`, `object`, `kind`, `name`, and `request` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:77:89
+   |
+77 | ...rate) struct Scope<'a>{pub namespace:Namespace,pub actor:Actor,pub session:u64,pub revision:u64,
+   |                 ----- fields in this struct                                           ^^^^^^^^
+78 | ...ub action:Action,pub directory:u64,pub object:u64,pub kind:Kind,pub name:&'a[u8],pub rights:u64,pub request:u64}
+   |       ^^^^^^                              ^^^^^^         ^^^^          ^^^^                            ^^^^^^^
+   |
+   = note: `Scope` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget` is never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:88:100
+   |
+88 | pub(crate) struct Capability{binding:Arc<()>,session:u64,id:u64,rights:u64,actor:Actor,pin:Arc<()>,budget:Arc<()>}
+   |                   ---------- field in this struct                                                  ^^^^^^
+   |
+   = note: `Capability` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: method `id` is never used
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:89:31
+   |
+89 | impl Capability{pub(crate) fn id(&self)->u64{self.id}}
+   | ---------------               ^^
+   | |
+   | method in this implementation
+
+warning: fields `pin` and `budget` are never read
+  --> src/anka64/authority_persistence/ordinary_file/directories.rs:94:108
+   |
+94 | ...ct Cursor{binding:Arc<()>,session:u64,revision:u64,id:u64,rights:u64,actor:Actor,next:usize,pin:Arc<()>,budget:Ar...
+   |       ------ fields in this struct                                                             ^^^         ^^^^^^
+   |
+   = note: `Cursor` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: method `reclaim` is never used
+   --> src/anka64/authority_persistence/ordinary_file/directories.rs:304:19
+    |
+150 | impl Store{
+    | ---------- method in this implementation
+...
+304 |     pub(crate) fn reclaim(&mut self,id:u64)->Result<(),Error>{
+    |                   ^^^^^^^
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: associated function `new` is never used
+   --> src/protection.rs:277:19
+    |
+274 | impl Capability {
+    | --------------- associated function in this implementation
+...
+277 |     pub(crate) fn new(object_id: u32, base: u32, length: u32, perms: Perm) -> Self {
+    |                   ^^^
+
+warning: constant `DMA_BUF_LEN` is never used
+  --> src/secure_os.rs:51:7
+   |
+51 | const DMA_BUF_LEN: u32 = 0x1000;
+   |       ^^^^^^^^^^^
+
+warning: `anka` (lib) generated 376 warnings (run `cargo fix --lib -p anka` to apply 22 suggestions)
+    Finished `release` profile [optimized] target(s) in 10.05s

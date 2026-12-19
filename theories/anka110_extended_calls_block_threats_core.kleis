@@ -1,0 +1,43 @@
+// =============================================================================
+// Anka64 TC145 candidate — Threat model for the bounded overflow-argument block
+// =============================================================================
+// No axioms. Definitions only. Adds the rules that the existing pointer contract
+// (anka107_pointer_metadata) does not itself state about a call-boundary block:
+// exact view, slot kind, initialisation, agreement, freeze and escape depth.
+// Rights mask follows ptr107: READ=1, WRITE=2.
+// =============================================================================
+
+import "anka110_extended_calls_block_core.kleis"
+import "anka107_pointer_metadata.kleis"
+
+// The pointer handed to the callee views exactly the block: not the frame,
+// not the block plus padding. lo/hi are allocation-relative, hi exclusive.
+define eb_view_exact(lo : BitVec64, hi : BitVec64, block_off : BitVec64, len : BitVec64) =
+    lo=block_off ∧ bvugt(len,bvconst(0,64)) ∧
+    bvule(len,bvsub(ptr107_max(),block_off)) ∧ hi=bvadd(block_off,len)
+
+// The callee sees read-only rights and nothing else.
+define eb_rights_ok(rights : BitVec64) = rights=bvconst(1,64)
+
+// Declared parameter kind and stored cell kind must agree. A pointer slot holds
+// a tagged cell; a scalar slot never does (it would leak handle bits).
+define eb_slot_kind_ok(declared_pointer : Bool, stored_tagged : Bool) =
+    (declared_pointer ∧ stored_tagged) ∨ (¬declared_pointer ∧ ¬stored_tagged)
+
+// Every byte of the block is written before the call: no stale caller data in
+// padding or unused slots.
+define eb_fully_initialized(initialized : BitVec64, len : BitVec64) = initialized=len
+
+// Caller and callee must agree that a block exists, and on its exact length.
+define eb_call_agree(caller_spilled : Bool, callee_spilled : Bool) =
+    (caller_spilled ∧ callee_spilled) ∨ (¬caller_spilled ∧ ¬callee_spilled)
+define eb_len_agree(caller_len : BitVec64, callee_used : BitVec64) =
+    eb_used_ok(callee_used) ∧ caller_len=eb_block_len(callee_used)
+
+// No writer (caller thread, event handler, DMA, alias) while the callee runs.
+define eb_frozen(writers_during_call : BitVec64) = writers_during_call=bvconst(0,64)
+
+// The block pointer may only be stored in storage that does not outlive it.
+// Depth counts activations from the process root; larger is younger.
+define eb_store_ok(block_depth : BitVec64, target_depth : BitVec64) =
+    bvule(block_depth,target_depth)

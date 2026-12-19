@@ -1,0 +1,65 @@
+// =============================================================================
+// Anka64 TC145 candidate — Block threat model: positive controls
+// =============================================================================
+// Each control is the legitimate twin of an attack in the hostile file. If a
+// control stopped passing, the matching hostile witness would pass vacuously.
+//
+// Scenario: the caller frame is allocation id 7, generation 3, 128 bytes at base
+// 4096. The block is 16 bytes at frame offset 32. The callee holds [32,48), READ.
+// =============================================================================
+
+import "anka110_extended_calls_block_threats_core.kleis"
+
+example "TM-C1 legitimate first-word read is admitted" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "TM-C2 legitimate last-word read is admitted" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(40,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "TM-C3 caller may narrow its frame view to exactly the block, read-only" {
+    assert(ptr107_narrow(bvconst(0,64),bvconst(128,64),bvconst(3,64),
+        bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(1,64)))
+}
+
+example "TM-C4 exact block view is accepted" {
+    assert(eb_view_exact(bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(16,64)))
+}
+
+example "TM-C5 read-only rights are accepted" {
+    assert(eb_rights_ok(bvconst(1,64)))
+}
+
+example "TM-C6 pointer slot holding a tagged cell and scalar slot holding an integer agree" {
+    assert(eb_slot_kind_ok(true,true))
+    assert(eb_slot_kind_ok(false,false))
+}
+
+example "TM-C7 a fully written block is accepted" {
+    assert(eb_fully_initialized(bvconst(16,64),bvconst(16,64)))
+}
+
+example "TM-C8 caller and callee agree on a block and on its length" {
+    assert(eb_call_agree(true,true))
+    assert(eb_call_agree(false,false))
+    assert(eb_len_agree(bvconst(16,64),bvconst(8,64)))
+}
+
+example "TM-C9 a frozen block has no writers" {
+    assert(eb_frozen(bvconst(0,64)))
+}
+
+example "TM-C10 the block pointer may live in the callee's younger frame" {
+    assert(eb_store_ok(bvconst(3,64),bvconst(4,64)))
+    assert(eb_store_ok(bvconst(3,64),bvconst(3,64)))
+}
+
+example "TM-C11 largest legal block is bounded and rounds without wrapping" {
+    assert(eb_used_ok(bvconst(128,64)))
+    assert(eb_block_len(bvconst(128,64))=bvconst(128,64))
+}

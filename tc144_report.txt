@@ -1,0 +1,156 @@
+=== TC144 report 2026-12-19T02:57:19Z ===
+=== git status (short) ===
+ M src/anka64/aom.rs
+ M userspace/system/compiler/ankacc2_abi2.c
+ M userspace/system/compiler/ankacc2_stage3.c
+ M userspace/system/compiler/ankald.c
+?? Archive.zip
+?? body_text.txt
+?? docs/EXTENDED_CALLS.md
+?? docs/tc144_logs/
+?? scripts/__pycache__/
+?? scripts/capture_tc144.sh
+?? scripts/run_tc144.sh
+?? scripts/test_anka110_extended_calls.py
+?? tc144_report.txt
+?? theories/anka110_extended_calls.kleis
+?? theories/anka110_extended_calls_core.kleis
+?? theories/anka110_extended_calls_false_witnesses.kleis
+
+=== run_tc144.sh all ===
+PASS  kleis check anka110_extended_calls_core
+PASS  kleis check anka110_extended_calls
+PASS  kleis check anka110_extended_calls_false_witnesses
+PASS  cargo build
+PASS  cargo test (aom)
+PASS  python TC144 tests
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.ExtendedCalls.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.ExtendedCalls.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.ExtendedCalls.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.ExtendedCalls.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.ExtendedCalls.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.ExtendedCalls.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+test_tc144_arity_mismatch_rejected (__main__.ExtendedCalls.test_tc144_arity_mismatch_rejected) ... ok
+test_tc144_five_parameters_regexec_compiles_in_both_profiles (__main__.ExtendedCalls.test_tc144_five_parameters_regexec_compiles_in_both_profiles) ... ok
+test_tc144_nine_parameters_rejected (__main__.ExtendedCalls.test_tc144_nine_parameters_rejected) ... ok
+test_tc144_up_to_eight_parameters_compile_in_both_profiles (__main__.ExtendedCalls.test_tc144_up_to_eight_parameters_compile_in_both_profiles) ... ok
+Ran 15 tests in 1.540s
+OK
+exit code: 0
+
+=== log tails ===
+--- docs/tc144_logs/anka110_extended_calls_core.log
+theories/anka110_extended_calls_core.kleis: OK (11 functions, 0 data types, 0 structures)
+
+--- docs/tc144_logs/anka110_extended_calls.log
+theories/anka110_extended_calls.kleis: OK (0 functions, 0 data types, 0 structures)
+
+--- docs/tc144_logs/cargo_aom.log
+test anka64::ankald_tests::p104_aom_headers_are_not_copied_into_linked_image has been running for over 60 seconds
+test anka64::aom_tests::p103_ccb_builds_real_ankacc2_stage3 has been running for over 60 seconds
+test anka64::aom_tests::p103_forward_definition_is_patched_locally_not_imported has been running for over 60 seconds
+test anka64::aom_tests::p103_object_emission_is_not_an_execution_artifact has been running for over 60 seconds
+test anka64::aom_tests::p103_parser_rejects_unknown_version_and_bad_relocation_bounds has been running for over 60 seconds
+test anka64::aom_tests::p103_prototype_only_module_with_no_code_is_rejected has been running for over 60 seconds
+test anka64::aom_tests::p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal has been running for over 60 seconds
+test anka64::aom_tests::p103_separate_callee_translation_unit_is_independently_valid has been running for over 60 seconds
+test anka64::aom_tests::p103_separate_caller_translation_unit_emits_import_and_typed_relocation has been running for over 60 seconds
+test anka64::aom_tests::p103_single_translation_unit_emits_export_without_main_requirement has been running for over 60 seconds
+test anka64::aom_tests::p103_symbol_records_preserve_ac2_signature_types has been running for over 60 seconds
+test anka64::aom_tests::p103_uncalled_prototype_does_not_become_required_import has been running for over 60 seconds
+test anka64::aom_tests::p103_ccb_builds_real_ankacc2_stage3 ... ok
+test anka64::dev_compiler::virtual_layout_tests::p106_bootstrap_profile_is_enabled_on_both_edges_but_not_ordinary_aom ... ok
+test anka64::dev_compiler::virtual_layout_tests::protected_aom_transport_excludes_downward_compiler_scratch ... ok
+test anka64::aom_tests::p103_prototype_only_module_with_no_code_is_rejected ... ok
+test anka64::pointer_frames::tests::protected_module_rejects_truncated_oversized_and_unsupported_aom ... ok
+test anka64::aom_tests::p103_single_translation_unit_emits_export_without_main_requirement ... ok
+test anka64::aom_tests::p103_object_emission_is_not_an_execution_artifact ... ok
+test anka64::aom_tests::p103_separate_callee_translation_unit_is_independently_valid ... ok
+test anka64::aom_tests::p103_uncalled_prototype_does_not_become_required_import ... ok
+test anka64::aom_tests::p103_parser_rejects_unknown_version_and_bad_relocation_bounds ... ok
+test anka64::aom_tests::p103_separate_caller_translation_unit_emits_import_and_typed_relocation ... ok
+test anka64::aom_tests::p103_forward_definition_is_patched_locally_not_imported ... ok
+test anka64::aom_tests::p103_symbol_records_preserve_ac2_signature_types ... ok
+test anka64::aom_tests::p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal ... ok
+test anka64::ankald_tests::p104_aom_headers_are_not_copied_into_linked_image ... ok
+test anka64::dev_monitor::tests::p10dev_stage3_aom_ankald_and_dump_close_debug_surface has been running for over 60 seconds
+test anka64::source_bundle_tests::tc120_stage3_comments_preserve_aom_and_reject_token_joining has been running for over 60 seconds
+test anka64::source_bundle_tests::tc120_stage3_comments_preserve_aom_and_reject_token_joining ... ok
+test anka64::dev_monitor::tests::p10dev_stage3_aom_ankald_and_dump_close_debug_surface ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 2531 filtered out; finished in 447.32s
+
+     Running unittests src/main.rs (target/debug/build/anka/8f3585fff64d4cf1/out/anka-8f3585fff64d4cf1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+--- docs/tc144_logs/cargo_build.log
+warning: method `reclaim` is never used
+   --> src/anka64/authority_persistence/ordinary_file/directories.rs:304:19
+    |
+150 | impl Store{
+    | ---------- method in this implementation
+...
+304 |     pub(crate) fn reclaim(&mut self,id:u64)->Result<(),Error>{
+    |                   ^^^^^^^
+
+warning: function `hex` is never used
+  --> src/anka64/setup.rs:28:8
+   |
+28 |     fn hex(source: &str) -> String {
+   |        ^^^
+
+warning: field `runtime` is never read
+  --> src/anka64/hosted_boot.rs:15:73
+   |
+15 | struct Config{root:Id,installation:Id,person:Id,credential:Id,policy:Id,runtime:Id,target_hash:Id,bootstrap_hash...
+   |        ------ field in this struct                                      ^^^^^^^
+   |
+   = note: `Config` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: associated function `new` is never used
+   --> src/protection.rs:277:19
+    |
+274 | impl Capability {
+    | --------------- associated function in this implementation
+...
+277 |     pub(crate) fn new(object_id: u32, base: u32, length: u32, perms: Perm) -> Self {
+    |                   ^^^
+
+warning: constant `DMA_BUF_LEN` is never used
+  --> src/secure_os.rs:51:7
+   |
+51 | const DMA_BUF_LEN: u32 = 0x1000;
+   |       ^^^^^^^^^^^
+
+warning: `anka` (lib) generated 376 warnings (run `cargo fix --lib -p anka` to apply 22 suggestions)
+    Finished `release` profile [optimized] target(s) in 10.05s
+
+--- docs/tc144_logs/false_witnesses.log
+theories/anka110_extended_calls_false_witnesses.kleis: OK (0 functions, 0 data types, 0 structures)
+
+--- docs/tc144_logs/py_tc144.log
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.ExtendedCalls.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.ExtendedCalls.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.ExtendedCalls.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.ExtendedCalls.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.ExtendedCalls.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.ExtendedCalls.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.ExtendedCalls.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.ExtendedCalls.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.ExtendedCalls.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.ExtendedCalls.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.ExtendedCalls.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+test_tc144_arity_mismatch_rejected (__main__.ExtendedCalls.test_tc144_arity_mismatch_rejected) ... ok
+test_tc144_five_parameters_regexec_compiles_in_both_profiles (__main__.ExtendedCalls.test_tc144_five_parameters_regexec_compiles_in_both_profiles) ... ok
+test_tc144_nine_parameters_rejected (__main__.ExtendedCalls.test_tc144_nine_parameters_rejected) ... ok
+test_tc144_up_to_eight_parameters_compile_in_both_profiles (__main__.ExtendedCalls.test_tc144_up_to_eight_parameters_compile_in_both_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.540s
+
+OK
+

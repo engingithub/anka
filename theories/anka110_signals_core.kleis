@@ -1,0 +1,160 @@
+// =============================================================================
+// Anka64 TC146 — Signals for guest programs (nano 9.3 userspace)
+// =============================================================================
+// Definitions only. No axioms. Gate: `kleis check`.
+//
+// Context: nano runs in the Anka guest and is reached through the browser
+// terminal. nano.c and files.c use sigaction, sigprocmask, sigfillset,
+// sig_atomic_t, kill(pid, SIGKILL) and kill(0, SIGSTOP). This is an Anka
+// header, not a POSIX shim: protection takes precedence over ISO/POSIX
+// compatibility (docs/C_COMPILER_CONVERGENCE.md), and a pid is NAMING, not
+// AUTHORITY (DESIGN_NOTES.md "Rejected alternative: global handle validation").
+//
+// Model (reuses the event-context rules of anka107_pointer_events and the
+// ProcessKey slot+generation pattern of SYS_SEND_KEY):
+//   * a signal source is the terminal session or an exact ProcessKey; it is
+//     never a bare number,
+//   * a pending set is a bit set; a repeated signal coalesces (standard
+//     signals are not queued),
+//   * a handler runs on a protected event frame, never nested, with the
+//     signal that triggered it masked,
+//   * kill needs a live ProcessKey (slot AND generation) plus a SIGNAL right.
+//
+// Departures from POSIX, each deliberate:
+//   D1 kill takes a ProcessKey held by the caller, not a bare pid, and not
+//      pid 0 or a process group. nano's kill(0,SIGSTOP) becomes "stop self".
+//   D2 a handler is a validated typed function entry, not a raw address.
+//   D3 SIG_IGN and SIG_DFL are explicit enum values, not address constants.
+// =============================================================================
+
+define sg_u(n : ℕ) = bvconst(n,64)
+
+// ---- signal numbers the nano sources name (Anka numbering) -------------------
+define sg_hup()   = sg_u(1)
+define sg_int()   = sg_u(2)
+define sg_quit()  = sg_u(3)
+define sg_abrt()  = sg_u(6)
+define sg_kill()  = sg_u(9)
+define sg_segv()  = sg_u(11)
+define sg_term()  = sg_u(15)
+define sg_cont()  = sg_u(18)
+define sg_stop()  = sg_u(19)
+define sg_tstp()  = sg_u(20)
+define sg_winch() = sg_u(28)
+
+// Valid numbers are 1..31 inclusive. Zero is the "existence probe" in POSIX
+// and is refused here: it would reveal whether a process exists without a right.
+define sg_number_ok(n : BitVec64) = bvuge(n,sg_u(1)) ∧ bvule(n,sg_u(31))
+
+// SIGKILL and SIGSTOP can be neither caught, blocked nor ignored.
+define sg_uncatchable(n : BitVec64) = (n=sg_kill()) ∨ (n=sg_stop())
+define sg_catchable(n : BitVec64) = sg_number_ok(n) ∧ ¬sg_uncatchable(n)
+
+// ---- signal sets -------------------------------------------------------------
+// Bit (n-1) of a 32-bit word stands for signal n.
+define sg_bit(n : BitVec64) = bvshl(sg_u(1),bvsub(n,sg_u(1)))
+define sg_in(set : BitVec64,n : BitVec64) =
+    sg_number_ok(n) ∧ (bvand(set,sg_bit(n))≠sg_u(0))
+define sg_add(set : BitVec64,n : BitVec64) =
+    if sg_number_ok(n) then bvor(set,sg_bit(n)) else set
+define sg_universe() = sg_u(4294967295)
+
+// A mask can never contain an uncatchable signal: sigprocmask silently drops
+// SIGKILL and SIGSTOP from the requested mask, as POSIX does.
+define sg_mask_effective(requested : BitVec64) =
+    bvand(bvand(requested,sg_universe()),
+          bvnot(bvor(sg_bit(sg_kill()),sg_bit(sg_stop()))))
+
+// ---- disposition -------------------------------------------------------------
+// 0 default, 1 ignore, 2 handler. Anything else is refused (D3).
+define sg_disp_default() = sg_u(0)
+define sg_disp_ignore()  = sg_u(1)
+define sg_disp_handler() = sg_u(2)
+define sg_disp_ok(d : BitVec64) = bvule(d,sg_u(2))
+
+// sigaction is admitted only for a catchable signal, a known disposition and,
+// when the disposition is a handler, a validated entry (D2).
+define sg_action_ok(n : BitVec64,disp : BitVec64,entry_valid : Bool) =
+    sg_catchable(n) ∧ sg_disp_ok(disp) ∧
+    (¬(disp=sg_disp_handler()) ∨ entry_valid)
+
+// A handler entry is valid when it names an exported function of the caller's
+// own admitted image with matching signature void(int), and the function
+// identity is live. Code addresses are not call capabilities.
+define sg_entry_ok(exported : Bool,signature_ok : Bool,image_live : Bool,
+    same_image : Bool) =
+    exported ∧ signature_ok ∧ image_live ∧ same_image
+
+// ---- delivery ----------------------------------------------------------------
+// post: add to pending. A signal that is ignored is discarded at post time,
+// so an ignored signal never becomes pending later when the disposition changes.
+define sg_post(pending : BitVec64,n : BitVec64,disp : BitVec64) =
+    if sg_number_ok(n) ∧ ¬(disp=sg_disp_ignore()) then sg_add(pending,n) else pending
+
+// A signal is deliverable when it is pending, not masked, and no handler
+// frame is active (no nesting). Uncatchable signals ignore the mask.
+define sg_deliverable(pending : BitVec64,mask : BitVec64,n : BitVec64,
+    frame_active : Bool) =
+    sg_in(pending,n) ∧ ¬frame_active ∧
+    (sg_uncatchable(n) ∨ ¬sg_in(mask,n))
+
+// While the handler runs the triggering signal is masked as well (sa_mask plus
+// the signal itself), so the same handler cannot re-enter.
+define sg_mask_during_handler(mask : BitVec64,sa_mask : BitVec64,n : BitVec64) =
+    sg_mask_effective(bvor(bvor(mask,sa_mask),sg_bit(n)))
+
+// Delivery consumes exactly one pending bit.
+define sg_pending_after_delivery(pending : BitVec64,n : BitVec64) =
+    bvand(pending,bvnot(sg_bit(n)))
+
+// Return from the handler restores the mask that was in force before delivery.
+define sg_mask_after_return(saved : BitVec64) = saved
+
+// ---- kill: authority is a live ProcessKey plus a SIGNAL right ----------------
+define sg_right_signal() = sg_u(8)
+define sg_kill_ok(n : BitVec64,slot_live : Bool,generation_equal : Bool,
+    rights : BitVec64) =
+    sg_number_ok(n) ∧ slot_live ∧ generation_equal ∧
+    (bvand(rights,sg_right_signal())≠sg_u(0))
+
+// Rights can only narrow when a ProcessKey is delegated.
+define sg_rights_delegate_ok(parent : BitVec64,child : BitVec64) =
+    bvand(child,bvnot(parent))=sg_u(0)
+
+// Self-stop (nano's kill(0,SIGSTOP)): the caller always holds authority over
+// itself, so no key is needed, but SIGSTOP is delivered to the caller only.
+define sg_self_ok(n : BitVec64,caller_live : Bool) =
+    sg_number_ok(n) ∧ caller_live
+
+// ---- sources: the terminal session -------------------------------------------
+// The browser terminal may raise exactly the three events nano handles.
+// It cannot raise SIGKILL or SIGSEGV on a process.
+define sg_terminal_may_raise(n : BitVec64) =
+    (n=sg_int()) ∨ (n=sg_winch()) ∨ (n=sg_hup()) ∨ (n=sg_quit()) ∨ (n=sg_term())
+
+// Only the session that owns the process may raise a terminal signal on it,
+// and only while that session is live (same generation).
+define sg_session_raise_ok(n : BitVec64,session_owns : Bool,
+    session_generation_equal : Bool) =
+    sg_terminal_may_raise(n) ∧ session_owns ∧ session_generation_equal
+
+// ---- sig_atomic_t ------------------------------------------------------------
+// nano's the_window_resized is a volatile sig_atomic_t. A handler may write it
+// with one aligned scalar store. The handler runs on the event frame and may
+// touch only the program's own static storage, not a caller's frame.
+define sg_atomic_store_ok(width : BitVec64,aligned : Bool,own_static : Bool) =
+    (width=sg_u(4) ∨ width=sg_u(8)) ∧ aligned ∧ own_static
+
+// ---- blocking SIGWINCH around redraw (nano.c:1022) ---------------------------
+// sigprocmask(SIG_BLOCK) then (SIG_UNBLOCK): a resize that arrives while it is
+// blocked stays pending and is delivered when it is unblocked.
+define sg_block(mask : BitVec64,set : BitVec64) = sg_mask_effective(bvor(mask,set))
+define sg_unblock(mask : BitVec64,set : BitVec64) =
+    sg_mask_effective(bvand(mask,bvnot(set)))
+
+// ---- lifetime ----------------------------------------------------------------
+// A process that exits retires its handlers and pending set. A reused slot
+// must not inherit either.
+define sg_state_after_exit(pending : BitVec64) = sg_u(0)
+define sg_handler_live(image_generation_equal : Bool,frame_live : Bool) =
+    image_generation_equal ∧ frame_live

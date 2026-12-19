@@ -23,7 +23,7 @@ NATIVE_BYTES=0x400000+max(RUN_POLICY[k] for k in
 def word(data,at):return struct.unpack_from('<Q',data,at)[0]
 def symbols(aom):
     start,count=word(aom,80),word(aom,88)
-    return {aom[start+i*160+8:start+i*160+8+word(aom,start+i*160)].decode():start+i*160 for i in range(count)}
+    return {aom[start+i*192+8:start+i*192+8+word(aom,start+i*192)].decode():start+i*192 for i in range(count)}
 
 class EntryChecks(unittest.TestCase):
     @classmethod
@@ -139,7 +139,7 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=sizeof(memory));mem
                 supplied=self.compile(provider,protected)
                 caller=self.compile(consumer,protected)
                 hostile=self.compile(wrong_tag,protected)
-                self.assertEqual(word(supplied,8),4)
+                self.assertEqual(word(supplied,8),5)
                 at=word(supplied,96)+word(supplied,104)*48
                 self.assertEqual(supplied[at:at+8],b'ANKATY1\0')
                 profile=3 if protected else 0

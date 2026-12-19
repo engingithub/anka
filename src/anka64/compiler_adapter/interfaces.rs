@@ -7,12 +7,13 @@
 //! See DN-71 for the wire format and remaining integration acceptance.
 
 pub const TYPE_MAGIC: &[u8; 8] = b"ANKATY1\0";
-pub const TYPE_VERSION: u64 = 4;
+pub const TYPE_VERSION: u64 = 5;
 pub const HEADER_BYTES: usize = 40;
 pub const DECL_BYTES: usize = 112;
 pub const FIELD_BYTES: usize = 176;
 pub const REF_BYTES: usize = 96;
-pub const FUNCTION_BYTES: usize = 560;
+pub const MAX_PARAMETERS: usize = 8;
+pub const FUNCTION_BYTES: usize = 80 + (MAX_PARAMETERS + 1) * REF_BYTES;
 const SIGNED_MAX: u64 = i64::MAX as u64;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -237,14 +238,14 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;
             let f = this.function(i);
             if !identifier(&f[..64]) { return Err(TypeError::Name); }
-            if !matches!(word(f,64)?,1|2|3) || word(f,72)? > 4 { return Err(TypeError::Signature); }
+            if !matches!(word(f,64)?,1|2|3) || word(f,72)? > MAX_PARAMETERS as u64 { return Err(TypeError::Signature); }
             for j in 0..i {
                 work.take(1)?;
                 if this.function(j)[..64] == f[..64] { return Err(TypeError::Duplicate); }
             }
             let n = word(f,72)? as usize;
             let mut lane = 0;
-            for p in 0..5 {
+            for p in 0..=MAX_PARAMETERS {
                 let raw = &f[80+p*REF_BYTES..80+(p+1)*REF_BYTES];
                 if p > n {
                     if raw.iter().any(|&b| b != 0) { return Err(TypeError::Signature); }

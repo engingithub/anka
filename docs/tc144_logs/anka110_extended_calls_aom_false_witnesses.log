@@ -1,0 +1,38 @@
+❌ FALSE-EA144-1 symbol record stays 160 bytes
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-2 function type record stays 560 bytes
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-3 v4 AOM is accepted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-4 v4 type blob is accepted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-5 mixed old and new versions are accepted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-6 a ninth parameter slot has a nonzero offset
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-7 a populated slot at or above argc is accepted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-8 an unpopulated slot below argc is accepted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-9 a non-public type in a slot below argc is accepted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-10 argc above eight is accepted by a slot check
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-11 a difference in parameter five is ignored
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-12 a difference in parameter eight is ignored
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-13 differing argc is treated as the same signature
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-14 function record may disagree with symbol argc
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-15 function record may omit a parameter reference
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-16 a pointer takes one lane
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-17 a pointer need not start on an even lane
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EA144-18 five pointers fit in eight lanes
+   Assertion disproved by Z3. Counterexample: 
+
+❌ 0/18 examples passed (18 failed)

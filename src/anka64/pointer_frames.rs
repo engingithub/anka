@@ -388,7 +388,7 @@ mod tests {
         let relocations = symbols + module.symbols.len() as u64 * AOM_SYMBOL_SIZE;
         let total = relocations + module.relocations.len() as u64 * AOM_RELOCATION_SIZE;
         let mut bytes = AOM_MAGIC.to_vec();
-        for word in [4, AOM_HEADER_SIZE, total, AOM_HEADER_SIZE, module.code.len() as u64,
+        for word in [AOM_VERSION, AOM_HEADER_SIZE, total, AOM_HEADER_SIZE, module.code.len() as u64,
             4, rodata, module.rodata.len() as u64, 8, symbols, module.symbols.len() as u64,
             relocations, module.relocations.len() as u64] {
             bytes.extend_from_slice(&word.to_le_bytes());
@@ -405,7 +405,7 @@ mod tests {
                 symbol.size, symbol.return_type, symbol.parameter_types.len() as u64] {
                 bytes.extend_from_slice(&word.to_le_bytes());
             }
-            for i in 0..4 {
+            for i in 0..AOM_MAX_PARAMETERS {
                 bytes.extend_from_slice(&symbol.parameter_types.get(i).copied().unwrap_or(0).to_le_bytes());
             }
         }
@@ -548,12 +548,13 @@ mod tests {
         for symbol in [1, 2] {
             for signature in [vec![], vec![1, 2, 1, 2], vec![1002, 1001],
                 vec![1, 1002], vec![1002, 1, 1], vec![1, 1, 1002], vec![1, 1002, 1],
-                vec![1002, 1001, 1], vec![1, 1, 1, 1002], vec![1002; 4]] {
+                vec![1002, 1001, 1], vec![1, 1, 1, 1002], vec![1002; 4],
+                vec![1; 5], vec![1; 8], vec![1002, 1002, 1002, 1, 1], vec![1002; 3]] {
                 let mut module = module_fixture();
                 module.symbols[symbol].parameter_types = signature;
                 assert!(ValidatedPointerModule::from_aom(&encode_module(&module)).is_ok());
             }
-            for signature in [vec![1002; 5], vec![1; 5]] {
+            for signature in [vec![1002; 5], vec![1; 9], vec![1002, 1002, 1002, 1, 1, 1], vec![1, 1002, 1002, 1002, 1002]] {
                 reject_module_change(|m| m.symbols[symbol].parameter_types = signature);
             }
         }
@@ -594,10 +595,13 @@ mod tests {
         changed[8..16].copy_from_slice(&2u64.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
             Err(PointerModuleError::Aom(AomError::UnsupportedVersion(2)))));
-        // The next unassigned version is unsupported.
-        changed[8..16].copy_from_slice(&5u64.to_le_bytes());
+        // The previous format and the next unassigned version are unsupported.
+        changed[8..16].copy_from_slice(&4u64.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
-            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(5)))));
+            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(4)))));
+        changed[8..16].copy_from_slice(&6u64.to_le_bytes());
+        assert!(matches!(ValidatedPointerModule::from_aom(&changed),
+            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(6)))));
         changed.resize(super::super::dev_compiler::development_compiler_output_size() as usize + 1, 0);
         assert!(matches!(ValidatedPointerModule::from_aom(&changed), Err(PointerModuleError::Capacity)));
     }

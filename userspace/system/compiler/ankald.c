@@ -128,9 +128,9 @@ if(tbase(b)==b+n){return 1;}
 h=tbase(b);end=b+n;
 if(end-h<40){return 0;}
 if(*h!=(20033|(16715<<16)|(22868<<32)|(49<<48))){return 0;}
-if((*(h+8)!=4)|(*(h+16)!=end-h)){return 0;}
+if((*(h+8)!=5)|(*(h+16)!=end-h)){return 0;}
 dc=*(h+24);fc=*(h+32);
-if((dc<0)|((end-h)/112<dc)|(fc<0)|((end-h)/560<fc)|(fc!=*(b+88))){return 0;}
+if((dc<0)|((end-h)/112<dc)|(fc<0)|((end-h)/944<fc)|(fc!=*(b+88))){return 0;}
 d=h+40;i=0;total=0;
 while(i<dc){
 if(end-d<112){return 0;}fields=*(d+88);
@@ -145,7 +145,7 @@ if((complete==0)&(*(d+104)!=2)){if((*(d+72)!=0)|(*(d+80)!=0)|(fields!=0)|(*(d+96
 else{if(((complete!=1)&((complete!=0)|(*(d+104)!=2)))|(*(d+72)<0)|((*(d+72)==0)&((*(d+104)!=2)|(complete!=0)))|(fields==0)|(*(d+96)<=0)|(dc<*(d+96))|(16<*(d+80))|(pow2(*(d+80))==0)){return 0;}}
 old=h+40;j=0;while(j<i){if(teq(d,old,64)==1){return 0;}old=old+112+*(old+88)*176;j=j+1;}
 d=d+112+fields*176;i=i+1;}
-if(end-d!=fc*560){return 0;}
+if(end-d!=fc*944){return 0;}
 d=h+40;i=0;
 while(i<dc){used=0;alignment=1;rank=1;j=0;
 while(j<*(d+88)){
@@ -168,11 +168,11 @@ bytes=tproduct(size,*(f+168),((32767<<48)|(65535<<32)|(65535<<16)|65535)-off);if
 if(alignment<al){alignment=al;}j=j+1;}
 if((*(d+64)==1)|(*(d+104)==2)){if((alignup(used,alignment)!=*(d+72))|(alignment!=*(d+80))|(rank!=*(d+96))){return 0;}}
 d=d+112+*(d+88)*176;i=i+1;}
-i=0;while(i<fc){f=d+i*560;sym=b+*(b+80)+i*160;
+i=0;while(i<fc){f=d+i*944;sym=b+*(b+80)+i*192;
 if((teq(f,sym+8,64)==0)|(*(f+64)!=*(sym+72))|(*(f+72)!=*(sym+120))){return 0;}
-count=*(f+72);if((count<0)|(4<count)){return 0;}
+count=*(f+72);if((count<0)|(8<count)){return 0;}
 j=0;lane=0;
-while(j<5){r=f+80+j*96;
+while(j<9){r=f+80+j*96;
 if(count<j){k=0;while(k<96){if(rb(r+k)!=0){return 0;}k=k+1;}}
 else{if(trefok(b,r)==0){return 0;}
 if((*(r+8)==0)&((*r==4)|((0<j)&(*r==3)))){return 0;}
@@ -189,7 +189,7 @@ return *(d+i*16);
 
 int symbase(int m,int s){
 int b=modbase(m);
-return b+*(b+80)+s*160;
+return b+*(b+80)+s*192;
 }
 
 int vhead(int b,int n){
@@ -202,7 +202,7 @@ if(rb(b+4)!=79){return 0;}
 if(rb(b+5)!=77){return 0;}
 if(rb(b+6)!=49){return 0;}
 if(rb(b+7)!=0){return 0;}
-if(*(b+8)!=4){return 0;}
+if(*(b+8)!=5){return 0;}
 if(*(b+16)!=112){return 0;}
 if(*(b+24)!=n){return 0;}
 int co=*(b+32);
@@ -232,7 +232,7 @@ if(ro!=alignup(ce,8)){return 0;}
 int gap=ce;while(gap<ro){if(rb(b+gap)!=0){return 0;}gap=gap+1;}
 if(so<re){return 0;}
 if(((n-so)>>3)<sc){return 0;}
-int sx=so+sc*160;
+int sx=so+sc*192;
 if(sx<so){return 0;}
 if(xo!=sx){return 0;}
 if(((n-xo)>>3)<xc){return 0;}
@@ -249,7 +249,7 @@ int so=*(b+80);
 int sc=*(b+88);
 int s=0;
 while(s<sc){
-int q=b+so+s*160;
+int q=b+so+s*192;
 int nl=*q;
 if((nl<=0)|(63<nl)){return 0;}
 if(firstc(rb(q+8))==0){return 0;}
@@ -265,7 +265,7 @@ int rt=*(q+112);
 int ac=*(q+120);
 if((kind!=1)&(kind!=2)){return 0;}
 if((kind==2)&((ac!=0)|(rt<1000))){return 0;}
-if(4<ac){return 0;}
+if(8<ac){return 0;}
 if((pubtype(rt)==0)&(tbase(b)==b+*(b+24))){return 0;}
 if((bind==1)|(bind==3)){
 
@@ -277,10 +277,10 @@ if((sec!=0)|(val!=0)|(size!=0)){return 0;}
 }
 p=0;
 while(p<ac){int pt=*(q+128+p*8);if((pt==3)|((pubtype(pt)==0)&(tbase(b)==b+*(b+24)))){return 0;}p=p+1;}
-while(p<4){if(*(q+128+p*8)!=0){return 0;}p=p+1;}
+while(p<8){if(*(q+128+p*8)!=0){return 0;}p=p+1;}
 int t=s+1;
 while(t<sc){
-int z=b+so+t*160;
+int z=b+so+t*192;
 if(nameeq(q+8,nl,z+8,*z)==1){return 0;}
 t=t+1;
 }
@@ -307,7 +307,7 @@ if((sec!=1)|(width!=4)|(kind!=1)){return 0;}
 if((off&3)!=0){return 0;}
 if((cs<off)|(cs-off<4)){return 0;}
 if(sc<=si){return 0;}
-if((*(b+so+si*160+72)!=2)|(*(b+so+si*160+80)!=1)){return 0;}
+if((*(b+so+si*192+72)!=2)|(*(b+so+si*192+80)!=1)){return 0;}
 r=r+1;
 }
 return 1;
@@ -324,7 +324,7 @@ if(vreloc(b,n)==0){return 0;}
 return 1;
 }
 
-int tsymbol(int sym){int m=0;while(m<*(131000+72)){int b=modbase(m);int i=0;while(i<*(b+88)){if(symbase(m,i)==sym){if(tbase(b)==b+*(b+24)){return 0;}return tfuns(b)+i*560;}i=i+1;}m=m+1;}return 0;}
+int tsymbol(int sym){int m=0;while(m<*(131000+72)){int b=modbase(m);int i=0;while(i<*(b+88)){if(symbase(m,i)==sym){if(tbase(b)==b+*(b+24)){return 0;}return tfuns(b)+i*944;}i=i+1;}m=m+1;}return 0;}
 int tpairs(){int m=0;while(m<*(131000+72)){int b=modbase(m);if(tbase(b)<b+*(b+24)){int d=tbase(b)+40;int i=0;while(i<*(tbase(b)+24)){int n=0;while(n<m){int peer=modbase(n);if(tbase(peer)<peer+*(peer+24)){int other=tfind(peer,d);if(other!=0){if(((*(d+104)==0)|(*(d+104)==3))&(*(d+64)==1)&(*(other+64)==1)){int ap=pspublic(b,d);int bp=pspublic(peer,other);if((ap<0)|(bp<0)){return 0;}if((ap==1)&(bp==1)){int c=tgstart(b,peer);if(tgadd(c,d,other)==0){return 0;}if(tgwalk(c)==0){return 0;}}}}}n=n+1;}d=d+112+*(d+88)*176;i=i+1;}}m=m+1;}return 1;}
 int sigsame(int a,int b){
 int ta=tsymbol(a);int tb=tsymbol(b);if((ta!=0)&(tb!=0)){if(*(ta+72)!=*(tb+72)){return 0;}
@@ -501,7 +501,8 @@ while(s<*(b+88)){
 int sym=symbase(m,s);
 int lane=0;
 int p=0;
-while(p<*(sym+120)){
+limit=*(sym+120);
+while(p<limit){
 if(1000<=*(sym+128+p*8)){lane=alignup(lane,2)+2;}else{lane=lane+1;}
 p=p+1;
 }
@@ -929,7 +930,7 @@ if(tgref(c,x+64,y+64)==0){return 0;}j=j+1;}
 return 1;
 }
 int tgstart(int a,int b){int c=*(131000+88)+128;*c=a;*(c+8)=b;*(c+16)=0;return c;}
-int tmodule(int symbol){int i=0;while(i<*(131000+72)){int b=modbase(i);int first=b+*(b+80);if((first<=symbol)&(symbol<first+*(b+88)*160)){return b;}i=i+1;}return 0;}
+int tmodule(int symbol){int i=0;while(i<*(131000+72)){int b=modbase(i);int first=b+*(b+80);if((first<=symbol)&(symbol<first+*(b+88)*192)){return b;}i=i+1;}return 0;}
 
 
 int psnext(int q){int p=q+56+alignup(*(q+8),8)+*(q+32)*8;int i=0;while(i<*(q+40)){p=psrelend(p);i=i+1;}return p+alignup(*(q+48),8);}
@@ -1005,7 +1006,7 @@ q=psnext(q);i=i+1;}
 n=pscount(m,1);i=0;while(i<n){if(tgwork()==0){return 0;}if(psresolve(m,*(q+i*16+8))<0){return 0;}i=i+1;}m=m+1;}return 1;}
 int pspublic(int b,int wanted){int c=tgstart(b,b);int f=tfuns(b);int i=0;int j=0;int r=0;int d=0;
 while(i<*(tbase(b)+32)){if(*(f+64)!=3){j=0;while(j<=*(f+72)){r=f+80+j*96;
-if(*r==4){d=tfind(b,r+16);if(tgadd(c,d,d)==0){return 0-1;}}j=j+1;}}f=f+560;i=i+1;}
+if(*r==4){d=tfind(b,r+16);if(tgadd(c,d,d)==0){return 0-1;}}j=j+1;}}f=f+944;i=i+1;}
 i=0;while(i<*(c+16)){if(tgwork()==0){return 0-1;}d=*(c+48+i*16);if(d==wanted){return 1;}
 j=0;while(j<*(d+88)){r=d+112+j*176+64;if(*r==4){f=tfind(b,r+16);if(tgadd(c,f,f)==0){return 0-1;}}j=j+1;}i=i+1;}return 0;}
 

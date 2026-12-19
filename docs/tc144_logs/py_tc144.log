@@ -1,0 +1,20 @@
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.ExtendedCalls.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.ExtendedCalls.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.ExtendedCalls.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.ExtendedCalls.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.ExtendedCalls.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.ExtendedCalls.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.ExtendedCalls.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.ExtendedCalls.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.ExtendedCalls.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.ExtendedCalls.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.ExtendedCalls.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+test_tc144_arity_mismatch_rejected (__main__.ExtendedCalls.test_tc144_arity_mismatch_rejected) ... ok
+test_tc144_five_parameters_regexec_compiles_in_both_profiles (__main__.ExtendedCalls.test_tc144_five_parameters_regexec_compiles_in_both_profiles) ... ok
+test_tc144_nine_parameters_rejected (__main__.ExtendedCalls.test_tc144_nine_parameters_rejected) ... ok
+test_tc144_up_to_eight_parameters_compile_in_both_profiles (__main__.ExtendedCalls.test_tc144_up_to_eight_parameters_compile_in_both_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.540s
+
+OK

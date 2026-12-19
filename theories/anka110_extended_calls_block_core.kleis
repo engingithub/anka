@@ -1,0 +1,120 @@
+// =============================================================================
+// Anka64 TC144/TC145 — Bounded overflow-argument block (CHERI-style)
+// =============================================================================
+// No axioms. Definitions only. Source model: CHERI purecap ABI (CTSRD-CHERI
+// CompilerDoc ABI.tex): arguments that do not fit the argument registers are
+// passed in memory and reached through ONE bounded capability held in a
+// dedicated register; that register is a zero capability when nothing spilled.
+//
+// Anka64 mapping:
+//   * argument lanes R0..R7 as in anka110_extended_calls_aom_core.kleis
+//   * the first parameter that does not fit its lanes, and every later
+//     parameter, is spilled into a caller frame local (the "block"),
+//   * the callee receives one bounded, read-only pointer to that block in a
+//     dedicated pair, null (untagged zero/zero) when nothing spilled.
+// Slot sizes follow the typed spill rule: a pointer cell is 16 bytes aligned
+// 16, a scalar is 8 bytes aligned 8, and the block length is a multiple of 16.
+// =============================================================================
+
+import "anka110_extended_calls_aom_core.kleis"
+
+define eb_u(n : ℕ) = bvconst(n,64)
+
+// ---- lane assignment with a sticky spill flag --------------------------------
+define eb_fits(lane : BitVec64,is_pointer : Bool) =
+    bvule(ea_next_lane(lane,is_pointer),ea_u(8))
+
+define eb_spilled_after(spilled : Bool,lane : BitVec64,is_pointer : Bool) =
+    spilled ∨ ¬eb_fits(lane,is_pointer)
+
+define eb_lane_after(spilled : Bool,lane : BitVec64,is_pointer : Bool) =
+    if eb_spilled_after(spilled,lane,is_pointer) then lane else ea_next_lane(lane,is_pointer)
+
+// ---- block layout ------------------------------------------------------------
+define eb_slot_size(is_pointer : Bool) = if is_pointer then eb_u(16) else eb_u(8)
+
+define eb_align_up(offset : BitVec64,align : BitVec64) =
+    bvand(bvadd(offset,bvsub(align,eb_u(1))),bvsub(eb_u(0),align))
+
+define eb_slot_offset(used : BitVec64,is_pointer : Bool) =
+    eb_align_up(used,eb_slot_size(is_pointer))
+
+define eb_used_after(used : BitVec64,is_pointer : Bool) =
+    bvadd(eb_slot_offset(used,is_pointer),eb_slot_size(is_pointer))
+
+define eb_block_len(used : BitVec64) = eb_align_up(used,eb_u(16))
+
+// Largest block: eight slots of one 16-byte cell each. Bounding `used` stops the
+// round-up to 16 from wrapping the 64-bit space (used=2^64-1 would round to 0).
+define eb_max_block() = eb_u(128)
+define eb_used_ok(used : BitVec64) = bvule(used,eb_max_block())
+
+// ---- what the callee receives ------------------------------------------------
+// The block pointer exists exactly when something spilled, and then the block
+// has positive, 16-multiple length. With no spill the pair is null.
+define eb_block_pointer_ok(spilled : Bool,used : BitVec64,len : BitVec64,pointer_present : Bool) =
+    if spilled then
+        pointer_present ∧ bvugt(used,eb_u(0)) ∧ eb_used_ok(used) ∧ len=eb_block_len(used)
+    else
+        ¬pointer_present ∧ used=eb_u(0) ∧ len=eb_u(0)
+
+// Callee access: read-only, whole access inside [0,len), no wraparound.
+define eb_access_ok(offset : BitVec64,width : BitVec64,len : BitVec64,write : Bool) =
+    ¬write ∧ bvugt(width,eb_u(0)) ∧ bvule(width,len) ∧ bvule(offset,bvsub(len,width))
+
+// A pointer cell must sit at a 16-aligned offset inside the block.
+define eb_pointer_cell_ok(offset : BitVec64,len : BitVec64) =
+    bvand(offset,eb_u(15))=eb_u(0) ∧ bvule(eb_u(16),len) ∧ bvule(offset,bvsub(len,eb_u(16)))
+
+// The block dies with the caller frame: a stale generation is refused.
+define eb_block_live(frame_live : Bool,generation_matches : Bool) =
+    frame_live ∧ generation_matches
+
+// ---- which register pair carries the block pointer ---------------------------
+// The pair must be a valid CPU pair start (even, at most R10), lie outside the
+// argument lanes R0..R7, and avoid R8: the AnkaCC emitter loads PLOCAL into R8
+// on every local load/store, so R8 is clobbered on every parameter copy. R10/R11
+// is the only pair left. The caller sets it last, immediately before CALL, and
+// the callee must capture it before any other use (qtregconvert clobbers R11).
+define eb_block_reg() = eb_u(10)
+define eb_block_pair_ok(r : BitVec64) =
+    bvuge(r,ea_max_slots()) ∧ bvule(r,eb_u(10)) ∧
+    bvand(r,eb_u(1))=eb_u(0) ∧ r≠eb_u(8)
+
+// ---- what R10/R11 must hold on entry to every call ---------------------------
+// CHERI requires the caller to leave its on-stack-argument register as a zero
+// capability when nothing spilled. The same rule here: EVERY call sets R10/R11.
+// No spill: null, meaning untagged and both words zero, so a stale pointer from
+// an earlier call, or leftover handle bits, can never pass for a live block.
+// Spill: a tagged pointer that names exactly this caller's block (id and
+// generation), never a different allocation and never an older generation.
+define eb_null_pair(tagged : Bool,w0 : BitVec64,w1 : BitVec64) =
+    ¬tagged ∧ w0=eb_u(0) ∧ w1=eb_u(0)
+
+define eb_names_block(pid : BitVec64,pgen : BitVec64,bid : BitVec64,bgen : BitVec64) =
+    bid≠eb_u(0) ∧ bgen≠eb_u(0) ∧ pid=bid ∧ pgen=bgen
+
+define eb_entry_pair_ok(spilled : Bool,tagged : Bool,w0 : BitVec64,w1 : BitVec64,
+    pid : BitVec64,pgen : BitVec64,bid : BitVec64,bgen : BitVec64) =
+    if spilled then tagged ∧ eb_names_block(pid,pgen,bid,bgen)
+    else eb_null_pair(tagged,w0,w1)
+
+// The callee captures the pair before it writes any register that can clobber
+// it (qtregconvert writes R11). Zero writes before the capture.
+define eb_capture_first(writes_before_capture : BitVec64) =
+    writes_before_capture=eb_u(0)
+
+// ---- caller ordering: the pair is set last -----------------------------------
+// q62 loads each argument lane and calls qtregconvert, which writes R4 and R11
+// for narrow integers. So both halves of the pair are written after the final
+// argument-lane load, before CALL, with no other R10/R11 write in between.
+// Positions are instruction indexes in the caller's emitted stream.
+define eb_set_last_ok(last_arg_load : BitVec64,w10 : BitVec64,w11 : BitVec64,
+    call_pos : BitVec64,other_writes_between : BitVec64) =
+    bvult(last_arg_load,w10) ∧ bvult(last_arg_load,w11) ∧
+    bvult(w10,call_pos) ∧ bvult(w11,call_pos) ∧ w10≠w11 ∧
+    other_writes_between=eb_u(0)
+
+// Scope: this is the rule for the unoptimized compiler, which sets the pair on
+// EVERY call. A later optimizer may drop a redundant set; that proof obligation
+// is separate post-nano work and is not defined here.

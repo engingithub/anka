@@ -1,0 +1,191 @@
+// =============================================================================
+// Anka64 TC146 — Signals: hostile witnesses
+// Every example asserts something that must be false.
+// =============================================================================
+import "anka110_signals_core.kleis"
+
+example "FALSE-SG-1 signal zero is a valid number (existence probe without a right)" {
+    assert(sg_number_ok(sg_u(0)))
+}
+
+example "FALSE-SG-2 signal 32 is a valid number" {
+    assert(sg_number_ok(sg_u(32)))
+}
+
+example "FALSE-SG-3 a huge number wraps into the valid range" {
+    assert(sg_number_ok(sg_u(18446744073709551615)))
+}
+
+example "FALSE-SG-4 SIGKILL can be caught" {
+    assert(sg_action_ok(sg_kill(),sg_disp_handler(),true))
+}
+
+example "FALSE-SG-5 SIGSTOP can be ignored" {
+    assert(sg_action_ok(sg_stop(),sg_disp_ignore(),false))
+}
+
+example "FALSE-SG-6 a handler disposition is accepted with no validated entry" {
+    assert(sg_action_ok(sg_int(),sg_disp_handler(),false))
+}
+
+example "FALSE-SG-7 an unknown disposition value (a raw address) is accepted" {
+    assert(sg_action_ok(sg_int(),sg_u(4096),true))
+}
+
+example "FALSE-SG-8 a handler entry that is not exported is valid" {
+    assert(sg_entry_ok(false,true,true,true))
+}
+
+example "FALSE-SG-9 a handler entry with the wrong signature is valid" {
+    assert(sg_entry_ok(true,false,true,true))
+}
+
+example "FALSE-SG-10 a handler entry from a retired image is valid" {
+    assert(sg_entry_ok(true,true,false,true))
+}
+
+example "FALSE-SG-11 a handler entry in another process image is valid" {
+    assert(sg_entry_ok(true,true,true,false))
+}
+
+example "FALSE-SG-12 SIGKILL appears in an effective mask" {
+    assert(sg_in(sg_mask_effective(sg_bit(sg_kill())),sg_kill()))
+}
+
+example "FALSE-SG-13 SIGSTOP appears in an effective mask" {
+    assert(sg_in(sg_mask_effective(sg_universe()),sg_stop()))
+}
+
+example "FALSE-SG-14 a masked ordinary signal is deliverable" {
+    assert(sg_deliverable(sg_bit(sg_int()),sg_bit(sg_int()),sg_int(),false))
+}
+
+example "FALSE-SG-15 a signal is deliverable while a handler frame is active (nesting)" {
+    assert(sg_deliverable(sg_bit(sg_winch()),sg_u(0),sg_winch(),true))
+}
+
+example "FALSE-SG-16 SIGKILL is deliverable while a handler frame is active" {
+    assert(sg_deliverable(sg_bit(sg_kill()),sg_u(0),sg_kill(),true))
+}
+
+example "FALSE-SG-17 a signal that is not pending is deliverable" {
+    assert(sg_deliverable(sg_u(0),sg_u(0),sg_int(),false))
+}
+
+example "FALSE-SG-18 an ignored signal becomes pending" {
+    assert(sg_in(sg_post(sg_u(0),sg_int(),sg_disp_ignore()),sg_int()))
+}
+
+example "FALSE-SG-19 posting an invalid number changes the pending set" {
+    assert(sg_post(sg_u(0),sg_u(40),sg_disp_handler())≠sg_u(0))
+}
+
+example "FALSE-SG-20 two posts of one signal leave two pending bits" {
+    assert(sg_post(sg_post(sg_u(0),sg_int(),sg_disp_handler()),sg_int(),sg_disp_handler())
+           ≠sg_bit(sg_int()))
+}
+
+example "FALSE-SG-21 delivering one signal clears another pending signal" {
+    assert(sg_pending_after_delivery(bvor(sg_bit(sg_int()),sg_bit(sg_winch())),sg_int())
+           =sg_u(0))
+}
+
+example "FALSE-SG-22 delivery leaves the delivered signal pending" {
+    assert(sg_in(sg_pending_after_delivery(sg_bit(sg_int()),sg_int()),sg_int()))
+}
+
+example "FALSE-SG-23 the triggering signal is not masked during its own handler" {
+    assert(¬sg_in(sg_mask_during_handler(sg_u(0),sg_u(0),sg_int()),sg_int()))
+}
+
+example "FALSE-SG-24 a handler may mask SIGKILL through sa_mask" {
+    assert(sg_in(sg_mask_during_handler(sg_u(0),sg_bit(sg_kill()),sg_int()),sg_kill()))
+}
+
+example "FALSE-SG-25 the handler's mask is still in force after return" {
+    assert(sg_mask_after_return(sg_bit(sg_winch()))≠sg_bit(sg_winch()))
+}
+
+example "FALSE-SG-26 kill is accepted with a stale generation" {
+    assert(sg_kill_ok(sg_kill(),true,false,sg_right_signal()))
+}
+
+example "FALSE-SG-27 kill is accepted for a slot that is not live" {
+    assert(sg_kill_ok(sg_kill(),false,true,sg_right_signal()))
+}
+
+example "FALSE-SG-28 kill is accepted without the SIGNAL right" {
+    assert(sg_kill_ok(sg_kill(),true,true,sg_u(0)))
+}
+
+example "FALSE-SG-29 kill is accepted with a different right (not SIGNAL)" {
+    assert(sg_kill_ok(sg_kill(),true,true,sg_u(1)))
+}
+
+example "FALSE-SG-30 kill with signal zero is accepted" {
+    assert(sg_kill_ok(sg_u(0),true,true,sg_right_signal()))
+}
+
+example "FALSE-SG-31 delegation adds the SIGNAL right that the parent lacks" {
+    assert(sg_rights_delegate_ok(sg_u(0),sg_right_signal()))
+}
+
+example "FALSE-SG-32 delegation adds an unrelated right" {
+    assert(sg_rights_delegate_ok(sg_right_signal(),sg_u(9)))
+}
+
+example "FALSE-SG-33 self-stop is accepted for a process that is not live" {
+    assert(sg_self_ok(sg_stop(),false))
+}
+
+example "FALSE-SG-34 the terminal raises SIGKILL on a process" {
+    assert(sg_terminal_may_raise(sg_kill()))
+}
+
+example "FALSE-SG-35 the terminal raises SIGSEGV on a process" {
+    assert(sg_terminal_may_raise(sg_segv()))
+}
+
+example "FALSE-SG-36 a session that does not own the process raises a signal on it" {
+    assert(sg_session_raise_ok(sg_int(),false,true))
+}
+
+example "FALSE-SG-37 a closed session (stale generation) raises a signal" {
+    assert(sg_session_raise_ok(sg_winch(),true,false))
+}
+
+example "FALSE-SG-38 a one-byte flag store is an admitted atomic store" {
+    assert(sg_atomic_store_ok(sg_u(1),true,true))
+}
+
+example "FALSE-SG-39 an unaligned flag store is an admitted atomic store" {
+    assert(sg_atomic_store_ok(sg_u(4),false,true))
+}
+
+example "FALSE-SG-40 a handler stores into a caller's frame" {
+    assert(sg_atomic_store_ok(sg_u(4),true,false))
+}
+
+example "FALSE-SG-41 blocking a signal does not put it in the mask" {
+    assert(¬sg_in(sg_block(sg_u(0),sg_bit(sg_winch())),sg_winch()))
+}
+
+example "FALSE-SG-42 unblocking leaves the signal in the mask" {
+    assert(sg_in(sg_unblock(sg_bit(sg_winch()),sg_bit(sg_winch())),sg_winch()))
+}
+
+example "FALSE-SG-43 blocking SIGKILL succeeds" {
+    assert(sg_in(sg_block(sg_u(0),sg_bit(sg_kill())),sg_kill()))
+}
+
+example "FALSE-SG-44 an exited process leaves its pending signals to the next slot owner" {
+    assert(sg_state_after_exit(sg_bit(sg_int()))=sg_bit(sg_int()))
+}
+
+example "FALSE-SG-45 a handler is live after its image generation changed" {
+    assert(sg_handler_live(false,true))
+}
+
+example "FALSE-SG-46 a handler is live after its frame retired" {
+    assert(sg_handler_live(true,false))
+}

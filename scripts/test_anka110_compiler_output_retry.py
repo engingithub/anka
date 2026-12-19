@@ -170,7 +170,8 @@ word tc_reserve(word kind,word front,word tail,word count){
 
     def test_later_p107_function_table_case_still_fits_selected_arena(self):
         source = ''.join('int f%d(){return 0;}'%i for i in range(65))
-        error, module = self.abi.compile(source,65536)
+        # AOM v5 function records are 944 bytes (was 560): 65*944 > 64 KiB, so use 128 KiB.
+        error, module = self.abi.compile(source,131072)
         self.assertEqual(error,0,self.reply())
         self.assertEqual(strings.word(module,88),65)
 

@@ -98,8 +98,15 @@ fn c34_interfaces_call_lanes_keep_existing_protected_abi() {
     let pointer=ty(4,1,"Node");
     let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();4])]);
     parse(&raw).unwrap();
-    let mut excess=raw;let offset=HEADER_BYTES+DECL_BYTES+72;put(&mut excess,offset,5);
+    // TC144: up to 8 parameters are legal; more than MAX_PARAMETERS is not.
+    let mut excess=raw;let offset=HEADER_BYTES+DECL_BYTES+72;put(&mut excess,offset,9);
     assert_eq!(parse(&excess).unwrap_err(),TypeError::Signature);
+    // Five pointers need ten register lanes, which still exceeds r0..r7.
+    let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();5])]);
+    assert_eq!(parse(&raw).unwrap_err(),TypeError::Signature);
+    // Four pointers fill the eight lanes exactly.
+    let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();4])]);
+    parse(&raw).unwrap();
     let raw=module(vec![node()],vec![function("f",1,ty(4,0,"Node"),vec![])]);
     assert_eq!(parse(&raw).unwrap_err(),TypeError::Signature);
 }

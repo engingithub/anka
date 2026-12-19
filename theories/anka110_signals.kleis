@@ -1,0 +1,142 @@
+// =============================================================================
+// Anka64 TC146 — Signals: positive witnesses taken from nano 9.3 source
+// =============================================================================
+import "anka110_signals_core.kleis"
+
+// nano.c:826-828  newaction.sa_handler = make_a_note; sigaction(SIGINT,...)
+example "SG-1 nano registers a handler for SIGINT with a valid entry" {
+    assert(sg_action_ok(sg_int(),sg_disp_handler(),true))
+}
+
+// nano.c:913-914  deed.sa_handler = SIG_IGN; sigaction(SIGINT,...)
+example "SG-2 nano ignores SIGINT with an explicit ignore disposition" {
+    assert(sg_action_ok(sg_int(),sg_disp_ignore(),false))
+}
+
+// nano.c:895-902  SIGWINCH handler
+example "SG-3 nano registers a SIGWINCH handler" {
+    assert(sg_action_ok(sg_winch(),sg_disp_handler(),true))
+}
+
+// nano.c:919-924  SIGHUP and SIGTERM
+example "SG-4 nano registers SIGHUP and SIGTERM handlers" {
+    assert(sg_action_ok(sg_hup(),sg_disp_handler(),true))
+    assert(sg_action_ok(sg_term(),sg_disp_handler(),true))
+}
+
+// nano.c:926-936  SIGTSTP and SIGCONT
+example "SG-5 nano registers SIGTSTP and SIGCONT handlers" {
+    assert(sg_action_ok(sg_tstp(),sg_disp_handler(),true))
+    assert(sg_action_ok(sg_cont(),sg_disp_handler(),true))
+}
+
+// nano.c:943-946  SIGSEGV and SIGABRT
+example "SG-6 nano registers crash handlers" {
+    assert(sg_action_ok(sg_segv(),sg_disp_handler(),true))
+    assert(sg_action_ok(sg_abrt(),sg_disp_handler(),true))
+}
+
+example "SG-7 a handler entry is an exported void(int) function of the live own image" {
+    assert(sg_entry_ok(true,true,true,true))
+}
+
+example "SG-8 SIGKILL and SIGSTOP are uncatchable" {
+    assert(sg_uncatchable(sg_kill()))
+    assert(sg_uncatchable(sg_stop()))
+    assert(¬sg_catchable(sg_kill()))
+}
+
+example "SG-9 every signal nano names is a valid number" {
+    assert(sg_number_ok(sg_hup()))
+    assert(sg_number_ok(sg_int()))
+    assert(sg_number_ok(sg_quit()))
+    assert(sg_number_ok(sg_abrt()))
+    assert(sg_number_ok(sg_segv()))
+    assert(sg_number_ok(sg_term()))
+    assert(sg_number_ok(sg_cont()))
+    assert(sg_number_ok(sg_tstp()))
+    assert(sg_number_ok(sg_winch()))
+}
+
+// nano.c:1022-1030  sigemptyset; sigaddset(SIGWINCH); sigprocmask(SIG_BLOCK)
+example "SG-10 blocking SIGWINCH puts it in the mask" {
+    assert(sg_in(sg_block(sg_u(0),sg_bit(sg_winch())),sg_winch()))
+}
+
+example "SG-11 unblocking SIGWINCH removes it from the mask" {
+    assert(¬sg_in(sg_unblock(sg_bit(sg_winch()),sg_bit(sg_winch())),sg_winch()))
+}
+
+example "SG-12 a resize that arrives while blocked stays pending and is not deliverable" {
+    assert(sg_in(sg_post(sg_u(0),sg_winch(),sg_disp_handler()),sg_winch()))
+    assert(¬sg_deliverable(sg_bit(sg_winch()),sg_bit(sg_winch()),sg_winch(),false))
+}
+
+example "SG-13 once unblocked the pending resize is deliverable" {
+    assert(sg_deliverable(sg_bit(sg_winch()),sg_u(0),sg_winch(),false))
+}
+
+example "SG-14 delivery consumes exactly the delivered bit" {
+    assert(sg_pending_after_delivery(bvor(sg_bit(sg_int()),sg_bit(sg_winch())),sg_int())
+           = sg_bit(sg_winch()))
+}
+
+example "SG-15 a repeated signal coalesces into one pending bit" {
+    assert(sg_post(sg_post(sg_u(0),sg_int(),sg_disp_handler()),sg_int(),sg_disp_handler())
+           = sg_bit(sg_int()))
+}
+
+example "SG-16 the triggering signal is masked while its handler runs" {
+    assert(sg_in(sg_mask_during_handler(sg_u(0),sg_u(0),sg_int()),sg_int()))
+}
+
+example "SG-17 sa_mask is added to the mask while the handler runs" {
+    assert(sg_in(sg_mask_during_handler(sg_u(0),sg_bit(sg_winch()),sg_int()),sg_winch()))
+}
+
+example "SG-18 the mask in force before delivery is restored on return" {
+    assert(sg_mask_after_return(sg_bit(sg_winch()))=sg_bit(sg_winch()))
+}
+
+// files.c:938-945  kill(pid_of_command, SIGKILL)
+example "SG-19 kill with a live key of the right generation and the SIGNAL right" {
+    assert(sg_kill_ok(sg_kill(),true,true,sg_right_signal()))
+}
+
+// nano.c:985  kill(0, SIGSTOP)
+example "SG-20 a process may stop itself without a key" {
+    assert(sg_self_ok(sg_stop(),true))
+}
+
+example "SG-21 delegation may keep or narrow the SIGNAL right" {
+    assert(sg_rights_delegate_ok(sg_right_signal(),sg_right_signal()))
+    assert(sg_rights_delegate_ok(sg_right_signal(),sg_u(0)))
+}
+
+example "SG-22 the terminal session may raise the three events nano handles" {
+    assert(sg_session_raise_ok(sg_int(),true,true))
+    assert(sg_session_raise_ok(sg_winch(),true,true))
+    assert(sg_session_raise_ok(sg_hup(),true,true))
+}
+
+// global.c:33  volatile sig_atomic_t the_window_resized
+example "SG-23 a handler may store an aligned 32-bit flag in its own static storage" {
+    assert(sg_atomic_store_ok(sg_u(4),true,true))
+}
+
+example "SG-24 SIGKILL and SIGSTOP are never in an effective mask" {
+    assert(¬sg_in(sg_mask_effective(sg_universe()),sg_kill()))
+    assert(¬sg_in(sg_mask_effective(sg_universe()),sg_stop()))
+}
+
+example "SG-25 SIGKILL is deliverable even when every other signal is masked" {
+    assert(sg_deliverable(sg_bit(sg_kill()),sg_universe(),sg_kill(),false))
+}
+
+example "SG-26 an exited process leaves no pending signals for the next slot owner" {
+    assert(sg_state_after_exit(sg_bit(sg_int()))=sg_u(0))
+}
+
+example "SG-27 a handler is live only while its image generation and frame are live" {
+    assert(sg_handler_live(true,true))
+}

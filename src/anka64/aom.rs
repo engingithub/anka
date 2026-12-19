@@ -1,4 +1,4 @@
-//! Anka Object Module (AOM) v4 compact parser and structural validator.
+//! Anka Object Module (AOM) v5 compact parser and structural validator.
 //!
 //! Phase 10.3 freezes the first byte-level object format.  AOM is deliberately
 //! small: one code section, an optional read-only-data section, a fixed-width
@@ -6,12 +6,13 @@
 //! representation only; parsing a valid module grants no execution authority.
 
 pub const AOM_MAGIC: [u8; 8] = *b"ANKAOM1\0";
-pub const AOM_VERSION: u64 = 4;
+pub const AOM_VERSION: u64 = 5;
 pub const AOM_SYMBOL_DATA: u64 = 2;
 pub const AOM_BINDING_INTERNAL: u64 = 3;
 pub const AOM_SECTION_STATIC: u64 = 3;
 pub const AOM_HEADER_SIZE: u64 = 112;
-pub const AOM_SYMBOL_SIZE: u64 = 160;
+pub const AOM_SYMBOL_SIZE: u64 = 192;
+pub const AOM_MAX_PARAMETERS: usize = 8;
 pub const AOM_RELOCATION_SIZE: u64 = 48;
 pub const AOM_SECTION_UNDEFINED: u64 = 0;
 pub const AOM_SECTION_CODE: u64 = 1;
@@ -235,7 +236,7 @@ impl AomModule {
             let size = read_u64(bytes, base + 104)?;
             let return_type = read_u64(bytes, base + 112)?;
             let argc = read_u64(bytes, base + 120)?;
-            if (kind != AOM_SYMBOL_FUNCTION && kind!=AOM_SYMBOL_DATA) || argc > 4 || !public_type(return_type)
+            if (kind != AOM_SYMBOL_FUNCTION && kind!=AOM_SYMBOL_DATA) || argc > AOM_MAX_PARAMETERS as u64 || !public_type(return_type)
                 || (kind==AOM_SYMBOL_DATA && (argc!=0 || return_type<1000)) {
                 return Err(AomError::BadSymbol);
             }
@@ -254,14 +255,15 @@ impl AomModule {
                 _ => return Err(AomError::BadSymbol),
             }
             let mut parameter_types = Vec::new();
-            for p in 0..argc as usize {
+            let checked_params = argc as usize;
+            for p in 0..checked_params {
                 let parameter_type = read_u64(bytes, base + 128 + p * 8)?;
                 if parameter_type == 3 || !public_type(parameter_type) {
                     return Err(AomError::BadSymbol);
                 }
                 parameter_types.push(parameter_type);
             }
-            for p in argc as usize..4 {
+            for p in checked_params..AOM_MAX_PARAMETERS {
                 if read_u64(bytes, base + 128 + p * 8)? != 0 {
                     return Err(AomError::BadSymbol);
                 }

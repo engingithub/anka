@@ -1,0 +1,16 @@
+test_abi2_refuses_obsolete_request_formats_before_emission (test_anka110_structures_compiler.Structures.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (test_anka110_structures_compiler.Structures.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (test_anka110_structures_compiler.Structures.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (test_anka110_structures_compiler.Structures.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (test_anka110_structures_compiler.Structures.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (test_anka110_structures_compiler.Structures.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (test_anka110_structures_compiler.Structures.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (test_anka110_structures_compiler.Structures.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (test_anka110_structures_compiler.Structures.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (test_anka110_structures_compiler.Structures.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (test_anka110_structures_compiler.Structures.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.199s
+
+OK

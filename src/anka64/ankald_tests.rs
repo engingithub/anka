@@ -2,7 +2,7 @@
 
 use std::sync::OnceLock;
 
-use super::aom::{AomModule, AOM_RELOC_CALL_PC22};
+use super::aom::{AomModule, AOM_MAX_PARAMETERS, AOM_RELOC_CALL_PC22, AOM_SYMBOL_SIZE, AOM_VERSION};
 use super::ankald::{
     link_and_publish_with_ankald, publish_linked_image, run_ankald,
     AnkaldError, AnkaldLinkPublishError,
@@ -100,10 +100,10 @@ pub(crate) fn protected_test_aom(code: &[u8], metadata: &[u8],
     symbols: &[(&str, u64, u64, &[u64])], relocations: &[(u64, u64)]) -> Vec<u8> {
     let rodata = (112 + code.len() as u64 + 7) & !7;
     let syms = rodata + metadata.len() as u64;
-    let relocs = syms + symbols.len() as u64 * 160;
+    let relocs = syms + symbols.len() as u64 * AOM_SYMBOL_SIZE;
     let total = relocs + relocations.len() as u64 * 48;
     let mut bytes = b"ANKAOM1\0".to_vec();
-    for word in [4, 112, total, 112, code.len() as u64, 4, rodata,
+    for word in [AOM_VERSION, 112, total, 112, code.len() as u64, 4, rodata,
         metadata.len() as u64, 8, syms, symbols.len() as u64, relocs, relocations.len() as u64] {
         bytes.extend_from_slice(&word.to_le_bytes());
     }
@@ -117,7 +117,7 @@ pub(crate) fn protected_test_aom(code: &[u8], metadata: &[u8],
         for word in [binding, 1, if binding == 1 { 1 } else { 0 }, value, 0, 1, params.len() as u64] {
             bytes.extend_from_slice(&word.to_le_bytes());
         }
-        for i in 0..4 { bytes.extend_from_slice(&params.get(i).copied().unwrap_or(0).to_le_bytes()); }
+        for i in 0..AOM_MAX_PARAMETERS { bytes.extend_from_slice(&params.get(i).copied().unwrap_or(0).to_le_bytes()); }
     }
     for &(offset, symbol) in relocations {
         for word in [1, offset, 4, 1, symbol, 0] { bytes.extend_from_slice(&word.to_le_bytes()); }
@@ -200,7 +200,7 @@ fn p108_protected_link_rejects_mixed_profiles_and_changed_entry_contract() {
     assert_eq!(run_ankald(&ankald_image().bytes, &[inputs[0].bytes(), inputs[1].bytes()], "tail"), Err(AnkaldError::LinkerRejected(8)));
     for (offset, value) in [(112, 2), (120, 1)] {
         let mut changed = inputs[0].bytes().to_vec();
-        let symbol = inputs[0].module().header.symbol_offset as usize + 2 * 160;
+        let symbol = inputs[0].module().header.symbol_offset as usize + 2 * AOM_SYMBOL_SIZE as usize;
         set_word(&mut changed, symbol + offset, value);
         if offset == 120 { set_word(&mut changed, symbol + 128, 1); }
         let wrong = vec![ValidatedPointerModule::from_aom(&changed).unwrap(), inputs[1].clone()];

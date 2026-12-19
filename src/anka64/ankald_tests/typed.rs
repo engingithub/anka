@@ -27,17 +27,17 @@ fn typed(mut bytes:Vec<u8>,tag:&str,complete:bool,field_name:&str) -> Vec<u8> {
         let function=trailer.len();
         name(&mut trailer,&s.name);w(&mut trailer,s.binding);w(&mut trailer,s.parameter_types.len() as u64);
         reference(&mut trailer,s.return_type,tag);
-        for j in 0..4 {
+        for j in 0..8 {
             let wire=s.parameter_types.get(j).copied().unwrap_or(0);
             let wire=if wire==1002 {1004} else {wire};
             if wire==0 {trailer.extend([0;REF_BYTES]);} else {reference(&mut trailer,wire,tag);}
-            set_word(&mut bytes,parsed.header.symbol_offset as usize+i*160+128+j*8,wire);
+            set_word(&mut bytes,parsed.header.symbol_offset as usize+i*192+128+j*8,wire);
         }
         assert_eq!(trailer.len()-function,FUNCTION_BYTES);
     }
     let size=trailer.len() as u64;set_word(&mut trailer,16,size);
     bytes.extend(trailer);let size=bytes.len() as u64;
-    set_word(&mut bytes,8,4);set_word(&mut bytes,24,size);bytes
+    set_word(&mut bytes,8,5);set_word(&mut bytes,24,size);bytes
 }
 
 #[test]
@@ -46,7 +46,7 @@ fn c35_typed_objects_bind_exact_symbols_and_reject_tail_or_downgrade() {
     let bytes=typed(fixture[0].bytes().to_vec(),"Node",true,"value");
     let module=AomModule::parse(&bytes).unwrap();assert!(!module.interface.is_empty());
     ValidatedPointerModule::from_aom(&bytes).unwrap();
-    for offset in [8,24,module.header.symbol_offset as usize+160+128] {
+    for offset in [8,24,module.header.symbol_offset as usize+192+128] {
         let mut bad=bytes.clone();set_word(&mut bad,offset,1);assert!(AomModule::parse(&bad).is_err());
     }
     let mut bad=bytes.clone();bad.extend([0;8]);let n=bad.len() as u64;set_word(&mut bad,24,n);

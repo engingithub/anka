@@ -442,7 +442,7 @@ mod tests {
                 // Both declarations have the same char* return type.
                 let parsed = crate::anka64::aom::AomModule::parse(&bytes).unwrap();
                 let i = parsed.symbols.iter().position(|s| s.name == "helper").unwrap();
-                let offset = parsed.header.symbol_offset as usize + i * 160 + 112;
+                let offset = parsed.header.symbol_offset as usize + i * crate::anka64::aom::AOM_SYMBOL_SIZE as usize + 112;
                 bytes[offset..offset+8].copy_from_slice(&1002u64.to_le_bytes());
             }
             ValidatedPointerModule::from_aom(&bytes).unwrap()

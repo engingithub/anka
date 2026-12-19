@@ -1,0 +1,23 @@
+✅ EA144-1 symbol record is 192 bytes
+✅ EA144-2 function type record is 944 bytes
+✅ EA144-3 only v5 with v5 type blob is accepted
+✅ EA144-4 v4 AOM is refused
+✅ EA144-5 v4 type blob is refused
+✅ EA144-6 eighth parameter slot sits inside the record
+✅ EA144-7 ninth slot has no offset
+✅ EA144-8 last function reference sits inside the record
+✅ EA144-9 slot below argc must be populated and public
+✅ EA144-10 slot at or above argc must be zero
+✅ EA144-11 unpopulated slot below argc is refused
+✅ EA144-12 equal five-parameter signatures agree
+✅ EA144-13 difference in parameter five is detected
+✅ EA144-14 difference in parameter eight is detected
+✅ EA144-15 argc mismatch is detected
+✅ EA144-16 function record with argc+1 references is accepted
+✅ EA144-17 function record disagreeing with symbol argc is refused
+✅ EA144-18 three pointers and two scalars use exactly eight lanes
+✅ EA144-19 a scalar before a pointer wastes an alignment lane
+✅ EA144-20 eight scalars use eight lanes
+✅ EA144-21 five pointers exceed eight lanes
+
+✅ 21 examples passed

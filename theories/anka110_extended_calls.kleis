@@ -1,0 +1,60 @@
+// =============================================================================
+// Anka64 Phase 11.0 / TC144 — Extended Calling Convention Positive Witnesses
+// =============================================================================
+
+import "anka110_extended_calls_core.kleis"
+
+example "EC144-1 zero arguments valid" {
+    assert(ec144_arity_valid(ec144_u(0)))
+}
+
+example "EC144-2 four arguments valid" {
+    assert(ec144_arity_valid(ec144_u(4)))
+}
+
+example "EC144-3 five arguments valid for regexec" {
+    assert(ec144_arity_valid(ec144_u(5)))
+}
+
+example "EC144-4 eight arguments at upper bound" {
+    assert(ec144_arity_valid(ec144_u(8)))
+}
+
+example "EC144-5 parameter register mapping 0..7" {
+    assert(ec144_param_reg(ec144_u(0))=ec144_u(0))
+    assert(ec144_param_reg(ec144_u(4))=ec144_u(4))
+    assert(ec144_param_reg(ec144_u(5))=ec144_u(5))
+    assert(ec144_param_reg(ec144_u(7))=ec144_u(7))
+}
+
+example "EC144-6 argument registers are distinct" {
+    assert(∀ i : BitVec64 . ∀ j : BitVec64 . ec144_arg_register_distinct(i,j))
+}
+
+example "EC144-7 signature matching for 5-argument functions" {
+    assert(ec144_signature_match(ec144_u(1),ec144_u(5),ec144_u(1),ec144_u(5)))
+}
+
+example "EC144-8 signature mismatch on arity rejected" {
+    assert(¬ec144_signature_match(ec144_u(1),ec144_u(5),ec144_u(1),ec144_u(4)))
+}
+
+example "EC144-9 signature mismatch on return type rejected" {
+    assert(¬ec144_signature_match(ec144_u(1),ec144_u(5),ec144_u(2),ec144_u(5)))
+}
+
+example "EC144-10 valid call site with 5 arguments" {
+    assert(ec144_call_site_valid(ec144_u(5),ec144_u(5)))
+}
+
+example "EC144-11 call site arity mismatch rejected" {
+    assert(¬ec144_call_site_valid(ec144_u(5),ec144_u(4)))
+}
+
+example "EC144-12 callee frame reservation includes parameter slots" {
+    assert(ec144_callee_frame_slots(ec144_u(5),ec144_u(3))=ec144_u(8))
+}
+
+example "EC144-13 caller preserves intermediate slots for 5 args" {
+    assert(ec144_caller_eval_slots(ec144_u(5))=ec144_u(5))
+}

@@ -1,0 +1,106 @@
+// =============================================================================
+// Anka64 TC144/TC145 — Bounded overflow-argument block: positive witnesses
+// =============================================================================
+
+import "anka110_extended_calls_block_core.kleis"
+
+// regexec(const regex_t*,const char*,size_t,regmatch_t*,int): ptr,ptr,int,ptr,int
+example "EB-1 regexec: pointer, pointer, int occupy lanes 0..4 without spill" {
+    assert(eb_lane_after(false,ea_u(0),true)=ea_u(2))
+    assert(eb_lane_after(false,ea_u(2),true)=ea_u(4))
+    assert(eb_lane_after(false,ea_u(4),false)=ea_u(5))
+    assert(¬eb_spilled_after(false,ea_u(4),false))
+}
+
+example "EB-2 regexec: fourth parameter (pointer) still fits lanes 6..7" {
+    assert(eb_fits(ea_u(5),true))
+    assert(eb_lane_after(false,ea_u(5),true)=ea_u(8))
+}
+
+example "EB-3 regexec: fifth parameter (int) does not fit and spills" {
+    assert(¬eb_fits(ea_u(8),false))
+    assert(eb_spilled_after(false,ea_u(8),false))
+}
+
+example "EB-4 a spilled parameter leaves the lane counter unchanged" {
+    assert(eb_lane_after(false,ea_u(8),false)=ea_u(8))
+}
+
+example "EB-5 once spilled, a later scalar that would fit still spills" {
+    assert(eb_fits(ea_u(2),false))
+    assert(eb_spilled_after(true,ea_u(2),false))
+    assert(eb_lane_after(true,ea_u(2),false)=ea_u(2))
+}
+
+example "EB-6 eight scalars fit and nothing spills" {
+    assert(eb_fits(ea_u(7),false))
+    assert(¬eb_spilled_after(false,ea_u(7),false))
+}
+
+example "EB-7 a ninth scalar spills" {
+    assert(¬eb_fits(ea_u(8),false))
+}
+
+example "EB-8 regexec block: one scalar at offset 0, used 8, length 16" {
+    assert(eb_slot_offset(eb_u(0),false)=eb_u(0))
+    assert(eb_used_after(eb_u(0),false)=eb_u(8))
+    assert(eb_block_len(eb_u(8))=eb_u(16))
+}
+
+example "EB-9 scalar then pointer in block: pointer cell at 16, used 32" {
+    assert(eb_slot_offset(eb_used_after(eb_u(0),false),true)=eb_u(16))
+    assert(eb_used_after(eb_used_after(eb_u(0),false),true)=eb_u(32))
+    assert(eb_block_len(eb_u(32))=eb_u(32))
+}
+
+example "EB-10 two scalars pack into one 16-byte block" {
+    assert(eb_used_after(eb_used_after(eb_u(0),false),false)=eb_u(16))
+    assert(eb_block_len(eb_u(16))=eb_u(16))
+}
+
+example "EB-11 block pointer present exactly when spilled" {
+    assert(eb_block_pointer_ok(true,eb_u(8),eb_u(16),true))
+}
+
+example "EB-12 no spill means null block pair and zero length" {
+    assert(eb_block_pointer_ok(false,eb_u(0),eb_u(0),false))
+}
+
+example "EB-13 callee reads the first and last word of a 16-byte block" {
+    assert(eb_access_ok(eb_u(0),eb_u(8),eb_u(16),false))
+    assert(eb_access_ok(eb_u(8),eb_u(8),eb_u(16),false))
+}
+
+example "EB-14 pointer cell at 0 and 16 in a 32-byte block" {
+    assert(eb_pointer_cell_ok(eb_u(0),eb_u(32)))
+    assert(eb_pointer_cell_ok(eb_u(16),eb_u(32)))
+}
+
+example "EB-15 live block needs live frame and matching generation" {
+    assert(eb_block_live(true,true))
+}
+
+example "EB-16 the block pointer pair is R10/R11" {
+    assert(eb_block_reg()=eb_u(10))
+    assert(eb_block_pair_ok(eb_block_reg()))
+}
+
+example "EB-17 a spilling call enters with a tagged pointer naming this block" {
+    assert(eb_entry_pair_ok(true,true,eb_u(0),eb_u(0),eb_u(7),eb_u(3),eb_u(7),eb_u(3)))
+}
+
+example "EB-18 a call with no spill enters with a null pair" {
+    assert(eb_entry_pair_ok(false,false,eb_u(0),eb_u(0),eb_u(0),eb_u(0),eb_u(0),eb_u(0)))
+}
+
+example "EB-19 the callee captures the pair before any other write" {
+    assert(eb_capture_first(eb_u(0)))
+}
+
+example "EB-20 both pair halves are written after the last argument load, before CALL" {
+    assert(eb_set_last_ok(eb_u(10),eb_u(11),eb_u(12),eb_u(13),eb_u(0)))
+}
+
+example "EB-21 the pair is written even when no argument lane was loaded" {
+    assert(eb_set_last_ok(eb_u(0),eb_u(1),eb_u(2),eb_u(3),eb_u(0)))
+}

@@ -1,0 +1,37 @@
+// =============================================================================
+// Anka64 Phase 11.0 / TC144 — Extended Calling Convention Hostile Witnesses
+// =============================================================================
+
+import "anka110_extended_calls_core.kleis"
+
+example "FALSE-EC144-1 nine arguments admitted" {
+    assert(ec144_arity_valid(ec144_u(9)))
+}
+
+example "FALSE-EC144-2 parameter 8 maps to valid register" {
+    assert(ec144_is_valid_reg(ec144_param_reg(ec144_u(8))))
+}
+
+example "FALSE-EC144-3 arity mismatch accepted in signature match" {
+    assert(ec144_signature_match(ec144_u(1),ec144_u(5),ec144_u(1),ec144_u(6)))
+}
+
+example "FALSE-EC144-4 return mismatch accepted in signature match" {
+    assert(ec144_signature_match(ec144_u(1),ec144_u(5),ec144_u(2),ec144_u(5)))
+}
+
+example "FALSE-EC144-5 arity mismatch admitted at call site" {
+    assert(ec144_call_site_valid(ec144_u(5),ec144_u(6)))
+}
+
+example "FALSE-EC144-6 nine-argument call site admitted" {
+    assert(ec144_call_site_valid(ec144_u(9),ec144_u(9)))
+}
+
+example "FALSE-EC144-7 distinct parameter indices alias same register" {
+    assert(∃ i : BitVec64 . ∃ j : BitVec64 . bvult(i,ec144_max_arity()) ∧ bvult(j,ec144_max_arity()) ∧ i≠j ∧ ec144_param_reg(i)=ec144_param_reg(j))
+}
+
+example "FALSE-EC144-8 caller allocates zero evaluation slots for 5 args" {
+    assert(ec144_caller_eval_slots(ec144_u(5))=ec144_u(0))
+}

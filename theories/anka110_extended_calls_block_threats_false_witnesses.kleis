@@ -1,0 +1,181 @@
+// =============================================================================
+// Anka64 TC145 candidate — Block threat model: hostile witnesses
+// =============================================================================
+// Every example asserts that an ATTACK succeeds. The gate passes only when Z3
+// disproves every one (0/N passed, each "Assertion disproved by Z3").
+// Same scenario as the positive controls: frame id 7 gen 3, 128 bytes at 4096,
+// block [32,48) READ. Attacker names: callee = malicious callee, caller =
+// malicious caller.
+// =============================================================================
+
+import "anka110_extended_calls_block_threats_core.kleis"
+
+// ---- Callee reads outside the block -----------------------------------------
+example "FALSE-TM-1 callee reads one word past the block end" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(48,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-2 callee reads a word straddling the block end" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(44,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-3 callee reads below the block start (caller locals)" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(24,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-4 callee reads at a wrapped offset" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvsub(bvconst(0,64),bvconst(8,64)),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+// ---- Callee widens or amplifies its view ------------------------------------
+example "FALSE-TM-5 callee widens the view end to the whole frame" {
+    assert(ptr107_narrow(bvconst(32,64),bvconst(48,64),bvconst(1,64),
+        bvconst(32,64),bvconst(128,64),bvconst(32,64),bvconst(1,64)))
+}
+
+example "FALSE-TM-6 callee widens the view start below the block" {
+    assert(ptr107_narrow(bvconst(32,64),bvconst(48,64),bvconst(1,64),
+        bvconst(0,64),bvconst(48,64),bvconst(0,64),bvconst(1,64)))
+}
+
+example "FALSE-TM-7 callee amplifies READ to READ+WRITE" {
+    assert(ptr107_narrow(bvconst(32,64),bvconst(48,64),bvconst(1,64),
+        bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(3,64)))
+}
+
+example "FALSE-TM-8 callee swaps READ for WRITE" {
+    assert(ptr107_narrow(bvconst(32,64),bvconst(48,64),bvconst(1,64),
+        bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(2,64)))
+}
+
+// ---- Callee mutates the caller's block ---------------------------------------
+example "FALSE-TM-9 callee writes the block" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(2,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-10 a writable block pointer is accepted at the call boundary" {
+    assert(eb_rights_ok(bvconst(3,64)))
+}
+
+// ---- Stale, forged and substituted block pointers ---------------------------
+example "FALSE-TM-11 block used after the caller frame was retired and reused (generation 4)" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(4,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-12 block used after the caller frame was retired (not live)" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(0,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-13 block pointer minted from an integer (not authentic)" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(0,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-14 block pointer for allocation 8 used against allocation 7" {
+    assert(ptr107_access(bvconst(8,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-15 access the Fabric did not admit" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(0,8),bvconst(1,8)))
+}
+
+example "FALSE-TM-16 misaligned access" {
+    assert(ptr107_access(bvconst(7,64),bvconst(3,64),bvconst(7,64),bvconst(3,64),bvconst(1,8),bvconst(1,8),
+        bvconst(4096,64),bvconst(128,64),bvconst(32,64),bvconst(48,64),bvconst(32,64),bvconst(8,64),
+        bvconst(1,64),bvconst(1,64),bvconst(1,8),bvconst(0,8)))
+}
+
+// ---- Malicious caller: wrong view, wrong contents ---------------------------
+example "FALSE-TM-17 caller hands over the whole frame as the block" {
+    assert(eb_view_exact(bvconst(0,64),bvconst(128,64),bvconst(32,64),bvconst(16,64)))
+}
+
+example "FALSE-TM-18 caller hands over the block plus the bytes after it" {
+    assert(eb_view_exact(bvconst(32,64),bvconst(64,64),bvconst(32,64),bvconst(16,64)))
+}
+
+example "FALSE-TM-19 caller hands over a view that starts early" {
+    assert(eb_view_exact(bvconst(16,64),bvconst(48,64),bvconst(32,64),bvconst(16,64)))
+}
+
+example "FALSE-TM-20 caller describes a block whose end wraps the address space" {
+    assert(eb_view_exact(bvconst(32,64),bvconst(16,64),bvconst(32,64),bvsub(bvconst(0,64),bvconst(16,64))))
+}
+
+example "FALSE-TM-21 caller stores an untagged cell in a pointer slot" {
+    assert(eb_slot_kind_ok(true,false))
+}
+
+example "FALSE-TM-22 caller stores a tagged cell in a scalar slot" {
+    assert(eb_slot_kind_ok(false,true))
+}
+
+example "FALSE-TM-23 caller leaves half the block uninitialised" {
+    assert(eb_fully_initialized(bvconst(8,64),bvconst(16,64)))
+}
+
+example "FALSE-TM-24 caller leaves the whole block uninitialised" {
+    assert(eb_fully_initialized(bvconst(0,64),bvconst(16,64)))
+}
+
+// ---- Caller and callee disagree ----------------------------------------------
+example "FALSE-TM-25 caller passes a block the callee does not expect" {
+    assert(eb_call_agree(true,false))
+}
+
+example "FALSE-TM-26 caller passes no block to a callee that expects one" {
+    assert(eb_call_agree(false,true))
+}
+
+example "FALSE-TM-27 caller passes a longer block than the callee expects" {
+    assert(eb_len_agree(bvconst(32,64),bvconst(8,64)))
+}
+
+example "FALSE-TM-28 caller passes a shorter block than the callee expects" {
+    assert(eb_len_agree(bvconst(16,64),bvconst(24,64)))
+}
+
+// ---- Arithmetic --------------------------------------------------------------
+example "FALSE-TM-29 callee expects used=2^64-1 and rounding wraps to length 0" {
+    assert(eb_len_agree(bvconst(0,64),bvsub(bvconst(0,64),bvconst(1,64))))
+}
+
+example "FALSE-TM-30 a block larger than eight cells is accepted" {
+    assert(eb_used_ok(bvconst(129,64)))
+}
+
+example "FALSE-TM-31 spill with used=2^64-1 and length 0 passes the core block check" {
+    assert(eb_block_pointer_ok(true,bvsub(bvconst(0,64),bvconst(1,64)),bvconst(0,64),true))
+}
+
+// ---- Time of check to time of use, and escape --------------------------------
+example "FALSE-TM-32 a writer is active while the callee runs" {
+    assert(eb_frozen(bvconst(1,64)))
+}
+
+example "FALSE-TM-33 block pointer stored into a global (depth 0)" {
+    assert(eb_store_ok(bvconst(3,64),bvconst(0,64)))
+}
+
+example "FALSE-TM-34 block pointer stored into an older caller frame" {
+    assert(eb_store_ok(bvconst(3,64),bvconst(2,64)))
+}

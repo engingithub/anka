@@ -1,0 +1,93 @@
+// =============================================================================
+// Anka64 TC144 — AOM v5 positive witnesses
+// =============================================================================
+
+import "anka110_extended_calls_aom_core.kleis"
+
+example "EA144-1 symbol record is 192 bytes" {
+    assert(ea_symbol_size()=ea_u(192))
+}
+
+example "EA144-2 function type record is 944 bytes" {
+    assert(ea_fn_size()=ea_u(944))
+}
+
+example "EA144-3 only v5 with v5 type blob is accepted" {
+    assert(ea_version_accepted(ea_u(5),ea_u(5)))
+}
+
+example "EA144-4 v4 AOM is refused" {
+    assert(¬ea_version_accepted(ea_u(4),ea_u(5)))
+}
+
+example "EA144-5 v4 type blob is refused" {
+    assert(¬ea_version_accepted(ea_u(5),ea_u(4)))
+}
+
+example "EA144-6 eighth parameter slot sits inside the record" {
+    assert(ea_slot_offset(ea_u(7))=ea_u(184))
+    assert(bvadd(ea_slot_offset(ea_u(7)),ea_u(8))=ea_symbol_size())
+}
+
+example "EA144-7 ninth slot has no offset" {
+    assert(ea_slot_offset(ea_u(8))=ea_u(0))
+}
+
+example "EA144-8 last function reference sits inside the record" {
+    assert(ea_ref_offset(ea_u(8))=ea_u(848))
+    assert(bvadd(ea_ref_offset(ea_u(8)),ea_ref_size())=ea_fn_size())
+}
+
+example "EA144-9 slot below argc must be populated and public" {
+    assert(ea_slot_ok(ea_u(5),ea_u(6),ea_u(1),true))
+}
+
+example "EA144-10 slot at or above argc must be zero" {
+    assert(ea_slot_ok(ea_u(6),ea_u(6),ea_u(0),false))
+    assert(¬ea_slot_ok(ea_u(6),ea_u(6),ea_u(1),true))
+}
+
+example "EA144-11 unpopulated slot below argc is refused" {
+    assert(¬ea_slot_ok(ea_u(5),ea_u(6),ea_u(0),true))
+}
+
+example "EA144-12 equal five-parameter signatures agree" {
+    assert(ea_sig_same(ea_u(5),ea_u(5),ea_u(8)))
+}
+
+example "EA144-13 difference in parameter five is detected" {
+    assert(¬ea_sig_same(ea_u(5),ea_u(5),ea_u(4)))
+}
+
+example "EA144-14 difference in parameter eight is detected" {
+    assert(¬ea_sig_same(ea_u(8),ea_u(8),ea_u(7)))
+}
+
+example "EA144-15 argc mismatch is detected" {
+    assert(¬ea_sig_same(ea_u(5),ea_u(6),ea_u(8)))
+}
+
+example "EA144-16 function record with argc+1 references is accepted" {
+    assert(ea_fn_record_ok(ea_u(5),ea_u(5),ea_u(6)))
+}
+
+example "EA144-17 function record disagreeing with symbol argc is refused" {
+    assert(¬ea_fn_record_ok(ea_u(5),ea_u(4),ea_u(6)))
+}
+
+example "EA144-18 three pointers and two scalars use exactly eight lanes" {
+    assert(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_u(0),true),true),true),false),false)=ea_u(8))
+    assert(ea_lanes_ok(ea_u(8)))
+}
+
+example "EA144-19 a scalar before a pointer wastes an alignment lane" {
+    assert(ea_next_lane(ea_next_lane(ea_u(0),false),true)=ea_u(4))
+}
+
+example "EA144-20 eight scalars use eight lanes" {
+    assert(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_u(0),false),false),false),false),false),false),false),false)=ea_u(8))
+}
+
+example "EA144-21 five pointers exceed eight lanes" {
+    assert(¬ea_lanes_ok(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_u(0),true),true),true),true),true)))
+}

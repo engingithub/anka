@@ -1,0 +1,38 @@
+// =============================================================================
+// Anka64 Phase 11.0 / TC144 — Extended Calling Convention (5+ Fixed Arguments)
+// =============================================================================
+// No new axioms. Axiom-free definitions for fixed function calling conventions
+// supporting up to 8 scalar/pointer arguments in registers R0 through R7.
+// =============================================================================
+
+import "anka110_compiler_foundations_core.kleis"
+
+define ec144_u(n : ℕ) = bvconst(n,64)
+define ec144_max_arity() = ec144_u(8)
+
+define ec144_is_valid_reg(r : BitVec64) =
+    bvule(r,ec144_u(7))
+
+define ec144_param_reg(pos : BitVec64) =
+    if bvule(pos,ec144_u(7)) then pos else ec144_u(255)
+
+define ec144_arity_valid(k : BitVec64) =
+    bvule(k,ec144_max_arity())
+
+define ec144_type_supported(t : BitVec64) =
+    t=ec144_u(1) ∨ t=ec144_u(2) ∨ t=ec144_u(3) ∨ (bvuge(t,ec144_u(4196)) ∧ bvule(t,ec144_u(65535)))
+
+define ec144_signature_match(ret_a : BitVec64, argc_a : BitVec64, ret_b : BitVec64, argc_b : BitVec64) =
+    ret_a=ret_b ∧ argc_a=argc_b ∧ ec144_arity_valid(argc_a)
+
+define ec144_call_site_valid(def_argc : BitVec64, call_argc : BitVec64) =
+    def_argc=call_argc ∧ ec144_arity_valid(call_argc)
+
+define ec144_callee_frame_slots(argc : BitVec64, locals : BitVec64) =
+    bvadd(argc,locals)
+
+define ec144_caller_eval_slots(argc : BitVec64) =
+    if ec144_arity_valid(argc) then argc else ec144_u(0)
+
+define ec144_arg_register_distinct(i : BitVec64, j : BitVec64) =
+    bvult(i,ec144_max_arity()) ∧ bvult(j,ec144_max_arity()) ∧ i≠j → ec144_param_reg(i)≠ec144_param_reg(j)

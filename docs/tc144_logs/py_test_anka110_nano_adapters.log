@@ -1,0 +1,12 @@
+test_actual_adapter_library_and_guest_source (test_anka110_nano_adapters.Adapters.test_actual_adapter_library_and_guest_source) ... ok
+test_all_thirteen_baseline_sources (test_anka110_nano_adapters.Adapters.test_all_thirteen_baseline_sources) ... ok
+test_dimensions_initialization_qualification_and_nondecay (test_anka110_nano_adapters.Adapters.test_dimensions_initialization_qualification_and_nondecay) ... ok
+test_every_laptop_source_and_cross_module_probe (test_anka110_nano_adapters.Adapters.test_every_laptop_source_and_cross_module_probe) ... ok
+test_link_graph_work_is_selected_and_exhaustion_publishes_nothing (test_anka110_nano_adapters.Adapters.test_link_graph_work_is_selected_and_exhaustion_publishes_nothing) ... ok
+test_named_opaque_bridge_cannot_hide_conflicting_definitions (test_anka110_nano_adapters.Adapters.test_named_opaque_bridge_cannot_hide_conflicting_definitions) ... ok
+test_public_graph_compatibility_is_independent_of_local_ids (test_anka110_nano_adapters.Adapters.test_public_graph_compatibility_is_independent_of_local_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.004s
+
+OK

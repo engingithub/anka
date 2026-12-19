@@ -1,0 +1,77 @@
+// =============================================================================
+// Anka64 TC144 — AOM v5 hostile witnesses (each must be disproved by Z3)
+// =============================================================================
+
+import "anka110_extended_calls_aom_core.kleis"
+
+example "FALSE-EA144-1 symbol record stays 160 bytes" {
+    assert(ea_symbol_size()=ea_u(160))
+}
+
+example "FALSE-EA144-2 function type record stays 560 bytes" {
+    assert(ea_fn_size()=ea_u(560))
+}
+
+example "FALSE-EA144-3 v4 AOM is accepted" {
+    assert(ea_version_accepted(ea_u(4),ea_u(5)))
+}
+
+example "FALSE-EA144-4 v4 type blob is accepted" {
+    assert(ea_version_accepted(ea_u(5),ea_u(4)))
+}
+
+example "FALSE-EA144-5 mixed old and new versions are accepted" {
+    assert(ea_version_accepted(ea_u(4),ea_u(4)))
+}
+
+example "FALSE-EA144-6 a ninth parameter slot has a nonzero offset" {
+    assert(ea_slot_offset(ea_u(8))≠ea_u(0))
+}
+
+example "FALSE-EA144-7 a populated slot at or above argc is accepted" {
+    assert(ea_slot_ok(ea_u(6),ea_u(6),ea_u(1),true))
+}
+
+example "FALSE-EA144-8 an unpopulated slot below argc is accepted" {
+    assert(ea_slot_ok(ea_u(5),ea_u(6),ea_u(0),true))
+}
+
+example "FALSE-EA144-9 a non-public type in a slot below argc is accepted" {
+    assert(ea_slot_ok(ea_u(5),ea_u(6),ea_u(1),false))
+}
+
+example "FALSE-EA144-10 argc above eight is accepted by a slot check" {
+    assert(ea_slot_ok(ea_u(0),ea_u(9),ea_u(1),true))
+}
+
+example "FALSE-EA144-11 a difference in parameter five is ignored" {
+    assert(ea_sig_same(ea_u(5),ea_u(5),ea_u(4)))
+}
+
+example "FALSE-EA144-12 a difference in parameter eight is ignored" {
+    assert(ea_sig_same(ea_u(8),ea_u(8),ea_u(7)))
+}
+
+example "FALSE-EA144-13 differing argc is treated as the same signature" {
+    assert(ea_sig_same(ea_u(5),ea_u(6),ea_u(8)))
+}
+
+example "FALSE-EA144-14 function record may disagree with symbol argc" {
+    assert(ea_fn_record_ok(ea_u(5),ea_u(4),ea_u(6)))
+}
+
+example "FALSE-EA144-15 function record may omit a parameter reference" {
+    assert(ea_fn_record_ok(ea_u(5),ea_u(5),ea_u(5)))
+}
+
+example "FALSE-EA144-16 a pointer takes one lane" {
+    assert(ea_next_lane(ea_u(0),true)=ea_u(1))
+}
+
+example "FALSE-EA144-17 a pointer need not start on an even lane" {
+    assert(ea_next_lane(ea_u(1),true)=ea_u(3))
+}
+
+example "FALSE-EA144-18 five pointers fit in eight lanes" {
+    assert(ea_lanes_ok(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_next_lane(ea_u(0),true),true),true),true),true)))
+}

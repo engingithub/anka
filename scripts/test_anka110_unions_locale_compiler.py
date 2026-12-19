@@ -49,7 +49,7 @@ class Unions(structures.Structures):
             self.assertEqual(status,0,profile)
             self.assertEqual(self.c.entry.link([module],3)[0],0,profile)
             start=module.index(b'ANKATY1\0')
-            self.assertEqual(struct.unpack_from('<Q',module,start+8)[0],4)
+            self.assertEqual(struct.unpack_from('<Q',module,start+8)[0],5)
             self.assertEqual(struct.unpack_from('<QQ',module,start+40+72),(16,16))
             self.assertEqual(struct.unpack_from('<Q',module,start+40+104)[0],3)
             other='struct U{char c;int n;int *p;};int f(struct U *p);int main(){struct U x;return f(&x);}'

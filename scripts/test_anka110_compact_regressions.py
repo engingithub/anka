@@ -43,18 +43,18 @@ def function(source, name):
 def module(code, metadata, symbols, relocations):
     rodata = (112 + len(code) + 7) & ~7
     syms = rodata + len(metadata)
-    relocs = syms + len(symbols) * 160
+    relocs = syms + len(symbols) * 192
     data = bytearray(b'ANKAOM1\0')
-    data.extend(struct.pack('<13Q', 4, 112, relocs + len(relocations) * 48, 112,
+    data.extend(struct.pack('<13Q', 5, 112, relocs + len(relocations) * 48, 112,
                             len(code), 4, rodata, len(metadata), 8, syms,
                             len(symbols), relocs, len(relocations)))
     data.extend(code)
     data.extend(bytes(rodata - len(data)))
     data.extend(metadata)
     for name, binding, value, params in symbols:
-        data.extend(struct.pack('<Q64s11Q', len(name), name.encode(), binding, 1,
+        data.extend(struct.pack('<Q64s15Q', len(name), name.encode(), binding, 1,
                                 1 if binding == 1 else 0, value, 0, 1, len(params),
-                                *(list(params) + [0] * (4 - len(params)))))
+                                *(list(params) + [0] * (8 - len(params)))))
     for offset, symbol in relocations:
         data.extend(struct.pack('<6Q', 1, offset, 4, 1, symbol, 0))
     return data

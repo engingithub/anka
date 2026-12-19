@@ -1,0 +1,7 @@
+test_every_rust_hostile_linker_case_including_cases_after_first_failure (test_anka110_compact_regressions.CompactRegressionChecks.test_every_rust_hostile_linker_case_including_cases_after_first_failure) ... ok
+test_exact_rust_fixtures_link_with_current_static_trailer (test_anka110_compact_regressions.CompactRegressionChecks.test_exact_rust_fixtures_link_with_current_static_trailer) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.632s
+
+OK

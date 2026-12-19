@@ -1,0 +1,170 @@
+// =============================================================================
+// Anka64 TC144/TC145 — Bounded overflow-argument block: hostile witnesses
+// Every example asserts something that must be false.
+// =============================================================================
+
+import "anka110_extended_calls_block_core.kleis"
+
+example "FALSE-EB-1 a scalar at lane 8 fits" {
+    assert(eb_fits(ea_u(8),false))
+}
+
+example "FALSE-EB-2 a pointer at lane 7 fits" {
+    assert(eb_fits(ea_u(7),true))
+}
+
+example "FALSE-EB-3 the spill flag can clear" {
+    assert(¬eb_spilled_after(true,ea_u(0),false))
+}
+
+example "FALSE-EB-4 a spilled parameter advances the lane counter" {
+    assert(eb_lane_after(false,ea_u(8),false)=ea_u(9))
+}
+
+example "FALSE-EB-5 regexec fifth parameter stays in a lane" {
+    assert(¬eb_spilled_after(false,ea_u(8),false))
+}
+
+example "FALSE-EB-6 a block pointer exists with no spill" {
+    assert(eb_block_pointer_ok(false,eb_u(0),eb_u(0),true))
+}
+
+example "FALSE-EB-7 a spill with a null block pair is accepted" {
+    assert(eb_block_pointer_ok(true,eb_u(8),eb_u(16),false))
+}
+
+example "FALSE-EB-8 a spilled block of length 8 is accepted" {
+    assert(eb_block_pointer_ok(true,eb_u(8),eb_u(8),true))
+}
+
+example "FALSE-EB-9 a spilled block of zero length is accepted" {
+    assert(eb_block_pointer_ok(true,eb_u(0),eb_u(0),true))
+}
+
+example "FALSE-EB-10 the callee may write the block" {
+    assert(eb_access_ok(eb_u(0),eb_u(8),eb_u(16),true))
+}
+
+example "FALSE-EB-11 a read past the end of the block is accepted" {
+    assert(eb_access_ok(eb_u(9),eb_u(8),eb_u(16),false))
+}
+
+example "FALSE-EB-12 a read that wraps around the address space is accepted" {
+    assert(eb_access_ok(bvsub(eb_u(0),eb_u(8)),eb_u(16),eb_u(16),false))
+}
+
+example "FALSE-EB-13 a zero-width read is accepted" {
+    assert(eb_access_ok(eb_u(0),eb_u(0),eb_u(16),false))
+}
+
+example "FALSE-EB-14 a read from an empty block is accepted" {
+    assert(eb_access_ok(eb_u(0),eb_u(8),eb_u(0),false))
+}
+
+example "FALSE-EB-15 a pointer cell at an unaligned offset is accepted" {
+    assert(eb_pointer_cell_ok(eb_u(8),eb_u(32)))
+}
+
+example "FALSE-EB-16 a pointer cell that overruns the block is accepted" {
+    assert(eb_pointer_cell_ok(eb_u(16),eb_u(24)))
+}
+
+example "FALSE-EB-17 a scalar slot is 16 bytes" {
+    assert(eb_slot_size(false)=eb_u(16))
+}
+
+example "FALSE-EB-18 a pointer is placed at offset 8 after one scalar" {
+    assert(eb_slot_offset(eb_u(8),true)=eb_u(8))
+}
+
+example "FALSE-EB-19 block length 24 is a valid rounding of 17" {
+    assert(eb_block_len(eb_u(17))=eb_u(24))
+}
+
+example "FALSE-EB-20 a block outlives its frame" {
+    assert(eb_block_live(false,true))
+}
+
+example "FALSE-EB-21 a block with a stale generation is live" {
+    assert(eb_block_live(true,false))
+}
+
+example "FALSE-EB-22 the block pointer pair is an argument lane (R6)" {
+    assert(eb_block_pair_ok(eb_u(6)))
+}
+
+example "FALSE-EB-23 the block pointer pair is R8, the PLOCAL scratch destination" {
+    assert(eb_block_pair_ok(eb_u(8)))
+}
+
+example "FALSE-EB-24 the block pointer pair starts on an odd register (R11)" {
+    assert(eb_block_pair_ok(eb_u(11)))
+}
+
+example "FALSE-EB-25 the block pointer pair starts at R12, beyond the last pair" {
+    assert(eb_block_pair_ok(eb_u(12)))
+}
+
+example "FALSE-EB-26 the block pointer pair is R0" {
+    assert(eb_block_pair_ok(eb_u(0)))
+}
+
+example "FALSE-EB-27 the chosen block register is not R10" {
+    assert(eb_block_reg()≠eb_u(10))
+}
+
+example "FALSE-EB-28 no spill, but a stale tagged pointer is left in R10/R11" {
+    assert(eb_entry_pair_ok(false,true,eb_u(7),eb_u(0),eb_u(7),eb_u(3),eb_u(0),eb_u(0)))
+}
+
+example "FALSE-EB-29 no spill, untagged, but R10 still holds old handle bits" {
+    assert(eb_entry_pair_ok(false,false,eb_u(7),eb_u(0),eb_u(0),eb_u(0),eb_u(0),eb_u(0)))
+}
+
+example "FALSE-EB-30 no spill, untagged, but R11 still holds an old position" {
+    assert(eb_entry_pair_ok(false,false,eb_u(0),eb_u(16),eb_u(0),eb_u(0),eb_u(0),eb_u(0)))
+}
+
+example "FALSE-EB-31 a spilling call enters with a null pair" {
+    assert(eb_entry_pair_ok(true,false,eb_u(0),eb_u(0),eb_u(0),eb_u(0),eb_u(7),eb_u(3)))
+}
+
+example "FALSE-EB-32 a spilling call enters with an untagged, nonzero pair" {
+    assert(eb_entry_pair_ok(true,false,eb_u(7),eb_u(16),eb_u(7),eb_u(3),eb_u(7),eb_u(3)))
+}
+
+example "FALSE-EB-33 a spilling call passes a pointer to a different allocation" {
+    assert(eb_entry_pair_ok(true,true,eb_u(0),eb_u(0),eb_u(8),eb_u(3),eb_u(7),eb_u(3)))
+}
+
+example "FALSE-EB-34 a spilling call passes the block pointer of an older generation" {
+    assert(eb_entry_pair_ok(true,true,eb_u(0),eb_u(0),eb_u(7),eb_u(2),eb_u(7),eb_u(3)))
+}
+
+example "FALSE-EB-35 a spilling call passes a pointer to allocation zero" {
+    assert(eb_entry_pair_ok(true,true,eb_u(0),eb_u(0),eb_u(0),eb_u(3),eb_u(0),eb_u(3)))
+}
+
+example "FALSE-EB-36 the callee writes R11 before capturing the pair" {
+    assert(eb_capture_first(eb_u(1)))
+}
+
+example "FALSE-EB-37 the pair is set before the last argument load" {
+    assert(eb_set_last_ok(eb_u(12),eb_u(10),eb_u(11),eb_u(13),eb_u(0)))
+}
+
+example "FALSE-EB-38 only R10 is set, R11 is written before the last argument load" {
+    assert(eb_set_last_ok(eb_u(10),eb_u(11),eb_u(9),eb_u(13),eb_u(0)))
+}
+
+example "FALSE-EB-39 the pair is set after CALL" {
+    assert(eb_set_last_ok(eb_u(10),eb_u(11),eb_u(14),eb_u(13),eb_u(0)))
+}
+
+example "FALSE-EB-40 a second write to R10 or R11 sits between the set and CALL" {
+    assert(eb_set_last_ok(eb_u(10),eb_u(11),eb_u(12),eb_u(14),eb_u(1)))
+}
+
+example "FALSE-EB-41 both halves are written by the same instruction slot" {
+    assert(eb_set_last_ok(eb_u(10),eb_u(11),eb_u(11),eb_u(13),eb_u(0)))
+}

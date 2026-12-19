@@ -1,0 +1,55 @@
+// =============================================================================
+// Anka64 TC144 — AOM v5 / type-record geometry for up to eight argument lanes
+// =============================================================================
+// No axioms. Definitions only.
+// AOM v4 symbol records hold four parameter-type slots (160 bytes) and the
+// ANKATY function record holds a return reference plus four parameter references
+// (80 + 5*96 = 560 bytes). Extended calls need eight of each, so both records
+// widen and both format versions advance. v4 is refused, never reinterpreted.
+// A pointer parameter occupies an even pair of lanes, so "eight lanes" allows
+// fewer than eight parameters when pointers are present.
+// =============================================================================
+
+define ea_u(n : ℕ) = bvconst(n,64)
+
+define ea_aom_version() = ea_u(5)
+define ea_type_blob_version() = ea_u(5)
+define ea_old_aom_version() = ea_u(4)
+
+define ea_max_slots() = ea_u(8)
+define ea_symbol_header() = ea_u(128)
+define ea_symbol_size() = bvadd(ea_symbol_header(),bvmul(ea_max_slots(),ea_u(8)))
+define ea_fn_header() = ea_u(80)
+define ea_ref_size() = ea_u(96)
+define ea_fn_size() = bvadd(ea_fn_header(),bvmul(bvadd(ea_max_slots(),ea_u(1)),ea_ref_size()))
+
+define ea_version_accepted(aom : BitVec64,blob : BitVec64) =
+    aom=ea_aom_version() ∧ blob=ea_type_blob_version()
+
+define ea_slot_offset(p : BitVec64) =
+    if bvult(p,ea_max_slots()) then bvadd(ea_symbol_header(),bvmul(p,ea_u(8))) else ea_u(0)
+
+define ea_ref_offset(j : BitVec64) =
+    if bvule(j,ea_max_slots()) then bvadd(ea_fn_header(),bvmul(j,ea_ref_size())) else ea_u(0)
+
+// A slot at or beyond argc must be zero; a slot below argc must name a public type.
+define ea_slot_ok(p : BitVec64,argc : BitVec64,value : BitVec64,public_type : Bool) =
+    bvult(p,ea_max_slots()) ∧ bvule(argc,ea_max_slots()) ∧
+    (if bvult(p,argc) then public_type ∧ value≠ea_u(0) else value=ea_u(0))
+
+// Two signatures agree only if every parameter below argc agrees. `first_diff`
+// is the first differing slot, or 8 when none differs.
+define ea_sig_same(argc_a : BitVec64,argc_b : BitVec64,first_diff : BitVec64) =
+    argc_a=argc_b ∧ bvule(argc_a,ea_max_slots()) ∧ bvuge(first_diff,argc_a)
+
+// Function type record and symbol record must agree on argc, and the type
+// record must carry exactly argc+1 populated references (return + params).
+define ea_fn_record_ok(argc : BitVec64,sym_argc : BitVec64,populated_refs : BitVec64) =
+    argc=sym_argc ∧ bvule(argc,ea_max_slots()) ∧ populated_refs=bvadd(argc,ea_u(1))
+
+// Lane accounting: a pointer takes an aligned even pair; a scalar takes one lane.
+define ea_align2(lane : BitVec64) =
+    bvand(bvadd(lane,ea_u(1)),bvsub(ea_u(0),ea_u(2)))
+define ea_next_lane(lane : BitVec64,is_pointer : Bool) =
+    if is_pointer then bvadd(ea_align2(lane),ea_u(2)) else bvadd(lane,ea_u(1))
+define ea_lanes_ok(lane : BitVec64) = bvule(lane,ea_u(8))

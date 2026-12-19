@@ -1,0 +1,18 @@
+❌ FALSE-EC144-1 nine arguments admitted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EC144-2 parameter 8 maps to valid register
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EC144-3 arity mismatch accepted in signature match
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EC144-4 return mismatch accepted in signature match
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EC144-5 arity mismatch admitted at call site
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EC144-6 nine-argument call site admitted
+   Assertion disproved by Z3. Counterexample: 
+❌ FALSE-EC144-7 distinct parameter indices alias same register
+   Assertion disproved by Z3. Counterexample: No satisfying assignment exists for the existential
+❌ FALSE-EC144-8 caller allocates zero evaluation slots for 5 args
+   Assertion disproved by Z3. Counterexample: 
+
+❌ 0/8 examples passed (8 failed)

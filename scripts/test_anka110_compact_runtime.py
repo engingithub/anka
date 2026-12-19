@@ -17,7 +17,7 @@ class CompactRuntime(unittest.TestCase):
         source='int other(){return 1;}int main(){return other()+41;}'
         for profile in ('stage3','abi2'):
             data=self.module(source,profile);code,meta=sections(data)
-            self.assertEqual(word(data,8),4);self.assertEqual(word(data,48),4)
+            self.assertEqual(word(data,8),5);self.assertEqual(word(data,48),4)
             self.assertTrue(code);self.assertEqual(len(code)%4,0)
             self.assertNotIn(63,[w[0]>>26 for w in struct.iter_unpack('<I',code)])
             self.assertEqual(word(data,56),(112+len(code)+7)&~7)
@@ -54,7 +54,7 @@ class CompactRuntime(unittest.TestCase):
             caller=self.module('int f();int main(){return f();}',profile)
             callee=self.module('int f(){return 42;}',profile)
             self.assertEqual(self.c.entry.link([caller,callee],3)[0],0)
-            for at,value in [(8,1),(8,2),(8,3),(48,8),(word(caller,96)+16,8),(word(caller,56)+8,5)]:
+            for at,value in [(8,1),(8,2),(8,3),(8,4),(48,8),(word(caller,96)+16,8),(word(caller,56)+8,5)]:
                 changed=bytearray(caller);struct.pack_into('<Q',changed,at,value)
                 status,_,_,out=self.c.entry.link([bytes(changed),callee],3)
                 self.assertNotEqual(status,0,(profile,at,value));self.assertEqual(out,b'')

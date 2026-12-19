@@ -25,7 +25,7 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     let relocation_start = symbol_start + symbols * AOM_SYMBOL_SIZE;
     let total = relocation_start + u64::from(import) * AOM_RELOCATION_SIZE;
     let mut bytes = AOM_MAGIC.to_vec();
-    for word in [4, AOM_HEADER_SIZE, total, AOM_HEADER_SIZE, code.len() as u64,
+    for word in [AOM_VERSION, AOM_HEADER_SIZE, total, AOM_HEADER_SIZE, code.len() as u64,
         4, rodata, metadata.len() as u64, 8, symbol_start, symbols,
         relocation_start, u64::from(import)] { bytes.extend(word.to_le_bytes()); }
     bytes.extend(code); bytes.extend(metadata);
@@ -35,7 +35,7 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
         bytes.extend(name); bytes.extend([0; 60]);
         for word in [if index == 0 { AOM_BINDING_EXPORT } else { AOM_BINDING_IMPORT },
             AOM_SYMBOL_FUNCTION, if index == 0 { AOM_SECTION_CODE } else { AOM_SECTION_UNDEFINED },
-            0, 0, 1, 0, 0, 0, 0, 0] { bytes.extend(word.to_le_bytes()); }
+            0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] { bytes.extend(word.to_le_bytes()); }
     }
     if import {
         for word in [AOM_SECTION_CODE, 8, 4, AOM_RELOC_CALL_PC22, 1, 0] {
@@ -348,9 +348,9 @@ pub(crate) fn typed_aom() -> Vec<u8> {
         word(&mut tail,0);word(&mut tail,0);tail.resize(function+FUNCTION_BYTES,0);
     }
     let n=tail.len() as u64;tail[16..24].copy_from_slice(&n.to_le_bytes());
-    let at=parsed.header.symbol_offset as usize+160+112;
+    let at=parsed.header.symbol_offset as usize+AOM_SYMBOL_SIZE as usize+112;
     bytes[at..at+8].copy_from_slice(&1004u64.to_le_bytes());bytes.extend(tail);
-    let n=bytes.len() as u64;bytes[8..16].copy_from_slice(&4u64.to_le_bytes());bytes[24..32].copy_from_slice(&n.to_le_bytes());
+    let n=bytes.len() as u64;bytes[8..16].copy_from_slice(&AOM_VERSION.to_le_bytes());bytes[24..32].copy_from_slice(&n.to_le_bytes());
     ValidatedPointerModule::from_aom(&bytes).unwrap();bytes
 }
 
@@ -381,12 +381,12 @@ pub(crate) fn tc123_nonzero_main_aom()->Vec<u8> {
     let rodata=AOM_HEADER_SIZE+code_size;let symbol_start=rodata+metadata.len()as u64;
     let total=symbol_start+2*AOM_SYMBOL_SIZE;
     let mut bytes=AOM_MAGIC.to_vec();
-    for word in [4,AOM_HEADER_SIZE,total,AOM_HEADER_SIZE,code_size,4,rodata,metadata.len()as u64,
+    for word in [AOM_VERSION,AOM_HEADER_SIZE,total,AOM_HEADER_SIZE,code_size,4,rodata,metadata.len()as u64,
         8,symbol_start,2,total,0] {bytes.extend(word.to_le_bytes());}
     bytes.extend(code);bytes.extend(metadata);
     for (name,entry) in [(b"fake",0u64),(b"main",32u64)] {
         bytes.extend(4u64.to_le_bytes());bytes.extend(name);bytes.extend([0;60]);
-        for word in [AOM_BINDING_EXPORT,AOM_SYMBOL_FUNCTION,AOM_SECTION_CODE,entry,0,1,0,0,0,0,0] {
+        for word in [AOM_BINDING_EXPORT,AOM_SYMBOL_FUNCTION,AOM_SECTION_CODE,entry,0,1,0,0,0,0,0,0,0,0,0] {
             bytes.extend(word.to_le_bytes());
         }
     }
