@@ -1,0 +1,22 @@
+import "anka110_calls_core.kleis"
+data CASignature = CASignature(result : CAType,fixed : BitVec64,variadic : Bool,parameters : CATypes)
+define ca_signature(s : CASignature,limit : BitVec64) = match s { CASignature(r,n,v,p) =>
+ ca_type(r) ∧ bvule(n,limit) ∧ (v → n≠ca_u(0)) ∧ (∀ i : BitVec64 . bvult(i,n) → ca_parameter(ca_at(p,i))) }
+define ca_compatible(a : CASignature,b : CASignature) = match a { CASignature(r,n,v,p) => match b { CASignature(s,m,w,q) =>
+ r=s ∧ n=m ∧ v=w ∧ ca_types_equal(p,q,n) } }
+define ca_arity(s : CASignature,actual : BitVec64,limit : BitVec64) = match s { CASignature(r,n,v,p) =>
+ ca_signature(s,limit) ∧ bvule(actual,limit) ∧ (if v then bvule(n,actual) else n=actual) }
+// Counted signature envelope proposal: 96-byte header, 96-byte return ref,
+// then exactly n 96-byte parameter refs. This is NOT the current ATY1 layout.
+define ca_signature_bytes(n : BitVec64) = bvadd(ca_u(192),bvmul(n,ca_u(96)))
+define ca_signature_span(n : BitVec64,offset : BitVec64,length : BitVec64,total : BitVec64,count_limit : BitVec64,byte_limit : BitVec64) =
+ ca_host(total) ∧ ca_host(byte_limit) ∧ bvule(n,count_limit) ∧ bvule(ca_u(192),byte_limit) ∧ bvule(n,bvudiv(bvsub(byte_limit,ca_u(192)),ca_u(96))) ∧
+ ca_aligned(offset,ca_u(8)) ∧ length=ca_signature_bytes(n) ∧ cf_span(offset,length,total)
+
+// Input types are AFTER fixed-parameter assignment conversions and default
+// argument promotions. Validate every tail entry, never just a four-item prefix.
+define ca_arguments(s : CASignature,actual : CATypes,count : BitVec64,limit : BitVec64) = match s {
+ CASignature(r,n,v,p) => ca_arity(s,count,limit) ∧
+ (∀ i : BitVec64 . bvult(i,count) →
+   (if bvult(i,n) then ca_at(actual,i)=ca_at(p,i)
+    else ca_parameter(ca_at(actual,i)) ∧ ca_promote(ca_at(actual,i))=ca_at(actual,i))) }

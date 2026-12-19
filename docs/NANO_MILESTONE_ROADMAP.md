@@ -1,5 +1,7 @@
 # Anka64 milestone: upstream nano 9.3
 
+**TC144 calls audit and formal contracts, 2026-12-18:** [Call-path audit](CALLS_AUDIT.md) traces argument tables, temporary storage, paired registers, AOM/ATY1 signatures, linkers, protected admission and resource policy together. [Kleis contracts](CALLS.md) cover larger fixed calls, protected callbacks and typed variadics; compiler/runtime implementation remains open. TC143 is merged, as reported by the developer; nano remains the immediate milestone.
+
 ## TC143 functional acceptance complete; resume nano blockers, 2026-12-18
 
 [TC143](COMPACT_EMISSION.md) is the narrow, approved pre-nano emission change
@@ -9,8 +11,8 @@ resources, exact fixed-point acceptance and publication. [Laptop functional
 acceptance](COMPACT_EMISSION_ACCEPTANCE.md) now covers both guest paths, the exact
 fixed point, all 33 corrected focused checks and P107, and the reported ordinary
 regression: **2,503 passed, zero failed, 45 ignored in 1,726.00 seconds**.
-The full-byte/code/literal/entry comparison remains unchanged. Merge is not yet
-recorded; the original three benchmark workloads remain a performance follow-up.
+The full-byte/code/literal/entry comparison remains unchanged. The developer reports TC143 merged. Separate anka-qemu measurements report
+zero executed padding NOPs; ongoing profiling is handled in that project.
 
 ## Accepted baseline: TC142 merged, 2026-12-18
 

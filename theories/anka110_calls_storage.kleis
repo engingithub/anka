@@ -1,0 +1,119 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Formal call contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_calls_storage_core.kleis"
+
+example "CA144-storage-copy-data" {
+    assert(ca_typed_copy(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),CAPlain(ca_u(123)),ca_u(1),ca_yes(),ca_yes(),ca_yes())=CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)))
+}
+
+example "CA144-storage-copy-code" {
+    assert(ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)))
+}
+
+example "CA144-storage-copy-scalar" {
+    assert(ca_typed_copy(CAPlain(ca_u(123)),CAPlain(ca_u(123)),ca_u(0),ca_yes(),ca_yes(),ca_yes())=CAPlain(ca_u(123)))
+}
+
+example "CA144-storage-copy-typed-null" {
+    assert(ca_typed_copy(CANull(ca_u(2)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CANull(ca_u(2)))
+}
+
+example "CA144-storage-reject-data-as-code" {
+    assert(ca_typed_copy(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CAPlain(ca_u(123)))
+}
+
+example "CA144-storage-reject-raw-as-code" {
+    assert(ca_typed_copy(CAPlain(ca_u(123)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CAPlain(ca_u(123)))
+}
+
+example "CA144-storage-reject-read" {
+    assert(ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_no(),ca_yes(),ca_yes())=CAPlain(ca_u(123)))
+}
+
+example "CA144-storage-reject-write" {
+    assert(ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_no(),ca_yes())=CAPlain(ca_u(123)))
+}
+
+example "CA144-storage-reject-authority" {
+    assert(ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_no())=CAPlain(ca_u(123)))
+}
+
+example "CA144-storage-byte-write-removes-kind" {
+    assert(ca_value_kind(ca_byte_write(ca_u(9)))=ca_u(0))
+}
+
+example "CA144-storage-packet-pair" {
+    assert(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_yes()))
+}
+
+example "CA144-storage-packet-last-pair" {
+    assert(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(16),ca_u(1),ca_yes()))
+}
+
+example "CA144-storage-owner" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(2),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_yes())))
+}
+
+example "CA144-storage-call" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(3),ca_u(3),ca_u(0),ca_u(1),ca_yes())))
+}
+
+example "CA144-storage-epoch" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(4),ca_u(0),ca_u(1),ca_yes())))
+}
+
+example "CA144-storage-unsealed" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_no()),ca_u(1),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_yes())))
+}
+
+example "CA144-storage-bounds" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_u(1),ca_yes())))
+}
+
+example "CA144-storage-alignment" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(8),ca_u(1),ca_yes())))
+}
+
+example "CA144-storage-denied" {
+    assert(¬(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_no())))
+}
+
+example "CA144-storage-full-generation" {
+    assert(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))
+}
+
+example "CA144-storage-narrow-generation-rejected" {
+    assert(¬(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(7),bvconst(65535,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())))
+}
+
+example "CA144-storage-pointee-expired" {
+    assert(¬(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_no(),ca_yes())))
+}
+
+example "CA144-storage-copy-preserves-complete-value" {
+    assert(∀ v : CAValue . ∀ d : CAValue . bvule(ca_value_kind(v),ca_u(2)) → ca_typed_copy(v,d,ca_value_kind(v),ca_yes(),ca_yes(),ca_yes())=v)
+}
+
+example "CA144-storage-narrowed-view" {
+    assert(¬(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(4),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())))
+}
+
+example "CA144-storage-view-lower-bound" {
+    assert(¬(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(1),ca_u(8),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())))
+}
+
+example "CA144-storage-stale-union-guard" {
+    assert(¬(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(9)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_no())))
+}
+
+example "CA144-storage-live-union-guard" {
+    assert(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(9)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))
+}
+
+example "CA144-storage-root-view-intersection" {
+    assert(ca_data_live(CADataValue(ca_u(7),bvconst(1,32),ca_u(0),ca_u(0),cf_max(),ca_u(0)),ca_u(7),bvconst(1,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))
+}
+
+example "CA144-storage-root-still-bounded-by-object" {
+    assert(¬ca_data_live(CADataValue(ca_u(7),bvconst(1,32),ca_u(8),ca_u(0),cf_max(),ca_u(0)),ca_u(7),bvconst(1,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))
+}

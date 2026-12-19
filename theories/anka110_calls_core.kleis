@@ -1,0 +1,31 @@
+// TC144 proposal. Definitions only: no axioms, no runtime changes.
+// Canonical type keys below are trusted, scoped identities established by the
+// structural type validator, not guest numbers, hashes, or execution grants.
+import "anka110_types_core.kleis"
+define ca_u(n : ℕ) = cf_u(n)
+define ca_yes() = cf_yes()
+define ca_no() = cf_no()
+define ca_add(a : BitVec64,b : BitVec64,limit : BitVec64) = bvule(a,limit) ∧ bvule(b,bvsub(limit,a))
+define ca_pad(n : BitVec64,a : BitVec64) = cf_padding(n,a)
+define ca_align(n : BitVec64,a : BitVec64) = bvadd(n,ca_pad(n,a))
+define ca_aligned(n : BitVec64,a : BitVec64) = cf_alignment(a) ∧ ca_pad(n,a)=ca_u(0)
+define ca_room(n : BitVec64,a : BitVec64,size : BitVec64,limit : BitVec64) =
+ cf_alignment(a) ∧ ca_add(n,ca_pad(n,a),limit) ∧ ca_add(ca_align(n,a),size,limit)
+data CAType = CAVoid | CAInteger(kind : TDIntKind) | CAData(key : BitVec64) | CACode(key : BitVec64)
+define ca_type(t : CAType) = match t {
+ CAVoid => ca_yes() | CAInteger(k) => ca_yes() | CAData(k) => k≠ca_u(0) | CACode(k) => k≠ca_u(0)
+}
+define ca_parameter(t : CAType) = ca_type(t) ∧ t≠CAVoid
+define ca_kind(t : CAType) = match t {
+ CAVoid => ca_u(3) | CAInteger(k) => ca_u(0) | CAData(k) => ca_u(1) | CACode(k) => ca_u(2)
+}
+define ca_promote(t : CAType) : CAType = match t { CAInteger(k) => CAInteger(td_promote(k)) | CAVoid => CAVoid | CAData(k) => CAData(k) | CACode(k) => CACode(k) }
+operation ca_type_at : BitVec64 × BitVec64 → CAType
+data CATypes = CATable(key : BitVec64) | CAFill(base : CAType,at : BitVec64,replacement : CAType)
+define ca_at(ts : CATypes,i : BitVec64) : CAType = match ts {
+ CATable(k) => ca_type_at(k,i) | CAFill(t,j,u) => if i=j then u else t
+}
+define ca_types_equal(a : CATypes,b : CATypes,n : BitVec64) = ∀ i : BitVec64 . bvult(i,n) → ca_at(a,i)=ca_at(b,i)
+
+// C transport sizes are nonnegative signed words; addresses and identities stay full-width.
+define ca_host(n : BitVec64) = bvule(n,bvlshr(cf_max(),ca_u(1)))

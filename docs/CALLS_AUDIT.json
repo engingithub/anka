@@ -1,0 +1,508 @@
+{
+  "task": "TC144",
+  "date": "2026-12-18",
+  "basis": "Supplied TC143 source archive; merge reported by developer; not a Rust execution result",
+  "nodes": [
+    {
+      "component": "bootstrap",
+      "path": "src/anka64/guest_compiler/canonical_source.rs",
+      "sha256": "61a964adadfacdd14ef6399246369f15e4110e54771857491cd1873721bd61af",
+      "anchors": [
+        {
+          "anchor": "if (4 <= argc)",
+          "lines": [
+            306
+          ]
+        },
+        {
+          "anchor": "canonical_lookuparity",
+          "lines": [
+            1259,
+            1345
+          ]
+        },
+        {
+          "anchor": "argc = 6",
+          "lines": [
+            392
+          ]
+        }
+      ]
+    },
+    {
+      "component": "stage3",
+      "path": "userspace/system/compiler/ankacc2_stage3.c",
+      "sha256": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+      "anchors": [
+        {
+          "anchor": "int q48(){",
+          "lines": [
+            1829
+          ]
+        },
+        {
+          "anchor": "if(4096<=n)",
+          "lines": [
+            872
+          ]
+        },
+        {
+          "anchor": "int q52(int fi,int k){",
+          "lines": [
+            1876
+          ]
+        },
+        {
+          "anchor": "t0=0;t1=0;t2=0;t3=0;",
+          "lines": [
+            1470,
+            1513
+          ]
+        },
+        {
+          "anchor": "if(8<ai+1+q18(d))",
+          "lines": [
+            1537
+          ]
+        },
+        {
+          "anchor": "a=(*73224)+e*80;",
+          "lines": [
+            963
+          ]
+        }
+      ]
+    },
+    {
+      "component": "abi2",
+      "path": "userspace/system/compiler/ankacc2_abi2.c",
+      "sha256": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089",
+      "anchors": [
+        {
+          "anchor": "int q48(int **cx){",
+          "lines": [
+            1653
+          ]
+        },
+        {
+          "anchor": "if((4096<=n))",
+          "lines": [
+            1099
+          ]
+        },
+        {
+          "anchor": "c6=(qdir(cx,0)+(fi*80));",
+          "lines": [
+            1248,
+            1922,
+            2740
+          ]
+        },
+        {
+          "anchor": "slot=reg>>8;reg=reg&255;",
+          "lines": [
+            1135,
+            1148
+          ]
+        }
+      ]
+    },
+    {
+      "component": "aom",
+      "path": "src/anka64/aom.rs",
+      "sha256": "259be5bf655b49d25d7634541c0ca5d9e703a658cd54b8a9b8a75428687fb7da",
+      "anchors": [
+        {
+          "anchor": "AOM_SYMBOL_SIZE:",
+          "lines": [
+            14
+          ]
+        },
+        {
+          "anchor": "argc > 4",
+          "lines": [
+            238
+          ]
+        },
+        {
+          "anchor": "TypeLimits {bytes:bytes.len()",
+          "lines": [
+            316
+          ]
+        }
+      ]
+    },
+    {
+      "component": "types",
+      "path": "src/anka64/compiler_adapter/interfaces.rs",
+      "sha256": "0ea0ed76cb12bfe27a7198fa3b1acca276d316e4df6fd40dca1dcf773c2e417c",
+      "anchors": [
+        {
+          "anchor": "FUNCTION_BYTES:",
+          "lines": [
+            15
+          ]
+        },
+        {
+          "anchor": "word(f,72)? > 4",
+          "lines": [
+            240
+          ]
+        },
+        {
+          "anchor": "if lane > 8",
+          "lines": [
+            259
+          ]
+        },
+        {
+          "anchor": "fn validate_link_modules",
+          "lines": [
+            518
+          ]
+        }
+      ]
+    },
+    {
+      "component": "guest_linker",
+      "path": "userspace/system/compiler/ankald.c",
+      "sha256": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a",
+      "anchors": [
+        {
+          "anchor": "if(4<ac)",
+          "lines": [
+            268
+          ]
+        },
+        {
+          "anchor": "count=*(f+72);",
+          "lines": [
+            173
+          ]
+        },
+        {
+          "anchor": "if(8<lane)",
+          "lines": [
+            181,
+            508
+          ]
+        },
+        {
+          "anchor": "fc*560",
+          "lines": [
+            148
+          ]
+        }
+      ]
+    },
+    {
+      "component": "protected_module",
+      "path": "src/anka64/pointer_frames.rs",
+      "sha256": "c447c9bcd64344fc412a5141394816a54bf1863ddc5b9a012ef3306921de2176",
+      "anchors": [
+        {
+          "anchor": "from_aom_with_limit",
+          "lines": [
+            226,
+            231,
+            237
+          ]
+        },
+        {
+          "anchor": "if lane > 8",
+          "lines": [
+            282
+          ]
+        },
+        {
+          "anchor": "Sem::Call =>",
+          "lines": [
+            163
+          ]
+        },
+        {
+          "anchor": "Sem::PointerLocal if",
+          "lines": [
+            157
+          ]
+        }
+      ]
+    },
+    {
+      "component": "core",
+      "path": "src/anka64/core.rs",
+      "sha256": "d8cdb56f01663c7860bf14de0445dcc0388c43b0b93f67368c7c7dd5b5fa9ebc",
+      "anchors": [
+        {
+          "anchor": "pointer_pairs: [Option<",
+          "lines": [
+            207
+          ]
+        },
+        {
+          "anchor": "fn protected_execution_depth_ok",
+          "lines": [
+            558
+          ]
+        },
+        {
+          "anchor": "fn enter_pointer_frame",
+          "lines": [
+            641
+          ]
+        },
+        {
+          "anchor": "Sem::Call =>",
+          "lines": [
+            1230
+          ]
+        },
+        {
+          "anchor": "Sem::Ret =>",
+          "lines": [
+            1288
+          ]
+        }
+      ]
+    },
+    {
+      "component": "pointer_identity",
+      "path": "src/anka64/scoped_pointers.rs",
+      "sha256": "5c7b2df43d50456af4c8b812e78f2a464131c93f0fa08cf2db4a532607ec1ef8",
+      "anchors": [
+        {
+          "anchor": "pub struct ScopedPointer",
+          "lines": [
+            28,
+            143
+          ]
+        },
+        {
+          "anchor": "generation as u64) << 32",
+          "lines": [
+            62
+          ]
+        },
+        {
+          "anchor": "view_end: u64::MAX",
+          "lines": [
+            285
+          ]
+        }
+      ]
+    },
+    {
+      "component": "fabric_cells",
+      "path": "src/anka64/fabric.rs",
+      "sha256": "79e983a780020bb492d5b39fdda6b0c0ee8a616d5b78f5ae3b82396fb4a3d089",
+      "anchors": [
+        {
+          "anchor": "pointer_cells: BTreeMap",
+          "lines": [
+            104,
+            156
+          ]
+        },
+        {
+          "anchor": "clear_pointer_cells_physical",
+          "lines": [
+            392,
+            493,
+            1016,
+            1301,
+            1465,
+            1608,
+            1769
+          ]
+        }
+      ]
+    },
+    {
+      "component": "host_linker",
+      "path": "src/anka64/ankald.rs",
+      "sha256": "e58b4fc801d0f45d892d6274c136879a866a4561981844d8b1dc088e17288a4d",
+      "anchors": [
+        {
+          "anchor": "fn entry_parameters",
+          "lines": [
+            71
+          ]
+        },
+        {
+          "anchor": "fn limit_for",
+          "lines": [
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "component": "admission",
+      "path": "src/anka64/os/compiler_retry/admission.rs",
+      "sha256": "59f90633a578a77e73230e08d944bed89c88dc34822c7cc16a5793594beeb0b4",
+      "anchors": [
+        {
+          "anchor": "slots>8",
+          "lines": [
+            34
+          ]
+        },
+        {
+          "anchor": "let arena_charge=",
+          "lines": [
+            55
+          ]
+        },
+        {
+          "anchor": "compiler_stack_bytes",
+          "lines": [
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "component": "loader",
+      "path": "src/anka64/os/compiler_retry/loader.rs",
+      "sha256": "6ce55a2d48cfe096a558ee85ff2234f7961e7382136ad1cc13d9b4cc8fc9f693",
+      "anchors": [
+        {
+          "anchor": "structure_limits.compiler_words()",
+          "lines": [
+            141
+          ]
+        },
+        {
+          "anchor": "compiler_run_config.control_words()",
+          "lines": [
+            147
+          ]
+        }
+      ]
+    },
+    {
+      "component": "publication",
+      "path": "src/anka64/os/compiler_retry/publication.rs",
+      "sha256": "5ff990d8425787e81967c00c3fc3bbeba670007e88c0ea6ceed9db82ccfb28e8",
+      "anchors": [
+        {
+          "anchor": "fn policy_matches",
+          "lines": [
+            61
+          ]
+        },
+        {
+          "anchor": "fn publication_profile",
+          "lines": [
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "component": "prepared_producer",
+      "path": "src/anka64/compiler_adapter/producer/prepared.rs",
+      "sha256": "549f75860a047e6e2fc75bcc77c34f8162732b32aee1f13c9d7c63a46655383e",
+      "anchors": [
+        {
+          "anchor": "struct ConstructionPolicy",
+          "lines": [
+            8
+          ]
+        },
+        {
+          "anchor": "fn require_same",
+          "lines": [
+            28
+          ]
+        },
+        {
+          "anchor": "fn image_for",
+          "lines": [
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "component": "structure_policy",
+      "path": "src/anka64/structures.rs",
+      "sha256": "849a54878ac8b11b6dce9c2f89f628a56be2089404b3b7146a7277c59c89deb7",
+      "anchors": [
+        {
+          "anchor": "frame_bytes>131056",
+          "lines": [
+            38
+          ]
+        },
+        {
+          "anchor": "pub(crate) fn binding_words",
+          "lines": [
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "component": "compiler_policy",
+      "path": "src/anka64/compiler_run_config.rs",
+      "sha256": "8c10e586c272585db0aaaaf8043717a74b8add597645c9455a0d44bb229e7c66",
+      "anchors": [
+        {
+          "anchor": "bootstrap_functions>4096",
+          "lines": [
+            80
+          ]
+        },
+        {
+          "anchor": "service_jobs>u32::MAX",
+          "lines": [
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "component": "isa",
+      "path": "src/anka64/desc.rs",
+      "sha256": "8e4c7ee2ae6319471499314445f75da7eed6f7c441cfc3ece984d7347d4b49f7",
+      "anchors": [
+        {
+          "anchor": "pub enum Sem",
+          "lines": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "component": "generations",
+      "path": "src/anka64/state.rs",
+      "sha256": "447d4fc31a9281421abccc48578269163e362f72f4273dcd984c2d73136a4b98",
+      "anchors": [
+        {
+          "anchor": "pub struct Generation",
+          "lines": [
+            34
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_policy_files": {
+    "config/compiler-run.conf": "cb23ebeb5d88c6e64ce2f7507fdcab13f3887f06c382c46d1989f9224dc63b62",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/linker-memory.conf": "301aa1e7bad958ab44635415083d9e15b67b3b594d6bcb0ddb5a71ded1eb2309",
+    "config/compiler-storage-large.conf": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+    "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+    "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d"
+  },
+  "archive": {
+    "name": "Archive(20261218-234733).zip",
+    "sha256": "c2efe1e3bb55c0a7b30892823ff41248ffde28fb46acb787c53f3355675b3dc7"
+  },
+  "native_results": "docs/CALLS_NATIVE_BASELINE.json",
+  "resource_ledger": "docs/CALLS_AUDIT.md",
+  "formal_cases": "docs/CALLS_CASES.json",
+  "production_changes": false
+}

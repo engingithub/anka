@@ -1,0 +1,21 @@
+import "anka110_calls_core.kleis"
+// These variants model private protected kind. Their fields cannot be minted
+// by decoding bytes. Source authentication remains a trusted Fabric boundary.
+data CAValue = CAPlain(bits : BitVec64) | CADataValue(slot : BitVec64,generation : BitVec32,position : BitVec64,view_start : BitVec64,view_end : BitVec64,union_guard : BitVec64) |
+ CACodeValue(object : BitVec64,generation : BitVec64,entry : BitVec64,signature : BitVec64,context : BitVec64,domain : BitVec64) | CANull(kind : BitVec64)
+define ca_value_kind(v : CAValue) = match v { CAPlain(b) => ca_u(0) | CADataValue(s,g,p,l,h,u) => ca_u(1) | CACodeValue(o,g,e,t,c,d) => ca_u(2) | CANull(k) => k }
+define ca_typed_copy(src : CAValue,dst : CAValue,kind : BitVec64,read : Bool,write : Bool,authentic : Bool) =
+ if read ∧ write ∧ authentic ∧ bvule(kind,ca_u(2)) ∧ ca_value_kind(src)=kind then src else dst
+define ca_byte_write(bits : BitVec64) = CAPlain(bits)
+// A call-scoped packet lease is distinct from its backing caller frame.
+// Ending the call revokes this lease even while the caller frame remains live.
+data CAPacket = CAPacket(owner : BitVec64,call : BitVec64,epoch : BitVec64,extent : BitVec64,sealed : Bool)
+define ca_packet_live(p : CAPacket,owner : BitVec64,call : BitVec64,epoch : BitVec64,authority : Bool) = match p {
+ CAPacket(o,c,e,n,s) => authority ∧ s ∧ o≠ca_u(0) ∧ c≠ca_u(0) ∧ e≠ca_u(0) ∧ o=owner ∧ c=call ∧ e=epoch }
+define ca_packet_read(p : CAPacket,owner : BitVec64,call : BitVec64,epoch : BitVec64,at : BitVec64,kind : BitVec64,authority : Bool) =
+ match p { CAPacket(o,c,e,n,s) => ca_packet_live(p,owner,call,epoch,authority) ∧ bvule(kind,ca_u(2)) ∧
+  ca_aligned(at,if kind=ca_u(0) then ca_u(8) else ca_u(16)) ∧ cf_span(at,if kind=ca_u(0) then ca_u(8) else ca_u(16),n) }
+// Packet lifetime must not be substituted for the pointee's lifetime.
+define ca_data_live(v : CAValue,slot : BitVec64,generation : BitVec32,extent : BitVec64,width : BitVec64,live : Bool,union_current : Bool) = match v {
+ CADataValue(s,g,p,l,h,u) => live ∧ s=slot ∧ g=generation ∧ g≠bvconst(0,32) ∧ bvule(l,p) ∧ cf_span(p,width,extent) ∧ cf_span(p,width,h) ∧ (u=ca_u(0) ∨ union_current) |
+ CAPlain(b) => ca_no() | CACodeValue(o,g,e,t,c,d) => ca_no() | CANull(k) => ca_no() }

@@ -1,10 +1,12 @@
 # Design Notes
 
+**TC144 calls audit and formal contracts, 2026-12-18:** [Call-path audit](docs/CALLS_AUDIT.md) traces argument tables, temporary storage, paired registers, AOM/ATY1 signatures, linkers, protected admission and resource policy together. [Kleis contracts](docs/CALLS.md) cover larger fixed calls, protected callbacks and typed variadics; compiler/runtime implementation remains open. TC143 is merged, as reported by the developer; nano remains the immediate milestone.
+
 ## TC143 decision: compact instruction emission before nano, 2026-12-18
 
 The developer's three benchmarks attribute 593,313 of 1,220,983 executed
 instructions (48.59%) to padding NOPs. Make [compact emission](docs/COMPACT_EMISSION.md)
-the current focused task. Keep the ISA's four-byte width, current-PC OFF22 encoding
+the completed pre-nano emission task. Keep the ISA's four-byte width, current-PC OFF22 encoding
 and PC+4 CALL continuation; migrate AOM/manifest versions and all emitter/linker/
 validator consumers coherently. Preserve genuine instructions, protected metadata,
 selected resource accounting and the **unchanged exact compiler fixed-point

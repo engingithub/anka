@@ -1,0 +1,272 @@
+{
+  "task": "TC144",
+  "evidence": "native compiler/linker diagnostics only",
+  "sources": {
+    "userspace/system/compiler/ankacc2_stage3.c": "c6a38b3dadee42ad89a5b2d4d0a3e159db2d040c8f11f96c7bbdc0f17cc57e91",
+    "userspace/system/compiler/ankacc2_abi2.c": "c3b17e59b6416c38b121912a7717ce9ca5d6a61af2e38a351867754a752bb089",
+    "userspace/system/compiler/ankald.c": "77bba9e4aa6071608ddbdaa6bb32bf44a0106c9ed6b582142741f86bc180b15a",
+    "config/compiler-run.conf": "cb23ebeb5d88c6e64ce2f7507fdcab13f3887f06c382c46d1989f9224dc63b62",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "scripts/test_anka110_strings_compiler.py": "71e96d8d7de6de9ab6797dad669006ad02f188b898a7663c9b3df6c7e5174a70",
+    "scripts/test_anka110_main_entry.py": "540c2dfce48dadbbe688c3f0c2896cd5798604047aaf62d871acda6d664ef699",
+    "scripts/test_anka110_subscript.py": "575e52280c1ea286e633e86857025c8f943b4581246e143d93a05265a64f733a",
+    "docs/CALLS_SOURCE_CASES.json": "4c01a29d4477d311f7d3a91ca8dc8ccc2a36289ee429acfa7b3604584689c551"
+  },
+  "cases": [
+    {
+      "name": "fixed_4",
+      "source": "int f(int a0,int a1,int a2,int a3){return a0;}int main(){return f(0,1,2,3);}",
+      "source_sha256": "1c83901627fdb5d05189362f0e13d2a28630ba11f6aae505266be74f66990a73",
+      "results": {
+        "stage3": {
+          "compiler_status": 0,
+          "aom_bytes": 2152,
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": 0,
+          "aom_bytes": 2152,
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_5",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4){return a0;}int main(){return f(0,1,2,3,4);}",
+      "source_sha256": "80041981ad273e37451975930fca4105e80fa1e78f22a17c0a10d142a1e355fa",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "fixed_8",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7){return a0;}int main(){return f(0,1,2,3,4,5,6,7);}",
+      "source_sha256": "dedf5e4a81ba6312ba7dc2c6a0e45a207687e5885d56cd81b9246007591815c6",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "fixed_9",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8){return a0;}int main(){return f(0,1,2,3,4,5,6,7,8);}",
+      "source_sha256": "0345babf1612bbc507cb338fdc575fb0f12c15a83f173f4422fe00b63c4a374a",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "fixed_16",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8,int a9,int a10,int a11,int a12,int a13,int a14,int a15){return a0;}int main(){return f(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15);}",
+      "source_sha256": "58c31cabc44d32b591c643bb99a61965aeaddb9825e7865750df348ef899d3bd",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "pointer_4",
+      "source": "int f(int *a0,int *a1,int *a2,int *a3){return *a0;}int main(){int x=42;return f(&x,&x,&x,&x);}",
+      "source_sha256": "88adb773b01567348145073087be4375629add399158fea38d8c5071a4a1ca95",
+      "results": {
+        "stage3": {
+          "compiler_status": 0,
+          "aom_bytes": 2192,
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": 0,
+          "aom_bytes": 2192,
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "pointer_5",
+      "source": "int f(int *a0,int *a1,int *a2,int *a3,int *a4){return *a0;}int main(){int x=42;return f(&x,&x,&x,&x,&x);}",
+      "source_sha256": "67666c1e16ed6a1422c847dc84e66fc35dc015eb1b3b357533d5a2ae0debe815",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "mixed_alignment",
+      "source": "int f(int a,int *b,int c,int *d){return a+*b+c+*d;}int main(){int x=20;return f(1,&x,1,&x);}",
+      "source_sha256": "b54c8ea9addccac501342fb7600fb1b0eef7f38a9846bf1e43c9b239df996d5d",
+      "results": {
+        "stage3": {
+          "compiler_status": 0,
+          "aom_bytes": 2392,
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": 0,
+          "aom_bytes": 2392,
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "forward_four",
+      "source": "int f(int a,int b,int c,int d);int main(){return f(1,2,3,36);}int f(int a,int b,int c,int d){return a+b+c+d;}",
+      "source_sha256": "339df49f5b5316d73734eb594bf3a71240fa4e8f0c4149ed003ce5ca7ec043b4",
+      "results": {
+        "stage3": {
+          "compiler_status": 0,
+          "aom_bytes": 2336,
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": 0,
+          "aom_bytes": 2336,
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "wrong_arity_control",
+      "source": "int f(int a){return a;}int main(){return f(1,2);}",
+      "source_sha256": "02e9965e014e5510e45f0f9599af8934f51f7c748f6657b55a6690381b9b7adb",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "callback_local",
+      "source": "int f(int x){return x;}int main(){int (*p)(int)=f;return p(42);}",
+      "source_sha256": "da2f9c771d0bc838d4a6b22a4199b82f02695f3d12f4c4bc6e160b62ebf79423",
+      "results": {
+        "stage3": {
+          "compiler_status": 10,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 10,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "callback_field",
+      "source": "struct S{int (*f)(int);};int main(){return 0;}",
+      "source_sha256": "81f4ba1cd8908d1b2f47c07cbfe808b0ef0aa03548094f9396d17212a0e10461",
+      "results": {
+        "stage3": {
+          "compiler_status": 10,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 10,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "callback_parameter",
+      "source": "int invoke(int (*f)(int),int x){return f(x);}int main(){return 0;}",
+      "source_sha256": "fdf966dbbbfb3a70bfd85497bb829a512d89476150bc37d5703f21ec7c555c1a",
+      "results": {
+        "stage3": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 12,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "variadic_declaration",
+      "source": "int report(int kind,...);int main(){return 0;}",
+      "source_sha256": "7371335fc1f2f333d48beddfded871d4d731e58e77af4f79528abcccf3cff991",
+      "results": {
+        "stage3": {
+          "compiler_status": 10,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 10,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "raw_pointer_control",
+      "source": "int main(){int *p=123;return *p;}",
+      "source_sha256": "08ffd6e58763365501607468d5a4f64a3aaecbba7e8ed5f1125eb6c2f6230d67",
+      "results": {
+        "stage3": {
+          "compiler_status": 9,
+          "aom_bytes": 0,
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": 9,
+          "aom_bytes": 0,
+          "linker_status": null
+        }
+      }
+    }
+  ]
+}

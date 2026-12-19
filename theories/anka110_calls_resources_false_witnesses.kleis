@@ -1,0 +1,151 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_calls_resources_core.kleis"
+
+example "CA144-resources-selected-policy" {
+    assert(¬(ca_policy(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)))))
+}
+
+example "CA144-resources-full-chain" {
+    assert(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes())))
+}
+
+example "CA144-resources-chain-field-0" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(257),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-1" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4097),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-2" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32769),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-3" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8193),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-4" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16385),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-5" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1025),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-6" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(129),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-7" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10001),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-chain-field-8" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262145)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))))
+}
+
+example "CA144-resources-unfrozen" {
+    assert(¬(¬(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_no()))))
+}
+
+example "CA144-resources-reuse-retained" {
+    assert(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10))))
+}
+
+example "CA144-resources-reserve-exact" {
+    assert(¬(ca_reserve(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10))=CAUsage(ca_u(128),ca_u(128),ca_u(4),ca_u(2),ca_u(20))))
+}
+
+example "CA144-resources-no-backing" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(65),ca_u(0),ca_u(2),ca_u(10)))))
+}
+
+example "CA144-resources-live-bytes" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(8192),ca_u(8192),ca_u(2),ca_u(10)))))
+}
+
+example "CA144-resources-retained-bytes" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(16384),ca_u(2),ca_u(10)))))
+}
+
+example "CA144-resources-identities" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(1024),ca_u(10)))))
+}
+
+example "CA144-resources-work" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10000)))))
+}
+
+example "CA144-resources-zero-work" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(0)))))
+}
+
+example "CA144-resources-overflow" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),cf_max(),ca_u(0),ca_u(2),ca_u(10)))))
+}
+
+example "CA144-resources-depth" {
+    assert(¬(¬(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(127),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10)))))
+}
+
+example "CA144-resources-release-keeps-retained-and-work" {
+    assert(¬(ca_release(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),ca_u(64),ca_u(2))=CAUsage(ca_u(0),ca_u(128),ca_u(0),ca_u(0),ca_u(10))))
+}
+
+example "CA144-resources-full-width" {
+    assert(¬(ca_token_fields(ca_u(4294967294),ca_u(4294967295))))
+}
+
+example "CA144-resources-slot-plus-one-overflow" {
+    assert(¬(¬(ca_token_fields(ca_u(4294967295),ca_u(1)))))
+}
+
+example "CA144-resources-generation-overflow" {
+    assert(¬(¬(ca_token_fields(ca_u(1),ca_u(4294967296)))))
+}
+
+example "CA144-resources-generation-zero" {
+    assert(¬(¬(ca_token_fields(ca_u(1),ca_u(0)))))
+}
+
+example "CA144-resources-local-operand-4096" {
+    assert(¬(ca_local_operand(ca_u(4096))))
+}
+
+example "CA144-resources-local-operand-131071" {
+    assert(¬(ca_local_operand(ca_u(131071))))
+}
+
+example "CA144-resources-local-operand-131072" {
+    assert(¬(¬(ca_local_operand(ca_u(131072)))))
+}
+
+example "CA144-resources-reserve-denial-atomic" {
+    assert(¬(∀ s : CAUsage . ca_reserve(s,CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(0),ca_u(0),ca_u(0),ca_u(0))=s))
+}
+
+example "CA144-resources-source-exact" {
+    assert(¬(ca_source_fit(ca_u(4088),ca_u(4096),ca_u(4096))))
+}
+
+example "CA144-resources-source-one-over" {
+    assert(¬(¬(ca_source_fit(ca_u(4089),ca_u(4096),ca_u(8192)))))
+}
+
+example "CA144-resources-source-large" {
+    assert(¬(ca_source_fit(ca_u(65536),ca_u(1048576),ca_u(69632))))
+}
+
+example "CA144-resources-source-backing" {
+    assert(¬(¬(ca_source_fit(ca_u(65536),ca_u(1048576),ca_u(65536)))))
+}
+
+example "CA144-resources-source-wrap" {
+    assert(¬(¬(ca_source_fit(ca_u(18446744073709551615),ca_u(18446744073709551615),ca_u(18446744073709551615)))))
+}
+
+example "CA144-resources-source-signed-limit" {
+    assert(¬(¬(ca_source_fit(ca_u(9223372036854775807),ca_u(9223372036854775807),ca_u(9223372036854775807)))))
+}

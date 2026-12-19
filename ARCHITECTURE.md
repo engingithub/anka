@@ -1,14 +1,16 @@
 # Anka Project and Anka64 Architectural Principles
 
-**TC143 functional acceptance complete, 2026-12-18; merge not yet recorded.**
+**TC144 calls audit and formal contracts, 2026-12-18:** [Call-path audit](docs/CALLS_AUDIT.md) traces argument tables, temporary storage, paired registers, AOM/ATY1 signatures, linkers, protected admission and resource policy together. [Kleis contracts](docs/CALLS.md) cover larger fixed calls, protected callbacks and typed variadics; compiler/runtime implementation remains open. TC143 is merged, as reported by the developer; nano remains the immediate milestone.
+
+**TC143 functional acceptance complete and merge reported, 2026-12-18.**
 [Compact emission](docs/COMPACT_EMISSION_RUNTIME.md) uses four-byte instructions
 through active CC_B, Stage-3, ABI-2, AOM v4, manifest v6 and the guest linker.
 The [laptop acceptance record](docs/COMPACT_EMISSION_ACCEPTANCE.md) combines the
 successful guest/fixed-point run, all 33 corrected focused checks and P107, and
 the developer-reported full regression: **2,503 passed, zero failed, 45 ignored
 in 1,726.00 seconds**. The exact comparator remains unchanged. All 15 earlier
-regression failures are closed. Retain the per-selection evidence; the original
-three performance benchmarks remain to be repeated. Nano is the next priority;
+regression failures are closed. Retain the per-selection evidence. Separate anka-qemu measurements
+now report zero executed padding NOPs; further profiling is handled there. Nano is the next priority;
 general peepholes/register allocation remain post-nano.
 
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](docs/UNIONS_LOCALE_RUNTIME.md)

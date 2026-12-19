@@ -1,0 +1,11 @@
+import "anka110_calls_signatures_core.kleis"
+// Typed cursor over the promoted variadic tail only, not a raw stack address.
+data CAVa = CAVa(call : BitVec64,epoch : BitVec64,index : BitVec64,count : BitVec64,active : Bool)
+define ca_va_start(call : BitVec64,epoch : BitVec64,n : BitVec64) = CAVa(call,epoch,ca_u(0),n,ca_yes())
+define ca_va_ok(v : CAVa,call : BitVec64,epoch : BitVec64,stored : CAType,requested : CAType,lease : Bool) = match v {
+ CAVa(c,e,i,n,a) => lease ∧ a ∧ c≠ca_u(0) ∧ e≠ca_u(0) ∧ c=call ∧ e=epoch ∧ bvult(i,n) ∧
+  ca_parameter(stored) ∧ ca_promote(stored)=stored ∧ stored=requested }
+define ca_va_next(v : CAVa,call : BitVec64,epoch : BitVec64,stored : CAType,requested : CAType,lease : Bool) =
+ if ca_va_ok(v,call,epoch,stored,requested,lease) then match v { CAVa(c,e,i,n,a) => CAVa(c,e,bvadd(i,ca_u(1)),n,a) } else v
+define ca_va_copy(v : CAVa) = v
+define ca_va_end(v : CAVa) = match v { CAVa(c,e,i,n,a) => CAVa(c,e,i,n,ca_no()) }

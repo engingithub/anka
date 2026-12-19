@@ -1,0 +1,119 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_calls_targets_core.kleis"
+
+example "CA144-targets-current-callable" {
+    assert(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-targets-raw" {
+    assert(¬(¬(ca_callable(CAPlain(ca_u(123)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-data" {
+    assert(¬(¬(ca_callable(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-null" {
+    assert(¬(¬(ca_callable(CANull(ca_u(2)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-object" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(10),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-generation" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(2),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-entry-substitution" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(8),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-signature" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(3),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-one-past" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(4),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-unsealed" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_no(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-revoked-execute" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_no(),ca_yes()))))
+}
+
+example "CA144-targets-interior-entry" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_no()))))
+}
+
+example "CA144-targets-call-mints-once" {
+    assert(¬(ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_yes(),ca_yes(),ca_u(128))=CAControl(ca_u(4),ca_u(104),ca_u(2))))
+}
+
+example "CA144-targets-bad-target" {
+    assert(¬(ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_no(),ca_yes(),ca_yes(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))))
+}
+
+example "CA144-targets-bad-packet" {
+    assert(¬(ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_no(),ca_yes(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))))
+}
+
+example "CA144-targets-frame-denied" {
+    assert(¬(ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_yes(),ca_no(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))))
+}
+
+example "CA144-targets-exclusive-depth" {
+    assert(¬(ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_yes(),ca_yes(),ca_u(2))=CAControl(ca_u(100),ca_u(88),ca_u(1))))
+}
+
+example "CA144-targets-return-pc-overflow" {
+    assert(¬(ca_call(CAControl(cf_max(),ca_u(0),ca_u(0)),ca_u(4),ca_yes(),ca_yes(),ca_yes(),ca_u(128))=CAControl(cf_max(),ca_u(0),ca_u(0))))
+}
+
+example "CA144-targets-invoke-binds-entry" {
+    assert(¬(ca_invoke(CAControl(ca_u(100),ca_u(88),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(8),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))))
+}
+
+example "CA144-targets-valid-return" {
+    assert(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-targets-forged-lr" {
+    assert(¬(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(108),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-stale-return" {
+    assert(¬(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(8),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-wrong-object" {
+    assert(¬(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(10),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-missing-authority" {
+    assert(¬(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_no(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-live-frame" {
+    assert(¬(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_no(),ca_yes()))))
+}
+
+example "CA144-targets-return-revoked" {
+    assert(¬(¬(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_no()))))
+}
+
+example "CA144-targets-fault-atomic" {
+    assert(¬(∀ c : CAControl . ∀ t : BitVec64 . ca_call(c,t,ca_no(),ca_yes(),ca_yes(),ca_u(128))=c))
+}
+
+example "CA144-targets-context-replay" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(13),ca_u(12),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-targets-domain-replay" {
+    assert(¬(¬(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(13),ca_yes(),ca_yes(),ca_yes()))))
+}

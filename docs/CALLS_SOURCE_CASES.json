@@ -1,0 +1,66 @@
+{
+  "task": "TC144",
+  "purpose": "Baseline diagnostics, not future acceptance expectations",
+  "cases": [
+    {
+      "name": "fixed_4",
+      "source": "int f(int a0,int a1,int a2,int a3){return a0;}int main(){return f(0,1,2,3);}"
+    },
+    {
+      "name": "fixed_5",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4){return a0;}int main(){return f(0,1,2,3,4);}"
+    },
+    {
+      "name": "fixed_8",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7){return a0;}int main(){return f(0,1,2,3,4,5,6,7);}"
+    },
+    {
+      "name": "fixed_9",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8){return a0;}int main(){return f(0,1,2,3,4,5,6,7,8);}"
+    },
+    {
+      "name": "fixed_16",
+      "source": "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8,int a9,int a10,int a11,int a12,int a13,int a14,int a15){return a0;}int main(){return f(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15);}"
+    },
+    {
+      "name": "pointer_4",
+      "source": "int f(int *a0,int *a1,int *a2,int *a3){return *a0;}int main(){int x=42;return f(&x,&x,&x,&x);}"
+    },
+    {
+      "name": "pointer_5",
+      "source": "int f(int *a0,int *a1,int *a2,int *a3,int *a4){return *a0;}int main(){int x=42;return f(&x,&x,&x,&x,&x);}"
+    },
+    {
+      "name": "mixed_alignment",
+      "source": "int f(int a,int *b,int c,int *d){return a+*b+c+*d;}int main(){int x=20;return f(1,&x,1,&x);}"
+    },
+    {
+      "name": "forward_four",
+      "source": "int f(int a,int b,int c,int d);int main(){return f(1,2,3,36);}int f(int a,int b,int c,int d){return a+b+c+d;}"
+    },
+    {
+      "name": "wrong_arity_control",
+      "source": "int f(int a){return a;}int main(){return f(1,2);}"
+    },
+    {
+      "name": "callback_local",
+      "source": "int f(int x){return x;}int main(){int (*p)(int)=f;return p(42);}"
+    },
+    {
+      "name": "callback_field",
+      "source": "struct S{int (*f)(int);};int main(){return 0;}"
+    },
+    {
+      "name": "callback_parameter",
+      "source": "int invoke(int (*f)(int),int x){return f(x);}int main(){return 0;}"
+    },
+    {
+      "name": "variadic_declaration",
+      "source": "int report(int kind,...);int main(){return 0;}"
+    },
+    {
+      "name": "raw_pointer_control",
+      "source": "int main(){int *p=123;return *p;}"
+    }
+  ]
+}
