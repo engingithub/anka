@@ -1,0 +1,119 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Formal call contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_calls_variadics_core.kleis"
+
+example "CA144-variadics-promote-TDBool" {
+    assert(ca_promote(CAInteger(TDBool))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-promote-TDChar" {
+    assert(ca_promote(CAInteger(TDChar))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-promote-TDSChar" {
+    assert(ca_promote(CAInteger(TDSChar))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-promote-TDUChar" {
+    assert(ca_promote(CAInteger(TDUChar))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-promote-TDShort" {
+    assert(ca_promote(CAInteger(TDShort))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-promote-TDUShort" {
+    assert(ca_promote(CAInteger(TDUShort))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-keep-TDInt" {
+    assert(ca_promote(CAInteger(TDInt))=CAInteger(TDInt))
+}
+
+example "CA144-variadics-keep-TDUInt" {
+    assert(ca_promote(CAInteger(TDUInt))=CAInteger(TDUInt))
+}
+
+example "CA144-variadics-keep-TDLong" {
+    assert(ca_promote(CAInteger(TDLong))=CAInteger(TDLong))
+}
+
+example "CA144-variadics-keep-TDULong" {
+    assert(ca_promote(CAInteger(TDULong))=CAInteger(TDULong))
+}
+
+example "CA144-variadics-keep-TDLongLong" {
+    assert(ca_promote(CAInteger(TDLongLong))=CAInteger(TDLongLong))
+}
+
+example "CA144-variadics-keep-TDULongLong" {
+    assert(ca_promote(CAInteger(TDULongLong))=CAInteger(TDULongLong))
+}
+
+example "CA144-variadics-keep-data" {
+    assert(ca_promote(CAData(ca_u(1)))=CAData(ca_u(1)))
+}
+
+example "CA144-variadics-fetch-data" {
+    assert(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAData(ca_u(1)),CAData(ca_u(1)),ca_yes()))
+}
+
+example "CA144-variadics-keep-function" {
+    assert(ca_promote(CACode(ca_u(1)))=CACode(ca_u(1)))
+}
+
+example "CA144-variadics-fetch-function" {
+    assert(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CACode(ca_u(1)),CACode(ca_u(1)),ca_yes()))
+}
+
+example "CA144-variadics-fetch-int" {
+    assert(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes()))
+}
+
+example "CA144-variadics-unpromoted" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDShort),CAInteger(TDShort),ca_yes())))
+}
+
+example "CA144-variadics-wrong-request" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDUInt),ca_yes())))
+}
+
+example "CA144-variadics-data-vs-code" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAData(ca_u(1)),CACode(ca_u(1)),ca_yes())))
+}
+
+example "CA144-variadics-expired-call" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(2),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes())))
+}
+
+example "CA144-variadics-expired-epoch" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(3),CAInteger(TDInt),CAInteger(TDInt),ca_yes())))
+}
+
+example "CA144-variadics-revoked-lease" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_no())))
+}
+
+example "CA144-variadics-ended" {
+    assert(¬(ca_va_ok(ca_va_end(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes())),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes())))
+}
+
+example "CA144-variadics-exhausted" {
+    assert(¬(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(2),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes())))
+}
+
+example "CA144-variadics-advance-one" {
+    assert(ca_va_next(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes())=CAVa(ca_u(1),ca_u(2),ca_u(1),ca_u(2),ca_yes()))
+}
+
+example "CA144-variadics-wrong-type-preserves-cursor" {
+    assert(ca_va_next(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDUInt),ca_yes())=CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()))
+}
+
+example "CA144-variadics-copy-independent" {
+    assert(∀ v : CAVa . ca_va_copy(v)=v)
+}
+
+example "CA144-variadics-end-idempotent" {
+    assert(∀ v : CAVa . ca_va_end(ca_va_end(v))=ca_va_end(v))
+}

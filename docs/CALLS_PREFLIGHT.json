@@ -1,0 +1,280 @@
+{
+  "task": "TC144",
+  "evidence": "Native C emitters and linker only. Rust execution and complete-byte fixed point are not established by this preflight.",
+  "compiler_policy": {
+    "version": 5,
+    "quantum": 100000,
+    "compile_dispatches": 4000000000,
+    "link_dispatches": 4000000000,
+    "bootstrap_source_bytes": 262144,
+    "producer_source_bytes": 262144,
+    "application_source_bytes": 1048576,
+    "service_source_bytes": 4194304,
+    "bootstrap_output_bytes": 2097152,
+    "producer_output_bytes": 8388608,
+    "application_output_bytes": 1048576,
+    "large_application_output_bytes": 2097152,
+    "bootstrap_functions": 256,
+    "bootstrap_fixups": 4096,
+    "control_depth": 256,
+    "expression_depth": 256,
+    "case_labels": 8192,
+    "control_fixups": 32768,
+    "control_work": 10000000,
+    "bootstrap_table_bytes": 1048576,
+    "bootstrap_aliases": 256,
+    "bootstrap_locals": 2048,
+    "bootstrap_enums": 1024,
+    "workspace_bytes": 1048576,
+    "service_jobs": 2,
+    "service_retries": 8,
+    "service_cleanup_rounds": 65536,
+    "service_provenance_objects": 256,
+    "call_arguments": 1024,
+    "call_packet_bytes": 65536,
+    "call_signature_bytes": 1048576,
+    "call_validation_steps": 1000000
+  },
+  "structure_policy": {
+    "version": 1,
+    "object_bytes": 1048576,
+    "frame_bytes": 131056,
+    "array_elements": 65536,
+    "shape_records": 2048,
+    "nesting": 64,
+    "tracked_objects": 4096,
+    "tracked_bytes": 16777216,
+    "scratch_bytes": 4194304,
+    "compiler_stack_bytes": 1048576,
+    "call_depth": 128,
+    "application_live_locals": 4096,
+    "compiler_live_locals": 16384
+  },
+  "compiler_memory_policy": {
+    "application": {
+      "ram_bytes": 16777216,
+      "virtual_bytes": 16777216,
+      "placement_base": 65536,
+      "placement_bytes": 7340032,
+      "supervisor_stack_bytes": 16384
+    },
+    "producer": {
+      "ram_bytes": 67108864,
+      "virtual_bytes": 67108864,
+      "placement_base": 65536,
+      "placement_bytes": 58720256,
+      "supervisor_stack_bytes": 16384
+    }
+  },
+  "bootstrap_machine_at_selected_artifact_ceilings": {
+    "placed_bytes": 5537792,
+    "placement_headroom": 1802240,
+    "kernel_physical_end": 8478720,
+    "ram_headroom": 8298496,
+    "source_backing_bytes": 262144,
+    "source_base": 2170880,
+    "tables_base": 2433024,
+    "compiler_base": 3481600,
+    "launcher_base": 5578752,
+    "child_stack_base": 5586944,
+    "virtual_end": 6639616,
+    "virtual_headroom": 10137600,
+    "call_displacement_words": null
+  },
+  "linker_memory_policy": {
+    "application": {
+      "ram_bytes": 16777216,
+      "virtual_bytes": 8388608,
+      "placement_base": 65536,
+      "placement_bytes": 7340032,
+      "stack_bytes": 16384
+    },
+    "producer": {
+      "ram_bytes": 67108864,
+      "virtual_bytes": 67108864,
+      "placement_base": 65536,
+      "placement_bytes": 58720256,
+      "stack_bytes": 16384
+    }
+  },
+  "service_memory_policy": {
+    "version": 1,
+    "provenance_bytes": 12582912,
+    "heap_bytes": 33554432,
+    "reserved_bytes": 16777216
+  },
+  "artifacts": {
+    "ankacc2_stage3.c": {
+      "source_bytes": 117755,
+      "sha256": "3570c3ea0b8a4df8e0a88c37eb886393b5fc390258f8a61c4cd273b106cffded",
+      "bootstrap_code_bytes": 316664,
+      "bootstrap_functions": 232,
+      "instructions": {
+        "count": 79166,
+        "nops": 0,
+        "off22_min_words": -77663,
+        "off22_max_words": 56558,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 144381,
+      "bootstrap_output_headroom": 1780488,
+      "bootstrap_function_headroom": 24
+    },
+    "ankacc2_abi2.c": {
+      "source_bytes": 182180,
+      "sha256": "18c0e3723c2f47a9855111f42674e44488f0081f5e971f7805520a30a672d7a5"
+    },
+    "ankapp.c": {
+      "source_bytes": 59469,
+      "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+      "bootstrap_code_bytes": 107180,
+      "bootstrap_functions": 80,
+      "instructions": {
+        "count": 26795,
+        "nops": 0,
+        "off22_min_words": -26606,
+        "off22_max_words": 20349,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 202667,
+      "bootstrap_output_headroom": 1989972,
+      "bootstrap_function_headroom": 176
+    },
+    "ankald.c": {
+      "source_bytes": 35199,
+      "sha256": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414",
+      "bootstrap_code_bytes": 95904,
+      "bootstrap_functions": 82,
+      "instructions": {
+        "count": 23976,
+        "nops": 0,
+        "off22_min_words": -22771,
+        "off22_max_words": 18316,
+        "maximum_pframe_ordinal": 0
+      },
+      "bootstrap_source_headroom": 226937,
+      "bootstrap_output_headroom": 2001248,
+      "bootstrap_function_headroom": 174
+    },
+    "stage3_linked_native": {
+      "aom_bytes": 737248,
+      "code_bytes": 470344,
+      "image_bytes": 470344,
+      "entry": 261376,
+      "image_sha256": "6a5644f8b1df3c409433ced28e890090f2146fbed3edded0d586c6508d0d8f70"
+    },
+    "abi2_protected": {
+      "aom_bytes": 3604192,
+      "code_bytes": 742828,
+      "image_bytes": 3325432,
+      "entry": 0,
+      "functions": 239,
+      "maximum_function_locals": 1382,
+      "lit_start": 742832,
+      "alignment_gap": 4,
+      "instructions": {
+        "count": 185707,
+        "nops": 0,
+        "off22_min_words": -179861,
+        "off22_max_words": 148245,
+        "maximum_pframe_ordinal": 238
+      },
+      "aom_sha256": "ad78a14a52a7d519ce2663d4792f9eea9da8ecebc7828fa7b8348e1221ea5458",
+      "image_sha256": "d7b5ffc9f9b15638b7c31c4cbdcc5b857303b97f0fda8eb4a97f3e61b563245a",
+      "source_headroom": 79956,
+      "output_headroom": 4784416,
+      "scratch_bytes": 2589768,
+      "peak_output_and_scratch_bytes": 6193960,
+      "simultaneous_output_headroom": 2194648,
+      "bootstrap_table_bytes_required": 307200,
+      "bootstrap_table_headroom": 741376,
+      "function_headroom": 17,
+      "single_frame_live_local_headroom": 15002,
+      "compiler_admission_end": 5488640,
+      "service_input_pool_start": 5488640,
+      "service_tools_backing_estimate": 716800,
+      "service_provenance_end": 16777216,
+      "service_provenance_headroom": 10571776,
+      "service_ram_bytes": 67108864,
+      "service_slots": 2,
+      "per_slot_stack_bytes": 1048576,
+      "producer_static_bytes": 0,
+      "compiler_transport": {
+        "placed_bytes": 9383936,
+        "placement_headroom": 49336320,
+        "kernel_physical_end": 59838464,
+        "ram_headroom": 7270400,
+        "source_backing_bytes": 184320,
+        "source_base": 8462336,
+        "tables_base": 8646656,
+        "compiler_base": 8953856,
+        "launcher_base": 9424896,
+        "child_stack_base": 9433088,
+        "virtual_end": 10485760,
+        "virtual_headroom": 56623104,
+        "call_displacement_words": -52416
+      },
+      "compiler_at_selected_artifact_ceilings": {
+        "placed_bytes": 11829248,
+        "placement_headroom": 46891008,
+        "kernel_physical_end": 59838464,
+        "ram_headroom": 7270400,
+        "source_backing_bytes": 262144,
+        "source_base": 8462336,
+        "tables_base": 8724480,
+        "compiler_base": 9773056,
+        "launcher_base": 11870208,
+        "child_stack_base": 11878400,
+        "virtual_end": 12931072,
+        "virtual_headroom": 54177792,
+        "call_displacement_words": -524288
+      },
+      "linker_transport": {
+        "control_bytes": 168,
+        "scratch_bytes": 10812576,
+        "placed_bytes": 14520320,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 14520320,
+        "virtual_end": 14671872,
+        "placement_headroom": 44199936,
+        "kernel_physical_end": 58806272
+      },
+      "linker_at_selected_artifact_ceilings": {
+        "control_bytes": 168,
+        "scratch_bytes": 25165824,
+        "placed_bytes": 35655680,
+        "publication_bytes": 0,
+        "placement_peak_bytes": 35655680,
+        "virtual_end": 35807232,
+        "placement_headroom": 23064576,
+        "kernel_physical_end": 58806272
+      }
+    }
+  },
+  "sha256": {
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/application-run.conf": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d",
+    "config/linker-memory.conf": "63dfd95d6639b8dc45a2370230ec7a5be0ce68fb60f2ad96326b1437d0055b4d",
+    "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+    "config/compiler-memory.conf": "265eedea04660aa431f0371a6a1993d9a30e8442bb4ac5045210855224882228",
+    "scripts/anka_compiler_memory.py": "54d7d43e5431b604237462e69d8420a8bfa5d7247dc2019d6b1e2f20d54a8e93",
+    "src/anka64/dev_compiler.rs": "d99a1e44e7697d81c764b7fcb1c43d7490d10185a23aad63579de75c6aff3bd4",
+    "src/anka64/dev_compiler/memory.rs": "c89eea1491d8013cb6cc3097fee13fd405ea881077b8895a101b151c8fb11936",
+    "src/anka64/dev_compiler/bootstrap_tables.rs": "d683834d07d15bea86c545e54879b8596e22ca3ab7d20ed1ccfdc8a128a2cf27",
+    "scripts/preflight-anka110-static-storage.py": "76e61fb2b84a1ed85750f4b1f489083405f6587fbc5fcfc0573c3d9c78ec1829",
+    "src/anka64/os/compiler_retry/admission.rs": "9726416fafe761396b5e200da651c5051a406732582433c50e7d39c647ce3bb0",
+    "scripts/anka_linker_memory.py": "5dd8966f0062f02621f4a81a9d490764836f2aa958c186533dbe710ce21b95d7",
+    "src/anka64/os/compiler_retry/service.rs": "8bab63f64f2c873e58e706dbeb0cd1e8accd1d5d333312e7a5be88f501b7df14",
+    "src/anka64/ankald.rs": "7a634d7b75fa7c13843a4a6528e3cbfc959c696c01d33b96197c10d4705e8f5c",
+    "src/anka64/ankald/memory.rs": "0cc6628c485c853a0354733e2bd4b7132834fa69394c2a7435c07da2416bd6dd",
+    "src/anka64/ankald/storage.rs": "e808e174c65b396c383448b29e7a595aef68aeb1f5e12906a274702ccf6d4698",
+    "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11"
+  },
+  "call_limits": {
+    "call_arguments": 1024,
+    "call_packet_bytes": 65536,
+    "call_signature_bytes": 1048576,
+    "call_validation_steps": 1000000
+  }
+}

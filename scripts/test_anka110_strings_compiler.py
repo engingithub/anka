@@ -14,18 +14,21 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def manifest(code, metadata):
     magic,version,size,count=struct.unpack_from('<4Q',metadata)
-    assert magic==1345400887 and version==6 and size==len(code)
+    assert magic==1345400887 and version==7 and size==len(code)
     at=32;frames=[]
     for _ in range(count):
         entry,end,extent,n=struct.unpack_from('<4Q',metadata,at)
         frames.append((entry,end,extent));at+=32+n*32
     literals=[]
-    if version==6:
+    if version==7:
         n=word(metadata,at);at+=8
         for _ in range(n):
             site,length=struct.unpack_from('<2Q',metadata,at);at+=16
             literals.append((site,metadata[at:at+length],at));at+=(length+7)&~7
     assert metadata[at:at+16]==bytes(16);at+=16
+    if at<len(metadata):
+        assert word(metadata,at)==144 and word(metadata,at+8)==1 and word(metadata,at+16)==len(metadata)-at
+        at=len(metadata)
     assert at==len(metadata)
     return frames,literals
 

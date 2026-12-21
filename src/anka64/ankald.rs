@@ -623,7 +623,7 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
     let mut code = 0u64;
     let literal_count:usize=inputs.iter().map(|i|i.literals().len()).sum();
     if literal_count as u64>profile.image_limit()/24 {return Err(AnkaldError::InvalidProtectedLayout);}
-    let mut metadata = 56u64; // v6 frame, literal and static counts, including zero counts
+    let mut metadata = 88u64; // frame/literal/static counts and one merged TC144 call header
     let mut frames = 0usize;
     for input in inputs {
         let module = input.module();
@@ -633,7 +633,7 @@ fn protected_geometry(inputs: &[ValidatedPointerModule], profile: LinkProfile) -
             return Err(AnkaldError::InvalidProtectedLayout);
         }
         code = code.checked_add(module.code.len() as u64).ok_or(AnkaldError::InvalidProtectedLayout)?;
-        metadata = metadata.checked_add(module.rodata.len() as u64 - 56)
+        metadata = metadata.checked_add(module.rodata.len() as u64 - 56 - if input.calls().wire_bytes.is_empty(){0}else{32})
             .ok_or(AnkaldError::InvalidProtectedLayout)?;
         frames = frames.checked_add(input.frames().len()).ok_or(AnkaldError::InvalidProtectedLayout)?;
         if frames as u64 > metadata/32 || code.checked_add(7).map(|n|n & !7).and_then(|n|n.checked_add(metadata)).is_none_or(|n| n > profile.image_limit()) {
@@ -674,6 +674,12 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
         || program.literals.len()!=inputs.iter().map(|i|i.literals().len()).sum::<usize>() { return Err(reject()); }
 
     validate_static_link_result(inputs,&program.statics)?;
+    let mut expected=Vec::new();let mut base=0;
+    for input in inputs{for m in &input.calls().modules{let mut m=m.clone();m.base=m.base.checked_add(base).ok_or_else(reject)?;expected.push(m);}
+        base=base.checked_add(input.module().code.len() as u64).ok_or_else(reject)?;}
+    if expected!=program.calls.modules{return Err(reject());}
+    let policy=CompilerRunConfig::from_environment().map_err(|_|reject())?;
+    program.calls.validate(code,&program.frames,policy,&BTreeSet::new()).map_err(|_|reject())?;
 
     let mut exports_at = BTreeMap::new();
     let mut names = BTreeSet::new();
@@ -721,7 +727,7 @@ fn validate_protected_link_profile(inputs: &[ValidatedPointerModule],
                 if mapped >= 1 << 26 {return Err(reject());}
                 if after != ((before & !0x3ffffff) | mapped as u32) { return Err(reject()); }
             } else if let Some(relocation) = relocations.get(&offset) {
-                if after & !0x3fffff != 50 << 26 {
+                if after & !0x3fffff != (if relocation.kind==2 {47}else{50}) << 26 {
                     return Err(reject());
                 }
                 let decoded = decode(after as u32);
@@ -907,7 +913,15 @@ fn validate_static_link_result(inputs:&[ValidatedPointerModule],after:&super::st
             || before.writable!=got.writable || before.pointer_cells!=got.pointer_cells || before.union_recipe!=got.union_recipe || before.relocations.len()!=got.relocations.len() {return Err(reject());}
         for (a,b) in before.relocations.iter().zip(&got.relocations) {
             if a.cell!=b.cell || a.position!=b.position || a.base!=b.base || a.length!=b.length || a.guards!=b.guards {return Err(reject());}
-            selected(*module,a.target,b.target)?;
+            if a.length==0{
+                let source=inputs[*module].module().symbols.get(a.target as usize).ok_or_else(reject)?;
+                if source.kind!=super::aom::AOM_SYMBOL_FUNCTION{return Err(reject());}
+                let mut base=0;let mut hits=0;
+                for (m,input) in inputs.iter().enumerate(){for target in &input.module().symbols{
+                    if target.kind==source.kind&&!target.is_import()&&base+target.value==b.target
+                        && ((!source.is_import()&&m==*module&&target==source)||(source.is_import()&&target.is_export()&&target.name==source.name)){hits+=1;}
+                }base+=input.module().code.len() as u64;}if hits!=1{return Err(reject());}
+            }else{selected(*module,a.target,b.target)?;}
         }
     }
     let mut base=0;let mut next=0;

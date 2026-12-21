@@ -7,12 +7,16 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import tempfile
 import unittest
+from unittest.mock import patch
 
+from anka_compiler_policy import selected as compiler_policy
 from anka_preprocessing_native import Engine
 import test_anka110_strings_compiler as strings
 
 ROOT = Path(__file__).resolve().parents[1]
+TABLES = ROOT/'src/anka64/os/compiler_retry/fixtures/producer_tables.c'
 
 
 class OutputRetry(unittest.TestCase):
@@ -95,7 +99,10 @@ word tc_reserve(word kind,word front,word tail,word count){
         self.assertEqual(error,0)
         capacity = int(re.search(r'ab=job_budget\(71,&sa,(\d+)\)',fixture)[1])
         attempts = []
-        for _ in range(8):
+        policy = compiler_policy()
+        for _ in range(policy['service_retries']+1):
+            self.assertLessEqual(capacity,policy['application_output_bytes'],
+                'P107 publication requires more selected application_output_bytes')
             error, image = self.abi.compile(large,capacity)
             attempts.append(capacity)
             if error == 0:
@@ -169,11 +176,35 @@ word tc_reserve(word kind,word front,word tail,word count){
             self.abi.lib.set_workspace_count(0)
 
     def test_later_p107_function_table_case_still_fits_selected_arena(self):
-        source = ''.join('int f%d(){return 0;}'%i for i in range(65))
-        # AOM v5 function records are 944 bytes (was 560): 65*944 > 64 KiB, so use 128 KiB.
-        error, module = self.abi.compile(source,131072)
-        self.assertEqual(error,0,self.reply())
+        source = TABLES.read_bytes()
+        capacity = compiler_policy()['application_output_bytes']
+        error, module = self.abi.compile(source,capacity)
+        self.assertEqual(error,0,('P107 shared 65-function source',capacity,self.reply(),
+            'select sufficient application_output_bytes in ANKA_COMPILER_RUN_CONFIG'))
         self.assertEqual(strings.word(module,88),65)
+        print('P107 output preflight: source_bytes=%d functions=65 output_bytes=%d selected_capacity=%d retained_tail_bytes=%d' %
+            (len(source),len(module),capacity,capacity-self.abi.lib.diagnostic(2413)),flush=True)
+
+    def test_p107_table_arena_override_and_capacity_refusal(self):
+        source = TABLES.read_bytes()
+        baseline = compiler_policy()
+        reference = None
+        with tempfile.TemporaryDirectory() as directory:
+            policy_file = Path(directory)/'compiler-run.conf'
+            for capacity in (65536,131072,1048576,2097152):
+                policy = dict(baseline,application_output_bytes=capacity)
+                policy_file.write_text(''.join('%s=%d\n'%(k,v) for k,v in policy.items()))
+                with patch.dict(os.environ,{'ANKA_COMPILER_RUN_CONFIG':str(policy_file)}):
+                    chosen = compiler_policy()['application_output_bytes']
+                    self.assertEqual(chosen,capacity)
+                    if capacity < 1048576:
+                        self.output_need(source,chosen)
+                    else:
+                        error,module = self.abi.compile(source,chosen)
+                        self.assertEqual(error,0,self.reply())
+                        self.assertEqual(strings.word(module,88),65)
+                        if reference is None:reference=module
+                        else:self.assertEqual(module,reference)
 
 
 if __name__ == '__main__':

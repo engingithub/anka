@@ -9,7 +9,7 @@ def measure():
     support=importlib.util.module_from_spec(spec);spec.loader.exec_module(support)
     report=support.measure();report['task']='TC143'
     report['evidence']='actual native C producers/linker; Rust execution and exact guest fixed point pending'
-    report['wire']={'instruction_bytes':4,'aom_version':4,'manifest_version':6,'metadata_alignment':8,
+    report['wire']={'instruction_bytes':4,'aom_version':6,'manifest_version':7,'metadata_alignment':8,
         'off22_words':[-(1<<21),(1<<21)-1],'pframe_ordinal_bits':26}
     report['fixed_point_comparator_sha256']=hashlib.sha256((ROOT/'src/anka64/cc2_fixed_point.rs').read_bytes()).hexdigest()
     report['selected_files']={}

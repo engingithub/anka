@@ -66,47 +66,17 @@ def header(functions=128,fixups=1024,structures=None,counts=(256,2048,1024)):
 class NativeTables(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp=tempfile.TemporaryDirectory(prefix='anka-bt121-')
-        cls.addClassCleanup(cls.temp.cleanup)
-        source=SOURCE.read_text()
-        bodies='\n'.join(native_memory(function(source,n)) for n in ('btinit','qtnode','qtbare','q38','q39','q40','q41'))
-        bodies=re.sub(r'\b(\d+)\b',r'\1LL',bodies)
-        code=r'''
-#include <stdint.h>
-#include <string.h>
-#include <assert.h>
-typedef int64_t word;
-static word memory[262144];
-static word *cell(word address){assert(address>=0 && address<2097152 && address%8==0);return &memory[address/8];}
-#define M(a) (*cell(a))
-word q3(word e){if(!M(49176))M(49176)=e;return 0;}
-word q15(word g,word m,word a,word n){return g==a && m==n;}
-void reset(void){memset(memory,0,sizeof(memory));M(73216)=1048576;M(49344)=1;}
-void put(word a,word v){M(a)=v;}
-word get(word a){return M(a);}
-/* The guest C subset uses eager bitwise operations on 0/1 predicates.
- * Keep that code unchanged; suppress only Clang's logical-operator advice
- * around the extracted bodies. All other warnings remain errors. */
-#ifdef __clang__
-#pragma clang diagnostic push
-#if __has_warning("-Wbitwise-instead-of-logical")
-#pragma clang diagnostic ignored "-Wbitwise-instead-of-logical"
-#endif
-#endif
-'''+bodies+r'''
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
-'''
-        p=Path(cls.temp.name);(p/'checks.c').write_text(code)
-        subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC',str(p/'checks.c'),'-o',str(p/'checks.so')],check=True)
-        cls.lib=ctypes.CDLL(str(p/'checks.so'))
-        word=ctypes.c_int64
-        for n,args in [('reset',[]),('put',[word,word]),('get',[word]),('btinit',[]),('q40',[word]*4),('q41',[word]*2)]:
-            f=getattr(cls.lib,n);f.argtypes=args;f.restype=None if n in ('reset','put') else word
+        # Exercise actual current q40 dependencies, including counted signatures.
+        from test_anka110_short_circuit import NativeLogic
+        NativeLogic.setUpClass();cls.addClassCleanup(NativeLogic.doClassCleanups)
+        cls.lib=NativeLogic.lib
+        cls.lib.reset=cls.lib.tc_reset;cls.lib.put=cls.lib.tc_put;cls.lib.get=cls.lib.tc_get
+        for name,n in [('btinit',0),('q40',4),('q41',2)]:
+            fn=getattr(cls.lib,name);fn.argtypes=[ctypes.c_int64]*n;fn.restype=ctypes.c_int64
 
     def load(self,words=None):
-        self.lib.reset()
+        self.lib.reset();self.lib.put(49344,1)
+        for at,v in [(69800,1024),(69808,65536),(69816,1048576),(69824,1000000)]:self.lib.put(at,v)
         for i,v in enumerate(words or header()):self.lib.put(BASE+8*i,v)
 
     def test_selected_boundaries_and_frame_geometry(self):
@@ -137,9 +107,11 @@ word get(word a){return M(a);}
         for count in (63,64,65,128,129):
             w=header(count,2);self.load(w);self.assertEqual(self.lib.btinit(),1)
             self.lib.put(w[6],777)
-            for i in range(count):self.assertEqual(self.lib.q40(i+1,1,1,i*8),i)
+            self.lib.put(49168,0x40008)
+            for i in range(count+1):self.lib.put(0x40008+i*8,i+1)
+            for i in range(count):self.assertEqual(self.lib.q40(i*8,8,1,i*8),i)
             self.assertEqual(self.lib.get(49240),count)
-            self.lib.q40(count+1,1,1,0)
+            self.lib.q40(count*8,8,1,0)
             self.assertEqual(self.lib.get(49176),28)
             self.assertEqual(self.lib.get(49240),count)
             self.assertEqual(self.lib.get(w[6]),777,'function overflow reached fixup table')

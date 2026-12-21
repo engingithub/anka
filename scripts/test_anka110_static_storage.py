@@ -14,14 +14,14 @@ CASES=json.loads((ROOT/'docs/STATIC_STORAGE_SOURCE_CASES.json').read_text())['ca
 
 def static_manifest(meta):
     magic,version,size,count=struct.unpack_from('<4Q',meta)
-    assert magic==1345400887 and version==6
+    assert magic==1345400887 and version==7
     at=32
     for _ in range(count):at+=32+word(meta,at+24)*32
-    if version==6:
+    if version==7:
         n=word(meta,at);at+=8
         for _ in range(n):at+=16+((word(meta,at+8)+7)&~7)
     objects=[];sites=[]
-    if version==6:
+    if version==7:
         n,ns=struct.unpack_from('<2Q',meta,at);at+=16
         for _ in range(n):
             start=at;sym,length,alignment,rights,nc,nr,recipe=struct.unpack_from('<7Q',meta,at);at+=56
@@ -35,6 +35,9 @@ def static_manifest(meta):
             objects.append(dict(at=start,symbol=sym,length=length,alignment=alignment,writable=rights,
                 data=data,cells=cells,union_recipe=union_recipe,relocations=rels,guards=guards,reloc_at=reloc_at))
         for _ in range(ns):sites.append(struct.unpack_from('<2Q',meta,at));at+=16
+    if at<len(meta):
+        assert word(meta,at)==144 and word(meta,at+8)==1 and word(meta,at+16)==len(meta)-at
+        at=len(meta)
     assert at==len(meta),(at,len(meta));return objects,sites
 
 class StaticStorage(unittest.TestCase):
@@ -160,9 +163,9 @@ class StaticStorage(unittest.TestCase):
         native=self.c.entry.compiler
         from test_anka110_bootstrap_tables import BASE,header
         native.reset();words=header(int(config['bootstrap_functions']),int(config['bootstrap_fixups']),structures=(1048576,131056,4095,2048,64))
-        for i in (5,6,7):words[i]+=7*BASE
-        native.lib.tc_put(73216,8*BASE)
-        for i,v in enumerate(words):native.lib.tc_put(8*BASE+8*i,v)
+        for i in (5,6,7):words[i]+=9*BASE
+        native.lib.tc_put(73216,10*BASE)
+        for i,v in enumerate(words):native.lib.tc_put(10*BASE+8*i,v)
         for at,v in [(68480,1),(68472,int(config['producer_output_bytes'])),(68488,12*BASE),(68496,int(config['producer_source_bytes'])-8)]:native.lib.tc_put(at,v)
         native.lib.tc_compile(source,len(source));status=native.lib.tc_get(49176)
         self.assertEqual(status,0,f'cursor={native.lib.tc_get(49152)}')

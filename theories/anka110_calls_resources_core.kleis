@@ -1,0 +1,30 @@
+import "anka110_calls_core.kleis"
+// Separate count, payload bytes, metadata bytes, live/retained storage, live
+// identities, exclusive depth, cumulative work and source policy. These are
+// selected by a trusted coordinator; no guest output can enlarge them.
+data CAPolicy = CAPolicy(arguments : BitVec64,argument_bytes : BitVec64,signature_bytes : BitVec64,live_bytes : BitVec64,retained_bytes : BitVec64,cells : BitVec64,depth : BitVec64,work : BitVec64,source_bytes : BitVec64)
+define ca_policy(p : CAPolicy) = match p { CAPolicy(a,b,s,l,r,c,d,w,src) =>
+ ca_host(a) ∧ ca_host(b) ∧ ca_host(s) ∧ ca_host(l) ∧ ca_host(r) ∧ ca_host(c) ∧ ca_host(d) ∧ ca_host(w) ∧ ca_host(src) ∧ a≠ca_u(0) ∧ b≠ca_u(0) ∧ bvule(ca_u(944),s) ∧ l≠ca_u(0) ∧ bvule(l,r) ∧ c≠ca_u(0) ∧ bvult(ca_u(1),d) ∧ w≠ca_u(0) ∧ bvult(ca_u(8),src) }
+define ca_policy_chain(selected : CAPolicy,producer : CAPolicy,linker : CAPolicy,loader : CAPolicy,receipt : CAPolicy,frozen : Bool) =
+ frozen ∧ ca_policy(selected) ∧ selected=producer ∧ selected=linker ∧ selected=loader ∧ selected=receipt
+data CAUsage = CAUsage(live : BitVec64,retained : BitVec64,cells : BitVec64,depth : BitVec64,spent : BitVec64)
+define ca_reserve_ok(u : CAUsage,p : CAPolicy,bytes : BitVec64,growth : BitVec64,cells : BitVec64,work : BitVec64) =
+ match u { CAUsage(l,r,c,d,w) => match p { CAPolicy(a,b,s,ll,rr,cc,dd,ww,src) => ca_policy(p) ∧ bvule(l,r) ∧
+  ca_add(l,bytes,ll) ∧ ca_add(r,growth,rr) ∧ bvule(bvadd(l,bytes),bvadd(r,growth)) ∧ ca_add(c,cells,cc) ∧
+  ca_add(d,ca_u(1),cf_max()) ∧ bvult(bvadd(d,ca_u(1)),dd) ∧ work≠ca_u(0) ∧ ca_add(w,work,ww) } }
+define ca_reserve(u : CAUsage,p : CAPolicy,bytes : BitVec64,growth : BitVec64,cells : BitVec64,work : BitVec64) =
+ if ca_reserve_ok(u,p,bytes,growth,cells,work) then match u { CAUsage(l,r,c,d,w) =>
+ CAUsage(bvadd(l,bytes),bvadd(r,growth),bvadd(c,cells),bvadd(d,ca_u(1)),bvadd(w,work)) } else u
+define ca_release(u : CAUsage,bytes : BitVec64,cells : BitVec64) = match u { CAUsage(l,r,c,d,w) =>
+ if bvule(bytes,l) ∧ bvule(cells,c) ∧ d≠ca_u(0) then CAUsage(bvsub(l,bytes),r,bvsub(c,cells),bvsub(d,ca_u(1)),w) else u }
+// Packed 32-bit registry slot+1 and 32-bit generation remain representation
+// boundaries; count policies cannot authorize truncating either value.
+define ca_token_fields(slot : BitVec64,generation : BitVec64) =
+ bvult(slot,ca_u(4294967295)) ∧ generation≠ca_u(0) ∧ bvule(generation,ca_u(4294967295))
+define ca_local_operand(index : BitVec64) = bvule(index,ca_u(131071))
+
+// Existing eight-byte source envelope and page mapping; admission uses actual
+// backing, not preallocation of the whole selected ceiling. No truncating copy.
+define ca_source_fit(payload : BitVec64,ceiling : BitVec64,mapping : BitVec64) =
+ ca_host(ceiling) ∧ ca_host(mapping) ∧ ca_add(payload,ca_u(8),ceiling) ∧
+ ca_room(bvadd(payload,ca_u(8)),ca_u(4096),ca_u(0),mapping) ∧ ca_aligned(mapping,ca_u(4096))

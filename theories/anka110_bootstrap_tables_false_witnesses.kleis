@@ -139,3 +139,39 @@ example "BT121-34 invalid tables cannot publish" {
 example "BT121-35 failed source cannot publish" {
     assert(¬(∀(t : Bool, c : Bool). ¬bt_publish(bt_no(),t,c)))
 }
+
+example "BT121-36 selected table budget above one MiB" {
+    assert(¬(bt_plan(bt_u(128),bt_u(1024),bt_u(2097152))))
+}
+
+example "BT121-37 selected virtual extent above sixteen MiB" {
+    assert(¬(bt_base_with_limit(bt_u(16777216),bt_u(53248),bt_u(33554432))))
+}
+
+example "BT121-38 old small virtual selection still refuses" {
+    assert(¬(¬bt_base_with_limit(bt_u(16777216),bt_u(53248),bt_u(16777216))))
+}
+
+example "BT121-39 exact selected virtual end" {
+    assert(¬(bt_base_with_limit(bt_u(16777216),bt_u(53248),bt_u(16830464))))
+}
+
+example "BT121-40 one page short refuses" {
+    assert(¬(¬bt_base_with_limit(bt_u(16777216),bt_u(53248),bt_u(16826368))))
+}
+
+example "BT121-41 unrepresentable selected virtual ceiling refuses" {
+    assert(¬(¬bt_base_with_limit(bt_u(4096),bt_u(4096),bvnot(bt_u(0)))))
+}
+
+example "BT121-42 selected header above old ceiling" {
+    assert(¬(bt_header_selected(bt_u(16777216),bt_u(128),bt_u(1024),bt_u(53248),bt_u(16777344),bt_u(16787584),bt_u(16820352),bt_u(825381954),bt_u(1),bt_u(0),bt_u(2097152),bt_u(33554432))))
+}
+
+example "BT121-43 larger budget cannot accept a substituted directory" {
+    assert(¬(¬bt_header_selected(bt_u(16777216),bt_u(128),bt_u(1024),bt_u(53248),bt_u(0),bt_u(16787584),bt_u(16820352),bt_u(825381954),bt_u(1),bt_u(0),bt_u(2097152),bt_u(33554432))))
+}
+
+example "BT121-44 selected extent never wraps" {
+    assert(¬(∀(b : BitVec64, s : BitVec64, l : BitVec64). bt_base_with_limit(b,s,l) → (bvule(b,bvadd(b,s)) ∧ bvule(bvadd(b,s),l))))
+}

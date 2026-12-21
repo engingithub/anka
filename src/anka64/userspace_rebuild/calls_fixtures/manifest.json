@@ -1,0 +1,472 @@
+[
+  {
+    "name": "stage3/local_callback",
+    "modules": [
+      "4e4551e3b9e541b7a136f6ab444a760444e2d9237d6cee1794df544c6294cc04"
+    ],
+    "image_bytes": 3464,
+    "code_bytes": 172,
+    "entry": 76
+  },
+  {
+    "name": "stage3/callback_argument",
+    "modules": [
+      "eae8e31065db254b2ade9e6b06f404ed90a68a48117e7ab03091499d3c6b462c"
+    ],
+    "image_bytes": 5608,
+    "code_bytes": 268,
+    "entry": 188
+  },
+  {
+    "name": "stage3/callback_address",
+    "modules": [
+      "4e4551e3b9e541b7a136f6ab444a760444e2d9237d6cee1794df544c6294cc04"
+    ],
+    "image_bytes": 3464,
+    "code_bytes": 172,
+    "entry": 76
+  },
+  {
+    "name": "stage3/callback_return",
+    "modules": [
+      "6037d81263a4e772f866ff9d3b1d7d73ceb8406ca9411e95713410f6200289b3"
+    ],
+    "image_bytes": 4864,
+    "code_bytes": 196,
+    "entry": 104
+  },
+  {
+    "name": "stage3/callback_record",
+    "modules": [
+      "9a50c39a1eefcc508dcb0f53d8bba19e793759c03a7136a2c09efa4a0621a56d"
+    ],
+    "image_bytes": 4016,
+    "code_bytes": 424,
+    "entry": 76
+  },
+  {
+    "name": "stage3/callback_static_array",
+    "modules": [
+      "a36cbaaa8195d692087bc22a0ca3efefc7458cc4b619dc7883721e907b518b75"
+    ],
+    "image_bytes": 6144,
+    "code_bytes": 348,
+    "entry": 148
+  },
+  {
+    "name": "stage3/callback_import",
+    "modules": [
+      "3641ecc076b7cdd6e4f0f32da08b39feb21db4716d2b6843725fa782b4bcc868",
+      "162746ac3bb49cfe24ff37b0d593c7c15f7850af0047c251e9fc82a04d308b7c"
+    ],
+    "image_bytes": 6000,
+    "code_bytes": 168,
+    "entry": 76
+  },
+  {
+    "name": "stage3/nested_arguments",
+    "modules": [
+      "6e864770db5a4bd0c8e1315b5bdd01d6b011fe298aed579abbc24b281b0db607"
+    ],
+    "image_bytes": 6456,
+    "code_bytes": 400,
+    "entry": 232
+  },
+  {
+    "name": "stage3/fixed_7",
+    "modules": [
+      "80f70a1c56156bfc07bea521b168bfcae11599711e7aa1b217ce067a927704e7"
+    ],
+    "image_bytes": 5912,
+    "code_bytes": 512,
+    "entry": 308
+  },
+  {
+    "name": "stage3/fixed_8",
+    "modules": [
+      "79609f83ecbfb18a0e04b4f94c753ac18c5cf4f23ab88435d2b2960054736fd2"
+    ],
+    "image_bytes": 6352,
+    "code_bytes": 580,
+    "entry": 352
+  },
+  {
+    "name": "stage3/fixed_9",
+    "modules": [
+      "6a5d66d1b9536a3ab4d32d46397d0f51552e1f79a4ab26a9f42eec5d5617c09e"
+    ],
+    "image_bytes": 6936,
+    "code_bytes": 672,
+    "entry": 396
+  },
+  {
+    "name": "stage3/fixed_16",
+    "modules": [
+      "078c86b5a6fcdfa737d3c48741a0025263afea9fdb7db25ba446e7cf0e311502"
+    ],
+    "image_bytes": 10856,
+    "code_bytes": 1344,
+    "entry": 704
+  },
+  {
+    "name": "stage3/fixed_32",
+    "modules": [
+      "fadb54c3e54a261868e165a515a9a05a919e2afb8603dacc2a10de36cd12ca93"
+    ],
+    "image_bytes": 19816,
+    "code_bytes": 2880,
+    "entry": 1408
+  },
+  {
+    "name": "stage3/mixed_spill",
+    "modules": [
+      "b2b568e93a73394dd302abb129867e17d5c76cd2643c62a3b2c149224efefa33"
+    ],
+    "image_bytes": 6056,
+    "code_bytes": 592,
+    "entry": 320
+  },
+  {
+    "name": "stage3/indirect_spill",
+    "modules": [
+      "dbae506733c260885476cc937f25b4a6091b69e7d6ec9686f9d709abe0a79455"
+    ],
+    "image_bytes": 7008,
+    "code_bytes": 676,
+    "entry": 396
+  },
+  {
+    "name": "stage3/variadic_scalars",
+    "modules": [
+      "5da7919baa024c2738ea04d6efc052ebe84739c8030780be7795c7fde266bdc1"
+    ],
+    "image_bytes": 4304,
+    "code_bytes": 340,
+    "entry": 188
+  },
+  {
+    "name": "stage3/variadic_pointer",
+    "modules": [
+      "69580797069fa716cf1dbf8ba011f30e88f22b80e7ba841a2affcbca9b4bcd84"
+    ],
+    "image_bytes": 3880,
+    "code_bytes": 240,
+    "entry": 124
+  },
+  {
+    "name": "stage3/variadic_copy",
+    "modules": [
+      "a2913a01366c6d39a643e20a4d4a5dcaa5452def1ee01db7f5218a10f4159fc5"
+    ],
+    "image_bytes": 4240,
+    "code_bytes": 344,
+    "entry": 240
+  },
+  {
+    "name": "stage3/variadic_promotions",
+    "modules": [
+      "7d56f84be792ae063662f238b86620597fb86a7cf6495912e7fe6af46a64bf4b"
+    ],
+    "image_bytes": 4472,
+    "code_bytes": 444,
+    "entry": 188
+  },
+  {
+    "name": "stage3/variadic_callback",
+    "modules": [
+      "8482d5808c99b9a4766875a760925f03f73a3a86f5a36d55a839e4d87101927d"
+    ],
+    "image_bytes": 5768,
+    "code_bytes": 352,
+    "entry": 248
+  },
+  {
+    "name": "stage3/cursor_forward",
+    "modules": [
+      "05c5f54a2b92465d42d938a854f4cdcf5bf1c12d32d76183b852961746e0dc0e"
+    ],
+    "image_bytes": 6232,
+    "code_bytes": 428,
+    "entry": 276
+  },
+  {
+    "name": "stage3/null_callback",
+    "modules": [
+      "d28d9c4cf99791c2257834ab3e3039746e4c73baf3a7e8cf7c83b6c693e9c07a"
+    ],
+    "image_bytes": 2336,
+    "code_bytes": 100,
+    "entry": 0
+  },
+  {
+    "name": "stage3/expired_cursor",
+    "modules": [
+      "46acb7b4747736b76399bd0b5c676f515ffdac474d03fafdc494a4b3fd4d810d"
+    ],
+    "image_bytes": 3824,
+    "code_bytes": 212,
+    "entry": 72
+  },
+  {
+    "name": "stage3/exhausted_cursor",
+    "modules": [
+      "bd46835770746fb4167ea2fd754096b8604b4f5ef0baf576279bad971a9bf37a"
+    ],
+    "image_bytes": 3576,
+    "code_bytes": 156,
+    "entry": 92
+  },
+  {
+    "name": "stage3/wrong_tail_type",
+    "modules": [
+      "aeff92bf62329edba362ec84ea38b488cfb6ba7362715d1f4124a143a00943c8"
+    ],
+    "image_bytes": 3824,
+    "code_bytes": 216,
+    "entry": 112
+  },
+  {
+    "name": "stage3/ended_cursor",
+    "modules": [
+      "56f399f5b5d1e69e69f3b3b021f5040438f8be6b8596e54fb7fce5b9ad77d593"
+    ],
+    "image_bytes": 3784,
+    "code_bytes": 208,
+    "entry": 104
+  },
+  {
+    "name": "abi2/local_callback",
+    "modules": [
+      "4e4551e3b9e541b7a136f6ab444a760444e2d9237d6cee1794df544c6294cc04"
+    ],
+    "image_bytes": 3464,
+    "code_bytes": 172,
+    "entry": 76
+  },
+  {
+    "name": "abi2/callback_argument",
+    "modules": [
+      "eae8e31065db254b2ade9e6b06f404ed90a68a48117e7ab03091499d3c6b462c"
+    ],
+    "image_bytes": 5608,
+    "code_bytes": 268,
+    "entry": 188
+  },
+  {
+    "name": "abi2/callback_address",
+    "modules": [
+      "4e4551e3b9e541b7a136f6ab444a760444e2d9237d6cee1794df544c6294cc04"
+    ],
+    "image_bytes": 3464,
+    "code_bytes": 172,
+    "entry": 76
+  },
+  {
+    "name": "abi2/callback_return",
+    "modules": [
+      "6037d81263a4e772f866ff9d3b1d7d73ceb8406ca9411e95713410f6200289b3"
+    ],
+    "image_bytes": 4864,
+    "code_bytes": 196,
+    "entry": 104
+  },
+  {
+    "name": "abi2/callback_record",
+    "modules": [
+      "9a50c39a1eefcc508dcb0f53d8bba19e793759c03a7136a2c09efa4a0621a56d"
+    ],
+    "image_bytes": 4016,
+    "code_bytes": 424,
+    "entry": 76
+  },
+  {
+    "name": "abi2/callback_static_array",
+    "modules": [
+      "a36cbaaa8195d692087bc22a0ca3efefc7458cc4b619dc7883721e907b518b75"
+    ],
+    "image_bytes": 6144,
+    "code_bytes": 348,
+    "entry": 148
+  },
+  {
+    "name": "abi2/callback_import",
+    "modules": [
+      "3641ecc076b7cdd6e4f0f32da08b39feb21db4716d2b6843725fa782b4bcc868",
+      "162746ac3bb49cfe24ff37b0d593c7c15f7850af0047c251e9fc82a04d308b7c"
+    ],
+    "image_bytes": 6000,
+    "code_bytes": 168,
+    "entry": 76
+  },
+  {
+    "name": "abi2/nested_arguments",
+    "modules": [
+      "6e864770db5a4bd0c8e1315b5bdd01d6b011fe298aed579abbc24b281b0db607"
+    ],
+    "image_bytes": 6456,
+    "code_bytes": 400,
+    "entry": 232
+  },
+  {
+    "name": "abi2/fixed_7",
+    "modules": [
+      "80f70a1c56156bfc07bea521b168bfcae11599711e7aa1b217ce067a927704e7"
+    ],
+    "image_bytes": 5912,
+    "code_bytes": 512,
+    "entry": 308
+  },
+  {
+    "name": "abi2/fixed_8",
+    "modules": [
+      "79609f83ecbfb18a0e04b4f94c753ac18c5cf4f23ab88435d2b2960054736fd2"
+    ],
+    "image_bytes": 6352,
+    "code_bytes": 580,
+    "entry": 352
+  },
+  {
+    "name": "abi2/fixed_9",
+    "modules": [
+      "6a5d66d1b9536a3ab4d32d46397d0f51552e1f79a4ab26a9f42eec5d5617c09e"
+    ],
+    "image_bytes": 6936,
+    "code_bytes": 672,
+    "entry": 396
+  },
+  {
+    "name": "abi2/fixed_16",
+    "modules": [
+      "078c86b5a6fcdfa737d3c48741a0025263afea9fdb7db25ba446e7cf0e311502"
+    ],
+    "image_bytes": 10856,
+    "code_bytes": 1344,
+    "entry": 704
+  },
+  {
+    "name": "abi2/fixed_32",
+    "modules": [
+      "fadb54c3e54a261868e165a515a9a05a919e2afb8603dacc2a10de36cd12ca93"
+    ],
+    "image_bytes": 19816,
+    "code_bytes": 2880,
+    "entry": 1408
+  },
+  {
+    "name": "abi2/mixed_spill",
+    "modules": [
+      "b2b568e93a73394dd302abb129867e17d5c76cd2643c62a3b2c149224efefa33"
+    ],
+    "image_bytes": 6056,
+    "code_bytes": 592,
+    "entry": 320
+  },
+  {
+    "name": "abi2/indirect_spill",
+    "modules": [
+      "dbae506733c260885476cc937f25b4a6091b69e7d6ec9686f9d709abe0a79455"
+    ],
+    "image_bytes": 7008,
+    "code_bytes": 676,
+    "entry": 396
+  },
+  {
+    "name": "abi2/variadic_scalars",
+    "modules": [
+      "5da7919baa024c2738ea04d6efc052ebe84739c8030780be7795c7fde266bdc1"
+    ],
+    "image_bytes": 4304,
+    "code_bytes": 340,
+    "entry": 188
+  },
+  {
+    "name": "abi2/variadic_pointer",
+    "modules": [
+      "69580797069fa716cf1dbf8ba011f30e88f22b80e7ba841a2affcbca9b4bcd84"
+    ],
+    "image_bytes": 3880,
+    "code_bytes": 240,
+    "entry": 124
+  },
+  {
+    "name": "abi2/variadic_copy",
+    "modules": [
+      "a2913a01366c6d39a643e20a4d4a5dcaa5452def1ee01db7f5218a10f4159fc5"
+    ],
+    "image_bytes": 4240,
+    "code_bytes": 344,
+    "entry": 240
+  },
+  {
+    "name": "abi2/variadic_promotions",
+    "modules": [
+      "7d56f84be792ae063662f238b86620597fb86a7cf6495912e7fe6af46a64bf4b"
+    ],
+    "image_bytes": 4472,
+    "code_bytes": 444,
+    "entry": 188
+  },
+  {
+    "name": "abi2/variadic_callback",
+    "modules": [
+      "8482d5808c99b9a4766875a760925f03f73a3a86f5a36d55a839e4d87101927d"
+    ],
+    "image_bytes": 5768,
+    "code_bytes": 352,
+    "entry": 248
+  },
+  {
+    "name": "abi2/cursor_forward",
+    "modules": [
+      "05c5f54a2b92465d42d938a854f4cdcf5bf1c12d32d76183b852961746e0dc0e"
+    ],
+    "image_bytes": 6232,
+    "code_bytes": 428,
+    "entry": 276
+  },
+  {
+    "name": "abi2/null_callback",
+    "modules": [
+      "d28d9c4cf99791c2257834ab3e3039746e4c73baf3a7e8cf7c83b6c693e9c07a"
+    ],
+    "image_bytes": 2336,
+    "code_bytes": 100,
+    "entry": 0
+  },
+  {
+    "name": "abi2/expired_cursor",
+    "modules": [
+      "46acb7b4747736b76399bd0b5c676f515ffdac474d03fafdc494a4b3fd4d810d"
+    ],
+    "image_bytes": 3824,
+    "code_bytes": 212,
+    "entry": 72
+  },
+  {
+    "name": "abi2/exhausted_cursor",
+    "modules": [
+      "bd46835770746fb4167ea2fd754096b8604b4f5ef0baf576279bad971a9bf37a"
+    ],
+    "image_bytes": 3576,
+    "code_bytes": 156,
+    "entry": 92
+  },
+  {
+    "name": "abi2/wrong_tail_type",
+    "modules": [
+      "aeff92bf62329edba362ec84ea38b488cfb6ba7362715d1f4124a143a00943c8"
+    ],
+    "image_bytes": 3824,
+    "code_bytes": 216,
+    "entry": 112
+  },
+  {
+    "name": "abi2/ended_cursor",
+    "modules": [
+      "56f399f5b5d1e69e69f3b3b021f5040438f8be6b8596e54fb7fce5b9ad77d593"
+    ],
+    "image_bytes": 3784,
+    "code_bytes": 208,
+    "entry": 104
+  }
+]

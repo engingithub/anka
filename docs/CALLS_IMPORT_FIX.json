@@ -1,0 +1,260 @@
+{
+  "task": "TC144",
+  "date": "2026-12-21",
+  "correction": "Retain functions referenced only by static callable initializers",
+  "input_archive": {
+    "name": "Archive(20261221-145610).zip",
+    "sha256": "00b6d4fb56ae1d06872ebc068419d2f788044913fe2ca33150ffd2b1e7f450b5"
+  },
+  "laptop_log": {
+    "name": "test-output-anka110-ttc144-module-fix.txt",
+    "sha256": "733ec93d9a0e9e0b5f5947a1d3f5508eeaa44fc30a9b095f3f7ea9d6d0508781",
+    "build": "passed",
+    "focused_passed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "failed": "focused-05 stage3/callback_import module 1: Frames(Manifest)",
+    "guest": "not reached"
+  },
+  "root_cause": {
+    "before_symbols": [
+      "main",
+      "f"
+    ],
+    "after_symbols": [
+      "twice",
+      "main",
+      "f"
+    ],
+    "static_relocation_target_index": 0,
+    "before_target_signature_arguments": 0,
+    "expected_arguments": 1
+  },
+  "native": {
+    "status": "passed",
+    "tests": 100,
+    "cases": 52,
+    "aom_files": 54,
+    "changed_aom_files": [
+      "src/anka64/userspace_rebuild/calls_fixtures/abi2-callback_import-1.aom",
+      "src/anka64/userspace_rebuild/calls_fixtures/stage3-callback_import-1.aom"
+    ],
+    "checks": [
+      {
+        "name": "native-test_anka110_calls",
+        "exit": 0,
+        "passed": true,
+        "sha256": "241493b27b1945270a47bffd20ba3dfd13c635ae5d7b818b92f626d5938950ec"
+      },
+      {
+        "name": "native-test_anka110_calls_runtime",
+        "exit": 0,
+        "passed": true,
+        "sha256": "4c0165a07afb5f2866d58506ad7abdd2c2c2ebbb8aa140d887c0ebfe0702e7e6"
+      },
+      {
+        "name": "native-test_anka110_calls_runner",
+        "exit": 0,
+        "passed": true,
+        "sha256": "c631bdd044ff7eaa82f62bfaf4fcd131e129ca01dfc7abf171088dd75b21f2da"
+      },
+      {
+        "name": "native-test_anka110_calls_preflight",
+        "exit": 0,
+        "passed": true,
+        "sha256": "602fd406cdc367d4db7ed599cf4b87398e18b6c7282dcf188316a7d2f61952d3"
+      },
+      {
+        "name": "native-test_anka110_extended_calls",
+        "exit": 0,
+        "passed": true,
+        "sha256": "f053e4e729cb2272df677d7a7eca377a8e12575b83e1d3ac1a3bba4d4fed55e0"
+      },
+      {
+        "name": "native-test_anka110_compact_runtime",
+        "exit": 0,
+        "passed": true,
+        "sha256": "24f4f711ba52e956debf4681ce8f371a2be647e509c59b2cef17d1e6e43ef73f"
+      },
+      {
+        "name": "native-test_anka110_compiler_output_bounds",
+        "exit": 0,
+        "passed": true,
+        "sha256": "3b598dfcd92e50ee2667684eec20cf4f88e698c921f9c906594cc60a890f853f"
+      },
+      {
+        "name": "native-test_anka110_subscript",
+        "exit": 0,
+        "passed": true,
+        "sha256": "bbd261bf7cb639b25742576742fe113dc63fb3c70a95edac7558a0236162a92f"
+      },
+      {
+        "name": "native-test_anka110_static_storage",
+        "exit": 0,
+        "passed": true,
+        "sha256": "06451e9b926a026833d39c5a4ccaece8a74dba59f0c73fb133934b34ed322d14"
+      },
+      {
+        "name": "native-test_anka110_unions_locale_compiler",
+        "exit": 0,
+        "passed": true,
+        "sha256": "a8cb46ac4850e57679ea790ac297acedcae30ae2a2b51635b590dabcceabd3eb"
+      },
+      {
+        "name": "fixtures",
+        "exit": 0,
+        "passed": true,
+        "sha256": "71d9202c01f5b2f53482a84bd2accf4bf0ae486fe6c19161c32e89bc933db182"
+      },
+      {
+        "name": "preflight",
+        "exit": 0,
+        "passed": true,
+        "sha256": "78ebae637db78eb0ef21a5aa77c3220a8ff1136e0ccb3d57449a2f3b80241268"
+      }
+    ]
+  },
+  "preflight": {
+    "aom_bytes": 3604192,
+    "code_bytes": 742828,
+    "image_bytes": 3325432,
+    "entry": 0,
+    "functions": 239,
+    "maximum_function_locals": 1382,
+    "lit_start": 742832,
+    "alignment_gap": 4,
+    "instructions": {
+      "count": 185707,
+      "nops": 0,
+      "off22_min_words": -179861,
+      "off22_max_words": 148245,
+      "maximum_pframe_ordinal": 238
+    },
+    "aom_sha256": "ad78a14a52a7d519ce2663d4792f9eea9da8ecebc7828fa7b8348e1221ea5458",
+    "image_sha256": "d7b5ffc9f9b15638b7c31c4cbdcc5b857303b97f0fda8eb4a97f3e61b563245a",
+    "source_headroom": 79956,
+    "output_headroom": 4784416,
+    "scratch_bytes": 2589768,
+    "peak_output_and_scratch_bytes": 6193960,
+    "simultaneous_output_headroom": 2194648,
+    "bootstrap_table_bytes_required": 307200,
+    "bootstrap_table_headroom": 741376,
+    "function_headroom": 17,
+    "single_frame_live_local_headroom": 15002,
+    "compiler_admission_end": 5488640,
+    "service_input_pool_start": 5488640,
+    "service_tools_backing_estimate": 716800,
+    "service_provenance_end": 16777216,
+    "service_provenance_headroom": 10571776,
+    "service_ram_bytes": 67108864,
+    "service_slots": 2,
+    "per_slot_stack_bytes": 1048576,
+    "producer_static_bytes": 0,
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 10812576,
+      "placed_bytes": 14520320,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 14520320,
+      "virtual_end": 14671872,
+      "placement_headroom": 44199936,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  },
+  "fixed_point": {
+    "comparator": "src/anka64/cc2_fixed_point.rs",
+    "sha256": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "comparator_unchanged": true,
+    "execution": "not_run"
+  },
+  "rust_after_correction": "not_run; developer machine required",
+  "policies_unchanged": true,
+  "before_fix_negative_test_log_sha256": "9d35167e7f89c02b6c86eebf89ed0d52628184b33cabc96fd53bd006f2d9d211",
+  "files": [
+    {
+      "path": "docs/CALLS_PREFLIGHT.json",
+      "before_sha256": "11844d593f785bd29a8a72d21d2a7404614c55f1cf2851998fa38ccb069aa797",
+      "sha256": "5762604ba49bf71c6b1ccd1d93ba6105299dc2dfced1210bf050516d9f667fc2",
+      "bytes": 7454
+    },
+    {
+      "path": "docs/CALLS_RUNTIME.md",
+      "before_sha256": "0b40bc8bda5419cdb92efa4d66e15964fb272ec85476a88760b9e4d21d3ac247",
+      "sha256": "7dafd21cab82d85550dbfacb852855935e348292fecb7569d7eaba7be972adde",
+      "bytes": 8654
+    },
+    {
+      "path": "scripts/test_anka110_calls_runtime.py",
+      "before_sha256": "898f5646bb7cd8863dc9b072af4e15609540663606c69052afa4b51446ae385f",
+      "sha256": "7bb38e8ffd136b477114f9c4ca2f734441b96a1afbf5834a7d8133875c0eca58",
+      "bytes": 7350
+    },
+    {
+      "path": "src/anka64/calls/tests.rs",
+      "before_sha256": "eefd15c16b9e86f1680113834dbb080750c8a44a0cc30acd540ab63937c00254",
+      "sha256": "e002f47d8515ffa30d0774939b1a0f94bc908c6d1c466df87cf5b1b5d64cb8db",
+      "bytes": 4688
+    },
+    {
+      "path": "src/anka64/compiler_adapter/protected_modules/tests/calls_execution_tests.rs",
+      "before_sha256": "5ff272409051536bfae51f8609490e42854d0f59f925b922bb9fdd6643228f7f",
+      "sha256": "712e076c07a4da5182864b857e79e9cf45fdea9fe86cbf04bc0b8d37038f4bd9",
+      "bytes": 2698
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/calls_fixtures/abi2-callback_import-1.aom",
+      "before_sha256": "fa68149c3ff301c3091c224e6ac3ad9d5238d5e36c0e7ae91994d8552a52462e",
+      "sha256": "162746ac3bb49cfe24ff37b0d593c7c15f7850af0047c251e9fc82a04d308b7c",
+      "bytes": 8640
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/calls_fixtures/manifest.json",
+      "before_sha256": "0cc7fb4f836df99946b91e00d25f0b73fdb9de936e6e658406e53442ba3f0308",
+      "sha256": "79842f12ab966bb0964599be934364810de9af201ce81e619176b9980fa3e7fe",
+      "bytes": 10893
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/calls_fixtures/stage3-callback_import-1.aom",
+      "before_sha256": "fa68149c3ff301c3091c224e6ac3ad9d5238d5e36c0e7ae91994d8552a52462e",
+      "sha256": "162746ac3bb49cfe24ff37b0d593c7c15f7850af0047c251e9fc82a04d308b7c",
+      "bytes": 8640
+    },
+    {
+      "path": "userspace/system/compiler/ankacc2_abi2.c",
+      "before_sha256": "6421c349ca8f7b6b8c51c04341a72181e3c36f74ebddf34d26e0b7c0876b3093",
+      "sha256": "18c0e3723c2f47a9855111f42674e44488f0081f5e971f7805520a30a672d7a5",
+      "bytes": 182180
+    },
+    {
+      "path": "userspace/system/compiler/ankacc2_stage3.c",
+      "before_sha256": "20ada860304d90de3927122595cc5d3ecf7583d2f47a80cdea1df7d7d516bebf",
+      "sha256": "0b26db09ff35cc3d99cfe6ddfbe71aa19cb359628c5cfc3a0e9be6939475dc10",
+      "bytes": 117729
+    },
+    {
+      "path": "docs/CALLS_IMPORT_FIX.md",
+      "before_sha256": null,
+      "sha256": "0919b3acdf38768ae72685517b27fa9ab2ba1d1b2ec6ade6f5225508ee9cf26e",
+      "bytes": 4463
+    },
+    {
+      "path": "docs/CALLS_IMPORT_FIX_NATIVE.log",
+      "before_sha256": null,
+      "sha256": "36820f509cee9f6a007cc3f495815c13ecf6f865376448f5c472de69396a44e3",
+      "bytes": 18989
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Formal call contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_calls_layout_core.kleis"
+
+example "CA144-layout-scalar-register-0" {
+    assert(ca_place(CALayout(ca_u(0),ca_u(0),ca_u(0),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no()))
+}
+
+example "CA144-layout-scalar-register-4" {
+    assert(ca_place(CALayout(ca_u(4),ca_u(0),ca_u(4),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(5),ca_u(0),ca_u(5),ca_no()))
+}
+
+example "CA144-layout-scalar-register-7" {
+    assert(ca_place(CALayout(ca_u(7),ca_u(0),ca_u(7),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()))
+}
+
+example "CA144-layout-pair-even" {
+    assert(ca_place(CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(4),ca_u(0),ca_u(2),ca_no()))
+}
+
+example "CA144-layout-last-pair" {
+    assert(ca_place(CALayout(ca_u(6),ca_u(0),ca_u(3),ca_no()),ca_u(2),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()))
+}
+
+example "CA144-layout-pair-no-split" {
+    assert(ca_place(CALayout(ca_u(7),ca_u(0),ca_u(7),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(7),ca_u(16),ca_u(8),ca_yes()))
+}
+
+example "CA144-layout-spill-sticky" {
+    assert(ca_place(CALayout(ca_u(7),ca_u(16),ca_u(8),ca_yes()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(7),ca_u(24),ca_u(9),ca_yes()))
+}
+
+example "CA144-layout-ninth-scalar" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(8),ca_u(9),ca_yes()))
+}
+
+example "CA144-layout-fifth-pointer" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(16),ca_u(5),ca_yes()))
+}
+
+example "CA144-layout-stack-pair-padding" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(8),ca_u(9),ca_yes()),ca_u(2),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(32),ca_u(10),ca_yes()))
+}
+
+example "CA144-layout-variadic-always-packet" {
+    assert(ca_place(CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no()),ca_u(0),ca_yes(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(8),ca_u(2),ca_yes()))
+}
+
+example "CA144-layout-vararg-pair-1" {
+    assert(ca_place(CALayout(ca_u(1),ca_u(8),ca_u(2),ca_yes()),ca_u(1),ca_yes(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(32),ca_u(3),ca_yes()))
+}
+
+example "CA144-layout-vararg-pair-2" {
+    assert(ca_place(CALayout(ca_u(1),ca_u(8),ca_u(2),ca_yes()),ca_u(2),ca_yes(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(32),ca_u(3),ca_yes()))
+}
+
+example "CA144-layout-reject-count" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()),ca_u(0),ca_no(),ca_u(8),ca_u(4096))=CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()))
+}
+
+example "CA144-layout-refuse-count" {
+    assert(¬(ca_place_ok(CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()),ca_u(0),ca_no(),ca_u(8),ca_u(4096))))
+}
+
+example "CA144-layout-reject-bytes" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(15))=CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()))
+}
+
+example "CA144-layout-refuse-bytes" {
+    assert(¬(ca_place_ok(CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(15))))
+}
+
+example "CA144-layout-reject-lane" {
+    assert(ca_place(CALayout(ca_u(9),ca_u(0),ca_u(0),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(9),ca_u(0),ca_u(0),ca_no()))
+}
+
+example "CA144-layout-refuse-lane" {
+    assert(¬(ca_place_ok(CALayout(ca_u(9),ca_u(0),ca_u(0),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))))
+}
+
+example "CA144-layout-reject-alignment" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(2),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(2),ca_u(9),ca_yes()))
+}
+
+example "CA144-layout-refuse-alignment" {
+    assert(¬(ca_place_ok(CALayout(ca_u(8),ca_u(2),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))))
+}
+
+example "CA144-layout-reject-overflow" {
+    assert(ca_place(CALayout(ca_u(8),ca_u(18446744073709551608),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(18446744073709551615))=CALayout(ca_u(8),ca_u(18446744073709551608),ca_u(9),ca_yes()))
+}
+
+example "CA144-layout-refuse-overflow" {
+    assert(¬(ca_place_ok(CALayout(ca_u(8),ca_u(18446744073709551608),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(18446744073709551615))))
+}
+
+example "CA144-layout-denial-atomic" {
+    assert(∀ s : CALayout . ∀ k : BitVec64 . ∀ n : BitVec64 . ∀ b : BitVec64 . ¬ca_place_ok(s,k,ca_no(),n,b) → ca_place(s,k,ca_no(),n,b)=s)
+}
+
+example "CA144-layout-lane-bound" {
+    assert(∀ s : CALayout . ∀ k : BitVec64 . ca_place_ok(s,k,ca_no(),ca_u(256),ca_u(4096)) → bvule(ca_lanes(ca_place(s,k,ca_no(),ca_u(256),ca_u(4096))),ca_u(8)))
+}

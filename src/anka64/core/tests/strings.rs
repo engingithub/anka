@@ -8,7 +8,7 @@ fn tc143_literal_admission_uses_aligned_metadata_after_odd_instruction_count() {
     f.register_agent(c.agent,AgentKind::Cpu(CoreId(0)),domain);
     let mut a=Asm64::new();a.pframe(0);a.movi(R0,29);a.trap(0);a.punframe();a.ret();
     let code=a.to_bytes();assert_eq!(code.len(),20);
-    let words=[1345400887u64,6,20,1,0,20,16,0,1,8,4];
+    let words=[1345400887u64,7,20,1,0,20,16,0,1,8,4];
     let mut meta:Vec<_>=words.into_iter().flat_map(u64::to_le_bytes).collect();
     meta.extend_from_slice(b"abc\0\0\0\0\0");meta.extend_from_slice(&[0;16]);
     let program=ValidatedPointerProgram::from_image(&code,&meta).unwrap().unwrap();
@@ -88,7 +88,7 @@ fn literal_fixture()->(Fabric,Anka64Core,ValidatedPointerProgram,ObjectId) {
     a.pframe(0);a.nop();a.nop();a.movi(R0,29);a.trap(0);a.nop();
     a.pmov(R4,R0);a.nop();a.punframe();a.nop();a.ret();a.nop();
     let code=a.to_bytes();assert_eq!(code.len(),48);
-    let words=[1345400887u64,6,48,1,0,48,16,0,1,16,4];
+    let words=[1345400887u64,7,48,1,0,48,16,0,1,16,4];
     let mut meta:Vec<_>=words.iter().flat_map(|w|w.to_le_bytes()).collect();
     meta.extend_from_slice(b"abc\0\0\0\0\0");meta.extend_from_slice(&[0;16]);
     let program=ValidatedPointerProgram::from_image(&code,&meta).unwrap().unwrap();

@@ -10,7 +10,6 @@ pub const COUNT_LIMIT: u64 = 4096;
 pub const DEFAULT_FUNCTIONS: u64 = 256;
 pub const DEFAULT_FIXUPS: u64 = 4096;
 pub const TABLE_CONTROL: u64 = 73216;
-pub const VIRTUAL_LIMIT: u64 = 0x1000000;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BootstrapTables {
@@ -26,7 +25,7 @@ impl BootstrapTables {
     {
         let error = || DevelopmentCompileError::InvalidBootstrapTables;
         if functions == 0 || functions > COUNT_LIMIT || fixups == 0
-            || fixups > COUNT_LIMIT || byte_limit > VIRTUAL_LIMIT { return Err(error()); }
+            || fixups > COUNT_LIMIT || byte_limit > isize::MAX as u64 { return Err(error()); }
         let used = functions.checked_mul(144)
             .and_then(|v| fixups.checked_mul(32).and_then(|r| v.checked_add(r)))
             .and_then(|v| v.checked_add(TABLE_HEADER)).ok_or_else(error)?;
@@ -54,8 +53,12 @@ impl BootstrapTables {
     pub fn fixups(self) -> u64 { self.fixups }
     pub fn capacity(self) -> u64 { self.capacity }
     pub fn header(self, base: u64) -> Result<[u8;128], DevelopmentCompileError> {
-        if base == 0 || base % 4096 != 0 || base >= VIRTUAL_LIMIT
-            || self.capacity > VIRTUAL_LIMIT - base {
+        self.header_with_virtual_limit(base, super::memory::CompilerMemory::selected(false)?.virtual_bytes)
+    }
+    pub fn header_with_virtual_limit(self, base: u64, virtual_limit: u64)
+        -> Result<[u8;128], DevelopmentCompileError> {
+        if base == 0 || base % 4096 != 0 || virtual_limit > isize::MAX as u64
+            || base >= virtual_limit || self.capacity > virtual_limit - base {
             return Err(DevelopmentCompileError::InvalidBootstrapTables);
         }
         let functions = base + TABLE_HEADER;
@@ -100,7 +103,8 @@ mod tests {
         assert!(BootstrapTables::new(128,1024,4096).is_err());
         assert!(BootstrapTables::new(128,1024,u64::MAX).is_err());
         let p=BootstrapTables::compiler();
-        for base in [0,1,0x100001,VIRTUAL_LIMIT-4096,VIRTUAL_LIMIT,u64::MAX] {
+        let limit=super::super::memory::CompilerMemory::selected(false).unwrap().virtual_bytes;
+        for base in [0,1,0x100001,limit-4096,limit,u64::MAX] {
             assert!(p.header(base).is_err());
         }
         assert!(p.capacity()<=TABLE_LIMIT);

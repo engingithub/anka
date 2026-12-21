@@ -1,18 +1,18 @@
-//! Anka Object Module (AOM) v5 compact parser and structural validator.
+//! Anka Object Module (AOM) v6 compact parser and structural validator.
 //!
 //! Phase 10.3 freezes the first byte-level object format.  AOM is deliberately
-//! small: one code section, an optional read-only-data section, a fixed-width
+//! small: one code section, an optional read-only-data section, a counted
 //! function symbol table, and fixed-width typed relocations.  It is an object
 //! representation only; parsing a valid module grants no execution authority.
 
 pub const AOM_MAGIC: [u8; 8] = *b"ANKAOM1\0";
-pub const AOM_VERSION: u64 = 5;
+pub const AOM_VERSION: u64 = 6;
 pub const AOM_SYMBOL_DATA: u64 = 2;
 pub const AOM_BINDING_INTERNAL: u64 = 3;
 pub const AOM_SECTION_STATIC: u64 = 3;
 pub const AOM_HEADER_SIZE: u64 = 112;
 pub const AOM_SYMBOL_SIZE: u64 = 192;
-pub const AOM_MAX_PARAMETERS: usize = 8;
+pub const AOM_INLINE_PARAMETERS: usize = 8;
 pub const AOM_RELOCATION_SIZE: u64 = 48;
 pub const AOM_SECTION_UNDEFINED: u64 = 0;
 pub const AOM_SECTION_CODE: u64 = 1;
@@ -121,7 +121,22 @@ fn checked_range(offset: u64, size: u64, total: u64) -> Result<std::ops::Range<u
     Ok(start..end)
 }
 
+/// Exact v6 symbol extent, including its counted tail.
+pub fn symbol_wire_size(parameters:u64)->Result<u64,AomError> {
+    128u64.checked_add(parameters.max(AOM_INLINE_PARAMETERS as u64).checked_mul(8)
+        .ok_or(AomError::BadTableGeometry)?).ok_or(AomError::BadTableGeometry)
+}
+
 impl AomModule {
+    pub(crate) fn symbol_offset(&self,index:usize)->Result<usize,AomError> {
+        if index>=self.symbols.len(){return Err(AomError::BadSymbol);}
+        let mut at=self.header.symbol_offset;
+        for s in &self.symbols[..index] {
+            at=at.checked_add(symbol_wire_size(s.parameter_types.len() as u64)?).ok_or(AomError::BadTableGeometry)?;
+        }
+        usize::try_from(at).map_err(|_|AomError::BadTableGeometry)
+    }
+
     pub fn parse(bytes: &[u8]) -> Result<Self, AomError> {
         if bytes.len() < AOM_HEADER_SIZE as usize {
             return Err(AomError::Truncated);
@@ -180,13 +195,21 @@ impl AomModule {
             return Err(AomError::BadSectionBounds);
         }
 
-        let symbol_bytes = header.symbol_count.checked_mul(AOM_SYMBOL_SIZE)
-            .ok_or(AomError::BadTableGeometry)?;
-        let expected_reloc = header.symbol_offset.checked_add(symbol_bytes)
-            .ok_or(AomError::BadTableGeometry)?;
-        if expected_reloc != header.relocation_offset {
+        // Eight inline slots are a wire prefix, not an arity ceiling. Extra
+        // parameter tags follow each symbol, bounded by the declared table end.
+        let mut next_symbol = header.symbol_offset;
+        if header.symbol_offset > header.relocation_offset
+            || header.relocation_offset > header.total_size
+            || header.symbol_count > (header.relocation_offset-header.symbol_offset)/AOM_SYMBOL_SIZE {
             return Err(AomError::BadTableGeometry);
         }
+        for _ in 0..header.symbol_count {
+            let base=usize::try_from(next_symbol).map_err(|_|AomError::BadTableGeometry)?;
+            let count=read_u64(bytes,base.checked_add(120).ok_or(AomError::BadTableGeometry)?)?;
+            next_symbol=next_symbol.checked_add(symbol_wire_size(count)?).ok_or(AomError::BadTableGeometry)?;
+            if next_symbol>header.relocation_offset {return Err(AomError::BadTableGeometry);}
+        }
+        if next_symbol != header.relocation_offset {return Err(AomError::BadTableGeometry);}
         let relocation_bytes = header.relocation_count.checked_mul(AOM_RELOCATION_SIZE)
             .ok_or(AomError::BadTableGeometry)?;
         let expected_total = header.relocation_offset.checked_add(relocation_bytes)
@@ -204,8 +227,8 @@ impl AomModule {
         let public_type = |t:u64| portable_public_type(t)
             || (t%1000==4 && t/1000>0 && t/1000<=63);
         let mut symbols = Vec::new();
+        let mut base_u64=header.symbol_offset;
         for index in 0..header.symbol_count {
-            let base_u64 = header.symbol_offset + index * AOM_SYMBOL_SIZE;
             let base = usize::try_from(base_u64).map_err(|_| AomError::BadTableGeometry)?;
             let name_len = read_u64(bytes, base)?;
             if name_len == 0 || name_len > 63 {
@@ -236,19 +259,19 @@ impl AomModule {
             let size = read_u64(bytes, base + 104)?;
             let return_type = read_u64(bytes, base + 112)?;
             let argc = read_u64(bytes, base + 120)?;
-            if (kind != AOM_SYMBOL_FUNCTION && kind!=AOM_SYMBOL_DATA) || argc > AOM_MAX_PARAMETERS as u64 || !public_type(return_type)
+            if (kind != AOM_SYMBOL_FUNCTION && kind!=AOM_SYMBOL_DATA) || !public_type(return_type)
                 || (kind==AOM_SYMBOL_DATA && (argc!=0 || return_type<1000)) {
                 return Err(AomError::BadSymbol);
             }
             match binding {
                 AOM_BINDING_EXPORT | AOM_BINDING_INTERNAL => {
-                    if (kind==AOM_SYMBOL_FUNCTION && (section != AOM_SECTION_CODE || value >= header.code_size || value % 4 != 0 || size!=0))
+                    if (kind==AOM_SYMBOL_FUNCTION && (section != AOM_SECTION_CODE || value >= header.code_size || value % 4 != 0 || size>1 || (size==1 && argc==0)))
                         || (kind==AOM_SYMBOL_DATA && (section!=AOM_SECTION_STATIC || value!=index || size==0)) {
                         return Err(AomError::BadSymbol);
                     }
                 }
                 AOM_BINDING_IMPORT => {
-                    if section != AOM_SECTION_UNDEFINED || value != 0 || size != 0 {
+                    if section != AOM_SECTION_UNDEFINED || value != 0 || (kind==AOM_SYMBOL_DATA && size!=0) || (kind==AOM_SYMBOL_FUNCTION && (size>1 || (size==1 && argc==0))) {
                         return Err(AomError::BadSymbol);
                     }
                 }
@@ -263,11 +286,12 @@ impl AomModule {
                 }
                 parameter_types.push(parameter_type);
             }
-            for p in checked_params..AOM_MAX_PARAMETERS {
+            for p in checked_params..AOM_INLINE_PARAMETERS {
                 if read_u64(bytes, base + 128 + p * 8)? != 0 {
                     return Err(AomError::BadSymbol);
                 }
             }
+            base_u64+=symbol_wire_size(argc)?;
             symbols.push(AomSymbol {
                 name,
                 binding,
@@ -294,7 +318,7 @@ impl AomModule {
             };
             if relocation.section != AOM_SECTION_CODE
                 || relocation.width != 4
-                || relocation.kind != AOM_RELOC_CALL_PC22
+                || !matches!(relocation.kind,AOM_RELOC_CALL_PC22|2)
                 || relocation.offset % 4 != 0
                 || (match relocation.offset.checked_add(relocation.width) {
                     Some(end) => end > header.code_size,

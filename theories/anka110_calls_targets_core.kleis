@@ -1,0 +1,28 @@
+import "anka110_calls_storage_core.kleis"
+// Current permission/seal/entry-table checks are independent trusted evidence.
+// Matching numeric payload is insufficient: only CACodeValue has callable kind.
+define ca_callable(v : CAValue,object : BitVec64,generation : BitVec64,entry : BitVec64,signature : BitVec64,code_bytes : BitVec64,context : BitVec64,domain : BitVec64,current : Bool,execute : Bool,declared_entry : Bool) = match v {
+ CACodeValue(o,g,e,s,c,d) => current ∧ execute ∧ declared_entry ∧ o≠ca_u(0) ∧ g≠ca_u(0) ∧ s≠ca_u(0) ∧
+  c=context ∧ d=domain ∧ o=object ∧ g=generation ∧ e=entry ∧ s=signature ∧ ca_aligned(e,ca_u(4)) ∧ cf_span(e,ca_u(4),code_bytes) |
+ CAPlain(b) => ca_no() | CADataValue(s,g,p,l,h,u) => ca_no() | CANull(k) => ca_no() }
+// One control-transfer step. The older private return-stack prefix is untouched;
+// implementation must append a caller object/generation/pc+4 authority record.
+data CAControl = CAControl(pc : BitVec64,lr : BitVec64,depth : BitVec64)
+define ca_pc(c : CAControl) = match c { CAControl(p,l,d) => p }
+define ca_lr(c : CAControl) = match c { CAControl(p,l,d) => l }
+define ca_depth(c : CAControl) = match c { CAControl(p,l,d) => d }
+define ca_call_ready(c : CAControl,target_ok : Bool,packet_ok : Bool,frame_reserved : Bool,limit : BitVec64) =
+ target_ok ∧ packet_ok ∧ frame_reserved ∧ ca_add(ca_pc(c),ca_u(4),cf_max()) ∧
+ ca_add(ca_depth(c),ca_u(1),cf_max()) ∧ bvult(bvadd(ca_depth(c),ca_u(1)),limit)
+define ca_call(c : CAControl,target : BitVec64,target_ok : Bool,packet_ok : Bool,reserved : Bool,limit : BitVec64) =
+ if ca_call_ready(c,target_ok,packet_ok,reserved,limit)
+ then CAControl(target,bvadd(ca_pc(c),ca_u(4)),bvadd(ca_depth(c),ca_u(1))) else c
+// Actual return stack validation also authenticates the older prefix. No LR
+// payload or guest-supplied continuation can replace this private saved record.
+define ca_return_ok(c : CAControl,minted : BitVec64,saved_object : BitVec64,current_object : BitVec64,saved_generation : BitVec64,current_generation : BitVec64,top_authenticated : Bool,frame_released : Bool,current_execute : Bool) =
+ top_authenticated ∧ frame_released ∧ current_execute ∧ ca_depth(c)≠ca_u(0) ∧ ca_lr(c)=minted ∧
+ saved_object≠ca_u(0) ∧ saved_object=current_object ∧ saved_generation≠ca_u(0) ∧ saved_generation=current_generation
+
+// Full invoke binds the checked entry to the actual transferred-to target.
+define ca_invoke(c : CAControl,v : CAValue,object : BitVec64,generation : BitVec64,entry : BitVec64,signature : BitVec64,code_bytes : BitVec64,context : BitVec64,domain : BitVec64,current : Bool,execute : Bool,declared_entry : Bool,packet : Bool,reserved : Bool,limit : BitVec64) =
+ ca_call(c,entry,ca_callable(v,object,generation,entry,signature,code_bytes,context,domain,current,execute,declared_entry),packet,reserved,limit)

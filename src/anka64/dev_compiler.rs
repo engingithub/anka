@@ -11,6 +11,8 @@
 
 use super::ankad::build_ankad_code_with_tables;
 pub mod bootstrap_tables;
+pub(crate) mod memory;
+use memory::CompilerMemory;
 use bootstrap_tables::{BootstrapTables, TABLE_HEADER, TABLE_CONTROL};
 use super::fabric::Fabric;
 use super::compiler_run_config::CompilerRunConfig;
@@ -27,14 +29,8 @@ use super::placement::{PhysicalPlacementManager, PlacementError, VirtualLayoutBu
 use super::state::{ObjectId, ObjectKind, ObjectState, Permissions};
 use super::isa::R10;
 
-const DEVELOPMENT_COMPILER_RAM: usize = 0x1000000;
-const DEVELOPMENT_PM_BASE: u64 = 0x10000;
-const DEVELOPMENT_PM_SIZE: u64 = 0x700000;
-const DEVELOPMENT_KERNEL_PHYS_BASE: u64 = 0x800000;
 const ANKAD_OBJECT_SIZE: u64 = 0x2000;
-const ANKAD_STACK_SIZE: u64 = 0x4000;
 const CHILD_TRAP_SIZE: u64 = PLACEMENT_PAGE_SIZE;
-const COMPILER_VIRTUAL_LIMIT: u64 = 0x1000000;
 /// Bounded capacity policy for the extended bootstrap, independent of code
 /// placement. Both processes reserve their suffixes from the actual sizes.
 pub(crate) fn development_compiler_output_size() -> u64 { CompilerRunConfig::from_environment().expect("compiler policy").application_output_bytes as u64 }
@@ -76,6 +72,7 @@ pub struct CompiledCImage {
 #[derive(Debug, PartialEq, Eq)]
 pub enum DevelopmentCompileError {
     InvalidRunConfig(String),
+    MemoryBudgetExceeded(String),
     ExecutionBudgetExhausted(String),
     #[cfg(test)]
     ExecutionDiagnostic(String),
@@ -415,16 +412,38 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
         return Err(DevelopmentCompileError::InvalidOutputGeometry);
     }
 
+    let memory = CompilerMemory::selected(compiler_profile == 3)?;
+    let memory_label = if compiler_profile == 3 { "producer" } else { "application" };
     let source_size = compiler_source_backing_size(source.len())?;
-    let layout = compiler_virtual_layout_with_tables(compiler_image.len(), bootstrap_seed, output_limit,source_size,tables)?;
+    let structures = super::structures::StructureLimits::from_environment()
+        .map_err(DevelopmentCompileError::InvalidRunConfig)?;
+    let locale = super::os::locales::LocaleLimits::selected()
+        .map_err(|_| DevelopmentCompileError::InvalidRunConfig("invalid locale policy".into()))?;
+    let profile_bytes = strict_adapter.then(|| super::compiler_adapter::profile_bytes_for_policy(
+        structures, config.source_policy(), config, locale));
+    let mut objects = vec![ANKAD_OBJECT_SIZE, compiler_image.len() as u64, source_size,
+        output_limit, WS_SIZE as u64, tables.capacity()];
+    if let Some(bytes) = &profile_bytes { objects.push(bytes.len() as u64); }
+    let required = memory.check_physical(memory_label, &objects, tables.stack_bytes(), linked.is_some())?;
+    let layout = compiler_virtual_layout_with_memory(compiler_image.len(), bootstrap_seed,
+        output_limit, source_size, tables, memory, memory_label)?;
+    // Validate the relative CALL before allocating or copying any guest storage.
+    let linked_launcher = linked.map(|image| linked_compiler_launcher(
+        layout.child_launcher, layout.child_code, image.entry)).transpose()?;
+    #[cfg(test)]
+    if debug.enabled() { eprintln!("[DEBUG guest] phase=compile memory_profile={memory_label} selected={memory:?} required={required:?} launcher=0x{:x} compiler=0x{:x}",
+        layout.child_launcher, layout.child_code); }
+    let _ = required;
 
-    let mut fabric = Fabric::new(DEVELOPMENT_COMPILER_RAM);
+    let mut fabric = Fabric::new(memory.ram_bytes as usize);
+    fabric.structure_limits = structures;
+    fabric.locale_limits = locale;
     fabric.compiler_source_policy = config.source_policy();
     fabric.compiler_run_config = config;
     let mut placement = PhysicalPlacementManager::new(
-        DEVELOPMENT_PM_BASE,
-        DEVELOPMENT_PM_SIZE,
-    ).expect("fixed development compiler PM pool must be valid");
+        memory.placement_base,
+        memory.placement_bytes,
+    ).map_err(DevelopmentCompileError::Placement)?;
 
     let ankad_obj = allocate_placed(
         &mut fabric, &mut placement, "dev-ankad", ANKAD_OBJECT_SIZE,
@@ -446,7 +465,7 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
     )?;
 
     let tables_obj = allocate_placed(&mut fabric,&mut placement,"bootstrap-tables",tables.capacity())?;
-    let tables_header = tables.header(layout.tables_base)?;
+    let tables_header = tables.header_with_virtual_limit(layout.tables_base, memory.virtual_bytes)?;
 
     for object in [ankad_obj, compiler_obj, source_obj, output_obj, workspace_obj, tables_obj] {
         if !fabric.zero_object_extent(object) {
@@ -460,6 +479,11 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
         return Err(DevelopmentCompileError::InitializationRejected);
     }
 
+    for (i,value) in config.call_words()[1..].iter().enumerate() {
+        if !fabric.initialize_object(workspace_obj,69800-LAYOUT_WS as u64+i as u64*8,&value.to_le_bytes()) {
+            return Err(DevelopmentCompileError::InitializationRejected);
+        }
+    }
     for (i,value) in config.control_words()[2..7].iter().enumerate() {
         if !fabric.initialize_object(workspace_obj,69600-LAYOUT_WS as u64+i as u64*8,&value.to_le_bytes()) {
             return Err(DevelopmentCompileError::InitializationRejected);
@@ -491,8 +515,7 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
     }
     // Bind immutable configuration before launch. It is not mapped into the
     // compiler; mutable workspace controls are checked against this profile.
-    let profile_key = if strict_adapter {
-        let bytes = super::compiler_adapter::profile_bytes_for_policy(fabric.structure_limits, fabric.compiler_source_policy, fabric.compiler_run_config,fabric.locale_limits);
+    let profile_key = if let Some(bytes) = profile_bytes {
         let object = allocate_placed(&mut fabric, &mut placement, "rebuild-profile", bytes.len() as u64)?;
         if !fabric.zero_object_extent(object) || !fabric.initialize_object(object, 0, &bytes)
             || !fabric.seal_object(object) {
@@ -556,8 +579,8 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
             }
         }
     }
-    let ankad_code = if let Some(image) = linked {
-        linked_compiler_launcher(layout.child_code, image.entry)?
+    let ankad_code = if let Some(bytes) = linked_launcher {
+        bytes
     } else {
         build_ankad_code_with_tables(
             compiler_image.len(), layout.parent_code, layout.child_code,
@@ -634,7 +657,7 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
         ],
         code_vaddr: 0,
         stack_vaddr: layout.parent_stack,
-        stack_size: ANKAD_STACK_SIZE,
+        stack_size: memory.supervisor_stack_bytes,
         trap_vaddr: layout.parent_trap,
     };
 
@@ -647,6 +670,7 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
     info.maps.push(BootMap {vaddr:layout.tables_base,size:tables.capacity(),obj:tables_obj,obj_offset:0});
 
     if let Some(image) = linked {
+        info.code_vaddr = layout.child_launcher;
         info.grants.retain(|grant| grant.obj != compiler_obj);
         info.grants.push(BootGrant { obj: compiler_obj, offset: 0,
             size: image.code_size, perms: Permissions::RX });
@@ -672,7 +696,7 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
         .base;
 
     let mut kernel = Kernel::new(fabric);
-    kernel.next_phys = DEVELOPMENT_KERNEL_PHYS_BASE;
+    kernel.next_phys = memory.placement_base + memory.placement_bytes;
     kernel.boot(&info).map_err(DevelopmentCompileError::Boot)?;
     let owner = {
         let process = kernel.processes.first().ok_or(DevelopmentCompileError::SupervisorDidNotExit)?;
@@ -791,6 +815,8 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
             || read_ws(WS_AC2_BOOTSTRAP_WORD_DEREF-LAYOUT_WS as u64) != 2
             || read_ws(68488-LAYOUT_WS as u64) != layout.source_base
             || read_ws(68496-LAYOUT_WS as u64) != source_size-8
+            || config.call_words()[1..].iter().enumerate().any(|(i,value)|
+                read_ws(69800-LAYOUT_WS as u64+i as u64*8)!=*value)
             || config.control_words()[2..7].iter().enumerate().any(|(i,value)|
                 read_ws(69600-LAYOUT_WS as u64+i as u64*8)!=*value)
             || out_pos < super::aom::AOM_HEADER_SIZE || out_pos % 8 != 0
@@ -880,16 +906,17 @@ fn allocate_placed(
     Ok(object)
 }
 
-// This launcher is mapped at zero. AOM main is an ordinary function, so CALL
+// This launcher is mapped beside the compiler. AOM main is an ordinary function, so CALL
 // must mint return authority. Its signed B-format range comes from the ISA;
 // compiler entries follow the architectural four-byte instruction alignment.
-fn linked_compiler_launcher(code_base: u64, entry: u64)
+fn linked_compiler_launcher(launcher_base: u64, code_base: u64, entry: u64)
     -> Result<Vec<u8>, DevelopmentCompileError> {
     let target = code_base.checked_add(entry)
         .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
-    let word_offset = i32::try_from(target / 4)
+    let displacement = i128::from(target) - i128::from(launcher_base);
+    let word_offset = i32::try_from(displacement / 4)
         .map_err(|_| DevelopmentCompileError::InvalidOutputGeometry)?;
-    if target % 4 != 0 || !super::isa::fits_off22(word_offset as i64) {
+    if target % 4 != 0 || launcher_base % 4 != 0 || !super::isa::fits_off22(word_offset as i64) {
         return Err(DevelopmentCompileError::InvalidOutputGeometry);
     }
     let mut launcher = super::isa::Asm64::new();
@@ -908,6 +935,7 @@ struct CompilerVirtualLayout {
     parent_stack: u64,
     parent_trap: u64,
     child_code: u64,
+    child_launcher: u64,
     child_stack: u64,
     child_stack_size: u64,
     child_trap: u64,
@@ -925,24 +953,31 @@ fn compiler_virtual_layout_with_source(compiler_len:usize,bootstrap_seed:bool,ou
 }
 fn compiler_virtual_layout_with_tables(compiler_len:usize,bootstrap_seed:bool,output_size:u64,
     source_size:u64,tables:BootstrapTables) -> Result<CompilerVirtualLayout,DevelopmentCompileError> {
+    compiler_virtual_layout_with_memory(compiler_len, bootstrap_seed, output_size, source_size,
+        tables, CompilerMemory::selected(false)?, "application")
+}
+fn compiler_virtual_layout_with_memory(compiler_len:usize,bootstrap_seed:bool,output_size:u64,
+    source_size:u64,tables:BootstrapTables,memory:CompilerMemory,label:&str)
+    -> Result<CompilerVirtualLayout,DevelopmentCompileError> {
     let output_end = (LAYOUT_OUT as u64).checked_add(output_size)
         .ok_or(DevelopmentCompileError::InvalidOutputGeometry)?;
     // The occupied ABI prefix includes source, workspace, and the exact output
     // extent. Reserve every suffix through the existing virtual manager.
-    let mut parent = VirtualLayoutBuilder::after_image(0, output_end, COMPILER_VIRTUAL_LIMIT)
+    // Measure first, then compare the complete end against the selected policy.
+    // isize::MAX is the host representation bound, not a memory reservation.
+    let mut parent = VirtualLayoutBuilder::after_image(0, output_end, isize::MAX as u64)
         .map_err(DevelopmentCompileError::Placement)?;
     let source_base=if source_size>SOURCE_SIZE as u64 { parent.reserve(source_size)
         .map_err(DevelopmentCompileError::Placement)?.base } else { LAYOUT_SRC as u64 };
     let tables_base = parent.reserve(tables.capacity())
         .map_err(DevelopmentCompileError::Placement)?.base;
-    tables.header(tables_base)?;
     let parent_code = parent.reserve(compiler_len as u64)
         .map_err(DevelopmentCompileError::Placement)?.base;
-    let parent_stack = parent.reserve(ANKAD_STACK_SIZE)
+    let parent_stack = parent.reserve(memory.supervisor_stack_bytes)
         .map_err(DevelopmentCompileError::Placement)?.base;
     let parent_trap = parent.reserve(CHILD_TRAP_SIZE)
         .map_err(DevelopmentCompileError::Placement)?.base;
-    let mut child = VirtualLayoutBuilder::after_image(0, output_end, COMPILER_VIRTUAL_LIMIT)
+    let mut child = VirtualLayoutBuilder::after_image(0, output_end, isize::MAX as u64)
         .map_err(DevelopmentCompileError::Placement)?;
     if source_size>SOURCE_SIZE as u64 { child.reserve(source_size).map_err(DevelopmentCompileError::Placement)?; }
     let child_tables=child.reserve(tables.capacity()).map_err(DevelopmentCompileError::Placement)?;
@@ -957,12 +992,18 @@ fn compiler_virtual_layout_with_tables(compiler_len:usize,bootstrap_seed:bool,ou
         child.reserve(compiler_len as u64)
             .map_err(DevelopmentCompileError::Placement)?.base
     };
+    // Keep CALL independent of output/source/table sizes. This also reserves
+    // the launcher's full mapping so it cannot alias stack, metadata or code.
+    let child_launcher = child.reserve(ANKAD_OBJECT_SIZE)
+        .map_err(DevelopmentCompileError::Placement)?.base;
     let child_stack = child.reserve(tables.stack_bytes())
         .map_err(DevelopmentCompileError::Placement)?.base;
     let child_trap = child.reserve(CHILD_TRAP_SIZE)
         .map_err(DevelopmentCompileError::Placement)?.base;
+    memory.check_virtual(label, parent.next().max(child.next()))?;
+    tables.header_with_virtual_limit(tables_base, memory.virtual_bytes)?;
     Ok(CompilerVirtualLayout { tables_base,source_base,parent_code, parent_stack, parent_trap,
-        child_code, child_stack, child_stack_size:tables.stack_bytes(), child_trap })
+        child_code, child_launcher, child_stack, child_stack_size:tables.stack_bytes(), child_trap })
 }
 
 #[cfg(test)]
@@ -1071,24 +1112,31 @@ mod virtual_layout_tests {
 
     #[test]
     fn tc135_linked_launcher_checks_actual_call_range_and_alignment() {
-        use super::super::isa::{decode, OFF22_MAX};
-        let last_aligned = OFF22_MAX as u64 * 4;
-        for target in [0, 4, (1 << 21) - 4, 1 << 21, (1 << 21) + 4, 2_288_600, last_aligned] {
-            let bytes = linked_compiler_launcher(target, 0).unwrap();
-            let call = decode(u32::from_le_bytes(bytes[..4].try_into().unwrap()));
-            assert_eq!(call.desc.name, "call");
-            assert_eq!(call.imm * 4, target as i64);
+        use super::super::isa::{decode, OFF22_MIN, OFF22_MAX};
+        for base in [0u64, 32 << 20, (1 << 63) - (1 << 25)] {
+            for words in [OFF22_MIN, -1, 0, 1, 1 << 19, 572_150, OFF22_MAX] {
+                let target = i128::from(base) + i128::from(words) * 4;
+                if target < 0 { continue; }
+                let bytes = linked_compiler_launcher(base, target as u64, 0).unwrap();
+                let call = decode(u32::from_le_bytes(bytes[..4].try_into().unwrap()));
+                assert_eq!(call.desc.name, "call");
+                assert_eq!(call.imm, words as i64);
+            }
         }
-        for target in [1, 2, 3, 6, last_aligned + 4, last_aligned + 8, u64::MAX - 3] {
-            assert!(matches!(linked_compiler_launcher(target, 0),
+        let base = 32u64 << 20;
+        for target in [base + 1, base + 2, base + 3, base + 6,
+            base + (OFF22_MAX as u64 + 1) * 4,
+            (base as i64 + (OFF22_MIN as i64 - 1) * 4) as u64, u64::MAX - 3] {
+            assert!(matches!(linked_compiler_launcher(base, target, 0),
                 Err(DevelopmentCompileError::InvalidOutputGeometry)), "target={target}");
         }
-        assert!(matches!(linked_compiler_launcher(u64::MAX - 7, 8),
+        assert!(linked_compiler_launcher(base + 1, base, 0).is_err());
+        assert!(matches!(linked_compiler_launcher(base, u64::MAX - 7, 8),
             Err(DevelopmentCompileError::InvalidOutputGeometry)));
     }
 
     #[test]
-    fn tc135_linked_producer_launcher_executes_beyond_two_mebibytes() {
+    fn tc144_linked_producer_uses_selected_memory_and_relative_call() {
         use super::super::isa::{Asm64, R0, R1, R2, R3};
         // Replay the failed construction geometry with a tiny compiler stub.
         // The real source is transported unchanged, but this stub only writes
@@ -1108,10 +1156,13 @@ mod virtual_layout_tests {
             entry, process_slots_observed: 1,
         };
         let source = super::super::compiler_adapter::producer::SOURCE;
-        let source_size = (source.len() as u64 + 8 + 4095) & !4095;
-        let layout = compiler_virtual_layout_with_tables(image.bytes.len(), false,
-            0x180000, source_size, BootstrapTables::compiler()).unwrap();
-        assert!(layout.child_code + image.entry >= 1 << 21);
+        let source_size = compiler_source_backing_size(source.len()).unwrap();
+        let selected = CompilerRunConfig::from_environment().unwrap();
+        let layout = compiler_virtual_layout_with_memory(image.bytes.len(), false,
+            selected.producer_output_bytes as u64, source_size, BootstrapTables::compiler(),
+            CompilerMemory::selected(true).unwrap(), "producer").unwrap();
+        assert!(layout.child_launcher >= layout.child_code + image.bytes.len() as u64);
+        assert!(layout.child_stack >= layout.child_launcher + ANKAD_OBJECT_SIZE);
         let authority = super::super::dev_runner::DeveloperExecutionAuthority::provision();
         let result = compile_protected_producer_aom(&image, source, &authority).unwrap();
         assert_eq!(result.bytes, 42u64.to_le_bytes());
@@ -1262,7 +1313,7 @@ mod virtual_layout_tests {
         let output_end = LAYOUT_OUT as u64 + size;
         assert!(output_end <= layout.parent_code);
         assert!(layout.parent_code + 114_688 <= layout.parent_stack);
-        assert!(layout.parent_stack + ANKAD_STACK_SIZE <= layout.parent_trap);
+        assert!(layout.parent_stack + CompilerMemory::selected(false).unwrap().supervisor_stack_bytes <= layout.parent_trap);
         assert!(output_end <= layout.child_code);
         assert!(layout.child_code + 114_688 <= layout.child_stack);
         assert!(layout.child_stack + STACK_SIZE as u64 <= layout.child_trap);
@@ -1296,7 +1347,7 @@ mod virtual_layout_tests {
                 assert!(layout.parent_code + bytes as u64 <= layout.parent_stack);
             }
         }
-        assert!(compiler_virtual_layout(COMPILER_VIRTUAL_LIMIT as usize, true,
+        assert!(compiler_virtual_layout(CompilerMemory::selected(false).unwrap().virtual_bytes as usize, true,
             OUTPUT_SIZE as u64).is_err());
     }
 }

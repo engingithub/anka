@@ -81,7 +81,7 @@ mod tests {
         let mut a=Asm64::new();a.pframe(0);a.nop();a.movi(R0,42);a.nop();
         a.punframe();a.nop();a.ret();a.nop();
         let code=a.to_bytes();let n=code.len()as u64;let mut bytes=code;
-        for w in [1345400887u64,6,n,1,0,n,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+        for w in [1345400887u64,7,n,1,0,n,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
         let mut f=Fabric::new(65536);let object=f.alloc_object("entry",bytes.len()as u64,ObjectKind::Memory);
         f.place_object(object,4096);assert!(f.initialize_object(object,0,&bytes));assert!(f.seal_object(object));
         let generation=f.objects[&object].generation;let mut k=Kernel::new(f);
@@ -146,7 +146,7 @@ mod tc123_tests {
             a.punframe();a.nop();a.ret();a.nop();
         }
         let mut bytes=a.to_bytes();let code_size=bytes.len()as u64;
-        for w in [1345400887u64,6,code_size,2,0,32,16,0,32,64,16,0,0,0,0] {
+        for w in [1345400887u64,7,code_size,2,0,32,16,0,32,64,16,0,0,0,0] {
             bytes.extend_from_slice(&w.to_le_bytes());
         }
         AnkaldLinkedImage{bytes,code_size,lit_start:code_size,entry:32,process_slots_observed:1}
@@ -214,7 +214,7 @@ mod tc123_tests {
         a.pframe(1);a.nop();a.movi(R1,23);a.nop();a.movi(R0,SYS_EXIT as i32);a.nop();
         a.trap(0);a.nop();a.punframe();a.nop();a.ret();a.nop();
         let mut bytes=a.to_bytes();let n=bytes.len()as u64;
-        for w in [1345400887u64,6,n,2,0,32,16,0,32,n,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+        for w in [1345400887u64,7,n,2,0,32,16,0,32,n,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
         let image=AnkaldLinkedImage{bytes,code_size:n,lit_start:n,entry:32,process_slots_observed:1};
         let mut f=Fabric::with_application_heap(0x1000000).unwrap();
         let mut p=PhysicalPlacementManager::new(0x10000,0x700000).unwrap();

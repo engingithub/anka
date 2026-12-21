@@ -1,0 +1,19 @@
+TC144 developer-reported acceptance excerpts, 2026-12-21.
+These are terminal excerpts, not the complete guest/regression logs or result JSON files.
+Duplicate console tails are recorded once.
+
+Full regression:
+test result: ok. 2525 passed; 0 failed; 46 ignored; 0 measured; 0 filtered out; finished in 2916.32s
+[host watchdog] exit=0 elapsed=2916.384s log=/Users/enginatik/git/cee/anka/target/calls-acceptance/regressions.log
+Selected TC144 checks completed (--full-regression).
+
+Optional frame-loader selection:
+4 passed, 0 failed.
+
+Dedicated guest acceptance:
+TC144 complete: StorageUsage { owner_limit: 536870912, owner_used: 189796352, retained_limit: 402653184, retained_used: 189796352, transient_limit: 268435456, transient_used: 0, global_limit: 1073741824, global_used: 317646048 }
+TC144 guest acceptance passed: exact fixed point, Stage-3=42, ABI-2=42, fresh launches
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2570 filtered out; finished in 584.28s
+[host watchdog] exit=0 elapsed=584.310s log=/Users/enginatik/git/cee/anka/target/calls-acceptance/guest.log
+Selected TC144 checks completed (--guest-only). Retain logs and /Users/enginatik/git/cee/anka/target/calls-acceptance/result-guest-only.json with this source revision.

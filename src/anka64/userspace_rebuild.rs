@@ -497,3 +497,6 @@ pub(crate) mod unions_locale_fixtures;
 
 #[cfg(test)]
 mod unions_locale_tests;
+
+#[cfg(test)] pub(crate) mod calls_fixtures;
+#[cfg(test)] mod calls_tests;

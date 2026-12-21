@@ -1,4 +1,4 @@
-//! C3/C4: actual AOM v2 admission, guest linker parity and malformed trailers.
+//! C3/C4: current AOM/ATY admission, guest linker parity and malformed trailers.
 use super::*;
 use crate::anka64::compiler_adapter::interfaces::*;
 use crate::anka64::pointer_frames::ValidatedPointerModule;
@@ -37,7 +37,7 @@ fn typed(mut bytes:Vec<u8>,tag:&str,complete:bool,field_name:&str) -> Vec<u8> {
     }
     let size=trailer.len() as u64;set_word(&mut trailer,16,size);
     bytes.extend(trailer);let size=bytes.len() as u64;
-    set_word(&mut bytes,8,5);set_word(&mut bytes,24,size);bytes
+    set_word(&mut bytes,8,AOM_VERSION);set_word(&mut bytes,24,size);bytes
 }
 
 #[test]
@@ -123,7 +123,7 @@ fn c4_real_large_application_link_and_load() {
     code[16..20].copy_from_slice(&branch.to_le_bytes());
     let mut epilogue=Asm64::new();epilogue.punframe();epilogue.nop();epilogue.ret();epilogue.nop();
     code[size-16..].copy_from_slice(&epilogue.to_bytes());
-    let metadata:Vec<u8>=[1345400887u64,6,size as u64,1,0,size as u64,16,0,0,0,0]
+    let metadata:Vec<u8>=[1345400887u64,7,size as u64,1,0,size as u64,16,0,0,0,0]
         .into_iter().flat_map(u64::to_le_bytes).collect();
     let bytes=protected_test_aom(&code,&metadata,&[("main",1,0,&[])],&[]);
     assert!(ValidatedPointerModule::from_aom(&bytes).is_err());

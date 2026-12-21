@@ -372,6 +372,7 @@ mod tests {
 
     mod static_storage_execution_tests;
     mod unions_locale_execution_tests;
+    mod calls_execution_tests;
 
     // The short ABI producers are publication-boundary fixtures, not CC2
     // lineage substitutes. The long p107 test covers the public compile API
@@ -434,7 +435,7 @@ mod tests {
         slot!(callee, punframe()); slot!(callee, ret());
         let module = |asm: Asm64, symbols: &[(&str, u64, u64, &[u64])], relocs: &[(u64,u64)]| {
             let code = asm.to_bytes();
-            let metadata: Vec<u8> = [1345400887u64,6, code.len() as u64, 1,
+            let metadata: Vec<u8> = [1345400887u64,7, code.len() as u64, 1,
                 0, code.len() as u64, 16, 1, 0, 1, 1, 1,0,0,0]
                 .iter().flat_map(|w| w.to_le_bytes()).collect();
             let mut bytes = protected_test_aom(&code, &metadata, symbols, relocs);
@@ -442,7 +443,7 @@ mod tests {
                 // Both declarations have the same char* return type.
                 let parsed = crate::anka64::aom::AomModule::parse(&bytes).unwrap();
                 let i = parsed.symbols.iter().position(|s| s.name == "helper").unwrap();
-                let offset = parsed.header.symbol_offset as usize + i * crate::anka64::aom::AOM_SYMBOL_SIZE as usize + 112;
+                let offset = parsed.symbol_offset(i).unwrap() + 112;
                 bytes[offset..offset+8].copy_from_slice(&1002u64.to_le_bytes());
             }
             ValidatedPointerModule::from_aom(&bytes).unwrap()
@@ -648,7 +649,7 @@ mod tests {
         let receipt = store.linked_receipt(epoch).unwrap();
         assert_eq!(receipt.role, RebuildAdmissionRole::LinkedImage);
         assert_eq!(receipt.artifact_permissions, Permissions::READ);
-        assert_eq!(receipt.image.bytes.len(), 360); // v6 includes the static trailer
+        assert_eq!(receipt.image.bytes.len(), 392); // v7 includes the merged TC144 call-table header
         assert_eq!((receipt.image.code_size, receipt.image.lit_start, receipt.image.entry), (112, 112, 0));
         assert_eq!(receipt.linker_image, *ankald_image());
         assert_eq!(store.linked_image(epoch), Some(&receipt.image));

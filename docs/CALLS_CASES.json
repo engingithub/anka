@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "task": "TC144",
+  "families": {
+    "calls_signatures": [
+      {
+        "name": "CA144-signatures-arity-0",
+        "assert": "ca_signature(CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-arity-4",
+        "assert": "ca_signature(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-arity-5",
+        "assert": "ca_signature(CASignature(CAInteger(TDInt),ca_u(5),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-arity-8",
+        "assert": "ca_signature(CASignature(CAInteger(TDInt),ca_u(8),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-arity-9",
+        "assert": "ca_signature(CASignature(CAInteger(TDInt),ca_u(9),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-arity-256",
+        "assert": "ca_signature(CASignature(CAInteger(TDInt),ca_u(256),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-count-policy-denial",
+        "assert": "\u00ac(ca_signature(CASignature(CAInteger(TDInt),ca_u(257),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-void-parameter",
+        "assert": "\u00ac(ca_signature(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAVoid,ca_u(999),CAVoid)),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-void-result",
+        "assert": "ca_signature(CASignature(CAVoid,ca_u(0),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-zero-code-type",
+        "assert": "\u00ac(ca_signature(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CACode(ca_u(0)),ca_u(999),CACode(ca_u(0)))),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-pointer-code-distinction",
+        "assert": "\u00ac(ca_compatible(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAData(ca_u(1)),ca_u(999),CAData(ca_u(1)))),CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CACode(ca_u(1)),ca_u(999),CACode(ca_u(1))))))"
+      },
+      {
+        "name": "CA144-signatures-different-record-key",
+        "assert": "\u00ac(ca_compatible(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAData(ca_u(1)),ca_u(999),CAData(ca_u(1)))),CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAData(ca_u(2)),ca_u(999),CAData(ca_u(2))))))"
+      },
+      {
+        "name": "CA144-signatures-variadic-marker",
+        "assert": "\u00ac(ca_compatible(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDInt),ca_u(4),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt)))))"
+      },
+      {
+        "name": "CA144-signatures-return-type",
+        "assert": "\u00ac(ca_compatible(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDUInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt)))))"
+      },
+      {
+        "name": "CA144-signatures-late-parameter",
+        "assert": "\u00ac(ca_compatible(CASignature(CAInteger(TDInt),ca_u(256),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDInt),ca_u(256),ca_no(),CAFill(CAInteger(TDInt),ca_u(255),CAInteger(TDUInt)))))"
+      },
+      {
+        "name": "CA144-signatures-unused-tail",
+        "assert": "ca_compatible(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(4),CAInteger(TDUInt))))"
+      },
+      {
+        "name": "CA144-signatures-variadic-count-0",
+        "assert": "\u00ac(ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(0),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-variadic-count-1",
+        "assert": "ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(1),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-variadic-count-5",
+        "assert": "ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(5),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-variadic-count-257",
+        "assert": "\u00ac(ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(257),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-variadic-needs-fixed-prefix",
+        "assert": "\u00ac(ca_signature(CASignature(CAInteger(TDInt),ca_u(0),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-wrong-fixed-arity",
+        "assert": "\u00ac(ca_arity(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(5),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-record-five",
+        "assert": "ca_signature_span(ca_u(5),ca_u(0),ca_u(944),ca_u(944),ca_u(8),ca_u(944))"
+      },
+      {
+        "name": "CA144-signatures-record-count",
+        "assert": "\u00ac(ca_signature_span(ca_u(5),ca_u(0),ca_u(944),ca_u(944),ca_u(4),ca_u(944)))"
+      },
+      {
+        "name": "CA144-signatures-record-bytes",
+        "assert": "\u00ac(ca_signature_span(ca_u(5),ca_u(0),ca_u(944),ca_u(944),ca_u(8),ca_u(943)))"
+      },
+      {
+        "name": "CA144-signatures-short-record",
+        "assert": "\u00ac(ca_signature_span(ca_u(5),ca_u(0),ca_u(943),ca_u(944),ca_u(8),ca_u(944)))"
+      },
+      {
+        "name": "CA144-signatures-unaligned-record",
+        "assert": "\u00ac(ca_signature_span(ca_u(5),ca_u(1),ca_u(944),ca_u(945),ca_u(8),ca_u(944)))"
+      },
+      {
+        "name": "CA144-signatures-truncated-return",
+        "assert": "\u00ac(ca_signature_span(ca_u(0),ca_u(0),ca_u(944),ca_u(943),ca_u(8),ca_u(944)))"
+      },
+      {
+        "name": "CA144-signatures-multiply-overflow",
+        "assert": "\u00ac(ca_signature_span(ca_u(18446744073709551615),ca_u(0),ca_u(96),ca_u(1024),ca_u(18446744073709551615),ca_u(18446744073709551615)))"
+      },
+      {
+        "name": "CA144-signatures-reflexivity",
+        "assert": "\u2200 s : CASignature . ca_compatible(s,s)"
+      },
+      {
+        "name": "CA144-signatures-tail-int",
+        "assert": "ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAInteger(TDInt)),ca_u(9),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-tail-unpromoted",
+        "assert": "\u00ac(ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAInteger(TDUShort)),ca_u(9),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-tail-code",
+        "assert": "ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CACode(ca_u(7))),ca_u(9),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-tail-void",
+        "assert": "\u00ac(ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAVoid),ca_u(9),ca_u(256)))"
+      },
+      {
+        "name": "CA144-signatures-late-fixed-converted-type",
+        "assert": "\u00acca_arguments(CASignature(CAInteger(TDInt),ca_u(9),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAInteger(TDUInt)),ca_u(9),ca_u(256))"
+      },
+      {
+        "name": "CA144-signatures-aty6-0",
+        "assert": "ca_signature_span(ca_u(0),ca_u(0),ca_u(944),ca_u(944),ca_u(1024),ca_u(944))"
+      },
+      {
+        "name": "CA144-signatures-aty6-8",
+        "assert": "ca_signature_span(ca_u(8),ca_u(0),ca_u(944),ca_u(944),ca_u(1024),ca_u(944))"
+      },
+      {
+        "name": "CA144-signatures-aty6-9",
+        "assert": "ca_signature_span(ca_u(9),ca_u(0),ca_u(1040),ca_u(1040),ca_u(1024),ca_u(1040))"
+      },
+      {
+        "name": "CA144-signatures-aty6-256",
+        "assert": "ca_signature_span(ca_u(256),ca_u(0),ca_u(24752),ca_u(24752),ca_u(1024),ca_u(24752))"
+      },
+      {
+        "name": "CA144-signatures-aty6-1024",
+        "assert": "ca_signature_span(ca_u(1024),ca_u(0),ca_u(98480),ca_u(98480),ca_u(1024),ca_u(98480))"
+      },
+      {
+        "name": "CA144-signatures-aty6-old-length",
+        "assert": "\u00ac(ca_signature_span(ca_u(9),ca_u(0),ca_u(1056),ca_u(1056),ca_u(1024),ca_u(2048)))"
+      }
+    ],
+    "calls_layout": [
+      {
+        "name": "CA144-layout-scalar-register-0",
+        "assert": "ca_place(CALayout(ca_u(0),ca_u(0),ca_u(0),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no())"
+      },
+      {
+        "name": "CA144-layout-scalar-register-4",
+        "assert": "ca_place(CALayout(ca_u(4),ca_u(0),ca_u(4),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(5),ca_u(0),ca_u(5),ca_no())"
+      },
+      {
+        "name": "CA144-layout-scalar-register-7",
+        "assert": "ca_place(CALayout(ca_u(7),ca_u(0),ca_u(7),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no())"
+      },
+      {
+        "name": "CA144-layout-pair-even",
+        "assert": "ca_place(CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(4),ca_u(0),ca_u(2),ca_no())"
+      },
+      {
+        "name": "CA144-layout-last-pair",
+        "assert": "ca_place(CALayout(ca_u(6),ca_u(0),ca_u(3),ca_no()),ca_u(2),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no())"
+      },
+      {
+        "name": "CA144-layout-pair-no-split",
+        "assert": "ca_place(CALayout(ca_u(7),ca_u(0),ca_u(7),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(7),ca_u(16),ca_u(8),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-spill-sticky",
+        "assert": "ca_place(CALayout(ca_u(7),ca_u(16),ca_u(8),ca_yes()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(7),ca_u(24),ca_u(9),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-ninth-scalar",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(8),ca_u(9),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-fifth-pointer",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(16),ca_u(5),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-stack-pair-padding",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(8),ca_u(9),ca_yes()),ca_u(2),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(32),ca_u(10),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-variadic-always-packet",
+        "assert": "ca_place(CALayout(ca_u(1),ca_u(0),ca_u(1),ca_no()),ca_u(0),ca_yes(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(8),ca_u(2),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-vararg-pair-1",
+        "assert": "ca_place(CALayout(ca_u(1),ca_u(8),ca_u(2),ca_yes()),ca_u(1),ca_yes(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(32),ca_u(3),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-vararg-pair-2",
+        "assert": "ca_place(CALayout(ca_u(1),ca_u(8),ca_u(2),ca_yes()),ca_u(2),ca_yes(),ca_u(256),ca_u(4096))=CALayout(ca_u(1),ca_u(32),ca_u(3),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-reject-count",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()),ca_u(0),ca_no(),ca_u(8),ca_u(4096))=CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no())"
+      },
+      {
+        "name": "CA144-layout-refuse-count",
+        "assert": "\u00ac(ca_place_ok(CALayout(ca_u(8),ca_u(0),ca_u(8),ca_no()),ca_u(0),ca_no(),ca_u(8),ca_u(4096)))"
+      },
+      {
+        "name": "CA144-layout-reject-bytes",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(15))=CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no())"
+      },
+      {
+        "name": "CA144-layout-refuse-bytes",
+        "assert": "\u00ac(ca_place_ok(CALayout(ca_u(8),ca_u(0),ca_u(4),ca_no()),ca_u(1),ca_no(),ca_u(256),ca_u(15)))"
+      },
+      {
+        "name": "CA144-layout-reject-lane",
+        "assert": "ca_place(CALayout(ca_u(9),ca_u(0),ca_u(0),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(9),ca_u(0),ca_u(0),ca_no())"
+      },
+      {
+        "name": "CA144-layout-refuse-lane",
+        "assert": "\u00ac(ca_place_ok(CALayout(ca_u(9),ca_u(0),ca_u(0),ca_no()),ca_u(0),ca_no(),ca_u(256),ca_u(4096)))"
+      },
+      {
+        "name": "CA144-layout-reject-alignment",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(2),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(4096))=CALayout(ca_u(8),ca_u(2),ca_u(9),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-refuse-alignment",
+        "assert": "\u00ac(ca_place_ok(CALayout(ca_u(8),ca_u(2),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(4096)))"
+      },
+      {
+        "name": "CA144-layout-reject-overflow",
+        "assert": "ca_place(CALayout(ca_u(8),ca_u(18446744073709551608),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(18446744073709551615))=CALayout(ca_u(8),ca_u(18446744073709551608),ca_u(9),ca_yes())"
+      },
+      {
+        "name": "CA144-layout-refuse-overflow",
+        "assert": "\u00ac(ca_place_ok(CALayout(ca_u(8),ca_u(18446744073709551608),ca_u(9),ca_yes()),ca_u(1),ca_no(),ca_u(256),ca_u(18446744073709551615)))"
+      },
+      {
+        "name": "CA144-layout-denial-atomic",
+        "assert": "\u2200 s : CALayout . \u2200 k : BitVec64 . \u2200 n : BitVec64 . \u2200 b : BitVec64 . \u00acca_place_ok(s,k,ca_no(),n,b) \u2192 ca_place(s,k,ca_no(),n,b)=s"
+      },
+      {
+        "name": "CA144-layout-lane-bound",
+        "assert": "\u2200 s : CALayout . \u2200 k : BitVec64 . ca_place_ok(s,k,ca_no(),ca_u(256),ca_u(4096)) \u2192 bvule(ca_lanes(ca_place(s,k,ca_no(),ca_u(256),ca_u(4096))),ca_u(8))"
+      }
+    ],
+    "calls_storage": [
+      {
+        "name": "CA144-storage-copy-data",
+        "assert": "ca_typed_copy(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),CAPlain(ca_u(123)),ca_u(1),ca_yes(),ca_yes(),ca_yes())=CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0))"
+      },
+      {
+        "name": "CA144-storage-copy-code",
+        "assert": "ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12))"
+      },
+      {
+        "name": "CA144-storage-copy-scalar",
+        "assert": "ca_typed_copy(CAPlain(ca_u(123)),CAPlain(ca_u(123)),ca_u(0),ca_yes(),ca_yes(),ca_yes())=CAPlain(ca_u(123))"
+      },
+      {
+        "name": "CA144-storage-copy-typed-null",
+        "assert": "ca_typed_copy(CANull(ca_u(2)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CANull(ca_u(2))"
+      },
+      {
+        "name": "CA144-storage-reject-data-as-code",
+        "assert": "ca_typed_copy(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CAPlain(ca_u(123))"
+      },
+      {
+        "name": "CA144-storage-reject-raw-as-code",
+        "assert": "ca_typed_copy(CAPlain(ca_u(123)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_yes())=CAPlain(ca_u(123))"
+      },
+      {
+        "name": "CA144-storage-reject-read",
+        "assert": "ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_no(),ca_yes(),ca_yes())=CAPlain(ca_u(123))"
+      },
+      {
+        "name": "CA144-storage-reject-write",
+        "assert": "ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_no(),ca_yes())=CAPlain(ca_u(123))"
+      },
+      {
+        "name": "CA144-storage-reject-authority",
+        "assert": "ca_typed_copy(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),CAPlain(ca_u(123)),ca_u(2),ca_yes(),ca_yes(),ca_no())=CAPlain(ca_u(123))"
+      },
+      {
+        "name": "CA144-storage-byte-write-removes-kind",
+        "assert": "ca_value_kind(ca_byte_write(ca_u(9)))=ca_u(0)"
+      },
+      {
+        "name": "CA144-storage-packet-pair",
+        "assert": "ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_yes())"
+      },
+      {
+        "name": "CA144-storage-packet-last-pair",
+        "assert": "ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(16),ca_u(1),ca_yes())"
+      },
+      {
+        "name": "CA144-storage-owner",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(2),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-call",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(3),ca_u(3),ca_u(0),ca_u(1),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-epoch",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(4),ca_u(0),ca_u(1),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-unsealed",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_no()),ca_u(1),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-bounds",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_u(1),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-alignment",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(8),ca_u(1),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-denied",
+        "assert": "\u00ac(ca_packet_read(CAPacket(ca_u(1),ca_u(2),ca_u(3),ca_u(32),ca_yes()),ca_u(1),ca_u(2),ca_u(3),ca_u(0),ca_u(1),ca_no()))"
+      },
+      {
+        "name": "CA144-storage-full-generation",
+        "assert": "ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-storage-narrow-generation-rejected",
+        "assert": "\u00ac(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(7),bvconst(65535,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-pointee-expired",
+        "assert": "\u00ac(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_no(),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-copy-preserves-complete-value",
+        "assert": "\u2200 v : CAValue . \u2200 d : CAValue . bvule(ca_value_kind(v),ca_u(2)) \u2192 ca_typed_copy(v,d,ca_value_kind(v),ca_yes(),ca_yes(),ca_yes())=v"
+      },
+      {
+        "name": "CA144-storage-narrowed-view",
+        "assert": "\u00ac(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(4),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-view-lower-bound",
+        "assert": "\u00ac(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(1),ca_u(8),ca_u(0)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-storage-stale-union-guard",
+        "assert": "\u00ac(ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(9)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_no()))"
+      },
+      {
+        "name": "CA144-storage-live-union-guard",
+        "assert": "ca_data_live(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(9)),ca_u(7),bvconst(4294967295,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-storage-root-view-intersection",
+        "assert": "ca_data_live(CADataValue(ca_u(7),bvconst(1,32),ca_u(0),ca_u(0),cf_max(),ca_u(0)),ca_u(7),bvconst(1,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-storage-root-still-bounded-by-object",
+        "assert": "\u00acca_data_live(CADataValue(ca_u(7),bvconst(1,32),ca_u(8),ca_u(0),cf_max(),ca_u(0)),ca_u(7),bvconst(1,32),ca_u(8),ca_u(8),ca_yes(),ca_yes())"
+      }
+    ],
+    "calls_targets": [
+      {
+        "name": "CA144-targets-current-callable",
+        "assert": "ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-targets-raw",
+        "assert": "\u00ac(ca_callable(CAPlain(ca_u(123)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-data",
+        "assert": "\u00ac(ca_callable(CADataValue(ca_u(7),bvconst(4294967295,32),ca_u(0),ca_u(0),ca_u(8),ca_u(0)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-null",
+        "assert": "\u00ac(ca_callable(CANull(ca_u(2)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-object",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(10),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-generation",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(2),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-entry-substitution",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(8),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-signature",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(3),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-one-past",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(4),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-unsealed",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_no(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-revoked-execute",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_no(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-interior-entry",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_no()))"
+      },
+      {
+        "name": "CA144-targets-call-mints-once",
+        "assert": "ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_yes(),ca_yes(),ca_u(128))=CAControl(ca_u(4),ca_u(104),ca_u(2))"
+      },
+      {
+        "name": "CA144-targets-bad-target",
+        "assert": "ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_no(),ca_yes(),ca_yes(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))"
+      },
+      {
+        "name": "CA144-targets-bad-packet",
+        "assert": "ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_no(),ca_yes(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))"
+      },
+      {
+        "name": "CA144-targets-frame-denied",
+        "assert": "ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_yes(),ca_no(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))"
+      },
+      {
+        "name": "CA144-targets-exclusive-depth",
+        "assert": "ca_call(CAControl(ca_u(100),ca_u(88),ca_u(1)),ca_u(4),ca_yes(),ca_yes(),ca_yes(),ca_u(2))=CAControl(ca_u(100),ca_u(88),ca_u(1))"
+      },
+      {
+        "name": "CA144-targets-return-pc-overflow",
+        "assert": "ca_call(CAControl(cf_max(),ca_u(0),ca_u(0)),ca_u(4),ca_yes(),ca_yes(),ca_yes(),ca_u(128))=CAControl(cf_max(),ca_u(0),ca_u(0))"
+      },
+      {
+        "name": "CA144-targets-invoke-binds-entry",
+        "assert": "ca_invoke(CAControl(ca_u(100),ca_u(88),ca_u(1)),CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(8),ca_u(2),ca_u(16),ca_u(11),ca_u(12),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_yes(),ca_u(128))=CAControl(ca_u(100),ca_u(88),ca_u(1))"
+      },
+      {
+        "name": "CA144-targets-valid-return",
+        "assert": "ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-targets-forged-lr",
+        "assert": "\u00ac(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(108),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-stale-return",
+        "assert": "\u00ac(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(8),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-wrong-object",
+        "assert": "\u00ac(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(10),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-missing-authority",
+        "assert": "\u00ac(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_no(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-live-frame",
+        "assert": "\u00ac(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_no(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-return-revoked",
+        "assert": "\u00ac(ca_return_ok(CAControl(ca_u(4),ca_u(104),ca_u(2)),ca_u(104),ca_u(9),ca_u(9),ca_u(7),ca_u(7),ca_yes(),ca_yes(),ca_no()))"
+      },
+      {
+        "name": "CA144-targets-fault-atomic",
+        "assert": "\u2200 c : CAControl . \u2200 t : BitVec64 . ca_call(c,t,ca_no(),ca_yes(),ca_yes(),ca_u(128))=c"
+      },
+      {
+        "name": "CA144-targets-context-replay",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(13),ca_u(12),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-targets-domain-replay",
+        "assert": "\u00ac(ca_callable(CACodeValue(ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(11),ca_u(12)),ca_u(9),ca_u(1),ca_u(4),ca_u(2),ca_u(16),ca_u(11),ca_u(13),ca_yes(),ca_yes(),ca_yes()))"
+      }
+    ],
+    "calls_variadics": [
+      {
+        "name": "CA144-variadics-promote-TDBool",
+        "assert": "ca_promote(CAInteger(TDBool))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-promote-TDChar",
+        "assert": "ca_promote(CAInteger(TDChar))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-promote-TDSChar",
+        "assert": "ca_promote(CAInteger(TDSChar))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-promote-TDUChar",
+        "assert": "ca_promote(CAInteger(TDUChar))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-promote-TDShort",
+        "assert": "ca_promote(CAInteger(TDShort))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-promote-TDUShort",
+        "assert": "ca_promote(CAInteger(TDUShort))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-keep-TDInt",
+        "assert": "ca_promote(CAInteger(TDInt))=CAInteger(TDInt)"
+      },
+      {
+        "name": "CA144-variadics-keep-TDUInt",
+        "assert": "ca_promote(CAInteger(TDUInt))=CAInteger(TDUInt)"
+      },
+      {
+        "name": "CA144-variadics-keep-TDLong",
+        "assert": "ca_promote(CAInteger(TDLong))=CAInteger(TDLong)"
+      },
+      {
+        "name": "CA144-variadics-keep-TDULong",
+        "assert": "ca_promote(CAInteger(TDULong))=CAInteger(TDULong)"
+      },
+      {
+        "name": "CA144-variadics-keep-TDLongLong",
+        "assert": "ca_promote(CAInteger(TDLongLong))=CAInteger(TDLongLong)"
+      },
+      {
+        "name": "CA144-variadics-keep-TDULongLong",
+        "assert": "ca_promote(CAInteger(TDULongLong))=CAInteger(TDULongLong)"
+      },
+      {
+        "name": "CA144-variadics-keep-data",
+        "assert": "ca_promote(CAData(ca_u(1)))=CAData(ca_u(1))"
+      },
+      {
+        "name": "CA144-variadics-fetch-data",
+        "assert": "ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAData(ca_u(1)),CAData(ca_u(1)),ca_yes())"
+      },
+      {
+        "name": "CA144-variadics-keep-function",
+        "assert": "ca_promote(CACode(ca_u(1)))=CACode(ca_u(1))"
+      },
+      {
+        "name": "CA144-variadics-fetch-function",
+        "assert": "ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CACode(ca_u(1)),CACode(ca_u(1)),ca_yes())"
+      },
+      {
+        "name": "CA144-variadics-fetch-int",
+        "assert": "ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes())"
+      },
+      {
+        "name": "CA144-variadics-unpromoted",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDShort),CAInteger(TDShort),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-wrong-request",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDUInt),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-data-vs-code",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAData(ca_u(1)),CACode(ca_u(1)),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-expired-call",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(2),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-expired-epoch",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(3),CAInteger(TDInt),CAInteger(TDInt),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-revoked-lease",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_no()))"
+      },
+      {
+        "name": "CA144-variadics-ended",
+        "assert": "\u00ac(ca_va_ok(ca_va_end(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes())),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-exhausted",
+        "assert": "\u00ac(ca_va_ok(CAVa(ca_u(1),ca_u(2),ca_u(2),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes()))"
+      },
+      {
+        "name": "CA144-variadics-advance-one",
+        "assert": "ca_va_next(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDInt),ca_yes())=CAVa(ca_u(1),ca_u(2),ca_u(1),ca_u(2),ca_yes())"
+      },
+      {
+        "name": "CA144-variadics-wrong-type-preserves-cursor",
+        "assert": "ca_va_next(CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes()),ca_u(1),ca_u(2),CAInteger(TDInt),CAInteger(TDUInt),ca_yes())=CAVa(ca_u(1),ca_u(2),ca_u(0),ca_u(2),ca_yes())"
+      },
+      {
+        "name": "CA144-variadics-copy-independent",
+        "assert": "\u2200 v : CAVa . ca_va_copy(v)=v"
+      },
+      {
+        "name": "CA144-variadics-end-idempotent",
+        "assert": "\u2200 v : CAVa . ca_va_end(ca_va_end(v))=ca_va_end(v)"
+      }
+    ],
+    "calls_resources": [
+      {
+        "name": "CA144-resources-selected-policy",
+        "assert": "ca_policy(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)))"
+      },
+      {
+        "name": "CA144-resources-full-chain",
+        "assert": "ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes())"
+      },
+      {
+        "name": "CA144-resources-chain-field-0",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(257),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-1",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4097),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-2",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32769),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-3",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8193),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-4",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16385),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-5",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1025),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-6",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(129),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-7",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10001),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-chain-field-8",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262145)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_yes()))"
+      },
+      {
+        "name": "CA144-resources-unfrozen",
+        "assert": "\u00ac(ca_policy_chain(CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_no()))"
+      },
+      {
+        "name": "CA144-resources-reuse-retained",
+        "assert": "ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10))"
+      },
+      {
+        "name": "CA144-resources-reserve-exact",
+        "assert": "ca_reserve(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10))=CAUsage(ca_u(128),ca_u(128),ca_u(4),ca_u(2),ca_u(20))"
+      },
+      {
+        "name": "CA144-resources-no-backing",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(65),ca_u(0),ca_u(2),ca_u(10)))"
+      },
+      {
+        "name": "CA144-resources-live-bytes",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(8192),ca_u(8192),ca_u(2),ca_u(10)))"
+      },
+      {
+        "name": "CA144-resources-retained-bytes",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(16384),ca_u(2),ca_u(10)))"
+      },
+      {
+        "name": "CA144-resources-identities",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(1024),ca_u(10)))"
+      },
+      {
+        "name": "CA144-resources-work",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10000)))"
+      },
+      {
+        "name": "CA144-resources-zero-work",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(0)))"
+      },
+      {
+        "name": "CA144-resources-overflow",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),cf_max(),ca_u(0),ca_u(2),ca_u(10)))"
+      },
+      {
+        "name": "CA144-resources-depth",
+        "assert": "\u00ac(ca_reserve_ok(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(127),ca_u(10)),CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(64),ca_u(0),ca_u(2),ca_u(10)))"
+      },
+      {
+        "name": "CA144-resources-release-keeps-retained-and-work",
+        "assert": "ca_release(CAUsage(ca_u(64),ca_u(128),ca_u(2),ca_u(1),ca_u(10)),ca_u(64),ca_u(2))=CAUsage(ca_u(0),ca_u(128),ca_u(0),ca_u(0),ca_u(10))"
+      },
+      {
+        "name": "CA144-resources-full-width",
+        "assert": "ca_token_fields(ca_u(4294967294),ca_u(4294967295))"
+      },
+      {
+        "name": "CA144-resources-slot-plus-one-overflow",
+        "assert": "\u00ac(ca_token_fields(ca_u(4294967295),ca_u(1)))"
+      },
+      {
+        "name": "CA144-resources-generation-overflow",
+        "assert": "\u00ac(ca_token_fields(ca_u(1),ca_u(4294967296)))"
+      },
+      {
+        "name": "CA144-resources-generation-zero",
+        "assert": "\u00ac(ca_token_fields(ca_u(1),ca_u(0)))"
+      },
+      {
+        "name": "CA144-resources-local-operand-4096",
+        "assert": "ca_local_operand(ca_u(4096))"
+      },
+      {
+        "name": "CA144-resources-local-operand-131071",
+        "assert": "ca_local_operand(ca_u(131071))"
+      },
+      {
+        "name": "CA144-resources-local-operand-131072",
+        "assert": "\u00ac(ca_local_operand(ca_u(131072)))"
+      },
+      {
+        "name": "CA144-resources-reserve-denial-atomic",
+        "assert": "\u2200 s : CAUsage . ca_reserve(s,CAPolicy(ca_u(256),ca_u(4096),ca_u(32768),ca_u(8192),ca_u(16384),ca_u(1024),ca_u(128),ca_u(10000),ca_u(262144)),ca_u(0),ca_u(0),ca_u(0),ca_u(0))=s"
+      },
+      {
+        "name": "CA144-resources-source-exact",
+        "assert": "ca_source_fit(ca_u(4088),ca_u(4096),ca_u(4096))"
+      },
+      {
+        "name": "CA144-resources-source-one-over",
+        "assert": "\u00ac(ca_source_fit(ca_u(4089),ca_u(4096),ca_u(8192)))"
+      },
+      {
+        "name": "CA144-resources-source-large",
+        "assert": "ca_source_fit(ca_u(65536),ca_u(1048576),ca_u(69632))"
+      },
+      {
+        "name": "CA144-resources-source-backing",
+        "assert": "\u00ac(ca_source_fit(ca_u(65536),ca_u(1048576),ca_u(65536)))"
+      },
+      {
+        "name": "CA144-resources-source-wrap",
+        "assert": "\u00ac(ca_source_fit(ca_u(18446744073709551615),ca_u(18446744073709551615),ca_u(18446744073709551615)))"
+      },
+      {
+        "name": "CA144-resources-source-signed-limit",
+        "assert": "\u00ac(ca_source_fit(ca_u(9223372036854775807),ca_u(9223372036854775807),ca_u(9223372036854775807)))"
+      }
+    ],
+    "calls_metadata": [
+      {
+        "name": "CA144-metadata-four-mod-eight-rebase",
+        "assert": "ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-metadata-interior-addend",
+        "assert": "\u00ac(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(4),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-data-symbol",
+        "assert": "\u00ac(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_no(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-unknown-entry",
+        "assert": "\u00ac(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_no(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-signature-conflict",
+        "assert": "\u00ac(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_no()))"
+      },
+      {
+        "name": "CA144-metadata-one-past-entry",
+        "assert": "\u00ac(ca_function_relocation(ca_u(4),ca_u(12),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-alignment",
+        "assert": "\u00ac(ca_function_relocation(ca_u(2),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-image-bounds",
+        "assert": "\u00ac(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(15),ca_u(0),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-wrap",
+        "assert": "\u00ac(ca_function_relocation(ca_u(18446744073709551612),ca_u(4),ca_u(12),cf_max(),ca_u(0),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-compact-call",
+        "assert": "ca_call_site(ca_u(4),ca_u(8),ca_yes())"
+      },
+      {
+        "name": "CA144-metadata-call-at-end",
+        "assert": "\u00ac(ca_call_site(ca_u(4),ca_u(4),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-call-unaligned",
+        "assert": "\u00ac(ca_call_site(ca_u(2),ca_u(8),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-call-outside-frame",
+        "assert": "\u00ac(ca_call_site(ca_u(4),ca_u(8),ca_no()))"
+      },
+      {
+        "name": "CA144-metadata-code-cell",
+        "assert": "ca_pointer_destination(ca_u(16),ca_u(32),ca_yes())"
+      },
+      {
+        "name": "CA144-metadata-split-pair",
+        "assert": "\u00ac(ca_pointer_destination(ca_u(8),ca_u(32),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-truncated-pair",
+        "assert": "\u00ac(ca_pointer_destination(ca_u(16),ca_u(31),ca_yes()))"
+      },
+      {
+        "name": "CA144-metadata-plain-storage",
+        "assert": "\u00ac(ca_pointer_destination(ca_u(16),ca_u(32),ca_no()))"
+      },
+      {
+        "name": "CA144-metadata-adjacent-records",
+        "assert": "ca_disjoint(ca_u(0),ca_u(192),ca_u(192),ca_u(192),ca_u(384))"
+      },
+      {
+        "name": "CA144-metadata-overlapping-records",
+        "assert": "\u00ac(ca_disjoint(ca_u(0),ca_u(192),ca_u(184),ca_u(192),ca_u(384)))"
+      },
+      {
+        "name": "CA144-metadata-exact-envelope",
+        "assert": "ca_envelope(ca_u(96),ca_u(384),ca_u(384))"
+      },
+      {
+        "name": "CA144-metadata-unvalidated-suffix",
+        "assert": "\u00ac(ca_envelope(ca_u(96),ca_u(384),ca_u(392)))"
+      },
+      {
+        "name": "CA144-metadata-aom6-0",
+        "assert": "ca_symbol_span(ca_u(0),ca_u(192),ca_u(1024))"
+      },
+      {
+        "name": "CA144-metadata-aom6-8",
+        "assert": "ca_symbol_span(ca_u(8),ca_u(192),ca_u(1024))"
+      },
+      {
+        "name": "CA144-metadata-aom6-9",
+        "assert": "ca_symbol_span(ca_u(9),ca_u(200),ca_u(1024))"
+      },
+      {
+        "name": "CA144-metadata-aom6-256",
+        "assert": "ca_symbol_span(ca_u(256),ca_u(2176),ca_u(1024))"
+      },
+      {
+        "name": "CA144-metadata-aom6-1024",
+        "assert": "ca_symbol_span(ca_u(1024),ca_u(8320),ca_u(1024))"
+      },
+      {
+        "name": "CA144-metadata-aom6-overflow",
+        "assert": "\u00ac(ca_symbol_span(ca_u(18446744073709551615),ca_u(120),ca_u(18446744073709551615)))"
+      }
+    ],
+    "calls_publication": [
+      {
+        "name": "CA144-publication-exact-snapshot",
+        "assert": "ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-publication-tail-metadata-changed",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(8)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-length",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(25),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-epoch",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(3),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-old-format",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(143),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-policy",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_no(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-validation",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_no(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-authority",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_no(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-quota",
+        "assert": "\u00ac(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_no()))"
+      },
+      {
+        "name": "CA144-publication-exact-fixed-point",
+        "assert": "ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes())"
+      },
+      {
+        "name": "CA144-publication-failed-first",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_no(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-failed-second",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_no(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-changed-lineage",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_no(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-changed-abi",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_no()))"
+      },
+      {
+        "name": "CA144-publication-changed-byte",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(8)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-changed-entry",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(0),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-changed-source",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(5)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-changed-policy",
+        "assert": "\u00ac(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(3),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes()))"
+      },
+      {
+        "name": "CA144-publication-exact-byte-reflexivity",
+        "assert": "\u2200 b : CEBytes . \u2200 n : BitVec64 . ce_bytes_equal(b,b,n)"
+      }
+    ]
+  }
+}

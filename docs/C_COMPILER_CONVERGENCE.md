@@ -1,6 +1,15 @@
 # Guest C compatibility and protected-library roadmap
 
-**TC143 functional acceptance complete, 2026-12-18; merge not yet recorded.**
+**TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
+extended fixed arguments and typed variadics pass the exact compiler fixed point,
+Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
+guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
+zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
+frame-loader checks passed. The [acceptance record](CALLS_ACCEPTANCE.md) keeps
+these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+Nano remains the immediate milestone.
+
+**TC143 functional acceptance complete, 2026-12-18; subsequently merged to main (developer confirmed).**
 [Compact emission](COMPACT_EMISSION_RUNTIME.md) uses four-byte instructions
 through active CC_B, Stage-3, ABI-2, AOM v4, manifest v6 and the guest linker.
 The [laptop acceptance record](COMPACT_EMISSION_ACCEPTANCE.md) combines the
@@ -71,7 +80,7 @@ stdio/metadata/seek bridges and complete nano acceptance remain open.
 
 ## TC137 — implementation and remaining coverage
 
-[Implementation scope and acceptance](TYPES_INTEGERS_RUNTIME.md) replaces the formal-only status for integer tokens, ranks/conversions, checked arithmetic and source policy. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. TC139 implements nested array declarators/array typedefs and anonymous public record compatibility within G02; its focused Rust and dedicated guest acceptance passed, and the corrected P107 closes the reported regression. G06 global storage and G07 callbacks are separate work.
+[Implementation scope and acceptance](TYPES_INTEGERS_RUNTIME.md) replaces the formal-only status for integer tokens, ranks/conversions, checked arithmetic and source policy. Native and dedicated guest checks passed; all six reported library regressions passed focused reruns. TC139 implements nested array declarators/array typedefs and anonymous public record compatibility within G02; its focused Rust and dedicated guest acceptance passed, and the corrected P107 closes the reported regression. G06 global storage was subsequently accepted in TC140; the protected call-transport part of G07 is now accepted in TC144. Formatting and aggregate-by-value calls remain separate.
 
 **PP136 preprocessing, 2026-12-13:** [implementation and acceptance evidence](PREPROCESSING_RUNTIME.md) cover conditionals, macros, continuations and authorized headers. The 235 positive/235 hostile Kleis witnesses and original 142 native checks passed; the added fixture check also passes. The reported library regression is closed: 2407 tests passed in the full run, and corrected P107 passed separately. The original native nano baseline without a target profile stops at the missing authorized Anka `config.h`; the target audit below advances it to missing `dirent.h`. The two dedicated PP136 guest witnesses have separate acceptance records.
 
@@ -231,7 +240,7 @@ traceable requirements during the first milestone.
 | CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers; TC137 adds fixed-array parameter adjustment. Supported initialization includes nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. TC139 implements multidimensional and pointer-to-array forms and supported outer-bound inference, with both guest paths accepted. Variable-length arrays, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
 | CCG-07 | Objects, aliasing and copying | Partial: CF119 models, TC134 plain-byte operations and TC135 metadata-preserving typed aggregate copies/member lifetime are implemented within their accepted scopes. Complete object-representation semantics remain open. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
 | CCG-08 | Storage duration and linkage | TC140 supplies globals/static locals, typed initialization and linkage across both paths. Native diagnostics, exact fixed point and ABI-2 service acceptance pass; all six ordinary-suite failures pass the eight focused checks. Stage-3 also passes in 288.34 seconds; [both guest paths are accepted](STATIC_STORAGE_ACCEPTANCE.md). | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
-| CCG-09 | Calls and control flow | Checked functions/prototypes, four fixed arguments, selected entry, `if` and `while` work. Historical paired probes rejected these remaining statements; TC138 now implements them with native and dedicated guest acceptance. Five arguments, function pointers and variadics remain gaps. Aggregate calls by value also remain open. | Complete the measured statement/operator matrix and define extended argument, indirect-call, aggregate and variadic transport across the compiler/linker/runtime. |
+| CCG-09 | Calls and control flow | TC138 control flow and TC144 protected function pointers, extended fixed arguments and typed variadics are accepted, including both guest compiler paths and the exact fixed point. | [TC144 acceptance](CALLS_ACCEPTANCE.md) closes call transport. Checked formatting and by-value aggregate calls remain separate. |
 | CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
 | CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
 | CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |

@@ -17,7 +17,7 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     for _ in 0..slots { a.nop(); a.nop(); }
     a.punframe(); a.nop(); a.ret(); a.nop();
     let code = a.to_bytes();
-    let metadata: Vec<u8> = [1345400887u64,6, code.len() as u64, 1,
+    let metadata: Vec<u8> = [1345400887u64,7, code.len() as u64, 1,
         0, code.len() as u64, 16, 0,0,0,0].into_iter().flat_map(u64::to_le_bytes).collect();
     let symbols = 1 + u64::from(import);
     let rodata = AOM_HEADER_SIZE + code.len() as u64;
@@ -46,7 +46,7 @@ pub(crate) fn aom(import: bool, slots: usize) -> Vec<u8> {
     bytes
 }
 
-// Current v6 manifest in a small executable module: no compiler construction is
+// Current v7 manifest in a small executable module: no compiler construction is
 // needed to exercise the capture and published-module admission boundary.
 pub(crate) fn literal_aom() -> Vec<u8> {
     fn put(bytes:&mut [u8],at:usize,value:u64) {bytes[at..at+8].copy_from_slice(&value.to_le_bytes());}
@@ -62,7 +62,7 @@ pub(crate) fn literal_aom() -> Vec<u8> {
     let total=bytes.len() as u64;
     put(&mut bytes,24,total);put(&mut bytes,64,112);
     put(&mut bytes,80,symbols+24);put(&mut bytes,96,relocations+24);
-    put(&mut bytes,metadata+8,6);
+    put(&mut bytes,metadata+8,7);
     bytes
 }
 
@@ -376,7 +376,7 @@ pub(crate) fn tc123_nonzero_main_aom()->Vec<u8> {
         a.punframe();a.nop();a.ret();a.nop();
     }
     let code=a.to_bytes();let code_size=code.len()as u64;
-    let metadata:Vec<u8>=[1345400887u64,6,code_size,2,0,32,16,0,32,64,16,0,0,0,0]
+    let metadata:Vec<u8>=[1345400887u64,7,code_size,2,0,32,16,0,32,64,16,0,0,0,0]
         .into_iter().flat_map(u64::to_le_bytes).collect();
     let rodata=AOM_HEADER_SIZE+code_size;let symbol_start=rodata+metadata.len()as u64;
     let total=symbol_start+2*AOM_SYMBOL_SIZE;

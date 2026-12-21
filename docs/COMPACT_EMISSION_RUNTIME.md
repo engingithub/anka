@@ -39,9 +39,11 @@ does not touch its neighbor or require eight writable bytes.
 Streaming capture, loaders, result validation and producer identity use the
 current format. Native static-storage and union/locale AOM fixtures have been
 regenerated from the real current C producers. The optional `qemu-frames` loader
-also requires v6 and explicitly keeps its frame-only restriction; its external
-caller must supply current metadata at the aligned boundary. That optional feature
-has not been built or executed here.
+required v6 at the TC143 checkpoint. TC144 advances the canonical manifest to
+v7; the [frame-loader correction](CALLS_FRAME_LOADER_FIX.md) removes the duplicated
+version guard while preserving the frame-only restriction. External callers must
+supply current metadata at the aligned boundary. The four optional-loader tests and ordinary regression subsequently passed;
+see [TC144 acceptance](CALLS_ACCEPTANCE.md).
 
 The historical frozen bootstrap source is retained for historical tests. The
 active development/self-build source is compact. This does not admit old padded

@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from test_anka110_compiler_comments import function
 from test_anka110_bootstrap_tables import native_memory,header,BASE
+from anka_compiler_policy import selected as compiler_policy
 
 ROOT=Path(__file__).resolve().parents[1]
 COMPILER=ROOT/'userspace/system/compiler'
@@ -165,20 +166,20 @@ class NativeLogic(unittest.TestCase):
 #include <string.h>
 #include <assert.h>
 typedef int64_t word;
-static word memory[2097152];static word sealed;
+static word memory[TC_NATIVE_WORDS];static word sealed;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 typedef struct __attribute__((packed)) { word value; } Cell;
-static Cell *cell(word a){assert(a>=0 && a<=16777208);return (Cell*)((char*)memory+a);}
+static Cell *cell(word a){assert(a>=0 && a<=sizeof(memory)-8);return (Cell*)((char*)memory+a);}
 #define M(a) (cell(a)->value)
 word ankastore32(word a,word v){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n=(uint32_t)v;memcpy((char*)memory+a,&n,4);return 0;}
 word ankaload32(word a){assert(a>=0 && a%4==0 && a<=sizeof(memory)-4);uint32_t n;memcpy(&n,(char*)memory+a,4);return n;}
 word tc_syscall(word a,word b,word c,word d){(void)b;(void)c;(void)d;assert(a==5);sealed=1;return 0;}
 void tc_put(word a,word v){M(a)=v;}
 word tc_get(word a){return M(a);}
-void tc_copy(char *out,word n){assert(n>=0 && n<=8388608);memcpy(out,(char*)memory+73728,n);}
+void tc_copy(char *out,word n){assert(n>=0 && n<=sizeof(memory)-73728);memcpy(out,(char*)memory+73728,n);}
 void tc_reset(void){memset(memory,0,sizeof(memory));sealed=0;M(73216)=1048576;M(68472)=262144;M(68456)=262144;}
-word *qptr(word **cx,word at){(void)cx;assert(at>=0 && at<=16777208 && at%8==0);return &memory[at/8];}
+word *qptr(word **cx,word at){(void)cx;assert(at>=0 && at<=sizeof(memory)-8 && at%8==0);return &memory[at/8];}
 word qdir(word **cx,word at){(void)cx;assert(at==32);return 73728;}
 word abi_q3(word **cx,word e){(void)cx;if(!M(49176))M(49176)=e;return 0;}
 #ifdef __clang__
@@ -192,9 +193,14 @@ word abi_q3(word **cx,word e){(void)cx;if(!M(49176))M(49176)=e;return 0;}
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-word tc_compile(const char *s,word n){word at=M(68488)?M(68488):28672;word cap=M(68496)?M(68496):20472;assert(n>=0 && n<=cap && at>=0 && at+8+n<=16777216);M(at)=n;memcpy((char*)memory+at+8,s,n);return tc_main();}
+word tc_compile(const char *s,word n){word at=M(68488)?M(68488):28672;word cap=M(68496)?M(68496):20472;assert(n>=0 && n<=cap && at>=0 && at+8+n<=sizeof(memory));M(at)=n;memcpy((char*)memory+at+8,s,n);return tc_main();}
 word tc_sealed(void){return sealed;}
 '''
+        policy=compiler_policy()
+        maximum_output=max(policy[k] for k in ('bootstrap_output_bytes','producer_output_bytes','application_output_bytes','large_application_output_bytes'))
+        maximum_source=max(policy[k] for k in ('bootstrap_source_bytes','producer_source_bytes','application_source_bytes','service_source_bytes'))
+        cls.backing_bytes=max(16*BASE,(73728+maximum_output+policy['bootstrap_table_bytes']+maximum_source+8191)&~4095)
+        pre=pre.replace('TC_NATIVE_WORDS',str(cls.backing_bytes//8))
         # Existing full compiler contains unused locals, unlike the small strict harnesses.
         # Keep the guest functions intact and compile this diagnostic with the host C compiler.
         code=pre+re.sub(r'\bint\b','word',prototypes)+'\n'+bodies+'\n'+abodies+post
@@ -207,7 +213,9 @@ word tc_sealed(void){return sealed;}
 
     def reset(self):
         self.lib.tc_reset()
-        policy=dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))
+        policy=compiler_policy()
+        for i,key in enumerate(("call_arguments","call_packet_bytes","call_signature_bytes","call_validation_steps")):
+            self.lib.tc_put(69800+8*i,int(policy[key]))
         for i,key in enumerate(("control_depth","expression_depth","case_labels","control_fixups","control_work")):
             self.lib.tc_put(69600+8*i,getattr(self,"control_limits",None)[i] if getattr(self,"control_limits",None) is not None else int(policy[key]))
         for i,v in enumerate(header()):self.lib.tc_put(BASE+8*i,v)
@@ -217,17 +225,19 @@ word tc_sealed(void){return sealed;}
         # Output is based at 73728. A 1-MiB output arena crosses the original
         # BT121 table base; backwards frame/literal records use its far end.
         # Keep these independent regions disjoint just as the real loader does.
+        structures=structures or (1048576,131056,65536,2048,64)
         words=header(256,4096,structures=structures,counts=counts)
-        tables_at=BASE if 73728+capacity<=BASE else 2*BASE
+        tables_at=max(BASE,(73728+capacity+4095)&~4095)
         for i in (5,6,7):words[i]+=tables_at-BASE
         self.lib.tc_put(73216,tables_at)
         for i,v in enumerate(words):self.lib.tc_put(tables_at+8*i,v)
         self.lib.tc_put(68480,2 if protected else 0)
-        policy=dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))
+        policy=compiler_policy()
         selected=int(policy["application_source_bytes"]) if source_limit is None else source_limit
-        if selected<=0 or len(s)>selected or selected+8388616>16777216:
+        source_at=max(8*BASE,(tables_at+max(words[2],int(policy["bootstrap_table_bytes"]))+4095)&~4095)
+        if selected<=0 or len(s)>selected or source_at+8+selected>self.backing_bytes:
             raise ValueError("native source policy or backing capacity refused before copy")
-        self.lib.tc_put(68488,8388608);self.lib.tc_put(68496,selected)
+        self.lib.tc_put(68488,source_at);self.lib.tc_put(68496,selected)
         self.lib.tc_compile(s,len(s));error=self.lib.tc_get(49176)
         if error:
             self.assertEqual(self.lib.tc_sealed(),0);return error,b''
@@ -243,11 +253,16 @@ word tc_sealed(void){return sealed;}
         This diagnoses static frame pressure; real VM acceptance is separate.
         """
         self.reset()
-        words=header(256,4096,structures=(1048576,131056,4095,2048,64))
-        for i in (5,6,7):words[i]+=7*BASE
-        self.lib.tc_put(73216,8*BASE)
-        for i,v in enumerate(words):self.lib.tc_put(8*BASE+8*i,v)
-        for at,v in [(68480,3),(68472,4*BASE),(68488,12*BASE),(68496,262144)]:
+        policy=compiler_policy()
+        words=header(policy['bootstrap_functions'],policy['bootstrap_fixups'],structures=(1048576,131056,4095,2048,64),
+            counts=tuple(policy[k] for k in ('bootstrap_aliases','bootstrap_locals','bootstrap_enums')))
+        table=(73728+policy['producer_output_bytes']+4095)&~4095
+        source_at=(table+max(words[2],policy['bootstrap_table_bytes'])+4095)&~4095
+        if source_at+policy['producer_source_bytes']>self.backing_bytes:raise ValueError('native producer backing selection')
+        for i in (5,6,7):words[i]+=table-BASE
+        self.lib.tc_put(73216,table)
+        for i,v in enumerate(words):self.lib.tc_put(table+8*i,v)
+        for at,v in [(68480,3),(68472,policy['producer_output_bytes']),(68488,source_at),(68496,policy['producer_source_bytes']-8)]:
             self.lib.tc_put(at,v)
         source=(COMPILER/'ankacc2_abi2.c').read_bytes()
         self.lib.tc_compile(source,len(source))
@@ -258,13 +273,14 @@ word tc_sealed(void){return sealed;}
         data=data.raw
         offset,length=struct.unpack_from('<QQ',data,56)
         magic,version,code_size,count=struct.unpack_from('<QQQQ',data,offset)
-        self.assertEqual((magic,version),(1345400887,6))
+        self.assertEqual((magic,version),(1345400887,7))
         cursor=offset+32;by_entry={}
         for _ in range(count):
             entry,end,size,locals_count=struct.unpack_from('<QQQQ',data,cursor)
             by_entry[entry]=locals_count;cursor+=32+locals_count*32
-        self.assertEqual(cursor+24,offset+length)
+        self.assertLess(cursor+24,offset+length)
         self.assertEqual(data[cursor:cursor+24],bytes(24))
+        self.assertEqual(struct.unpack_from("<QQ",data,cursor+24),(144,1))
         table=self.lib.tc_get(73224);names={}
         for i in range(self.lib.tc_get(49240)):
             base=table+i*80

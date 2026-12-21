@@ -54,7 +54,7 @@ fn run_stage3(app:&mut RebuiltApplication,authority:Option<&DeveloperExecutionAu
 fn assembled_application(a:crate::anka64::isa::Asm64)->RebuiltApplication {
     use crate::anka64::ankald::AnkaldLinkedImage;
     let mut bytes=a.to_bytes();let code_size=bytes.len() as u64;
-    bytes.extend([1345400887u64,6,code_size,1,0,code_size,16,0,0,0,0]
+    bytes.extend([1345400887u64,7,code_size,1,0,code_size,16,0,0,0,0]
         .into_iter().flat_map(u64::to_le_bytes));
     let image=AnkaldLinkedImage {bytes,code_size,lit_start:code_size,entry:0,process_slots_observed:0};
     let mut fabric=Fabric::with_application_heap(0x1000000).unwrap();

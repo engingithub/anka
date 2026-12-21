@@ -1,0 +1,159 @@
+{
+  "task": "TC144 optional frame loader version correction",
+  "date": "2026-12-21",
+  "status": "source fix and tests prepared; new Rust execution pending",
+  "input_archive": {
+    "filename": "Archive(20261221-191440).zip",
+    "sha256": "2a96dfe32c33878c93bb5c6484d9fc76126d9e1c1d2a6db7f2d5c6d3bd8931c7"
+  },
+  "prior_laptop_acceptance": {
+    "log_filename": "test-output-tc144-producer-output-fixtxt",
+    "log_sha256": "d942c807f96bf455df657c560132d7668243a364c31951e206a8c3c8161aa58c",
+    "selection": "--regression-fixes-only",
+    "focused_passes": 47,
+    "focused_tests": [
+      "anka64::dev_compiler::memory::tests::tc144_compiler_memory_policy_is_complete_strict_and_representable",
+      "anka64::dev_compiler::memory::tests::tc144_compiler_memory_accounts_every_object_and_both_process_stacks",
+      "anka64::dev_compiler::memory::tests::tc144_compiler_virtual_growth_reaches_tables_and_preserves_call_range",
+      "anka64::dev_compiler::virtual_layout_tests::tc135_linked_launcher_checks_actual_call_range_and_alignment",
+      "anka64::dev_compiler::virtual_layout_tests::tc144_linked_producer_uses_selected_memory_and_relative_call",
+      "anka64::compiler_adapter::producer::prepared::tests::tc140_producer_reuse_policy_checks_effective_values",
+      "anka64::ankald::memory::tests::tc140_linker_memory_config_is_complete_strict_and_representable",
+      "anka64::compiler_run_config::tests::tc144_call_policy_is_independent_exact_and_never_clamped",
+      "anka64::userspace_rebuild::calls_tests::tc144_call_storage_preflight",
+      "anka64::calls::tests::tc144_layout_register_boundary_sticky_spill_and_selected_capacity",
+      "anka64::calls::tests::tc144_retained_call_budget_is_checked_without_mutation",
+      "anka64::calls::tests::tc144_all_native_modules_pass_actual_rust_admission",
+      "anka64::calls::tests::tc144_call_contract_mutations_and_limits_fail_closed",
+      "anka64::calls::tests::tc144_cursor_lease_retirement_preserves_other_calls_and_revokes_aliases",
+      "anka64::os::compiler_retry::publication::tests::tc144_publication_binds_every_selected_call_limit",
+      "anka64::desc::tests::tc133_generated_isa_theory_is_current",
+      "anka64::compiler_adapter::protected_modules::tests::calls_execution_tests::tc144_native_emitted_protected_calls_execute_in_fresh_protected_instances",
+      "anka64::ankald_tests::p108_compiler_producer_link_accepts_large_tool_without_widening_applications",
+      "anka64::ankald_tests::p108_protected_link_merges_frames_and_resolves_both_call_directions",
+      "anka64::ankald_tests::tc140_linker_memory_real_producer_exceeds_former_physical_and_virtual_limits",
+      "anka64::ankald_tests::typed::c35_typed_guest_and_host_reject_tag_and_complete_layout_conflicts",
+      "anka64::ankald_tests::typed::c35_typed_guest_links_opaque_consumer_and_complete_provider",
+      "anka64::ankald_tests::typed::c35_typed_guest_rejects_malformed_trailer_before_reference_traversal",
+      "anka64::ankald_tests::typed::c35_typed_objects_bind_exact_symbols_and_reject_tail_or_downgrade",
+      "anka64::aom_tests::p103_parser_rejects_unknown_version_and_bad_relocation_bounds",
+      "anka64::aom_tests::p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal",
+      "anka64::compact_tests::tc143_four_byte_modules_and_rebased_metadata_validate_in_both_orders",
+      "anka64::compiler_adapter::interfaces::tests::c34_interfaces_call_lanes_keep_existing_protected_abi",
+      "anka64::compiler_adapter::protected_modules::tests::p108_module_publication_binds_order_identity_tools_and_exact_image",
+      "anka64::compiler_adapter::protected_modules::tests::unions_locale_execution_tests::tc142_native_emitted_unions_locales_execute_in_fresh_protected_instances",
+      "anka64::compiler_adapter::resources::tests::tc138_request_and_publication_plan_bind_the_same_current_profile",
+      "anka64::os::compiler_retry::capture::tests::tc134_literal_capture_accepts_current_literal_and_literal_free_manifests",
+      "anka64::os::compiler_retry::capture::tests::tc134_literal_capture_rejects_bad_tail_and_keeps_full_validation",
+      "anka64::os::compiler_retry::loader::tests::c23_exact_five_region_directory_and_authentic_self_reference",
+      "anka64::os::compiler_retry::loader::tests::c31_loader_installs_read_only_directory_and_charges_full_workspace",
+      "anka64::pointer_frames::tests::protected_module_checks_export_and_import_argument_lanes",
+      "anka64::pointer_frames::tests::protected_module_rejects_truncated_oversized_and_unsupported_aom",
+      "anka64::compiler_adapter::tests::tc144_publication_fixture_crosses_immediate_boundary_without_truncation",
+      "anka64::compiler_adapter::tests::real_bridge_checks_source_controls_completion_and_return_status",
+      "anka64::compiler_adapter::tests::publication_binds_exact_source_profile_and_fresh_read_only_object",
+      "anka64::os::compiler_retry::producer_tests::geometry::tc144_producer_fixture_geometry_checks_current_image_stack_and_selected_bounds",
+      "anka64::os::compiler_retry::producer_tests::tc144_producer_output_policy_preserves_selected_capacity_retries_and_work",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::tc143_producer_fixture_loads_complete_sealed_image_before_dispatch",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_old_fixture_exhausts_before_any_frame_write",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_entry_compiler_profile_runs_nested_frames_and_preserves_arguments",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_crosses_read_boundaries_without_widening_fabric",
+      "anka64::os::compiler_retry::producer_tests::entry_tests::p108_producer_output_capture_rejects_retired_owner_even_for_empty_output"
+    ],
+    "p107_passed": true,
+    "p107_seconds": 694.46,
+    "p107_watchdog_exit": 0,
+    "full_regression_passed": false,
+    "duplicate_console_tails_counted_once": true
+  },
+  "defect": {
+    "loader": "src/anka64/core.rs:admit_frame_image",
+    "stale_guard_version": 6,
+    "canonical_parser_version": 7,
+    "production_feature": "qemu-frames",
+    "default_regressions_previously_exercised_entry": false
+  },
+  "correction": {
+    "parser_owns_version_and_exact_consumption": true,
+    "obsolete_versions_remain_rejected": true,
+    "test_builds_exercise_same_entry": true,
+    "existing_context_binding_and_frame_only_restrictions_preserved": true
+  },
+  "added_rust_tests": [
+    "anka64::core::tests::frame_image::tc144_frame_image_accepts_current_metadata_and_retires_locals",
+    "anka64::core::tests::frame_image::tc144_frame_image_rejects_old_malformed_and_trailing_metadata",
+    "anka64::core::tests::frame_image::tc144_frame_image_preserves_context_and_sealed_image_binding",
+    "anka64::core::tests::frame_image::tc144_frame_image_keeps_literal_and_static_restrictions"
+  ],
+  "rust_build_run_here": false,
+  "rust_tests_run_here": false,
+  "external_anka_qemu_tested_here": false,
+  "fixed_point_comparator": {
+    "path": "src/anka64/cc2_fixed_point.rs",
+    "sha256": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "unchanged": true
+  },
+  "unchanged_source_policy_theory_files_checked": 1166,
+  "changes": {
+    "ARCHITECTURE.md": {
+      "before_sha256": "8ea4e0bcbd4813f627b8da6b069d6c888a6786ca2e22a5aee1d4ddccb676af9a",
+      "after_sha256": "4813a5639efba26b68e92ef71e638dca1dc5af30f64942a5ff9162a07a491e82"
+    },
+    "DESIGN_NOTES.md": {
+      "before_sha256": "0acede12fb8a8489c30a2447959664328971739b32c6151c7fc6232fbcb96e77",
+      "after_sha256": "c92dabbdc52f8b76838ac4f68262e4ecaadf81d9eb14a90b8dc28d4f3c9b6b97"
+    },
+    "README.md": {
+      "before_sha256": "9e6e50f12a33f435c97cc8a825f207ce2ee8605dec4f6a29386ab6d406c6ee7e",
+      "after_sha256": "f74ff4c8f8ea98fee34f9cfcae0c0eef52bc42cd8011448a9f3978c486494d1f"
+    },
+    "docs/ACCEPTANCE.md": {
+      "before_sha256": "07aa9b8689b827b9adf15a52f8e22288e70a6b7a1cc95ed1b863b45f2e34ad25",
+      "after_sha256": "68242da8a9b138410d8d4bcba89fdc06057df53e704cd9d108dd382ce4f691da"
+    },
+    "docs/NANO_GAPS.md": {
+      "before_sha256": "a8a27c5393641b690ef15ad4be60e1d1313b6a59d0b6c4195486ae78384f285e",
+      "after_sha256": "24b023c012c2046a9b535bdd47959af7f111a115d4280f3613872adf2af8dfc0"
+    },
+    "docs/NANO_MILESTONE_ROADMAP.md": {
+      "before_sha256": "54eb0ec2ad010e3b05cff9ceecb5645f6bbf2d878330d233448dde3dc68a7a18",
+      "after_sha256": "ab5197619603f079f69224d6d55036e98b20a973b28da959712f8777a3b175ca"
+    },
+    "docs/C_COMPILER_CONVERGENCE.md": {
+      "before_sha256": "960a6c53112af35b7c1857e987588e06741c6a8351a02ac4c823e1c1945cd6fc",
+      "after_sha256": "863289fb8c5b87046ff9220e020724fff16bfa685afc79782b69ffb4f5f6e045"
+    },
+    "docs/Anka64-next-session-compiler-shell-ssh.md": {
+      "before_sha256": "86fb7c7c85614e671fff71d94232879fc626a991c003c7da0f8c77abad757b7d",
+      "after_sha256": "4795a0daece5ff075f6a741c7f344f21f3c16fdcb826ab3108e71dbd241b3a94"
+    },
+    "userspace/system/compiler/README.md": {
+      "before_sha256": "fa9c002c7077b61fc929d19d9809a11e1e2e5690d6855e06e0abc3f9e576e33f",
+      "after_sha256": "fd37f63564f88e5b3ba4f282ebab6f32523ffcad9043038eff8cb835a0cce909"
+    },
+    "docs/CALLS_RUNTIME.md": {
+      "before_sha256": "3a47a5a859027381ec953fba5605826da0e40dd56935e886489d2d83dc3fbae2",
+      "after_sha256": "174cbbbddf1756e9c73002e163aa32a2c376c0256464b22290f4040a6834a6de"
+    },
+    "docs/CALLS_PRODUCER_OUTPUT_FIX.md": {
+      "before_sha256": "c1da40ba55a7c5ad209e2e0e1665ba18d8d3ef68a1ec998b69ee3543826e64e9",
+      "after_sha256": "ec13d71f328ef93c2af97d0b63d83f5548e27b98c893d32181ae2bdaea364bd8"
+    },
+    "docs/COMPACT_EMISSION_RUNTIME.md": {
+      "before_sha256": "d0e135c1e608b50a2cbdf369d474d0ba572638fdd179e144f315ac5c8a89c8e7",
+      "after_sha256": "db83d5378c56ac9cdcde6dc060991605404d7d9213818a0b2d2afe45cc3c9996"
+    },
+    "src/anka64/core.rs": {
+      "before_sha256": "3f8ca9fd9982577ae47554e27a10f26913f330b6b4b0259f5edf104d367a5a9a",
+      "after_sha256": "7d01720407a37f594fc5728bfce0fa4977ffb780072967b662b6efa234cea615"
+    },
+    "src/anka64/core/tests/frame_image.rs": {
+      "before_sha256": null,
+      "after_sha256": "8bb19d2d51389473e74e685680b9d221dd34beb8e22e25a03058efde44806f5a"
+    },
+    "docs/CALLS_FRAME_LOADER_FIX.md": {
+      "before_sha256": null,
+      "after_sha256": "c301a82b5ce2846f78e74feb03b69b914178f483b26e74d11c604c9faf20052d"
+    }
+  }
+}

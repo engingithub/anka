@@ -22,12 +22,12 @@ class ExtendedCalls(structures.Structures):
                 self.assertEqual(status, 0, (profile, f"{n} parameters should compile"))
                 self.assertEqual(self.c.entry.link([module], 3)[0], 0, (profile, f"{n} parameters link"))
 
-    def test_tc144_nine_parameters_rejected(self):
+    def test_tc144_nine_parameters_use_counted_tail(self):
         params = ",".join(f"int a{i}" for i in range(9))
         source = f"int func({params}){{return a0;}}int main(){{return 0;}}\n"
         for profile in ('stage3', 'abi2'):
             status, _ = self.compile(source, profile)
-            self.assertNotEqual(status, 0, (profile, "9 parameters must be rejected"))
+            self.assertEqual(status, 0, (profile, "selected policy permits nine parameters"))
 
     def test_tc144_arity_mismatch_rejected(self):
         source = "int func(int a,int b,int c,int d,int e){return a;}int main(){return func(1,2,3,4);}\n"
@@ -44,7 +44,7 @@ class ExtendedCalls(structures.Structures):
             self.assertEqual(status, 0, (profile, "2+2+2+1+1 = 8 lanes must compile"))
             self.assertEqual(self.c.entry.link([module], 3)[0], 0, (profile, "link"))
 
-    def test_tc144_pointer_lanes_beyond_eight_rejected(self):
+    def test_tc144_pointer_lanes_beyond_eight_use_packet(self):
         sources = [
             "int f(int *a,char *b,int *c,int d,int e,int g){return d;}int main(){return 0;}\n",  # 9 lanes
             "int f(int *a,int *b,int *c,int *d,int *e){return 0;}int main(){return 0;}\n",       # 10 lanes
@@ -52,7 +52,7 @@ class ExtendedCalls(structures.Structures):
         for profile in ('stage3', 'abi2'):
             for source in sources:
                 status, _ = self.compile(source, profile)
-                self.assertNotEqual(status, 0, (profile, source, "more than 8 lanes must be rejected"))
+                self.assertEqual(status, 0, (profile, source, "overflow packet permits more than eight lanes"))
 
     # ---- Cross-module signature identity for parameters 5..8 (AOM carries 4 type slots). ----
     def _link(self, caller_src, callee_src, caller_profile, callee_profile):

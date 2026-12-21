@@ -1,0 +1,21 @@
+import "anka110_calls_core.kleis"
+// r0..r7 are architectural argument lanes; the eight-lane boundary is not a
+// count policy. Pointer values occupy an even pair. Once spilled, stay spilled.
+data CALayout = CALayout(lanes : BitVec64,stack : BitVec64,count : BitVec64,spilled : Bool)
+define ca_lanes(s : CALayout) = match s { CALayout(r,b,n,x) => r }
+define ca_stack(s : CALayout) = match s { CALayout(r,b,n,x) => b }
+define ca_count(s : CALayout) = match s { CALayout(r,b,n,x) => n }
+define ca_spilled(s : CALayout) = match s { CALayout(r,b,n,x) => x }
+define ca_width(k : BitVec64) = if k=ca_u(0) then ca_u(8) else ca_u(16)
+define ca_register(s : CALayout,k : BitVec64) = if k=ca_u(0) then ca_lanes(s) else ca_align(ca_lanes(s),ca_u(2))
+define ca_in_registers(s : CALayout,k : BitVec64,variadic : Bool) =
+ ¬variadic ∧ ¬ca_spilled(s) ∧ ca_add(ca_register(s,k),bvudiv(ca_width(k),ca_u(8)),ca_u(8))
+define ca_place_ok(s : CALayout,k : BitVec64,variadic : Bool,count_limit : BitVec64,byte_limit : BitVec64) =
+ bvule(k,ca_u(2)) ∧ bvule(ca_lanes(s),ca_u(8)) ∧ ca_aligned(ca_stack(s),ca_u(8)) ∧
+ ca_add(ca_count(s),ca_u(1),count_limit) ∧ bvule(ca_stack(s),byte_limit) ∧
+ (ca_in_registers(s,k,variadic) ∨ ca_room(ca_stack(s),ca_width(k),ca_width(k),byte_limit))
+define ca_place(s : CALayout,k : BitVec64,v : Bool,n : BitVec64,b : BitVec64) : CALayout =
+ if ca_place_ok(s,k,v,n,b) then
+  if ca_in_registers(s,k,v) then CALayout(bvadd(ca_register(s,k),bvudiv(ca_width(k),ca_u(8))),ca_stack(s),bvadd(ca_count(s),ca_u(1)),ca_no())
+  else CALayout(ca_lanes(s),bvadd(ca_align(ca_stack(s),ca_width(k)),ca_width(k)),bvadd(ca_count(s),ca_u(1)),ca_yes())
+ else s

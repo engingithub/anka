@@ -114,7 +114,7 @@ impl RebuildService {
             &built
         };
         let (cc,pp,ld)=lineage.application_tools().map_err(error)?;
-        let compiler=k.configure_compiler_admission_with_trace(image,0x10000,2,Some(authority),trace).map_err(error)?;
+        let compiler=k.configure_compiler_admission_with_trace(image,0x10000,job_count,Some(authority),trace).map_err(error)?;
         let pp_handle=k.ingest_compiler_input(CompilerInputRole::Tool,&pp.bytes).map_err(error)?;
         let mut cursor=POOL_START.max(k.compiler_admission_end().map_err(error)?);let mut objects=0;
         if cursor>=provenance_end(&k)?{return Err("selected compiler backing leaves no service input arena".into());}

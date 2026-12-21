@@ -1,0 +1,111 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Every hostile assertion must be explicitly disproved.
+import "anka110_calls_metadata_core.kleis"
+
+example "CA144-metadata-four-mod-eight-rebase" {
+    assert(¬(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-metadata-interior-addend" {
+    assert(¬(¬(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(4),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-metadata-data-symbol" {
+    assert(¬(¬(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_no(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-metadata-unknown-entry" {
+    assert(¬(¬(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_no(),ca_yes()))))
+}
+
+example "CA144-metadata-signature-conflict" {
+    assert(¬(¬(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_no()))))
+}
+
+example "CA144-metadata-one-past-entry" {
+    assert(¬(¬(ca_function_relocation(ca_u(4),ca_u(12),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-metadata-alignment" {
+    assert(¬(¬(ca_function_relocation(ca_u(2),ca_u(4),ca_u(12),ca_u(16),ca_u(0),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-metadata-image-bounds" {
+    assert(¬(¬(ca_function_relocation(ca_u(4),ca_u(4),ca_u(12),ca_u(15),ca_u(0),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-metadata-wrap" {
+    assert(¬(¬(ca_function_relocation(ca_u(18446744073709551612),ca_u(4),ca_u(12),cf_max(),ca_u(0),ca_yes(),ca_yes(),ca_yes()))))
+}
+
+example "CA144-metadata-compact-call" {
+    assert(¬(ca_call_site(ca_u(4),ca_u(8),ca_yes())))
+}
+
+example "CA144-metadata-call-at-end" {
+    assert(¬(¬(ca_call_site(ca_u(4),ca_u(4),ca_yes()))))
+}
+
+example "CA144-metadata-call-unaligned" {
+    assert(¬(¬(ca_call_site(ca_u(2),ca_u(8),ca_yes()))))
+}
+
+example "CA144-metadata-call-outside-frame" {
+    assert(¬(¬(ca_call_site(ca_u(4),ca_u(8),ca_no()))))
+}
+
+example "CA144-metadata-code-cell" {
+    assert(¬(ca_pointer_destination(ca_u(16),ca_u(32),ca_yes())))
+}
+
+example "CA144-metadata-split-pair" {
+    assert(¬(¬(ca_pointer_destination(ca_u(8),ca_u(32),ca_yes()))))
+}
+
+example "CA144-metadata-truncated-pair" {
+    assert(¬(¬(ca_pointer_destination(ca_u(16),ca_u(31),ca_yes()))))
+}
+
+example "CA144-metadata-plain-storage" {
+    assert(¬(¬(ca_pointer_destination(ca_u(16),ca_u(32),ca_no()))))
+}
+
+example "CA144-metadata-adjacent-records" {
+    assert(¬(ca_disjoint(ca_u(0),ca_u(192),ca_u(192),ca_u(192),ca_u(384))))
+}
+
+example "CA144-metadata-overlapping-records" {
+    assert(¬(¬(ca_disjoint(ca_u(0),ca_u(192),ca_u(184),ca_u(192),ca_u(384)))))
+}
+
+example "CA144-metadata-exact-envelope" {
+    assert(¬(ca_envelope(ca_u(96),ca_u(384),ca_u(384))))
+}
+
+example "CA144-metadata-unvalidated-suffix" {
+    assert(¬(¬(ca_envelope(ca_u(96),ca_u(384),ca_u(392)))))
+}
+
+example "CA144-metadata-aom6-0" {
+    assert(¬(ca_symbol_span(ca_u(0),ca_u(192),ca_u(1024))))
+}
+
+example "CA144-metadata-aom6-8" {
+    assert(¬(ca_symbol_span(ca_u(8),ca_u(192),ca_u(1024))))
+}
+
+example "CA144-metadata-aom6-9" {
+    assert(¬(ca_symbol_span(ca_u(9),ca_u(200),ca_u(1024))))
+}
+
+example "CA144-metadata-aom6-256" {
+    assert(¬(ca_symbol_span(ca_u(256),ca_u(2176),ca_u(1024))))
+}
+
+example "CA144-metadata-aom6-1024" {
+    assert(¬(ca_symbol_span(ca_u(1024),ca_u(8320),ca_u(1024))))
+}
+
+example "CA144-metadata-aom6-overflow" {
+    assert(¬(¬(ca_symbol_span(ca_u(18446744073709551615),ca_u(120),ca_u(18446744073709551615)))))
+}

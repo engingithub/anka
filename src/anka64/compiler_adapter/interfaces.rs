@@ -1,19 +1,19 @@
 //! C3/C4 versioned, zero-copy interface evidence and bounded compatibility.
 //!
 //! This is an admission component, not an AOM replacement or execution grant.
-//! AOM v2 binds ATY1 to guest-emitted symbols and guest linking. Callers must retain
+//! AOM v6 binds ATY1 v6 to guest-emitted symbols and guest linking. Callers must retain
 //! and charge the backing, bind these exact bytes to the module and receipt,
 //! and independently check current authorities before publication/execution.
 //! See DN-71 for the wire format and remaining integration acceptance.
 
 pub const TYPE_MAGIC: &[u8; 8] = b"ANKATY1\0";
-pub const TYPE_VERSION: u64 = 5;
+pub const TYPE_VERSION: u64 = 6;
 pub const HEADER_BYTES: usize = 40;
 pub const DECL_BYTES: usize = 112;
 pub const FIELD_BYTES: usize = 176;
 pub const REF_BYTES: usize = 96;
-pub const MAX_PARAMETERS: usize = 8;
-pub const FUNCTION_BYTES: usize = 80 + (MAX_PARAMETERS + 1) * REF_BYTES;
+pub const INLINE_PARAMETERS: usize = 8;
+pub const FUNCTION_BYTES: usize = 80 + (INLINE_PARAMETERS + 1) * REF_BYTES;
 const SIGNED_MAX: u64 = i64::MAX as u64;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,7 +39,7 @@ pub struct TypeWork { remaining: u64 }
 impl TypeWork {
     pub fn new(units: u64) -> Self { Self { remaining: units } }
     pub fn remaining(&self) -> u64 { self.remaining }
-    fn take(&mut self, n: u64) -> Result<(), TypeError> {
+    pub(crate) fn take(&mut self, n: u64) -> Result<(), TypeError> {
         self.remaining = self.remaining.checked_sub(n).ok_or(TypeError::Work)?;
         Ok(())
     }
@@ -95,11 +95,11 @@ impl<'a> Ref<'a> {
     fn tag(self) -> &'a [u8] { &self.raw[16..80] }
 }
 
-/// Validated, immutable views borrow the entire exact wire object. They allocate
-/// no hidden directory. Reordering declarations does not change type identity.
+/// Validated, immutable views borrow the entire exact wire object and allocate
+/// a bounded function-offset index. Reordering declarations does not change type identity.
 #[derive(Debug)]
 pub struct TypeEvidence<'a> {
-    bytes: &'a [u8], declarations: u64, functions: u64, functions_at: usize,
+    bytes: &'a [u8], declarations: u64, functions: u64, functions_at: usize, function_offsets: Vec<usize>,
 }
 impl<'a> TypeEvidence<'a> {
     pub fn exact_bytes(&self) -> &'a [u8] { self.bytes }
@@ -120,11 +120,13 @@ impl<'a> TypeEvidence<'a> {
         Ok(None)
     }
     fn function(&self, i: u64) -> &'a [u8] {
-        let at = self.functions_at + i as usize * FUNCTION_BYTES;
-        &self.bytes[at..at + FUNCTION_BYTES]
+        let at = self.function_offsets[i as usize];
+        let count=word(self.bytes,at+72).unwrap() as usize;
+        &self.bytes[at..at + 80 + (count.max(INLINE_PARAMETERS)+1)*REF_BYTES]
     }
-    fn reference(&self, raw: &'a [u8], work: &mut TypeWork) -> Result<Ref<'a>, TypeError> {
+    fn reference<'r>(&self, raw: &'r [u8], work: &mut TypeWork) -> Result<Ref<'r>, TypeError> {
         work.take(1)?;
+        if raw.len()!=REF_BYTES{return Err(TypeError::Bounds);}
         let r = Ref { raw };
         if !(1..=14).contains(&r.kind()) || r.depth() > 63 { return Err(TypeError::Type); }
         if r.kind() == 4 {
@@ -162,7 +164,7 @@ impl<'a> TypeEvidence<'a> {
         // Preflight minimum geometry before any count-controlled traversal.
         let min = end(end(HEADER_BYTES,declarations,DECL_BYTES)?,functions,FUNCTION_BYTES)?;
         if min > bytes.len() { return Err(TypeError::Bounds); }
-        let mut this = Self { bytes, declarations, functions, functions_at: 0 };
+        let mut this = Self { bytes, declarations, functions, functions_at: 0, function_offsets: Vec::new() };
         let mut at = HEADER_BYTES;
         let mut fields = 0u64;
         for i in 0..declarations {
@@ -172,12 +174,15 @@ impl<'a> TypeEvidence<'a> {
             fields = fields.checked_add(d.count()).ok_or(TypeError::Limit)?;
             if fields > limits.fields { return Err(TypeError::Limit); }
             let complete = word(d.raw,64)?;
-            if complete > 1 || d.kind()>4 || matches!(d.kind(),0|3)!=identifier(d.name()) {
+            if complete > 1 || d.kind()>5 || matches!(d.kind(),0|3)!=identifier(d.name()) {
                 return Err(TypeError::Type);
             }
-            if d.kind()==2 && d.count()!=1 {return Err(TypeError::Type);}
+            if d.kind()==5 {
+                if !d.complete() || d.size()!=0 || d.alignment()!=0 || d.count()==0 || d.rank()>1
+                    || (d.rank()==1 && d.count()==1) {return Err(TypeError::Signature);}
+            } else if d.kind()==2 && d.count()!=1 {return Err(TypeError::Type);}
             if matches!(d.kind(),1|4) && !d.complete() {return Err(TypeError::Incomplete);}
-            if complete == 0 && d.kind()!=2 {
+            if d.kind()==5 {} else if complete == 0 && d.kind()!=2 {
                 if d.size() != 0 || d.alignment() != 0 || d.count() != 0 || d.rank() != 0 {
                     return Err(TypeError::Incomplete);
                 }
@@ -196,13 +201,34 @@ impl<'a> TypeEvidence<'a> {
             at += d.raw.len();
         }
         this.functions_at = at;
-        if end(at,functions,FUNCTION_BYTES)? != bytes.len() { return Err(TypeError::Bounds); }
+        let mut next=at;
+        this.function_offsets.try_reserve_exact(usize::try_from(functions).map_err(|_|TypeError::Limit)?)
+            .map_err(|_|TypeError::Limit)?;
+        for _ in 0..functions {
+            work.take(1)?;
+            let count=word(bytes,next.checked_add(72).ok_or(TypeError::Bounds)?)?;
+            let stop=end(next.checked_add(80).ok_or(TypeError::Bounds)?,
+                count.max(INLINE_PARAMETERS as u64).checked_add(1).ok_or(TypeError::Bounds)?,REF_BYTES)?;
+            if stop>bytes.len(){return Err(TypeError::Bounds);}
+            this.function_offsets.push(next);next=stop;
+        }
+        if next!=bytes.len(){return Err(TypeError::Bounds);}
         at = HEADER_BYTES;
         for _ in 0..declarations {
             work.take(1)?;
             let d = this.decl_at(at)?;
             at += d.raw.len();
             if !d.complete() && d.kind()!=2 { continue; }
+            if d.kind()==5 {
+                for i in 0..d.count() {
+                    let f=d.field(i);let r=this.reference(&f[64..160],work)?;
+                    if !identifier(&f[..64]) || word(f,160)?!=i || word(f,168)?!=1
+                        || (r.depth()==0 && (r.kind()==4 || (i>0 && r.kind()==3))) {
+                        return Err(TypeError::Signature);
+                    }
+                }
+                continue;
+            }
             let (mut used, mut alignment, mut rank) = (0u64,1u64,1u64);
             for i in 0..d.count() {
                 work.take(1)?;
@@ -238,14 +264,14 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;
             let f = this.function(i);
             if !identifier(&f[..64]) { return Err(TypeError::Name); }
-            if !matches!(word(f,64)?,1|2|3) || word(f,72)? > MAX_PARAMETERS as u64 { return Err(TypeError::Signature); }
+            if !matches!(word(f,64)?&3,1|2|3) || word(f,64)?>7 || (word(f,64)?&4!=0 && word(f,72)?==0) { return Err(TypeError::Signature); }
             for j in 0..i {
                 work.take(1)?;
                 if this.function(j)[..64] == f[..64] { return Err(TypeError::Duplicate); }
             }
             let n = word(f,72)? as usize;
             let mut lane = 0;
-            for p in 0..=MAX_PARAMETERS {
+            for p in 0..=n.max(INLINE_PARAMETERS) {
                 let raw = &f[80+p*REF_BYTES..80+(p+1)*REF_BYTES];
                 if p > n {
                     if raw.iter().any(|&b| b != 0) { return Err(TypeError::Signature); }
@@ -257,7 +283,7 @@ impl<'a> TypeEvidence<'a> {
                 }
                 if p > 0 {
                     lane = if r.depth() > 0 { ((lane+1)&!1)+2 } else { lane+1 };
-                    if lane > 8 { return Err(TypeError::Signature); }
+                    // Overflow is transported by the checked argument packet.
                 }
             }
         }
@@ -273,7 +299,7 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;
             let f=self.function(i as u64);
             let len=f[..64].iter().position(|&b|b==0).ok_or(TypeError::Name)?;
-            if &f[..len]!=s.name.as_bytes() || word(f,64)?!=s.binding
+            if &f[..len]!=s.name.as_bytes() || word(f,64)?&3!=s.binding || (word(f,64)?>>2)!=if s.kind==1{s.size}else{0}
                 || word(f,72)?!=s.parameter_types.len() as u64 {return Err(TypeError::Signature);}
             for p in 0..=s.parameter_types.len() {
                 work.take(1)?;
@@ -353,6 +379,38 @@ impl<'a> TypeEvidence<'a> {
         cells.sort_unstable();Ok((size,alignment,!readonly,cells))
     }
 
+    pub(crate) fn static_cell_reference(&self,index:usize,wanted:u64,selections:&[(u64,u64,usize)],work:&mut TypeWork)->Result<[u8;REF_BYTES],TypeError>{
+        if index as u64>=self.functions{return Err(TypeError::Signature);}
+        let raw=&self.function(index as u64)[80..80+REF_BYTES];
+        let mut root:[u8;REF_BYTES]=raw.try_into().unwrap();let depth=word(raw,8)?.checked_sub(1).ok_or(TypeError::Type)?;
+        root[8..16].copy_from_slice(&depth.to_le_bytes());
+        let qualifiers=((word(raw,80)? as u128)|((word(raw,88)? as u128)<<64))>>2;
+        root[80..88].copy_from_slice(&(qualifiers as u64).to_le_bytes());root[88..96].copy_from_slice(&((qualifiers>>64) as u64).to_le_bytes());
+        let mut todo=vec![(root,0u64)];let mut found=None;let mut selection=0;
+        while let Some((raw,base))=todo.pop(){
+            work.take(1)?;
+            if word(&raw,8)?>0{if base==wanted{if found.is_some_and(|old|old!=raw){return Err(TypeError::Conflict);}found=Some(raw);}continue;}
+            if word(&raw,0)?!=4{continue;}
+            let d=self.find(&raw[16..80],work)?.ok_or(TypeError::Type)?;
+            if d.kind()==5{return Err(TypeError::Type);}
+            let chosen=if d.kind()>=3 {
+                let &(at,len,member)=selections.get(selection).ok_or(TypeError::Layout)?;selection+=1;
+                if at!=base||len!=d.size()||member as u64>=d.count(){return Err(TypeError::Layout);}Some(member as u64)
+            }else{None};
+            for i in (0..d.count()).rev(){
+                if chosen.is_some_and(|member|member!=i){continue;}
+                let f=d.field(i);let child:&[u8]=&f[64..160];let count=word(f,168)?;work.take(count)?;
+                let (stride,_,_)=self.layout(Ref{raw:child},work)?;
+                let start=base.checked_add(word(f,160)?).ok_or(TypeError::Bounds)?;
+                todo.try_reserve(usize::try_from(count).map_err(|_|TypeError::Limit)?).map_err(|_|TypeError::Limit)?;
+                for j in (0..count).rev(){
+                    let at=j.checked_mul(stride).and_then(|n|start.checked_add(n)).ok_or(TypeError::Bounds)?;
+                    todo.push((child.try_into().unwrap(),at));
+                }
+            }
+        }if selection!=selections.len(){return Err(TypeError::Layout);}found.ok_or(TypeError::Type)
+    }
+
     pub fn same_function(&self,index:usize,other:&Self,other_index:usize,
         work:&mut TypeWork) -> Result<bool,TypeError> {
         work.take(8)?;
@@ -360,12 +418,44 @@ impl<'a> TypeEvidence<'a> {
             return Err(TypeError::Signature);
         }
         let a=self.function(index as u64);let b=other.function(other_index as u64);
-        if word(a,72)?!=word(b,72)? {return Ok(false);}
+        if word(a,72)?!=word(b,72)? || word(a,64)?&4!=word(b,64)?&4 {return Ok(false);}
         let mut queue=Vec::new();
         for p in 0..=word(a,72)? as usize {
             if !self.compare_ref(&a[80+p*REF_BYTES..80+(p+1)*REF_BYTES],other,
                 &b[80+p*REF_BYTES..80+(p+1)*REF_BYTES],&mut queue,work)? {return Ok(false);}
         }
+        self.compare_graph(other,queue,work)
+    }
+
+    pub(crate) fn callable_reference(&self,raw:&[u8],work:&mut TypeWork)->Result<bool,TypeError> {
+        work.take(1)?;
+        if raw.len()!=REF_BYTES {return Err(TypeError::Bounds);}
+        self.reference(raw,work)?;
+        if word(raw,0)?!=4 || word(raw,8)?!=1 {return Ok(false);}
+        Ok(self.find(&raw[16..80],work)?.is_some_and(|d|d.kind()==5))
+    }
+    pub(crate) fn callable_signature(&self,raw:&[u8],work:&mut TypeWork)
+        ->Result<(Vec<[u8;REF_BYTES]>,bool),TypeError> {
+        if !self.callable_reference(raw,work)? {return Err(TypeError::Signature);}
+        let d=self.find(&raw[16..80],work)?.ok_or(TypeError::Type)?;
+        let mut refs=Vec::new();refs.try_reserve_exact(d.count() as usize).map_err(|_|TypeError::Limit)?;
+        for i in 0..d.count(){work.take(1)?;refs.push(d.field(i)[64..160].try_into().unwrap());}
+        Ok((refs,d.rank()==1))
+    }
+    pub(crate) fn function_signature(&self,index:usize,work:&mut TypeWork)
+        ->Result<(Vec<[u8;REF_BYTES]>,bool),TypeError> {
+        if index as u64>=self.functions{return Err(TypeError::Signature);}
+        let f=self.function(index as u64);let count=word(f,72)? as usize;
+        let mut refs=Vec::new();refs.try_reserve_exact(count+1).map_err(|_|TypeError::Limit)?;
+        for i in 0..=count{work.take(1)?;refs.push(f[80+i*REF_BYTES..80+(i+1)*REF_BYTES].try_into().unwrap());}
+        Ok((refs,word(f,64)?&4!=0))
+    }
+    pub(crate) fn same_reference<'b>(&self,a:&[u8],other:&TypeEvidence<'b>,b:&[u8],work:&mut TypeWork)
+        ->Result<bool,TypeError> {
+        if a.len()!=REF_BYTES||b.len()!=REF_BYTES{return Err(TypeError::Bounds);}
+        self.reference(a,work)?;other.reference(b,work)?;
+        let mut queue=Vec::new();
+        if !self.compare_ref(a,other,b,&mut queue,work)?{return Ok(false);}
         self.compare_graph(other,queue,work)
     }
 
@@ -377,7 +467,7 @@ impl<'a> TypeEvidence<'a> {
         for (x,y) in queue.iter() {work.take(1)?;if x.raw.as_ptr()==a.raw.as_ptr() && y.raw.as_ptr()==b.raw.as_ptr(){return Ok(());}}
         work.take(1)?;queue.try_reserve(1).map_err(|_|TypeError::Limit)?;queue.push((a,b));Ok(())
     }
-    fn compare_ref<'b>(&self,a:&'a [u8],other:&TypeEvidence<'b>,b:&'b [u8],
+    fn compare_ref<'b>(&self,a:&[u8],other:&TypeEvidence<'b>,b:&[u8],
         queue:&mut Vec<(Decl<'a>,Decl<'b>)>,work:&mut TypeWork)->Result<bool,TypeError> {
         work.take(1)?;
         if a[..16]!=b[..16] || a[80..]!=b[80..] {return Ok(false);}
@@ -400,7 +490,7 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;let (a,b)=queue[i];i+=1;
             if a.kind()!=b.kind() || (matches!(a.kind(),0|3) && a.name()!=b.name()) {return Ok(false);}
             if a.kind()!=2 && (!a.complete() || !b.complete()) {continue;}
-            if a.count()!=b.count() || (a.complete() && b.complete()
+            if (a.kind()==5 && a.rank()!=b.rank()) || a.count()!=b.count() || (a.complete() && b.complete()
                 && (a.size()!=b.size() || a.alignment()!=b.alignment())) {return Ok(false);}
             for f in 0..a.count() {
                 work.take(1)?;let x=a.field(f);let y=b.field(f);
@@ -419,7 +509,7 @@ impl<'a> TypeEvidence<'a> {
             work.take(1)?;queue.try_reserve(1).map_err(|_|TypeError::Limit)?;queue.push(d);Ok(())
         };
         for i in 0..self.functions {
-            work.take(1)?;let f=self.function(i);if word(f,64)?==3{continue;}
+            work.take(1)?;let f=self.function(i);if word(f,64)?&3==3{continue;}
             for p in 0..=word(f,72)? as usize {
                 let r=Ref{raw:&f[80+p*REF_BYTES..80+(p+1)*REF_BYTES]};
                 if r.kind()==4{add(self.find(r.tag(),work)?.ok_or(TypeError::Type)?,work)?;}
@@ -476,7 +566,7 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
             for f in 0..m.functions {
                 work.take(1)?;
                 let a = m.function(f);
-                if word(a,64)?==3 {continue;}
+                if word(a,64)?&3==3 {continue;}
                 let mut found = false;
                 for (j,peer) in modules.iter().enumerate() {
                     work.take(1)?;
@@ -484,8 +574,8 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
                         work.take(1)?;
                         if i == j && f == g { continue; }
                         let b = peer.function(g);
-                        if a[..64] != b[..64] || word(b,64)? != 1 { continue; }
-                        if word(a,64)? == 1 { return Err(TypeError::Duplicate); }
+                        if a[..64] != b[..64] || word(b,64)?&3 != 1 { continue; }
+                        if word(a,64)?&3 == 1 { return Err(TypeError::Duplicate); }
                         if found { return Err(TypeError::Duplicate); }
                         // Includes result type, argument count, full tag names
                         // and pointer depth. Local ordinals never cross this ABI.
@@ -493,7 +583,7 @@ impl<'a,'m> CompatibleInterfaces<'a,'m> {
                         found = true;
                     }
                 }
-                if word(a,64)? == 2 && !found { return Err(TypeError::Unresolved); }
+                if word(a,64)?&3 == 2 && !found { return Err(TypeError::Unresolved); }
             }
         }
         Ok(Self { modules })

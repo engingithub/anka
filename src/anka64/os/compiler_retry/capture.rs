@@ -160,7 +160,7 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
     let size = usize::try_from(word(bytes, 64)?).ok()?;
     let metadata = bytes.get(start..start.checked_add(size)?)?;
     let version = word(metadata, 8)?;
-    if word(metadata, 0)? != 1345400887 || version!=6
+    if word(metadata, 0)? != 1345400887 || version!=7
         || word(metadata, 16)? != code { return None; }
     let count = word(metadata, 24)?;
     if (count == 0 && code!=0) || count > metadata.len() as u64/32 { return None; }
@@ -176,7 +176,7 @@ pub(super) fn bounded_manifest(bytes: &[u8]) -> Option<()> {
         cursor = cursor.checked_add(32)?.checked_add(usize::try_from(locals).ok()?.checked_mul(32)?)?;
         if cursor > metadata.len() { return None; }
     }
-    // Current v6 appends a bounded literal pool after the frame records. The
+    // Current v7 appends a bounded literal pool after the frame records. The
     // full validator below still checks sites, instruction bindings, NULs and
     // padding. Preflight must consume this tail without allocating or treating
     // literal bytes as more frame records. Static counts follow even when zero.

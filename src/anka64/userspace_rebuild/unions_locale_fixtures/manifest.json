@@ -7,7 +7,7 @@
       "modules": 1,
       "source_bytes": 86,
       "code_bytes": 744,
-      "image_bytes": 2832,
+      "image_bytes": 4192,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -16,7 +16,7 @@
       "modules": 1,
       "source_bytes": 75,
       "code_bytes": 448,
-      "image_bytes": 1520,
+      "image_bytes": 2880,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -25,7 +25,7 @@
       "modules": 1,
       "source_bytes": 78,
       "code_bytes": 480,
-      "image_bytes": 1584,
+      "image_bytes": 2944,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -34,7 +34,7 @@
       "modules": 1,
       "source_bytes": 78,
       "code_bytes": 476,
-      "image_bytes": 1584,
+      "image_bytes": 2944,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -43,7 +43,7 @@
       "modules": 1,
       "source_bytes": 102,
       "code_bytes": 364,
-      "image_bytes": 1696,
+      "image_bytes": 5408,
       "static_bytes": 32,
       "expected_fault": false
     },
@@ -52,7 +52,7 @@
       "modules": 1,
       "source_bytes": 84,
       "code_bytes": 492,
-      "image_bytes": 1600,
+      "image_bytes": 2960,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -61,7 +61,7 @@
       "modules": 1,
       "source_bytes": 82,
       "code_bytes": 492,
-      "image_bytes": 1904,
+      "image_bytes": 3264,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -70,7 +70,7 @@
       "modules": 1,
       "source_bytes": 76,
       "code_bytes": 44,
-      "image_bytes": 824,
+      "image_bytes": 4536,
       "static_bytes": 32,
       "expected_fault": false
     },
@@ -79,7 +79,7 @@
       "modules": 1,
       "source_bytes": 82,
       "code_bytes": 140,
-      "image_bytes": 1240,
+      "image_bytes": 4952,
       "static_bytes": 32,
       "expected_fault": true
     },
@@ -88,7 +88,7 @@
       "modules": 1,
       "source_bytes": 110,
       "code_bytes": 44,
-      "image_bytes": 864,
+      "image_bytes": 5040,
       "static_bytes": 48,
       "expected_fault": false
     },
@@ -97,7 +97,7 @@
       "modules": 1,
       "source_bytes": 90,
       "code_bytes": 496,
-      "image_bytes": 1936,
+      "image_bytes": 3296,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -106,7 +106,7 @@
       "modules": 1,
       "source_bytes": 139,
       "code_bytes": 484,
-      "image_bytes": 1864,
+      "image_bytes": 3224,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -115,7 +115,7 @@
       "modules": 1,
       "source_bytes": 154,
       "code_bytes": 764,
-      "image_bytes": 3816,
+      "image_bytes": 5176,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -124,7 +124,7 @@
       "modules": 1,
       "source_bytes": 103,
       "code_bytes": 760,
-      "image_bytes": 2416,
+      "image_bytes": 3776,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -133,7 +133,7 @@
       "modules": 1,
       "source_bytes": 142,
       "code_bytes": 940,
-      "image_bytes": 3176,
+      "image_bytes": 4536,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -142,7 +142,7 @@
       "modules": 1,
       "source_bytes": 93,
       "code_bytes": 496,
-      "image_bytes": 1936,
+      "image_bytes": 3296,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -151,7 +151,7 @@
       "modules": 1,
       "source_bytes": 148,
       "code_bytes": 484,
-      "image_bytes": 1936,
+      "image_bytes": 3296,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -160,7 +160,7 @@
       "modules": 1,
       "source_bytes": 143,
       "code_bytes": 508,
-      "image_bytes": 1712,
+      "image_bytes": 3072,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -168,8 +168,8 @@
       "name": "stage3/complete",
       "modules": 22,
       "source_bytes": 6384,
-      "code_bytes": 91312,
-      "image_bytes": 319688,
+      "code_bytes": 91996,
+      "image_bytes": 657080,
       "static_bytes": 164720,
       "expected_fault": false
     },
@@ -177,8 +177,8 @@
       "name": "stage3/invalid_ctype",
       "modules": 4,
       "source_bytes": 1457,
-      "code_bytes": 9116,
-      "image_bytes": 17864,
+      "code_bytes": 9352,
+      "image_bytes": 93136,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -186,8 +186,8 @@
       "name": "stage3/readonly_query",
       "modules": 4,
       "source_bytes": 1363,
-      "code_bytes": 9252,
-      "image_bytes": 18128,
+      "code_bytes": 9488,
+      "image_bytes": 93672,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -195,8 +195,8 @@
       "name": "stage3/expired_query",
       "modules": 4,
       "source_bytes": 1382,
-      "code_bytes": 9292,
-      "image_bytes": 18224,
+      "code_bytes": 9528,
+      "image_bytes": 94088,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -204,8 +204,8 @@
       "name": "stage3/expired_locale",
       "modules": 4,
       "source_bytes": 1390,
-      "code_bytes": 9252,
-      "image_bytes": 18184,
+      "code_bytes": 9488,
+      "image_bytes": 97376,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -214,7 +214,7 @@
       "modules": 1,
       "source_bytes": 86,
       "code_bytes": 744,
-      "image_bytes": 2832,
+      "image_bytes": 4192,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -223,7 +223,7 @@
       "modules": 1,
       "source_bytes": 75,
       "code_bytes": 448,
-      "image_bytes": 1520,
+      "image_bytes": 2880,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -232,7 +232,7 @@
       "modules": 1,
       "source_bytes": 78,
       "code_bytes": 480,
-      "image_bytes": 1584,
+      "image_bytes": 2944,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -241,7 +241,7 @@
       "modules": 1,
       "source_bytes": 78,
       "code_bytes": 476,
-      "image_bytes": 1584,
+      "image_bytes": 2944,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -250,7 +250,7 @@
       "modules": 1,
       "source_bytes": 102,
       "code_bytes": 364,
-      "image_bytes": 1696,
+      "image_bytes": 5408,
       "static_bytes": 32,
       "expected_fault": false
     },
@@ -259,7 +259,7 @@
       "modules": 1,
       "source_bytes": 84,
       "code_bytes": 492,
-      "image_bytes": 1600,
+      "image_bytes": 2960,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -268,7 +268,7 @@
       "modules": 1,
       "source_bytes": 82,
       "code_bytes": 492,
-      "image_bytes": 1904,
+      "image_bytes": 3264,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -277,7 +277,7 @@
       "modules": 1,
       "source_bytes": 76,
       "code_bytes": 44,
-      "image_bytes": 824,
+      "image_bytes": 4536,
       "static_bytes": 32,
       "expected_fault": false
     },
@@ -286,7 +286,7 @@
       "modules": 1,
       "source_bytes": 82,
       "code_bytes": 140,
-      "image_bytes": 1240,
+      "image_bytes": 4952,
       "static_bytes": 32,
       "expected_fault": true
     },
@@ -295,7 +295,7 @@
       "modules": 1,
       "source_bytes": 110,
       "code_bytes": 44,
-      "image_bytes": 864,
+      "image_bytes": 5040,
       "static_bytes": 48,
       "expected_fault": false
     },
@@ -304,7 +304,7 @@
       "modules": 1,
       "source_bytes": 90,
       "code_bytes": 496,
-      "image_bytes": 1936,
+      "image_bytes": 3296,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -313,7 +313,7 @@
       "modules": 1,
       "source_bytes": 139,
       "code_bytes": 484,
-      "image_bytes": 1864,
+      "image_bytes": 3224,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -322,7 +322,7 @@
       "modules": 1,
       "source_bytes": 154,
       "code_bytes": 764,
-      "image_bytes": 3816,
+      "image_bytes": 5176,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -331,7 +331,7 @@
       "modules": 1,
       "source_bytes": 103,
       "code_bytes": 760,
-      "image_bytes": 2416,
+      "image_bytes": 3776,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -340,7 +340,7 @@
       "modules": 1,
       "source_bytes": 142,
       "code_bytes": 940,
-      "image_bytes": 3176,
+      "image_bytes": 4536,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -349,7 +349,7 @@
       "modules": 1,
       "source_bytes": 93,
       "code_bytes": 496,
-      "image_bytes": 1936,
+      "image_bytes": 3296,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -358,7 +358,7 @@
       "modules": 1,
       "source_bytes": 148,
       "code_bytes": 484,
-      "image_bytes": 1936,
+      "image_bytes": 3296,
       "static_bytes": 0,
       "expected_fault": true
     },
@@ -367,7 +367,7 @@
       "modules": 1,
       "source_bytes": 143,
       "code_bytes": 508,
-      "image_bytes": 1712,
+      "image_bytes": 3072,
       "static_bytes": 0,
       "expected_fault": false
     },
@@ -375,8 +375,8 @@
       "name": "abi2/complete",
       "modules": 22,
       "source_bytes": 6384,
-      "code_bytes": 91312,
-      "image_bytes": 319688,
+      "code_bytes": 91996,
+      "image_bytes": 657080,
       "static_bytes": 164720,
       "expected_fault": false
     },
@@ -384,8 +384,8 @@
       "name": "abi2/invalid_ctype",
       "modules": 4,
       "source_bytes": 1457,
-      "code_bytes": 9116,
-      "image_bytes": 17864,
+      "code_bytes": 9352,
+      "image_bytes": 93136,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -393,8 +393,8 @@
       "name": "abi2/readonly_query",
       "modules": 4,
       "source_bytes": 1363,
-      "code_bytes": 9252,
-      "image_bytes": 18128,
+      "code_bytes": 9488,
+      "image_bytes": 93672,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -402,8 +402,8 @@
       "name": "abi2/expired_query",
       "modules": 4,
       "source_bytes": 1382,
-      "code_bytes": 9292,
-      "image_bytes": 18224,
+      "code_bytes": 9528,
+      "image_bytes": 94088,
       "static_bytes": 8,
       "expected_fault": true
     },
@@ -411,8 +411,8 @@
       "name": "abi2/expired_locale",
       "modules": 4,
       "source_bytes": 1390,
-      "code_bytes": 9252,
-      "image_bytes": 18184,
+      "code_bytes": 9488,
+      "image_bytes": 97376,
       "static_bytes": 8,
       "expected_fault": true
     }
@@ -420,223 +420,223 @@
   "files": [
     {
       "name": "abi2-adjacent_plain_leaves.aom",
-      "sha256": "196137afdaecd7d6f48caed22f2390f9a1c7fe98ded3e179c79ced7568e3426c",
-      "bytes": 3000
+      "sha256": "4dfefa2d2d0f4abdd515c857dc69d07670f330184133024ff5208e13ab371072",
+      "bytes": 4648
     },
     {
       "name": "abi2-array_initializer.aom",
-      "sha256": "7d68cd156cf41bc1283c8afd4e28efee110cfda0142e51504c026028207d8205",
-      "bytes": 3704
-    },
-    {
-      "name": "abi2-common_prefix.aom",
-      "sha256": "13d2ada0b6bfb319c31c56d14721f18026869fc45ee1323e44538cadf5847818",
-      "bytes": 3152
-    },
-    {
-      "name": "abi2-complete.aom",
-      "sha256": "e8f18c86249ef39bd0c731ac81fdc0d756f38ec172b294f6f9f9c869caa4bbbf",
-      "bytes": 60496
-    },
-    {
-      "name": "abi2-expired_locale.aom",
-      "sha256": "bfe7bfba131db7b8ab3d16b92e53e0bbda59e692c174e76c155ba8a9e135144e",
-      "bytes": 5464
-    },
-    {
-      "name": "abi2-expired_query.aom",
-      "sha256": "8edf0d36a366931c608871b67fcbd985ab81310996fa78a2ed9ff13566ed52ef",
-      "bytes": 3072
-    },
-    {
-      "name": "abi2-inactive_pointer.aom",
-      "sha256": "da59979eddbb309b0b0caedaaf0d972ada13e7e560bb28065566087648501000",
-      "bytes": 3192
-    },
-    {
-      "name": "abi2-invalid_bool.aom",
-      "sha256": "fbe51297550932ae7e8902a0104d015a9a07d95bd6d2de68760c42a85a3c93f0",
-      "bytes": 2808
-    },
-    {
-      "name": "abi2-invalid_ctype.aom",
-      "sha256": "ad0ab1f815802ba6853b27cb7a606fefb77f2d2c9e37bff30bcb005294c6ede5",
-      "bytes": 2664
-    },
-    {
-      "name": "abi2-lib-alnum.aom",
-      "sha256": "de11323efabf7762e54b10031e05c3e24b391bef89082bc9fc45ec8ddb718b94",
-      "bytes": 19688
-    },
-    {
-      "name": "abi2-lib-alpha.aom",
-      "sha256": "8d0029b51cd00afa49cd07083b21fd91eba5e715e1d5c4447dd14f0b9f78b809",
-      "bytes": 19688
-    },
-    {
-      "name": "abi2-lib-blank.aom",
-      "sha256": "75775dce0b60d400938514d4120c69bbcb17576cce6b7a17bd05863584994aa7",
-      "bytes": 8496
-    },
-    {
-      "name": "abi2-lib-cntrl.aom",
-      "sha256": "ad80613511e98748ede5b01e8698167f6538ec06ce92301c066603231acfc2c2",
-      "bytes": 8240
-    },
-    {
-      "name": "abi2-lib-ctype.aom",
-      "sha256": "66622054299250d293285267afb53db1fdd2c4aeb1061add0a4acf8dd0472999",
-      "bytes": 45648
-    },
-    {
-      "name": "abi2-lib-digit.aom",
-      "sha256": "36f1cd95df317f3ccd73f128cc82f65b400fae08a7b8c8fb3eef6f14921d4a62",
-      "bytes": 8112
-    },
-    {
-      "name": "abi2-lib-errno.aom",
-      "sha256": "8e564810b7c5f0aff4be423e2f84bba8ff39b34a0c69c22e59b12adca558227e",
-      "bytes": 2632
-    },
-    {
-      "name": "abi2-lib-graph.aom",
-      "sha256": "611836658f6410822223c24270a279333a4d19316737068ac7402b6d2d467715",
-      "bytes": 21456
-    },
-    {
-      "name": "abi2-lib-locale.aom",
-      "sha256": "3f9109cf622e2f9e318749c4c7147cc50914c7866b025552c1aafdb5196d7c08",
-      "bytes": 27752
-    },
-    {
-      "name": "abi2-lib-lower.aom",
-      "sha256": "5381342ed69ddf14ccf25105f1440e149674caea957f804f77f337e2dfa7b657",
-      "bytes": 10840
-    },
-    {
-      "name": "abi2-lib-multibyte.aom",
-      "sha256": "2f8b9ec2242a449f14bbea86bd3e61334bd4489c6dc3cc2ad2ba0227538ef766",
-      "bytes": 56080
-    },
-    {
-      "name": "abi2-lib-print.aom",
-      "sha256": "b2a251cc5f6ef9ed57396a4c09183d9836b78f44e1adc6e74252e962e4563f30",
-      "bytes": 21456
-    },
-    {
-      "name": "abi2-lib-punct.aom",
-      "sha256": "2cc279c42829ed120728b08d446cd5765306ae71e253ebc8c5914b59e2dd8000",
-      "bytes": 18896
-    },
-    {
-      "name": "abi2-lib-space.aom",
-      "sha256": "c191f79d3680601cbb4bdcbdc457661aa551370744a62bc6002cedceb81002df",
-      "bytes": 8496
-    },
-    {
-      "name": "abi2-lib-tolower.aom",
-      "sha256": "2937a1f18d7e9411d32b3bf4f2f5954632c6fec90a923670fe3ca1f95c0bd8f5",
-      "bytes": 46592
-    },
-    {
-      "name": "abi2-lib-toupper.aom",
-      "sha256": "4f81705d6df8ea491b2734e7482cc97bbd28949c478bb694df8cc1d2e184f615",
-      "bytes": 53760
-    },
-    {
-      "name": "abi2-lib-upper.aom",
-      "sha256": "c65225e3ff8b5991b3e7798bef81a1c93a8940ce4bba31f52caad188fb021aef",
-      "bytes": 10712
-    },
-    {
-      "name": "abi2-lib-wctype.aom",
-      "sha256": "865608eb6dce1428d839b25d343666c6d0253ae69d69a5fef32f508029e5931c",
-      "bytes": 114096
-    },
-    {
-      "name": "abi2-lib-width.aom",
-      "sha256": "eadbc2f31d822898118294747ddca43c7f3077018e4b28c5a2838877f782c1b3",
-      "bytes": 13808
-    },
-    {
-      "name": "abi2-lib-width2.aom",
-      "sha256": "0d72454ae01c3698b123a5588705358ed34d9ab22b22e430b88a84606ce4b460",
-      "bytes": 12392
-    },
-    {
-      "name": "abi2-lib-xdigit.aom",
-      "sha256": "ba6683e6e73d5e88138cedd5847cfbfa858546fa4dd9348a9fe04a3e65609046",
-      "bytes": 8112
-    },
-    {
-      "name": "abi2-nested_initializer.aom",
-      "sha256": "f78c5d87eb7e0738173ec9412047b5920947c884ab9345a97e5306091deb551c",
-      "bytes": 5104
-    },
-    {
-      "name": "abi2-nested_static_alias.aom",
-      "sha256": "ccbf75e040b6499f05eabf78e392a4bda3a75b2d70edc980c61cd5c48f336939",
+      "sha256": "ac16f7a59a2c3e36f89d56bc0ce0f7dc6f996f61d3338751db6cb86d15724396",
       "bytes": 5352
     },
     {
+      "name": "abi2-common_prefix.aom",
+      "sha256": "4d531f3e04327a5069140d23775fbe454654bf15b29a68fcc43888f32ab8ebfc",
+      "bytes": 4800
+    },
+    {
+      "name": "abi2-complete.aom",
+      "sha256": "92845faec5aa29760525ff7e59db1a4546c608232094790e8f5c2e2cf3fa3d96",
+      "bytes": 126912
+    },
+    {
+      "name": "abi2-expired_locale.aom",
+      "sha256": "35b4f4cde9bc6f8e64b1e1ecb7163789b5417fd54f023f1f017db861fa269f24",
+      "bytes": 14408
+    },
+    {
+      "name": "abi2-expired_query.aom",
+      "sha256": "9a20ffe82afec1fa1059729b6409f5901160efcfcf1308dc202fb8e5c361cec7",
+      "bytes": 7584
+    },
+    {
+      "name": "abi2-inactive_pointer.aom",
+      "sha256": "3a0872d1225d54d7f7cba4fb778a94cf42724ac5a4d51115ccfc53cff2ddfa49",
+      "bytes": 4840
+    },
+    {
+      "name": "abi2-invalid_bool.aom",
+      "sha256": "563ad561968616ee5dd2c7dc056f61e225cbaff017e37d675f0742aef6943502",
+      "bytes": 4456
+    },
+    {
+      "name": "abi2-invalid_ctype.aom",
+      "sha256": "5a7b476932f3d2f54db30e1b7b2a4bc7bc1f80e7bc0a888e7f85c23fef432d02",
+      "bytes": 6408
+    },
+    {
+      "name": "abi2-lib-alnum.aom",
+      "sha256": "a9fc3048921337893fa75a246687d61a5d2c9aed15db9dec66f867d8bd9c159a",
+      "bytes": 24608
+    },
+    {
+      "name": "abi2-lib-alpha.aom",
+      "sha256": "d0a4816b886d19c59022f76eff439cfbac8eec1f6ce4cda068a51994f7988ed3",
+      "bytes": 24608
+    },
+    {
+      "name": "abi2-lib-blank.aom",
+      "sha256": "afb60949625d19089d8824a0fd4313bc53c213c72f2a0af3962786e284ac7792",
+      "bytes": 13128
+    },
+    {
+      "name": "abi2-lib-cntrl.aom",
+      "sha256": "b1065df036079ee384f114352d9e40fe03cb84863848c4338bb527273dbe794d",
+      "bytes": 12872
+    },
+    {
+      "name": "abi2-lib-ctype.aom",
+      "sha256": "9a5d5973ac95766a8d28a26e9706f09914364c9c6732664c21aacb2c4f52baaa",
+      "bytes": 88720
+    },
+    {
+      "name": "abi2-lib-digit.aom",
+      "sha256": "342a7454355066214df7f9049a76956b9d1576f3c72f7cc1c4da6e098e1decce",
+      "bytes": 12744
+    },
+    {
+      "name": "abi2-lib-errno.aom",
+      "sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf",
+      "bytes": 5224
+    },
+    {
+      "name": "abi2-lib-graph.aom",
+      "sha256": "4acc0528a6fa1781076a476b793ae5636ffaabd264c13ebc0fd790a657d8528a",
+      "bytes": 26376
+    },
+    {
+      "name": "abi2-lib-locale.aom",
+      "sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd",
+      "bytes": 62248
+    },
+    {
+      "name": "abi2-lib-lower.aom",
+      "sha256": "e619ac8eea058957832f0fd014a822ef60d5132af7bb4338197b564ceaf94e76",
+      "bytes": 15760
+    },
+    {
+      "name": "abi2-lib-multibyte.aom",
+      "sha256": "f972fbf418e54f95051956347cfe7a5e21ff6ad8dcc0270a76e5cab82e17b6f1",
+      "bytes": 90728
+    },
+    {
+      "name": "abi2-lib-print.aom",
+      "sha256": "2c2f52993787957f0f25b866b523a2cc79a92e359d901d74429eb8d47cf4e095",
+      "bytes": 26376
+    },
+    {
+      "name": "abi2-lib-punct.aom",
+      "sha256": "8aa8f710a9facc0d87fb939ef5143c8bf7caaf0dd7ff70faff54a924bf8a883a",
+      "bytes": 23816
+    },
+    {
+      "name": "abi2-lib-space.aom",
+      "sha256": "a0f57014acb3f399698636b2f036373850a755e303ec4805625388a114a62928",
+      "bytes": 13128
+    },
+    {
+      "name": "abi2-lib-tolower.aom",
+      "sha256": "d05aa484f48ceb1d45a6e96c96de98126916b93754c8827e4a7251bfb1eb348e",
+      "bytes": 51040
+    },
+    {
+      "name": "abi2-lib-toupper.aom",
+      "sha256": "438fef9f88dbba7540d035bb44151128598e01d08ed14a3ae6373f47ecc03fdb",
+      "bytes": 58208
+    },
+    {
+      "name": "abi2-lib-upper.aom",
+      "sha256": "d96d19ba22c42b69b39f25c70fc781b92bd2dfe08eccc5e804b751659bc9bdd1",
+      "bytes": 15632
+    },
+    {
+      "name": "abi2-lib-wctype.aom",
+      "sha256": "f4bd7d47807b52c03380fd5f026d12c9b22216990a587b5c25896102680ac561",
+      "bytes": 235176
+    },
+    {
+      "name": "abi2-lib-width.aom",
+      "sha256": "a52cbaf890c54877ef6b9ffb37b67deb2eb93b6c310384dcce1613e3b8223f7a",
+      "bytes": 19440
+    },
+    {
+      "name": "abi2-lib-width2.aom",
+      "sha256": "daac152af8b55547e090fcbc13fbef016acb7e944b9f8680dde7d193ded7baec",
+      "bytes": 17312
+    },
+    {
+      "name": "abi2-lib-xdigit.aom",
+      "sha256": "5fe07d38b59953f898f51a51c0132915e22f550e2afe3b04d3282a0a61d08774",
+      "bytes": 12744
+    },
+    {
+      "name": "abi2-nested_initializer.aom",
+      "sha256": "5585d7970a83138e2dfd15ba1af1fc7f0820959955a0a8da0f22fdb88d4227e5",
+      "bytes": 6752
+    },
+    {
+      "name": "abi2-nested_static_alias.aom",
+      "sha256": "4571511efab676f460c35aa6e8fc5358deb9251186ff2bd6a4282736edb92816",
+      "bytes": 9816
+    },
+    {
       "name": "abi2-outside_common_prefix.aom",
-      "sha256": "b3b3daca4d6e1edd84bfe026e8439525e6e886a835c26f6f2ed569bd9f94b0c2",
-      "bytes": 3224
+      "sha256": "c4b4c84aa41f1e01fc0957c1d2d8c9a171febfb915efb99d7ed817b2e1e3ea17",
+      "bytes": 4872
     },
     {
       "name": "abi2-readonly_query.aom",
-      "sha256": "f21545f01fdc450d6b00be58a9d65a3d0838bb8b6cbce70d12495bca2d030fe1",
-      "bytes": 2928
+      "sha256": "a96b0b506d9e09cfb8618468391e45ba26fb7edda2894c8ee653193c75d03c30",
+      "bytes": 7120
     },
     {
       "name": "abi2-record_initializer.aom",
-      "sha256": "ed93b1b88d8412f1aabfc31abaa24e918db3870ba480976b92fba8df432b3540",
-      "bytes": 4464
+      "sha256": "7fb55ecfb8846867f7ec4243d877bf55f1604f385331e28898e1e09381e92881",
+      "bytes": 6112
     },
     {
       "name": "abi2-saved_member_alias.aom",
-      "sha256": "84644238233b75d72ae595011206104170bc78890f81b74137172d90fca340ad",
-      "bytes": 3224
+      "sha256": "02002a1c9d0e6b168f961adadc0bfe200cb798164502c966c535c08a443839f2",
+      "bytes": 4872
     },
     {
       "name": "abi2-saved_pointee.aom",
-      "sha256": "e6a091cc54bb2402b60a1ee2042870aac5fdcc62d2692493d1385e6d97d0bc3e",
-      "bytes": 3224
+      "sha256": "b4668064ded98649abb95e3bb2b0728ef9d62c4cfd74ad5a4ec5b2ee73252a04",
+      "bytes": 4872
     },
     {
       "name": "abi2-scalar_cannot_forge.aom",
-      "sha256": "b2f7a64c844020402fc5df2e0f6cd516602beb5e853e0fe28ec88133fb0de28a",
-      "bytes": 2888
+      "sha256": "c7ca7fd4704cb6a3aeaa356ee5cb0d36ab5d58cc767d51a0fb0496608e6b6c01",
+      "bytes": 4536
     },
     {
       "name": "abi2-static_alias.aom",
-      "sha256": "c2c989248b7453236c42cd98e023a9585a55a43442825925141010e41f17ae58",
-      "bytes": 4848
+      "sha256": "8b708171e564956d768a7255988f5f4a9eeeb25e11f6186347e8439ed369a637",
+      "bytes": 8848
     },
     {
       "name": "abi2-static_alias_switch.aom",
-      "sha256": "987321cd5d92426368b0679ab34ee73ceb8deade4a57b867203bee525be30c8e",
-      "bytes": 5264
+      "sha256": "e2437fe70374b6d13a66c61e181b06a17bd8d2b89ff39930ab90a328b4f2b672",
+      "bytes": 9264
     },
     {
       "name": "abi2-typed_null.aom",
-      "sha256": "e320150a3d054eb7112e5658ca1bb9674878aab4af866ef309a93e7a5d0235a6",
-      "bytes": 5720
+      "sha256": "05122ba6bce96139547dc50133e0d0b1b452a18b1f9d78c57d71a12341753444",
+      "bytes": 9720
     },
     {
       "name": "abi2-union_assignment.aom",
-      "sha256": "c382bc312f2b9305b399bc43559843df72129b8f804b680036bbc3eef404df58",
-      "bytes": 4120
+      "sha256": "9deb1f0716ca23a00e1a709cb81ebaf374aca7546008178199a61d76a3ae644f",
+      "bytes": 5768
     },
     {
       "name": "abi2-valid_bool_one.aom",
-      "sha256": "2e964e8606ec73783d4e74838af93bbe0e30e90e78e422ff297a7de5b5087734",
-      "bytes": 2872
+      "sha256": "ec2b797aa1e9e4fd24562c31ad29d26bbb47f074a8478c0190da8a8120bb98a8",
+      "bytes": 4520
     },
     {
       "name": "abi2-valid_bool_zero.aom",
-      "sha256": "3e14bd73734fcd2997ac1b34a70aff54d6ffba5791e86e001530e81cedc588d3",
-      "bytes": 2872
+      "sha256": "d44e26865695256b183664ee28d8d01d3af2eefafc50b779552274e9b14c6d5e",
+      "bytes": 4520
     },
     {
       "name": "mod.rs",
@@ -645,223 +645,223 @@
     },
     {
       "name": "stage3-adjacent_plain_leaves.aom",
-      "sha256": "196137afdaecd7d6f48caed22f2390f9a1c7fe98ded3e179c79ced7568e3426c",
-      "bytes": 3000
+      "sha256": "4dfefa2d2d0f4abdd515c857dc69d07670f330184133024ff5208e13ab371072",
+      "bytes": 4648
     },
     {
       "name": "stage3-array_initializer.aom",
-      "sha256": "7d68cd156cf41bc1283c8afd4e28efee110cfda0142e51504c026028207d8205",
-      "bytes": 3704
-    },
-    {
-      "name": "stage3-common_prefix.aom",
-      "sha256": "13d2ada0b6bfb319c31c56d14721f18026869fc45ee1323e44538cadf5847818",
-      "bytes": 3152
-    },
-    {
-      "name": "stage3-complete.aom",
-      "sha256": "e8f18c86249ef39bd0c731ac81fdc0d756f38ec172b294f6f9f9c869caa4bbbf",
-      "bytes": 60496
-    },
-    {
-      "name": "stage3-expired_locale.aom",
-      "sha256": "bfe7bfba131db7b8ab3d16b92e53e0bbda59e692c174e76c155ba8a9e135144e",
-      "bytes": 5464
-    },
-    {
-      "name": "stage3-expired_query.aom",
-      "sha256": "8edf0d36a366931c608871b67fcbd985ab81310996fa78a2ed9ff13566ed52ef",
-      "bytes": 3072
-    },
-    {
-      "name": "stage3-inactive_pointer.aom",
-      "sha256": "da59979eddbb309b0b0caedaaf0d972ada13e7e560bb28065566087648501000",
-      "bytes": 3192
-    },
-    {
-      "name": "stage3-invalid_bool.aom",
-      "sha256": "fbe51297550932ae7e8902a0104d015a9a07d95bd6d2de68760c42a85a3c93f0",
-      "bytes": 2808
-    },
-    {
-      "name": "stage3-invalid_ctype.aom",
-      "sha256": "ad0ab1f815802ba6853b27cb7a606fefb77f2d2c9e37bff30bcb005294c6ede5",
-      "bytes": 2664
-    },
-    {
-      "name": "stage3-lib-alnum.aom",
-      "sha256": "de11323efabf7762e54b10031e05c3e24b391bef89082bc9fc45ec8ddb718b94",
-      "bytes": 19688
-    },
-    {
-      "name": "stage3-lib-alpha.aom",
-      "sha256": "8d0029b51cd00afa49cd07083b21fd91eba5e715e1d5c4447dd14f0b9f78b809",
-      "bytes": 19688
-    },
-    {
-      "name": "stage3-lib-blank.aom",
-      "sha256": "75775dce0b60d400938514d4120c69bbcb17576cce6b7a17bd05863584994aa7",
-      "bytes": 8496
-    },
-    {
-      "name": "stage3-lib-cntrl.aom",
-      "sha256": "ad80613511e98748ede5b01e8698167f6538ec06ce92301c066603231acfc2c2",
-      "bytes": 8240
-    },
-    {
-      "name": "stage3-lib-ctype.aom",
-      "sha256": "66622054299250d293285267afb53db1fdd2c4aeb1061add0a4acf8dd0472999",
-      "bytes": 45648
-    },
-    {
-      "name": "stage3-lib-digit.aom",
-      "sha256": "36f1cd95df317f3ccd73f128cc82f65b400fae08a7b8c8fb3eef6f14921d4a62",
-      "bytes": 8112
-    },
-    {
-      "name": "stage3-lib-errno.aom",
-      "sha256": "8e564810b7c5f0aff4be423e2f84bba8ff39b34a0c69c22e59b12adca558227e",
-      "bytes": 2632
-    },
-    {
-      "name": "stage3-lib-graph.aom",
-      "sha256": "611836658f6410822223c24270a279333a4d19316737068ac7402b6d2d467715",
-      "bytes": 21456
-    },
-    {
-      "name": "stage3-lib-locale.aom",
-      "sha256": "3f9109cf622e2f9e318749c4c7147cc50914c7866b025552c1aafdb5196d7c08",
-      "bytes": 27752
-    },
-    {
-      "name": "stage3-lib-lower.aom",
-      "sha256": "5381342ed69ddf14ccf25105f1440e149674caea957f804f77f337e2dfa7b657",
-      "bytes": 10840
-    },
-    {
-      "name": "stage3-lib-multibyte.aom",
-      "sha256": "2f8b9ec2242a449f14bbea86bd3e61334bd4489c6dc3cc2ad2ba0227538ef766",
-      "bytes": 56080
-    },
-    {
-      "name": "stage3-lib-print.aom",
-      "sha256": "b2a251cc5f6ef9ed57396a4c09183d9836b78f44e1adc6e74252e962e4563f30",
-      "bytes": 21456
-    },
-    {
-      "name": "stage3-lib-punct.aom",
-      "sha256": "2cc279c42829ed120728b08d446cd5765306ae71e253ebc8c5914b59e2dd8000",
-      "bytes": 18896
-    },
-    {
-      "name": "stage3-lib-space.aom",
-      "sha256": "c191f79d3680601cbb4bdcbdc457661aa551370744a62bc6002cedceb81002df",
-      "bytes": 8496
-    },
-    {
-      "name": "stage3-lib-tolower.aom",
-      "sha256": "2937a1f18d7e9411d32b3bf4f2f5954632c6fec90a923670fe3ca1f95c0bd8f5",
-      "bytes": 46592
-    },
-    {
-      "name": "stage3-lib-toupper.aom",
-      "sha256": "4f81705d6df8ea491b2734e7482cc97bbd28949c478bb694df8cc1d2e184f615",
-      "bytes": 53760
-    },
-    {
-      "name": "stage3-lib-upper.aom",
-      "sha256": "c65225e3ff8b5991b3e7798bef81a1c93a8940ce4bba31f52caad188fb021aef",
-      "bytes": 10712
-    },
-    {
-      "name": "stage3-lib-wctype.aom",
-      "sha256": "865608eb6dce1428d839b25d343666c6d0253ae69d69a5fef32f508029e5931c",
-      "bytes": 114096
-    },
-    {
-      "name": "stage3-lib-width.aom",
-      "sha256": "eadbc2f31d822898118294747ddca43c7f3077018e4b28c5a2838877f782c1b3",
-      "bytes": 13808
-    },
-    {
-      "name": "stage3-lib-width2.aom",
-      "sha256": "0d72454ae01c3698b123a5588705358ed34d9ab22b22e430b88a84606ce4b460",
-      "bytes": 12392
-    },
-    {
-      "name": "stage3-lib-xdigit.aom",
-      "sha256": "ba6683e6e73d5e88138cedd5847cfbfa858546fa4dd9348a9fe04a3e65609046",
-      "bytes": 8112
-    },
-    {
-      "name": "stage3-nested_initializer.aom",
-      "sha256": "f78c5d87eb7e0738173ec9412047b5920947c884ab9345a97e5306091deb551c",
-      "bytes": 5104
-    },
-    {
-      "name": "stage3-nested_static_alias.aom",
-      "sha256": "ccbf75e040b6499f05eabf78e392a4bda3a75b2d70edc980c61cd5c48f336939",
+      "sha256": "ac16f7a59a2c3e36f89d56bc0ce0f7dc6f996f61d3338751db6cb86d15724396",
       "bytes": 5352
     },
     {
+      "name": "stage3-common_prefix.aom",
+      "sha256": "4d531f3e04327a5069140d23775fbe454654bf15b29a68fcc43888f32ab8ebfc",
+      "bytes": 4800
+    },
+    {
+      "name": "stage3-complete.aom",
+      "sha256": "92845faec5aa29760525ff7e59db1a4546c608232094790e8f5c2e2cf3fa3d96",
+      "bytes": 126912
+    },
+    {
+      "name": "stage3-expired_locale.aom",
+      "sha256": "35b4f4cde9bc6f8e64b1e1ecb7163789b5417fd54f023f1f017db861fa269f24",
+      "bytes": 14408
+    },
+    {
+      "name": "stage3-expired_query.aom",
+      "sha256": "9a20ffe82afec1fa1059729b6409f5901160efcfcf1308dc202fb8e5c361cec7",
+      "bytes": 7584
+    },
+    {
+      "name": "stage3-inactive_pointer.aom",
+      "sha256": "3a0872d1225d54d7f7cba4fb778a94cf42724ac5a4d51115ccfc53cff2ddfa49",
+      "bytes": 4840
+    },
+    {
+      "name": "stage3-invalid_bool.aom",
+      "sha256": "563ad561968616ee5dd2c7dc056f61e225cbaff017e37d675f0742aef6943502",
+      "bytes": 4456
+    },
+    {
+      "name": "stage3-invalid_ctype.aom",
+      "sha256": "5a7b476932f3d2f54db30e1b7b2a4bc7bc1f80e7bc0a888e7f85c23fef432d02",
+      "bytes": 6408
+    },
+    {
+      "name": "stage3-lib-alnum.aom",
+      "sha256": "a9fc3048921337893fa75a246687d61a5d2c9aed15db9dec66f867d8bd9c159a",
+      "bytes": 24608
+    },
+    {
+      "name": "stage3-lib-alpha.aom",
+      "sha256": "d0a4816b886d19c59022f76eff439cfbac8eec1f6ce4cda068a51994f7988ed3",
+      "bytes": 24608
+    },
+    {
+      "name": "stage3-lib-blank.aom",
+      "sha256": "afb60949625d19089d8824a0fd4313bc53c213c72f2a0af3962786e284ac7792",
+      "bytes": 13128
+    },
+    {
+      "name": "stage3-lib-cntrl.aom",
+      "sha256": "b1065df036079ee384f114352d9e40fe03cb84863848c4338bb527273dbe794d",
+      "bytes": 12872
+    },
+    {
+      "name": "stage3-lib-ctype.aom",
+      "sha256": "9a5d5973ac95766a8d28a26e9706f09914364c9c6732664c21aacb2c4f52baaa",
+      "bytes": 88720
+    },
+    {
+      "name": "stage3-lib-digit.aom",
+      "sha256": "342a7454355066214df7f9049a76956b9d1576f3c72f7cc1c4da6e098e1decce",
+      "bytes": 12744
+    },
+    {
+      "name": "stage3-lib-errno.aom",
+      "sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf",
+      "bytes": 5224
+    },
+    {
+      "name": "stage3-lib-graph.aom",
+      "sha256": "4acc0528a6fa1781076a476b793ae5636ffaabd264c13ebc0fd790a657d8528a",
+      "bytes": 26376
+    },
+    {
+      "name": "stage3-lib-locale.aom",
+      "sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd",
+      "bytes": 62248
+    },
+    {
+      "name": "stage3-lib-lower.aom",
+      "sha256": "e619ac8eea058957832f0fd014a822ef60d5132af7bb4338197b564ceaf94e76",
+      "bytes": 15760
+    },
+    {
+      "name": "stage3-lib-multibyte.aom",
+      "sha256": "f972fbf418e54f95051956347cfe7a5e21ff6ad8dcc0270a76e5cab82e17b6f1",
+      "bytes": 90728
+    },
+    {
+      "name": "stage3-lib-print.aom",
+      "sha256": "2c2f52993787957f0f25b866b523a2cc79a92e359d901d74429eb8d47cf4e095",
+      "bytes": 26376
+    },
+    {
+      "name": "stage3-lib-punct.aom",
+      "sha256": "8aa8f710a9facc0d87fb939ef5143c8bf7caaf0dd7ff70faff54a924bf8a883a",
+      "bytes": 23816
+    },
+    {
+      "name": "stage3-lib-space.aom",
+      "sha256": "a0f57014acb3f399698636b2f036373850a755e303ec4805625388a114a62928",
+      "bytes": 13128
+    },
+    {
+      "name": "stage3-lib-tolower.aom",
+      "sha256": "d05aa484f48ceb1d45a6e96c96de98126916b93754c8827e4a7251bfb1eb348e",
+      "bytes": 51040
+    },
+    {
+      "name": "stage3-lib-toupper.aom",
+      "sha256": "438fef9f88dbba7540d035bb44151128598e01d08ed14a3ae6373f47ecc03fdb",
+      "bytes": 58208
+    },
+    {
+      "name": "stage3-lib-upper.aom",
+      "sha256": "d96d19ba22c42b69b39f25c70fc781b92bd2dfe08eccc5e804b751659bc9bdd1",
+      "bytes": 15632
+    },
+    {
+      "name": "stage3-lib-wctype.aom",
+      "sha256": "f4bd7d47807b52c03380fd5f026d12c9b22216990a587b5c25896102680ac561",
+      "bytes": 235176
+    },
+    {
+      "name": "stage3-lib-width.aom",
+      "sha256": "a52cbaf890c54877ef6b9ffb37b67deb2eb93b6c310384dcce1613e3b8223f7a",
+      "bytes": 19440
+    },
+    {
+      "name": "stage3-lib-width2.aom",
+      "sha256": "daac152af8b55547e090fcbc13fbef016acb7e944b9f8680dde7d193ded7baec",
+      "bytes": 17312
+    },
+    {
+      "name": "stage3-lib-xdigit.aom",
+      "sha256": "5fe07d38b59953f898f51a51c0132915e22f550e2afe3b04d3282a0a61d08774",
+      "bytes": 12744
+    },
+    {
+      "name": "stage3-nested_initializer.aom",
+      "sha256": "5585d7970a83138e2dfd15ba1af1fc7f0820959955a0a8da0f22fdb88d4227e5",
+      "bytes": 6752
+    },
+    {
+      "name": "stage3-nested_static_alias.aom",
+      "sha256": "4571511efab676f460c35aa6e8fc5358deb9251186ff2bd6a4282736edb92816",
+      "bytes": 9816
+    },
+    {
       "name": "stage3-outside_common_prefix.aom",
-      "sha256": "b3b3daca4d6e1edd84bfe026e8439525e6e886a835c26f6f2ed569bd9f94b0c2",
-      "bytes": 3224
+      "sha256": "c4b4c84aa41f1e01fc0957c1d2d8c9a171febfb915efb99d7ed817b2e1e3ea17",
+      "bytes": 4872
     },
     {
       "name": "stage3-readonly_query.aom",
-      "sha256": "f21545f01fdc450d6b00be58a9d65a3d0838bb8b6cbce70d12495bca2d030fe1",
-      "bytes": 2928
+      "sha256": "a96b0b506d9e09cfb8618468391e45ba26fb7edda2894c8ee653193c75d03c30",
+      "bytes": 7120
     },
     {
       "name": "stage3-record_initializer.aom",
-      "sha256": "ed93b1b88d8412f1aabfc31abaa24e918db3870ba480976b92fba8df432b3540",
-      "bytes": 4464
+      "sha256": "7fb55ecfb8846867f7ec4243d877bf55f1604f385331e28898e1e09381e92881",
+      "bytes": 6112
     },
     {
       "name": "stage3-saved_member_alias.aom",
-      "sha256": "84644238233b75d72ae595011206104170bc78890f81b74137172d90fca340ad",
-      "bytes": 3224
+      "sha256": "02002a1c9d0e6b168f961adadc0bfe200cb798164502c966c535c08a443839f2",
+      "bytes": 4872
     },
     {
       "name": "stage3-saved_pointee.aom",
-      "sha256": "e6a091cc54bb2402b60a1ee2042870aac5fdcc62d2692493d1385e6d97d0bc3e",
-      "bytes": 3224
+      "sha256": "b4668064ded98649abb95e3bb2b0728ef9d62c4cfd74ad5a4ec5b2ee73252a04",
+      "bytes": 4872
     },
     {
       "name": "stage3-scalar_cannot_forge.aom",
-      "sha256": "b2f7a64c844020402fc5df2e0f6cd516602beb5e853e0fe28ec88133fb0de28a",
-      "bytes": 2888
+      "sha256": "c7ca7fd4704cb6a3aeaa356ee5cb0d36ab5d58cc767d51a0fb0496608e6b6c01",
+      "bytes": 4536
     },
     {
       "name": "stage3-static_alias.aom",
-      "sha256": "c2c989248b7453236c42cd98e023a9585a55a43442825925141010e41f17ae58",
-      "bytes": 4848
+      "sha256": "8b708171e564956d768a7255988f5f4a9eeeb25e11f6186347e8439ed369a637",
+      "bytes": 8848
     },
     {
       "name": "stage3-static_alias_switch.aom",
-      "sha256": "987321cd5d92426368b0679ab34ee73ceb8deade4a57b867203bee525be30c8e",
-      "bytes": 5264
+      "sha256": "e2437fe70374b6d13a66c61e181b06a17bd8d2b89ff39930ab90a328b4f2b672",
+      "bytes": 9264
     },
     {
       "name": "stage3-typed_null.aom",
-      "sha256": "e320150a3d054eb7112e5658ca1bb9674878aab4af866ef309a93e7a5d0235a6",
-      "bytes": 5720
+      "sha256": "05122ba6bce96139547dc50133e0d0b1b452a18b1f9d78c57d71a12341753444",
+      "bytes": 9720
     },
     {
       "name": "stage3-union_assignment.aom",
-      "sha256": "c382bc312f2b9305b399bc43559843df72129b8f804b680036bbc3eef404df58",
-      "bytes": 4120
+      "sha256": "9deb1f0716ca23a00e1a709cb81ebaf374aca7546008178199a61d76a3ae644f",
+      "bytes": 5768
     },
     {
       "name": "stage3-valid_bool_one.aom",
-      "sha256": "2e964e8606ec73783d4e74838af93bbe0e30e90e78e422ff297a7de5b5087734",
-      "bytes": 2872
+      "sha256": "ec2b797aa1e9e4fd24562c31ad29d26bbb47f074a8478c0190da8a8120bb98a8",
+      "bytes": 4520
     },
     {
       "name": "stage3-valid_bool_zero.aom",
-      "sha256": "3e14bd73734fcd2997ac1b34a70aff54d6ffba5791e86e001530e81cedc588d3",
-      "bytes": 2872
+      "sha256": "d44e26865695256b183664ee28d8d01d3af2eefafc50b779552274e9b14c6d5e",
+      "bytes": 4520
     }
   ]
 }

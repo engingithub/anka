@@ -1,3 +1,12 @@
+int psfunresolve(int m,int si);
+int cmvalid(int m,int q);
+int cmmerge(int dest);
+int cmstart(int m);
+int cmbytes(int m);
+int ssize(int p){int n=*(p+120);if(n<8){n=8;}return 128+n*8;}
+int tsize(int p){int n=*(p+72);if(n<8){n=8;}return 80+(n+1)*96;}
+int symraw(int b,int i){int p=b+*(b+80);int j=0;while(j<i){p=p+ssize(p);j=j+1;}return p;}
+int tfunsymbol(int b,int i);
 int psrelend(int p);
 int psshape(int d,int bytes,int size);
 int pssequence(int d,int i,int low,int high);
@@ -128,7 +137,7 @@ if(tbase(b)==b+n){return 1;}
 h=tbase(b);end=b+n;
 if(end-h<40){return 0;}
 if(*h!=(20033|(16715<<16)|(22868<<32)|(49<<48))){return 0;}
-if((*(h+8)!=5)|(*(h+16)!=end-h)){return 0;}
+if((*(h+8)!=6)|(*(h+16)!=end-h)){return 0;}
 dc=*(h+24);fc=*(h+32);
 if((dc<0)|((end-h)/112<dc)|(fc<0)|((end-h)/944<fc)|(fc!=*(b+88))){return 0;}
 d=h+40;i=0;total=0;
@@ -136,23 +145,28 @@ while(i<dc){
 if(end-d<112){return 0;}fields=*(d+88);
 if((fields<0)|((end-d-112)/176<fields)){return 0;}total=total+fields;
 if(end-d-112<fields*176){return 0;}
-if((tdname(d)==0)|(*(d+104)<0)|(4<*(d+104))){return 0;}
+if((tdname(d)==0)|(*(d+104)<0)|(5<*(d+104))){return 0;}
 if(((*(d+104)==0)|(*(d+104)==3))!=(tname(d)==1)){return 0;}
 if((*(d+104)==2)&(fields!=1)){return 0;}
 complete=*(d+64);
 if(((*(d+104)==1)|(*(d+104)==4))&(complete!=1)){return 0;}
-if((complete==0)&(*(d+104)!=2)){if((*(d+72)!=0)|(*(d+80)!=0)|(fields!=0)|(*(d+96)!=0)){return 0;}}
+if(*(d+104)==5){if((complete!=1)|(*(d+72)!=0)|(*(d+80)!=0)|(fields==0)|(*(d+96)<0)|(1<*(d+96))|((*(d+96)==1)&(fields==1))){return 0;}}
+else{if((complete==0)&(*(d+104)!=2)){if((*(d+72)!=0)|(*(d+80)!=0)|(fields!=0)|(*(d+96)!=0)){return 0;}}
 else{if(((complete!=1)&((complete!=0)|(*(d+104)!=2)))|(*(d+72)<0)|((*(d+72)==0)&((*(d+104)!=2)|(complete!=0)))|(fields==0)|(*(d+96)<=0)|(dc<*(d+96))|(16<*(d+80))|(pow2(*(d+80))==0)){return 0;}}
+}
 old=h+40;j=0;while(j<i){if(teq(d,old,64)==1){return 0;}old=old+112+*(old+88)*176;j=j+1;}
 d=d+112+fields*176;i=i+1;}
-if(end-d!=fc*944){return 0;}
+old=d;j=0;while(j<fc){if(end-old<944){return 0;}count=*(old+72);
+if((count<0)|((end-old-176)/96<count)){return 0;}k=tsize(old);
+if(end-old<k){return 0;}old=old+k;j=j+1;}if(old!=end){return 0;}
 d=h+40;i=0;
 while(i<dc){used=0;alignment=1;rank=1;j=0;
 while(j<*(d+88)){
 f=d+112+j*176;
 if((tname(f)==0)|(trefok(b,f+64)==0)){return 0;}
 k=0;while(k<j){if(teq(f,d+112+k*176,64)==1){return 0;}k=k+1;}
-size=0;al=1;child=0;
+if(*(d+104)==5){if((*(f+160)!=j)|(*(f+168)!=1)|((*(f+72)==0)&((*(f+64)==4)|((j!=0)&(*(f+64)==3))))){return 0;}}
+else{size=0;al=1;child=0;
 if(*(f+72)!=0){size=16;al=16;}
 else{if(*(f+64)==1){size=8;al=8;}if((*(f+64)==2)|((5<=*(f+64))&(*(f+64)<=7))){size=1;}
 if((*(f+64)==8)|(*(f+64)==9)){size=2;al=2;}
@@ -165,20 +179,20 @@ k=8;while(k<64){if(rb(f+k)!=0){return 0;}k=k+1;}}
 if(rank<child+1){rank=child+1;}
 off=alignup(used,al);if(3<=*(d+104)){off=0;}if((off<0)|(off!=*(f+160))){return 0;}
 bytes=tproduct(size,*(f+168),((32767<<48)|(65535<<32)|(65535<<16)|65535)-off);if(bytes<0){return 0;}if(3<=*(d+104)){if(used<bytes){used=bytes;}}else{used=off+bytes;}
-if(alignment<al){alignment=al;}j=j+1;}
-if((*(d+64)==1)|(*(d+104)==2)){if((alignup(used,alignment)!=*(d+72))|(alignment!=*(d+80))|(rank!=*(d+96))){return 0;}}
+if(alignment<al){alignment=al;}}j=j+1;}
+if((*(d+104)!=5)&((*(d+64)==1)|(*(d+104)==2))){if((alignup(used,alignment)!=*(d+72))|(alignment!=*(d+80))|(rank!=*(d+96))){return 0;}}
 d=d+112+*(d+88)*176;i=i+1;}
-i=0;while(i<fc){f=d+i*944;sym=b+*(b+80)+i*192;
-if((teq(f,sym+8,64)==0)|(*(f+64)!=*(sym+72))|(*(f+72)!=*(sym+120))){return 0;}
-count=*(f+72);if((count<0)|(8<count)){return 0;}
+i=0;while(i<fc){f=tfunsymbol(b,i);sym=symraw(b,i);
+if((teq(f,sym+8,64)==0)|((*(f+64)&3)!=*(sym+72))|((*(f+64)>>2)!=((*(sym+80)==1)*(*(sym+104))))|(*(f+72)!=*(sym+120))){return 0;}
+count=*(f+72);if((*(f+64)<1)|(7<*(f+64))|((*(f+64)&3)==0)|((*(f+64)&4)!=0)&(count==0)){return 0;}if(count<0){return 0;}
 j=0;lane=0;
-while(j<9){r=f+80+j*96;
+while((j<9)|(j<=count)){r=f+80+j*96;
 if(count<j){k=0;while(k<96){if(rb(r+k)!=0){return 0;}k=k+1;}}
 else{if(trefok(b,r)==0){return 0;}
 if((*(r+8)==0)&((*r==4)|((0<j)&(*r==3)))){return 0;}
 wire=*(r+8)*1000+*r;want=*(sym+112);if(j!=0){want=*(sym+120+j*8);}
 if(wire!=want){return 0;}
-if(j!=0){if(*(r+8)!=0){lane=alignup(lane,2)+2;}else{lane=lane+1;}if(8<lane){return 0;}}}
+if(j!=0){if(*(r+8)!=0){lane=alignup(lane,2)+2;}else{lane=lane+1;}}}
 j=j+1;}i=i+1;}
 return 1;}
 
@@ -189,7 +203,7 @@ return *(d+i*16);
 
 int symbase(int m,int s){
 int b=modbase(m);
-return b+*(b+80)+s*192;
+return symraw(b,s);
 }
 
 int vhead(int b,int n){
@@ -202,7 +216,7 @@ if(rb(b+4)!=79){return 0;}
 if(rb(b+5)!=77){return 0;}
 if(rb(b+6)!=49){return 0;}
 if(rb(b+7)!=0){return 0;}
-if(*(b+8)!=5){return 0;}
+if(*(b+8)!=6){return 0;}
 if(*(b+16)!=112){return 0;}
 if(*(b+24)!=n){return 0;}
 int co=*(b+32);
@@ -232,8 +246,11 @@ if(ro!=alignup(ce,8)){return 0;}
 int gap=ce;while(gap<ro){if(rb(b+gap)!=0){return 0;}gap=gap+1;}
 if(so<re){return 0;}
 if(((n-so)>>3)<sc){return 0;}
-int sx=so+sc*192;
-if(sx<so){return 0;}
+int sx=so;int si=0;int count=0;int stride=0;
+if((xo<so)|((xo-so)/192<sc)){return 0;}
+while(si<sc){if(xo-sx<192){return 0;}count=*(b+sx+120);
+if((count<0)|((xo-sx-128)/8<count)){return 0;}
+stride=ssize(b+sx);if(xo-sx<stride){return 0;}sx=sx+stride;si=si+1;}
 if(xo!=sx){return 0;}
 if(((n-xo)>>3)<xc){return 0;}
 int xe=xo+xc*48;
@@ -249,7 +266,7 @@ int so=*(b+80);
 int sc=*(b+88);
 int s=0;
 while(s<sc){
-int q=b+so+s*192;
+int q=symraw(b,s);
 int nl=*q;
 if((nl<=0)|(63<nl)){return 0;}
 if(firstc(rb(q+8))==0){return 0;}
@@ -265,22 +282,22 @@ int rt=*(q+112);
 int ac=*(q+120);
 if((kind!=1)&(kind!=2)){return 0;}
 if((kind==2)&((ac!=0)|(rt<1000))){return 0;}
-if(8<ac){return 0;}
+if(ac<0){return 0;}
 if((pubtype(rt)==0)&(tbase(b)==b+*(b+24))){return 0;}
 if((bind==1)|(bind==3)){
 
-if(kind==1){if((sec!=1)|(val<0)|(cs<=val)|((val&3)!=0)|(size!=0)){return 0;}}
+if(kind==1){if((sec!=1)|(val<0)|(cs<=val)|((val&3)!=0)|(size<0)|(1<size)|((size==1)&(ac==0))){return 0;}}
 else{if((sec!=3)|(val!=s)|(size<=0)){return 0;}}
 }else{
 if(bind!=2){return 0;}
-if((sec!=0)|(val!=0)|(size!=0)){return 0;}
+if((sec!=0)|(val!=0)|((kind==2)&(size!=0))|((kind==1)&((size<0)|(1<size)|((size==1)&(ac==0))))){return 0;}
 }
 p=0;
 while(p<ac){int pt=*(q+128+p*8);if((pt==3)|((pubtype(pt)==0)&(tbase(b)==b+*(b+24)))){return 0;}p=p+1;}
 while(p<8){if(*(q+128+p*8)!=0){return 0;}p=p+1;}
 int t=s+1;
 while(t<sc){
-int z=b+so+t*192;
+int z=symraw(b,t);
 if(nameeq(q+8,nl,z+8,*z)==1){return 0;}
 t=t+1;
 }
@@ -303,11 +320,11 @@ int off=*(q+8);
 int width=*(q+16);
 int kind=*(q+24);
 int si=*(q+32);
-if((sec!=1)|(width!=4)|(kind!=1)){return 0;}
+if((sec!=1)|(width!=4)|((kind!=1)&(kind!=2))){return 0;}
 if((off&3)!=0){return 0;}
 if((cs<off)|(cs-off<4)){return 0;}
 if(sc<=si){return 0;}
-if((*(b+so+si*192+72)!=2)|(*(b+so+si*192+80)!=1)){return 0;}
+if((*(symraw(b,si)+72)!=2)|(*(symraw(b,si)+80)!=1)){return 0;}
 r=r+1;
 }
 return 1;
@@ -324,14 +341,14 @@ if(vreloc(b,n)==0){return 0;}
 return 1;
 }
 
-int tsymbol(int sym){int m=0;while(m<*(131000+72)){int b=modbase(m);int i=0;while(i<*(b+88)){if(symbase(m,i)==sym){if(tbase(b)==b+*(b+24)){return 0;}return tfuns(b)+i*944;}i=i+1;}m=m+1;}return 0;}
+int tsymbol(int sym){int m=0;while(m<*(131000+72)){int b=modbase(m);int i=0;while(i<*(b+88)){if(symbase(m,i)==sym){if(tbase(b)==b+*(b+24)){return 0;}return tfunsymbol(b,i);}i=i+1;}m=m+1;}return 0;}
 int tpairs(){int m=0;while(m<*(131000+72)){int b=modbase(m);if(tbase(b)<b+*(b+24)){int d=tbase(b)+40;int i=0;while(i<*(tbase(b)+24)){int n=0;while(n<m){int peer=modbase(n);if(tbase(peer)<peer+*(peer+24)){int other=tfind(peer,d);if(other!=0){if(((*(d+104)==0)|(*(d+104)==3))&(*(d+64)==1)&(*(other+64)==1)){int ap=pspublic(b,d);int bp=pspublic(peer,other);if((ap<0)|(bp<0)){return 0;}if((ap==1)&(bp==1)){int c=tgstart(b,peer);if(tgadd(c,d,other)==0){return 0;}if(tgwalk(c)==0){return 0;}}}}}n=n+1;}d=d+112+*(d+88)*176;i=i+1;}}m=m+1;}return 1;}
 int sigsame(int a,int b){
 int ta=tsymbol(a);int tb=tsymbol(b);if((ta!=0)&(tb!=0)){if(*(ta+72)!=*(tb+72)){return 0;}
 int c=tgstart(tmodule(a),tmodule(b));int j=0;
 while(j<=*(ta+72)){if(tgref(c,ta+80+j*96,tb+80+j*96)==0){return 0;}j=j+1;}
 if(tgwalk(c)==0){return 0;}}
-if(*(a+80)!=*(b+80)){return 0;}
+if(*(a+80)!=*(b+80)){return 0;}if((*(a+80)==1)&(*(a+104)!=*(b+104))){return 0;}
 if(*(a+112)!=*(b+112)){return 0;}
 int ac=*(a+120);
 if(ac!=*(b+120)){return 0;}
@@ -436,7 +453,7 @@ return found;
 int plstart(int m){return pframe(m,*(pmeta(m)+24));}
 int plcount(int m){if(pmode(m)==0){return 0;}return *plstart(m);}
 int pltotal(){int i=0;int total=0;while(i<*(131000+72)){total=total+plcount(i);i=i+1;}return total;}
-int plbytes(int m){return *(modbase(m)+64)-56;}
+int plbytes(int m){return *(modbase(m)+64)-56-(cmbytes(m)!=0)*32;}
 int plvalid(int m,int q){
 int b=modbase(m);int end=pmeta(m)+*(b+64);int n=0;int i=0;int start=0;
 int site=0;int length=0;int padded=0;int prior=0;int j=0;
@@ -453,7 +470,7 @@ if(rb(q+16+length-1)!=0){return 0;}
 j=length;while(j<padded){if(rb(q+16+j)!=0){return 0;}j=j+1;}
 q=q+16+padded;i=i+1;
 }
-if(*(pmeta(m)+8)==6){return psvalid(m,q);}return q==end;
+if(*(pmeta(m)+8)==7){return psvalid(m,q);}return q==end;
 }
 
 int pvalid(int m){
@@ -466,7 +483,7 @@ if((limit<*(b+24))|(rs<64)){return 0;}
 if(*(b+56)!=alignup(112+cs,8)){return 0;}
 if(*(b+80)!=*(b+56)+rs){return 0;}
 int h=pmeta(m);
-if((*h!=(12343|(20529<<16)))|(*(h+8)!=6)|(*(h+16)!=cs)){return 0;}
+if((*h!=(12343|(20529<<16)))|(*(h+8)!=7)|(*(h+16)!=cs)){return 0;}
 int count=*(h+24);
 if((count<0)|((count==0)&(cs!=0))|(*(b+64)/32<count)){return 0;}
 int end=h+rs;
@@ -506,7 +523,7 @@ while(p<limit){
 if(1000<=*(sym+128+p*8)){lane=alignup(lane,2)+2;}else{lane=lane+1;}
 p=p+1;
 }
-if(8<lane){return 0;}
+
 if((*(sym+72)!=2)&(*(sym+80)==1)){
 if(count<=f){return 0;}
 if(*(sym+96)!=*pframe(m,f)){return 0;}
@@ -520,7 +537,7 @@ while(r<*(b+104)){
 int rel=b+*(b+96)+r*48;
 int off=*(rel+8);
 if((*(rel+40)!=0)|(preloc(m,off)!=rel)){return 0;}
-if(ankaload32(b+112+off)!=((50<<26))){return 0;}
+if(ankaload32(b+112+off)!=((53-3*(*(rel+24)))<<26)){return 0;}
 r=r+1;
 }
 int pc=0;
@@ -532,8 +549,8 @@ int index=word&((1<<26)-1);
 if(count<=index){return 0;}
 if(*pframe(m,index)!=pc){return 0;}
 }
-if(op==50){
-if((word>>22)!=(50<<4)){return 0;}
+if((op==50)|(op==47)){
+if((word>>22)!=(op<<4)){return 0;}
 if(preloc(m,pc)==0){
 int disp=word&((1<<22)-1);
 if((1<<21)<=disp){disp=disp-(1<<22);}
@@ -557,7 +574,7 @@ int mode=pmode(0);
 int mc=*(131000+72);
 int m=0;
 int code=0;
-int metadata=56;
+int metadata=88;
 int frames=0;
 while(m<mc){
 if(pmode(m)!=mode){return 0-1;}
@@ -638,7 +655,7 @@ if(cur<0){return 0-1;}
 if(pmode(0)==1){
 cur=alignup(cur,8);if(cur<0){return 0-1;}
 if(want==0){return cur;}
-cur=cur+32+((pltotal()!=0)|(pshas()!=0))*8+pshas()*16;
+cur=cur+64+((pltotal()!=0)|(pshas()!=0))*8+pshas()*16;
 int index=0;
 while(index<mc){cur=cur+plbytes(index);index=index+1;}
 return cur;
@@ -760,7 +777,7 @@ int count=0;int src=0;int i=0;int size=0;
 int out=*(131000+88);
 int cs=codesize();
 int dest=out+alignup(cs,8);
-*dest=12343|(20529<<16);*(dest+8)=6;*(dest+16)=cs;*(dest+24)=frames;
+*dest=12343|(20529<<16);*(dest+8)=7;*(dest+16)=cs;*(dest+24)=frames;
 dest=dest+32;
 int prefix=0;
 int m=0;
@@ -794,7 +811,7 @@ dest=dest+16+size;src=src+16+size;i=i+1;
 m=m+1;
 }
 }
-if(pshas()!=0){if(psmerge(dest)==0){return 0;}}return 1;
+if(pshas()!=0){dest=psmerge(dest);if(dest==0){return 0;}}return cmmerge(dest);
 }
 
 int patchall(){
@@ -815,7 +832,8 @@ int exp=symbase(em,es);
 int patch=codebase(m)+*(q+8);
 int target=codebase(em)+*(exp+96);
 int disp=(target>>2)-(patch>>2);
-int word=(50<<26)|((disp<<42)>>42);
+int opcode=50;if(*(q+24)==2){opcode=47;}
+int word=(opcode<<26)|((disp<<42)>>42);
 ankastore32(out+patch,word);
 r=r+1;
 }
@@ -917,7 +935,7 @@ int i=0;int a=0;int b=0;int j=0;int x=0;int y=0;int kind=0;
 while(i<*(c+16)){
 if(tgwork()==0){return 0;}a=*(c+48+i*16);b=*(c+56+i*16);i=i+1;
 if((a==0)|(b==0)){return 0;}kind=*(a+104);
-if(kind!=*(b+104)){return 0;}if(((kind==0)|(kind==3))&(teq(a,b,64)==0)){return 0;}
+if(kind!=*(b+104)){return 0;}if((kind==5)&(*(a+96)!=*(b+96))){return 0;}if(((kind==0)|(kind==3))&(teq(a,b,64)==0)){return 0;}
 if((kind==2)|((*(a+64)==1)&(*(b+64)==1))){
 if(*(a+88)!=*(b+88)){return 0;}
 if((*(a+64)==1)&(*(b+64)==1)){if(teq(a+72,b+72,16)==0){return 0;}}
@@ -930,14 +948,14 @@ if(tgref(c,x+64,y+64)==0){return 0;}j=j+1;}
 return 1;
 }
 int tgstart(int a,int b){int c=*(131000+88)+128;*c=a;*(c+8)=b;*(c+16)=0;return c;}
-int tmodule(int symbol){int i=0;while(i<*(131000+72)){int b=modbase(i);int first=b+*(b+80);if((first<=symbol)&(symbol<first+*(b+88)*192)){return b;}i=i+1;}return 0;}
+int tmodule(int symbol){int i=0;while(i<*(131000+72)){int b=modbase(i);int first=b+*(b+80);if((first<=symbol)&(symbol<b+*(b+96))){return b;}i=i+1;}return 0;}
 
 
 int psnext(int q){int p=q+56+alignup(*(q+8),8)+*(q+32)*8;int i=0;while(i<*(q+40)){p=psrelend(p);i=i+1;}return p+alignup(*(q+48),8);}
 int psstart(int m){int q=plstart(m);int i=0;if(*(pmeta(m)+8)<3){return q;}int n=*q;q=q+8;
 while(i<n){q=q+16+alignup(*(q+8),8);i=i+1;}return q;}
-int pshas(){int m=0;while(m<*(131000+72)){if((pmode(m)==1)&(*(pmeta(m)+8)==6)){return 1;}m=m+1;}return 0;}
-int pscount(int m,int which){if(pmode(m)==0){return 0;}if(*(pmeta(m)+8)!=6){return 0;}return *(psstart(m)+which*8);}
+int pshas(){int m=0;while(m<*(131000+72)){if((pmode(m)==1)&(*(pmeta(m)+8)==7)){return 1;}m=m+1;}return 0;}
+int pscount(int m,int which){if(pmode(m)==0){return 0;}if(*(pmeta(m)+8)!=7){return 0;}return *(psstart(m)+which*8);}
 int pstotal(int which){int m=0;int n=0;while(m<*(131000+72)){n=n+pscount(m,which);m=m+1;}return n;}
 int pssites(int m){int i=0;int q=psstart(m)+16;while(i<pscount(m,0)){q=psnext(q);i=i+1;}return q;}
 int psvalid(int m,int q){
@@ -957,9 +975,9 @@ if((*(payload+off)!=0)|(*(payload+off+8)!=0)){return 0;}k=0;while(k<j){if((tgwor
 target=prior+cells*8;if((end-target)/48<rels){return 0;}j=0;rp=target;
 while(j<rels){if((tgwork()==0)|(end-rp<48)){return 0;}off=*rp;sym=*(rp+8);count=0;k=0;
 while(k<cells){if(*(prior+k*8)==off){count=count+1;}k=k+1;}if(count!=1){return 0;}
-if((sym<0)|(*(b+88)<=sym)){return 0;}if(*(symbase(m,sym)+80)!=2){return 0;}
+if((sym<0)|(*(b+88)<=sym)){return 0;}if((*(symbase(m,sym)+80)!=2)&(*(symbase(m,sym)+80)!=1)){return 0;}
 int pos=*(rp+16);int base=*(rp+24);int len=*(rp+32);
-if((base<0)|(len<=0)|(pos<base)|(len<pos-base)|(base+len<base)){return 0;}
+if(len==0){if((*(symbase(m,sym)+80)!=1)|(base!=0)|(pos!=0)|(*(rp+40)!=0)){return 0;}}else{if((*(symbase(m,sym)+80)!=2)|(base<0)|(len<0)|(pos<base)|(len<pos-base)|(base+len<base)){return 0;}}
 k=0;scan=target;while(k<j){if((tgwork()==0)|(*scan==off)){return 0;}scan=psrelend(scan);k=k+1;}
 gb=*(rp+40);if((gb<0)|((gb&7)!=0)|(end-rp-48<gb)){return 0;}guard=rp+48;ge=guard+gb;
 while(guard<ge){if((tgwork()==0)|(ge-guard<24)|(*guard<0)|(*(guard+8)<0)){return 0;}count=*(guard+16);if((count<25)|(ge-guard-24<alignup(count,8))){return 0;}if(psshape(guard+24,count,*(guard+32))==0){return 0;}k=count;while(k<alignup(count,8)){if(rb(guard+24+k)!=0){return 0;}k=k+1;}guard=guard+24+alignup(count,8);}
@@ -969,14 +987,14 @@ if((off<0)|(end-prior<alignup(off,8))){return 0;}
 if(off!=0){if(psshape(prior,off,size)==0){return 0;}j=off;while(j<alignup(off,8)){if(rb(prior+j)!=0){return 0;}j=j+1;}}
 q=prior+alignup(off,8);i=i+1;}
 count=0;j=0;while(j<*(b+88)){target=symbase(m,j);if((*(target+80)==2)&(*(target+72)!=2)){count=count+1;}j=j+1;}if(count!=n){return 0;}
-if((end-q)/16!=sites){return 0;}i=0;
+if((end-q)/16<sites){return 0;}i=0;
 while(i<sites){if(tgwork()==0){return 0;}off=*(q+i*16);sym=*(q+i*16+8);
 if((off<4)|((off&3)!=0)|(*(b+40)-4<off)|(sym<0)|(*(b+88)<=sym)){return 0;}
 if(*(symbase(m,sym)+80)!=2){return 0;}
 if((ankaload32(b+112+off)!=((57<<26)))|(ankaload32(b+112+off-4)!=((22<<26)|29))){return 0;}
 j=0;while(j<i){if((tgwork()==0)|(*(q+j*16)==off)){return 0;}j=j+1;}
 prior=plstart(m)+8;j=0;while(j<plcount(m)){if(*prior==off){return 0;}prior=prior+16+alignup(*(prior+8),8);j=j+1;}i=i+1;}
-return q+sites*16==end;
+return cmvalid(m,q+sites*16);
 }
 int psresolve(int m,int si){int target=symbase(m,si);int tm=m;int ts=si;int i=0;int base=0;int q=0;
 if(*(target+72)==2){if(findexp(target,0)!=1){return 0-1;}tm=findexp(target,1);ts=findexp(target,2);}
@@ -988,10 +1006,10 @@ int psmerge(int dest){int m=0;int q=0;int n=0;int i=0;int j=0;int size=0;int bas
 while(m<*(131000+72)){n=pscount(m,0);q=psstart(m)+16;i=0;
 while(i<n){size=psnext(q)-q;j=0;while(j<size){*(dest+j)=*(q+j);j=j+8;}*dest=base+i;
 rel=56+alignup(*(q+8),8)+*(q+32)*8;r=0;
-while(r<*(q+40)){target=psresolve(m,*(q+rel+8));if(target<0){return 0;}*(dest+rel+8)=target;rel=psrelend(q+rel)-q;r=r+1;}
+while(r<*(q+40)){if(*(q+rel+32)==0){target=psfunresolve(m,*(q+rel+8));}else{target=psresolve(m,*(q+rel+8));}if(target<0){return 0;}*(dest+rel+8)=target;rel=psrelend(q+rel)-q;r=r+1;}
 dest=dest+size;q=q+size;i=i+1;}base=base+n;m=m+1;}
 m=0;while(m<*(131000+72)){q=pssites(m);i=0;while(i<pscount(m,1)){
-target=psresolve(m,*(q+i*16+8));if(target<0){return 0;}*dest=*(q+i*16)+codebase(m);*(dest+8)=target;dest=dest+16;i=i+1;}m=m+1;}return 1;
+target=psresolve(m,*(q+i*16+8));if(target<0){return 0;}*dest=*(q+i*16)+codebase(m);*(dest+8)=target;dest=dest+16;i=i+1;}m=m+1;}return dest;
 }
 int psdefinition(int m,int si){int target=symbase(m,si);
 if(*(target+72)==2){if(findexp(target,0)!=1){return 0;}return symbase(findexp(target,1),findexp(target,2));}return target;}
@@ -1000,13 +1018,14 @@ while(m<*(131000+72)){q=psstart(m)+16;i=0;
 while(i<pscount(m,0)){rel=q+56+alignup(*(q+8),8)+*(q+32)*8;r=0;
 while(r<*(q+40)){if(tgwork()==0){return 0;}target=psdefinition(m,*(rel+8));if(target==0){return 0;}
 base=*(rel+24);len=*(rel+32);
-if((*(target+80)!=2)|(base<0)|(len<=0)|(*(target+104)<base)|(*(target+104)-base<len)){return 0;}
-if(psresolve(m,*(rel+8))<0){return 0;}rel=psrelend(rel);r=r+1;}
+if(len==0){if((base!=0)|(*(rel+16)!=0)|(*(target+80)!=1)|(psfunresolve(m,*(rel+8))<0)){return 0;}}else{
+if((*(target+80)!=2)|(base<0)|(len<0)|(*(target+104)<base)|(*(target+104)-base<len)){return 0;}
+if(psresolve(m,*(rel+8))<0){return 0;}}rel=psrelend(rel);r=r+1;}
 q=psnext(q);i=i+1;}
 n=pscount(m,1);i=0;while(i<n){if(tgwork()==0){return 0;}if(psresolve(m,*(q+i*16+8))<0){return 0;}i=i+1;}m=m+1;}return 1;}
 int pspublic(int b,int wanted){int c=tgstart(b,b);int f=tfuns(b);int i=0;int j=0;int r=0;int d=0;
 while(i<*(tbase(b)+32)){if(*(f+64)!=3){j=0;while(j<=*(f+72)){r=f+80+j*96;
-if(*r==4){d=tfind(b,r+16);if(tgadd(c,d,d)==0){return 0-1;}}j=j+1;}}f=f+944;i=i+1;}
+if(*r==4){d=tfind(b,r+16);if(tgadd(c,d,d)==0){return 0-1;}}j=j+1;}}f=f+tsize(f);i=i+1;}
 i=0;while(i<*(c+16)){if(tgwork()==0){return 0-1;}d=*(c+48+i*16);if(d==wanted){return 1;}
 j=0;while(j<*(d+88)){r=d+112+j*176+64;if(*r==4){f=tfind(b,r+16);if(tgadd(c,f,f)==0){return 0-1;}}j=j+1;}i=i+1;}return 0;}
 
@@ -1030,3 +1049,36 @@ return i;
 int psshape(int d,int bytes,int size){int n=0;if((bytes<25)|(*d!=142)|(*(d+8)!=size)){return 0;}n=*(d+16);if((n<=0)|((bytes-25)/24!=n)|(25+n*24!=bytes)|(rb(d+bytes-1)!=0)){return 0;}if(*(d+40+(n-1)*24)==4){return 0;}return pssequence(d,0,0,size)==n;}
 
 int psrelend(int p){return p+48+alignup(*(p+40),8);}
+
+int tfunsymbol(int b,int i){int p=tfuns(b);int j=0;while(j<i){p=p+tsize(p);j=j+1;}return p;}
+
+int cmstart(int m){return pssites(m)+pscount(m,1)*16;}
+int cmbytes(int m){return pmeta(m)+*(modbase(m)+64)-cmstart(m);}
+int cmvalid(int m,int q){
+int b=modbase(m);int end=pmeta(m)+*(b+64);int total=0;int entries=0;int sites=0;int types=0;int i=0;int j=0;int pc=0;int symbol=0;int prior=0;int count=0;int op=0;int typed=0;
+if(q==end){return 1;}
+if((end-q<72)|(*q!=144)|(*(q+8)!=1)|(*(q+16)!=end-q)|(*(q+24)!=1)){return 0;}
+q=q+32;if((*q!=0)|(*(q+8)!=*(b+40))){return 0;}entries=*(q+16);sites=*(q+24);types=*(q+32);q=q+40;
+if((entries!=*(pmeta(m)+24))|(sites<0)|(types<40)|((end-q)/16<entries)){return 0;}
+prior=q;while(i<entries){if((tgwork()==0)|(end-q<16)){return 0;}pc=*q;symbol=*(q+8);
+if((symbol<0)|(*(b+88)<=symbol)){return 0;}int sym=symbase(m,symbol);
+if((*(sym+80)!=1)|(*(sym+72)==2)|(*(sym+96)!=pc)){return 0;}
+j=0;while(j<i){if(*(prior+j*16)==pc){return 0;}j=j+1;}q=q+16;i=i+1;}
+prior=q;i=0;while(i<sites){if((tgwork()==0)|(end-q<128)){return 0;}pc=*q;op=*(q+8);count=*(q+112);
+if((pc<0)|((pc&3)!=0)|(*(b+40)-4<pc)|(count<0)|((end-q-128)/96<count)|(trefok(b,q+16)==0)){return 0;}
+typed=ankaload32(b+112+pc)>>26;
+if(op==0){if((typed!=50)&(typed!=49)){return 0;}}
+else{if((op!=1)|(typed!=53)|(count!=0)|(*(q+120)!=0-1)){return 0;}}
+j=0;while(j<count){if((tgwork()==0)|(trefok(b,q+128+j*96)==0)){return 0;}j=j+1;}
+q=q+128+count*96;i=i+1;}
+if((end-q!=types)|(types!=*(tbase(b)+16))){return 0;}
+i=0;while(i<types){if((tgwork()==0)|(*(q+i)!=*(tbase(b)+i))){return 0;}i=i+8;}return 1;}
+int cmmerge(int dest){int start=dest;int m=0;int q=0;int size=0;int j=0;int n=0;
+*dest=144;*(dest+8)=1;*(dest+16)=0;*(dest+24)=0;dest=dest+32;
+while(m<*(131000+72)){q=cmstart(m);size=cmbytes(m);if(size!=0){n=n+1;j=32;
+while(j<size){*(dest+j-32)=*(q+j);j=j+8;}*dest=codebase(m);dest=dest+size-32;}m=m+1;}
+*(start+16)=dest-start;*(start+24)=n;return 1;}
+
+int psfunresolve(int m,int si){int sym=symbase(m,si);int tm=m;
+if(*(sym+80)!=1){return 0-1;}if(*(sym+72)==2){if(findexp(sym,0)!=1){return 0-1;}tm=findexp(sym,1);sym=symbase(tm,findexp(sym,2));}
+return codebase(tm)+*(sym+96);}

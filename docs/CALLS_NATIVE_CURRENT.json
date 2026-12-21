@@ -1,0 +1,943 @@
+{
+  "task": "TC144",
+  "evidence": "native preprocessing/compilation/linking only; no Rust or guest execution",
+  "source_sha256": {
+    "docs/CALLS_SOURCE_CASES.json": "3e5d72a1dcf6134128adc6d50dede9870bdc358c0ee9787aadf7a62fe9051696",
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "userspace/include/stdarg.h": "1f5938a09fbd047c3f653d1051db10905d2546a3e603726074de7ea994315e2e",
+    "userspace/system/compiler/ankacc2_stage3.c": "20ada860304d90de3927122595cc5d3ecf7583d2f47a80cdea1df7d7d516bebf",
+    "userspace/system/compiler/ankacc2_abi2.c": "6421c349ca8f7b6b8c51c04341a72181e3c36f74ebddf34d26e0b7c0876b3093",
+    "userspace/system/compiler/ankald.c": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414"
+  },
+  "cases": [
+    {
+      "name": "local_callback",
+      "expected": "exit",
+      "source_sha256": [
+        "c8c186fd7f142caa2f77d10af44f86a0a0514ff6f37ffbbecdc95387793acdd8"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6640
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6640
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "callback_argument",
+      "expected": "exit",
+      "source_sha256": [
+        "af5bc072157dd6ca0b2da69242df99d65d7b3e4b6da9919371d3f15f77750ac8"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10560
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10560
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "callback_address",
+      "expected": "exit",
+      "source_sha256": [
+        "1a34b1a7176ddf1f99b8f45268417fc2be4409a3806d68ba0df8c13c60d197ea"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6640
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6640
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "callback_return",
+      "expected": "exit",
+      "source_sha256": [
+        "749e14eeb37abf7d64eb4248c32644119fc3499aaa81dd0fc0e88f4141cee44a"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            9464
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            9464
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "callback_record",
+      "expected": "exit",
+      "source_sha256": [
+        "336b2bf8a06bd1fb787d1bc7f64df1979f57f32e36680f198cde41e5b23cc3ca"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7192
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7192
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "callback_static_array",
+      "expected": "exit",
+      "source_sha256": [
+        "d407de181f1421f2fd4e9ec56abfbff68735452b3907af2348b5fc7298727d19"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11880
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11880
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "callback_import",
+      "expected": "exit",
+      "source_sha256": [
+        "d37c288d1f106496583900c788399ebff80a392cbb33d4910b723e7f12a7bcfc",
+        "33d16d63e6c28ddfe9811be4a49e21a5e693da2da9fe05392dce8e4707ba4410"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0,
+            0
+          ],
+          "aom_bytes": [
+            3520,
+            6560
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0,
+            0
+          ],
+          "aom_bytes": [
+            3520,
+            6560
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "nested_arguments",
+      "expected": "exit",
+      "source_sha256": [
+        "babb9e5e1c02eca4299a3d103d0cb78b9917345e7017ecb81ffcfad76c81d8df"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            12080
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            12080
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_7",
+      "expected": "exit",
+      "source_sha256": [
+        "4b4188887662931e2c24a8658f4ee23eae644e562890b8a007b555b03ede3206"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10144
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10144
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_8",
+      "expected": "exit",
+      "source_sha256": [
+        "04482a3381cc126d96bf58647678d1882a8ad7209cd315c7a38ac3e21b828923"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10760
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10760
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_9",
+      "expected": "exit",
+      "source_sha256": [
+        "a803c9db797e3a1e545d326c566e854e0f34fefa58778895629b0d962bf0b9fb"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11624
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11624
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_16",
+      "expected": "exit",
+      "source_sha256": [
+        "09ebf52428aa84d8fcde2a62d9f19432b0562dde114f858a94882ae0003a00d7"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            17504
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            17504
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "fixed_32",
+      "expected": "exit",
+      "source_sha256": [
+        "1b55623d9ace164246b94f6fdebccb06e9ad323f62a9a4397166bf86599c985e"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            30944
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            30944
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "mixed_spill",
+      "expected": "exit",
+      "source_sha256": [
+        "a488b884dda26e45dd450f498d4a30c6a15bea3bf626be24eca7375c313a04aa"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10288
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10288
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "indirect_spill",
+      "expected": "exit",
+      "source_sha256": [
+        "fa0b73897d2037840c705cb488c8651f56c2018fce4a9120d923c4d8bf7f4f4d"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11696
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11696
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "variadic_scalars",
+      "expected": "exit",
+      "source_sha256": [
+        "dc700387f9e26e7c4472a5f63bdbfd511f7acb26f60b37946cbffbd2491e8f9b"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7480
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7480
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "variadic_pointer",
+      "expected": "exit",
+      "source_sha256": [
+        "458dd775bbd5c88c129dcd275da9c795cbc4febe17a97f97b94135d082d04780"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7056
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7056
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "variadic_copy",
+      "expected": "exit",
+      "source_sha256": [
+        "609f16769378d499571e9777110c793e8ddf43e72e6f5956c692ff14b980b6f4"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7416
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7416
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "variadic_promotions",
+      "expected": "exit",
+      "source_sha256": [
+        "a60206669fd3aa1bbcf762f8d130f3ae0367ee98b913e67b3d8bf6b377c99058"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7648
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7648
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "variadic_callback",
+      "expected": "exit",
+      "source_sha256": [
+        "91cd02de76ecd00c166eaa3f950cc06442b62b184232eea72266240ff708ce51"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10544
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            10544
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "cursor_forward",
+      "expected": "exit",
+      "source_sha256": [
+        "79d67581954a5364baa8f4d00b5d9d82724439c107364e0934e3fe3c02860f8a"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11008
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            11008
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "null_callback",
+      "expected": "fault",
+      "source_sha256": [
+        "f918779e1bde2637f4b58659bd8b55cdd6e80139ca4a1c44cae3ea68d4b78a7b"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            4376
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            4376
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "expired_cursor",
+      "expected": "fault",
+      "source_sha256": [
+        "3ae9c16af2d968695b2a6793ed51a643f15402d440def710e971a17861f29d65"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7000
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7000
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "exhausted_cursor",
+      "expected": "fault",
+      "source_sha256": [
+        "3b4a6d2e1032367348ca861937c630a70a3e9808dc434a1747f95cfbd9594efe"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6752
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6752
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "wrong_tail_type",
+      "expected": "fault",
+      "source_sha256": [
+        "7c09b27d442295a6c63efa45a41a6d54041496bc6a39891f2d7dbaef5d87a887"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7000
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            7000
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "ended_cursor",
+      "expected": "fault",
+      "source_sha256": [
+        "048016e3b07fed0723d5122cbf9233e06e682b0fc88439a36adb38fb7af4e25b"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6960
+          ],
+          "linker_status": 0
+        },
+        "abi2": {
+          "compiler_status": [
+            0
+          ],
+          "aom_bytes": [
+            6960
+          ],
+          "linker_status": 0
+        }
+      }
+    },
+    {
+      "name": "wrong_callback_type",
+      "expected": "reject",
+      "source_sha256": [
+        "879103b849376aa37a7b56be87cfe450bc50d5fa7083d25f9429045bf97b631a"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "function_to_void",
+      "expected": "reject",
+      "source_sha256": [
+        "040be9a2c294d252f18d920711fecf4e4805afcfa8af930e994503fcaf71181e"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "raw_function_address",
+      "expected": "reject",
+      "source_sha256": [
+        "e5c1b8014abf80b5e67785ae1d0626dc62f96c38ff8fbcb7a6b1308e27f9c3cf"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "function_arithmetic",
+      "expected": "reject",
+      "source_sha256": [
+        "611ce6a78015edae954615d81d043e13a128649a5ceea052fe22d5a77e64e03c"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            9
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "wrong_va_start",
+      "expected": "reject",
+      "source_sha256": [
+        "417bf98bfd797f41c6219550800212046c6108b73b74c1b17df39ca3cf8ecefb"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            12
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            12
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "nonvariadic_start",
+      "expected": "reject",
+      "source_sha256": [
+        "06bfa48d4e9299207749f19d73b89534080fdc857fb4f6bc492b6539ede1b07c"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            12
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            12
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "unpromoted_va_arg",
+      "expected": "reject",
+      "source_sha256": [
+        "b31384a3520940390a376de722971c57e2a8f569623275675efb376665507fb9"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            12
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        },
+        "abi2": {
+          "compiler_status": [
+            12
+          ],
+          "aom_bytes": [
+            0
+          ],
+          "linker_status": null
+        }
+      }
+    },
+    {
+      "name": "cross_module_signature",
+      "expected": "link_reject",
+      "source_sha256": [
+        "994b192a645033766ae0c64fa73676e9e704a6ef751371a9a8d4f48ed67c1642",
+        "ccbe0356a754ba893d9dd30d88044765aa1743412f3496b8527233bf6e8d829e"
+      ],
+      "results": {
+        "stage3": {
+          "compiler_status": [
+            0,
+            0
+          ],
+          "aom_bytes": [
+            3456,
+            6400
+          ],
+          "linker_status": 5
+        },
+        "abi2": {
+          "compiler_status": [
+            0,
+            0
+          ],
+          "aom_bytes": [
+            3456,
+            6400
+          ],
+          "linker_status": 5
+        }
+      }
+    }
+  ]
+}

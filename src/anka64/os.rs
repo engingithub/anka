@@ -1409,6 +1409,7 @@ impl Kernel {
             core.address_map.add_at(m.vaddr, m.size, m.obj, m.obj_offset);
         }
 
+        core.bind_heap_process(self.next_process_key());
         // Protected profile is derived from the exact sealed artifact metadata,
         // never a friendly name or an application-controlled register.
         let protected=(|| {
@@ -1426,7 +1427,11 @@ impl Kernel {
                 core.admit_pointer_program(&mut self.fabric,program,layout.code_vaddr,
                     layout.stack_vaddr,layout.stack_vaddr+layout.stack_size).map_err(|_| ())?;
                 if let Ok(Some((pc,launcher)))=&startup {
-                    if launcher.is_some() {core.pc=*pc;}
+                    if let Some(bytes)=launcher {
+                        let insn=super::isa::decode(u32::from_le_bytes(bytes[..4].try_into().unwrap()));
+                        let target=u64::try_from(*pc as i128+insn.imm as i128*4).map_err(|_|())?;
+                        core.select_pointer_process_launcher(&self.fabric,*pc,target).map_err(|_|())?;
+                    }
                     else {core.select_pointer_process_entry(&self.fabric,*pc).map_err(|_|())?;}
                 }
             } else if let Ok(Some((pc,launcher)))=&startup {
@@ -1449,6 +1454,14 @@ impl Kernel {
         key
     }
 
+    // Called while Kernel is exclusively borrowed, immediately before admission
+    // and spawn. No process-table mutation occurs between those operations.
+    pub(crate) fn next_process_key(&self)->ProcessKey {
+        match self.processes.iter().position(|p|p.state==ProcessState::Free){
+            Some(slot)=>ProcessKey{slot,generation:self.processes[slot].generation},
+            None=>ProcessKey{slot:self.processes.len(),generation:0},
+        }
+    }
     pub fn spawn(&mut self, mut core: Anka64Core) -> ProcessKey {
         let pid = self.next_pid;
         self.next_pid = self.next_pid.checked_add(1)

@@ -1,0 +1,509 @@
+TC144 compiler memory correction: native diagnostics only. Rust build and guest execution were not run here.
+
+===== native-test_anka110_compiler_memory =====
+test_actual_guest_initializer_accepts_tables_above_sixteen_mib_and_rejects_extent_overflow (__main__.GuestTables.test_actual_guest_initializer_accepts_tables_above_sixteen_mib_and_rejects_extent_overflow) ... ok
+test_config_is_complete_strict_bounded_and_never_clamped (__main__.Memory.test_config_is_complete_strict_bounded_and_never_clamped) ... ok
+test_exact_placement_and_profile_object_rounding (__main__.Memory.test_exact_placement_and_profile_object_rounding) ... ok
+test_kernel_stacks_and_traps_are_in_addition_to_the_placement_pool (__main__.Memory.test_kernel_stacks_and_traps_are_in_addition_to_the_placement_pool) ... ok
+test_larger_output_and_tables_above_sixteen_mib_have_no_hidden_virtual_ceiling (__main__.Memory.test_larger_output_and_tables_above_sixteen_mib_have_no_hidden_virtual_ceiling) ... ok
+test_overflow_and_large_source_refuse_without_allocating (__main__.Memory.test_overflow_and_large_source_refuse_without_allocating) ... ok
+test_real_failure_small_placement_refuses_before_use_and_selected_profile_fits (__main__.Memory.test_real_failure_small_placement_refuses_before_use_and_selected_profile_fits) ... ok
+test_signed_call_boundaries_and_both_address_alignments (__main__.Memory.test_signed_call_boundaries_and_both_address_alignments) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.126s
+
+OK
+
+===== native-test_anka110_bootstrap_tables =====
+test_65_functions_fit_and_configured_exhaustion_is_atomic (__main__.NativeTables.test_65_functions_fit_and_configured_exhaustion_is_atomic) ... ok
+test_capacity_initializer_and_both_compiler_sources_are_integrated (__main__.NativeTables.test_capacity_initializer_and_both_compiler_sources_are_integrated) ... ok
+test_deferred_calls_keep_indices_and_cannot_overrun_frames (__main__.NativeTables.test_deferred_calls_keep_indices_and_cannot_overrun_frames) ... ok
+test_malformed_header_has_no_partial_directory_install (__main__.NativeTables.test_malformed_header_has_no_partial_directory_install) ... ok
+test_old_or_missing_descriptor_never_selects_64_slots (__main__.NativeTables.test_old_or_missing_descriptor_never_selects_64_slots) ... ok
+test_repeated_declaration_is_stable_duplicate_definition_rejects (__main__.NativeTables.test_repeated_declaration_is_stable_duplicate_definition_rejects) ... ok
+test_selected_boundaries_and_frame_geometry (__main__.NativeTables.test_selected_boundaries_and_frame_geometry) ... ok
+test_signature_mismatch_precedes_existing_record_mutation (__main__.NativeTables.test_signature_mismatch_precedes_existing_record_mutation) ... ok
+test_seed_literal_guard_rejects_original_failure_and_other_wide_constants (__main__.SeedSourceChecks.test_seed_literal_guard_rejects_original_failure_and_other_wide_constants) ... ok
+test_shared_initializer_fits_seed_numeric_tokens (__main__.SeedSourceChecks.test_shared_initializer_fits_seed_numeric_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.321s
+
+OK
+
+===== native-test_anka110_calls =====
+test_check_is_read_only (__main__.CallsChecks.test_check_is_read_only) ... ok
+test_generation_matches_all_positive_and_hostile_files (__main__.CallsChecks.test_generation_matches_all_positive_and_hostile_files) ... ok
+test_invalid_runner_selector_stops_before_tools (__main__.CallsChecks.test_invalid_runner_selector_stops_before_tools) ... ok
+test_unknown_missing_empty_and_duplicate_cases_are_refused (__main__.CallsChecks.test_unknown_missing_empty_and_duplicate_cases_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.066s
+
+OK
+
+===== native-test_anka110_calls_runtime =====
+test_complete_sources_compile_and_link_in_both_profiles (__main__.Calls.test_complete_sources_compile_and_link_in_both_profiles) ... TC144 native: stage3 local_callback
+TC144 native: abi2 local_callback
+TC144 native: stage3 callback_argument
+TC144 native: abi2 callback_argument
+TC144 native: stage3 callback_address
+TC144 native: abi2 callback_address
+TC144 native: stage3 callback_return
+TC144 native: abi2 callback_return
+TC144 native: stage3 callback_record
+TC144 native: abi2 callback_record
+TC144 native: stage3 callback_static_array
+TC144 native: abi2 callback_static_array
+TC144 native: stage3 callback_import
+TC144 native: abi2 callback_import
+TC144 native: stage3 nested_arguments
+TC144 native: abi2 nested_arguments
+TC144 native: stage3 fixed_7
+TC144 native: abi2 fixed_7
+TC144 native: stage3 fixed_8
+TC144 native: abi2 fixed_8
+TC144 native: stage3 fixed_9
+TC144 native: abi2 fixed_9
+TC144 native: stage3 fixed_16
+TC144 native: abi2 fixed_16
+TC144 native: stage3 fixed_32
+TC144 native: abi2 fixed_32
+TC144 native: stage3 mixed_spill
+TC144 native: abi2 mixed_spill
+TC144 native: stage3 indirect_spill
+TC144 native: abi2 indirect_spill
+TC144 native: stage3 variadic_scalars
+TC144 native: abi2 variadic_scalars
+TC144 native: stage3 variadic_pointer
+TC144 native: abi2 variadic_pointer
+TC144 native: stage3 variadic_copy
+TC144 native: abi2 variadic_copy
+TC144 native: stage3 variadic_promotions
+TC144 native: abi2 variadic_promotions
+TC144 native: stage3 variadic_callback
+TC144 native: abi2 variadic_callback
+TC144 native: stage3 cursor_forward
+TC144 native: abi2 cursor_forward
+TC144 native: stage3 null_callback
+TC144 native: abi2 null_callback
+TC144 native: stage3 expired_cursor
+TC144 native: abi2 expired_cursor
+TC144 native: stage3 exhausted_cursor
+TC144 native: abi2 exhausted_cursor
+TC144 native: stage3 wrong_tail_type
+TC144 native: abi2 wrong_tail_type
+TC144 native: stage3 ended_cursor
+TC144 native: abi2 ended_cursor
+TC144 native: stage3 wrong_callback_type
+TC144 native: abi2 wrong_callback_type
+TC144 native: stage3 function_to_void
+TC144 native: abi2 function_to_void
+TC144 native: stage3 raw_function_address
+TC144 native: abi2 raw_function_address
+TC144 native: stage3 function_arithmetic
+TC144 native: abi2 function_arithmetic
+TC144 native: stage3 wrong_va_start
+TC144 native: abi2 wrong_va_start
+TC144 native: stage3 nonvariadic_start
+TC144 native: abi2 nonvariadic_start
+TC144 native: stage3 unpromoted_va_arg
+TC144 native: abi2 unpromoted_va_arg
+TC144 native: stage3 cross_module_signature
+TC144 native: abi2 cross_module_signature
+ok
+test_exact_guest_probe_compiles_in_both_profiles (__main__.Calls.test_exact_guest_probe_compiles_in_both_profiles) ... ok
+test_native_output_storage_honors_two_mib_selection (__main__.Calls.test_native_output_storage_honors_two_mib_selection) ... ok
+test_selected_call_limits_reach_both_compilers (__main__.Calls.test_selected_call_limits_reach_both_compilers) ... ok
+test_static_callback_forward_definition_and_private_refusal (__main__.Calls.test_static_callback_forward_definition_and_private_refusal) ... ok
+test_static_callback_imports_in_aggregates_and_local_statics (__main__.Calls.test_static_callback_imports_in_aggregates_and_local_statics) ... ok
+test_static_callback_keeps_import_and_exact_symbol_identity (__main__.Calls.test_static_callback_keeps_import_and_exact_symbol_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.232s
+
+OK
+
+===== native-test_anka110_calls_runner =====
+test_build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK
+
+===== native-test_anka110_calls_preflight =====
+test_large_selection_cannot_overflow_address_representation (__main__.Geometry.test_large_selection_cannot_overflow_address_representation) ... ok
+test_selected_jobs_and_pool_beyond_old_eight_slot_and_sixteen_mib_limits (__main__.Geometry.test_selected_jobs_and_pool_beyond_old_eight_slot_and_sixteen_mib_limits) ... ok
+test_selected_small_pool_refuses_and_larger_identical_input_succeeds (__main__.Geometry.test_selected_small_pool_refuses_and_larger_identical_input_succeeds) ... ok
+test_static_bytes_are_added_to_every_slot_before_page_rounding (__main__.Geometry.test_static_bytes_are_added_to_every_slot_before_page_rounding) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+===== native-test_anka110_extended_calls =====
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 2.679s
+
+OK
+
+===== native-test_anka110_compact_runtime =====
+test_bootstrap_intrinsics_never_enter_protected_c (__main__.CompactRuntime.test_bootstrap_intrinsics_never_enter_protected_c) ... ok
+test_call_patches_use_all_22_bits_and_refuse_the_next_word (__main__.CompactRuntime.test_call_patches_use_all_22_bits_and_refuse_the_next_word) ... ok
+test_forward_call_to_four_mod_eight_definition (__main__.CompactRuntime.test_forward_call_to_four_mod_eight_definition) ... ok
+test_isa_ret_contract_matches_the_instruction_table (__main__.CompactRuntime.test_isa_ret_contract_matches_the_instruction_table) ... ok
+test_last_four_byte_slot_and_patch_preserve_neighbor (__main__.CompactRuntime.test_last_four_byte_slot_and_patch_preserve_neighbor) ... ok
+test_no_padding_nops_and_exact_four_byte_code_in_both_producers (__main__.CompactRuntime.test_no_padding_nops_and_exact_four_byte_code_in_both_producers) ... ok
+test_odd_module_boundaries_rebase_calls_and_protected_literals (__main__.CompactRuntime.test_odd_module_boundaries_rebase_calls_and_protected_literals) ... ok
+test_old_versions_and_eight_byte_relocations_are_refused (__main__.CompactRuntime.test_old_versions_and_eight_byte_relocations_are_refused) ... ok
+test_selected_large_profile_refuses_then_accepts_identical_bytes (__main__.CompactRuntime.test_selected_large_profile_refuses_then_accepts_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.235s
+
+OK
+
+===== native-test_anka110_compiler_output_bounds =====
+test_abi2_control_flow_exhaustion_does_not_patch_past_output (__main__.OutputBounds.test_abi2_control_flow_exhaustion_does_not_patch_past_output) ... ok
+test_abi2_producer_fits_its_construction_input_and_publication_bounds (__main__.OutputBounds.test_abi2_producer_fits_its_construction_input_and_publication_bounds) ... ok
+test_exact_self_source_honors_selected_named_local_capacity (__main__.OutputBounds.test_exact_self_source_honors_selected_named_local_capacity) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.011s
+
+OK
+
+===== native-test_anka110_subscript =====
+test_abi2_struct_field_chains (__main__.SubscriptChecks.test_abi2_struct_field_chains) ... ok
+test_address_only_and_short_circuit_still_typecheck (__main__.SubscriptChecks.test_address_only_and_short_circuit_still_typecheck) ... ok
+test_byte_probe_checks_target_width_not_pointer_local_load (__main__.SubscriptChecks.test_byte_probe_checks_target_width_not_pointer_local_load) ... ok
+test_capacity_failure_never_reports_an_image (__main__.SubscriptChecks.test_capacity_failure_never_reports_an_image) ... ok
+test_exact_laptop_fixtures_compile_in_both_compilers (__main__.SubscriptChecks.test_exact_laptop_fixtures_compile_in_both_compilers) ... ok
+test_malformed_types_non_lvalues_and_unsupported_declarations (__main__.SubscriptChecks.test_malformed_types_non_lvalues_and_unsupported_declarations) ... ok
+test_p107_all_remaining_invalid_lists_reach_compiler_rejection (__main__.SubscriptChecks.test_p107_all_remaining_invalid_lists_reach_compiler_rejection) ... ok
+test_p107_later_pointer_and_typed_io_rejections (__main__.SubscriptChecks.test_p107_later_pointer_and_typed_io_rejections) ... ok
+test_parenthesized_pointer_arithmetic_and_calls (__main__.SubscriptChecks.test_parenthesized_pointer_arithmetic_and_calls) ... ok
+test_pointer_load_store_and_scalar_width_opcodes (__main__.SubscriptChecks.test_pointer_load_store_and_scalar_width_opcodes) ... ok
+test_raw_emitted_execution_scaling_precedence_and_effects (__main__.SubscriptChecks.test_raw_emitted_execution_scaling_precedence_and_effects) ... ok
+test_reads_writes_pointer_elements_and_single_element_arrays (__main__.SubscriptChecks.test_reads_writes_pointer_elements_and_single_element_arrays) ... ok
+test_recursive_frame_and_bootstrap_profile_stay_bounded (__main__.SubscriptChecks.test_recursive_frame_and_bootstrap_profile_stay_bounded) ... ok
+test_stage3_self_source_and_bootstrap_named_locals (__main__.SubscriptChecks.test_stage3_self_source_and_bootstrap_named_locals) ... ok
+test_tc135_pointer_arrays_are_typed_aggregate_storage (__main__.SubscriptChecks.test_tc135_pointer_arrays_are_typed_aggregate_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.306s
+
+OK
+
+===== native-test_anka110_static_storage =====
+test_all_formal_source_cases_in_both_producers_and_both_module_orders (__main__.StaticStorage.test_all_formal_source_cases_in_both_producers_and_both_module_orders) ... ok
+test_callable_entry_inputs_follow_exact_preprocessing (__main__.StaticStorage.test_callable_entry_inputs_follow_exact_preprocessing) ... TC140 execution inputs match both native producers after exact preprocessing.
+ok
+test_complete_self_source_compiles_with_selected_arenas (__main__.StaticStorage.test_complete_self_source_compiles_with_selected_arenas) ... ok
+test_initializer_and_linkage_errors_publish_no_module (__main__.StaticStorage.test_initializer_and_linkage_errors_publish_no_module) ... ok
+test_parenthesized_addresses_member_arrays_and_named_nulls (__main__.StaticStorage.test_parenthesized_addresses_member_arrays_and_named_nulls) ... ok
+test_private_record_tags_do_not_create_public_identity (__main__.StaticStorage.test_private_record_tags_do_not_create_public_identity) ... ok
+test_relocations_reject_bad_bounds_cells_and_targets (__main__.StaticStorage.test_relocations_reject_bad_bounds_cells_and_targets) ... ok
+test_rust_schema_fixture_matches_current_emitter_and_guest_cases (__main__.StaticStorage.test_rust_schema_fixture_matches_current_emitter_and_guest_cases) ... ok
+test_selected_work_exhaustion_has_no_linked_output (__main__.StaticStorage.test_selected_work_exhaustion_has_no_linked_output) ... ok
+test_templates_nulls_const_and_one_past (__main__.StaticStorage.test_templates_nulls_const_and_one_past) ... ok
+test_unused_extern_and_private_names (__main__.StaticStorage.test_unused_extern_and_private_names) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.527s
+
+OK
+
+===== native-test_anka110_unions_locale_compiler =====
+test_abi2_refuses_obsolete_request_formats_before_emission (__main__.Unions.test_abi2_refuses_obsolete_request_formats_before_emission) ... ok
+test_abi2_requires_explicit_valid_structure_policy (__main__.Unions.test_abi2_requires_explicit_valid_structure_policy) ... ok
+test_array_sizeof_preserves_extent_without_evaluating_operand (__main__.Unions.test_array_sizeof_preserves_extent_without_evaluating_operand) ... ok
+test_bad_types_initializers_and_cycles_are_rejected (__main__.Unions.test_bad_types_initializers_and_cycles_are_rejected) ... ok
+test_cross_profile_struct_pointer_modules_match (__main__.Unions.test_cross_profile_struct_pointer_modules_match) ... ok
+test_descriptor_preserves_typed_leaves_and_excludes_padding (__main__.Unions.test_descriptor_preserves_typed_leaves_and_excludes_padding) ... ok
+test_exact_guest_cases_compile_and_link_in_both_profiles (__main__.Unions.test_exact_guest_cases_compile_and_link_in_both_profiles) ... ok
+test_larger_configured_layout_and_array_profile (__main__.Unions.test_larger_configured_layout_and_array_profile) ... ok
+test_object_policy_can_grow_beyond_one_mebibyte (__main__.Unions.test_object_policy_can_grow_beyond_one_mebibyte) ... ok
+test_pointer_scaling_emission_is_independent_of_structure_size (__main__.Unions.test_pointer_scaling_emission_is_independent_of_structure_size) ... ok
+test_shape_count_and_geometry_boundaries_fail_without_publication (__main__.Unions.test_shape_count_and_geometry_boundaries_fail_without_publication) ... ok
+test_tc142_anonymous_nested_union_and_wrong_tag (__main__.Unions.test_tc142_anonymous_nested_union_and_wrong_tag) ... ok
+test_tc142_bool_representation_guard_obeys_pointer_operand_encoding (__main__.Unions.test_tc142_bool_representation_guard_obeys_pointer_operand_encoding) ... ok
+test_tc142_large_array_selected_policy_and_no_expression_packing (__main__.Unions.test_tc142_large_array_selected_policy_and_no_expression_packing) ... ok
+test_tc142_layout_arithmetic_ceiling_tracks_selected_array_count (__main__.Unions.test_tc142_layout_arithmetic_ceiling_tracks_selected_array_count) ... ok
+test_tc142_union_access_initialization_copy_and_static_recipe_compile (__main__.Unions.test_tc142_union_access_initialization_copy_and_static_recipe_compile) ... ok
+test_tc142_union_layout_and_public_identity (__main__.Unions.test_tc142_union_layout_and_public_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.464s
+
+OK
+
+===== fixtures =====
+TC144 native fixtures: 52 cases; 54 modules; exact current compiler bytes
+
+===== preflight =====
+{
+  "ankacc2_stage3.c": {
+    "source_bytes": 117755,
+    "sha256": "3570c3ea0b8a4df8e0a88c37eb886393b5fc390258f8a61c4cd273b106cffded",
+    "bootstrap_code_bytes": 316664,
+    "bootstrap_functions": 232,
+    "instructions": {
+      "count": 79166,
+      "nops": 0,
+      "off22_min_words": -77663,
+      "off22_max_words": 56558,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 144381,
+    "bootstrap_output_headroom": 1780488,
+    "bootstrap_function_headroom": 24
+  },
+  "ankacc2_abi2.c": {
+    "source_bytes": 182180,
+    "sha256": "18c0e3723c2f47a9855111f42674e44488f0081f5e971f7805520a30a672d7a5"
+  },
+  "ankapp.c": {
+    "source_bytes": 59469,
+    "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+    "bootstrap_code_bytes": 107180,
+    "bootstrap_functions": 80,
+    "instructions": {
+      "count": 26795,
+      "nops": 0,
+      "off22_min_words": -26606,
+      "off22_max_words": 20349,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 202667,
+    "bootstrap_output_headroom": 1989972,
+    "bootstrap_function_headroom": 176
+  },
+  "ankald.c": {
+    "source_bytes": 35199,
+    "sha256": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414",
+    "bootstrap_code_bytes": 95904,
+    "bootstrap_functions": 82,
+    "instructions": {
+      "count": 23976,
+      "nops": 0,
+      "off22_min_words": -22771,
+      "off22_max_words": 18316,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 226937,
+    "bootstrap_output_headroom": 2001248,
+    "bootstrap_function_headroom": 174
+  },
+  "stage3_linked_native": {
+    "aom_bytes": 737248,
+    "code_bytes": 470344,
+    "image_bytes": 470344,
+    "entry": 261376,
+    "image_sha256": "6a5644f8b1df3c409433ced28e890090f2146fbed3edded0d586c6508d0d8f70"
+  },
+  "abi2_protected": {
+    "aom_bytes": 3604192,
+    "code_bytes": 742828,
+    "image_bytes": 3325432,
+    "entry": 0,
+    "functions": 239,
+    "maximum_function_locals": 1382,
+    "lit_start": 742832,
+    "alignment_gap": 4,
+    "instructions": {
+      "count": 185707,
+      "nops": 0,
+      "off22_min_words": -179861,
+      "off22_max_words": 148245,
+      "maximum_pframe_ordinal": 238
+    },
+    "aom_sha256": "ad78a14a52a7d519ce2663d4792f9eea9da8ecebc7828fa7b8348e1221ea5458",
+    "image_sha256": "d7b5ffc9f9b15638b7c31c4cbdcc5b857303b97f0fda8eb4a97f3e61b563245a",
+    "source_headroom": 79956,
+    "output_headroom": 4784416,
+    "scratch_bytes": 2589768,
+    "peak_output_and_scratch_bytes": 6193960,
+    "simultaneous_output_headroom": 2194648,
+    "bootstrap_table_bytes_required": 307200,
+    "bootstrap_table_headroom": 741376,
+    "function_headroom": 17,
+    "single_frame_live_local_headroom": 15002,
+    "compiler_admission_end": 5488640,
+    "service_input_pool_start": 5488640,
+    "service_tools_backing_estimate": 716800,
+    "service_provenance_end": 16777216,
+    "service_provenance_headroom": 10571776,
+    "service_ram_bytes": 67108864,
+    "service_slots": 2,
+    "per_slot_stack_bytes": 1048576,
+    "producer_static_bytes": 0,
+    "compiler_transport": {
+      "placed_bytes": 9383936,
+      "placement_headroom": 49336320,
+      "kernel_physical_end": 59838464,
+      "ram_headroom": 7270400,
+      "source_backing_bytes": 184320,
+      "source_base": 8462336,
+      "tables_base": 8646656,
+      "compiler_base": 8953856,
+      "launcher_base": 9424896,
+      "child_stack_base": 9433088,
+      "virtual_end": 10485760,
+      "virtual_headroom": 56623104,
+      "call_displacement_words": -52416
+    },
+    "compiler_at_selected_artifact_ceilings": {
+      "placed_bytes": 11829248,
+      "placement_headroom": 46891008,
+      "kernel_physical_end": 59838464,
+      "ram_headroom": 7270400,
+      "source_backing_bytes": 262144,
+      "source_base": 8462336,
+      "tables_base": 8724480,
+      "compiler_base": 9773056,
+      "launcher_base": 11870208,
+      "child_stack_base": 11878400,
+      "virtual_end": 12931072,
+      "virtual_headroom": 54177792,
+      "call_displacement_words": -524288
+    },
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 10812576,
+      "placed_bytes": 14520320,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 14520320,
+      "virtual_end": 14671872,
+      "placement_headroom": 44199936,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  }
+}
+TC144 native preflight: /workspace/scratch/853e8b799f66/anka-tc144-main/target/calls-acceptance/preflight.json
+
+===== gate registration tests =====
+test_bootstrap_table_selector_is_exact_and_registered_once (__main__.GateChecks.test_bootstrap_table_selector_is_exact_and_registered_once) ... ok
+test_bootstrap_table_unknown_is_not_accepted (__main__.GateChecks.test_bootstrap_table_unknown_is_not_accepted) ... ok
+test_calls_empty_duplicate_and_invalid_timeout_are_refused (__main__.GateChecks.test_calls_empty_duplicate_and_invalid_timeout_are_refused) ... ok
+test_calls_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_calls_selector_is_exact_exclusive_and_registered_once) ... ok
+test_checked_addressing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_checked_addressing_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_checked_addressing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_checked_addressing_selector_is_exact_exclusive_and_registered_once) ... ok
+test_checked_addressing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_checked_addressing_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_comment_selector_and_default_sweep_include_exact_pair (__main__.GateChecks.test_comment_selector_and_default_sweep_include_exact_pair) ... ok
+test_comment_selector_rejects_incomplete_or_unknown_proof (__main__.GateChecks.test_comment_selector_rejects_incomplete_or_unknown_proof) ... ok
+test_compact_empty_duplicate_and_invalid_timeout_are_refused (__main__.GateChecks.test_compact_empty_duplicate_and_invalid_timeout_are_refused) ... ok
+test_compact_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_compact_selector_is_exact_exclusive_and_registered_once) ... ok
+test_comparisons_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_comparisons_selector_is_exact_exclusive_and_registered) ... ok
+test_comparisons_unknown_cannot_pass (__main__.GateChecks.test_comparisons_unknown_cannot_pass) ... ok
+test_compiler_trace_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_compiler_trace_selector_is_exact_exclusive_and_registered) ... ok
+test_compiler_trace_unknown_cannot_pass (__main__.GateChecks.test_compiler_trace_unknown_cannot_pass) ... ok
+test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_control_flow_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_control_flow_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_control_flow_selector_is_exact_exclusive_and_registered_once) ... ok
+test_control_flow_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_control_flow_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_cpu_division_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_cpu_division_refuses_incomplete_or_uncertain_evidence) ... ok
+test_cpu_division_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_cpu_division_selector_is_exact_exclusive_and_registered) ... ok
+test_default_sweep_includes_new_pairs_once (__main__.GateChecks.test_default_sweep_includes_new_pairs_once) ... ok
+test_directories_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_directories_selector_is_exact_exclusive_and_registered) ... ok
+test_directories_unknown_cannot_pass (__main__.GateChecks.test_directories_unknown_cannot_pass) ... ok
+test_division_remainder_refuses_incomplete_or_uncertain_evidence (__main__.GateChecks.test_division_remainder_refuses_incomplete_or_uncertain_evidence) ... ok
+test_division_remainder_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_division_remainder_selector_is_exact_exclusive_and_registered) ... ok
+test_duplicate_or_empty_witness_set_rejected_before_solver (__main__.GateChecks.test_duplicate_or_empty_witness_set_rejected_before_solver) ... ok
+test_each_calls_pair_requires_complete_explicit_evidence (__main__.GateChecks.test_each_calls_pair_requires_complete_explicit_evidence) ... ok
+test_each_checked_addressing_pair_fails_closed (__main__.GateChecks.test_each_checked_addressing_pair_fails_closed) ... ok
+test_each_compact_pair_requires_complete_explicit_evidence (__main__.GateChecks.test_each_compact_pair_requires_complete_explicit_evidence) ... ok
+test_each_control_flow_pair_fails_closed (__main__.GateChecks.test_each_control_flow_pair_fails_closed) ... ok
+test_each_nano_adapters_pair_fails_closed (__main__.GateChecks.test_each_nano_adapters_pair_fails_closed) ... ok
+test_each_preprocessing_pair_fails_closed (__main__.GateChecks.test_each_preprocessing_pair_fails_closed) ... ok
+test_each_producer_reuse_pair_fails_closed (__main__.GateChecks.test_each_producer_reuse_pair_fails_closed) ... ok
+test_each_static_storage_pair_fails_closed (__main__.GateChecks.test_each_static_storage_pair_fails_closed) ... ok
+test_each_string_semantic_pair_fails_closed (__main__.GateChecks.test_each_string_semantic_pair_fails_closed) ... ok
+test_each_structure_pair_fails_closed (__main__.GateChecks.test_each_structure_pair_fails_closed) ... ok
+test_each_target_headers_pair_fails_closed (__main__.GateChecks.test_each_target_headers_pair_fails_closed) ... ok
+test_each_types_pair_fails_closed (__main__.GateChecks.test_each_types_pair_fails_closed) ... ok
+test_each_unions_locale_pair_fails_closed (__main__.GateChecks.test_each_unions_locale_pair_fails_closed) ... ok
+test_file_snapshots_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_snapshots_selector_is_exact_exclusive_and_registered) ... ok
+test_file_snapshots_unknown_cannot_pass (__main__.GateChecks.test_file_snapshots_unknown_cannot_pass) ... ok
+test_file_tools_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_file_tools_selector_is_exact_exclusive_and_registered) ... ok
+test_file_tools_unknown_cannot_pass (__main__.GateChecks.test_file_tools_unknown_cannot_pass) ... ok
+test_generic_failure_is_not_a_hostile_disproof (__main__.GateChecks.test_generic_failure_is_not_a_hostile_disproof) ... ok
+test_guest_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_guest_files_selector_is_exact_exclusive_and_registered) ... ok
+test_guest_files_unknown_cannot_pass (__main__.GateChecks.test_guest_files_unknown_cannot_pass) ... ok
+test_import_error_cannot_hide_behind_success_summary (__main__.GateChecks.test_import_error_cannot_hide_behind_success_summary) ... ok
+test_main_entry_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_main_entry_selector_is_exact_exclusive_and_registered) ... ok
+test_main_entry_unknown_cannot_pass (__main__.GateChecks.test_main_entry_unknown_cannot_pass) ... ok
+test_missing_disproof_is_rejected (__main__.GateChecks.test_missing_disproof_is_rejected) ... ok
+test_missing_solver_fails_closed (__main__.GateChecks.test_missing_solver_fails_closed) ... ok
+test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_nano_adapters_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_nano_adapters_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_nano_adapters_selector_is_exact_exclusive_and_registered_once) ... ok
+test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_nano_adapters_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_ordinary_files_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_ordinary_files_selector_is_exact_exclusive_and_registered) ... ok
+test_ordinary_files_unknown_cannot_pass (__main__.GateChecks.test_ordinary_files_unknown_cannot_pass) ... ok
+test_positive_exit_zero_requires_all_examples (__main__.GateChecks.test_positive_exit_zero_requires_all_examples) ... ok
+test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_preprocessing_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_preprocessing_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_preprocessing_selector_is_exact_exclusive_and_registered_once) ... ok
+test_preprocessing_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_preprocessing_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_producer_reuse_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_producer_reuse_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_producer_reuse_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_producer_reuse_selector_is_exact_exclusive_and_registered_once) ... ok
+test_producer_reuse_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_producer_reuse_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_selector_is_exclusive (__main__.GateChecks.test_selector_is_exclusive) ... ok
+test_selects_exactly_three_positive_hostile_pairs (__main__.GateChecks.test_selects_exactly_three_positive_hostile_pairs) ... ok
+test_short_circuit_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_short_circuit_selector_is_exact_exclusive_and_registered) ... ok
+test_short_circuit_unknown_cannot_pass (__main__.GateChecks.test_short_circuit_unknown_cannot_pass) ... ok
+test_static_storage_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_static_storage_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_static_storage_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_static_storage_selector_is_exact_exclusive_and_registered_once) ... ok
+test_static_storage_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_static_storage_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_storage_profiles_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_storage_profiles_selector_is_exact_exclusive_and_registered) ... ok
+test_storage_profiles_unknown_cannot_pass (__main__.GateChecks.test_storage_profiles_unknown_cannot_pass) ... ok
+test_string_foundations_refuse_incomplete_or_uncertain_evidence (__main__.GateChecks.test_string_foundations_refuse_incomplete_or_uncertain_evidence) ... ok
+test_string_foundations_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_string_foundations_selector_is_exact_exclusive_and_registered) ... ok
+test_string_semantics_and_combined_selectors_are_exact (__main__.GateChecks.test_string_semantics_and_combined_selectors_are_exact) ... ok
+test_string_semantics_default_registration_is_once (__main__.GateChecks.test_string_semantics_default_registration_is_once) ... ok
+test_structure_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_structure_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_structures_integration_selector_is_exact_and_exclusive (__main__.GateChecks.test_structures_integration_selector_is_exact_and_exclusive) ... ok
+test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_structures_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_structures_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_structures_selector_is_exact_exclusive_and_registered_once) ... ok
+test_subscript_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_subscript_selector_is_exact_exclusive_and_registered) ... ok
+test_subscript_unknown_cannot_pass (__main__.GateChecks.test_subscript_unknown_cannot_pass) ... ok
+test_target_headers_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_target_headers_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_target_headers_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_target_headers_selector_is_exact_exclusive_and_registered_once) ... ok
+test_target_headers_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_target_headers_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_timeout_fails_closed (__main__.GateChecks.test_timeout_fails_closed) ... ok
+test_types_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_types_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_types_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_types_selector_is_exact_exclusive_and_registered_once) ... ok
+test_types_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_types_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_unary_minus_selector_is_exact_exclusive_and_registered (__main__.GateChecks.test_unary_minus_selector_is_exact_exclusive_and_registered) ... ok
+test_unary_minus_unknown_cannot_pass (__main__.GateChecks.test_unary_minus_unknown_cannot_pass) ... ok
+test_unions_locale_reject_empty_duplicate_witnesses_and_invalid_timeout (__main__.GateChecks.test_unions_locale_reject_empty_duplicate_witnesses_and_invalid_timeout) ... ok
+test_unions_locale_selector_is_exact_exclusive_and_registered_once (__main__.GateChecks.test_unions_locale_selector_is_exact_exclusive_and_registered_once) ... ok
+test_unions_locale_witness_pairs_are_nonempty_unique_and_matched (__main__.GateChecks.test_unions_locale_witness_pairs_are_nonempty_unique_and_matched) ... ok
+test_unknown_is_not_a_hostile_disproof (__main__.GateChecks.test_unknown_is_not_a_hostile_disproof) ... ok
+
+----------------------------------------------------------------------
+Ran 95 tests in 4.762s
+
+OK

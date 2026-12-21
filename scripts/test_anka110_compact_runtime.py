@@ -17,7 +17,7 @@ class CompactRuntime(unittest.TestCase):
         source='int other(){return 1;}int main(){return other()+41;}'
         for profile in ('stage3','abi2'):
             data=self.module(source,profile);code,meta=sections(data)
-            self.assertEqual(word(data,8),5);self.assertEqual(word(data,48),4)
+            self.assertEqual(word(data,8),6);self.assertEqual(word(data,48),4)
             self.assertTrue(code);self.assertEqual(len(code)%4,0)
             self.assertNotIn(63,[w[0]>>26 for w in struct.iter_unpack('<I',code)])
             self.assertEqual(word(data,56),(112+len(code)+7)&~7)
@@ -68,6 +68,7 @@ class CompactRuntime(unittest.TestCase):
                 c.reset();site=112 if delta>=0 else 112-4*delta;target=site+4*delta
                 end=(site+4+7)&~7
                 for at in (49224,68456,68472):lib.tc_put(at,end)
+                lib.ankastore32(73728+site,50<<26)
                 result=function(None,site,target) if abi else function(site,target)
                 good=-(1<<21)<=delta<(1<<21)
                 self.assertEqual(result,1 if good else 0,(abi,delta))

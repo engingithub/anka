@@ -49,6 +49,44 @@ class GateChecks(unittest.TestCase):
             result = gate.main()
         return result, calls
 
+    def test_calls_selector_is_exact_exclusive_and_registered_once(self):
+        result, calls = self.run_gate(arguments=['--only-calls'])
+        expected = [n + suffix + '.kleis' for n in gate.CALL_PAIRS
+                    for suffix in ('', '_false_witnesses')]
+        self.assertEqual(result, 0)
+        self.assertEqual(calls, expected)
+        result, calls = self.run_gate(arguments=[], stub_source='example "stub" { assert(true) }')
+        self.assertEqual(result, 0)
+        for name in expected: self.assertEqual(calls.count(name), 1)
+        with self.assertRaises(SystemExit):
+            self.run_gate(arguments=['--only-calls', '--only-unions-locale'])
+
+    def test_each_calls_pair_requires_complete_explicit_evidence(self):
+        for stem in gate.CALL_PAIRS:
+            for bad in ('positive', 'missing', 'unknown', 'import', 'parse', 'timeout'):
+                with self.subTest(stem=stem, bad=bad):
+                    def reply(argv, count, hostile):
+                        target = Path(argv[-1]).name.startswith(stem + '.') or Path(argv[-1]).stem == stem + '_false_witnesses'
+                        if target and bad == 'timeout': raise subprocess.TimeoutExpired(argv, 1)
+                        if target and bad in ('import', 'parse'):
+                            return subprocess.CompletedProcess(argv, 0, f'✅ {count} examples passed', bad + ' error')
+                        if not hostile:
+                            n = count - 1 if target and bad == 'positive' else count
+                            return subprocess.CompletedProcess(argv, 0, f'✅ {n} examples passed', '')
+                        n = count - 1 if target and bad == 'missing' else count
+                        out = 'Assertion unknown' if target and bad == 'unknown' else 'Assertion disproved by Z3.\n' * n
+                        return subprocess.CompletedProcess(argv, 1, out + f'\n0/{count} examples passed ({count} failed)', '')
+                    self.assertEqual(self.run_gate(reply, arguments=['--only-calls'])[0], 1)
+
+    def test_calls_empty_duplicate_and_invalid_timeout_are_refused(self):
+        for source in ('', 'example "same" {}\nexample "same" {}'):
+            result, calls = self.run_gate(arguments=['--only-calls'], stub_source=source)
+            self.assertEqual(result, 1)
+            self.assertEqual(calls, [])
+        for timeout in ('0', '-1', 'bad'):
+            with self.assertRaises(SystemExit):
+                self.run_gate(arguments=['--only-calls', '--timeout', timeout])
+
     def test_compact_selector_is_exact_exclusive_and_registered_once(self):
         result, calls = self.run_gate(arguments=['--only-compact-emission'])
         expected = [n + suffix + '.kleis' for n in gate.COMPACT_EMISSION_PAIRS

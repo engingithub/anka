@@ -79,7 +79,7 @@ fn probe_geometry(odd: bool) -> (AnkaldLinkedImage, u64) {
     let len = code.len() as u64;
     let lit_start = (len + 7) & !7;
     code.resize(lit_start as usize, 0);
-    let mut words = vec![1345400887, 6, len, 2];
+    let mut words = vec![1345400887, 7, len, 2];
     // Native metadata inspection reports 174 entry locals; the larger 588-local
     // nested frame also exercises live parent storage and saved pointer pairs.
     for (entry, end, size, count) in [(0, child as u64*4, 2144, 174),
@@ -103,7 +103,8 @@ fn tc143_producer_fixture_loads_complete_sealed_image_before_dispatch() {
         // fixture. Admission must bind the actual complete immutable image.
         assert!(image.bytes.len() > 4096);
         let (k, key) = machine(&image);
-        assert_eq!(k.fabric.read_physical(0x10000, image.bytes.len() as u64), image.bytes);
+        let base = crate::anka64::dev_compiler::memory::CompilerMemory::selected(true).unwrap().placement_base;
+        assert_eq!(k.fabric.read_physical(base, image.bytes.len() as u64), image.bytes);
         assert!(k.processes[key.slot].core.trap_vector >= image.bytes.len() as u64);
         assert_eq!(k.processes[key.slot].core.pc, 0);
         assert_eq!(k.processes[key.slot].state, ProcessState::Running);
@@ -118,14 +119,20 @@ fn p108_producer_entry_old_fixture_exhausts_before_any_frame_write() {
     assert!(k.fabric.scoped_pointers.preflight_frame(59).is_ok());
     assert_eq!(k.fabric.scoped_pointers.preflight_frame(60), Err(PointerError::Exhausted));
     let dirty = vec![0xa7; 2144];
-    k.fabric.write_physical(0x300000-2144, &dirty);
+    let memory = crate::anka64::dev_compiler::memory::CompilerMemory::selected(true).unwrap();
+    let heap = k.fabric.scoped_pointers.heap_physical_pool().unwrap();
+    let layout = geometry::layout(image.bytes.len() as u64,
+        k.fabric.structure_limits.compiler_stack_bytes as u64, memory.placement_base,
+        memory.virtual_bytes, k.fabric.mem_size() as u64, heap.base).unwrap();
+    let dirty_at = layout.stack_physical + layout.stack_bytes - 2144;
+    k.fabric.write_physical(dirty_at, &dirty);
     let registry = format!("{:?}", k.fabric.scoped_pointers);
     let registers = k.processes[key.slot].core.r;
     assert!(matches!(k.processes[key.slot].core.step(&mut k.fabric),
         StepResult::Fault(f) if f.pc == Some(0) && f.reason == FaultReason::ControlFlowViolation));
     assert_eq!(k.processes[key.slot].core.r, registers);
     assert_eq!(format!("{:?}", k.fabric.scoped_pointers), registry);
-    assert_eq!(k.fabric.read_physical(0x300000-2144, 2144), dirty);
+    assert_eq!(k.fabric.read_physical(dirty_at, 2144), dirty);
 }
 
 #[test]

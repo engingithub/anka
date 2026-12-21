@@ -1,0 +1,94 @@
+TC144 build: cargo test --release --lib --no-run
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/calls-acceptance/build.log
+[host watchdog] command=cargo test --release --lib --no-run
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+   Compiling anka v0.1.0 (/Users/enginatik/git/cee/anka)
+error[E0583]: file not found for module `calls`
+    --> src/anka64/core.rs:1582:1
+     |
+1582 | mod calls;
+     | ^^^^^^^^^^
+     |
+     = help: to create the module `calls`, create file "src/anka64/core/tests/calls.rs" or "src/anka64/core/tests/calls/mod.rs"
+     = note: if there is a `mod calls` elsewhere in the crate already, import it with `use crate::...` instead
+
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+For more information about this error, try `rustc --explain E0583`.
+warning: `anka` (lib test) generated 4 warnings
+error: could not compile `anka` (lib test) due to 1 previous error; 4 warnings emitted
+[host watchdog] exit=101 elapsed=6.599s log=/Users/enginatik/git/cee/anka/target/calls-acceptance/build.log
+[host watchdog] log=/Users/enginatik/git/cee/anka/target/calls-acceptance/build.log
+[host watchdog] command=cargo test --release --lib --no-run
+[host watchdog] silence=60.0s after test start; startup=900.0s; debug=1 interval=5s phase-timeout=300s kill-grace=2.0s reap=2.0s
+   Compiling anka v0.1.0 (/Users/enginatik/git/cee/anka)
+error[E0583]: file not found for module `calls`
+    --> src/anka64/core.rs:1582:1
+     |
+1582 | mod calls;
+     | ^^^^^^^^^^
+     |
+     = help: to create the module `calls`, create file "src/anka64/core/tests/calls.rs" or "src/anka64/core/tests/calls/mod.rs"
+     = note: if there is a `mod calls` elsewhere in the crate already, import it with `use crate::...` instead
+
+warning: unused import: `ValidatedPointerProgram`
+ --> src/anka64/os/compiler_retry/capture.rs:7:61
+  |
+7 | use crate::anka64::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+  |                                                             ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidatedPointerProgram`
+  --> src/anka64/compiler_adapter.rs:14:53
+   |
+14 | use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
+   |                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Evidence`, `self as launch`, and `self as rr`
+ --> src/anka64/hosted_boot.rs:4:148
+  |
+4 | ...oot::{Id,Context,Access,Request,State,Enrollment},artifact::{self as store,Manifest,Caller,Evidence,Scope},Verdict,DurableRecord},
+  |                                                                                               ^^^^^^^^
+5 | ...estart::{self as rr,Authority,RestartGuest,RestartEvidence,BootIdentity,BootAuthorization},stored_launch::{self as launch,LaunchSc...
+  |             ^^^^^^^^^^                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+ --> src/anka64/static_storage/tests.rs:1:5
+  |
+1 | use super::*;
+  |     ^^^^^^^^
+
+For more information about this error, try `rustc --explain E0583`.
+warning: `anka` (lib test) generated 4 warnings
+error: could not compile `anka` (lib test) due to 1 previous error; 4 warnings emitted
+[host watchdog] exit=101 elapsed=6.599s log=/Users/enginatik/git/cee/anka/target/calls-acceptance/build.log
+
+TC144 failed build; stopped before later stages: /Users/enginatik/git/cee/anka/target/calls-acceptance/build.log
+Kleis:anka enginatik$

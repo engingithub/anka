@@ -1,0 +1,79 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Formal call contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_calls_publication_core.kleis"
+
+example "CA144-publication-exact-snapshot" {
+    assert(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "CA144-publication-tail-metadata-changed" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(8)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-length" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(25),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-epoch" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(3),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-old-format" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(143),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-policy" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_no(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-validation" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_no(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-authority" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_no(),ca_yes())))
+}
+
+example "CA144-publication-quota" {
+    assert(¬(ca_publish(CEFixture(ca_u(7),ca_u(23),ca_u(9)),CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(24),ca_u(2),ca_u(2),ca_u(144),ca_u(144),ca_yes(),ca_yes(),ca_yes(),ca_no())))
+}
+
+example "CA144-publication-exact-fixed-point" {
+    assert(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes()))
+}
+
+example "CA144-publication-failed-first" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_no(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-failed-second" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_no(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-changed-lineage" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_no(),ca_yes())))
+}
+
+example "CA144-publication-changed-abi" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_no())))
+}
+
+example "CA144-publication-changed-byte" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(8)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-changed-entry" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(0),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-changed-source" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(5)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-changed-policy" {
+    assert(¬(ca_exact_fixed_point(CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEArtifact(CEFixture(ca_u(7),ca_u(23),ca_u(9)),ca_u(24),ca_u(12),ca_u(16),ca_u(4),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(2),ca_u(143)),CEInputs(CEFixture(ca_u(3),ca_u(15),ca_u(6)),ca_u(16),cf_id(1),cf_id(3),ca_u(143)),ca_yes(),ca_yes(),ca_yes(),ca_yes())))
+}
+
+example "CA144-publication-exact-byte-reflexivity" {
+    assert(∀ b : CEBytes . ∀ n : BitVec64 . ce_bytes_equal(b,b,n))
+}

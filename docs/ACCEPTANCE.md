@@ -1,6 +1,15 @@
 # Acceptance records
 
-**TC143 functional acceptance complete, 2026-12-18; merge not yet recorded.**
+**TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
+extended fixed arguments and typed variadics pass the exact compiler fixed point,
+Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
+guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
+zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
+frame-loader checks passed. The [acceptance record](CALLS_ACCEPTANCE.md) keeps
+these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+Nano remains the immediate milestone.
+
+**TC143 functional acceptance complete, 2026-12-18; subsequently merged to main (developer confirmed).**
 [Compact emission](COMPACT_EMISSION_RUNTIME.md) uses four-byte instructions
 through active CC_B, Stage-3, ABI-2, AOM v4, manifest v6 and the guest linker.
 The [laptop acceptance record](COMPACT_EMISSION_ACCEPTANCE.md) combines the

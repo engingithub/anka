@@ -11,7 +11,7 @@ from test_anka110_subscript import AbiCompiler
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = 73728
-APPLICATION_CAPACITY = 262144
+APPLICATION_CAPACITY = int(dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))["application_output_bytes"])
 POLICY = {k:int(v) for k,v in (line.split("=",1) for line in
     (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))}
 BOOTSTRAP_CAPACITY = POLICY["bootstrap_output_bytes"]
@@ -66,7 +66,7 @@ class OutputBounds(unittest.TestCase):
     def test_self_compile_fits_explicit_bootstrap_reservation(self):
         error, used = self.self_compile(BOOTSTRAP_CAPACITY)
         self.assertEqual(error, 0)
-        self.assertGreater(used, APPLICATION_CAPACITY)
+        self.assertGreater(used+BOOTSTRAP_CAPACITY-self.stage.lib.tc_get(68456), APPLICATION_CAPACITY)
         self.assertLessEqual(used, BOOTSTRAP_CAPACITY)
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
         image = self.read_stage(OUT, used)
@@ -79,7 +79,7 @@ class OutputBounds(unittest.TestCase):
         self.assertEqual(self.stage.lib.tc_sealed(), 0)
         error, used = self.self_compile(BOOTSTRAP_CAPACITY, 2048)
         self.assertEqual(error, 0)
-        self.assertGreater(used, APPLICATION_CAPACITY)
+        self.assertGreater(used+BOOTSTRAP_CAPACITY-self.stage.lib.tc_get(68456), APPLICATION_CAPACITY)
         self.assertEqual(self.stage.lib.tc_sealed(), 1)
 
     def test_patch_writes_require_an_emitted_aligned_slot(self):

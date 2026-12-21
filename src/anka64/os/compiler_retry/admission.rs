@@ -31,7 +31,7 @@ impl Kernel {
         ->Result<LinkedArtifactKey,CompilerAdmissionError> {
         authority.ok_or(CompilerAdmissionError::Authority)?;
         if self.compiler_admission.is_some() {return Err(CompilerAdmissionError::Configured);}
-        if slots==0 || slots>8 || base%4096!=0 || image.entry!=0
+        if slots==0 || slots>self.fabric.compiler_run_config.service_jobs || base%4096!=0 || image.entry!=0
             || image.code_size==0 || image.code_size.checked_add(7).map(|n|n & !7)!=Some(image.lit_start)
             || image.bytes.len()>self.fabric.compiler_run_config.producer_output_bytes || image.lit_start>=image.bytes.len() as u64
             || self.fabric.timer.is_some() || !self.device_registry.devices.is_empty()
@@ -46,13 +46,19 @@ impl Kernel {
             &image.bytes[image.lit_start as usize..],self.fabric.structure_limits).map_err(|_|CompilerAdmissionError::Geometry)?;
         let stack_size=(self.fabric.structure_limits.compiler_stack_bytes as u64).checked_add(static_bytes)
             .and_then(|n|n.checked_add(4095)).map(|n|n&!4095).ok_or(CompilerAdmissionError::Geometry)?;
-        let code_size=(image.bytes.len() as u64+16+4095)&!4095;
-        let end=base.checked_add(code_size).and_then(|b|b.checked_add(stack_size*slots as u64))
+        let code_size=(image.bytes.len() as u64).checked_add(16+4095)
+            .map(|n|n&!4095).ok_or(CompilerAdmissionError::Geometry)?;
+        let stack_total=stack_size.checked_mul(slots as u64).ok_or(CompilerAdmissionError::Geometry)?;
+        let end=base.checked_add(code_size).and_then(|b|b.checked_add(stack_total))
             .filter(|&n|n<=self.fabric.mem_size() as u64).ok_or(CompilerAdmissionError::Geometry)?;
         // Payload plus conservative bounded parser/program/core metadata. This
         // is service quota, not an allocator RSS measurement. Retained arena
         // capacity remains charged even when all process slots are idle.
-        let arena_charge=(end-base)+(slots as u64+1)*(8*image.bytes.len() as u64+0x200000);
+        let metadata_per_slot=(image.bytes.len() as u64).checked_mul(8)
+            .and_then(|n|n.checked_add(0x200000)).ok_or(CompilerAdmissionError::Storage)?;
+        let object_count=slots.checked_add(1).ok_or(CompilerAdmissionError::Storage)?;
+        let arena_charge=metadata_per_slot.checked_mul(object_count as u64)
+            .and_then(|n|n.checked_add(end-base)).ok_or(CompilerAdmissionError::Storage)?;
         let charge=trace.storage_charge().and_then(|n|arena_charge.checked_add(n))
             .ok_or(CompilerAdmissionError::Storage)?;
         let (owner,account)=self.compiler_candidate_account()?;
@@ -60,6 +66,7 @@ impl Kernel {
             self.fabric.scoped_pointers.revision())?;
         let mut objects=Vec::new();
         let build=(|| {
+            objects.try_reserve_exact(object_count).map_err(|_|CompilerAdmissionError::Storage)?;
             let program=ValidatedPointerProgram::from_image(&image.bytes[..image.code_size as usize],
                 &image.bytes[image.lit_start as usize..]).map_err(|_|CompilerAdmissionError::Geometry)?
                 .ok_or(CompilerAdmissionError::Geometry)?;
@@ -140,6 +147,7 @@ impl Kernel {
             self.fabric.grant(domain,code.object,0,size,Permissions::RX).ok_or(CompilerAdmissionError::Storage)?;
             self.fabric.grant(domain,stack,0,self.compiler_admission.as_ref().unwrap().stack_size,Permissions::RW).ok_or(CompilerAdmissionError::Storage)?;
             let mut core=Anka64Core::new(agent,domain);
+            core.bind_heap_process(self.next_process_key());
             core.address_map.add(0,size,code.object);core.trap_vector=size-16;
             core.address_map.add(STACK_VA,self.compiler_admission.as_ref().unwrap().stack_size,stack);
             let program=self.compiler_admission.as_ref().unwrap().program.clone();

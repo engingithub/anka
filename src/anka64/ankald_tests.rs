@@ -2,7 +2,7 @@
 
 use std::sync::OnceLock;
 
-use super::aom::{AomModule, AOM_MAX_PARAMETERS, AOM_RELOC_CALL_PC22, AOM_SYMBOL_SIZE, AOM_VERSION};
+use super::aom::{AomModule, AOM_INLINE_PARAMETERS, AOM_RELOC_CALL_PC22, AOM_SYMBOL_SIZE, AOM_VERSION};
 use super::ankald::{
     link_and_publish_with_ankald, publish_linked_image, run_ankald,
     AnkaldError, AnkaldLinkPublishError,
@@ -117,7 +117,7 @@ pub(crate) fn protected_test_aom(code: &[u8], metadata: &[u8],
         for word in [binding, 1, if binding == 1 { 1 } else { 0 }, value, 0, 1, params.len() as u64] {
             bytes.extend_from_slice(&word.to_le_bytes());
         }
-        for i in 0..AOM_MAX_PARAMETERS { bytes.extend_from_slice(&params.get(i).copied().unwrap_or(0).to_le_bytes()); }
+        for i in 0..AOM_INLINE_PARAMETERS { bytes.extend_from_slice(&params.get(i).copied().unwrap_or(0).to_le_bytes()); }
     }
     for &(offset, symbol) in relocations {
         for word in [1, offset, 4, 1, symbol, 0] { bytes.extend_from_slice(&word.to_le_bytes()); }
@@ -133,7 +133,7 @@ pub(crate) fn protected_test_modules() -> Vec<super::pointer_frames::ValidatedPo
     caller.call(6); caller.nop(); caller.punframe(); caller.nop(); caller.ret(); caller.nop();
     caller.pframe(0); caller.nop(); caller.plocal(8, 0); caller.nop();
     caller.punframe(); caller.nop(); caller.ret(); caller.nop();
-    let metadata: Vec<u8> = [1345400887u64,6, 72, 2,
+    let metadata: Vec<u8> = [1345400887u64,7, 72, 2,
         40, 72, 16, 1, 0, 16, 16, 3, 0, 40, 16, 1, 0, 4, 1, 1,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let caller = protected_test_aom(&caller.to_bytes(), &metadata,
@@ -141,7 +141,7 @@ pub(crate) fn protected_test_modules() -> Vec<super::pointer_frames::ValidatedPo
     let mut callee = Asm64::new();
     callee.pframe(0); callee.nop(); callee.call(0); callee.nop(); callee.plocal(8, 0); callee.nop();
     callee.punframe(); callee.nop(); callee.ret(); callee.nop();
-    let metadata: Vec<u8> = [1345400887u64,6, 40, 1, 0, 40, 16, 1, 0, 16, 16, 3,0,0,0]
+    let metadata: Vec<u8> = [1345400887u64,7, 40, 1, 0, 40, 16, 1, 0, 16, 16, 3,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let callee = protected_test_aom(&callee.to_bytes(), &metadata,
         &[("touch", 1, 0, &[1002, 1]), ("tail", 2, 0, &[1])], &[(8, 1)]);
@@ -158,7 +158,7 @@ fn p108_protected_link_merges_frames_and_resolves_both_call_directions() {
     use super::pointer_frames::ValidatedPointerProgram;
     let inputs = protected_test_modules();
     let image = run_protected_ankald(&ankald_image().bytes, &inputs).unwrap();
-    assert_eq!((image.code_size, image.lit_start, image.entry, image.bytes.len()), (112, 112, 0, 360));
+    assert_eq!((image.code_size, image.lit_start, image.entry, image.bytes.len()), (112, 112, 0, 392));
     let program = ValidatedPointerProgram::from_image(&image.bytes[..112], &image.bytes[112..]).unwrap().unwrap();
     assert_eq!(program.frames.iter().map(|f| f.entry).collect::<Vec<_>>(), [40, 0, 72]);
     assert_eq!(program.frames[2].locals, inputs[1].frames()[0].locals);
@@ -278,7 +278,7 @@ fn p108_protected_link_limits_combined_image_before_execution() {
     code[size-16..size-12].copy_from_slice(&(46u32 << 26).to_le_bytes());
     let mut ending = super::isa::Asm64::new(); ending.ret();
     code[size-8..size-4].copy_from_slice(&ending.to_bytes());
-    let metadata: Vec<u8> = [1345400887u64,6, size as u64, 1, 0, size as u64, 16, 0,0,0,0]
+    let metadata: Vec<u8> = [1345400887u64,7, size as u64, 1, 0, size as u64, 16, 0,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     let bytes = protected_test_aom(&code, &metadata, &[("main", 1, 0, &[])], &[]);
     let module = ValidatedPointerModule::from_aom(&bytes).unwrap();
@@ -300,7 +300,7 @@ fn tc140_protected_link_frame_count_is_bounded_by_image_geometry() {
         asm.pframe(index as u32); asm.nop(); asm.punframe(); asm.nop(); asm.ret(); asm.nop();
     }
     let code = asm.to_bytes();
-    let mut words = vec![1345400887u64, 6, code.len() as u64, count as u64];
+    let mut words = vec![1345400887u64, 7, code.len() as u64, count as u64];
     for index in 0..count {
         words.extend_from_slice(&[(index * 24) as u64, ((index + 1) * 24) as u64, 16, 0]);
     }
@@ -505,7 +505,7 @@ fn compiler_producer_link_fixture(size: usize, parameters: &[u64]) -> Vec<u8> {
     code[size-16..size-12].copy_from_slice(&(46u32 << 26).to_le_bytes());
     let mut ending = super::isa::Asm64::new(); ending.ret();
     code[size-8..size-4].copy_from_slice(&ending.to_bytes());
-    let metadata: Vec<u8> = [1345400887u64,6, size as u64, 1, 0, size as u64, 16, 0,0,0,0]
+    let metadata: Vec<u8> = [1345400887u64,7, size as u64, 1, 0, size as u64, 16, 0,0,0,0]
         .iter().flat_map(|w| w.to_le_bytes()).collect();
     protected_test_aom(&code, &metadata, &[("main", 1, 0, parameters)], &[])
 }
@@ -521,7 +521,9 @@ fn tc140_linker_memory_real_producer_exceeds_former_physical_and_virtual_limits(
     let image=run_compiler_producer_ankald(&ankald_image().bytes, &module).unwrap();
     assert_eq!(image.entry, 0);
     assert_eq!(&image.bytes[..image.code_size as usize], module.module().code);
-    assert_eq!(&image.bytes[image.lit_start as usize..], module.module().rodata);
+    let mut expected_metadata = module.module().rodata.clone();
+    expected_metadata.extend([144u64,1,32,0].into_iter().flat_map(u64::to_le_bytes));
+    assert_eq!(&image.bytes[image.lit_start as usize..], expected_metadata);
 }
 
 #[test]
@@ -539,7 +541,9 @@ fn p108_compiler_producer_link_accepts_large_tool_without_widening_applications(
     let image = run_compiler_producer_ankald(&ankald_image().bytes, &module).unwrap();
     assert_eq!(image.entry, 0);
     assert_eq!(&image.bytes[..image.code_size as usize], module.module().code);
-    assert_eq!(&image.bytes[image.lit_start as usize..], module.module().rodata);
+    let mut expected_metadata = module.module().rodata.clone();
+    expected_metadata.extend([144u64,1,32,0].into_iter().flat_map(u64::to_le_bytes));
+    assert_eq!(&image.bytes[image.lit_start as usize..], expected_metadata);
     let too_large = compiler_producer_link_fixture(selected.producer_output_bytes, &[2001, 1001]);
     assert!(matches!(ValidatedPointerModule::from_compiler_producer_aom(&too_large),
         Err(PointerModuleError::Capacity)));

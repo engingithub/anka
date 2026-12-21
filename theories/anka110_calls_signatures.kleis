@@ -1,0 +1,167 @@
+// TC144 generated from docs/CALLS_CASES.json.
+// Formal call contracts; compiler conformance and fixed-point execution are separate.
+import "anka110_calls_signatures_core.kleis"
+
+example "CA144-signatures-arity-0" {
+    assert(ca_signature(CASignature(CAInteger(TDInt),ca_u(0),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-arity-4" {
+    assert(ca_signature(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-arity-5" {
+    assert(ca_signature(CASignature(CAInteger(TDInt),ca_u(5),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-arity-8" {
+    assert(ca_signature(CASignature(CAInteger(TDInt),ca_u(8),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-arity-9" {
+    assert(ca_signature(CASignature(CAInteger(TDInt),ca_u(9),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-arity-256" {
+    assert(ca_signature(CASignature(CAInteger(TDInt),ca_u(256),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-count-policy-denial" {
+    assert(¬(ca_signature(CASignature(CAInteger(TDInt),ca_u(257),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))))
+}
+
+example "CA144-signatures-void-parameter" {
+    assert(¬(ca_signature(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAVoid,ca_u(999),CAVoid)),ca_u(256))))
+}
+
+example "CA144-signatures-void-result" {
+    assert(ca_signature(CASignature(CAVoid,ca_u(0),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256)))
+}
+
+example "CA144-signatures-zero-code-type" {
+    assert(¬(ca_signature(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CACode(ca_u(0)),ca_u(999),CACode(ca_u(0)))),ca_u(256))))
+}
+
+example "CA144-signatures-pointer-code-distinction" {
+    assert(¬(ca_compatible(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAData(ca_u(1)),ca_u(999),CAData(ca_u(1)))),CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CACode(ca_u(1)),ca_u(999),CACode(ca_u(1)))))))
+}
+
+example "CA144-signatures-different-record-key" {
+    assert(¬(ca_compatible(CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAData(ca_u(1)),ca_u(999),CAData(ca_u(1)))),CASignature(CAInteger(TDInt),ca_u(1),ca_no(),CAFill(CAData(ca_u(2)),ca_u(999),CAData(ca_u(2)))))))
+}
+
+example "CA144-signatures-variadic-marker" {
+    assert(¬(ca_compatible(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDInt),ca_u(4),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))))))
+}
+
+example "CA144-signatures-return-type" {
+    assert(¬(ca_compatible(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDUInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))))))
+}
+
+example "CA144-signatures-late-parameter" {
+    assert(¬(ca_compatible(CASignature(CAInteger(TDInt),ca_u(256),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDInt),ca_u(256),ca_no(),CAFill(CAInteger(TDInt),ca_u(255),CAInteger(TDUInt))))))
+}
+
+example "CA144-signatures-unused-tail" {
+    assert(ca_compatible(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(4),CAInteger(TDUInt)))))
+}
+
+example "CA144-signatures-variadic-count-0" {
+    assert(¬(ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(0),ca_u(256))))
+}
+
+example "CA144-signatures-variadic-count-1" {
+    assert(ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(1),ca_u(256)))
+}
+
+example "CA144-signatures-variadic-count-5" {
+    assert(ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(5),ca_u(256)))
+}
+
+example "CA144-signatures-variadic-count-257" {
+    assert(¬(ca_arity(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(257),ca_u(256))))
+}
+
+example "CA144-signatures-variadic-needs-fixed-prefix" {
+    assert(¬(ca_signature(CASignature(CAInteger(TDInt),ca_u(0),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(256))))
+}
+
+example "CA144-signatures-wrong-fixed-arity" {
+    assert(¬(ca_arity(CASignature(CAInteger(TDInt),ca_u(4),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),ca_u(5),ca_u(256))))
+}
+
+example "CA144-signatures-record-five" {
+    assert(ca_signature_span(ca_u(5),ca_u(0),ca_u(944),ca_u(944),ca_u(8),ca_u(944)))
+}
+
+example "CA144-signatures-record-count" {
+    assert(¬(ca_signature_span(ca_u(5),ca_u(0),ca_u(944),ca_u(944),ca_u(4),ca_u(944))))
+}
+
+example "CA144-signatures-record-bytes" {
+    assert(¬(ca_signature_span(ca_u(5),ca_u(0),ca_u(944),ca_u(944),ca_u(8),ca_u(943))))
+}
+
+example "CA144-signatures-short-record" {
+    assert(¬(ca_signature_span(ca_u(5),ca_u(0),ca_u(943),ca_u(944),ca_u(8),ca_u(944))))
+}
+
+example "CA144-signatures-unaligned-record" {
+    assert(¬(ca_signature_span(ca_u(5),ca_u(1),ca_u(944),ca_u(945),ca_u(8),ca_u(944))))
+}
+
+example "CA144-signatures-truncated-return" {
+    assert(¬(ca_signature_span(ca_u(0),ca_u(0),ca_u(944),ca_u(943),ca_u(8),ca_u(944))))
+}
+
+example "CA144-signatures-multiply-overflow" {
+    assert(¬(ca_signature_span(ca_u(18446744073709551615),ca_u(0),ca_u(96),ca_u(1024),ca_u(18446744073709551615),ca_u(18446744073709551615))))
+}
+
+example "CA144-signatures-reflexivity" {
+    assert(∀ s : CASignature . ca_compatible(s,s))
+}
+
+example "CA144-signatures-tail-int" {
+    assert(ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAInteger(TDInt)),ca_u(9),ca_u(256)))
+}
+
+example "CA144-signatures-tail-unpromoted" {
+    assert(¬(ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAInteger(TDUShort)),ca_u(9),ca_u(256))))
+}
+
+example "CA144-signatures-tail-code" {
+    assert(ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CACode(ca_u(7))),ca_u(9),ca_u(256)))
+}
+
+example "CA144-signatures-tail-void" {
+    assert(¬(ca_arguments(CASignature(CAInteger(TDInt),ca_u(1),ca_yes(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAVoid),ca_u(9),ca_u(256))))
+}
+
+example "CA144-signatures-late-fixed-converted-type" {
+    assert(¬ca_arguments(CASignature(CAInteger(TDInt),ca_u(9),ca_no(),CAFill(CAInteger(TDInt),ca_u(999),CAInteger(TDInt))),CAFill(CAInteger(TDInt),ca_u(8),CAInteger(TDUInt)),ca_u(9),ca_u(256)))
+}
+
+example "CA144-signatures-aty6-0" {
+    assert(ca_signature_span(ca_u(0),ca_u(0),ca_u(944),ca_u(944),ca_u(1024),ca_u(944)))
+}
+
+example "CA144-signatures-aty6-8" {
+    assert(ca_signature_span(ca_u(8),ca_u(0),ca_u(944),ca_u(944),ca_u(1024),ca_u(944)))
+}
+
+example "CA144-signatures-aty6-9" {
+    assert(ca_signature_span(ca_u(9),ca_u(0),ca_u(1040),ca_u(1040),ca_u(1024),ca_u(1040)))
+}
+
+example "CA144-signatures-aty6-256" {
+    assert(ca_signature_span(ca_u(256),ca_u(0),ca_u(24752),ca_u(24752),ca_u(1024),ca_u(24752)))
+}
+
+example "CA144-signatures-aty6-1024" {
+    assert(ca_signature_span(ca_u(1024),ca_u(0),ca_u(98480),ca_u(98480),ca_u(1024),ca_u(98480)))
+}
+
+example "CA144-signatures-aty6-old-length" {
+    assert(¬(ca_signature_span(ca_u(9),ca_u(0),ca_u(1056),ca_u(1056),ca_u(1024),ca_u(2048))))
+}

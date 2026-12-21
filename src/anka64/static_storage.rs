@@ -37,7 +37,7 @@ impl StaticManifest {
         let mut at=0;
         if word(bytes,&mut at)?!=1345400887 {return Err(FrameError::Manifest);}
         let version=word(bytes,&mut at)?;
-        if version!=6{return Err(FrameError::Manifest);}
+        if version!=7{return Err(FrameError::Manifest);}
         word(bytes,&mut at)?;let frames=word(bytes,&mut at)?;
         if frames>bytes.len() as u64/32{return Err(FrameError::Geometry);}
         for _ in 0..frames {skip(&mut at,3,8,bytes.len())?;let n=word(bytes,&mut at)?;skip(&mut at,n,32,bytes.len())?;}
@@ -60,7 +60,13 @@ impl StaticManifest {
             skip(&mut at,recipe.checked_add(7).ok_or(FrameError::Geometry)?&!7,1,bytes.len())?;
         }
         skip(&mut at,sites,16,bytes.len())?;
-        if at!=bytes.len(){return Err(FrameError::Geometry);}Ok(total)
+        if at!=bytes.len(){
+            let start=at;
+            if word(bytes,&mut at)?!=144||word(bytes,&mut at)?!=1{return Err(FrameError::Manifest);}
+            let length=word(bytes,&mut at)?;
+            if length<32||usize::try_from(length).ok().and_then(|n|start.checked_add(n))!=Some(bytes.len()){return Err(FrameError::Geometry);}
+            // Detailed call records are checked by immutable executable admission.
+        }Ok(total)
     }
     pub(crate) fn parse(bytes:&[u8],at:&mut usize,code:&[u8],frames:&[FrameManifest],
         sites:&mut BTreeSet<u64>)->Result<Self,FrameError> {
@@ -88,12 +94,12 @@ impl StaticManifest {
             let mut occupied=BTreeSet::new();let mut relocations=Vec::new();
             for _ in 0..relocs {
                 let mut r=StaticRelocation{cell:word(bytes,at)?,target:word(bytes,at)?,position:word(bytes,at)?,base:word(bytes,at)?,length:word(bytes,at)?,guards:Vec::new()};
-                if r.length==0 || !offsets.contains(&r.cell) || !occupied.insert(r.cell) || r.position<r.base
+                if (r.length==0&&(r.position!=0||r.base!=0)) || !offsets.contains(&r.cell) || !occupied.insert(r.cell) || r.position<r.base
                     || r.base.checked_add(r.length).is_none_or(|end|r.position>end) {return Err(FrameError::Manifest);}
                 let guard_bytes=word(bytes,at)?;
                 let guard_end=usize::try_from(guard_bytes).ok().and_then(|n|at.checked_add(n)).filter(|&n|n<=bytes.len()).ok_or(FrameError::Geometry)?;
                 let limits=super::structures::StructureLimits::from_environment().map_err(|_|FrameError::Capacity)?;
-                if guard_bytes%8!=0 || guard_bytes>limits.scratch_bytes as u64{return Err(FrameError::Capacity);}
+                if (r.length==0&&guard_bytes!=0) || guard_bytes%8!=0 || guard_bytes>limits.scratch_bytes as u64{return Err(FrameError::Capacity);}
                 while *at<guard_end {
                     if r.guards.len()>=limits.nesting{return Err(FrameError::Capacity);}
                     let offset=word(bytes,at)?;let member=usize::try_from(word(bytes,at)?).map_err(|_|FrameError::Geometry)?;
@@ -150,7 +156,16 @@ impl StaticManifest {
             let (size,alignment,writable,cells)=types.static_shape_selected(o.symbol as usize,&mut work,&selections).map_err(|_|FrameError::Manifest)?;
             let mut actual=o.pointer_cells.clone();actual.sort_unstable();
             if size!=s.size || alignment!=o.alignment || writable!=o.writable || cells!=actual {return Err(FrameError::Manifest);}
-            for r in &o.relocations {data(r.target).ok_or(FrameError::Manifest)?;}
+            for r in &o.relocations {
+                if r.length==0{
+                    let target=symbols.get(r.target as usize).filter(|s|s.kind==super::aom::AOM_SYMBOL_FUNCTION).ok_or(FrameError::Manifest)?;
+                    let cell=types.static_cell_reference(o.symbol as usize,r.cell,&selections,&mut work).map_err(|_|FrameError::Manifest)?;
+                    let (a,var)=types.callable_signature(&cell,&mut work).map_err(|_|FrameError::Manifest)?;
+                    let (b,tvar)=types.function_signature(r.target as usize,&mut work).map_err(|_|FrameError::Manifest)?;
+                    if var!=tvar||a.len()!=b.len()||target.size!=u64::from(var){return Err(FrameError::Manifest);}
+                    for (a,b) in a.iter().zip(&b){if !types.same_reference(a,&types,b,&mut work).map_err(|_|FrameError::Manifest)?{return Err(FrameError::Manifest);}}
+                }else{data(r.target).ok_or(FrameError::Manifest)?;}
+            }
         }
         for r in &self.sites {data(r.target).ok_or(FrameError::Manifest)?;}
         Ok(())
@@ -159,6 +174,7 @@ impl StaticManifest {
         for (i,o) in self.objects.iter().enumerate() {
             if o.symbol!=i as u64 {return Err(FrameError::Manifest);}
             for r in &o.relocations {
+                if r.length==0{if r.position!=0||r.base!=0||!r.guards.is_empty(){return Err(FrameError::Manifest);}continue;}
                 let target=self.objects.get(r.target as usize).ok_or(FrameError::Manifest)?;
                 if r.base.checked_add(r.length).is_none_or(|n|n>target.bytes.len() as u64) {return Err(FrameError::Manifest);}
                 if !r.guards.is_empty() {

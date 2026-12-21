@@ -28,6 +28,11 @@ pub(crate) struct CompilerRunConfig {
     pub case_labels: usize,
     pub control_fixups: usize,
     pub control_work: usize,
+    pub call_arguments: usize,
+    pub call_packet_bytes: usize,
+    pub call_signature_bytes: usize,
+    pub call_validation_steps: usize,
+
     pub workspace_bytes: usize,
     pub service_jobs: usize,
     pub service_retries: usize,
@@ -44,8 +49,8 @@ impl Default for CompilerRunConfig {
 impl CompilerRunConfig {
     pub(crate) fn parse(text: &str) -> Result<Self, String> {
         if text.len() > 4096 { return Err("compiler run config exceeds 4096 bytes".into()); }
-        let names = ["version", "quantum", "compile_dispatches", "link_dispatches", "bootstrap_source_bytes", "producer_source_bytes", "application_source_bytes", "service_source_bytes", "bootstrap_output_bytes", "producer_output_bytes", "application_output_bytes", "large_application_output_bytes", "bootstrap_functions", "bootstrap_fixups", "bootstrap_table_bytes", "bootstrap_aliases", "bootstrap_locals", "bootstrap_enums", "control_depth", "expression_depth", "case_labels", "control_fixups", "control_work", "workspace_bytes", "service_jobs", "service_retries", "service_cleanup_rounds", "service_provenance_objects"];
-        let mut values = [None; 28];
+        let names = ["version", "quantum", "compile_dispatches", "link_dispatches", "bootstrap_source_bytes", "producer_source_bytes", "application_source_bytes", "service_source_bytes", "bootstrap_output_bytes", "producer_output_bytes", "application_output_bytes", "large_application_output_bytes", "bootstrap_functions", "bootstrap_fixups", "bootstrap_table_bytes", "bootstrap_aliases", "bootstrap_locals", "bootstrap_enums", "control_depth", "expression_depth", "case_labels", "control_fixups", "control_work", "workspace_bytes", "service_jobs", "service_retries", "service_cleanup_rounds", "service_provenance_objects", "call_arguments", "call_packet_bytes", "call_signature_bytes", "call_validation_steps"];
+        let mut values = [None; 32];
         for line in text.lines() {
             if line.is_empty() || line.starts_with('#') { continue; }
             let (key, value) = line.split_once('=').ok_or("compiler run config: expected key=unsigned_decimal")?;
@@ -59,10 +64,10 @@ impl CompilerRunConfig {
                 .map_err(|_| format!("compiler run config: {key} overflows usize"))?);
         }
         if values.iter().any(Option::is_none) {
-            return Err("compiler run config: all twenty-eight keys are required (version=4)".into());
+            return Err("compiler run config: all thirty-two keys are required (version=5)".into());
         }
-        let [version, quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes, producer_source_bytes, application_source_bytes, service_source_bytes, bootstrap_output_bytes, producer_output_bytes, application_output_bytes, large_application_output_bytes, bootstrap_functions, bootstrap_fixups, bootstrap_table_bytes, bootstrap_aliases, bootstrap_locals, bootstrap_enums, control_depth, expression_depth, case_labels, control_fixups, control_work, workspace_bytes, service_jobs, service_retries, service_cleanup_rounds, service_provenance_objects] = values.map(Option::unwrap);
-        if version != 4 { return Err("compiler run config: expected version=4".into()); }
+        let [version, quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes, producer_source_bytes, application_source_bytes, service_source_bytes, bootstrap_output_bytes, producer_output_bytes, application_output_bytes, large_application_output_bytes, bootstrap_functions, bootstrap_fixups, bootstrap_table_bytes, bootstrap_aliases, bootstrap_locals, bootstrap_enums, control_depth, expression_depth, case_labels, control_fixups, control_work, workspace_bytes, service_jobs, service_retries, service_cleanup_rounds, service_provenance_objects, call_arguments, call_packet_bytes, call_signature_bytes, call_validation_steps] = values.map(Option::unwrap);
+        if version != 5 { return Err("compiler run config: expected version=5".into()); }
         if quantum == 0 || compile_dispatches == 0 || link_dispatches == 0 {
             return Err("compiler run config: quantum and dispatch allowances must be positive".into());
         }
@@ -70,7 +75,7 @@ impl CompilerRunConfig {
             return Err("compiler run config: bootstrap_source_bytes must be in 9..=i64::MAX, including the 8-byte envelope".into());
         }
         let config = Self { quantum, compile_dispatches, link_dispatches, bootstrap_source_bytes,
-            producer_source_bytes, application_source_bytes, service_source_bytes, bootstrap_output_bytes, producer_output_bytes, application_output_bytes, large_application_output_bytes, bootstrap_functions, bootstrap_fixups, bootstrap_table_bytes, bootstrap_aliases, bootstrap_locals, bootstrap_enums, control_depth, expression_depth, case_labels, control_fixups, control_work, workspace_bytes, service_jobs, service_retries, service_cleanup_rounds, service_provenance_objects };
+            producer_source_bytes, application_source_bytes, service_source_bytes, bootstrap_output_bytes, producer_output_bytes, application_output_bytes, large_application_output_bytes, bootstrap_functions, bootstrap_fixups, bootstrap_table_bytes, bootstrap_aliases, bootstrap_locals, bootstrap_enums, control_depth, expression_depth, case_labels, control_fixups, control_work, workspace_bytes, service_jobs, service_retries, service_cleanup_rounds, service_provenance_objects, call_arguments, call_packet_bytes, call_signature_bytes, call_validation_steps };
         config.source_policy().validate()?;
         for n in [bootstrap_output_bytes,producer_output_bytes,application_output_bytes,large_application_output_bytes] {
             if n<4096 || n%4096!=0 || n>i64::MAX as usize-4095 {
@@ -94,7 +99,17 @@ impl CompilerRunConfig {
         if config.control_words()[2..].iter().any(|&n| n==0 || n>i64::MAX as u64) {
             return Err("TC138 control budgets must be positive signed-representable counts".into());
         }
+        if config.call_words()[1..].iter().any(|&n| n == 0 || n > i64::MAX as u64)
+            || call_packet_bytes % 16 != 0 || call_signature_bytes % 8 != 0
+            || call_arguments.checked_mul(32).is_none_or(|n| n > i64::MAX as usize)
+        { return Err("TC144 call limits must be positive, representable and correctly aligned".into()); }
         Ok(config)
+    }
+
+    /// Request words 133..135 and 142..143; frozen with the producer profile.
+    pub(crate) fn call_words(self) -> [u64;5] {
+        [144, self.call_arguments as u64, self.call_packet_bytes as u64,
+            self.call_signature_bytes as u64, self.call_validation_steps as u64]
     }
 
     pub(crate) fn control_words(self) -> [u64;8] {
@@ -212,6 +227,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn tc144_call_policy_is_independent_exact_and_never_clamped(){
+        let p=CompilerRunConfig::default();
+        for (key,old,new) in [("call_arguments",p.call_arguments,2048),
+            ("call_packet_bytes",p.call_packet_bytes,131072),("call_signature_bytes",p.call_signature_bytes,2097152),
+            ("call_validation_steps",p.call_validation_steps,2000000)]{
+            let from=format!("{key}={old}");
+            let q=CompilerRunConfig::parse(&DEFAULT_POLICY.replace(&from,&format!("{key}={new}"))).unwrap();
+            assert_ne!(q.call_words(),p.call_words());assert!(q.call_words().contains(&(new as u64)));
+            assert_eq!(q.source_policy(),p.source_policy());assert_eq!(q.control_words(),p.control_words());
+            for bad in [String::new(),format!("{key}=0"),format!("{key}=18446744073709551615")]{
+                assert!(CompilerRunConfig::parse(&DEFAULT_POLICY.replace(&from,&bad)).is_err());
+            }
+        }
+    }
+
+    #[test]
     fn tc143_large_application_budget_is_required_and_independent() {
         let default=CompilerRunConfig::default();
         let old=format!("large_application_output_bytes={}",default.large_application_output_bytes);
@@ -238,9 +269,9 @@ mod tests {
         let p = CompilerRunConfig::default();
         assert!(p.compile_dispatches > 0 && p.link_dispatches > 0 && p.quantum > 0);
         // Keep malformed-policy fixtures independent of operator-edited defaults.
-        const FIXTURE: &str = "version=4\nquantum=7\ncompile_dispatches=3\nlink_dispatches=20\nbootstrap_source_bytes=131072\nproducer_source_bytes=262144\napplication_source_bytes=1048576\nservice_source_bytes=4194304\nbootstrap_output_bytes=1048576\nproducer_output_bytes=4194304\napplication_output_bytes=1048576\nlarge_application_output_bytes=2097152\nbootstrap_functions=256\nbootstrap_fixups=4096\ncontrol_depth=256\nexpression_depth=256\ncase_labels=8192\ncontrol_fixups=32768\ncontrol_work=10000000\nbootstrap_table_bytes=1048576\nbootstrap_aliases=256\nbootstrap_locals=2048\nbootstrap_enums=1024\nworkspace_bytes=1048576\nservice_jobs=2\nservice_retries=8\nservice_cleanup_rounds=65536\nservice_provenance_objects=256\n";
-        for bad in [FIXTURE.replace("version=4", "version=1"),
-            FIXTURE.replace("version=4", ""), FIXTURE.replace("quantum=7", "quantum=0"),
+        const FIXTURE: &str = "version=5\nquantum=7\ncompile_dispatches=3\nlink_dispatches=20\nbootstrap_source_bytes=131072\nproducer_source_bytes=262144\napplication_source_bytes=1048576\nservice_source_bytes=4194304\nbootstrap_output_bytes=1048576\nproducer_output_bytes=4194304\napplication_output_bytes=1048576\nlarge_application_output_bytes=2097152\nbootstrap_functions=256\nbootstrap_fixups=4096\ncontrol_depth=256\nexpression_depth=256\ncase_labels=8192\ncontrol_fixups=32768\ncontrol_work=10000000\nbootstrap_table_bytes=1048576\nbootstrap_aliases=256\nbootstrap_locals=2048\nbootstrap_enums=1024\nworkspace_bytes=1048576\nservice_jobs=2\nservice_retries=8\nservice_cleanup_rounds=65536\nservice_provenance_objects=256\ncall_arguments=1024\ncall_packet_bytes=65536\ncall_signature_bytes=1048576\ncall_validation_steps=1000000\n";
+        for bad in [FIXTURE.replace("version=5", "version=1"),
+            FIXTURE.replace("version=5", ""), FIXTURE.replace("quantum=7", "quantum=0"),
             FIXTURE.replace("compile_dispatches=3", "compile_dispatches=0"),
             FIXTURE.replace("link_dispatches=20", "link_dispatches=0"),
             FIXTURE.replace("bootstrap_source_bytes=131072", ""),

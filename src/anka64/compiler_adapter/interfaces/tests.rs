@@ -19,7 +19,8 @@ fn node() -> Vec<u8> {
 }
 fn function(n: &str,binding: u64,ret: Vec<u8>,args: Vec<Vec<u8>>) -> Vec<u8> {
     let mut b=name(n);w(&mut b,binding);w(&mut b,args.len() as u64);b.extend(ret);
-    for a in args { b.extend(a); }b.resize(FUNCTION_BYTES,0);b
+    let bytes = 80 + (args.len().max(INLINE_PARAMETERS) + 1) * REF_BYTES;
+    for a in args { b.extend(a); }b.resize(bytes,0);b
 }
 fn pass(binding: u64) -> Vec<u8> { function("pass",binding,ty(4,1,"Node"),vec![ty(4,1,"Node")]) }
 fn module(ds: Vec<Vec<u8>>,fs: Vec<Vec<u8>>) -> Vec<u8> {
@@ -98,15 +99,15 @@ fn c34_interfaces_call_lanes_keep_existing_protected_abi() {
     let pointer=ty(4,1,"Node");
     let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();4])]);
     parse(&raw).unwrap();
-    // TC144: up to 8 parameters are legal; more than MAX_PARAMETERS is not.
+    // A changed count without the corresponding tail is truncated evidence.
     let mut excess=raw;let offset=HEADER_BYTES+DECL_BYTES+72;put(&mut excess,offset,9);
-    assert_eq!(parse(&excess).unwrap_err(),TypeError::Signature);
-    // Five pointers need ten register lanes, which still exceeds r0..r7.
-    let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();5])]);
-    assert_eq!(parse(&raw).unwrap_err(),TypeError::Signature);
-    // Four pointers fill the eight lanes exactly.
-    let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();4])]);
-    parse(&raw).unwrap();
+    assert_eq!(parse(&excess).unwrap_err(),TypeError::Bounds);
+    // Register overflow is legal under TC144: full signature evidence describes
+    // stack-packet arguments as well as the first eight register lanes.
+    for count in [4,5,8,9,17] {
+        let raw=module(vec![opaque("Node")],vec![function("f",1,ty(3,0,""),vec![pointer.clone();count])]);
+        parse(&raw).unwrap();
+    }
     let raw=module(vec![node()],vec![function("f",1,ty(4,0,"Node"),vec![])]);
     assert_eq!(parse(&raw).unwrap_err(),TypeError::Signature);
 }

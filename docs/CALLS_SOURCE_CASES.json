@@ -1,0 +1,245 @@
+{
+  "task": "TC144",
+  "cases": [
+    {
+      "name": "local_callback",
+      "modules": [
+        "int twice(int n){return n+n;}int main(){int (*f)(int)=twice;return f(21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "callback_argument",
+      "modules": [
+        "int call(int (*f)(int),int n){return f(n);}int twice(int n){return n+n;}int main(){return call(twice,21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "callback_address",
+      "modules": [
+        "int twice(int n){return n+n;}int main(){int (*f)(int)=&twice;return (*f)(21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "callback_return",
+      "modules": [
+        "typedef int (*F)(int);int twice(int n){return n+n;}F get(){return twice;}int main(){return get()(21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "callback_record",
+      "modules": [
+        "struct S{int (*f)(int);};int twice(int n){return n+n;}int main(){struct S s={twice};struct S t=s;return t.f(21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "callback_static_array",
+      "modules": [
+        "int twice(int n){return n+n;}int plus(int n){return n+21;}int (*f[2])(int)={twice,plus};int main(){return f[1](21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "callback_import",
+      "modules": [
+        "int twice(int n){return n+n;}",
+        "int twice(int);int (*f)(int)=twice;int main(){return f(21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "nested_arguments",
+      "modules": [
+        "int count;int next(){count=count+1;return count;}int add(int a,int b){return a*10+b;}int main(){int (*f)(int,int)=add;return f(next(),next())+30;}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "fixed_7",
+      "modules": [
+        "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6){return a0+a1+a2+a3+a4+a5+a6;}int main(){return f(0,0,0,0,0,0,42);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "fixed_8",
+      "modules": [
+        "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7){return a0+a1+a2+a3+a4+a5+a6+a7;}int main(){return f(0,0,0,0,0,0,0,42);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "fixed_9",
+      "modules": [
+        "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8){return a0+a1+a2+a3+a4+a5+a6+a7+a8;}int main(){return f(0,0,0,0,0,0,0,0,42);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "fixed_16",
+      "modules": [
+        "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8,int a9,int a10,int a11,int a12,int a13,int a14,int a15){return a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15;}int main(){return f(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "fixed_32",
+      "modules": [
+        "int f(int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8,int a9,int a10,int a11,int a12,int a13,int a14,int a15,int a16,int a17,int a18,int a19,int a20,int a21,int a22,int a23,int a24,int a25,int a26,int a27,int a28,int a29,int a30,int a31){return a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10+a11+a12+a13+a14+a15+a16+a17+a18+a19+a20+a21+a22+a23+a24+a25+a26+a27+a28+a29+a30+a31;}int main(){return f(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "mixed_spill",
+      "modules": [
+        "int f(int a,int *b,int c,int *d,int e,int *f,int g){return a+*b+c+*d+e+*f+g;}int main(){int n=10;return f(1,&n,2,&n,3,&n,6);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "indirect_spill",
+      "modules": [
+        "typedef int (*F)(int,int,int,int,int,int,int,int,int);int add(int a,int b,int c,int d,int e,int f,int g,int h,int i){return a+b+c+d+e+f+g+h+i;}int main(){F p=add;return p(1,2,3,4,5,6,7,8,6);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "variadic_scalars",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);int a=va_arg(ap,int);int b=va_arg(ap,int);va_end(ap);return a+b;}int main(){return f(2,20,22);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "variadic_pointer",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);int *p=va_arg(ap,int*);va_end(ap);return *p;}int main(){int n=42;return f(1,&n);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "variadic_copy",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_list cp;va_start(ap,n);va_copy(cp,ap);int a=va_arg(ap,int);int b=va_arg(cp,int);va_end(cp);va_end(ap);return a+b;}int main(){return f(1,21);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "variadic_promotions",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);int a=va_arg(ap,int);int b=va_arg(ap,int);va_end(ap);return a+b;}int main(){unsigned char c=20;short s=22;return f(2,c,s);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "variadic_callback",
+      "modules": [
+        "#include <stdarg.h>\ntypedef int (*F)(int);int twice(int n){return n+n;}int f(int n,...){va_list ap;va_start(ap,n);F p=va_arg(ap,F);va_end(ap);return p(21);}int main(){return f(1,twice);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "cursor_forward",
+      "modules": [
+        "#include <stdarg.h>\nint read(va_list ap){return va_arg(ap,int);}int f(int n,...){va_list ap;va_start(ap,n);int a=read(ap);int b=read(ap);va_end(ap);return a+b;}int main(){return f(2,20,22);}"
+      ],
+      "expect": "exit"
+    },
+    {
+      "name": "null_callback",
+      "modules": [
+        "int main(){int (*f)(int)=0;return f(21);}"
+      ],
+      "expect": "fault"
+    },
+    {
+      "name": "expired_cursor",
+      "modules": [
+        "#include <stdarg.h>\nva_list bad(int n,...){va_list ap;va_start(ap,n);return ap;}int main(){va_list ap=bad(1,42);return va_arg(ap,int);}"
+      ],
+      "expect": "fault"
+    },
+    {
+      "name": "exhausted_cursor",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);return va_arg(ap,int);}int main(){return f(0);}"
+      ],
+      "expect": "fault"
+    },
+    {
+      "name": "wrong_tail_type",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);int *p=va_arg(ap,int*);return *p;}int main(){return f(1,42);}"
+      ],
+      "expect": "fault"
+    },
+    {
+      "name": "ended_cursor",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);va_end(ap);return va_arg(ap,int);}int main(){return f(1,42);}"
+      ],
+      "expect": "fault"
+    },
+    {
+      "name": "wrong_callback_type",
+      "modules": [
+        "int twice(int n){return n+n;}int main(){char (*f)(char)=twice;return 0;}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "function_to_void",
+      "modules": [
+        "int f(){return 1;}int main(){void *p=f;return 0;}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "raw_function_address",
+      "modules": [
+        "int main(){int (*f)(int)=(int (*)(int))42;return f(1);}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "function_arithmetic",
+      "modules": [
+        "int f(int n){return n;}int main(){int (*p)(int)=f;p=p+1;return p(1);}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "wrong_va_start",
+      "modules": [
+        "#include <stdarg.h>\nint f(int a,int b,...){va_list ap;va_start(ap,a);return 0;}int main(){return f(1,2,3);}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "nonvariadic_start",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n){va_list ap;va_start(ap,n);return 0;}int main(){return f(1);}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "unpromoted_va_arg",
+      "modules": [
+        "#include <stdarg.h>\nint f(int n,...){va_list ap;va_start(ap,n);return va_arg(ap,char);}int main(){return f(1,42);}"
+      ],
+      "expect": "reject"
+    },
+    {
+      "name": "cross_module_signature",
+      "modules": [
+        "int f(int a,...){return a;}",
+        "int f(int a);int main(){return f(42);}"
+      ],
+      "expect": "link_reject"
+    }
+  ]
+}

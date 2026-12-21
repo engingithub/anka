@@ -3,18 +3,23 @@ use super::*;
 #[test]
 fn tc140_linker_memory_config_is_complete_strict_and_representable() {
     assert!(LinkerMemory::parse(DEFAULT_POLICY).is_ok());
-    for (old, new) in [
-        ("version=1", "version=2"),
-        ("producer_stack_bytes=16384", "producer_stack_bytes=0"),
-        ("producer_stack_bytes=16384", "producer_stack_bytes=16385"),
-        ("producer_stack_bytes=16384", "producer_stack_bytes=-1"),
-        ("producer_stack_bytes=16384", "producer_stack_bytes=18446744073709551616"),
-        ("producer_virtual_bytes=33554432", "producer_virtual_bytes=131072"),
-        ("producer_ram_bytes=33554432", "producer_ram_bytes=8388608"),
-        ("producer_placement_base=65536", "producer_placement_base=9223372036854771712"),
-        ("producer_stack_bytes=16384", ""),
+    for (key, value) in [
+        ("version", Some("2")),
+        ("producer_stack_bytes", Some("0")),
+        ("producer_stack_bytes", Some("16385")),
+        ("producer_stack_bytes", Some("-1")),
+        ("producer_stack_bytes", Some("18446744073709551616")),
+        ("producer_virtual_bytes", Some("131072")),
+        ("producer_ram_bytes", Some("8388608")),
+        ("producer_placement_base", Some("9223372036854771712")),
+        ("producer_stack_bytes", None),
     ] {
-        assert!(LinkerMemory::parse(&DEFAULT_POLICY.replace(old, new)).is_err(), "{new}");
+        let prefix = format!("{key}=");
+        assert_eq!(DEFAULT_POLICY.lines().filter(|line| line.starts_with(&prefix)).count(), 1);
+        let changed = DEFAULT_POLICY.lines().filter_map(|line| if line.starts_with(&prefix) {
+            value.map(|v| format!("{key}={v}"))
+        } else { Some(line.to_owned()) }).collect::<Vec<_>>().join("\n");
+        assert!(LinkerMemory::parse(&changed).is_err(), "{key}={value:?}");
     }
     for tail in ["version=1\n", "extra=1\n", "producer_stack_bytes= 16384\n"] {
         assert!(LinkerMemory::parse(&format!("{DEFAULT_POLICY}{tail}")).is_err());

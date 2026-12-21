@@ -1,5 +1,14 @@
 # Anka64 milestone: upstream nano 9.3
 
+**TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
+extended fixed arguments and typed variadics pass the exact compiler fixed point,
+Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
+guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
+zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
+frame-loader checks passed. The [acceptance record](CALLS_ACCEPTANCE.md) keeps
+these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+Nano remains the immediate milestone.
+
 ## TC143 functional acceptance complete; resume nano blockers, 2026-12-18
 
 [TC143](COMPACT_EMISSION.md) is the narrow, approved pre-nano emission change
@@ -218,7 +227,7 @@ reason and retain the complete target rather than silently reducing its scope.
 | 1. Configured nano baseline | Pin source, feature configuration, generated headers, dependencies and selected compiler/resource profiles. Attempt each selected upstream translation unit through the available Anka path. | A reproducible build manifest and per-unit results showing the first meaningful blocker and the stage reached. Known dependencies beyond that first blocker remain visible. No claim that the whole build succeeds. |
 | 2. Preprocessing and required declarations | Implement the macros, conditional compilation and authorized header lookup required by that build. Audit actual uses of typedefs, enums, qualifiers, declarators, conversions, operators and block declarations. | Real nano headers/source advance through the guest path; extracted positive and hostile cases cover expansion, declaration semantics and resource refusal. Existing include support, `sizeof` and initializer forms are reused. |
 | 3. Globals and static storage | Add per-instance objects, initialization, linkage and lifetime. Reuse TC135 layouts, typed initialization and protected pointer cells. | Nano-derived global/static declarations work across modules. Separate instances remain isolated; initialization failure publishes no usable partial instance; retired-instance pointers remain invalid. |
-| 4. Callbacks and variadic calls | Add authenticated function pointers and indirect calls, then the typed variadic transport required by formatting. | Nano key/function records and comparator calls retain valid execution authority and signatures. Invalid/stale call targets and argument mismatches are rejected. Formatting exercises real guest calls and bounded output. |
+| 4. Callbacks and variadic calls | TC144 protected function pointers, indirect calls, extended fixed arguments and typed variadic transport are accepted. Checked formatting remains a library task. | [Accepted](CALLS_ACCEPTANCE.md): exact fixed point, Stage-3/ABI-2 fresh execution, invalid/stale target checks and full regression. Refresh nano/dependency probes; formatting must still exercise real guest calls and bounded output. |
 | 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the browser/HTTP terminal and its selected curses interface. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
 
 The configured baseline, PP136 and the delivered TC137 scope have acceptance

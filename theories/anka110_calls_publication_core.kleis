@@ -1,0 +1,9 @@
+import "anka110_calls_resources_core.kleis"
+import "anka110_compact_fixed_point_core.kleis"
+// Byte comparisons include ALL signature, call-site, relocation and frame
+// evidence in the artifact. Integers/versions alone grant no authority.
+define ca_publish(frozen : CEBytes,candidate : CEBytes,frozen_length : BitVec64,candidate_length : BitVec64,expected_epoch : BitVec64,current_epoch : BitVec64,selected_format : BitVec64,actual_format : BitVec64,policy_bound : Bool,validated : Bool,authority : Bool,quota_reserved : Bool) =
+ policy_bound ∧ validated ∧ authority ∧ quota_reserved ∧ selected_format≠ca_u(0) ∧ selected_format=actual_format ∧
+ expected_epoch=current_epoch ∧ frozen_length=candidate_length ∧ ce_bytes_equal(frozen,candidate,frozen_length)
+define ca_exact_fixed_point(a : CEArtifact,b : CEArtifact,i : CEInputs,j : CEInputs,first : Bool,second : Bool,lineage : Bool,call_abi_equal : Bool) =
+ call_abi_equal ∧ ce_fixed_point(i,j,a,b,first,second,lineage)

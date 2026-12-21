@@ -1,0 +1,128 @@
+$ python3 scripts/test_anka110_calls_runner.py
+test_build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_independent_failures_are_all_collected_before_expensive_work (__main__.Runner.test_independent_failures_are_all_collected_before_expensive_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+test_regression_continuation_requires_exact_p107_pass (__main__.Runner.test_regression_continuation_requires_exact_p107_pass) ... ok
+test_regression_continuation_selects_each_boundary_once_before_p107 (__main__.Runner.test_regression_continuation_selects_each_boundary_once_before_p107) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.574s
+
+OK
+
+$ python3 scripts/test_anka110_calls_runtime.py
+test_complete_sources_compile_and_link_in_both_profiles (__main__.Calls.test_complete_sources_compile_and_link_in_both_profiles) ... TC144 native: stage3 local_callback
+TC144 native: abi2 local_callback
+TC144 native: stage3 callback_argument
+TC144 native: abi2 callback_argument
+TC144 native: stage3 callback_address
+TC144 native: abi2 callback_address
+TC144 native: stage3 callback_return
+TC144 native: abi2 callback_return
+TC144 native: stage3 callback_record
+TC144 native: abi2 callback_record
+TC144 native: stage3 callback_static_array
+TC144 native: abi2 callback_static_array
+TC144 native: stage3 callback_import
+TC144 native: abi2 callback_import
+TC144 native: stage3 nested_arguments
+TC144 native: abi2 nested_arguments
+TC144 native: stage3 fixed_7
+TC144 native: abi2 fixed_7
+TC144 native: stage3 fixed_8
+TC144 native: abi2 fixed_8
+TC144 native: stage3 fixed_9
+TC144 native: abi2 fixed_9
+TC144 native: stage3 fixed_16
+TC144 native: abi2 fixed_16
+TC144 native: stage3 fixed_32
+TC144 native: abi2 fixed_32
+TC144 native: stage3 mixed_spill
+TC144 native: abi2 mixed_spill
+TC144 native: stage3 indirect_spill
+TC144 native: abi2 indirect_spill
+TC144 native: stage3 variadic_scalars
+TC144 native: abi2 variadic_scalars
+TC144 native: stage3 variadic_pointer
+TC144 native: abi2 variadic_pointer
+TC144 native: stage3 variadic_copy
+TC144 native: abi2 variadic_copy
+TC144 native: stage3 variadic_promotions
+TC144 native: abi2 variadic_promotions
+TC144 native: stage3 variadic_callback
+TC144 native: abi2 variadic_callback
+TC144 native: stage3 cursor_forward
+TC144 native: abi2 cursor_forward
+TC144 native: stage3 null_callback
+TC144 native: abi2 null_callback
+TC144 native: stage3 expired_cursor
+TC144 native: abi2 expired_cursor
+TC144 native: stage3 exhausted_cursor
+TC144 native: abi2 exhausted_cursor
+TC144 native: stage3 wrong_tail_type
+TC144 native: abi2 wrong_tail_type
+TC144 native: stage3 ended_cursor
+TC144 native: abi2 ended_cursor
+TC144 native: stage3 wrong_callback_type
+TC144 native: abi2 wrong_callback_type
+TC144 native: stage3 function_to_void
+TC144 native: abi2 function_to_void
+TC144 native: stage3 raw_function_address
+TC144 native: abi2 raw_function_address
+TC144 native: stage3 function_arithmetic
+TC144 native: abi2 function_arithmetic
+TC144 native: stage3 wrong_va_start
+TC144 native: abi2 wrong_va_start
+TC144 native: stage3 nonvariadic_start
+TC144 native: abi2 nonvariadic_start
+TC144 native: stage3 unpromoted_va_arg
+TC144 native: abi2 unpromoted_va_arg
+TC144 native: stage3 cross_module_signature
+TC144 native: abi2 cross_module_signature
+ok
+test_exact_guest_probe_compiles_in_both_profiles (__main__.Calls.test_exact_guest_probe_compiles_in_both_profiles) ... ok
+test_native_output_storage_honors_two_mib_selection (__main__.Calls.test_native_output_storage_honors_two_mib_selection) ... ok
+test_selected_call_limits_reach_both_compilers (__main__.Calls.test_selected_call_limits_reach_both_compilers) ... ok
+test_static_callback_forward_definition_and_private_refusal (__main__.Calls.test_static_callback_forward_definition_and_private_refusal) ... ok
+test_static_callback_imports_in_aggregates_and_local_statics (__main__.Calls.test_static_callback_imports_in_aggregates_and_local_statics) ... ok
+test_static_callback_keeps_import_and_exact_symbol_identity (__main__.Calls.test_static_callback_keeps_import_and_exact_symbol_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.972s
+
+OK
+
+$ python3 scripts/test_anka110_compact_runtime.py
+test_bootstrap_intrinsics_never_enter_protected_c (__main__.CompactRuntime.test_bootstrap_intrinsics_never_enter_protected_c) ... ok
+test_call_patches_use_all_22_bits_and_refuse_the_next_word (__main__.CompactRuntime.test_call_patches_use_all_22_bits_and_refuse_the_next_word) ... ok
+test_forward_call_to_four_mod_eight_definition (__main__.CompactRuntime.test_forward_call_to_four_mod_eight_definition) ... ok
+test_isa_ret_contract_matches_the_instruction_table (__main__.CompactRuntime.test_isa_ret_contract_matches_the_instruction_table) ... ok
+test_last_four_byte_slot_and_patch_preserve_neighbor (__main__.CompactRuntime.test_last_four_byte_slot_and_patch_preserve_neighbor) ... ok
+test_no_padding_nops_and_exact_four_byte_code_in_both_producers (__main__.CompactRuntime.test_no_padding_nops_and_exact_four_byte_code_in_both_producers) ... ok
+test_odd_module_boundaries_rebase_calls_and_protected_literals (__main__.CompactRuntime.test_odd_module_boundaries_rebase_calls_and_protected_literals) ... ok
+test_old_versions_and_eight_byte_relocations_are_refused (__main__.CompactRuntime.test_old_versions_and_eight_byte_relocations_are_refused) ... ok
+test_selected_large_profile_refuses_then_accepts_identical_bytes (__main__.CompactRuntime.test_selected_large_profile_refuses_then_accepts_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.817s
+
+OK
+
+$ python3 scripts/test_anka110_compiler_memory.py
+test_actual_guest_initializer_accepts_tables_above_sixteen_mib_and_rejects_extent_overflow (__main__.GuestTables.test_actual_guest_initializer_accepts_tables_above_sixteen_mib_and_rejects_extent_overflow) ... ok
+test_config_is_complete_strict_bounded_and_never_clamped (__main__.Memory.test_config_is_complete_strict_bounded_and_never_clamped) ... ok
+test_exact_placement_and_profile_object_rounding (__main__.Memory.test_exact_placement_and_profile_object_rounding) ... ok
+test_kernel_stacks_and_traps_are_in_addition_to_the_placement_pool (__main__.Memory.test_kernel_stacks_and_traps_are_in_addition_to_the_placement_pool) ... ok
+test_larger_output_and_tables_above_sixteen_mib_have_no_hidden_virtual_ceiling (__main__.Memory.test_larger_output_and_tables_above_sixteen_mib_have_no_hidden_virtual_ceiling) ... ok
+test_overflow_and_large_source_refuse_without_allocating (__main__.Memory.test_overflow_and_large_source_refuse_without_allocating) ... ok
+test_real_failure_small_placement_refuses_before_use_and_selected_profile_fits (__main__.Memory.test_real_failure_small_placement_refuses_before_use_and_selected_profile_fits) ... ok
+test_signed_call_boundaries_and_both_address_alignments (__main__.Memory.test_signed_call_boundaries_and_both_address_alignments) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.430s
+
+OK

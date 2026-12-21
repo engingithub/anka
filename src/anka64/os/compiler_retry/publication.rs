@@ -108,7 +108,7 @@ pub(crate) fn publication_profile(policy:StructureLimits, sources:crate::anka64:
         .chain([run.quantum as u64,run.compile_dispatches as u64,run.link_dispatches as u64,
             run.bootstrap_output_bytes as u64,run.producer_output_bytes as u64,run.application_output_bytes as u64,
             run.bootstrap_functions as u64,run.bootstrap_fixups as u64])
-        .chain(locale.binding_words()).flat_map(u64::to_le_bytes).collect()
+        .chain(run.call_words()).chain([144,crate::anka64::aom::AOM_VERSION,crate::anka64::compiler_adapter::interfaces::TYPE_VERSION,7,5]).chain(locale.binding_words()).flat_map(u64::to_le_bytes).collect()
 }
 
 fn sealed_length(f: &Fabric, domain: DomainId, key: LinkedArtifactKey) -> Result<u64, PublicationError> {

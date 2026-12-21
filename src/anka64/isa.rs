@@ -119,7 +119,10 @@ impl DecodedInsn {
             Sem::PointerLoad|Sem::PointerStore => !pair(self.rd)||!pair(self.rs1),
             Sem::PointerRead|Sem::PointerWrite => self.rd>12||!pair(self.rs1)||self.rs2!=0||func>3,
             Sem::PointerLocal => !pair(self.rd)||self.rs1!=0||self.imm<0,
-            Sem::PointerUnframe => self.raw & 0x3ffffff != 0,
+            Sem::PointerUnframe | Sem::PointerCall => self.raw & 0x3ffffff != 0,
+            Sem::PointerFunction => self.raw & (15<<22) != 0,
+            Sem::PointerArgument => self.rd>10 || self.rd%2!=0 || self.rs1!=0 || self.imm<0,
+            Sem::PointerVa => self.rs2!=0 || func>3 || !pair(self.rd) || !pair(self.rs1),
             _=>false,
         }
     }
@@ -253,6 +256,7 @@ pub fn disassemble(insn: &DecodedInsn) -> String {
             d.name, insn.imm),
         Operands::Imm8 => format!("{} #{}",
             d.name, insn.imm as u8),
+        Operands::PointerVa => format!("{} {}, {}, {}",d.name,REG_NAMES[insn.rd as usize],REG_NAMES[insn.rs1 as usize],insn.raw&0x3fff),
         Operands::PointerWidth => format!("{} {}, [{}], {}",d.name,REG_NAMES[insn.rd as usize],REG_NAMES[insn.rs1 as usize],1u64 << (insn.raw&3)),
         Operands::ManifestIndex => format!("{} #{}",d.name,insn.imm),
         Operands::NoOps => d.name.to_string(),
@@ -372,6 +376,10 @@ impl Asm64 {
     }
     pub fn pread(&mut self,d:u8,s:u8,width:u64) { self.pointer_width(0x2a,d,s,width); }
     pub fn pwrite(&mut self,d:u8,s:u8,width:u64) { self.pointer_width(0x2b,d,s,width); }
+    pub fn pfunc(&mut self,offset:i32){assert!((-(1<<21)..(1<<21)).contains(&offset));self.emit_pointer_word((0x2f<<26)|(offset as u32&0x3fffff));}
+    pub fn pcall(&mut self){self.emit_pointer_word(0x31<<26);}
+    pub fn parg(&mut self,rd:u8,index:u32){Self::assert_pair(rd);assert!(index<1<<17);self.emit_pointer_word(encode_i(0x33,rd,0,index as i32));}
+    pub fn pva(&mut self,rd:u8,rs:u8,mode:u32){Self::assert_pair(rd);Self::assert_pair(rs);assert!(mode<=3);self.emit_pointer_word(encode_r(0x35,rd,rs,0)|mode);}
     pub fn pframe(&mut self,index:u32) { assert!(index<1<<26);self.emit_pointer_word(encode_s(0x2c,index)); }
     pub fn plocal(&mut self,d:u8,index:u32) { Self::assert_pair(d);assert!(index<1<<17);self.emit_pointer_word(encode_i(0x2d,d,0,index as i32)); }
     pub fn punframe(&mut self) { self.emit_pointer_word(encode_s(0x2e,0)); }
@@ -534,7 +542,10 @@ mod tests {
             Sem::PointerRead|Sem::PointerWrite=>Some(encode_r(d.opcode,12,6,0)|3),
             Sem::PointerFrame=>Some(encode_s(d.opcode,7)),
             Sem::PointerLocal=>Some(encode_i(d.opcode,4,0,7)),
-            Sem::PointerUnframe=>Some(encode_s(d.opcode,0)),
+            Sem::PointerUnframe|Sem::PointerCall=>Some(encode_s(d.opcode,0)),
+            Sem::PointerFunction=>Some((d.opcode as u32)<<26|7),
+            Sem::PointerArgument=>Some(encode_i(d.opcode,4,0,7)),
+            Sem::PointerVa=>Some(encode_r(d.opcode,4,6,0)|2),
             _=>None,
         }
     }

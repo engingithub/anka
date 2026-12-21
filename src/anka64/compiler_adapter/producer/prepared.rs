@@ -10,6 +10,7 @@ struct ConstructionPolicy {
     structures: StructureLimits,
     preprocessing: PreprocessingPolicy,
     linker: ankald::LinkerMemory,
+    memory: crate::anka64::dev_compiler::memory::CompilerMemory,
 }
 
 impl ConstructionPolicy {
@@ -20,6 +21,8 @@ impl ConstructionPolicy {
             preprocessing: PreprocessingPolicy::from_environment()?,
             linker: ankald::LinkerMemory::producer_from_environment()
                 .map_err(|e| format!("producer linker policy: {e:?}"))?,
+            memory: crate::anka64::dev_compiler::memory::CompilerMemory::selected(true)
+                .map_err(|e| format!("producer compiler memory policy: {e:?}"))?,
         };
         policy.compiler.source_policy().validate_preprocessing(policy.preprocessing.output_bytes)?;
         Ok(policy)
@@ -100,6 +103,15 @@ mod tests {
         }).collect::<Vec<_>>().join("\n");
         let original=ConstructionPolicy { linker:ankald::LinkerMemory::parse(text).unwrap()[1], ..base };
         changed=ConstructionPolicy { linker:ankald::LinkerMemory::parse(&larger).unwrap()[1], ..base };
+        assert!(original.require_same(changed).is_err());
+        let text=include_str!("../../../../config/compiler-memory.conf");
+        let larger=text.lines().map(|line| {
+            if let Some(value)=line.strip_prefix("producer_ram_bytes=") {
+                format!("producer_ram_bytes={}",value.parse::<u64>().unwrap()+4096)
+            } else { line.to_owned() }
+        }).collect::<Vec<_>>().join("\n");
+        let original=ConstructionPolicy { memory:crate::anka64::dev_compiler::memory::CompilerMemory::parse(text).unwrap()[1], ..base };
+        changed=ConstructionPolicy { memory:crate::anka64::dev_compiler::memory::CompilerMemory::parse(&larger).unwrap()[1], ..base };
         assert!(original.require_same(changed).is_err());
     }
 }

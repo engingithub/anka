@@ -11,6 +11,7 @@
 //! each opcode.
 
 mod addressing;
+mod calls;
 mod control_flow;
 use super::desc::{Sem, AluOp, FlagEffect as DescFlagEffect};
 use super::fabric::Fabric;
@@ -428,13 +429,15 @@ impl Anka64Core {
     /// Trusted loader admission. Manifest bytes cannot be supplied by user registers.
     /// Trusted VM loader for frame-only images. Reuse the canonical parser
     /// and sealed-code/stack binding without exposing pointer issuance.
-    #[cfg(feature = "qemu-frames")]
+    #[cfg(any(test, feature = "qemu-frames"))]
     pub fn admit_frame_image(&mut self, fabric: &mut Fabric, code: &[u8], metadata: &[u8],
         stack_low: u64, stack_high: u64) -> Result<(), super::pointer_frames::FrameError> {
         use super::pointer_frames::{FrameError, ValidatedPointerProgram};
-        if self.pc != 0 || self.halted || metadata.get(8..16) != Some(&6u64.to_le_bytes()[..]) {
+        if self.pc != 0 || self.halted {
             return Err(FrameError::Manifest);
         }
+        // The canonical parser owns the wire version and exact consumption.
+        // A second version gate here can make every current image inadmissible.
         let program = ValidatedPointerProgram::from_image(code, metadata)?
             .ok_or(FrameError::Manifest)?;
         if !program.literals.is_empty() || !program.statics.objects.is_empty() || !program.statics.sites.is_empty() {
@@ -461,6 +464,8 @@ impl Anka64Core {
         let fail=|| PointerMachineError::Frame(FrameError::Geometry);
         if self.pointer_frames.is_some()||!self.event_frames.is_empty()||!self.return_stack.is_empty()
             || self.privilege!=Privilege::User||stack_high<=stack_low||stack_low%16!=0||stack_high%16!=0 { return Err(fail()); }
+        let call_policy=fabric.compiler_run_config;
+        program.calls.validate(&program.code,&program.frames,call_policy,&std::collections::BTreeSet::new()).map_err(PointerMachineError::Frame)?;
         let (object,offset)=self.checked_pointer_mapping(code_base,program.code.len() as u64)?;
         let obj=fabric.objects.get(&object).ok_or_else(fail)?;
         if obj.state!=ObjectState::Sealed { return Err(fail()); }
@@ -504,13 +509,47 @@ impl Anka64Core {
             if physical.checked_add(length).is_none_or(|n|n>fabric.mem_size() as u64)
                 || fabric.read_physical(physical,length)!=program.statics.wire_bytes {return Err(fail());}
         }
+        if !program.calls.wire_bytes.is_empty(){
+            let relative=metadata_start.checked_add(program.calls.wire_offset as u64).ok_or_else(fail)?;
+            let length=program.calls.wire_bytes.len() as u64;
+            let address=code_base.checked_add(relative).ok_or_else(fail)?;
+            let at=offset.checked_add(relative).ok_or_else(fail)?;
+            if self.checked_pointer_mapping(address,length)?!=(object,at){return Err(fail());}
+            let physical=fabric.translate(object,at).ok_or_else(fail)?;
+            if physical.checked_add(length).is_none_or(|end|end>fabric.mem_size() as u64)
+                || fabric.read_physical(physical,length)!=program.calls.wire_bytes{return Err(fail());}
+        }
+        // Function relocations name exact admitted entries. Mint private callable
+        // identities only after image validation, and unwind them on any failure.
+        let mut calls=super::calls::CallState::new(call_policy);
+        let mut callable_map=Vec::new();
+        let mut targets=std::collections::BTreeSet::new();
+        for object in &program.statics.objects {for relocation in &object.relocations {
+            if relocation.length==0 {
+                if program.calls.entry(relocation.target).is_none()||code_base.checked_add(relocation.target).is_none(){return Err(fail());}
+                targets.insert(relocation.target);
+            }
+        }}
+        let callable_charge=targets.len().checked_mul(std::mem::size_of::<super::calls::Callable>()).ok_or_else(fail)?;
+        if !calls.can_retain(targets.len(),callable_charge,fabric.structure_limits.tracked_objects,fabric.structure_limits.tracked_bytes){return Err(fail());}
+        calls.functions.try_reserve_exact(targets.len()).map_err(|_|fail())?;
+        callable_map.try_reserve_exact(targets.len()).map_err(|_|fail())?;
+        let callable_owner=if targets.is_empty(){None}else{Some(self.heap_owner().map_err(PointerMachineError::Heap)?)};
+        for target in targets {
+            let address=code_base.checked_add(target).ok_or_else(fail)?;
+            let token=match fabric.scoped_pointers.issue_opaque(callable_owner.unwrap()) {
+                Ok(token)=>token,
+                Err(e)=>{calls.retire(&mut fabric.scoped_pointers,callable_owner);return Err(PointerMachineError::Pointer(e));}
+            };
+            calls.functions.push(super::calls::Callable{token,entry:address});calls.live_bytes+=std::mem::size_of::<super::calls::Callable>();callable_map.push((target,token));
+        }
         assert!(fabric.protect_pointer_stack(stack_object,self.context_id,self.domain));
         if static_bytes!=0 {
             let mut request=self.make_request(stack_object,stack_offset,Width::Byte,AccessKind::Read);
             request.length=static_bytes;
-            match fabric.issue_static_storage(self.context_id,request,stack_low,&program.statics) {
+            match fabric.issue_static_storage(self.context_id,request,stack_low,&program.statics,&callable_map) {
                 Ok((scope,pointers))=>{self.static_scope=Some(scope);self.static_pointers=pointers;},
-                Err(e)=>{fabric.abandon_static_stack_claim(stack_object,self.context_id,self.domain);return Err(e);}
+                Err(e)=>{calls.retire(&mut fabric.scoped_pointers,callable_owner);fabric.abandon_static_stack_claim(stack_object,self.context_id,self.domain);return Err(e);}
             }
         }
         if !registrations.is_empty() {
@@ -518,7 +557,7 @@ impl Anka64Core {
                 Ok((scope,pointers))=>{self.literal_scope=Some(scope);self.literal_pointers=pointers;},
                 Err(e)=>{
                     if let Some(scope)=self.static_scope.take(){let _=fabric.retire_pointer_frame(scope,&self.static_pointers);}
-                    self.static_pointers.clear();fabric.abandon_static_stack_claim(stack_object,self.context_id,self.domain);return Err(e);
+                    self.static_pointers.clear();calls.retire(&mut fabric.scoped_pointers,callable_owner);fabric.abandon_static_stack_claim(stack_object,self.context_id,self.domain);return Err(e);
                 }
             }
         }
@@ -531,7 +570,7 @@ impl Anka64Core {
         self.pointer_frames=Some(FrameState { program,context:self.context_id,domain:self.domain,
             code_object:object,code_generation:generation,code_offset:offset,code_base,stack_low,
             stack_high,stack_object,stack_generation,stack_offset,cursor:stack_high,
-            pending_entry:Some(code_base),active:Vec::new() });
+            pending_entry:Some(code_base),active:Vec::new(),calls,startup_call:None });
         self.write_register(SP as usize,stack_high);
         Ok(())
     }
@@ -678,6 +717,7 @@ impl Anka64Core {
             registrations.push((request,address,local.writable));
         }
         let parent_cursor=state.cursor;
+        let root=self.prepare_root_arguments(fabric)?;
         // Reserve every host container before Fabric's first payload/tag write.
         self.pointer_frames.as_mut().unwrap().active.try_reserve(1).map_err(|_|capacity())?;
         let (scope,locals)=fabric.issue_pointer_frame(self.context_id,whole,base,registrations)?;
@@ -685,6 +725,7 @@ impl Anka64Core {
             parent_cursor,parent_fp:self.r[FP as usize],return_lr:self.r[LR as usize],locals };
         let state=self.pointer_frames.as_mut().unwrap();
         state.active.push(active);state.cursor=base;state.pending_entry=None;
+        self.commit_call_snapshot(root);
         self.write_register(SP as usize,base);self.write_register(FP as usize,base);
         Ok(())
     }
@@ -704,6 +745,8 @@ impl Anka64Core {
             return Err(PointerMachineError::Frame(super::pointer_frames::FrameError::Control));
         }
         fabric.retire_pointer_frame(frame.scope,&frame.locals)?;
+        let owner=self.heap_owner().ok();
+        self.pointer_frames.as_mut().unwrap().calls.retire_depth(self.return_stack.len(),&mut fabric.scoped_pointers,owner);
         let frame=self.pointer_frames.as_mut().unwrap().active.pop().unwrap();
         self.pointer_frames.as_mut().unwrap().cursor=frame.parent_cursor;
         self.write_register(SP as usize,frame.parent_cursor);self.write_register(FP as usize,frame.parent_fp);
@@ -713,11 +756,14 @@ impl Anka64Core {
     /// Trusted death/unwind path also retires event-suspended allocations.
     pub(crate) fn retire_all_pointer_frames(&mut self,fabric:&mut Fabric) {
         self.string_cursor=None;
+        let owner=self.heap_owner().ok();
         if let Some(mut state)=self.pointer_frames.take() {
+            state.calls.retire(&mut fabric.scoped_pointers,owner);
             while let Some(frame)=state.active.pop() { let _=fabric.retire_pointer_frame(frame.scope,&frame.locals); }
         }
         for saved in self.saved_event_contexts.iter_mut().rev() {
-            if let Some(state)=saved.image.as_mut().and_then(|i| i.frames.take()) {
+            if let Some(mut state)=saved.image.as_mut().and_then(|i| i.frames.take()) {
+                state.calls.retire(&mut fabric.scoped_pointers,owner);
                 for frame in state.active.iter().rev() { let _=fabric.retire_pointer_frame(frame.scope,&frame.locals); }
             }
         }
@@ -1100,7 +1146,7 @@ impl Anka64Core {
             return self.pointer_fault(PointerMachineError::ContextMode);
         }
         match insn.desc.semantics {
-            Sem::PointerMove|Sem::PointerAdd|Sem::PointerLoad|Sem::PointerStore|Sem::PointerRead|Sem::PointerWrite|Sem::PointerFrame|Sem::PointerLocal|Sem::PointerUnframe => {
+            Sem::PointerMove|Sem::PointerAdd|Sem::PointerLoad|Sem::PointerStore|Sem::PointerRead|Sem::PointerWrite|Sem::PointerFrame|Sem::PointerLocal|Sem::PointerUnframe|Sem::PointerFunction|Sem::PointerArgument|Sem::PointerVa => {
                 if let Err(error)=self.frame_current(fabric) { return self.pointer_fault(error); }
                 let result=(|| {
                     match insn.desc.semantics {
@@ -1122,6 +1168,13 @@ impl Anka64Core {
                         Sem::PointerFrame=>self.enter_pointer_frame(fabric,insn.imm as usize),
                         Sem::PointerLocal=>self.lookup_pointer_local(fabric,insn.rd,insn.imm as usize),
                         Sem::PointerUnframe=>self.leave_pointer_frame(fabric),
+                        Sem::PointerFunction=>{
+                            let target=(self.pc as i128)+(insn.imm as i128)*4;
+                            let target=u64::try_from(target).map_err(|_|PointerMachineError::Frame(super::pointer_frames::FrameError::Geometry))?;
+                            self.pointer_function(fabric,target)
+                        },
+                        Sem::PointerArgument=>self.pointer_argument(fabric,insn.rd,insn.imm as usize),
+                        Sem::PointerVa=>self.pointer_va(fabric,insn.rd,insn.rs1,insn.raw&0x3fff),
                         _=>unreachable!(),
                     }
                 })();
@@ -1227,9 +1280,14 @@ impl Anka64Core {
                     next_pc = (self.pc as i64 + insn.imm * 4) as u64;
                 }
             }
-            Sem::Call => {
+            Sem::Call | Sem::PointerCall => {
+                let call_target=if insn.desc.semantics==Sem::PointerCall{
+                    match self.pointer_call_target(fabric){Ok(t)=>t,Err(e)=>return self.pointer_fault(e)}
+                }else{
+                    match u64::try_from((self.pc as i128)+(insn.imm as i128)*4){Ok(t)=>t,Err(_)=>return self.pointer_fault(PointerMachineError::Frame(super::pointer_frames::FrameError::Control))}
+                };
                 if let Some(state)=&self.pointer_frames {
-                    let target=(self.pc as i128)+(insn.imm as i128)*4;
+                    let target=call_target as i128;
                     if !state.program.frames.iter().any(|f| (state.code_base+f.entry) as i128==target) {
                         return self.pointer_fault(PointerMachineError::Frame(super::pointer_frames::FrameError::Control));
                     }
@@ -1275,14 +1333,17 @@ impl Anka64Core {
                         });
                     }
                 };
+                if self.return_stack.try_reserve(1).is_err(){return self.pointer_fault(PointerMachineError::Frame(super::pointer_frames::FrameError::Capacity));}
+                let call=match self.prepare_call_snapshot(fabric,call_target){Ok(c)=>c,Err(e)=>return self.pointer_fault(e)};
                 // All resolved — commit atomically:
+                self.commit_call_snapshot(call);
                 self.write_register(LR as usize, return_addr);
                 self.return_stack.push(ReturnAuthority {
                     code_object: code_obj,
                     generation: obj_gen,
                     target: return_addr,
                 });
-                next_pc = (self.pc as i64 + insn.imm * 4) as u64;
+                next_pc = call_target;
                 if let Some(state)=self.pointer_frames.as_mut() { state.pending_entry=Some(next_pc); }
             }
             Sem::Ret => {
@@ -1520,6 +1581,7 @@ impl Anka64Core {
 #[cfg(test)]
 mod tests {
     mod addressing;
+    mod frame_image;
     mod division_remainder;
     mod integers;
     mod strings;

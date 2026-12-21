@@ -9,7 +9,7 @@ use std::sync::OnceLock;
 
 use super::aom::{
     AomError, AomModule, AOM_BINDING_EXPORT, AOM_BINDING_IMPORT,
-    AOM_HEADER_SIZE, AOM_RELOC_CALL_PC22, AOM_SECTION_CODE,
+    AOM_HEADER_SIZE, AOM_RELOC_CALL_PC22, AOM_SECTION_CODE, AOM_VERSION,
 };
 use super::dev_compiler::{
     bootstrap_extended_ccb, compile_c_to_aom_stage3, compile_c_with_extended_ccb,
@@ -177,7 +177,7 @@ fn p103_public_struct_signature_uses_canonical_evidence_not_local_ordinal() {
     let object = compile_aom(
         "struct item{int x;};int expose(struct item *p){return 0;}"
     ).expect("TC135 permits public structure pointers with canonical evidence");
-    assert_eq!(u64::from_le_bytes(object.bytes[8..16].try_into().unwrap()), 5);
+    assert_eq!(u64::from_le_bytes(object.bytes[8..16].try_into().unwrap()), AOM_VERSION);
     let provider = AomModule::parse(&object.bytes).unwrap();
     assert_eq!(provider.symbol("expose").unwrap().parameter_types, vec![1004]);
     assert!(!provider.interface.is_empty());
@@ -212,11 +212,12 @@ fn p103_parser_rejects_unknown_version_and_bad_relocation_bounds() {
     ).expect("valid object before mutation");
 
     let mut bad_version = object.bytes.clone();
-    bad_version[8..16].copy_from_slice(&6u64.to_le_bytes());
-    assert_eq!(AomModule::parse(&bad_version), Err(AomError::UnsupportedVersion(6)));
+    let next_version = AOM_VERSION.checked_add(1).unwrap();
+    bad_version[8..16].copy_from_slice(&next_version.to_le_bytes());
+    assert_eq!(AomModule::parse(&bad_version), Err(AomError::UnsupportedVersion(next_version)));
     let mut previous = object.bytes.clone();
-    previous[8..16].copy_from_slice(&4u64.to_le_bytes());
-    assert_eq!(AomModule::parse(&previous), Err(AomError::UnsupportedVersion(4)));
+    previous[8..16].copy_from_slice(&(AOM_VERSION-1).to_le_bytes());
+    assert_eq!(AomModule::parse(&previous), Err(AomError::UnsupportedVersion(AOM_VERSION-1)));
 
     let parsed = AomModule::parse(&object.bytes).expect("valid object");
     let mut bad_relocation = object.bytes.clone();

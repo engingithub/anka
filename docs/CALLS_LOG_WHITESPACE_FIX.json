@@ -1,0 +1,50 @@
+{
+  "task": "TC144 commit whitespace correction",
+  "date": "2026-12-21",
+  "scope": "Documentation logs and their recorded hashes only. No Rust, C, Kleis, fixtures, configuration, compiler output or acceptance result changed.",
+  "normalization": "Remove trailing ASCII spaces/tabs and surplus final blank lines. Preserve every non-whitespace byte and diagnostic in the logs.",
+  "original_hashes_preserved": true,
+  "changed_files": {
+    "docs/CALLS_COMPILER_MEMORY_FAILURE.log": {
+      "before_sha256": "74eec792fce9bdfba74cc0ee592e9aac75abe54f9549b01b27490b9e7132fba3",
+      "after_sha256": "b4a721be9e59b53593bef3404a8c0293afe00b81ef7ea3b6f53e255922483255",
+      "before_bytes": 431320,
+      "after_bytes": 431290,
+      "trailing_whitespace_lines_removed": 17,
+      "extra_final_blank_lines_removed": 0
+    },
+    "docs/CALLS_MODULE_BUILD_FAILURE.log": {
+      "before_sha256": "574d89917736baedb71028441aae7c0a6579b797a26219ffff76ffd45865efb5",
+      "after_sha256": "0f297cb4b9507571cfeb2609cb14a7bbe9f2f5723eeed0e4da2262a2f9951971",
+      "before_bytes": 4964,
+      "after_bytes": 4963,
+      "trailing_whitespace_lines_removed": 1,
+      "extra_final_blank_lines_removed": 0
+    },
+    "docs/CALLS_NATIVE.log": {
+      "before_sha256": "63a84b4b088310f3a4b4ba48ec4a59f20ef76879c3ec85a93540d05a271372e1",
+      "after_sha256": "456d289b3239d516fb1bfd4bf4d50d9ec06a7d35be274785b20b9a89df7c4363",
+      "before_bytes": 19506,
+      "after_bytes": 19505,
+      "trailing_whitespace_lines_removed": 0,
+      "extra_final_blank_lines_removed": 1
+    },
+    "docs/CALLS_COMPILER_MEMORY_FIX.json": {
+      "before_sha256": "6de8113cb355b28df27911985a83a5108913fc41a79b14905c77fde37a1b8feb",
+      "after_sha256": "a509d6f5a54451395aaff3727c51489c4c714a019bc037e37c8a58c386bdb87d",
+      "before_bytes": 226623,
+      "after_bytes": 226623
+    },
+    "docs/CALLS_PACKAGE_MANIFEST.json": {
+      "before_sha256": "fbdaf3db0fcc9f5ead29ba3e6d0199276337d42ba8e48135c42b9e8ab300e2e1",
+      "after_sha256": "e56fa4919d9a974c69a268b9948c70199f9c665ec0d569911032e7971c246cfd",
+      "before_bytes": 73868,
+      "after_bytes": 73868
+    }
+  },
+  "validation": {
+    "git_diff_cached_check": "passed",
+    "log_non_whitespace_bytes_identical": true,
+    "full_regression_rerun_required": false
+  }
+}

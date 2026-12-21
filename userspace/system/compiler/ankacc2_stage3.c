@@ -1,3 +1,13 @@
+int qcw();
+int qfvalue(int fi);
+int qvaname(int ns,int nl);
+int qva(int mode);
+int qcmemit(int codebytes,int symbols);
+int qfnarg(int type,int index);
+int qcallsite(int pc,int type,int args);
+int qcall(int type,int fi,int target);
+int qctype(int d);
+int qfnmake(int result,int params,int packed);
 int quaddr(int d,int offset,int member);
 int qurelbytes(int p);
 int qurelout(int p);
@@ -231,10 +241,10 @@ int xt=0;
 int frames=0;
 int used=0;
 int i=0;
-if((b<=0)|((b&4095)!=0)|(((256<<16)-128)<b)){*49176=29;return 0;}
+if((b<=0)|((b&4095)!=0)|(((((1<<62)-1)+(1<<62))-128)<b)){*49176=29;return 0;}
 cap=*(b+16);f=*(b+24);x=*(b+32);
 if((*b!=((12594<<16)|21570))|((*(b+8)!=1)&(*(b+8)!=2))|(cap<=0)|((cap&4095)!=0)){*49176=29;return 0;}
-if((f<=0)|(4096<f)|(x<=0)|(4096<x)|((256<<16)-b<cap)){*49176=29;return 0;}
+if((f<=0)|(4096<f)|(x<=0)|(4096<x)|(((((1<<62)-1)+(1<<62))-b)<cap)){*49176=29;return 0;}
 ft=b+128;xt=ft+f*80;frames=xt+x*32;used=128+f*144+x*32;
 if(*(b+8)==2){
 i=104;while(i<128){if((*(b+i)<=0)|(4096<*(b+i))){*49176=29;return 0;}i=i+8;}
@@ -850,7 +860,8 @@ int qiget(int c){return ankaload32(73728+c);}
 
 int q36(int c,int y){int v=(y>>2)-(c>>2);
 if((y<112)|((y&3)!=0)|(v<(0-(1<<21)))|((1<<21)-1<v)){q3(35);return 0;}
-return qipatch(c,(50<<26)|((v<<42)>>42));}
+int op=qiget(c)>>26;if((op!=47)&(op!=50)){q3(35);return 0;}
+return qipatch(c,(op<<26)|((v<<42)>>42));}
 int q37(int i){
 if(((0-131071-1)<=i)&(i<=131071)){
 q35(q32(22,4,0,i));
@@ -870,7 +881,7 @@ c=c+1;}
 return 0;}
 int q60(int d,int e){
 int n=*68512;
-if(4096<=n){q3(8);return 0;}
+if((1<<17)<=n){q3(36);return 0;}
 int z=q24(d)*e;
 int length=z;
 if(z==0){q3(9);return 0;}
@@ -920,21 +931,17 @@ if(q15(g,m,*a,*(a+8))==1){
 return c;}
 c=c+1;}
 return 0-1;}
-int qparam(int a,int c){
-int v=0;
-if(c<4){v=*(a+48+c*8);return v&((1<<32)-1);}
-v=*(a+48+(c-4)*8);
-return (v>>32)&((1<<32)-1);}
+int qparam(int a,int c){return *(*(a+48)+c*32);}
 int q39(int a,int w,int k){
 int c=0;
 
 if(qtbare(*(a+32))!=qtbare(w)){
 return 0;}
-if(*(a+40)!=k){
+if((*(a+40)!=k)|(*(a+56)!=*69840)){
 return 0;}
 c=0;
 while(c<k){
-if(qtbare(qparam(a,c))!=qtbare(*(61800+c*8))){
+if(qtbare(qparam(a,c))!=qtbare(*(*69832+c*32))){
 return 0;}
 c=c+1;}
 return 1;}
@@ -975,14 +982,8 @@ a=(*73224)+e*80;
 *(a+24)=aw;
 *(a+32)=w;
 *(a+40)=k;
-c=0;
-while(c<k){
-val=*(61800+c*8);
-if(c<4){old=*(a+48+c*8);*(a+48+c*8)=((old>>32)<<32)|(val&((1<<32)-1));}
-else{old=*(a+48+(c-4)*8);*(a+48+(c-4)*8)=(old&((1<<32)-1))|(val<<32);}
-c=c+1;}
-*49240=e+1;
-return e;}
+*(a+48)=*69832;*(a+56)=*69840;*(a+64)=qfnmake(w,*69832,k*2+*69840);
+*49240=e+1;return e;}
 int q41(int c,int fi){
 int e=0;
 int c6=0;
@@ -1010,7 +1011,7 @@ to=q19(bh);from=q19(ae);tq=qtqual(to);fq=qtqual(from);
 if((fq&tq)!=fq){return 0;}
 to=qtbare(to);from=qtbare(from);
 if(qacompat(to,from)==1){return 1;}
-if((to==3)|(from==3)){return 1;}return 0;
+if(((to==3)|(from==3))&(qctype(to)==0)&(qctype(from)==0)){return 1;}return 0;
 }
 if((q18(bh)==1)&(qtint(ae)==1)&(*49368==1)){return 1;}return 0;
 }
@@ -1109,6 +1110,7 @@ int d=packed&((1<<32)-1);
 if(((1<<28)<d)&(d<((1<<28)+65536))){return q17(2);}
 if(*49176!=0){return 0;}
 if(qaarray(d)==1){if(2<=*68480){qsgview(0,q24(d));}return q17(qaelem(d));}
+if((qctype(d)!=0)&(q18(d)==0)){return q17(d);}
 if((((packed>>33)&1))==0){return d;}
 if((100<=qtbare(d))&(qtbare(d)<4196)){return d;}
 if((qtint(d)==0)&(q18(d)==0)){q3(9);return 0;}
@@ -1419,8 +1421,7 @@ vi=0;
 d=0;
 if(j==12){
 q14();dt=q47(267);
-if((((dt>>33)&1))!=1){q3(9);return 0;}
-o=q17(dt&((1<<32)-1));}
+if((((dt>>33)&1))!=1){if(qctype(dt&((1<<32)-1))==0){q3(9);return 0;}o=dt&((1<<32)-1);}else{o=q17(dt&((1<<32)-1));}}
 else{
 if(j==11){
 q14();dt=q47(11);
@@ -1509,6 +1510,7 @@ ns=*49200;
 nl=*49208;
 q14();
 if(*49184==5){
+if(qvaname(ns,nl)!=0){o=qva(qvaname(ns,nl));}else{
 if(qrawname(ns,nl)!=0){
 if(*68480!=1){q3(9);return 0;}k=qrawname(ns,nl);q14();
 at=q47(1);if(qtint(at)==0){q3(9);return 0;}
@@ -1519,55 +1521,15 @@ if(k==1){q35(q32(31,1,0,0));q35(q32(22,2,0,16));q35(q33(7,1,1,2));q35(q32(31,1,0
 else{q35(q32(23,4,0,0));q35(q32(23,1,0,2));q35(q32(22,2,0,16));q35(q33(6,1,1,2));q35(q33(4,4,4,1));}o=1;
 }else{
 fi=q38(ns,nl);
-if(fi<0){q3(7);return 0;}
-c6=(*73224)+fi*80;
-k=*(c6+40);
-ap=0;
-ai=0;
-t0=0;t1=0;t2=0;t3=0;
-q14();
-while(ap<k){
-effects=*69752;*69752=0;at=q47(1);qcfmerge(effects,1);
-if(q42(qparam(c6,ap),at)==0){q3(9);return 0;}
-at=qparam(c6,ap);qtconvert(at);
-if(2<=*68480){
-t=q60(at,1);q61(4,at,t);
-if(ap==0){t0=t;}if(ap==1){t1=t;}if(ap==2){t2=t;}if(ap==3){t3=t;}
-if(ap==4){t4=t;}if(ap==5){t5=t;}if(ap==6){t6=t;}if(ap==7){t7=t;}
-}
-else{q35(q32(17,15,15,8));
-q35(q32(33,4,15,0));}
-ap=ap+1;
-if(ap<k){
-if(*49184!=10){q3(12);return 0;}
-q14();}}
-if(*49184!=6){q3(12);return 0;}
-q14();
-ap=0;
-while(ap<k){
-if(2<=*68480){
-t=t0;if(ap==1){t=t1;}if(ap==2){t=t2;}if(ap==3){t=t3;}
-if(ap==4){t=t4;}if(ap==5){t=t5;}if(ap==6){t=t6;}if(ap==7){t=t7;}
-d=qparam(c6,ap);
-if(q18(d)==1){ai=q16(ai,2);}
-if(8<ai+1+q18(d)){q3(12);return 0;}
-q62(ai,d,t);ai=ai+1+q18(d);
-}else{q35(q32(32,ap,15,(k-1-ap)*8));}
-ap=ap+1;}
-if((*68480<2)&(0<k)){q35(q32(16,15,15,k*8));}
-if(2<=*68480){q35(q32(22,10,0,0));q35(q32(22,11,0,0));}
-cp=*49224;
-q35(50<<26);
-if(*(c6+24)==1){q36(cp,*(c6+16));}
-else{q41(cp,fi);}
-if((2<=*68480)&(q18(*(c6+32))==1)){q35(q33(38,4,0,0));}else{q35(q33(10,4,0,0));}
-o=*(c6+32);}}
+if(fi<0){vi=q44(ns,nl);if(vi<0){vi=qglookup(ns,nl);if(vi==0){q3(7);return 0;}at=qgexpr(vi);}else{at=q45(vi);}
+d=qvalue(at);if(qctype(d)==0){q3(12);return 0;}t=q60(d,1);q61(4,d,t);o=qcall(d,0-1,t);
+}else{c6=qsdir(0)+fi*80;o=qcall(q17(*(c6+64)),fi,0-1);}}}}
 else{
 vi=q44(ns,nl);
 if(0<=vi){at=q45(vi);identity=((at>>48)&65535);o=at&((1<<32)-1);ref=(((at>>33)&1))&1;arraycount=0;}
 else{
 vi=qglookup(ns,nl);if(vi!=0){at=qgexpr(vi);identity=((at>>48)&65535);o=at&((1<<32)-1);ref=1;}else{vi=q30(ns,nl);
-if(*49496==1){q37(vi);o=1;known=1;value=vi;}else{q3(9);return 0;}}}}}
+if(*49496==1){q37(vi);o=1;known=1;value=vi;}else{fi=q38(ns,nl);if(fi<0){q3(9);return 0;}o=qfvalue(fi);}}}}}
 else{
 if(j==5){
 q14();
@@ -1583,8 +1545,9 @@ else{q3(4);return 0;}}}}}}}
 }
 }
 }
-while(((*49184==13)|(*49184==39)|(*49184==40))&(*49176==0)){
+while(((*49184==5)|(*49184==13)|(*49184==39)|(*49184==40))&(*49176==0)){
 identity=0;known=0;
+if(*49184==5){o=qvalue(o|(ref<<33));if(qctype(o)==0){q3(12);return 0;}t=qcfsave(o);o=qcall(o,0-1,t);ref=0;}else{
 if(*49184!=13){at=qsgmember(o|(ref<<33)|(arraycount<<34)|(identity<<48));identity=((at>>48)&65535);o=at&((1<<32)-1);ref=(((at>>33)&1))&1;arraycount=0;}else{
 o=qvalue(o|(ref<<33)|(arraycount<<34)|(identity<<48));arraycount=0;
 if(*49176!=0){return 0;}
@@ -1613,6 +1576,7 @@ else{q35(q33(10,12,6,0));q35(q33(10,6,4,0));}
 q37(sz);q35(q33(11,12,12,4));q35(q33(1,4,6,12));
 }
 q14();o=dt;ref=1;nz=0;
+}
 }
 }
 if((*49184==86)|(*49184==87)){j=*49184;q14();o=qcfupdate(o|(ref<<33)|(arraycount<<34)|(identity<<48),21+(j==87),1);ref=0;arraycount=0;known=0;nz=0;}
@@ -1844,17 +1808,28 @@ return 0;
 }
 int qsglocaltype(int ns,int nl){int vi=q44(ns,nl);if(vi<0){return 0;}return *(qsdir(8)+vi*40+16);}
 int q48(){
-int k=0;int d=0;int out=0;
+int k=0;int d=0;int out=0;int head=0;int tail=0;int node=0;int params=0;int i=0;
+*69832=0;*69840=0;
 if(*49184==6){return 0;}
 if(*49184==18){q4();if(q1()==41){q14();return 0;}}
 while((*49184!=6)&(*49176==0)){
-if(8<=k){q3(12);return k;}
+if(*49184==40){
+if(k==0){q3(12);return 0;}q14();if(*49184!=40){q3(12);return 0;}q14();if(*49184!=40){q3(12);return 0;}q14();
+if(*49184!=6){q3(12);return 0;}*69840=1;
+}
+else{if((*69800<=0)|(*69800<=k)|((1<<17)<=k)|(*69816<176)|((*69816-176)/96<=k)){q3(36);return k;}
 out=qtalloc(16);if(out==0){return 0;}d=qtspec();d=qadecl(d,1,out);
 if(qaarray(d)==1){d=q17(qaelem(d));}
 if((d==3)|((100<=d)&(d<4196))){q3(12);return k;}
-*(61800+k*8)=d;*(61864+k*8)=*out;*(61928+k*8)=*(out+8);k=k+1;
+node=qtalloc(40);if(node==0){return 0;}
+*(node+8)=d;*(node+16)=*out;*(node+24)=*(out+8);
+if(tail==0){head=node;}else{*tail=node;}tail=node;k=k+1;
 if(*49184==10){q14();}else{if(*49184!=6){q3(12);return k;}}
-}return k;}
+}}
+params=qtalloc(k*32);if(params==0){return 0;}node=head;
+while(i<k){*(params+i*32)=*(node+8);*(params+i*32+8)=*(node+16);*(params+i*32+16)=*(node+24);node=*node;i=i+1;}
+*69832=params;return k;}
+
 
 int q49(int bv){
 
@@ -1904,26 +1879,25 @@ int reg=0;
 int ay=0;
 int record=0;
 
-c6=(*73224)+fi*80;
+c6=(*73224)+fi*80;*69888=c6;
 *49288=0;
 *49296=0;
 if(2<=*68480){*68504=0;*68512=0;*68520=0;}
 c=0;
 while(c<k){
-ns=*(61864+c*8);
-nl=*(61928+c*8);
-d=*(61800+c*8);
+ns=*(*69832+c*32+8);
+nl=*(*69832+c*32+16);
+d=*(*69832+c*32);
 s=q43(ns,nl,d,1);
-*(61992+c*8)=s;
+*(*69832+c*32+24)=s;
 c=c+1;}
 c5=*49224;
 if(2<=*68480){q35(44<<26);}else{q35(q34(63));q35(q34(63));q35(q34(63));q35(q34(63));}
 c=0;
 reg=0;
 while(c<k){
-if(2<=*68480){d=*(61800+c*8);if(q18(d)==1){reg=q16(reg,2);}
-if(8<reg+1+q18(d)){q3(12);return 0;}q61(reg,d,*(61992+c*8));reg=reg+1+q18(d);}
-else{q35(q32(33,c,13,*(61992+c*8)));}c=c+1;}
+if(2<=*68480){d=*(*69832+c*32);q35(q32(51,4,0,c));q61(4,d,*(*69832+c*32+24));}
+else{if(c<8){q35(q32(33,c,13,*(*69832+c*32+24)));}else{q35(q32(32,4,10,(k-1-c)*8));q35(q32(33,4,13,*(*69832+c*32+24)));}}c=c+1;}
 ay=0;
 while((*49184!=8)&(*49184!=0)&(*49176==0)){ay=ay|q50();}
 q49(0);
@@ -1964,7 +1938,7 @@ q3(10);
 return 0;}
 c=0;
 while(c<k){
-if(*(61864+c*8)==0){
+if(*(*69832+c*32+8)==0){
 q3(12);
 return 0;}
 c=c+1;}
@@ -2000,7 +1974,7 @@ if((*49184==37)|(*49184==38)){
 builtin=*49184;
 if((*68480<2)|((builtin==37)&(w!=65539))|((builtin==38)&(w!=3))){q3(9);return 0;}
 q14();if(*49184!=5){q3(10);return 0;}q14();d=q48();
-if((d!=1)|((builtin==37)&(*61800!=1))|((builtin==38)&(*61800!=65539))|(*49184!=6)){q3(12);return 0;}
+if((d!=1)|((builtin==37)&(*(*69832)!=1))|((builtin==38)&(*(*69832)!=65539))|(*49184!=6)){q3(12);return 0;}
 q14();if(*49184!=9){q3(10);return 0;}q14();return 0;}
 cd=*out;cf=*(out+8);if(cf==0){q3(10);return 0;}
 if(*49184!=5){
@@ -2083,11 +2057,11 @@ q55(*(c6+16)-112);}
 else{
 q55(0);
 q55(0);}
-q55(0);
+q55(*(c6+56));
 q55(qsgwire(rt));
 q55(*(c6+40));
 p=0;
-while(p<8){
+while((p<8)|(p<*(c6+40))){
 if(p<*(c6+40)){
 q55(qsgwire(qparam(c6,p)));}
 else{
@@ -2129,12 +2103,14 @@ int count=0;
 f=*(49240);
 typecount=0;changed=1;qgtypes(0);
 fi=0;while(fi<f){rec=qsdir(0)+fi*80;
-if(*(rec+24)!=0){tk=0;while(tk<=*(rec+40)){
+if(*(rec+24)!=0){tr=qsdir(16)+(*(rec+64)-100)*48;*(tr+40)=*(tr+40)|(1<<32);tk=0;while(tk<=*(rec+40)){
 tref=*(rec+32);if(0<tk){tref=qparam(rec,tk-1);}
 tag=qttag(tref);
 if((100<=tag)&(tag<4196)){tr=qsdir(16)+(tag-100)*48;*(tr+40)=*(tr+40)|(1<<32);}
 tk=tk+1;}}
 fi=fi+1;}
+tr=*69848;while(tr!=0){tag=qttag(*(tr+16));if((100<=tag)&(tag<4196)){t2=qsdir(16)+(tag-100)*48;*(t2+40)=*(t2+40)|(1<<32);}
+tref=*(tr+24);while(tref!=0){tag=qttag(*(tref+8));if((100<=tag)&(tag<4196)){t2=qsdir(16)+(tag-100)*48;*(t2+40)=*(t2+40)|(1<<32);}tref=*tref;}tr=*tr;}
 while(changed!=0){changed=0;fi=0;
 while(fi<*(49272)){rec=qsdir(16)+fi*48;
 if((*(rec+40)&(1<<32))!=0){tk=0;
@@ -2148,7 +2124,7 @@ fi=0;while(fi<*(49272)){
 if((*(qsdir(16)+fi*48+40)&(1<<32))!=0){typecount=typecount+1;}fi=fi+1;}
 if(0<sc){
 trailer=*(49224);
-q55((65|(78<<8)|(75<<16)|(65<<24)|(84<<32)|(89<<40)|(49<<48)));q55(5);q55(0);q55(typecount);q55(sc);
+q55((65|(78<<8)|(75<<16)|(65<<24)|(84<<32)|(89<<40)|(49<<48)));q55(6);q55(0);q55(typecount);q55(sc);
 fi=0;while(fi<*(49272)){
 rec=qsdir(16)+fi*48;
 if((*(rec+40)&(1<<32))!=0){
@@ -2156,15 +2132,19 @@ qaname(fi+100);
 
 count=*(rec+24);q55((0<count)&((qaarray(fi+100)==0)|(0<*(rec+32))));q55(*(rec+32));
 if(count==0){q55(0);}else{q55(*(rec+40)&65535);}
-q55(count);if(count==0){q55(0);}else{q55(((*(rec+40))>>16)&65535);}q55((*(rec+8)==0)+qaarray(fi+100)+3*((*(rec+40)&(1<<34))!=0));
+q55(count);
+if(qctype(fi+100)!=0){q55(((*(rec+40))>>36)&1);q55(5);}
+else{if(count==0){q55(0);}else{q55(((*(rec+40))>>16)&65535);}q55((*(rec+8)==0)+qaarray(fi+100)+3*((*(rec+40)&(1<<34))!=0));}
 tk=0;while(tk<count){t2=qsdir(20)+(*(rec+16)+tk)*40;
-if(qaarray(fi+100)==1){q55(101|(108<<8)|(101<<16)|(109<<24)|(101<<32)|(110<<40)|(116<<48));ti=1;while(ti<8){q55(0);ti=ti+1;}}
+if(qctype(fi+100)!=0){payload=112;ti=0;while(ti<7){byte=(tk>>(ti*4))&15;byte=48+byte;if(57<byte){byte=byte+7;}payload=payload|(byte<<((ti+1)*8));ti=ti+1;}q55(payload);ti=1;while(ti<8){q55(0);ti=ti+1;}}
+else{if(qaarray(fi+100)==1){q55(101|(108<<8)|(101<<16)|(109<<24)|(101<<32)|(110<<40)|(116<<48));ti=1;while(ti<8){q55(0);ti=ti+1;}}
 else{name=*(t2);len=*(t2+8);
 ti=0;while(ti<8){payload=0;tj=0;while(tj<8){byte=ti*8+tj;
 if(byte<len){payload=payload|(q0(name+byte)<<(tj*8));}tj=tj+1;}
 q55(payload);ti=ti+1;}
 }
 
+}
 qtref(*(t2+16));
 q55(*(t2+24));q55(*(t2+32)&((1<<30)-1));tk=tk+1;}}
 fi=fi+1;}
@@ -2174,8 +2154,8 @@ ti=0;while(ti<8){payload=0;tj=0;while(tj<8){byte=ti*8+tj;
 if(byte<len){payload=payload|(q0(name+byte)<<(tj*8));}tj=tj+1;}
 q55(payload);ti=ti+1;}
 
-if(*(rec+24)==1){q55(qgbindfn(fi));}else{q55(*(rec+24));}q55(*(rec+40));tk=0;
-while(tk<9){tref=0;
+if(*(rec+24)==1){q55(qgbindfn(fi)|((*(rec+56))<<2));}else{q55(*(rec+24)|((*(rec+56))<<2));}q55(*(rec+40));tk=0;
+while((tk<9)|(tk<=*(rec+40))){tref=0;
 if(tk==0){tref=*(rec+32);}else{if(tk<=*(rec+40)){tref=qparam(rec,tk-1);}}
 qtref(qtbare(tref));
 tk=tk+1;}}
@@ -2241,7 +2221,7 @@ while(fi<*49240){
 fn=(*73224)+fi*80;
 if(*(fn+24)==1){frames=frames+1;}
 fi=fi+1;}
-q55(12343|(20529<<16));q55(6);q55(ce-112);q55(frames);
+q55(12343|(20529<<16));q55(7);q55(ce-112);q55(frames);
 fi=0;
 while(fi<*49240){
 fn=(*73224)+fi*80;
@@ -2259,6 +2239,7 @@ ordinal=ordinal+1;}
 fi=fi+1;}
 if(*49416==0){q55(0);}qlpool();
 qgmanifest(q56(*49240));
+qcmemit(ce-112,q56(*49240)+*70112);
 litlen=*49224-ls;}
 so=*49224;
 f=*49240;
@@ -2282,7 +2263,7 @@ if(*(t3+24)==2){
 q55(1);
 q55(*b2-112);
 q55(4);
-q55(1);
+q55(1+(qiget(*b2)>>26==47));
 q55(q56(f2));
 q55(0);
 g=g+1;}
@@ -2291,7 +2272,7 @@ typed=q65(sc);
 cg=*49224;
 mg=65|(78<<8)|(75<<16)|(65<<24)|(79<<32)|(77<<40)|(49<<48);
 *73728=mg;
-*73736=5;
+*73736=6;
 *73744=112;
 *73752=cg;
 *73760=112;
@@ -2340,7 +2321,7 @@ if(btinit()==0){return 0-1;}
 *49344=0;
 *49352=0;
 *49360=0-1;
-qgreset();*49400=0;*49408=0;*49416=0;*49424=0;*49432=0;*49440=0;*49448=0;
+*69880=0;*69848=0;*69856=0;*69864=0;*69872=0;qgreset();*49400=0;*49408=0;*49416=0;*49424=0;*49432=0;*49440=0;*49448=0;
 *68456=*68472;
 *69664=0;*69672=0;*69680=0;*69688=0;*69696=0;*69704=0;*69712=0;*69720=0;*69736=0;*69744=0;*69752=0;
 q14();
@@ -2901,7 +2882,7 @@ while(i<count){j=0;while(j<40){*(qsdir(20)+(start+i)*40+j)=*(qsdir(20)+(old+i)*4
 }
 
 int qachain(int mode,int out){
-int pointers=0;int head=0;int tail=0;int node=0;int qual=0;int count=0;
+int params=0;int total=0;int vararg=0;int oldparams=0;int oldvar=0;int pointers=0;int head=0;int tail=0;int node=0;int qual=0;int count=0;
 if(qcfcharge(1)==0){return 0;}
 while((*49184==11)&(*49176==0)){
 q14();qual=0;while((*49184==62)|(*49184==63)){qual=qual|(1<<(*49184-62));q14();}
@@ -2916,13 +2897,19 @@ if(*49184!=14){q3(10);return 0;}q14();
 node=qtalloc(24);if(node==0){return 0;}*(node+8)=2;*(node+16)=count;
 if(tail==0){head=node;}else{*tail=node;}tail=node;
 }
+if((*49184==5)&(head!=0)){
+oldparams=*69832;oldvar=*69840;q14();total=q48();params=*69832;vararg=*69840;*69832=oldparams;*69840=oldvar;
+if(*49184!=6){q3(12);return 0;}q14();node=qtalloc(40);if(node==0){return 0;}
+*(node+8)=3;*(node+16)=params;*(node+24)=total*2+vararg;
+if(tail==0){head=node;}else{*tail=node;}tail=node;
+}
 if(tail==0){head=pointers;}else{*tail=pointers;}
 *69672=*69672-1;return head;
 }
 int qaapply(int base,int head){
 int d=base;if(head==0){return d;}if(qcfcharge(1)==0){return 0;}
 d=qaapply(base,*head);if(*49176!=0){return 0;}
-if(*(head+8)==1){d=qtwith(q17(d),*(head+16));}else{d=qamake(d,*(head+16));}
+if(*(head+8)==1){d=qtwith(q17(d),*(head+16));}else{if(*(head+8)==3){d=qfnmake(d,*(head+16),*(head+24));}else{d=qamake(d,*(head+16));}}
 *69672=*69672-1;return d;
 }
 int qadecl(int base,int mode,int out){int head=qachain(mode,out);if(*49176!=0){return 0;}return qaapply(base,head);}
@@ -2935,6 +2922,14 @@ while(i<8){payload=0;j=0;while(j<8){byte=i*8+j;if(byte<len){payload=payload|(q0(
 int qacompat(int to,int from){
 if((qtqual(from)&(3-qtqual(to)))!=0){return 0;}
 if(qtbare(to)==qtbare(from)){return 1;}
+if((qctype(to)!=0)|(qctype(from)!=0)){
+if((q18(to)!=q18(from))|(qctype(to)==0)|(qctype(from)==0)){return 0;}
+int a=qsdir(16)+(qctype(to)-100)*48;int b=qsdir(16)+(qctype(from)-100)*48;int i=0;
+if((*(a+24)!=*(b+24))|((*(a+40)&(1<<36))!=(*(b+40)&(1<<36)))){return 0;}
+if(qcfcharge(1)==0){return 0;}
+while(i<*(a+24)){if(qacompat(*(qsdir(20)+(*(a+16)+i)*40+16),*(qsdir(20)+(*(b+16)+i)*40+16))==0){*69672=*69672-1;return 0;}i=i+1;}
+*69672=*69672-1;return 1;
+}
 if((qaarray(to)==0)|(qaarray(from)==0)){return 0;}
 if(qacount(to)!=qacount(from)){if((qacount(to)!=0)&(qacount(from)!=0)){return 0;}}
 if(qcfcharge(1)==0){return 0;}int answer=qacompat(qaelem(to),qaelem(from));*69672=*69672-1;return answer;
@@ -3021,6 +3016,10 @@ if(*49184==56){r=qgstring(*49408);type=q17(2);q14();length=*(r+64);}
 else{
 amp=*49184==12;if(amp==1){q14();}
 if(*49184!=3){index=qtice(1);if(index!=0){q3(9);}return 0;}
+if(qctype(d)!=0){index=q38(*49200,*49208);if(index<0){q3(9);return 0;}
+type=q17(*(qsdir(0)+index*80+64));if(qacompat(d,type)==0){q3(9);return 0;}
+if(*(qsdir(0)+index*80+24)==0){*(qsdir(0)+index*80+24)=2;}
+q14();return 0-index-1;}
 r=qglookup(*49200,*49208);if(r==0){if(amp==1){q3(9);return 0;}index=qtice(1);if(index!=0){q3(9);}return 0;}
 type=*(r+24);length=q24(type);q14();
 while(((*49184==40)|(*49184==13))&(*49176==0)){
@@ -3076,7 +3075,7 @@ int qgmanifest(int functions){int r=(*(70000));int n=0;int p=0;int cells=0;int r
  cells=0;rels=0;p=(*(r+80));while(p!=0){cells=cells+1;p=(*(p));}p=(*(r+88));while(p!=0){if((*(p+16))!=0){rels=rels+1;}p=(*(p));}
  q55(functions+(*(r+96)));q55((*(r+64)));q55((*(r+72)));q55((qgreadonly((*(r+24)))==0)&(*(r+120)==0));q55(cells);q55(rels);q55(length);
  i=0;while(i<q16((*(r+64)),8)){q55((*((*(r+56))+i)));i=i+8;}
- p=(*(r+80));while(p!=0){q55((*(p+8)));p=(*(p));}p=(*(r+88));while(p!=0){target=(*(p+16));if(target!=0){q55((*(p+8)));q55(functions+(*(target+96)));q55((*(p+24)));q55((*(p+32)));q55((*(p+40)));q55(qurelbytes((*(p+48))));qurelout((*(p+48)));}p=(*(p));}
+ p=(*(r+80));while(p!=0){q55((*(p+8)));p=(*(p));}p=(*(r+88));while(p!=0){target=(*(p+16));if(target!=0){q55((*(p+8)));if(target<0){q55(q56(0-target-1));}else{q55(functions+(*(target+96)));}q55((*(p+24)));q55((*(p+32)));q55((*(p+40)));q55(qurelbytes((*(p+48))));qurelout((*(p+48)));}p=(*(p));}
  i=0;while(i<q16(length,8)){q55((*(rec+32+i)));i=i+8;}}
  r=(*(r));}p=(*(70024));while(p!=0){q55((*(p+8)));q55(functions+(*((*(p+16))+96)));p=(*(p));}return 0;}
 int qgsymbols(){int r=*70000;while((r!=0)&(*49176==0)){
@@ -3109,3 +3108,101 @@ int qurelbytes(int p){int n=0;while(p!=0){if(qcfcharge(4)==0){return 0;}n=n+24+q
 int qurelout(int p){int rec=0;int i=0;while(p!=0){rec=(*(p+24));q55((*(p+8)));q55((*(p+16)));q55((*(rec+8)));i=0;while(i<q16((*(rec+8)),8)){q55((*(rec+32+i)));i=i+8;}p=(*(p));}return 0;}
 
 int qrawname(int ns,int nl){if((nl==11)&(q0(ns+0)==97)&(q0(ns+1)==110)&(q0(ns+2)==107)&(q0(ns+3)==97)&(q0(ns+4)==115)&(q0(ns+5)==116)&(q0(ns+6)==111)&(q0(ns+7)==114)&(q0(ns+8)==101)&(q0(ns+9)==51)&(q0(ns+10)==50)){return 1;}if((nl==10)&(q0(ns+0)==97)&(q0(ns+1)==110)&(q0(ns+2)==107)&(q0(ns+3)==97)&(q0(ns+4)==108)&(q0(ns+5)==111)&(q0(ns+6)==97)&(q0(ns+7)==100)&(q0(ns+8)==51)&(q0(ns+9)==50)){return 2;}return 0;}
+
+int qctype(int d){
+d=qtbare(d);if(q18(d)==1){d=qtbare(q19(d));}
+if((d<100)|(4196<=d)){return 0;}
+if((*(qsdir(16)+(d-100)*48+40)&(1<<35))==0){return 0;}return d;}
+int qfnmake(int result,int params,int packed){if(qcw()==0){return 0;}
+int count=packed>>1;int variadic=packed&1;int i=0;int j=0;int rec=0;int field=0;int same=0;int type=0;
+if((*69800<count)|((variadic==1)&(count==0))){q3(36);return 0;}
+while(i<*49272){if(qcw()==0){return 0;}rec=qsdir(16)+i*48;
+if(((*(rec+40)&(1<<35))!=0)&(*(rec+24)==count+1)&((*(rec+40)&(1<<36))==(variadic<<36))){
+same=1;j=0;while(j<=count){if(qcw()==0){return 0;}type=result;if(j!=0){type=*(params+(j-1)*32);}
+if(qacompat(*(qsdir(20)+(*(rec+16)+j)*40+16),type)==0){same=0;}j=j+1;}
+if(same==1){return i+100;}}
+i=i+1;}
+if((qsdir(17)<=i)|(qsdir(21)-*49280<count+1)){q3(8);return 0;}
+rec=qsdir(16)+i*48;*rec=0;*(rec+8)=0;*(rec+16)=*49280;*(rec+24)=count+1;*(rec+32)=0;*(rec+40)=(1<<35)|(variadic<<36);
+j=0;while(j<=count){type=result;if(j!=0){type=*(params+(j-1)*32);}
+field=qsdir(20)+(*49280+j)*40;*field=0;*(field+8)=0;*(field+16)=qtbare(type);*(field+24)=j;*(field+32)=1;j=j+1;}
+*49280=*49280+count+1;*49272=i+1;return i+100;}
+
+int qfnarg(int type,int index){int rec=qsdir(16)+(qctype(type)-100)*48;return *(qsdir(20)+(*(rec+16)+index)*40+16);}
+int qcallsite(int pc,int type,int args){
+int rec=qtalloc(56);if(rec==0){return 0;}*rec=*69848;*(rec+8)=pc-112;*(rec+16)=type;*(rec+24)=args;*(rec+32)=*69864;*(rec+40)=*69872;
+*69848=rec;*69856=*69856+1;return 0;}
+int qcall(int type,int fi,int target){
+int rec=0;int fixed=0;int variadic=0;
+int head=0;int tail=0;int node=0;int count=0;int d=0;int at=0;int effects=0;int lane=0;int spill=0;int bytes=0;int slot=0;int packet=0-1;int pc=0;int i=0;int c6=0;
+if((qctype(type)==0)|(*49184!=5)){q3(12);return 0;}rec=qsdir(16)+(qctype(type)-100)*48;fixed=*(rec+24)-1;variadic=(*(rec+40)&(1<<36))!=0;q14();
+while((*49184!=6)&(*49176==0)){
+if((*69800<=count)|((variadic==0)&(fixed<=count))){q3(12);return 0;}
+effects=*69752;*69752=0;at=q47(1);qcfmerge(effects,1);d=0;
+if(count<fixed){d=qfnarg(type,count+1);if(q42(d,at)==0){q3(9);return 0;}}
+else{if(qtint(at)==1){d=qtpromote(at);}else{if(q18(at)==1){d=qtbare(at);}else{q3(12);return 0;}}}
+qtconvert(d);node=qtalloc(40);if(node==0){return 0;}*(node+8)=d;
+if(2<=*68480){slot=q60(d,1);q61(4,d,slot);}else{q35(q32(17,15,15,8));q35(q32(33,4,15,0));}
+*(node+16)=slot;
+if(q18(d)==1){lane=q16(lane,2);}
+if((count>=fixed)|(8<lane+1+q18(d))){spill=1;}
+if(spill==1){bytes=q16(bytes,8+8*q18(d));*(node+24)=bytes;*(node+32)=1;bytes=bytes+8+8*q18(d);}
+else{*(node+24)=lane;lane=lane+1+q18(d);}
+if(tail==0){head=node;}else{*tail=node;}tail=node;count=count+1;
+if(*49184==10){q14();if(*49184==6){q3(12);return 0;}}else{if(*49184!=6){q3(12);return 0;}}
+}
+if((count<fixed)|(*49184!=6)){q3(12);return 0;}q14();if(*49424!=0){return qfnarg(type,0);}bytes=q16(bytes,16);
+if(*69808<bytes){q3(36);return 0;}
+if(2<=*68480){
+if(bytes!=0){packet=q60(q17(3),bytes/16);if(*49176!=0){return 0;}*(*68504+40)=1;}
+node=head;
+while(node!=0){d=*(node+8);slot=*(node+16);
+if(*(node+32)==1){q62(4,d,slot);q35(q32(45,6,0,packet));q37(*(node+24));q35(q33(10,12,4,0));q62(4,d,slot);q35(q33(39,6,6,12));
+if(q18(d)==1){q35(q32(41,4,6,0));}else{q35(q33(43,4,6,0)+3);}}
+node=*node;}
+node=head;while(node!=0){if(*(node+32)==0){q62(*(node+24),*(node+8),*(node+16));}node=*node;}
+if(fi<0){q62(8,type,target);}
+if(packet<0){q35(q32(22,10,0,0));q35(q32(22,11,0,0));}else{q35(q32(45,10,0,packet));}
+}else{if(fi<0){q3(12);return 0;}q35(q33(10,10,15,0));i=0;while((i<count)&(i<8)){q35(q32(32,i,15,(count-1-i)*8));i=i+1;}}
+pc=*49224;if(fi<0){q35(49<<26);}else{c6=qsdir(0)+fi*80;q35(50<<26);if(*(c6+24)==1){q36(pc,*(c6+16));}else{q41(pc,fi);}}
+if(2<=*68480){*69864=count;*69872=packet;qcallsite(pc,type,head);}
+else{if(count!=0){q35(q32(16,15,15,count*8));}}
+d=qfnarg(type,0);if((2<=*68480)&(q18(d)==1)){q35(q33(38,4,0,0));}else{q35(q33(10,4,0,0));}return d;}
+
+int qcmemit(int codebytes,int symbols){
+int start=*49224;int at=0;int f=0;int rec=0;int entries=0;int site=0;int args=0;int types=0;
+while(f<*49240){rec=qsdir(0)+f*80;if(*(rec+24)==1){entries=entries+1;}f=f+1;}
+q55(144);q55(1);q55(0);q55(1);q55(0);q55(codebytes);q55(entries);q55(*69856);at=*49224;q55(0);
+f=0;while(f<*49240){rec=qsdir(0)+f*80;if(*(rec+24)==1){q55(*(rec+16)-112);q55(q56(f));}f=f+1;}
+site=*69848;while(site!=0){q55(*(site+8));q55(*(site+48));qtref(*(site+16));q55(*(site+32));q55(*(site+40));
+args=*(site+24);while(args!=0){qtref(*(args+8));args=*args;}site=*site;}
+types=*49224;q65(symbols);if(*69816<*49224-types){q3(36);return 0;}qpatch(at,*49224-types);qpatch(start+16,*49224-start);return 0;}
+
+int qfvalue(int fi){int rec=qsdir(0)+fi*80;int pc=*49224;if(*49424!=0){return q17(*(rec+64));}
+if(*68480<2){q3(9);return 0;}q35(47<<26);
+if(*(rec+24)==1){q36(pc,*(rec+16));}else{q41(pc,fi);}return q17(*(rec+64));}
+int qvaname(int ns,int nl){
+if((nl==15)&((q0(ns+0)==95)&(q0(ns+1)==95)&(q0(ns+2)==97)&(q0(ns+3)==110)&(q0(ns+4)==107)&(q0(ns+5)==97)&(q0(ns+6)==95)&(q0(ns+7)==118)&(q0(ns+8)==97)&(q0(ns+9)==95)&(q0(ns+10)==115)&(q0(ns+11)==116)&(q0(ns+12)==97)&(q0(ns+13)==114)&(q0(ns+14)==116))){return 1;}
+if((nl==13)&((q0(ns+0)==95)&(q0(ns+1)==95)&(q0(ns+2)==97)&(q0(ns+3)==110)&(q0(ns+4)==107)&(q0(ns+5)==97)&(q0(ns+6)==95)&(q0(ns+7)==118)&(q0(ns+8)==97)&(q0(ns+9)==95)&(q0(ns+10)==97)&(q0(ns+11)==114)&(q0(ns+12)==103))){return 2;}
+if((nl==14)&((q0(ns+0)==95)&(q0(ns+1)==95)&(q0(ns+2)==97)&(q0(ns+3)==110)&(q0(ns+4)==107)&(q0(ns+5)==97)&(q0(ns+6)==95)&(q0(ns+7)==118)&(q0(ns+8)==97)&(q0(ns+9)==95)&(q0(ns+10)==99)&(q0(ns+11)==111)&(q0(ns+12)==112)&(q0(ns+13)==121))){return 3;}
+if((nl==13)&((q0(ns+0)==95)&(q0(ns+1)==95)&(q0(ns+2)==97)&(q0(ns+3)==110)&(q0(ns+4)==107)&(q0(ns+5)==97)&(q0(ns+6)==95)&(q0(ns+7)==118)&(q0(ns+8)==97)&(q0(ns+9)==95)&(q0(ns+10)==101)&(q0(ns+11)==110)&(q0(ns+12)==100))){return 4;}
+return 0;}
+int qva(int mode){int d=0;int at=0;int slot=0;int src=0;int type=0;int out=0;int pc=0;int current=0;int last=0;
+if(*68480<2){q3(9);return 0;}if(*49184!=5){q3(12);return 0;}q14();
+if((mode==1)|(mode==3)){
+at=q47(257);d=at&((1<<32)-1);
+if((d!=q17(3))|(((at>>33)&1)==0)){q3(9);return 0;}slot=qcfsave(q17(d));
+if(mode==1){current=*69888;if((current==0)|(*(current+56)!=1)|(*(current+40)==0)){q3(12);return 0;}
+if(*49184!=10){q3(12);return 0;}q14();last=*(current+48)+(*(current+40)-1)*32;
+if((*49184!=3)|(q15(*49200,*49208,*(last+8),*(last+16))==0)){q3(12);return 0;}q14();}
+if(mode==3){if(*49184!=10){q3(12);return 0;}q14();src=q47(1);if(src!=q17(3)){q3(9);return 0;}q35(q33(38,6,4,0));}
+if(*49184!=6){q3(12);return 0;}q14();q35(q33(53,4,6,0)+2*(mode==3));qcfstore(d,slot);return 3;
+}
+src=q47(1);if(src!=q17(3)){q3(9);return 0;}
+if(mode==4){if(*49184!=6){q3(12);return 0;}q14();q35(q33(53,4,4,0)+3);return 3;}
+slot=qcfsave(src);if(*49184!=10){q3(12);return 0;}q14();out=qtalloc(16);if(out==0){return 0;}type=qtspec();type=qadecl(type,1,out);
+if((qtint(type)==0)&(q18(type)==0)){q3(12);return 0;}if((qtint(type)==1)&(qtpromote(type)!=qtbare(type))){q3(12);return 0;}
+if(*49184!=6){q3(12);return 0;}q14();qcfload(6,src,slot);pc=*49224;q35(q33(53,4,6,0)+1);
+*69864=0;*69872=0-1;qcallsite(pc,type,0);*(*69848+48)=1;return type;}
+
+int qcw(){if((*69824<=0)|(*69824<=*69880)){q3(36);return 0;}*69880=*69880+1;return 1;}

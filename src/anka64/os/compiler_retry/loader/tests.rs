@@ -184,7 +184,7 @@ fn c23_exact_five_region_directory_and_authentic_self_reference() {
             128,
             STRUCTURES_REQUEST_BYTES as u64,
             128,
-            4
+            5
         ]
     );
     let mut objects = std::collections::BTreeSet::new();
@@ -495,12 +495,12 @@ fn c31_loader_installs_read_only_directory_and_charges_full_workspace() {
     let mut a=k.load_compiler_request_with_workspace(key,budget(10,4096,3),b"abc",directory).unwrap();
     let q=request(&k,key);let image=bytes(&k,&a,q,1216);
     let word=|i:usize|u64::from_le_bytes(image[i*8..i*8+8].try_into().unwrap());
-    assert_eq!((word(13),word(15),word(38),word(70)),(1216,4,directory.capacity(),1216));
+    assert_eq!((word(13),word(15),word(38),word(70)),(1216,5,directory.capacity(),1216));
     assert_eq!(&image[768..1024],directory.bytes().as_slice());
     assert_eq!((128..133).map(word).collect::<Vec<_>>(),k.fabric.structure_limits.compiler_words());
-    assert_eq!(&image[1064..1088],&[0;24]);
     assert_eq!((136..142).map(word).collect::<Vec<_>>(),k.fabric.compiler_source_policy.words());
-    assert_eq!(&image[1136..1152],&[0;16]);
+    assert_eq!([133usize,134,135,142,143].into_iter().map(word).collect::<Vec<_>>(),
+        k.fabric.compiler_run_config.call_words());
     for (i,value) in k.fabric.compiler_run_config.control_words().iter().enumerate() {assert_eq!(word(144+i),*value);}
     assert_eq!(word(127),directory.capacity_limit());
     assert_eq!(a.workspace_directory,Some(directory));

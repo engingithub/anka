@@ -1,0 +1,16 @@
+import "anka110_calls_signatures_core.kleis"
+// Compact instruction geometry is preserved. Reference relocations bind an
+// exact function entry; arbitrary interior pointers/addends are not callables.
+define ca_function_relocation(base : BitVec64,entry : BitVec64,code_bytes : BitVec64,image_bytes : BitVec64,addend : BitVec64,is_function : Bool,entry_known : Bool,signature_agrees : Bool) =
+ is_function ∧ entry_known ∧ signature_agrees ∧ addend=ca_u(0) ∧ ca_aligned(base,ca_u(4)) ∧
+ ca_aligned(entry,ca_u(4)) ∧ cf_span(entry,ca_u(4),code_bytes) ∧ ca_add(base,code_bytes,image_bytes)
+define ca_call_site(site : BitVec64,code_bytes : BitVec64,inside_frame : Bool) =
+ inside_frame ∧ ca_aligned(site,ca_u(4)) ∧ cf_span(site,ca_u(4),code_bytes)
+define ca_pointer_destination(at : BitVec64,extent : BitVec64,typed_code_cell : Bool) =
+ typed_code_cell ∧ ca_aligned(at,ca_u(16)) ∧ cf_span(at,ca_u(16),extent)
+// Metadata interval ownership: count/stride checks precede access. Directory
+// coverage is exact; no unvalidated suffix or aliased signature interval.
+define ca_disjoint(a : BitVec64,n : BitVec64,b : BitVec64,m : BitVec64,total : BitVec64) =
+ cf_span(a,n,total) ∧ cf_span(b,m,total) ∧ (bvule(bvadd(a,n),b) ∨ bvule(bvadd(b,m),a))
+define ca_envelope(header_end : BitVec64,records_end : BitVec64,total : BitVec64) =
+ bvule(header_end,records_end) ∧ records_end=total

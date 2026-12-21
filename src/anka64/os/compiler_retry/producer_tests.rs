@@ -6,6 +6,7 @@ use crate::anka64::cc2_fixed_point::Cc2FixedPointWitness;
 use crate::anka64::compiler_adapter::{producer, resources::{
     CompilerResourceBindings, OutputGrowthSupport, OutputRetryPolicy,
 }};
+use crate::anka64::compiler_run_config::CompilerRunConfig;
 use crate::anka64::dev_runner::DeveloperExecutionAuthority;
 use crate::anka64::guest_compiler::{install_trap_handler, seal_code_object};
 use crate::anka64::pointer_frames::ValidatedPointerProgram;
@@ -90,22 +91,39 @@ impl ProducerProgress {
 }
 
 fn compiler_registry() -> super::registry_config::CompilerRegistryConfig {
-    super::registry_config::CompilerRegistryConfig::single_job(64 * 1024 * 1024).unwrap()
+    let storage = super::storage_profile::CompilerStorageProfile::from_environment().unwrap();
+    let selected = super::registry_config::CompilerRegistryConfig::service().limits();
+    super::registry_config::CompilerRegistryConfig::new(selected.slots, selected.scopes, storage.global_bytes()).unwrap()
         .with_test_overrides("ANKA_COMPILER_REGISTRY").unwrap()
 }
 
 fn machine(image: &AnkaldLinkedImage) -> (Kernel, ProcessKey) {
-    // The tiny loader transport fixtures use 64 shared identity slots. A real
-    // compiler also registers every live local/temporary, in addition to its
-    // five heap regions. Reserve one compiler job's allowance, not the smaller
-    // ordinary-application profile. Explicit laptop overrides remain effective.
-    let config = compiler_registry();
-    machine_with_fabric(image, Fabric::with_application_heap_registry(0x1000000, config.limits()).unwrap())
+    // Use the real configured service realm for this direct-entry compiler
+    // fixture. Its RAM, private heap, quota and retained boot charge follow the
+    // same selected profiles as the service; they stay charged until k dies.
+    let storage = super::storage_profile::CompilerStorageProfile::from_environment().unwrap();
+    let (k, _realm_storage, _) = super::service::realm_with_storage(compiler_registry(), storage).unwrap();
+    install_producer(image, k)
 }
 
 fn machine_with_fabric(image: &AnkaldLinkedImage, fabric: Fabric) -> (Kernel, ProcessKey) {
+    // Explicit small-registry fixtures retain their deliberate exhaustion.
     let mut k = Kernel::new(fabric);
-    k.enable_heap_service(0x200000).unwrap();
+    let storage = super::storage_profile::CompilerStorageProfile::from_environment().unwrap();
+    k.enable_heap_service(storage.compiler_owner_bytes()).unwrap();
+    install_producer(image, k)
+}
+
+#[path = "producer_geometry.rs"]
+mod geometry;
+
+fn install_producer(image: &AnkaldLinkedImage, mut k: Kernel) -> (Kernel, ProcessKey) {
+    let memory = crate::anka64::dev_compiler::memory::CompilerMemory::selected(true).unwrap();
+    let heap = k.fabric.scoped_pointers.heap_physical_pool().unwrap();
+    let layout = geometry::layout(image.bytes.len() as u64,
+        k.fabric.structure_limits.compiler_stack_bytes as u64, memory.placement_base,
+        memory.virtual_bytes, k.fabric.mem_size() as u64, heap.base).unwrap();
+    eprintln!("protected CC2 fixture: {layout:?}; heap={heap:?}; memory=ANKA_COMPILER_SERVICE_MEMORY_CONFIG stack=ANKA_STRUCTURES_CONFIG");
     let domain = k.fabric.create_domain();
     let agent = AgentId(200);
     k.fabric.register_agent(agent, AgentKind::Cpu(CoreId(0)), domain);
@@ -118,31 +136,58 @@ fn machine_with_fabric(image: &AnkaldLinkedImage, fabric: Fabric) -> (Kernel, Pr
     assert!(image.bytes[image.code_size as usize..image.lit_start as usize]
         .iter().all(|&b| b == 0));
     assert!(image.bytes.len() <= k.fabric.compiler_run_config.producer_output_bytes);
-    let size = (image.bytes.len() as u64).checked_add(16 + 4095).unwrap() & !4095;
-    assert!(0x10000 + size <= 0x200000, "fixture image overlaps its stack");
+    let size = layout.code_bytes;
     let object = k.fabric.alloc_object("protected-cc2", size, ObjectKind::Memory);
-    assert!(k.fabric.place_object(object, 0x10000));
-    k.fabric.write_physical(0x10000, &image.bytes);
-    install_trap_handler(&mut k.fabric, 0x10000, size);
+    assert!(k.fabric.place_object(object, layout.code_physical));
+    k.fabric.write_physical(layout.code_physical, &image.bytes);
+    install_trap_handler(&mut k.fabric, layout.code_physical, size);
     seal_code_object(&mut k.fabric, object, domain);
     let mut core = Anka64Core::new(agent, domain);
     core.address_map.add(0, size, object);
     core.trap_vector = size - 16;
-    let stack = k.fabric.alloc_object("protected-cc2-stack", 0x100000, ObjectKind::Memory);
-    k.fabric.place_object(stack, 0x200000);
-    k.fabric.grant(domain, stack, 0, 0x100000, Permissions::RW);
-    core.address_map.add(0x1000000, 0x100000, stack);
-    core.admit_pointer_program(&mut k.fabric, program, 0, 0x1000000, 0x1100000).unwrap();
+    let stack = k.fabric.alloc_object("protected-cc2-stack", layout.stack_bytes, ObjectKind::Memory);
+    assert!(k.fabric.place_object(stack, layout.stack_physical));
+    k.fabric.grant(domain, stack, 0, layout.stack_bytes, Permissions::RW);
+    core.address_map.add(layout.stack_virtual, layout.stack_bytes, stack);
+    core.admit_pointer_program(&mut k.fabric, program, 0, layout.stack_virtual, layout.stack_top).unwrap();
     let key = k.spawn(core);
     (k, key)
 }
 
 fn budget(source: &[u8], capacity: u64) -> OutputRetryBudget {
-    OutputRetryPolicy::new(0x100000, 8, producer_work_limit()).unwrap().start(
+    producer_retry_policy(CompilerRunConfig::from_environment().expect("selected compiler run policy")).start(
         CompilerReplyContext::new(71, 1, CompilerResourceBindings {
             source: 21, tools: 22, profile: 23, dependencies: 24, plan: 25,
         }, source.len() as u64, capacity, OutputGrowthSupport::CompilerOutput).unwrap()
     ).unwrap()
+}
+
+fn producer_retry_policy(config: CompilerRunConfig) -> OutputRetryPolicy {
+    OutputRetryPolicy::new(config.application_output_bytes as u64,
+        config.service_retries as u64, config.compile_dispatches as u64)
+        .expect("selected producer retry policy")
+}
+
+#[test]
+fn tc144_producer_output_policy_preserves_selected_capacity_retries_and_work() {
+    use crate::anka64::compiler_adapter::resources::CompilerResourceError;
+    for (capacity, retries, work) in [(65536usize, 2usize, 4096usize), (2097152, 5, 8192)] {
+        let config = CompilerRunConfig { application_output_bytes: capacity,
+            service_retries: retries, compile_dispatches: work, ..CompilerRunConfig::default() };
+        let policy = producer_retry_policy(config);
+        let context = |bytes| CompilerReplyContext::new(71, 1, CompilerResourceBindings {
+            source: 21, tools: 22, profile: 23, dependencies: 24, plan: 25,
+        }, 1, bytes, OutputGrowthSupport::CompilerOutput).unwrap();
+        let mut budget = policy.start(context(capacity as u64)).unwrap();
+        assert_eq!(budget.context().output_capacity(), capacity as u64);
+        assert_eq!(budget.remaining_retries(), retries as u64);
+        assert!(matches!(policy.start(context(capacity as u64 + 4096)),
+            Err(CompilerResourceError::CapacityBudgetDenied)));
+        budget.reserve_work(work as u64).unwrap();
+        assert_eq!(budget.spent_work(), work as u64);
+        assert!(matches!(budget.reserve_work(1), Err(CompilerResourceError::WorkBudgetDenied)));
+        assert_eq!(budget.spent_work(), work as u64);
+    }
 }
 
 // Test-only output capture. Fabric reads are bounded to 4096 bytes even when
@@ -210,7 +255,8 @@ fn observe_workspace(label: &'static str,image: &AnkaldLinkedImage,source: &[u8]
             }
             Err(CompilerCaptureError::Runtime(CompilerRuntimeError::TerminalMetadata(report))) =>
                 Some(Err(report)),
-            Ok(CompilerCaptureSlice::AwaitingCleanup(_)) => panic!("adequate-output observer unexpectedly needs capacity"),
+            Ok(CompilerCaptureSlice::AwaitingCleanup(pending)) => panic!(
+                "protected CC2 [{label}] needs output growth: selected_capacity={capacity}; pending={pending:?}; check application_output_bytes in ANKA_COMPILER_RUN_CONFIG"),
             Err(error) => { capture_failure = Some(error); None },
         };
         // The capture result can own a guard borrowing Kernel. Let that result
@@ -274,6 +320,8 @@ fn execute_tc122(linker: &[u8], bytes: &[u8], authority: &DeveloperExecutionAuth
 pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
     authority: &DeveloperExecutionAuthority)
 {
+    let output_capacity = CompilerRunConfig::from_environment()
+        .expect("selected compiler run policy").application_output_bytes as u64;
     let image = producer::build(lineage, authority)
         .unwrap_or_else(|error| panic!("build protected ABI-2 CC2: {error}"));
     eprintln!("protected CC2 producer: code={} backing={} entry={}",
@@ -288,18 +336,18 @@ pub(crate) fn check_protected_producer(lineage: &Cc2FixedPointWitness,
     // accepted bytes still pass production capture and independent retention.
     let plain = b"int main(){int x=40;return x+2;}";
     let commented = b"/*lead*/int/**/main(){int/**/x=40;//line\r\nreturn x/**/+2;} //tail";
-    let (plain_report, plain_bytes) = observe("TC120 plain", &image, plain, 65536);
-    let (comment_report, comment_bytes) = observe("TC120 comments", &image, commented, 65536);
+    let (plain_report, plain_bytes) = observe("TC120 plain", &image, plain, output_capacity);
+    let (comment_report, comment_bytes) = observe("TC120 comments", &image, commented, output_capacity);
     assert!(matches!(plain_report, CompilerReplyMetadata::SuccessMetadata { .. }));
     assert!(matches!(comment_report, CompilerReplyMetadata::SuccessMetadata { .. }));
     assert_eq!(comment_bytes, plain_bytes);
     let malformed = b"int main(){return 42;}/*/";
-    let (report, bytes) = observe("TC120 unterminated", &image, malformed, 65536);
+    let (report, bytes) = observe("TC120 unterminated", &image, malformed, output_capacity);
     assert!(matches!(report, CompilerReplyMetadata::SourceRejected { diagnostic: 27, cursor }
         if cursor == malformed.len() as u64));
     assert!(bytes.is_empty(), "malformed source must not retain a partial artifact");
     let (report, bytes) = observe("TC120 token boundary", &image,
-        b"int main(){return 4/**/2;}", 65536);
+        b"int main(){return 4/**/2;}", output_capacity);
     assert!(matches!(report, CompilerReplyMetadata::SourceRejected { .. }));
     assert!(bytes.is_empty());
 
@@ -322,10 +370,10 @@ if((c&&1)!=1){return syscall(0,10,0,0);}
 return syscall(0,42,0,0);}
 int bump(int *p){*p=*p+1;return *p;}
 "#;
-    let (report,bytes)=observe("TC122 logical",&image,logical,65536);
+    let (report,bytes)=observe("TC122 logical",&image,logical,output_capacity);
     assert!(matches!(report,CompilerReplyMetadata::SuccessMetadata { .. }));
     assert!(!bytes.is_empty());
-    let (_,repeated)=observe("TC122 deterministic",&image,logical,65536);
+    let (_,repeated)=observe("TC122 deterministic",&image,logical,output_capacity);
     assert_eq!(bytes,repeated);
     assert_eq!(execute_tc122(&linker.bytes, &bytes, authority), ProcessResult::Exited(42));
     assert_eq!(execute_tc122(&linker.bytes, &repeated, authority), ProcessResult::Exited(42));
@@ -337,26 +385,26 @@ int bump(int *p){*p=*p+1;return *p;}
     ] {
         let source = format!("int main(){{char b[1];char *p=b+1;return syscall(0,{expr},0,0);}}");
         eprintln!("protected CC2 TC122 direct fault selection: expression={expr:?}");
-        let (report, bytes) = observe("TC122 direct fault selection", &image, source.as_bytes(), 65536);
+        let (report, bytes) = observe("TC122 direct fault selection", &image, source.as_bytes(), output_capacity);
         assert!(matches!(report, CompilerReplyMetadata::SuccessMetadata { .. }));
         assert_eq!(execute_tc122(&linker.bytes, &bytes, authority), expected, "ABI-2 {expr}");
     }
     for bad in [b"int main(){return 0&&;}".as_slice(),
         b"void nothing();int main(){return 0&&nothing();}void nothing(){return;}",
         b"int main(){return 1| |2;}"] {
-        let (report,bytes)=observe("TC122 rejected RHS",&image,bad,65536);
+        let (report,bytes)=observe("TC122 rejected RHS",&image,bad,output_capacity);
         assert!(matches!(report,CompilerReplyMetadata::SourceRejected { .. }));
         assert!(bytes.is_empty(),"rejected logical source cannot retain an artifact");
     }
 
     publication_tests::check(&image,lineage,authority);
 
-    let (report, bytes) = observe("source rejection", &image, b"int main(){return missing;}", 65536);
+    let (report, bytes) = observe("source rejection", &image, b"int main(){return missing;}", output_capacity);
     assert!(matches!(report, CompilerReplyMetadata::SourceRejected { .. }));
     assert!(bytes.is_empty());
-    let mut tables = String::new();
-    for i in 0..65 { tables.push_str(&format!("int f{i}(){{return 0;}}")); }
-    let (report, bytes) = observe("tables beyond former fixed capacity", &image, tables.as_bytes(), 65536);
+    // Shared with the native output preflight; 65 crosses the former 64-function limit.
+    let tables = include_bytes!("fixtures/producer_tables.c");
+    let (report, bytes) = observe("tables beyond former fixed capacity", &image, tables, output_capacity);
     assert!(matches!(report, CompilerReplyMetadata::SuccessMetadata { .. }));
     assert_eq!(crate::anka64::aom::AomModule::parse(&bytes).unwrap().symbols.len(),65);
     eprintln!("protected CC2 ABI 2: real retry/publication integration and terminal rejection passed");

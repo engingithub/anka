@@ -32,7 +32,7 @@ pub enum RebuildAdmissionRole { ClosedTranslationUnit, RelocatableModule, Linked
 const COPY_LIMIT: u64 = 65536;
 // Adapter ABI version, target profile, output bound. This is coordinator-owned
 // immutable configuration, not an alleged identity supplied by an AOM header.
-// TC138 profile 4 binds the complete source, output, table and work selections.
+// TC144 binds source/output/table/work selections and the exact call/wire formats.
 pub(crate) fn profile_bytes() -> Vec<u8> {
     profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"),
         super::compiler_run_config::CompilerSourcePolicy::selected().expect("invalid compiler source policy"),
@@ -51,9 +51,10 @@ pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits
     bytes.extend([run.bootstrap_aliases as u64,run.bootstrap_locals as u64,run.bootstrap_enums as u64].into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(source.words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(run.control_words().into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend(run.call_words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend([run.service_jobs as u64,run.service_retries as u64,run.service_cleanup_rounds as u64,run.service_provenance_objects as u64].into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(locale.binding_words().into_iter().flat_map(u64::to_le_bytes));
-    bytes.extend([143u64,4,6,run.large_application_output_bytes as u64].into_iter().flat_map(u64::to_le_bytes));bytes
+    bytes.extend([144u64,super::aom::AOM_VERSION,7,run.large_application_output_bytes as u64].into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
 /// Provisioned by explicit developer policy, independently of execution rights.
@@ -400,7 +401,7 @@ mod tests {
         asm.punframe(); asm.nop(); asm.ret(); asm.nop();
         let code = asm.to_bytes();
         let code_size = code.len() as u64;
-        let metadata: Vec<u8> = [1345400887u64,6, code_size, 1, 0, code_size, 16, 0,0,0,0]
+        let metadata: Vec<u8> = [1345400887u64,7, code_size, 1, 0, code_size, 16, 0,0,0,0]
             .iter().flat_map(|word| word.to_le_bytes()).collect();
         let bytes = super::super::ankald_tests::protected_test_aom(
             &code, &metadata, &[("main", 1, 0, &[])], &[]);
@@ -411,17 +412,32 @@ mod tests {
     // Small guest ABI producer, NOT a substitute compiler/fixed-point witness.
     // It performs real Fabric writes, SYS_SEAL and protected launcher return.
     fn producer(bytes: &[u8], corrupt: Option<(i32, i32)>, status: i32) -> AnkaldLinkedImage {
+        fn constant(a: &mut Asm64, r: u8, value: u64) {
+            let shift = super::super::isa::R12;
+            a.movi(r, 0); a.movi(shift, 8);
+            for byte in value.to_be_bytes() {
+                a.shl(r, r, shift); a.addi(r, r, i32::from(byte));
+            }
+        }
+        let scratch = bytes.len().checked_add(15).unwrap() & !7;
+        let capacity = super::super::dev_compiler::development_compiler_output_size();
+        assert!(scratch.checked_add(8).unwrap() as u64 <= capacity,
+            "publication fixture needs {} output bytes; selected application_output_bytes={capacity}", scratch + 8);
         let mut asm = Asm64::new();
         asm.movi(R1, 73728);
         for (i, byte) in bytes.iter().enumerate() {
-            asm.movi(R2, *byte as i32); asm.stb(R2, R1, i as i32);
+            // STB has a signed 18-bit displacement. Advance the base in
+            // representable pieces instead of narrowing the complete offset.
+            if i != 0 && i % 65536 == 0 { asm.addi(R1, R1, 65536); }
+            asm.movi(R2, *byte as i32); asm.stb(R2, R1, (i % 65536) as i32);
         }
+        asm.movi(R1, 73728);
         asm.movi(R3, 68488); asm.ld(R4, R3, 0); asm.ld(R2, R4, 0);
         asm.movi(R3, 49152); asm.st(R2, R3, 0); asm.st(R2, R3, 8);
         asm.addi(R4, R4, 8); asm.st(R4, R3, 16);
-        asm.movi(R2, bytes.len() as i32); asm.st(R2, R3, 72);
+        constant(&mut asm, R2, bytes.len() as u64); asm.st(R2, R3, 72);
         // Dirty private scratch lies beyond the admitted serialized prefix.
-        asm.movi(R3, 68456); asm.movi(R2, 131000); asm.add(R2, R2, R2);
+        asm.movi(R3, 68456); constant(&mut asm, R2, scratch as u64);
         asm.st(R2, R3, 0); asm.add(R4, R1, R2);
         asm.movi(R2, 99); asm.st(R2, R4, 0);
         if let Some((address, value)) = corrupt {
@@ -433,6 +449,14 @@ mod tests {
         let bytes = asm.to_bytes();
         AnkaldLinkedImage { code_size: bytes.len() as u64, bytes, lit_start: 0,
             entry: 0, process_slots_observed: 1 }
+    }
+
+    #[test]
+    fn tc144_publication_fixture_crosses_immediate_boundary_without_truncation() {
+        let bytes: Vec<u8> = (0..131080usize).map(|i| ((i * 37 + i / 4096) % 251) as u8).collect();
+        let image = producer(&bytes, None, 0);
+        let output = compile_for_adapter(&image, b"exact fixture source\n").unwrap();
+        assert_eq!(output.bytes, bytes);
     }
 
     pub(super) fn prepared(bytes: &[u8]) -> (CompilerOutput, Binding) {

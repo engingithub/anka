@@ -13,7 +13,7 @@ fn fixture_geometry(value:u64,odd:bool)->(Fabric,Anka64Core,ValidatedPointerProg
     let length=code.len() as u64;
     let mut meta=Vec::new();
     let mut put=|words:&[u64]|{for n in words{meta.extend(n.to_le_bytes());}};
-    put(&[1345400887,6,length,1,0,length,16,0,0,4,1]);
+    put(&[1345400887,7,length,1,0,length,16,0,0,4,1]);
     put(&[0,8,8,1,0,0,0,value]);
     put(&[1,16,16,0,1,1,0,0,0,0,0,0,0,0,8,0]); // const pointer -> scalar
     put(&[2,16,16,1,1,1,0,0,0,0,0,2,0,0,16,0]); // self pointer

@@ -53,6 +53,10 @@ define op_pwrite = bvconst(43, 8)
 define op_pframe = bvconst(44, 8)
 define op_plocal = bvconst(45, 8)
 define op_punframe = bvconst(46, 8)
+define op_pfunc = bvconst(47, 8)
+define op_pcall = bvconst(49, 8)
+define op_parg = bvconst(51, 8)
+define op_pva = bvconst(53, 8)
 define op_b = bvconst(48, 8)
 define op_call = bvconst(50, 8)
 define op_ret = bvconst(56, 8)
@@ -63,10 +67,10 @@ define op_halt = bvconst(62, 8)
 
 // ─── Format classification ──────────────────────────
 
-// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, udiv, urem, addv, subv, mulv, shlv, lslv, asrv, lsrv, pmov, padd, pread, pwrite
-// Format I: addi, subi, andi, ori, xori, cmpi, movi, ldh, sth, ld, st, lea, xchg, ldb, stb, pload, pstore, plocal
-// Format B: b, call
-// Format S: pframe, punframe, ret, trap, eret, nop, halt
+// Format R: add, sub, and, or, xor, shl, shr, asr, mul, div, rem, cmp, mov, udiv, urem, addv, subv, mulv, shlv, lslv, asrv, lsrv, pmov, padd, pread, pwrite, pva
+// Format I: addi, subi, andi, ori, xori, cmpi, movi, ldh, sth, ld, st, lea, xchg, ldb, stb, pload, pstore, plocal, parg
+// Format B: pfunc, b, call
+// Format S: pframe, punframe, pcall, ret, trap, eret, nop, halt
 
 // ─── Memory effects ─────────────────────────────────
 
@@ -123,6 +127,10 @@ define has_no_memory_effect(op : BitVec8) =
     ∨     op = op_pframe
     ∨     op = op_plocal
     ∨     op = op_punframe
+    ∨     op = op_pfunc
+    ∨     op = op_pcall
+    ∨     op = op_parg
+    ∨     op = op_pva
     ∨     op = op_b
     ∨     op = op_call
     ∨     op = op_ret
@@ -235,4 +243,4 @@ example "ALU and self is identity" {
     )
 }
 
-// Total instructions in table: 53
+// Total instructions in table: 57

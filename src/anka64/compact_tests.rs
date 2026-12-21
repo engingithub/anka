@@ -6,7 +6,7 @@ use super::isa::{Asm64, R0};
 use super::pointer_frames::{ValidatedPointerModule, ValidatedPointerProgram};
 
 fn metadata(code: u64, ranges: &[(u64,u64)]) -> Vec<u8> {
-    let mut words=vec![1345400887,6,code,ranges.len() as u64];
+    let mut words=vec![1345400887,7,code,ranges.len() as u64];
     for &(start,end) in ranges { words.extend([start,end,16,0]); }
     words.extend([0,0,0]);
     words.into_iter().flat_map(u64::to_le_bytes).collect()
@@ -32,6 +32,8 @@ fn linked(reverse: bool) -> (Vec<ValidatedPointerModule>,AnkaldLinkedImage) {
     bytes[split..split+4].copy_from_slice(&((44u32<<26)|1).to_le_bytes());
     bytes.resize(40,0);
     bytes.extend(metadata(36,&[(0,split as u64),(split as u64,36)]));
+    // The guest linker emits one current call-table header even with no records.
+    bytes.extend([144u64,1,32,0].into_iter().flat_map(u64::to_le_bytes));
     (inputs,AnkaldLinkedImage{bytes,code_size:36,lit_start:40,entry,process_slots_observed:1})
 }
 fn put64(bytes: &mut [u8],at:usize,value:u64) {bytes[at..at+8].copy_from_slice(&value.to_le_bytes());}
@@ -81,7 +83,7 @@ fn tc143_compact_format_and_large_budget_are_bound_to_producer_identity() {
         super::structures::StructureLimits::default(),r.source_policy(),r,
         super::os::locales::LocaleLimits::parse(include_str!("../../config/locale.conf")).unwrap());
     let original=profile(run);
-    let suffix:Vec<u8>=[143u64,4,6,run.large_application_output_bytes as u64]
+    let suffix:Vec<u8>=[144u64,super::aom::AOM_VERSION,7,run.large_application_output_bytes as u64]
         .into_iter().flat_map(u64::to_le_bytes).collect();
     assert!(original.ends_with(&suffix));
     let changed=CompilerRunConfig{large_application_output_bytes:run.large_application_output_bytes+4096,..run};

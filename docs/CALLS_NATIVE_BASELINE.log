@@ -1,0 +1,15 @@
+fixed_4: {"stage3": {"compiler_status": 0, "aom_bytes": 2152, "linker_status": 0}, "abi2": {"compiler_status": 0, "aom_bytes": 2152, "linker_status": 0}}
+fixed_5: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+fixed_8: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+fixed_9: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+fixed_16: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+pointer_4: {"stage3": {"compiler_status": 0, "aom_bytes": 2192, "linker_status": 0}, "abi2": {"compiler_status": 0, "aom_bytes": 2192, "linker_status": 0}}
+pointer_5: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+mixed_alignment: {"stage3": {"compiler_status": 0, "aom_bytes": 2392, "linker_status": 0}, "abi2": {"compiler_status": 0, "aom_bytes": 2392, "linker_status": 0}}
+forward_four: {"stage3": {"compiler_status": 0, "aom_bytes": 2336, "linker_status": 0}, "abi2": {"compiler_status": 0, "aom_bytes": 2336, "linker_status": 0}}
+wrong_arity_control: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+callback_local: {"stage3": {"compiler_status": 10, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 10, "aom_bytes": 0, "linker_status": null}}
+callback_field: {"stage3": {"compiler_status": 10, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 10, "aom_bytes": 0, "linker_status": null}}
+callback_parameter: {"stage3": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 12, "aom_bytes": 0, "linker_status": null}}
+variadic_declaration: {"stage3": {"compiler_status": 10, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 10, "aom_bytes": 0, "linker_status": null}}
+raw_pointer_control: {"stage3": {"compiler_status": 9, "aom_bytes": 0, "linker_status": null}, "abi2": {"compiler_status": 9, "aom_bytes": 0, "linker_status": null}}

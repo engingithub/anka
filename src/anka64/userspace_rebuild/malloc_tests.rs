@@ -351,7 +351,7 @@ fn p107_concurrent_fixture_bounds_trace_with_increasing_work() {
         assert_eq!(code_size % 8, if iterations == 128 { 0 } else { 4 });
         let lit_start = (code_size + 7) & !7;
         bytes.resize(lit_start as usize, 0);
-        bytes.extend([1345400887u64,6, code_size, 1, 0, code_size, 16, 0,0,0,0]
+        bytes.extend([1345400887u64,7, code_size, 1, 0, code_size, 16, 0,0,0,0]
             .into_iter().flat_map(u64::to_le_bytes));
         let image = AnkaldLinkedImage { bytes, code_size, lit_start,
             entry: 0, process_slots_observed: 0 };

@@ -19,7 +19,7 @@ fn local_image(body: impl FnOnce(&mut Asm64)) -> AnkaldLinkedImage {
     let lit_start = (size + 7) & !7;
     bytes.resize(lit_start as usize, 0);
     // One eight-byte scalar local in a sixteen-byte frame.
-    for word in [1345400887u64,6, size, 1, 0, size, 16, 1, 0, 8, 8, 1,0,0,0] {
+    for word in [1345400887u64,7, size, 1, 0, size, 16, 1, 0, 8, 8, 1,0,0,0] {
         bytes.extend_from_slice(&word.to_le_bytes());
     }
     AnkaldLinkedImage { bytes, code_size: size, lit_start,

@@ -6,7 +6,7 @@ use crate::anka64::static_storage::StaticManifest;
 
 impl Fabric {
     pub(crate) fn issue_static_storage(&mut self,owner:u64,frame:MemoryRequest,address:u64,
-        plan:&StaticManifest)->Result<(Scope,Vec<ScopedPointer>),E> {
+        plan:&StaticManifest,callables:&[(u64,ScopedPointer)])->Result<(Scope,Vec<ScopedPointer>),E> {
         let bad=||E::Pointer(PointerError::InvalidRange);
         plan.validate_closed().map_err(|_|bad())?;
         let extent=plan.backing_bytes().map_err(|_|bad())?;
@@ -45,6 +45,11 @@ impl Fabric {
             relative=0;
             for o in &plan.objects {
                 for r in &o.relocations {
+                    if r.length==0{
+                        let p=callables.iter().find(|(entry,_)|*entry==r.target).ok_or_else(bad)?.1;
+                        if !self.scoped_pointers.opaque_owner(p).is_some_and(|o|o.context==owner&&o.domain==frame.context.domain){return Err(bad());}
+                        cells.push((frame.offset+relative+r.cell,p));continue;
+                    }
                     let target=pointers[r.target as usize];
                     self.scoped_pointers.read_span(target,frame.context.domain.0,owner,r.base+r.length).map_err(E::Pointer)?;
                     let mut view=target;let mut previous=0;

@@ -30,6 +30,7 @@ pub enum Format {
 pub enum Sem {
     PointerMove, PointerAdd, PointerLoad, PointerStore, PointerRead, PointerWrite,
     PointerFrame, PointerLocal, PointerUnframe,
+    PointerFunction, PointerCall, PointerArgument, PointerVa,
     /// Register-register or register-immediate ALU operation.
     Alu(AluOp),
     /// Signed 64-bit division/remainder with precise, non-writing faults.
@@ -145,6 +146,7 @@ pub enum Operands {
     /// offset
     Off,
     PointerWidth,
+    PointerVa,
     ManifestIndex,
     /// #imm8  (trap vector)
     Imm8,
@@ -229,6 +231,10 @@ pub const INSNS: &[InsnDesc] = &[
     InsnDesc { name: "pframe", opcode: 0x2C, format: Format::S, operands: Operands::ManifestIndex, semantics: Sem::PointerFrame, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "plocal", opcode: 0x2D, format: Format::I, operands: Operands::RdImm, semantics: Sem::PointerLocal, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "punframe", opcode: 0x2E, format: Format::S, operands: Operands::NoOps, semantics: Sem::PointerUnframe, mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "pfunc", opcode: 0x2F, format: Format::B, operands: Operands::Off, semantics: Sem::PointerFunction, mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "pcall", opcode: 0x31, format: Format::S, operands: Operands::NoOps, semantics: Sem::PointerCall, mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "parg", opcode: 0x33, format: Format::I, operands: Operands::RdImm, semantics: Sem::PointerArgument, mem: MemEffect::None, flags: FlagEffect::None },
+    InsnDesc { name: "pva", opcode: 0x35, format: Format::R, operands: Operands::PointerVa, semantics: Sem::PointerVa, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "b",    opcode: 0x30, format: Format::B, operands: Operands::CondOff,  semantics: Sem::Branch, mem: MemEffect::None, flags: FlagEffect::None },
     InsnDesc { name: "call", opcode: 0x32, format: Format::B, operands: Operands::Off,      semantics: Sem::Call,   mem: MemEffect::None, flags: FlagEffect::None },
 
@@ -469,7 +475,7 @@ mod tests {
         for d in INSNS {
             match d.format {
                 Format::R => assert!(
-                    matches!(d.operands, Operands::RdRs1Rs2 | Operands::RdRs1 | Operands::Rs1Rs2 | Operands::PointerWidth),
+                    matches!(d.operands, Operands::RdRs1Rs2 | Operands::RdRs1 | Operands::Rs1Rs2 | Operands::PointerWidth | Operands::PointerVa),
                     "{}: R-format with {:?} operands", d.name, d.operands
                 ),
                 Format::I => assert!(

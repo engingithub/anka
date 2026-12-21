@@ -1,0 +1,155 @@
+TC144 native-test_anka110_calls: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_calls.py
+test_check_is_read_only (__main__.CallsChecks.test_check_is_read_only) ... ok
+test_generation_matches_all_positive_and_hostile_files (__main__.CallsChecks.test_generation_matches_all_positive_and_hostile_files) ... ok
+test_invalid_runner_selector_stops_before_tools (__main__.CallsChecks.test_invalid_runner_selector_stops_before_tools) ... ok
+test_unknown_missing_empty_and_duplicate_cases_are_refused (__main__.CallsChecks.test_unknown_missing_empty_and_duplicate_cases_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+OK
+
+TC144 native-test_anka110_calls_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_calls_runtime.py
+i2 function_arithmetic
+TC144 native: stage3 wrong_va_start
+TC144 native: abi2 wrong_va_start
+TC144 native: stage3 nonvariadic_start
+TC144 native: abi2 nonvariadic_start
+TC144 native: stage3 unpromoted_va_arg
+TC144 native: abi2 unpromoted_va_arg
+TC144 native: stage3 cross_module_signature
+TC144 native: abi2 cross_module_signature
+ok
+test_exact_guest_probe_compiles_in_both_profiles (__main__.Calls.test_exact_guest_probe_compiles_in_both_profiles) ... ok
+test_native_output_storage_honors_two_mib_selection (__main__.Calls.test_native_output_storage_honors_two_mib_selection) ... ok
+test_selected_call_limits_reach_both_compilers (__main__.Calls.test_selected_call_limits_reach_both_compilers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.713s
+
+OK
+
+TC144 native-test_anka110_calls_runner: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_calls_runner.py
+build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.018s
+
+OK
+
+TC144 native-test_anka110_calls_preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_calls_preflight.py
+test_large_selection_cannot_overflow_address_representation (__main__.Geometry.test_large_selection_cannot_overflow_address_representation) ... ok
+test_selected_jobs_and_pool_beyond_old_eight_slot_and_sixteen_mib_limits (__main__.Geometry.test_selected_jobs_and_pool_beyond_old_eight_slot_and_sixteen_mib_limits) ... ok
+test_selected_small_pool_refuses_and_larger_identical_input_succeeds (__main__.Geometry.test_selected_small_pool_refuses_and_larger_identical_input_succeeds) ... ok
+test_static_bytes_are_added_to_every_slot_before_page_rounding (__main__.Geometry.test_static_bytes_are_added_to_every_slot_before_page_rounding) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+TC144 native-test_anka110_extended_calls: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_extended_calls.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 2.776s
+
+OK
+
+TC144 native-test_anka110_compact_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compact_runtime.py
+actRuntime.test_last_four_byte_slot_and_patch_preserve_neighbor) ... ok
+test_no_padding_nops_and_exact_four_byte_code_in_both_producers (__main__.CompactRuntime.test_no_padding_nops_and_exact_four_byte_code_in_both_producers) ... ok
+test_odd_module_boundaries_rebase_calls_and_protected_literals (__main__.CompactRuntime.test_odd_module_boundaries_rebase_calls_and_protected_literals) ... ok
+test_old_versions_and_eight_byte_relocations_are_refused (__main__.CompactRuntime.test_old_versions_and_eight_byte_relocations_are_refused) ... ok
+test_selected_large_profile_refuses_then_accepts_identical_bytes (__main__.CompactRuntime.test_selected_large_profile_refuses_then_accepts_identical_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.323s
+
+OK
+
+TC144 native-test_anka110_compiler_output_bounds: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_bounds.py
+city) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.204s
+
+OK
+
+TC144 native-test_anka110_subscript: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_subscript.py
+aling_precedence_and_effects (__main__.SubscriptChecks.test_raw_emitted_execution_scaling_precedence_and_effects) ... ok
+test_reads_writes_pointer_elements_and_single_element_arrays (__main__.SubscriptChecks.test_reads_writes_pointer_elements_and_single_element_arrays) ... ok
+test_recursive_frame_and_bootstrap_profile_stay_bounded (__main__.SubscriptChecks.test_recursive_frame_and_bootstrap_profile_stay_bounded) ... ok
+test_stage3_self_source_and_bootstrap_named_locals (__main__.SubscriptChecks.test_stage3_self_source_and_bootstrap_named_locals) ... ok
+test_tc135_pointer_arrays_are_typed_aggregate_storage (__main__.SubscriptChecks.test_tc135_pointer_arrays_are_typed_aggregate_storage) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.494s
+
+OK
+
+TC144 native-test_anka110_static_storage: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_static_storage.py
+ecord_tags_do_not_create_public_identity) ... ok
+test_relocations_reject_bad_bounds_cells_and_targets (__main__.StaticStorage.test_relocations_reject_bad_bounds_cells_and_targets) ... ok
+test_rust_schema_fixture_matches_current_emitter_and_guest_cases (__main__.StaticStorage.test_rust_schema_fixture_matches_current_emitter_and_guest_cases) ... ok
+test_selected_work_exhaustion_has_no_linked_output (__main__.StaticStorage.test_selected_work_exhaustion_has_no_linked_output) ... ok
+test_templates_nulls_const_and_one_past (__main__.StaticStorage.test_templates_nulls_const_and_one_past) ... ok
+test_unused_extern_and_private_names (__main__.StaticStorage.test_unused_extern_and_private_names) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.979s
+
+OK
+
+TC144 native-test_anka110_unions_locale_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_unions_locale_compiler.py
+er_operand_encoding (__main__.Unions.test_tc142_bool_representation_guard_obeys_pointer_operand_encoding) ... ok
+test_tc142_large_array_selected_policy_and_no_expression_packing (__main__.Unions.test_tc142_large_array_selected_policy_and_no_expression_packing) ... ok
+test_tc142_layout_arithmetic_ceiling_tracks_selected_array_count (__main__.Unions.test_tc142_layout_arithmetic_ceiling_tracks_selected_array_count) ... ok
+test_tc142_union_access_initialization_copy_and_static_recipe_compile (__main__.Unions.test_tc142_union_access_initialization_copy_and_static_recipe_compile) ... ok
+test_tc142_union_layout_and_public_identity (__main__.Unions.test_tc142_union_layout_and_public_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.366s
+
+OK
+
+TC144 fixtures: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/generate-anka110-calls-execution.py --check
+TC144 native fixtures: 52 cases; 54 modules; exact current compiler bytes
+
+TC144 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-calls.py
+ot_stack_bytes": 1048576,
+    "producer_static_bytes": 0,
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 10805616,
+      "placed_bytes": 14516224,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 14516224,
+      "virtual_end": 14667776,
+      "placement_headroom": 44204032,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  }
+}
+TC144 native preflight: /workspace/scratch/853e8b799f66/anka-tc144-main/target/calls-acceptance/preflight.json
+
+Selected TC144 checks completed (--native). Retain logs and /workspace/scratch/853e8b799f66/anka-tc144-main/target/calls-acceptance/result-native.json with this source revision.
+Native checks only: Rust, protected execution and exact guest fixed point remain pending.

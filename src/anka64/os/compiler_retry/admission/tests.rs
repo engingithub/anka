@@ -14,7 +14,7 @@ fn kernel(limit:u64)->Kernel {
 }
 fn image()->AnkaldLinkedImage {
     let mut a=Asm64::new();a.pframe(0);a.punframe();a.ret();let mut bytes=a.to_bytes();bytes.resize(16,0);
-    for w in [1345400887u64,6,12,1,0,12,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+    for w in [1345400887u64,7,12,1,0,12,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
     AnkaldLinkedImage{bytes,code_size:12,lit_start:16,entry:0,process_slots_observed:1}
 }
 fn configured(slots:usize)->Kernel {
@@ -84,7 +84,7 @@ fn c2_admission_generic_scheduler_cannot_bypass_compile_only_route() {
 fn c2_admission_recursive_execution_has_a_finite_metadata_boundary() {
     let mut k=kernel(0x3000000);let mut a=Asm64::new();
     a.pframe(0);a.call(-1);a.punframe();a.ret();let mut bytes=a.to_bytes();
-    for w in [1345400887u64,6,16,1,0,16,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
+    for w in [1345400887u64,7,16,1,0,16,16,0,0,0,0] {bytes.extend_from_slice(&w.to_le_bytes());}
     let recursive=AnkaldLinkedImage{bytes,code_size:16,lit_start:16,entry:0,process_slots_observed:1};
     let auth=DeveloperExecutionAuthority::provision();
     k.configure_compiler_admission(&recursive,0x10000,1,Some(&auth)).unwrap();
@@ -137,4 +137,29 @@ fn tc124_compiler_trace_unpaid_capacity_fails_before_object_allocation() {
     assert_eq!(k.fabric.objects.len(),count);
     assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
     assert!(k.compiler_admission.is_none());
+}
+
+#[test]
+fn tc144_admission_respects_selected_service_jobs_before_reservation() {
+    let mut k=kernel(0x3000000);
+    k.fabric.compiler_run_config.service_jobs=1;
+    let held=k.fabric.scoped_pointers.total_reserved_bytes();
+    let objects=k.fabric.objects.len();
+    let auth=DeveloperExecutionAuthority::provision();
+    assert!(matches!(k.configure_compiler_admission(&image(),0x10000,2,Some(&auth)),
+        Err(CompilerAdmissionError::Geometry)));
+    assert_eq!(k.fabric.scoped_pointers.total_reserved_bytes(),held);
+    assert_eq!(k.fabric.objects.len(),objects);
+    k.configure_compiler_admission(&image(),0x10000,1,Some(&auth)).unwrap();
+}
+
+#[test]
+fn tc144_admission_accepts_selected_capacity_above_old_eight_slot_ceiling() {
+    let mut k=kernel(0x3000000);
+    k.fabric.compiler_run_config.service_jobs=9;
+    // Use a smaller selected stack to keep the nine slots below the private heap.
+    k.fabric.structure_limits.compiler_stack_bytes=65536;
+    let auth=DeveloperExecutionAuthority::provision();
+    k.configure_compiler_admission(&image(),0x10000,9,Some(&auth)).unwrap();
+    assert_eq!(k.compiler_admission.as_ref().unwrap().slots.len(),9);
 }

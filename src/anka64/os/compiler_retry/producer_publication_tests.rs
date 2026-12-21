@@ -95,7 +95,7 @@ fn tc143_publication_fixture_reuses_complete_image_with_disjoint_stacks() {
         asm.punframe();asm.ret();
         let mut bytes=asm.to_bytes();let code_size=bytes.len() as u64;
         let lit_start=(code_size+7)&!7;bytes.resize(lit_start as usize,0);
-        bytes.extend([1345400887u64,6,code_size,1,0,code_size,16,0,0,0,0]
+        bytes.extend([1345400887u64,7,code_size,1,0,code_size,16,0,0,0,0]
             .into_iter().flat_map(u64::to_le_bytes));
         let image=AnkaldLinkedImage {bytes,code_size,lit_start,entry:0,process_slots_observed:0};
         let mut k=kernel();
@@ -134,7 +134,7 @@ fn bundle_bytes(bundle:&SourceBundle) -> Vec<u8> {
 }
 
 fn job_budget(job:u64,source:&[u8],capacity:u64) -> OutputRetryBudget {
-    OutputRetryPolicy::new(0x100000,8,producer_work_limit()).unwrap().start(
+    producer_retry_policy(CompilerRunConfig::from_environment().expect("selected compiler run policy")).start(
         CompilerReplyContext::new(job,1,CompilerResourceBindings {source:21,tools:22,profile:23,dependencies:24,plan:25},
             source.len() as u64,capacity,OutputGrowthSupport::CompilerOutput).unwrap()).unwrap()
 }

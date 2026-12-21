@@ -1,5 +1,14 @@
 # Design Notes
 
+**TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
+extended fixed arguments and typed variadics pass the exact compiler fixed point,
+Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
+guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
+zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
+frame-loader checks passed. The [acceptance record](docs/CALLS_ACCEPTANCE.md) keeps
+these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+Nano remains the immediate milestone.
+
 ## TC143 decision: compact instruction emission before nano, 2026-12-18
 
 The developer's three benchmarks attribute 593,313 of 1,220,983 executed

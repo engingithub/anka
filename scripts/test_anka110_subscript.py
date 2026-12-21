@@ -13,6 +13,7 @@ import unittest
 from anka_preprocessing_native import Engine
 import test_anka110_short_circuit as logic
 from test_anka110_bootstrap_tables import header, BASE
+from anka_compiler_policy import selected as compiler_policy
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -44,10 +45,12 @@ typedef int64_t word;
 word tc_shr(word a,word b){return (word)((uint64_t)a >> (b&63));}
 word tc_shl(word a,word b){return (word)((uint64_t)a << (b&63));}
 word tc_syscall(word a,word b,word c,word d){(void)a;(void)b;(void)c;(void)d;return 0;}
-static word *input;static word workspace[262144], output[196608], header[152], reply[16];
+static word *input,*workspace,*output;static word output_capacity;static word header[152],reply[16];
 static word source_policy[6]={137,1,262144,262144,1048576,4194304};
 void set_source_policy(word b,word p,word a,word s){source_policy[2]=b;source_policy[3]=p;source_policy[4]=a;source_policy[5]=s;}
 static word controls[5];
+static word call_policy[4];
+void set_calls(word a,word b,word c,word d){call_policy[0]=a;call_policy[1]=b;call_policy[2]=c;call_policy[3]=d;}
 static word workspace_limit=1048576;
 static word workspace_count=0;
 void set_workspace_count(word count){workspace_count=count;}
@@ -55,17 +58,20 @@ void set_workspace_limit(word limit){workspace_limit=limit;}
 void set_controls(word a,word b,word c,word d,word e){controls[0]=a;controls[1]=b;controls[2]=c;controls[3]=d;controls[4]=e;}
 static word *context[35];
 static word structure_policy[5]={1048576,131056,4095,2048,64};
-static word request_profile=4;
+static word request_profile=5;
 void set_request_profile(word profile){request_profile=profile;}
 void set_structures(word a,word b,word c,word d,word e){structure_policy[0]=a;structure_policy[1]=b;structure_policy[2]=c;structure_policy[3]=d;structure_policy[4]=e;}
 '''
         post=r'''
 word compile(const char *source,word n,word capacity){
-    assert(n>=0 && capacity>=4096 && capacity<=1572864 && capacity%4096==0);
-    free(input);input=calloc((n+15)/8,8);assert(input);memset(workspace,0,sizeof(workspace));
-    memset(output,0,sizeof(output));memset(header,0,sizeof(header));memset(reply,0,sizeof(reply));
+    assert(n>=0 && capacity>=4096 && capacity%4096==0);
+    free(input);input=calloc((n+15)/8,8);assert(input);
+    /* The final 64 bytes are a test-only guard, never advertised to the compiler. */
+    assert(capacity<=INT64_MAX-64);
+    free(output);output=calloc(capacity+64,1);assert(output);output_capacity=capacity;
+    memset(header,0,sizeof(header));memset(reply,0,sizeof(reply));
     memcpy(input,source,n);memset(context,0,sizeof(context));
-    context[10]=input;context[18]=workspace;context[26]=output;context[34]=header;
+    context[10]=input;context[26]=output;context[34]=header;
     header[0]=1094930994;header[1]=2;header[2]=128;header[11]=5;
     header[12]=128;header[14]=128;header[15]=request_profile;header[13]=request_profile==0?768:request_profile==1?1024:request_profile==2?1088:request_profile==3?1152:1216;header[70]=header[13];
     header[16]=1;header[17]=1;header[32]=2;header[33]=3;
@@ -75,11 +81,15 @@ word compile(const char *source,word n,word capacity){
     if(workspace_count){for(int i=0;i<8;i++){counts[i]=workspace_count;}}
     for(int i=0;i<8;i++){header[96+i*4]=extent;header[97+i*4]=counts[i];
       header[98+i*4]=strides[i];extent+=counts[i]*strides[i];}
+    free(workspace);word backing=extent>workspace_limit?extent:workspace_limit;
+    assert(backing>=24576 && backing<=INT64_MAX-4095);backing=(backing+4095)&~4095;
+    workspace=calloc(backing,1);assert(workspace);context[18]=workspace;
     header[127]=workspace_limit;header[151]=workspace_limit;
     header[38]=(extent+4095)&~4095;header[23]=n;header[22]=(n+15)&~7;
     header[54]=capacity;header[86]=128;
     for(int i=0;i<5;i++){header[128+i]=structure_policy[i];}
     for(int i=0;i<6;i++){header[136+i]=source_policy[i];}
+    header[133]=144;header[134]=call_policy[0];header[135]=call_policy[1];header[142]=call_policy[2];header[143]=call_policy[3];
     header[144]=138;header[145]=1;for(int i=0;i<5;i++)header[146+i]=controls[i];
     word result=abi_main(context,reply);return result?result:reply[9]?reply[9]:reply[4];
 }
@@ -87,21 +97,24 @@ word length(void){return reply[7];}
 word position(void){return workspace[0];}
 word diagnostic(word index){return workspace[index];}
 word reply_word(word index){assert(index>=0 && index<16);return reply[index];}
-void copy(char *p,word n){assert(n>=0 && n<=1572864);memcpy(p,output,n);}
+void copy(char *p,word n){assert(n>=0 && n<=output_capacity+64);memcpy(p,output,n);}
 '''
         p=Path(self.temp.name);(p/'abi.c').write_text(pre+raw+post)
         result=subprocess.run(shlex.split(os.environ.get('CC','cc'))+['-std=c99','-O0','-fwrapv','-shared','-fPIC',str(p/'abi.c'),'-o',str(p/'abi.so')],capture_output=True,text=True)
-        if result.returncode:raise AssertionError(result.stderr[-8000:])
+        if result.returncode:raise AssertionError("\n".join(line for line in result.stderr.splitlines() if "error:" in line or "warning:" in line) or result.stderr[-8000:])
         self.lib=ctypes.CDLL(str(p/'abi.so'))
         self.configure_library()
 
     def configure_library(self):
         """Bind and initialize every newly loaded adapter, including traced builds."""
         w=ctypes.c_int64
-        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('reply_word',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w]),('set_source_policy',[w,w,w,w]),('set_controls',[w,w,w,w,w]),('set_workspace_limit',[w]),('set_workspace_count',[w])]:
+        for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('reply_word',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w]),('set_source_policy',[w,w,w,w]),('set_controls',[w,w,w,w,w]),('set_calls',[w,w,w,w]),('set_workspace_limit',[w]),('set_workspace_count',[w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
 
-        policy=dict(line.split("=",1) for line in (ROOT/"config/compiler-run.conf").read_text().splitlines() if line and not line.startswith("#"))
+        policy=compiler_policy()
+        self.lib.set_source_policy(*(policy[key] for key in ('bootstrap_source_bytes','producer_source_bytes','application_source_bytes','service_source_bytes')))
+        self.lib.set_workspace_limit(policy['workspace_bytes'])
+        self.lib.set_calls(*(int(policy[key]) for key in ("call_arguments","call_packet_bytes","call_signature_bytes","call_validation_steps")))
         self.lib.set_controls(*(int(policy[key]) for key in ("control_depth","expression_depth","case_labels","control_fixups","control_work")))
 
     def compile(self,source,capacity=1048576):

@@ -104,3 +104,5 @@ pub mod directories_demo;
 pub mod file_tools;
 
 pub(crate) mod static_storage;
+
+mod calls;

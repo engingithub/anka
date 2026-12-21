@@ -144,6 +144,10 @@ impl Kernel {
                 for (i,value) in self.fabric.compiler_source_policy.words().into_iter().enumerate() {
                     bytes[(136+i)*8..(137+i)*8].copy_from_slice(&value.to_le_bytes());
                 }
+                for (index,value) in [133usize,134,135,142,143].into_iter()
+                    .zip(self.fabric.compiler_run_config.call_words()) {
+                    bytes[index*8..(index+1)*8].copy_from_slice(&value.to_le_bytes());
+                }
                 for (i,value) in self.fabric.compiler_run_config.control_words().into_iter().enumerate() {
                     bytes[(144+i)*8..(145+i)*8].copy_from_slice(&value.to_le_bytes());
                 }

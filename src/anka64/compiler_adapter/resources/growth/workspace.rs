@@ -6,7 +6,7 @@ pub const WORKSPACE_SCHEMA_VERSION: u64 = 2;
 pub const WORKSPACE_DIRECTORY_END: usize = 1024;
 /// Request profile 4 binds structure, source and TC138 control policy.
 /// This is wire-format geometry, not an adjustable allocation quota.
-pub const COMPILER_REQUEST_PROFILE: u64 = 4;
+pub const COMPILER_REQUEST_PROFILE: u64 = 5;
 pub const STRUCTURES_REQUEST_BYTES: usize = WORKSPACE_DIRECTORY_END + 192;
 pub const WORKSPACE_PREFIX: u64 = 24576;
 #[cfg(test)]

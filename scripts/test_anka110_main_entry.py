@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """TC123 actual guest linker diagnostics; host C is not real VM acceptance."""
+from anka_compiler_policy import selected as compiler_policy
 import ctypes
 import os
 from pathlib import Path
@@ -12,18 +13,20 @@ import unittest
 import test_anka110_short_circuit as logic
 from test_anka110_short_circuit import native_shifts
 from test_anka110_bootstrap_tables import native_memory
+from anka_linker_memory import selected as linker_memory
 
 ROOT=Path(__file__).resolve().parents[1]
-RUN_PATH=Path(os.environ.get('ANKA_COMPILER_RUN_CONFIG',ROOT/'config/compiler-run.conf'))
-RUN_POLICY={k:int(v) for k,v in (line.split('=',1) for line in RUN_PATH.read_text().splitlines()
-    if line and not line.startswith('#'))}
-NATIVE_BYTES=0x400000+max(RUN_POLICY[k] for k in
-    ('producer_output_bytes','application_output_bytes','large_application_output_bytes'))
+RUN_POLICY=compiler_policy()
+NATIVE_BYTES=max(p['ram_bytes'] for p in linker_memory().values())
 
 def word(data,at):return struct.unpack_from('<Q',data,at)[0]
 def symbols(aom):
-    start,count=word(aom,80),word(aom,88)
-    return {aom[start+i*192+8:start+i*192+8+word(aom,start+i*192)].decode():start+i*192 for i in range(count)}
+    at,count=word(aom,80),word(aom,88);result={}
+    for _ in range(count):
+        result[aom[at+8:at+8+word(aom,at)].decode()]=at
+        at+=128+8*max(word(aom,at+120),8)
+    return result
+
 
 class EntryChecks(unittest.TestCase):
     @classmethod
@@ -81,10 +84,13 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=sizeof(memory));mem
         limit=RUN_POLICY['producer_output_bytes' if profile==2 else
             'large_application_output_bytes' if profile==3 else 'application_output_bytes']
         if capacity is None:capacity=limit
-        if capacity> NATIVE_BYTES-0x400000:raise ValueError('selected output exceeds native linker backing')
+        if capacity<=0:raise ValueError('selected output capacity must be positive')
         if type_work is None:
             type_work=RUN_POLICY['control_work']
-        lib=self.linker;lib.reset();d=0x30000;ep=0x31000;out=0x400000;at=0x40000
+        lib=self.linker;lib.reset();d=0x30000;ep=0x31000;at=0x40000
+        if len(modules)*16>ep-d:raise ValueError('native module directory overlaps entry buffer')
+        out=max(0x400000,at+sum((len(m)+4095)&~4095 for m in modules))
+        if out+capacity>NATIVE_BYTES:raise ValueError('native linker input/output exceed selected linker RAM')
         for i,m in enumerate(modules):
             if at+((len(m)+4095)&~4095)>out:raise ValueError('native linker input backing exhausted before copy')
             lib.load(at,m,len(m));lib.put(d+16*i,at);lib.put(d+16*i+8,len(m));at+=(len(m)+4095)&~4095
@@ -139,7 +145,7 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=sizeof(memory));mem
                 supplied=self.compile(provider,protected)
                 caller=self.compile(consumer,protected)
                 hostile=self.compile(wrong_tag,protected)
-                self.assertEqual(word(supplied,8),5)
+                self.assertEqual(word(supplied,8),6)
                 at=word(supplied,96)+word(supplied,104)*48
                 self.assertEqual(supplied[at:at+8],b'ANKATY1\0')
                 profile=3 if protected else 0
@@ -196,7 +202,8 @@ void copy(word a,char *p,word n){assert(a>=0 && n>=0 && a+n<=sizeof(memory));mem
         n=self.compiler.lib.tc_get(49224)
         data=ctypes.create_string_buffer(n);self.compiler.lib.tc_copy(data,n)
         aom=data.raw
-        status,entry,code,image=self.link([aom],profile=2)
+        policy=compiler_policy()
+        status,entry,code,image=self.link([aom],profile=2,capacity=int(policy["producer_output_bytes"]))
         self.assertEqual(status,0);self.assertEqual(entry,0)
         self.assertEqual(code,word(aom,40))
         self.assertEqual(image[:code],aom[word(aom,32):word(aom,32)+code])

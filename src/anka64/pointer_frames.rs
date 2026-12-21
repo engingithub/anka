@@ -41,21 +41,22 @@ pub struct ValidatedPointerProgram {
     pub(crate) frames: Vec<FrameManifest>,
     pub(crate) literals: Vec<LiteralDescriptor>,
     pub(crate) statics:StaticManifest,
+    pub(crate) calls:super::calls::CallMetadata,
 }
 impl ValidatedPointerProgram {
-    /// Canonical frame/literal/static manifests, version 6 (TC143). Exact consumption only.
+    /// Canonical frame/literal/static manifests, version 7 (TC144). Exact consumption only.
     /// Returns None for raw bootstrap code; protected opcodes still cannot execute
     /// without successful trusted admission.
     pub(crate) fn from_image(code:&[u8],metadata:&[u8]) -> Result<Option<Self>,FrameError> {
         if code.len()<4 || super::isa::decode(u32::from_le_bytes(code[..4].try_into().unwrap())).desc.semantics!=super::desc::Sem::PointerFrame {return Ok(None);}
-        let (frames,literals,statics)=Self::parse_manifest(code,metadata)?;
+        let (frames,literals,statics,calls)=Self::parse_manifest(code,metadata)?;
         statics.validate_closed()?;
         let mut program=Self::validate(code,frames)?;
-        program.literals=literals;program.statics=statics;
+        program.literals=literals;program.statics=statics;program.calls=calls;
         Ok(Some(program))
     }
 
-    fn parse_manifest(code: &[u8], metadata: &[u8]) -> Result<(Vec<FrameManifest>,Vec<LiteralDescriptor>,StaticManifest), FrameError> {
+    fn parse_manifest(code: &[u8], metadata: &[u8]) -> Result<(Vec<FrameManifest>,Vec<LiteralDescriptor>,StaticManifest,super::calls::CallMetadata), FrameError> {
         fn word(bytes:&[u8],at:&mut usize) -> Result<u64,FrameError> {
             let end=at.checked_add(8).ok_or(FrameError::Geometry)?;
             let value=u64::from_le_bytes(bytes.get(*at..end).ok_or(FrameError::Geometry)?.try_into().unwrap());
@@ -64,7 +65,7 @@ impl ValidatedPointerProgram {
         if metadata.len()<8 || u64::from_le_bytes(metadata[..8].try_into().unwrap())!=1345400887 {return Err(FrameError::Manifest);}
         let mut at=8;
         let version=word(metadata,&mut at)?;
-        if version!=6 || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
+        if version!=7 || word(metadata,&mut at)?!=code.len() as u64 {return Err(FrameError::Geometry);}
         let count=word(metadata,&mut at)?;
         if (count==0 && !code.is_empty())||count>metadata.len() as u64/24 {return Err(FrameError::Capacity);}
         let mut frames=Vec::new();
@@ -111,14 +112,15 @@ impl ValidatedPointerProgram {
             }
         }
         let statics=StaticManifest::parse(metadata,&mut at,code,&frames,&mut sites)?;
+        let calls=super::calls::CallMetadata::parse(metadata,&mut at)?;
         if at!=metadata.len() {return Err(FrameError::Geometry);}
-        Ok((frames,literals,statics))
+        Ok((frames,literals,statics,calls))
     }
 
     pub fn validate(code: &[u8], frames: Vec<FrameManifest>) -> Result<Self, FrameError> {
         // Executable admission never permits unresolved calls.
         Self::validate_structure(code, &frames, &BTreeSet::new())?;
-        Ok(Self { code: code.to_vec(), frames, literals:Vec::new(),statics:StaticManifest::default() })
+        Ok(Self { code: code.to_vec(), frames, literals:Vec::new(),statics:StaticManifest::default(), calls:super::calls::CallMetadata::default() })
     }
 
     // Only the module constructor supplies import sites, after checking each
@@ -160,7 +162,7 @@ impl ValidatedPointerProgram {
                         let target=(pc as i128)+(insn.imm as i128)*4;
                         if target<=frame.entry as i128 || target>=frame.end as i128 { return Err(FrameError::Control); }
                     }
-                    Sem::Call => {
+                    Sem::Call | Sem::PointerFunction => {
                         let target=(pc as i128)+(insn.imm as i128)*4;
                         if !import_calls.contains(&pc) && !frames.iter().any(|f| f.entry as i128==target) { return Err(FrameError::Control); }
                     }
@@ -212,10 +214,12 @@ pub(crate) struct ValidatedPointerModule {
     frames: Vec<FrameManifest>,
     literals: Vec<LiteralDescriptor>,
     statics:StaticManifest,
+    calls:super::calls::CallMetadata,
 }
 
 impl ValidatedPointerModule {
     pub(crate) fn statics(&self)->&StaticManifest {&self.statics}
+    pub(crate) fn calls(&self)->&super::calls::CallMetadata {&self.calls}
 
     pub(crate) fn bytes(&self) -> &[u8] { &self.bytes }
     pub(crate) fn module(&self) -> &AomModule { &self.module }
@@ -249,7 +253,7 @@ impl ValidatedPointerModule {
             || module.header.symbol_offset != module.header.rodata_offset + module.header.rodata_size {
             return Err(PointerModuleError::Geometry);
         }
-        let (frames,literals,statics) = ValidatedPointerProgram::parse_manifest(&module.code, &module.rodata)
+        let (frames,literals,statics,calls) = ValidatedPointerProgram::parse_manifest(&module.code, &module.rodata)
             .map_err(PointerModuleError::Frames)?;
         if frames.iter().any(|frame| frame.entry % 4 != 0 || frame.end % 4 != 0) {
             return Err(PointerModuleError::Geometry);
@@ -269,18 +273,8 @@ impl ValidatedPointerModule {
             || exports.iter().zip(&frames).any(|(symbol, frame)| symbol.value != frame.entry) {
             return Err(PointerModuleError::Symbol);
         }
-        for symbol in &module.symbols {
-            let mut lane = 0;
-            for &ty in &symbol.parameter_types {
-                if ty >= 1000 {
-                    lane = (lane + 1) & !1;
-                    lane += 2;
-                } else {
-                    lane += 1;
-                }
-            }
-            if lane > 8 { return Err(PointerModuleError::Symbol); }
-        }
+        let policy=super::compiler_run_config::CompilerRunConfig::from_environment().map_err(|_|PointerModuleError::Capacity)?;
+        if module.symbols.iter().any(|s|s.parameter_types.len()>policy.call_arguments){return Err(PointerModuleError::Capacity);}
 
         let mut imports = BTreeSet::new();
         for relocation in &module.relocations {
@@ -288,14 +282,22 @@ impl ValidatedPointerModule {
             // the named symbol is an import. Check the exact patch slot here.
             let pc = relocation.offset;
             let word = u32::from_le_bytes(module.code[pc as usize..pc as usize+4].try_into().unwrap());
-            if relocation.addend != 0 || word != CALL || !imports.insert(pc)
+            if relocation.addend != 0 || word != (if relocation.kind==2 {47u32<<26}else{CALL}) || !imports.insert(pc)
                 || !frames.iter().any(|frame| frame.entry < pc && pc + 4 <= frame.end) {
                 return Err(PointerModuleError::Relocation);
             }
         }
         if !module.code.is_empty() {ValidatedPointerProgram::validate_structure(&module.code, &frames, &imports)
             .map_err(PointerModuleError::Frames)?;}
-        Ok(Self { bytes: bytes.to_vec(), module, frames, literals,statics })
+        if !calls.modules.is_empty(){
+            if calls.modules.len()!=1||calls.modules[0].base!=0||calls.modules[0].length!=module.code.len() as u64
+                ||calls.modules[0].types!=module.interface{return Err(PointerModuleError::Symbol);}
+            let entries:Vec<_>=module.symbols.iter().enumerate().filter(|(_,s)|!s.is_import()&&s.kind==super::aom::AOM_SYMBOL_FUNCTION)
+                .map(|(i,s)|(s.value,i)).collect();
+            if calls.modules[0].entries!=entries{return Err(PointerModuleError::Symbol);}
+        }
+        calls.validate(&module.code,&frames,policy,&imports).map_err(PointerModuleError::Frames)?;
+        Ok(Self { bytes: bytes.to_vec(), module, frames, literals,statics,calls })
     }
 }
 #[derive(Debug, Clone)]
@@ -325,6 +327,10 @@ pub(crate) struct FrameState {
     pub cursor: u64,
     pub pending_entry: Option<u64>,
     pub active: Vec<ActiveFrame>,
+    pub calls:super::calls::CallState,
+    /// Trusted kernel launcher: exact PC, target, object and full generation.
+    /// Consumed by its one real CALL; never inferred from an unknown call site.
+    pub startup_call:Option<(u64,u64,super::state::ObjectId,super::state::Generation)>,
 }
 
 #[cfg(test)]
@@ -335,7 +341,7 @@ mod tests {
     fn protected_artifact_requires_exact_complete_metadata() {
         let mut asm=Asm64::new();asm.pframe(0);asm.punframe();asm.ret();
         let code=asm.to_bytes();
-        let words=[1345400887u64,6,12,1,0,12,16,1,0,4,1,1,0,0,0];
+        let words=[1345400887u64,7,12,1,0,12,16,1,0,4,1,1,0,0,0];
         let bytes:Vec<u8>=words.iter().flat_map(|w|w.to_le_bytes()).collect();
         assert!(matches!(ValidatedPointerProgram::from_image(&code,&bytes),Ok(Some(_))));
         for n in 0..bytes.len() {assert!(ValidatedPointerProgram::from_image(&code,&bytes[..n]).is_err());}
@@ -356,7 +362,7 @@ mod tests {
         let mut a=Asm64::new();a.pframe(0);a.nop();a.nop();a.movi(R0,29);
         a.trap(0);a.nop();a.punframe();a.nop();a.ret();a.nop();
         let code=a.to_bytes();assert_eq!(code.len(),40);
-        let words=[1345400887u64,6,40,1,0,40,16,0,1,16,4];
+        let words=[1345400887u64,7,40,1,0,40,16,0,1,16,4];
         let mut meta:Vec<_>=words.iter().flat_map(|w|w.to_le_bytes()).collect();
         meta.extend_from_slice(b"abc\0\0\0\0\0");
         meta.extend_from_slice(&[0;16]);
@@ -405,7 +411,7 @@ mod tests {
                 symbol.size, symbol.return_type, symbol.parameter_types.len() as u64] {
                 bytes.extend_from_slice(&word.to_le_bytes());
             }
-            for i in 0..AOM_MAX_PARAMETERS {
+            for i in 0..AOM_INLINE_PARAMETERS {
                 bytes.extend_from_slice(&symbol.parameter_types.get(i).copied().unwrap_or(0).to_le_bytes());
             }
         }
@@ -425,7 +431,7 @@ mod tests {
         asm.punframe(); asm.nop(); asm.ret(); asm.nop();
         asm.pframe(1); asm.nop(); asm.punframe(); asm.nop(); asm.ret(); asm.nop();
         let code = asm.to_bytes();
-        let words = [1345400887u64,6, 56, 2,
+        let words = [1345400887u64,7, 56, 2,
             0, 32, 32, 2, 0, 8, 8, 1, 16, 16, 16, 3,
             32, 56, 16, 0,0,0,0];
         let rodata = words.iter().flat_map(|word| word.to_le_bytes()).collect();
@@ -549,12 +555,15 @@ mod tests {
             for signature in [vec![], vec![1, 2, 1, 2], vec![1002, 1001],
                 vec![1, 1002], vec![1002, 1, 1], vec![1, 1, 1002], vec![1, 1002, 1],
                 vec![1002, 1001, 1], vec![1, 1, 1, 1002], vec![1002; 4],
-                vec![1; 5], vec![1; 8], vec![1002, 1002, 1002, 1, 1], vec![1002; 3]] {
+                vec![1; 5], vec![1; 8], vec![1002, 1002, 1002, 1, 1], vec![1002; 3],
+                vec![1002; 5], vec![1002, 1002, 1002, 1, 1, 1], vec![1, 1002, 1002, 1002, 1002]] {
                 let mut module = module_fixture();
                 module.symbols[symbol].parameter_types = signature;
                 assert!(ValidatedPointerModule::from_aom(&encode_module(&module)).is_ok());
             }
-            for signature in [vec![1002; 5], vec![1; 9], vec![1002, 1002, 1002, 1, 1, 1], vec![1, 1002, 1002, 1002, 1002]] {
+            // This serializer has no extended symbol tail: nine arguments cannot
+            // be authenticated from eight inline symbol fields.
+            for signature in [vec![1; 9], vec![0], vec![3]] {
                 reject_module_change(|m| m.symbols[symbol].parameter_types = signature);
             }
         }
@@ -599,9 +608,10 @@ mod tests {
         changed[8..16].copy_from_slice(&4u64.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
             Err(PointerModuleError::Aom(AomError::UnsupportedVersion(4)))));
-        changed[8..16].copy_from_slice(&6u64.to_le_bytes());
+        let next_version = super::super::aom::AOM_VERSION.checked_add(1).unwrap();
+        changed[8..16].copy_from_slice(&next_version.to_le_bytes());
         assert!(matches!(ValidatedPointerModule::from_aom(&changed),
-            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(6)))));
+            Err(PointerModuleError::Aom(AomError::UnsupportedVersion(v))) if v == next_version));
         changed.resize(super::super::dev_compiler::development_compiler_output_size() as usize + 1, 0);
         assert!(matches!(ValidatedPointerModule::from_aom(&changed), Err(PointerModuleError::Capacity)));
     }
