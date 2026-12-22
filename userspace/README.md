@@ -1,6 +1,17 @@
 # Anka64 userspace source tree
 
-**TC142 implementation, 2026-12-17:** TC142 adds protected unions and the character/locale library, including the pinned Unicode table port. Both native compiler profiles pass; Rust and guest acceptance remain pending.
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](../docs/STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](../docs/STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
+**TC142 implementation, 2026-12-17:** TC142 adds protected unions and the character/locale library, including the pinned Unicode table port. Both native compiler profiles and the subsequent Rust/guest acceptance passed (see UNIONS_LOCALE_ACCEPTANCE.md).
 [Scope, evidence and commands](../docs/UNIONS_LOCALE_RUNTIME.md).
 
 TH141's initial headers, protected errno and source maps passed the

@@ -66,7 +66,7 @@ fn protect_runner_fixture(k:&mut Kernel,key:ProcessKey) {
     c.address_map.add(0,4096,text);c.address_map.add(0x8000,4096,stack);
     c.admit_pointer_program(&mut k.fabric,program,0,0x8000,0x9000).unwrap();
     k.application_run=Some(super::super::application_run::ApplicationRunEnvelope{
-        spawned:true,socket:false,last_socket:None});
+        spawned:true,socket:false,last_socket:None,trace_records:crate::anka64::dev_runner::DevelopmentRunConfig::default().trace_records});
 }
 #[test]
 fn gf130_bounded_runner_dispatches_file_calls_only_with_exact_live_binding() {
@@ -279,4 +279,55 @@ fn gf130_denial_before_submission_is_no_effect_and_allows_later_admission() {
     allowed.store(false,Ordering::SeqCst);assert!(reference(&mut k,key,1,Some(scope)).is_none());
     let s=k.guest_files.as_ref().unwrap();assert_eq!((s.reply.status,s.reply.effect),(1,0));assert!(s.unsettled.is_none());
     allowed.store(true,Ordering::SeqCst);assert!(reference(&mut k,key,1,Some(scope)).is_some());
+}
+
+#[test]
+fn tc145_file_queries_and_seek_reuse_authenticated_snapshot_operations() {
+    let(mut k,key,_tmp,allowed)=machine();let scope=reference(&mut k,key,0,None).unwrap();
+    let h=reference(&mut k,key,1,Some(scope)).unwrap();let b=allocate(&mut k,key,16);
+    seed(&mut k,key,b,b"abc");assert_eq!(call(&mut k,key,27,5,Some(h),Some(b),3),3);
+    assert_eq!(call(&mut k,key,27,22,Some(h),None,2),3);
+    assert_eq!(call(&mut k,key,27,22,Some(h),None,1),3);
+    assert_eq!(call(&mut k,key,27,23,Some(h),None,1),0);
+    assert_eq!(call(&mut k,key,27,23,Some(h),None,u64::MAX),u64::MAX);
+    assert_eq!(call(&mut k,key,27,22,Some(h),None,1),1);
+    assert_eq!(call(&mut k,key,27,22,Some(scope),None,1),u64::MAX);
+    assert_eq!(call(&mut k,key,27,22,Some(h),Some(b),1),u64::MAX);
+    allowed.store(false,Ordering::SeqCst);
+    assert_eq!(call(&mut k,key,27,22,Some(h),None,1),u64::MAX);
+    allowed.store(true,Ordering::SeqCst);
+    assert_eq!(call(&mut k,key,27,3,Some(h),None,0),0);
+    assert_eq!(call(&mut k,key,27,22,Some(h),None,1),u64::MAX);
+}
+
+fn stdio_call(k:&mut Kernel,key:ProcessKey,n:u64,op:u64,p:Option<ScopedPointer>,count:u64)->u64 {
+    trap(k,key,n,op,p,None,count);let(w,t)=k.processes[key.slot].core.protected_syscall_image().unwrap();
+    k.handle_stdio(key.slot,w,t);k.processes[key.slot].core.r[0]
+}
+#[test]
+fn tc145_stdio_public_close_private_retirement_and_owner_custody() {
+    let(mut k,key,_tmp,_)=machine();let state=allocate(&mut k,key,32);
+    k.fabric.stdio_limits.values[0]=1;
+    let base=stdio_call(&mut k,key,SYS_STDIO_IO,7,None,0);assert_ne!(base,u64::MAX);
+    stdio_call(&mut k,key,SYS_STDIO_REF,1,Some(state),32);
+    let token=k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap().unwrap();
+    assert_eq!(stdio_call(&mut k,key,SYS_STDIO_IO,7,None,0),base+32);
+    assert!(k.processes[key.slot].core.syscall_read_span(&k.fabric,token,1).is_err());
+    stdio_call(&mut k,key,SYS_STDIO_REF,2,Some(token),0);
+    assert_eq!(k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap(),Some(state));
+    let owner=k.processes[key.slot].core.heap_owner().unwrap();
+    let foreign=k.fabric.scoped_pointers.issue_opaque(AllocationOwner{context:owner.context+1,..owner}).unwrap();
+    stdio_call(&mut k,key,SYS_STDIO_REF,2,Some(foreign),0);
+    assert!(k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap().is_none());
+    assert_eq!(stdio_call(&mut k,key,SYS_STDIO_IO,3,Some(token),0),0);
+    stdio_call(&mut k,key,SYS_STDIO_REF,2,Some(token),0);
+    assert!(k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap().is_none());
+    // Closing entries still occupy the selected slot and retain their charge.
+    stdio_call(&mut k,key,SYS_STDIO_REF,1,Some(state),32);
+    assert!(k.processes[key.slot].core.authenticated_pointer(&k.fabric,0).unwrap().is_none());
+    assert_eq!(stdio_call(&mut k,key,SYS_STDIO_IO,7,None,0),base+32);
+    assert_eq!(stdio_call(&mut k,key,SYS_STDIO_IO,4,Some(state),0),0);
+    assert_eq!(stdio_call(&mut k,key,SYS_STDIO_IO,7,None,0),base);
+    assert_eq!(stdio_call(&mut k,key,SYS_STDIO_IO,4,Some(state),0),u64::MAX);
+    k.discard_stdio_owned_by(owner);assert!(k.stdio_instances.is_empty());
 }

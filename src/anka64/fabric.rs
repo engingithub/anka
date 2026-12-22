@@ -21,6 +21,8 @@ pub(crate) use unions::UnionSchema;
 mod static_storage;
 pub(crate) use structures::{AggregateRegion, AggregateShape};
 mod compiler_trace;
+#[cfg(test)]
+mod application_trace_tests;
 pub(crate) use compiler_trace::CompilerTraceConfig;
 pub(crate) use heap::{HeapInitialization, HeapCleanupSnapshot};
 pub(crate) use heap::{HeapWorkLimits, HeapWorkTicket};
@@ -98,6 +100,7 @@ pub struct Fabric {
     next_union_identity:u64,
     aggregate_scratch: Option<(u64,usize)>,
     pub(crate) locale_limits: super::os::locales::LocaleLimits,
+    pub(crate) stdio_limits: super::os::stdio::StdioLimits,
     pub(crate) structure_limits: super::structures::StructureLimits,
     pub(crate) compiler_run_config: super::compiler_run_config::CompilerRunConfig,
     pub(crate) compiler_source_policy: super::compiler_run_config::CompilerSourcePolicy,
@@ -151,6 +154,7 @@ impl Fabric {
             union_states:Vec::new(),union_views:Vec::new(),next_union_identity:0,
             aggregate_scratch: None,
             locale_limits:super::os::locales::LocaleLimits::selected().expect("invalid locale policy"),
+            stdio_limits:super::os::stdio::StdioLimits::selected().expect("invalid stdio policy"),
             structure_limits: super::structures::StructureLimits::from_environment().expect("invalid structures policy"),
             compiler_source_policy, compiler_run_config,
             pointer_cells: BTreeMap::new(),
@@ -1721,6 +1725,46 @@ impl Fabric {
         if !self.discard_completed_compiler_trace() {return false;}
         self.fault_log.clear();
         self.transactions.capacity()<=capacity && self.fault_log.capacity()<=1
+    }
+
+    /// Charge the selected transaction directory and scalar/pointer payloads.
+    /// The one fault slot is the realm's stop-on-first-fault protocol.
+    pub(crate) fn application_trace_storage_bytes(records:usize)->Result<u64,String> {
+        let stride=std::mem::size_of::<Transaction>().checked_add(32)
+            .ok_or("application trace stride overflows")?;
+        let bytes=records.checked_mul(stride)
+            .and_then(|n|n.checked_add(std::mem::size_of::<FaultRecord>()))
+            .filter(|n|records!=0 && *n<=isize::MAX as usize)
+            .ok_or("application trace_records must be nonzero and its storage must fit isize")?;
+        u64::try_from(bytes).map_err(|_|"application trace storage overflows u64".into())
+    }
+
+    /// CPU-only phase transition after publication/provenance validation.
+    /// A cleared Vec retains the linker's old allocation. Replace that empty
+    /// history with the application's selected capacity, rather than raising
+    /// the limit or silently retaining a larger allocation. Allocate first:
+    /// live work, faults and allocation failures leave existing evidence intact.
+    pub(crate) fn prepare_application_trace(&mut self,capacity:usize)->Result<(),String> {
+        Self::application_trace_storage_bytes(capacity)?;
+        if self.compiler_trace_config.is_some() || self.timer.is_some()
+            || self.agents.values().any(|a|!matches!(a.kind,AgentKind::Cpu(_)))
+            || !self.compiler_provenance_quiescent() || !self.fault_log.is_empty() {
+            return Err(format!("application trace handoff requires quiescent CPU-only history without faults or an installed compiler trace profile; retained={} capacity={} faults={}",
+                self.transactions.len(),self.transactions.capacity(),self.fault_log.len()));
+        }
+        let mut transactions=Vec::new();
+        transactions.try_reserve_exact(capacity).map_err(|_|format!("application trace reservation failed: requested_records={capacity}"))?;
+        let mut faults=Vec::new();
+        faults.try_reserve_exact(1).map_err(|_|"application fault-slot reservation failed".to_string())?;
+        if transactions.capacity()!=capacity || faults.capacity()!=1 {
+            return Err("application trace allocator exceeded selected capacity".into());
+        }
+        #[cfg(test)]
+        eprintln!("application trace handoff: retired={} previous_capacity={} selected_records={} next_transaction_id={}",
+            self.transactions.len(),self.transactions.capacity(),capacity,self.next_tx_id);
+        self.transactions=transactions;
+        self.fault_log=faults;
+        Ok(())
     }
 
     pub(crate) fn prepare_preprocessor_trace(&mut self,capacity:usize)->Result<(),()> {

@@ -1,6 +1,14 @@
 # TC145 implementation checkpoints
 
-This is the implementation plan following the formal packet. It is not runtime
+**Current checkpoint: accepted, 2026-12-22.** Implementation of items 1–4 and the
+compiler/library integration is documented in [STDIO_FORMATTING_RUNTIME.md](STDIO_FORMATTING_RUNTIME.md).
+All 27 focused tests, actual protected execution, both guest compiler paths,
+the exact fixed point and fresh file-backed launches pass. The full ordinary
+suite passed 2,543 tests, zero failed, with 47 ignored. [Acceptance evidence](STDIO_FORMATTING_ACCEPTANCE.md)
+keeps the supplied guest log and the reported regression summary separate.
+The implementation base is main `d311576a38933d12feac3b43d2faf12f953e7d4f`.
+
+The following checklist retains the plan from the formal packet. It is not runtime
 acceptance. Keep TC139/DR132/GF130/FS129 behavior, TC144 typed calls and the exact
 compiler fixed point intact. Nano stays the priority.
 
@@ -8,7 +16,7 @@ compiler fixed point intact. Nano stays the priority.
 
 | Path | Inspect/extend | Required evidence before slow guest tests |
 | --- | --- | --- |
-| Public headers | `userspace/include/stdio.h` to be added; existing `anka/file.h`, `anka/path.h`, `stdarg.h`, target types/errno | Opaque FILE representation; exact prototypes and canonical type keys through both AnkaCC paths; reviewed `intmax_t` kind |
+| Public headers | `userspace/include/stdio.h` supplied; existing `anka/file.h`, `anka/path.h`, `stdarg.h`, target types/errno | Opaque FILE representation; exact prototypes and canonical type keys through both AnkaCC paths; reviewed `intmax_t` kind |
 | Library and startup | New guest C stdio/formatting units; existing file/path adapters, per-launch globals | Library is actually built by AnkaCC; standard streams derive from passed capabilities; fresh launch state |
 | Variadic transport | TC144 call descriptors, promoted kinds, typed data/code views | More than eight arguments, repeated positional slots, stars, `va_copy/end`, stale-call and wrong-type refusal |
 | Resource transport | Caller selection → allocation/backing → guest admission → lower file window → receipt/cleanup | Each limit survives exactly; checked products/offsets; no host wrapper clamp or hidden scratch maximum |

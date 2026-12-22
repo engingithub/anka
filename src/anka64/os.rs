@@ -24,6 +24,7 @@ pub(crate) mod guest_files;
 mod strings;
 mod structures;
 pub(crate) mod locales;
+pub(crate) mod stdio;
 pub(crate) mod guest_directories;
 mod cleanup_workers;
 mod heap_context;
@@ -77,6 +78,8 @@ pub const SYS_STRING_STATE:u64=32;
 pub const SYS_AGGREGATE:u64=33;
 pub const SYS_LOCALE_REF:u64=34;
 pub const SYS_LOCALE_VALUE:u64=35;
+pub const SYS_STDIO_REF:u64=36;
+pub const SYS_STDIO_IO:u64=37;
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -1082,6 +1085,7 @@ pub struct Kernel {
     guest_files: Option<guest_files::Service>,
     guest_directories: Option<guest_directories::Service>,
     locale_instances:Vec<locales::Instance>,
+    stdio_instances:Vec<stdio::Instance>,
     application_entry_binding: Option<application_entry::ApplicationEntry>,
     compiler_jobs: compiler_retry::jobs::CompilerJobs,
     compiler_admission: Option<compiler_retry::admission::CompilerAdmission>,
@@ -1143,6 +1147,7 @@ impl Kernel {
             guest_files: None,
             guest_directories: None,
             locale_instances:Vec::new(),
+            stdio_instances:Vec::new(),
             application_entry_binding: None,
             compiler_jobs: Default::default(),
             compiler_admission: None,
@@ -2849,6 +2854,7 @@ impl Kernel {
                 },
                 SYS_AGGREGATE => self.handle_guest_aggregate(idx,words,kinds),
                 SYS_LOCALE_REF|SYS_LOCALE_VALUE => self.handle_locale(idx,words,kinds),
+                SYS_STDIO_REF|SYS_STDIO_IO => self.handle_stdio(idx,words,kinds),
                 SYS_BYTE_CHECK | SYS_BYTE_PAIR | SYS_STRING_STATE => self.handle_guest_string(idx,words,kinds),
                 SYS_FILE_REF | SYS_FILE_IO | SYS_FILE_RESULT => {
                     if self.guest_directories.is_some(){self.handle_guest_directory(idx,words,kinds)}else{self.handle_guest_file(idx,words,kinds)}
@@ -6066,7 +6072,7 @@ mod tests {
             let (mut kernel, _)=typed_output_fixture(1,0);
             kernel.byte_output=Vec::with_capacity(application_run::OUTPUT_BYTES);
             kernel.byte_output.resize(used,90);
-            kernel.application_run=Some(application_run::ApplicationRunEnvelope{spawned:true,socket:false,last_socket:None});
+            kernel.application_run=Some(application_run::ApplicationRunEnvelope{spawned:true,socket:false,last_socket:None,trace_records:crate::anka64::dev_runner::DevelopmentRunConfig::default().trace_records});
             kernel.handle_syscall(0);
             assert_eq!(kernel.processes[0].core.r[0],expected);
             assert_eq!(kernel.byte_output.len(),if expected==1 {used+1}else{used});

@@ -107,7 +107,7 @@ impl RebuildService {
         let (jobs,job_storage)=reserve_job_slots(&mut k,job_count)?;
         let built;
         let image=if let Some(producer)=prepared {
-            producer.check_realm_policy(k.fabric.compiler_run_config,k.fabric.structure_limits)?;
+            producer.check_realm_policy(k.fabric.compiler_run_config,k.fabric.structure_limits,k.fabric.stdio_limits)?;
             producer.image_for(lineage)?
         } else {
             built=compiler_adapter::producer::build(lineage,authority).map_err(error)?;
@@ -120,7 +120,7 @@ impl RebuildService {
         if cursor>=provenance_end(&k)?{return Err("selected compiler backing leaves no service input arena".into());}
         let preprocessor=seal(&mut k,&mut cursor,&mut objects,&pp.bytes)?;
         let linker=seal(&mut k,&mut cursor,&mut objects,&ld.bytes)?;
-        let profile_bytes=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config,k.fabric.locale_limits);
+        let profile_bytes=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config,k.fabric.locale_limits,k.fabric.stdio_limits);
         let profile=seal(&mut k,&mut cursor,&mut objects,&profile_bytes)?;
         let dependencies=[seal(&mut k,&mut cursor,&mut objects,&cc.bytes)?,
             seal(&mut k,&mut cursor,&mut objects,compiler_adapter::producer::SOURCE)?];

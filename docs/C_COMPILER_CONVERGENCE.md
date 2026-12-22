@@ -1,15 +1,26 @@
 # Guest C compatibility and protected-library roadmap
 
-**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
+**Historical TC144 dependency audit, 2026-12-21:**
 [207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
 `main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
 AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
 Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
-unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+unit/probe artifact pairs are byte-identical. At that revision regex stopped at `stdio.h`,
 nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
 sweep resource refusal occurred; usage and reservations are recorded separately.
-Complete dependency builds and nano execution remain open. Next: protected stdio,
-checked formatting and truthful package configuration, with Kleis for new semantics.
+TC145 now supplies stdio and formatting as described above. Truthful package
+configuration and full dependency/nano acceptance remain open.
 
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
 extended fixed arguments and typed variadics pass the exact compiler fixed point,
@@ -252,7 +263,7 @@ traceable requirements during the first milestone.
 | CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers; TC137 adds fixed-array parameter adjustment. Supported initialization includes nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. TC139 implements multidimensional and pointer-to-array forms and supported outer-bound inference, with both guest paths accepted. Variable-length arrays, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
 | CCG-07 | Objects, aliasing and copying | Partial: CF119 models, TC134 plain-byte operations and TC135 metadata-preserving typed aggregate copies/member lifetime are implemented within their accepted scopes. Complete object-representation semantics remain open. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
 | CCG-08 | Storage duration and linkage | TC140 supplies globals/static locals, typed initialization and linkage across both paths. Native diagnostics, exact fixed point and ABI-2 service acceptance pass; all six ordinary-suite failures pass the eight focused checks. Stage-3 also passes in 288.34 seconds; [both guest paths are accepted](STATIC_STORAGE_ACCEPTANCE.md). | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
-| CCG-09 | Calls and control flow | TC138 control flow and TC144 protected function pointers, extended fixed arguments and typed variadics are accepted, including both guest compiler paths and the exact fixed point. | [TC144 acceptance](CALLS_ACCEPTANCE.md) closes call transport. Checked formatting and by-value aggregate calls remain separate. |
+| CCG-09 | Calls and control flow | TC138 control flow and TC144 protected function pointers, extended fixed arguments and typed variadics are accepted, including both guest compiler paths and the exact fixed point. | [TC144 acceptance](CALLS_ACCEPTANCE.md) closes call transport. TC145 checked formatting has guest/fixed-point and full-regression acceptance; by-value aggregate calls remain separate. |
 | CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
 | CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
 | CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |

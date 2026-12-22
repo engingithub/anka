@@ -176,6 +176,7 @@ impl Kernel {
                 source_policy: Some(self.fabric.compiler_source_policy),
                 run_policy: Some(self.fabric.compiler_run_config),
                 locale_policy: Some(self.fabric.locale_limits),
+                stdio_policy: Some(self.fabric.stdio_limits),
                 #[cfg(test)]
                 diagnostic_workspace: Some(workspace.pointer),
                 workspace_directory: Some(directory),

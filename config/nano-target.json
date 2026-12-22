@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nano-9.3-full-editor-utf8-anka-audit",
-  "anka_revision": "TC142 implementation; guest runtime acceptance pending",
+  "anka_revision": "TC145 implementation; guest runtime acceptance pending",
   "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
   "configuration_status": "diagnostic partial configuration; production configure remains blocked",
   "configure_arguments": [
@@ -63,7 +63,9 @@
     "HAVE_LOCALE_H": "userspace/include/locale.h",
     "HAVE_LANGINFO_H": "userspace/include/langinfo.h",
     "HAVE_WCHAR_H": "userspace/include/wchar.h",
-    "HAVE_WCTYPE_H": "userspace/include/wctype.h"
+    "HAVE_WCTYPE_H": "userspace/include/wctype.h",
+    "HAVE_STDIO_H": "userspace/include/stdio.h",
+    "HAVE_STDARG_H": "userspace/include/stdarg.h"
   },
   "absent_header_macros": [
     "HAVE_SYS_PARAM_H",

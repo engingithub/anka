@@ -52,7 +52,7 @@ fn check_reuse_isolation(lineage:&cc2_fixed_point::Cc2FixedPointWitness,
     producer.image_for(lineage).unwrap();
     let mut changed=b.kernel.fabric.compiler_run_config;
     changed.compile_dispatches+=1;
-    assert!(producer.check_realm_policy(changed,b.kernel.fabric.structure_limits).is_err());
+    assert!(producer.check_realm_policy(changed,b.kernel.fabric.structure_limits,b.kernel.fabric.stdio_limits).is_err());
     super::tests::finish_service_test_realm(a,"TC140 revoked admission");
     super::tests::finish_service_test_realm(b,"TC140 isolated peer");
     eprintln!("[TC140 reuse] isolation passed realms=2");

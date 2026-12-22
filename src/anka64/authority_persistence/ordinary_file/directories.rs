@@ -298,6 +298,12 @@ impl Store{
         let i=self.file_index(h.id)?;let f=&mut self.files[i].1;let request=f.next_request()?;let expected=f.head_revision()?;
         f.write(&h.inner,a,request,expected,bytes,&mut FileEvidence(e))
     }
+    pub(crate) fn stream_info(&self,h:&FileHandle,a:Actor,field:u64,e:&mut impl Evidence)->Result<u64,Error>{
+        self.files[self.file_index(h.id)?].1.stream_info(&h.inner,a,field,&mut FileEvidence(e))
+    }
+    pub(crate) fn seek_file(&mut self,h:&FileHandle,a:Actor,position:u64,e:&mut impl Evidence)->Result<(),Error>{
+        let i=self.file_index(h.id)?;self.files[i].1.seek(&h.inner,a,position,&mut FileEvidence(e))
+    }
     pub(crate) fn close_file(&mut self,h:&FileHandle,a:Actor)->Result<(),Error>{let i=self.file_index(h.id)?;self.files[i].1.close(&h.inner,a)}
     /// Trusted reclamation derives all pins. Namespace deletion intent is durable
     /// before destroying the private object; only verified deletion refunds quota.

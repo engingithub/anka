@@ -42,9 +42,12 @@ pub(super) fn machine_charge(image:usize,config:DevelopmentRunConfig)->Result<u6
     // Reserve the ENTIRE 64-MiB isolated registry quota, including its fixed
     // tables, heap/shadow/work storage and payload budget, before construction.
     // Separate allowances: 16-MiB RAM, 16-MiB bounded nonheap state (three
-    // processes, stacks/cells, trace and output staging), 32*image for parser,
-    // registry and core program copies. Conservative quota, not host RSS.
-    Ok(96*1024*1024+32*image as u64)
+    // processes, stacks/cells and output staging), 32*image for parser,
+    // registry and core program copies. The configurable trace directory is
+    // charged separately before construction. Conservative quota, not host RSS.
+    let trace=config.trace_storage_bytes().map_err(|_|CompilerLinkError::Binding)?;
+    (image as u64).checked_mul(32).and_then(|n|n.checked_add(96*1024*1024))
+        .and_then(|n|n.checked_add(trace)).ok_or(CompilerLinkError::Binding)
 }
 impl Kernel {
     pub(crate) fn run_linked_compiler_publication(&mut self,epoch:u64,

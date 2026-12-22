@@ -37,9 +37,9 @@ pub(crate) fn profile_bytes() -> Vec<u8> {
     profile_bytes_for_policy(super::structures::StructureLimits::from_environment().expect("invalid structures profile"),
         super::compiler_run_config::CompilerSourcePolicy::selected().expect("invalid compiler source policy"),
         super::compiler_run_config::CompilerRunConfig::from_environment().expect("invalid compiler policy"),
-        super::os::locales::LocaleLimits::selected().expect("invalid locale policy"))
+        super::os::locales::LocaleLimits::selected().expect("invalid locale policy"),super::os::stdio::StdioLimits::selected().expect("invalid stdio policy"))
 }
-pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits, source:super::compiler_run_config::CompilerSourcePolicy, run:super::compiler_run_config::CompilerRunConfig, locale:super::os::locales::LocaleLimits)->Vec<u8> {
+pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits, source:super::compiler_run_config::CompilerSourcePolicy, run:super::compiler_run_config::CompilerRunConfig, locale:super::os::locales::LocaleLimits,stdio:crate::anka64::os::stdio::StdioLimits)->Vec<u8> {
     let mut bytes:Vec<u8>=[4u64,2,run.application_output_bytes as u64,
         super::dev_compiler::bootstrap_tables::TABLE_VERSION,run.bootstrap_functions as u64,
         run.bootstrap_fixups as u64,run.bootstrap_table_bytes as u64,
@@ -54,6 +54,7 @@ pub(crate) fn profile_bytes_for_policy(policy:super::structures::StructureLimits
     bytes.extend(run.call_words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend([run.service_jobs as u64,run.service_retries as u64,run.service_cleanup_rounds as u64,run.service_provenance_objects as u64].into_iter().flat_map(u64::to_le_bytes));
     bytes.extend(locale.binding_words().into_iter().flat_map(u64::to_le_bytes));
+    bytes.extend(stdio.binding_words().into_iter().flat_map(u64::to_le_bytes));
     bytes.extend([144u64,super::aom::AOM_VERSION,7,run.large_application_output_bytes as u64].into_iter().flat_map(u64::to_le_bytes));bytes
 }
 
@@ -345,7 +346,7 @@ fn validate_binding(output: &CompilerOutput, binding: &Binding) -> Result<(), Co
         || sealed_bytes(&output.fabric, &output.placement, output.compiler_key) != Some(binding.compiler.bytes.as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key) != Some(profile_bytes().as_slice())
         || sealed_bytes(&output.fabric, &output.placement, output.profile_key)
-            != Some(profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config,output.fabric.locale_limits).as_slice())
+            != Some(profile_bytes_for_policy(output.fabric.structure_limits, output.fabric.compiler_source_policy, output.fabric.compiler_run_config,output.fabric.locale_limits,output.fabric.stdio_limits).as_slice())
         || !output.fabric.compiler_trace_safe(output.arena_key.object)
         || !exact_read_grant(&output.fabric, output.reader, output.arena_key, output.bytes.len() as u64)
         || sealed_bytes(&output.fabric, &output.placement, output.arena_key)
@@ -409,9 +410,11 @@ mod tests {
         bytes
     }
 
-    // Small guest ABI producer, NOT a substitute compiler/fixed-point witness.
+    // Guest ABI producer, NOT a substitute compiler/fixed-point witness.
+    // Payload bytes are read-only literals, copied by a constant-size loop.
     // It performs real Fabric writes, SYS_SEAL and protected launcher return.
     fn producer(bytes: &[u8], corrupt: Option<(i32, i32)>, status: i32) -> AnkaldLinkedImage {
+        use super::super::isa::{Cond, LR, R5, R6, R7, R10};
         fn constant(a: &mut Asm64, r: u8, value: u64) {
             let shift = super::super::isa::R12;
             a.movi(r, 0); a.movi(shift, 8);
@@ -420,17 +423,29 @@ mod tests {
             }
         }
         let scratch = bytes.len().checked_add(15).unwrap() & !7;
-        let capacity = super::super::dev_compiler::development_compiler_output_size();
+        let policy = super::super::compiler_run_config::CompilerRunConfig::from_environment().unwrap();
+        let capacity = policy.application_output_bytes as u64;
         assert!(scratch.checked_add(8).unwrap() as u64 <= capacity,
             "publication fixture needs {} output bytes; selected application_output_bytes={capacity}", scratch + 8);
         let mut asm = Asm64::new();
         asm.movi(R1, 73728);
-        for (i, byte) in bytes.iter().enumerate() {
-            // STB has a signed 18-bit displacement. Advance the base in
-            // representable pieces instead of narrowing the complete offset.
-            if i != 0 && i % 65536 == 0 { asm.addi(R1, R1, 65536); }
-            asm.movi(R2, *byte as i32); asm.stb(R2, R1, (i % 65536) as i32);
-        }
+        // A balanced local CALL/RET obtains a position-independent address.
+        // Save the launcher's LR, and restore it after the helper has consumed
+        // its own return authority. No guessed compiler mapping is embedded.
+        asm.mov(R10, LR);
+        let address_call = asm.here(); asm.call(0);
+        let return_word = asm.here(); asm.mov(LR, R10);
+        let literal_address = asm.here(); asm.addi(R5, R5, 0);
+        constant(&mut asm, R6, bytes.len() as u64);
+        asm.movi(R7, 0);
+        let copy_loop = asm.here(); asm.cmp(R7, R6);
+        let copy_done = asm.here(); asm.bcc(Cond::Eq, 0);
+        asm.ldb(R2, R5, 0); asm.stb(R2, R1, 0);
+        asm.addi(R5, R5, 1); asm.addi(R1, R1, 1); asm.addi(R7, R7, 1);
+        asm.bcc(Cond::Al, copy_loop - asm.here());
+        let done = asm.here();
+        let mut patch = Asm64::new(); patch.bcc(Cond::Eq, done - copy_done);
+        asm.words_mut()[copy_done as usize] = patch.words_mut()[0];
         asm.movi(R1, 73728);
         asm.movi(R3, 68488); asm.ld(R4, R3, 0); asm.ld(R2, R4, 0);
         asm.movi(R3, 49152); asm.st(R2, R3, 0); asm.st(R2, R3, 8);
@@ -445,10 +460,69 @@ mod tests {
         }
         asm.movi(R0, super::super::os::SYS_SEAL as i32); asm.trap(0);
         asm.movi(R0, status); asm.ret();
+        let address_helper = asm.here(); asm.mov(R5, LR); asm.ret();
+        let mut patch = Asm64::new(); patch.call(address_helper - address_call);
+        asm.words_mut()[address_call as usize] = patch.words_mut()[0];
+        // This is data alignment, not per-instruction NOP padding.
         if asm.to_bytes().len() % 8 != 0 { asm.nop(); }
-        let bytes = asm.to_bytes();
-        AnkaldLinkedImage { code_size: bytes.len() as u64, bytes, lit_start: 0,
+        let code_size = asm.to_bytes().len() as u64;
+        let delta = i32::try_from(code_size).unwrap() - return_word * 4;
+        let mut patch = Asm64::new(); patch.addi(R5, R5, delta);
+        asm.words_mut()[literal_address as usize] = patch.words_mut()[0];
+        let mut image = asm.to_bytes(); image.extend_from_slice(bytes);
+        assert!(image.len() <= policy.bootstrap_output_bytes,
+            "publication fixture image={} exceeds selected bootstrap_output_bytes={}; payload={}",
+            image.len(), policy.bootstrap_output_bytes, bytes.len());
+        AnkaldLinkedImage { code_size, bytes: image, lit_start: if bytes.is_empty() {0} else {code_size},
             entry: 0, process_slots_observed: 1 }
+    }
+
+    #[test]
+    fn tc145_publication_fixture_geometry_covers_every_stdio_module() {
+        let policy = super::super::compiler_run_config::CompilerRunConfig::from_environment().unwrap();
+        let mut code_size = None;
+        // Check the six stdio modules and both close controls before launch.
+        // The earlier unrolled helper generated eight code bytes per payload
+        // byte: stdio and format each exceeded bootstrap_output_bytes.
+        for bytes in super::super::userspace_rebuild::stdio_fixtures::MODULES.iter().copied()
+            .chain(super::super::userspace_rebuild::stdio_fixtures::CLOSE_CASES.iter().map(|(_,bytes,_)|*bytes)) {
+            let image = producer(bytes, None, 0);
+            assert_eq!(&image.bytes[image.lit_start as usize..], bytes);
+            assert_eq!(image.code_size, image.lit_start);
+            assert_eq!(image.code_size % 8, 0);
+            assert_eq!(image.bytes.len(), image.code_size as usize + bytes.len());
+            if let Some(previous) = code_size {assert_eq!(image.code_size, previous);}
+            code_size = Some(image.code_size);
+            assert!(image.bytes.len() <= policy.bootstrap_output_bytes,
+                "publication fixture image={} exceeds selected bootstrap_output_bytes={}; payload={}",
+                image.bytes.len(), policy.bootstrap_output_bytes, bytes.len());
+            eprintln!("TC145 publication fixture: payload={} code={} image={} image_limit={} output_limit={}",
+                bytes.len(),image.code_size,image.bytes.len(),policy.bootstrap_output_bytes,policy.application_output_bytes);
+        }
+    }
+
+    #[test]
+    fn tc145_publication_fixture_preserves_return_authority_and_adapter_geometry() {
+        // The strict adapter accepts an AOM-sized, eight-byte-aligned prefix.
+        // Non-word payloads exercise its rejection, not a successful AOM run.
+        // Byte-copy tails are independently covered by the native diagnostic.
+        let largest = super::super::userspace_rebuild::stdio_fixtures::MODULES
+            .iter().max_by_key(|bytes| bytes.len()).unwrap();
+        let tiny = tiny_aom();
+        for bytes in [&tiny[..], *largest] {
+            let image = producer(bytes, None, 0);
+            let output = compile_for_adapter(&image, b"exact fixture source\n").unwrap();
+            assert_eq!(output.bytes, bytes);
+            assert_eq!(sealed_bytes(&output.fabric, &output.placement, output.compiler_key),
+                Some(image.bytes.as_slice()));
+        }
+        for length in [9, super::super::aom::AOM_HEADER_SIZE as usize - 8,
+            super::super::aom::AOM_HEADER_SIZE as usize + 1] {
+            let bytes = vec![17; length];
+            let image = producer(&bytes, None, 0);
+            assert!(matches!(compile_for_adapter(&image, b"exact fixture source\n"),
+                Err(DevelopmentCompileError::AdapterStateChanged)), "accepted length={length}");
+        }
     }
 
     #[test]

@@ -81,6 +81,9 @@ pub struct DevelopmentRunConfig {
     pub dispatch_limit: usize,
     /// Separate finite ceiling for network wait/poll dispatch.
     pub socket_dispatch_limit: usize,
+    /// Retained transaction slots for the CPU-only application realm.
+    /// Selected independently from an earlier compiler/linker trace allocation.
+    pub trace_records: usize,
 }
 
 impl Default for DevelopmentRunConfig {
@@ -93,6 +96,7 @@ impl Default for DevelopmentRunConfig {
             max_rounds: 40_000,
             dispatch_limit: 2_000_000_000,
             socket_dispatch_limit: 2_000_000,
+            trace_records: 16_384,
         }
     }
 }
@@ -400,6 +404,7 @@ fn prepare_run_geometry(registry:&DevelopmentArtifactRegistry,fabric:&mut Fabric
     placement:&mut PhysicalPlacementManager,selector:&str,config:DevelopmentRunConfig)
     ->Result<PreparedRun,DevelopmentRunError> {
     config.dispatch_budget().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
+    config.trace_storage_bytes().map_err(DevelopmentRunError::InvalidRunConfiguration)?;
     let artifact = resolve_artifact(registry, fabric, selector)?.clone();
     validate_artifact_geometry(fabric, placement, &artifact)?;
 
@@ -737,9 +742,17 @@ fn execute_prepared_run_gated(fabric:&mut Fabric,placement:&mut PhysicalPlacemen
         }
     }
 
-    if bounded && kernel.prepare_application_run().is_err() {
-        *fabric=kernel.into_fabric();
-        return Err(DevelopmentRunError::ResourceEnvelope);
+    if bounded {
+        if let Err(error) = kernel.prepare_application_run(config.trace_records) {
+            eprintln!("application resource envelope refused: {error}; trace_records={} (ANKA_APPLICATION_RUN_CONFIG)", config.trace_records);
+            kernel.finish_process(0, ProcessResult::ProtectionFault);
+            kernel.reclaim_process(0);
+            scrub_kernel_dynamic_region(&mut kernel,kernel_phys_base);
+            teardown_sealed_transient(&mut kernel.fabric,placement,control_obj);
+            teardown_sealed_transient(&mut kernel.fabric,placement,supervisor_obj);
+            *fabric=kernel.into_fabric();
+            return Err(DevelopmentRunError::ResourceEnvelope);
+        }
     }
     let mut input_rounds=0usize;
     let mut bridge=stream.map(socket_stream::Bridge::new);
@@ -1132,6 +1145,28 @@ mod tests {
         let report = run_registered_artifact_with_input(loader.registry(), Some(&execution),
             Some(&input), &mut fabric, &mut placement, "hello", &[]).unwrap();
         assert_eq!(report.child_result, ProcessResult::Exited(42));
+        fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn tc145_resource_envelope_failure_reclaims_transient_placement() {
+        // A raw realm without the cleanup worker deliberately fails the
+        // accounted envelope. Rejection must not leak supervisor/control PM
+        // extents or prevent a subsequent authorized ordinary run.
+        let (loader,mut fabric,mut placement,path)=imported_exit_artifact(42);
+        let execution=DeveloperExecutionAuthority::provision();
+        let config=DevelopmentRunConfig::default();
+        let before=placement.allocated_count();
+        for _ in 0..2 {
+            let prepared=prepare_run(loader.registry(),&execution,&mut fabric,&mut placement,"hello",config).unwrap();
+            assert_eq!(placement.allocated_count(),before+2);
+            assert_eq!(execute_prepared_run(&mut fabric,&mut placement,prepared,config,None,false,true),
+                Err(DevelopmentRunError::ResourceEnvelope));
+            assert_eq!(placement.allocated_count(),before);
+        }
+        assert_eq!(run_registered_artifact_with_config(loader.registry(),Some(&execution),
+            &mut fabric,&mut placement,"hello",config).unwrap().child_result,ProcessResult::Exited(42));
+        assert_eq!(placement.allocated_count(),before);
         fs::remove_file(path).unwrap();
     }
 

@@ -1,12 +1,23 @@
 # /lib
 
-**TC142 implementation, 2026-12-17:** TC142 supplies `ctype.c`, `locale.c`, `wctype.c`, `multibyte.c` and 16 pinned Unicode 17.0.0 table modules. Link the exact selected providers and the existing `errno.c`. Native compilation/linking and algorithm checks pass; protected guest execution remains pending.
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](../../docs/STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](../../docs/STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
+**TC142 implementation, 2026-12-17:** TC142 supplies `ctype.c`, `locale.c`, `wctype.c`, `multibyte.c` and 16 pinned Unicode 17.0.0 table modules. Link the exact selected providers and the existing `errno.c`. Native compilation/linking, protected guest execution and the subsequent full regression passed (see UNIONS_LOCALE_ACCEPTANCE.md).
 [Scope, evidence and commands](../../docs/UNIONS_LOCALE_RUNTIME.md).
 
 TH141 `errno.c` supplies the protected `errno.h` accessor using TC140 per-execution
 static storage. Link one provider with all consumers; it is not host errno or a
 general TLS implementation. [Validation status](../../docs/TARGET_HEADERS_RUNTIME.md):
-TH141 protected guest acceptance passed; TC142 revalidation remains pending.
+TH141 and TC142 protected guest acceptance passed.
 
 **TC139 accepted scope, 2026-12-15:** `dirent.c` provides `opendir`, `anka_opendir_at`, `readdir`, `rewinddir`, `closedir`, explicit per-stream error access, and protected path resolution/open. Link the actual module and authorize its headers; this is not a complete POSIX/errno or stdio implementation.
 

@@ -407,9 +407,9 @@ pub struct Transaction {
     pub fault: Option<FaultRecord>,
 }
 
-// SC110: bound retained record growth on every build target. The largest
-// application directory has 16384 entries; records plus up to 32 bytes of
-// per-entry CPU payload fit under 8 MiB of its 16 MiB nonheap allowance.
+// SC110: bound retained record growth on every build target. Application trace
+// capacity is selected by application-run.conf and charged before launch;
+// application_trace_storage_bytes includes 32 bytes of CPU payload per record.
 const _: () = assert!(std::mem::size_of::<Transaction>() <= 384);
 
 // ───────────────────────────────────────────────────────────────────

@@ -1,12 +1,23 @@
 # Design Notes
 
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](docs/STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](docs/STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
 extended fixed arguments and typed variadics pass the exact compiler fixed point,
 Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
 guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
 zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
 frame-loader checks passed. The [acceptance record](docs/CALLS_ACCEPTANCE.md) keeps
-these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+these evidence scopes separate. TC144 was subsequently merged to main; TC145 is based on the merged formal packet.
 Nano remains the immediate milestone.
 
 ## TC143 decision: compact instruction emission before nano, 2026-12-18

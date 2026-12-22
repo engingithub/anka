@@ -1,15 +1,26 @@
 # Anka64 milestone: upstream nano 9.3
 
-**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
+**Historical TC144 dependency audit, 2026-12-21:**
 [207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
 `main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
 AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
 Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
-unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+unit/probe artifact pairs are byte-identical. At that revision regex stopped at `stdio.h`,
 nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
 sweep resource refusal occurred; usage and reservations are recorded separately.
-Complete dependency builds and nano execution remain open. Next: protected stdio,
-checked formatting and truthful package configuration, with Kleis for new semantics.
+TC145 now supplies stdio and formatting as described above. Truthful package
+configuration and full dependency/nano acceptance remain open.
 
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
 extended fixed arguments and typed variadics pass the exact compiler fixed point,
@@ -51,7 +62,8 @@ ported Unicode units with both native AnkaCC profiles. Regex now reaches
 configuration remains incomplete. Gettext, libiconv, regex and nano have not
 become complete guest-built libraries/programs.
 
-After TC144, advance stdio/signal, generated configuration and the remaining
+TC145 stdio/formatting now has complete functional acceptance. Advance checked
+integer support (`stdckdint.h`), signal/events, generated configuration and the remaining
 source-derived C/pointer/aggregate-call blockers using the current audit above
 and existing protected services. Preserve
 UTF-8/NLS intent and the distinct truncation, append and replacement-rename
@@ -240,16 +252,17 @@ reason and retain the complete target rather than silently reducing its scope.
 | 1. Configured nano baseline | Pin source, feature configuration, generated headers, dependencies and selected compiler/resource profiles. Attempt each selected upstream translation unit through the available Anka path. | A reproducible build manifest and per-unit results showing the first meaningful blocker and the stage reached. Known dependencies beyond that first blocker remain visible. No claim that the whole build succeeds. |
 | 2. Preprocessing and required declarations | Implement the macros, conditional compilation and authorized header lookup required by that build. Audit actual uses of typedefs, enums, qualifiers, declarators, conversions, operators and block declarations. | Real nano headers/source advance through the guest path; extracted positive and hostile cases cover expansion, declaration semantics and resource refusal. Existing include support, `sizeof` and initializer forms are reused. |
 | 3. Globals and static storage | Add per-instance objects, initialization, linkage and lifetime. Reuse TC135 layouts, typed initialization and protected pointer cells. | Nano-derived global/static declarations work across modules. Separate instances remain isolated; initialization failure publishes no usable partial instance; retired-instance pointers remain invalid. |
-| 4. Callbacks and variadic calls | TC144 protected function pointers, indirect calls, extended fixed arguments and typed variadic transport are accepted. Checked formatting remains a library task. | [Accepted](CALLS_ACCEPTANCE.md): exact fixed point, Stage-3/ABI-2 fresh execution, invalid/stale target checks and full regression. Refresh nano/dependency probes; formatting must still exercise real guest calls and bounded output. |
+| 4. Callbacks and variadic calls | TC144 protected function pointers, indirect calls, extended fixed arguments and typed variadic transport are accepted. TC145 checked formatting is accepted through both guest paths and full regression. | [Accepted](CALLS_ACCEPTANCE.md): exact fixed point, Stage-3/ABI-2 fresh execution, invalid/stale target checks and full regression. [TC145 acceptance](STDIO_FORMATTING_ACCEPTANCE.md) covers real guest formatting calls, bounded output and fresh file-backed launches. Preserve these checks as dependency probes advance. |
 | 5. Runtime and interactive integration | Complete required allocation, library, file and terminal adapters; connect nano to the browser/HTTP terminal and its selected curses interface. | Guest-built nano performs the complete interactive open/edit/save/reopen workflow with exact retained contents, plus the protection and failure checks below. |
 
 The configured baseline, PP136 and the delivered TC137 scope have acceptance
 evidence. TC138 control flow, TC139 arrays/adapters and now
 [TC140 globals/static storage](STATIC_STORAGE_ACCEPTANCE.md) have dedicated guest
 acceptance. Continue the pinned target dependency/header inventory and measured
-remaining C/runtime gaps. The production profile still lacks `regex.h`; the
-[isolated pinned-header audit](REGEX_DEPENDENCIES.md) advances all sixteen units
-to missing `sys/types.h`. Neither is a successful complete translation unit.
+remaining C/runtime gaps. The [TC145 dependency checkpoint](STDIO_FORMATTING_DEPENDENCY_AUDIT.md)
+reaches `stdckdint.h` in regex and `signal.h` in all sixteen nano units. Generated
+package configuration and complete dependency links remain open; stdio acceptance
+is not a claim that those upstream translation units or nano now build.
 
 ## Build manifest and blocker ledger
 

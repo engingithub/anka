@@ -3,22 +3,22 @@ use super::*;
 pub(crate) const OUTPUT_BYTES:usize=65536;
 pub(crate) const INPUT_BYTES:usize=65536;
 pub(crate) const IO_CHUNK:usize=4096;
-const TRACE:usize=16384;
-pub(super) struct ApplicationRunEnvelope { pub(super) spawned:bool, pub(super) socket:bool, pub(super) last_socket:Option<(u64,u64,u64)> }
+pub(super) struct ApplicationRunEnvelope { pub(super) spawned:bool, pub(super) socket:bool, pub(super) last_socket:Option<(u64,u64,u64)>, pub(super) trace_records:usize }
 pub(crate) fn output_fits(used:usize,count:u64)->bool {
     used<=OUTPUT_BYTES && count<=IO_CHUNK as u64 && count<=(OUTPUT_BYTES-used) as u64
 }
 impl Kernel {
-    pub(crate) fn prepare_application_run(&mut self)->Result<(),()> {
+    pub(crate) fn prepare_application_run(&mut self,trace_records:usize)->Result<(),String> {
         // Init, cleanup worker, then exactly one child via ordinary SYS_SPAWN.
         if self.application_run.is_some() || self.socket_endpoint.is_some() || self.processes.len()!=2
             || !self.is_heap_service_process(1) || self.processes[0].core.protected_application()
             || !self.byte_output.is_empty() || self.fabric.timer.is_some()
-            || !self.device_registry.devices.is_empty() {return Err(());}
-        self.byte_output.try_reserve_exact(OUTPUT_BYTES).map_err(|_|())?;
-        if self.byte_output.capacity()>OUTPUT_BYTES {return Err(());}
-        self.fabric.prepare_preprocessor_trace(TRACE)?;
-        self.application_run=Some(ApplicationRunEnvelope{spawned:false,socket:false,last_socket:None});
+            || !self.device_registry.devices.is_empty() {return Err("application realm is not an idle supervisor plus cleanup worker".into());}
+        Fabric::application_trace_storage_bytes(trace_records)?;
+        self.byte_output.try_reserve_exact(OUTPUT_BYTES).map_err(|_|"application output reservation failed".to_string())?;
+        if self.byte_output.capacity()>OUTPUT_BYTES {return Err("application output capacity exceeds its envelope".into());}
+        self.fabric.prepare_application_trace(trace_records)?;
+        self.application_run=Some(ApplicationRunEnvelope{spawned:false,socket:false,last_socket:None,trace_records});
         Ok(())
     }
     pub(crate) fn application_select_realm(&self)->bool {self.application_run.is_some()}
@@ -26,25 +26,26 @@ impl Kernel {
         self.application_run.as_mut()?.last_socket.take()
     }
     pub(super) fn application_run_step_ok(&mut self,idx:usize)->bool {
+        let Some(trace_records)=self.application_run.as_ref().map(|r|r.trace_records) else {return false;};
         self.processes.len()<=3 && self.fabric.timer.is_none()
             && self.device_registry.devices.is_empty()
             && self.fabric.agents.values().all(|a|matches!(a.kind,AgentKind::Cpu(_)))
             && self.processes[idx].core.protected_execution_depth_ok(
                 self.fabric.structure_limits.application_live_locals,self.fabric.structure_limits.call_depth)
-            && self.fabric.collect_application_run_trace(TRACE)
+            && self.fabric.collect_application_run_trace(trace_records)
             && self.byte_output.capacity()<=OUTPUT_BYTES
     }
     pub(super) fn application_run_syscall_allowed(&mut self,idx:usize)->bool {
         if self.processes[idx].core.protected_application() {
             return self.processes[idx].core.protected_syscall_image().is_some_and(|(w,_)|
                 if self.application_run.as_ref().is_some_and(|r|r.socket) {
-                    matches!(w[0],SYS_SOCKET_RECV|SYS_SOCKET_SEND|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE)
+                    matches!(w[0],SYS_SOCKET_RECV|SYS_SOCKET_SEND|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE|SYS_STDIO_REF|SYS_STDIO_IO)
                         || (w[0]==SYS_SOCKET_SHUT_WR && self.application_select(idx))
                         || (w[0]==SYS_READ_BYTES && self.application_artifact_input(idx))
                         || (w[0]==SYS_WRITE && self.application_download_output(idx,w[4]))
                         || (w[0]==SYS_EXIT && self.socket_exit_drained(idx))
                 } else {
-                    matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE)
+                    matches!(w[0],SYS_EXIT|SYS_WRITE|SYS_READ_BYTES|SYS_MALLOC|SYS_FREE|SYS_LITERAL|SYS_BYTE_CHECK|SYS_BYTE_PAIR|SYS_STRING_STATE|SYS_AGGREGATE|SYS_LOCALE_REF|SYS_LOCALE_VALUE|SYS_STDIO_REF|SYS_STDIO_IO)
                         || (matches!(w[0],SYS_FILE_REF|SYS_FILE_IO|SYS_FILE_RESULT)
                             && (self.guest_file_binding_current(idx) || self.guest_directory_binding_current(idx)))
                 });

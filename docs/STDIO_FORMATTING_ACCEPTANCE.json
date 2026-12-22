@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "task": "TC145 protected stdio and checked formatting",
+  "accepted_date": "2026-12-22",
+  "status": "functional_acceptance_complete_commit_and_merge_pending",
+  "implementation_base": "d311576a38933d12feac3b43d2faf12f953e7d4f",
+  "source": {
+    "archive": "Archive(20261222-063834).zip",
+    "archive_bytes": 25154010,
+    "archive_sha256": "db4dbc9e82f5bc0406db3096058286bb5d03df187a809fa3c4588c847edc2567",
+    "identity_kind": "uncommitted working-tree snapshot; no new Git revision claimed",
+    "verified_against_workspace_fix": {
+      "scripts/anka_stdio_runtime.py": "d64de0cc51bd25e4ffcadc7fe84cece4c9eb9fcc230780ab3f5b17755f3134fe",
+      "scripts/test_anka110_compiler_output_retry.py": "1783abedb626feba1d1fc758cbaf8b47ec8973a16454cdef006b8b49619b7155",
+      "scripts/test_anka110_compiler_workspace_retry.py": "61adc3b34c9233b020bdf24b8913df6be86c4fc1c0159c183df179e8999a51df",
+      "scripts/test_anka110_stdio_runner.py": "f4e2032c664e762811c26f2280d6cbf5fa93a092733e9fd7b12fda8555198285",
+      "scripts/test_anka110_subscript.py": "3873a67ec032a6c8735c96232b85f1eecbb9c8301789cffb936ae7816a3916f7",
+      "userspace/system/compiler/ankacc2_abi2.c": "00a3d67308f0b061b072989b6ef4cfa36518d6fcef03e6ec5f8857b0624624bc",
+      "userspace/system/compiler/ankacc2_stage3.c": "36e3535e536fb252716cfd4b143a1ff7bc651561ff5c4c12dfeffcd847f61a98",
+      "userspace/system/compiler/ankald.c": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414",
+      "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+      "src/anka64/userspace_rebuild/stdio_tests.rs": "4c279c16f9007085fc1ab3371177ebe7d4d7f61cee1cbd25613124e3c56ad66d",
+      "src/anka64/compiler_adapter/resources/growth/workspace.rs": "dc77eea75bfb1f89a11fa1c5aafaa6cf941a9036baabbd76a3dbc79e83304b0c",
+      "src/anka64/compiler_adapter/resources/tests.rs": "6b8c7a53affd3d66ee1b887f7aebab2d5e27696f4d780323b2a7f320f6fc01ee",
+      "src/anka64/os/compiler_retry/service.rs": "54d25172434121b383a3f30c82cb79e0b99f778377e1072ba1e08d408cb30680",
+      "src/anka64/compiler_run_config.rs": "11784a65ecfccf74b876328b61812611fea1e0caba5ac99fd6d5f8b1414ed07d",
+      "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+      "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+      "config/compiler-storage-large.conf": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+      "config/stdio.conf": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4",
+      "config/stdio-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    },
+    "configurations_and_fixtures_match_workspace_fix": true,
+    "build_input_files": 1702,
+    "build_input_manifest_sha256": "e531f1c968a89cdf8677b07ceec651921492fd80d36c10986d55055906fc9b88",
+    "manifest_encoding": "UTF-8 sorted relative path, NUL, lowercase SHA-256, newline; src/scripts/userspace/config/theories with .rs/.c/.h/.conf/.json/.py/.sh/.aom/.kleis plus present Cargo.toml/Cargo.lock/build.rs"
+  },
+  "formal": {
+    "positive": 328,
+    "hostile_explicitly_disproved": 328,
+    "families": 10,
+    "evidence": "STDIO_FORMATTING_IMPLEMENTATION_KLEIS.log",
+    "rerun_for_this_documentation_update": false
+  },
+  "native": {
+    "tests": 87,
+    "additional_regression_test_executions": 36,
+    "artifact_pairs": 8,
+    "native_link_outputs": 6,
+    "evidence": "STDIO_FORMATTING_WORKSPACE_FIX.json",
+    "rerun_for_this_documentation_update": false
+  },
+  "guest_selection": {
+    "command": "bash scripts/check-anka110-stdio-runtime.sh --guest-only",
+    "source": "complete supplied console capture",
+    "archive": "test-output-aanka110-stdio-workspace-retry-fix.txt.zip",
+    "archive_sha256": "27da36237c7bd39b927e5d21f65979b57524b1f8bc60f9ae2ce03261175c3546",
+    "log_member": "test-output-aanka110-stdio-workspace-retry-fix.txt",
+    "console_sha256": "236f91fb56737f07ac3ab6f40064421ac2355848ed2d71a877d6147abf00e241",
+    "rust_build_passed": true,
+    "focused_passed": 27,
+    "focused_failed": 0,
+    "focused_tests": [
+      "anka64::compiler_adapter::tests::tc145_publication_fixture_geometry_covers_every_stdio_module",
+      "anka64::compiler_adapter::tests::tc145_publication_fixture_preserves_return_authority_and_adapter_geometry",
+      "anka64::compiler_adapter::tests::tc144_publication_fixture_crosses_immediate_boundary_without_truncation",
+      "anka64::dev_runner::tests::tc145_resource_envelope_failure_reclaims_transient_placement",
+      "anka64::dev_runner::run_config::tests::tc145_application_trace_policy_is_configurable_and_checked",
+      "anka64::fabric::application_trace_tests::tc145_application_trace_retires_completed_history_and_preserves_ids",
+      "anka64::fabric::application_trace_tests::tc145_application_trace_refusal_preserves_live_work_faults_and_profile",
+      "anka64::fabric::application_trace_tests::tc145_application_trace_selected_capacity_and_invalid_policy_fail_closed",
+      "anka64::os::application_run::tests::tc145_application_trace_policy_reaches_each_dispatch",
+      "anka64::os::compiler_retry::publication::consumer::published::execution::tests::tc145_application_trace_selected_storage_is_charged_before_launch",
+      "anka64::os::stdio::tests::tc145_stdio_policy_strict_and_every_limit_bound",
+      "anka64::os::stdio::tests::tc145_stdio_leases_refuse_foreign_stale_and_over_budget_without_mutation",
+      "anka64::os::stdio::tests::tc145_stdio_count_and_cleanup_keep_pending_leases_charged",
+      "anka64::os::guest_files::tests::tc145_stdio_public_close_private_retirement_and_owner_custody",
+      "anka64::os::guest_files::tests::tc145_file_queries_and_seek_reuse_authenticated_snapshot_operations",
+      "anka64::authority_persistence::ordinary_file::snapshots::tests::tc145_stream_query_and_seek_authenticate_snapshot_and_preserve_failed_position",
+      "anka64::compiler_adapter::producer::prepared::tests::tc140_producer_reuse_policy_checks_effective_values",
+      "anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight",
+      "anka64::compiler_adapter::protected_modules::tests::stdio_execution_tests::tc145_close_control_passes_and_retired_stream_reuse_faults",
+      "anka64::compiler_adapter::protected_modules::tests::stdio_execution_tests::tc145_native_modules_link_and_execute_with_fresh_protected_file_grants",
+      "anka64::compiler_adapter::resources::tests::tc138_request_and_publication_plan_bind_the_same_current_profile",
+      "anka64::compiler_adapter::resources::tests::c3_workspace_retry_all_seven_roles_preserve_other_counts_and_function_frames",
+      "anka64::compiler_adapter::resources::tests::c3_workspace_retry_requires_work_and_retry_fuel_without_reset",
+      "anka64::compiler_adapter::resources::tests::c3_workspace_retry_hard_representation_limit_stays_terminal",
+      "anka64::compiler_adapter::resources::tests::c3_workspace_retry_rejects_legacy_and_forged_reply_fields",
+      "anka64::compiler_adapter::resources::growth::workspace::tc138_tests::tc138_workspace_above_one_mib_uses_and_preserves_selected_ceiling",
+      "anka64::compiler_adapter::tests::real_bridge_checks_source_controls_completion_and_return_status"
+    ],
+    "exact_fixed_point_passed": true,
+    "fixed_point_aom_bytes": 741584,
+    "fixed_point_image_bytes": 474680,
+    "stage3_module_count": 6,
+    "abi2_module_count": 6,
+    "stage3_fresh_launch_exit_codes": [
+      42,
+      42
+    ],
+    "abi2_fresh_launch_exit_codes": [
+      42,
+      42
+    ],
+    "test_passed": 1,
+    "test_failed": 0,
+    "test_ignored": 0,
+    "test_filtered_out": 2589,
+    "test_seconds": 2016.39,
+    "watchdog_exit": 0,
+    "watchdog_seconds": 2016.423,
+    "final_storage_usage": {
+      "owner_limit": 536870912,
+      "owner_used": 263520256,
+      "retained_limit": 402653184,
+      "retained_used": 263520256,
+      "transient_limit": 268435456,
+      "transient_used": 0,
+      "global_limit": 1073741824,
+      "global_used": 391369952
+    }
+  },
+  "full_regression": {
+    "command": "bash scripts/check-anka110-stdio-runtime.sh --full-regression",
+    "evidence_scope": "developer-supplied terminal summary following the guest run on the current working tree",
+    "passed": 2543,
+    "failed": 0,
+    "ignored": 47,
+    "measured": 0,
+    "filtered_out": 0,
+    "seconds": 2839.62,
+    "watchdog_exit": 0,
+    "watchdog_seconds": 2839.669,
+    "complete_log_inspected": false,
+    "result_json_inspected": false,
+    "summary_sha256": "153fd78ead7475b7bd4764f246a40ff2eb814b548ab2161a917399426b0c872f",
+    "reported_log": "target/stdio-acceptance/regressions.log",
+    "reported_result": "target/stdio-acceptance/result-full-regression.json"
+  },
+  "evidence_log": {
+    "path": "STDIO_FORMATTING_ACCEPTANCE.log",
+    "sha256": "e2a3a9c69d8b38eb0d8a9d3995bf1fa7a495bb03d2d04a4e844e3066e186bf2a",
+    "parts": [
+      "complete supplied guest-selection console capture",
+      "developer-supplied full-regression terminal summary"
+    ]
+  },
+  "document_update": {
+    "implementation_changed": false,
+    "configuration_changed": false,
+    "fixtures_changed": false,
+    "formal_contracts_changed": false,
+    "rust_build_or_tests_run_remotely": false,
+    "new_test_run_required": false
+  },
+  "remaining_scope": [
+    "stdckdint.h and checked integer support",
+    "signal/event contract and target header",
+    "generated gettext/libiconv configuration and remaining headers",
+    "remaining C and pointer/aggregate-call gaps",
+    "complete pinned dependency builds",
+    "terminal/curses integration and interactive nano acceptance",
+    "distinct truncate, atomic append and replacement-rename backends"
+  ],
+  "retain_laptop_evidence": [
+    "target/stdio-acceptance/guest.log",
+    "target/stdio-acceptance/result-guest-only.json",
+    "target/stdio-acceptance/regressions.log",
+    "target/stdio-acceptance/result-full-regression.json"
+  ],
+  "log_normalization": {
+    "scope": "terminal transcript hygiene only; no diagnostic or result text changed",
+    "operation": "CRLF to LF, strip trailing spaces/tabs on each line, one final newline; preserve leading/interior blank lines",
+    "historical_record_digests": "Earlier delivery records retain the original transcript digests. This map identifies the normalized repository copies.",
+    "files": [
+      {
+        "path": "docs/STDIO_FORMATTING_ACCEPTANCE.log",
+        "original_sha256": "c15af0d774652d05a4e9c488a75e946286edb8a32775e8b70b1e8a616c6ec772",
+        "stored_sha256": "e2a3a9c69d8b38eb0d8a9d3995bf1fa7a495bb03d2d04a4e844e3066e186bf2a",
+        "original_bytes": 940775,
+        "stored_bytes": 940745
+      },
+      {
+        "path": "docs/STDIO_FORMATTING_CLOSE_FAILURE.log",
+        "original_sha256": "eb4d939f264480bba96083048d0f92c3b4f049dc85ab263fc01eb173371529fe",
+        "stored_sha256": "a53d3fec7009f66f87d33f46d168ed066f5074b121a68b7eb2d2ee618dcebcc8",
+        "original_bytes": 528318,
+        "stored_bytes": 528264
+      },
+      {
+        "path": "docs/STDIO_FORMATTING_FIXTURE_FAILURE.log",
+        "original_sha256": "40703be4e7c388bdfd7efeb796a83236de8840504a782bfa61802c6f932630b2",
+        "stored_sha256": "69c21084871a5186e62c07b0108bbeba2a5c0c468c387992dd9aace1e3ce884a",
+        "original_bytes": 579747,
+        "stored_bytes": 579517
+      },
+      {
+        "path": "docs/STDIO_FORMATTING_TRACE_HANDOFF_FAILURE.log",
+        "original_sha256": "e5183b2f9adfe3bee0a124d528844585a77eb6986d360aa01e8d76b59025edc7",
+        "stored_sha256": "fce5edc93e90928dd3a8ed97f75c6a8f3e1e49f76ff8d0110adee3a62e2f8d79",
+        "original_bytes": 370095,
+        "stored_bytes": 370076
+      },
+      {
+        "path": "docs/STDIO_FORMATTING_TRACE_HANDOFF_NATIVE.log",
+        "original_sha256": "76a94565fd7c5f04bbade42b80d18c06697812cfbd823bcef2483858a063d0e3",
+        "stored_sha256": "abc5a029165ceb8d71b2ba09e31a052f6da7aba356fddf761393e701ff0d65b3",
+        "original_bytes": 5973,
+        "stored_bytes": 5954
+      },
+      {
+        "path": "docs/STDIO_FORMATTING_WORKSPACE_FAILURE.log",
+        "original_sha256": "f5c72941fe892c5bbb66f50ea11d455cc87ad8313c26ffbe915d4036e06646f7",
+        "stored_sha256": "edd689845c6daf5bcf21a750e8efa5707e3b6ceb6ff91cbc8559e9bdcee6c54f",
+        "original_bytes": 674444,
+        "stored_bytes": 674390
+      }
+    ]
+  }
+}

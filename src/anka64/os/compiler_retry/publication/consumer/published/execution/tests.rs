@@ -169,12 +169,21 @@ fn c4_execution_explicit_sys_exit_remains_valid_under_c_startup() {
 
 #[test]
 fn c2_run_charge_checks_stack_geometry_and_includes_all_machine_capacity() {
-    let c=config();assert_eq!(machine_charge(128,c).unwrap(),96*1024*1024+32*128);
+    let c=config();assert_eq!(machine_charge(128,c).unwrap(),96*1024*1024+32*128+c.trace_storage_bytes().unwrap());
     for (stack,virtual_limit) in [(0,0x200000),(65537,0x200000),(16384,0),(16384,0x1000001)] {
         let bad=DevelopmentRunConfig{child_stack_size:stack,virtual_limit,..c};
         assert!(machine_charge(128,bad).is_err());
     }
     assert!(machine_charge(0,c).is_err());assert!(machine_charge(0x200001,c).is_err());
+}
+#[test]
+fn tc145_application_trace_selected_storage_is_charged_before_launch() {
+    let c=config();let larger=DevelopmentRunConfig{trace_records:c.trace_records*2,..c};
+    assert_eq!(machine_charge(128,larger).unwrap()-machine_charge(128,c).unwrap(),
+        larger.trace_storage_bytes().unwrap()-c.trace_storage_bytes().unwrap());
+    for trace_records in [0,usize::MAX] {
+        assert!(machine_charge(128,DevelopmentRunConfig{trace_records,..c}).is_err());
+    }
 }
 #[test]
 fn c2_run_quota_denial_keeps_receipt_and_refunds_report_reservation() {

@@ -14,7 +14,7 @@ fn tc142_locale_policy_is_explicit_validated_and_publication_bound(){
     let text=include_str!("../../../../config/locale.conf");let policy=LocaleLimits::parse(text).unwrap();
     for bad in [text.replace("handles=256","handles=0"),format!("{text}\nhandles=12\n"),format!("{text}\nunknown=1\n"),text.replace("default_locale=C","default_locale=host")] {assert!(LocaleLimits::parse(&bad).is_err());}
     let shapes=crate::anka64::structures::StructureLimits::default();let run=crate::anka64::compiler_run_config::CompilerRunConfig::from_environment().unwrap();
-    let bind=|p|crate::anka64::compiler_adapter::profile_bytes_for_policy(shapes,run.source_policy(),run,p);
+    let bind=|p|crate::anka64::compiler_adapter::profile_bytes_for_policy(shapes,run.source_policy(),run,p,crate::anka64::os::stdio::StdioLimits::selected().unwrap());
     let before=bind(policy);let mut changed=policy;changed.work_steps+=1;assert_ne!(before,bind(changed));
     changed=policy;changed.table_bytes+=1;assert_ne!(before,bind(changed));changed=policy;changed.default_utf8=true;assert_ne!(before,bind(changed));
 }

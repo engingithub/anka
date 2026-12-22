@@ -1,0 +1,36 @@
+test_check_is_read_only_and_stale_output_refused (__main__.StdioChecks.test_check_is_read_only_and_stale_output_refused) ... ok
+test_contracts_have_no_axioms_or_assumed_success (__main__.StdioChecks.test_contracts_have_no_axioms_or_assumed_success) ... ok
+test_each_pair_requires_complete_explicit_evidence (__main__.StdioChecks.test_each_pair_requires_complete_explicit_evidence) ... ok
+test_empty_and_duplicate_witnesses_refuse_before_solver (__main__.StdioChecks.test_empty_and_duplicate_witnesses_refuse_before_solver) ... ok
+test_generated_pairs_are_exact_unique_and_nonempty (__main__.StdioChecks.test_generated_pairs_are_exact_unique_and_nonempty) ... ok
+test_invalid_runner_selector_stops_before_tools (__main__.StdioChecks.test_invalid_runner_selector_stops_before_tools) ... ok
+test_malformed_case_manifests_are_rejected (__main__.StdioChecks.test_malformed_case_manifests_are_rejected) ... ok
+test_missing_binary_never_becomes_a_pass (__main__.StdioChecks.test_missing_binary_never_becomes_a_pass) ... ok
+test_selector_is_exact_exclusive_and_default_registration_once (__main__.StdioChecks.test_selector_is_exact_exclusive_and_default_registration_once) ... ok
+test_timeout_is_configurable_and_invalid_values_refuse (__main__.StdioChecks.test_timeout_is_configurable_and_invalid_values_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.435s
+
+OK
+PASS: anka110_stdio_resources.kleis: 25 positive witnesses
+PASS: anka110_stdio_resources_false_witnesses.kleis: 25/25 explicitly disproved
+PASS: anka110_stdio_streams.kleis: 32 positive witnesses
+PASS: anka110_stdio_streams_false_witnesses.kleis: 32/32 explicitly disproved
+PASS: anka110_stdio_transfers.kleis: 41 positive witnesses
+PASS: anka110_stdio_transfers_false_witnesses.kleis: 41/41 explicitly disproved
+PASS: anka110_stdio_buffers.kleis: 33 positive witnesses
+PASS: anka110_stdio_buffers_false_witnesses.kleis: 33/33 explicitly disproved
+PASS: anka110_format_syntax.kleis: 40 positive witnesses
+PASS: anka110_format_syntax_false_witnesses.kleis: 40/40 explicitly disproved
+PASS: anka110_format_arguments.kleis: 37 positive witnesses
+PASS: anka110_format_arguments_false_witnesses.kleis: 37/37 explicitly disproved
+PASS: anka110_format_output.kleis: 47 positive witnesses
+PASS: anka110_format_output_false_witnesses.kleis: 47/47 explicitly disproved
+PASS: anka110_format_unicode.kleis: 17 positive witnesses
+PASS: anka110_format_unicode_false_witnesses.kleis: 17/17 explicitly disproved
+PASS: anka110_format_plans.kleis: 29 positive witnesses
+PASS: anka110_format_plans_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_stdio_publication.kleis: 27 positive witnesses
+PASS: anka110_stdio_publication_false_witnesses.kleis: 27/27 explicitly disproved
+TC145 protected stdio and checked formatting formal checks passed. Runtime implementation, exact compiler fixed point and nano acceptance remain separate.

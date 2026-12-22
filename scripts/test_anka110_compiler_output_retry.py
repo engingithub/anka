@@ -164,14 +164,14 @@ word tc_reserve(word kind,word front,word tail,word count){
         self.assertEqual(self.abi.lib.tc_need(112,120,4096,48,0),17)
         self.assertEqual(self.abi.lib.diagnostic(3024),4136)
 
-    def test_source_and_representation_refusals_do_not_become_output_retry(self):
+    def test_source_and_table_capacity_do_not_become_output_retry(self):
         self.abi.compile('int main(){return missing;}',65536)
         self.assertEqual(self.reply()[4],2)
         self.assertEqual(self.reply()[5:8],[0,0,0])
         self.abi.lib.set_workspace_count(1)
         try:
             self.abi.compile('struct A{int a;};struct B{int b;};int main(){return 0;}',65536)
-            self.assertEqual(self.reply()[4:10],[3,0,0,0,self.reply()[8],8])
+            self.assertEqual(self.reply()[4:10],[1,36,2,0,self.reply()[8],0])
         finally:
             self.abi.lib.set_workspace_count(0)
 

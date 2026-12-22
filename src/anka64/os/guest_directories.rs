@@ -150,6 +150,14 @@ impl Kernel{
         if k[0].is_some() || k[3].is_some() || w[7]!=0{return Err(Error::InvalidRequest)}
         let p=k[1].filter(|p|p.words()==[w[2],w[3]] && self.fabric.scoped_pointers.opaque_owner(*p)==Some(s.owner)).ok_or(Error::Authority)?;
         let i=s.slot(p)?;let count=usize::try_from(w[6]).map_err(|_|Error::Capacity)?;
+        if matches!(w[1],22|23){
+            if k[2].is_some() || w[4..6]!=[0,0]{return Err(Error::InvalidRequest)}
+            let Resource::File(h)=&s.slots[i].resource else{return Err(Error::Authority)};
+            if s.file_uncertain.is_some(){return Err(Error::CommitUncertain)}
+            if w[1]==22{s.reply.count=s.binding.store.stream_info(h,s.actor,w[6],&mut s.binding.evidence)?;}
+            else{s.binding.store.seek_file(h,s.actor,w[6],&mut s.binding.evidence)?;}
+            return Ok(())
+        }
         if count>s.buffer.len(){return Err(Error::Capacity)}
         if matches!(w[1],3|7|17|19|21) && (k[2].is_some() || w[4..7]!=[0;3]){return Err(Error::InvalidRequest)}
         if w[1]==3{

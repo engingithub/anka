@@ -12,6 +12,7 @@
 
 mod addressing;
 mod calls;
+mod stdio;
 mod control_flow;
 use super::desc::{Sem, AluOp, FlagEffect as DescFlagEffect};
 use super::fabric::Fabric;

@@ -1,0 +1,249 @@
+TC145 implementation evidence. Native host adapters only; Rust and guest acceptance not run.
+
+
+=== Full native selection: 70 tests and fixture freshness ===
+TC145 native-test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+ble_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... P107 output preflight: source_bytes=1355 functions=65 output_bytes=141296 selected_capacity=1048576 retained_tail_bytes=2600
+ok
+test_p107_table_arena_override_and_capacity_refusal (__main__.OutputRetry.test_p107_table_arena_override_and_capacity_refusal) ... ok
+test_source_and_representation_refusals_do_not_become_output_retry (__main__.OutputRetry.test_source_and_representation_refusals_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.340s
+
+OK
+
+TC145 native-test_anka110_stdio: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_stdio.py
+erated_pairs_are_exact_unique_and_nonempty) ... ok
+test_invalid_runner_selector_stops_before_tools (__main__.StdioChecks.test_invalid_runner_selector_stops_before_tools) ... ok
+test_malformed_case_manifests_are_rejected (__main__.StdioChecks.test_malformed_case_manifests_are_rejected) ... ok
+test_missing_binary_never_becomes_a_pass (__main__.StdioChecks.test_missing_binary_never_becomes_a_pass) ... ok
+test_selector_is_exact_exclusive_and_default_registration_once (__main__.StdioChecks.test_selector_is_exact_exclusive_and_default_registration_once) ... ok
+test_timeout_is_configurable_and_invalid_values_refuse (__main__.StdioChecks.test_timeout_is_configurable_and_invalid_values_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.405s
+
+OK
+
+TC145 native-test_anka110_stdio_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_stdio_runtime.py
+d (__main__.Algorithms.test_precision_zero_does_not_read) ... ok
+test_stream_quota_zero_buffer_locks_and_pushback (__main__.Algorithms.test_stream_quota_zero_buffer_locks_and_pushback) ... ok
+test_truncation_returns_would_length (__main__.Algorithms.test_truncation_returns_would_length) ... ok
+test_unknown_write_is_observed_without_duplicate_effect (__main__.Algorithms.test_unknown_write_is_observed_without_duplicate_effect) ... ok
+test_utf8_precision_scalar_validation_and_c_locale (__main__.Algorithms.test_utf8_precision_scalar_validation_and_c_locale) ... ok
+test_all_guest_library_units_compile_on_both_paths (__main__.RealCompilers.test_all_guest_library_units_compile_on_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 4.721s
+
+OK
+
+TC145 native-test_anka110_stdio_runner: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_stdio_runner.py
+_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+test_regression_continuation_requires_exact_p107_pass (__main__.Runner.test_regression_continuation_requires_exact_p107_pass) ... ok
+test_regression_continuation_selects_each_boundary_once_before_p107 (__main__.Runner.test_regression_continuation_selects_each_boundary_once_before_p107) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK
+
+TC145 native-test_anka110_bootstrap_source: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_bootstrap_source.py
+(__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.174s
+
+OK
+
+TC145 native-test_anka110_compiler_output_bounds: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_bounds.py
+city) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.812s
+
+OK
+
+TC145 native-test_anka110_calls_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_calls_runtime.py
+both_profiles) ... ok
+test_native_output_storage_honors_two_mib_selection (__main__.Calls.test_native_output_storage_honors_two_mib_selection) ... ok
+test_selected_call_limits_reach_both_compilers (__main__.Calls.test_selected_call_limits_reach_both_compilers) ... ok
+test_static_callback_forward_definition_and_private_refusal (__main__.Calls.test_static_callback_forward_definition_and_private_refusal) ... ok
+test_static_callback_imports_in_aggregates_and_local_statics (__main__.Calls.test_static_callback_imports_in_aggregates_and_local_statics) ... ok
+test_static_callback_keeps_import_and_exact_symbol_identity (__main__.Calls.test_static_callback_keeps_import_and_exact_symbol_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.277s
+
+OK
+
+TC145 fixtures: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/generate-anka110-stdio-execution.py --check
+TC145: six exact modules; both AnkaCC paths byte-identical; both native link orders passed
+
+Selected TC145 checks completed (--native). Retain logs and /workspace/scratch/853e8b799f66/anka-tc145/target/stdio-acceptance/result-native.json with this source revision.
+Native checks only: Rust, protected execution and exact guest fixed point remain pending.
+
+=== Final algorithm/paired compiler recheck: 22 tests, repeats above suite ===
+/tmp/anka-tc145-g1fwj2c2/native.c: In function ‘tc_si_span’:
+/tmp/anka-tc145-g1fwj2c2/native.c:169:25: warning: passing argument 1 of ‘tc_anka_stdio_io’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  169 |     if(tc_anka_stdio_io(p,0,9+3*write,n)<0)return tc_si_fail( 4 );
+      |                         ^
+/tmp/anka-tc145-g1fwj2c2/native.c:16:33: note: expected ‘void *’ but argument is of type ‘const void *’
+   16 | static int64_t tc_anka_stdio_io(void*,void*,int64_t,int64_t);
+      |                                 ^~~~~
+test_buffered_write_flush_seek_and_close (__main__.Algorithms.test_buffered_write_flush_seek_and_close) ... ok
+test_corresponding_signed_unsigned_extension_is_representable_only (__main__.Algorithms.test_corresponding_signed_unsigned_extension_is_representable_only) ... ok
+test_each_selected_format_budget_refuses_and_refunds (__main__.Algorithms.test_each_selected_format_budget_refuses_and_refunds) ... ok
+test_eof_partial_items_byte_255_pushback_and_fgets_one (__main__.Algorithms.test_eof_partial_items_byte_255_pushback_and_fgets_one) ... ok
+test_exact_percent_field_and_zero_output_budgets (__main__.Algorithms.test_exact_percent_field_and_zero_output_budgets) ... ok
+test_exact_string_output_limit_and_empty_fputs (__main__.Algorithms.test_exact_string_output_limit_and_empty_fputs) ... ok
+test_external_buffer_uncertainty_freezes_exact_payload (__main__.Algorithms.test_external_buffer_uncertainty_freezes_exact_payload) ... ok
+test_failed_seek_preserves_position_and_buffer (__main__.Algorithms.test_failed_seek_preserves_position_and_buffer) ... ok
+test_integer_extremes_ranks_and_flags (__main__.Algorithms.test_integer_extremes_ranks_and_flags) ... ok
+test_known_write_failure_and_mode_gaps (__main__.Algorithms.test_known_write_failure_and_mode_gaps) ... ok
+test_mixed_holes_wrong_rank_and_missing_args_refuse (__main__.Algorithms.test_mixed_holes_wrong_rank_and_missing_args_refuse) ... ok
+test_n_const_readonly_narrow_overflow_and_alias_refuse (__main__.Algorithms.test_n_const_readonly_narrow_overflow_and_alias_refuse) ... ok
+test_n_zero_still_writes_count_and_bad_plan_writes_nothing (__main__.Algorithms.test_n_zero_still_writes_count_and_bad_plan_writes_nothing) ... ok
+test_opaque_pointer_never_prints_bits (__main__.Algorithms.test_opaque_pointer_never_prints_bits) ... ok
+test_overlap_refuses_before_output (__main__.Algorithms.test_overlap_refuses_before_output) ... ok
+test_positional_width_precision_and_reuse (__main__.Algorithms.test_positional_width_precision_and_reuse) ... ok
+test_precision_zero_does_not_read (__main__.Algorithms.test_precision_zero_does_not_read) ... ok
+test_stream_quota_zero_buffer_locks_and_pushback (__main__.Algorithms.test_stream_quota_zero_buffer_locks_and_pushback) ... ok
+test_truncation_returns_would_length (__main__.Algorithms.test_truncation_returns_would_length) ... ok
+test_unknown_write_is_observed_without_duplicate_effect (__main__.Algorithms.test_unknown_write_is_observed_without_duplicate_effect) ... ok
+test_utf8_precision_scalar_validation_and_c_locale (__main__.Algorithms.test_utf8_precision_scalar_validation_and_c_locale) ... ok
+test_all_guest_library_units_compile_on_both_paths (__main__.RealCompilers.test_all_guest_library_units_compile_on_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 5.154s
+
+OK
+
+=== Final runner recheck: 10 tests, repeats above suite ===
+test_build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_failed_or_empty_output_preflight_stops_before_cargo (__main__.Runner.test_failed_or_empty_output_preflight_stops_before_cargo) ... ok
+test_independent_failures_are_all_collected_before_expensive_work (__main__.Runner.test_independent_failures_are_all_collected_before_expensive_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+test_regression_continuation_requires_exact_p107_pass (__main__.Runner.test_regression_continuation_requires_exact_p107_pass) ... ok
+test_regression_continuation_selects_each_boundary_once_before_p107 (__main__.Runner.test_regression_continuation_selects_each_boundary_once_before_p107) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.055s
+
+OK
+
+=== Earlier targeted pass, including target 6 / configuration 8 / audit 17 checks; algorithm count later expanded ===
+/tmp/anka-tc145-w8v3dmxd/native.c: In function ‘tc_si_span’:
+/tmp/anka-tc145-w8v3dmxd/native.c:169:25: warning: passing argument 1 of ‘tc_anka_stdio_io’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  169 |     if(tc_anka_stdio_io(p,0,9+3*write,n)<0)return tc_si_fail( 4 );
+      |                         ^
+/tmp/anka-tc145-w8v3dmxd/native.c:16:33: note: expected ‘void *’ but argument is of type ‘const void *’
+   16 | static int64_t tc_anka_stdio_io(void*,void*,int64_t,int64_t);
+      |                                 ^~~~~
+test_buffered_write_flush_seek_and_close (__main__.Algorithms.test_buffered_write_flush_seek_and_close) ... ok
+test_corresponding_signed_unsigned_extension_is_representable_only (__main__.Algorithms.test_corresponding_signed_unsigned_extension_is_representable_only) ... ok
+test_each_selected_format_budget_refuses_and_refunds (__main__.Algorithms.test_each_selected_format_budget_refuses_and_refunds) ... ok
+test_eof_partial_items_byte_255_pushback_and_fgets_one (__main__.Algorithms.test_eof_partial_items_byte_255_pushback_and_fgets_one) ... ok
+test_exact_percent_field_and_zero_output_budgets (__main__.Algorithms.test_exact_percent_field_and_zero_output_budgets) ... ok
+test_external_buffer_uncertainty_freezes_exact_payload (__main__.Algorithms.test_external_buffer_uncertainty_freezes_exact_payload) ... ok
+test_failed_seek_preserves_position_and_buffer (__main__.Algorithms.test_failed_seek_preserves_position_and_buffer) ... ok
+test_integer_extremes_ranks_and_flags (__main__.Algorithms.test_integer_extremes_ranks_and_flags) ... ok
+test_known_write_failure_and_mode_gaps (__main__.Algorithms.test_known_write_failure_and_mode_gaps) ... ok
+test_mixed_holes_wrong_rank_and_missing_args_refuse (__main__.Algorithms.test_mixed_holes_wrong_rank_and_missing_args_refuse) ... ok
+test_n_const_readonly_narrow_overflow_and_alias_refuse (__main__.Algorithms.test_n_const_readonly_narrow_overflow_and_alias_refuse) ... ok
+test_n_zero_still_writes_count_and_bad_plan_writes_nothing (__main__.Algorithms.test_n_zero_still_writes_count_and_bad_plan_writes_nothing) ... ok
+test_opaque_pointer_never_prints_bits (__main__.Algorithms.test_opaque_pointer_never_prints_bits) ... ok
+test_overlap_refuses_before_output (__main__.Algorithms.test_overlap_refuses_before_output) ... ok
+test_positional_width_precision_and_reuse (__main__.Algorithms.test_positional_width_precision_and_reuse) ... ok
+test_precision_zero_does_not_read (__main__.Algorithms.test_precision_zero_does_not_read) ... ok
+test_stream_quota_zero_buffer_locks_and_pushback (__main__.Algorithms.test_stream_quota_zero_buffer_locks_and_pushback) ... ok
+test_truncation_returns_would_length (__main__.Algorithms.test_truncation_returns_would_length) ... ok
+test_unknown_write_is_observed_without_duplicate_effect (__main__.Algorithms.test_unknown_write_is_observed_without_duplicate_effect) ... ok
+test_utf8_precision_scalar_validation_and_c_locale (__main__.Algorithms.test_utf8_precision_scalar_validation_and_c_locale) ... ok
+test_all_guest_library_units_compile_on_both_paths (__main__.RealCompilers.test_all_guest_library_units_compile_on_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.701s
+
+OK
+test_build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_failed_or_empty_output_preflight_stops_before_cargo (__main__.Runner.test_failed_or_empty_output_preflight_stops_before_cargo) ... ok
+test_independent_failures_are_all_collected_before_expensive_work (__main__.Runner.test_independent_failures_are_all_collected_before_expensive_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+test_regression_continuation_requires_exact_p107_pass (__main__.Runner.test_regression_continuation_requires_exact_p107_pass) ... ok
+test_regression_continuation_selects_each_boundary_once_before_p107 (__main__.Runner.test_regression_continuation_selects_each_boundary_once_before_p107) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.039s
+
+OK
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.150s
+
+OK
+test_cli_failure_preserves_previous_candidate_and_success_is_complete (__main__.Generation.test_cli_failure_preserves_previous_candidate_and_success_is_complete) ... ok
+test_determinism_and_all_identity_dimensions (__main__.Generation.test_determinism_and_all_identity_dimensions) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation.test_generation_limits_exact_then_one_short_and_larger) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation.test_nondefault_policy_and_invalid_environment) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation.test_sorted_schema_no_duplicates_no_injected_directives) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation.test_target_facts_do_not_advertise_gcc_or_nls_runtime) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation.test_unknown_absent_present_and_macro_styles_are_distinct) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation.test_unresolved_real_template_cannot_be_published_as_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.203s
+
+OK
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks.test_archive_identity_and_resource_refusals_precede_use) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks.test_comments_and_uninstantiated_templates_do_not_supply_headers) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks.test_configuration_preserves_nls_without_inventing_host_types) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks.test_invalid_and_nondefault_diagnostic_policies) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks.test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks.test_no_network_without_fetch_and_no_bad_download_publication) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks.test_recipe_and_existing_nano_pin_match) ... ok
+test_unicode_port_requires_exact_sources_generator_and_revision (__main__.AuditChecks.test_unicode_port_requires_exact_sources_generator_and_revision) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks.test_unsafe_tar_member_is_never_extracted) ... ok
+test_call_policy_reaches_both_actual_compilers (__main__.NativeTransportChecks.test_call_policy_reaches_both_actual_compilers) ... ok
+test_controls_and_known_gaps_reach_both_real_compilers (__main__.NativeTransportChecks.test_controls_and_known_gaps_reach_both_real_compilers) ... ok
+test_macro_diagnostic_uses_physical_token_origin (__main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.138s
+
+OK
+
+=== Final generated fixtures and native links ===
+TC145: six exact modules; both AnkaCC paths byte-identical; both native link orders passed

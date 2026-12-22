@@ -56,7 +56,7 @@ fn protect_runner_fixture(k:&mut Kernel,key:ProcessKey) {
     c.address_map.add(0,4096,text);c.address_map.add(0x8000,4096,stack);
     c.admit_pointer_program(&mut k.fabric,program,0,0x8000,0x9000).unwrap();
     k.application_run=Some(super::super::application_run::ApplicationRunEnvelope{
-        spawned:true,socket:false,last_socket:None});
+        spawned:true,socket:false,last_socket:None,trace_records:crate::anka64::dev_runner::DevelopmentRunConfig::default().trace_records});
 }
 fn mkdir(k:&mut Kernel,key:ProcessKey,root:ScopedPointer,name:ScopedPointer){
     assert_eq!(call(k,key,27,19,Some(root),None,0),0);

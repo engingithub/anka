@@ -419,8 +419,9 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
         .map_err(DevelopmentCompileError::InvalidRunConfig)?;
     let locale = super::os::locales::LocaleLimits::selected()
         .map_err(|_| DevelopmentCompileError::InvalidRunConfig("invalid locale policy".into()))?;
+    let stdio=super::os::stdio::StdioLimits::selected().map_err(|_| DevelopmentCompileError::InvalidRunConfig("invalid stdio policy".into()))?;
     let profile_bytes = strict_adapter.then(|| super::compiler_adapter::profile_bytes_for_policy(
-        structures, config.source_policy(), config, locale));
+        structures, config.source_policy(), config, locale,stdio));
     let mut objects = vec![ANKAD_OBJECT_SIZE, compiler_image.len() as u64, source_size,
         output_limit, WS_SIZE as u64, tables.capacity()];
     if let Some(bytes) = &profile_bytes { objects.push(bytes.len() as u64); }
@@ -438,6 +439,7 @@ fn run_compiler_with_config(compiler_image: &[u8], bootstrap_seed: bool, source:
     let mut fabric = Fabric::new(memory.ram_bytes as usize);
     fabric.structure_limits = structures;
     fabric.locale_limits = locale;
+    fabric.stdio_limits = stdio;
     fabric.compiler_source_policy = config.source_policy();
     fabric.compiler_run_config = config;
     let mut placement = PhysicalPlacementManager::new(

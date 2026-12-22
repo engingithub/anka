@@ -500,3 +500,5 @@ mod unions_locale_tests;
 
 #[cfg(test)] pub(crate) mod calls_fixtures;
 #[cfg(test)] mod calls_tests;
+#[cfg(test)] pub(crate) mod stdio_fixtures;
+#[cfg(test)] mod stdio_tests;

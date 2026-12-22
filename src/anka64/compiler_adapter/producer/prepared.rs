@@ -11,6 +11,7 @@ struct ConstructionPolicy {
     preprocessing: PreprocessingPolicy,
     linker: ankald::LinkerMemory,
     memory: crate::anka64::dev_compiler::memory::CompilerMemory,
+    stdio: crate::anka64::os::stdio::StdioLimits,
 }
 
 impl ConstructionPolicy {
@@ -23,6 +24,8 @@ impl ConstructionPolicy {
                 .map_err(|e| format!("producer linker policy: {e:?}"))?,
             memory: crate::anka64::dev_compiler::memory::CompilerMemory::selected(true)
                 .map_err(|e| format!("producer compiler memory policy: {e:?}"))?,
+            stdio: crate::anka64::os::stdio::StdioLimits::selected()
+                .map_err(|_| "invalid producer stdio policy".to_owned())?,
         };
         policy.compiler.source_policy().validate_preprocessing(policy.preprocessing.output_bytes)?;
         Ok(policy)
@@ -68,8 +71,8 @@ impl<'lineage> PreparedProducer<'lineage> {
     }
 
     pub(crate) fn check_realm_policy(&self, compiler: CompilerRunConfig,
-        structures: StructureLimits) -> Result<(), String> {
-        self.policy.require_same(ConstructionPolicy { compiler, structures, ..self.policy })
+        structures: StructureLimits, stdio: crate::anka64::os::stdio::StdioLimits) -> Result<(), String> {
+        self.policy.require_same(ConstructionPolicy { compiler, structures, stdio, ..self.policy })
     }
 }
 
@@ -93,6 +96,10 @@ mod tests {
         changed = base;
         changed.preprocessing.output_bytes += 4096;
         assert!(base.require_same(changed).is_err());
+        for index in 0..base.stdio.values.len() {
+            changed=base;changed.stdio.values[index]+=1;
+            assert!(base.require_same(changed).is_err());
+        }
         // Exercise two valid distinct producer memory profiles without changing
         // process environment or relying on application/producer defaults differing.
         let text=include_str!("../../../../config/linker-memory.conf");

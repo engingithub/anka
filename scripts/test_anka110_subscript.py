@@ -53,7 +53,9 @@ static word call_policy[4];
 void set_calls(word a,word b,word c,word d){call_policy[0]=a;call_policy[1]=b;call_policy[2]=c;call_policy[3]=d;}
 static word workspace_limit=1048576;
 static word workspace_count=0;
-void set_workspace_count(word count){workspace_count=count;}
+static word workspace_counts[7],workspace_explicit=0;
+void set_workspace_count(word count){workspace_count=count;workspace_explicit=0;}
+void set_workspace_counts(const word *counts){for(int i=0;i<7;i++)workspace_counts[i]=counts[i];workspace_explicit=1;}
 void set_workspace_limit(word limit){workspace_limit=limit;}
 void set_controls(word a,word b,word c,word d,word e){controls[0]=a;controls[1]=b;controls[2]=c;controls[3]=d;controls[4]=e;}
 static word *context[35];
@@ -79,6 +81,7 @@ word compile(const char *source,word n,word capacity){
     word strides[8]={80,16,40,24,48,40,24,64};
     word counts[8]={128,128,256,128,128,256,1024,128};word extent=24576;
     if(workspace_count){for(int i=0;i<8;i++){counts[i]=workspace_count;}}
+    if(workspace_explicit){for(int i=0;i<7;i++){counts[i]=workspace_counts[i];}counts[7]=counts[0];}
     for(int i=0;i<8;i++){header[96+i*4]=extent;header[97+i*4]=counts[i];
       header[98+i*4]=strides[i];extent+=counts[i]*strides[i];}
     free(workspace);word backing=extent>workspace_limit?extent:workspace_limit;
@@ -110,6 +113,8 @@ void copy(char *p,word n){assert(n>=0 && n<=output_capacity+64);memcpy(p,output,
         w=ctypes.c_int64
         for name,args in [('compile',[ctypes.c_char_p,w,w]),('length',[]),('position',[]),('diagnostic',[w]),('reply_word',[w]),('copy',[ctypes.c_void_p,w]),('set_structures',[w,w,w,w,w]),('set_request_profile',[w]),('set_source_policy',[w,w,w,w]),('set_controls',[w,w,w,w,w]),('set_calls',[w,w,w,w]),('set_workspace_limit',[w]),('set_workspace_count',[w])]:
             f=getattr(self.lib,name);f.argtypes=args;f.restype=w if name!='copy' else None
+        self.lib.set_workspace_counts.argtypes=[ctypes.POINTER(w)]
+        self.lib.set_workspace_counts.restype=None
 
         policy=compiler_policy()
         self.lib.set_source_policy(*(policy[key] for key in ('bootstrap_source_bytes','producer_source_bytes','application_source_bytes','service_source_bytes')))

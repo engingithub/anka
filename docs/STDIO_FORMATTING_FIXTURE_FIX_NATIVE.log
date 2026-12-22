@@ -1,0 +1,34 @@
+TC145 publication fixture correction. Native diagnostics, not protected guest acceptance.
+
+test_all_six_images_fit_selected_budgets_without_payload_expansion (__main__.PublicationFixture.test_all_six_images_fit_selected_budgets_without_payload_expansion) ... ok
+test_corrupt_control_and_status_remain_observable (__main__.PublicationFixture.test_corrupt_control_and_status_remain_observable) ... ok
+test_largest_actual_module_exact_bytes (__main__.PublicationFixture.test_largest_actual_module_exact_bytes) ... ok
+test_nonword_tail_zero_bytes_and_relocation (__main__.PublicationFixture.test_nonword_tail_zero_bytes_and_relocation) ... ok
+test_selected_small_limits_refuse_without_clamping (__main__.PublicationFixture.test_selected_small_limits_refuse_without_clamping) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.364s
+
+OK
+TC145 fixture geometry: unit=stdio payload=274688 code=360 image=275048 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=format payload=328240 code=360 image=328600 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=dirent payload=52624 code=360 image=52984 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=errno payload=5224 code=360 image=5584 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=locale payload=62248 code=360 image=62608 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=probe payload=166992 code=360 image=167352 image_limit=2097152 output_limit=1048576
+
+test_build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_failed_or_empty_output_preflight_stops_before_cargo (__main__.Runner.test_failed_or_empty_output_preflight_stops_before_cargo) ... ok
+test_independent_failures_are_all_collected_before_expensive_work (__main__.Runner.test_independent_failures_are_all_collected_before_expensive_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+test_regression_continuation_requires_exact_p107_pass (__main__.Runner.test_regression_continuation_requires_exact_p107_pass) ... ok
+test_regression_continuation_selects_each_boundary_once_before_p107 (__main__.Runner.test_regression_continuation_selects_each_boundary_once_before_p107) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.069s
+
+OK

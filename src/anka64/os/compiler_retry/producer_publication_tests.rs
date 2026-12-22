@@ -143,7 +143,7 @@ fn inputs(k:&mut Kernel,cursor:&mut u64,compiler:LinkedArtifactKey,bundle:&Sourc
 {
     let (cc2,pp,ld)=lineage.application_tools().unwrap();
     let plan:Vec<u8>=budget.publication_plan_words().into_iter().chain(budget.workspace_directory().unwrap_or_else(crate::anka64::compiler_adapter::resources::growth::workspace::WorkspaceDirectory::compiler).binding_words()).flat_map(u64::to_le_bytes).collect();
-    let profile=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config,k.fabric.locale_limits);
+    let profile=publication_profile(k.fabric.structure_limits,k.fabric.compiler_source_policy,k.fabric.compiler_run_config,k.fabric.locale_limits,k.fabric.stdio_limits);
     PublicationInputs {bundle:sealed(k,cursor,&bundle_bytes(bundle)),source:sealed(k,cursor,source),compiler,
         preprocessor:sealed(k,cursor,&pp.bytes),linker:sealed(k,cursor,&ld.bytes),
         profile:sealed(k,cursor,&profile),plan:sealed(k,cursor,&plan),

@@ -3,6 +3,9 @@ use super::DevelopmentRunConfig;
 use std::io::Read;
 
 impl DevelopmentRunConfig {
+    pub(crate) fn trace_storage_bytes(self) -> Result<u64,String> {
+        super::super::fabric::Fabric::application_trace_storage_bytes(self.trace_records)
+    }
     pub fn dispatch_budget(self) -> Result<usize,String> {
         if self.quantum == 0 || self.max_rounds == 0 || self.dispatch_limit == 0 || self.socket_dispatch_limit == 0 {
             return Err("application run config: all dispatch limits must be nonzero".into());
@@ -14,8 +17,8 @@ impl DevelopmentRunConfig {
 
     pub fn parse(text:&str) -> Result<Self,String> {
         if text.len()>4096 {return Err("application run config exceeds 4096 bytes".into());}
-        let names=["version","quantum","max_rounds","dispatch_limit","socket_dispatch_limit","virtual_limit","supervisor_stack_size","child_stack_size"];
-        let mut values=[None;8];
+        let names=["version","quantum","max_rounds","dispatch_limit","socket_dispatch_limit","virtual_limit","supervisor_stack_size","child_stack_size","trace_records"];
+        let mut values=[None;9];
         for line in text.lines() {
             if line.is_empty() || line.starts_with('#') {continue;}
             let (key,value)=line.split_once('=').ok_or("application run config: expected key=unsigned_decimal")?;
@@ -33,12 +36,14 @@ impl DevelopmentRunConfig {
         if let Some(n)=values[5] {config.virtual_limit=n as u64;}
         if let Some(n)=values[6] {config.supervisor_stack_size=n as u64;}
         if let Some(n)=values[7] {config.child_stack_size=n as u64;}
+        if let Some(n)=values[8] {config.trace_records=n;}
         if config.virtual_limit<4096 || config.virtual_limit>i64::MAX as u64 || config.virtual_limit%4096!=0
             || [config.supervisor_stack_size,config.child_stack_size].into_iter()
                 .any(|n|n<4096 || n%4096!=0 || n>=config.virtual_limit) {
             return Err("application run config: invalid stack or virtual geometry".into());
         }
         config.dispatch_budget()?;
+        config.trace_storage_bytes()?;
         Ok(config)
     }
 
@@ -64,6 +69,22 @@ impl DevelopmentRunConfig {
 mod tests {
     use super::*;
     const PROFILE:&str=include_str!(concat!(env!("CARGO_MANIFEST_DIR"),"/config/application-run.conf"));
+    #[test]
+    fn tc145_application_trace_policy_is_configurable_and_checked() {
+        let selected=DevelopmentRunConfig::parse(PROFILE).unwrap();
+        for records in [1,37,32768] {
+            let p=DevelopmentRunConfig::parse(&PROFILE.replace("trace_records=16384",&format!("trace_records={records}"))).unwrap();
+            assert_eq!(p.trace_records,records);
+            assert_eq!(p.trace_storage_bytes().unwrap(),
+                (records*(std::mem::size_of::<crate::anka64::state::Transaction>()+32)
+                    +std::mem::size_of::<crate::anka64::state::FaultRecord>()) as u64);
+        }
+        for value in ["0".to_string(),usize::MAX.to_string(),"-1".into(),"1.5".into()] {
+            assert!(DevelopmentRunConfig::parse(&PROFILE.replace("trace_records=16384",&format!("trace_records={value}"))).is_err());
+        }
+        assert!(DevelopmentRunConfig::parse(&format!("{PROFILE}\ntrace_records=37\n")).is_err());
+        assert_eq!(DevelopmentRunConfig::parse(&PROFILE.replace("trace_records=16384\n","")).unwrap().trace_records,selected.trace_records);
+    }
     #[test]
     fn tc135_application_stack_geometry_is_configurable() {
         let text=format!("{PROFILE}\nvirtual_limit=4194304\nchild_stack_size=262144\nsupervisor_stack_size=32768\n");

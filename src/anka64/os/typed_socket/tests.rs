@@ -238,7 +238,7 @@ fn g110_application_select_accepts_fresh_zero_generation_and_rejects_stale_key()
     f.register_agent(agent,AgentKind::Cpu(CoreId(200)),domain);
     let mut k=Kernel::new(f);let parent=k.spawn(Anka64Core::new(agent,domain));
     k.enable_heap_service(0x1000000).unwrap();
-    k.prepare_application_run().unwrap();
+    k.prepare_application_run(crate::anka64::dev_runner::DevelopmentRunConfig::default().trace_records).unwrap();
     k.processes[parent.slot].core.r[R0 as usize]=SYS_SPAWN;
     assert!(k.application_run_syscall_allowed(parent.slot));
     let (core,_)=typed_io_test_core(&mut k.fabric,AgentId(201),0,2048,112,0,SYS_SOCKET_SEND);

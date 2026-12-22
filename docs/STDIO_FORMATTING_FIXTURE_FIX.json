@@ -1,0 +1,96 @@
+{
+  "task": "TC145 publication fixture correction",
+  "input_archive": {
+    "name": "Archive(20261222-040645).zip",
+    "sha256": "a01d98113f0c9fafe039c679f11d5e511030f66f70f49ce0a46a13105cd4bbc8"
+  },
+  "laptop_log_sha256": "40703be4e7c388bdfd7efeb796a83236de8840504a782bfa61802c6f932630b2",
+  "laptop_evidence": {
+    "original_rust_build_passed": true,
+    "original_focused_passes": 10,
+    "failure": "CompilerImageTooLarge in compiler_adapter::tests::prepared",
+    "exact_guest_fixed_point_started": false
+  },
+  "cause": "test producer code expansion; not stdio output or guest heap exhaustion",
+  "geometry": [
+    {
+      "unit": "stdio",
+      "payload_bytes": 274688,
+      "previous_unrolled_image_bytes": 2197744,
+      "copy_loop_code_bytes": 360,
+      "image_bytes": 275048,
+      "output_required_bytes": 274704,
+      "payload_sha256": "924b9c2a6963d05ae46ea15cf638f6305fdfba5880074e4b7169b4bcb0334106"
+    },
+    {
+      "unit": "format",
+      "payload_bytes": 328240,
+      "previous_unrolled_image_bytes": 2626168,
+      "copy_loop_code_bytes": 360,
+      "image_bytes": 328600,
+      "output_required_bytes": 328256,
+      "payload_sha256": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c"
+    },
+    {
+      "unit": "dirent",
+      "payload_bytes": 52624,
+      "previous_unrolled_image_bytes": 421216,
+      "copy_loop_code_bytes": 360,
+      "image_bytes": 52984,
+      "output_required_bytes": 52640,
+      "payload_sha256": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39"
+    },
+    {
+      "unit": "errno",
+      "payload_bytes": 5224,
+      "previous_unrolled_image_bytes": 42016,
+      "copy_loop_code_bytes": 360,
+      "image_bytes": 5584,
+      "output_required_bytes": 5240,
+      "payload_sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf"
+    },
+    {
+      "unit": "locale",
+      "payload_bytes": 62248,
+      "previous_unrolled_image_bytes": 498208,
+      "copy_loop_code_bytes": 360,
+      "image_bytes": 62608,
+      "output_required_bytes": 62264,
+      "payload_sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd"
+    },
+    {
+      "unit": "probe",
+      "payload_bytes": 166992,
+      "previous_unrolled_image_bytes": 1336168,
+      "copy_loop_code_bytes": 360,
+      "image_bytes": 167352,
+      "output_required_bytes": 167008,
+      "payload_sha256": "539dec13b4567b9f075572b72c13ecd109ddcf31a1965d9f198ac450ae26e931"
+    }
+  ],
+  "selected_policy": {
+    "bootstrap_output_bytes": 2097152,
+    "application_output_bytes": 1048576,
+    "changed": false
+  },
+  "checks": {
+    "source_driven_native_diagnostics": 5,
+    "runner_tests": 10,
+    "all_passed": true,
+    "python_39_syntax": true,
+    "compiler_and_fixed_point_sources_unchanged": true,
+    "native_payload_bytes_unchanged": true,
+    "corrected_rust_build_run": false,
+    "corrected_protected_guest_execution_run": false,
+    "exact_compiler_fixed_point_run": false
+  },
+  "files": {
+    "src/anka64/compiler_adapter.rs": "2b8dad4088c804f769d54e473f1edf4125ef9f61464239fa6aefe0cbe500b9c9",
+    "scripts/anka_stdio_runtime.py": "0fe84732dd5828fc289c50b47a83120d21651487facb2038282a6cbc11872c18",
+    "scripts/test_anka110_publication_fixture.py": "b0422b9bc9015a9510701b5bdccbb6a107191a3caab173aa280fb18de427da88",
+    "docs/STDIO_FORMATTING_RUNTIME.md": "01e6251ed7d709f80fe9c176f16df7353d278c6ee59bffc2a113b4afd1379df1",
+    "docs/STDIO_FORMATTING_FIXTURE_FIX.md": "b09f6d1e984891259350ff9e871482c96e72113fa58ccca0cf20aeb2d6f27409",
+    "docs/STDIO_FORMATTING_FIXTURE_FAILURE.log": "40703be4e7c388bdfd7efeb796a83236de8840504a782bfa61802c6f932630b2",
+    "docs/STDIO_FORMATTING_FIXTURE_FIX_NATIVE.log": "5695a97c000e3e0a416250eb742dbf00f5b9bf3130ef3b344e10191d1cc3ea4d"
+  }
+}

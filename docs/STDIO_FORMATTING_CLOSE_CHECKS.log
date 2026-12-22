@@ -1,0 +1,150 @@
+
+===== algorithms =====
+/tmp/anka-tc145-h6pkdly0/native.c: In function ‘tc_si_span’:
+/tmp/anka-tc145-h6pkdly0/native.c:169:25: warning: passing argument 1 of ‘tc_anka_stdio_io’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  169 |     if(tc_anka_stdio_io(p,0,9+3*write,n)<0)return tc_si_fail( 4 );
+      |                         ^
+/tmp/anka-tc145-h6pkdly0/native.c:16:33: note: expected ‘void *’ but argument is of type ‘const void *’
+   16 | static int64_t tc_anka_stdio_io(void*,void*,int64_t,int64_t);
+      |                                 ^~~~~
+test_buffered_write_flush_seek_and_close (__main__.Algorithms.test_buffered_write_flush_seek_and_close) ... ok
+test_close_clears_each_selected_standard_binding (__main__.Algorithms.test_close_clears_each_selected_standard_binding) ... ok
+test_close_preserves_unrelated_standard_binding (__main__.Algorithms.test_close_preserves_unrelated_standard_binding) ... ok
+test_corresponding_signed_unsigned_extension_is_representable_only (__main__.Algorithms.test_corresponding_signed_unsigned_extension_is_representable_only) ... ok
+test_each_selected_format_budget_refuses_and_refunds (__main__.Algorithms.test_each_selected_format_budget_refuses_and_refunds) ... ok
+test_eof_partial_items_byte_255_pushback_and_fgets_one (__main__.Algorithms.test_eof_partial_items_byte_255_pushback_and_fgets_one) ... ok
+test_exact_percent_field_and_zero_output_budgets (__main__.Algorithms.test_exact_percent_field_and_zero_output_budgets) ... ok
+test_exact_string_output_limit_and_empty_fputs (__main__.Algorithms.test_exact_string_output_limit_and_empty_fputs) ... ok
+test_external_buffer_uncertainty_freezes_exact_payload (__main__.Algorithms.test_external_buffer_uncertainty_freezes_exact_payload) ... ok
+test_failed_public_retirement_preserves_bindings_and_can_retry (__main__.Algorithms.test_failed_public_retirement_preserves_bindings_and_can_retry) ... ok
+test_failed_seek_preserves_position_and_buffer (__main__.Algorithms.test_failed_seek_preserves_position_and_buffer) ... ok
+test_integer_extremes_ranks_and_flags (__main__.Algorithms.test_integer_extremes_ranks_and_flags) ... ok
+test_known_write_failure_and_mode_gaps (__main__.Algorithms.test_known_write_failure_and_mode_gaps) ... ok
+test_mixed_holes_wrong_rank_and_missing_args_refuse (__main__.Algorithms.test_mixed_holes_wrong_rank_and_missing_args_refuse) ... ok
+test_n_const_readonly_narrow_overflow_and_alias_refuse (__main__.Algorithms.test_n_const_readonly_narrow_overflow_and_alias_refuse) ... ok
+test_n_zero_still_writes_count_and_bad_plan_writes_nothing (__main__.Algorithms.test_n_zero_still_writes_count_and_bad_plan_writes_nothing) ... ok
+test_opaque_pointer_never_prints_bits (__main__.Algorithms.test_opaque_pointer_never_prints_bits) ... ok
+test_overlap_refuses_before_output (__main__.Algorithms.test_overlap_refuses_before_output) ... ok
+test_pending_close_clears_bindings_but_keeps_private_state_until_observed (__main__.Algorithms.test_pending_close_clears_bindings_but_keeps_private_state_until_observed) ... ok
+test_positional_width_precision_and_reuse (__main__.Algorithms.test_positional_width_precision_and_reuse) ... ok
+test_precision_zero_does_not_read (__main__.Algorithms.test_precision_zero_does_not_read) ... ok
+test_stream_quota_zero_buffer_locks_and_pushback (__main__.Algorithms.test_stream_quota_zero_buffer_locks_and_pushback) ... ok
+test_truncation_returns_would_length (__main__.Algorithms.test_truncation_returns_would_length) ... ok
+test_unknown_write_is_observed_without_duplicate_effect (__main__.Algorithms.test_unknown_write_is_observed_without_duplicate_effect) ... ok
+test_utf8_precision_scalar_validation_and_c_locale (__main__.Algorithms.test_utf8_precision_scalar_validation_and_c_locale) ... ok
+test_all_guest_library_units_compile_on_both_paths (__main__.RealCompilers.test_all_guest_library_units_compile_on_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.844s
+
+OK
+
+===== runner =====
+test_build_and_all_admission_checks_precede_guest_fixed_point (__main__.Runner.test_build_and_all_admission_checks_precede_guest_fixed_point) ... ok
+test_build_failure_empty_selection_or_absent_log_stops_before_guest (__main__.Runner.test_build_failure_empty_selection_or_absent_log_stops_before_guest) ... ok
+test_exact_success_and_deadline_are_bound_to_selected_work (__main__.Runner.test_exact_success_and_deadline_are_bound_to_selected_work) ... ok
+test_failed_or_empty_output_preflight_stops_before_cargo (__main__.Runner.test_failed_or_empty_output_preflight_stops_before_cargo) ... ok
+test_independent_failures_are_all_collected_before_expensive_work (__main__.Runner.test_independent_failures_are_all_collected_before_expensive_work) ... ok
+test_invalid_deadline_refuses_before_any_command (__main__.Runner.test_invalid_deadline_refuses_before_any_command) ... ok
+test_no_clamping_or_replacement_of_explicit_policies (__main__.Runner.test_no_clamping_or_replacement_of_explicit_policies) ... ok
+test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs (__main__.Runner.test_overlay_refresh_changes_only_timestamps_and_keeps_old_inputs) ... ok
+test_regression_continuation_requires_exact_p107_pass (__main__.Runner.test_regression_continuation_requires_exact_p107_pass) ... ok
+test_regression_continuation_selects_each_boundary_once_before_p107 (__main__.Runner.test_regression_continuation_selects_each_boundary_once_before_p107) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.087s
+
+OK
+
+===== publication =====
+test_all_six_images_fit_selected_budgets_without_payload_expansion (__main__.PublicationFixture.test_all_six_images_fit_selected_budgets_without_payload_expansion) ... ok
+test_corrupt_control_and_status_remain_observable (__main__.PublicationFixture.test_corrupt_control_and_status_remain_observable) ... ok
+test_largest_actual_module_exact_bytes (__main__.PublicationFixture.test_largest_actual_module_exact_bytes) ... ok
+test_nonword_tail_zero_bytes_and_relocation (__main__.PublicationFixture.test_nonword_tail_zero_bytes_and_relocation) ... ok
+test_selected_small_limits_refuse_without_clamping (__main__.PublicationFixture.test_selected_small_limits_refuse_without_clamping) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.452s
+
+OK
+TC145 fixture geometry: unit=stdio payload=275024 code=360 image=275384 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=format payload=328240 code=360 image=328600 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=dirent payload=52624 code=360 image=52984 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=errno payload=5224 code=360 image=5584 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=locale payload=62248 code=360 image=62608 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=probe payload=167952 code=360 image=168312 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=close_control payload=77616 code=360 image=77976 image_limit=2097152 output_limit=1048576
+TC145 fixture geometry: unit=close_stale payload=77952 code=360 image=78312 image_limit=2097152 output_limit=1048576
+
+===== fixtures =====
+TC145: six library/probe modules and two close controls; both AnkaCC paths byte-identical; both native link orders passed for all three programs
+
+===== freshness =====
+TC145: six library/probe modules and two close controls; both AnkaCC paths byte-identical; both native link orders passed for all three programs
+
+===== formal =====
+test_check_is_read_only_and_stale_output_refused (__main__.StdioChecks.test_check_is_read_only_and_stale_output_refused) ... ok
+test_contracts_have_no_axioms_or_assumed_success (__main__.StdioChecks.test_contracts_have_no_axioms_or_assumed_success) ... ok
+test_each_pair_requires_complete_explicit_evidence (__main__.StdioChecks.test_each_pair_requires_complete_explicit_evidence) ... ok
+test_empty_and_duplicate_witnesses_refuse_before_solver (__main__.StdioChecks.test_empty_and_duplicate_witnesses_refuse_before_solver) ... ok
+test_generated_pairs_are_exact_unique_and_nonempty (__main__.StdioChecks.test_generated_pairs_are_exact_unique_and_nonempty) ... ok
+test_invalid_runner_selector_stops_before_tools (__main__.StdioChecks.test_invalid_runner_selector_stops_before_tools) ... ok
+test_malformed_case_manifests_are_rejected (__main__.StdioChecks.test_malformed_case_manifests_are_rejected) ... ok
+test_missing_binary_never_becomes_a_pass (__main__.StdioChecks.test_missing_binary_never_becomes_a_pass) ... ok
+test_selector_is_exact_exclusive_and_default_registration_once (__main__.StdioChecks.test_selector_is_exact_exclusive_and_default_registration_once) ... ok
+test_timeout_is_configurable_and_invalid_values_refuse (__main__.StdioChecks.test_timeout_is_configurable_and_invalid_values_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.614s
+
+OK
+PASS: anka110_stdio_resources.kleis: 25 positive witnesses
+PASS: anka110_stdio_resources_false_witnesses.kleis: 25/25 explicitly disproved
+PASS: anka110_stdio_streams.kleis: 32 positive witnesses
+PASS: anka110_stdio_streams_false_witnesses.kleis: 32/32 explicitly disproved
+PASS: anka110_stdio_transfers.kleis: 41 positive witnesses
+PASS: anka110_stdio_transfers_false_witnesses.kleis: 41/41 explicitly disproved
+PASS: anka110_stdio_buffers.kleis: 33 positive witnesses
+PASS: anka110_stdio_buffers_false_witnesses.kleis: 33/33 explicitly disproved
+PASS: anka110_format_syntax.kleis: 40 positive witnesses
+PASS: anka110_format_syntax_false_witnesses.kleis: 40/40 explicitly disproved
+PASS: anka110_format_arguments.kleis: 37 positive witnesses
+PASS: anka110_format_arguments_false_witnesses.kleis: 37/37 explicitly disproved
+PASS: anka110_format_output.kleis: 47 positive witnesses
+PASS: anka110_format_output_false_witnesses.kleis: 47/47 explicitly disproved
+PASS: anka110_format_unicode.kleis: 17 positive witnesses
+PASS: anka110_format_unicode_false_witnesses.kleis: 17/17 explicitly disproved
+PASS: anka110_format_plans.kleis: 29 positive witnesses
+PASS: anka110_format_plans_false_witnesses.kleis: 29/29 explicitly disproved
+PASS: anka110_stdio_publication.kleis: 27 positive witnesses
+PASS: anka110_stdio_publication_false_witnesses.kleis: 27/27 explicitly disproved
+TC145 protected stdio and checked formatting formal checks passed. Runtime implementation, exact compiler fixed point and nano acceptance remain separate.
+
+===== emitted-code inspection =====
+{
+  "scope": "Static inspection of actual native-emitted code; not protected execution or a general proof.",
+  "original": {
+    "aom_sha256": "924b9c2a6963d05ae46ea15cf638f6305fdfba5880074e4b7169b4bcb0334106",
+    "aom_version": 6,
+    "function": "fclose",
+    "entry": "0x551c",
+    "end": "0x5a90",
+    "file_parameter_local": 0,
+    "retirement_trap": "0x5640",
+    "parameter_loads_after_retirement": [
+      "0x573c",
+      "0x57c0",
+      "0x5844"
+    ]
+  },
+  "corrected": {
+    "aom_sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba",
+    "aom_version": 6,
+    "function": "fclose",
+    "entry": "0x551c",
+    "end": "0x5b20",
+    "file_parameter_local": 0,
+    "retirement_trap": "0x5784",
+    "parameter_loads_after_retirement": []
+  }
+}

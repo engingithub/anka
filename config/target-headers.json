@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "anka_port_revision": 3,
+  "anka_port_revision": 4,
   "name": "anka-th141-target-header-profile",
   "abi": {
     "char_bytes": 1,
@@ -60,11 +60,27 @@
       "value": "1"
     },
     {
+      "name": "HAVE_STDARG_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/stdarg.h",
+      "value": "1"
+    },
+    {
       "name": "HAVE_STDDEF_H",
       "kind": "header",
       "state": "present",
       "style": "presence",
       "provider": "userspace/include/stddef.h",
+      "value": "1"
+    },
+    {
+      "name": "HAVE_STDIO_H",
+      "kind": "header",
+      "state": "present",
+      "style": "presence",
+      "provider": "userspace/include/stdio.h",
       "value": "1"
     },
     {

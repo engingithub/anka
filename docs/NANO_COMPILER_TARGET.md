@@ -1,15 +1,26 @@
 # GNU nano 9.3 as the protected C compiler target
 
-**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
+**Historical TC144 dependency audit, 2026-12-21:**
 [207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
 `main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
 AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
 Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
-unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+unit/probe artifact pairs are byte-identical. At that revision regex stopped at `stdio.h`,
 nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
 sweep resource refusal occurred; usage and reservations are recorded separately.
-Complete dependency builds and nano execution remain open. Next: protected stdio,
-checked formatting and truthful package configuration, with Kleis for new semantics.
+TC145 now supplies stdio and formatting as described above. Truthful package
+configuration and full dependency/nano acceptance remain open.
 
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](UNIONS_LOCALE_RUNTIME.md)
 pass the focused protected cases, exact compiler fixed point, all 22 Stage-3

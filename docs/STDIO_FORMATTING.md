@@ -1,13 +1,22 @@
 # TC145 — protected stdio and checked formatting
 
-Status: **Kleis contracts and paired witnesses; runtime implementation pending.**
-Base: `engingithub/anka` main `796765f53f39982bf286288305ea723692c2d913`.
-Nano 9.3 remains the immediate milestone. This packet does not advertise a
-working `stdio.h`, close the dependency build, or change an ISA/AOM/ABI version.
+**Implementation accepted, 2026-12-22:** [runtime scope, limits and commands](STDIO_FORMATTING_RUNTIME.md)
+records the guest C libraries, existing-file adapters and typed snapshot bridge.
+[Acceptance](STDIO_FORMATTING_ACCEPTANCE.md) covers all 27 focused tests, the exact
+compiler fixed point, both guest compiler paths and fresh file-backed launches.
+The full ordinary suite passed 2,543 tests, zero failed, with 47 ignored.
+The formal packet below remains its own evidence scope. `intmax_t` is now
+reviewed as target `long`; runtime selections are in `config/stdio.conf`.
 
-The refreshed dependency audit reaches `stdio.h` in GNU regex. Supplying only
-declarations would hide the missing behavior. The next implementation should
-provide a real protected stream library and checked formatter using the existing
+Original formal-packet status: **Kleis contracts and paired witnesses.**
+Implementation is now accepted; see the current runtime status above.
+Base: `engingithub/anka` main `796765f53f39982bf286288305ea723692c2d913`.
+Nano 9.3 remains the immediate milestone. The original packet established model
+contracts; the later acceptance above covers the implemented stdio library.
+Complete dependency builds remain open; no ISA/AOM/ABI version changes here.
+
+The pre-implementation dependency audit reached `stdio.h` in GNU regex. Supplying only
+declarations would hide the missing behavior. The runtime implementation now supplies a real protected stream library and checked formatter using the existing
 TC139 adapters, GF130 guest file operations, FS129 snapshot/receipt contracts,
 DR132 path authority, TC142 character conversion and TC144 typed variadics.
 
@@ -152,8 +161,8 @@ outlive their call epoch or pointee leases.
 `SIPolicy` is a parameter of admission and transition functions. Its small
 `si_fixture_policy()` values are **witness inputs only**, not runtime defaults.
 Nondefault and exact-limit cases include large widths, larger stream/argument
-budgets and zero buffer/output budgets. No runtime configuration is installed
-by this formal-only packet.
+budgets and zero buffer/output budgets. The original formal packet installed no runtime configuration; the implementation
+now supplies the complete `config/stdio.conf` profile.
 
 | Policy input | Consumers and charge |
 | --- | --- |

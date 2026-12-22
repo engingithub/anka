@@ -1,0 +1,752 @@
+{
+  "schema": 1,
+  "task": "TC145 ABI-2 workspace growth correction",
+  "inputs": {
+    "archive": "test-output-aanka110-stdio-close-lifetime-fix.txt.zip",
+    "archive_sha256": "106583e50b70abf7ec21912f6878924f1bdf9ca3ba71b4c33398e04df8d2d95e",
+    "log_member": "test-output-aanka110-stdio-close-lifetime-fix.txt",
+    "log_sha256": "f5c72941fe892c5bbb66f50ea11d455cc87ad8313c26ffbe915d4036e06646f7",
+    "baseline": "anka110-stdio-close-lifetime-fix.zip",
+    "baseline_producer_sha256": "0c4e890de3d6d7f06e6c99bded034ba55c4cdcdcf9e14209b894390ddcf4eb9f"
+  },
+  "supplied_laptop": {
+    "rust_build_passed": true,
+    "focused_passed": 22,
+    "focused_failed": 0,
+    "exact_fixed_point": {
+      "passed": true,
+      "aom_bytes": 741584,
+      "image_bytes": 474680
+    },
+    "stage3_fresh_launch_exits": [
+      42,
+      42
+    ],
+    "abi2_failed": {
+      "unit": "stdio",
+      "cursor": 2909,
+      "diagnostic": 8,
+      "phase_seconds": 11.524
+    },
+    "guest_test_passed": false,
+    "guest_test_seconds": 620.06,
+    "full_regression_run": false,
+    "scope": "Supplied close-fix source; not acceptance of the new compiler bytes"
+  },
+  "native_baseline_reproduction": {
+    "counts": [
+      128,
+      256,
+      64,
+      64,
+      32,
+      128,
+      128
+    ],
+    "status": 8,
+    "cursor": 2909,
+    "reply": [
+      1094930994,
+      2,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2909,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "records": 32,
+    "fields": 97
+  },
+  "corrected_sources": [
+    {
+      "unit": "stdio",
+      "source_bytes": 17561,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 1,
+          "cursor": 2909,
+          "reply": [
+            1,
+            36,
+            33,
+            0,
+            2909,
+            0
+          ],
+          "records": 32,
+          "fields": 97
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            128,
+            128
+          ],
+          "workspace_bytes": 65536,
+          "status": 1,
+          "cursor": 6848,
+          "reply": [
+            1,
+            37,
+            129,
+            0,
+            6848,
+            0
+          ],
+          "records": 35,
+          "fields": 126
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            256,
+            128
+          ],
+          "workspace_bytes": 69632,
+          "status": 0,
+          "cursor": 17561,
+          "reply": [
+            0,
+            0,
+            0,
+            275024,
+            17561,
+            0
+          ],
+          "records": 39,
+          "fields": 135
+        }
+      ],
+      "artifact_bytes": 275024,
+      "artifact_sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba"
+    },
+    {
+      "unit": "format",
+      "source_bytes": 22951,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 1,
+          "cursor": 2726,
+          "reply": [
+            1,
+            36,
+            33,
+            0,
+            2726,
+            0
+          ],
+          "records": 32,
+          "fields": 92
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            128,
+            128
+          ],
+          "workspace_bytes": 65536,
+          "status": 1,
+          "cursor": 3577,
+          "reply": [
+            1,
+            37,
+            129,
+            0,
+            3577,
+            0
+          ],
+          "records": 36,
+          "fields": 126
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            256,
+            128
+          ],
+          "workspace_bytes": 69632,
+          "status": 1,
+          "cursor": 17650,
+          "reply": [
+            1,
+            36,
+            65,
+            0,
+            17650,
+            0
+          ],
+          "records": 64,
+          "fields": 236
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            128,
+            256,
+            128
+          ],
+          "workspace_bytes": 73728,
+          "status": 0,
+          "cursor": 22951,
+          "reply": [
+            0,
+            0,
+            0,
+            328240,
+            22951,
+            0
+          ],
+          "records": 68,
+          "fields": 247
+        }
+      ],
+      "artifact_bytes": 328240,
+      "artifact_sha256": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c"
+    },
+    {
+      "unit": "dirent",
+      "source_bytes": 4124,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 0,
+          "cursor": 4124,
+          "reply": [
+            0,
+            0,
+            0,
+            52624,
+            4124,
+            0
+          ],
+          "records": 12,
+          "fields": 29
+        }
+      ],
+      "artifact_bytes": 52624,
+      "artifact_sha256": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39"
+    },
+    {
+      "unit": "errno",
+      "source_bytes": 336,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 0,
+          "cursor": 336,
+          "reply": [
+            0,
+            0,
+            0,
+            5224,
+            336,
+            0
+          ],
+          "records": 1,
+          "fields": 1
+        }
+      ],
+      "artifact_bytes": 5224,
+      "artifact_sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf"
+    },
+    {
+      "unit": "locale",
+      "source_bytes": 3286,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 0,
+          "cursor": 3286,
+          "reply": [
+            0,
+            0,
+            0,
+            62248,
+            3286,
+            0
+          ],
+          "records": 18,
+          "fields": 60
+        }
+      ],
+      "artifact_bytes": 62248,
+      "artifact_sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd"
+    },
+    {
+      "unit": "probe",
+      "source_bytes": 10279,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 1,
+          "cursor": 2621,
+          "reply": [
+            1,
+            36,
+            33,
+            0,
+            2621,
+            0
+          ],
+          "records": 32,
+          "fields": 88
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            128,
+            128
+          ],
+          "workspace_bytes": 65536,
+          "status": 1,
+          "cursor": 3464,
+          "reply": [
+            1,
+            37,
+            131,
+            0,
+            3464,
+            0
+          ],
+          "records": 38,
+          "fields": 127
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            256,
+            128
+          ],
+          "workspace_bytes": 69632,
+          "status": 0,
+          "cursor": 10279,
+          "reply": [
+            0,
+            0,
+            0,
+            167952,
+            10279,
+            0
+          ],
+          "records": 50,
+          "fields": 153
+        }
+      ],
+      "artifact_bytes": 167952,
+      "artifact_sha256": "df146172fdf1b812a440268b52c79eec4e63ccb794fb71a3e00557dc2fc036c5"
+    },
+    {
+      "unit": "close_control",
+      "source_bytes": 6734,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 1,
+          "cursor": 4255,
+          "reply": [
+            1,
+            36,
+            33,
+            0,
+            4255,
+            0
+          ],
+          "records": 32,
+          "fields": 94
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            128,
+            128
+          ],
+          "workspace_bytes": 65536,
+          "status": 0,
+          "cursor": 6734,
+          "reply": [
+            0,
+            0,
+            0,
+            77616,
+            6734,
+            0
+          ],
+          "records": 34,
+          "fields": 100
+        }
+      ],
+      "artifact_bytes": 77616,
+      "artifact_sha256": "bc1ee284f13b0c95d4054aed6deb88b282f8eb708991cc9fd6153c612fb054ff"
+    },
+    {
+      "unit": "close_stale",
+      "source_bytes": 6823,
+      "attempts": [
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            32,
+            128,
+            128
+          ],
+          "workspace_bytes": 61440,
+          "status": 1,
+          "cursor": 4256,
+          "reply": [
+            1,
+            36,
+            33,
+            0,
+            4256,
+            0
+          ],
+          "records": 32,
+          "fields": 94
+        },
+        {
+          "counts": [
+            128,
+            256,
+            64,
+            64,
+            64,
+            128,
+            128
+          ],
+          "workspace_bytes": 65536,
+          "status": 0,
+          "cursor": 6823,
+          "reply": [
+            0,
+            0,
+            0,
+            77952,
+            6823,
+            0
+          ],
+          "records": 34,
+          "fields": 100
+        }
+      ],
+      "artifact_bytes": 77952,
+      "artifact_sha256": "24f7870d25e21137a1aa758a5402a1106ee38fa2f0351fa4993431a9bb02ef4b"
+    }
+  ],
+  "changed_producer_native_build": {
+    "source_bytes": 183524,
+    "aom_bytes": 3633480,
+    "image_bytes": 3353584,
+    "code_bytes": 750248,
+    "frame_count": 240,
+    "source_sha256": "00a3d67308f0b061b072989b6ef4cfa36518d6fcef03e6ec5f8857b0624624bc",
+    "image_sha256": "500fa8f1301e5c3acb112513c28b7e8e8df4a1459a361893022480930b8ae584"
+  },
+  "policy": {
+    "initial_counts": [
+      128,
+      256,
+      64,
+      64,
+      32,
+      128,
+      128
+    ],
+    "workspace_bytes": 1048576,
+    "service_retries": 8,
+    "compile_dispatches": 4000000000,
+    "producer_source_bytes": 262144,
+    "producer_output_bytes": 8388608,
+    "representation_entries": 4096,
+    "resource_defaults_changed": false,
+    "initial_directory_changed": false,
+    "cleanup_retry_and_cumulative_work_protocol_changed": false,
+    "all_config_sha256": {
+      "config/compiler-storage-large.conf": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+      "config/directories.conf": "4a506d365bb1c050fba77fb10cb7ba97fe7fc14c3472c7447fa61b443db7e153",
+      "config/locale.conf": "f585f438ab6598ea93abd4208a771237424445ed2f7e65e30b8e4ff19e5b235b",
+      "config/nano-target.json": "928ad9574c5cd4acc1819a55ad8b2922f793d2bd2b42d7fb89b4b50b33dbb955",
+      "config/ordinary-file-snapshots.conf": "b46730c923c70b82ac69bdc191bb22dfdf7badbef7303288eff6a922f8873fac",
+      "config/nano-adapters.conf": "993f0b23abf5852769f4e24c7ed97016ea64351401329cf35f142b57e16775d7",
+      "config/linker-memory.conf": "63dfd95d6639b8dc45a2370230ec7a5be0ce68fb60f2ad96326b1437d0055b4d",
+      "config/target-headers.conf": "1309977276be73faa2029a8c70db0ced8cda7732a4f2d629bec8201c5296f045",
+      "config/dependency-headers.json": "43d22b90ae4b2de95652d35ed97a091074b2894cf749edf686f5d0efa5f56bbd",
+      "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+      "config/application-run.conf": "739b7ce17d562da0fc7bb008d437a390c371cf6a509c9420ef319452a223441c",
+      "config/target-headers.json": "a1bedb4126c5e45cf82ed2ecfc707f43fb8f5b19af51b7cea7063b9779f30ba0",
+      "config/regex-audit.json": "68d8efd99b0754db4c828c6ee18a3a20f2b76b5ee413f0d7c867a332203cd17e",
+      "config/compiler-memory.conf": "265eedea04660aa431f0371a6a1993d9a30e8442bb4ac5045210855224882228",
+      "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+      "config/regex-probes.json": "d2e60dc30321480c678958b8b918e157b0c55c5f7fce3db307ab99d507c94d62",
+      "config/preprocessing.conf": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304",
+      "config/unions-locale-contract.json": "caf7a6279a8632ddfdc1172c408fcc9aa91e2f7e7601cc61fed1bb70a84c2ec0",
+      "config/stdio.conf": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4",
+      "config/stdio-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c",
+      "config/nano-baseline.json": "dad6e0ba7453f22680ead6f3a82f54b5bc94c30e791fa04f9d325f358ebd479c",
+      "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+      "config/calls-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c",
+      "config/compact-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c",
+      "config/unions-locale-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c",
+      "config/nano-target-probes.json": "d31dc3c6954dfc3107d49bbed481b4f006265cccd7789e13f4d8ce23cff9933c",
+      "config/templates/anka-target.h.in": "3bc9431df2c504c0a795145f6328c9f574a068b31596e721a5fef6c86d145928"
+    }
+  },
+  "native_selection": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-test_anka110_compiler_output_retry",
+        "exit": 0,
+        "passed": true,
+        "tests": 7,
+        "log_sha256": "a4d97d0059d1c78d0e4abcac7f06a7af19359995683fedf090d72962f1136f36"
+      },
+      {
+        "name": "native-test_anka110_compiler_workspace_retry",
+        "exit": 0,
+        "passed": true,
+        "tests": 7,
+        "log_sha256": "51e8b19f8dddcb072b9c1e1550fa9298123e1482b118258f34bbc68731650f3f"
+      },
+      {
+        "name": "native-test_anka110_stdio",
+        "exit": 0,
+        "passed": true,
+        "tests": 10,
+        "log_sha256": "7d90e01985553e7cc203204b10c23ab2b05e0754261c7c71d8a27bc43ed529b5"
+      },
+      {
+        "name": "native-test_anka110_stdio_runtime",
+        "exit": 0,
+        "passed": true,
+        "tests": 26,
+        "log_sha256": "fba069e96e575acb3ecb780aef62cf4f9165da6e9439e62de85f44f1839a6e69"
+      },
+      {
+        "name": "native-test_anka110_stdio_runner",
+        "exit": 0,
+        "passed": true,
+        "tests": 11,
+        "log_sha256": "08707bd8bea41f4c80da6bd01445b0bbc500b300eb8b1ab6d0b7ea97d14001f0"
+      },
+      {
+        "name": "native-test_anka110_bootstrap_source",
+        "exit": 0,
+        "passed": true,
+        "tests": 6,
+        "log_sha256": "a18392aae7b50c34cacbccd992ba3ca64cf5549d3f935987d5463e3a08d5787b"
+      },
+      {
+        "name": "native-test_anka110_compiler_output_bounds",
+        "exit": 0,
+        "passed": true,
+        "tests": 8,
+        "log_sha256": "0b98381c755662207dc3a4d6037cea7aabc7650e3c3de1ec490befcba0640fee"
+      },
+      {
+        "name": "native-test_anka110_calls_runtime",
+        "exit": 0,
+        "passed": true,
+        "tests": 7,
+        "log_sha256": "4f25f4b5824692e56f35911e5ebcf88e5de90408837416390f3cdb9eb3a19568"
+      },
+      {
+        "name": "native-test_anka110_publication_fixture",
+        "exit": 0,
+        "passed": true,
+        "tests": 5,
+        "log_sha256": "ba033b4e776535b1ac8781607463e3a80ddd4d50923c74444940c60eb0b5d651"
+      },
+      {
+        "name": "fixtures",
+        "exit": 0,
+        "passed": true,
+        "tests": null,
+        "log_sha256": "8526f98108088231ad7450d092c257237ed73ef926b2bd1583d5eddbdd6510a9"
+      }
+    ],
+    "tests": 87,
+    "seconds": 26.392
+  },
+  "additional_native_checks": [
+    {
+      "command": "python3 scripts/test_anka110_subscript.py",
+      "exit": 0,
+      "seconds": 3.283,
+      "tests": 15,
+      "log_sha256": "f8e4bf53068dfc50dcc00ffdbcde66b8ea2e33ceadb15fa3f63f78aa019c31b6"
+    },
+    {
+      "command": "python3 scripts/test_anka110_structures_compiler.py",
+      "exit": 0,
+      "seconds": 2.27,
+      "tests": 11,
+      "log_sha256": "6dc50aac34991a362f2414d5b41833f63adcf69fa87473d3bac4a87d0fe6a572"
+    },
+    {
+      "command": "python3 scripts/test_anka110_bootstrap_tables.py",
+      "exit": 0,
+      "seconds": 0.78,
+      "tests": 10,
+      "log_sha256": "0825b74f9842e72dd90bdee58a7c1cf93ab62846730318e7b81ec1504c9eb20e"
+    }
+  ],
+  "python_39_grammar_checked": true,
+  "focused_names_unique_and_present": 27,
+  "fixtures_unchanged_sha256": {
+    "src/anka64/userspace_rebuild/stdio_fixtures/probe.aom": "df146172fdf1b812a440268b52c79eec4e63ccb794fb71a3e00557dc2fc036c5",
+    "src/anka64/userspace_rebuild/stdio_fixtures/dirent.aom": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39",
+    "src/anka64/userspace_rebuild/stdio_fixtures/format.aom": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c",
+    "src/anka64/userspace_rebuild/stdio_fixtures/locale.aom": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd",
+    "src/anka64/userspace_rebuild/stdio_fixtures/mod.rs": "0ef8ec3309c27100df471d32dcb0c82ea91989a1251e581e868bd7f04e20b722",
+    "src/anka64/userspace_rebuild/stdio_fixtures/close_stale.aom": "24f7870d25e21137a1aa758a5402a1106ee38fa2f0351fa4993431a9bb02ef4b",
+    "src/anka64/userspace_rebuild/stdio_fixtures/close_control.aom": "bc1ee284f13b0c95d4054aed6deb88b282f8eb708991cc9fd6153c612fb054ff",
+    "src/anka64/userspace_rebuild/stdio_fixtures/stdio.aom": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba",
+    "src/anka64/userspace_rebuild/stdio_fixtures/errno.aom": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf",
+    "src/anka64/userspace_rebuild/stdio_fixtures/manifest.json": "06493fb1eb6f7989316e30ca40c51f7bea6235a9f05a1b1c9b55eff9acb1fd14"
+  },
+  "changed_source_sha256": {
+    "scripts/anka_stdio_runtime.py": "d64de0cc51bd25e4ffcadc7fe84cece4c9eb9fcc230780ab3f5b17755f3134fe",
+    "scripts/test_anka110_compiler_output_retry.py": "1783abedb626feba1d1fc758cbaf8b47ec8973a16454cdef006b8b49619b7155",
+    "scripts/test_anka110_compiler_workspace_retry.py": "61adc3b34c9233b020bdf24b8913df6be86c4fc1c0159c183df179e8999a51df",
+    "scripts/test_anka110_stdio_runner.py": "f4e2032c664e762811c26f2280d6cbf5fa93a092733e9fd7b12fda8555198285",
+    "scripts/test_anka110_subscript.py": "3873a67ec032a6c8735c96232b85f1eecbb9c8301789cffb936ae7816a3916f7",
+    "userspace/system/compiler/ankacc2_abi2.c": "00a3d67308f0b061b072989b6ef4cfa36518d6fcef03e6ec5f8857b0624624bc"
+  },
+  "unchanged_boundary_sha256": {
+    "userspace/system/compiler/ankacc2_stage3.c": "36e3535e536fb252716cfd4b143a1ff7bc651561ff5c4c12dfeffcd847f61a98",
+    "userspace/system/compiler/ankald.c": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414",
+    "src/anka64/cc2_fixed_point.rs": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11",
+    "src/anka64/userspace_rebuild/stdio_tests.rs": "4c279c16f9007085fc1ab3371177ebe7d4d7f61cee1cbd25613124e3c56ad66d",
+    "src/anka64/compiler_adapter/resources/growth/workspace.rs": "dc77eea75bfb1f89a11fa1c5aafaa6cf941a9036baabbd76a3dbc79e83304b0c",
+    "src/anka64/compiler_adapter/resources/tests.rs": "6b8c7a53affd3d66ee1b887f7aebab2d5e27696f4d780323b2a7f320f6fc01ee",
+    "src/anka64/os/compiler_retry/service.rs": "54d25172434121b383a3f30c82cb79e0b99f778377e1072ba1e08d408cb30680",
+    "src/anka64/compiler_run_config.rs": "11784a65ecfccf74b876328b61812611fea1e0caba5ac99fd6d5f8b1414ed07d",
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/compiler-service-memory.conf": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db",
+    "config/compiler-storage-large.conf": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+    "config/stdio.conf": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4",
+    "config/stdio-acceptance.json": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+  },
+  "rust_compilation_or_tests_run_remotely": false,
+  "new_source_guest_fixed_point_passed": false,
+  "new_source_guest_acceptance_passed": false,
+  "new_source_full_regression_passed": false,
+  "formal_contracts_changed": false,
+  "pending": [
+    "laptop no-run build and 27 focused tests",
+    "exact guest fixed point and both compiler paths with fresh launches",
+    "full ordinary Rust regression suite"
+  ],
+  "continuation": [
+    "bash scripts/check-anka110-stdio-runtime.sh --guest-only",
+    "bash scripts/check-anka110-stdio-runtime.sh --full-regression"
+  ]
+}

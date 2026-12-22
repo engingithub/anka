@@ -111,6 +111,12 @@ impl Store {
     pub(crate) fn profile(&self)->Profile {self.state.profile}
     pub(crate) fn next_request(&self)->Result<u64,Error> {self.live()?;self.state.high.checked_add(1).ok_or(Error::Exhausted)}
     pub(crate) fn head_revision(&self)->Result<u64,Error> {self.live()?;Ok(self.version(self.state.head)?.revision)}
+    /// TC145 queries the authenticated pinned handle, never an ambient descriptor.
+    pub(crate) fn stream_info(&self,h:&Handle,a:Actor,field:u64,e:&mut impl Evidence)->Result<u64,Error> {
+        let o=self.access(h,a,0)?;let v=self.version(o.version)?;
+        self.authorize(a,Action::Seek,o.rights,Some(v),0,o.position,0,e)?;
+        match field {0=>Ok(o.rights),1=>Ok(o.position),2=>Ok(v.length),3=>Ok(v.revision),4=>Ok(self.state.profile.window as u64),_=>Err(Error::InvalidRequest)}
+    }
     pub(crate) fn read_view(&self,h:&Handle,a:Actor,requested:usize)->Result<(usize,u64),Error> {
         let o=self.access(h,a,READ)?;let v=self.version(o.version)?;
         if requested>self.state.profile.window || o.position>v.length {return Err(Error::Capacity)}

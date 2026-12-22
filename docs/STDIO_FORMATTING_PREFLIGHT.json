@@ -1,0 +1,964 @@
+{
+  "close_probe_linked_orders": [
+    {
+      "bytes": 566728,
+      "case": "close_control",
+      "code_bytes": 163648,
+      "entry": 162160,
+      "sha256": "cdc6f00e73f5cc6ef2be2d59ace4edf4e7a5bd52e53ef27fcd376223c7fa9e29"
+    },
+    {
+      "bytes": 566728,
+      "case": "close_control",
+      "code_bytes": 163648,
+      "entry": 4564,
+      "sha256": "36ecbce789806cced9a8c536626e585d964100674bcea12517c3a83a78d96987"
+    },
+    {
+      "bytes": 567024,
+      "case": "close_stale",
+      "code_bytes": 163684,
+      "entry": 162160,
+      "sha256": "f73c78d7ea87e72ce6f888f594c1311c4a414640bd26851e1f3029462e44c0e5"
+    },
+    {
+      "bytes": 567024,
+      "case": "close_stale",
+      "code_bytes": 163684,
+      "entry": 4564,
+      "sha256": "3a5520c6d3ab12a9f40e5c4121cc6cd9a0094cb08225fb08a84b4d8b5f503d5c"
+    }
+  ],
+  "current_correction": "STDIO_FORMATTING_WORKSPACE_FIX.json",
+  "dependency_resource_summary": {
+    "compiler": {
+      "abi2": {
+        "accepted": 35,
+        "attempts": 88,
+        "largest_artifact_bytes": {
+          "source": "userspace/lib/unicode/toupper.c",
+          "value": 58208
+        },
+        "maxima": {
+          "call_validation_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/localcharset.c",
+            "value": 2463
+          },
+          "control_depth_peak": {
+            "source": "lib/wctype.c",
+            "value": 11
+          },
+          "control_work_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+            "value": 4320
+          },
+          "expression_depth_peak": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+            "value": 8
+          },
+          "output_front_final_bytes": {
+            "source": "userspace/lib/unicode/toupper.c",
+            "value": 58208
+          },
+          "source_envelope_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 54771
+          },
+          "stage3_transport_end_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 2225651
+          }
+        },
+        "resource_refusals": 0
+      },
+      "stage3": {
+        "accepted": 35,
+        "attempts": 88,
+        "largest_artifact_bytes": {
+          "source": "userspace/lib/unicode/toupper.c",
+          "value": 58208
+        },
+        "maxima": {
+          "call_validation_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/localcharset.c",
+            "value": 2463
+          },
+          "control_depth_peak": {
+            "source": "lib/wctype.c",
+            "value": 11
+          },
+          "control_work_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+            "value": 4320
+          },
+          "expression_depth_peak": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+            "value": 8
+          },
+          "output_front_final_bytes": {
+            "source": "userspace/lib/unicode/toupper.c",
+            "value": 58208
+          },
+          "source_envelope_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 54771
+          },
+          "stage3_transport_end_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 2225651
+          }
+        },
+        "resource_refusals": 0
+      }
+    },
+    "configuration_or_transport_refusals": 0,
+    "note": "Native diagnostic usage up to each first blocker. Configured backing is reservation, not measured live guest usage; final output/scratch counters are not high-water marks. No guest dispatch, Fabric or owner-quota usage was measured.",
+    "observed_maxima": {
+      "bindings": {
+        "source": "lib/iconv.c",
+        "value": 309
+      },
+      "bundle_bytes": {
+        "source": "lib/iconv.c",
+        "value": 5735996
+      },
+      "bundle_members": {
+        "source": "lib/iconv.c",
+        "value": 299
+      },
+      "preprocessed_bytes": {
+        "source": "gettext-runtime/intl/plural.c",
+        "value": 54763
+      },
+      "preprocessing_location_records": {
+        "source": "userspace/lib/unicode/toupper.c",
+        "value": 16667
+      },
+      "preprocessing_logical_name_bytes": {
+        "source": "gettext-runtime/intl/gnulib-lib/localename.c",
+        "value": 487
+      },
+      "preprocessing_member_count_with_predefines": {
+        "source": "lib/iconv.c",
+        "value": 300
+      },
+      "preprocessing_partial_bytes": {
+        "source": "gettext-runtime/intl/plural.c",
+        "value": 54763
+      },
+      "preprocessing_source_bytes_with_predefines": {
+        "source": "lib/iconv.c",
+        "value": 5736061
+      },
+      "preprocessing_work": {
+        "source": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+        "value": 985143
+      },
+      "preprocessing_workspace_peak": {
+        "source": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+        "value": 7946064
+      }
+    },
+    "preprocessing_resource_refusals": 0
+  },
+  "guest_measurements": {
+    "scope": "final printed charged storage, not peak or cumulative usage",
+    "storage": {
+      "owner_limit": 536870912,
+      "owner_used": 263520256,
+      "retained_limit": 402653184,
+      "retained_used": 263520256,
+      "transient_limit": 268435456,
+      "transient_used": 0,
+      "global_limit": 1073741824,
+      "global_used": 391369952
+    },
+    "guest_seconds": 2016.39,
+    "evidence": "STDIO_FORMATTING_ACCEPTANCE.json"
+  },
+  "guest_measurements_status": "Accepted on laptop: build, 27 focused tests, exact complete fixed point, both guest compilers and two fresh file-backed launches per path. Subsequent full regression reported 2543 passed, 0 failed, 47 ignored.",
+  "linked_orders": [
+    {
+      "bytes": 627488,
+      "code_bytes": 175052,
+      "entry": 163300,
+      "sha256": "76cfacde35c1bdd51e2136da7e02753b181825c7bae7f6a6bcf48e497c8d981b"
+    },
+    {
+      "bytes": 627488,
+      "code_bytes": 175052,
+      "entry": 5704,
+      "sha256": "cd0a89fd6e266700feb4bff63a2cea604216018180996d9b7323742630381a73"
+    }
+  ],
+  "native_compiler_measurements": [
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 275024,
+          "artifact_sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba",
+          "category": "accepted_native_diagnostic",
+          "cursor": 17561,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            275024,
+            17561,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 17576,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1384,
+            "control_depth_peak": 12,
+            "control_work_steps": 9076,
+            "expression_depth_peak": 9,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 275024,
+            "scratch_tail_final_offset": 920304,
+            "source_envelope_bytes": 17569,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2188449
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 275024,
+          "artifact_sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba",
+          "category": "accepted_native_diagnostic",
+          "cursor": 17561,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 17576,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1384,
+            "control_depth_peak": 12,
+            "control_work_steps": 8814,
+            "expression_depth_peak": 9,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 275024,
+            "scratch_tail_final_offset": 927120,
+            "source_envelope_bytes": 17569,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2188449
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 17561,
+      "source_bytes": 14610,
+      "unit": "stdio"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 328240,
+          "artifact_sha256": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c",
+          "category": "accepted_native_diagnostic",
+          "cursor": 22951,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            328240,
+            22951,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 22960,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 3039,
+            "control_depth_peak": 12,
+            "control_work_steps": 9489,
+            "expression_depth_peak": 7,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 328240,
+            "scratch_tail_final_offset": 873416,
+            "source_envelope_bytes": 22959,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2193839
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 328240,
+          "artifact_sha256": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c",
+          "category": "accepted_native_diagnostic",
+          "cursor": 22951,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 22960,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 3039,
+            "control_depth_peak": 12,
+            "control_work_steps": 8883,
+            "expression_depth_peak": 7,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 328240,
+            "scratch_tail_final_offset": 889256,
+            "source_envelope_bytes": 22959,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2193839
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 22951,
+      "source_bytes": 19091,
+      "unit": "format"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 52624,
+          "artifact_sha256": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39",
+          "category": "accepted_native_diagnostic",
+          "cursor": 4124,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            52624,
+            4124,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 4136,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 136,
+            "control_depth_peak": 7,
+            "control_work_steps": 465,
+            "expression_depth_peak": 7,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 52624,
+            "scratch_tail_final_offset": 1027440,
+            "source_envelope_bytes": 4132,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2175012
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 52624,
+          "artifact_sha256": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39",
+          "category": "accepted_native_diagnostic",
+          "cursor": 4124,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 4136,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 136,
+            "control_depth_peak": 7,
+            "control_work_steps": 434,
+            "expression_depth_peak": 7,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 52624,
+            "scratch_tail_final_offset": 1028784,
+            "source_envelope_bytes": 4132,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2175012
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 4124,
+      "source_bytes": 3169,
+      "unit": "dirent"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 5224,
+          "artifact_sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf",
+          "category": "accepted_native_diagnostic",
+          "cursor": 336,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5224,
+            336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 344,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1,
+            "control_depth_peak": 1,
+            "control_work_steps": 6,
+            "expression_depth_peak": 2,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 5224,
+            "scratch_tail_final_offset": 1048272,
+            "source_envelope_bytes": 344,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2171224
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 5224,
+          "artifact_sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf",
+          "category": "accepted_native_diagnostic",
+          "cursor": 336,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 344,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1,
+            "control_depth_peak": 1,
+            "control_work_steps": 6,
+            "expression_depth_peak": 2,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 5224,
+            "scratch_tail_final_offset": 1048272,
+            "source_envelope_bytes": 344,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2171224
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 336,
+      "source_bytes": 336,
+      "unit": "errno"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 62248,
+          "artifact_sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd",
+          "category": "accepted_native_diagnostic",
+          "cursor": 3286,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            62248,
+            3286,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 3296,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 216,
+            "control_depth_peak": 3,
+            "control_work_steps": 595,
+            "expression_depth_peak": 5,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 62248,
+            "scratch_tail_final_offset": 1034496,
+            "source_envelope_bytes": 3294,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2174174
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 62248,
+          "artifact_sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd",
+          "category": "accepted_native_diagnostic",
+          "cursor": 3286,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 3296,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 216,
+            "control_depth_peak": 3,
+            "control_work_steps": 595,
+            "expression_depth_peak": 5,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 62248,
+            "scratch_tail_final_offset": 1034496,
+            "source_envelope_bytes": 3294,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2174174
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 3286,
+      "source_bytes": 1660,
+      "unit": "locale"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 167952,
+          "artifact_sha256": "df146172fdf1b812a440268b52c79eec4e63ccb794fb71a3e00557dc2fc036c5",
+          "category": "accepted_native_diagnostic",
+          "cursor": 10279,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            167952,
+            10279,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 10288,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 2393,
+            "control_depth_peak": 5,
+            "control_work_steps": 5880,
+            "expression_depth_peak": 4,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 167952,
+            "scratch_tail_final_offset": 994688,
+            "source_envelope_bytes": 10287,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2181167
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 167952,
+          "artifact_sha256": "df146172fdf1b812a440268b52c79eec4e63ccb794fb71a3e00557dc2fc036c5",
+          "category": "accepted_native_diagnostic",
+          "cursor": 10279,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 10288,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 2393,
+            "control_depth_peak": 5,
+            "control_work_steps": 5867,
+            "expression_depth_peak": 4,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 167952,
+            "scratch_tail_final_offset": 994904,
+            "source_envelope_bytes": 10287,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2181167
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 10279,
+      "source_bytes": 2753,
+      "unit": "probe"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 77616,
+          "artifact_sha256": "bc1ee284f13b0c95d4054aed6deb88b282f8eb708991cc9fd6153c612fb054ff",
+          "category": "accepted_native_diagnostic",
+          "cursor": 6734,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            77616,
+            6734,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 6744,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1634,
+            "control_depth_peak": 5,
+            "control_work_steps": 4269,
+            "expression_depth_peak": 4,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 77616,
+            "scratch_tail_final_offset": 1019960,
+            "source_envelope_bytes": 6742,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2177622
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 77616,
+          "artifact_sha256": "bc1ee284f13b0c95d4054aed6deb88b282f8eb708991cc9fd6153c612fb054ff",
+          "category": "accepted_native_diagnostic",
+          "cursor": 6734,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 6744,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1634,
+            "control_depth_peak": 5,
+            "control_work_steps": 4267,
+            "expression_depth_peak": 4,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 77616,
+            "scratch_tail_final_offset": 1020008,
+            "source_envelope_bytes": 6742,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2177622
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 6734,
+      "source_bytes": 793,
+      "unit": "close_control"
+    },
+    {
+      "compilers": {
+        "abi2": {
+          "artifact_bytes": 77952,
+          "artifact_sha256": "24f7870d25e21137a1aa758a5402a1106ee38fa2f0351fa4993431a9bb02ef4b",
+          "category": "accepted_native_diagnostic",
+          "cursor": 6823,
+          "diagnostic_error": 0,
+          "emitted": true,
+          "reply": [
+            1094930994,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            77952,
+            6823,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 6832,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1634,
+            "control_depth_peak": 5,
+            "control_work_steps": 4269,
+            "expression_depth_peak": 4,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 77952,
+            "scratch_tail_final_offset": 1019792,
+            "source_envelope_bytes": 6831,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2177711
+          },
+          "status": 0
+        },
+        "stage3": {
+          "artifact_bytes": 77952,
+          "artifact_sha256": "24f7870d25e21137a1aa758a5402a1106ee38fa2f0351fa4993431a9bb02ef4b",
+          "category": "accepted_native_diagnostic",
+          "cursor": 6823,
+          "emitted": true,
+          "resources": {
+            "abi_output_guard_bytes": 64,
+            "abi_source_backing_bytes": 6832,
+            "abi_table_extent_bytes": 712704,
+            "abi_workspace_backing_bytes": 1048576,
+            "abi_workspace_limit_bytes": 2097152,
+            "call_validation_steps": 1634,
+            "control_depth_peak": 5,
+            "control_work_steps": 4267,
+            "expression_depth_peak": 4,
+            "output_capacity_bytes": 1048576,
+            "output_front_final_bytes": 77952,
+            "scratch_tail_final_offset": 1019840,
+            "source_envelope_bytes": 6831,
+            "stage3_memory_bytes": 16777216,
+            "stage3_output_base": 73728,
+            "stage3_source_base": 2170880,
+            "stage3_table_base": 1122304,
+            "stage3_table_extent_bytes": 307200,
+            "stage3_table_reservation_bytes": 1048576,
+            "stage3_transport_end_bytes": 2177711
+          },
+          "status": 0
+        }
+      },
+      "preprocessed_bytes": 6823,
+      "source_bytes": 827,
+      "unit": "close_stale"
+    }
+  ],
+  "representation_bounds": {
+    "canonical_type_record_bytes": 96,
+    "data_word_bytes": 8,
+    "instruction_bytes": 4,
+    "integer_render_scratch_bytes": 64,
+    "policy_text_bytes": 4096,
+    "protected_pointer_bytes": 16,
+    "utf8_scalar_scratch_bytes": 4
+  },
+  "resource_flow": [
+    "selected complete policy",
+    "compiler profile",
+    "prepared producer policy",
+    "loader attempt",
+    "frozen publication",
+    "launch validation",
+    "per-owner registry and guest algorithms"
+  ],
+  "schema": 1,
+  "selected_profiles": {
+    "ANKA_APPLICATION_RUN_CONFIG": {
+      "contents": "# Operator-selected dispatch policy for syscall-heavy guest applications.\n# One syscall ends a scheduler turn; rounds are not instruction counts.\n# This profile preserves the original two-billion dispatch ceiling.\nversion=1\nquantum=50000\nmax_rounds=40000\ndispatch_limit=2000000000\nsocket_dispatch_limit=2000000\n# Optional page-aligned geometry keys (omitted values preserve existing defaults):\n# virtual_limit=2097152\n# supervisor_stack_size=16384\n# child_stack_size=16384\n",
+      "file": "config/application-run.conf",
+      "sha256": "047d0311a37064feab6f5197f519cff050cd72a3a81bd8b71f07e95a43a9798d"
+    },
+    "ANKA_COMPILER_MEMORY_CONFIG": {
+      "contents": "# Host compiler-machine memory; independent of guest output/source policies.\n# Override the complete file with ANKA_COMPILER_MEMORY_CONFIG.\n# application covers application compilation and CC_A/CC_B/CC2 bootstrap.\n# producer covers profile 3 construction of the protected ABI-2 compiler.\n# The child stack is selected separately by structures.conf.\nversion=1\napplication_ram_bytes=16777216\napplication_virtual_bytes=16777216\napplication_placement_base=65536\napplication_placement_bytes=7340032\napplication_supervisor_stack_bytes=16384\nproducer_ram_bytes=67108864\nproducer_virtual_bytes=67108864\nproducer_placement_base=65536\nproducer_placement_bytes=58720256\nproducer_supervisor_stack_bytes=16384\n",
+      "file": "config/compiler-memory.conf",
+      "sha256": "265eedea04660aa431f0371a6a1993d9a30e8442bb4ac5045210855224882228"
+    },
+    "ANKA_COMPILER_RUN_CONFIG": {
+      "contents": "# Host-selected resource policy for bootstrap/linked compiler and linker runs.\n# Dispatch counts are work allowances, not elapsed time or artifact bytes.\n# Each phase spends one finite budget; no retry or silent budget enlargement.\n# ANKA_COMPILER_RUN_CONFIG selects another complete file.\nversion=5\nquantum=100000\n# TC138 protected producer construction exceeds one billion dispatches with\n# forward progress. Select headroom for parsing and final module serialization.\n# This is a finite operator allowance, not measured work or a timeout extension.\ncompile_dispatches=4000000000\nlink_dispatches=4000000000\n# CC_A input ceiling including its 8-byte length envelope. Actual mapped backing\n# is page-rounded from the source length; this ceiling is not preallocated.\nbootstrap_source_bytes=262144\n\n# TC137 ceilings include the 8-byte source envelope. Backing uses actual length.\nproducer_source_bytes=262144\napplication_source_bytes=1048576\nservice_source_bytes=4194304\n\n# Independent output arenas and bootstrap table capacities.\n# TC144 additionally retains call-site contracts and immutable type evidence.\nbootstrap_output_bytes=2097152\nproducer_output_bytes=8388608\napplication_output_bytes=1048576\nlarge_application_output_bytes=2097152\nbootstrap_functions=256\nbootstrap_fixups=4096\n\n# TC138 selected parser/control resources. Counts are per translation unit;\n# nesting is live depth and case-comparison work is cumulative.\ncontrol_depth=256\nexpression_depth=256\ncase_labels=8192\ncontrol_fixups=32768\ncontrol_work=10000000\n\n# Selected bootstrap table storage; counts still obey the table encoding.\nbootstrap_table_bytes=1048576\nbootstrap_aliases=256\nbootstrap_locals=2048\nbootstrap_enums=1024\n\n# Maximum service name-table workspace, independently bound across retries.\nworkspace_bytes=1048576\n\n# Service concurrency, retry/cleanup and retained provenance-object admission.\nservice_jobs=2\nservice_retries=8\nservice_cleanup_rounds=65536\nservice_provenance_objects=256\n\n# TC144: per-call counts/bytes and signature validation work.\ncall_arguments=1024\ncall_packet_bytes=65536\ncall_signature_bytes=1048576\ncall_validation_steps=1000000\n",
+      "file": "config/compiler-run.conf",
+      "sha256": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885"
+    },
+    "ANKA_COMPILER_SERVICE_MEMORY_CONFIG": {
+      "contents": "# TH141 service realm geometry; no authority is granted by these allowances.\nversion=1\nprovenance_bytes=12582912\nheap_bytes=33554432\nreserved_bytes=16777216\n",
+      "file": "config/compiler-service-memory.conf",
+      "sha256": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db"
+    },
+    "ANKA_COMPILER_STORAGE_CONFIG": {
+      "contents": "# Explicit development service profile. Bytes are accounted capacity, not host RSS.\n# This changes no installed selection, permission, physical pool or language limit.\nversion=1\ncompiler_owner_bytes=268435456\ncustodian_owner_bytes=536870912\nretained_bytes=402653184\ntransient_bytes=268435456\nglobal_bytes=1073741824\n",
+      "file": "config/compiler-storage-large.conf",
+      "sha256": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea"
+    },
+    "ANKA_LINKER_MEMORY_CONFIG": {
+      "contents": "# Host-selected linker transport geometry, in bytes. The producer profile is\n# separate from application admission and does not grant larger C programs.\n# ANKA_LINKER_MEMORY_CONFIG selects another complete file. No silent growth.\nversion=1\napplication_ram_bytes=16777216\napplication_virtual_bytes=8388608\napplication_placement_base=65536\napplication_placement_bytes=7340032\napplication_stack_bytes=16384\n# Covers the selected 8 MiB producer AOM, 3*AOM scratch, linker and controls.\n# Scratch is live type-comparison workspace as well as output storage.\nproducer_ram_bytes=67108864\nproducer_virtual_bytes=67108864\nproducer_placement_base=65536\nproducer_placement_bytes=58720256\nproducer_stack_bytes=16384\n",
+      "file": "config/linker-memory.conf",
+      "sha256": "63dfd95d6639b8dc45a2370230ec7a5be0ce68fb60f2ad96326b1437d0055b4d"
+    },
+    "ANKA_LOCALE_CONFIG": {
+      "contents": "# TC142 per-execution-instance locale policy; never host locale/environment lookup.\nversion=1\ninstances=64\nhandles=256\nname_bytes=512\nquery_bytes=4096\ntable_bytes=1048576\nretained_bytes=131072\nstaging_bytes=65536\nwork_steps=1048576\ncleanup_steps=32\ndefault_locale=C\n",
+      "file": "config/locale.conf",
+      "sha256": "f585f438ab6598ea93abd4208a771237424445ed2f7e65e30b8e4ff19e5b235b"
+    },
+    "ANKA_PREPROCESSING_CONFIG": {
+      "contents": "# PP136 policy. All sizes are bytes; counters apply to one translation unit.\n# The selected policy is part of the immutable source-bundle identity.\nsource_bytes=8388608\noutput_bytes=8388608\nworkspace_bytes=33554432\ntoken_bytes=1048576\nmacro_count=4096\nparameter_count=256\ninclude_depth=128\nconditional_depth=256\nexpansion_depth=128\nwork_steps=100000000\nmember_count=1024\nbinding_count=16384\nname_bytes=4096\nstack_bytes=262144\nvirtual_bytes=268435456\nquantum=100000\n# TC137's one-MiB service source is processed across output-capacity retries.\n# Instruction fuel is cumulative across those attempts; see TYPES_INTEGERS_RUNTIME.md.\ndispatch_steps=32000000000\ncall_depth=4096\ntrace_slice=256\n\n# TH141 retained diagnostic names and output-token locations (independent of output bytes).\nlogical_name_bytes=1048576\nlocation_records=262144\n",
+      "file": "config/preprocessing.conf",
+      "sha256": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304"
+    },
+    "ANKA_STDIO_CONFIG": {
+      "contents": "# TC145 selected per-process library policy. Byte counts exclude allocator padding.\nversion=1\nstreams=128\nbuffer=65536\nformat=1048576\noutput=8388608\nargs=1024\nfields=65536\nwork=100000000\nretained=33554432\nlocks=4096\npushback=16\nleases=4096\ntransfer=4096\ninstances=64\n",
+      "file": "config/stdio.conf",
+      "sha256": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4"
+    },
+    "ANKA_STRUCTURES_CONFIG": {
+      "contents": "# TC135 policy. Descriptor array counts, frame immediates and literal metadata\n# impose separate representation ceilings checked before compiler execution.\nversion=1\nobject_bytes=1048576\nframe_bytes=131056\narray_elements=65536\nshape_records=2048\nnesting=64\ntracked_objects=4096\ntracked_bytes=16777216\nscratch_bytes=4194304\ncompiler_stack_bytes=1048576\n# Exclusive call/return depth bound; simultaneous local identities per process.\n# Older version-1 files that omit these keys retain these historical defaults.\ncall_depth=128\napplication_live_locals=4096\ncompiler_live_locals=16384\n",
+      "file": "config/structures.conf",
+      "sha256": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2"
+    },
+    "ANKA_TC145_ACCEPTANCE_CONFIG": {
+      "contents": "{\n  \"version\": 1,\n  \"guest_phase_timeout_secs\": 1200\n}\n",
+      "file": "config/stdio-acceptance.json",
+      "sha256": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    }
+  },
+  "task": "TC145",
+  "upstream_base": "d311576a38933d12feac3b43d2faf12f953e7d4f",
+  "workspace_follow_up": "STDIO_FORMATTING_WORKSPACE_FIX.json retains original native correction evidence; STDIO_FORMATTING_ACCEPTANCE.json records the subsequent laptop guest and full-regression outcomes.",
+  "current_acceptance": "STDIO_FORMATTING_ACCEPTANCE.json"
+}

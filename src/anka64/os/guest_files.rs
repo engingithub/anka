@@ -163,6 +163,13 @@ impl Kernel {
         }
         let Some((p,h))=s.handle.as_ref() else {s.reply=Reply::error(Error::Authority);return};
         if k[1]!=Some(*p) || w[2..4]!=p.words() || self.fabric.scoped_pointers.opaque_owner(*p)!=Some(s.owner) {s.reply=Reply::error(Error::Authority);return}
+        if matches!(w[1],22|23) {
+            if k[2].is_some() || w[4..6]!=[0,0]{s.reply=Reply::error(Error::InvalidRequest);return}
+            if s.unsettled.is_some(){s.reply=Reply{status:7,effect:2,request:s.unsettled.unwrap(),..Reply::empty()};return}
+            let result=if w[1]==22{s.binding.store.stream_info(h,s.actor,w[6],&mut s.binding.evidence)}
+                else{s.binding.store.seek(h,s.actor,w[6],&mut s.binding.evidence).map(|_|0)};
+            match result{Ok(n)=>s.reply.count=n,Err(e)=>s.reply=Reply::error(e)}return
+        }
         if w[1]==3 {
             if k[2].is_some() || w[4..8]!=[0;4] {s.reply=Reply::error(Error::InvalidRequest);return}
             if let Err(e)=s.binding.store.close(h,s.actor) {s.reply=Reply::error(e);return}

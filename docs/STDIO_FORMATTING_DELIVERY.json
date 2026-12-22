@@ -1,0 +1,393 @@
+{
+  "archive": "anka110-stdio-runtime.zip",
+  "content": "relative-path overlay; no deletions, commits or generated target directory",
+  "laptop_commands": [
+    "bash scripts/check-anka110-stdio-runtime.sh --rust",
+    "bash scripts/check-anka110-stdio-runtime.sh --full-regression"
+  ],
+  "notes": [
+    "Run the full regression after --rust succeeds.",
+    "Exact whole AOM and image fixed-point equality remains mandatory.",
+    "Native fixtures are deliberate reproducible test inputs.",
+    "The runtime runner refreshes compilation timestamps; no manual touch is needed.",
+    "Truncation, atomic append, replacement rename, scanf/getline, floating formatting and terminal provisioning remain separate gaps."
+  ],
+  "payload": {
+    "ARCHITECTURE.md": {
+      "bytes": 412109,
+      "sha256": "b712ab8bd95f3616f1785c911775f4ef4bf6ff7e5e63d10f0124442c12f38ed2"
+    },
+    "DESIGN_NOTES.md": {
+      "bytes": 1395390,
+      "sha256": "071c65395be968029be207232ea28ea942e0dde0db9b3bf2dfbcae24c391e2d8"
+    },
+    "README.md": {
+      "bytes": 38641,
+      "sha256": "377b0368d010839f2d382461655f104ca294920bf6f66d0262e50c2ac26face3"
+    },
+    "config/nano-target.json": {
+      "bytes": 4928,
+      "sha256": "928ad9574c5cd4acc1819a55ad8b2922f793d2bd2b42d7fb89b4b50b33dbb955"
+    },
+    "config/stdio-acceptance.json": {
+      "bytes": 55,
+      "sha256": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    },
+    "config/stdio.conf": {
+      "bytes": 267,
+      "sha256": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4"
+    },
+    "config/target-headers.json": {
+      "bytes": 3989,
+      "sha256": "a1bedb4126c5e45cf82ed2ecfc707f43fb8f5b19af51b7cea7063b9779f30ba0"
+    },
+    "config/templates/anka-target.h.in": {
+      "bytes": 418,
+      "sha256": "3bc9431df2c504c0a795145f6328c9f574a068b31596e721a5fef6c86d145928"
+    },
+    "docs/ACCEPTANCE.md": {
+      "bytes": 233837,
+      "sha256": "bd6cab23e74d45a7e756b2fca1334ece7423b2932017087cf8bcbb691738636a"
+    },
+    "docs/Anka64-next-session-compiler-shell-ssh.md": {
+      "bytes": 22652,
+      "sha256": "8b8c83aa9bdb22d0d1ef3cc5a365f0f35076b52429349ca8cb9dc1871ee0d2cb"
+    },
+    "docs/C_COMPILER_CONVERGENCE.md": {
+      "bytes": 41865,
+      "sha256": "99439ed2d7d60dd92822529af27368f84b5698668fef9dc7935a853de61c900e"
+    },
+    "docs/NANO_COMPILER_TARGET.md": {
+      "bytes": 15855,
+      "sha256": "5d09fbed2837036a06b2dffb575b3f01f5891bac96bd4b08474ded30c2018463"
+    },
+    "docs/NANO_GAPS.md": {
+      "bytes": 23203,
+      "sha256": "9771cd23d7644b7d90be48c432d2dfee7a71fdcc0bd48ca1d4c6b80e12544031"
+    },
+    "docs/NANO_MILESTONE_ROADMAP.md": {
+      "bytes": 28897,
+      "sha256": "d77fbe7a88bd7e92a3b0fbe6b7506a0f1947d331d35b0775de538df2e8bde11f"
+    },
+    "docs/REGEX_DEPENDENCIES.md": {
+      "bytes": 17083,
+      "sha256": "29a4d2cd97c6e6519fe22ad842f4cdfe0beb1bffc3db024549eb1f8510b08b0d"
+    },
+    "docs/STDIO_FORMATTING.md": {
+      "bytes": 15671,
+      "sha256": "6972c01e63867575e971e9ba126f4362a17b65f640f222ec110f45dfd99a8495"
+    },
+    "docs/STDIO_FORMATTING_DEPENDENCY_AUDIT.md": {
+      "bytes": 4292,
+      "sha256": "c24d0767c2cf16154823d3e3271cfe036b5bf254e3e753dcb2a564b13777bff3"
+    },
+    "docs/STDIO_FORMATTING_DEPENDENCY_RESULTS.json": {
+      "bytes": 1430606,
+      "sha256": "989050a77f5303b4b05587fc61e805944a3bf1ab736df4baf8ae799ebbba8b89"
+    },
+    "docs/STDIO_FORMATTING_DEPENDENCY_RESULTS.md": {
+      "bytes": 23350,
+      "sha256": "47ac8e2c6aaf7848272d638d9421df84ee612228422ef6edc162bfcdeead140e"
+    },
+    "docs/STDIO_FORMATTING_DEPENDENCY_RUN.log": {
+      "bytes": 378,
+      "sha256": "ac1b2cb03555f0e2b817a73431971aa6e9e0cad3e88519d23362b91d5b1a697b"
+    },
+    "docs/STDIO_FORMATTING_IMPLEMENTATION_KLEIS.log": {
+      "bytes": 2938,
+      "sha256": "294f79fce85eec80476a56f9b93a4085716b8f7ded3b91877c77bac1ca38d51d"
+    },
+    "docs/STDIO_FORMATTING_IMPLEMENTATION_VERIFICATION.json": {
+      "bytes": 206787,
+      "sha256": "b748c4fe30ba3948f6dfca67b6c8fd1a7fbba4d381476655f145d3f186aeee85"
+    },
+    "docs/STDIO_FORMATTING_INTEGRATION.md": {
+      "bytes": 7275,
+      "sha256": "1760369830080ba64ef2ffcea840d4633bf053699b5ce3112ec3b501b1be1240"
+    },
+    "docs/STDIO_FORMATTING_NATIVE.log": {
+      "bytes": 22350,
+      "sha256": "8abdb45aeb685f995a997eeb6502aad21f6f51a7d285d0c474d01aebea53bac8"
+    },
+    "docs/STDIO_FORMATTING_NATIVE_RESULT.json": {
+      "bytes": 211269,
+      "sha256": "81d8ac638b79c1156203de75073430cdb45053cbf615fa843453fdc861c4d425"
+    },
+    "docs/STDIO_FORMATTING_PREFLIGHT.json": {
+      "bytes": 27383,
+      "sha256": "8acf811691dc5561c7063f94d8d9234fa8f745bb14e21d19123bc953db045c0b"
+    },
+    "docs/STDIO_FORMATTING_RUNTIME.md": {
+      "bytes": 11400,
+      "sha256": "b4cb628df667f2ea020cb61d3aa7b971f8c3a20c4d8566c9db3d9c13ef142ae3"
+    },
+    "scripts/anka_nano_target.py": {
+      "bytes": 6329,
+      "sha256": "0e6120ec7b0450067030fe8655b0081e1d7481b71f8a6ac4911813ee2079efc6"
+    },
+    "scripts/anka_stdio_native.py": {
+      "bytes": 6330,
+      "sha256": "264b3e9b08b21ea086fc3c4658db8960fe4c30fc8984cc69a7de814f4872f831"
+    },
+    "scripts/anka_stdio_runtime.py": {
+      "bytes": 9770,
+      "sha256": "376e524a8527bdd8ad18606e72da2f936ccf9f4fbff3a56f738138238d1a97f2"
+    },
+    "scripts/anka_target_headers.py": {
+      "bytes": 11449,
+      "sha256": "19c629a38ef2777359bfee5757904c130b3413b80ec5cc60f78a6b485f348868"
+    },
+    "scripts/check-anka110-stdio-runtime.sh": {
+      "bytes": 197,
+      "sha256": "90bf7c7135c44be86782ad029492847eab191d2f54a814a29fcc2c3de74983cd"
+    },
+    "scripts/generate-anka110-stdio-execution.py": {
+      "bytes": 3089,
+      "sha256": "86fe6d294e656046208ee9bc7ee1dd142371be269dde399fa77f97e5b2afc813"
+    },
+    "scripts/stdio-native-prefix.c": {
+      "bytes": 1523,
+      "sha256": "057e74540c393cca96d13ebe78111fced4e203d7012bacb672ce4e8d0da7918a"
+    },
+    "scripts/stdio-native-suffix.c": {
+      "bytes": 5619,
+      "sha256": "6621ca99c1c3d6e6c570e67c0290c53d4bf93dc0997b16684067da1c50215bea"
+    },
+    "scripts/test_anka110_stdio_runner.py": {
+      "bytes": 11206,
+      "sha256": "4276e77861537ea715d9e75a43f5fd1b9dbd1fd8151fdfd63e4e17a33f9684f7"
+    },
+    "scripts/test_anka110_stdio_runtime.py": {
+      "bytes": 10013,
+      "sha256": "12041a10d39bd935374d28a85abfefd55399d47bb38f3ec569918465195c5915"
+    },
+    "src/anka64/authority_persistence/ordinary_file/directories.rs": {
+      "bytes": 25083,
+      "sha256": "e96bf31baa36f3eacad2b60ea8417a9d83f281415882544af4c3eec8a4d09a32"
+    },
+    "src/anka64/authority_persistence/ordinary_file/snapshots.rs": {
+      "bytes": 20159,
+      "sha256": "ab56c17b9cda15ab887fe80d68b9d5af917c032a02ce652dccf6631173aefbe3"
+    },
+    "src/anka64/authority_persistence/ordinary_file/snapshots/tests.rs": {
+      "bytes": 18023,
+      "sha256": "b72e5e7dd61da1959cb5c5f4bc4eafef16ed310b3b34f80b46e303b9eb95f641"
+    },
+    "src/anka64/compact_tests.rs": {
+      "bytes": 5045,
+      "sha256": "5055c8885c5afd763c246707bca78e887091a67a7e02d713ef9cf3e97cf02946"
+    },
+    "src/anka64/compiler_adapter.rs": {
+      "bytes": 36487,
+      "sha256": "1f28d74dc5fba2d4cd8810a0c0fe30eeaa7af96f39064378d8abfdac3a963eb8"
+    },
+    "src/anka64/compiler_adapter/producer/prepared.rs": {
+      "bytes": 6149,
+      "sha256": "5f813eabaf6fa495304e8d5e8d87a69283aa59b842ec26af4e08f7d1d2f16608"
+    },
+    "src/anka64/compiler_adapter/protected_modules.rs": {
+      "bytes": 53579,
+      "sha256": "e74c97599492328332dd190f1aff23567537bba03e7e059bf28ca42e4c1f87ef"
+    },
+    "src/anka64/compiler_adapter/protected_modules/tests/stdio_execution_tests.rs": {
+      "bytes": 1245,
+      "sha256": "31de07f23d41e550acfd37d08eecfa66c09281e2ed62099c5dec69c0bdadbd29"
+    },
+    "src/anka64/compiler_run_config.rs": {
+      "bytes": 22988,
+      "sha256": "11784a65ecfccf74b876328b61812611fea1e0caba5ac99fd6d5f8b1414ed07d"
+    },
+    "src/anka64/core.rs": {
+      "bytes": 164557,
+      "sha256": "12e68e4333893cfe80152e5990b2b35924f644299c1eb0050a59b26db75727bb"
+    },
+    "src/anka64/core/stdio.rs": {
+      "bytes": 2553,
+      "sha256": "1ba127db1108c24e0cfe30c05f5e2eed8c0b0526ce059b6aed090f1919b19ba3"
+    },
+    "src/anka64/dev_compiler.rs": {
+      "bytes": 68067,
+      "sha256": "18bcc85a424aa9a5397fb11f342ade34e2e93dca61a50e77104146d9e71df853"
+    },
+    "src/anka64/fabric.rs": {
+      "bytes": 135605,
+      "sha256": "7e866271276a87e4b8db34a15b24edb3d05969fc6a382a9fd8ad28775691116d"
+    },
+    "src/anka64/os.rs": {
+      "bytes": 967783,
+      "sha256": "7ef7f25510c7cc320ac209b15121eee9c24eefbb05a2e3e3d1015e4bcf28c446"
+    },
+    "src/anka64/os/application_run.rs": {
+      "bytes": 3912,
+      "sha256": "b8d2d0761c6d9673069ba0dfabc3caf99aeab67446cfe198d5aa5c00eb9083af"
+    },
+    "src/anka64/os/compiler_retry.rs": {
+      "bytes": 13881,
+      "sha256": "73ff13338597490bdc224bef666c41449050f0a53470977d04cc362bbc0f9cc9"
+    },
+    "src/anka64/os/compiler_retry/loader.rs": {
+      "bytes": 9202,
+      "sha256": "effaaa58333c7cdb38dcb3e9f71e3b0443c8254e426f7d2b56627ecf3da0960b"
+    },
+    "src/anka64/os/compiler_retry/producer_publication_tests.rs": {
+      "bytes": 30898,
+      "sha256": "1fe41e4af0ea9b2c28b0112355d1c369e60d22f6be46ea10d5edc95aa17fe63f"
+    },
+    "src/anka64/os/compiler_retry/publication.rs": {
+      "bytes": 25141,
+      "sha256": "6720dc8d72c9a58fb1d476693886e27e6bce9ae3e838aa50a1f471b2fdce6065"
+    },
+    "src/anka64/os/compiler_retry/publication/tests.rs": {
+      "bytes": 23453,
+      "sha256": "920d8d10c286a28b1244f0d65a2182c88258f95292858ebb1e1eedc2174f8909"
+    },
+    "src/anka64/os/compiler_retry/service.rs": {
+      "bytes": 26634,
+      "sha256": "54d25172434121b383a3f30c82cb79e0b99f778377e1072ba1e08d408cb30680"
+    },
+    "src/anka64/os/compiler_retry/service/static_storage_tests.rs": {
+      "bytes": 7135,
+      "sha256": "55943e5f6a75335a10c7fb7074eaa4101fc43357e9b9158b87746290a97098c3"
+    },
+    "src/anka64/os/guest_directories.rs": {
+      "bytes": 21624,
+      "sha256": "21f0a47bbcd2da79f214b89fc610510571b64f7bb13edf288c8a351a0f52f271"
+    },
+    "src/anka64/os/guest_files.rs": {
+      "bytes": 16349,
+      "sha256": "869092e181fb8178ef8712e30f193183934223a6192553c930ed4b66cf29f603"
+    },
+    "src/anka64/os/guest_files/tests.rs": {
+      "bytes": 23204,
+      "sha256": "e18c8e71a4feaaff1dae40245a12712dfe685aae82ba668fbbd7d91d476b6ffa"
+    },
+    "src/anka64/os/heap_application.rs": {
+      "bytes": 19179,
+      "sha256": "1639419dfdf41713eab6ea5ed6cbc9bf95bfe9927077056e79f4e7d761da7229"
+    },
+    "src/anka64/os/locales/tests.rs": {
+      "bytes": 4404,
+      "sha256": "9614ce27627553bbcbb55b94bccd2653d2b07d6aa2854080d3cbb4402a03bd6c"
+    },
+    "src/anka64/os/stdio.rs": {
+      "bytes": 6820,
+      "sha256": "d975f437d6631a104688bf829ced251f9dfedd9a93bb12634ea43b6a50f909d2"
+    },
+    "src/anka64/os/stdio/policy.rs": {
+      "bytes": 2084,
+      "sha256": "4999773e6f1c4f2cdccb125a79faa056d2ef2ca9c7800931d69f1e8847b3eec1"
+    },
+    "src/anka64/os/stdio/tests.rs": {
+      "bytes": 3232,
+      "sha256": "a1e1e17855c62a110ae716893574f0aaddafd5695d78d9f9b82de1a811b121ab"
+    },
+    "src/anka64/userspace_rebuild.rs": {
+      "bytes": 33156,
+      "sha256": "30e43ec13997d3919ddd8552475381755aca93aa9f0b2431ed701177051a4295"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/dirent.aom": {
+      "bytes": 52624,
+      "sha256": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/errno.aom": {
+      "bytes": 5224,
+      "sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/format.aom": {
+      "bytes": 328240,
+      "sha256": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/locale.aom": {
+      "bytes": 62248,
+      "sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/manifest.json": {
+      "bytes": 18065,
+      "sha256": "3aa250acabdc68ed7bfe9de0b5ed7ca12c7bb5e3407878961a334b8906fd66f3"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/mod.rs": {
+      "bytes": 320,
+      "sha256": "7c35f755e120e9dad666237a953b3d6af8dce8ea036185a6c9ba7a4565f7a36a"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/probe.aom": {
+      "bytes": 166992,
+      "sha256": "539dec13b4567b9f075572b72c13ecd109ddcf31a1965d9f198ac450ae26e931"
+    },
+    "src/anka64/userspace_rebuild/stdio_fixtures/stdio.aom": {
+      "bytes": 274688,
+      "sha256": "924b9c2a6963d05ae46ea15cf638f6305fdfba5880074e4b7169b4bcb0334106"
+    },
+    "src/anka64/userspace_rebuild/stdio_tests.rs": {
+      "bytes": 6465,
+      "sha256": "69c0b7ba757e92b2e5a4ca13fe0a43c209e3d7c92e761e8e8fba9c12ae995a92"
+    },
+    "userspace/README.md": {
+      "bytes": 20127,
+      "sha256": "a1853a7a1954c8a3d23ddebe9be0fdcd70d029c33c987035c3ad1fb81569f2d8"
+    },
+    "userspace/bin/README.md": {
+      "bytes": 12677,
+      "sha256": "a1b55e76104c6c33ef3326a84ba6dffb1c5687aca2b16e4c2de8a154c5caada7"
+    },
+    "userspace/bin/stdio_probe.c": {
+      "bytes": 2718,
+      "sha256": "91a3b275a6fad759c47f43203a59de3beb4d91fe1d68b59d9cfcb656ef6b41e5"
+    },
+    "userspace/include/anka/README.md": {
+      "bytes": 8442,
+      "sha256": "cc93b5ea0209e2d3db6b191419d2450b17f4938f5df1f708121a4a3e4053ed0d"
+    },
+    "userspace/include/anka/stdio_internal.h": {
+      "bytes": 481,
+      "sha256": "5000c74a3fa3313469c363e33650e6f9387eb33f4a6514fa42479f76bc909f3b"
+    },
+    "userspace/include/inttypes.h": {
+      "bytes": 193,
+      "sha256": "51a75e83c00e7a791946ab6eee553daf3ff9f971795ffcc3ec18b71aa6902966"
+    },
+    "userspace/include/stdio.h": {
+      "bytes": 2147,
+      "sha256": "41aa4ae1b096dcafcbfb4d1cfcc33b7d66e57f112b07c0cee463611ffdc55191"
+    },
+    "userspace/lib/README.md": {
+      "bytes": 8732,
+      "sha256": "3c9e3e7d24bba18e707326de438068b7258b2988203fe5cb16e28c524c76331c"
+    },
+    "userspace/lib/format.c": {
+      "bytes": 19091,
+      "sha256": "82c460315e80cc979c541cd3115369e5a7fa5169f7eec60ea0584a674e46faa4"
+    },
+    "userspace/lib/stdio.c": {
+      "bytes": 14371,
+      "sha256": "b6e6bd73552f0dd087713f0fa05e5c31f3cd9da8d6f6dc3356f3ff4d26f98a2b"
+    },
+    "userspace/system/compiler/README.md": {
+      "bytes": 49851,
+      "sha256": "7cc8ba1f24978df792d3a9b2a71df170880c981552f6370c309e4452ba5d7c0d"
+    },
+    "userspace/system/compiler/ankacc2_abi2.c": {
+      "bytes": 182870,
+      "sha256": "0c4e890de3d6d7f06e6c99bded034ba55c4cdcdcf9e14209b894390ddcf4eb9f"
+    },
+    "userspace/system/compiler/ankacc2_stage3.c": {
+      "bytes": 118361,
+      "sha256": "36e3535e536fb252716cfd4b143a1ff7bc651561ff5c4c12dfeffcd847f61a98"
+    }
+  },
+  "payload_count_excluding_manifest": 90,
+  "schema": 1,
+  "task": "TC145 protected stdio and checked formatting",
+  "upstream_base": "d311576a38933d12feac3b43d2faf12f953e7d4f",
+  "validation": {
+    "additional_target_audit_checks": 31,
+    "exact_compiler_fixed_point_run": false,
+    "full_regression_run": false,
+    "kleis_explicit_disproofs": 328,
+    "kleis_positive": 328,
+    "native_compiler_pairs_equal": 6,
+    "native_link_orders_passed": 2,
+    "native_tests": 70,
+    "protected_guest_execution_run": false,
+    "rust_build_run": false
+  }
+}

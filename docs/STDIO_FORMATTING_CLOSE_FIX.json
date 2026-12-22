@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "task": "TC145 fclose capability-lifetime correction",
+  "inputs": [
+    {
+      "name": "Archive(20261222-051621).zip",
+      "sha256": "03fa3f83c2fea976bd69243ce058cfcf859c6b541ed0a5a34388583fd747a5fd",
+      "bytes": 25055552
+    },
+    {
+      "name": "test-output-anka110-stdio-trace-handoff-fix.txt.zip",
+      "sha256": "50cc94f3a84b62a781dfddfc9a1559d0652382828eed3389106b8be3b8f4d389",
+      "bytes": 18442
+    }
+  ],
+  "observed_laptop_result": {
+    "rust_build_passed": true,
+    "build_seconds": 18.38,
+    "focused_passed": 20,
+    "focused_failed": 1,
+    "guest_link_seconds": 19.271,
+    "application_trace_handoff": {
+      "retired_records": 34155,
+      "previous_capacity": 262144,
+      "selected_capacity": 16384
+    },
+    "fault": {
+      "pc": "0x5740",
+      "function": "fclose",
+      "cause": "missing pointer kind after public FILE retirement",
+      "actual": "ProtectionFault",
+      "expected": "Exited(42)"
+    },
+    "exact_guest_fixed_point": "skipped after focused failure"
+  },
+  "correction": "Snapshot standard-binding decisions before public retirement; preserve bindings on refusal; use scalar flags after retirement. Separate stale-token misuse from successful-use probe.",
+  "protection_checks_weakened": false,
+  "resource_profiles_changed": false,
+  "compiler_fixed_point_comparator_changed": false,
+  "actual_formats": {
+    "aom": 6,
+    "protected_metadata": 7
+  },
+  "local_checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/test_anka110_stdio_runtime.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 5.035,
+      "name": "algorithms"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/test_anka110_stdio_runner.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.192,
+      "name": "runner"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/test_anka110_publication_fixture.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 3.545,
+      "name": "publication"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-anka110-stdio-execution.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 4.907,
+      "name": "fixtures"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/generate-anka110-stdio-execution.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 4.858,
+      "name": "freshness"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/check-anka110-stdio.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 37.963,
+      "name": "formal"
+    }
+  ],
+  "native_algorithm_tests": 26,
+  "publication_fixture_tests": 5,
+  "runner_tests": 10,
+  "formal": {
+    "gate_tests": 10,
+    "positive": 328,
+    "hostile_explicitly_disproved": 328,
+    "contracts_changed": false,
+    "binary_sha256": "f3080a3660050573f6379b9814b6fb0140c0cc60953b195b379e2d61611ced53",
+    "scope": "Existing contracts rerun; not a Rust refinement proof."
+  },
+  "emission_diagnostic": {
+    "scope": "Static inspection of actual native-emitted code; not protected execution or a general proof.",
+    "original": {
+      "aom_sha256": "924b9c2a6963d05ae46ea15cf638f6305fdfba5880074e4b7169b4bcb0334106",
+      "aom_version": 6,
+      "function": "fclose",
+      "entry": "0x551c",
+      "end": "0x5a90",
+      "file_parameter_local": 0,
+      "retirement_trap": "0x5640",
+      "parameter_loads_after_retirement": [
+        "0x573c",
+        "0x57c0",
+        "0x5844"
+      ]
+    },
+    "corrected": {
+      "aom_sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba",
+      "aom_version": 6,
+      "function": "fclose",
+      "entry": "0x551c",
+      "end": "0x5b20",
+      "file_parameter_local": 0,
+      "retirement_trap": "0x5784",
+      "parameter_loads_after_retirement": []
+    }
+  },
+  "native_artifact_pairs": 8,
+  "native_link_orders": 6,
+  "rust_compilation_or_tests_run_remotely": false,
+  "pending_acceptance": [
+    "Rust no-run build",
+    "22 focused Rust tests including paired close control/stale-token case",
+    "exact compiler fixed point and both guest library build paths",
+    "full ordinary Rust regression"
+  ],
+  "continuation": "bash scripts/check-anka110-stdio-runtime.sh --guest-only",
+  "focused_tests": [
+    "anka64::compiler_adapter::tests::tc145_publication_fixture_geometry_covers_every_stdio_module",
+    "anka64::compiler_adapter::tests::tc145_publication_fixture_preserves_return_authority_and_adapter_geometry",
+    "anka64::compiler_adapter::tests::tc144_publication_fixture_crosses_immediate_boundary_without_truncation",
+    "anka64::dev_runner::tests::tc145_resource_envelope_failure_reclaims_transient_placement",
+    "anka64::dev_runner::run_config::tests::tc145_application_trace_policy_is_configurable_and_checked",
+    "anka64::fabric::application_trace_tests::tc145_application_trace_retires_completed_history_and_preserves_ids",
+    "anka64::fabric::application_trace_tests::tc145_application_trace_refusal_preserves_live_work_faults_and_profile",
+    "anka64::fabric::application_trace_tests::tc145_application_trace_selected_capacity_and_invalid_policy_fail_closed",
+    "anka64::os::application_run::tests::tc145_application_trace_policy_reaches_each_dispatch",
+    "anka64::os::compiler_retry::publication::consumer::published::execution::tests::tc145_application_trace_selected_storage_is_charged_before_launch",
+    "anka64::os::stdio::tests::tc145_stdio_policy_strict_and_every_limit_bound",
+    "anka64::os::stdio::tests::tc145_stdio_leases_refuse_foreign_stale_and_over_budget_without_mutation",
+    "anka64::os::stdio::tests::tc145_stdio_count_and_cleanup_keep_pending_leases_charged",
+    "anka64::os::guest_files::tests::tc145_stdio_public_close_private_retirement_and_owner_custody",
+    "anka64::os::guest_files::tests::tc145_file_queries_and_seek_reuse_authenticated_snapshot_operations",
+    "anka64::authority_persistence::ordinary_file::snapshots::tests::tc145_stream_query_and_seek_authenticate_snapshot_and_preserve_failed_position",
+    "anka64::compiler_adapter::producer::prepared::tests::tc140_producer_reuse_policy_checks_effective_values",
+    "anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight",
+    "anka64::compiler_adapter::protected_modules::tests::stdio_execution_tests::tc145_close_control_passes_and_retired_stream_reuse_faults",
+    "anka64::compiler_adapter::protected_modules::tests::stdio_execution_tests::tc145_native_modules_link_and_execute_with_fresh_protected_file_grants",
+    "anka64::compiler_adapter::resources::tests::tc138_request_and_publication_plan_bind_the_same_current_profile",
+    "anka64::compiler_adapter::tests::real_bridge_checks_source_controls_completion_and_return_status"
+  ],
+  "changed_files": [
+    {
+      "path": "docs/STDIO_FORMATTING_CLOSE_CHECKS.log",
+      "sha256": "2d0563ce3df873a0bd8ecc0af197ff4bc8cb7ec0e659c3ea4ee9f59f4a13365b",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/STDIO_FORMATTING_CLOSE_FAILURE.log",
+      "sha256": "eb4d939f264480bba96083048d0f92c3b4f049dc85ab263fc01eb173371529fe",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/STDIO_FORMATTING_CLOSE_FIX.md",
+      "sha256": "3df3b3cc3374b0ec485477ff42b3898c18134daf2e3a4f803f406c5c7c18b834",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/STDIO_FORMATTING_IMPLEMENTATION_VERIFICATION.json",
+      "sha256": "b6e62e439866d924da614a09ad831e731dd109ab38f0e9c94e6b63717e48e3de",
+      "previous_sha256": "b748c4fe30ba3948f6dfca67b6c8fd1a7fbba4d381476655f145d3f186aeee85"
+    },
+    {
+      "path": "docs/STDIO_FORMATTING_PREFLIGHT.json",
+      "sha256": "544c633389c11a845069b992cabef59a8bb8b721fadc8c523edda504abc9420d",
+      "previous_sha256": "8acf811691dc5561c7063f94d8d9234fa8f745bb14e21d19123bc953db045c0b"
+    },
+    {
+      "path": "docs/STDIO_FORMATTING_RUNTIME.md",
+      "sha256": "78b4bf90dc5bb00e059865ed26b9313534ea1617754871c06671e1d56ded1557",
+      "previous_sha256": "34f3cb6687d336ab8292db203f0c52f76f4f225441d158ec74aa51f201157f20"
+    },
+    {
+      "path": "docs/STDIO_FORMATTING_TRACE_HANDOFF_FIX.md",
+      "sha256": "c1dd372d5150dbab27473a263dc87bafc162f788447e4780ee6e608b9ccaf2bc",
+      "previous_sha256": "89dbd5491ff3bf0c95f1948ec4648b8bfd62822f3f3d89c304ac7f1619d5f838"
+    },
+    {
+      "path": "scripts/anka_stdio_native.py",
+      "sha256": "f96f1459c98e3b80abbd1ecfe1b9d38cc0b03b90814e65a757e8b333ba996442",
+      "previous_sha256": "264b3e9b08b21ea086fc3c4658db8960fe4c30fc8984cc69a7de814f4872f831"
+    },
+    {
+      "path": "scripts/anka_stdio_runtime.py",
+      "sha256": "312f7de0ce54a94cdc7707c40b11448b2a4ca222fbaba39309a8951e90aaff04",
+      "previous_sha256": "c227043befbc11413de3e4306cafece8360a32fa83eafc09922b79feff279bc3"
+    },
+    {
+      "path": "scripts/generate-anka110-stdio-execution.py",
+      "sha256": "fb44734679177d2c8a12b768ce16d74ac79ea146501186d003fd560af368acd3",
+      "previous_sha256": "86fe6d294e656046208ee9bc7ee1dd142371be269dde399fa77f97e5b2afc813"
+    },
+    {
+      "path": "scripts/stdio-native-prefix.c",
+      "sha256": "36bdc9195218c8f3425feead7fea8c90d85ceb8a2f31b7039f79ad123fc80fdd",
+      "previous_sha256": "057e74540c393cca96d13ebe78111fced4e203d7012bacb672ce4e8d0da7918a"
+    },
+    {
+      "path": "scripts/stdio-native-suffix.c",
+      "sha256": "2caee5bf573cdea563479f70c1619fe05e17df2e3092ee3a7695825e9a82986c",
+      "previous_sha256": "6621ca99c1c3d6e6c570e67c0290c53d4bf93dc0997b16684067da1c50215bea"
+    },
+    {
+      "path": "scripts/test_anka110_stdio_runtime.py",
+      "sha256": "e348fc0a914cb887ff55137dfb83575b52898eee43153afc07a237ede9327c15",
+      "previous_sha256": "12041a10d39bd935374d28a85abfefd55399d47bb38f3ec569918465195c5915"
+    },
+    {
+      "path": "src/anka64/compiler_adapter/protected_modules/tests/stdio_execution_tests.rs",
+      "sha256": "8d8b16d67ff6ec06f233b09acd52b7f6dc42d21bf4200c3320f94a888cb004d8",
+      "previous_sha256": "31de07f23d41e550acfd37d08eecfa66c09281e2ed62099c5dec69c0bdadbd29"
+    },
+    {
+      "path": "src/anka64/compiler_adapter.rs",
+      "sha256": "b8837935ea7339553184d2d0f011869d9e88af1118c0ab365e4e0c757f0e3c4f",
+      "previous_sha256": "0ca1e104ecfc0cc5068d1a8655204ba566de2d0f4360b9561cbc3ba9f8dee100"
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_fixtures/close_control.aom",
+      "sha256": "bc1ee284f13b0c95d4054aed6deb88b282f8eb708991cc9fd6153c612fb054ff",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_fixtures/close_stale.aom",
+      "sha256": "24f7870d25e21137a1aa758a5402a1106ee38fa2f0351fa4993431a9bb02ef4b",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_fixtures/manifest.json",
+      "sha256": "06493fb1eb6f7989316e30ca40c51f7bea6235a9f05a1b1c9b55eff9acb1fd14",
+      "previous_sha256": "3aa250acabdc68ed7bfe9de0b5ed7ca12c7bb5e3407878961a334b8906fd66f3"
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_fixtures/mod.rs",
+      "sha256": "0ef8ec3309c27100df471d32dcb0c82ea91989a1251e581e868bd7f04e20b722",
+      "previous_sha256": "7c35f755e120e9dad666237a953b3d6af8dce8ea036185a6c9ba7a4565f7a36a"
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_fixtures/probe.aom",
+      "sha256": "df146172fdf1b812a440268b52c79eec4e63ccb794fb71a3e00557dc2fc036c5",
+      "previous_sha256": "539dec13b4567b9f075572b72c13ecd109ddcf31a1965d9f198ac450ae26e931"
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_fixtures/stdio.aom",
+      "sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba",
+      "previous_sha256": "924b9c2a6963d05ae46ea15cf638f6305fdfba5880074e4b7169b4bcb0334106"
+    },
+    {
+      "path": "src/anka64/userspace_rebuild/stdio_tests.rs",
+      "sha256": "4c279c16f9007085fc1ab3371177ebe7d4d7f61cee1cbd25613124e3c56ad66d",
+      "previous_sha256": "69c0b7ba757e92b2e5a4ca13fe0a43c209e3d7c92e761e8e8fba9c12ae995a92"
+    },
+    {
+      "path": "userspace/bin/stdio_close_probe.c",
+      "sha256": "ab52f81758509b0589eb4e1901779fda10d33ed6519c1b8ac1555b79d0b643df",
+      "previous_sha256": null
+    },
+    {
+      "path": "userspace/bin/stdio_probe.c",
+      "sha256": "a6665674f70547e1c685c5ecb5712716d6d87fbf4864b1ab22d30810952604c7",
+      "previous_sha256": "91a3b275a6fad759c47f43203a59de3beb4d91fe1d68b59d9cfcb656ef6b41e5"
+    },
+    {
+      "path": "userspace/lib/stdio.c",
+      "sha256": "65ff1a8661635179425287e399a8049c931d52a6cd8d1b28e7ad2754d24a9b6a",
+      "previous_sha256": "b6e6bd73552f0dd087713f0fa05e5c31f3cd9da8d6f6dc3356f3ff4d26f98a2b"
+    }
+  ],
+  "unchanged_compiler_protection_and_policy_files": [
+    {
+      "path": "userspace/system/compiler/ankacc2_stage3.c",
+      "sha256": "36e3535e536fb252716cfd4b143a1ff7bc651561ff5c4c12dfeffcd847f61a98"
+    },
+    {
+      "path": "userspace/system/compiler/ankacc2_abi2.c",
+      "sha256": "0c4e890de3d6d7f06e6c99bded034ba55c4cdcdcf9e14209b894390ddcf4eb9f"
+    },
+    {
+      "path": "userspace/system/compiler/ankald.c",
+      "sha256": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414"
+    },
+    {
+      "path": "userspace/system/compiler/ankapp.c",
+      "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7"
+    },
+    {
+      "path": "src/anka64/cc2_fixed_point.rs",
+      "sha256": "a8d86a728734a6519172cb8e81e4e02f45e0c5fffc2014950cc2e28a07612c11"
+    },
+    {
+      "path": "src/anka64/core.rs",
+      "sha256": "12e68e4333893cfe80152e5990b2b35924f644299c1eb0050a59b26db75727bb"
+    },
+    {
+      "path": "src/anka64/core/heap.rs",
+      "sha256": "60808ad9735583eaa5d857ec0f31bb10a6e553d0283976f727bf7105a65d19a4"
+    },
+    {
+      "path": "src/anka64/os/stdio.rs",
+      "sha256": "d975f437d6631a104688bf829ced251f9dfedd9a93bb12634ea43b6a50f909d2"
+    },
+    {
+      "path": "src/anka64/scoped_pointers/opaque.rs",
+      "sha256": "2a9c2c31992aaa7f8a5ad3825d74f51efba2fae7dbf05db88265464ab8a936bc"
+    },
+    {
+      "path": "src/anka64/aom.rs",
+      "sha256": "ad19c6780fc79585a387a296e5b8e0f72de76ca8c872da38d6e71812a122c4aa"
+    },
+    {
+      "path": "src/anka64/isa.rs",
+      "sha256": "ebccf7b4b54b2ca47e5d627e2ad1976a0570d60fea957cc072cdc658d38a9ef3"
+    },
+    {
+      "path": "src/anka64/desc.rs",
+      "sha256": "e0c1b399b329f8718ec93f71caa5a9c32e482256533fe130703e1fa251deb375"
+    },
+    {
+      "path": "src/anka64/pointer_frames.rs",
+      "sha256": "5dc95904e9e0d474d33b5580d40a6b089f62656a8e9e6e18c2964dc9eedcd524"
+    },
+    {
+      "path": "config/application-run.conf",
+      "sha256": "739b7ce17d562da0fc7bb008d437a390c371cf6a509c9420ef319452a223441c"
+    },
+    {
+      "path": "config/calls-acceptance.json",
+      "sha256": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    },
+    {
+      "path": "config/compact-acceptance.json",
+      "sha256": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    },
+    {
+      "path": "config/compiler-memory.conf",
+      "sha256": "265eedea04660aa431f0371a6a1993d9a30e8442bb4ac5045210855224882228"
+    },
+    {
+      "path": "config/compiler-run.conf",
+      "sha256": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885"
+    },
+    {
+      "path": "config/compiler-service-memory.conf",
+      "sha256": "ca2f5f81f2479103da6147380c89d664cc840eeb422708e71579020b0d3aa4db"
+    },
+    {
+      "path": "config/compiler-storage-large.conf",
+      "sha256": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea"
+    },
+    {
+      "path": "config/dependency-headers.json",
+      "sha256": "43d22b90ae4b2de95652d35ed97a091074b2894cf749edf686f5d0efa5f56bbd"
+    },
+    {
+      "path": "config/directories.conf",
+      "sha256": "4a506d365bb1c050fba77fb10cb7ba97fe7fc14c3472c7447fa61b443db7e153"
+    },
+    {
+      "path": "config/linker-memory.conf",
+      "sha256": "63dfd95d6639b8dc45a2370230ec7a5be0ce68fb60f2ad96326b1437d0055b4d"
+    },
+    {
+      "path": "config/locale.conf",
+      "sha256": "f585f438ab6598ea93abd4208a771237424445ed2f7e65e30b8e4ff19e5b235b"
+    },
+    {
+      "path": "config/nano-adapters.conf",
+      "sha256": "993f0b23abf5852769f4e24c7ed97016ea64351401329cf35f142b57e16775d7"
+    },
+    {
+      "path": "config/nano-baseline.json",
+      "sha256": "dad6e0ba7453f22680ead6f3a82f54b5bc94c30e791fa04f9d325f358ebd479c"
+    },
+    {
+      "path": "config/nano-target-probes.json",
+      "sha256": "d31dc3c6954dfc3107d49bbed481b4f006265cccd7789e13f4d8ce23cff9933c"
+    },
+    {
+      "path": "config/nano-target.json",
+      "sha256": "928ad9574c5cd4acc1819a55ad8b2922f793d2bd2b42d7fb89b4b50b33dbb955"
+    },
+    {
+      "path": "config/ordinary-file-snapshots.conf",
+      "sha256": "b46730c923c70b82ac69bdc191bb22dfdf7badbef7303288eff6a922f8873fac"
+    },
+    {
+      "path": "config/preprocessing.conf",
+      "sha256": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304"
+    },
+    {
+      "path": "config/regex-audit.json",
+      "sha256": "68d8efd99b0754db4c828c6ee18a3a20f2b76b5ee413f0d7c867a332203cd17e"
+    },
+    {
+      "path": "config/regex-probes.json",
+      "sha256": "d2e60dc30321480c678958b8b918e157b0c55c5f7fce3db307ab99d507c94d62"
+    },
+    {
+      "path": "config/stdio-acceptance.json",
+      "sha256": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    },
+    {
+      "path": "config/stdio.conf",
+      "sha256": "4000759641fcb0f11d286e4aa087f4963b97645b49eae3ab32af3a9ad51a14b4"
+    },
+    {
+      "path": "config/structures.conf",
+      "sha256": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2"
+    },
+    {
+      "path": "config/target-headers.conf",
+      "sha256": "1309977276be73faa2029a8c70db0ced8cda7732a4f2d629bec8201c5296f045"
+    },
+    {
+      "path": "config/target-headers.json",
+      "sha256": "a1bedb4126c5e45cf82ed2ecfc707f43fb8f5b19af51b7cea7063b9779f30ba0"
+    },
+    {
+      "path": "config/templates/anka-target.h.in",
+      "sha256": "3bc9431df2c504c0a795145f6328c9f574a068b31596e721a5fef6c86d145928"
+    },
+    {
+      "path": "config/unions-locale-acceptance.json",
+      "sha256": "6ee156bec47759c1ab638e0b41eb9031ff8efec522a953f3b49005996a8abc3c"
+    },
+    {
+      "path": "config/unions-locale-contract.json",
+      "sha256": "caf7a6279a8632ddfdc1172c408fcc9aa91e2f7e7601cc61fed1bb70a84c2ec0"
+    }
+  ]
+}

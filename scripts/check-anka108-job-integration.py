@@ -20,7 +20,7 @@ CHECKS = {
     'src/anka64/os/compiler_retry/service/tests.rs': ('fn c5_service_real_concurrent_rebuild()',),
     'src/anka64/os/application_run.rs': ('fn prepare_application_run(', 'fn application_run_step_ok(', 'fn application_run_syscall_allowed('),
     'src/anka64/os/application_run/tests.rs': ('fn c2_run_',),
-    'src/anka64/dev_runner.rs': ('fn run_accounted_c_application(', 'kernel.prepare_application_run()', 'kernel.run(1,1);'),
+    'src/anka64/dev_runner.rs': ('fn run_accounted_c_application(', 'kernel.prepare_application_run(config.trace_records)', 'kernel.run(1,1);'),
     'src/anka64/os/compiler_retry/publication/consumer/published/execution.rs': ('fn machine_charge(', 'REPORT_CHARGE', "impl Drop for LinkedCompilerRunReport<'_>", 'run_accounted_c_application('),
     'theories/anka108_application_run.kleis': ('define ar108_output(',),
     'theories/anka108_application_run_false_witnesses.kleis': ('example ',),

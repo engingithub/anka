@@ -1,15 +1,26 @@
 # Nano 9.3: concrete Anka gaps
 
-**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
+and checked formatting](STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
+unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
+launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
+47 ignored in 2,839.62s**. The [acceptance record](STDIO_FORMATTING_ACCEPTANCE.md)
+distinguishes the supplied guest log from the reported full-suite summary.
+The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
+resource policies. Nano remains the priority: the pinned audit reaches
+`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+dependency builds and interactive nano acceptance remain open.
+
+**Historical TC144 dependency audit, 2026-12-21:**
 [207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
 `main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
 AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
 Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
-unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+unit/probe artifact pairs are byte-identical. At that revision regex stopped at `stdio.h`,
 nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
 sweep resource refusal occurred; usage and reservations are recorded separately.
-Complete dependency builds and nano execution remain open. Next: protected stdio,
-checked formatting and truthful package configuration, with Kleis for new semantics.
+TC145 now supplies stdio and formatting as described above. Truthful package
+configuration and full dependency/nano acceptance remain open.
 
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
 extended fixed arguments and typed variadics pass the exact compiler fixed point,
@@ -131,18 +142,18 @@ are Stage-3 / ABI-2. A refusal alone does not establish a protection conflict.
 
 | Gap | Concrete evidence | Required work / acceptance | Kleis |
 |---|---|---|---|
-| G01 — Target headers and configuration | The post-TC144 audit reaches `stdio.h` in regex, `signal.h` in all 16 nano units, and unresolved generated `iconv.h` (`USE_MBSTATE_T`) in libiconv. TC142 already supplies character/locale/multibyte interfaces. | Implement the actual missing interfaces; resolve generated configuration against accepted target providers. Preserve unknown facts until justified. | Existing TH141/TC142 contracts are accepted; new stdio/signal behavior needs its own contracts. [Current audit](NANO_DEPENDENCY_AUDIT.md). |
+| G01 — Target headers and configuration | The TC145 native audit reaches `stdckdint.h` in regex, `signal.h` in all 16 nano units, and unresolved generated `iconv.h` (`USE_MBSTATE_T`) in libiconv. TC142 already supplies character/locale/multibyte interfaces. | Implement the actual missing interfaces; resolve generated configuration against accepted target providers. Preserve unknown facts until justified. | TH141/TC142 contracts are accepted; TC145 stdio contracts and runtime acceptance pass. Signal/event behavior needs contracts. [Current audit](STDIO_FORMATTING_DEPENDENCY_AUDIT.md). |
 | G02 — Types, qualifiers and declaration forms | `definitions.h:280` uses `typedef enum {...} name`; `:472` uses inline `typedef struct`. The TC137 paired probes now accept these forms, qualifiers, integer types and multiple declarators. TC139 now compiles/links the nested-array and anonymous public-record cases natively. | Preserve accepted widths, ranks, promotions, conversions, qualifiers and enum constant expressions. Complete the remaining declarators and real target typedefs. No textual erasure of `const`/`volatile` or signed-int stand-in for `size_t`. | TC137 implemented and accepted; TC139 array/declarator and public-record compatibility lowering has native, focused Rust and dedicated guest acceptance. The final P107 continuation closes the reported regression. |
 | G03 — Remaining expressions and control flow | TC138 control flow and update expressions are accepted. Current reduced dependency probes still refuse cleanup `goto`, compound literals and wide character literals. | Use active dependency sources to order the remaining forms; preserve evaluation order, lifetime, checked arithmetic and control-transfer rules. | TC138 is accepted; extend contracts for new semantics. [Current paired ledger](NANO_DEPENDENCY_AUDIT_RESULTS.md). |
 | G04 — Integer literal correctness | Additional grammar controls: TC137 now evaluates `0644` as 420, rejects invalid `09`, and accepts `42U`. Hex `0x2a` works. These controls are **not claimed as direct octal/suffix uses in the 16 editor units**. | Preserve accepted token bases, invalid digits, suffix/type selection and boundary values. PP136's `#if` evaluator is separate from the C lexer. | TC137 formal, native and dedicated guest acceptance passed; reported regressions closed. |
 | G05 — Same-object pointer operations | `chars.c:613,624` subtracts pointers; `:492` orders pointers while scanning backward. Minimal subtraction/ordering probes reject 9/9. | Define difference and ordering for compatible views of the same live object, bounds/one-past cases and representable differences; refuse unauthorized/unrelated/stale pointers. No conversion to fabricated integer addresses. | Yes; extend existing pointer/view/lifetime contracts. |
 | G06 — Global/static objects and linkage | `global.c:33` onward and `prototypes.h` externs; `nano.c:352` static local, `rcfile.c:41` static table. The historical TC137 audit rejected global, extern, static-local and static-function probes; the TC140 native audit now accepts these four probes in both paths. | Per-instance initialized storage, cross-module identity, internal/external linkage, zero/null and typed pointer initialization, lifetime, isolation and failure-atomic publication. | [TC140](STATIC_STORAGE.md): eight pairs, 301 positive/301 hostile checks passed, reusing TC137 and TC135/TC139 foundations. Native diagnostics, exact fixed point and ABI-2 service acceptance pass. All six ordinary-suite failures pass the eight focused checks; Stage-3 also passes in 288.34 seconds, completing the [recorded TC140 acceptance](STATIC_STORAGE_ACCEPTANCE.md). |
-| G07 — Calls, callbacks and argument transport | TC144 is merged and accepted through both guest paths, the exact fixed point and full regression. Refreshed five-argument/callback/variadic-declaration probes pass both native paths. Gettext `plural-exp.h:134` still diagnoses an aggregate return. | Preserve protected call transport; add aggregate-by-value call semantics and checked formatting as separate work. | [TC144 acceptance](CALLS_ACCEPTANCE.md); [current source evidence](NANO_DEPENDENCY_AUDIT.md). |
+| G07 — Calls, callbacks and argument transport | TC144 is merged and accepted through both guest paths, the exact fixed point and full regression. Refreshed five-argument/callback/variadic-declaration probes pass both native paths. Gettext `plural-exp.h:134` still diagnoses an aggregate return. | Preserve accepted TC144 call transport and TC145 checked-formatting behavior. Aggregate-by-value calls remain separate work. | [TC144 acceptance](CALLS_ACCEPTANCE.md); [current source evidence](NANO_DEPENDENCY_AUDIT.md). |
 | G08 — Allocation and pointer-bearing algorithms | `utils.c:294` nrealloc; `files.c` grows pointer collections; `browser.c:100` sorts `char *` entries with qsort. | Reuse malloc/free. Add failure-preserving realloc, correct aliases/lifetime and pointer-aware moves/sorts. Distinguish byte buffers from arrays containing protected pointers. | Yes for new relocation/generic typed-copy semantics; TC134/TC135 are existing foundations. |
-| G09 — libc/gnulib services | Current audit blocks regex and many gettext units at stdio; `uchar.h`, `stdint.h`, assertions and generated helper macros are other concrete blockers. A `realloc` declaration passes while its runtime remains absent. | Implement actual required stdio/formatting and runtime services, select truthful gnulib configurations, and build target libraries with AnkaCC. | Kleis for new behavior; inventory and this native audit add no new runtime semantics. |
-| G10 — File/directory and process adapters | `browser.c:56,84,401` readdir/opendir; `files.c` file streams/stat/temp/rename; `text.c` tool execution; getenv/pwd calls and NLS data lookup. | TC139 delegated paths, independent streams and explicit EOF/error/borrow handling passed both guest paths. File streams, seek/metadata bridges and process services remain; truncate, atomic append and replacement rename are distinct backend gaps. Define authorized tool launch/pipes/wait, identity/environment and resource paths. Saving already exists; stream/POSIX integration is the gap. | TC139 formalizes path/stream/metadata adapter refinements over existing file/directory contracts. Process services and new backend mutation semantics remain separate. |
+| G09 — libc/gnulib services | TC145 stdio/formatting is accepted through both guest paths and full regression; the audit now reaches stdckdint.h and generated/portability branches; `uchar.h`, `stdint.h`, assertions and generated helper macros are other concrete blockers. A `realloc` declaration passes while its runtime remains absent. | Select truthful gnulib configurations, implement the remaining interfaces and build target libraries with AnkaCC. | Kleis for new behavior; inventory and this native audit add no new runtime semantics. |
+| G10 — File/directory and process adapters | `browser.c:56,84,401` readdir/opendir; `files.c` file streams/stat/temp/rename; `text.c` tool execution; getenv/pwd calls and NLS data lookup. | TC139 delegated paths, independent streams and explicit EOF/error/borrow handling passed both guest paths. TC145 file streams and authenticated pinned-handle seek/metadata have guest and full-regression acceptance. Process services remain; truncate, atomic append and replacement rename are distinct backend gaps. Define authorized tool launch/pipes/wait, identity/environment and resource paths. Saving already exists; stream/POSIX integration is the gap. | TC139 formalizes path/stream/metadata adapter refinements over existing file/directory contracts. Process services and new backend mutation semantics remain separate. |
 | G11 — Unicode and interactive terminal | TC142 character/locale services and all 16 pinned Unicode 17.0.0 port units are accepted; the current native audit recompiles those units in both paths. Complete dependency NLS configuration and curses/terminal integration remain open. | Reuse accepted Unicode/locale providers. Finish the remaining target conversions/NLS and actual curses behavior over authenticated browser sessions, including input, resize, rendering, reconnect and cleanup. | Preserve TC142 contracts; extend for new runtime/session semantics. |
-| G12 — Source/resources and complete build | Current source sweep reports zero resource refusals: largest bundle 5,730,941 bytes, PP workspace peak 7,942,344 bytes, compiler input envelope 54,769 bytes and artifact 58,208 bytes. Gettext archive expansion uses 92.1% of its 256-MiB budget. These are early-blocker observations. | Preserve configurable complete-path limits and exact fixed-point acceptance. Measure again as headers/configuration advance; finish guest-built dependencies and interactive save/reopen acceptance. | Existing TC137/TC144 resource contracts remain; this diagnostic-only refresh introduces no new semantics. |
+| G12 — Source/resources and complete build | The TC145 native source sweep reports zero resource refusals: largest bundle 5,735,996 bytes, PP workspace peak 7,946,064 bytes, compiler input envelope 54,771 bytes and artifact 58,208 bytes. Gettext archive expansion uses 92.1% of its 256-MiB budget. These are early-blocker observations. | Preserve configurable complete-path limits and exact fixed-point acceptance. Measure again as headers/configuration advance; finish guest-built dependencies and interactive save/reopen acceptance. | Existing TC137/TC144 resource contracts remain; this diagnostic-only refresh introduces no new semantics. |
 
 The current regex inventory retains bitfields, cleanup jumps, inline/restrict,
 compound/wide literal and configuration gaps. Unions are accepted under TC142;
@@ -188,11 +199,13 @@ source rewriting or silent clamping is authorized by a larger selected limit.
 
 ## Work order and proof boundary
 
-1. Reuse the accepted TC134–TC144 compiler, Unicode/locale, calls and protected
-   file/directory foundations. Current source evidence is in the post-TC144 audit.
-2. Define protected stdio/checked formatting and truthful package configuration;
-   use TC144 typed variadics and existing GF130/DR132/FS129 operations. Formalize
-   new behavior before implementing it.
+1. Reuse the accepted TC134–TC145 compiler, Unicode/locale, typed calls and
+   protected file/directory/stdio foundations. Current source evidence is in
+   [the TC145 dependency checkpoint](STDIO_FORMATTING_DEPENDENCY_AUDIT.md).
+2. Address the first active dependency blockers: checked integer support
+   (`stdckdint.h`) for regex, truthful generated gettext/libiconv configuration,
+   and signal/event semantics for nano. Formalize new behavior before
+   implementation; do not substitute declarations for missing providers.
 3. Resolve the required declaration, aggregate-call and pointer-operation gaps
    from active source cases. Add failure-preserving realloc and pointer-aware
    sorting under explicit contracts. Do not repeat completed globals/call work.

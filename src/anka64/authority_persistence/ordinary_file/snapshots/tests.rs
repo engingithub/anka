@@ -189,3 +189,17 @@ fn read(s:&mut Store,h:&Handle,a:Actor,e:&mut Permit)->Vec<u8>{let mut b=[0;32];
     assert!(Store::provision(&f.0,ns(),profile()).is_err());assert!(Store::open_existing(&f.0,ns(),profile()).is_err());
     assert_eq!(fs::read(f.0.join("ordinary.record")).unwrap(),before);assert!(!f.0.join(HEAD).exists());
 }
+
+#[test]
+fn tc145_stream_query_and_seek_authenticate_snapshot_and_preserve_failed_position(){
+    let(_f,mut s,mut e,h)=seeded();
+    assert_eq!(s.stream_info(&h,actor(1),0,&mut e),Ok(READ|WRITE));
+    assert_eq!(s.stream_info(&h,actor(1),2,&mut e),Ok(6));
+    assert_eq!(s.stream_info(&h,actor(1),4,&mut e),Ok(profile().window as u64));
+    s.seek(&h,actor(1),3,&mut e).unwrap();let before=s.state.clone();
+    assert!(s.seek(&h,actor(1),u64::MAX,&mut e).is_err());assert_eq!(s.state,before);
+    assert_eq!(s.stream_info(&h,actor(1),1,&mut e),Ok(3));
+    assert_eq!(s.stream_info(&h,actor(2),1,&mut e),Err(Error::Authority));
+    e.deny_at=e.calls+1;assert_eq!(s.stream_info(&h,actor(1),1,&mut e),Err(Error::Authority));
+    e=Permit::all();s.close(&h,actor(1)).unwrap();assert_eq!(s.stream_info(&h,actor(1),1,&mut e),Err(Error::Authority));
+}

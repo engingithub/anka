@@ -42,7 +42,7 @@ pub(super) fn setup_bytes_layout(k: &mut Kernel,bytes: Vec<u8>,capacity: u64,
     let compiler = LinkedArtifactKey { object,generation };
     let owner = k.compiler_candidate_custodian().unwrap();
     assert!(k.fabric.grant(owner.domain,object,0,k.fabric.objects[&object].size,Permissions::READ).is_some());
-    let profile=publication_profile(attempt.structure_policy.unwrap(),attempt.source_policy.unwrap(),attempt.run_policy.unwrap(),attempt.locale_policy.unwrap());
+    let profile=publication_profile(attempt.structure_policy.unwrap(),attempt.source_policy.unwrap(),attempt.run_policy.unwrap(),attempt.locale_policy.unwrap(),attempt.stdio_policy.unwrap());
     let inputs = PublicationInputs { bundle:sealed(k,b"frozen bundle"), source:sealed(k,&AOM_MAGIC),
         compiler, preprocessor:sealed(k,b"selected preprocessor"), linker:sealed(k,b"selected linker"),
         profile:sealed(k,&profile), plan:sealed(k,&plan),
@@ -272,7 +272,7 @@ fn tc135_publication_binds_loaded_policy_before_and_after_commit() {
         Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));
     assert!(k.compiler_publications.jobs.is_empty());assert!(a.publication.is_none());
     let mut wrong=policy;wrong.nesting+=1;
-    let wrong_profile=publication_profile(wrong,k.fabric.compiler_source_policy,k.fabric.compiler_run_config,k.fabric.locale_limits);
+    let wrong_profile=publication_profile(wrong,k.fabric.compiler_source_policy,k.fabric.compiler_run_config,k.fabric.locale_limits,k.fabric.stdio_limits);
     inputs.profile=sealed(&mut k,&wrong_profile);
     assert_eq!(k.freeze_compiler_publication(&mut a,&inputs,RebuildAdmissionRole::RelocatableModule,0,
         Some(&RebuildPublicationAuthority::provision())),Err(PublicationError::Binding));

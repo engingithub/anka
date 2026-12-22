@@ -81,7 +81,7 @@ fn tc143_compact_format_and_large_budget_are_bound_to_producer_identity() {
     let run=CompilerRunConfig::default();
     let profile=|r:CompilerRunConfig|super::compiler_adapter::profile_bytes_for_policy(
         super::structures::StructureLimits::default(),r.source_policy(),r,
-        super::os::locales::LocaleLimits::parse(include_str!("../../config/locale.conf")).unwrap());
+        super::os::locales::LocaleLimits::parse(include_str!("../../config/locale.conf")).unwrap(),super::os::stdio::StdioLimits::parse(include_str!("../../config/stdio.conf")).unwrap());
     let original=profile(run);
     let suffix:Vec<u8>=[144u64,super::aom::AOM_VERSION,7,run.large_application_output_bytes as u64]
         .into_iter().flat_map(u64::to_le_bytes).collect();
