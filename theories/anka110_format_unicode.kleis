@@ -1,0 +1,71 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_format_unicode_core.kleis"
+
+example "IO145-unicode-ascii" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(65),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(1),si_u(1),si_no(),si_no()))
+}
+
+example "IO145-unicode-turkish-i" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(2),si_u(1),si_no(),si_no()))
+}
+
+example "IO145-unicode-euro" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(8364),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(3),si_u(1),si_no(),si_no()))
+}
+
+example "IO145-unicode-supplementary" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(128512),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(4),si_u(1),si_no(),si_no()))
+}
+
+example "IO145-unicode-precision-does-not-split" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(1),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_yes(),si_no()))
+}
+
+example "IO145-unicode-at-precision-no-extra-read" {
+    assert(sf_wide_step(SFWide(si_u(2),si_u(1),si_no(),si_no()),si_u(55296),si_u(2),si_yes(),si_yes(),si_no(),si_fixture_policy())=SFWide(si_u(2),si_u(1),si_yes(),si_no()))
+}
+
+example "IO145-unicode-zero-precision-no-read" {
+    assert(sf_wide_step(sf_wide_begin(si_u(0),si_yes()),si_u(55296),si_u(0),si_yes(),si_yes(),si_no(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_yes(),si_no()))
+}
+
+example "IO145-unicode-invalid-surrogate" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(55296),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes()))
+}
+
+example "IO145-unicode-invalid-out-of-range" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(1114112),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes()))
+}
+
+example "IO145-unicode-invalid-weof" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(18446744073709551615),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes()))
+}
+
+example "IO145-unicode-c-locale-refuses-nonascii" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(10),si_yes(),si_no(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes()))
+}
+
+example "IO145-unicode-wide-string-nul-stops" {
+    assert(sf_wide_step(SFWide(si_u(2),si_u(1),si_no(),si_no()),si_u(0),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(2),si_u(1),si_yes(),si_no()))
+}
+
+example "IO145-unicode-wide-char-nul-is-output" {
+    assert(sf_wide_char(si_u(0),si_yes(),si_u(1)))
+}
+
+example "IO145-unicode-wide-char-capacity" {
+    assert(¬(sf_wide_char(si_u(304),si_yes(),si_u(1))))
+}
+
+example "IO145-unicode-output-policy" {
+    assert(sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(10),si_no(),si_yes(),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(1),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))=SFWide(si_u(0),si_u(0),si_no(),si_yes()))
+}
+
+example "IO145-unicode-terminal-stops" {
+    assert(∀ b : BitVec64 . ∀ n : BitVec64 . ∀ c : BitVec64 . sf_wide_step(SFWide(b,n,si_yes(),si_no()),c,si_u(0),si_no(),si_yes(),si_yes(),si_fixture_policy())=SFWide(b,n,si_yes(),si_no()))
+}
+
+example "IO145-unicode-malformed-precision-state" {
+    assert(sf_wide_step(SFWide(si_u(3),si_u(1),si_no(),si_no()),si_u(65),si_u(2),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(3),si_u(1),si_no(),si_yes()))
+}

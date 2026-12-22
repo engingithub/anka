@@ -1,0 +1,5 @@
+❌ IO145-direct-operation-domain
+   Assertion unknown: Quantified assertion could not be verified (Z3 unavailable or inconclusive)
+
+❌ 0/1 examples passed (1 failed)
+   🔧 Declaring typed function: io145_direct_byte : Int × (_ BitVec 64) → (_ BitVec 64)

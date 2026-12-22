@@ -1,0 +1,131 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Hostile assertions require explicit Z3 disproof; unknown is failure.
+import "anka110_stdio_streams_core.kleis"
+
+example "IO145-streams-open-read" {
+    assert(¬(si_open(si_u(114),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no())))
+}
+
+example "IO145-streams-open-update" {
+    assert(¬(si_open(si_u(114),si_yes(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no())))
+}
+
+example "IO145-streams-open-no-truncate" {
+    assert(¬(¬(si_open(si_u(119),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no()))))
+}
+
+example "IO145-streams-open-truncate-grant" {
+    assert(¬(si_open(si_u(119),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_no())))
+}
+
+example "IO145-streams-open-no-atomic-append" {
+    assert(¬(¬(si_open(si_u(97),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no()))))
+}
+
+example "IO145-streams-open-atomic-append-grant" {
+    assert(¬(si_open(si_u(97),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_yes())))
+}
+
+example "IO145-streams-exclusive-existing" {
+    assert(¬(¬(si_open(si_u(119),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))))
+}
+
+example "IO145-streams-invalid-mode" {
+    assert(¬(¬(si_open(si_u(113),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))))
+}
+
+example "IO145-streams-attach-does-not-truncate" {
+    assert(¬(si_attach(si_u(119),si_no(),si_no(),si_yes(),si_no(),si_yes())))
+}
+
+example "IO145-streams-attach-read-only" {
+    assert(¬(¬(si_attach(si_u(114),si_yes(),si_yes(),si_no(),si_no(),si_yes()))))
+}
+
+example "IO145-streams-attach-stale" {
+    assert(¬(¬(si_attach(si_u(114),si_no(),si_yes(),si_yes(),si_yes(),si_no()))))
+}
+
+example "IO145-streams-exact-owner" {
+    assert(¬(si_stream_authority(si_stream(),cf_id(1),si_u(2),si_u(3),si_yes())))
+}
+
+example "IO145-streams-deny-owner" {
+    assert(¬(¬(si_stream_authority(si_stream(),cf_id(2),si_u(2),si_u(3),si_yes()))))
+}
+
+example "IO145-streams-deny-slot" {
+    assert(¬(¬(si_stream_authority(si_stream(),cf_id(1),si_u(9),si_u(3),si_yes()))))
+}
+
+example "IO145-streams-deny-epoch" {
+    assert(¬(¬(si_stream_authority(si_stream(),cf_id(1),si_u(2),si_u(4),si_yes()))))
+}
+
+example "IO145-streams-deny-forged" {
+    assert(¬(¬(si_stream_authority(si_stream(),cf_id(1),si_u(2),si_u(3),si_no()))))
+}
+
+example "IO145-streams-turn-output-to-input" {
+    assert(¬(¬(si_turn(SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0)),si_yes(),si_u(1)))))
+}
+
+example "IO145-streams-turn-input-to-output" {
+    assert(¬(¬(si_turn(SIStream(na_file(),si_yes(),si_yes(),SIInput,si_u(0),si_u(0)),si_no(),si_u(1)))))
+}
+
+example "IO145-streams-turn-eof-to-output" {
+    assert(¬(si_turn(SIStream(na_file(),si_yes(),si_yes(),SIInputEOF,si_u(0),si_u(0)),si_no(),si_u(1))))
+}
+
+example "IO145-streams-turn-position-to-input" {
+    assert(¬(si_turn(SIStream(na_file(),si_yes(),si_yes(),SISynchronized,si_u(0),si_u(0)),si_yes(),si_u(1))))
+}
+
+example "IO145-streams-turn-position-to-output" {
+    assert(¬(si_turn(SIStream(na_file(),si_yes(),si_yes(),SISynchronized,si_u(0),si_u(0)),si_no(),si_u(1))))
+}
+
+example "IO145-streams-flush-input-not-position" {
+    assert(¬(si_after_flush(SIStream(na_file(),si_yes(),si_yes(),SIInput,si_u(0),si_u(0)),si_yes())=SIStream(na_file(),si_yes(),si_yes(),SIInput,si_u(0),si_u(0))))
+}
+
+example "IO145-streams-flush-output-sync" {
+    assert(¬(si_after_flush(SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0)),si_yes())=SIStream(na_file(),si_yes(),si_yes(),SISynchronized,si_u(0),si_u(0))))
+}
+
+example "IO145-streams-failed-flush" {
+    assert(¬(si_after_flush(SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0)),si_no())=SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0))))
+}
+
+example "IO145-streams-lock-recursion" {
+    assert(¬(si_lock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(7),si_fixture_policy())=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(2))))
+}
+
+example "IO145-streams-lock-deny-other" {
+    assert(¬(si_lock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(8),si_fixture_policy())=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1))))
+}
+
+example "IO145-streams-lock-limit" {
+    assert(¬(si_lock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(16)),si_u(7),si_fixture_policy())=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(16))))
+}
+
+example "IO145-streams-unlock-final" {
+    assert(¬(si_unlock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(7))=si_stream()))
+}
+
+example "IO145-streams-unlock-other" {
+    assert(¬(si_unlock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(8))=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1))))
+}
+
+example "IO145-streams-seek-past-end-refused" {
+    assert(¬(si_position(si_stream(),si_u(101),si_yes(),si_yes())=si_stream()))
+}
+
+example "IO145-streams-seek-dirty-refused" {
+    assert(¬(si_position(si_stream(),si_u(10),si_yes(),si_no())=si_stream()))
+}
+
+example "IO145-streams-seek-clears-eof-not-error" {
+    assert(¬(sis_file(si_position(SIStream(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(0),si_u(0),si_yes(),si_yes()),si_yes(),si_yes(),SIInputEOF,si_u(0),si_u(0)),si_u(10),si_yes(),si_yes()))=NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(10),si_u(100),si_u(0),si_u(0),si_no(),si_yes())))
+}

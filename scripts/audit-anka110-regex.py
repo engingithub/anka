@@ -11,6 +11,8 @@ import json
 import os
 from pathlib import Path
 import platform
+import resource
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -29,12 +31,81 @@ def source_site(data, offset):
     return dict(offset=offset, line=data[:offset].count(b'\n')+1, text=line)
 
 
+def preprocessing_evidence(result):
+    row = {k:v for k,v in dataclasses.asdict(result).items()
+           if k not in ('output','locations','logical_names')}
+    row.update(location_records=len(result.locations), logical_name_bytes=len(result.logical_names),
+               output_bytes=len(result.output))
+    row['category'] = ('accepted_partial_config' if result.status==0 else
+        'missing_authorized_header' if result.status==2 else
+        'resource' if result.status in (5,7,14,15,16,17,18,19,20,25,26) else 'preprocessing_diagnostic')
+    return row
+
+
+def compiler_sites(compiler, result, inputs):
+    names=sorted(inputs)
+    for item in compiler.values():
+        if 'cursor' not in item:continue
+        cursor=item['cursor']
+        item['site']=source_site(result.output,cursor)
+        item['at_end_of_input']=cursor==len(result.output)
+        item['origin']=None
+        # TH141 maps each emitted token interval to its physical origin. Do not
+        # add the output displacement to that origin (macro expansion differs).
+        for start,stop,member,offset,physical,line,name_at,name_len in result.locations:
+            if start<=cursor<stop:
+                name=names[member]
+                item['origin']=dict(member=name,physical_offset=offset,physical_line=physical,
+                    presumed_line=line,presumed_name=result.logical_names[name_at:name_at+name_len].decode('utf-8','replace'),
+                    physical_site=source_site(inputs[name],offset))
+                break
+
+
+def resource_summary(report):
+    units=[r for run in report['packages'].values() for r in run.get('rows',[])]
+    probes=report['probes'].get('rows',[])
+    rows=units+probes
+    def maximum(get):
+        observed=[(get(r),r.get('file',r.get('id'))) for r in rows if get(r) is not None]
+        if not observed:return None
+        value,name=max(observed,key=lambda x:x[0])
+        return dict(value=value,source=name)
+    summaries=dict(
+        bundle_bytes=maximum(lambda r:r.get('bundle_bytes')),
+        bundle_members=maximum(lambda r:r.get('bundle_members')),
+        bindings=maximum(lambda r:r.get('bindings')),
+        preprocessed_bytes=maximum(lambda r:r.get('preprocessed_bytes')))
+    for key in ('work','workspace_peak','partial_bytes','location_records','logical_name_bytes',
+                'source_bytes_with_predefines','member_count_with_predefines'):
+        summaries['preprocessing_'+key]=maximum(lambda r:r.get('preprocessing',{}).get(key))
+    compiler={}
+    for profile in ('stage3','abi2'):
+        seen=[(r,r['compiler'][profile]) for r in rows if isinstance(r.get('compiler'),dict)]
+        def peak(key,resources=False):
+            values=[(c.get('resources',{}).get(key) if resources else c.get(key),r.get('file',r.get('id')))
+                    for r,c in seen]
+            values=[v for v in values if v[0] is not None]
+            if not values:return None
+            value,name=max(values,key=lambda x:x[0]);return dict(value=value,source=name)
+        compiler[profile]=dict(attempts=len(seen),accepted=sum(c.get('status')==0 for _,c in seen),
+            resource_refusals=sum(c.get('category')=='resource' for _,c in seen),
+            largest_artifact_bytes=peak('artifact_bytes'),
+            maxima={k:peak(k,True) for k in ('source_envelope_bytes','stage3_transport_end_bytes',
+                'output_front_final_bytes','call_validation_steps','control_work_steps',
+                'control_depth_peak','expression_depth_peak')})
+    return dict(observed_maxima=summaries,compiler=compiler,
+        preprocessing_resource_refusals=sum(r.get('preprocessing',{}).get('category')=='resource' for r in rows),
+        configuration_or_transport_refusals=sum(r.get('preprocessing',{}).get('category')=='resource_or_configuration_refusal' for r in rows),
+        note='Native diagnostic usage up to each first blocker. Configured backing is reservation, not measured live guest usage; final output/scratch counters are not high-water marks. No guest dispatch, Fabric or owner-quota usage was measured.')
+
+
 def worker(job):
     from anka_preprocessing_native import Engine, policy
     selected = job['limits']
     pre = Engine()
     compilers = None
     rows = []
+    worker_start=time.monotonic()
     dependency_generation=None;generated_headers=None
     try:
         if job['kind'] == 'probes':
@@ -43,13 +114,15 @@ def worker(job):
                 raw = probe['source'].encode()
                 result = pre.run(raw, root=probe['id'] + '.c', bindings=[])
                 row = dict(probe, preprocessing_status=result.status, source_sha256=sha(raw))
+                row['preprocessing']=preprocessing_evidence(result)
                 if result.status == 0:
                     row['compiler'] = compilers.compile(result.output)
-                    for item in row['compiler'].values():
-                        if 'cursor' in item: item['site'] = source_site(result.output,item['cursor'])
+                    row['preprocessed_bytes']=len(result.output)
+                    compiler_sites(row['compiler'],result,{probe['id']+'.c':raw})
                 else:
                     row['compiler'] = 'not reached'
                 rows.append(row)
+                print('probe: '+probe['id'],file=sys.stderr,flush=True)
         else:
             recipe = job['recipe']
             files = selected_port_sources(read_archive(job['archive_path'], job['pin'], selected),recipe,job['pin'])
@@ -71,6 +144,7 @@ def worker(job):
                     files = dict(files, **{'src/revision.h':b''})
                 members, bindings, missing = make_bundle(files,name,recipe,config,
                     generated_headers=generated_headers,generation=dependency_generation)
+                origin_inputs=dict(members,**{'@predefines':predefines})
                 row = dict(unit, bundle_bytes=sum(map(len,members.values())),
                            bundle_members=len(members), bindings=len(bindings),
                            member_sha256={n:sha(b) for n,b in sorted(members.items())},
@@ -80,12 +154,9 @@ def worker(job):
                 try:
                     result = pre.run(members.pop(name),members.items(),root=name,
                                      bindings=bindings,predefines=predefines)
-                    row['preprocessing'] = {k:v for k,v in dataclasses.asdict(result).items() if k not in ('output','locations','logical_names')}
-                    row['preprocessing']['location_records']=len(result.locations)
-                    row['preprocessing']['logical_name_bytes']=len(result.logical_names)
-                    row['preprocessing']['category'] = ('accepted_partial_config' if result.status==0 else
-                        'missing_authorized_header' if result.status==2 else
-                        'resource' if result.status in (5,7,14,15,16,17,18,19,20,25,26) else 'preprocessing_diagnostic')
+                    row['preprocessing'] = preprocessing_evidence(result)
+                    row['preprocessing']['source_bytes_with_predefines']=row['bundle_bytes']+len(predefines)
+                    row['preprocessing']['member_count_with_predefines']=row['bundle_members']+1
                     if result.member:
                         data = files[name] if result.member==name else members.get(result.member,predefines)
                         row['preprocessing']['site'] = source_site(data,result.offset)
@@ -98,8 +169,7 @@ def worker(job):
                         row['compiler'] = compilers.compile(result.output)
                         row['preprocessed_sha256'] = sha(result.output)
                         row['preprocessed_bytes'] = len(result.output)
-                        for item in row['compiler'].values():
-                            if 'cursor' in item: item['site'] = source_site(result.output,item['cursor'])
+                        compiler_sites(row['compiler'],result,origin_inputs)
                 except ValueError as error:
                     row['preprocessing'] = dict(status=None,category='resource_or_configuration_refusal',error=str(error))
                     row['compiler'] = 'not reached'
@@ -108,10 +178,15 @@ def worker(job):
                 print('%s: %s -> %s' % (job['package'],name,row['preprocessing'].get('status')),file=sys.stderr,flush=True)
         from anka_target_headers import generate
         _,generation=generate()
+        usage=resource.getrusage(resource.RUSAGE_SELF)
         return dict(rows=rows,target_header_generation=generation,dependency_header_generation=dependency_generation,preprocessing_policy=policy(),
                     compiler_policy=selected_policy('ANKA_COMPILER_RUN_CONFIG','compiler-run.conf'),
                     structures_policy=selected_policy('ANKA_STRUCTURES_CONFIG','structures.conf'),
-                    partial_config_sha256=sha(config if job['kind']=='nano-headers' else diagnostic_config()))
+                    partial_config_sha256=sha(config if job['kind']=='nano-headers' else diagnostic_config()),
+                    worker_resources=dict(elapsed_seconds=time.monotonic()-worker_start,
+                        host_peak_rss_bytes=usage.ru_maxrss*(1 if sys.platform=='darwin' else 1024),
+                        host_user_seconds=usage.ru_utime,host_system_seconds=usage.ru_stime,
+                        scope='Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting.'))
     finally:
         pre.close()
         if compilers: compilers.close()
@@ -123,13 +198,16 @@ def markdown(report):
         '**No Rust build, guest execution, library link or complete nano build.**', '',
         'Source selections are pinned; generated target configuration remains incomplete.',
         'Unresolved configure decisions are not reported as false target features.', '',
-        '| Package | Units audited | PP136 blockers | Compiler reached | Empty under partial configuration |',
-        '|---|---:|---:|---:|---:|']
+        'Anka base: `%s`. Audit adapter changes are recorded separately in the JSON.' % report.get('repository',{}).get('head','unavailable'), '',
+        '| Package | Units audited | PP136 blockers | Compiler reached | Stage-3 accepted | ABI-2 accepted | Empty under partial configuration |',
+        '|---|---:|---:|---:|---:|---:|---:|']
     for name, run in report['packages'].items():
         rows = run.get('rows',[])
-        lines.append('| %s | %d | %d | %d | %d |' % (name,len(rows),
+        lines.append('| %s | %d | %d | %d | %d | %d | %d |' % (name,len(rows),
             sum(r['preprocessing']['status']!=0 for r in rows),
             sum(isinstance(r['compiler'],dict) for r in rows),
+            sum(isinstance(r['compiler'],dict) and r['compiler']['stage3']['status']==0 for r in rows),
+            sum(isinstance(r['compiler'],dict) and r['compiler']['abi2']['status']==0 for r in rows),
             sum(r['compiler'].startswith('not attempted: empty') for r in rows if isinstance(r['compiler'],str))))
     lines += ['', 'Required library sources and conservative conditional support candidates are',
         'separately identified in each build recipe and JSON row. The candidate inventory',
@@ -144,6 +222,24 @@ def markdown(report):
                 counts[(str(p.get('member')),str(site.get('line','')),site.get('text',p.get('error','')).strip())] += 1
         for (member,line,text),count in counts.items():
             lines.append('| %s | %s:%s | `%s` | %d |' % (name,member,line,text.replace('|','\\|'),count))
+    lines += ['', '## Full-unit compiler diagnostics', '',
+        'Only complete, nonempty PP136 outputs reach either compiler. Status and cursor',
+        'are observed diagnostics; classification as a language or configuration gap',
+        'requires the original source context. Physical locations use TH141 token origins.', '',
+        '| Package / unit | Stage-3 | ABI-2 | Physical origin / emitted source at cursor |',
+        '|---|---:|---:|---|']
+    for name,run in report['packages'].items():
+        for row in run.get('rows',[]):
+            c=row.get('compiler')
+            if not isinstance(c,dict) or all(v['status']==0 for v in c.values()):continue
+            locations=[]
+            for profile in ('stage3','abi2'):
+                item=c[profile];origin=item.get('origin');site=item.get('site') or {}
+                at=(origin['member']+':'+str(origin['physical_line'])) if origin else ('end of input' if item.get('at_end_of_input') else 'unmapped cursor')
+                text=site.get('text','').strip().replace('|','\\|').replace('`','\\`')
+                locations.append(profile+': '+at+'; `'+text+'`')
+            lines.append('| %s / %s | %s | %s | %s |' %
+                (name,row['file'],c['stage3']['status'],c['abi2']['status'],'; '.join(locations)))
     lines += ['', '## Minimized compiler diagnostics', '',
         'These use separately identified source-derived forms and controls. They do',
         'not bypass missing headers in the full-source attempts above.', '',
@@ -156,6 +252,22 @@ def markdown(report):
     lines += ['', 'Zero is native parser/emitter acceptance, not linked or guest-executed correctness.',
         'Nonzero is an observed diagnostic; source snippets and cursor locations are in the JSON.',
         'A missing library declaration/header is distinct from unsupported C and a protection refusal.', '']
+    summary=report.get('resource_summary')
+    if summary:
+        lines += ['## Observed resource usage', '', summary['note'], '',
+            '| Metric | Maximum observed | Source |','|---|---:|---|']
+        for key,item in summary['observed_maxima'].items():
+            if item:lines.append('| %s | %s | %s |' % (key,item['value'],item['source']))
+        for profile,data in summary['compiler'].items():
+            for key,item in dict(data['maxima'],artifact_bytes=data['largest_artifact_bytes']).items():
+                if item:lines.append('| %s %s | %s | %s |' % (profile,key,item['value'],item['source']))
+        lines += ['', '| Worker | Wall seconds | Host peak RSS bytes |', '|---|---:|---:|']
+        for name,run in [*report['packages'].items(),('probes',report['probes'])]:
+            usage=run.get('worker_resources')
+            if usage:lines.append('| %s | %.3f | %d |' % (name,usage['elapsed_seconds'],usage['host_peak_rss_bytes']))
+        lines += ['', 'The JSON retains exact audit, preprocessing, compiler, structure and call policies,',
+                  'archive expansion measurements, capacity requests and per-unit counters. No retries',
+                  'with automatically increased budgets occur. Host worker RSS is not a guest quota.', '']
     return '\n'.join(lines)
 
 
@@ -186,7 +298,10 @@ def main():
         if sha(recipe_path.read_bytes()) != package['build_recipe_sha256']:
             raise ValueError('recipe digest mismatch: '+name)
         recipes[name] = json.loads(recipe_path.read_text())
-    for name, path in archives.items(): read_archive(path,lock['archives'][name],selected)
+    archive_usage={}
+    for name, path in archives.items():
+        archive_usage[name]={}
+        read_archive(path,lock['archives'][name],selected,usage=archive_usage[name])
     if args.output:
         args.output.mkdir(parents=True,exist_ok=False);output=args.output
     else:
@@ -205,9 +320,20 @@ def main():
     policy_files.append(Path(os.environ.get('ANKA_TARGET_HEADERS_CONFIG',ROOT/'config/target-headers.conf')))
     before={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in inputs if p.is_file()}
     policy_before={str(p.resolve()):sha(p.read_bytes()) for p in policy_files}
+    def git(*args):
+        run=subprocess.run(['git','-C',str(ROOT),*args],capture_output=True,text=True)
+        return run.stdout.strip() if run.returncode==0 else None
+    cc=shlex.split(os.environ.get('CC','cc'))
+    cc_version=subprocess.run(cc+['--version'],capture_output=True,text=True,
+                              timeout=selected['worker_timeout_seconds'])
+    if cc_version.returncode:raise ValueError('cannot identify selected native adapter compiler')
     report=dict(schema=1,status='diagnostics in progress',libraries_buildable=False,
         native_diagnostics_only=True,platform=platform.platform(),python=sys.version,
         selected_limits=selected,source_sha256=before,archives=lock['archives'],packages={},probes={},
+        archive_usage=archive_usage,host_adapter_compiler=dict(command=cc,version=cc_version.stdout.splitlines()[0]),
+        repository=dict(head=git('rev-parse','HEAD'),branch=git('branch','--show-current'),
+            tracked_changes=git('diff','--name-only'),
+            production_changes=git('diff','--name-only','--','src','userspace','config','theories','Cargo.toml','Cargo.lock')),
         scope='All selected library sources plus separately labelled conditional candidates; target configure/guest acceptance remain open')
     environment={k:v for k,v in os.environ.items() if k.startswith(('ANKA_PP_','ANKA_REGEX_AUDIT_','ANKA_TH_')) or
                  k in ('ANKA_PREPROCESSING_CONFIG','ANKA_COMPILER_RUN_CONFIG','ANKA_STRUCTURES_CONFIG','ANKA_TARGET_HEADERS_CONFIG','CC')}
@@ -241,6 +367,7 @@ def main():
         and policy_before=={str(p.resolve()):sha(p.read_bytes()) for p in policy_files})
     complete=report['source_stable'] and all(not r.get('error') for r in [*report['packages'].values(),report['probes']])
     report['status']='diagnostics complete; library builds blocked' if complete else 'diagnostic harness failed'
+    report['resource_summary']=resource_summary(report)
     dump(output/'results.json',report);(output/'results.md').write_text(markdown(report))
     print(report['status']+': '+str(output))
     return 0 if complete else 2

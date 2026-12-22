@@ -1,0 +1,280 @@
+{
+  "baseline": {
+    "base_commit": "796765f53f39982bf286288305ea723692c2d913",
+    "path": "docs/NANO_DEPENDENCY_AUDIT_RESULTS.json",
+    "sha256": "fa29435bbcc3068dc98ecb5f690af77ed8fe28a8f95d133475f2c6112121c50d"
+  },
+  "checks": {
+    "accepted_artifact_lengths_and_hashes_match": 35,
+    "accepted_probes_each_path": 10,
+    "accepted_units_each_path": 25,
+    "archive_pins_match": true,
+    "archive_usage_match": true,
+    "attempts_each_compiler": 81,
+    "complete_nonempty_units": 61,
+    "complete_resource_summary_matches": true,
+    "input_hashes_matched": 191,
+    "policy_hashes_matched": 5,
+    "preprocessing_blocked_units": 143,
+    "probes": 20,
+    "source_stable_both_hosts": true,
+    "status_pairs_match_between_paths_and_hosts": 81,
+    "unexpected_normalized_differences": 0,
+    "units": 207
+  },
+  "documentation_continuation": {
+    "files_sha256_excluding_this_record": {
+      "docs/NANO_DEPENDENCY_AUDIT.md": "0ab72bfed78b09af423a620b7e0eb1a23fbec22c7a71ace5998ba0860214eb48",
+      "docs/NANO_DEPENDENCY_AUDIT_LAPTOP_ACCEPTANCE.md": "df31614a2b63f5173f2b61c7f9f5077c39322beb4a2c78e7e11f463793d8c58a",
+      "docs/NANO_DEPENDENCY_AUDIT_LAPTOP_RESULTS.json": "2ccbfd8d54caaf190935a176f39425eb46f25f9f3a85b7589250c09e583f8ee1"
+    },
+    "previous_audit_summary_sha256": "63f6aa318f747ddc37829196b92f49e41edf81b8c2db9294592b2e83ce863d30"
+  },
+  "harness_user_report": {
+    "elapsed_seconds": 2.701,
+    "failed": 0,
+    "passed": 17,
+    "source": "user-provided terminal transcript"
+  },
+  "highest_reported_host_rss_bytes": 577241088,
+  "laptop_environment": {
+    "host_adapter_compiler": {
+      "command": [
+        "cc"
+      ],
+      "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "laptop_worker_resources": {
+    "gnu-gettext": {
+      "elapsed_seconds": 4.823736125,
+      "host_peak_rss_bytes": 577241088,
+      "host_system_seconds": 0.25928799999999996,
+      "host_user_seconds": 4.073732,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "gnu-libiconv": {
+      "elapsed_seconds": 1.559959542,
+      "host_peak_rss_bytes": 150994944,
+      "host_system_seconds": 0.044691999999999996,
+      "host_user_seconds": 1.578072,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "gnu-regex": {
+      "elapsed_seconds": 1.4577700420000002,
+      "host_peak_rss_bytes": 133201920,
+      "host_system_seconds": 0.09797,
+      "host_user_seconds": 0.8449829999999999,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "gnu-unicode": {
+      "elapsed_seconds": 1.7534047080000001,
+      "host_peak_rss_bytes": 200146944,
+      "host_system_seconds": 0.065165,
+      "host_user_seconds": 1.202756,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "nano-with-regex-header": {
+      "elapsed_seconds": 0.43569337500000005,
+      "host_peak_rss_bytes": 185597952,
+      "host_system_seconds": 0.046081,
+      "host_user_seconds": 0.451656,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "probes": {
+      "elapsed_seconds": 0.8555920829999999,
+      "host_peak_rss_bytes": 103153664,
+      "host_system_seconds": 0.033252,
+      "host_user_seconds": 0.325247,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    }
+  },
+  "normalization": {
+    "additional_laptop_tracked_documentation": [
+      "README.md",
+      "docs/C_COMPILER_CONVERGENCE.md",
+      "docs/NANO_COMPILER_TARGET.md",
+      "docs/NANO_GAPS.md",
+      "docs/NANO_MILESTONE_ROADMAP.md",
+      "docs/REGEX_DEPENDENCIES.md"
+    ],
+    "all_other_fields": "Compared for equality, including the worker scope descriptions and host compiler command",
+    "common_canonical_sha256": "22eb4846075abca38a903dd1e6c9fafda3944e1ab925613cefe768e4ef6c3a79",
+    "policy_paths": "Normalize absolute repository config paths to config/basename; require unique keys and identical hashes",
+    "removed_host_compiler_field": "host_adapter_compiler.version",
+    "removed_row_timing_fields": [
+      "diagnostic_seconds",
+      "compiler.*.compile_seconds"
+    ],
+    "removed_top_level_fields": [
+      "platform",
+      "python"
+    ],
+    "removed_worker_cost_fields": [
+      "elapsed_seconds",
+      "host_peak_rss_bytes",
+      "host_system_seconds",
+      "host_user_seconds"
+    ],
+    "tracked_changes": "Compare separately; only the six delivered documentation paths differ"
+  },
+  "resource_summary": {
+    "compiler": {
+      "abi2": {
+        "accepted": 35,
+        "attempts": 81,
+        "largest_artifact_bytes": {
+          "source": "userspace/lib/unicode/toupper.c",
+          "value": 58208
+        },
+        "maxima": {
+          "call_validation_steps": {
+            "source": "lib/wctype.c",
+            "value": 1710
+          },
+          "control_depth_peak": {
+            "source": "lib/wctype.c",
+            "value": 11
+          },
+          "control_work_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+            "value": 4320
+          },
+          "expression_depth_peak": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+            "value": 8
+          },
+          "output_front_final_bytes": {
+            "source": "userspace/lib/unicode/toupper.c",
+            "value": 58208
+          },
+          "source_envelope_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 54769
+          },
+          "stage3_transport_end_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 2225649
+          }
+        },
+        "resource_refusals": 0
+      },
+      "stage3": {
+        "accepted": 35,
+        "attempts": 81,
+        "largest_artifact_bytes": {
+          "source": "userspace/lib/unicode/toupper.c",
+          "value": 58208
+        },
+        "maxima": {
+          "call_validation_steps": {
+            "source": "lib/wctype.c",
+            "value": 1710
+          },
+          "control_depth_peak": {
+            "source": "lib/wctype.c",
+            "value": 11
+          },
+          "control_work_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+            "value": 4320
+          },
+          "expression_depth_peak": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+            "value": 8
+          },
+          "output_front_final_bytes": {
+            "source": "userspace/lib/unicode/toupper.c",
+            "value": 58208
+          },
+          "source_envelope_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 54769
+          },
+          "stage3_transport_end_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 2225649
+          }
+        },
+        "resource_refusals": 0
+      }
+    },
+    "configuration_or_transport_refusals": 0,
+    "note": "Native diagnostic usage up to each first blocker. Configured backing is reservation, not measured live guest usage; final output/scratch counters are not high-water marks. No guest dispatch, Fabric or owner-quota usage was measured.",
+    "observed_maxima": {
+      "bindings": {
+        "source": "lib/iconv.c",
+        "value": 306
+      },
+      "bundle_bytes": {
+        "source": "lib/iconv.c",
+        "value": 5730876
+      },
+      "bundle_members": {
+        "source": "lib/iconv.c",
+        "value": 297
+      },
+      "preprocessed_bytes": {
+        "source": "gettext-runtime/intl/plural.c",
+        "value": 54761
+      },
+      "preprocessing_location_records": {
+        "source": "userspace/lib/unicode/toupper.c",
+        "value": 16667
+      },
+      "preprocessing_logical_name_bytes": {
+        "source": "gettext-runtime/intl/gnulib-lib/localename.c",
+        "value": 487
+      },
+      "preprocessing_member_count_with_predefines": {
+        "source": "lib/iconv.c",
+        "value": 298
+      },
+      "preprocessing_partial_bytes": {
+        "source": "gettext-runtime/intl/plural.c",
+        "value": 54761
+      },
+      "preprocessing_source_bytes_with_predefines": {
+        "source": "lib/iconv.c",
+        "value": 5730941
+      },
+      "preprocessing_work": {
+        "source": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+        "value": 984890
+      },
+      "preprocessing_workspace_peak": {
+        "source": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+        "value": 7942344
+      }
+    },
+    "preprocessing_resource_refusals": 0
+  },
+  "schema": 1,
+  "scope": {
+    "compiler_fixed_point_rerun": false,
+    "complete_library_build": false,
+    "guest_execution_verified_by_this_comparison": false,
+    "harness_rerun": false,
+    "native_diagnostics_only": true,
+    "rust_tests_rerun": false
+  },
+  "selected_policy_sha256": {
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/preprocessing.conf": "ea06454604e61d94e18cb63e509cbff891fbf7e72a091718bfdb7b1e0a35d304",
+    "config/regex-audit.json": "68d8efd99b0754db4c828c6ee18a3a20f2b76b5ee413f0d7c867a332203cd17e",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "config/target-headers.conf": "1309977276be73faa2029a8c70db0ced8cda7732a4f2d629bec8201c5296f045"
+  },
+  "source": {
+    "member": "results.json",
+    "member_sha256": "2ccbfd8d54caaf190935a176f39425eb46f25f9f3a85b7589250c09e583f8ee1",
+    "reported_run": "target/regex-audit/run-q236eb6b",
+    "upload_name": "results.json.zip",
+    "upload_sha256": "9391855d56ed79b84b017422e1a416aec8a7c71a6d84fa505512a0f89ce460a2"
+  },
+  "status": "laptop audit matches recorded baseline",
+  "summed_worker_wall_seconds": 10.886155875,
+  "verified_date": "2026-12-21"
+}

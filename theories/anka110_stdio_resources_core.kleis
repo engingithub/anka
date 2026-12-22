@@ -1,0 +1,19 @@
+import "anka110_stdio_core.kleis"
+data SIUse = SIUse(streams : BitVec64,retained : BitVec64,spent : BitVec64)
+define si_reservable(u : SIUse,n : BitVec64,bytes : BitVec64,work : BitVec64,p : SIPolicy) = match u { SIUse(s,r,w) =>
+ si_policy(p) ∧ na_room(s,n,si_stream_limit(p)) ∧ na_room(r,bytes,si_retained_limit(p)) ∧ na_room(w,work,si_work_limit(p)) }
+define si_reserve(u : SIUse,n : BitVec64,bytes : BitVec64,work : BitVec64,p : SIPolicy) =
+ if si_reservable(u,n,bytes,work,p) then match u { SIUse(s,r,w) => SIUse(bvadd(s,n),bvadd(r,bytes),bvadd(w,work)) } else u
+// A release receipt is consumed by the owning lifecycle, exactly once.
+define si_refund(u : SIUse,n : BitVec64,bytes : BitVec64,once : Bool) = match u { SIUse(s,r,w) =>
+ if once ∧ bvule(n,s) ∧ bvule(bytes,r) then SIUse(bvsub(s,n),bvsub(r,bytes),w) else u }
+define si_buffer_charge(payload : BitVec64,metadata : BitVec64,p : SIPolicy) =
+ si_policy(p) ∧ bvule(payload,si_buffer_limit(p)) ∧ na_room(payload,metadata,si_retained_limit(p))
+// Include format snapshot, plan, argument descriptors and all copied strings.
+define si_plan_charge(format : BitVec64,plan : BitVec64,args : BitVec64,strings : BitVec64,p : SIPolicy) =
+ si_policy(p) ∧ bvule(format,si_format_limit(p)) ∧
+ na_room(format,plan,si_retained_limit(p)) ∧ na_room(bvadd(format,plan),args,si_retained_limit(p)) ∧
+ na_room(bvadd(bvadd(format,plan),args),strings,si_retained_limit(p))
+define si_slice(remaining : BitVec64,quantum : BitVec64) = si_min(remaining,quantum)
+define si_progress(cursor : BitVec64,next : BitVec64,extent : BitVec64,spent : BitVec64,p : SIPolicy) =
+ si_policy(p) ∧ bvult(cursor,next) ∧ bvule(next,extent) ∧ na_room(spent,bvsub(next,cursor),si_work_limit(p))

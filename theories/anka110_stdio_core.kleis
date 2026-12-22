@@ -1,0 +1,32 @@
+// TC145: protected stdio/formatting contracts. Definition-only refinement.
+// Reuse the current file receipt and typed-va contracts; no new wire numbers.
+import "anka110_nano_file_streams_core.kleis"
+import "anka110_calls_variadics_core.kleis"
+define si_u(n : ℕ) = cf_u(n)
+define si_yes() = cf_yes()
+define si_no() = cf_no()
+define si_imax() = bvlshr(cf_max(),si_u(1))
+define si_min(a : BitVec64,b : BitVec64) = na_min(a,b)
+define si_max(a : BitVec64,b : BitVec64) = if bvule(a,b) then b else a
+// All fields are selected policy. Byte widths/INT_MAX remain target semantics.
+data SIPolicy = SIPolicy(streams : BitVec64,buffer : BitVec64,format : BitVec64,output : BitVec64,args : BitVec64,fields : BitVec64,work : BitVec64,retained : BitVec64,locks : BitVec64)
+define si_stream_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => s }
+define si_buffer_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => b }
+define si_format_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => f }
+define si_output_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => o }
+define si_arg_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => a }
+define si_field_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => d }
+define si_work_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => w }
+define si_retained_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => r }
+define si_lock_limit(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) => l }
+define si_policy(p : SIPolicy) = match p { SIPolicy(s,b,f,o,a,d,w,r,l) =>
+ s≠si_u(0) ∧ f≠si_u(0) ∧ a≠si_u(0) ∧ d≠si_u(0) ∧ w≠si_u(0) ∧ l≠si_u(0) ∧
+ ca_host(s) ∧ ca_host(b) ∧ ca_host(f) ∧ ca_host(o) ∧ ca_host(a) ∧ ca_host(d) ∧ ca_host(w) ∧ ca_host(r) ∧ ca_host(l) }
+// Small witness profile, NOT a production default or an implicit second ceiling.
+define si_fixture_policy() = SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16))
+define si_dead_ref(r : NARef) = NARef(nar_owner(r),nar_slot(r),nar_epoch(r),si_no())
+define si_dead_file(f : NAFile) = NAFile(si_dead_ref(naf_ref(f)),naf_object(f),naf_version(f),naf_position(f),naf_length(f),naf_pending(f),naf_pending_bytes(f),naf_eof(f),naf_error(f))
+
+// Full-width immutable view identity. This wrapper avoids the selected Kleis
+// build's direct BitVec(256) operation-domain translation issue; no narrowing.
+data SFView = SFView(identity : BitVec(256))

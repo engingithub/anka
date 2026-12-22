@@ -1,0 +1,56 @@
+import "anka110_format_syntax_core.kleis"
+// intmax_t's canonical kind is an explicit reviewed ABI choice, not host sizeof.
+define sf_signed_kind(l : SFLength,max_kind : TDIntKind) = match l {
+ SFHH => TDSChar | SFH => TDShort | SFL => TDLong | SFLL => TDLongLong |
+ SFJ => max_kind | SFZ => TDLong | SFT => TDLong | other => TDInt }
+define sf_value_kind(c : SFConv,l : SFLength,max_kind : TDIntKind) =
+ let k = sf_signed_kind(l,max_kind) in if c=SFDecimal ∨ c=SFCount then k else td_unsigned_peer(k)
+define sf_expected_integer(c : SFConv,l : SFLength,max_kind : TDIntKind) = CAInteger(td_promote(sf_value_kind(c,l,max_kind)))
+// Retrieval uses the promoted type; conversion then uses the target length.
+// In particular %hhu/%hu truncate to 8/16 bits, %hhd/%hd sign-extend them.
+define sf_converted_integer(value : BitVec64,c : SFConv,l : SFLength,max_kind : TDIntKind) =
+ td_repr(sf_value_kind(c,l,max_kind),value)
+define sf_character_byte(value : BitVec64) = td_repr(TDUChar,value)
+// Consume the actual exact TC144 type; the formatting layer separately checks
+// its conversion. No va_arg relaxation or pointer bit reinterpretation occurs.
+define sf_integer_argument(v : CAVa,call : BitVec64,epoch : BitVec64,stored : CAType,c : SFConv,l : SFLength,max_kind : TDIntKind,lease : Bool) =
+ sf_integer(c) ∧ (max_kind=TDLong ∨ max_kind=TDLongLong) ∧
+ ca_va_ok(v,call,epoch,stored,sf_expected_integer(c,l,max_kind),lease)
+define sf_star_argument(v : CAVa,call : BitVec64,epoch : BitVec64,stored : CAType,lease : Bool) =
+ ca_va_ok(v,call,epoch,stored,CAInteger(TDInt),lease)
+// A checked formatter may accept corresponding promoted signed/unsigned kinds
+// only for values representable in BOTH; retrieve using the actual exact kind.
+// This explicit formatting conversion is not a change to TC144 va_arg.
+define sf_corresponding(stored : CAType,expected : CAType,value : BitVec64) = match stored {
+ CAInteger(a) => match expected { CAInteger(b) =>
+ a=b ∨ (td_unsigned_peer(a)=td_unsigned_peer(b) ∧ td_unsigned(a)≠td_unsigned(b) ∧ bvule(value,bvsub(td_signbit(a),si_u(1)))) | other => si_no() }
+ | other => si_no() }
+define sf_integer_value_argument(v : CAVa,call : BitVec64,epoch : BitVec64,stored : CAType,c : SFConv,l : SFLength,max_kind : TDIntKind,value : BitVec64,lease : Bool) =
+ sf_integer(c) ∧ (max_kind=TDLong ∨ max_kind=TDLongLong) ∧ ca_va_ok(v,call,epoch,stored,stored,lease) ∧
+ sf_corresponding(stored,sf_expected_integer(c,l,max_kind),value)
+define sf_data_argument(v : CAVa,call : BitVec64,epoch : BitVec64,stored : CAType,key : BitVec64,lease : Bool) =
+ key≠si_u(0) ∧ ca_va_ok(v,call,epoch,stored,CAData(key),lease)
+// %s uses a pinned byte view. A precision can stop before NUL; otherwise NUL
+// must be within the readable span. Nonzero reads always require a live lease.
+operation sf_view_source_byte : SFView × BitVec64 → BitVec64
+define sf_source_byte(source : BitVec(256),i : BitVec64) = sf_view_source_byte(SFView(source),i)
+define sf_string_bound(source : BitVec(256),extent : BitVec64,length : BitVec64,precision : BitVec64,has_precision : Bool,live : Bool,plain : Bool,p : SIPolicy) =
+ si_policy(p) ∧ bvule(length,si_output_limit(p)) ∧ bvule(length,extent) ∧
+ (has_precision → bvule(length,precision)) ∧
+ ((length=si_u(0) ∧ has_precision ∧ precision=si_u(0)) ∨ (live ∧ plain ∧ source≠cf_id(0) ∧
+ (∀ i : BitVec64 . bvult(i,length) → (sf_source_byte(source,i)≠si_u(0) ∧ bvule(sf_source_byte(source,i),si_u(255)))) ∧
+ ((has_precision ∧ length=precision) ∨ (bvult(length,extent) ∧ sf_source_byte(source,length)=si_u(0)))))
+// Checked %n stores only into the authenticated, writable scalar view of the
+// exact length-modifier kind. It is staged until full format validation.
+define sf_count_store(kind : TDIntKind,count : BitVec64,extent : BitVec64,live : Bool,writable : Bool,scalar : Bool,disjoint : Bool,validated : Bool) =
+ ¬td_unsigned(kind) ∧ kind≠TDBool ∧ live ∧ writable ∧ scalar ∧ disjoint ∧ validated ∧
+ bvule(td_bytes(kind),extent) ∧ bvule(count,bvsub(td_signbit(kind),si_u(1)))
+define sf_count_value(old : BitVec64,count : BitVec64,allowed : Bool) = if allowed then count else old
+// A byte format writes byte-oriented streams; wchar_t data use TC142 conversion.
+define sf_byte_orientation(orientation : BitVec64) = orientation=si_u(0) ∨ orientation=si_u(1)
+// Frozen locale/source/type identities must remain exact through rendering.
+define sf_snapshot(format : BitVec(256),actual : BitVec(256),locale : BitVec(256),current_locale : BitVec(256),verified : Bool) =
+ cf_profile(format,actual,verified) ∧ cf_profile(locale,current_locale,verified)
+define sf_scan_budget(spent : BitVec64,bytes : BitVec64,terminator : Bool,p : SIPolicy) =
+ si_policy(p) ∧ na_room(spent,bytes,si_work_limit(p)) ∧
+ (¬terminator ∨ na_room(bvadd(spent,bytes),si_u(1),si_work_limit(p)))

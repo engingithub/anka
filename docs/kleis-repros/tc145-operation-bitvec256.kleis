@@ -1,0 +1,6 @@
+// Diagnostic only, excluded from all passing gates. Expected: proven.
+import "stdlib/prelude.kleis"
+operation io145_direct_byte : BitVec(256) × BitVec64 → BitVec64
+example "IO145-direct-operation-domain" {
+    assert(∀ key : BitVec(256) . io145_direct_byte(key,bvconst(0,64))=io145_direct_byte(key,bvconst(0,64)))
+}

@@ -1,0 +1,151 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_format_arguments_core.kleis"
+
+example "IO145-arguments-int" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFDefault,TDLong,si_yes()))
+}
+
+example "IO145-arguments-hh-promoted" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFHH,TDLong,si_yes()))
+}
+
+example "IO145-arguments-h-promoted" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFH,TDLong,si_yes()))
+}
+
+example "IO145-arguments-long" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFL,TDLong,si_yes()))
+}
+
+example "IO145-arguments-long-long" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLongLong),SFDecimal,SFLL,TDLong,si_yes()))
+}
+
+example "IO145-arguments-reviewed-intmax" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFJ,TDLong,si_yes()))
+}
+
+example "IO145-arguments-signed-size" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFZ,TDLong,si_yes()))
+}
+
+example "IO145-arguments-ptrdiff" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFT,TDLong,si_yes()))
+}
+
+example "IO145-arguments-unsigned-short-promotes-int" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFUnsigned,SFH,TDLong,si_yes()))
+}
+
+example "IO145-arguments-unsigned-size" {
+    assert(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDULong),SFUnsigned,SFZ,TDLong,si_yes()))
+}
+
+example "IO145-arguments-deny-code" {
+    assert(¬(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CACode(si_u(1)),SFDecimal,SFDefault,TDLong,si_yes())))
+}
+
+example "IO145-arguments-deny-data" {
+    assert(¬(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAData(si_u(1)),SFDecimal,SFDefault,TDLong,si_yes())))
+}
+
+example "IO145-arguments-deny-epoch" {
+    assert(¬(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(3),CAInteger(TDInt),SFDecimal,SFDefault,TDLong,si_yes())))
+}
+
+example "IO145-arguments-deny-lease" {
+    assert(¬(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFDefault,TDLong,si_no())))
+}
+
+example "IO145-arguments-star-is-int" {
+    assert(¬(sf_star_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),si_yes())))
+}
+
+example "IO145-arguments-positive-corresponding" {
+    assert(sf_integer_value_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFHex,SFDefault,TDLong,si_u(42),si_yes()))
+}
+
+example "IO145-arguments-negative-not-unsigned" {
+    assert(¬(sf_integer_value_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFHex,SFDefault,TDLong,cf_max(),si_yes())))
+}
+
+example "IO145-arguments-rank-not-size" {
+    assert(¬(sf_corresponding(CAInteger(TDInt),CAInteger(TDULong),si_u(42))))
+}
+
+example "IO145-arguments-char-view" {
+    assert(sf_data_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAData(si_u(5)),si_u(5),si_yes()))
+}
+
+example "IO145-arguments-code-not-string" {
+    assert(¬(sf_data_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CACode(si_u(5)),si_u(5),si_yes())))
+}
+
+example "IO145-arguments-ended-cursor" {
+    assert(¬(sf_data_argument(ca_va_end(ca_va_start(si_u(1),si_u(2),si_u(3))),si_u(1),si_u(2),CAData(si_u(5)),si_u(5),si_yes())))
+}
+
+example "IO145-arguments-zero-precision-no-read" {
+    assert(sf_string_bound(cf_id(0),si_u(0),si_u(0),si_u(0),si_yes(),si_no(),si_no(),si_fixture_policy()))
+}
+
+example "IO145-arguments-precision-bounded-string" {
+    assert(∀ key : BitVec(256) . (key≠cf_id(0) ∧ sf_source_byte(key,si_u(0))=si_u(65) ∧ sf_source_byte(key,si_u(1))=si_u(66)) → sf_string_bound(key,si_u(2),si_u(2),si_u(2),si_yes(),si_yes(),si_yes(),si_fixture_policy()))
+}
+
+example "IO145-arguments-unbounded-string-needs-nul" {
+    assert(∀ key : BitVec(256) . ¬sf_string_bound(key,si_u(2),si_u(2),si_u(0),si_no(),si_yes(),si_yes(),si_fixture_policy()))
+}
+
+example "IO145-arguments-count-short-exact" {
+    assert(sf_count_store(TDShort,si_u(32767),si_u(2),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))
+}
+
+example "IO145-arguments-count-short-overflow" {
+    assert(¬(sf_count_store(TDShort,si_u(32768),si_u(2),si_yes(),si_yes(),si_yes(),si_yes(),si_yes())))
+}
+
+example "IO145-arguments-count-no-pointer-cell" {
+    assert(¬(sf_count_store(TDInt,si_u(3),si_u(16),si_yes(),si_yes(),si_no(),si_yes(),si_yes())))
+}
+
+example "IO145-arguments-count-failure-unchanged" {
+    assert(sf_count_value(si_u(17),si_u(20),si_no())=si_u(17))
+}
+
+example "IO145-arguments-format-snapshot-rebound" {
+    assert(¬(sf_snapshot(cf_id(1),cf_id(2),cf_id(3),cf_id(3),si_yes())))
+}
+
+example "IO145-arguments-byte-on-wide-stream-refused" {
+    assert(¬(sf_byte_orientation(si_u(2))))
+}
+
+example "IO145-arguments-terminator-cost-counted" {
+    assert(¬(sf_scan_budget(si_u(9998),si_u(2),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-arguments-precision-cost-no-terminator" {
+    assert(sf_scan_budget(si_u(9998),si_u(2),si_no(),si_fixture_policy()))
+}
+
+example "IO145-arguments-length-conversion-hhu" {
+    assert(sf_converted_integer(si_u(511),SFUnsigned,SFHH,TDLong)=si_u(255))
+}
+
+example "IO145-arguments-length-conversion-hu" {
+    assert(sf_converted_integer(si_u(65537),SFUnsigned,SFH,TDLong)=si_u(1))
+}
+
+example "IO145-arguments-length-conversion-hhd" {
+    assert(sf_converted_integer(si_u(255),SFDecimal,SFHH,TDLong)=si_u(18446744073709551615))
+}
+
+example "IO145-arguments-length-conversion-hd" {
+    assert(sf_converted_integer(si_u(65535),SFDecimal,SFH,TDLong)=si_u(18446744073709551615))
+}
+
+example "IO145-arguments-char-conversion" {
+    assert(sf_character_byte(si_u(511))=si_u(255))
+}

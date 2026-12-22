@@ -1,0 +1,167 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_stdio_transfers_core.kleis"
+
+example "IO145-transfers-read-prefix" {
+    assert(nat_items(si_read(si_stream(),si_u(3),si_u(3),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=si_u(2))
+}
+
+example "IO145-transfers-read-position" {
+    assert(naf_position(nat_file(si_read(si_stream(),si_u(3),si_u(3),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))))=si_u(8))
+}
+
+example "IO145-transfers-zero-size" {
+    assert(si_read(si_stream(),si_u(0),si_u(18446744073709551615),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))=NATransfer(na_file(),si_u(0),NAOK))
+}
+
+example "IO145-transfers-error-is-not-eof" {
+    assert(naf_eof(nat_file(si_read(si_stream(),si_u(1),si_u(8),si_u(0),NAIO,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))))=si_no())
+}
+
+example "IO145-transfers-error-flag" {
+    assert(naf_error(nat_file(si_read(si_stream(),si_u(1),si_u(8),si_u(2),NAIO,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))))=si_yes())
+}
+
+example "IO145-transfers-eof-at-exact-end" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(128),si_u(100),NAEnd,si_yes(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NAEnd)
+}
+
+example "IO145-transfers-false-eof" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(128),si_u(99),NAEnd,si_yes(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NAInvalid)
+}
+
+example "IO145-transfers-deny-pointer-cells" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_no(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-deny-authority" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_no(),si_yes(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-deny-revision" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(21),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-deny-object" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(11),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-deny-request" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(0),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-deny-excess" {
+    assert(nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(9),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-deny-product-overflow" {
+    assert(nat_status(si_read(si_stream(),si_u(9223372036854775808),si_u(3),si_u(0),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied)
+}
+
+example "IO145-transfers-byte-255-is-not-eof" {
+    assert(si_getc(si_read(si_stream(),si_u(1),si_u(1),si_u(1),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)),si_u(255))=si_u(255))
+}
+
+example "IO145-transfers-byte-zero" {
+    assert(si_getc(si_read(si_stream(),si_u(1),si_u(1),si_u(1),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)),si_u(0))=si_u(0))
+}
+
+example "IO145-transfers-getc-failure" {
+    assert(si_getc(si_read(si_stream(),si_u(1),si_u(8),si_u(0),NAIO,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)),si_u(255))=cf_max())
+}
+
+example "IO145-transfers-line-nul-room" {
+    assert(si_line_room(si_u(8),si_u(6),si_u(1),si_u(8)))
+}
+
+example "IO145-transfers-line-overflow" {
+    assert(¬(si_line_room(si_u(8),si_u(7),si_u(1),si_u(8))))
+}
+
+example "IO145-transfers-ungetc-clears-eof" {
+    assert(si_ungetc(SIPushback(si_u(0),si_yes()),si_u(255),si_u(1),si_yes())=SIPushback(si_u(1),si_no()))
+}
+
+example "IO145-transfers-ungetc-eof-refused" {
+    assert(si_ungetc(SIPushback(si_u(0),si_yes()),cf_max(),si_u(1),si_yes())=SIPushback(si_u(0),si_yes()))
+}
+
+example "IO145-transfers-pushback-configured" {
+    assert(si_ungetc(SIPushback(si_u(63),si_no()),si_u(65),si_u(64),si_yes())=SIPushback(si_u(64),si_no()))
+}
+
+example "IO145-transfers-seek-back-to-zero" {
+    assert(si_seek_offset(si_u(10),si_u(18446744073709551606),si_u(100)))
+}
+
+example "IO145-transfers-seek-underflow" {
+    assert(¬(si_seek_offset(si_u(10),si_u(18446744073709551605),si_u(100))))
+}
+
+example "IO145-transfers-seek-past-end" {
+    assert(¬(si_seek_offset(si_u(99),si_u(2),si_u(100))))
+}
+
+example "IO145-transfers-seek-min-offset" {
+    assert(¬(si_seek_offset(si_u(0),si_u(9223372036854775808),si_u(100))))
+}
+
+example "IO145-transfers-seek-end" {
+    assert(si_seek_offset(si_u(99),si_u(1),si_u(100)))
+}
+
+example "IO145-transfers-getline-capacity" {
+    assert(si_line_growth(si_u(64),si_u(63),si_u(128),si_u(128)))
+}
+
+example "IO145-transfers-getline-needs-nul" {
+    assert(¬(si_line_growth(si_u(64),si_u(64),si_u(128),si_u(128))))
+}
+
+example "IO145-transfers-line-keeps-newline" {
+    assert(si_line_step(SILine(si_u(2),si_no(),si_no(),si_no()),si_u(10),si_yes(),si_no(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_yes(),si_no(),si_no()))
+}
+
+example "IO145-transfers-line-embedded-nul" {
+    assert(si_line_step(SILine(si_u(2),si_no(),si_no(),si_no()),si_u(0),si_yes(),si_no(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_no(),si_no(),si_no()))
+}
+
+example "IO145-transfers-line-full-stops" {
+    assert(si_line_step(SILine(si_u(6),si_no(),si_no(),si_no()),si_u(65),si_yes(),si_no(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(7),si_yes(),si_no(),si_no()))
+}
+
+example "IO145-transfers-line-capacity-one-no-read" {
+    assert(si_line_step(SILine(si_u(0),si_no(),si_no(),si_no()),si_u(0),si_no(),si_no(),si_no(),si_u(1),si_fixture_policy())=SILine(si_u(0),si_yes(),si_no(),si_no()))
+}
+
+example "IO145-transfers-line-zero-refused" {
+    assert(si_line_step(SILine(si_u(0),si_no(),si_no(),si_no()),si_u(0),si_no(),si_no(),si_no(),si_u(0),si_fixture_policy())=SILine(si_u(0),si_yes(),si_no(),si_yes()))
+}
+
+example "IO145-transfers-line-partial-eof" {
+    assert(si_line_step(SILine(si_u(3),si_no(),si_no(),si_no()),si_u(0),si_no(),si_yes(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_yes(),si_yes(),si_no()))
+}
+
+example "IO145-transfers-line-prefix-at-eof-succeeds" {
+    assert(si_line_result(SILine(si_u(3),si_yes(),si_yes(),si_no())))
+}
+
+example "IO145-transfers-line-empty-eof-null" {
+    assert(¬(si_line_result(SILine(si_u(0),si_yes(),si_yes(),si_no()))))
+}
+
+example "IO145-transfers-line-error-null" {
+    assert(¬(si_line_result(SILine(si_u(3),si_yes(),si_no(),si_yes()))))
+}
+
+example "IO145-transfers-line-error-observation" {
+    assert(si_line_step(SILine(si_u(3),si_no(),si_no(),si_no()),si_u(0),si_no(),si_no(),si_yes(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_yes(),si_no(),si_yes()))
+}
+
+example "IO145-transfers-clearerr-keeps-pending" {
+    assert(naf_pending(na_clearerr(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_yes(),si_yes())))=si_u(30))
+}
+
+example "IO145-transfers-closed-public-flush-refused" {
+    assert(¬(si_public_flush(si_no(),si_yes(),si_yes())))
+}

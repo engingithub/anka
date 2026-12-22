@@ -1,0 +1,28 @@
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks.test_archive_identity_and_resource_refusals_precede_use) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks.test_comments_and_uninstantiated_templates_do_not_supply_headers) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks.test_configuration_preserves_nls_without_inventing_host_types) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks.test_invalid_and_nondefault_diagnostic_policies) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks.test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks.test_no_network_without_fetch_and_no_bad_download_publication) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks.test_recipe_and_existing_nano_pin_match) ... ok
+test_unicode_port_requires_exact_sources_generator_and_revision (__main__.AuditChecks.test_unicode_port_requires_exact_sources_generator_and_revision) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks.test_unsafe_tar_member_is_never_extracted) ... ok
+setUpClass (__main__.NativeTransportChecks) ... ERROR
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tempfile.py:1019: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/anka-tc124-abi-gg79hxxo'>
+  _warnings.warn(warn_message, ResourceWarning)
+
+======================================================================
+ERROR: setUpClass (__main__.NativeTransportChecks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/853e8b799f66/anka-nano-audit-main/scripts/test_anka110_regex_audit.py", line 119, in setUpClass
+    cls.compilers=Compilers(limits());cls.addClassCleanup(cls.compilers.close)
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/853e8b799f66/anka-nano-audit-main/scripts/anka_regex_audit.py", line 298, in __init__
+    raise ValueError('native wrapper bound changed: ' + old)
+ValueError: native wrapper bound changed: 16777208
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.341s
+
+FAILED (errors=1)

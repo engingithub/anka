@@ -1,0 +1,7 @@
+// Diagnostic control: the same 256-bit identity, with no narrowing or axiom.
+import "stdlib/prelude.kleis"
+data IO145Identity = IO145Identity(bits : BitVec(256))
+operation io145_wrapped_byte : IO145Identity × BitVec64 → BitVec64
+example "IO145-wrapped-operation-domain" {
+    assert(∀ key : BitVec(256) . io145_wrapped_byte(IO145Identity(key),bvconst(0,64))=io145_wrapped_byte(IO145Identity(key),bvconst(0,64)))
+}

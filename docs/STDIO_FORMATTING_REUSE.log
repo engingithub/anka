@@ -1,0 +1,306 @@
+{"file": "anka110_nano_file_streams.kleis", "witnesses": 58, "hostile": false, "exit_code": 0, "passed": true, "elapsed_seconds": 6.512}
+✅ TC139 file_streams 001
+✅ TC139 file_streams 002
+✅ TC139 file_streams 003
+✅ TC139 file_streams 004
+✅ TC139 file_streams 005
+✅ TC139 file_streams 006
+✅ TC139 file_streams 007
+✅ TC139 file_streams 008
+✅ TC139 file_streams 009
+✅ TC139 file_streams 010
+✅ TC139 file_streams 011
+✅ TC139 file_streams 012
+✅ TC139 file_streams 013
+✅ TC139 file_streams 014
+✅ TC139 file_streams 015
+✅ TC139 file_streams 016
+✅ TC139 file_streams 017
+✅ TC139 file_streams 018
+✅ TC139 file_streams 019
+✅ TC139 file_streams 020
+✅ TC139 file_streams 021
+✅ TC139 file_streams 022
+✅ TC139 file_streams 023
+✅ TC139 file_streams 024
+✅ TC139 file_streams 025
+✅ TC139 file_streams 026
+✅ TC139 file_streams 027
+✅ TC139 file_streams 028
+✅ TC139 file_streams 029
+✅ TC139 file_streams 030
+✅ TC139 file_streams 031
+✅ TC139 file_streams 032
+✅ TC139 file_streams 033
+✅ TC139 file_streams 034
+✅ TC139 file_streams 035
+✅ TC139 file_streams 036
+✅ TC139 file_streams 037
+✅ TC139 file_streams 038
+✅ TC139 file_streams 039
+✅ TC139 file_streams 040
+✅ TC139 file_streams 041
+✅ TC139 file_streams 042
+✅ TC139 file_streams 043
+✅ TC139 file_streams 044
+✅ TC139 file_streams 045
+✅ TC139 file_streams 046
+✅ TC139 file_streams 047
+✅ TC139 file_streams 048
+✅ TC139 file_streams 049
+✅ TC139 file_streams 050
+✅ TC139 file_streams 051
+✅ TC139 file_streams 052
+✅ TC139 file_streams 053
+✅ TC139 file_streams 054
+✅ TC139 file_streams 055
+✅ TC139 file_streams 056
+✅ TC139 file_streams 057
+✅ TC139 file_streams 058
+
+✅ 58 examples passed
+
+{"file": "anka110_nano_file_streams_false_witnesses.kleis", "witnesses": 58, "hostile": true, "exit_code": 1, "passed": true, "elapsed_seconds": 23.057}
+❌ TC139 file_streams 001
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 002
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 003
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 004
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 005
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 006
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 007
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 008
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 009
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 010
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 011
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 012
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 013
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 014
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 015
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 016
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 017
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 018
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 019
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 020
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 021
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 022
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 023
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 024
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 025
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 026
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 027
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 028
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 029
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 030
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 031
+   Assertion disproved by Z3. Counterexample: f = NAFile(Operation { name: "NARef", args: [Operation { name: "bvconst", args: [Const("0"), Const("256")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Const("(live (ref (NAFile (NARef #x0000000000000000000000000000000000000000000000000000000000000000\n                          #x0000000000000000\n                          #x0000000000000000\n                          false)\n                   #x0000000000000000\n                   #x0000000000000000\n                   #x0000000000000000\n                   #x0000000000000000\n                   #x0000000000000000\n                   #x0000000000000000\n                   false\n                   false)))")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, (eof (NAFile (NARef #x0000000000000000000000000000000000000000000000000000000000000000
+                    #x0000000000000000
+                    #x0000000000000000
+                    false)
+             #x0000000000000000
+             #x0000000000000000
+             #x0000000000000000
+             #x0000000000000000
+             #x0000000000000000
+             #x0000000000000000
+             false
+             false)), (error (NAFile (NARef #x0000000000000000000000000000000000000000000000000000000000000000
+                      #x0000000000000000
+                      #x0000000000000000
+                      false)
+               #x0000000000000000
+               #x0000000000000000
+               #x0000000000000000
+               #x0000000000000000
+               #x0000000000000000
+               #x0000000000000000
+               false
+               false)))
+❌ TC139 file_streams 032
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 033
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 034
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 035
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 036
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 037
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 038
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 039
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 040
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 041
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 042
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 043
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 044
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 045
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 046
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 047
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 048
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 049
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 050
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 051
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 052
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 053
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 054
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 055
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 056
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 057
+   Assertion disproved by Z3. Counterexample:
+❌ TC139 file_streams 058
+   Assertion disproved by Z3. Counterexample:
+
+❌ 0/58 examples passed (58 failed)
+
+{"file": "anka110_calls_variadics.kleis", "witnesses": 29, "hostile": false, "exit_code": 0, "passed": true, "elapsed_seconds": 0.257}
+✅ CA144-variadics-promote-TDBool
+✅ CA144-variadics-promote-TDChar
+✅ CA144-variadics-promote-TDSChar
+✅ CA144-variadics-promote-TDUChar
+✅ CA144-variadics-promote-TDShort
+✅ CA144-variadics-promote-TDUShort
+✅ CA144-variadics-keep-TDInt
+✅ CA144-variadics-keep-TDUInt
+✅ CA144-variadics-keep-TDLong
+✅ CA144-variadics-keep-TDULong
+✅ CA144-variadics-keep-TDLongLong
+✅ CA144-variadics-keep-TDULongLong
+✅ CA144-variadics-keep-data
+✅ CA144-variadics-fetch-data
+✅ CA144-variadics-keep-function
+✅ CA144-variadics-fetch-function
+✅ CA144-variadics-fetch-int
+✅ CA144-variadics-unpromoted
+✅ CA144-variadics-wrong-request
+✅ CA144-variadics-data-vs-code
+✅ CA144-variadics-expired-call
+✅ CA144-variadics-expired-epoch
+✅ CA144-variadics-revoked-lease
+✅ CA144-variadics-ended
+✅ CA144-variadics-exhausted
+✅ CA144-variadics-advance-one
+✅ CA144-variadics-wrong-type-preserves-cursor
+✅ CA144-variadics-copy-independent
+✅ CA144-variadics-end-idempotent
+
+✅ 29 examples passed
+
+{"file": "anka110_calls_variadics_false_witnesses.kleis", "witnesses": 29, "hostile": true, "exit_code": 1, "passed": true, "elapsed_seconds": 0.435}
+❌ CA144-variadics-promote-TDBool
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-promote-TDChar
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-promote-TDSChar
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-promote-TDUChar
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-promote-TDShort
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-promote-TDUShort
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-TDInt
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-TDUInt
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-TDLong
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-TDULong
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-TDLongLong
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-TDULongLong
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-data
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-fetch-data
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-keep-function
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-fetch-function
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-fetch-int
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-unpromoted
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-wrong-request
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-data-vs-code
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-expired-call
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-expired-epoch
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-revoked-lease
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-ended
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-exhausted
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-advance-one
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-wrong-type-preserves-cursor
+   Assertion disproved by Z3. Counterexample:
+❌ CA144-variadics-copy-independent
+   Assertion disproved by Z3. Counterexample: v = CAVa(Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, (active (CAVa #x0000000000000000
+              #x0000000000000000
+              #x0000000000000000
+              #x0000000000000000
+              false)))
+❌ CA144-variadics-end-idempotent
+   Assertion disproved by Z3. Counterexample: v = CAVa(Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, Operation { name: "bvconst", args: [Const("0"), Const("64")], span: None }, (active (CAVa #x0000000000000000
+              #x0000000000000000
+              #x0000000000000000
+              #x0000000000000000
+              false)))
+
+❌ 0/29 examples passed (29 failed)

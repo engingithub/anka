@@ -1,0 +1,1338 @@
+{
+  "schema_version": 1,
+  "task": "TC145",
+  "families": {
+    "stdio_resources": [
+      {
+        "name": "IO145-resources-profile",
+        "assert": "si_policy(si_fixture_policy())"
+      },
+      {
+        "name": "IO145-resources-large-explicit-profile",
+        "assert": "si_policy(SIPolicy(si_u(100000),si_u(16777216),si_u(1024),si_u(1073741824),si_u(8192),si_u(256),si_u(10000),si_u(4294967296),si_u(16)))"
+      },
+      {
+        "name": "IO145-resources-unbuffered-policy",
+        "assert": "si_policy(SIPolicy(si_u(4),si_u(0),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))"
+      },
+      {
+        "name": "IO145-resources-zero-streams",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(0),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-resources-zero-format",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(4),si_u(128),si_u(0),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-resources-zero-args",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(0),si_u(256),si_u(10000),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-resources-zero-fields",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(0),si_u(10000),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-resources-zero-work",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(0),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-resources-zero-locks",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(0))))"
+      },
+      {
+        "name": "IO145-resources-unrepresentable",
+        "assert": "\u00ac(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(9223372036854775808),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-resources-exact-reservation",
+        "assert": "si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(1),si_u(384),si_u(10),si_fixture_policy())=SIUse(si_u(4),si_u(16384),si_u(10000))"
+      },
+      {
+        "name": "IO145-resources-refuse-streams",
+        "assert": "si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(2),si_u(0),si_u(0),si_fixture_policy())=SIUse(si_u(3),si_u(16000),si_u(9990))"
+      },
+      {
+        "name": "IO145-resources-refuse-retained",
+        "assert": "si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(0),si_u(385),si_u(0),si_fixture_policy())=SIUse(si_u(3),si_u(16000),si_u(9990))"
+      },
+      {
+        "name": "IO145-resources-refuse-spent",
+        "assert": "si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(0),si_u(0),si_u(11),si_fixture_policy())=SIUse(si_u(3),si_u(16000),si_u(9990))"
+      },
+      {
+        "name": "IO145-resources-refund-keeps-spent",
+        "assert": "si_refund(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(2),si_u(100),si_yes())=SIUse(si_u(1),si_u(15900),si_u(9990))"
+      },
+      {
+        "name": "IO145-resources-no-second-refund",
+        "assert": "si_refund(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(2),si_u(100),si_no())=SIUse(si_u(3),si_u(16000),si_u(9990))"
+      },
+      {
+        "name": "IO145-resources-refund-underflow",
+        "assert": "si_refund(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(4),si_u(100),si_yes())=SIUse(si_u(3),si_u(16000),si_u(9990))"
+      },
+      {
+        "name": "IO145-resources-charge-metadata",
+        "assert": "si_buffer_charge(si_u(128),si_u(16256),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-resources-charge-overflow",
+        "assert": "\u00ac(si_buffer_charge(si_u(128),si_u(16257),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-resources-plan-all-components",
+        "assert": "si_plan_charge(si_u(1024),si_u(1024),si_u(2048),si_u(12288),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-resources-plan-string-overflow",
+        "assert": "\u00ac(si_plan_charge(si_u(1024),si_u(1024),si_u(2048),si_u(12289),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-resources-partial-final-slice",
+        "assert": "si_slice(si_u(7),si_u(50))=si_u(7)"
+      },
+      {
+        "name": "IO145-resources-zero-progress",
+        "assert": "\u00ac(si_progress(si_u(10),si_u(10),si_u(100),si_u(5),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-resources-monotone-progress",
+        "assert": "si_progress(si_u(10),si_u(17),si_u(100),si_u(9993),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-resources-refusal-preserves",
+        "assert": "\u2200 s : SIUse . \u2200 p : SIPolicy . \u00acsi_reservable(s,si_u(1),si_u(32),si_u(1),p) \u2192 si_reserve(s,si_u(1),si_u(32),si_u(1),p)=s"
+      }
+    ],
+    "stdio_streams": [
+      {
+        "name": "IO145-streams-open-read",
+        "assert": "si_open(si_u(114),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-streams-open-update",
+        "assert": "si_open(si_u(114),si_yes(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-streams-open-no-truncate",
+        "assert": "\u00ac(si_open(si_u(119),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no()))"
+      },
+      {
+        "name": "IO145-streams-open-truncate-grant",
+        "assert": "si_open(si_u(119),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-streams-open-no-atomic-append",
+        "assert": "\u00ac(si_open(si_u(97),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_no()))"
+      },
+      {
+        "name": "IO145-streams-open-atomic-append-grant",
+        "assert": "si_open(si_u(97),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-streams-exclusive-existing",
+        "assert": "\u00ac(si_open(si_u(119),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-streams-invalid-mode",
+        "assert": "\u00ac(si_open(si_u(113),si_no(),si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-streams-attach-does-not-truncate",
+        "assert": "si_attach(si_u(119),si_no(),si_no(),si_yes(),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-streams-attach-read-only",
+        "assert": "\u00ac(si_attach(si_u(114),si_yes(),si_yes(),si_no(),si_no(),si_yes()))"
+      },
+      {
+        "name": "IO145-streams-attach-stale",
+        "assert": "\u00ac(si_attach(si_u(114),si_no(),si_yes(),si_yes(),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-streams-exact-owner",
+        "assert": "si_stream_authority(si_stream(),cf_id(1),si_u(2),si_u(3),si_yes())"
+      },
+      {
+        "name": "IO145-streams-deny-owner",
+        "assert": "\u00ac(si_stream_authority(si_stream(),cf_id(2),si_u(2),si_u(3),si_yes()))"
+      },
+      {
+        "name": "IO145-streams-deny-slot",
+        "assert": "\u00ac(si_stream_authority(si_stream(),cf_id(1),si_u(9),si_u(3),si_yes()))"
+      },
+      {
+        "name": "IO145-streams-deny-epoch",
+        "assert": "\u00ac(si_stream_authority(si_stream(),cf_id(1),si_u(2),si_u(4),si_yes()))"
+      },
+      {
+        "name": "IO145-streams-deny-forged",
+        "assert": "\u00ac(si_stream_authority(si_stream(),cf_id(1),si_u(2),si_u(3),si_no()))"
+      },
+      {
+        "name": "IO145-streams-turn-output-to-input",
+        "assert": "\u00ac(si_turn(SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0)),si_yes(),si_u(1)))"
+      },
+      {
+        "name": "IO145-streams-turn-input-to-output",
+        "assert": "\u00ac(si_turn(SIStream(na_file(),si_yes(),si_yes(),SIInput,si_u(0),si_u(0)),si_no(),si_u(1)))"
+      },
+      {
+        "name": "IO145-streams-turn-eof-to-output",
+        "assert": "si_turn(SIStream(na_file(),si_yes(),si_yes(),SIInputEOF,si_u(0),si_u(0)),si_no(),si_u(1))"
+      },
+      {
+        "name": "IO145-streams-turn-position-to-input",
+        "assert": "si_turn(SIStream(na_file(),si_yes(),si_yes(),SISynchronized,si_u(0),si_u(0)),si_yes(),si_u(1))"
+      },
+      {
+        "name": "IO145-streams-turn-position-to-output",
+        "assert": "si_turn(SIStream(na_file(),si_yes(),si_yes(),SISynchronized,si_u(0),si_u(0)),si_no(),si_u(1))"
+      },
+      {
+        "name": "IO145-streams-flush-input-not-position",
+        "assert": "si_after_flush(SIStream(na_file(),si_yes(),si_yes(),SIInput,si_u(0),si_u(0)),si_yes())=SIStream(na_file(),si_yes(),si_yes(),SIInput,si_u(0),si_u(0))"
+      },
+      {
+        "name": "IO145-streams-flush-output-sync",
+        "assert": "si_after_flush(SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0)),si_yes())=SIStream(na_file(),si_yes(),si_yes(),SISynchronized,si_u(0),si_u(0))"
+      },
+      {
+        "name": "IO145-streams-failed-flush",
+        "assert": "si_after_flush(SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0)),si_no())=SIStream(na_file(),si_yes(),si_yes(),SIOutput,si_u(0),si_u(0))"
+      },
+      {
+        "name": "IO145-streams-lock-recursion",
+        "assert": "si_lock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(7),si_fixture_policy())=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(2))"
+      },
+      {
+        "name": "IO145-streams-lock-deny-other",
+        "assert": "si_lock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(8),si_fixture_policy())=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1))"
+      },
+      {
+        "name": "IO145-streams-lock-limit",
+        "assert": "si_lock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(16)),si_u(7),si_fixture_policy())=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(16))"
+      },
+      {
+        "name": "IO145-streams-unlock-final",
+        "assert": "si_unlock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(7))=si_stream()"
+      },
+      {
+        "name": "IO145-streams-unlock-other",
+        "assert": "si_unlock(SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1)),si_u(8))=SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(7),si_u(1))"
+      },
+      {
+        "name": "IO145-streams-seek-past-end-refused",
+        "assert": "si_position(si_stream(),si_u(101),si_yes(),si_yes())=si_stream()"
+      },
+      {
+        "name": "IO145-streams-seek-dirty-refused",
+        "assert": "si_position(si_stream(),si_u(10),si_yes(),si_no())=si_stream()"
+      },
+      {
+        "name": "IO145-streams-seek-clears-eof-not-error",
+        "assert": "sis_file(si_position(SIStream(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(0),si_u(0),si_yes(),si_yes()),si_yes(),si_yes(),SIInputEOF,si_u(0),si_u(0)),si_u(10),si_yes(),si_yes()))=NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(10),si_u(100),si_u(0),si_u(0),si_no(),si_yes())"
+      }
+    ],
+    "stdio_transfers": [
+      {
+        "name": "IO145-transfers-read-prefix",
+        "assert": "nat_items(si_read(si_stream(),si_u(3),si_u(3),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=si_u(2)"
+      },
+      {
+        "name": "IO145-transfers-read-position",
+        "assert": "naf_position(nat_file(si_read(si_stream(),si_u(3),si_u(3),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))))=si_u(8)"
+      },
+      {
+        "name": "IO145-transfers-zero-size",
+        "assert": "si_read(si_stream(),si_u(0),si_u(18446744073709551615),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))=NATransfer(na_file(),si_u(0),NAOK)"
+      },
+      {
+        "name": "IO145-transfers-error-is-not-eof",
+        "assert": "naf_eof(nat_file(si_read(si_stream(),si_u(1),si_u(8),si_u(0),NAIO,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))))=si_no()"
+      },
+      {
+        "name": "IO145-transfers-error-flag",
+        "assert": "naf_error(nat_file(si_read(si_stream(),si_u(1),si_u(8),si_u(2),NAIO,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128))))=si_yes()"
+      },
+      {
+        "name": "IO145-transfers-eof-at-exact-end",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(128),si_u(100),NAEnd,si_yes(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NAEnd"
+      },
+      {
+        "name": "IO145-transfers-false-eof",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(128),si_u(99),NAEnd,si_yes(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NAInvalid"
+      },
+      {
+        "name": "IO145-transfers-deny-pointer-cells",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_no(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-deny-authority",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_no(),si_yes(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-deny-revision",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(10),si_u(21),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-deny-object",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(30),si_u(11),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-deny-request",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(8),NAOK,si_no(),si_u(0),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-deny-excess",
+        "assert": "nat_status(si_read(si_stream(),si_u(1),si_u(8),si_u(9),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-deny-product-overflow",
+        "assert": "nat_status(si_read(si_stream(),si_u(9223372036854775808),si_u(3),si_u(0),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)))=NADenied"
+      },
+      {
+        "name": "IO145-transfers-byte-255-is-not-eof",
+        "assert": "si_getc(si_read(si_stream(),si_u(1),si_u(1),si_u(1),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)),si_u(255))=si_u(255)"
+      },
+      {
+        "name": "IO145-transfers-byte-zero",
+        "assert": "si_getc(si_read(si_stream(),si_u(1),si_u(1),si_u(1),NAOK,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)),si_u(0))=si_u(0)"
+      },
+      {
+        "name": "IO145-transfers-getc-failure",
+        "assert": "si_getc(si_read(si_stream(),si_u(1),si_u(8),si_u(0),NAIO,si_no(),si_u(30),si_u(10),si_u(20),si_yes(),si_yes(),si_u(1),si_u(128)),si_u(255))=cf_max()"
+      },
+      {
+        "name": "IO145-transfers-line-nul-room",
+        "assert": "si_line_room(si_u(8),si_u(6),si_u(1),si_u(8))"
+      },
+      {
+        "name": "IO145-transfers-line-overflow",
+        "assert": "\u00ac(si_line_room(si_u(8),si_u(7),si_u(1),si_u(8)))"
+      },
+      {
+        "name": "IO145-transfers-ungetc-clears-eof",
+        "assert": "si_ungetc(SIPushback(si_u(0),si_yes()),si_u(255),si_u(1),si_yes())=SIPushback(si_u(1),si_no())"
+      },
+      {
+        "name": "IO145-transfers-ungetc-eof-refused",
+        "assert": "si_ungetc(SIPushback(si_u(0),si_yes()),cf_max(),si_u(1),si_yes())=SIPushback(si_u(0),si_yes())"
+      },
+      {
+        "name": "IO145-transfers-pushback-configured",
+        "assert": "si_ungetc(SIPushback(si_u(63),si_no()),si_u(65),si_u(64),si_yes())=SIPushback(si_u(64),si_no())"
+      },
+      {
+        "name": "IO145-transfers-seek-back-to-zero",
+        "assert": "si_seek_offset(si_u(10),si_u(18446744073709551606),si_u(100))"
+      },
+      {
+        "name": "IO145-transfers-seek-underflow",
+        "assert": "\u00ac(si_seek_offset(si_u(10),si_u(18446744073709551605),si_u(100)))"
+      },
+      {
+        "name": "IO145-transfers-seek-past-end",
+        "assert": "\u00ac(si_seek_offset(si_u(99),si_u(2),si_u(100)))"
+      },
+      {
+        "name": "IO145-transfers-seek-min-offset",
+        "assert": "\u00ac(si_seek_offset(si_u(0),si_u(9223372036854775808),si_u(100)))"
+      },
+      {
+        "name": "IO145-transfers-seek-end",
+        "assert": "si_seek_offset(si_u(99),si_u(1),si_u(100))"
+      },
+      {
+        "name": "IO145-transfers-getline-capacity",
+        "assert": "si_line_growth(si_u(64),si_u(63),si_u(128),si_u(128))"
+      },
+      {
+        "name": "IO145-transfers-getline-needs-nul",
+        "assert": "\u00ac(si_line_growth(si_u(64),si_u(64),si_u(128),si_u(128)))"
+      },
+      {
+        "name": "IO145-transfers-line-keeps-newline",
+        "assert": "si_line_step(SILine(si_u(2),si_no(),si_no(),si_no()),si_u(10),si_yes(),si_no(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_yes(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-transfers-line-embedded-nul",
+        "assert": "si_line_step(SILine(si_u(2),si_no(),si_no(),si_no()),si_u(0),si_yes(),si_no(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_no(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-transfers-line-full-stops",
+        "assert": "si_line_step(SILine(si_u(6),si_no(),si_no(),si_no()),si_u(65),si_yes(),si_no(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(7),si_yes(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-transfers-line-capacity-one-no-read",
+        "assert": "si_line_step(SILine(si_u(0),si_no(),si_no(),si_no()),si_u(0),si_no(),si_no(),si_no(),si_u(1),si_fixture_policy())=SILine(si_u(0),si_yes(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-transfers-line-zero-refused",
+        "assert": "si_line_step(SILine(si_u(0),si_no(),si_no(),si_no()),si_u(0),si_no(),si_no(),si_no(),si_u(0),si_fixture_policy())=SILine(si_u(0),si_yes(),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-transfers-line-partial-eof",
+        "assert": "si_line_step(SILine(si_u(3),si_no(),si_no(),si_no()),si_u(0),si_no(),si_yes(),si_no(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_yes(),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-transfers-line-prefix-at-eof-succeeds",
+        "assert": "si_line_result(SILine(si_u(3),si_yes(),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-transfers-line-empty-eof-null",
+        "assert": "\u00ac(si_line_result(SILine(si_u(0),si_yes(),si_yes(),si_no())))"
+      },
+      {
+        "name": "IO145-transfers-line-error-null",
+        "assert": "\u00ac(si_line_result(SILine(si_u(3),si_yes(),si_no(),si_yes())))"
+      },
+      {
+        "name": "IO145-transfers-line-error-observation",
+        "assert": "si_line_step(SILine(si_u(3),si_no(),si_no(),si_no()),si_u(0),si_no(),si_no(),si_yes(),si_u(8),si_fixture_policy())=SILine(si_u(3),si_yes(),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-transfers-clearerr-keeps-pending",
+        "assert": "naf_pending(na_clearerr(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_yes(),si_yes())))=si_u(30)"
+      },
+      {
+        "name": "IO145-transfers-closed-public-flush-refused",
+        "assert": "\u00ac(si_public_flush(si_no(),si_yes(),si_yes()))"
+      }
+    ],
+    "stdio_buffers": [
+      {
+        "name": "IO145-buffers-enqueue",
+        "assert": "si_enqueue(si_buffer(),si_u(56),si_yes(),si_yes(),si_fixture_policy())=SIBuffer(na_file(),si_u(64),si_u(64),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-refuse-full",
+        "assert": "si_enqueue(si_buffer(),si_u(57),si_yes(),si_yes(),si_fixture_policy())=si_buffer()"
+      },
+      {
+        "name": "IO145-buffers-refuse-authority",
+        "assert": "si_enqueue(si_buffer(),si_u(1),si_no(),si_yes(),si_fixture_policy())=si_buffer()"
+      },
+      {
+        "name": "IO145-buffers-refuse-pointer",
+        "assert": "si_enqueue(si_buffer(),si_u(1),si_yes(),si_no(),si_fixture_policy())=si_buffer()"
+      },
+      {
+        "name": "IO145-buffers-refuse-selected-size",
+        "assert": "si_enqueue(si_buffer(),si_u(1),si_yes(),si_yes(),SIPolicy(si_u(4),si_u(32),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))=si_buffer()"
+      },
+      {
+        "name": "IO145-buffers-flush-committed",
+        "assert": "sib_bytes(si_flush(si_buffer(),si_u(30),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes(),si_fixture_policy()))=si_u(0)"
+      },
+      {
+        "name": "IO145-buffers-flush-position",
+        "assert": "naf_position(sib_file(si_flush(si_buffer(),si_u(30),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes(),si_fixture_policy())))=si_u(8)"
+      },
+      {
+        "name": "IO145-buffers-uncertain-keeps-bytes",
+        "assert": "si_flush(si_buffer(),si_u(30),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(20),si_u(100),GFUnknown,GFUncertain),si_yes(),si_yes(),si_fixture_policy())=SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-uncertain-cannot-retry",
+        "assert": "si_flush(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),si_u(31),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes(),si_fixture_policy())=SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-pending-cannot-enqueue",
+        "assert": "si_enqueue(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),si_u(1),si_yes(),si_yes(),si_fixture_policy())=SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-observe-commits-once",
+        "assert": "sib_bytes(si_observe(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes()))=si_u(0)"
+      },
+      {
+        "name": "IO145-buffers-observe-not-write",
+        "assert": "si_observe(si_buffer(),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes())=si_buffer()"
+      },
+      {
+        "name": "IO145-buffers-wrong-receipt-request",
+        "assert": "sib_bytes(si_observe(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),NAReceipt(si_u(31),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes()))=si_u(8)"
+      },
+      {
+        "name": "IO145-buffers-wrong-receipt-count",
+        "assert": "sib_bytes(si_observe(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(7),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes()))=si_u(8)"
+      },
+      {
+        "name": "IO145-buffers-wrong-receipt-object",
+        "assert": "sib_bytes(si_observe(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),NAReceipt(si_u(30),si_u(11),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes()))=si_u(8)"
+      },
+      {
+        "name": "IO145-buffers-wrong-receipt-version",
+        "assert": "sib_bytes(si_observe(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_yes(),si_no()),NAReceipt(si_u(30),si_u(10),si_u(21),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes()))=si_u(8)"
+      },
+      {
+        "name": "IO145-buffers-no-effect-keeps-data",
+        "assert": "sib_bytes(si_flush(si_buffer(),si_u(30),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(20),si_u(100),GFNoEffect,GFBackend),si_yes(),si_yes(),si_fixture_policy()))=si_u(8)"
+      },
+      {
+        "name": "IO145-buffers-close-invalidates-public",
+        "assert": "sib_open(si_close(si_buffer()))=si_no()"
+      },
+      {
+        "name": "IO145-buffers-close-pending-not-refundable",
+        "assert": "\u00ac(si_reclaimable(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_no(),si_no()),si_yes()))"
+      },
+      {
+        "name": "IO145-buffers-close-dirty-not-refundable",
+        "assert": "\u00ac(si_reclaimable(SIBuffer(na_file(),si_u(8),si_u(64),si_no(),si_no()),si_yes()))"
+      },
+      {
+        "name": "IO145-buffers-close-empty-awaits-backend",
+        "assert": "\u00ac(si_reclaimable(SIBuffer(na_file(),si_u(0),si_u(64),si_no(),si_no()),si_no()))"
+      },
+      {
+        "name": "IO145-buffers-reclaimed-is-retired",
+        "assert": "sib_retired(si_reclaim(SIBuffer(na_file(),si_u(0),si_u(64),si_no(),si_no()),si_yes()))=si_yes()"
+      },
+      {
+        "name": "IO145-buffers-reclaim-idempotent",
+        "assert": "\u2200 s : SIBuffer . si_reclaim(si_reclaim(s,si_yes()),si_yes())=si_reclaim(s,si_yes())"
+      },
+      {
+        "name": "IO145-buffers-close-allows-resolution",
+        "assert": "sib_bytes(si_observe(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_no(),si_no()),NAReceipt(si_u(30),si_u(10),si_u(20),si_u(0),si_u(8),si_u(30),si_u(100),GFCommitted,GFOK),si_yes(),si_yes()))=si_u(0)"
+      },
+      {
+        "name": "IO145-buffers-setvbuf-live-lease",
+        "assert": "si_setvbuf(si_yes(),si_yes(),si_yes(),si_yes(),si_u(128),si_u(128),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-buffers-setvbuf-deny-after-io",
+        "assert": "\u00ac(si_setvbuf(si_no(),si_yes(),si_yes(),si_yes(),si_u(128),si_u(64),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-buffers-setvbuf-deny-dead-lease",
+        "assert": "\u00ac(si_setvbuf(si_yes(),si_no(),si_yes(),si_yes(),si_u(128),si_u(64),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-buffers-setvbuf-deny-read-only",
+        "assert": "\u00ac(si_setvbuf(si_yes(),si_yes(),si_no(),si_yes(),si_u(128),si_u(64),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-buffers-setvbuf-deny-capability-cells",
+        "assert": "\u00ac(si_setvbuf(si_yes(),si_yes(),si_yes(),si_no(),si_u(128),si_u(64),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-buffers-failed-close-discard",
+        "assert": "si_discard_closed(SIBuffer(na_file(),si_u(8),si_u(64),si_no(),si_no()),si_yes(),si_yes())=SIBuffer(na_file(),si_u(0),si_u(64),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-failed-close-cannot-hide-uncertain",
+        "assert": "si_discard_closed(SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_no(),si_no()),si_yes(),si_yes())=SIBuffer(NAFile(NARef(cf_id(1),si_u(2),si_u(3),si_yes()),si_u(10),si_u(20),si_u(0),si_u(100),si_u(30),si_u(8),si_no(),si_yes()),si_u(8),si_u(64),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-discard-needs-reported-failure",
+        "assert": "si_discard_closed(SIBuffer(na_file(),si_u(8),si_u(64),si_no(),si_no()),si_yes(),si_no())=SIBuffer(na_file(),si_u(8),si_u(64),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-buffers-discard-needs-closed-backend",
+        "assert": "si_discard_closed(SIBuffer(na_file(),si_u(8),si_u(64),si_no(),si_no()),si_no(),si_yes())=SIBuffer(na_file(),si_u(8),si_u(64),si_no(),si_no())"
+      }
+    ],
+    "format_syntax": [
+      {
+        "name": "IO145-syntax-signed",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-unsigned",
+        "assert": "sf_spec(SFSpec(SFUnsigned,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-octal",
+        "assert": "sf_spec(SFSpec(SFOctal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-hex",
+        "assert": "sf_spec(SFSpec(SFHex,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-upper",
+        "assert": "sf_spec(SFSpec(SFHexUpper,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-char",
+        "assert": "sf_spec(SFSpec(SFChar,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-string",
+        "assert": "sf_spec(SFSpec(SFString,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-pointer",
+        "assert": "sf_spec(SFSpec(SFPointer,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-count",
+        "assert": "sf_spec(SFSpec(SFCount,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-percent",
+        "assert": "sf_spec(SFSpec(SFPercent,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFHH",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFHH,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFH",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFH,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFL",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFL,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFLL",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFLL,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFJ",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFJ,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFZ",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFZ,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-length-SFT",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFT,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-refuse-float-needs-provider",
+        "assert": "\u00ac(sf_spec(SFSpec(SFFloating,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-n-width",
+        "assert": "\u00ac(sf_spec(SFSpec(SFCount,SFDefault,si_u(0),si_u(1),si_u(0),si_no()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-n-flags",
+        "assert": "\u00ac(sf_spec(SFSpec(SFCount,SFDefault,si_u(1),si_u(0),si_u(0),si_no()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-n-precision",
+        "assert": "\u00ac(sf_spec(SFSpec(SFCount,SFDefault,si_u(0),si_u(0),si_u(0),si_yes()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-char-precision",
+        "assert": "\u00ac(sf_spec(SFSpec(SFChar,SFDefault,si_u(0),si_u(0),si_u(0),si_yes()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-percent-length",
+        "assert": "\u00ac(sf_spec(SFSpec(SFPercent,SFL,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-unknown-flag",
+        "assert": "\u00ac(sf_spec(SFSpec(SFDecimal,SFDefault,si_u(32),si_u(0),si_u(0),si_no()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-refuse-width-budget",
+        "assert": "\u00ac(sf_spec(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4097),si_u(0),si_no()),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-no-small-field-ceiling",
+        "assert": "sf_spec(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(1000000),si_u(0),si_no()),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(1000000),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))"
+      },
+      {
+        "name": "IO145-syntax-decimal-exact",
+        "assert": "sf_decimal_next(si_u(409),si_u(6),si_u(4096))=si_u(4096)"
+      },
+      {
+        "name": "IO145-syntax-decimal-overflow",
+        "assert": "\u00ac(sf_decimal_room(si_u(409),si_u(7),si_u(4096)))"
+      },
+      {
+        "name": "IO145-syntax-decimal-digit-invalid",
+        "assert": "\u00ac(sf_decimal_room(si_u(1),si_u(10),si_u(4096)))"
+      },
+      {
+        "name": "IO145-syntax-negative-star-left",
+        "assert": "sf_star_width(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_u(18446744073709551604))=SFSpec(SFDecimal,SFDefault,si_u(1),si_u(12),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-syntax-min-star-refused",
+        "assert": "\u00ac(sf_width_ok(si_u(9223372036854775808),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-negative-precision-omitted",
+        "assert": "sf_star_precision(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(3),si_yes()),si_u(18446744073709551615))=SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-syntax-index-one-based",
+        "assert": "\u00ac(sf_index(si_u(0),si_u(3),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-index-last",
+        "assert": "sf_index(si_u(128),si_u(128),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-syntax-index-overrun",
+        "assert": "\u00ac(sf_index(si_u(129),si_u(128),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-syntax-mixed-style-refused",
+        "assert": "\u00ac(sf_style(si_yes(),si_no(),si_yes()))"
+      },
+      {
+        "name": "IO145-syntax-percent-no-index",
+        "assert": "sf_style(si_yes(),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-syntax-repeated-type-conflict",
+        "assert": "\u00ac(sf_reference_compatible(CAInteger(TDInt),CAData(si_u(5))))"
+      },
+      {
+        "name": "IO145-syntax-percent-pair",
+        "assert": "sf_scan_step(SFScan(si_u(1),si_yes(),si_yes()),si_u(37),si_u(2),si_fixture_policy())=SFScan(si_u(2),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-syntax-trailing-percent",
+        "assert": "\u00ac(sf_scan_end(SFScan(si_u(1),si_yes(),si_yes())))"
+      }
+    ],
+    "format_arguments": [
+      {
+        "name": "IO145-arguments-int",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFDefault,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-hh-promoted",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFHH,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-h-promoted",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFH,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-long",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFL,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-long-long",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLongLong),SFDecimal,SFLL,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-reviewed-intmax",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFJ,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-signed-size",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFZ,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-ptrdiff",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),SFDecimal,SFT,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-unsigned-short-promotes-int",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFUnsigned,SFH,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-unsigned-size",
+        "assert": "sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDULong),SFUnsigned,SFZ,TDLong,si_yes())"
+      },
+      {
+        "name": "IO145-arguments-deny-code",
+        "assert": "\u00ac(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CACode(si_u(1)),SFDecimal,SFDefault,TDLong,si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-deny-data",
+        "assert": "\u00ac(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAData(si_u(1)),SFDecimal,SFDefault,TDLong,si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-deny-epoch",
+        "assert": "\u00ac(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(3),CAInteger(TDInt),SFDecimal,SFDefault,TDLong,si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-deny-lease",
+        "assert": "\u00ac(sf_integer_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFDecimal,SFDefault,TDLong,si_no()))"
+      },
+      {
+        "name": "IO145-arguments-star-is-int",
+        "assert": "\u00ac(sf_star_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDLong),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-positive-corresponding",
+        "assert": "sf_integer_value_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFHex,SFDefault,TDLong,si_u(42),si_yes())"
+      },
+      {
+        "name": "IO145-arguments-negative-not-unsigned",
+        "assert": "\u00ac(sf_integer_value_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAInteger(TDInt),SFHex,SFDefault,TDLong,cf_max(),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-rank-not-size",
+        "assert": "\u00ac(sf_corresponding(CAInteger(TDInt),CAInteger(TDULong),si_u(42)))"
+      },
+      {
+        "name": "IO145-arguments-char-view",
+        "assert": "sf_data_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CAData(si_u(5)),si_u(5),si_yes())"
+      },
+      {
+        "name": "IO145-arguments-code-not-string",
+        "assert": "\u00ac(sf_data_argument(ca_va_start(si_u(1),si_u(2),si_u(3)),si_u(1),si_u(2),CACode(si_u(5)),si_u(5),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-ended-cursor",
+        "assert": "\u00ac(sf_data_argument(ca_va_end(ca_va_start(si_u(1),si_u(2),si_u(3))),si_u(1),si_u(2),CAData(si_u(5)),si_u(5),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-zero-precision-no-read",
+        "assert": "sf_string_bound(cf_id(0),si_u(0),si_u(0),si_u(0),si_yes(),si_no(),si_no(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-arguments-precision-bounded-string",
+        "assert": "\u2200 key : BitVec(256) . (key\u2260cf_id(0) \u2227 sf_source_byte(key,si_u(0))=si_u(65) \u2227 sf_source_byte(key,si_u(1))=si_u(66)) \u2192 sf_string_bound(key,si_u(2),si_u(2),si_u(2),si_yes(),si_yes(),si_yes(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-arguments-unbounded-string-needs-nul",
+        "assert": "\u2200 key : BitVec(256) . \u00acsf_string_bound(key,si_u(2),si_u(2),si_u(0),si_no(),si_yes(),si_yes(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-arguments-count-short-exact",
+        "assert": "sf_count_store(TDShort,si_u(32767),si_u(2),si_yes(),si_yes(),si_yes(),si_yes(),si_yes())"
+      },
+      {
+        "name": "IO145-arguments-count-short-overflow",
+        "assert": "\u00ac(sf_count_store(TDShort,si_u(32768),si_u(2),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-count-no-pointer-cell",
+        "assert": "\u00ac(sf_count_store(TDInt,si_u(3),si_u(16),si_yes(),si_yes(),si_no(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-count-failure-unchanged",
+        "assert": "sf_count_value(si_u(17),si_u(20),si_no())=si_u(17)"
+      },
+      {
+        "name": "IO145-arguments-format-snapshot-rebound",
+        "assert": "\u00ac(sf_snapshot(cf_id(1),cf_id(2),cf_id(3),cf_id(3),si_yes()))"
+      },
+      {
+        "name": "IO145-arguments-byte-on-wide-stream-refused",
+        "assert": "\u00ac(sf_byte_orientation(si_u(2)))"
+      },
+      {
+        "name": "IO145-arguments-terminator-cost-counted",
+        "assert": "\u00ac(sf_scan_budget(si_u(9998),si_u(2),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-arguments-precision-cost-no-terminator",
+        "assert": "sf_scan_budget(si_u(9998),si_u(2),si_no(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-arguments-length-conversion-hhu",
+        "assert": "sf_converted_integer(si_u(511),SFUnsigned,SFHH,TDLong)=si_u(255)"
+      },
+      {
+        "name": "IO145-arguments-length-conversion-hu",
+        "assert": "sf_converted_integer(si_u(65537),SFUnsigned,SFH,TDLong)=si_u(1)"
+      },
+      {
+        "name": "IO145-arguments-length-conversion-hhd",
+        "assert": "sf_converted_integer(si_u(255),SFDecimal,SFHH,TDLong)=si_u(18446744073709551615)"
+      },
+      {
+        "name": "IO145-arguments-length-conversion-hd",
+        "assert": "sf_converted_integer(si_u(65535),SFDecimal,SFH,TDLong)=si_u(18446744073709551615)"
+      },
+      {
+        "name": "IO145-arguments-char-conversion",
+        "assert": "sf_character_byte(si_u(511))=si_u(255)"
+      }
+    ],
+    "format_output": [
+      {
+        "name": "IO145-output-min-int-magnitude",
+        "assert": "sf_magnitude(si_u(9223372036854775808),si_yes())=si_u(9223372036854775808)"
+      },
+      {
+        "name": "IO145-output-unsigned-max-magnitude",
+        "assert": "sf_magnitude(cf_max(),si_no())=cf_max()"
+      },
+      {
+        "name": "IO145-output-digit-decimal",
+        "assert": "sf_digit(si_u(9),si_no())=si_u(57)"
+      },
+      {
+        "name": "IO145-output-digit-lower",
+        "assert": "sf_digit(si_u(10),si_no())=si_u(97)"
+      },
+      {
+        "name": "IO145-output-digit-upper",
+        "assert": "sf_digit(si_u(15),si_yes())=si_u(70)"
+      },
+      {
+        "name": "IO145-output-radix-step",
+        "assert": "sf_number_step(SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)),si_u(16),si_yes(),si_fixture_policy())=SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1))"
+      },
+      {
+        "name": "IO145-output-invalid-radix",
+        "assert": "sf_number_step(SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)),si_u(1),si_yes(),si_fixture_policy())=SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0))"
+      },
+      {
+        "name": "IO145-output-digit-work-budget",
+        "assert": "sf_number_step(SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)),si_u(16),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(1),si_u(16384),si_u(16)))=SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1))"
+      },
+      {
+        "name": "IO145-output-digit-no-fuel",
+        "assert": "sf_number_step(SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1)),si_u(16),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(1),si_u(16384),si_u(16)))=SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1))"
+      },
+      {
+        "name": "IO145-output-zero-precision-zero",
+        "assert": "sf_digit_count(si_u(1),si_yes(),si_u(0),si_yes())=si_u(0)"
+      },
+      {
+        "name": "IO145-output-alternate-octal-zero",
+        "assert": "sf_octal_digits(si_u(1),si_u(0),si_yes(),si_yes())=si_u(1)"
+      },
+      {
+        "name": "IO145-output-precision-octal-leading-zero",
+        "assert": "sf_octal_digits(si_u(3),si_u(5),si_no(),si_yes())=si_u(5)"
+      },
+      {
+        "name": "IO145-output-octal-prefix",
+        "assert": "sf_octal_digits(si_u(3),si_u(3),si_no(),si_yes())=si_u(4)"
+      },
+      {
+        "name": "IO145-output-sign-plus-over-space",
+        "assert": "sf_sign(si_no(),si_u(6))=si_u(43)"
+      },
+      {
+        "name": "IO145-output-sign-negative-over-plus",
+        "assert": "sf_sign(si_yes(),si_u(2))=si_u(45)"
+      },
+      {
+        "name": "IO145-output-hex-zero-no-prefix",
+        "assert": "sf_hex_prefix(si_no(),si_u(16))=si_u(0)"
+      },
+      {
+        "name": "IO145-output-left-disables-zero",
+        "assert": "\u00ac(sf_zero_pad(si_u(9),si_no()))"
+      },
+      {
+        "name": "IO145-output-precision-disables-zero",
+        "assert": "\u00ac(sf_zero_pad(si_u(8),si_yes()))"
+      },
+      {
+        "name": "IO145-output-field-sign-counted",
+        "assert": "sf_field_size(si_u(6),si_u(1),si_u(4))=si_u(7)"
+      },
+      {
+        "name": "IO145-output-field-overflow",
+        "assert": "\u00ac(sf_field_ok(cf_max(),si_u(1),si_u(1),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-stored-n0",
+        "assert": "sf_stored(si_u(8),si_u(0))=si_u(0)"
+      },
+      {
+        "name": "IO145-output-stored-n1",
+        "assert": "sf_stored(si_u(8),si_u(1))=si_u(0)"
+      },
+      {
+        "name": "IO145-output-stored-n4",
+        "assert": "sf_stored(si_u(8),si_u(4))=si_u(3)"
+      },
+      {
+        "name": "IO145-output-stored-n9",
+        "assert": "sf_stored(si_u(8),si_u(9))=si_u(8)"
+      },
+      {
+        "name": "IO145-output-stored-n20",
+        "assert": "sf_stored(si_u(8),si_u(20))=si_u(8)"
+      },
+      {
+        "name": "IO145-output-size-zero-null",
+        "assert": "sf_output_ok(si_u(8),si_u(0),si_u(0),si_no(),si_no(),si_no(),si_yes(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-output-deny-extent",
+        "assert": "\u00ac(sf_output_ok(si_u(8),si_u(8),si_u(7),si_yes(),si_yes(),si_yes(),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-deny-readonly",
+        "assert": "\u00ac(sf_output_ok(si_u(8),si_u(8),si_u(8),si_no(),si_yes(),si_yes(),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-deny-pointer-storage",
+        "assert": "\u00ac(sf_output_ok(si_u(8),si_u(8),si_u(8),si_yes(),si_no(),si_yes(),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-deny-overlap",
+        "assert": "\u00ac(sf_output_ok(si_u(8),si_u(8),si_u(8),si_yes(),si_yes(),si_no(),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-deny-preflight",
+        "assert": "\u00ac(sf_output_ok(si_u(8),si_u(8),si_u(8),si_yes(),si_yes(),si_yes(),si_no(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-sprintf-needs-nul",
+        "assert": "\u00ac(sf_sprintf_ok(si_u(8),si_u(8),si_yes(),si_yes(),si_yes(),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-output-sprintf-exact-capability",
+        "assert": "sf_sprintf_ok(si_u(8),si_u(9),si_yes(),si_yes(),si_yes(),si_yes(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-output-snprintf-return-would-length",
+        "assert": "sf_return(si_u(100),si_yes())=si_u(100)"
+      },
+      {
+        "name": "IO145-output-failure-negative",
+        "assert": "sf_return(si_u(100),si_no())=cf_max()"
+      },
+      {
+        "name": "IO145-output-size-zero-preserves",
+        "assert": "\u2200 old : BitVec(256) . \u2200 rendered : BitVec(256) . \u2200 i : BitVec64 . sf_output_byte(old,rendered,i,si_u(0),si_u(10),si_u(0),si_yes())=sf_old_byte(old,i)"
+      },
+      {
+        "name": "IO145-output-denial-preserves",
+        "assert": "\u2200 old : BitVec(256) . \u2200 rendered : BitVec(256) . \u2200 i : BitVec64 . sf_output_byte(old,rendered,i,si_u(5),si_u(10),si_u(20),si_no())=sf_old_byte(old,i)"
+      },
+      {
+        "name": "IO145-output-terminator-position",
+        "assert": "\u2200 old : BitVec(256) . \u2200 rendered : BitVec(256) . sf_output_byte(old,rendered,si_u(8),si_u(5),si_u(10),si_u(4),si_yes())=si_u(0)"
+      },
+      {
+        "name": "IO145-output-before-window-preserved",
+        "assert": "\u2200 old : BitVec(256) . \u2200 rendered : BitVec(256) . sf_output_byte(old,rendered,si_u(4),si_u(5),si_u(10),si_u(4),si_yes())=sf_old_byte(old,si_u(4))"
+      },
+      {
+        "name": "IO145-output-after-window-preserved",
+        "assert": "\u2200 old : BitVec(256) . \u2200 rendered : BitVec(256) . sf_output_byte(old,rendered,si_u(9),si_u(5),si_u(10),si_u(4),si_yes())=sf_old_byte(old,si_u(9))"
+      },
+      {
+        "name": "IO145-output-address-window-wrap",
+        "assert": "\u00ac(sf_destination(cf_max(),si_u(2),cf_max()))"
+      },
+      {
+        "name": "IO145-output-pointer-is-opaque",
+        "assert": "sf_pointer_length(si_no())=si_u(11)"
+      },
+      {
+        "name": "IO145-output-null-pointer-is-text",
+        "assert": "sf_pointer_length(si_yes())=si_u(5)"
+      },
+      {
+        "name": "IO145-output-stream-io-error-negative",
+        "assert": "sf_stream_return(si_u(10),si_u(6),NAIO)=cf_max()"
+      },
+      {
+        "name": "IO145-output-stream-uncertain-negative",
+        "assert": "sf_stream_return(si_u(10),si_u(6),NAUncertain)=cf_max()"
+      },
+      {
+        "name": "IO145-output-stream-exact-accepted",
+        "assert": "sf_stream_return(si_u(10),si_u(10),NAOK)=si_u(10)"
+      },
+      {
+        "name": "IO145-output-stream-partial-not-success",
+        "assert": "sf_stream_return(si_u(10),si_u(6),NAOK)=cf_max()"
+      }
+    ],
+    "format_unicode": [
+      {
+        "name": "IO145-unicode-ascii",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(65),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(1),si_u(1),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-turkish-i",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(2),si_u(1),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-euro",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(8364),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(3),si_u(1),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-supplementary",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(128512),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(4),si_u(1),si_no(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-precision-does-not-split",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(1),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-at-precision-no-extra-read",
+        "assert": "sf_wide_step(SFWide(si_u(2),si_u(1),si_no(),si_no()),si_u(55296),si_u(2),si_yes(),si_yes(),si_no(),si_fixture_policy())=SFWide(si_u(2),si_u(1),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-zero-precision-no-read",
+        "assert": "sf_wide_step(sf_wide_begin(si_u(0),si_yes()),si_u(55296),si_u(0),si_yes(),si_yes(),si_no(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-invalid-surrogate",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(55296),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-unicode-invalid-out-of-range",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(1114112),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-unicode-invalid-weof",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(18446744073709551615),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-unicode-c-locale-refuses-nonascii",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(10),si_yes(),si_no(),si_yes(),si_fixture_policy())=SFWide(si_u(0),si_u(0),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-unicode-wide-string-nul-stops",
+        "assert": "sf_wide_step(SFWide(si_u(2),si_u(1),si_no(),si_no()),si_u(0),si_u(10),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(2),si_u(1),si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-wide-char-nul-is-output",
+        "assert": "sf_wide_char(si_u(0),si_yes(),si_u(1))"
+      },
+      {
+        "name": "IO145-unicode-wide-char-capacity",
+        "assert": "\u00ac(sf_wide_char(si_u(304),si_yes(),si_u(1)))"
+      },
+      {
+        "name": "IO145-unicode-output-policy",
+        "assert": "sf_wide_step(SFWide(si_u(0),si_u(0),si_no(),si_no()),si_u(304),si_u(10),si_no(),si_yes(),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(1),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))=SFWide(si_u(0),si_u(0),si_no(),si_yes())"
+      },
+      {
+        "name": "IO145-unicode-terminal-stops",
+        "assert": "\u2200 b : BitVec64 . \u2200 n : BitVec64 . \u2200 c : BitVec64 . sf_wide_step(SFWide(b,n,si_yes(),si_no()),c,si_u(0),si_no(),si_yes(),si_yes(),si_fixture_policy())=SFWide(b,n,si_yes(),si_no())"
+      },
+      {
+        "name": "IO145-unicode-malformed-precision-state",
+        "assert": "sf_wide_step(SFWide(si_u(3),si_u(1),si_no(),si_no()),si_u(65),si_u(2),si_yes(),si_yes(),si_yes(),si_fixture_policy())=SFWide(si_u(3),si_u(1),si_no(),si_yes())"
+      }
+    ],
+    "stdio_publication": [
+      {
+        "name": "IO145-publication-exact-binding",
+        "assert": "si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes())"
+      },
+      {
+        "name": "IO145-publication-deny-owner",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(9),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-deny-format",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(9),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-deny-policy",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(9),cf_id(4),cf_id(4),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-deny-arguments",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(9),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-deny-unverified",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_no(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-deny-stale",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-publication-deny-zero-key",
+        "assert": "\u00ac(si_binding(cf_id(1),cf_id(1),cf_id(0),cf_id(0),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-complete",
+        "assert": "si_publish(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes())"
+      },
+      {
+        "name": "IO145-publication-missing-binding",
+        "assert": "\u00ac(si_publish(si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-missing-types",
+        "assert": "\u00ac(si_publish(si_yes(),si_no(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-missing-format",
+        "assert": "\u00ac(si_publish(si_yes(),si_yes(),si_no(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-missing-resources",
+        "assert": "\u00ac(si_publish(si_yes(),si_yes(),si_yes(),si_no(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-missing-leases",
+        "assert": "\u00ac(si_publish(si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-missing-bytes",
+        "assert": "\u00ac(si_publish(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-publication-formal-not-provider",
+        "assert": "\u00ac(si_provider_available(si_yes(),si_no(),si_no()))"
+      },
+      {
+        "name": "IO145-publication-implementation-not-guest",
+        "assert": "\u00ac(si_provider_available(si_yes(),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-publication-ready-provider",
+        "assert": "si_provider_available(si_yes(),si_yes(),si_yes())"
+      },
+      {
+        "name": "IO145-publication-unknown-feature",
+        "assert": "\u00ac(si_feature(si_u(8),si_u(15),si_u(15),si_u(7)))"
+      },
+      {
+        "name": "IO145-publication-untested-feature",
+        "assert": "\u00ac(si_feature(si_u(3),si_u(3),si_u(1),si_u(7)))"
+      },
+      {
+        "name": "IO145-publication-backend-truncate-gap",
+        "assert": "\u00ac(si_mutation_supported(si_no(),si_yes(),si_yes(),si_yes(),si_no(),si_no()))"
+      },
+      {
+        "name": "IO145-publication-backend-append-gap",
+        "assert": "\u00ac(si_mutation_supported(si_yes(),si_no(),si_yes(),si_no(),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-publication-backend-rename-gap",
+        "assert": "\u00ac(si_mutation_supported(si_yes(),si_yes(),si_no(),si_no(),si_no(),si_yes()))"
+      },
+      {
+        "name": "IO145-publication-denial-preserves",
+        "assert": "si_commit(cf_id(1),cf_id(2),si_no())=cf_id(1)"
+      },
+      {
+        "name": "IO145-publication-no-zero-candidate",
+        "assert": "si_commit(cf_id(1),cf_id(0),si_yes())=cf_id(1)"
+      },
+      {
+        "name": "IO145-publication-commit",
+        "assert": "si_commit(cf_id(1),cf_id(2),si_yes())=cf_id(2)"
+      },
+      {
+        "name": "IO145-publication-full-identity-preserved",
+        "assert": "\u2200 a : BitVec(256) . \u2200 b : BitVec(256) . (SFView(a)=SFView(b)) \u2192 a=b"
+      }
+    ],
+    "format_plans": [
+      {
+        "name": "IO145-plans-width-padding-counted",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes())"
+      },
+      {
+        "name": "IO145-plans-literal-no-argument",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_no(),si_u(1),si_u(1),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(1),si_u(1),si_u(2),si_yes())"
+      },
+      {
+        "name": "IO145-plans-percent-n-no-output",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFCount,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_yes(),si_u(2),si_u(0),si_yes(),si_fixture_policy())=SFPlan(si_u(1),si_u(2),si_u(0),si_u(2),si_yes())"
+      },
+      {
+        "name": "IO145-plans-reject-no-progress",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(0),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-reject-wrong-type",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_no(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-reject-output-budget",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4097),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-reject-source-budget",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(1025),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-reject-work-includes-padding",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(6),si_u(16384),si_u(16)))=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-reject-field-budget",
+        "assert": "sf_plan_step(SFPlan(si_u(256),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(256),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-reject-unavailable-conversion",
+        "assert": "sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFFloating,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no())"
+      },
+      {
+        "name": "IO145-plans-error-sticky",
+        "assert": "sf_plan_step(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_no()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_no())"
+      },
+      {
+        "name": "IO145-plans-nul-within-view",
+        "assert": "sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_yes(),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-plans-nul-outside-view",
+        "assert": "\u00ac(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(3),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-plans-nul-cost-counted",
+        "assert": "\u00ac(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(7),si_u(16384),si_u(16))))"
+      },
+      {
+        "name": "IO145-plans-no-unterminated-format",
+        "assert": "\u00ac(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_no(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-plans-hole-is-not-positional-argument",
+        "assert": "\u2200 key : BitVec(256) . \u2200 args : BitVec(256) . \u00acsf_slot_used(key,si_u(1)) \u2192 \u00acsf_slots(key,args,si_u(2),si_u(2),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-plans-reordered-two-integers",
+        "assert": "\u2200 key : BitVec(256) . \u2200 args : BitVec(256) . (key\u2260cf_id(0) \u2227 args\u2260cf_id(0) \u2227 sf_slot_used(key,si_u(1)) \u2227 sf_slot_used(key,si_u(2)) \u2227 sf_slot_type(key,si_u(1))=CAInteger(TDInt) \u2227 sf_slot_type(key,si_u(2))=CAInteger(TDInt) \u2227 sf_argument_type(args,si_u(1))=CAInteger(TDInt) \u2227 sf_argument_type(args,si_u(2))=CAInteger(TDInt)) \u2192 sf_slots(key,args,si_u(2),si_u(2),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-plans-extra-unread-arguments-permitted",
+        "assert": "sf_slots(cf_id(1),cf_id(2),si_u(0),si_u(5),si_fixture_policy())"
+      },
+      {
+        "name": "IO145-plans-argument-overrun",
+        "assert": "\u00ac(sf_slots(cf_id(1),cf_id(2),si_u(6),si_u(5),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-plans-all-effects-preflight",
+        "assert": "sf_effects_ready(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes())"
+      },
+      {
+        "name": "IO145-plans-no-effect-without-finish",
+        "assert": "\u00ac(sf_effects_ready(si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-plans-no-effect-without-slots",
+        "assert": "\u00ac(sf_effects_ready(si_yes(),si_no(),si_yes(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-plans-no-effect-without-leases",
+        "assert": "\u00ac(sf_effects_ready(si_yes(),si_yes(),si_no(),si_yes(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-plans-no-effect-without-count-target",
+        "assert": "\u00ac(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_no(),si_yes(),si_yes()))"
+      },
+      {
+        "name": "IO145-plans-no-effect-without-reservation",
+        "assert": "\u00ac(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_yes()))"
+      },
+      {
+        "name": "IO145-plans-no-effect-without-snapshot",
+        "assert": "\u00ac(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_no()))"
+      },
+      {
+        "name": "IO145-plans-finish-rechecks-field-policy",
+        "assert": "\u00ac(sf_plan_finish(SFPlan(si_u(257),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-plans-finish-rechecks-output-policy",
+        "assert": "\u00ac(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4097),si_u(7),si_yes()),si_u(4),si_yes(),si_fixture_policy()))"
+      },
+      {
+        "name": "IO145-plans-unpromoted-slot-refused",
+        "assert": "\u2200 key : BitVec(256) . \u2200 args : BitVec(256) . sf_slot_type(key,si_u(1))=CAInteger(TDShort) \u2192 \u00acsf_slots(key,args,si_u(1),si_u(1),si_fixture_policy())"
+      }
+    ]
+  }
+}

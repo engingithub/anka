@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "task": "TC145",
+  "client_date": "2026-12-21",
+  "scope": "Formal contracts only; not runtime, full-parser equivalence or nano build acceptance.",
+  "base_repository": "https://github.com/engingithub/anka",
+  "base_commit": "796765f53f39982bf286288305ea723692c2d913",
+  "kleis": {
+    "version": "1.0.0",
+    "sha256": "6f497a7d08aa0567e0dfa17a70c5b60bd40b09e9df2d31e1a1688bf370b089a3",
+    "prelude_sha256": "1b3db850ec5ff1ebb131353a1fb2bb21c69bbf8e51cc20babf97b209872e2235",
+    "prelude_git_blob": "2f862db1d590cb0d849d325c8340aef38a924c07"
+  },
+  "formal_run": {
+    "exit_code": 0,
+    "elapsed_seconds": 33.54,
+    "command": "bash scripts/check-anka110-stdio.sh",
+    "per_theory_timeout_seconds": 120
+  },
+  "positive_witnesses": 328,
+  "explicit_hostile_disproofs": 328,
+  "per_family": {
+    "stdio_resources": 25,
+    "stdio_streams": 32,
+    "stdio_transfers": 41,
+    "stdio_buffers": 33,
+    "format_syntax": 40,
+    "format_arguments": 37,
+    "format_output": 47,
+    "format_unicode": 17,
+    "format_plans": 29,
+    "stdio_publication": 27
+  },
+  "runner_tests_passed": 10,
+  "runner_tests_note": "Gate replies are mocked for fail-closed behavior; actual mathematics verified by the separate real Kleis run.",
+  "syntax_checks": [
+    "Python 3.9 grammar for new scripts and modified gate",
+    "bash -n for formal runner"
+  ],
+  "reuse_regression": [
+    {
+      "file": "anka110_nano_file_streams.kleis",
+      "witnesses": 58,
+      "hostile": false,
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 6.512
+    },
+    {
+      "file": "anka110_nano_file_streams_false_witnesses.kleis",
+      "witnesses": 58,
+      "hostile": true,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 23.057
+    },
+    {
+      "file": "anka110_calls_variadics.kleis",
+      "witnesses": 29,
+      "hostile": false,
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.257
+    },
+    {
+      "file": "anka110_calls_variadics_false_witnesses.kleis",
+      "witnesses": 29,
+      "hostile": true,
+      "exit_code": 1,
+      "passed": true,
+      "elapsed_seconds": 0.435
+    }
+  ],
+  "reused_contract_source_hashes": {
+    "theories/anka109_persistence.kleis": {
+      "sha256": "c956989aab0951232e6b7284ea6c6dbeebebc481677ccad8c7e872eedd139d46",
+      "git_blob": "c044db40451b050c9616bc5c6932c9b1444a4de7"
+    },
+    "theories/anka109_recognition.kleis": {
+      "sha256": "5748126249c6165accf8a359cc440887131d6871caa70be050256f2423328d0f",
+      "git_blob": "4f54469f41b41daeeaea6c2164c0e8a34c410a41"
+    },
+    "theories/anka110_calls_core.kleis": {
+      "sha256": "e478be76628435e8c42790218e54e1fa6433c781a3aea00742d6f9b8724df604",
+      "git_blob": "329414e18e6ed19c847847c09c17a69a815713ab"
+    },
+    "theories/anka110_calls_signatures_core.kleis": {
+      "sha256": "b7226be6029808186ac123c93126ff2f4525d8da5bf1c10e517590cb4536de02",
+      "git_blob": "9585ca4d0b77e2031de961305e9a88a20165d94a"
+    },
+    "theories/anka110_calls_variadics_core.kleis": {
+      "sha256": "c0ab7412afa34c99f449287e8a469df8f7c0a8e78416192b66cc94e7bdf6d5a3",
+      "git_blob": "ff96016d86898277820035483ab43ebf184ff7f5"
+    },
+    "theories/anka110_compiler_foundations_core.kleis": {
+      "sha256": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+      "git_blob": "897858722ee5cdcc405cf5490f951079e4b954e1"
+    },
+    "theories/anka110_durable_record.kleis": {
+      "sha256": "dc0fb7f2f65bc19a2071de3e956583ef468d312c42ddd3683c035e67eb9f4480",
+      "git_blob": "599c072785d192feeb5924a3b61557793f13b764"
+    },
+    "theories/anka110_file_snapshots_core.kleis": {
+      "sha256": "0d4e11fabb754ffd5590758e6edca2df621da47e2418ef6d8789e3cfbbb56460",
+      "git_blob": "ca7c3f26fed14809c6ebf4634c17bc18a07e6f02"
+    },
+    "theories/anka110_guest_files_core.kleis": {
+      "sha256": "67d8afa6a2b11c52886450bdef82895547f95e2bd27e9f8af5736cf5806bd307",
+      "git_blob": "ee8cfbe780c0ede02834001faa2fa01154951221"
+    },
+    "theories/anka110_multibyte_state_core.kleis": {
+      "sha256": "f45cbb5b790845f8c7416abde7e8528e6bbf3c65c5384a8541035479313aafee",
+      "git_blob": "c86ff73a296b3e5050255e3f9c5f6539e7a4d588"
+    },
+    "theories/anka110_nano_common_core.kleis": {
+      "sha256": "bcd9d0239c1b4fcb4a0c896c894c796a8362eff684d69af8ed210aa9cf0caabd",
+      "git_blob": "9886de8fdb1096ea3d33ace9cd674754a3702837"
+    },
+    "theories/anka110_nano_file_streams_core.kleis": {
+      "sha256": "4ce6ab77542bd0f60500e5d26ae7e2aca8df12649052a2e42ee4c55d4f311194",
+      "git_blob": "99919f1f5494a03feb879d8b7bc052ed1c1ae3d9"
+    },
+    "theories/anka110_ordinary_files_core.kleis": {
+      "sha256": "ec241eadc2bd3f2ef2768928aa86c4a482ff82a7bb5dc5c2012ddc3d8cf99798",
+      "git_blob": "af40e724f3a8753375a8e68cc916b60365ffbd6a"
+    },
+    "theories/anka110_storage_profiles_core.kleis": {
+      "sha256": "fcd23e968b3c1ea332049e20cd03e2e2de56468b9cad8e75434a255a55351c30",
+      "git_blob": "d6e59ee61834ca8f94588127a3bc0aa86c0d2b6f"
+    },
+    "theories/anka110_strings_core.kleis": {
+      "sha256": "9132a364ee727848b5146cc9b2b3ed4dc843df4d87677f37fad487e4d63da91d",
+      "git_blob": "8c411d5582d385932b49331504462f0f1569c940"
+    },
+    "theories/anka110_strings_literals_core.kleis": {
+      "sha256": "3c6b930f62af3787560434fc26345d57ae52aeb6b2b36cd8692bec67fea5d1f5",
+      "git_blob": "bdd6a3b4302998ef40b9095c2d712d2d50c735f9"
+    },
+    "theories/anka110_types_core.kleis": {
+      "sha256": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279",
+      "git_blob": "05466864bef60f26273e0483b877b96db65c5700"
+    }
+  },
+  "verified_inputs_sha256": {
+    "theories/anka110_stdio_core.kleis": "9f31c3eca4446b3e299152ffede582745382c3bf39a20ffc50fe7072ae917569",
+    "theories/anka110_stdio_resources_core.kleis": "0fbef67fc17406f1f4052b2710d80f2eb23160442214cf65b8d70d5dd74ab05e",
+    "theories/anka110_stdio_resources.kleis": "adb14a1a8b0d1287c6076d986a3802a08a5aebcc0e08abd284c8212f542188bd",
+    "theories/anka110_stdio_resources_false_witnesses.kleis": "3e71cfac411ca8948297a0d80d8d9c41853fb332fd426e0a8245ec3ae965898a",
+    "theories/anka110_stdio_streams_core.kleis": "dbb5f26006a1a200b2452aaf00a27b195039381fec0b69e76bc27ab7e67e4958",
+    "theories/anka110_stdio_streams.kleis": "89d2abb5505802447f93f8d98281e476c1f2cce1fecea78a669d3de073ee68a9",
+    "theories/anka110_stdio_streams_false_witnesses.kleis": "91cafb7c93ff63ddfc748f0b299c4177f0d7adefc9abdc39f05096d200d87012",
+    "theories/anka110_stdio_transfers_core.kleis": "7c482303336eb94f34e816a01c1abac058b870aca94b805ee8e97a3e8d7c1481",
+    "theories/anka110_stdio_transfers.kleis": "be08071f9593a0f6a643bf32f564733bfbb9e974bd6c186240684ba506ba40b0",
+    "theories/anka110_stdio_transfers_false_witnesses.kleis": "68fce78257ee8828772e5c24cff051aec65f495b7366704ffb782c808bad3980",
+    "theories/anka110_stdio_buffers_core.kleis": "f360b6aef599e3aa94bfbe50501e8c7c00c15a9c1c312cace35a24bb4c4678a8",
+    "theories/anka110_stdio_buffers.kleis": "edeb517a36b71e0270626bfcbaa982889f5a09b656d65d10b14bdea0ef4b3671",
+    "theories/anka110_stdio_buffers_false_witnesses.kleis": "0225a5f4682e6c7e7782a970a317e89fd6eb97ca17521f088d1b72f1e591195d",
+    "theories/anka110_format_syntax_core.kleis": "0226fb922cef273b3545cd7e187dfffada851f063b9c69b6de45dc971e1015b8",
+    "theories/anka110_format_syntax.kleis": "7e51f5f7ceb1d1dc9d80faf6c69ba89f04805913878945bc0a80403f2fc410da",
+    "theories/anka110_format_syntax_false_witnesses.kleis": "6d3fb467859eacafd6c7ab5a9887c583e457131d1b140f5bb99cff1ca1076ab3",
+    "theories/anka110_format_arguments_core.kleis": "fed85e52361e1d90bb69667ca5b7abec62630a9a0d69727d52bb899cd019486a",
+    "theories/anka110_format_arguments.kleis": "6a47f086571c5fc9b9f8a3fece2f88f6e4a7c4795a58538d4403156beeccb185",
+    "theories/anka110_format_arguments_false_witnesses.kleis": "03cdc6e2e4f9fde0074523037ffcbdcf568c2e8ae04be8bdca91a0671bcb1fac",
+    "theories/anka110_format_output_core.kleis": "b01ad13202125a07b89477f60553db7e6bca96b9ef1b1463ff965f570413cb6e",
+    "theories/anka110_format_output.kleis": "f2b32e5fa66c81fce3b8fbbfbabebff9494edddeb3e43a8f2348bd7e18271fa4",
+    "theories/anka110_format_output_false_witnesses.kleis": "41fd88abc87b1748d521601bc9a7d0c9d9f7c18c08d89c618819f3368a033bcb",
+    "theories/anka110_format_unicode_core.kleis": "68fa0c2d4a3f59bf64f2c7468673ee9c270490735cfeca97d9d719497bf00377",
+    "theories/anka110_format_unicode.kleis": "2334356eb41a9d9c4ad0470d1ac71d387aeb3cdfa559518c6a956b7282cfdb11",
+    "theories/anka110_format_unicode_false_witnesses.kleis": "6255a216cbe2cf77023daa3d8bfbadc5619e34e6e69c9a22a0460c8e981e97ec",
+    "theories/anka110_format_plans_core.kleis": "8a7e667cc6dc0f642bca328937d8eae02c9fa8dde0accc3596c2a0c317daeda5",
+    "theories/anka110_format_plans.kleis": "ceb8738b61064d15d3de2cc170976ff6e3eb6aeb948435a124a743d0e8971762",
+    "theories/anka110_format_plans_false_witnesses.kleis": "5ac9ad47da25ffa1674d8526acad8ea561cc0482d9161703246842ede63c50da",
+    "theories/anka110_stdio_publication_core.kleis": "f96f755f29995984824d9a7ebebc31198aa5775f08a5a2499bfb5437723506d4",
+    "theories/anka110_stdio_publication.kleis": "0237b3b68e809ff354ec72dc7c4d4d4158b133c72c852c941b5a2d7f5efbb194",
+    "theories/anka110_stdio_publication_false_witnesses.kleis": "f98c83148d5e4f93252279782f0f2a30613210f89006ac257ed3f011956f2d50",
+    "scripts/check-anka109-gates.py": "4182a8a570378aed98e4557808ec6c99d2973576f7da2785ab6a731a8c41f8d3",
+    "scripts/generate-anka110-stdio.py": "b872bff1c7faa867054adcdbfdb1f8ac9ff46171d0c76e12c9032ebf578a8fc3",
+    "scripts/test_anka110_stdio.py": "1310460ecde31135c60ceb559d32ca1059c1049b3e4e887c778eaa1678a9fec4",
+    "scripts/check-anka110-stdio.sh": "a9b437bfe2cd1a7b5db6255977130215ad5c0c5feb635d878810654eb93b8b3a",
+    "docs/STDIO_FORMATTING_CASES.json": "360dc04b1c393f618cddccef31525e5a208eb9a182133c35478e0aee47f007b1"
+  },
+  "logs_sha256": {
+    "docs/STDIO_FORMATTING_KLEIS.log": "4b805e2be6cd67c40ce5adc588607b1d9b290fc65278ef1f3a4daaa125979bdc",
+    "docs/STDIO_FORMATTING_REUSE.log": "697ff0b1d399678f00497f419f826acd7bf178d32d253bf1374cdc3e4ea38fc9"
+  },
+  "runtime_tests_run": false,
+  "rust_build_run": false,
+  "full_historical_gate_suite_run": false,
+  "compiler_fixed_point_changed": false,
+  "diagnostic_reproducer": {
+    "direct_exit_code": 1,
+    "wrapped_exit_code": 0,
+    "direct_unknown_is_not_acceptance": true,
+    "path": "docs/kleis-repros/tc145-operation-bitvec256.kleis",
+    "note": "See STDIO_FORMATTING_KLEIS_NOTES.md; full-width named identity used by accepted models."
+  },
+  "log_normalization": "Trailing whitespace and blank EOF lines removed; result text retained."
+}

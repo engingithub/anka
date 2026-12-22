@@ -1,9 +1,20 @@
 # Regex and NLS dependency baseline
 
+**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+[207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
+`main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
+AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
+Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
+unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
+sweep resource refusal occurred; usage and reservations are recorded separately.
+Complete dependency builds and nano execution remain open. Next: protected stdio,
+checked formatting and truthful package configuration, with Kleis for new semantics.
+
 **TC142 implementation, 2026-12-17:** TC142 refreshes the dependency audit to 207 units, including the 16 pinned Unicode port modules. Regex now reaches `stdio.h`; nano still reaches `signal.h`. Full gettext/libiconv/regex configurations and guest library builds remain blocked.
 [Scope, evidence and commands](UNIONS_LOCALE_RUNTIME.md).
 
-**Current continuation, 2026-12-17:** [limits and pinned package generation](DEPENDENCY_HEADERS.md)
+**Historical continuation, 2026-12-17:** [limits and pinned package generation](DEPENDENCY_HEADERS.md)
 advance the [191-unit audit](DEPENDENCY_HEADERS_AUDIT.md) to `ctype.h` in regex,
 compiler rejection of `union` in gettext `plural.c`, and real locale/stdio gaps
 after generated headers. `iconv.h` still lacks a reviewed multibyte-state choice.

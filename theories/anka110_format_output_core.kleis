@@ -1,0 +1,50 @@
+import "anka110_format_arguments_core.kleis"
+// Unsigned magnitude handles INT_MIN without signed negation overflow.
+define sf_magnitude(value : BitVec64,signed : Bool) = if signed ∧ bvslt(value,si_u(0)) then bvsub(si_u(0),value) else value
+define sf_radix(base : BitVec64) = base=si_u(8) ∨ base=si_u(10) ∨ base=si_u(16)
+define sf_digit(value : BitVec64,upper : Bool) = if bvult(value,si_u(10)) then bvadd(si_u(48),value) else bvadd(if upper then si_u(65) else si_u(97),bvsub(value,si_u(10)))
+data SFNumber = SFNumber(rest : BitVec64,digits : BitVec64,last : BitVec64,done : Bool,work : BitVec64)
+define sf_number_step(s : SFNumber,base : BitVec64,upper : Bool,p : SIPolicy) = match s { SFNumber(v,n,last,done,w) =>
+ if done ∨ ¬si_policy(p) ∨ ¬sf_radix(base) ∨ ¬na_room(n,si_u(1),si_output_limit(p)) ∨ ¬na_room(w,si_u(1),si_work_limit(p)) then s
+ else let q = bvudiv(v,base) in
+ SFNumber(q,bvadd(n,si_u(1)),sf_digit(bvurem(v,base),upper),(q=si_u(0)),bvadd(w,si_u(1))) }
+define sf_digit_count(n : BitVec64,zero : Bool,precision : BitVec64,has_precision : Bool) =
+ if zero ∧ has_precision ∧ precision=si_u(0) then si_u(0) else si_max(n,if has_precision then precision else si_u(1))
+define sf_sign(negative : Bool,flags : BitVec64) = if negative then si_u(45) else if sf_flag(flags,si_u(2)) then si_u(43) else if sf_flag(flags,si_u(4)) then si_u(32) else si_u(0)
+define sf_hex_prefix(nonzero : Bool,flags : BitVec64) = if nonzero ∧ sf_flag(flags,si_u(16)) then si_u(2) else si_u(0)
+// For %#o, ensure one leading zero, including zero with precision zero.
+define sf_octal_digits(raw : BitVec64,precise : BitVec64,zero : Bool,alternate : Bool) =
+ if ¬alternate then precise else if zero then si_max(precise,si_u(1)) else si_max(precise,bvadd(raw,si_u(1)))
+define sf_zero_pad(flags : BitVec64,has_precision : Bool) = sf_flag(flags,si_u(8)) ∧ ¬sf_flag(flags,si_u(1)) ∧ ¬has_precision
+define sf_field_size(digits : BitVec64,prefix : BitVec64,width : BitVec64) = si_max(bvadd(digits,prefix),width)
+define sf_field_ok(digits : BitVec64,prefix : BitVec64,width : BitVec64,p : SIPolicy) =
+ si_policy(p) ∧ na_room(digits,prefix,si_output_limit(p)) ∧ bvule(width,si_output_limit(p))
+// %p's selected representation reveals no address/tag/token. It is intentionally
+// non-round-trippable: (nil) for null, <protected> for any non-null data pointer.
+define sf_pointer_length(is_null : Bool) = if is_null then si_u(5) else si_u(11)
+define sf_pointer_byte(is_null : Bool,i : BitVec64) =
+ if is_null then (if i=si_u(0) then si_u(40) else if i=si_u(1) then si_u(110) else if i=si_u(2) then si_u(105) else if i=si_u(3) then si_u(108) else si_u(41))
+ else (if i=si_u(0) then si_u(60) else if i=si_u(1) then si_u(112) else if i=si_u(2) then si_u(114) else if i=si_u(3) then si_u(111) else if i=si_u(4) then si_u(116) else if i=si_u(5) then si_u(101) else if i=si_u(6) then si_u(99) else if i=si_u(7) then si_u(116) else if i=si_u(8) then si_u(101) else if i=si_u(9) then si_u(100) else si_u(62))
+define sf_stored(total : BitVec64,n : BitVec64) = if n=si_u(0) then si_u(0) else si_min(total,bvsub(n,si_u(1)))
+define sf_output_ok(total : BitVec64,n : BitVec64,extent : BitVec64,writable : Bool,plain : Bool,disjoint : Bool,validated : Bool,p : SIPolicy) =
+ si_policy(p) ∧ validated ∧ bvule(total,si_output_limit(p)) ∧ bvule(total,si_imax()) ∧
+ (n=si_u(0) ∨ (writable ∧ plain ∧ disjoint ∧ bvule(n,extent)))
+define sf_sprintf_ok(total : BitVec64,extent : BitVec64,writable : Bool,plain : Bool,disjoint : Bool,validated : Bool,p : SIPolicy) =
+ sf_output_ok(total,extent,extent,writable,plain,disjoint,validated,p) ∧ na_room(total,si_u(1),extent)
+operation sf_view_render_byte : SFView × BitVec64 → BitVec64
+define sf_render_byte(source : BitVec(256),i : BitVec64) = sf_view_render_byte(SFView(source),i)
+operation sf_view_old_byte : SFView × BitVec64 → BitVec64
+define sf_old_byte(source : BitVec(256),i : BitVec64) = sf_view_old_byte(SFView(source),i)
+// Observational byte map. The admitted implementation must produce the pinned
+// rendering and NUL, leaving every byte outside the destination window untouched.
+define sf_output_byte(old : BitVec(256),render : BitVec(256),i : BitVec64,offset : BitVec64,total : BitVec64,n : BitVec64,allowed : Bool) =
+ if ¬allowed ∨ n=si_u(0) ∨ bvult(i,offset) then sf_old_byte(old,i) else
+ let rel = bvsub(i,offset) in
+ if bvult(rel,sf_stored(total,n)) then sf_render_byte(render,rel)
+ else if rel=sf_stored(total,n) then si_u(0) else sf_old_byte(old,i)
+define sf_return(total : BitVec64,allowed : Bool) = if allowed then total else cf_max()
+// fprintf returns negative on I/O error, even if earlier windows committed.
+// This return convention never rolls back their file revisions or receipts.
+define sf_stream_return(total : BitVec64,accepted : BitVec64,status : NAStatus) =
+ if status=NAOK ∧ accepted=total ∧ bvule(total,si_imax()) then total else cf_max()
+define sf_destination(offset : BitVec64,n : BitVec64,extent : BitVec64) = n=si_u(0) ∨ cf_span(offset,n,extent)

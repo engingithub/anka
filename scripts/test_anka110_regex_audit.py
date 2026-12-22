@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cheap pin, binding, policy and real compiler-transport regression checks."""
 import io
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,9 @@ from unittest.mock import patch
 
 from anka_regex_audit import (ROOT, Compilers, acquire, diagnostic_config,
                              includes, limits, make_bundle, read_archive, sha, selected_port_sources)
+
+spec=importlib.util.spec_from_file_location('regex_audit_cli',ROOT/'scripts/audit-anka110-regex.py')
+audit_cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit_cli)
 
 
 class AuditChecks(unittest.TestCase):
@@ -44,7 +48,10 @@ class AuditChecks(unittest.TestCase):
             with tarfile.open(p,'w') as t:
                 entry=tarfile.TarInfo('source/lib/a.c');entry.size=4;t.addfile(entry,io.BytesIO(b'int '))
             pin=dict(root='source',sha256=sha(p.read_bytes()))
-            self.assertEqual(read_archive(p,pin,limits()),{'lib/a.c':b'int '})
+            usage={}
+            self.assertEqual(read_archive(p,pin,limits(),usage=usage),{'lib/a.c':b'int '})
+            self.assertEqual(usage,dict(archive_bytes=p.stat().st_size,expanded_regular_bytes=4,
+                                       archive_members=1,regular_files=1))
             with self.assertRaisesRegex(ValueError,'SHA-256'):
                 read_archive(p,dict(pin,sha256='0'*64),limits())
             for field in ('archive_bytes','expanded_bytes'):
@@ -90,6 +97,8 @@ class AuditChecks(unittest.TestCase):
         for value in ('0','-1','nan','1.5','bad'):
             with self.subTest(value=value),patch.dict(os.environ,{'ANKA_REGEX_AUDIT_WORKER_TIMEOUT_SECONDS':value}):
                 with self.assertRaises(ValueError):limits()
+        with patch.dict(os.environ,{'ANKA_REGEX_AUDIT_ABI_TABLE_ENTRIES':'4097'}):
+            with self.assertRaisesRegex(ValueError,'request-format'):limits()
 
     def test_no_network_without_fetch_and_no_bad_download_publication(self):
         pin=dict(archive='x.tar',url='https://example.invalid/x.tar',sha256='0'*64)
@@ -120,14 +129,68 @@ class NativeTransportChecks(unittest.TestCase):
 
     def test_controls_and_known_gaps_reach_both_real_compilers(self):
         for source,control in [('int f(int a,int b,int c,int d){return a;}int main(){return f(42,0,0,0);}\n',True),
-                                ('int f(int a,int b,int c,int d,int e){return a;}int main(){return 0;}\n',False),
+                                ('int f(int a,int b,int c,int d,int e){return a;}int main(){return f(42,0,0,0,0);}\n',True),
+                                ('int f(int a){return a;}int main(){int (*p)(int)=f;return p(42);}\n',True),
+                                ('int f(char *fmt,...);int main(){return 0;}\n',True),
                                 ('struct S{unsigned flag:1;};int main(){return 0;}\n',False)]:
             result=self.compilers.compile(source)
             self.assertEqual(result['stage3']['status'],result['abi2']['status'])
             if control:self.assertEqual(result['stage3']['status'],0)
+            else:self.assertNotEqual(result['stage3']['status'],0)
             for row in result.values():
                 self.assertEqual(row['emitted'],row['status']==0)
                 self.assertGreater(row['cursor'],0)
+                self.assertEqual(row['artifact_bytes']>0,row['emitted'])
+                if row['emitted']:self.assertEqual(len(row['artifact_sha256']),64)
+
+    def test_output_capacity_request_is_not_a_language_failure(self):
+        source=(ROOT/'src/anka64/os/compiler_retry/fixtures/producer_tables.c').read_bytes()
+        before=self.compilers.selected['compiler_output_bytes']
+        try:
+            self.compilers.selected['compiler_output_bytes']=65536
+            refused=self.compilers.compile(source)['abi2']
+            self.assertEqual(refused['category'],'resource')
+            self.assertEqual(refused['capacity_request_role'],3)
+            self.assertGreater(refused['requested_capacity'],65536)
+            self.assertEqual(refused['artifact_bytes'],0)
+            self.compilers.selected['compiler_output_bytes']=1048576
+            admitted=self.compilers.compile(source)
+            self.compilers.selected['compiler_output_bytes']=2097152
+            larger=self.compilers.compile(source)
+            for profile in ('stage3','abi2'):
+                self.assertEqual(admitted[profile]['status'],0)
+                self.assertEqual(larger[profile]['status'],0)
+                self.assertEqual(admitted[profile]['artifact_sha256'],larger[profile]['artifact_sha256'])
+                self.assertEqual(larger[profile]['resources']['output_capacity_bytes'],2097152)
+        finally:self.compilers.selected['compiler_output_bytes']=before
+
+    def test_nondefault_native_backing_is_honored_and_geometry_refuses_early(self):
+        selected=dict(limits(),native_memory_bytes=8388608)
+        compiler=Compilers(selected)
+        try:
+            result=compiler.compile('int main(){return 42;}\n')
+            self.assertTrue(all(row['status']==0 for row in result.values()))
+            self.assertEqual(result['stage3']['resources']['stage3_memory_bytes'],8388608)
+        finally:compiler.close()
+        with self.assertRaisesRegex(ValueError,'native_memory_bytes'):
+            Compilers(dict(selected,native_memory_bytes=4096))
+
+    def test_call_policy_reaches_both_actual_compilers(self):
+        from anka_compiler_policy import selected as compiler_policy
+        names=('call_arguments','call_packet_bytes','call_signature_bytes','call_validation_steps')
+        policy=compiler_policy()
+        source=b'int f(int a,int b,int c,int d,int e){return a;}int main(){return f(42,0,0,0,0);}\n'
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'compiler.conf'
+            path.write_text('\n'.join(k+'='+str(4 if k=='call_arguments' else v) for k,v in policy.items())+'\n')
+            try:
+                self.compilers.abi.lib.set_calls(4,*(policy[k] for k in names[1:]))
+                with patch.dict(os.environ,{'ANKA_COMPILER_RUN_CONFIG':str(path)}):
+                    result=self.compilers.compile(source)
+                self.assertEqual([result[p]['status'] for p in ('stage3','abi2')],[36,36])
+                self.assertTrue(all(r['category']=='resource' for r in result.values()))
+            finally:self.compilers.abi.lib.set_calls(*(policy[k] for k in names))
+        self.assertTrue(all(r['status']==0 for r in self.compilers.compile(source).values()))
 
     def test_source_beyond_old_20k_fixture_and_selected_refusal(self):
         source=b' '*70000+b'int main(){return 42;}\n'
@@ -154,6 +217,25 @@ class NativeTransportChecks(unittest.TestCase):
             result=engine.run(b'#include <errno.h>\nint main(){return 0;}\n',bindings=[])
             self.assertEqual(result.status,2)
             self.assertEqual(result.output,b'')
+        finally:engine.close()
+
+    def test_macro_diagnostic_uses_physical_token_origin(self):
+        from anka_preprocessing_native import Engine
+        engine=Engine()
+        raw=b'#line 99 "generated.y"\n#define NUMBER 12345\nint main(){return NUMBER;}\n'
+        try:
+            result=engine.run(raw,root='physical.c',bindings=[])
+            self.assertEqual(result.status,0)
+            cursor=result.output.index(b'12345')+3
+            compilers={'stage3':dict(cursor=cursor),'abi2':dict(cursor=len(result.output))}
+            audit_cli.compiler_sites(compilers,result,{'physical.c':raw})
+            origin=compilers['stage3']['origin']
+            self.assertEqual(origin['member'],'physical.c')
+            self.assertEqual(origin['physical_offset'],raw.rindex(b'NUMBER'))
+            self.assertEqual(origin['physical_line'],3)
+            self.assertEqual(origin['presumed_name'],'generated.y')
+            self.assertTrue(compilers['abi2']['at_end_of_input'])
+            self.assertIsNone(compilers['abi2']['origin'])
         finally:engine.close()
 
 

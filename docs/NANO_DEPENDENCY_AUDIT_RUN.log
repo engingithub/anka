@@ -1,0 +1,249 @@
+Audit command: python3 scripts/audit-anka110-regex.py --archives-dir third_party/distfiles --output target/nano-post-tc144-audit
+Anka main: 796765f53f39982bf286288305ea723692c2d913
+
+Running gnu-gettext native diagnostics...
+Running gnu-libiconv native diagnostics...
+Running gnu-regex native diagnostics...
+Running gnu-unicode native diagnostics...
+Running nano-with-regex-header native diagnostics...
+Running probes native diagnostics...
+diagnostics complete; library builds blocked: target/nano-post-tc144-audit
+
+Worker log: gnu-gettext.log
+gnu-gettext: gettext-runtime/intl/bindtextdom.c -> 2
+gnu-gettext: gettext-runtime/intl/dcgettext.c -> 2
+gnu-gettext: gettext-runtime/intl/dgettext.c -> 2
+gnu-gettext: gettext-runtime/intl/gettext.c -> 2
+gnu-gettext: gettext-runtime/intl/finddomain.c -> 2
+gnu-gettext: gettext-runtime/intl/hash-string.c -> 0
+gnu-gettext: gettext-runtime/intl/loadmsgcat.c -> 2
+gnu-gettext: gettext-runtime/intl/localealias.c -> 2
+gnu-gettext: gettext-runtime/intl/textdomain.c -> 2
+gnu-gettext: gettext-runtime/intl/l10nflist.c -> 0
+gnu-gettext: gettext-runtime/intl/explodename.c -> 0
+gnu-gettext: gettext-runtime/intl/dcigettext.c -> 2
+gnu-gettext: gettext-runtime/intl/dcngettext.c -> 2
+gnu-gettext: gettext-runtime/intl/dngettext.c -> 2
+gnu-gettext: gettext-runtime/intl/ngettext.c -> 2
+gnu-gettext: gettext-runtime/intl/plural.c -> 0
+gnu-gettext: gettext-runtime/intl/plural-exp.c -> 0
+gnu-gettext: gettext-runtime/intl/langprefs.c -> 2
+gnu-gettext: gettext-runtime/intl/log.c -> 2
+gnu-gettext: gettext-runtime/intl/printf.c -> 2
+gnu-gettext: gettext-runtime/intl/setlocale.c -> 2
+gnu-gettext: gettext-runtime/intl/version.c -> 2
+gnu-gettext: gettext-runtime/intl/osdep.c -> 0
+gnu-gettext: gettext-runtime/intl/intl-compat.c -> 2
+gnu-gettext: gettext-runtime/intl/compat.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/asnprintf.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/asnwprintf.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isalnum.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isalpha.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isblank.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32iscntrl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isdigit.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isgraph.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32islower.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isprint.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32ispunct.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isspace.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isupper.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32isxdigit.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32tolower.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/c32width.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/float.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/free.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/frexp.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/frexpl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/fseterr.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/getcwd-lgpl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/getlocalename_l-unsafe.c -> 22
+gnu-gettext: gettext-runtime/intl/gnulib-lib/glthread/lock.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/glthread/once.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/glthread/threadlib.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/hard-locale.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/isnan.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/isnand.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/isnanf.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/isnanl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/iswblank.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/iswdigit.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/iswpunct.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/iswxdigit.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/itold.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/lc-charset-dispatch.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/localcharset.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/localeconv.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/localename-environ.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/localename-table.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/localename-unsafe.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/localename.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/math.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbchar.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbiterf.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbrtoc32.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbrtowc.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbsinit.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbsnlen.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbszero.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/mbtowc-lock.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/memchr.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/printf-args.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/printf-frexp.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/printf-frexpl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/printf-parse.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/pthread-once.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/setlocale-fixes.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/setlocale-lock.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/setlocale_null-unlocked.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/setlocale_null.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/signbitd.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/signbitf.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/signbitl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/stdio-consolesafe.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/stdio-read.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/stdio-write.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/stdlib.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/string.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/strncpy.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/tsearch.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unicase/tolower.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_alnum.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_alpha.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_blank.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_cntrl.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_digit.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_graph.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_lower.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_print.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_punct.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_space.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_upper.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unictype/ctype_xdigit.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/unistd.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/uniwidth/width.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/vasnprintf.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/vasnwprintf.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/wctype-h.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/wcwidth.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/wgetcwd-lgpl.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/windows-mutex.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/windows-once.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/windows-recmutex.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/windows-rwlock.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/wmemcpy.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/wmemset.c -> 0
+gnu-gettext: gettext-runtime/intl/gnulib-lib/wprintf-parse.c -> 2
+gnu-gettext: gettext-runtime/intl/gnulib-lib/xsize.c -> 0
+
+Worker log: gnu-libiconv.log
+gnu-libiconv: lib/iconv.c -> 2
+gnu-libiconv: libcharset/lib/localcharset.c -> 2
+gnu-libiconv: lib/compat.c -> 2
+
+Worker log: gnu-regex.log
+gnu-regex: lib/regex.c -> 2
+gnu-regex: lib/btoc32.c -> 2
+gnu-regex: lib/c32_apply_type_test.c -> 2
+gnu-regex: lib/c32_get_type_test.c -> 2
+gnu-regex: lib/c32isalnum.c -> 2
+gnu-regex: lib/c32isalpha.c -> 2
+gnu-regex: lib/c32isblank.c -> 2
+gnu-regex: lib/c32iscntrl.c -> 2
+gnu-regex: lib/c32isdigit.c -> 2
+gnu-regex: lib/c32isgraph.c -> 2
+gnu-regex: lib/c32islower.c -> 2
+gnu-regex: lib/c32isprint.c -> 2
+gnu-regex: lib/c32ispunct.c -> 2
+gnu-regex: lib/c32isspace.c -> 2
+gnu-regex: lib/c32isupper.c -> 2
+gnu-regex: lib/c32isxdigit.c -> 2
+gnu-regex: lib/c32rtomb.c -> 2
+gnu-regex: lib/c32tolower.c -> 2
+gnu-regex: lib/c32toupper.c -> 2
+gnu-regex: lib/malloc/dynarray_at_failure.c -> 2
+gnu-regex: lib/malloc/dynarray_emplace_enlarge.c -> 2
+gnu-regex: lib/malloc/dynarray_finalize.c -> 0
+gnu-regex: lib/malloc/dynarray_resize.c -> 2
+gnu-regex: lib/malloc/dynarray_resize_clear.c -> 0
+gnu-regex: lib/mbrtoc32.c -> 2
+gnu-regex: lib/glthread/lock.c -> 0
+gnu-regex: lib/glthread/once.c -> 0
+gnu-regex: lib/iswctype.c -> 0
+gnu-regex: lib/localcharset.c -> 2
+gnu-regex: lib/mbrtowc.c -> 0
+gnu-regex: lib/mbsinit.c -> 0
+gnu-regex: lib/unicase/tolower.c -> 2
+gnu-regex: lib/unicase/toupper.c -> 2
+gnu-regex: lib/unictype/ctype_alnum.c -> 2
+gnu-regex: lib/unictype/ctype_alpha.c -> 2
+gnu-regex: lib/unictype/ctype_blank.c -> 2
+gnu-regex: lib/unictype/ctype_cntrl.c -> 2
+gnu-regex: lib/unictype/ctype_digit.c -> 2
+gnu-regex: lib/unictype/ctype_graph.c -> 2
+gnu-regex: lib/unictype/ctype_lower.c -> 2
+gnu-regex: lib/unictype/ctype_print.c -> 2
+gnu-regex: lib/unictype/ctype_punct.c -> 2
+gnu-regex: lib/unictype/ctype_space.c -> 2
+gnu-regex: lib/unictype/ctype_upper.c -> 2
+gnu-regex: lib/unictype/ctype_xdigit.c -> 2
+gnu-regex: lib/wcrtomb.c -> 0
+gnu-regex: lib/wctype.c -> 0
+
+Worker log: gnu-unicode.log
+gnu-unicode: userspace/lib/unicode/alnum.c -> 0
+gnu-unicode: userspace/lib/unicode/alpha.c -> 0
+gnu-unicode: userspace/lib/unicode/blank.c -> 0
+gnu-unicode: userspace/lib/unicode/cntrl.c -> 0
+gnu-unicode: userspace/lib/unicode/digit.c -> 0
+gnu-unicode: userspace/lib/unicode/graph.c -> 0
+gnu-unicode: userspace/lib/unicode/lower.c -> 0
+gnu-unicode: userspace/lib/unicode/print.c -> 0
+gnu-unicode: userspace/lib/unicode/punct.c -> 0
+gnu-unicode: userspace/lib/unicode/space.c -> 0
+gnu-unicode: userspace/lib/unicode/tolower.c -> 0
+gnu-unicode: userspace/lib/unicode/toupper.c -> 0
+gnu-unicode: userspace/lib/unicode/upper.c -> 0
+gnu-unicode: userspace/lib/unicode/width.c -> 0
+gnu-unicode: userspace/lib/unicode/width2.c -> 0
+gnu-unicode: userspace/lib/unicode/xdigit.c -> 0
+
+Worker log: nano-with-regex-header.log
+nano-with-regex-header: src/browser.c -> 2
+nano-with-regex-header: src/chars.c -> 2
+nano-with-regex-header: src/color.c -> 2
+nano-with-regex-header: src/cut.c -> 2
+nano-with-regex-header: src/files.c -> 2
+nano-with-regex-header: src/global.c -> 2
+nano-with-regex-header: src/help.c -> 2
+nano-with-regex-header: src/history.c -> 2
+nano-with-regex-header: src/move.c -> 2
+nano-with-regex-header: src/nano.c -> 2
+nano-with-regex-header: src/prompt.c -> 2
+nano-with-regex-header: src/rcfile.c -> 2
+nano-with-regex-header: src/search.c -> 2
+nano-with-regex-header: src/text.c -> 2
+nano-with-regex-header: src/utils.c -> 2
+nano-with-regex-header: src/winio.c -> 2
+
+Worker log: probes.log
+probe: baseline
+probe: scalar_bitfield
+probe: scalar_union
+probe: pointer_union
+probe: goto_cleanup
+probe: static_inline
+probe: restrict_parameter
+probe: five_parameters
+probe: four_parameters
+probe: function_pointer
+probe: pointer_difference
+probe: pointer_order
+probe: void_pointer_realloc_declaration
+probe: pointer_to_integer
+probe: compound_literal
+probe: void_result
+probe: static_assert
+probe: wide_character_literal
+probe: variadic_declaration
+probe: comma_expression

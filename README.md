@@ -1,12 +1,24 @@
 # Anka64
 
+**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+[207 source units and 20 probes](docs/NANO_DEPENDENCY_AUDIT.md) were checked on merged
+`main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
+AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
+Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
+unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
+sweep resource refusal occurred; usage and reservations are recorded separately.
+Complete dependency builds and nano execution remain open. Next: protected stdio,
+checked formatting and truthful package configuration, with Kleis for new semantics.
+
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
 extended fixed arguments and typed variadics pass the exact compiler fixed point,
 Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
 guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
 zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
 frame-loader checks passed. The [acceptance record](docs/CALLS_ACCEPTANCE.md) keeps
-these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+these evidence scopes separate. TC144 is now merged to `main`, verified at
+`796765f53f39982bf286288305ea723692c2d913`; this audit does not rerun guest acceptance.
 Nano remains the immediate milestone.
 
 **TC143 functional acceptance complete, 2026-12-18; subsequently merged to main (developer confirmed).**

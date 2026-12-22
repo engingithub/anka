@@ -1,0 +1,15 @@
+import "anka110_stdio_buffers_core.kleis"
+import "anka110_format_output_core.kleis"
+// Selected policy/content keys are observations of immutable validated objects.
+// Equality does not mint authority; verified/live/custody are separate inputs.
+define si_binding(owner : BitVec(256),caller : BitVec(256),format : BitVec(256),current_format : BitVec(256),policy : BitVec(256),loaded_policy : BitVec(256),args : BitVec(256),current_args : BitVec(256),verified : Bool,live : Bool) =
+ live ∧ owner≠cf_id(0) ∧ owner=caller ∧ cf_profile(format,current_format,verified) ∧ cf_profile(policy,loaded_policy,verified) ∧ cf_profile(args,current_args,verified)
+define si_publish(binding : Bool,types : Bool,format : Bool,resources : Bool,leases : Bool,bytes : Bool) = binding ∧ types ∧ format ∧ resources ∧ leases ∧ bytes
+define si_feature(required : BitVec64,implemented : BitVec64,tested : BitVec64,known : BitVec64) =
+ cf_feature(required,implemented,known) ∧ cf_feature(required,tested,known)
+// Formal success alone never authorizes generated HAVE_STDIO_* availability.
+define si_provider_available(formal : Bool,implementation : Bool,guest : Bool) = formal ∧ implementation ∧ guest
+define si_mutation_supported(truncate : Bool,atomic_append : Bool,replace : Bool,need_truncate : Bool,need_append : Bool,need_replace : Bool) =
+ (need_truncate → truncate) ∧ (need_append → atomic_append) ∧ (need_replace → replace)
+// Concurrent/failed generations retain the old published stream/format result.
+define si_commit(old : BitVec(256),candidate : BitVec(256),admitted : Bool) = if admitted ∧ candidate≠cf_id(0) then candidate else old

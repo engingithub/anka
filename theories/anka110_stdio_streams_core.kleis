@@ -1,0 +1,34 @@
+import "anka110_stdio_core.kleis"
+data SIPhase = SIFresh | SIInput | SIInputEOF | SIOutput | SISynchronized
+data SIStream = SIStream(file : NAFile,read : Bool,write : Bool,phase : SIPhase,locker : BitVec64,depth : BitVec64)
+define sis_file(s : SIStream) = match s { SIStream(f,r,w,p,l,d) => f }
+define sis_phase(s : SIStream) = match s { SIStream(f,r,w,p,l,d) => p }
+define si_turn(s : SIStream,reading : Bool,actor : BitVec64) = match s { SIStream(f,r,w,p,l,d) =>
+ nar_live(naf_ref(f)) ∧ naf_pending(f)=si_u(0) ∧ actor≠si_u(0) ∧ (d=si_u(0) ∨ l=actor) ∧
+ (if reading then r ∧ p≠SIOutput else w ∧ p≠SIInput) }
+define si_stream_authority(s : SIStream,owner : BitVec(256),slot : BitVec64,epoch : BitVec64,authentic : Bool) =
+ na_ref(naf_ref(sis_file(s)),owner,slot,epoch,authentic)
+define si_after_transfer(s : SIStream,f : NAFile,reading : Bool,at_end : Bool) = match s { SIStream(old,r,w,p,l,d) =>
+ SIStream(f,r,w,if reading then (if at_end then SIInputEOF else SIInput) else SIOutput,l,d) }
+// fflush synchronizes OUTPUT; input->output still requires positioning or EOF.
+define si_after_flush(s : SIStream,completed : Bool) = match s { SIStream(f,r,w,p,l,d) =>
+ if completed ∧ p=SIOutput ∧ naf_pending(f)=si_u(0) then SIStream(f,r,w,SISynchronized,l,d) else s }
+define si_position(s : SIStream,pos : BitVec64,authority : Bool,buffer_empty : Bool) = match s { SIStream(f,r,w,p,l,d) =>
+ let t = na_seek(f,pos,authority ∧ buffer_empty) in
+ if nat_status(t)=NAOK then SIStream(nat_file(t),r,w,SISynchronized,l,d) else s }
+define si_lock(s : SIStream,actor : BitVec64,p : SIPolicy) = match s { SIStream(f,r,w,phase,l,d) =>
+ if si_policy(p) ∧ nar_live(naf_ref(f)) ∧ actor≠si_u(0) ∧ (d=si_u(0) ∨ l=actor) ∧ na_room(d,si_u(1),si_lock_limit(p))
+ then SIStream(f,r,w,phase,actor,bvadd(d,si_u(1))) else s }
+define si_unlock(s : SIStream,actor : BitVec64) = match s { SIStream(f,r,w,p,l,d) =>
+ if actor=l ∧ actor≠si_u(0) ∧ d≠si_u(0) then SIStream(f,r,w,p,if d=si_u(1) then si_u(0) else l,bvsub(d,si_u(1))) else s }
+// The parsed mode uses source bytes r=114,w=119,a=97. fdopen attaches an already
+// authorized protected handle; it does not truncate a file or mint an integer fd.
+define si_mode(base : BitVec64,exclusive : Bool) = (base=si_u(114) ∨ base=si_u(119) ∨ base=si_u(97)) ∧ (exclusive → base=si_u(119))
+define si_open(base : BitVec64,update : Bool,exclusive : Bool,present : Bool,read : Bool,write : Bool,create : Bool,truncate : Bool,append : Bool) =
+ si_mode(base,exclusive) ∧ (exclusive → ¬present) ∧
+ (if base=si_u(114) then na_open_mode(if update then NAUpdate else NARead,present,read,write,create,truncate,append)
+  else (¬update ∨ read) ∧ na_open_mode(if base=si_u(119) then NAWrite else NAAppend,present,read,write,create,truncate,append))
+define si_attach(base : BitVec64,update : Bool,read : Bool,write : Bool,append : Bool,handle_live : Bool) =
+ handle_live ∧ si_mode(base,si_no()) ∧
+ (if base=si_u(114) then read ∧ (¬update ∨ write) else write ∧ (¬update ∨ read) ∧ (base≠si_u(97) ∨ append))
+define si_stream() = SIStream(na_file(),si_yes(),si_yes(),SIFresh,si_u(0),si_u(0))

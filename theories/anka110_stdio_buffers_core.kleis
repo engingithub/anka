@@ -1,0 +1,35 @@
+import "anka110_stdio_core.kleis"
+// Prefix bytes are retained unchanged until a verified effect settles them.
+// Closing invalidates the public FILE immediately; unresolved cleanup retains
+// an internal file capability and its charge until observation/reclamation.
+data SIBuffer = SIBuffer(file : NAFile,bytes : BitVec64,capacity : BitVec64,open : Bool,retired : Bool)
+define sib_file(b : SIBuffer) = match b { SIBuffer(f,n,c,o,r) => f }
+define sib_bytes(b : SIBuffer) = match b { SIBuffer(f,n,c,o,r) => n }
+define sib_open(b : SIBuffer) = match b { SIBuffer(f,n,c,o,r) => o }
+define sib_retired(b : SIBuffer) = match b { SIBuffer(f,n,c,o,r) => r }
+define si_enqueue(b : SIBuffer,n : BitVec64,authority : Bool,plain : Bool,p : SIPolicy) = match b { SIBuffer(f,k,c,o,r) =>
+ if si_policy(p) ∧ o ∧ ¬r ∧ authority ∧ plain ∧ nar_live(naf_ref(f)) ∧ naf_pending(f)=si_u(0) ∧
+ bvule(c,si_buffer_limit(p)) ∧ na_room(k,n,c) then SIBuffer(f,bvadd(k,n),c,o,r) else b }
+define si_settle(b : SIBuffer,t : NATransfer) = match b { SIBuffer(f,n,c,o,r) =>
+ SIBuffer(nat_file(t),if nat_status(t)=NAOK ∧ nat_items(t)=n then si_u(0) else n,c,o,r) }
+define si_flush(b : SIBuffer,request : BitVec64,receipt : NAReceipt,verified : Bool,authority : Bool,p : SIPolicy) = match b { SIBuffer(f,n,c,o,r) =>
+ if ¬si_policy(p) ∨ r ∨ naf_pending(f)≠si_u(0) ∨ ¬bvule(n,c) ∨ ¬bvule(c,si_buffer_limit(p)) then b
+ else si_settle(b,na_write(f,n,request,receipt,verified,authority,si_yes(),si_output_limit(p))) }
+// Observation issues no second write, including after public close.
+define si_observe(b : SIBuffer,receipt : NAReceipt,verified : Bool,authority : Bool) = match b { SIBuffer(f,n,c,o,r) =>
+ if r ∨ naf_pending(f)=si_u(0) then b else si_settle(b,na_observe(f,receipt,verified,authority)) }
+define si_close(b : SIBuffer) = match b { SIBuffer(f,n,c,o,r) => SIBuffer(f,n,c,si_no(),r) }
+// A failed fclose may discard bytes known NOT to be in flight. The failure
+// must already have been reported. Neither a deadline nor public close proves
+// no effect: any retained pending request continues to prohibit discard.
+define si_discard_closed(b : SIBuffer,backend_closed : Bool,failure_reported : Bool) = match b { SIBuffer(f,n,c,o,r) =>
+ if ¬o ∧ ¬r ∧ backend_closed ∧ failure_reported ∧ naf_pending(f)=si_u(0)
+ then SIBuffer(f,si_u(0),c,o,r) else b }
+define si_reclaimable(b : SIBuffer,backend_closed : Bool) = match b { SIBuffer(f,n,c,o,r) =>
+ ¬o ∧ ¬r ∧ n=si_u(0) ∧ naf_pending(f)=si_u(0) ∧ backend_closed }
+define si_reclaim(b : SIBuffer,backend_closed : Bool) = match b { SIBuffer(f,n,c,o,r) =>
+ if si_reclaimable(b,backend_closed) then SIBuffer(si_dead_file(f),n,c,o,si_yes()) else b }
+// setvbuf must run before I/O, retain a valid byte buffer lease, and account it.
+define si_setvbuf(before_io : Bool,borrowed_live : Bool,writable : Bool,plain : Bool,extent : BitVec64,selected : BitVec64,p : SIPolicy) =
+ si_policy(p) ∧ before_io ∧ borrowed_live ∧ writable ∧ plain ∧ bvule(selected,extent) ∧ bvule(selected,si_buffer_limit(p))
+define si_buffer() = SIBuffer(na_file(),si_u(8),si_u(64),si_yes(),si_no())

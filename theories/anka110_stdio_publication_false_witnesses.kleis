@@ -1,0 +1,111 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Hostile assertions require explicit Z3 disproof; unknown is failure.
+import "anka110_stdio_publication_core.kleis"
+
+example "IO145-publication-exact-binding" {
+    assert(¬(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes())))
+}
+
+example "IO145-publication-deny-owner" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(9),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-deny-format" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(9),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-deny-policy" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(9),cf_id(4),cf_id(4),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-deny-arguments" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(9),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-deny-unverified" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_no(),si_yes()))))
+}
+
+example "IO145-publication-deny-stale" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(1),cf_id(2),cf_id(2),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_no()))))
+}
+
+example "IO145-publication-deny-zero-key" {
+    assert(¬(¬(si_binding(cf_id(1),cf_id(1),cf_id(0),cf_id(0),cf_id(3),cf_id(3),cf_id(4),cf_id(4),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-complete" {
+    assert(¬(si_publish(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes())))
+}
+
+example "IO145-publication-missing-binding" {
+    assert(¬(¬(si_publish(si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-missing-types" {
+    assert(¬(¬(si_publish(si_yes(),si_no(),si_yes(),si_yes(),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-missing-format" {
+    assert(¬(¬(si_publish(si_yes(),si_yes(),si_no(),si_yes(),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-missing-resources" {
+    assert(¬(¬(si_publish(si_yes(),si_yes(),si_yes(),si_no(),si_yes(),si_yes()))))
+}
+
+example "IO145-publication-missing-leases" {
+    assert(¬(¬(si_publish(si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_yes()))))
+}
+
+example "IO145-publication-missing-bytes" {
+    assert(¬(¬(si_publish(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_no()))))
+}
+
+example "IO145-publication-formal-not-provider" {
+    assert(¬(¬(si_provider_available(si_yes(),si_no(),si_no()))))
+}
+
+example "IO145-publication-implementation-not-guest" {
+    assert(¬(¬(si_provider_available(si_yes(),si_yes(),si_no()))))
+}
+
+example "IO145-publication-ready-provider" {
+    assert(¬(si_provider_available(si_yes(),si_yes(),si_yes())))
+}
+
+example "IO145-publication-unknown-feature" {
+    assert(¬(¬(si_feature(si_u(8),si_u(15),si_u(15),si_u(7)))))
+}
+
+example "IO145-publication-untested-feature" {
+    assert(¬(¬(si_feature(si_u(3),si_u(3),si_u(1),si_u(7)))))
+}
+
+example "IO145-publication-backend-truncate-gap" {
+    assert(¬(¬(si_mutation_supported(si_no(),si_yes(),si_yes(),si_yes(),si_no(),si_no()))))
+}
+
+example "IO145-publication-backend-append-gap" {
+    assert(¬(¬(si_mutation_supported(si_yes(),si_no(),si_yes(),si_no(),si_yes(),si_no()))))
+}
+
+example "IO145-publication-backend-rename-gap" {
+    assert(¬(¬(si_mutation_supported(si_yes(),si_yes(),si_no(),si_no(),si_no(),si_yes()))))
+}
+
+example "IO145-publication-denial-preserves" {
+    assert(¬(si_commit(cf_id(1),cf_id(2),si_no())=cf_id(1)))
+}
+
+example "IO145-publication-no-zero-candidate" {
+    assert(¬(si_commit(cf_id(1),cf_id(0),si_yes())=cf_id(1)))
+}
+
+example "IO145-publication-commit" {
+    assert(¬(si_commit(cf_id(1),cf_id(2),si_yes())=cf_id(2)))
+}
+
+example "IO145-publication-full-identity-preserved" {
+    assert(¬(∀ a : BitVec(256) . ∀ b : BitVec(256) . (SFView(a)=SFView(b)) → a=b))
+}

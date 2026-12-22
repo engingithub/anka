@@ -1,12 +1,24 @@
 # Anka64 milestone: upstream nano 9.3
 
+**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+[207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
+`main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
+AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
+Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
+unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
+sweep resource refusal occurred; usage and reservations are recorded separately.
+Complete dependency builds and nano execution remain open. Next: protected stdio,
+checked formatting and truthful package configuration, with Kleis for new semantics.
+
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
 extended fixed arguments and typed variadics pass the exact compiler fixed point,
 Stage-3 and ABI-2 guest construction, fresh launches and cleanup. The dedicated
 guest witness passed in **584.28s**; the full ordinary suite passed **2,525 tests,
 zero failed, 46 ignored in 2,916.32s**. All 47 focused prerequisites, P107 and four
 frame-loader checks passed. The [acceptance record](CALLS_ACCEPTANCE.md) keeps
-these evidence scopes separate. Ready for commit/PR; merge is not yet reported.
+these evidence scopes separate. TC144 is now merged to `main`, verified at
+`796765f53f39982bf286288305ea723692c2d913`; this audit does not rerun guest acceptance.
 Nano remains the immediate milestone.
 
 ## TC143 functional acceptance complete; resume nano blockers, 2026-12-18
@@ -18,8 +30,8 @@ resources, exact fixed-point acceptance and publication. [Laptop functional
 acceptance](COMPACT_EMISSION_ACCEPTANCE.md) now covers both guest paths, the exact
 fixed point, all 33 corrected focused checks and P107, and the reported ordinary
 regression: **2,503 passed, zero failed, 45 ignored in 1,726.00 seconds**.
-The full-byte/code/literal/entry comparison remains unchanged. Merge is not yet
-recorded; the original three benchmark workloads remain a performance follow-up.
+The full-byte/code/literal/entry comparison remains unchanged. TC143 is merged
+to main; the separate anka-qemu measurements are not rerun by this dependency audit.
 
 ## Accepted baseline: TC142 merged, 2026-12-18
 
@@ -39,8 +51,9 @@ ported Unicode units with both native AnkaCC profiles. Regex now reaches
 configuration remains incomplete. Gettext, libiconv, regex and nano have not
 become complete guest-built libraries/programs.
 
-After TC143 compact emission: advance the measured stdio/signal, remaining C/call and generated-configuration
-blockers, starting from the pinned dependency audit and existing protected services. Preserve
+After TC144, advance stdio/signal, generated configuration and the remaining
+source-derived C/pointer/aggregate-call blockers using the current audit above
+and existing protected services. Preserve
 UTF-8/NLS intent and the distinct truncation, append and replacement-rename
 backends. Additional compiler-port, RTL, post-quantum and general
 peephole/register-allocation implementation stay deferred behind nano.

@@ -1,5 +1,16 @@
 # GNU nano 9.3 as the protected C compiler target
 
+**Pinned dependency audit refreshed after TC144, 2026-12-21:**
+[207 source units and 20 probes](NANO_DEPENDENCY_AUDIT.md) were checked on merged
+`main` (`796765f53f39982bf286288305ea723692c2d913`) with native PP136 and both
+AnkaCC paths. Five-argument, callback and variadic-declaration probes now pass.
+Of 61 complete nonempty source units, 25 compile in both paths; all 35 accepted
+unit/probe artifact pairs are byte-identical. Regex still stops at `stdio.h`,
+nano at `signal.h`, and libiconv at unresolved generated `iconv.h`. No source
+sweep resource refusal occurred; usage and reservations are recorded separately.
+Complete dependency builds and nano execution remain open. Next: protected stdio,
+checked formatting and truthful package configuration, with Kleis for new semantics.
+
 **TC142 accepted, 2026-12-18:** [unions, character classes and locale support](UNIONS_LOCALE_RUNTIME.md)
 pass the focused protected cases, exact compiler fixed point, all 22 Stage-3
 modules and all 22 ABI-2 modules, with two fresh linked runs per profile. The
@@ -13,7 +24,7 @@ remaining C/call support. Complete upstream dependency builds remain open.
 
 > **TC135 acceptance, 2026-12-12:** the structures baseline is merged. The integration/current-request follow-up passed 157 native checks, 14 watchdog checks, 73 positive and 73 hostile integration witnesses, the full release library (2,400 passed, zero failed, 29 ignored), and all ten explicitly selected guest tests. The developer confirmed this follow-up merged into `main`. [Correction and verification](STRUCTURES_INTEGRATION_IMPLEMENTATION.md).
 
-## Current target audit, 2026-12-17
+## Historical target audit, 2026-12-17
 
 TC140, producer reuse and the first TH141 implementation are merged; TH141's
 Rust, guest and full-suite acceptance is recorded in [the accepted run](TARGET_HEADERS_ACCEPTANCE.md).

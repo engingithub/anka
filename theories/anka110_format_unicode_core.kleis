@@ -1,0 +1,18 @@
+import "anka110_format_arguments_core.kleis"
+import "anka110_multibyte_state_core.kleis"
+// %lc/%ls use the frozen TC142 codec; precision measures OUTPUT BYTES.
+// The next wchar is read under a typed live view before this transition.
+data SFWide = SFWide(bytes : BitVec64,chars : BitVec64,stopped : Bool,error : Bool)
+define sf_wide_step(s : SFWide,scalar : BitVec64,precision : BitVec64,has_precision : Bool,utf8 : Bool,readable : Bool,p : SIPolicy) = match s { SFWide(b,n,stop,error) =>
+ if stop ∨ error then s else
+ if has_precision ∧ bvugt(b,precision) then SFWide(b,n,si_no(),si_yes()) else
+ if has_precision ∧ b=precision then SFWide(b,n,si_yes(),si_no()) else
+ if ¬si_policy(p) ∨ ¬readable ∨ ¬mx_scalar_valid(scalar) ∨ (¬utf8 ∧ ¬mx_c_byte(scalar)) then SFWide(b,n,si_no(),si_yes()) else
+ if scalar=si_u(0) then SFWide(b,n,si_yes(),si_no()) else
+ if has_precision ∧ ¬na_room(b,sl_utf_count(scalar),precision) then SFWide(b,n,si_yes(),si_no()) else
+ if ¬na_room(b,sl_utf_count(scalar),si_output_limit(p)) ∨ ¬na_room(n,si_u(1),si_work_limit(p)) then SFWide(b,n,si_no(),si_yes()) else
+ SFWide(bvadd(b,sl_utf_count(scalar)),bvadd(n,si_u(1)),si_no(),si_no()) }
+// Dynamic precision zero does not inspect the next wchar or require a read.
+define sf_wide_begin(precision : BitVec64,has_precision : Bool) = SFWide(si_u(0),si_u(0),has_precision ∧ precision=si_u(0),si_no())
+// %lc can encode U+0000 as one output byte; it does not terminate a format.
+define sf_wide_char(scalar : BitVec64,utf8 : Bool,available : BitVec64) = mx_encode_ok(scalar,available,utf8)

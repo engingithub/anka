@@ -1,0 +1,38 @@
+import "anka110_stdio_streams_core.kleis"
+// The observation has already passed na_carrier/si_stream_authority in the
+// adapter. Reuse TC139's checked byte prefix, item quotient and EOF distinction.
+define si_read(s : SIStream,size : BitVec64,count : BitVec64,received : BitVec64,status : NAStatus,at_eof : Bool,request : BitVec64,object : BitVec64,version : BitVec64,authority : Bool,plain : Bool,actor : BitVec64,limit : BitVec64) =
+ if si_turn(s,si_yes(),actor) then na_transfer(sis_file(s),size,count,received,status,at_eof,request,object,version,authority,plain,limit)
+ else NATransfer(sis_file(s),si_u(0),NADenied)
+define si_getc(t : NATransfer,byte : BitVec64) =
+ if nat_items(t)=si_u(1) ∧ (nat_status(t)=NAOK ∨ nat_status(t)=NAEnd) ∧ bvule(byte,si_u(255)) then byte else cf_max()
+// Precision and destination capacity are independent; fgets reserves its NUL.
+define si_line_room(capacity : BitVec64,used : BitVec64,add : BitVec64,limit : BitVec64) =
+ capacity≠si_u(0) ∧ bvule(capacity,limit) ∧ na_room(used,add,bvsub(capacity,si_u(1)))
+data SIPushback = SIPushback(count : BitVec64,eof : Bool)
+define si_ungetc(s : SIPushback,byte : BitVec64,limit : BitVec64,live : Bool) = match s { SIPushback(n,e) =>
+ if live ∧ bvule(byte,si_u(255)) ∧ na_room(n,si_u(1),limit) then SIPushback(bvadd(n,si_u(1)),si_no()) else s }
+// Checked signed seek addition: no wrapping, pinned extent only (FS129).
+define si_seek_offset(base : BitVec64,delta : BitVec64,extent : BitVec64) =
+ ca_host(base) ∧ ca_host(extent) ∧
+ (if bvslt(delta,si_u(0)) then bvule(bvsub(si_u(0),delta),base)
+  else na_room(base,delta,extent)) ∧ bvule(bvadd(base,delta),extent)
+// getline growth is a reservation proposal, not an implemented realloc service.
+define si_line_growth(used : BitVec64,incoming : BitVec64,capacity : BitVec64,limit : BitVec64) =
+ na_room(used,incoming,limit) ∧ na_room(bvadd(used,incoming),si_u(1),limit) ∧
+ bvule(bvadd(bvadd(used,incoming),si_u(1)),capacity) ∧ bvule(capacity,limit)
+// fgets: retain newline, count an embedded NUL as an input byte, reserve the
+// final NUL, distinguish EOF before/after a prefix. A failed read never becomes
+// a successful empty line. Input observations must already pass si_read.
+data SILine = SILine(used : BitVec64,stop : Bool,eof : Bool,error : Bool)
+define si_line_step(s : SILine,byte : BitVec64,has_byte : Bool,at_eof : Bool,io_error : Bool,capacity : BitVec64,p : SIPolicy) = match s { SILine(n,stop,e,error) =>
+ if stop ∨ error then s else
+ if ¬si_policy(p) ∨ capacity=si_u(0) ∨ ¬bvule(capacity,si_output_limit(p)) ∨ ¬bvult(n,capacity) then SILine(n,si_yes(),e,si_yes()) else
+ if n=bvsub(capacity,si_u(1)) then SILine(n,si_yes(),e,si_no()) else
+ if io_error ∨ (has_byte ∧ ¬bvule(byte,si_u(255))) then SILine(n,si_yes(),e,si_yes()) else
+ if has_byte then SILine(bvadd(n,si_u(1)),(byte=si_u(10) ∨ bvadd(n,si_u(1))=bvsub(capacity,si_u(1))),at_eof,si_no()) else
+ if at_eof then SILine(n,si_yes(),si_yes(),si_no()) else SILine(n,si_yes(),e,si_yes()) }
+define si_line_result(s : SILine) = match s { SILine(n,stop,e,error) => stop ∧ ¬error ∧ (¬e ∨ n≠si_u(0)) }
+// This profile defines fgets(n=1) as an empty NUL-terminated result with no read.
+// n<=0 is rejected before this unsigned-capacity transition.
+define si_public_flush(b : Bool,live : Bool,locked_for_caller : Bool) = b ∧ live ∧ locked_for_caller

@@ -1,0 +1,191 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_format_output_core.kleis"
+
+example "IO145-output-min-int-magnitude" {
+    assert(sf_magnitude(si_u(9223372036854775808),si_yes())=si_u(9223372036854775808))
+}
+
+example "IO145-output-unsigned-max-magnitude" {
+    assert(sf_magnitude(cf_max(),si_no())=cf_max())
+}
+
+example "IO145-output-digit-decimal" {
+    assert(sf_digit(si_u(9),si_no())=si_u(57))
+}
+
+example "IO145-output-digit-lower" {
+    assert(sf_digit(si_u(10),si_no())=si_u(97))
+}
+
+example "IO145-output-digit-upper" {
+    assert(sf_digit(si_u(15),si_yes())=si_u(70))
+}
+
+example "IO145-output-radix-step" {
+    assert(sf_number_step(SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)),si_u(16),si_yes(),si_fixture_policy())=SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1)))
+}
+
+example "IO145-output-invalid-radix" {
+    assert(sf_number_step(SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)),si_u(1),si_yes(),si_fixture_policy())=SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)))
+}
+
+example "IO145-output-digit-work-budget" {
+    assert(sf_number_step(SFNumber(si_u(255),si_u(0),si_u(0),si_no(),si_u(0)),si_u(16),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(1),si_u(16384),si_u(16)))=SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1)))
+}
+
+example "IO145-output-digit-no-fuel" {
+    assert(sf_number_step(SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1)),si_u(16),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(1),si_u(16384),si_u(16)))=SFNumber(si_u(15),si_u(1),si_u(70),si_no(),si_u(1)))
+}
+
+example "IO145-output-zero-precision-zero" {
+    assert(sf_digit_count(si_u(1),si_yes(),si_u(0),si_yes())=si_u(0))
+}
+
+example "IO145-output-alternate-octal-zero" {
+    assert(sf_octal_digits(si_u(1),si_u(0),si_yes(),si_yes())=si_u(1))
+}
+
+example "IO145-output-precision-octal-leading-zero" {
+    assert(sf_octal_digits(si_u(3),si_u(5),si_no(),si_yes())=si_u(5))
+}
+
+example "IO145-output-octal-prefix" {
+    assert(sf_octal_digits(si_u(3),si_u(3),si_no(),si_yes())=si_u(4))
+}
+
+example "IO145-output-sign-plus-over-space" {
+    assert(sf_sign(si_no(),si_u(6))=si_u(43))
+}
+
+example "IO145-output-sign-negative-over-plus" {
+    assert(sf_sign(si_yes(),si_u(2))=si_u(45))
+}
+
+example "IO145-output-hex-zero-no-prefix" {
+    assert(sf_hex_prefix(si_no(),si_u(16))=si_u(0))
+}
+
+example "IO145-output-left-disables-zero" {
+    assert(¬(sf_zero_pad(si_u(9),si_no())))
+}
+
+example "IO145-output-precision-disables-zero" {
+    assert(¬(sf_zero_pad(si_u(8),si_yes())))
+}
+
+example "IO145-output-field-sign-counted" {
+    assert(sf_field_size(si_u(6),si_u(1),si_u(4))=si_u(7))
+}
+
+example "IO145-output-field-overflow" {
+    assert(¬(sf_field_ok(cf_max(),si_u(1),si_u(1),si_fixture_policy())))
+}
+
+example "IO145-output-stored-n0" {
+    assert(sf_stored(si_u(8),si_u(0))=si_u(0))
+}
+
+example "IO145-output-stored-n1" {
+    assert(sf_stored(si_u(8),si_u(1))=si_u(0))
+}
+
+example "IO145-output-stored-n4" {
+    assert(sf_stored(si_u(8),si_u(4))=si_u(3))
+}
+
+example "IO145-output-stored-n9" {
+    assert(sf_stored(si_u(8),si_u(9))=si_u(8))
+}
+
+example "IO145-output-stored-n20" {
+    assert(sf_stored(si_u(8),si_u(20))=si_u(8))
+}
+
+example "IO145-output-size-zero-null" {
+    assert(sf_output_ok(si_u(8),si_u(0),si_u(0),si_no(),si_no(),si_no(),si_yes(),si_fixture_policy()))
+}
+
+example "IO145-output-deny-extent" {
+    assert(¬(sf_output_ok(si_u(8),si_u(8),si_u(7),si_yes(),si_yes(),si_yes(),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-output-deny-readonly" {
+    assert(¬(sf_output_ok(si_u(8),si_u(8),si_u(8),si_no(),si_yes(),si_yes(),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-output-deny-pointer-storage" {
+    assert(¬(sf_output_ok(si_u(8),si_u(8),si_u(8),si_yes(),si_no(),si_yes(),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-output-deny-overlap" {
+    assert(¬(sf_output_ok(si_u(8),si_u(8),si_u(8),si_yes(),si_yes(),si_no(),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-output-deny-preflight" {
+    assert(¬(sf_output_ok(si_u(8),si_u(8),si_u(8),si_yes(),si_yes(),si_yes(),si_no(),si_fixture_policy())))
+}
+
+example "IO145-output-sprintf-needs-nul" {
+    assert(¬(sf_sprintf_ok(si_u(8),si_u(8),si_yes(),si_yes(),si_yes(),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-output-sprintf-exact-capability" {
+    assert(sf_sprintf_ok(si_u(8),si_u(9),si_yes(),si_yes(),si_yes(),si_yes(),si_fixture_policy()))
+}
+
+example "IO145-output-snprintf-return-would-length" {
+    assert(sf_return(si_u(100),si_yes())=si_u(100))
+}
+
+example "IO145-output-failure-negative" {
+    assert(sf_return(si_u(100),si_no())=cf_max())
+}
+
+example "IO145-output-size-zero-preserves" {
+    assert(∀ old : BitVec(256) . ∀ rendered : BitVec(256) . ∀ i : BitVec64 . sf_output_byte(old,rendered,i,si_u(0),si_u(10),si_u(0),si_yes())=sf_old_byte(old,i))
+}
+
+example "IO145-output-denial-preserves" {
+    assert(∀ old : BitVec(256) . ∀ rendered : BitVec(256) . ∀ i : BitVec64 . sf_output_byte(old,rendered,i,si_u(5),si_u(10),si_u(20),si_no())=sf_old_byte(old,i))
+}
+
+example "IO145-output-terminator-position" {
+    assert(∀ old : BitVec(256) . ∀ rendered : BitVec(256) . sf_output_byte(old,rendered,si_u(8),si_u(5),si_u(10),si_u(4),si_yes())=si_u(0))
+}
+
+example "IO145-output-before-window-preserved" {
+    assert(∀ old : BitVec(256) . ∀ rendered : BitVec(256) . sf_output_byte(old,rendered,si_u(4),si_u(5),si_u(10),si_u(4),si_yes())=sf_old_byte(old,si_u(4)))
+}
+
+example "IO145-output-after-window-preserved" {
+    assert(∀ old : BitVec(256) . ∀ rendered : BitVec(256) . sf_output_byte(old,rendered,si_u(9),si_u(5),si_u(10),si_u(4),si_yes())=sf_old_byte(old,si_u(9)))
+}
+
+example "IO145-output-address-window-wrap" {
+    assert(¬(sf_destination(cf_max(),si_u(2),cf_max())))
+}
+
+example "IO145-output-pointer-is-opaque" {
+    assert(sf_pointer_length(si_no())=si_u(11))
+}
+
+example "IO145-output-null-pointer-is-text" {
+    assert(sf_pointer_length(si_yes())=si_u(5))
+}
+
+example "IO145-output-stream-io-error-negative" {
+    assert(sf_stream_return(si_u(10),si_u(6),NAIO)=cf_max())
+}
+
+example "IO145-output-stream-uncertain-negative" {
+    assert(sf_stream_return(si_u(10),si_u(6),NAUncertain)=cf_max())
+}
+
+example "IO145-output-stream-exact-accepted" {
+    assert(sf_stream_return(si_u(10),si_u(10),NAOK)=si_u(10))
+}
+
+example "IO145-output-stream-partial-not-success" {
+    assert(sf_stream_return(si_u(10),si_u(6),NAOK)=cf_max())
+}

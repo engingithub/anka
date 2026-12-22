@@ -1,0 +1,163 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_format_syntax_core.kleis"
+
+example "IO145-syntax-signed" {
+    assert(sf_spec(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-unsigned" {
+    assert(sf_spec(SFSpec(SFUnsigned,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-octal" {
+    assert(sf_spec(SFSpec(SFOctal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-hex" {
+    assert(sf_spec(SFSpec(SFHex,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-upper" {
+    assert(sf_spec(SFSpec(SFHexUpper,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-char" {
+    assert(sf_spec(SFSpec(SFChar,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-string" {
+    assert(sf_spec(SFSpec(SFString,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-pointer" {
+    assert(sf_spec(SFSpec(SFPointer,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-count" {
+    assert(sf_spec(SFSpec(SFCount,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-percent" {
+    assert(sf_spec(SFSpec(SFPercent,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFHH" {
+    assert(sf_spec(SFSpec(SFDecimal,SFHH,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFH" {
+    assert(sf_spec(SFSpec(SFDecimal,SFH,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFL" {
+    assert(sf_spec(SFSpec(SFDecimal,SFL,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFLL" {
+    assert(sf_spec(SFSpec(SFDecimal,SFLL,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFJ" {
+    assert(sf_spec(SFSpec(SFDecimal,SFJ,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFZ" {
+    assert(sf_spec(SFSpec(SFDecimal,SFZ,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-length-SFT" {
+    assert(sf_spec(SFSpec(SFDecimal,SFT,si_u(0),si_u(10),si_u(5),si_yes()),si_fixture_policy()))
+}
+
+example "IO145-syntax-refuse-float-needs-provider" {
+    assert(¬(sf_spec(SFSpec(SFFloating,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-n-width" {
+    assert(¬(sf_spec(SFSpec(SFCount,SFDefault,si_u(0),si_u(1),si_u(0),si_no()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-n-flags" {
+    assert(¬(sf_spec(SFSpec(SFCount,SFDefault,si_u(1),si_u(0),si_u(0),si_no()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-n-precision" {
+    assert(¬(sf_spec(SFSpec(SFCount,SFDefault,si_u(0),si_u(0),si_u(0),si_yes()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-char-precision" {
+    assert(¬(sf_spec(SFSpec(SFChar,SFDefault,si_u(0),si_u(0),si_u(0),si_yes()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-percent-length" {
+    assert(¬(sf_spec(SFSpec(SFPercent,SFL,si_u(0),si_u(0),si_u(0),si_no()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-unknown-flag" {
+    assert(¬(sf_spec(SFSpec(SFDecimal,SFDefault,si_u(32),si_u(0),si_u(0),si_no()),si_fixture_policy())))
+}
+
+example "IO145-syntax-refuse-width-budget" {
+    assert(¬(sf_spec(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4097),si_u(0),si_no()),si_fixture_policy())))
+}
+
+example "IO145-syntax-no-small-field-ceiling" {
+    assert(sf_spec(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(1000000),si_u(0),si_no()),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(1000000),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16))))
+}
+
+example "IO145-syntax-decimal-exact" {
+    assert(sf_decimal_next(si_u(409),si_u(6),si_u(4096))=si_u(4096))
+}
+
+example "IO145-syntax-decimal-overflow" {
+    assert(¬(sf_decimal_room(si_u(409),si_u(7),si_u(4096))))
+}
+
+example "IO145-syntax-decimal-digit-invalid" {
+    assert(¬(sf_decimal_room(si_u(1),si_u(10),si_u(4096))))
+}
+
+example "IO145-syntax-negative-star-left" {
+    assert(sf_star_width(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_u(18446744073709551604))=SFSpec(SFDecimal,SFDefault,si_u(1),si_u(12),si_u(0),si_no()))
+}
+
+example "IO145-syntax-min-star-refused" {
+    assert(¬(sf_width_ok(si_u(9223372036854775808),si_fixture_policy())))
+}
+
+example "IO145-syntax-negative-precision-omitted" {
+    assert(sf_star_precision(SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(3),si_yes()),si_u(18446744073709551615))=SFSpec(SFDecimal,SFDefault,si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-syntax-index-one-based" {
+    assert(¬(sf_index(si_u(0),si_u(3),si_fixture_policy())))
+}
+
+example "IO145-syntax-index-last" {
+    assert(sf_index(si_u(128),si_u(128),si_fixture_policy()))
+}
+
+example "IO145-syntax-index-overrun" {
+    assert(¬(sf_index(si_u(129),si_u(128),si_fixture_policy())))
+}
+
+example "IO145-syntax-mixed-style-refused" {
+    assert(¬(sf_style(si_yes(),si_no(),si_yes())))
+}
+
+example "IO145-syntax-percent-no-index" {
+    assert(sf_style(si_yes(),si_no(),si_no()))
+}
+
+example "IO145-syntax-repeated-type-conflict" {
+    assert(¬(sf_reference_compatible(CAInteger(TDInt),CAData(si_u(5)))))
+}
+
+example "IO145-syntax-percent-pair" {
+    assert(sf_scan_step(SFScan(si_u(1),si_yes(),si_yes()),si_u(37),si_u(2),si_fixture_policy())=SFScan(si_u(2),si_no(),si_yes()))
+}
+
+example "IO145-syntax-trailing-percent" {
+    assert(¬(sf_scan_end(SFScan(si_u(1),si_yes(),si_yes()))))
+}

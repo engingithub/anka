@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "task": "TC145",
+  "base_commit": "796765f53f39982bf286288305ea723692c2d913",
+  "existing_paths_changed": [
+    "scripts/check-anka109-gates.py"
+  ],
+  "existing_path_base_git_blob": "86fc0bd5002b3b6d4a44c871aa757501e5cb4547",
+  "note": "Overlay on the stated main baseline. All other entries are new formal-work paths. No C/Rust, runtime configuration, refreshed-audit, or compiler bytes are included.",
+  "files": {
+    "docs/STDIO_FORMATTING.md": {
+      "sha256": "0598268eb022437eed480a7aca3961458d272f0ca7f16d8a3b93ac9f373594a5",
+      "bytes": 15119
+    },
+    "docs/STDIO_FORMATTING_CASES.json": {
+      "sha256": "360dc04b1c393f618cddccef31525e5a208eb9a182133c35478e0aee47f007b1",
+      "bytes": 66790
+    },
+    "docs/STDIO_FORMATTING_INTEGRATION.md": {
+      "sha256": "e2e8ce4b6325b95cee9fab9ab675c06c6fdb5b8e0435fe96daaef4131625bf20",
+      "bytes": 6815
+    },
+    "docs/STDIO_FORMATTING_KLEIS.log": {
+      "sha256": "4b805e2be6cd67c40ce5adc588607b1d9b290fc65278ef1f3a4daaa125979bdc",
+      "bytes": 2938
+    },
+    "docs/STDIO_FORMATTING_KLEIS_NOTES.md": {
+      "sha256": "11f8e8f2e1cc938f10fe6b1e5ee41b0e1f69b406a2a84ed0e8bd144fd856c00f",
+      "bytes": 3016
+    },
+    "docs/STDIO_FORMATTING_REUSE.log": {
+      "sha256": "697ff0b1d399678f00497f419f826acd7bf178d32d253bf1374cdc3e4ea38fc9",
+      "bytes": 12875
+    },
+    "docs/STDIO_FORMATTING_SOURCE_CASES.json": {
+      "sha256": "c7fe6560b10a7bb1db9d5ae964ec3749154bba303ce623fcb9414ae3ec04d5c8",
+      "bytes": 5693
+    },
+    "docs/STDIO_FORMATTING_VERIFICATION.json": {
+      "sha256": "9d47915047a5f48c364901a5048268ff073fc2d52c17a337a1f71f86e749811a",
+      "bytes": 10697
+    },
+    "docs/kleis-repros/tc145-operation-bitvec256-control.kleis": {
+      "sha256": "5c309262e97ac213e90ad71d2c10858391b9c46a06d4a22f0ec59c731e6e8611",
+      "bytes": 420
+    },
+    "docs/kleis-repros/tc145-operation-bitvec256-control.log": {
+      "sha256": "9e5792f3be88e68927fae349d986673d8f0ba8327eb1686bb814222ca371649c",
+      "bytes": 161
+    },
+    "docs/kleis-repros/tc145-operation-bitvec256.kleis": {
+      "sha256": "88d7569d83018de1a7a88c52851c9065e39612d197608a733c6921ef84bf9529",
+      "bytes": 322
+    },
+    "docs/kleis-repros/tc145-operation-bitvec256.log": {
+      "sha256": "631f0429a9a63dc749cd2b62587cf44d78b185109e151500bc64f28dd27cd3f4",
+      "bytes": 261
+    },
+    "scripts/check-anka109-gates.py": {
+      "sha256": "4182a8a570378aed98e4557808ec6c99d2973576f7da2785ab6a731a8c41f8d3",
+      "bytes": 27142
+    },
+    "scripts/check-anka110-stdio.sh": {
+      "sha256": "a9b437bfe2cd1a7b5db6255977130215ad5c0c5feb635d878810654eb93b8b3a",
+      "bytes": 834
+    },
+    "scripts/generate-anka110-stdio.py": {
+      "sha256": "b872bff1c7faa867054adcdbfdb1f8ac9ff46171d0c76e12c9032ebf578a8fc3",
+      "bytes": 2912
+    },
+    "scripts/test_anka110_stdio.py": {
+      "sha256": "1310460ecde31135c60ceb559d32ca1059c1049b3e4e887c778eaa1678a9fec4",
+      "bytes": 8890
+    },
+    "theories/anka110_format_arguments.kleis": {
+      "sha256": "6a47f086571c5fc9b9f8a3fece2f88f6e4a7c4795a58538d4403156beeccb185",
+      "bytes": 6253
+    },
+    "theories/anka110_format_arguments_core.kleis": {
+      "sha256": "fed85e52361e1d90bb69667ca5b7abec62630a9a0d69727d52bb899cd019486a",
+      "bytes": 4894
+    },
+    "theories/anka110_format_arguments_false_witnesses.kleis": {
+      "sha256": "03cdc6e2e4f9fde0074523037ffcbdcf568c2e8ae04be8bdca91a0671bcb1fac",
+      "bytes": 6393
+    },
+    "theories/anka110_format_output.kleis": {
+      "sha256": "f2b32e5fa66c81fce3b8fbbfbabebff9494edddeb3e43a8f2348bd7e18271fa4",
+      "bytes": 6516
+    },
+    "theories/anka110_format_output_core.kleis": {
+      "sha256": "b01ad13202125a07b89477f60553db7e6bca96b9ef1b1463ff965f570413cb6e",
+      "bytes": 5052
+    },
+    "theories/anka110_format_output_false_witnesses.kleis": {
+      "sha256": "41fd88abc87b1748d521601bc9a7d0c9d9f7c18c08d89c618819f3368a033bcb",
+      "bytes": 6696
+    },
+    "theories/anka110_format_plans.kleis": {
+      "sha256": "ceb8738b61064d15d3de2cc170976ff6e3eb6aeb948435a124a743d0e8971762",
+      "bytes": 6616
+    },
+    "theories/anka110_format_plans_core.kleis": {
+      "sha256": "8a7e667cc6dc0f642bca328937d8eae02c9fa8dde0accc3596c2a0c317daeda5",
+      "bytes": 3085
+    },
+    "theories/anka110_format_plans_false_witnesses.kleis": {
+      "sha256": "5ac9ad47da25ffa1674d8526acad8ea561cc0482d9161703246842ede63c50da",
+      "bytes": 6724
+    },
+    "theories/anka110_format_syntax.kleis": {
+      "sha256": "7e51f5f7ceb1d1dc9d80faf6c69ba89f04805913878945bc0a80403f2fc410da",
+      "bytes": 5759
+    },
+    "theories/anka110_format_syntax_core.kleis": {
+      "sha256": "0226fb922cef273b3545cd7e187dfffada851f063b9c69b6de45dc971e1015b8",
+      "bytes": 3623
+    },
+    "theories/anka110_format_syntax_false_witnesses.kleis": {
+      "sha256": "6d3fb467859eacafd6c7ab5a9887c583e457131d1b140f5bb99cff1ca1076ab3",
+      "bytes": 5911
+    },
+    "theories/anka110_format_unicode.kleis": {
+      "sha256": "2334356eb41a9d9c4ad0470d1ac71d387aeb3cdfa559518c6a956b7282cfdb11",
+      "bytes": 3796
+    },
+    "theories/anka110_format_unicode_core.kleis": {
+      "sha256": "68fa0c2d4a3f59bf64f2c7468673ee9c270490735cfeca97d9d719497bf00377",
+      "bytes": 1587
+    },
+    "theories/anka110_format_unicode_false_witnesses.kleis": {
+      "sha256": "6255a216cbe2cf77023daa3d8bfbadc5619e34e6e69c9a22a0460c8e981e97ec",
+      "bytes": 3856
+    },
+    "theories/anka110_stdio_buffers.kleis": {
+      "sha256": "edeb517a36b71e0270626bfcbaa982889f5a09b656d65d10b14bdea0ef4b3671",
+      "bytes": 8293
+    },
+    "theories/anka110_stdio_buffers_core.kleis": {
+      "sha256": "f360b6aef599e3aa94bfbe50501e8c7c00c15a9c1c312cace35a24bb4c4678a8",
+      "bytes": 3145
+    },
+    "theories/anka110_stdio_buffers_false_witnesses.kleis": {
+      "sha256": "0225a5f4682e6c7e7782a970a317e89fd6eb97ca17521f088d1b72f1e591195d",
+      "bytes": 8417
+    },
+    "theories/anka110_stdio_core.kleis": {
+      "sha256": "9f31c3eca4446b3e299152ffede582745382c3bf39a20ffc50fe7072ae917569",
+      "bytes": 2507
+    },
+    "theories/anka110_stdio_publication.kleis": {
+      "sha256": "0237b3b68e809ff354ec72dc7c4d4d4158b133c72c852c941b5a2d7f5efbb194",
+      "bytes": 3846
+    },
+    "theories/anka110_stdio_publication_core.kleis": {
+      "sha256": "f96f755f29995984824d9a7ebebc31198aa5775f08a5a2499bfb5437723506d4",
+      "bytes": 1663
+    },
+    "theories/anka110_stdio_publication_false_witnesses.kleis": {
+      "sha256": "f98c83148d5e4f93252279782f0f2a30613210f89006ac257ed3f011956f2d50",
+      "bytes": 3946
+    },
+    "theories/anka110_stdio_resources.kleis": {
+      "sha256": "adb14a1a8b0d1287c6076d986a3802a08a5aebcc0e08abd284c8212f542188bd",
+      "bytes": 4230
+    },
+    "theories/anka110_stdio_resources_core.kleis": {
+      "sha256": "0fbef67fc17406f1f4052b2710d80f2eb23160442214cf65b8d70d5dd74ab05e",
+      "bytes": 1737
+    },
+    "theories/anka110_stdio_resources_false_witnesses.kleis": {
+      "sha256": "3e71cfac411ca8948297a0d80d8d9c41853fb332fd426e0a8245ec3ae965898a",
+      "bytes": 4322
+    },
+    "theories/anka110_stdio_streams.kleis": {
+      "sha256": "89d2abb5505802447f93f8d98281e476c1f2cce1fecea78a669d3de073ee68a9",
+      "bytes": 5418
+    },
+    "theories/anka110_stdio_streams_core.kleis": {
+      "sha256": "dbb5f26006a1a200b2452aaf00a27b195039381fec0b69e76bc27ab7e67e4958",
+      "bytes": 3170
+    },
+    "theories/anka110_stdio_streams_false_witnesses.kleis": {
+      "sha256": "91cafb7c93ff63ddfc748f0b299c4177f0d7adefc9abdc39f05096d200d87012",
+      "bytes": 5538
+    },
+    "theories/anka110_stdio_transfers.kleis": {
+      "sha256": "be08071f9593a0f6a643bf32f564733bfbb9e974bd6c186240684ba506ba40b0",
+      "bytes": 7398
+    },
+    "theories/anka110_stdio_transfers_core.kleis": {
+      "sha256": "7c482303336eb94f34e816a01c1abac058b870aca94b805ee8e97a3e8d7c1481",
+      "bytes": 3396
+    },
+    "theories/anka110_stdio_transfers_false_witnesses.kleis": {
+      "sha256": "68fce78257ee8828772e5c24cff051aec65f495b7366704ffb782c808bad3980",
+      "bytes": 7554
+    }
+  }
+}

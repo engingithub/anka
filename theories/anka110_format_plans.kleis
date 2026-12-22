@@ -1,0 +1,119 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_format_plans_core.kleis"
+
+example "IO145-plans-width-padding-counted" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()))
+}
+
+example "IO145-plans-literal-no-argument" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_no(),si_u(1),si_u(1),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(1),si_u(1),si_u(2),si_yes()))
+}
+
+example "IO145-plans-percent-n-no-output" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFCount,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_yes(),si_u(2),si_u(0),si_yes(),si_fixture_policy())=SFPlan(si_u(1),si_u(2),si_u(0),si_u(2),si_yes()))
+}
+
+example "IO145-plans-reject-no-progress" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(0),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-reject-wrong-type" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_no(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-reject-output-budget" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4097),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-reject-source-budget" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(1025),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-reject-work-includes-padding" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(6),si_u(16384),si_u(16)))=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-reject-field-budget" {
+    assert(sf_plan_step(SFPlan(si_u(256),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(256),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-reject-unavailable-conversion" {
+    assert(sf_plan_step(SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes()),SFSpec(SFFloating,SFDefault,si_u(0),si_u(0),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_no()))
+}
+
+example "IO145-plans-error-sticky" {
+    assert(sf_plan_step(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_no()),SFSpec(SFDecimal,SFDefault,si_u(0),si_u(4),si_u(0),si_no()),si_yes(),si_u(3),si_u(4),si_yes(),si_fixture_policy())=SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_no()))
+}
+
+example "IO145-plans-nul-within-view" {
+    assert(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_yes(),si_fixture_policy()))
+}
+
+example "IO145-plans-nul-outside-view" {
+    assert(¬(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(3),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-plans-nul-cost-counted" {
+    assert(¬(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_yes(),SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(7),si_u(16384),si_u(16)))))
+}
+
+example "IO145-plans-no-unterminated-format" {
+    assert(¬(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_no(),si_fixture_policy())))
+}
+
+example "IO145-plans-hole-is-not-positional-argument" {
+    assert(∀ key : BitVec(256) . ∀ args : BitVec(256) . ¬sf_slot_used(key,si_u(1)) → ¬sf_slots(key,args,si_u(2),si_u(2),si_fixture_policy()))
+}
+
+example "IO145-plans-reordered-two-integers" {
+    assert(∀ key : BitVec(256) . ∀ args : BitVec(256) . (key≠cf_id(0) ∧ args≠cf_id(0) ∧ sf_slot_used(key,si_u(1)) ∧ sf_slot_used(key,si_u(2)) ∧ sf_slot_type(key,si_u(1))=CAInteger(TDInt) ∧ sf_slot_type(key,si_u(2))=CAInteger(TDInt) ∧ sf_argument_type(args,si_u(1))=CAInteger(TDInt) ∧ sf_argument_type(args,si_u(2))=CAInteger(TDInt)) → sf_slots(key,args,si_u(2),si_u(2),si_fixture_policy()))
+}
+
+example "IO145-plans-extra-unread-arguments-permitted" {
+    assert(sf_slots(cf_id(1),cf_id(2),si_u(0),si_u(5),si_fixture_policy()))
+}
+
+example "IO145-plans-argument-overrun" {
+    assert(¬(sf_slots(cf_id(1),cf_id(2),si_u(6),si_u(5),si_fixture_policy())))
+}
+
+example "IO145-plans-all-effects-preflight" {
+    assert(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes()))
+}
+
+example "IO145-plans-no-effect-without-finish" {
+    assert(¬(sf_effects_ready(si_no(),si_yes(),si_yes(),si_yes(),si_yes(),si_yes())))
+}
+
+example "IO145-plans-no-effect-without-slots" {
+    assert(¬(sf_effects_ready(si_yes(),si_no(),si_yes(),si_yes(),si_yes(),si_yes())))
+}
+
+example "IO145-plans-no-effect-without-leases" {
+    assert(¬(sf_effects_ready(si_yes(),si_yes(),si_no(),si_yes(),si_yes(),si_yes())))
+}
+
+example "IO145-plans-no-effect-without-count-target" {
+    assert(¬(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_no(),si_yes(),si_yes())))
+}
+
+example "IO145-plans-no-effect-without-reservation" {
+    assert(¬(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_yes(),si_no(),si_yes())))
+}
+
+example "IO145-plans-no-effect-without-snapshot" {
+    assert(¬(sf_effects_ready(si_yes(),si_yes(),si_yes(),si_yes(),si_yes(),si_no())))
+}
+
+example "IO145-plans-finish-rechecks-field-policy" {
+    assert(¬(sf_plan_finish(SFPlan(si_u(257),si_u(3),si_u(4),si_u(7),si_yes()),si_u(4),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-plans-finish-rechecks-output-policy" {
+    assert(¬(sf_plan_finish(SFPlan(si_u(1),si_u(3),si_u(4097),si_u(7),si_yes()),si_u(4),si_yes(),si_fixture_policy())))
+}
+
+example "IO145-plans-unpromoted-slot-refused" {
+    assert(∀ key : BitVec(256) . ∀ args : BitVec(256) . sf_slot_type(key,si_u(1))=CAInteger(TDShort) → ¬sf_slots(key,args,si_u(1),si_u(1),si_fixture_policy()))
+}

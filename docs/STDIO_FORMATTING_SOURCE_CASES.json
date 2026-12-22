@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "task": "TC145",
+  "upstream": "GNU nano",
+  "version": "9.3",
+  "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+  "archive_bytes": 1776496,
+  "method": "Selected source excerpts from the exact pinned archive, read without extraction. This is not an exhaustive call inventory, configured dependency closure, or successful build.",
+  "files": [
+    {
+      "path": "src/winio.c",
+      "sha256": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8",
+      "bytes": 114000,
+      "excerpts": [
+        {
+          "line": 1417,
+          "source": "sprintf(partial + 6 - digits, \"%0*lX\", digits, unicode);",
+          "obligation": "dynamic width; unsigned long hexadecimal"
+        },
+        {
+          "line": 2190,
+          "source": "sprintf(location, \"%zi,%zi\", openfile->current->lineno, xplustabs() + 1);",
+          "obligation": "signed size conversions"
+        },
+        {
+          "line": 2200,
+          "source": "sprintf(number_of_lines, P_(\" (%zu line)\", \" (%zu lines)\", count), count);",
+          "obligation": "translated plural format and size_t"
+        },
+        {
+          "line": 2243,
+          "source": "sprintf(hexadecimal, \"U+%04X\", (unsigned char)*this_position);",
+          "obligation": "promoted unsigned char and unsigned conversion"
+        },
+        {
+          "line": 2285,
+          "source": "sprintf(location, \"%3zi%%\", 100 * openfile->current->lineno / openfile->filebot->lineno);",
+          "obligation": "width and literal percent"
+        },
+        {
+          "line": 2319,
+          "source": "vsnprintf(compound, MAXCHARLEN * COLS + 1, msg, ap);",
+          "obligation": "typed va_list, bounded formatting"
+        }
+      ]
+    },
+    {
+      "path": "src/browser.c",
+      "sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b",
+      "bytes": 22255,
+      "excerpts": [
+        {
+          "line": 216,
+          "source": "sprintf(info, \"%4ju %cB\", (intmax_t)result, modifier);",
+          "obligation": "reviewed intmax_t mapping and checked corresponding unsigned conversion"
+        }
+      ]
+    },
+    {
+      "path": "src/rcfile.c",
+      "sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18",
+      "bytes": 48748,
+      "excerpts": [
+        {
+          "line": 1066,
+          "source": "if (sscanf(colorname, \"#%1hX%1hX%1hX\", &r, &g, &b) == 3)",
+          "obligation": "separate scanf input-conversion gap"
+        },
+        {
+          "line": 1385,
+          "source": "while ((length = getline(&buffer, &size, rcstream)) > 0) {",
+          "obligation": "line allocation and growth integration"
+        }
+      ]
+    },
+    {
+      "path": "src/files.c",
+      "sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd",
+      "bytes": 76650,
+      "excerpts": [
+        {
+          "line": 694,
+          "source": "flockfile(f);",
+          "obligation": "recursive stream lock"
+        },
+        {
+          "line": 750,
+          "source": "funlockfile(f);",
+          "obligation": "matching unlock"
+        },
+        {
+          "line": 766,
+          "source": "if (ferror(f) && errornumber != EINTR && errornumber != 0)",
+          "obligation": "error and errno distinction"
+        },
+        {
+          "line": 880,
+          "source": "*f = fdopen(fd, \"rb\");",
+          "obligation": "protected handle attachment; no integer descriptor forging"
+        },
+        {
+          "line": 1531,
+          "source": "charsread = fread(buf, 1, BUFSIZ, inn);",
+          "obligation": "bounded block input and configurable BUFSIZ"
+        },
+        {
+          "line": 1536,
+          "source": "if (fwrite(buf, 1, charsread, out) < charsread) {",
+          "obligation": "partial output and complete-item result"
+        },
+        {
+          "line": 1653,
+          "source": "if (fsync(fileno(backup_file)) < 0) {",
+          "obligation": "durability service separate from flushing"
+        },
+        {
+          "line": 1827,
+          "source": "thefile = fdopen(descriptor, (method == APPEND) ? \"ab\" : \"wb\");",
+          "obligation": "attachment does not supply atomic append or truncation"
+        },
+        {
+          "line": 1904,
+          "source": "if (fflush(thefile) == EOF || fsync(fileno(thefile)) < 0) {",
+          "obligation": "fflush is not fsync"
+        }
+      ]
+    },
+    {
+      "path": "src/history.c",
+      "sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5",
+      "bytes": 17899,
+      "excerpts": [
+        {
+          "line": 260,
+          "source": "FILE *histories = fopen(historyname, \"rb\");",
+          "obligation": "authorized path open existing"
+        },
+        {
+          "line": 280,
+          "source": "while ((read = getline(&stanza, &dummy, histories)) > 0) {",
+          "obligation": "line allocation and growth integration"
+        },
+        {
+          "line": 291,
+          "source": "if (fclose(histories) == EOF)",
+          "obligation": "close failure reporting and cleanup"
+        },
+        {
+          "line": 328,
+          "source": "FILE *histories = fopen(historyname, \"wb\");",
+          "obligation": "truncating-open backend gap"
+        }
+      ]
+    },
+    {
+      "path": "src/nano.c",
+      "sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783",
+      "bytes": 73494,
+      "excerpts": [
+        {
+          "line": 866,
+          "source": "stream = fopen(\"/dev/stdin\", \"rb\");",
+          "obligation": "explicit terminal capability adapter; no ambient host /dev fallback"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "archive_usage": {
+    "gettext": {
+      "archive_bytes": 10721600,
+      "archive_members": 9346,
+      "expanded_regular_bytes": 247291870,
+      "regular_files": 9038
+    },
+    "libiconv": {
+      "archive_bytes": 5895620,
+      "archive_members": 1122,
+      "expanded_regular_bytes": 22508518,
+      "regular_files": 1090
+    },
+    "nano": {
+      "archive_bytes": 1776496,
+      "archive_members": 821,
+      "expanded_regular_bytes": 15736520,
+      "regular_files": 807
+    }
+  },
+  "base_branch": "main",
+  "base_commit": "796765f53f39982bf286288305ea723692c2d913",
+  "checks": {
+    "audit": {
+      "accepted_probe_pairs": 10,
+      "accepted_unit_pairs": 25,
+      "attempts_per_compiler": 81,
+      "command": "python3 scripts/audit-anka110-regex.py --archives-dir third_party/distfiles --output target/nano-post-tc144-audit",
+      "complete_nonempty_units": 61,
+      "exit": 0,
+      "matching_accepted_artifact_length_and_sha256_pairs": 35,
+      "matching_status_pairs": 81,
+      "reduced_probes": 20,
+      "source_units": 207,
+      "status": "diagnostics complete; library builds blocked"
+    },
+    "harness": {
+      "command": "python3 scripts/test_anka110_regex_audit.py",
+      "exit": 0,
+      "failed": 0,
+      "log": "docs/NANO_DEPENDENCY_AUDIT_CHECKS.log",
+      "passed": 17,
+      "seconds": 22.765
+    },
+    "package_whitespace_and_links": {
+      "passed": true
+    },
+    "production_path_diff": {
+      "empty": true,
+      "paths": [
+        "src",
+        "userspace",
+        "config",
+        "theories",
+        "third_party",
+        "Cargo.toml",
+        "Cargo.lock"
+      ]
+    },
+    "python_syntax": {
+      "files": [
+        "scripts/anka_regex_audit.py",
+        "scripts/audit-anka110-regex.py",
+        "scripts/test_anka110_regex_audit.py"
+      ],
+      "passed": true
+    },
+    "unchanged_input_hashes": {
+      "changed": 0,
+      "matched": 191
+    }
+  },
+  "environment": {
+    "host_adapter_compiler": {
+      "command": [
+        "cc"
+      ],
+      "version": "cc (Debian 14.2.0-19) 14.2.0"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "exact_compiler_fixed_point_rerun": false,
+  "files_sha256_excluding_this_record": {
+    "README.md": "0a13af0500ff9747cbda9a9c3603ccb82d5ce07526f3c64b57898376ae9bcfbe",
+    "docs/C_COMPILER_CONVERGENCE.md": "c5dce73f58409b22c6a3a3f833bcac78866486c260a3daa0147e3851c90e2d28",
+    "docs/NANO_COMPILER_TARGET.md": "e1faeb9a7b0a02dab87e1ec4f6b319d0803bdd536226abf7b9d2b8fd7e6d68f2",
+    "docs/NANO_DEPENDENCY_AUDIT.md": "63f6aa318f747ddc37829196b92f49e41edf81b8c2db9294592b2e83ce863d30",
+    "docs/NANO_DEPENDENCY_AUDIT_CHECKS.log": "3c2a56c65d3efa8dc0ffb383b916dd98802f7029b72b468984819a9c3ddfc99b",
+    "docs/NANO_DEPENDENCY_AUDIT_HARNESS_FAILURE.log": "dc57348716de77903552ff2278238adf43cca65d589320f049c5bdb21f451e2f",
+    "docs/NANO_DEPENDENCY_AUDIT_RESULTS.json": "fa29435bbcc3068dc98ecb5f690af77ed8fe28a8f95d133475f2c6112121c50d",
+    "docs/NANO_DEPENDENCY_AUDIT_RESULTS.md": "e049beadca653b16e64f864163666d560682681bff2fc0af32f845c442120036",
+    "docs/NANO_DEPENDENCY_AUDIT_RUN.log": "b3fe2dc15e01319b7467a21deb3e80beaca9d2a3700cdd3c4905580de0c3b9e3",
+    "docs/NANO_GAPS.md": "5033065015d03e2838b4bfeb97e80b5f7a8c15047c948fa33990ad29007a9fc3",
+    "docs/NANO_MILESTONE_ROADMAP.md": "1f36a3d6621ec9c3580124e2fedfb719a7d609eb8028cb19c486a1761dd6c01b",
+    "docs/REGEX_DEPENDENCIES.md": "4a07a99189a96da4656592772371a0f2715d1bba441d31e6adba926d87ba555b",
+    "scripts/anka_regex_audit.py": "9a7cfcaa5efb9650462984395febee55f9a4cd17fd12ccdc37ada72bad389b5d",
+    "scripts/audit-anka110-regex.py": "9faf242c3a1b7676242aba593b55012ee97da12d40fef8231522fabb0ea1584a",
+    "scripts/test_anka110_regex_audit.py": "88e8e1913ac067be9a91d469bc8e5407a54d59ac81408dd7b782dc4048c248d8"
+  },
+  "fixed_point_evidence_retained": "docs/CALLS_ACCEPTANCE.md; production compiler and acceptance comparator unchanged",
+  "guest_execution_run": false,
+  "historical_comparison": "docs/UNIONS_LOCALE_DEPENDENCY_AUDIT.json (unchanged)",
+  "library_link_run": false,
+  "package_counts": {
+    "gnu-gettext": {
+      "accepted_each_path": 9,
+      "both_compilers_reached": 36,
+      "empty_preprocessed": 0,
+      "preprocessing_blocked": 86,
+      "units": 125
+    },
+    "gnu-libiconv": {
+      "accepted_each_path": 0,
+      "both_compilers_reached": 0,
+      "empty_preprocessed": 0,
+      "preprocessing_blocked": 3,
+      "units": 3
+    },
+    "gnu-regex": {
+      "accepted_each_path": 0,
+      "both_compilers_reached": 9,
+      "empty_preprocessed": 0,
+      "preprocessing_blocked": 38,
+      "units": 47
+    },
+    "gnu-unicode": {
+      "accepted_each_path": 16,
+      "both_compilers_reached": 16,
+      "empty_preprocessed": 0,
+      "preprocessing_blocked": 0,
+      "units": 16
+    },
+    "nano-with-regex-header": {
+      "accepted_each_path": 0,
+      "both_compilers_reached": 0,
+      "empty_preprocessed": 0,
+      "preprocessing_blocked": 16,
+      "units": 16
+    }
+  },
+  "port_revisions_changed": false,
+  "production_changes": [],
+  "raw_results_sha256": "fa29435bbcc3068dc98ecb5f690af77ed8fe28a8f95d133475f2c6112121c50d",
+  "recorded_date": "2026-12-21",
+  "resource_caveat": "Usage ends at each first blocker. Backing reservations and final counters are not live guest peaks. Host RSS may include inherited pre-exec high-water values. No guest dispatch, Fabric or owner-quota measurement.",
+  "resource_summary": {
+    "compiler": {
+      "abi2": {
+        "accepted": 35,
+        "attempts": 81,
+        "largest_artifact_bytes": {
+          "source": "userspace/lib/unicode/toupper.c",
+          "value": 58208
+        },
+        "maxima": {
+          "call_validation_steps": {
+            "source": "lib/wctype.c",
+            "value": 1710
+          },
+          "control_depth_peak": {
+            "source": "lib/wctype.c",
+            "value": 11
+          },
+          "control_work_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+            "value": 4320
+          },
+          "expression_depth_peak": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+            "value": 8
+          },
+          "output_front_final_bytes": {
+            "source": "userspace/lib/unicode/toupper.c",
+            "value": 58208
+          },
+          "source_envelope_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 54769
+          },
+          "stage3_transport_end_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 2225649
+          }
+        },
+        "resource_refusals": 0
+      },
+      "stage3": {
+        "accepted": 35,
+        "attempts": 81,
+        "largest_artifact_bytes": {
+          "source": "userspace/lib/unicode/toupper.c",
+          "value": 58208
+        },
+        "maxima": {
+          "call_validation_steps": {
+            "source": "lib/wctype.c",
+            "value": 1710
+          },
+          "control_depth_peak": {
+            "source": "lib/wctype.c",
+            "value": 11
+          },
+          "control_work_steps": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswpunct.c",
+            "value": 4320
+          },
+          "expression_depth_peak": {
+            "source": "gettext-runtime/intl/gnulib-lib/iswxdigit.c",
+            "value": 8
+          },
+          "output_front_final_bytes": {
+            "source": "userspace/lib/unicode/toupper.c",
+            "value": 58208
+          },
+          "source_envelope_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 54769
+          },
+          "stage3_transport_end_bytes": {
+            "source": "gettext-runtime/intl/plural.c",
+            "value": 2225649
+          }
+        },
+        "resource_refusals": 0
+      }
+    },
+    "configuration_or_transport_refusals": 0,
+    "note": "Native diagnostic usage up to each first blocker. Configured backing is reservation, not measured live guest usage; final output/scratch counters are not high-water marks. No guest dispatch, Fabric or owner-quota usage was measured.",
+    "observed_maxima": {
+      "bindings": {
+        "source": "lib/iconv.c",
+        "value": 306
+      },
+      "bundle_bytes": {
+        "source": "lib/iconv.c",
+        "value": 5730876
+      },
+      "bundle_members": {
+        "source": "lib/iconv.c",
+        "value": 297
+      },
+      "preprocessed_bytes": {
+        "source": "gettext-runtime/intl/plural.c",
+        "value": 54761
+      },
+      "preprocessing_location_records": {
+        "source": "userspace/lib/unicode/toupper.c",
+        "value": 16667
+      },
+      "preprocessing_logical_name_bytes": {
+        "source": "gettext-runtime/intl/gnulib-lib/localename.c",
+        "value": 487
+      },
+      "preprocessing_member_count_with_predefines": {
+        "source": "lib/iconv.c",
+        "value": 298
+      },
+      "preprocessing_partial_bytes": {
+        "source": "gettext-runtime/intl/plural.c",
+        "value": 54761
+      },
+      "preprocessing_source_bytes_with_predefines": {
+        "source": "lib/iconv.c",
+        "value": 5730941
+      },
+      "preprocessing_work": {
+        "source": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+        "value": 984890
+      },
+      "preprocessing_workspace_peak": {
+        "source": "gettext-runtime/intl/gnulib-lib/vasnwprintf.c",
+        "value": 7942344
+      }
+    },
+    "preprocessing_resource_refusals": 0
+  },
+  "rust_build_or_tests_run": false,
+  "schema": 1,
+  "scope": "Actual PP136 and Stage-3/ABI-2 compiler C implementations executed through native adapters; partial target configuration.",
+  "selected_audit_limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  },
+  "task": "Pinned dependency native audit refreshed after TC144",
+  "upstream_pins_changed": false,
+  "worker_resources": {
+    "gnu-gettext": {
+      "elapsed_seconds": 29.470715392000784,
+      "host_peak_rss_bytes": 324026368,
+      "host_system_seconds": 2.738596,
+      "host_user_seconds": 19.922074,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "gnu-libiconv": {
+      "elapsed_seconds": 5.968612129001485,
+      "host_peak_rss_bytes": 294592512,
+      "host_system_seconds": 0.321038,
+      "host_user_seconds": 5.892275,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "gnu-regex": {
+      "elapsed_seconds": 9.31869316400116,
+      "host_peak_rss_bytes": 294592512,
+      "host_system_seconds": 0.306168,
+      "host_user_seconds": 3.96227,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "gnu-unicode": {
+      "elapsed_seconds": 9.68852203499955,
+      "host_peak_rss_bytes": 294592512,
+      "host_system_seconds": 0.316611,
+      "host_user_seconds": 4.1307,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "nano-with-regex-header": {
+      "elapsed_seconds": 2.652687333000358,
+      "host_peak_rss_bytes": 294592512,
+      "host_system_seconds": 0.178941,
+      "host_user_seconds": 2.805417,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    },
+    "probes": {
+      "elapsed_seconds": 7.36346960100127,
+      "host_peak_rss_bytes": 294592512,
+      "host_system_seconds": 0.08418099999999999,
+      "host_user_seconds": 1.581343,
+      "scope": "Native worker process including PP136 and loaded adapters; excludes host C compiler subprocesses and is not guest memory accounting."
+    }
+  }
+}

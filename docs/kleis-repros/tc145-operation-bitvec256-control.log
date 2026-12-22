@@ -1,0 +1,4 @@
+✅ IO145-wrapped-operation-domain
+
+✅ 1 example passed
+   🔧 Declaring typed function: io145_wrapped_byte : IO145Identity × (_ BitVec 64) → (_ BitVec 64)

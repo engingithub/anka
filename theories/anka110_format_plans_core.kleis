@@ -1,0 +1,35 @@
+import "anka110_format_output_core.kleis"
+// A normalized plan is built privately, before any FILE or destination effect.
+// Its parser must account EVERY source byte, including literals, flags, stars,
+// delimiters and NUL. Rendering cost includes padding and discarded snprintf
+// bytes: truncating storage does not make the would-have-written count free.
+data SFPlan = SFPlan(fields : BitVec64,source : BitVec64,produced : BitVec64,work : BitVec64,ok : Bool)
+define sf_plan_empty() = SFPlan(si_u(0),si_u(0),si_u(0),si_u(0),si_yes())
+define sf_plan_step(s : SFPlan,spec : SFSpec,field : Bool,input : BitVec64,output : BitVec64,arguments_checked : Bool,p : SIPolicy) = match s { SFPlan(f,c,n,w,ok) =>
+ if ¬ok then s else
+ if ¬si_policy(p) ∨ input=si_u(0) ∨ ¬arguments_checked ∨ (field ∧ ¬sf_spec(spec,p)) ∨
+    ¬na_room(f,if field then si_u(1) else si_u(0),si_field_limit(p)) ∨
+    ¬na_room(c,input,si_format_limit(p)) ∨ ¬na_room(n,output,si_output_limit(p)) ∨
+    ¬na_room(w,input,si_work_limit(p)) ∨ ¬na_room(bvadd(w,input),output,si_work_limit(p))
+ then SFPlan(f,c,n,w,si_no())
+ else SFPlan(bvadd(f,if field then si_u(1) else si_u(0)),bvadd(c,input),bvadd(n,output),bvadd(bvadd(w,input),output),si_yes()) }
+define sf_plan_finish(s : SFPlan,extent : BitVec64,nul_seen : Bool,p : SIPolicy) = match s { SFPlan(f,c,n,w,ok) =>
+ ok ∧ si_policy(p) ∧ nul_seen ∧ bvule(f,si_field_limit(p)) ∧ bvule(n,si_output_limit(p)) ∧ cf_span(c,si_u(1),extent) ∧
+ na_room(c,si_u(1),si_format_limit(p)) ∧ na_room(w,si_u(1),si_work_limit(p)) }
+// Abstract finite tables identify the normalized argument plan, not authority.
+// Literal/%% directives allocate no slots. Repeated references are checked with
+// sf_reference_compatible during construction. Positional stars also use slots.
+operation sf_view_slot_used : SFView × BitVec64 → Bool
+define sf_slot_used(source : BitVec(256),i : BitVec64) = sf_view_slot_used(SFView(source),i)
+operation sf_view_slot_type : SFView × BitVec64 → CAType
+define sf_slot_type(source : BitVec(256),i : BitVec64) = sf_view_slot_type(SFView(source),i)
+operation sf_view_argument_type : SFView × BitVec64 → CAType
+define sf_argument_type(source : BitVec(256),i : BitVec64) = sf_view_argument_type(SFView(source),i)
+define sf_slots(plan : BitVec(256),args : BitVec(256),highest : BitVec64,count : BitVec64,p : SIPolicy) =
+ si_policy(p) ∧ plan≠cf_id(0) ∧ args≠cf_id(0) ∧ bvule(highest,count) ∧ bvule(count,si_arg_limit(p)) ∧
+ (∀ i : BitVec64 . (i≠si_u(0) ∧ bvule(i,highest)) →
+   (sf_slot_used(plan,i) ∧ ca_parameter(sf_slot_type(plan,i)) ∧ ca_promote(sf_slot_type(plan,i))=sf_slot_type(plan,i) ∧ sf_slot_type(plan,i)=sf_argument_type(args,i)))
+// Commit uses the exact retained plan and argument identity only after finish,
+// all views and side stores are checked, and all reservations are admitted.
+define sf_effects_ready(finished : Bool,slots : Bool,leases : Bool,count_stores : Bool,reserved : Bool,snapshot : Bool) =
+ finished ∧ slots ∧ leases ∧ count_stores ∧ reserved ∧ snapshot

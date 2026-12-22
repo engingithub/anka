@@ -1,0 +1,103 @@
+// TC145 generated from docs/STDIO_FORMATTING_CASES.json.
+// Formal contracts; implementation, linking and guest acceptance are separate.
+import "anka110_stdio_resources_core.kleis"
+
+example "IO145-resources-profile" {
+    assert(si_policy(si_fixture_policy()))
+}
+
+example "IO145-resources-large-explicit-profile" {
+    assert(si_policy(SIPolicy(si_u(100000),si_u(16777216),si_u(1024),si_u(1073741824),si_u(8192),si_u(256),si_u(10000),si_u(4294967296),si_u(16))))
+}
+
+example "IO145-resources-unbuffered-policy" {
+    assert(si_policy(SIPolicy(si_u(4),si_u(0),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16))))
+}
+
+example "IO145-resources-zero-streams" {
+    assert(¬(si_policy(SIPolicy(si_u(0),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))))
+}
+
+example "IO145-resources-zero-format" {
+    assert(¬(si_policy(SIPolicy(si_u(4),si_u(128),si_u(0),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))))
+}
+
+example "IO145-resources-zero-args" {
+    assert(¬(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(0),si_u(256),si_u(10000),si_u(16384),si_u(16)))))
+}
+
+example "IO145-resources-zero-fields" {
+    assert(¬(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(0),si_u(10000),si_u(16384),si_u(16)))))
+}
+
+example "IO145-resources-zero-work" {
+    assert(¬(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(0),si_u(16384),si_u(16)))))
+}
+
+example "IO145-resources-zero-locks" {
+    assert(¬(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(4096),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(0)))))
+}
+
+example "IO145-resources-unrepresentable" {
+    assert(¬(si_policy(SIPolicy(si_u(4),si_u(128),si_u(1024),si_u(9223372036854775808),si_u(128),si_u(256),si_u(10000),si_u(16384),si_u(16)))))
+}
+
+example "IO145-resources-exact-reservation" {
+    assert(si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(1),si_u(384),si_u(10),si_fixture_policy())=SIUse(si_u(4),si_u(16384),si_u(10000)))
+}
+
+example "IO145-resources-refuse-streams" {
+    assert(si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(2),si_u(0),si_u(0),si_fixture_policy())=SIUse(si_u(3),si_u(16000),si_u(9990)))
+}
+
+example "IO145-resources-refuse-retained" {
+    assert(si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(0),si_u(385),si_u(0),si_fixture_policy())=SIUse(si_u(3),si_u(16000),si_u(9990)))
+}
+
+example "IO145-resources-refuse-spent" {
+    assert(si_reserve(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(0),si_u(0),si_u(11),si_fixture_policy())=SIUse(si_u(3),si_u(16000),si_u(9990)))
+}
+
+example "IO145-resources-refund-keeps-spent" {
+    assert(si_refund(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(2),si_u(100),si_yes())=SIUse(si_u(1),si_u(15900),si_u(9990)))
+}
+
+example "IO145-resources-no-second-refund" {
+    assert(si_refund(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(2),si_u(100),si_no())=SIUse(si_u(3),si_u(16000),si_u(9990)))
+}
+
+example "IO145-resources-refund-underflow" {
+    assert(si_refund(SIUse(si_u(3),si_u(16000),si_u(9990)),si_u(4),si_u(100),si_yes())=SIUse(si_u(3),si_u(16000),si_u(9990)))
+}
+
+example "IO145-resources-charge-metadata" {
+    assert(si_buffer_charge(si_u(128),si_u(16256),si_fixture_policy()))
+}
+
+example "IO145-resources-charge-overflow" {
+    assert(¬(si_buffer_charge(si_u(128),si_u(16257),si_fixture_policy())))
+}
+
+example "IO145-resources-plan-all-components" {
+    assert(si_plan_charge(si_u(1024),si_u(1024),si_u(2048),si_u(12288),si_fixture_policy()))
+}
+
+example "IO145-resources-plan-string-overflow" {
+    assert(¬(si_plan_charge(si_u(1024),si_u(1024),si_u(2048),si_u(12289),si_fixture_policy())))
+}
+
+example "IO145-resources-partial-final-slice" {
+    assert(si_slice(si_u(7),si_u(50))=si_u(7))
+}
+
+example "IO145-resources-zero-progress" {
+    assert(¬(si_progress(si_u(10),si_u(10),si_u(100),si_u(5),si_fixture_policy())))
+}
+
+example "IO145-resources-monotone-progress" {
+    assert(si_progress(si_u(10),si_u(17),si_u(100),si_u(9993),si_fixture_policy()))
+}
+
+example "IO145-resources-refusal-preserves" {
+    assert(∀ s : SIUse . ∀ p : SIPolicy . ¬si_reservable(s,si_u(1),si_u(32),si_u(1),p) → si_reserve(s,si_u(1),si_u(32),si_u(1),p)=s)
+}

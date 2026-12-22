@@ -1,0 +1,41 @@
+import "anka110_stdio_core.kleis"
+// Normalized directives produced by a bounded tokenizer. Its full source-text
+// equivalence remains an implementation obligation; no oracle supplies success.
+data SFConv = SFDecimal | SFUnsigned | SFOctal | SFHex | SFHexUpper | SFChar | SFString | SFPointer | SFCount | SFPercent | SFFloating
+data SFLength = SFDefault | SFHH | SFH | SFL | SFLL | SFJ | SFZ | SFT | SFLongDouble
+// Flag bits are local model labels: left=1, plus=2, space=4, zero=8, alternate=16.
+define sf_flag(flags : BitVec64,bit : BitVec64) = bvand(flags,bit)≠si_u(0)
+define sf_integer(c : SFConv) = c=SFDecimal ∨ c=SFUnsigned ∨ c=SFOctal ∨ c=SFHex ∨ c=SFHexUpper
+data SFSpec = SFSpec(conv : SFConv,length : SFLength,flags : BitVec64,width : BitVec64,precision : BitVec64,has_precision : Bool)
+define sf_spec(s : SFSpec,p : SIPolicy) = match s { SFSpec(c,l,f,w,n,h) =>
+ si_policy(p) ∧ bvand(f,bvnot(si_u(31)))=si_u(0) ∧ bvule(w,si_output_limit(p)) ∧
+ (¬h ∨ bvule(n,si_output_limit(p))) ∧
+ (if sf_integer(c) then l≠SFLongDouble
+  else if c=SFChar then (l=SFDefault ∨ l=SFL) ∧ ¬h ∧ bvand(f,bvnot(si_u(1)))=si_u(0)
+  else if c=SFString then (l=SFDefault ∨ l=SFL) ∧ bvand(f,bvnot(si_u(1)))=si_u(0)
+  else if c=SFPointer then l=SFDefault ∧ ¬h ∧ bvand(f,bvnot(si_u(1)))=si_u(0)
+  else if c=SFCount then l≠SFLongDouble ∧ f=si_u(0) ∧ w=si_u(0) ∧ ¬h
+  else c=SFPercent ∧ l=SFDefault ∧ f=si_u(0) ∧ w=si_u(0) ∧ ¬h) }
+define sf_decimal_room(value : BitVec64,digit : BitVec64,limit : BitVec64) =
+ bvule(digit,si_u(9)) ∧ bvule(digit,limit) ∧ bvule(value,bvudiv(bvsub(limit,digit),si_u(10)))
+define sf_decimal_next(value : BitVec64,digit : BitVec64,limit : BitVec64) =
+ if sf_decimal_room(value,digit,limit) then bvadd(bvmul(value,si_u(10)),digit) else value
+define sf_width(value : BitVec64) = if bvslt(value,si_u(0)) then bvsub(si_u(0),value) else value
+define sf_width_ok(value : BitVec64,p : SIPolicy) = si_policy(p) ∧ bvule(sf_width(value),si_output_limit(p))
+define sf_star_width(s : SFSpec,value : BitVec64) = match s { SFSpec(c,l,f,w,n,h) =>
+ SFSpec(c,l,if bvslt(value,si_u(0)) then bvor(f,si_u(1)) else f,sf_width(value),n,h) }
+define sf_star_precision(s : SFSpec,value : BitVec64) = match s { SFSpec(c,l,f,w,n,h) =>
+ SFSpec(c,l,f,w,if bvslt(value,si_u(0)) then si_u(0) else value,¬bvslt(value,si_u(0))) }
+// Cursor advances one byte only after a bounded read; trailing '%' is invalid.
+data SFScan = SFScan(cursor : BitVec64,percent : Bool,ok : Bool)
+define sf_scan_step(s : SFScan,byte : BitVec64,extent : BitVec64,p : SIPolicy) = match s { SFScan(i,pc,ok) =>
+ if ¬ok ∨ ¬si_policy(p) ∨ ¬bvult(i,extent) ∨ ¬bvult(i,si_format_limit(p)) ∨ ¬bvule(byte,si_u(255)) then SFScan(i,pc,si_no())
+ else SFScan(bvadd(i,si_u(1)),if pc then si_no() else byte=si_u(37),¬pc ∨ byte=si_u(37)) }
+// This cursor models only literal/%% pairs; other directives use sf_spec.
+define sf_scan_end(s : SFScan) = match s { SFScan(i,pc,ok) => ok ∧ ¬pc }
+// NLS positional indices are ONE-based. A normalized plan must choose one style
+// for all consuming operands (including stars), assign every referenced index,
+// and validate repeated references against the same canonical promoted type.
+define sf_index(index : BitVec64,count : BitVec64,p : SIPolicy) = si_policy(p) ∧ index≠si_u(0) ∧ bvule(index,count) ∧ bvule(count,si_arg_limit(p))
+define sf_style(positional : Bool,operand_positional : Bool,consumes : Bool) = ¬consumes ∨ positional=operand_positional
+define sf_reference_compatible(first : CAType,next : CAType) = ca_parameter(first) ∧ first=next

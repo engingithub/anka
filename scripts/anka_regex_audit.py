@@ -15,6 +15,7 @@ import re
 import shlex
 import subprocess
 import tarfile
+import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,10 +69,12 @@ def limits(path=None):
     for key in ('compiler_output_bytes', 'native_memory_bytes', 'abi_workspace_bytes'):
         if selected[key] % 4096:
             raise ValueError(key + ' must be page aligned')
+    if selected['abi_table_entries'] > 4096:
+        raise ValueError('abi_table_entries exceeds the current request-format bound (4096)')
     return selected
 
 
-def read_archive(path, pin, selected, *, only=None):
+def read_archive(path, pin, selected, *, only=None, usage=None):
     path = Path(path)
     if path.stat().st_size > selected['archive_bytes']:
         raise ValueError('archive_bytes policy refuses ' + path.name)
@@ -101,6 +104,9 @@ def read_archive(path, pin, selected, *, only=None):
                 files[relative] = archive.extractfile(item).read()
     if only is not None and set(only)-files.keys():
         raise ValueError('missing pinned archive members: '+','.join(sorted(set(only)-files.keys())))
+    if usage is not None:
+        usage.update(archive_bytes=len(payload), expanded_regular_bytes=total,
+                     archive_members=count, regular_files=len(seen))
     return files
 
 
@@ -273,46 +279,38 @@ class Compilers:
         from test_anka110_subscript import AbiCompiler
         from test_anka110_bootstrap_tables import header, BASE
         self.selected, self.base, self.header = selected, BASE, header
-        NativeLogic.setUpClass()
-        self.stage_class = NativeLogic
-        self.stage = NativeLogic('test_truth_tables_precedence_and_normalization')
-        self.abi = AbiCompiler()
-        # Grow/shrink the adapter's arrays to the explicit diagnostic policy,
-        # without changing source semantics or the fixed ABI envelope offsets.
-        for original, newname, replacements in [
-            (Path(NativeLogic.temp.name) / 'checks.c', 'sized', {
-                'static word memory[2097152]': 'static word memory[%d]' % (selected['native_memory_bytes']//8),
-                '16777208': str(selected['native_memory_bytes']-8),
-                '16777216': str(selected['native_memory_bytes'])}),
-            (Path(self.abi.temp.name) / 'abi.c', 'sized', {
-                'workspace[262144], output[196608]': 'workspace[%d], output[%d]' %
-                    (selected['abi_workspace_bytes']//8, selected['compiler_output_bytes']//8),
-                '1572864': str(selected['compiler_output_bytes'])})]:
-            code = original.read_text()
-            for old, new in replacements.items():
-                # These tokens occur only in the wrapper, not adapted guest code.
-                if old.isdecimal():
-                    code, count = re.subn(r'(?<![\w])' + old + r'(?![\w])', new, code)
-                    expected = 1 if old == '16777216' else 2
-                    if count != expected:
-                        raise ValueError('native wrapper bound changed: ' + old)
-                else:
-                    if code.count(old) != 1: raise ValueError('native wrapper shape changed: ' + old)
-                    code = code.replace(old, new)
-            generated = original.with_name(newname + '.c'); generated.write_text(code)
-            compiled = original.with_name(newname + '.so'); compile_native_adapter(generated, compiled)
-            library = ctypes.CDLL(str(compiled))
-            if original.name == 'abi.c':
-                self.abi.lib = library; self.abi.configure_library()
-            else:
-                for name in ('tc_reset','tc_put','tc_get','tc_copy','tc_compile','tc_sealed'):
-                    old = getattr(self.stage.lib, name); new = getattr(library, name)
-                    new.argtypes, new.restype = old.argtypes, old.restype
-                self.stage.lib = library
         self.policy = selected_policy('ANKA_COMPILER_RUN_CONFIG','compiler-run.conf')
         structure = selected_policy('ANKA_STRUCTURES_CONFIG','structures.conf')
         self.structures = tuple(structure[k] for k in
                                 ('object_bytes','frame_bytes','array_elements','shape_records','nesting'))
+        self.geometry(0)  # Refuse impossible reservations before building or copying.
+        self.abi = None
+        # Separate cleanup ownership when a boundary test uses two audit profiles.
+        self.stage_class = type('RegexAuditStage', (NativeLogic,), {})
+        try:
+            self.stage_class.setUpClass()
+            self.stage = self.stage_class('test_truth_tables_precedence_and_normalization')
+            original = Path(self.stage_class.temp.name) / 'checks.c'
+            code = original.read_text()
+            old = 'static word memory[%d]' % (self.stage_class.backing_bytes//8)
+            if code.count(old) != 1:
+                raise ValueError('native wrapper memory declaration changed')
+            # All accesses use sizeof(memory). Only this wrapper declaration is
+            # resized; there are no substitutions in guest compiler functions.
+            code = code.replace(old, 'static word memory[%d]' % (selected['native_memory_bytes']//8))
+            generated = original.with_name('audit-sized.c'); generated.write_text(code)
+            compiled = original.with_name('audit-sized.so'); compile_native_adapter(generated, compiled)
+            library = ctypes.CDLL(str(compiled))
+            for name in ('tc_reset','tc_put','tc_get','tc_copy','tc_compile','tc_sealed'):
+                old_fn = getattr(self.stage.lib, name); new_fn = getattr(library, name)
+                new_fn.argtypes, new_fn.restype = old_fn.argtypes, old_fn.restype
+            self.stage.lib = library
+            self.abi = AbiCompiler()
+        except Exception:
+            self.close()
+            raise
+        # The current ABI-2 wrapper allocates exact requested capacities. Reuse
+        # its v5 request and TC144 call policy instead of rewriting old arrays.
         self.abi.lib.set_source_policy(*(self.policy[k] for k in
             ('bootstrap_source_bytes','producer_source_bytes','application_source_bytes','service_source_bytes')))
         self.controls = [self.policy[k] for k in
@@ -322,38 +320,99 @@ class Compilers:
         self.abi.lib.set_workspace_count(selected['abi_table_entries'])
         self.abi.lib.set_structures(*self.structures)
 
+    def geometry(self, source_bytes):
+        selected, policy = self.selected, self.policy
+        count = selected['abi_table_entries']
+        if not 0 < count <= 4096:
+            raise ValueError('abi_table_entries exceeds the current request-format bound (4096)')
+        extent = 24576 + count * sum((80,16,40,24,48,40,24,64))
+        table_extent = (extent+4095)&~4095
+        if policy['workspace_bytes'] > selected['abi_workspace_bytes']:
+            raise ValueError('abi_workspace_bytes must cover selected compiler workspace_bytes')
+        if table_extent > policy['workspace_bytes']:
+            raise ValueError('abi_table_entries exceed selected workspace_bytes')
+        words = self.header(policy['bootstrap_functions'], policy['bootstrap_fixups'],
+            self.structures, tuple(policy[k] for k in ('bootstrap_aliases','bootstrap_locals','bootstrap_enums')))
+        if words[2] > policy['bootstrap_table_bytes']:
+            raise ValueError('bootstrap table counts exceed selected bootstrap_table_bytes')
+        outcap = selected['compiler_output_bytes']
+        table = max(self.base, (73728+outcap+4095)&~4095)
+        source = (table+policy['bootstrap_table_bytes']+4095)&~4095
+        end = source+source_bytes+8
+        if end > selected['native_memory_bytes']:
+            raise ValueError('native_memory_bytes cannot reserve output, tables and exact source: requested=%d available=%d' %
+                             (end, selected['native_memory_bytes']))
+        return dict(stage3_memory_bytes=selected['native_memory_bytes'],
+                    stage3_output_base=73728, output_capacity_bytes=outcap,
+                    stage3_table_base=table, stage3_table_extent_bytes=words[2],
+                    stage3_table_reservation_bytes=policy['bootstrap_table_bytes'],
+                    stage3_source_base=source, stage3_transport_end_bytes=end,
+                    source_envelope_bytes=source_bytes+8,
+                    abi_source_backing_bytes=(source_bytes+15)&~7,
+                    abi_table_extent_bytes=table_extent,
+                    abi_workspace_backing_bytes=(policy['workspace_bytes']+4095)&~4095,
+                    abi_workspace_limit_bytes=selected['abi_workspace_bytes'],
+                    abi_output_guard_bytes=64)
+
+    @staticmethod
+    def counters(get):
+        # Current C compiler state addresses; ABI-2 maps the same state into
+        # workspace words. These are observed final values, not claimed peaks.
+        return dict(output_front_final_bytes=get(49224),
+                    scratch_tail_final_offset=get(68456),
+                    call_validation_steps=get(69880),
+                    control_work_steps=get(69696),
+                    control_depth_peak=get(69736), expression_depth_peak=get(69744))
+
     def compile(self, data):
         if isinstance(data, str): data = data.encode()
         selected, policy = self.selected, self.policy
         if len(data) + 8 > min(selected['compiler_source_bytes'], policy['application_source_bytes']):
             return {name: dict(status=None, category='resource', setting='compiler_source_bytes/application_source_bytes',
-                               requested_bytes=len(data)+8) for name in ('stage3','abi2')}
-        if policy['workspace_bytes'] > selected['abi_workspace_bytes']:
-            raise ValueError('abi_workspace_bytes must cover selected compiler workspace_bytes')
-        extent = 24576 + selected['abi_table_entries'] * sum((80,16,40,24,48,40,24,64))
-        if (extent+4095)&~4095 > min(policy['workspace_bytes'], selected['abi_workspace_bytes']):
-            raise ValueError('abi_table_entries exceed selected workspace_bytes')
+                               requested_bytes=len(data)+8,
+                               available_bytes=min(selected['compiler_source_bytes'],policy['application_source_bytes']))
+                    for name in ('stage3','abi2')}
+        geometry = self.geometry(len(data))
         outcap = selected['compiler_output_bytes']
         words = self.header(policy['bootstrap_functions'], policy['bootstrap_fixups'],
             self.structures, (policy['bootstrap_aliases'],policy['bootstrap_locals'],policy['bootstrap_enums']))
-        table = (73728 + outcap + 4095) & ~4095
-        source = (table + words[2] + 4095) & ~4095
-        if source + len(data) + 8 > selected['native_memory_bytes']:
-            raise ValueError('native_memory_bytes cannot reserve output, tables and exact source')
+        table, source = geometry['stage3_table_base'], geometry['stage3_source_base']
         s = self.stage
         s.reset()
         for i, v in enumerate(self.controls): s.lib.tc_put(69600+8*i,v)
         for i in (5,6,7): words[i] += table-self.base
         for i, v in enumerate(words): s.lib.tc_put(table+8*i,v)
         for at,v in [(73216,table),(68480,2),(68472,outcap),(68488,source),
-                     (68496,len(data)),(68456,policy['application_source_bytes'])]: s.lib.tc_put(at,v)
+                     (68496,len(data)),(68456,outcap)]: s.lib.tc_put(at,v)
+        start = time.monotonic()
         s.lib.tc_compile(data,len(data)); status = s.lib.tc_get(49176)
-        result = {'stage3': dict(status=status, cursor=s.lib.tc_get(49152), emitted=status==0)}
+        n = s.lib.tc_get(49224) if status == 0 else 0
+        if not 0 <= n <= outcap:
+            raise ValueError('Stage-3 returned an artifact outside the selected output reservation')
+        artifact = ctypes.create_string_buffer(n)
+        if n: s.lib.tc_copy(artifact,n)
+        result = {'stage3': dict(status=status, cursor=s.lib.tc_get(49152), emitted=status==0,
+            artifact_bytes=n, artifact_sha256=sha(artifact.raw) if n else None,
+            compile_seconds=time.monotonic()-start,
+            resources=dict(geometry, **self.counters(s.lib.tc_get)))}
+        start = time.monotonic()
         status, image = self.abi.compile(data,outcap)
-        result['abi2'] = dict(status=status,cursor=self.abi.lib.position(),emitted=status==0)
+        reply = [self.abi.lib.reply_word(i) for i in range(16)]
+        result['abi2'] = dict(status=status,cursor=self.abi.lib.position(),emitted=status==0,
+            artifact_bytes=len(image),artifact_sha256=sha(image) if image else None,
+            compile_seconds=time.monotonic()-start,reply=reply,
+            diagnostic_error=self.abi.lib.diagnostic(3),
+            resources=dict(geometry, **self.counters(lambda at:self.abi.lib.diagnostic((at-49152)//8))))
         for row in result.values():
             row['category'] = 'accepted_native_diagnostic' if row['status']==0 else 'compiler_diagnostic'
+            if row['status'] in (28,34,36):
+                row['category'] = 'resource'
+                row['setting'] = {28:'bootstrap_functions/bootstrap_fixups',34:'control policy',36:'call policy'}[row['status']]
+        if reply[4] == 1:
+            result['abi2'].update(category='resource',capacity_request_role=reply[5],
+                                  requested_capacity=reply[6])
         return result
 
     def close(self):
-        self.abi.close(); self.stage_class.doClassCleanups()
+        if self.abi: self.abi.close()
+        self.stage_class.doClassCleanups()
