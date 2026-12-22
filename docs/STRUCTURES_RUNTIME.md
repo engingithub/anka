@@ -36,7 +36,7 @@ Remaining aggregate restrictions include brace elision, arbitrary constant-expre
 multidimensional declarators, general pointers to arrays, unions, bit-fields,
 flexible/anonymous members, global/static aggregate storage or aggregate parameters
 and results by value. Existing byte-array address forms retain TC134 support.
-This is a protected C subset, not complete ISO C or nano acceptance.
+This TC135 checkpoint establishes the protected C features described here, not complete ISO C or nano acceptance; later compiler work is tracked in the [C23 roadmap](C_COMPILER_CONVERGENCE.md).
 
 ## Runtime behavior
 

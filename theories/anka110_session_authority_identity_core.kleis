@@ -1,0 +1,18 @@
+import "anka110_session_authority_core.kleis"
+// Generic slot lifecycle; the protected registry chooses slots and binds
+// each slot to its record type. Reclamation advances, never wraps.
+data SMSlotPhase = SMFree | SMOccupied | SMRetiring | SMExhausted
+data SMSlot = SMSlot(id : SMId,phase : SMSlotPhase)
+define sm_allocate(s : SMSlot,id : SMId,authorized : Bool,reserved : Bool) : SMSlot =
+    match s { SMSlot(i,p) => if p=SMFree ∧ i=id ∧ authorized ∧ reserved
+        then SMSlot(i,SMOccupied) else s }
+define sm_retire(s : SMSlot,id : SMId,authorized : Bool) : SMSlot =
+    match s { SMSlot(i,p) => if p=SMOccupied ∧ i=id ∧ authorized then SMSlot(i,SMRetiring) else s }
+define sm_recycle(s : SMSlot,id : SMId,authorized : Bool,quiescent : Bool,reclaimed : Bool) : SMSlot =
+    match s { SMSlot(i,p) => match i { SMId(n,g) =>
+        if p=SMRetiring ∧ i=id ∧ authorized ∧ quiescent ∧ reclaimed then
+            if sm_nextable(g) then SMSlot(SMId(n,bvadd(g,sm_u(1))),SMFree) else SMSlot(i,SMExhausted)
+        else s }}
+define sm_create_ok(id : SMId,slot : SMSlot,creation_authority : Bool,root_reserved : Bool,control_reserved : Bool) =
+    match slot { SMSlot(i,p) => i=id ∧ p=SMFree ∧ creation_authority ∧ root_reserved ∧ control_reserved }
+// Creation is protected provisioning, not a successful guess of a free ID.

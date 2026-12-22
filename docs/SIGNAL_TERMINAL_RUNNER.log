@@ -1,0 +1,14 @@
+test_live_exact_log_and_nonzero_exit (__main__.RunnerOutput.test_live_exact_log_and_nonzero_exit) ... ok
+test_timeout_keeps_partial_output (__main__.RunnerOutput.test_timeout_keeps_partial_output) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.324s
+
+OK
+test_terminal_modules_byte_identical_and_link (__main__.TerminalNative.test_terminal_modules_byte_identical_and_link) ... SA148 terminal: four byte-identical AOMs and exact selected module link; no guest execution
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.993s
+
+OK

@@ -1,0 +1,36 @@
+import "anka110_native_event_core.kleis"
+// Authorization consumes exact registry evidence, not an ambient pool of rights.
+// Explicit source binding is also required when delivering a previously
+// admitted occurrence: old endpoint generations cannot route to replacements.
+data NEOccurrence = NEOccurrence(endpoint : NEEndpoint,sequence : BitVec64,source : NEPrincipal)
+define ne_occurrence_valid(o : NEOccurrence,endpoint : NEEndpoint,sequence : BitVec64,source : NEPrincipal,
+    receipt_authentic : Bool,endpoint_live : Bool,owner_live : Bool) =
+    match o { NEOccurrence(e,s,p) => receipt_authentic ∧ endpoint_live ∧ owner_live ∧
+        e=endpoint ∧ s=sequence ∧ p=source ∧ s≠ne_u(0) }
+// Already-admitted data remains admitted under its receipt; source revocation
+// prevents future posts. Receiver admission/liveness is checked at delivery.
+define ne_deliver_receipt(o : NEOccurrence,endpoint : NEEndpoint,sequence : BitVec64,source : NEPrincipal,
+    receipt_authentic : Bool,endpoint_live : Bool,owner_live : Bool,receive_authorized : Bool) =
+    receive_authorized ∧ ne_occurrence_valid(o,endpoint,sequence,source,receipt_authentic,endpoint_live,owner_live)
+// Explicit delivery semantics per channel. Closing denies new posts/receives
+// immediately, but pending resources remain in custody until actual reclaim.
+data NEChannelKind = NEOrderedChannel | NELatestChannel
+data NEChannelPhase = NEOpenChannel | NEClosingChannel | NEFreeChannel | NERetiredChannel
+data NEChannel = NEChannel(endpoint : NEEndpoint,kind : NEChannelKind,phase : NEChannelPhase)
+define ne_channel_live(c : NEChannel,e : NEEndpoint,owner_live : Bool) = match c {
+    NEChannel(k,kind,p) => k=e ∧ p=NEOpenChannel ∧ owner_live }
+define ne_channel_close(c : NEChannel,e : NEEndpoint,authorized : Bool) : NEChannel = match c {
+    NEChannel(k,kind,p) => if k=e ∧ p=NEOpenChannel ∧ authorized
+        then NEChannel(k,kind,NEClosingChannel) else c }
+define ne_channel_reclaim(c : NEChannel,e : NEEndpoint,authorized : Bool,quiescent : Bool,released : Bool) : NEChannel =
+    match c { NEChannel(k,kind,p) => match k { NEEndpoint(owner,slot,g) =>
+        if k=e ∧ p=NEClosingChannel ∧ authorized ∧ quiescent ∧ released then
+            if ne_nextable(g) then NEChannel(NEEndpoint(owner,slot,bvadd(g,ne_u(1))),kind,NEFreeChannel)
+            else NEChannel(k,kind,NERetiredChannel) else c }}
+define ne_channel_reopen(c : NEChannel,e : NEEndpoint,kind : NEChannelKind,admitted : Bool,owner_live : Bool) : NEChannel =
+    match c { NEChannel(k,old,p) => if k=e ∧ p=NEFreeChannel ∧ admitted ∧ owner_live
+        then NEChannel(k,kind,NEOpenChannel) else c }
+define ne_ordered_allowed(c : NEChannel,e : NEEndpoint,owner_live : Bool) = match c {
+    NEChannel(k,kind,p) => ne_channel_live(c,e,owner_live) ∧ kind=NEOrderedChannel }
+define ne_latest_allowed(c : NEChannel,e : NEEndpoint,owner_live : Bool) = match c {
+    NEChannel(k,kind,p) => ne_channel_live(c,e,owner_live) ∧ kind=NELatestChannel }

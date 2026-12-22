@@ -1,0 +1,49 @@
+// SA148: user-space cooperative signal-shaped interface, not a kernel ABI.
+// Logical labels are not C constants. Only these three labels are enabled.
+import "anka110_native_event_delivery_core.kleis"
+data SALabel = SAInterrupt | SAResize | SAShutdown | SAUnsupported
+data SAAction = SADefault | SAIgnore | SAHandler(entry : NEEntry)
+data SAConfig = SAConfig(action : SAAction,mask : BitVec64,flags : BitVec64)
+data SAChange = SAQuery | SAReplace(config : SAConfig)
+data SAChangeResult = SAChangeDenied(current : SAConfig) | SAChanged(current : SAConfig,previous : SAConfig)
+data SAMaskOp = SABlock | SAUnblock | SASetMask | SAQueryMask | SAUnknownMaskOp
+data SAMaskResult = SAMaskDenied(current : BitVec64) | SAMaskChanged(current : BitVec64,previous : BitVec64)
+define sa_supported(s : SALabel) = s≠SAUnsupported
+define sa_bit(s : SALabel) = match s {
+    SAInterrupt => ne_u(1) | SAResize => ne_u(2) | SAShutdown => ne_u(4) | SAUnsupported => ne_u(0) }
+define sa_fullset() = bvor(sa_bit(SAInterrupt),bvor(sa_bit(SAResize),sa_bit(SAShutdown)))
+define sa_set_ok(s : BitVec64) = ne_subset(s,sa_fullset())
+define sa_masked(m : BitVec64,s : SALabel) = sa_supported(s) ∧ ne_has(m,sa_bit(s))
+// Only flags=0, ordinary typed calls, and admitted, currently live entry tokens.
+define sa_config_ok(c : SAConfig,ctx : NEContext,typed : Bool,live : Bool) =
+    match c { SAConfig(a,m,f) => sa_set_ok(m) ∧ f=ne_u(0) ∧
+        match a { SADefault => ne_yes() | SAIgnore => ne_yes() | SAHandler(e) => ne_entry_ok(e,ctx,typed,live) }}
+// One label's action slot. Resolve protected caller, input/output span and
+// snapshot input before publication (including aliased act/oldact). Denial
+// changes no action or user output. Actual C copy/ABI is a later refinement.
+define sa_change(s : SALabel,old : SAConfig,change : SAChange,ctx : NEContext,
+    owner : Bool,spans : Bool,active : Bool,typed : Bool,live : Bool,charged : Bool) =
+    if ¬sa_supported(s) ∨ ¬owner ∨ ¬spans ∨ active ∨ ¬charged then SAChangeDenied(old) else
+        match change { SAQuery => SAChanged(old,old) |
+            SAReplace(c) => if sa_config_ok(c,ctx,typed,live) then SAChanged(c,old) else SAChangeDenied(old) }
+define sa_mask_change(old : BitVec64,requested : BitVec64,op : SAMaskOp,owner : Bool,spans : Bool,active : Bool,charged : Bool) =
+    if ¬sa_set_ok(old) ∨ ¬owner ∨ ¬spans ∨ active ∨ ¬charged then SAMaskDenied(old) else
+        if op=SAQueryMask then SAMaskChanged(old,old) else
+            if ¬sa_set_ok(requested) then SAMaskDenied(old) else match op {
+                SABlock => SAMaskChanged(bvor(old,requested),old) |
+                SAUnblock => SAMaskChanged(bvand(old,bvnot(requested)),old) |
+                SASetMask => SAMaskChanged(requested,old) |
+                SAQueryMask => SAMaskChanged(old,old) | SAUnknownMaskOp => SAMaskDenied(old) }
+// sigemptyset/fillset/addset operate on validated local objects, not native
+// permissions. Return explicit denial without changing the old output.
+data SASetOp = SAEmptySet | SAFillSet | SAAddSet
+data SASetResult = SASetDenied(previous : BitVec64) | SASetWritten(value : BitVec64)
+define sa_set_edit(old : BitVec64,s : SALabel,op : SASetOp,writable : Bool,charged : Bool) =
+    if ¬writable ∨ ¬charged then SASetDenied(old) else match op {
+        SAEmptySet => SASetWritten(ne_u(0)) | SAFillSet => SASetWritten(sa_fullset()) |
+        SAAddSet => if sa_set_ok(old) ∧ sa_supported(s) then SASetWritten(bvor(old,sa_bit(s))) else SASetDenied(old) }
+// Nano uses volatile sig_atomic_t as ordinary boolean-valued flags. This is
+// the selected single-context semantics only, no general concurrent C atomics.
+data SAFlag = SAFlag(context : NEContext,value : Bool)
+define sa_flag_store(flag : SAFlag,ctx : NEContext,value : Bool,authorized : Bool,ordinary_cut : Bool,live : Bool) =
+    match flag { SAFlag(c,v) => if c=ctx ∧ authorized ∧ ordinary_cut ∧ live then SAFlag(c,value) else flag }

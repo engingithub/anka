@@ -1,0 +1,16 @@
+import "anka110_signal_adapter_dispatch_core.kleis"
+import "anka110_native_event_resources_core.kleis"
+// Neither signal names nor adapter masks confer process-control authority.
+// Omitted operations remain explicit unsupported branches, not no-op success.
+data SAFeature = SASigaction | SASigset | SASigprocmask | SAAtomicFlag | SAKill | SARaise | SAJobControl | SACrashCatch | SAAsyncUpcall | SAPipeSignal | SARestart
+define sa_feature(f : SAFeature) = f=SASigaction ∨ f=SASigset ∨ f=SASigprocmask ∨ f=SAAtomicFlag
+// The fixed logical label universe is representation, NOT an operational quota.
+// Actual adapter custody is separately reserved at all selected scopes using
+// NE147 accounting primitives; charged attempts persist; reclaim needs proof.
+define sa_admit(a : NEAccount,p : NECeilings,r : BitVec64,b : BitVec64,w : BitVec64,valid : Bool) =
+    if valid then ne_reserve(a,p,r,b,w) else a
+// Native force/fault uses existing authority even with any adapter mask,
+// full user queue or active ordinary call; no signal delivery on termination.
+define sa_native_force(p : NEProc,target : NEKey,g : NEControlGrant,id : NEIdentity,caller : NEPrincipal,
+    authentic : Bool,caller_live : Bool,cut : Bool,mask : BitVec64,active : Bool,mailbox_full : Bool) =
+    ne_control_with_grant(p,g,id,caller,target,NEForceEnd,authentic,caller_live,cut)

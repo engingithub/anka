@@ -1,0 +1,14 @@
+import "anka110_session_authority_authority_core.kleis"
+// Admission is a new exact record, not a change to an existing subject.
+// A principal may belong to multiple sessions; no grants follow implicitly.
+define sm_admit(s : SMSession,m : SMMember,g : SMGrant,u : SMUse,subject_verified : Bool,fresh : Bool,reserved : Bool) =
+    sm_member_active(s,m) ∧ sm_auth(g,u,SMWhole(sm_session_id(s)),SMAdmit) ∧ subject_verified ∧ fresh ∧ reserved
+define sm_remove(s : SMSession,m : SMMember,id : SMId,g : SMGrant,u : SMUse,record_exact : Bool) : SMMember =
+    match m { SMMember(i,si,p,ph) => if record_exact ∧ i=id ∧ sm_member_active(s,m) ∧
+        sm_auth(g,u,SMWhole(sm_session_id(s)),SMRemove)
+        then SMMember(i,si,p,SMMemberRemoved) else m }
+// A new execution of the same subject may be recognized as the participant,
+// but must obtain new exact grants. Cannot mutate the membership record to
+// become another subject or implicitly re-enable a removed membership.
+define sm_participate(s : SMSession,m : SMMember,a : SMActor,actor_verified : Bool) =
+    actor_verified ∧ sm_member_actor(s,m,a)

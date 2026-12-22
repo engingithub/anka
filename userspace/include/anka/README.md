@@ -1,127 +1,44 @@
-# /include/anka
+# Anka guest headers
 
-**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
-and checked formatting](../../../docs/STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
-unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
-launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
-47 ignored in 2,839.62s**. The [acceptance record](../../../docs/STDIO_FORMATTING_ACCEPTANCE.md)
-distinguishes the supplied guest log from the reported full-suite summary.
-The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
-resource policies. Nano remains the priority: the pinned audit reaches
-`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
-dependency builds and interactive nano acceptance remain open.
+These headers describe native and internal guest interfaces. Authorization
+is enforced by the protected runtime; including a declaration does not grant
+a capability.
 
-**TC142 implementation, 2026-12-17:** TC142 `locale_types.h` defines protected locale/descriptor handles and the 64-byte, pointer-free multibyte state. The public ctype/locale/wctype/wchar/langinfo headers are under `/include`.
-[Scope, evidence and commands](../../../docs/UNIONS_LOCALE_RUNTIME.md).
+| Header | Responsibility |
+| --- | --- |
+| [file.h](file.h), [directory.h](directory.h) | Ordinary file and directory interfaces |
+| [file_tools.h](file_tools.h), [path.h](path.h) | File-tool and path helpers |
+| [locale_types.h](locale_types.h) | Target locale type definitions |
+| [native_event.h](native_event.h) | Selected native-event ABI declarations |
+| [signal_adapter.h](signal_adapter.h), [signal_internal.h](signal_internal.h) | User-space signal adapter/implementation boundary |
+| [terminal.h](terminal.h) | Trusted terminal descriptor, safe points and scalar read results |
+| [stdio_internal.h](stdio_internal.h) | Internal stdio implementation declarations |
 
-**TC139 accepted scope, 2026-12-15:** `path.h` declares bounded `anka_path_resolve`, `anka_path_open` and `anka_path_limit`. Absolute paths use the supplied delegated root; relative paths require a retained resolver scope. `../dirent.h` exposes independent stream records, with no numeric descriptor or host-path authority.
+## Target C headers
 
-[Scope and tests](../../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.
-The corrected P107 also passed in 510.11 s; [acceptance by run](../../../docs/NANO_ADAPTERS_ACCEPTANCE.md) preserves the separate results.
+The parent [include directory](..) provides selected C23 and compatibility
+interfaces: `ctype.h`, `dirent.h`, `errno.h`, `inttypes.h`, `langinfo.h`,
+`limits.h`, `locale.h`, `signal.h`, `stdarg.h`, `stdckdint.h`,
+`stddef.h`, `stdio.h`, `stdlib.h`, `string.h`, `strings.h`,
+`sys/types.h`, `wchar.h` and `wctype.h`.
 
-TC134 implementation update (2026-12-11): protected C literals and the 28-function
-`string.c` library are supplied with native diagnostics and laptop guest tests.
-[Scope, limits and acceptance commands](../../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance passed; both string guest suites also passed the TC135
-integration regression run on 2026-12-12.
+AnkaCC is a C23 compiler under development with documented protection-related
+restrictions. Headers are not assertions of complete C23 or POSIX coverage.
+The current `malloc(int bytes)` declaration differs from the ISO `size_t`
+signature. Checked integer macros use typed compiler support; ordinary
+function calls alone would not enforce all their destination-type requirements.
+See the [C23 convergence policy](../../../docs/C_COMPILER_CONVERGENCE.md),
+[checked integer contract](../../../docs/CHECKED_INTEGER.md) and
+[library guide](../../lib/README.md).
 
-## Current integration status (2026-12-05)
+Native events do not encode POSIX signals. `signal.h` is a user-space adapter;
+trusted session/terminal provenance and cancellation are separate integration
+work under [NE147](../../../docs/NATIVE_EVENTS.md),
+[SA148](../../../docs/SIGNAL_ADAPTER.md) and
+[SM149](../../../docs/SESSION_AUTHORITY.md).
 
-The hosted boot integration adds no guest-visible credential or trust-override API. Existing typed interfaces remain the guest boundary; host TLS and enrollment tooling are not guest header dependencies.
+Headers must be selected by an authorized source bundle; the rebuild CLI does
+not search the host C library. See the [compiler guide](../../system/compiler/README.md)
+for inclusion, build and resource policy.
 
-**Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
-initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,
-and denied boot after revocation. The selected runtime is the observation-repair
-candidate; explicit migration committed at version 4 while preserving enrollment
-and prior attempt history. Its full Rust gate passed 2,202 tests (22 ignored),
-the build and seven CLI checks; all Python suites passed. The issuer, Keycloak
-administration and compilation are not ordinary boot actions.
-
-Boot permission is deliberately revoked after acceptance. Preserve the three
-runtime executables, instance-02 state, earlier failed reports, and
-`target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
-were previously merged; the observation repair and evidence update are also
-merged by developer confirmation (2026-12-06).
-See [accepted evidence](../../../docs/ACCEPTANCE.md#hb117-live-accepted) and
-[post-acceptance operation](../../../SETUP.md#hosted-boot-accepted).
-Binary distribution/service packaging, stronger provider rollback protection,
-native/FPGA boot and the full backup restore drill remain separate work.
-Earlier slice-specific acceptance and limitations below are historical.
-
-Location for explicit Anka64 guest-interface headers. This directory is not an
-ambient include search path and has no associated runtime authority.
-
-The include-only guest preprocessor resolves exact quoted names from the supplied
-source bundle. The ordinary `anka rebuild --include FILE` command supplies each
-file under its basename; callers of the source-bundle API may choose other exact
-logical names. No host filesystem fallback, macros or conditional includes are
-implied. CC_B itself remains a bootstrap compiler, not a header preprocessor.
-
-The supported allocation declarations are currently in `../stdlib.h`; include
-them explicitly when needed. Protected pointer and call rules are specified in
-[ARCHITECTURE.md](../../../ARCHITECTURE.md), not by host C layout conventions.
-
-Hosted boot is accepted and merged. The [compiler evolution plan](../../../DESIGN_NOTES.md#compiler-evolution-plan)
-now starts with CF119 formal foundations, then language usability, diagnostics,
-explicit headers/libraries and supported storage interfaces. General byte copying
-of protected values, asynchronous buffer lifetimes, CRUD and thread APIs require
-their own runtime refinements. This delivery adds no library/API or ambient include
-search and requires no rebuild of the selected runtime.
-
-Current setup/boot acceptance is maintained in [the central checkpoint](../../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
-constitute whole-machine boot acceptance.
-
-The current hosted boot integration and remaining acceptance are tracked in
-[the complete boot path](../../../SETUP.md#hosted-boot-critical-path);
-this directory does not supply enrollment or boot authority.
-
-## OF128 ordinary files: host backend before guest binding
-
-[The durable-storage review and file contracts](../../../docs/ORDINARY_FILES.md) define the proposed
-minimal protected file operations. Existing upload/download probes transfer
-compiler artifacts; they are not a general file API. Ordinary contents are plain
-bytes, while metadata and protected live handles remain separate. OF128 itself supplied no C header; GF130-R1 now adds the minimal protected
-`anka/file.h` interface. OF128-R1 now implements a separate host-side Rust
-backend and lifecycle witness; laptop Rust acceptance and the retained
-fresh-process demonstration passed. OF128 merge to main is confirmed by the developer.
-GF130-R1 enforces protected buffers in the local development runner; its synthetic
-lab verifier still needs a production trust-anchor adapter.
-
-[The ordinary-file roadmap](../../../docs/ORDINARY_FILES_ROADMAP.md) prioritizes concurrency
-and lifetime contracts, the protected guest file interface and shared bounded
-reader/writer helpers. Initial clients are `cat`, `wc`, literal-search `grep`,
-`head` and `tail`. File following and thread sharing need separate explicit
-semantics; no tool, guest C binding or thread support is implemented by this note.
-
-[FS129](../../../docs/FILE_SNAPSHOTS.md) now specifies independent handles, snapshot
-reads, in-flight buffer custody and deletion/refund ordering; laptop formal checks
-passed. [FS129-R1](../../../docs/FILE_SNAPSHOTS_RUNTIME.md) now supplies a configurable
-local multi-handle Rust service with laptop runtime acceptance passed (2,291
-release library tests passed, zero failed, 24 ignored). It uses host Rust borrows.
-[GF130](../../../docs/GUEST_FILE_INTERFACE.md) adds opaque-handle, protected-buffer,
-completion and cleanup contracts, with laptop formal acceptance confirmed.
-[GF130-R1](../../../docs/GUEST_FILE_RUNTIME.md) now adds minimal protected C bindings
-and actual guest lifecycle/readback programs. Laptop runtime acceptance passed;
-GF130-R1 is merged by developer confirmation.
-FT131 supplied-capability `cat`/`wc` are accepted and merged; DR132 directory
-runtime acceptance passed. Shell workflows remain open.
-The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
-the extra pointer lanes without exposing scalar file descriptors.
-
-
-## FT131-R1 current file tools
-
-GF130-R1 is laptop accepted and merged; older pending labels above are historical.
-FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
-`userspace/include/anka/file_tools.h`: bounded snapshot reading, exact byte output,
-LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
-file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
-[Runtime gate and usage](../../../docs/FILE_TOOLS_RUNTIME.md); focused laptop guest execution acceptance passed; FT131 is merged by developer confirmation.
-
-## DR132-R1 directory interface
-
-`directory.h` adds bounded component lookup/create/mkdir/stat/list/move/unlink/rmdir
-helpers over the existing protected file intrinsics. Include `file.h` first;
-refresh the revision before each mutation. Metadata records are plain 168-byte
-records and grant no authority. Opaque file scopes work with existing file I/O.
-[Exact interface and runtime gate](../../../docs/DIRECTORIES_RUNTIME.md). Both
-compiler profiles pass native checks; Rust/guest laptop acceptance passed.
+Earlier API checkpoint descriptions: [previous README](../../../docs/history/readme-2026-12-22/userspace__include__anka.md).

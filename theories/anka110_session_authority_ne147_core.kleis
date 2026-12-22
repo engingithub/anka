@@ -1,0 +1,55 @@
+import "anka110_session_authority_lifecycle_core.kleis"
+import "anka110_session_authority_operations_core.kleis"
+import "anka110_session_authority_resources_core.kleis"
+import "anka110_native_event_session_core.kleis"
+import "anka110_native_event_cancellation_core.kleis"
+import "anka110_native_event_resources_core.kleis"
+// A restricted single-member, single-lane projection. NE keeps its original
+// key representation and terminal-specific kind binding. No NE theory changes.
+data SMNEView = SMNEView(id : NEIdentity,application : NEKey,epoch : BitVec64,session : SMSessionPhase,attachment : SMAttachmentPhase)
+define sm_ne_view(s : NESession) =
+    match s { NESession(i,k,e,p) => match p {
+        NEAttached => SMNEView(i,k,e,SMOpen,SMAttached) |
+        NEDetached => SMNEView(i,k,e,SMOpen,SMDetached) |
+        NEClosed => SMNEView(i,k,e,SMClosed,SMDetached) }}
+define sm_ne_detach(v : SMNEView,id : NEIdentity,epoch : BitVec64,authorized : Bool) =
+    match v { SMNEView(i,k,e,p,a) => if authorized ∧ i=id ∧ e=epoch ∧ p=SMOpen ∧ a=SMAttached
+        then SMNEView(i,k,e,p,SMDetached) else v }
+define sm_ne_reattach(v : SMNEView,id : NEIdentity,authorized : Bool,application_live : Bool) =
+    match v { SMNEView(i,k,e,p,a) =>
+        if p=SMOpen ∧ a=SMDetached ∧ i=id ∧ authorized ∧ application_live ∧ sm_nextable(e)
+        then SMNEView(i,k,bvadd(e,sm_u(1)),p,SMAttached)
+        else v }
+define sm_ne_close(v : SMNEView,id : NEIdentity,authorized : Bool) =
+    match v { SMNEView(i,k,e,p,a) =>
+        if p=SMOpen ∧ i=id ∧ authorized then SMNEView(i,k,e,SMClosed,SMDetached) else v }
+// Ingress projection only, not a claim that the NE scalar receipt stores
+// origin epoch. Actual refinement must attach trusted provenance to the
+// accepted occurrence or enforce an equivalent protected cursor cut.
+define sm_ne_post(v : SMNEView,id : NEIdentity,epoch : BitVec64,endpoint : NEEndpoint,kind : NETerminalKind,
+    bound_endpoint : NEEndpoint,bound_kind : NETerminalKind,
+    authenticated : Bool,post_cap : Bool,application_live : Bool,close_cut : Bool) =
+    match v { SMNEView(i,k,e,p,a) =>
+        authenticated ∧ post_cap ∧ application_live ∧ i=id ∧ e=epoch ∧
+        ne_endpoint_owner(endpoint)=k ∧ endpoint=bound_endpoint ∧ kind=bound_kind ∧
+        (if kind=NECloseNotice then p=SMClosed ∧ close_cut
+         else p=SMOpen ∧ a=SMAttached ∧ ¬close_cut) }
+// NE's process control still has its own grant and exact target. SM can
+// decide to request an operation from NE, not manufacture that authority.
+define sm_ne_control_allowed(g : NEControlGrant,id : NEIdentity,caller : NEPrincipal,target : NEKey,op : NEControl,
+    authentic : Bool,caller_live : Bool,target_live : Bool,session_allows : Bool) =
+    session_allows ∧ ne_control_auth(g,id,caller,target,op,authentic,caller_live,target_live)
+// Accounting uses the same checked room algebra; scope identity and reserved
+// controls must still be proved by the runtime. No changes to NE policy.
+define sm_ne_usage(u : NEUsage) = match u { NEUsage(r,b,w) => SMUsage(r,b,w) }
+define sm_ne_budget(p : NEPolicy) = match p { NEPolicy(r,b,w) => SMBudget(r,b,w) }
+define sm_ne_account(a : NEAccount) = match a { NEAccount(l,o,g) => SMAccount(sm_ne_usage(l),sm_ne_usage(o),sm_ne_usage(g)) }
+define sm_ne_ceilings(p : NECeilings) = match p { NECeilings(l,o,g) => SMCeilings(sm_ne_budget(l),sm_ne_budget(o),sm_ne_budget(g)) }
+// Observable outcome projection: SM adds session/member/route binding to
+// operation custody; it does not change commit versus cancel arbitration.
+data SMOpView = SMOpView(phase : SMOpPhase,cancel_requested : Bool,value : BitVec64)
+define sm_ne_op_view(o : NEOp) = match o { NEOp(k,p,c,v) => match p {
+    NEPending => SMOpView(SMPending,c,v) | NECommitted => SMOpView(SMCommitted,c,v) |
+    NEDone => SMOpView(SMDone,c,v) | NECancelled => SMOpView(SMCancelled,c,v) |
+    NEFailed => SMOpView(SMFailed,c,v) }}
+define sm_op_view(o : SMOperation) = match o { SMOperation(k,p,c,v) => SMOpView(p,c,v) }

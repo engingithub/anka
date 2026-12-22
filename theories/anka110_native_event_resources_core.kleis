@@ -1,0 +1,44 @@
+import "anka110_native_event_core.kleis"
+// Operator-selected bounds for live records, charged bytes, and cumulative
+// work. Model no hidden capacity, no silent retry and no work refund.
+data NEUsage = NEUsage(records : BitVec64,bytes : BitVec64,work : BitVec64)
+data NEPolicy = NEPolicy(records : BitVec64,bytes : BitVec64,work : BitVec64)
+define ne_reserve_ok(u : NEUsage,p : NEPolicy,records : BitVec64,bytes : BitVec64,work : BitVec64) =
+    match u { NEUsage(r,b,w) => match p { NEPolicy(rc,bc,wc) =>
+        ne_room(r,records,rc) ∧ ne_room(b,bytes,bc) ∧ ne_room(w,work,wc) }}
+define ne_charge(u : NEUsage,records : BitVec64,bytes : BitVec64,work : BitVec64) : NEUsage =
+    match u { NEUsage(r,b,w) => NEUsage(bvadd(r,records),bvadd(b,bytes),bvadd(w,work)) }
+// three scopes reserved in one serialized transaction. Work is charged even
+// when a later semantic operation refuses: use ne_attempt for the work step.
+data NEAccount = NEAccount(local : NEUsage,owner : NEUsage,global : NEUsage)
+data NECeilings = NECeilings(local : NEPolicy,owner : NEPolicy,global : NEPolicy)
+define ne_admission(a : NEAccount,p : NECeilings,r : BitVec64,b : BitVec64,w : BitVec64) =
+    match a { NEAccount(l,o,g) => match p { NECeilings(lc,oc,gc) =>
+        ne_reserve_ok(l,lc,r,b,w) ∧ ne_reserve_ok(o,oc,r,b,w) ∧ ne_reserve_ok(g,gc,r,b,w) }}
+define ne_reserve(a : NEAccount,p : NECeilings,r : BitVec64,b : BitVec64,w : BitVec64) : NEAccount =
+    if ne_admission(a,p,r,b,w) then match a { NEAccount(l,o,g) =>
+        NEAccount(ne_charge(l,r,b,w),ne_charge(o,r,b,w),ne_charge(g,r,b,w)) } else a
+define ne_attempt(a : NEAccount,p : NECeilings,w : BitVec64) =
+    ne_reserve(a,p,ne_u(0),ne_u(0),w)
+define ne_refund_ok(u : NEUsage,r : BitVec64,b : BitVec64) =
+    match u { NEUsage(ur,ub,uw) => bvule(r,ur) ∧ bvule(b,ub) }
+define ne_refund(u : NEUsage,r : BitVec64,b : BitVec64) = match u {
+    NEUsage(ur,ub,uw) => NEUsage(bvsub(ur,r),bvsub(ub,b),uw) }
+// 'retired' is authenticated one-use release evidence for actual reclaim,
+// not a logical dequeue bit or guest assertion. Retained bytes stay charged.
+define ne_release(a : NEAccount,r : BitVec64,b : BitVec64,retired : Bool) : NEAccount =
+    match a { NEAccount(l,o,g) =>
+        if retired ∧ ne_refund_ok(l,r,b) ∧ ne_refund_ok(o,r,b) ∧ ne_refund_ok(g,r,b)
+        then NEAccount(ne_refund(l,r,b),ne_refund(o,r,b),ne_refund(g,r,b)) else a }
+
+// A protected retirement ledger owns this token and its consumed marker.
+// The scope identifies the exact local/owner/global accounting binding.
+data NEReleaseToken = NEReleaseToken(id : NEIdentity,scope : NEIdentity,records : BitVec64,bytes : BitVec64,used : Bool)
+data NEReleaseState = NEReleaseState(account : NEAccount,token : NEReleaseToken)
+define ne_release_once(a : NEAccount,t : NEReleaseToken,id : NEIdentity,scope : NEIdentity,
+    authentic : Bool,retired : Bool) : NEReleaseState =
+    match t { NEReleaseToken(tid,ts,r,b,used) => match a { NEAccount(l,o,g) =>
+        if authentic ∧ retired ∧ ¬used ∧ tid=id ∧ ts=scope ∧
+            ne_refund_ok(l,r,b) ∧ ne_refund_ok(o,r,b) ∧ ne_refund_ok(g,r,b)
+        then NEReleaseState(ne_release(a,r,b,ne_yes()),NEReleaseToken(tid,ts,r,b,ne_yes()))
+        else NEReleaseState(a,t) }}

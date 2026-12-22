@@ -1,0 +1,44 @@
+import "anka110_native_event_core.kleis"
+// Exact requester incarnation AND service/operation generation, independent
+// of event sequence. Commit includes a partial irreversible effect and its
+// real outcome; reporting pure cancellation is only allowed before commit.
+data NEOpKey = NEOpKey(requester : NEKey,service : NEPrincipal,operation : NEIdentity)
+data NEOpPhase = NEPending | NECommitted | NEDone | NECancelled | NEFailed
+data NEOp = NEOp(key : NEOpKey,phase : NEOpPhase,cancel_requested : Bool,outcome : BitVec64)
+data NEOpResult = NEInFlight | NEHasResult(value : BitVec64) | NEWasCancelled | NEFailure(value : BitVec64)
+define ne_op_result(o : NEOp) : NEOpResult = match o { NEOp(k,p,c,v) => match p {
+    NEPending => NEInFlight | NECommitted => NEInFlight | NEDone => NEHasResult(v) |
+    NECancelled => NEWasCancelled | NEFailed => NEFailure(v) }}
+define ne_op_request(o : NEOp,key : NEOpKey,authorized : Bool,live : Bool) : NEOp = match o { NEOp(k,p,c,v) =>
+    if k=key ∧ authorized ∧ live ∧ p=NEPending then NEOp(k,p,ne_yes(),v) else o }
+// Only the owning service can acknowledge quiescence before any effect.
+define ne_op_cancel_ack(o : NEOp,key : NEOpKey,service_exact : Bool,quiescent : Bool,no_effect : Bool) : NEOp =
+    match o { NEOp(k,p,c,v) =>
+        if k=key ∧ service_exact ∧ c ∧ p=NEPending ∧ quiescent ∧ no_effect
+        then NEOp(k,NECancelled,c,ne_u(0)) else o }
+// Request is NOT acknowledgment. A commit may win if cancellation has not
+// linearized. Once committed the authoritative outcome cannot be rewritten.
+define ne_op_commit(o : NEOp,key : NEOpKey,service_exact : Bool,value : BitVec64) : NEOp =
+    match o { NEOp(k,p,c,v) => if k=key ∧ service_exact ∧ p=NEPending
+        then NEOp(k,NECommitted,c,value) else o }
+define ne_op_publish(o : NEOp,key : NEOpKey,service_exact : Bool,receipt_exact : Bool) : NEOp =
+    match o { NEOp(k,p,c,v) => if k=key ∧ service_exact ∧ receipt_exact ∧ p=NECommitted
+        then NEOp(k,NEDone,c,v) else o }
+define ne_op_fail(o : NEOp,key : NEOpKey,service_exact : Bool,no_effect : Bool,quiescent : Bool,value : BitVec64) : NEOp =
+    match o { NEOp(k,p,c,v) => if k=key ∧ service_exact ∧ no_effect ∧ quiescent ∧ p=NEPending
+        then NEOp(k,NEFailed,c,value) else o }
+define ne_op_reclaim(o : NEOp,key : NEOpKey,authorized : Bool,quiescent : Bool,retired_receipt : Bool) =
+    match o { NEOp(k,p,c,v) => k=key ∧ authorized ∧ quiescent ∧ retired_receipt ∧
+        (p=NEDone ∨ p=NECancelled ∨ p=NEFailed) }
+// Operation-scoped cancellation is independently delegated. It conveys no
+// right to force-end the requester or service, or to cancel a different job.
+data NECancelGrant = NECancelGrant(id : NEIdentity,holder : NEPrincipal,operation : NEOpKey)
+define ne_cancel_auth(g : NECancelGrant,presented : NEIdentity,caller : NEPrincipal,key : NEOpKey,
+    authentic : Bool,caller_live : Bool,operation_live : Bool) =
+    match g { NECancelGrant(id,h,k) => authentic ∧ caller_live ∧ operation_live ∧
+        id=presented ∧ h=caller ∧ k=key }
+define ne_cancel_with_grant(o : NEOp,g : NECancelGrant,presented : NEIdentity,caller : NEPrincipal,key : NEOpKey,
+    authentic : Bool,caller_live : Bool,operation_live : Bool) =
+    ne_op_request(o,key,ne_cancel_auth(g,presented,caller,key,authentic,caller_live,operation_live),operation_live)
+define ne_service_owns(key : NEOpKey,service : NEPrincipal,authentic_current : Bool) =
+    match key { NEOpKey(p,s,o) => s=service ∧ authentic_current }

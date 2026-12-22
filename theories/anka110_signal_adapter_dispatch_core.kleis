@@ -1,0 +1,33 @@
+import "anka110_signal_adapter_surface_core.kleis"
+// Dispatch is a normal guest call in an ordinary, serialized service point.
+// No protected asynchronous upcall, new event frame or supervisor privilege.
+data SADecision = SARejected | SADeferred | SADiscard | SAOrderlyExit | SACall(entry : NEEntry)
+define sa_dispatch(s : SALabel,c : SAConfig,ctx : NEContext,mask : BitVec64,proc : NEProc,
+    receipt : Bool,pending : Bool,safe : Bool,critical_clear : Bool,active : Bool,
+    typed : Bool,entry_live : Bool,charged : Bool) =
+    match ctx { NEContext(k,co,d,i) =>
+        if ¬sa_supported(s) ∨ ¬sa_set_ok(mask) ∨ ¬receipt ∨ ¬pending ∨ ¬ne_proc_valid(proc) ∨
+            ¬ne_proc_running(proc) ∨ ne_proc_key(proc)≠k then SARejected else
+        if ¬ne_schedulable(proc) ∨ ¬safe ∨ ¬critical_clear ∨ active ∨ sa_masked(mask,s) ∨ ¬charged then SADeferred else
+        if ¬sa_config_ok(c,ctx,typed,entry_live) then SARejected else
+            match c { SAConfig(a,m,f) => match a {
+                SAIgnore => SADiscard | SADefault => if s=SAResize then SADiscard else SAOrderlyExit |
+                SAHandler(e) => SACall(e) }} }
+data SAFrame = SAFrame(context : NEContext,token : NEIdentity,old_mask : BitVec64)
+data SADispatchFrame = SANoFrame(mask : BitVec64) | SAActive(frame : SAFrame,mask : BitVec64)
+define sa_begin(s : SALabel,c : SAConfig,context : NEContext,token : NEIdentity,mask : BitVec64,
+    decision : SADecision,fresh : Bool,reserved : Bool) =
+    match decision { SACall(e) => match c { SAConfig(a,m,f) =>
+        if fresh ∧ reserved ∧ sa_supported(s) ∧ sa_set_ok(mask) ∧ sa_set_ok(m) ∧ a=SAHandler(e) ∧ f=ne_u(0)
+        then SAActive(SAFrame(context,token,mask),bvor(bvor(mask,m),sa_bit(s))) else SANoFrame(mask) } |
+        SARejected => SANoFrame(mask) | SADeferred => SANoFrame(mask) |
+        SADiscard => SANoFrame(mask) | SAOrderlyExit => SANoFrame(mask) }
+define sa_finish(state : SADispatchFrame,ctx : NEContext,token : NEIdentity,live : Bool,ordinary_return : Bool,exact : Bool) =
+    match state { SANoFrame(m) => state | SAActive(f,m) => match f { SAFrame(c,t,old) =>
+        if live ∧ ordinary_return ∧ exact ∧ c=ctx ∧ t=token then SANoFrame(old) else state }}
+// Compose eligibility and frame reservation at one serialized ordinary cut.
+// A decision is internal, not an externally supplied capability.
+define sa_begin_checked(s : SALabel,c : SAConfig,ctx : NEContext,token : NEIdentity,mask : BitVec64,proc : NEProc,
+    receipt : Bool,pending : Bool,safe : Bool,critical_clear : Bool,active : Bool,typed : Bool,entry_live : Bool,
+    charged : Bool,fresh : Bool,reserved : Bool) =
+    sa_begin(s,c,ctx,token,mask,sa_dispatch(s,c,ctx,mask,proc,receipt,pending,safe,critical_clear,active,typed,entry_live,charged),fresh,reserved)

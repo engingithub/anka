@@ -1,5 +1,20 @@
 # Anka Project and Anka64 Architectural Principles
 
+**Integrated TC146/NE147/SA148/SM149 acceptance (2026-12-22):** [developer laptop evidence](docs/SIGNAL_TERMINAL_ACCEPTANCE.md) confirms nine terminal tests, the protected C terminal callback (exit 42), all 15 SM149 and 14 NE147 focused tests, both storage preflights, exact compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both guest paths exit 42), and the uniform ordinary Rust regression: **2,583 passed, zero failed, 50 ignored (3,039.10s)**. The trusted reference terminal remains distinct from physical terminal/curses and guest-built nano. Next: rerun the pinned dependency audit.
+
+**SM149 selected runtime acceptance (2026-12-22):** [protected session authority](docs/SESSION_AUTHORITY_RUNTIME.md) is implemented as an opt-in trusted, protocol-independent reference registry with sealed NE147 backing. [Developer laptop evidence](docs/SESSION_AUTHORITY_ACCEPTANCE.md) confirms 373 positive / 373 hostile formal witnesses, all 15 SM149 and 14 NE147 focused runtime tests, both compiler storage preflights and the exact SA148 complete-byte fixed point with both guest paths returning 42 (669.10s). That earlier selection did not include the full ordinary Rust regression; the subsequent integrated acceptance above now covers it. No guest ABI, POSIX/kernel policy, compiler source or existing Kleis contract change.
+
+
+**SM149 session authority (formal checkpoint, 2026-12-22):** [common contract](docs/SESSION_AUTHORITY.md) before SA148 trusted terminal integration; independent session/member/attachment/operation authority, configurable resource and control reservations, and NE147 refinement. Formal checks passed in the work environment and subsequently on the developer laptop (373 positive / 373 hostile). NE147 and SA148 formal regressions passed. This formal-only checkpoint introduced no runtime or protocol changes. Nano remains the immediate implementation target.
+
+**SA148 ordinary local adapter accepted (2026-12-22):** [developer laptop evidence](docs/SIGNAL_ADAPTER_ACCEPTANCE.md), [contract](docs/SIGNAL_ADAPTER.md) and [implementation](docs/SIGNAL_ADAPTER_RUNTIME.md). Formal checks passed (213 positive / 213 hostile); ten native C diagnostics, selected storage preflight and complete-byte fixed point (AOM 770,520 / image 500,208 bytes), both guest paths exit 42 on fresh launches. Full regression was not part of this earlier selection; trusted reference-terminal admission/provenance and cancellation have since passed, while the pinned nano port remains open; no POSIX semantics or new permissions in the kernel.
+
+**TC146 checked integer implementation checkpoint, 2026-12-22:** [implementation and evidence](docs/CHECKED_INTEGER_RUNTIME.md) cover C23 checked add/subtract/multiply through both AnkaCC paths. The developer confirmed all 342 positive and 342 hostile Kleis witnesses. Native compiler diagnostics and a fresh pinned audit pass their scoped checks; the audit advances regex to `stdcountof.h` (`lib/regex_internal.h:31`). The [developer laptop guest acceptance](docs/CHECKED_INTEGER_ACCEPTANCE.md) confirms the exact complete-byte fixed point and both protected guest paths (594.84s); the full ordinary Rust regression is not shown. This does not establish complete upstream library acceptance.
+
+**NE147 native event/process control (formal checkpoint):** [native contracts](docs/NATIVE_EVENTS.md) separate capability-scoped event channels, atomic waits, optional bounded upcalls, lifecycle control, operation cancellation and terminal sessions from POSIX behavior. All 251 positive and 251 hostile witnesses pass. The formal-only packet introduced no kernel or header implementation; see the subsequent wait-first runtime checkpoint.
+
+**NE147 native runtime checkpoint, 2026-12-22:** [wait-first implementation](docs/NATIVE_EVENTS_RUNTIME.md) adds the native registry, configurable resource accounting, exact syscall wait/return, process control, operation ledger and terminal session APIs. The developer confirmed the formal gate on the laptop. Laptop Rust build and all 14 focused runtime tests passed (twice); ordinary regression reported 2,557 passed, 1 failed, 48 ignored. The sole failure was a TC145 compiler-storage preflight using the smaller default profile. The [corrected-profile exact rerun](docs/NATIVE_EVENTS_REGRESSION_FIX.md) passed 1/1 on the developer laptop; the subsequent integrated regression passed under the selected profile. Optional asynchronous upcalls and physical frontend integration remain separate. Restricted compiler/application envelopes are not widened.
+
 **TC145 functional acceptance complete, 2026-12-22:** [protected stdio
 and checked formatting](docs/STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
 unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
@@ -7,8 +22,8 @@ launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
 47 ignored in 2,839.62s**. The [acceptance record](docs/STDIO_FORMATTING_ACCEPTANCE.md)
 distinguishes the supplied guest log from the reported full-suite summary.
 The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
-resource policies. Nano remains the priority: the pinned audit reaches
-`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+resource policies. The historical TC145 audit reached
+`stdckdint.h` in regex and `signal.h` in nano. Generated configuration, complete
 dependency builds and interactive nano acceptance remain open.
 
 **TC144 functional acceptance complete, 2026-12-21:** protected function pointers,
@@ -375,8 +390,11 @@ It must survive:
 
 ## 3. Current Vertical Stack
 
-The current toolchain is the second-generation AnkaCC2 C-subset compiler,
-guest ankapp preprocessor and guest ankald linker. These execute on the Anka64
+AnkaCC is a self-hosting C23 compiler under development for Anka64, with
+documented protection-related restrictions. The current toolchain uses the
+second-generation AnkaCC2 compiler, guest ankapp preprocessor and guest ankald
+linker. ISO/IEC 9899:2024 is the reference target; neither complete freestanding
+nor hosted conformance is claimed. See the [C23 policy](docs/C_COMPILER_CONVERGENCE.md). These execute on the Anka64
 reference machine; the development host stores sources and orchestrates the
 acceptance runs.
 

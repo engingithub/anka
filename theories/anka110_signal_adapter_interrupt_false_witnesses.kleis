@@ -1,0 +1,194 @@
+// SA148 user-space adapter: interrupt; generated, not kernel semantics.
+import "anka110_signal_adapter_interrupt_core.kleis"
+
+example "FALSE-SA148 interrupt 001: typed opted in unmasked attention plan" {
+    assert(¬(sa_arm_interrupt(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),ne_yes(),ne_yes(),ne_yes())))
+}
+
+example "FALSE-SA148 interrupt 002: ignored not armed" {
+    assert(¬(¬(sa_arm_interrupt(SAConfig(SAIgnore,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 003: default not armed" {
+    assert(¬(¬(sa_arm_interrupt(SAConfig(SADefault,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 004: masked not armed" {
+    assert(¬(¬(sa_arm_interrupt(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(1),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 005: no opt in not armed" {
+    assert(¬(¬(sa_arm_interrupt(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),ne_no(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 006: bad entry not armed" {
+    assert(¬(¬(sa_arm_interrupt(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),ne_yes(),ne_no(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 007: stale entry not armed" {
+    assert(¬(¬(sa_arm_interrupt(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),ne_yes(),ne_yes(),ne_no()))))
+}
+
+example "FALSE-SA148 interrupt 008: new exact pending operation window admitted" {
+    assert(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_yes(),ne_yes())))
+}
+
+example "FALSE-SA148 interrupt 009: disabled no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_no()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 010: wrong requester no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(5)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 011: different operation no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(81),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 012: already cancelling no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_yes(),ne_u(0)),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 013: committed no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NECommitted,ne_yes(),ne_u(12)),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 014: unarmed no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_no(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 015: reused binding no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_no(),ne_yes()))))
+}
+
+example "FALSE-SA148 interrupt 016: no budget no window" {
+    assert(¬(¬(sa_window_admit(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_yes(),ne_no()))))
+}
+
+example "FALSE-SA148 interrupt 017: bridge requests exact cancellation, not result" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_yes(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 018: disabled window no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_no()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 019: old registration no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(2)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 020: wrong operation no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(81),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 021: unarmed no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 022: forged input no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 023: stale grant no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 024: wrong caller no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEGuest(NEKey(ne_u(7),ne_g(4))),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 025: wrong cap id no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(92),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 026: dead caller no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 027: dead operation no cancellation" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_no(),ne_u(0))))
+}
+
+example "FALSE-SA148 interrupt 028: commit wins despite attention" {
+    assert(¬(sa_cancel(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NECommitted,ne_yes(),ne_u(12)),NECancelGrant(NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3)))),NEIdentity(ne_u(91),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NECommitted,ne_yes(),ne_u(12))))
+}
+
+example "FALSE-SA148 interrupt 029: request is not EINTR" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_yes(),ne_u(0)),ne_yes(),ne_yes())=SAIOPending))
+}
+
+example "FALSE-SA148 interrupt 030: unpublished commit is not EINTR" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NECommitted,ne_yes(),ne_u(12)),ne_yes(),ne_yes())=SAIOPending))
+}
+
+example "FALSE-SA148 interrupt 031: actual committed partial result preserved" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEDone,ne_yes(),ne_u(12)),ne_yes(),ne_yes())=SAIOValue(ne_u(12))))
+}
+
+example "FALSE-SA148 interrupt 032: settled cancellation with exact cause is EINTR" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NECancelled,ne_yes(),ne_u(0)),ne_yes(),ne_yes())=SAInterrupted))
+}
+
+example "FALSE-SA148 interrupt 033: unrelated cancellation not EINTR" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NECancelled,ne_yes(),ne_u(0)),ne_yes(),ne_no())=SANativeCancelled))
+}
+
+example "FALSE-SA148 interrupt 034: native failure kept" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEFailed,ne_yes(),ne_u(9)),ne_yes(),ne_yes())=SAIOFailure(ne_u(9))))
+}
+
+example "FALSE-SA148 interrupt 035: stale binding" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(2)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_yes(),ne_u(0)),ne_yes(),ne_yes())=SAIORejected))
+}
+
+example "FALSE-SA148 interrupt 036: wrong op" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(81),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_yes(),ne_u(0)),ne_yes(),ne_yes())=SAIORejected))
+}
+
+example "FALSE-SA148 interrupt 037: wrong result" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(81),ne_u(3))),NEPending,ne_no(),ne_u(0)),ne_yes(),ne_yes())=SAIORejected))
+}
+
+example "FALSE-SA148 interrupt 038: untrusted settlement" {
+    assert(¬(sa_io_result(SAWindow(NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),ne_yes()),NEIdentity(ne_u(90),ne_u(3)),NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEOp(NEOpKey(NEKey(ne_u(7),ne_g(4)),NEService(ne_u(30),ne_u(1)),NEIdentity(ne_u(80),ne_u(3))),NEPending,ne_yes(),ne_u(0)),ne_no(),ne_yes())=SAIORejected))
+}
+
+example "FALSE-SA148 interrupt 039: ready service cut never blocks" {
+    assert(¬(sa_wait_plan(ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_u(3),ne_u(5),ne_yes())=SAWaitReady))
+}
+
+example "FALSE-SA148 interrupt 040: complete atomic wake route" {
+    assert(¬(sa_wait_plan(ne_no(),ne_yes(),ne_yes(),ne_no(),ne_u(3),ne_u(5),ne_yes())=SAWaitOnRoute))
+}
+
+example "FALSE-SA148 interrupt 041: one endpoint without other source wake is insufficient" {
+    assert(¬(sa_wait_plan(ne_no(),ne_no(),ne_yes(),ne_no(),ne_u(3),ne_u(5),ne_yes())=SAWaitRefused))
+}
+
+example "FALSE-SA148 interrupt 042: lost wake cut refused" {
+    assert(¬(sa_wait_plan(ne_no(),ne_yes(),ne_no(),ne_no(),ne_u(3),ne_u(5),ne_yes())=SAWaitRefused))
+}
+
+example "FALSE-SA148 interrupt 043: enforced bounded poll fallback" {
+    assert(¬(sa_wait_plan(ne_no(),ne_no(),ne_yes(),ne_yes(),ne_u(3),ne_u(5),ne_yes())=SAWaitBoundedPoll))
+}
+
+example "FALSE-SA148 interrupt 044: no invented deadline" {
+    assert(¬(sa_wait_plan(ne_no(),ne_no(),ne_yes(),ne_no(),ne_u(3),ne_u(5),ne_yes())=SAWaitRefused))
+}
+
+example "FALSE-SA148 interrupt 045: zero interval refused" {
+    assert(¬(sa_wait_plan(ne_no(),ne_no(),ne_yes(),ne_yes(),ne_u(0),ne_u(5),ne_yes())=SAWaitRefused))
+}
+
+example "FALSE-SA148 interrupt 046: selected interval ceiling" {
+    assert(¬(sa_wait_plan(ne_no(),ne_no(),ne_yes(),ne_yes(),ne_u(6),ne_u(5),ne_yes())=SAWaitRefused))
+}
+
+example "FALSE-SA148 interrupt 047: explicit alternate policy" {
+    assert(¬(sa_wait_plan(ne_no(),ne_no(),ne_yes(),ne_yes(),ne_u(6),ne_u(9),ne_yes())=SAWaitBoundedPoll))
+}
+
+example "FALSE-SA148 interrupt 048: work denial before wait" {
+    assert(¬(sa_wait_plan(ne_no(),ne_yes(),ne_yes(),ne_no(),ne_u(3),ne_u(5),ne_no())=SAWaitRefused))
+}

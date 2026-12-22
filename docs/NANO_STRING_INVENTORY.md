@@ -1,7 +1,7 @@
 # Nano 9.3 string dependency inventory
 
 TC134 first task, 2026-12-09 (America/Chicago). This inventory was generated from
-Engin's supplied `nano-9.3.tar.xz`, not an editor rewritten for Anka's current subset.
+Engin's supplied `nano-9.3.tar.xz`, not an editor rewritten for AnkaCC's then-supported language features.
 Archive SHA-256:
 `a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d`.
 

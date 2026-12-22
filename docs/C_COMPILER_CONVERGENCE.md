@@ -1,4 +1,19 @@
-# Guest C compatibility and protected-library roadmap
+# AnkaCC C23 convergence and protected-library roadmap
+
+**Integrated TC146/NE147/SA148/SM149 acceptance (2026-12-22):** [developer laptop evidence](SIGNAL_TERMINAL_ACCEPTANCE.md) confirms nine terminal tests, the protected C terminal callback (exit 42), all 15 SM149 and 14 NE147 focused tests, both storage preflights, exact compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both guest paths exit 42), and the uniform ordinary Rust regression: **2,583 passed, zero failed, 50 ignored (3,039.10s)**. The trusted reference terminal remains distinct from physical terminal/curses and guest-built nano. Next: rerun the pinned dependency audit.
+
+**SM149 selected runtime acceptance (2026-12-22):** [protected session authority](SESSION_AUTHORITY_RUNTIME.md) is implemented as an opt-in trusted, protocol-independent reference registry with sealed NE147 backing. [Developer laptop evidence](SESSION_AUTHORITY_ACCEPTANCE.md) confirms 373 positive / 373 hostile formal witnesses, all 15 SM149 and 14 NE147 focused runtime tests, both compiler storage preflights and the exact SA148 complete-byte fixed point with both guest paths returning 42 (669.10s). That earlier selection did not include the full ordinary Rust regression; the subsequent integrated acceptance above now covers it. No guest ABI, POSIX/kernel policy, compiler source or existing Kleis contract change.
+
+
+**SM149 session authority (formal checkpoint, 2026-12-22):** [common contract](SESSION_AUTHORITY.md) before SA148 trusted terminal integration; independent session/member/attachment/operation authority, configurable resource and control reservations, and NE147 refinement. Formal checks passed in the work environment and subsequently on the developer laptop (373 positive / 373 hostile). NE147 and SA148 formal regressions passed. This formal-only checkpoint introduced no runtime or protocol changes. Nano remains the immediate implementation target.
+
+**SA148 ordinary local adapter accepted (2026-12-22):** [developer laptop evidence](SIGNAL_ADAPTER_ACCEPTANCE.md), [contract](SIGNAL_ADAPTER.md) and [implementation](SIGNAL_ADAPTER_RUNTIME.md). Formal checks passed (213 positive / 213 hostile); ten native C diagnostics, selected storage preflight and complete-byte fixed point (AOM 770,520 / image 500,208 bytes), both guest paths exit 42 on fresh launches. Full regression was not part of this earlier selection; trusted reference-terminal admission/provenance and cancellation have since passed, while the pinned nano port remains open; no POSIX semantics or new permissions in the kernel.
+
+**TC146 checked integer implementation checkpoint, 2026-12-22:** [implementation and evidence](CHECKED_INTEGER_RUNTIME.md) cover C23 checked add/subtract/multiply through both AnkaCC paths. The developer confirmed all 342 positive and 342 hostile Kleis witnesses. Native compiler diagnostics and a fresh pinned audit pass their scoped checks; the audit advances regex to `stdcountof.h` (`lib/regex_internal.h:31`). The [developer laptop guest acceptance](CHECKED_INTEGER_ACCEPTANCE.md) confirms the exact complete-byte fixed point and both protected guest paths (594.84s); the full ordinary Rust regression is not shown. This does not establish complete upstream library acceptance.
+
+**NE147 native event/process control (formal checkpoint):** [native contracts](NATIVE_EVENTS.md) separate capability-scoped event channels, atomic waits, optional bounded upcalls, lifecycle control, operation cancellation and terminal sessions from POSIX behavior. All 251 positive and 251 hostile witnesses pass. The formal-only packet introduced no kernel or header implementation; see the subsequent wait-first runtime checkpoint.
+
+**NE147 runtime evidence:** laptop build and 14 focused tests passed twice; ordinary regression reported 2,557 passed, 1 failed (TC145 storage selection), 48 ignored; the exact corrected-profile test passed 1/1 on the developer laptop. See [runner correction](NATIVE_EVENTS_REGRESSION_FIX.md). No compiler or POSIX ABI changes.
 
 **TC145 functional acceptance complete, 2026-12-22:** [protected stdio
 and checked formatting](STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
@@ -7,8 +22,8 @@ launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
 47 ignored in 2,839.62s**. The [acceptance record](STDIO_FORMATTING_ACCEPTANCE.md)
 distinguishes the supplied guest log from the reported full-suite summary.
 The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
-resource policies. Nano remains the priority: the pinned audit reaches
-`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+resource policies. The historical TC145 audit reached
+`stdckdint.h` in regex and `signal.h` in nano. Generated configuration, complete
 dependency builds and interactive nano acceptance remain open.
 
 **Historical TC144 dependency audit, 2026-12-21:**
@@ -179,6 +194,11 @@ choosing CPU-facing mechanisms.
 
 ## Direction and precedence
 
+**AnkaCC is a self-hosting C23 compiler under development for Anka64, with
+documented protection-related restrictions.** This names the language target,
+not a completed conformance certification. Earlier feature checkpoints are
+implementation evidence, not a distinct language specification.
+
 The goal is to converge toward ISO C language and library behavior while keeping
 Anka64's protected-data restrictions intact. **Protection takes precedence over
 compatibility.** We will not weaken pointer authenticity, bounds, lifetime,
@@ -203,7 +223,7 @@ for comparison and incremental milestones, not as an unannounced final target.
 A C17 staging profile remains a possible decision, not an already selected mode.
 Track later WG14 revisions separately; draft proposals do not silently change the
 target. Freestanding is the first environment to assess. It reduces environment
-and library obligations; it does not excuse an arbitrary core-language subset.
+and library obligations; it does not excuse missing mandatory core-language requirements.
 Hosted-library coverage is a later track. Anka's “hosted boot” is not evidence of
 an ISO C hosted implementation.
 
@@ -258,18 +278,18 @@ traceable requirements during the first milestone.
 | CCG-01 | Translation, tokens and diagnostics | Partial: comments and explicit source bundles work. Phase 7 retains its length-based UTF-8 profile; TC134 ordinary C literals, escapes and diagnostics passed focused guest acceptance in protected Stage-3 and ABI-2. Full translation phases and broader character/type profiles remain incomplete. | Inventory phases and lexical forms; preserve source locations; distinguish constraint violations from resource refusal. |
 | CCG-02 | Preprocessing | PP136 implements object/function/variadic macros, conditional inclusion, continuations, stringizing, token pasting and both include delimiters with exact authorized bindings. Dedicated conformance and integration guests passed. | Complete truthful target headers/configuration and required predefined macros. General delegated-directory search is separate from the implemented exact bundle bindings. Preserve bounded expansion and dependency identity. |
 | CCG-03 | Integer data model | TC137 implements documented widths/ranks, signedness, promotions, usual arithmetic conversions, narrowing, checked signed arithmetic and shifts, and unsigned wrapping/division. Formal, native and dedicated guest acceptance passed. | Supply target library typedefs such as `size_t` and `ptrdiff_t` against that model; complete remaining source-derived forms without importing host ABI assumptions. |
-| CCG-04 | Expressions and evaluation | Short-circuit logic, typed subscripts, scalar comparisons and division/remainder are accepted. TC137 adds integer casts, `!`, `~`, mixed signedness and checked arithmetic. TC138 implements and has guest acceptance for `?:`, compound assignments and increments. Protected pointer difference/ordering remain unsupported. | Use the refreshed TC139 audit to address remaining sequencing and same-object pointer operations. Do not infer all operators from accepted slices. |
-| CCG-05 | Declarations and type system | TC137 adds inline tagged structure/enum typedefs, qualifiers, lexical declaration scopes, multiple local declarators and checked enum/array-bound expressions to existing structures/module evidence. | TC139 nested/parenthesized array declarators, array typedefs and anonymous public-record compatibility are accepted through both guest paths. Unions, bit-fields and broader alignment forms remain gaps. |
+| CCG-04 | Expressions and evaluation | Short-circuit logic, typed subscripts, scalar comparisons and division/remainder are accepted. TC137 adds integer casts, `!`, `~`, mixed signedness and checked arithmetic. TC138 implements and has guest acceptance for `?:`, compound assignments and increments. Protected pointer difference/ordering remain unsupported. | Use the current pinned source audit to address remaining sequencing and same-object pointer operations. Do not infer all operators from accepted slices. |
+| CCG-05 | Declarations and type system | TC137 adds inline tagged structure/enum typedefs, qualifiers, lexical declaration scopes, multiple local declarators and checked enum/array-bound expressions to existing structures/module evidence. | TC139 nested/parenthesized array declarators, array typedefs and anonymous public-record compatibility are accepted through both guest paths. TC142 adds accepted protected union forms; bit-fields and broader alignment forms remain gaps. |
 | CCG-06 | Arrays and initialization | Partial: TC135 supports fixed local arrays of scalars, structures or pointers; TC137 adds fixed-array parameter adjustment. Supported initialization includes nested braces, `.member` and literal `[index]` designators, omitted zero/null leaves, character-array literals and array/structure `sizeof`. TC139 implements multidimensional and pointer-to-array forms and supported outer-bound inference, with both guest paths accepted. Variable-length arrays, brace elision and arbitrary constant-expression designators remain gaps. | Audit actual nano forms against this accepted scope; complete required decay, parameter and initialization behavior without reimplementing existing support. Keep edition-specific mandatory/conditional requirements visible. |
 | CCG-07 | Objects, aliasing and copying | Partial: CF119 models, TC134 plain-byte operations and TC135 metadata-preserving typed aggregate copies/member lifetime are implemented within their accepted scopes. Complete object-representation semantics remain open. | Apply the protection-first decision process below to character access, copies, unions, alignment, effective types, subobjects and pointer representations. |
 | CCG-08 | Storage duration and linkage | TC140 supplies globals/static locals, typed initialization and linkage across both paths. Native diagnostics, exact fixed point and ABI-2 service acceptance pass; all six ordinary-suite failures pass the eight focused checks. Stage-3 also passes in 288.34 seconds; [both guest paths are accepted](STATIC_STORAGE_ACCEPTANCE.md). | Scope/linkage matrix, tentative definitions, static initialization, per-instance mutable storage and required lifetime behavior. Initialization is distinct from durable restore. |
 | CCG-09 | Calls and control flow | TC138 control flow and TC144 protected function pointers, extended fixed arguments and typed variadics are accepted, including both guest compiler paths and the exact fixed point. | [TC144 acceptance](CALLS_ACCEPTANCE.md) closes call transport. TC145 checked formatting has guest/fixed-point and full-regression acceptance; by-value aggregate calls remain separate. |
 | CCG-10 | Floating point | Missing complete C floating types, operations, conversions and ABI. | Plan core language semantics independently of optional numerical extensions and later optimized hardware; document rounding and applicable library behavior. |
-| CCG-11 | Standard headers and library | Missing full selected-environment coverage. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
+| CCG-11 | Standard headers and library | Partial selected-environment coverage: TC142 locale/Unicode, TC145 stdio, TC146 checked integer operations and SA148 ordinary local signal adapter have scoped guest acceptance. Existing `stdlib.h` declares `malloc(int bytes)`, not the ISO `size_t` signature; general `realloc` and further library coverage remain open. Names alone do not establish semantics. | Audit each header/function/type/macro by edition and environment. Keep Anka APIs clearly identified; evaluate protected alternatives where standard behavior conflicts. |
 | CCG-12 | Startup and termination | Partial: TC123 chooses and validates `main`; this is not a complete hosted C runtime. | Define freestanding entry separately; later assess hosted `main` forms, arguments, termination, cleanup and environment obligations. |
 | CCG-13 | Atomics, threads and special environments | Audit/planned: machine primitives are not a C memory model or library. | Determine mandatory/conditional facilities for the pinned edition; specify ordering, TLS, sharing, `volatile`, nonlocal control and any supported signals. Do not make POSIX a prerequisite. |
 | CCG-14 | Translation limits and resources | TC126 storage and TC135 execution/aggregate policies are implemented. TC137 carries four configurable source roles plus output/table/work policy through compiler construction, loading and publication; dedicated guests exceed former 64-KiB and one-MiB source ceilings. | Measure actual nano resources as headers unblock full units. Keep independent representation, live-storage and work limits explicit; configurability alone does not establish standard minimum-limit conformance. |
-| CCG-15 | C23 differences | Audit: the current subset has no complete edition-specific inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
+| CCG-15 | C23 differences | Audit: the implementation has no complete edition-specific conformance inventory. | Track additions, changes and removals relative to earlier C, including new type/declaration facilities and header/library changes. Classify requirements before implementation. |
 
 ### Authorized header resolution
 

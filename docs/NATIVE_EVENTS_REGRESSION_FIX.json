@@ -1,0 +1,109 @@
+{
+  "task": "NE147",
+  "scope": "acceptance-runner configuration correction only",
+  "base_archive": {
+    "filename": "Archive(20261222-152947).zip",
+    "sha256": "072fb6fa608f97f12c66bf6bd26456dc5ca4881b024e044a826a3e06b8fcd708"
+  },
+  "original_runtime_overlay": {
+    "filename": "anka110-native-events-runtime.zip",
+    "sha256": "e66b28dc201c54df854bbadcf2130fc49a0f0a7b881fc0ad096a9548884e2682",
+    "recorded_source_hashes_matched_before_correction": 14
+  },
+  "developer_log": {
+    "filename": "test-output-nka110-native-events-runtime.txt.zip",
+    "zip_sha256": "4da69cdbfc582d97bde3a258565a3d8f12f2050945131adfbddd49835034bc0d",
+    "text_sha256": "15636ee4f1eb546b261bfd152bb76c8c521cd249d03ea2f1d34475d3f6fd4f58",
+    "build_exit_codes": [
+      0,
+      0
+    ],
+    "focused_runs": [
+      {
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "ordinary_regression": {
+      "passed": 2557,
+      "failed": 1,
+      "ignored": 48,
+      "seconds": 2887.0,
+      "exit_code": 101,
+      "failed_test": "anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight"
+    }
+  },
+  "failure": {
+    "resource": "OwnerBytes",
+    "class": "Transient",
+    "owner_limit": 268435456,
+    "owner_used": 127348736,
+    "owner_remaining": 141086720,
+    "requested_bytes": 147232171,
+    "rounded_bytes": 147234816,
+    "shortfall_bytes": 6148096,
+    "class_remaining": 268435456,
+    "global_remaining": 281672480,
+    "global_used": 255198432
+  },
+  "corrected_default": {
+    "selection": "ANKA_COMPILER_STORAGE_CONFIG",
+    "path": "config/compiler-storage-large.conf",
+    "sha256": "df68d9c6ffd7c27ad402c472deab41c739e50c6b1abaeda7b2d8d372c73ddeea",
+    "existing_profile_unchanged": true,
+    "bytes": {
+      "compiler_owner_bytes": 268435456,
+      "custodian_owner_bytes": 536870912,
+      "retained_bytes": 402653184,
+      "transient_bytes": 268435456,
+      "global_bytes": 1073741824
+    },
+    "projected_owner_remaining_at_observed_usage": 409522176,
+    "projected_global_remaining_at_observed_usage": 818543392,
+    "explicit_override_preserved": true
+  },
+  "remote_verification": {
+    "python_mock_tests_passed": 7,
+    "structural_preflight_passed": true,
+    "rust_compiled": false,
+    "rust_tests_run": false,
+    "log": "docs/NATIVE_EVENTS_REGRESSION_FIX.log",
+    "log_sha256": "581e2bf3bb3fa8df80288adf80bace34495c62bcc461dc9f96e4ce3cf6c8ccfb"
+  },
+  "pending": {
+    "exact_rerun_under_corrected_profile": true,
+    "uniform_full_regression_under_corrected_profile": true,
+    "ignored_tests_run": false
+  },
+  "changes_sha256": {
+    "README.md": "4d3465f16903becd78f2afa9e471f5f78c71bc8496b7ab0e74dd628227d830f0",
+    "ARCHITECTURE.md": "3726953e795834367248fabcd3c78b37a446b3a64f1c2df882c767650497db20",
+    "DESIGN_NOTES.md": "97663c25898eb06694bd4da044441f5322f600f5cdeed1b3f4374d42fb95f705",
+    "docs/ACCEPTANCE.md": "dc965314491a17b8105192e8e78d768c31f24f06a76a1bebf5c3391491beec04",
+    "docs/NANO_COMPILER_TARGET.md": "d8277f45f1cc3a3262e8ed2069cf4d162aa66d739b51776033bc68c411d958c3",
+    "docs/C_COMPILER_CONVERGENCE.md": "a2352b1d3d025f7d305c317322871b339d45e771c9bddd31b110a5bcd2e5742b",
+    "docs/NANO_MILESTONE_ROADMAP.md": "0a373182e671abdc47e41c9affb5086f9355550348a6841b0f7e98d9a88aa9ea",
+    "docs/NANO_GAPS.md": "4a707a8a13e4e4275a5c8ee517f0bc5b2341492df0926efd45edb5e5d552b937",
+    "docs/Anka64-next-session-compiler-shell-ssh.md": "947997a60c261adb9cf6ecdc792d77836a55c2ec0813fbbc4d6663785c0eba16",
+    "docs/NATIVE_EVENTS.md": "827039fdfebe0d8ad3ba8d05507726f82e60a7588f1c7d092079056998a5c69b",
+    "docs/NATIVE_EVENTS_RUNTIME.md": "cb42e6be69556fbe1cb367cab4c1b63155587a14054f4cd86946a101b566883f",
+    "scripts/anka_native_events_runtime.py": "b83638c2b8be300da7f8361d93c8bebcb0581b977a9852921567725f5fbf7556",
+    "scripts/test_anka110_native_events_runtime_runner.py": "977d7600946369bad99a2da6be5680358112fa7423b9b328995a5b0ffe10df46",
+    "docs/NATIVE_EVENTS_REGRESSION_FIX.md": "d97061b1eb37d75c4b531bcf8a2b5fd03c38bb1263e53cd23ff3cc2d4d051246",
+    "docs/NATIVE_EVENTS_REGRESSION_FIX.log": "581e2bf3bb3fa8df80288adf80bace34495c62bcc461dc9f96e4ce3cf6c8ccfb"
+  },
+  "unchanged": [
+    "Rust and C source",
+    "compiler and native-event policies",
+    "formal witnesses",
+    "kernel ABI and authority",
+    "dependency locks",
+    "original regression evidence"
+  ]
+}

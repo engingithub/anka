@@ -1,0 +1,91 @@
+surface: 60 positive / 60 hostile
+routing: 42 positive / 42 hostile
+dispatch: 34 positive / 34 hostile
+interrupt: 48 positive / 48 hostile
+boundary: 29 positive / 29 hostile
+test_archive_pin_refused_before_scan (__main__.SignalAdapter.test_archive_pin_refused_before_scan) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.SignalAdapter.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.SignalAdapter.test_generated_positive_hostile_pairs) ... surface: 60 positive / 60 hostile
+routing: 42 positive / 42 hostile
+dispatch: 34 positive / 34 hostile
+interrupt: 48 positive / 48 hostile
+boundary: 29 positive / 29 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.SignalAdapter.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.SignalAdapter.test_no_axioms_or_assumptions) ... ok
+test_selector_exclusive_exact_and_default (__main__.SignalAdapter.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_scope_and_lexical_controls (__main__.SignalAdapter.test_source_inventory_scope_and_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.SignalAdapter.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.441s
+
+OK
+PASS: anka110_signal_adapter_surface.kleis: 60 positive witnesses
+PASS: anka110_signal_adapter_surface_false_witnesses.kleis: 60/60 explicitly disproved
+PASS: anka110_signal_adapter_routing.kleis: 42 positive witnesses
+PASS: anka110_signal_adapter_routing_false_witnesses.kleis: 42/42 explicitly disproved
+PASS: anka110_signal_adapter_dispatch.kleis: 34 positive witnesses
+PASS: anka110_signal_adapter_dispatch_false_witnesses.kleis: 34/34 explicitly disproved
+PASS: anka110_signal_adapter_interrupt.kleis: 48 positive witnesses
+PASS: anka110_signal_adapter_interrupt_false_witnesses.kleis: 48/48 explicitly disproved
+PASS: anka110_signal_adapter_boundary.kleis: 29 positive witnesses
+PASS: anka110_signal_adapter_boundary_false_witnesses.kleis: 29/29 explicitly disproved
+SA148 formal checks passed; user-space implementation, safe-point integration, and pinned nano acceptance are separate.
+=== Additional final Python runner/source inventory tests (no Cargo) ===
+test_archive_pin_refused_before_scan (__main__.SignalAdapter.test_archive_pin_refused_before_scan) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.SignalAdapter.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.SignalAdapter.test_generated_positive_hostile_pairs) ... surface: 60 positive / 60 hostile
+routing: 42 positive / 42 hostile
+dispatch: 34 positive / 34 hostile
+interrupt: 48 positive / 48 hostile
+boundary: 29 positive / 29 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.SignalAdapter.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.SignalAdapter.test_no_axioms_or_assumptions) ... ok
+test_selector_exclusive_exact_and_default (__main__.SignalAdapter.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_scope_and_lexical_controls (__main__.SignalAdapter.test_source_inventory_scope_and_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.SignalAdapter.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.392s
+
+OK
+=== NE147 selector and witness integrity regression (no Cargo) ===
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.NativeEvents.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.NativeEvents.test_generated_positive_hostile_pairs) ... authority: 45 positive / 45 hostile
+resources: 24 positive / 24 hostile
+mailbox: 31 positive / 31 hostile
+control: 32 positive / 32 hostile
+delivery: 59 positive / 59 hostile
+cancellation: 33 positive / 33 hostile
+session: 27 positive / 27 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.NativeEvents.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.NativeEvents.test_no_axioms_or_assumptions) ... ok
+test_selector_exclusive_exact_and_default (__main__.NativeEvents.test_selector_exclusive_exact_and_default) ... ok
+test_timeout_configurable_and_runner_selection (__main__.NativeEvents.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.581s
+
+OK
+=== TC146 selector and witness integrity regression (no Cargo) ===
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.CheckedInteger.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_exhaustive_byte_signedness (__main__.CheckedInteger.test_exhaustive_byte_signedness) ... ok
+test_generated_positive_hostile_pairs (__main__.CheckedInteger.test_generated_positive_hostile_pairs) ... types: 33 positive / 33 hostile
+add: 82 positive / 82 hostile
+subtract: 84 positive / 84 hostile
+multiply: 94 positive / 94 hostile
+effects: 49 positive / 49 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.CheckedInteger.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.CheckedInteger.test_no_axioms_or_assumptions) ... ok
+test_selector_exclusive_exact_and_default (__main__.CheckedInteger.test_selector_exclusive_exact_and_default) ... ok
+test_timeout_configurable_and_runner_selection (__main__.CheckedInteger.test_timeout_configurable_and_runner_selection) ... ok
+test_wide_exact_oracle_boundaries_and_random (__main__.CheckedInteger.test_wide_exact_oracle_boundaries_and_random) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.784s
+
+OK

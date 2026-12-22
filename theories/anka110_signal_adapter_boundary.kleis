@@ -1,0 +1,118 @@
+// SA148 user-space adapter: boundary; generated, not kernel semantics.
+import "anka110_signal_adapter_boundary_core.kleis"
+
+example "SA148 boundary 001: selected SASigaction" {
+    assert(sa_feature(SASigaction))
+}
+
+example "SA148 boundary 002: selected SASigset" {
+    assert(sa_feature(SASigset))
+}
+
+example "SA148 boundary 003: selected SASigprocmask" {
+    assert(sa_feature(SASigprocmask))
+}
+
+example "SA148 boundary 004: selected SAAtomicFlag" {
+    assert(sa_feature(SAAtomicFlag))
+}
+
+example "SA148 boundary 005: refused SAKill" {
+    assert(¬(sa_feature(SAKill)))
+}
+
+example "SA148 boundary 006: refused SARaise" {
+    assert(¬(sa_feature(SARaise)))
+}
+
+example "SA148 boundary 007: refused SAJobControl" {
+    assert(¬(sa_feature(SAJobControl)))
+}
+
+example "SA148 boundary 008: refused SACrashCatch" {
+    assert(¬(sa_feature(SACrashCatch)))
+}
+
+example "SA148 boundary 009: refused SAAsyncUpcall" {
+    assert(¬(sa_feature(SAAsyncUpcall)))
+}
+
+example "SA148 boundary 010: refused SAPipeSignal" {
+    assert(¬(sa_feature(SAPipeSignal)))
+}
+
+example "SA148 boundary 011: refused SARestart" {
+    assert(¬(sa_feature(SARestart)))
+}
+
+example "SA148 boundary 012: exact admitted resource boundary" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(3),ne_u(24),ne_u(8)),NEPolicy(ne_u(4),ne_u(32),ne_u(10))),ne_u(1),ne_u(8),ne_u(3),ne_yes())=NEAccount(NEUsage(ne_u(2),ne_u(16),ne_u(5)),NEUsage(ne_u(3),ne_u(24),ne_u(7)),NEUsage(ne_u(4),ne_u(32),ne_u(9))))
+}
+
+example "SA148 boundary 013: record refusal no partial reservation" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(3),ne_u(24),ne_u(8)),NEPolicy(ne_u(4),ne_u(32),ne_u(10))),ne_u(2),ne_u(8),ne_u(3),ne_yes())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 014: byte refusal no partial reservation" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(3),ne_u(24),ne_u(8)),NEPolicy(ne_u(4),ne_u(32),ne_u(10))),ne_u(1),ne_u(9),ne_u(3),ne_yes())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 015: work refusal no partial reservation" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(3),ne_u(24),ne_u(8)),NEPolicy(ne_u(4),ne_u(32),ne_u(10))),ne_u(1),ne_u(8),ne_u(4),ne_yes())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 016: invalid scope no partial reservation" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(3),ne_u(24),ne_u(8)),NEPolicy(ne_u(4),ne_u(32),ne_u(10))),ne_u(1),ne_u(8),ne_u(3),ne_no())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 017: owner refusal no partial reservation" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(2),ne_u(24),ne_u(8)),NEPolicy(ne_u(4),ne_u(32),ne_u(10))),ne_u(1),ne_u(8),ne_u(3),ne_yes())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 018: global refusal no partial reservation" {
+    assert(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(2),ne_u(16),ne_u(5)),NEPolicy(ne_u(3),ne_u(24),ne_u(8)),NEPolicy(ne_u(3),ne_u(32),ne_u(10))),ne_u(1),ne_u(8),ne_u(3),ne_yes())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 019: larger explicit profile permits larger work" {
+    assert(¬(sa_admit(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),NECeilings(NEPolicy(ne_u(8),ne_u(64),ne_u(30)),NEPolicy(ne_u(8),ne_u(64),ne_u(30)),NEPolicy(ne_u(8),ne_u(64),ne_u(30))),ne_u(2),ne_u(16),ne_u(4),ne_yes())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6)))))
+}
+
+example "SA148 boundary 020: no reclaim from logical consume" {
+    assert(ne_release(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),ne_u(1),ne_u(8),ne_no())=NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))))
+}
+
+example "SA148 boundary 021: actual retirement leaves cumulative work" {
+    assert(ne_release(NEAccount(NEUsage(ne_u(1),ne_u(8),ne_u(2)),NEUsage(ne_u(2),ne_u(16),ne_u(4)),NEUsage(ne_u(3),ne_u(24),ne_u(6))),ne_u(1),ne_u(8),ne_yes())=NEAccount(NEUsage(ne_u(0),ne_u(0),ne_u(2)),NEUsage(ne_u(1),ne_u(8),ne_u(4)),NEUsage(ne_u(2),ne_u(16),ne_u(6))))
+}
+
+example "SA148 boundary 022: native force independent of full mask and active callback" {
+    assert(sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(16)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_u(7),ne_yes(),ne_yes())=NEProc(NEKey(ne_u(7),ne_g(4)),NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),NEForced))
+}
+
+example "SA148 boundary 023: native force independent of queue fullness" {
+    assert(sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(16)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_u(0),ne_no(),ne_no())=NEProc(NEKey(ne_u(7),ne_g(4)),NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),NEForced))
+}
+
+example "SA148 boundary 024: wrong target no force" {
+    assert(sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(5)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(16)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_u(7),ne_yes(),ne_yes())=NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd))
+}
+
+example "SA148 boundary 025: missing force right no force" {
+    assert(sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(8)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),ne_u(7),ne_yes(),ne_yes())=NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd))
+}
+
+example "SA148 boundary 026: forged grant no force" {
+    assert(sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(16)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_no(),ne_yes(),ne_yes(),ne_u(7),ne_yes(),ne_yes())=NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd))
+}
+
+example "SA148 boundary 027: not scheduler cut no force" {
+    assert(sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(16)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_no(),ne_u(7),ne_yes(),ne_yes())=NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd))
+}
+
+example "SA148 boundary 028: protection fault remains terminal native result" {
+    assert(ne_finish(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEProtectionFault,ne_yes(),ne_yes())=NEProc(NEKey(ne_u(7),ne_g(4)),NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),NEProtectionFault))
+}
+
+example "SA148 boundary 029: symbolic force independent of mask, active call and queue" {
+    assert(∀(m : BitVec64). (∀(active : Bool). (∀(full : Bool). (sa_native_force(NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),NEKey(ne_u(7),ne_g(4)),NEControlGrant(NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),NEKey(ne_u(7),ne_g(4)),ne_u(16)),NEIdentity(ne_u(40),ne_u(3)),NEService(ne_u(30),ne_u(1)),ne_yes(),ne_yes(),ne_yes(),m,active,full)=NEProc(NEKey(ne_u(7),ne_g(4)),NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),NEForced)))))
+}

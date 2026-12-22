@@ -1,131 +1,45 @@
-# /lib
+# Anka target libraries
 
-**TC145 functional acceptance complete, 2026-12-22:** [protected stdio
-and checked formatting](../../docs/STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
-unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
-launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
-47 ignored in 2,839.62s**. The [acceptance record](../../docs/STDIO_FORMATTING_ACCEPTANCE.md)
-distinguishes the supplied guest log from the reported full-suite summary.
-The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
-resource policies. Nano remains the priority: the pinned audit reaches
-`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
-dependency builds and interactive nano acceptance remain open.
+AnkaCC targets C23 under development with documented protection-related
+restrictions. Libraries implement selected standard and compatibility
+interfaces against Anka64's native protected facilities, not against host libc.
 
-**TC142 implementation, 2026-12-17:** TC142 supplies `ctype.c`, `locale.c`, `wctype.c`, `multibyte.c` and 16 pinned Unicode 17.0.0 table modules. Link the exact selected providers and the existing `errno.c`. Native compilation/linking, protected guest execution and the subsequent full regression passed (see UNIONS_LOCALE_ACCEPTANCE.md).
-[Scope, evidence and commands](../../docs/UNIONS_LOCALE_RUNTIME.md).
+| Source | Scope |
+| --- | --- |
+| [string.c](string.c) | Protected string and byte operations |
+| [ctype.c](ctype.c), [wctype.c](wctype.c), [locale.c](locale.c), [multibyte.c](multibyte.c), [unicode](unicode) | Character classes, selected locale and multibyte interfaces, generated Unicode tables |
+| [errno.c](errno.c) | Protected error-state access |
+| [dirent.c](dirent.c) | Directory adapter |
+| [terminal.c](terminal.c) | SM149-provisioned terminal receipt polling, safe-point dispatch and selected scalar read |
+| [stdio.c](stdio.c), [format.c](format.c) | Protected streams, checked formatting and file operations |
+| [signal.c](signal.c), [signal_native.c](signal_native.c) | Ordinary user-space signal adapter and native-event bridge |
 
-TH141 `errno.c` supplies the protected `errno.h` accessor using TC140 per-execution
-static storage. Link one provider with all consumers; it is not host errno or a
-general TLS implementation. [Validation status](../../docs/TARGET_HEADERS_RUNTIME.md):
-TH141 and TC142 protected guest acceptance passed.
+The supported locale profiles include C/POSIX and C.UTF-8, with 16 generated
+Unicode 17.0.0 units accepted through the guest paths. This does not establish
+a complete localization or encoding library. See
+[TC142](../../docs/UNIONS_LOCALE_ACCEPTANCE.md).
 
-**TC139 accepted scope, 2026-12-15:** `dirent.c` provides `opendir`, `anka_opendir_at`, `readdir`, `rewinddir`, `closedir`, explicit per-stream error access, and protected path resolution/open. Link the actual module and authorize its headers; this is not a complete POSIX/errno or stdio implementation.
+Protected stdio and checked formatting have both compiler-path, exact
+fixed-point and regression acceptance under
+[TC145](../../docs/STDIO_FORMATTING_ACCEPTANCE.md). C23 checked integer
+operations use [target header/compiler intrinsics](../../docs/CHECKED_INTEGER_RUNTIME.md),
+not a separate C library routine.
 
-[Scope and tests](../../docs/NANO_ADAPTERS_RUNTIME.md): both dedicated guest suites passed on the laptop.
-The corrected P107 also passed in 510.11 s; [acceptance by run](../../docs/NANO_ADAPTERS_ACCEPTANCE.md) preserves the separate results.
+Allocation uses native protected allocation/reclamation; the current
+`stdlib.h` declares `malloc(int bytes)` and `free(void *)`. General
+`realloc` is still a source-derived gap. Full ISO C library conformance,
+including floating-point facilities and further headers, is not established.
 
-TC134 implementation update (2026-12-11): protected C literals and the 28-function
-`string.c` library are supplied with native diagnostics and laptop guest tests.
-[Scope, limits and acceptance commands](../../docs/STRINGS_RUNTIME.md). Rust/guest acceptance passed; both string guest suites also passed the TC135
-integration regression run on 2026-12-12.
-Link the explicitly supplied `userspace/lib/string.c` module and include `string.h` / `strings.h`.
+The [SA148 local adapter](../../docs/SIGNAL_ADAPTER_ACCEPTANCE.md) has
+both guest-path and exact fixed-point acceptance. The native bridge source
+does not by itself establish trusted session-origin delivery or cancellation.
+The kernel event model stays separate from signal numbering, handlers and
+user-space policy. See [native events](../../docs/NATIVE_EVENTS_RUNTIME.md)
+and [common session authority](../../docs/SESSION_AUTHORITY_RUNTIME.md).
 
-## Current integration status (2026-12-05)
+Every library component must be built with explicit authorized source/header
+bindings and appropriate configurable resource policy. Do not substitute host
+headers or link host implementations. See the [C23 roadmap](../../docs/C_COMPILER_CONVERGENCE.md)
+and [third-party dependency recipes](../../third_party/README.md).
 
-The HB117 hosted adapters do not become guest libraries. Guest library expansion remains a follow-up after real boot acceptance, with explicit source/header dependencies and the existing protected execution contracts.
-
-**Real HB117 hosted boot acceptance passed on the laptop (2026-12-05):**
-initial guest exit 42, fresh-process guest exit 42 with a separate consumed attempt,
-and denied boot after revocation. The selected runtime is the observation-repair
-candidate; explicit migration committed at version 4 while preserving enrollment
-and prior attempt history. Its full Rust gate passed 2,202 tests (22 ignored),
-the build and seven CLI checks; all Python suites passed. The issuer, Keycloak
-administration and compilation are not ordinary boot actions.
-
-Boot permission is deliberately revoked after acceptance. Preserve the three
-runtime executables, instance-02 state, earlier failed reports, and
-`target/hosted-runtime-04/acceptance`. SU116/HB117, the operator connection and RM118
-were previously merged; the observation repair and evidence update are also
-merged by developer confirmation (2026-12-06).
-See [accepted evidence](../../docs/ACCEPTANCE.md#hb117-live-accepted) and
-[post-acceptance operation](../../SETUP.md#hosted-boot-accepted).
-Binary distribution/service packaging, stronger provider rollback protection,
-native/FPGA boot and the full backup restore drill remain separate work.
-Earlier slice-specific acceptance and limitations below are historical.
-
-Reserved for guest libraries shared by Anka64 programs. The current tree does
-not install a complete libc, dynamic linker or Unix library hierarchy.
-
-Supported `malloc/free` declarations live in `../include/stdlib.h`. Their
-implementation is the compiler/runtime protected-allocation path, not a second
-`lib/stdlib.h` or a host allocator linked into the guest. Do not copy that header
-here to repair an include-path error: supply its correct explicit bundle name.
-
-Reusable C modules can be compiled separately and guest-linked through the
-protected rebuild service. Their interfaces must satisfy the supported scalar/
-protected-pointer and module type-evidence ABI. Mutable globals and arbitrary
-host ABI assumptions are not introduced by putting a source in this directory.
-
-Hosted boot is accepted and merged. The [compiler evolution plan](../../DESIGN_NOTES.md#compiler-evolution-plan)
-now starts with CF119 formal foundations, then language usability, diagnostics,
-explicit headers/libraries and supported storage interfaces. General byte copying
-of protected values, asynchronous buffer lifetimes, CRUD and thread APIs require
-their own runtime refinements. This delivery adds no library/API or ambient include
-search and requires no rebuild of the selected runtime.
-
-Current setup/boot acceptance is maintained in [the central checkpoint](../../docs/ACCEPTANCE.md#current-checkpoint); historical guest witnesses above do not
-constitute whole-machine boot acceptance.
-
-The current hosted boot integration and remaining acceptance are tracked in
-[the complete boot path](../../SETUP.md#hosted-boot-critical-path);
-this directory does not supply enrollment or boot authority.
-
-## OF128 ordinary files: host backend before guest binding
-
-[The durable-storage review and file contracts](../../docs/ORDINARY_FILES.md) define the proposed
-minimal protected file operations. Existing upload/download probes transfer
-compiler artifacts; they are not a general file API. Ordinary contents are plain
-bytes, while metadata and protected live handles remain separate. OF128 itself supplied no C header; GF130-R1 now adds the minimal protected
-`anka/file.h` interface. OF128-R1 now implements a separate host-side Rust
-backend and lifecycle witness; laptop Rust acceptance and the retained
-fresh-process demonstration passed. OF128 merge to main is confirmed by the developer.
-GF130-R1 enforces protected buffers in the local development runner; its synthetic
-lab verifier still needs a production trust-anchor adapter.
-
-[The ordinary-file roadmap](../../docs/ORDINARY_FILES_ROADMAP.md) prioritizes concurrency
-and lifetime contracts, the protected guest file interface and shared bounded
-reader/writer helpers. Initial clients are `cat`, `wc`, literal-search `grep`,
-`head` and `tail`. File following and thread sharing need separate explicit
-semantics; no tool, guest C binding or thread support is implemented by this note.
-
-[FS129](../../docs/FILE_SNAPSHOTS.md) now specifies independent handles, snapshot
-reads, in-flight buffer custody and deletion/refund ordering; laptop formal checks
-passed. [FS129-R1](../../docs/FILE_SNAPSHOTS_RUNTIME.md) now supplies a configurable
-local multi-handle Rust service with laptop runtime acceptance passed (2,291
-release library tests passed, zero failed, 24 ignored). It uses host Rust borrows.
-[GF130](../../docs/GUEST_FILE_INTERFACE.md) adds opaque-handle, protected-buffer,
-completion and cleanup contracts, with laptop formal acceptance confirmed.
-[GF130-R1](../../docs/GUEST_FILE_RUNTIME.md) now adds minimal protected C bindings
-and actual guest lifecycle/readback programs. Laptop runtime acceptance passed;
-GF130-R1 is merged by developer confirmation.
-FT131 supplied-capability `cat`/`wc` are accepted and merged; DR132 directory
-runtime acceptance passed. Shell workflows remain open.
-The ordinary call ABI is unchanged; dedicated protected file intrinsics carry
-the extra pointer lanes without exposing scalar file descriptors.
-
-
-## FT131-R1 current file tools
-
-GF130-R1 is laptop accepted and merged; older pending labels above are historical.
-FT131 formal acceptance also passed. `cat.c` and `wc.c` now share
-`userspace/include/anka/file_tools.h`: bounded snapshot reading, exact byte output,
-LF/byte counts, bounded decimal rendering and cleanup. The helper uses existing
-file intrinsics and `write_bytes`; it adds no separate runtime library or ABI.
-[Runtime gate and usage](../../docs/FILE_TOOLS_RUNTIME.md); focused laptop guest execution acceptance passed; FT131 is merged by developer confirmation.
-
-## DR132-R1 directory helpers
-
-Directory helpers live in `include/anka/directory.h` and use existing protected
-file intrinsics. No duplicate file-content library or new compiler opcode is
-introduced. Existing cat/wc work through an explicitly supplied nested file scope.
-[Directory runtime](../../docs/DIRECTORIES_RUNTIME.md); laptop runtime acceptance passed.
+Earlier checkpoint descriptions: [previous README](../../docs/history/readme-2026-12-22/userspace__lib.md).

@@ -1,0 +1,44 @@
+import "anka110_native_event_core.kleis"
+// Ordered channel ledger summary. Each retained record has strictly
+// positive charged size; issued sequences are [head,next). The actual
+// immutable authenticated ledger must bind sequence to payload and charge.
+data NEQueue = NEQueue(head : BitVec64,next : BitVec64,bytes : BitVec64)
+define ne_queue_count(q : NEQueue) : BitVec64 = match q { NEQueue(h,n,b) => bvsub(n,h) }
+define ne_queue_valid(q : NEQueue) = match q { NEQueue(h,n,b) =>
+    h≠ne_u(0) ∧ bvule(h,n) ∧ bvule(bvsub(n,h),b) ∧ (h=n → b=ne_u(0)) }
+// Validate the prospective summary as part of admission, not after publication.
+define ne_queue_candidate(q : NEQueue,charge : BitVec64) : NEQueue =
+    match q { NEQueue(h,n,b) => NEQueue(h,bvadd(n,ne_u(1)),bvadd(b,charge)) }
+define ne_queue_post_ok(q : NEQueue,charge : BitVec64,record_limit : BitVec64,byte_limit : BitVec64,
+    authorized : Bool,reserved : Bool) = match q { NEQueue(h,n,b) =>
+    ne_queue_valid(q) ∧ authorized ∧ reserved ∧ charge≠ne_u(0) ∧ ne_nextable(n) ∧
+    ne_room(bvsub(n,h),ne_u(1),record_limit) ∧ ne_room(b,charge,byte_limit) ∧ ne_queue_valid(ne_queue_candidate(q,charge)) }
+define ne_queue_post(q : NEQueue,charge : BitVec64,record_limit : BitVec64,byte_limit : BitVec64,
+    authorized : Bool,reserved : Bool) : NEQueue =
+    if ne_queue_post_ok(q,charge,record_limit,byte_limit,authorized,reserved) then
+        ne_queue_candidate(q,charge) else q
+define ne_queue_take_ok(q : NEQueue,sequence : BitVec64,charge : BitVec64,exact_head_receipt : Bool,authorized : Bool) =
+    match q { NEQueue(h,n,b) => ne_queue_valid(q) ∧ authorized ∧ exact_head_receipt ∧
+        bvult(h,n) ∧ sequence=h ∧ charge≠ne_u(0) ∧ bvule(charge,b) ∧
+        (if bvadd(h,ne_u(1))=n then charge=b else bvule(bvsub(n,bvadd(h,ne_u(1))),bvsub(b,charge))) }
+define ne_queue_take(q : NEQueue,sequence : BitVec64,charge : BitVec64,exact_head_receipt : Bool,authorized : Bool) : NEQueue =
+    if ne_queue_take_ok(q,sequence,charge,exact_head_receipt,authorized) then
+        match q { NEQueue(h,n,b) => NEQueue(bvadd(h,ne_u(1)),n,bvsub(b,charge)) } else q
+// Latest-state channel: one logical pending version with immutable payload
+// identity. Coalescing is only admitted for this explicitly selected kind.
+// Sequence 0 = no version. Old acknowledgement cannot erase a newer version.
+data NELatest = NELatest(sequence : BitVec64,observed : BitVec64,charge : BitVec64,payload : BitVec64)
+define ne_latest_valid(s : NELatest) = match s { NELatest(n,o,b,p) =>
+    bvule(o,n) ∧ (if n=o then b=ne_u(0) ∧ p=ne_u(0) else b≠ne_u(0)) }
+define ne_latest_post_ok(s : NELatest,charge : BitVec64,record_limit : BitVec64,byte_limit : BitVec64,
+    authorized : Bool,replacement_reserved : Bool) = match s { NELatest(n,o,b,p) =>
+    ne_latest_valid(s) ∧ authorized ∧ replacement_reserved ∧ ne_nextable(n) ∧
+    charge≠ne_u(0) ∧ bvule(ne_u(1),record_limit) ∧ bvule(charge,byte_limit) }
+define ne_latest_post(s : NELatest,charge : BitVec64,payload : BitVec64,record_limit : BitVec64,byte_limit : BitVec64,
+    authorized : Bool,replacement_reserved : Bool) : NELatest =
+    if ne_latest_post_ok(s,charge,record_limit,byte_limit,authorized,replacement_reserved) then
+        match s { NELatest(n,o,b,p) => NELatest(bvadd(n,ne_u(1)),o,charge,payload) } else s
+define ne_latest_take(s : NELatest,sequence : BitVec64,exact_receipt : Bool,authorized : Bool) : NELatest =
+    match s { NELatest(n,o,b,p) =>
+        if ne_latest_valid(s) ∧ exact_receipt ∧ authorized ∧ sequence=n ∧ bvult(o,n)
+        then NELatest(n,n,ne_u(0),ne_u(0)) else s }

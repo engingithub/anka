@@ -33,6 +33,7 @@ mod heap_application;
 use heap_application::{HeapService, HeapFreeWait};
 mod heap_work;
 mod application_entry;
+pub mod native_events;
 #[cfg(feature = "qemu-kernel")]
 pub(crate) use application_entry::launcher;
 pub(crate) mod compiler_retry;
@@ -80,6 +81,7 @@ pub const SYS_LOCALE_REF:u64=34;
 pub const SYS_LOCALE_VALUE:u64=35;
 pub const SYS_STDIO_REF:u64=36;
 pub const SYS_STDIO_IO:u64=37;
+pub const SYS_NATIVE_EVENT:u64=38; // NE147 scalar native event/control multiplexer
 pub const SYS_MALLOC: u64 = 21;
 pub const SYS_FREE: u64 = 22;
 pub const SYS_READ_BYTES: u64 = 20; // protected R2/R3 destination, R4 capacity
@@ -112,6 +114,10 @@ pub const MAX_MAILBOX_SIZE: usize = 16;
 
 #[derive(Debug, Clone)]
 pub struct Process {
+    native_paused: bool,
+    native_shutdown: bool,
+    native_wait: Option<native_events::WaitBinding>,
+    native_work: u64,
     socket_was_bound: bool,
     heap_free_wait: Option<HeapFreeWait>,
     pub pid: u64,
@@ -176,6 +182,8 @@ impl Process {
             && self.recv_wait.is_none()
             && self.event_wait.is_none()
             && self.heap_free_wait.is_none()
+            && !self.native_paused
+            && self.native_wait.is_none()
     }
 }
 
@@ -189,6 +197,8 @@ pub enum ProcessResult {
     SupervisorFault,
     /// Process died due to an architectural protection fault.
     ProtectionFault,
+    /// Non-cooperative termination through an exact native control grant.
+    Forced,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -213,11 +223,12 @@ pub struct OwnedResources {
 // ───────────────────────────────────────────────────────────────────
 
 /// Structured two-register WAIT ABI.
-///   R0 = tag:  0 = Exited, 1 = SupervisorFault, 2 = ProtectionFault, MAX = invalid
+///   R0 = tag:  0 = Exited, 1 = SupervisorFault, 2 = ProtectionFault, 3 = Forced, MAX = invalid
 ///   R1 = detail: exit code for Exited, 0 otherwise
 /// Used by SYS_WAIT (lifecycle path) and wake_waiters (lifecycle path).
 fn encode_wait_result(result: &ProcessResult) -> (u64, u64) {
     match result {
+        ProcessResult::Forced => (3, 0),
         ProcessResult::Exited(code) => (0, *code),
         ProcessResult::SupervisorFault => (1, 0),
         ProcessResult::ProtectionFault => (2, 0),
@@ -234,7 +245,7 @@ fn encode_wait_invalid() -> (u64, u64) {
 fn encode_exec_result(result: &ProcessResult) -> u64 {
     match result {
         ProcessResult::Exited(code) => *code,
-        ProcessResult::SupervisorFault | ProcessResult::ProtectionFault => 0xDEAD,
+        ProcessResult::SupervisorFault | ProcessResult::ProtectionFault | ProcessResult::Forced => 0xDEAD,
     }
 }
 
@@ -1081,6 +1092,9 @@ impl DeviceRegistry {
 pub struct Kernel {
     #[cfg(feature = "qemu-kernel")]
     pub(crate) dispatch: Option<super::core::dispatch::Driver>,
+    native_events: Option<native_events::Registry>,
+    native_events_failed: bool,
+    session_authority: Option<native_events::session_authority::Registry>,
     socket_endpoint: Option<typed_socket::Endpoint>,
     guest_files: Option<guest_files::Service>,
     guest_directories: Option<guest_directories::Service>,
@@ -1143,6 +1157,9 @@ pub struct Kernel {
 impl Kernel {
     pub fn new(fabric: Fabric) -> Self {
         Self {
+            native_events: None,
+            native_events_failed: false,
+            session_authority: None,
             socket_endpoint: None,
             guest_files: None,
             guest_directories: None,
@@ -1477,6 +1494,7 @@ impl Kernel {
             let reuse_gen = self.processes[slot].generation;
             core.bind_heap_process(ProcessKey {slot, generation:reuse_gen});
             self.processes[slot] = Process {
+                native_paused:false, native_shutdown:false, native_wait:None, native_work:0,
                 socket_was_bound: false,
                 heap_free_wait: None,
                 pid,
@@ -1503,6 +1521,7 @@ impl Kernel {
         let slot = self.processes.len();
         core.bind_heap_process(ProcessKey {slot, generation:0});
         self.processes.push(Process {
+            native_paused:false, native_shutdown:false, native_wait:None, native_work:0,
             socket_was_bound: false,
             heap_free_wait: None,
             pid,
@@ -1939,6 +1958,11 @@ impl Kernel {
     /// all incarnation metadata, and advances the slot to
     /// Free(g+1) or Retired.
     pub(crate) fn reclaim_process(&mut self, slot: usize) {
+        let key=ProcessKey{slot,generation:self.processes[slot].generation};
+        // A native operation may still own external custody. Do not recycle
+        // either participant until the exact service settles it.
+        if !self.native_reap_ready(key){return;}
+        self.native_on_death(key);
         self.close_process_heap(slot);
         self.processes[slot].core.retire_all_pointer_frames(&mut self.fabric);
         self.input_streams.remove(&slot);
@@ -1966,6 +1990,7 @@ impl Kernel {
         self.processes[slot].async_requests.clear();
         self.processes[slot].result = None;
         self.processes[slot].exit_code = 0;
+        self.processes[slot].native_work = 0;
 
         // --- Advance generation: Free(g+1) or Retired ---
         let g = self.processes[slot].generation;
@@ -1989,6 +2014,9 @@ impl Kernel {
     /// Transition a process to Zombie with a definitive ProcessResult.
     /// Then depth-first terminate any orphaned descendants.
     pub(crate) fn finish_process(&mut self, slot: usize, result: ProcessResult) {
+        // Terminal result is immutable; a late completion cannot finish a
+        // zombie again or act on a reclaimed process.
+        if self.processes[slot].state != ProcessState::Running{return;}
         // Observe before heap closure/frame retirement, which erase the fault
         // context. Test-only, restricted to admitted compiler failures.
         #[cfg(test)]
@@ -2017,6 +2045,7 @@ impl Kernel {
             slot,
             generation: self.processes[slot].generation,
         };
+        self.native_on_death(key);
         self.terminate_orphans(key);
     }
 
@@ -2065,6 +2094,13 @@ impl Kernel {
                     self.processes[child_slot].result =
                         Some(ProcessResult::ProtectionFault);
                     self.processes[child_slot].state = ProcessState::Zombie;
+                    self.native_on_death(child_key);
+                    if !self.native_reap_ready(child_key) {
+                        // The incarnation is terminal even while native
+                        // operation custody prevents recycling its slot.
+                        self.input_streams.remove(&child_slot);
+                        self.processes[child_slot].core.retire_all_pointer_frames(&mut self.fabric);
+                    }
                     self.reclaim_process(child_slot);
                 }
                 ProcessState::Zombie => {
@@ -2265,6 +2301,7 @@ impl Kernel {
             self.drain_completions();
             self.reevaluate_recv_waits();
             self.reevaluate_event_waits();
+            self.native_reap_orphans();
             self.wake_waiters();
 
             let heap_progress = self.advance_heap_cleanup();
@@ -2461,7 +2498,8 @@ impl Kernel {
         // Collect (child_slot, child_gen, result) for zombie children
         let mut completions: Vec<(usize, u32, ProcessResult)> = Vec::new();
         for (slot, p) in self.processes.iter().enumerate() {
-            if p.state == ProcessState::Zombie {
+            if p.state == ProcessState::Zombie &&
+                self.native_reap_ready(ProcessKey{slot,generation:p.generation}) {
                 let result = p.result.clone()
                     .expect("every zombie must have a ProcessResult (finish_process gate)");
                 completions.push((slot, p.generation, result));
@@ -2475,7 +2513,7 @@ impl Kernel {
                 let matches = self.processes[i].waiting_on.as_ref()
                     .map(|ws| ws.child.slot == child_slot && ws.child.generation == child_gen)
                     .unwrap_or(false);
-                if matches {
+                if matches && self.processes[i].state==ProcessState::Running {
                     let ws = self.processes[i].waiting_on.take().unwrap();
                     match ws.kind {
                         WaitKind::Exec => {
@@ -2521,7 +2559,7 @@ impl Kernel {
         //   Faulted instruction ⇒ no timer tick, no async delivery (INT-6).
 
         for _ in 0..quantum {
-            if self.processes[idx].exited() {
+            if self.processes[idx].exited() || self.processes[idx].native_paused || self.processes[idx].native_wait.is_some() {
                 return false;
             }
 
@@ -2855,6 +2893,7 @@ impl Kernel {
                 SYS_AGGREGATE => self.handle_guest_aggregate(idx,words,kinds),
                 SYS_LOCALE_REF|SYS_LOCALE_VALUE => self.handle_locale(idx,words,kinds),
                 SYS_STDIO_REF|SYS_STDIO_IO => self.handle_stdio(idx,words,kinds),
+                SYS_NATIVE_EVENT => self.handle_native_event(idx,words,Some(kinds)),
                 SYS_BYTE_CHECK | SYS_BYTE_PAIR | SYS_STRING_STATE => self.handle_guest_string(idx,words,kinds),
                 SYS_FILE_REF | SYS_FILE_IO | SYS_FILE_RESULT => {
                     if self.guest_directories.is_some(){self.handle_guest_directory(idx,words,kinds)}else{self.handle_guest_file(idx,words,kinds)}
@@ -2975,6 +3014,14 @@ impl Kernel {
             }
             SYS_NIC_TX => {
                 self.handle_nic_tx(idx);
+            }
+            SYS_NATIVE_EVENT => {
+                if let Some((words,kinds))=self.processes[idx].core.protected_syscall_image() {
+                    self.handle_native_event(idx,words,Some(kinds));
+                } else {
+                    let words=self.processes[idx].core.r;
+                    self.handle_native_event(idx,words,None);
+                }
             }
             _ => {
                 eprintln!("Unknown syscall {} from pid {}",
@@ -4026,7 +4073,7 @@ impl Kernel {
         };
 
         // If child already zombie: read result → consume handle → reclaim → resume
-        if self.processes[child_idx].state == ProcessState::Zombie {
+        if self.processes[child_idx].state == ProcessState::Zombie && self.native_reap_ready(child_key) {
             let result = self.processes[child_idx].result.clone()
                 .expect("zombie process must have a result");
             let (r0, r1) = encode_wait_result(&result);
@@ -5726,7 +5773,7 @@ mod tests {
     ///   2. Call seal_code_object() before running the kernel
     ///
     /// W⊕X: Active ⇒ ¬X, Sealed ⇒ ¬W.
-    fn create_process(
+    pub(super) fn create_process(
         fabric: &mut Fabric,
         agent: AgentId,
         name: &str,

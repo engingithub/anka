@@ -1,0 +1,27 @@
+SA148 test_anka110_signal_adapter_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_signal_adapter_runtime.py
+test_adapter_modules_and_link (__main__.SignalRuntime.test_adapter_modules_and_link) ... SA148: four byte-identical AOMs; local and native-bridge module sets link
+ok
+test_const_aggregate_pointer_read (__main__.SignalRuntime.test_const_aggregate_pointer_read) ... ok
+test_native_result_span_and_arity (__main__.SignalRuntime.test_native_result_span_and_arity) ... ok
+test_unselected_surface_is_not_invented (__main__.SignalRuntime.test_unselected_surface_is_not_invented) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.047s
+
+OK
+
+SA148 test_anka110_bootstrap_source: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_bootstrap_source.py
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.324s
+
+OK
+
+Selected SA148 checks passed: --native /workspace/scratch/566de8098de9/sa148-runtime/target/signal-adapter-acceptance/result-native.json
+Native evidence only. No Rust build, exact guest fixed point, or guest execution claimed.

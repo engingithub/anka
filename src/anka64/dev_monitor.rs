@@ -661,6 +661,7 @@ impl DevelopmentShellSession {
             ProcessResult::Exited(code) => format!("exited {code}"),
             ProcessResult::SupervisorFault => "supervisor fault".to_string(),
             ProcessResult::ProtectionFault => "protection fault".to_string(),
+            ProcessResult::Forced => "forced termination".to_string(),
         };
         let mut text = String::new();
         if !report.byte_output.is_empty() {

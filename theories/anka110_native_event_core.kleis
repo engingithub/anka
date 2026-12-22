@@ -1,0 +1,59 @@
+// NE147: native application event and process-control definitions.
+// Logical types, NOT syscall numbers, wire encodings, or POSIX compatibility.
+// A capability is evidence from the protected registry, never a guest record.
+define ne_u(n : ℕ) = bvconst(n,64)
+define ne_g(n : ℕ) = bvconst(n,32)
+define ne_yes() = ne_u(0)=ne_u(0)
+define ne_no() = ne_u(0)≠ne_u(0)
+define ne_max() = bvnot(ne_u(0))
+define ne_gmax() = bvnot(ne_g(0))
+define ne_room(used : BitVec64,need : BitVec64,limit : BitVec64) =
+    bvule(used,limit) ∧ bvule(need,bvsub(limit,used))
+define ne_nextable(n : BitVec64) = n≠ne_max()
+// ProcessKey generation is u32 in current state.rs; slot is modeled as a
+// full 64-bit index with actual table membership checked by the resolver.
+data NEKey = NEKey(slot : BitVec64,generation : BitVec32)
+data NEPrincipal = NEGuest(key : NEKey) | NEService(identity : BitVec64,generation : BitVec64)
+data NEEndpoint = NEEndpoint(owner : NEKey,channel : BitVec64,generation : BitVec64)
+data NEIdentity = NEIdentity(slot : BitVec64,generation : BitVec64)
+define ne_endpoint_owner(e : NEEndpoint) : NEKey = match e { NEEndpoint(p,c,g) => p }
+// Exact targets and exact caller. 'authentic' means the resolved, live
+// presented cap matches the protected registry, including cap generation.
+data NEEventGrant = NEEventGrant(id : NEIdentity,holder : NEPrincipal,endpoint : NEEndpoint,rights : BitVec64)
+data NEControlGrant = NEControlGrant(id : NEIdentity,holder : NEPrincipal,target : NEKey,rights : BitVec64)
+data NEControl = NERequestShutdown | NEForceEnd | NEPause | NEResume
+// Internal abstract sets, not allocated ABI rights bits.
+define ne_post_right() = ne_u(1)
+define ne_receive_right() = ne_u(2)
+define ne_delegate_right() = ne_u(4)
+define ne_control_right(op : NEControl) = match op {
+    NERequestShutdown => ne_u(8) | NEForceEnd => ne_u(16) |
+    NEPause => ne_u(32) | NEResume => ne_u(64)
+}
+define ne_event_rights() = ne_u(7)
+define ne_control_rights() = ne_u(124)
+define ne_subset(child : BitVec64,parent : BitVec64) = bvand(child,bvnot(parent))=ne_u(0)
+define ne_has(rights : BitVec64,need : BitVec64) = need≠ne_u(0) ∧ ne_subset(need,rights)
+define ne_event_valid_right(need : BitVec64) =
+    need=ne_post_right() ∨ need=ne_receive_right()
+define ne_event_auth(g : NEEventGrant,presented : NEIdentity,caller : NEPrincipal,endpoint : NEEndpoint,need : BitVec64,
+    authentic : Bool,caller_live : Bool,endpoint_live : Bool,owner_live : Bool) =
+    match g { NEEventGrant(id,h,e,r) => authentic ∧ caller_live ∧ endpoint_live ∧ owner_live ∧
+        id=presented ∧ h=caller ∧ e=endpoint ∧ ne_subset(r,ne_event_rights()) ∧
+        ne_event_valid_right(need) ∧ ne_has(r,need) }
+define ne_control_auth(g : NEControlGrant,presented : NEIdentity,caller : NEPrincipal,target : NEKey,op : NEControl,
+    authentic : Bool,caller_live : Bool,target_live : Bool) =
+    match g { NEControlGrant(id,h,t,r) => authentic ∧ caller_live ∧ target_live ∧ id=presented ∧
+        h=caller ∧ t=target ∧ ne_subset(r,ne_control_rights()) ∧ ne_has(r,ne_control_right(op)) }
+define ne_delegate_event(parent : NEEventGrant,child : NEEventGrant,presented : NEIdentity,caller : NEPrincipal,
+    recipient : NEPrincipal,authentic : Bool,caller_live : Bool,recipient_live : Bool,endpoint_live : Bool,fresh : Bool) =
+    match parent { NEEventGrant(id,h,e,r) => match child { NEEventGrant(cid,ch,ce,cr) =>
+        authentic ∧ caller_live ∧ recipient_live ∧ endpoint_live ∧ fresh ∧ cid≠id ∧ id=presented ∧
+        h=caller ∧ ch=recipient ∧ ce=e ∧ ne_subset(r,ne_event_rights()) ∧ ne_has(r,ne_delegate_right()) ∧
+        cr≠ne_u(0) ∧ ne_subset(cr,r) }}
+define ne_delegate_control(parent : NEControlGrant,child : NEControlGrant,presented : NEIdentity,caller : NEPrincipal,
+    recipient : NEPrincipal,authentic : Bool,caller_live : Bool,recipient_live : Bool,target_live : Bool,fresh : Bool) =
+    match parent { NEControlGrant(id,h,t,r) => match child { NEControlGrant(cid,ch,ct,cr) =>
+        authentic ∧ caller_live ∧ recipient_live ∧ target_live ∧ fresh ∧ cid≠id ∧ id=presented ∧
+        h=caller ∧ ch=recipient ∧ ct=t ∧ ne_subset(r,ne_control_rights()) ∧ ne_has(r,ne_delegate_right()) ∧
+        cr≠ne_u(0) ∧ ne_subset(cr,r) }}

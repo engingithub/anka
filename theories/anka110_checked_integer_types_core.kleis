@@ -1,0 +1,35 @@
+// TC146: C23 checked integer domain, not the ordinary arithmetic promotions.
+// Reuse the accepted TC137/TH141 integer widths, canonical words and bounds.
+import "anka110_target_types_core.kleis"
+
+// Plain char, bool, enum and bit-precise integer types are not ckd operands.
+// TDIntKind contains only the TC137 standard integer kinds.
+define ck_kind(k : TDIntKind) : Bool = k≠TDChar ∧ k≠TDBool
+define ck_input(k : TDIntKind,v : BitVec64) : Bool = ck_kind(k) ∧ td_value(k,v)
+define ck_integer(t : TDType) : Bool = match td_base(t) {
+    TDInteger(k) => ck_kind(k) ∧ td_qualifiers(td_cv(t)) | other => cf_no()
+}
+define ck_destination(t : TDType) : Bool = match td_base(t) {
+    TDPointer(p) => td_qualifiers(td_cv(t)) ∧ ck_integer(p) ∧ ¬td_const(p) |
+    other => cf_no()
+}
+define ck_signature(r : TDType,a : TDType,b : TDType) : Bool =
+    ck_destination(r) ∧ ck_integer(a) ∧ ck_integer(b)
+// An rvalue of the profile's bool type, not an int, pointer or lvalue.
+define ck_return_type() : TDType = TDInteger(TDBool)
+
+// Decode canonical signed/unsigned words individually, BEFORE any conversion.
+// The unsigned magnitude of INT64_MIN is representable; do not signed-negate it.
+define ck_negative(k : TDIntKind,v : BitVec64) : Bool =
+    ¬td_unsigned(k) ∧ bvslt(v,cf_u(0))
+define ck_magnitude(k : TDIntKind,v : BitVec64) : BitVec64 =
+    if ck_negative(k,v) then bvsub(cf_u(0),v) else v
+// A negative unsigned value fits only at magnitude zero. Negative signed
+// values have one more representable magnitude than positive signed values.
+define ck_limit(k : TDIntKind,negative : Bool) : BitVec64 =
+    if negative then (if td_unsigned(k) then cf_u(0) else td_signbit(k))
+    else th_limit_max(k)
+
+// A computed value is a canonical destination word, EVEN on overflow.
+// Invalid input is not overflow and must not be reported as a bool result.
+data CKResult = CKComputed(kind : TDIntKind,word : BitVec64,overflow : Bool) | CKInvalid

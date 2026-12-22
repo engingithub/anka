@@ -1,0 +1,1795 @@
+{
+  "archives": {
+    "gettext": {
+      "filename": "gettext-1.0.tar.xz",
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+    },
+    "libiconv": {
+      "filename": "libiconv-1.19.1.tar.gz",
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
+    },
+    "nano": {
+      "filename": "nano-9.3.tar.xz",
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+    }
+  },
+  "files": {
+    "anka-port:userspace/lib/unicode/alnum.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "8c30b614eb541a00148ce6ad123bb1697817ea53a6835770136fd42517b6939d"
+    },
+    "anka-port:userspace/lib/unicode/alpha.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "c928a5059552095ff4c4e9c15ac0ede5285e71707d176cc5372ba8065726f27d"
+    },
+    "anka-port:userspace/lib/unicode/blank.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "ac910aecf3885291ceac5de71b251624713b83581a1d814e519bfb34c7c8ca01"
+    },
+    "anka-port:userspace/lib/unicode/cntrl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "a1db85ffdf38415ef980157ef126a1cbca3547917c2dc2b4a85471991d360baf"
+    },
+    "anka-port:userspace/lib/unicode/digit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "e11a413d89d060cb2c2c6663211f72384928088aede1813eb4c1a70eab1db6de"
+    },
+    "anka-port:userspace/lib/unicode/graph.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "85ae15e6477b6a41829ee932731603948adf1c635d1f75fdb7401d1828dda96a"
+    },
+    "anka-port:userspace/lib/unicode/lower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "958fd707bf7f862fa54d184af47760e25acd82c19611021c24f53a8e3683bfe0"
+    },
+    "anka-port:userspace/lib/unicode/print.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "2b2532fc517265968996002c0474b9306b1b6c6094e620397dca76030d31079f"
+    },
+    "anka-port:userspace/lib/unicode/punct.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "09d9258f80e728c7b20aa84966f5d97b591bdc37f135e84ca0f776d56efb129f"
+    },
+    "anka-port:userspace/lib/unicode/space.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "5110c0e24185a06dfe50df6660f035b5e7751aa569465750d1efb7680a53cd7a"
+    },
+    "anka-port:userspace/lib/unicode/tolower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "1a36985cd699869810b036dbda974236962e299603304ff070340731cc73ad34"
+    },
+    "anka-port:userspace/lib/unicode/toupper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "3d0c6f4e20f6fe269f3659f90749e1cf4a80cbe21bd787e9c9e80ab08ffcac47"
+    },
+    "anka-port:userspace/lib/unicode/upper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "3e9869496880a9d6675cbb52f91f1a7896c0b79a71fe02bc2ac67044a139f4a2"
+    },
+    "anka-port:userspace/lib/unicode/width.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "be9aa7bad1e09a653b0a0b6a815df4478d48086e170fc151cb382d1decb50b13"
+    },
+    "anka-port:userspace/lib/unicode/width2.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "579d2735300be868a65df5780e87def156900ba4e0eacb1db6747c1e4adf74ef"
+    },
+    "anka-port:userspace/lib/unicode/xdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-unicode"
+      ],
+      "sha256": "cda76d8a89fd7d27a47027ce51dc2bc7c8f4b8fba5ff14eeb5cee42d02d99049"
+    },
+    "gettext:gettext-runtime/intl/bindtextdom.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "5e957529b802dbeb01e35749e394be71050d91626c0adcb4c85e5ec19082213c"
+    },
+    "gettext:gettext-runtime/intl/compat.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "998ee18536880d9967b6bf467f9a18246375f7793bf6f76028bdc0e90c0e92cc"
+    },
+    "gettext:gettext-runtime/intl/dcgettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "7173d6cfd542fbad24a0ebf3f646a3c8ee2f4c542184da47c40b7792ebb9831a"
+    },
+    "gettext:gettext-runtime/intl/dcigettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "45207e8ae3149af68a73de267e46ec05a996d6b0ca0fee0ed8f9e56f7e5de6b4"
+    },
+    "gettext:gettext-runtime/intl/dcngettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a5ebac1e0d033c57170aa5d0b30ef963a82b7c129df7fefc732fc439ca223399"
+    },
+    "gettext:gettext-runtime/intl/dgettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "aac8dae440388efb4e77a8bd9fd36cf21d2a488e48a601ffebda238db5807e21"
+    },
+    "gettext:gettext-runtime/intl/dngettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "5816bbf1cc0804f21aaf5c52229873d9a14908379ad51668ca5c16dc362ac4ca"
+    },
+    "gettext:gettext-runtime/intl/explodename.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0956f2f3ad73d78ca36fe5b8405a6a5b2474a15d591c8d0f6adbdf9c0979a0be"
+    },
+    "gettext:gettext-runtime/intl/finddomain.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "e4822309c14831d1db1df4be4ac4244f1367d7df8b3393f52a38e6d54abc57d5"
+    },
+    "gettext:gettext-runtime/intl/gettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "e6837f3745b7b48420ae71ddc977271c122bb08cde4a432ce045a74fa559f72f"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/asnprintf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4b076e720e09318521af95a5440964cc9b8cfabd9162bca85f0b292cf434f318"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/asnwprintf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "c653ff75152ac769c4a131a65f36cc0fe8011f03269f4ea6e88c03541ec58437"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isalnum.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "f97c020e7ca3e912bc2a3d1e1356c6acb1e6b8d89234606eb337309e295ea801"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isalpha.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "6435dfb78703b36e32b4b035a1ac259e47a295c8c4bb653f9a4616e89ecb4d75"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isblank.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "8d2e1659ae3860b1f82983ca9dad2188640661793f8c666968c87d322a792d2b"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32iscntrl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "ecbe866a434a008f5eadf713c7cfce4863feb7cd0037bfa18f07002d6d34b1c3"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "fa17757d0fe6efacdf2e50b3d5de2f026baf57a2b0843ca4f7a64f1c9033ddf5"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isgraph.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4c2cede87fcb725651e6262892eb9b44f03fb529856b71472bd3c70e743c26e7"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32islower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "72493c166e09a47a19b0afb3a33abfe15ac23ba15000613f314b11d9fea1d694"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isprint.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "79bb495e68579c4347f461730286013ee488ae36cd865a8bfe31532a37a87ed7"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32ispunct.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a15f1567ed532dc949a988ec54f28fdde13526b6fa3621666a93eff7bd0f3836"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isspace.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "92a7a865dfe4cf60a7cc030f138835e5749236ba49f70c4f2248e14ca1a5ffca"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isupper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "e551c7023ff6077fc96f082f300d71609ae3257fa964838a172e20d75e511b10"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32isxdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "3197ddd780a5fb01337ef2c21d2687739c875f5e800caee71f7351f4d6ea051f"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32tolower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "f076e610a60768d71526b2a442dc66cb952f41f8ea3da4e0c7bb385d5fcbbf38"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/c32width.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "517d5da74865290efa1992e43ee1379f5dd25dfc9c668acec8f5f9cb4e6b2caa"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/float.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "42b8bc573b30cb131c842836b152cabb8fbed0b9cccf725ba92896ae2326b064"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/free.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "d03c04a43e77a60b61896b13b50e2041becddcdbf93f64c895f72f293d36be48"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/frexp.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "44622db8d030629d80694cadb6b0d9d0d482e7f0e9493eb43cb5d27b5b0cecd7"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/frexpl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "9b8cd4cbbc8c4b3379240057ee1b279fc5b31f95ed45014d10f37cfd067f5d66"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/fseterr.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "f5bfcf73a1aa263710baa1b3ed87608b61456da887169360c74ca5a9b09b7efe"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/getcwd-lgpl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0a2f32d4b088815f6d38c27172837bf1373911a412f52bd0213cfa59ab4cb5aa"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/getlocalename_l-unsafe.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "400d781c70f8380ac63e93b0ea9646ebe5f7b675df8270fa1009281e70dc5922"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/glthread/lock.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "c4247087e1b0e9e51f4d9ee672406cf95ae286b365784be90c5907e8a04037fd"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/glthread/once.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0d079f37595f094998964f91bb229a33efcf1849bc49835c0a0142aa6781c6e7"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/glthread/threadlib.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "261b487f0e7a24507b744963e444b6ac630e588341b67a76f97364afb95fa231"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/hard-locale.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "14d0533a8f967cc1ff1ca161d4e86cc6ac71e8d13388d7e5797326859ab18a39"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/isnan.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4d45b6fe98e936411cf1636e5f055b4ba7f10949d5bc34cb7ce522dd652f3f7e"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/isnand.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "76c2014d9a6c2bef6b990db02289bc57614395dc16e7f69601ae029cd8be528c"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/isnanf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "9e7d6a14a04e9e57afe773d7d491d167086d30d087bff54e4984d1ce4d2c5ced"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/isnanl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "e3fa821245bdf4bca49c93e253ff72aa0bd08d9b1bbc9e41b66ce111f7ba326f"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/iswblank.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "80133e110463ff6370af16cc0dbebe1635a45425ab3121ecfec7962ea342097d"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/iswdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "c7af78d1ef3f17c933b425884188649864a96ec341fdfcb56d8612fab549d9a6"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/iswpunct.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "ea1e8cbb5f0fabc7c2329e6829ec5e76bc80605bddd1b6a102c1dc296c30bc38"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/iswxdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "9801afb1fb5d3fbae28cb2a4e67046c07350c028d073ea1391142b53156ff412"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/itold.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "2c03b0d8b687d75715e1c9927eb314aaecd45eb1705eb85ea266c04be90819fb"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/lc-charset-dispatch.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "bda1878afdaccd61ed3f9bd88c9352bf2e4662fcf0482d0060cafd0035b1474f"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/localcharset.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "533dba5878a272e7dadcaa0e70e684e850df023c9ce0af1d025e9f8d832b558b"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/localeconv.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "8b0774e3a191bffde47d36f79007dee830261256afc7c66633f47bb6f2ddf58b"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/localename-environ.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "1be081408323e7a9977b9b1b85a4b26d5c202cae57416ee35df71dd0d68c10d8"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/localename-table.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "d56676897d288f510042f3ebb37f1292c530028c2381b88c30a879639c6f5c59"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/localename-unsafe.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "ac7cc053fcf561911f514c54406fb0d96e6787f69508b661c9eac4a67f17e619"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/localename.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "9d362440f18bfb198edb048717a68d336c731f77ed799b9031c20d7a093ca97d"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/math.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4e1a44df85a4c33ce8d228a7107e2ac08ac626de64dc15ba2316011f6fff3539"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbchar.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "8ba40ee8ff7413815743c0f3bdcce61234239c318b074c9f00f4f92bc4f4d181"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbiterf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4813e8e80cd636357d503d144335eedaa430b5364c95555bf46ed58c4a45c216"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbrtoc32.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "dd1c33df3d79a19f6a921c978ed90faba57dd458313a70abeab25abd505895d4"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbrtowc.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "f2c7f60e305a88d8ec54ff5510c1987e0a9d13f253dd2c8494e1a73c63893376"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbsinit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "61db625379c3f1f5bc11517b3ccd6a772c2c97c15ecd1046e3cb069c3f0adcfb"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbsnlen.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "15c0ebabacd8c4e01efa1f7d0620f89d0fb7de2e5c454fe4b3674c2b448fe63c"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbszero.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "46ae1069f4d754e96fefa01486968efbaf4e11740156b10a623a7e3b8af139ed"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/mbtowc-lock.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "8ac0d5eb7780d36cb214cfd3c5e065f26888c5570cc8168cc8a8e54673e5e0bd"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/memchr.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "355910165c00189d0d6eaf0340df4d5b7d1d1db4d5feca12fe1558132eab137e"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/printf-args.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "76974ceca7fcfdc7a3f52d90d63106bf1d781500d025be7d3b8f004d20c490fa"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/printf-frexp.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "071d8167eda2e2fd642524d14308b51f625b1f64b6e1e5761acb66ea6a73a6d6"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/printf-frexpl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "590f6d0e0155d3052e9da179aa7a14003255a2118b4ba4fe7a20aedce5c7cdfe"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/printf-parse.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a745929b5fd9c891ecb622926847382d5add6aa535fca6bccb99f123b324f419"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/pthread-once.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "fb165f8b95b0a585c260c56a888ece143ef7795d964682ee3079fec6e3eb6a59"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/setlocale-fixes.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "d6635c444844887e35293c765522a545d07cc94063cc4e453ca34210e5af5957"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/setlocale-lock.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "3148b40c095b73649663a1e31e595aeb267e09b7fd09ec71963e487e6248b4f4"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/setlocale_null-unlocked.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4e562e44837b890a99cd09ec5fd13480dcd3098c52728fac8cdbda54e0eb4218"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/setlocale_null.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "3fc0f57f512bee029acd3d85839b74b568086005cf08ad72b5a42dc135c938b7"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/signbitd.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "3d3aff4550833b087218b7e4952342e8a93b8523647a3dd98196cd8e38392bf6"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/signbitf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "ec7f5f9321d1559ca11d8f4d5b2ef5722ff9c77d7c892329814767df98a485c2"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/signbitl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "1a68fa9f07d8337932cc7b8e2829010b19a6c6619f8e25395e646752bb243ee1"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/stdio-consolesafe.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a0ad1050ccbfd756a3ea18f51ae0c803f8d73be065acdf329737123ec6e7b609"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/stdio-read.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "51ea8266346426f732dba0cfade896e5d0cabbdb082a742641d2f8a8fa9638c4"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/stdio-write.c": {
+      "hits": [
+        {
+          "line": 36,
+          "tokens": [
+            "signal.h"
+          ]
+        },
+        {
+          "line": 93,
+          "tokens": [
+            "SIGPIPE",
+            "raise"
+          ]
+        }
+      ],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "468da31c99317e1e5957c2bafe30d880e90d0de81b012047959aa488006a64ed"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/stdlib.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "143ac3c9032abda8dc9ee4718fbf594c57f22c3742cdffad7962a3d6451a702a"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/string.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "b61b150bc1974a0370008a8aa1778fa7d99a8730d4d9c5e46dfb72f6e4d7100d"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/strncpy.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "d012b87bb7999b93b1de53bd4b6acb8490c8c067296c6520154b5c10d9f61aaa"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/tsearch.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a16f5508a2dcc506dbb12b0abedf08bed79bdb44f92b5d30398110f2b4d3f238"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unicase/tolower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "8f76c5a14cf0eb0a9d306e24b790aa51d55a8f88487104105ab545e45689fda7"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_alnum.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "b91efaf48c7251235ce3faa0fde1119f6e75f8064d6ac038868604d9b5f7eaeb"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_alpha.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "f58836ad5ec9c5bf78c94bb32a10e7cd4bdf35c28a0c031d65aff405910376b4"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_blank.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "e392334870b5c8d0e5952c6b9d1c9258e7a50737e8f6be8751cd12e125ec875c"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_cntrl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "5f7d74e6cb5f94d70dd3bcb0af0ef55e59dcd0a3494dc22df7d369a57c61ab52"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_digit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "eafba46a8cc9a6711b66926fe4100aa571b52a67ef0c6b8894d9466fbc0834fa"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_graph.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "1715d022947ec67c1477075d58425902b4f71606f5afe493d10e317ebd363f95"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_lower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "030d85a6fc84025206e35abe9e48b634b083ae9063a29b900e9bb78f1e4bb2bc"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_print.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "dc4688a226efcc8be757ca06b9167b065db74c85bcf036052dbdd4030552e822"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_punct.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "25c3b2b89426af7dc7e4e0c5fff9289ded100308296036a7c4bc6896818f705e"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_space.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "c009bdcd5ff6ddfeb1f7ab4eee8114d25745e2c78b9686c9436fa1c666609994"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_upper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0176bc0b4a0b390d31b16086c3d075aecffe426526d83cea9d66d6cc959f5585"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unictype/ctype_xdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "818509a52fb8900b03601adba2acdae247bca4015da227fb8dab2d35575a941e"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/unistd.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "5b1bce7f351b3ba5dedfe9f83a2e86d295cd7d0d57da21f301cb8b07850adf23"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/uniwidth/width.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "127d542c509781fc1d0547c36c062f7b928cdc0b0542fd4ef9463b0407acd4f5"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/vasnprintf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "bdcfcbce4facc722ae55375a1918ca12deddb6e79d04244efd905f651ffe7bce"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/vasnwprintf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "608b66d0221cc5748f6357edca292ffd5fa3f623566e489f38e3e94c0ba4042d"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/wctype-h.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4ef94cd9323251e9435f4b7fc4d5ebd0a5d17fa16d37cfc23a9fe147004c1734"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/wcwidth.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "c39c4cdf6519303ecf3e76f45ff029883476b2536501f90c42a3494872e4ca01"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/wgetcwd-lgpl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "29f06e71ddf600fbbf03d5008ad94ca220b72b6cffff0faeec723e61be40789e"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/windows-mutex.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a92de5d724d00fd50f4aa4b718e4a1bc4c28d6f9874931aaeb239df892cc1312"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/windows-once.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "01568be1c90f931fcdf56b81b799bd7875ceb33779535e53f3fa30935aa0d3be"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/windows-recmutex.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "647aa06ece28ad09af138c636a8c27ebd1e1a4c53d49456dbbcc215bc2c46442"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/windows-rwlock.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0bcfe36114a37a751f8dcc954cf01c00054c84df261d336f9e4166ab5ffd834d"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/wmemcpy.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "5261f9cd60910fa76d4123d48463da3e2af5650aea3ec63f835b2dcf90f126ad"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/wmemset.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "d2f756ba17f7cab7cb2c851eac77dc537238aecef4673d2239650254b53712db"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/wprintf-parse.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0a6bb6f2b9d2ef03637a5b43cf24383aa1b5ff76ae4bee133febbd446a420f22"
+    },
+    "gettext:gettext-runtime/intl/gnulib-lib/xsize.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "719072007bd914a225dec2e45e2562da6477f9aaa8c7af1dae261a3d14242c58"
+    },
+    "gettext:gettext-runtime/intl/hash-string.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "f31b0d8a20ed4854b6db02859207e76dcff16b34a59ed6ba987a327ab3b1f143"
+    },
+    "gettext:gettext-runtime/intl/intl-compat.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "ee3fd9137424b4e06938b3ee93522e73ed22ce0e97f29b464b9c6bbc447bf58e"
+    },
+    "gettext:gettext-runtime/intl/l10nflist.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "bb2b66f6ff5773b4583e97cf07c1cc565539f9e138c5fc01b9a736b833a501fb"
+    },
+    "gettext:gettext-runtime/intl/langprefs.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "e0a3a60070779dfe50113595a78ceb59d6ac1b7097ef6a7a1a53da4261066ac6"
+    },
+    "gettext:gettext-runtime/intl/loadmsgcat.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "11dd7679776b12dfd81db5aff3bc92404a510475278ac57e3b8da9b972ada161"
+    },
+    "gettext:gettext-runtime/intl/localealias.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "0d5de9fcac79431dfb88136030793fd11f1601cd8f4c4a6cd79bc748e7ed477b"
+    },
+    "gettext:gettext-runtime/intl/log.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "19f2cc431c91a92625e0d5b3cb76f66065d213db659f880e1f384d1694bc98b0"
+    },
+    "gettext:gettext-runtime/intl/ngettext.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "4061c4a0decac29f5e15a9e1b37e8d9995e0ee6b917ae753afcd0f690e12c07a"
+    },
+    "gettext:gettext-runtime/intl/osdep.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "7a09684e010c5b9bfa0a748e0e168a5b87de366a0fa64322b2b5575a821df587"
+    },
+    "gettext:gettext-runtime/intl/plural-exp.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "ba388d99ad0e0ec67e66cfa45afbdd4a89f3c35818bc9074c6ce4094b784b55e"
+    },
+    "gettext:gettext-runtime/intl/plural.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "2f761e4e86275032ddbd75f4ab213fffe6390f516e3ea8c8a8038006c2aaa641"
+    },
+    "gettext:gettext-runtime/intl/printf.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "7469470e6ff858f5a0a94344a471e123acecad22d1ef1fa07c4f5a740d395e2d"
+    },
+    "gettext:gettext-runtime/intl/setlocale.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "a0b8d5fe3729a53261525de57e10e19724124f4552759c4bda349ff63a4340d8"
+    },
+    "gettext:gettext-runtime/intl/textdomain.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "be5e8a20648336f4e0135b4e5c2fb1900f3f40bb433fb9d002a4b067a97f81f5"
+    },
+    "gettext:gettext-runtime/intl/version.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-gettext"
+      ],
+      "sha256": "64f2f8c10203a064b5dc43280c3904dee49f8fbb672c7a75aa78cec166666454"
+    },
+    "libiconv:lib/compat.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-libiconv"
+      ],
+      "sha256": "1798743831f704fdae30190d8700c43d2849798be2cb30b4b8fc5587f306cd52"
+    },
+    "libiconv:lib/iconv.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-libiconv"
+      ],
+      "sha256": "7c563fb5e731f7ba9fcd794d1e953cbb989030da8c769c214d8af8554a725fa1"
+    },
+    "libiconv:libcharset/lib/localcharset.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-libiconv"
+      ],
+      "sha256": "10270c96352c5f1d34a80bfdb3f8d6e5d5c7835e9427f6c2cbaa114e22020894"
+    },
+    "nano:lib/btoc32.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "19f6e6733d6000322dd356801d4f4e832007bac308be52120456c7003bcd09a2"
+    },
+    "nano:lib/c32_apply_type_test.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "76b53c59763a40bd3b8459578ccdca1274ec72669ed8138636a26ca879ae0c9a"
+    },
+    "nano:lib/c32_get_type_test.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "15c9f8294b0b64c8f9ea2a9840557681a0ce4b466b40f4f7f0f1a908677b369d"
+    },
+    "nano:lib/c32isalnum.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "f97c020e7ca3e912bc2a3d1e1356c6acb1e6b8d89234606eb337309e295ea801"
+    },
+    "nano:lib/c32isalpha.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "6435dfb78703b36e32b4b035a1ac259e47a295c8c4bb653f9a4616e89ecb4d75"
+    },
+    "nano:lib/c32isblank.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "8d2e1659ae3860b1f82983ca9dad2188640661793f8c666968c87d322a792d2b"
+    },
+    "nano:lib/c32iscntrl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "ecbe866a434a008f5eadf713c7cfce4863feb7cd0037bfa18f07002d6d34b1c3"
+    },
+    "nano:lib/c32isdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "fa17757d0fe6efacdf2e50b3d5de2f026baf57a2b0843ca4f7a64f1c9033ddf5"
+    },
+    "nano:lib/c32isgraph.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "4c2cede87fcb725651e6262892eb9b44f03fb529856b71472bd3c70e743c26e7"
+    },
+    "nano:lib/c32islower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "72493c166e09a47a19b0afb3a33abfe15ac23ba15000613f314b11d9fea1d694"
+    },
+    "nano:lib/c32isprint.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "79bb495e68579c4347f461730286013ee488ae36cd865a8bfe31532a37a87ed7"
+    },
+    "nano:lib/c32ispunct.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "a15f1567ed532dc949a988ec54f28fdde13526b6fa3621666a93eff7bd0f3836"
+    },
+    "nano:lib/c32isspace.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "92a7a865dfe4cf60a7cc030f138835e5749236ba49f70c4f2248e14ca1a5ffca"
+    },
+    "nano:lib/c32isupper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "e551c7023ff6077fc96f082f300d71609ae3257fa964838a172e20d75e511b10"
+    },
+    "nano:lib/c32isxdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "3197ddd780a5fb01337ef2c21d2687739c875f5e800caee71f7351f4d6ea051f"
+    },
+    "nano:lib/c32rtomb.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "3de3423a1d7672bc8c7e807de8f470ae85078e27c86b12a7b52fb913b108ef52"
+    },
+    "nano:lib/c32tolower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "f076e610a60768d71526b2a442dc66cb952f41f8ea3da4e0c7bb385d5fcbbf38"
+    },
+    "nano:lib/c32toupper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "838e8c45ace378e37c5749f4f38ff6295587a0707df5e3f4618049ad875cdb70"
+    },
+    "nano:lib/glthread/lock.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "5a59ea9f6c81dadc874b05596d11e994f07e7c878d4d5d45e46d90d2e3368237"
+    },
+    "nano:lib/glthread/once.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "011e0954907815a4d12a61bf1b48bd5a7a2dd817bb19e5d4e015815dbf4b5b85"
+    },
+    "nano:lib/iswctype.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "2b931756df67f502e7630776cc1601f8cbdfaf64913783fedc02fea3b6395bad"
+    },
+    "nano:lib/localcharset.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "21a7983ac9cb358733c99fe3dac1f4649f8d91a03a7f6d6b2de28b6198bc65ba"
+    },
+    "nano:lib/malloc/dynarray_at_failure.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "a6fc69bafbf953a961268f3eb90ea7d9ebd927c80ab7aeef51f70b4a597f8390"
+    },
+    "nano:lib/malloc/dynarray_emplace_enlarge.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "4db8d9968fd713e44c7c03e5505b6004d033d503fa3e1ae44cba8150ae0e6d54"
+    },
+    "nano:lib/malloc/dynarray_finalize.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "eb724badd2ad871d0af0d38814fdfd8ecb5b055a3a32d0eb4fbebd6a3f5a5318"
+    },
+    "nano:lib/malloc/dynarray_resize.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "19ba0bd01fa01dae997e7eb6c82bbb29a6d40e8c5948dce0846292859eaccf84"
+    },
+    "nano:lib/malloc/dynarray_resize_clear.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "60620888d1e3917ad45442b35b3d81876e4656158e899aff86171d236fc77182"
+    },
+    "nano:lib/mbrtoc32.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "17831b41354e1ff864678c794037c591f03708ce9284f5266d2c52c14cced14e"
+    },
+    "nano:lib/mbrtowc.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "306f2c5150b1ceb08fbfbaa340537494429ff5e31cd1a0e5788e78d85d242ae3"
+    },
+    "nano:lib/mbsinit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "61db625379c3f1f5bc11517b3ccd6a772c2c97c15ecd1046e3cb069c3f0adcfb"
+    },
+    "nano:lib/regcomp.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004"
+    },
+    "nano:lib/regex.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "5480f6df554fa3a913f02a1eb952f37858a4649f024ff26532a3c8f6082123b8"
+    },
+    "nano:lib/regex_internal.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "09636f42e4d43a7dcfef0cd5e5c2607751a6c3a3b1bc8a4b1043b6d11f8d3f28"
+    },
+    "nano:lib/regexec.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "467a6a3a671bdae2606593bc8219dfbb60995a10a7775efb841eaac616e0f327"
+    },
+    "nano:lib/unicase/tolower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "8f76c5a14cf0eb0a9d306e24b790aa51d55a8f88487104105ab545e45689fda7"
+    },
+    "nano:lib/unicase/toupper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "bd24ebde14fcc9b7ff6f3bc70f1e69d891e03e129d3db3da599f4cf7e704bd25"
+    },
+    "nano:lib/unictype/ctype_alnum.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "b91efaf48c7251235ce3faa0fde1119f6e75f8064d6ac038868604d9b5f7eaeb"
+    },
+    "nano:lib/unictype/ctype_alpha.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "f58836ad5ec9c5bf78c94bb32a10e7cd4bdf35c28a0c031d65aff405910376b4"
+    },
+    "nano:lib/unictype/ctype_blank.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "e392334870b5c8d0e5952c6b9d1c9258e7a50737e8f6be8751cd12e125ec875c"
+    },
+    "nano:lib/unictype/ctype_cntrl.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "5f7d74e6cb5f94d70dd3bcb0af0ef55e59dcd0a3494dc22df7d369a57c61ab52"
+    },
+    "nano:lib/unictype/ctype_digit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "eafba46a8cc9a6711b66926fe4100aa571b52a67ef0c6b8894d9466fbc0834fa"
+    },
+    "nano:lib/unictype/ctype_graph.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "1715d022947ec67c1477075d58425902b4f71606f5afe493d10e317ebd363f95"
+    },
+    "nano:lib/unictype/ctype_lower.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "030d85a6fc84025206e35abe9e48b634b083ae9063a29b900e9bb78f1e4bb2bc"
+    },
+    "nano:lib/unictype/ctype_print.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "dc4688a226efcc8be757ca06b9167b065db74c85bcf036052dbdd4030552e822"
+    },
+    "nano:lib/unictype/ctype_punct.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "25c3b2b89426af7dc7e4e0c5fff9289ded100308296036a7c4bc6896818f705e"
+    },
+    "nano:lib/unictype/ctype_space.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "c009bdcd5ff6ddfeb1f7ab4eee8114d25745e2c78b9686c9436fa1c666609994"
+    },
+    "nano:lib/unictype/ctype_upper.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "0176bc0b4a0b390d31b16086c3d075aecffe426526d83cea9d66d6cc959f5585"
+    },
+    "nano:lib/unictype/ctype_xdigit.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "818509a52fb8900b03601adba2acdae247bca4015da227fb8dab2d35575a941e"
+    },
+    "nano:lib/wcrtomb.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "6ed957b8e5f01a9bf9ffbb16f948700243eb0ace90f7f4314a740e7cdfb4576e"
+    },
+    "nano:lib/wctype.c": {
+      "hits": [],
+      "scopes": [
+        "gnu-regex"
+      ],
+      "sha256": "58d99bed0734c75af2762817e176bf860b489bd865b9df7345cafa0331039a7b"
+    },
+    "nano:src/browser.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "3a11f6d51e1ff51ac937c00dc1a42fa06369ce13c4d46dce51779b13bf24d39b"
+    },
+    "nano:src/chars.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "7e2243fbd027bd96d2c0d939ebbacfe28c72ae3a5105cb1fe59211c422e7b730"
+    },
+    "nano:src/color.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "dd927551eb69ecd305a7addde9194f3b0fb4c204bb8aa2bf3cae45204c7e572a"
+    },
+    "nano:src/cut.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "995700e56931087015afc65c533b24037cc422808a035c2e5118a3fb3e200c13"
+    },
+    "nano:src/definitions.h": {
+      "hits": [
+        {
+          "line": 64,
+          "tokens": [
+            "signal.h"
+          ]
+        }
+      ],
+      "scopes": [
+        "nano-header"
+      ],
+      "sha256": "579d185470fa4e8d6dda2f5cedf210a2fe66814a5e49b88ae17d46443fc83dbb"
+    },
+    "nano:src/files.c": {
+      "hits": [
+        {
+          "line": 940,
+          "tokens": [
+            "SIGKILL"
+          ]
+        },
+        {
+          "line": 942,
+          "tokens": [
+            "SIGKILL",
+            "kill"
+          ]
+        },
+        {
+          "line": 944,
+          "tokens": [
+            "SIGKILL",
+            "kill"
+          ]
+        },
+        {
+          "line": 978,
+          "tokens": [
+            "sigaction"
+          ]
+        },
+        {
+          "line": 1099,
+          "tokens": [
+            "SIGINT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 1135,
+          "tokens": [
+            "SIGINT",
+            "sigaction"
+          ]
+        }
+      ],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "ab07286b714d9b96c45460943078766bfd16a32912f1537c265f239a866615cd"
+    },
+    "nano:src/global.c": {
+      "hits": [
+        {
+          "line": 33,
+          "tokens": [
+            "sig_atomic_t"
+          ]
+        },
+        {
+          "line": 35,
+          "tokens": [
+            "sig_atomic_t"
+          ]
+        }
+      ],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "198bd507cbc8bc4374be4219d39cb1261c881cfee7652872981311bc40b12b74"
+    },
+    "nano:src/help.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "08e21020bc2bf876cf4caad08af69c948700de0f1c57f0f09649a0b782cbfe67"
+    },
+    "nano:src/history.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "db3ecf9f909ed3bb19fb0c685c691057de5c11915a41fb6a5b260c64067c1ca5"
+    },
+    "nano:src/move.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "8a884cd3449a05d51b4b30df4c3ebff154c8d3075cf3ff5ec9cb17791048cd6a"
+    },
+    "nano:src/nano.c": {
+      "hits": [
+        {
+          "line": 63,
+          "tokens": [
+            "sigaction"
+          ]
+        },
+        {
+          "line": 828,
+          "tokens": [
+            "SIGINT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 834,
+          "tokens": [
+            "SIGINT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 898,
+          "tokens": [
+            "SIGWINCH"
+          ]
+        },
+        {
+          "line": 899,
+          "tokens": [
+            "sigaction"
+          ]
+        },
+        {
+          "line": 902,
+          "tokens": [
+            "SIGWINCH",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 910,
+          "tokens": [
+            "sigaction"
+          ]
+        },
+        {
+          "line": 913,
+          "tokens": [
+            "SIG_IGN"
+          ]
+        },
+        {
+          "line": 914,
+          "tokens": [
+            "SIGINT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 915,
+          "tokens": [
+            "SIGQUIT"
+          ]
+        },
+        {
+          "line": 916,
+          "tokens": [
+            "SIGQUIT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 921,
+          "tokens": [
+            "SIGHUP"
+          ]
+        },
+        {
+          "line": 922,
+          "tokens": [
+            "SIGHUP",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 924,
+          "tokens": [
+            "SIGTERM",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 926,
+          "tokens": [
+            "SIGTSTP"
+          ]
+        },
+        {
+          "line": 928,
+          "tokens": [
+            "sigfillset"
+          ]
+        },
+        {
+          "line": 930,
+          "tokens": [
+            "SIGTSTP",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 932,
+          "tokens": [
+            "SIGCONT"
+          ]
+        },
+        {
+          "line": 933,
+          "tokens": [
+            "sigfillset"
+          ]
+        },
+        {
+          "line": 935,
+          "tokens": [
+            "SIGCONT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 944,
+          "tokens": [
+            "SA_RESETHAND"
+          ]
+        },
+        {
+          "line": 945,
+          "tokens": [
+            "SIGSEGV",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 946,
+          "tokens": [
+            "SIGABRT",
+            "sigaction"
+          ]
+        },
+        {
+          "line": 983,
+          "tokens": [
+            "SIGSTOP"
+          ]
+        },
+        {
+          "line": 985,
+          "tokens": [
+            "SIGSTOP",
+            "kill"
+          ]
+        },
+        {
+          "line": 1025,
+          "tokens": [
+            "SIGWINCH"
+          ]
+        },
+        {
+          "line": 1026,
+          "tokens": [
+            "sigset_t"
+          ]
+        },
+        {
+          "line": 1028,
+          "tokens": [
+            "sigemptyset"
+          ]
+        },
+        {
+          "line": 1029,
+          "tokens": [
+            "SIGWINCH",
+            "sigaddset"
+          ]
+        },
+        {
+          "line": 1030,
+          "tokens": [
+            "SIG_BLOCK",
+            "SIG_UNBLOCK",
+            "sigprocmask"
+          ]
+        }
+      ],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "f13c37afef9fc9e78d3a00f0da340e32b8677fd9f066eb703972aad0c95e7783"
+    },
+    "nano:src/prompt.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "734674c4706a2047f66d92084748b3ca8e0613eaf08d1682bbaac86cad90f26d"
+    },
+    "nano:src/prototypes.h": {
+      "hits": [
+        {
+          "line": 26,
+          "tokens": [
+            "sig_atomic_t"
+          ]
+        },
+        {
+          "line": 27,
+          "tokens": [
+            "sig_atomic_t"
+          ]
+        }
+      ],
+      "scopes": [
+        "nano-header"
+      ],
+      "sha256": "bbd232706ba2ebd0955e42a72959d51bb5af1a3cc7d9a15fa4e52e8c1581d9ad"
+    },
+    "nano:src/rcfile.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "c910eb6e2a1769abc81f646021e6aa3164ad1a159ea94805b5bf3e623c691b18"
+    },
+    "nano:src/search.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "30df8520afea9c4a084904fe8cd76031a74f3e7c281ab4873f169b6b58d00535"
+    },
+    "nano:src/text.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "b147f3f099472c0bd5acc2685737a959cf002772d38a28a56f2a5a141ed03f38"
+    },
+    "nano:src/utils.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "2079478ac2efc6d3b2ec77d288878548495aefe3343ae72476116606b852fc55"
+    },
+    "nano:src/winio.c": {
+      "hits": [],
+      "scopes": [
+        "nano-editor"
+      ],
+      "sha256": "cfdd498628da18c25479cca324107ed2d88b64f26b23ff53dd22e087d9c91be8"
+    }
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "recipes": {
+    "gnu-gettext": "a6e3b6e50a94f205a99ae22f72edefc76d967cf05ae82945d109c7bbc52d4320",
+    "gnu-libiconv": "59a77f68670a0c9ee5c879d1da2a840913c3fdadb34e03cd8f5ecf99d2e9f1e6",
+    "gnu-regex": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+    "gnu-unicode": "a23e9531bdfe5363838674fb761b34b3744bb4c743778e46a486ff51830bc47d"
+  },
+  "schema": 1,
+  "scope": "selected recipe C sources and included implementation files; nano editor units and all src headers; lexical, not active configuration or exhaustive transitive headers"
+}

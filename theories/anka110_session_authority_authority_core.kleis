@@ -1,0 +1,22 @@
+import "anka110_session_authority_core.kleis"
+define sm_auth(g : SMGrant,u : SMUse,scope : SMScope,right : SMRight) =
+    match g { SMGrant(i,h,s,r,o,p) => match u { SMUse(id,c,a,l,sc,anc) =>
+        a ∧ l ∧ sc ∧ anc ∧ p=SMGranted ∧ i=id ∧ h=c ∧ s=scope ∧
+        sm_subset(r,sm_scope_rights(s)) ∧ sm_has(r,sm_right(right)) }}
+// Root issuance requires independent provisioning authority for that exact
+// recipient, scope and selected rights; membership itself grants nothing.
+define sm_root_ok(g : SMGrant,scope : SMScope,recipient : SMActor,provisioned : Bool,allowed : BitVec64,fresh : Bool,reserved : Bool) =
+    match g { SMGrant(i,h,s,r,o,p) => provisioned ∧ fresh ∧ reserved ∧ h=recipient ∧ s=scope ∧
+        o=SMRoot ∧ p=SMGranted ∧ r≠sm_u(0) ∧ sm_subset(r,allowed) ∧ sm_subset(r,sm_scope_rights(s)) }
+// Delegation never retargets a scope. Authority for a newly admitted
+// membership/attachment scope is separate, explicit trusted provisioning.
+define sm_delegate(parent : SMGrant,child : SMGrant,u : SMUse,recipient : SMActor,recipient_allowed : Bool,fresh : Bool,reserved : Bool) =
+    match parent { SMGrant(i,h,s,r,o,p) => match child { SMGrant(ci,ch,cs,cr,co,cp) =>
+        sm_auth(parent,u,s,SMDelegate) ∧ recipient_allowed ∧ fresh ∧ reserved ∧ ci≠i ∧
+        ch=recipient ∧ cs=s ∧ co=SMDelegated(i) ∧ cp=SMGranted ∧ cr≠sm_u(0) ∧ sm_subset(cr,r) }}
+// Revocation targets one exact grant; descendants subsequently fail the
+// protected lineage check. The registry cannot resurrect a revoked grant.
+define sm_revoke(target : SMGrant,id : SMId,admin : SMGrant,u : SMUse,record_exact : Bool) : SMGrant =
+    match target { SMGrant(i,h,s,r,o,p) =>
+        if record_exact ∧ i=id ∧ p=SMGranted ∧ sm_auth(admin,u,s,SMRevoke)
+        then SMGrant(i,h,s,r,o,SMRevoked) else target }

@@ -1,0 +1,20 @@
+test_exact_pins_and_explicit_selected_profile (__main__.SessionAuthorityRuntimeRunner.test_exact_pins_and_explicit_selected_profile) ... ok
+test_focused_pass_rejects_empty_partial_duplicate_and_unrelated (__main__.SessionAuthorityRuntimeRunner.test_focused_pass_rejects_empty_partial_duplicate_and_unrelated) ... ok
+test_guest_requires_original_exact_witness_and_accepted_geometry (__main__.SessionAuthorityRuntimeRunner.test_guest_requires_original_exact_witness_and_accepted_geometry) ... ok
+test_native_mode_cannot_start_rust (__main__.SessionAuthorityRuntimeRunner.test_native_mode_cannot_start_rust) ... SM149 policy: {"actors": 512, "actors_per_subject": 64, "arena_bytes": 8388608, "global_bytes": 4194304, "global_control_bytes": 524288, "global_control_records": 256, "global_control_work": 1000000000000, "global_records": 4096, "global_work": 1000000000000, "max_lineage": 32, "owner_bytes": 1048576, "owner_control_bytes": 131072, "owner_control_records": 64, "owner_control_work": 100000000000, "owner_records": 1024, "owner_work": 100000000000, "session_bytes": 1048576, "session_control_bytes": 8192, "session_control_records": 4, "session_control_work": 100000000000, "session_records": 1024, "session_work": 100000000000, "subjects": 256} selected attempt charge: 1818625
+NE147 policy: {"channel_bytes": 262144, "channel_records": 256, "control_records": 256, "global_bytes": 4194304, "global_work": 1000000000000, "owner_bytes": 524288, "owner_control_records": 32, "owner_records": 512, "owner_work": 10000000000, "records": 4096}
+SM149 source preflight: 91 exact predecessor/compilation files; 15 focused tests registered; 14 NE147 focused tests registered.
+SM149 structural preflight passed; no Rust compilation, tests or guest execution.
+ok
+test_policy_override_and_refusal (__main__.SessionAuthorityRuntimeRunner.test_policy_override_and_refusal) ... ok
+test_selected_modes_do_not_confuse_focused_guest_or_full (__main__.SessionAuthorityRuntimeRunner.test_selected_modes_do_not_confuse_focused_guest_or_full) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.060s
+
+OK
+
+SM149 policy: {"actors": 512, "actors_per_subject": 64, "arena_bytes": 8388608, "global_bytes": 4194304, "global_control_bytes": 524288, "global_control_records": 256, "global_control_work": 1000000000000, "global_records": 4096, "global_work": 1000000000000, "max_lineage": 32, "owner_bytes": 1048576, "owner_control_bytes": 131072, "owner_control_records": 64, "owner_control_work": 100000000000, "owner_records": 1024, "owner_work": 100000000000, "session_bytes": 1048576, "session_control_bytes": 8192, "session_control_records": 4, "session_control_work": 100000000000, "session_records": 1024, "session_work": 100000000000, "subjects": 256} selected attempt charge: 1818625
+NE147 policy: {"channel_bytes": 262144, "channel_records": 256, "control_records": 256, "global_bytes": 4194304, "global_work": 1000000000000, "owner_bytes": 524288, "owner_control_records": 32, "owner_records": 512, "owner_work": 10000000000, "records": 4096}
+SM149 source preflight: 91 exact predecessor/compilation files; 15 focused tests registered; 14 NE147 focused tests registered.
+SM149 structural preflight passed; no Rust compilation, tests or guest execution.

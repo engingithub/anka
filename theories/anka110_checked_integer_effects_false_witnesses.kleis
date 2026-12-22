@@ -1,0 +1,199 @@
+// TC146 generated from scripts/generate-anka110-checked-integer.py.
+// Explicit Kleis disproof required.
+import "anka110_checked_integer_effects_core.kleis"
+
+example "CK146-effects-evaluation-exact" {
+    assert(¬(ck_evaluations(1,1,1,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-skip-r" {
+    assert(¬(¬ck_evaluations(0,1,1,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-repeat-r" {
+    assert(¬(¬ck_evaluations(2,1,1,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-skip-a" {
+    assert(¬(¬ck_evaluations(1,0,1,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-repeat-a" {
+    assert(¬(¬ck_evaluations(1,2,1,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-skip-b" {
+    assert(¬(¬ck_evaluations(1,1,0,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-repeat-b" {
+    assert(¬(¬ck_evaluations(1,1,2,cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-lost-snapshot" {
+    assert(¬(¬ck_evaluations(1,1,1,cf_no(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-lost-destination" {
+    assert(¬(¬ck_evaluations(1,1,1,cf_yes(),cf_no(),cf_yes())))
+}
+
+example "CK146-effects-evaluation-unsequenced-conflict" {
+    assert(¬(¬ck_evaluations(1,1,1,cf_yes(),cf_yes(),cf_no())))
+}
+
+example "CK146-effects-write-only-exact-tail" {
+    assert(¬(ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-single-byte-tail" {
+    assert(¬(ck_access(TDUChar,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(7),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-eight-byte-view" {
+    assert(¬(ck_access(TDLong,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(0),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-short-extent" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(7),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-one-past" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(8),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-outside-lower" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(7),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-outside-object" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(7),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-stale-generation" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(2),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-wrong-object" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(2),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-not-current" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-unauthentic" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-read-only" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(1)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-nonmodifiable" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "CK146-effects-wrong-layout" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}
+
+example "CK146-effects-null-identity" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(0),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(0),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-zero-generation" {
+    assert(¬(¬ck_access(TDShort,CPPointer(cf_id(1),cf_u(0),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(0),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-integer-bytes" {
+    assert(¬(¬ck_access(TDShort,CPBytes(cf_id(1)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-durable-reference" {
+    assert(¬(¬ck_access(TDShort,CPReference(cf_id(1),cf_u(1)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-word-does-not-fit" {
+    assert(¬(¬ck_access(TDInt,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(2),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-plain-char-kind" {
+    assert(¬(¬ck_access(TDChar,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-commit-normal" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_yes(),CKComputed(TDSChar,cf_u(42),cf_no()),cf_yes(),cf_yes(),3)=CKCommit(cf_u(42),cf_yes(),0,1,CKStored(cf_no()),3)))
+}
+
+example "CK146-effects-commit-overflow-still-stores" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_yes(),CKComputed(TDSChar,td_repr(TDSChar,cf_u(128)),cf_yes()),cf_yes(),cf_yes(),3)=CKCommit(cf_u(18446744073709551488),cf_yes(),0,1,CKStored(cf_yes()),3)))
+}
+
+example "CK146-effects-commit-no-old-read" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_no(),CKComputed(TDSChar,cf_u(7),cf_no()),cf_yes(),cf_yes(),3)=CKCommit(cf_u(7),cf_yes(),0,1,CKStored(cf_no()),3)))
+}
+
+example "CK146-effects-commit-overflow-initializes" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_no(),CKComputed(TDSChar,cf_u(0),cf_yes()),cf_yes(),cf_yes(),3)=CKCommit(cf_u(0),cf_yes(),0,1,CKStored(cf_yes()),3)))
+}
+
+example "CK146-effects-commit-denied-even-on-overflow" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_yes(),CKComputed(TDSChar,cf_u(0),cf_yes()),cf_yes(),cf_no(),3)=CKCommit(cf_u(11),cf_yes(),0,0,CKRejected,3)))
+}
+
+example "CK146-effects-commit-invalid-input" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_no(),CKInvalid,cf_yes(),cf_yes(),3)=CKCommit(cf_u(11),cf_no(),0,0,CKRejected,3)))
+}
+
+example "CK146-effects-commit-lost-snapshot" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_yes(),CKComputed(TDSChar,cf_u(42),cf_no()),cf_no(),cf_yes(),3)=CKCommit(cf_u(11),cf_yes(),0,0,CKRejected,3)))
+}
+
+example "CK146-effects-commit-wrong-type" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_yes(),CKComputed(TDUChar,cf_u(42),cf_no()),cf_yes(),cf_yes(),3)=CKCommit(cf_u(11),cf_yes(),0,0,CKRejected,3)))
+}
+
+example "CK146-effects-commit-noncanonical-result" {
+    assert(¬(ck_commit(TDSChar,cf_u(11),cf_yes(),CKComputed(TDSChar,cf_u(255),cf_no()),cf_yes(),cf_yes(),3)=CKCommit(cf_u(11),cf_yes(),0,0,CKRejected,3)))
+}
+
+example "CK146-effects-integrated-checked-add-overflow" {
+    assert(¬(ck_commit(TDUChar,cf_u(77),cf_no(),ck_add(TDUChar,TDUInt,cf_u(255),TDInt,cf_u(1)),ck_evaluations(1,1,1,cf_yes(),cf_yes(),cf_yes()),ck_access(TDUChar,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(7),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),3)=CKCommit(cf_u(0),cf_yes(),0,1,CKStored(cf_yes()),3)))
+}
+
+example "CK146-effects-integrated-checked-sub-snapshot-alias" {
+    assert(¬(ck_commit(TDShort,cf_u(12),cf_yes(),ck_sub(TDShort,TDShort,cf_u(12),TDInt,cf_u(19)),ck_evaluations(1,1,1,cf_yes(),cf_yes(),cf_yes()),ck_access(TDShort,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(6),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),3)=CKCommit(cf_u(18446744073709551609),cf_yes(),0,1,CKStored(cf_no()),3)))
+}
+
+example "CK146-effects-integrated-checked-mul-zero" {
+    assert(¬(ck_commit(TDLong,cf_u(77),cf_no(),ck_mul(TDLong,TDULong,cf_max(),TDInt,cf_u(0)),ck_evaluations(1,1,1,cf_yes(),cf_yes(),cf_yes()),ck_access(TDLong,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(0),cf_u(2)),cf_id(1),cf_u(1),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),3)=CKCommit(cf_u(0),cf_yes(),0,1,CKStored(cf_no()),3)))
+}
+
+example "CK146-effects-integrated-checked-overflow-stale" {
+    assert(¬(ck_commit(TDUChar,cf_u(77),cf_yes(),ck_add(TDUChar,TDUInt,cf_u(255),TDInt,cf_u(1)),ck_evaluations(1,1,1,cf_yes(),cf_yes(),cf_yes()),ck_access(TDUChar,CPPointer(cf_id(1),cf_u(1),cf_u(0),cf_u(8),cf_u(7),cf_u(2)),cf_id(1),cf_u(2),cf_u(8),cf_yes(),cf_yes(),cf_yes(),cf_yes()),3)=CKCommit(cf_u(77),cf_yes(),0,0,CKRejected,3)))
+}
+
+example "CK146-effects-provider-all" {
+    assert(¬(ck_available(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-provider-no-formal" {
+    assert(¬(¬ck_available(cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-provider-no-stage3" {
+    assert(¬(¬ck_available(cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-provider-no-abi2" {
+    assert(¬(¬ck_available(cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes())))
+}
+
+example "CK146-effects-provider-no-fixed-point" {
+    assert(¬(¬ck_available(cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes())))
+}
+
+example "CK146-effects-provider-no-guest" {
+    assert(¬(¬ck_available(cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no())))
+}

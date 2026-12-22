@@ -1,0 +1,242 @@
+// SA148 user-space adapter: surface; generated, not kernel semantics.
+import "anka110_signal_adapter_surface_core.kleis"
+
+example "SA148 surface 001: enabled SAInterrupt" {
+    assert(sa_supported(SAInterrupt))
+}
+
+example "SA148 surface 002: enabled SAResize" {
+    assert(sa_supported(SAResize))
+}
+
+example "SA148 surface 003: enabled SAShutdown" {
+    assert(sa_supported(SAShutdown))
+}
+
+example "SA148 surface 004: unknown not supported" {
+    assert(¬(sa_supported(SAUnsupported)))
+}
+
+example "SA148 surface 005: fill set exact enabled universe" {
+    assert(sa_fullset()=ne_u(7))
+}
+
+example "SA148 surface 006: representable set 0" {
+    assert(sa_set_ok(ne_u(0)))
+}
+
+example "SA148 surface 007: representable set 1" {
+    assert(sa_set_ok(ne_u(1)))
+}
+
+example "SA148 surface 008: representable set 2" {
+    assert(sa_set_ok(ne_u(2)))
+}
+
+example "SA148 surface 009: representable set 3" {
+    assert(sa_set_ok(ne_u(3)))
+}
+
+example "SA148 surface 010: representable set 4" {
+    assert(sa_set_ok(ne_u(4)))
+}
+
+example "SA148 surface 011: representable set 5" {
+    assert(sa_set_ok(ne_u(5)))
+}
+
+example "SA148 surface 012: representable set 6" {
+    assert(sa_set_ok(ne_u(6)))
+}
+
+example "SA148 surface 013: representable set 7" {
+    assert(sa_set_ok(ne_u(7)))
+}
+
+example "SA148 surface 014: reject stray bits 8" {
+    assert(¬(sa_set_ok(ne_u(8))))
+}
+
+example "SA148 surface 015: reject stray bits 15" {
+    assert(¬(sa_set_ok(ne_u(15))))
+}
+
+example "SA148 surface 016: reject stray bits 64" {
+    assert(¬(sa_set_ok(ne_u(64))))
+}
+
+example "SA148 surface 017: reject stray bits 18446744073709551615" {
+    assert(¬(sa_set_ok(ne_u(18446744073709551615))))
+}
+
+example "SA148 surface 018: membership SAInterrupt 1" {
+    assert(sa_masked(ne_u(1),SAInterrupt)=ne_yes())
+}
+
+example "SA148 surface 019: membership SAInterrupt 2" {
+    assert(sa_masked(ne_u(2),SAInterrupt)=ne_no())
+}
+
+example "SA148 surface 020: membership SAResize 2" {
+    assert(sa_masked(ne_u(2),SAResize)=ne_yes())
+}
+
+example "SA148 surface 021: membership SAResize 1" {
+    assert(sa_masked(ne_u(1),SAResize)=ne_no())
+}
+
+example "SA148 surface 022: membership SAShutdown 4" {
+    assert(sa_masked(ne_u(4),SAShutdown)=ne_yes())
+}
+
+example "SA148 surface 023: membership SAUnsupported 7" {
+    assert(sa_masked(ne_u(7),SAUnsupported)=ne_no())
+}
+
+example "SA148 surface 024: install returns complete old action" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChanged(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 025: query preserves old action" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAQuery,NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChanged(SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 026: restore ignore without handler validation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAIgnore,ne_u(0),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_no(),ne_no(),ne_yes())=SAChanged(SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 027: unsupported label no mutation" {
+    assert(sa_change(SAUnsupported,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 028: wrong owner no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_no(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 029: bad span no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_no(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 030: reentrant mutation no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 031: raw entry no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_no(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 032: revoked entry no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_no(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 033: wrong image no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(11),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 034: quota refusal no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_no())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 035: unimplemented flags no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(0),ne_u(1))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 036: invalid handler mask no mutation" {
+    assert(sa_change(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),SAReplace(SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(8),ne_u(0))),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAChangeDenied(SAConfig(SAIgnore,ne_u(0),ne_u(0))))
+}
+
+example "SA148 surface 037: mask SABlock" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SABlock,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskChanged(ne_u(3),ne_u(2)))
+}
+
+example "SA148 surface 038: mask SAUnblock" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SAUnblock,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskChanged(ne_u(2),ne_u(2)))
+}
+
+example "SA148 surface 039: mask SASetMask" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SASetMask,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskChanged(ne_u(1),ne_u(2)))
+}
+
+example "SA148 surface 040: mask SAQueryMask" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SAQueryMask,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskChanged(ne_u(2),ne_u(2)))
+}
+
+example "SA148 surface 041: unblock actual member" {
+    assert(sa_mask_change(ne_u(2),ne_u(2),SAUnblock,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskChanged(ne_u(0),ne_u(2)))
+}
+
+example "SA148 surface 042: mask unknown operation" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SAUnknownMaskOp,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskDenied(ne_u(2)))
+}
+
+example "SA148 surface 043: mask unsupported bit" {
+    assert(sa_mask_change(ne_u(2),ne_u(8),SABlock,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskDenied(ne_u(2)))
+}
+
+example "SA148 surface 044: mask wrong owner" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SABlock,ne_no(),ne_yes(),ne_no(),ne_yes())=SAMaskDenied(ne_u(2)))
+}
+
+example "SA148 surface 045: mask invalid span" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SABlock,ne_yes(),ne_no(),ne_no(),ne_yes())=SAMaskDenied(ne_u(2)))
+}
+
+example "SA148 surface 046: mask active handler" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SABlock,ne_yes(),ne_yes(),ne_yes(),ne_yes())=SAMaskDenied(ne_u(2)))
+}
+
+example "SA148 surface 047: mask budget" {
+    assert(sa_mask_change(ne_u(2),ne_u(1),SABlock,ne_yes(),ne_yes(),ne_no(),ne_no())=SAMaskDenied(ne_u(2)))
+}
+
+example "SA148 surface 048: query ignores absent input" {
+    assert(sa_mask_change(ne_u(2),ne_u(18446744073709551615),SAQueryMask,ne_yes(),ne_yes(),ne_no(),ne_yes())=SAMaskChanged(ne_u(2),ne_u(2)))
+}
+
+example "SA148 surface 049: emptyset initializes local output" {
+    assert(sa_set_edit(ne_u(255),SAResize,SAEmptySet,ne_yes(),ne_yes())=SASetWritten(ne_u(0)))
+}
+
+example "SA148 surface 050: fillset initializes only chosen labels" {
+    assert(sa_set_edit(ne_u(255),SAResize,SAFillSet,ne_yes(),ne_yes())=SASetWritten(ne_u(7)))
+}
+
+example "SA148 surface 051: addset preserves prior enabled member" {
+    assert(sa_set_edit(ne_u(1),SAResize,SAAddSet,ne_yes(),ne_yes())=SASetWritten(ne_u(3)))
+}
+
+example "SA148 surface 052: duplicate addset is idempotent" {
+    assert(sa_set_edit(ne_u(3),SAResize,SAAddSet,ne_yes(),ne_yes())=SASetWritten(ne_u(3)))
+}
+
+example "SA148 surface 053: invalid label set unchanged" {
+    assert(sa_set_edit(ne_u(3),SAUnsupported,SAAddSet,ne_yes(),ne_yes())=SASetDenied(ne_u(3)))
+}
+
+example "SA148 surface 054: invalid input set set unchanged" {
+    assert(sa_set_edit(ne_u(8),SAResize,SAAddSet,ne_yes(),ne_yes())=SASetDenied(ne_u(8)))
+}
+
+example "SA148 surface 055: bad output span set unchanged" {
+    assert(sa_set_edit(ne_u(3),SAResize,SAAddSet,ne_no(),ne_yes())=SASetDenied(ne_u(3)))
+}
+
+example "SA148 surface 056: work denial set unchanged" {
+    assert(sa_set_edit(ne_u(3),SAResize,SAAddSet,ne_yes(),ne_no())=SASetDenied(ne_u(3)))
+}
+
+example "SA148 surface 057: ordinary handler sets boolean flag" {
+    assert(sa_flag_store(SAFlag(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_no()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SAFlag(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes()))
+}
+
+example "SA148 surface 058: wrong incarnation cannot set flag" {
+    assert(sa_flag_store(SAFlag(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_no()),NEContext(NEKey(ne_u(7),ne_g(5)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SAFlag(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_no()))
+}
+
+example "SA148 surface 059: no async flag store from adapter" {
+    assert(sa_flag_store(SAFlag(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_no()),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_yes(),ne_yes(),ne_no(),ne_yes())=SAFlag(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_no()))
+}
+
+example "SA148 surface 060: symbolic selected masks confined to label set" {
+    assert(∀(m : BitVec64). (∀(r : BitVec64). ((sa_set_ok(m) ∧ sa_set_ok(r)) → sa_set_ok(bvor(m,r)))))
+}

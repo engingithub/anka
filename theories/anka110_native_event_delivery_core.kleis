@@ -1,0 +1,73 @@
+import "anka110_native_event_core.kleis"
+import "anka110_native_event_control_core.kleis"
+// Atomic check-or-install, exact source cursor. Current/observed are
+// monotonic within one endpoint incarnation, never compared across reuse.
+data NEWaitDecision = NEWaitDenied | NEReady | NEBlock | NEWouldBlock
+data NEWait = NEWait(target : NEKey,endpoint : NEEndpoint,observed : BitVec64,token : NEIdentity)
+define ne_wait_decide(target : NEKey,endpoint : NEEndpoint,observed : BitVec64,current : BitVec64,
+    pending : Bool,authorized : Bool,live : Bool,can_block : Bool,wait_reserved : Bool) : NEWaitDecision =
+    if ¬authorized ∨ ¬live ∨ target≠ne_endpoint_owner(endpoint) ∨ bvugt(observed,current) then NEWaitDenied else
+        if pending then NEReady else
+            if observed≠current then NEWaitDenied else
+                if ¬can_block then NEWouldBlock else
+                    if wait_reserved then NEBlock else NEWaitDenied
+// Install a token only at the same serialized cut as the empty check.
+// Freshness is resolved by the protected wait registry.
+data NEWaitInstall = NEWaitOutcome(decision : NEWaitDecision) | NEInstalled(wait : NEWait)
+define ne_install_wait(target : NEKey,endpoint : NEEndpoint,observed : BitVec64,current : BitVec64,
+    token : NEIdentity,pending : Bool,authorized : Bool,live : Bool,can_block : Bool,
+    wait_reserved : Bool,fresh : Bool) : NEWaitInstall =
+    match ne_wait_decide(target,endpoint,observed,current,pending,authorized,live,can_block,wait_reserved) {
+        NEBlock => if fresh then NEInstalled(NEWait(target,endpoint,observed,token)) else NEWaitOutcome(NEWaitDenied) |
+        NEReady => NEWaitOutcome(NEReady) | NEWouldBlock => NEWaitOutcome(NEWouldBlock) |
+        NEWaitDenied => NEWaitOutcome(NEWaitDenied) }
+define ne_wait_wake(w : NEWait,target : NEKey,endpoint : NEEndpoint,token : NEIdentity,current : BitVec64,
+    active : Bool,live : Bool,ready : Bool,receipt_authentic : Bool) =
+    match w { NEWait(p,e,o,t) => active ∧ live ∧ ready ∧ receipt_authentic ∧
+        p=target ∧ e=endpoint ∧ t=token ∧ target=ne_endpoint_owner(endpoint) ∧ bvugt(current,o) }
+// Optional notification upcall is a separately admitted typed entry, not
+// supervisor EventCause and not a raw instruction address. Native wait/poll
+// needs no upcall; handlers never own scheduler/fault/termination authority.
+data NEContext = NEContext(process : NEKey,context : BitVec64,domain : BitVec64,image : NEIdentity)
+data NEEntry = NEEntry(image : NEIdentity,entry : BitVec64)
+define ne_entry_ok(entry : NEEntry,ctx : NEContext,typed_admitted : Bool,entry_live : Bool) =
+    match entry { NEEntry(i,e) => match ctx { NEContext(k,c,d,im) =>
+        typed_admitted ∧ entry_live ∧ i=im }}
+// Each Boolean below is derived at the trusted delivery boundary: checked
+// safe point, quiescent critical regions and private frame reservation.
+define ne_upcall_admit(p : NEProc,ctx : NEContext,entry : NEEntry,pending : Bool,received : Bool,
+    enabled : Bool,boundary : Bool,critical_clear : Bool,frame_reserved : Bool,
+    typed_admitted : Bool,entry_live : Bool) =
+    match p { NEProc(k,s,pa,b,u,sh,r) => match ctx { NEContext(ck,c,d,i) =>
+        ne_proc_valid(p) ∧ ne_schedulable(p) ∧ k=ck ∧ ¬u ∧ pending ∧ received ∧ enabled ∧ boundary ∧
+        critical_clear ∧ frame_reserved ∧ ne_entry_ok(entry,ctx,typed_admitted,entry_live) }}
+// Private save/restore is an exact identity for the complete protected image;
+// payload/register/kind/PC/flags/call-frames/privilege are not guest writable.
+// The saved image is not a source of fresh authority: resumed accesses use
+// current generation and rights. An actual runtime refinement must bind all
+// those fields to the private snapshot and prove current-liveness checks.
+data NEFrame = NEFrame(ctx : NEContext,id : NEIdentity,snapshot : NEIdentity)
+data NEReturn = NERestore(snapshot : NEIdentity) | NERejectReturn
+define ne_return(p : NEProc,frame : NEFrame,context : NEContext,token : NEIdentity,
+    private_exact : Bool,frames_unwound : Bool,live : Bool) : NEReturn =
+    match p { NEProc(k,s,pa,b,u,sh,r) => match frame { NEFrame(ctx,id,snap) =>
+        match context { NEContext(ck,c,d,i) =>
+            if ne_proc_valid(p) ∧ ne_schedulable(p) ∧ u ∧ k=ck ∧ ctx=context ∧ id=token ∧
+                private_exact ∧ frames_unwound ∧ live then NERestore(snap) else NERejectReturn }}}
+// Only the validated return transition consumes the active upcall marker.
+define ne_return_proc(p : NEProc,frame : NEFrame,context : NEContext,token : NEIdentity,
+    private_exact : Bool,frames_unwound : Bool,live : Bool) : NEProc =
+    match ne_return(p,frame,context,token,private_exact,frames_unwound,live) {
+    NERejectReturn => p | NERestore(snap) => match p { NEProc(k,s,pa,b,u,sh,r) =>
+        NEProc(k,s,pa,b,ne_no(),sh,r) }}
+define ne_begin_upcall(p : NEProc,ctx : NEContext,entry : NEEntry,pending : Bool,received : Bool,
+    enabled : Bool,boundary : Bool,critical_clear : Bool,frame_reserved : Bool,
+    typed_admitted : Bool,entry_live : Bool) : NEProc =
+    if ne_upcall_admit(p,ctx,entry,pending,received,enabled,boundary,critical_clear,frame_reserved,typed_admitted,entry_live) then
+        match p { NEProc(k,s,pa,b,u,sh,r) => NEProc(k,s,pa,b,ne_yes(),sh,r) } else p
+// Optional upcall resource profile: bounded notifications only; general
+// application effects run later through ordinary dispatch, never through a
+// hidden reentrant lock/allocator/blocking call from a callback.
+data NEHandlerEffect = NEFlagStore | NEAck | NENonblockingPost | NEBlockingWait | NEAllocate | NELock | NEFileMutation
+define ne_handler_effect(e : NEHandlerEffect,authorized : Bool,bounded : Bool) =
+    authorized ∧ bounded ∧ (e=NEFlagStore ∨ e=NEAck ∨ e=NENonblockingPost)

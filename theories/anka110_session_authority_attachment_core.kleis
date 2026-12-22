@@ -1,0 +1,29 @@
+import "anka110_session_authority_membership_core.kleis"
+// Pure cut shared with the restricted compatibility projection; actual
+// SM149 attachment authority is additionally resolved by the wrappers above.
+define sm_epoch_detach(current : BitVec64,p : SMAttachmentPhase,presented : BitVec64,open : Bool,authorized : Bool) =
+    if open ∧ authorized ∧ current=presented ∧ p=SMAttached then SMDetached else p
+define sm_epoch_advance(current : BitVec64,p : SMAttachmentPhase,open : Bool,authorized : Bool,participant_live : Bool) =
+    if open ∧ authorized ∧ participant_live ∧ p=SMDetached ∧ sm_nextable(current) then bvadd(current,sm_u(1)) else current
+
+// Initial lane creation and reattachment both require an independently
+// provisioned transport and resource custody. Direct takeover is disallowed.
+define sm_attach_new(s : SMSession,m : SMMember,a : SMAttachment,g : SMGrant,u : SMUse,
+    actor_verified : Bool,transport_bound : Bool,fresh_lane : Bool,reserved : Bool) =
+    match a { SMAttachment(r,p) => match r { SMRoute(si,mi,l,e,t,actor) =>
+        p=SMAttached ∧ e=sm_u(1) ∧ sm_route_matches(s,m,r) ∧
+        sm_auth(g,u,SMMemberScope(si,mi),SMAttach) ∧ actor_verified ∧ transport_bound ∧ fresh_lane ∧ reserved }}
+define sm_detach(s : SMSession,m : SMMember,a : SMAttachment,r : SMRoute,g : SMGrant,u : SMUse) : SMAttachment =
+    if sm_attachment_live(s,m,a,r) ∧ sm_auth(g,u,SMRouteScope(r),SMDetach)
+    then match r { SMRoute(si,mi,l,e,t,actor) => SMAttachment(r,sm_epoch_detach(e,SMAttached,e,sm_open(s),sm_yes())) } else a
+// A verified loss of the entire connection (not just receive EOF) can
+// detach that exact transport without acquiring administrative close rights.
+define sm_transport_lost(s : SMSession,m : SMMember,a : SMAttachment,r : SMRoute,verified : Bool,terminal : Bool) : SMAttachment =
+    if verified ∧ terminal ∧ sm_attachment_live(s,m,a,r) then match r { SMRoute(si,mi,l,e,t,actor) => SMAttachment(r,sm_epoch_detach(e,SMAttached,e,sm_open(s),sm_yes())) } else a
+define sm_reattach(s : SMSession,m : SMMember,a : SMAttachment,previous : SMRoute,new_link : SMId,new_actor : SMActor,
+    g : SMGrant,u : SMUse,actor_verified : Bool,transport_bound : Bool,reserved : Bool) : SMAttachment =
+    match a { SMAttachment(r,p) => match r { SMRoute(si,mi,l,e,t,actor) =>
+        if p=SMDetached ∧ r=previous ∧ sm_route_matches(s,m,r) ∧ sm_member_actor(s,m,new_actor) ∧
+            sm_auth(g,u,SMMemberScope(si,mi),SMAttach) ∧ actor_verified ∧ transport_bound ∧ reserved ∧
+            new_link≠t ∧ sm_nextable(e)
+        then SMAttachment(SMRoute(si,mi,l,sm_epoch_advance(e,p,sm_open(s),sm_yes(),sm_yes()),new_link,new_actor),SMAttached) else a }}

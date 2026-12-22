@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "date": "2026-12-22",
+  "task": "SM149 runtime implementation",
+  "status": "implementation_structural_and_formal_pass_rust_laptop_pending",
+  "baseline_archive_sha256": "e8a4b964a27482539647212b6028b3e38110db5cf8765f164a9ea96ea514aa07",
+  "formal_overlay_verification_sha256": "e9ee16c42d6ad9b3a095461ffdca4a10c17c97eeac609016b0b00d4296f7d39c",
+  "developer_formal_log_sha256": "00dbe9521fdb0a478844d3ef18b81b67f825eace1424358ce41bc3962be3df44",
+  "preexisting_kleis": {
+    "binary_sha256": "f3080a3660050573f6379b9814b6fb0140c0cc60953b195b379e2d61611ced53",
+    "stdlib_prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432"
+  },
+  "formal_reruns": {
+    "SM149": {
+      "positive": 373,
+      "hostile_disproved": 373,
+      "python": 8
+    },
+    "NE147": {
+      "positive": 251,
+      "hostile_disproved": 251,
+      "python": 6
+    },
+    "SA148": {
+      "positive": 213,
+      "hostile_disproved": 213,
+      "scope": "exclusive Kleis only"
+    }
+  },
+  "structural_preflight_passed": true,
+  "runner_python_tests_passed": 6,
+  "baseline_pins_verified": 91,
+  "sm149_rust_tests_registered": 15,
+  "ne147_rust_tests_registered": 14,
+  "remote_rust_build_typecheck_test": false,
+  "new_fixed_point_acceptance": "pending laptop",
+  "previous_sa148_guest_geometry": {
+    "aom_bytes": 770520,
+    "image_bytes": 500208,
+    "stage3_exit": 42,
+    "abi2_exit": 42
+  },
+  "changed_source_sha256": {
+    "src/anka64/os.rs": "0e77a6d45b738581cf9d6619996571c4c3a5afb7200086cf4da100f5849ddad4",
+    "src/anka64/os/native_events.rs": "7d6400e4f10ce7148fbad8e52b449b896f5df8825ea570fe8051d5dc9a4f8337",
+    "src/anka64/os/native_events/operation.rs": "faf3590147d063132fbbc9be8bcf3e50e562835bac5446c1fcb4e1a24a47fa23",
+    "src/anka64/os/native_events/session_authority.rs": "003945f9e86c27ded542f3ba07ae7aced58b4a1851305276a24c74d98c66fe82",
+    "src/anka64/os/native_events/session_authority/bridge.rs": "118438fd460bc6a315befeb1a3edb01f94fec955184af73e68bb5729f1d2224e",
+    "src/anka64/os/native_events/session_authority/operations.rs": "3b734a33150e511c4249a76ec60783cbbdac0fdd3b71e9fcd6fac311cddae26d",
+    "src/anka64/os/native_events/session_authority/policy.rs": "5f6854fb08a4eb697edb096acd2e5bf3b963d1a33aa7c2b3d9962787d63835a1",
+    "src/anka64/os/native_events/session_authority/routing.rs": "ffaf90831c4feddd24713a6d2cadaa39ea1351dd9b3aaa5b7427a1c4fa023c2c",
+    "src/anka64/os/native_events/session_authority/tests.rs": "6d163e411c55b4a485fd5d313ae987b327b0b81172de35971d94c9452b024b9a",
+    "config/session-authority.conf": "1f5092ff0eff8244d8bc5e9aea7432f8a8a5afa2bca6798474ec5dc41e91df0d",
+    "config/session-authority-runtime-pins.json": "c6b9761d782093b54178f7d1f1f0765955b6b653a21bd55782398376739c828b",
+    "scripts/anka_session_authority_runtime.py": "e9157b7e98925d1b8ab8a7e30e088063e67a64efa8e7ae35ce78e27d812ea5eb",
+    "scripts/check-anka110-session-authority-runtime.sh": "3115f8c668965b5dd77350868796eb3af4a84e01dbd07a54c59debe920270936",
+    "scripts/test_anka110_session_authority_runtime.py": "9aba26f369b3250463d2243286147f5843a2603e7a76013184d5776927cb2909",
+    "docs/SESSION_AUTHORITY_RUNTIME_KLEIS.log": "2f6ea72c70a38f84f71c597bf1db402119b95b2ed35f17f53c5f997f8cdc56bd",
+    "docs/SESSION_AUTHORITY_RUNTIME_PREDECESSORS.log": "c7db8583855ffda0b2761f1d2315ce14b7c1d345575b4d4e12c96a5ee019865b",
+    "docs/SESSION_AUTHORITY_RUNTIME_PREFLIGHT.log": "3fdde8fccc82fc52b4f6e4bc47a3cfb3e032b0a16dcbd78d7c148a63c20ab094",
+    "docs/SESSION_AUTHORITY_LAPTOP_KLEIS.log": "6518a786538120a2908d3f2549e15aea3daf3be741732809821dc90f2e4c67b0"
+  }
+}

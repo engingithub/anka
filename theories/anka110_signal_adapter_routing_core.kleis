@@ -1,0 +1,45 @@
+import "anka110_signal_adapter_surface_core.kleis"
+import "anka110_native_event_session_core.kleis"
+// Terminal cut is independently authenticated by NE147. A close notice is
+// never converted into a shutdown, and an ordinary post never gets terminal
+// provenance by supplying an integer resembling a terminal payload.
+define sa_terminal_label(k : NETerminalKind) : SALabel =
+    match k { NEGeometry => SAResize | NEAttention => SAInterrupt | NECloseNotice => SAUnsupported }
+define sa_terminal_admit(session : NESession,id : NEIdentity,epoch : BitVec64,endpoint : NEEndpoint,
+    kind : NETerminalKind,bound_endpoint : NEEndpoint,bound_kind : NETerminalKind,
+    authenticated : Bool,post_cap : Bool,live : Bool,close_cut : Bool,
+    receive_exact : Bool,receipt_exact : Bool,charged : Bool) =
+    sa_supported(sa_terminal_label(kind)) ∧ receive_exact ∧ receipt_exact ∧ charged ∧
+    ne_terminal_post(session,id,epoch,endpoint,kind,bound_endpoint,bound_kind,authenticated,post_cap,live,close_cut)
+// The shutdown latch is queried via native exact process context, not
+// manufactured from a terminal disconnect/close or scalar event.
+define sa_shutdown_pending(proc : NEProc,target : NEKey,authenticated : Bool) =
+    match proc { NEProc(k,s,pa,b,u,sh,r) => ne_proc_valid(proc) ∧ s=NERunning ∧ k=target ∧ sh ∧ authenticated }
+// A versioned resize observation is held even when the user mask blocks it.
+// Endpoint sequence is monotonic within a binding, and attachment replacement
+// needs an authorized fresh binding and fresh geometry snapshot.
+data SAResizeState = SAResizeState(session : NEIdentity,attachment : BitVec64,endpoint : NEEndpoint,last : BitVec64,pending : Bool,value : BitVec64)
+define sa_resize_ingest(s : SAResizeState,id : NEIdentity,epoch : BitVec64,e : NEEndpoint,seq : BitVec64,
+    geometry : BitVec64,accepted : Bool,stored : Bool) =
+    match s { SAResizeState(i,a,ep,last,p,v) =>
+        if accepted ∧ stored ∧ i=id ∧ a=epoch ∧ ep=e ∧ bvugt(seq,last)
+        then SAResizeState(i,a,ep,seq,ne_yes(),geometry) else s }
+define sa_resize_consume(s : SAResizeState,epoch : BitVec64,seq : BitVec64,dispatch_consumed : Bool,exact : Bool) =
+    match s { SAResizeState(i,a,ep,last,p,v) =>
+        if p ∧ a=epoch ∧ last=seq ∧ dispatch_consumed ∧ exact
+        then SAResizeState(i,a,ep,last,ne_no(),v) else s }
+// Keep high-water sequence for same endpoint across attachment epochs;
+// a newly bound endpoint must be initialized from its own native cursor.
+define sa_resize_reattach(s : SAResizeState,id : NEIdentity,new_epoch : BitVec64,e : NEEndpoint,
+    authorized : Bool,storage_ready : Bool) =
+    match s { SAResizeState(i,a,ep,last,p,v) =>
+        if authorized ∧ storage_ready ∧ i=id ∧ ep=e ∧ bvugt(new_epoch,a)
+        then SAResizeState(i,new_epoch,ep,last,ne_no(),v) else s }
+// Shutdown is a per-incarnation level latch; once dispatched/ignored under
+// the selected action, don't manufacture endlessly repeating signal calls.
+data SAShutdownState = SAShutdownState(target : NEKey,seen : Bool)
+define sa_shutdown_ready(s : SAShutdownState,proc : NEProc,authenticated : Bool) =
+    match s { SAShutdownState(k,seen) => ¬seen ∧ sa_shutdown_pending(proc,k,authenticated) }
+define sa_shutdown_consume(s : SAShutdownState,proc : NEProc,authenticated : Bool,dispatch_consumed : Bool) =
+    match s { SAShutdownState(k,seen) =>
+        if dispatch_consumed ∧ sa_shutdown_ready(s,proc,authenticated) then SAShutdownState(k,ne_yes()) else s }

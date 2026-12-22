@@ -1,0 +1,379 @@
+// TC146 generated from scripts/generate-anka110-checked-integer.py.
+// Explicit Kleis disproof required.
+import "anka110_checked_integer_multiply_core.kleis"
+
+example "CK146-multiply-TDSChar-upper-fit" {
+    assert(¬(ck_mul(TDSChar,TDLongLong,cf_u(127),TDLongLong,cf_u(1))=CKComputed(TDSChar,cf_u(127),cf_no())))
+}
+
+example "CK146-multiply-TDSChar-upper-over" {
+    assert(¬(ck_mul(TDSChar,TDLongLong,cf_u(127),TDLongLong,cf_u(2))=CKComputed(TDSChar,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDSChar-lower-fit" {
+    assert(¬(ck_mul(TDSChar,TDLongLong,cf_u(18446744073709551488),TDLongLong,cf_u(1))=CKComputed(TDSChar,cf_u(18446744073709551488),cf_no())))
+}
+
+example "CK146-multiply-TDSChar-lower-over" {
+    assert(¬(ck_mul(TDSChar,TDLongLong,cf_u(18446744073709551488),TDLongLong,cf_u(2))=CKComputed(TDSChar,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-TDSChar-zero-times-bound" {
+    assert(¬(ck_mul(TDSChar,TDLongLong,cf_u(0),TDLongLong,cf_u(127))=CKComputed(TDSChar,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDUChar-upper-fit" {
+    assert(¬(ck_mul(TDUChar,TDLongLong,cf_u(255),TDLongLong,cf_u(1))=CKComputed(TDUChar,cf_u(255),cf_no())))
+}
+
+example "CK146-multiply-TDUChar-upper-over" {
+    assert(¬(ck_mul(TDUChar,TDLongLong,cf_u(255),TDLongLong,cf_u(2))=CKComputed(TDUChar,cf_u(254),cf_yes())))
+}
+
+example "CK146-multiply-TDUChar-lower-fit" {
+    assert(¬(ck_mul(TDUChar,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDUChar,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDUChar-negative-product" {
+    assert(¬(ck_mul(TDUChar,TDLongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDUChar,cf_u(255),cf_yes())))
+}
+
+example "CK146-multiply-TDUChar-zero-times-bound" {
+    assert(¬(ck_mul(TDUChar,TDLongLong,cf_u(0),TDLongLong,cf_u(255))=CKComputed(TDUChar,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDShort-upper-fit" {
+    assert(¬(ck_mul(TDShort,TDLongLong,cf_u(32767),TDLongLong,cf_u(1))=CKComputed(TDShort,cf_u(32767),cf_no())))
+}
+
+example "CK146-multiply-TDShort-upper-over" {
+    assert(¬(ck_mul(TDShort,TDLongLong,cf_u(32767),TDLongLong,cf_u(2))=CKComputed(TDShort,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDShort-lower-fit" {
+    assert(¬(ck_mul(TDShort,TDLongLong,cf_u(18446744073709518848),TDLongLong,cf_u(1))=CKComputed(TDShort,cf_u(18446744073709518848),cf_no())))
+}
+
+example "CK146-multiply-TDShort-lower-over" {
+    assert(¬(ck_mul(TDShort,TDLongLong,cf_u(18446744073709518848),TDLongLong,cf_u(2))=CKComputed(TDShort,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-TDShort-zero-times-bound" {
+    assert(¬(ck_mul(TDShort,TDLongLong,cf_u(0),TDLongLong,cf_u(32767))=CKComputed(TDShort,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDUShort-upper-fit" {
+    assert(¬(ck_mul(TDUShort,TDLongLong,cf_u(65535),TDLongLong,cf_u(1))=CKComputed(TDUShort,cf_u(65535),cf_no())))
+}
+
+example "CK146-multiply-TDUShort-upper-over" {
+    assert(¬(ck_mul(TDUShort,TDLongLong,cf_u(65535),TDLongLong,cf_u(2))=CKComputed(TDUShort,cf_u(65534),cf_yes())))
+}
+
+example "CK146-multiply-TDUShort-lower-fit" {
+    assert(¬(ck_mul(TDUShort,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDUShort,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDUShort-negative-product" {
+    assert(¬(ck_mul(TDUShort,TDLongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDUShort,cf_u(65535),cf_yes())))
+}
+
+example "CK146-multiply-TDUShort-zero-times-bound" {
+    assert(¬(ck_mul(TDUShort,TDLongLong,cf_u(0),TDLongLong,cf_u(65535))=CKComputed(TDUShort,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDInt-upper-fit" {
+    assert(¬(ck_mul(TDInt,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(1))=CKComputed(TDInt,cf_u(9223372036854775807),cf_no())))
+}
+
+example "CK146-multiply-TDInt-upper-over" {
+    assert(¬(ck_mul(TDInt,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(2))=CKComputed(TDInt,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDInt-lower-fit" {
+    assert(¬(ck_mul(TDInt,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(1))=CKComputed(TDInt,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-TDInt-lower-over" {
+    assert(¬(ck_mul(TDInt,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(2))=CKComputed(TDInt,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-TDInt-zero-times-bound" {
+    assert(¬(ck_mul(TDInt,TDLongLong,cf_u(0),TDLongLong,cf_u(9223372036854775807))=CKComputed(TDInt,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDUInt-upper-fit" {
+    assert(¬(ck_mul(TDUInt,TDULongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDUInt,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-TDUInt-upper-over" {
+    assert(¬(ck_mul(TDUInt,TDULongLong,cf_max(),TDLongLong,cf_u(2))=CKComputed(TDUInt,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDUInt-lower-fit" {
+    assert(¬(ck_mul(TDUInt,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDUInt,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDUInt-negative-product" {
+    assert(¬(ck_mul(TDUInt,TDLongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDUInt,cf_max(),cf_yes())))
+}
+
+example "CK146-multiply-TDUInt-zero-times-bound" {
+    assert(¬(ck_mul(TDUInt,TDLongLong,cf_u(0),TDULongLong,cf_max())=CKComputed(TDUInt,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDLong-upper-fit" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(1))=CKComputed(TDLong,cf_u(9223372036854775807),cf_no())))
+}
+
+example "CK146-multiply-TDLong-upper-over" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(2))=CKComputed(TDLong,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDLong-lower-fit" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(1))=CKComputed(TDLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-TDLong-lower-over" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(2))=CKComputed(TDLong,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-TDLong-zero-times-bound" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(0),TDLongLong,cf_u(9223372036854775807))=CKComputed(TDLong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDULong-upper-fit" {
+    assert(¬(ck_mul(TDULong,TDULongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDULong,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-TDULong-upper-over" {
+    assert(¬(ck_mul(TDULong,TDULongLong,cf_max(),TDLongLong,cf_u(2))=CKComputed(TDULong,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDULong-lower-fit" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDULong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDULong-negative-product" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDULong,cf_max(),cf_yes())))
+}
+
+example "CK146-multiply-TDULong-zero-times-bound" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(0),TDULongLong,cf_max())=CKComputed(TDULong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDLongLong-upper-fit" {
+    assert(¬(ck_mul(TDLongLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(1))=CKComputed(TDLongLong,cf_u(9223372036854775807),cf_no())))
+}
+
+example "CK146-multiply-TDLongLong-upper-over" {
+    assert(¬(ck_mul(TDLongLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(2))=CKComputed(TDLongLong,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDLongLong-lower-fit" {
+    assert(¬(ck_mul(TDLongLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(1))=CKComputed(TDLongLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-TDLongLong-lower-over" {
+    assert(¬(ck_mul(TDLongLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(2))=CKComputed(TDLongLong,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-TDLongLong-zero-times-bound" {
+    assert(¬(ck_mul(TDLongLong,TDLongLong,cf_u(0),TDLongLong,cf_u(9223372036854775807))=CKComputed(TDLongLong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDULongLong-upper-fit" {
+    assert(¬(ck_mul(TDULongLong,TDULongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDULongLong,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-TDULongLong-upper-over" {
+    assert(¬(ck_mul(TDULongLong,TDULongLong,cf_max(),TDLongLong,cf_u(2))=CKComputed(TDULongLong,cf_u(18446744073709551614),cf_yes())))
+}
+
+example "CK146-multiply-TDULongLong-lower-fit" {
+    assert(¬(ck_mul(TDULongLong,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDULongLong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-TDULongLong-negative-product" {
+    assert(¬(ck_mul(TDULongLong,TDLongLong,cf_max(),TDLongLong,cf_u(1))=CKComputed(TDULongLong,cf_max(),cf_yes())))
+}
+
+example "CK146-multiply-TDULongLong-zero-times-bound" {
+    assert(¬(ck_mul(TDULongLong,TDLongLong,cf_u(0),TDULongLong,cf_max())=CKComputed(TDULongLong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-mixed-0" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_max())=CKComputed(TDLong,cf_u(9223372036854775808),cf_yes())))
+}
+
+example "CK146-multiply-mixed-1" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_max(),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775808),cf_yes())))
+}
+
+example "CK146-multiply-mixed-2" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(0))=CKComputed(TDLong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-mixed-3" {
+    assert(¬(ck_mul(TDLong,TDULongLong,cf_max(),TDLongLong,cf_max())=CKComputed(TDLong,cf_u(1),cf_yes())))
+}
+
+example "CK146-multiply-mixed-4" {
+    assert(¬(ck_mul(TDLong,TDLongLong,cf_max(),TDULongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-mixed-5" {
+    assert(¬(ck_mul(TDLong,TDULongLong,cf_u(9223372036854775808),TDLongLong,cf_max())=CKComputed(TDLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-mixed-6" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_max())=CKComputed(TDULong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-mixed-7" {
+    assert(¬(ck_mul(TDULong,TDULongLong,cf_max(),TDULongLong,cf_max())=CKComputed(TDULong,cf_u(1),cf_yes())))
+}
+
+example "CK146-multiply-mixed-8" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_max(),TDULongLong,cf_max())=CKComputed(TDULong,cf_u(1),cf_yes())))
+}
+
+example "CK146-multiply-mixed-9" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(0),TDULongLong,cf_max())=CKComputed(TDULong,cf_u(0),cf_no())))
+}
+
+example "CK146-multiply-mixed-10" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(4294967296),TDLongLong,cf_u(4294967296))=CKComputed(TDULong,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-mixed-11" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(4294967295),TDLongLong,cf_u(4294967297))=CKComputed(TDULong,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-mixed-12" {
+    assert(¬(ck_mul(TDSChar,TDLongLong,cf_u(18446744073709551600),TDLongLong,cf_u(8))=CKComputed(TDSChar,cf_u(18446744073709551488),cf_no())))
+}
+
+example "CK146-multiply-mixed-13" {
+    assert(¬(ck_mul(TDUChar,TDLongLong,cf_u(18446744073709551601),TDLongLong,cf_u(18446744073709551599))=CKComputed(TDUChar,cf_u(255),cf_no())))
+}
+
+example "CK146-multiply-mixed-14" {
+    assert(¬(ck_mul(TDShort,TDLongLong,cf_u(18446744073709551488),TDLongLong,cf_u(256))=CKComputed(TDShort,cf_u(18446744073709518848),cf_no())))
+}
+
+example "CK146-multiply-mixed-15" {
+    assert(¬(ck_mul(TDUShort,TDLongLong,cf_u(256),TDLongLong,cf_u(256))=CKComputed(TDUShort,cf_u(0),cf_yes())))
+}
+
+example "CK146-multiply-source-TDSChar" {
+    assert(¬(ck_mul(TDULong,TDSChar,cf_u(18446744073709551488),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709551488),cf_yes())))
+}
+
+example "CK146-multiply-right-TDSChar" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDSChar,cf_u(18446744073709551488))=CKComputed(TDLong,cf_u(18446744073709551488),cf_no())))
+}
+
+example "CK146-multiply-source-TDUChar" {
+    assert(¬(ck_mul(TDULong,TDUChar,cf_u(255),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(255),cf_no())))
+}
+
+example "CK146-multiply-right-TDUChar" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDUChar,cf_u(255))=CKComputed(TDLong,cf_u(255),cf_no())))
+}
+
+example "CK146-multiply-source-TDShort" {
+    assert(¬(ck_mul(TDULong,TDShort,cf_u(18446744073709518848),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709518848),cf_yes())))
+}
+
+example "CK146-multiply-right-TDShort" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDShort,cf_u(18446744073709518848))=CKComputed(TDLong,cf_u(18446744073709518848),cf_no())))
+}
+
+example "CK146-multiply-source-TDUShort" {
+    assert(¬(ck_mul(TDULong,TDUShort,cf_u(65535),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(65535),cf_no())))
+}
+
+example "CK146-multiply-right-TDUShort" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDUShort,cf_u(65535))=CKComputed(TDLong,cf_u(65535),cf_no())))
+}
+
+example "CK146-multiply-source-TDInt" {
+    assert(¬(ck_mul(TDULong,TDInt,cf_u(9223372036854775808),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(9223372036854775808),cf_yes())))
+}
+
+example "CK146-multiply-right-TDInt" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDInt,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-source-TDUInt" {
+    assert(¬(ck_mul(TDULong,TDUInt,cf_max(),TDUChar,cf_u(1))=CKComputed(TDULong,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-right-TDUInt" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDUInt,cf_max())=CKComputed(TDLong,cf_max(),cf_yes())))
+}
+
+example "CK146-multiply-source-TDLong" {
+    assert(¬(ck_mul(TDULong,TDLong,cf_u(9223372036854775808),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(9223372036854775808),cf_yes())))
+}
+
+example "CK146-multiply-right-TDLong" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-source-TDULong" {
+    assert(¬(ck_mul(TDULong,TDULong,cf_max(),TDUChar,cf_u(1))=CKComputed(TDULong,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-right-TDULong" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDULong,cf_max())=CKComputed(TDLong,cf_max(),cf_yes())))
+}
+
+example "CK146-multiply-source-TDLongLong" {
+    assert(¬(ck_mul(TDULong,TDLongLong,cf_u(9223372036854775808),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(9223372036854775808),cf_yes())))
+}
+
+example "CK146-multiply-right-TDLongLong" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775808),cf_no())))
+}
+
+example "CK146-multiply-source-TDULongLong" {
+    assert(¬(ck_mul(TDULong,TDULongLong,cf_max(),TDUChar,cf_u(1))=CKComputed(TDULong,cf_max(),cf_no())))
+}
+
+example "CK146-multiply-right-TDULongLong" {
+    assert(¬(ck_mul(TDLong,TDSChar,cf_u(1),TDULongLong,cf_max())=CKComputed(TDLong,cf_max(),cf_yes())))
+}
+
+example "CK146-multiply-bool-result" {
+    assert(¬(ck_mul(TDBool,TDInt,cf_u(1),TDInt,cf_u(1))=CKInvalid))
+}
+
+example "CK146-multiply-plain-char-result" {
+    assert(¬(ck_mul(TDChar,TDInt,cf_u(1),TDInt,cf_u(1))=CKInvalid))
+}
+
+example "CK146-multiply-bool-source" {
+    assert(¬(ck_mul(TDInt,TDBool,cf_u(1),TDInt,cf_u(1))=CKInvalid))
+}
+
+example "CK146-multiply-plain-char-source" {
+    assert(¬(ck_mul(TDInt,TDInt,cf_u(1),TDChar,cf_u(1))=CKInvalid))
+}
+
+example "CK146-multiply-noncanonical-signed" {
+    assert(¬(ck_mul(TDInt,TDSChar,cf_u(255),TDInt,cf_u(1))=CKInvalid))
+}
+
+example "CK146-multiply-noncanonical-unsigned" {
+    assert(¬(ck_mul(TDInt,TDInt,cf_u(1),TDUShort,cf_u(65536))=CKInvalid))
+}
+
+example "CK146-multiply-law-unsigned-identity" {
+    assert(¬(∀(x : BitVec64). (ck_mul(TDULong,TDULong,x,TDULong,cf_u(1))=CKComputed(TDULong,x,cf_no()))))
+}
+
+example "CK146-multiply-law-unsigned-zero" {
+    assert(¬(∀(x : BitVec64). (ck_mul(TDInt,TDUInt,x,TDUInt,cf_u(0))=CKComputed(TDInt,cf_u(0),cf_no()))))
+}

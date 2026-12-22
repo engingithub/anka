@@ -1,5 +1,7 @@
 # Regex and NLS dependency baseline
 
+**TC146 checked integer implementation checkpoint, 2026-12-22:** [implementation and evidence](CHECKED_INTEGER_RUNTIME.md) cover C23 checked add/subtract/multiply through both AnkaCC paths. The developer confirmed all 342 positive and 342 hostile Kleis witnesses. Native compiler diagnostics and a fresh pinned audit pass their scoped checks; the audit advances regex to `stdcountof.h` (`lib/regex_internal.h:31`). The [developer laptop guest acceptance](CHECKED_INTEGER_ACCEPTANCE.md) confirms the exact complete-byte fixed point and both protected guest paths (594.84s); the full ordinary Rust regression is not shown. This does not establish complete upstream library acceptance.
+
 **TC145 functional acceptance complete, 2026-12-22:** [protected stdio
 and checked formatting](STDIO_FORMATTING_RUNTIME.md) passes all 27 focused checks, the
 unchanged exact compiler fixed point, and Stage-3/ABI-2 fresh file-backed
@@ -7,8 +9,8 @@ launches returning 42. Full ordinary regression: **2,543 passed, zero failed,
 47 ignored in 2,839.62s**. The [acceptance record](STDIO_FORMATTING_ACCEPTANCE.md)
 distinguishes the supplied guest log from the reported full-suite summary.
 The libraries reuse TC139/DR132/GF130/FS129 with configurable, publication-bound
-resource policies. Nano remains the priority: the pinned audit reaches
-`stdckdint.h` in regex and `signal.h` in nano; generated configuration, complete
+resource policies. The historical TC145 audit reached
+`stdckdint.h` in regex and `signal.h` in nano. Generated configuration, complete
 dependency builds and interactive nano acceptance remain open.
 
 **Historical TC144 dependency audit, 2026-12-21:**

@@ -1,0 +1,67 @@
+{
+  "task": "NE147",
+  "scope": "wait-first native runtime implementation, structural preflight only",
+  "base_archive": {
+    "filename": "Archive(20261222-135006).zip",
+    "sha256": "4deb2df91eb916c45998f496dd1a8f8af45386404fd93ece49aff293532870ec"
+  },
+  "accepted_formal_overlay": {
+    "filename": "anka110-native-events-kleis.zip",
+    "sha256": "466c630a1b85c997d44ea190ac18481df95c68facf69e5cff66958a9231663eb"
+  },
+  "developer_kleis_log": {
+    "sha256": "ff709009a6ddbcfa4bedec95de2f43fbe17b40c9c71c87f0d27ab2d010340a8a",
+    "positive": 251,
+    "hostile_explicitly_disproved": 251,
+    "families": {
+      "authority": 45,
+      "resources": 24,
+      "mailbox": 31,
+      "control": 32,
+      "delivery": 59,
+      "cancellation": 33,
+      "session": 27
+    },
+    "python_tests": 6
+  },
+  "runtime_source_policy_harness_sha256": {
+    "config/native-events.conf": "e85ef4eec3516aeb1b8aba3be212c783fe51ce77f77b050af460979a41337247",
+    "scripts/anka_native_events_runtime.py": "d5c47b89664da9c140c7dcd97e50d23bf22186b098438c2baf80ac373ce8cc56",
+    "scripts/check-anka110-native-events-runtime.sh": "d1908d290dae04f6dbe60dda6d6618ec488d1555f96e3736db082f4ab1ab2acc",
+    "scripts/test_anka110_native_events_runtime_runner.py": "f6b9d2ed416fe072b986bf51273e8339062c100837829cea235bf052b25e9743",
+    "src/anka64/core.rs": "61b5f116f34b72de996f1a05d35ab873476c784d490b7dd7061a0628678f05f4",
+    "src/anka64/dev_monitor.rs": "808aebf25659cd3b034db8ab40754f9669ceb81cd9054cd2b0de3088e4a157d5",
+    "src/anka64/dev_runner.rs": "d8d1cb9431728a513b09478b46e83a38ac9c85babe7370a90dafd3bb79d8c269",
+    "src/anka64/os.rs": "25f2f798769997a36fd0b1feb0a7d15d439ae4278f4873a681d8dff81c45940a",
+    "src/anka64/os/native_events.rs": "ffd931a6f328c2b4e920a15e801889148f450741b81e79731797b3bdabe7d21a",
+    "src/anka64/os/native_events/operation.rs": "cdaca8e2ca2e988a0f7fa4dd3350dffbd688a759fa2e483d864027336f8ba4b7",
+    "src/anka64/os/native_events/policy.rs": "e989286994c091c5aae78289ae92ea0e09bd8e525b5d4078e74fc02161a2470a",
+    "src/anka64/os/native_events/session.rs": "de5a72822d0cecf353fe0b468a06f6d32fd1e5ac723ea23a7a428da5e189d496",
+    "src/anka64/os/native_events/syscall.rs": "03c0ebc1a7690e6ac827c0e95283c23fb6f7309463e40489f34e4575ee3551bd",
+    "src/anka64/os/native_events/tests.rs": "bb7c163b1ff1722000fa875beab8031033ae03d65a930ab59b73dd2247ff76a9"
+  },
+  "native_diagnostic_log_sha256": "2e40a62a1183bab9a70d7e607c67f09bffb954000b30112775cf3f44ffb5dd45",
+  "source_preflight_passed": true,
+  "python_runner_mock_tests_passed": 4,
+  "focused_rust_tests_defined": 14,
+  "rust_compile_run": false,
+  "rust_tests_run": false,
+  "guest_acceptance_run": false,
+  "full_regression_run": false,
+  "unchanged": [
+    "compiler sources (both AnkaCC paths)",
+    "all formal witnesses and gate registration",
+    "existing configuration files",
+    "dependency locks",
+    "ISA/AOM/frame formats",
+    "restricted compiler/application syscall allowlists"
+  ],
+  "abi_change": "ordinary syscall 38; WAIT result tag 3; existing result encoders and developer consumers updated",
+  "remaining": [
+    "laptop Rust type/build and focused/full regression",
+    "optional upcall entry/return disabled",
+    "trusted service operation and terminal HTTP/browser adapter integration",
+    "C wrappers and signal.h separate",
+    "no new dependency audit or fixed-point run"
+  ]
+}

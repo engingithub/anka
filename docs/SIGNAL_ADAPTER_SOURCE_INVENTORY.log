@@ -1,0 +1,7 @@
+212 pinned files scanned; 6 files with lexical hits
+gettext:gettext-runtime/intl/gnulib-lib/stdio-write.c SIGPIPE, raise, signal.h
+nano:src/prototypes.h sig_atomic_t
+nano:src/global.c sig_atomic_t
+nano:src/nano.c SA_RESETHAND, SIGABRT, SIGCONT, SIGHUP, SIGINT, SIGQUIT, SIGSEGV, SIGSTOP, SIGTERM, SIGTSTP, SIGWINCH, SIG_BLOCK, SIG_IGN, SIG_UNBLOCK, kill, sigaction, sigaddset, sigemptyset, sigfillset, sigprocmask, sigset_t
+nano:src/definitions.h signal.h
+nano:src/files.c SIGINT, SIGKILL, kill, sigaction

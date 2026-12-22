@@ -1,28 +1,30 @@
-# Third-party source and Anka ports
+# Pinned external dependencies
 
-The adopted [library/dependency plan](../docs/THIRD_PARTY_LIBRARIES.md) keeps exact
-upstream versions and Anka adaptation revisions separate. All selected target
-libraries and generated C must compile through AnkaCC.
+AnkaCC's C23 development milestone is GNU nano 9.3 built with real protected
+guest execution. The versions, archive identities, source hashes, recipes
+and reviewed generation inputs are selected by
+[dependencies.lock.json](dependencies.lock.json). Preserve upstream notices
+and distinguish upstream releases from Anka port revisions.
 
-The [lockfile](dependencies.lock.json) now pins nano 9.3's bundled GNU regex,
-GNU gettext 1.0's libintl runtime and GNU libiconv 1.19.1. Package directories
-contain per-file source recipes and provenance/status notes. Gettext/libiconv
-now have Anka port revision 1 for reviewed header-generation recipes; bundled
-regex remains at revision 0. Upstream source bytes and versions are unchanged,
-with no patches. A standalone gnulib version is not invented.
+| Dependency | Selection and current scope |
+| --- | --- |
+| [GNU regex](gnu-regex/README.md) | Nano 9.3 bundled snapshot; first audited TC146 blocker is `stdcountof.h` |
+| [GNU gettext](gnu-gettext/README.md) | 1.0, selected libintl runtime plus conditional portability candidates |
+| [GNU libiconv](gnu-libiconv/README.md) | 1.19.1, selected library sources; `iconv.h` generation pending |
+| [GNU Unicode](gnu-unicode/README.md) | Unicode 17.0.0 generated tables and selected routines; 16 source units accepted |
 
-Verified original archives belong in the ignored `distfiles/` cache with an
-offline backup. The audit can fetch only pinned official archives with `--fetch`,
-checking SHA-256 before cache publication. Outputs go to fresh
-`target/regex-audit/` directories; future full build trees use `target/deps/<name>/`.
+Keep verified upstream archives in the ignored `distfiles/` cache, with an offline backup. The pinned audit may fetch only selected, checksum-verified archives; see [dependency plan](../docs/THIRD_PARTY_LIBRARIES.md) and [regex audit](../docs/REGEX_DEPENDENCIES.md).
 
-The [regex audit](../docs/REGEX_DEPENDENCIES.md) ran 175 library/support candidates
-and all 16 nano units through the available native preprocessing/compiler path.
-The [header continuation](../docs/DEPENDENCY_HEADERS.md) generates the reviewed
-gettext/libcharset headers and explicitly blocks `iconv.h` on its multibyte ABI.
-Full target configuration, remaining headers, compiler/runtime gaps and exact
-conditional object selection remain open. Source pins are not build acceptance.
+Do not substitute host libraries, fabricate `HAVE_*` facts, broaden include
+search implicitly, or silently change archive or file identities. Generated
+configuration must follow reviewed target facts and bounded source
+authorization. See [dependency-header generation](../docs/DEPENDENCY_HEADERS.md).
 
-Anka-owned adapters remain in `userspace/include/` and `userspace/lib/`.
-Upstream capability-related changes are reviewed patches with exact invariants
-and retained behavior, and substantial derivatives keep their fork provenance.
+The [TC146 pinned dependency audit](../docs/CHECKED_INTEGER_DEPENDENCY_AUDIT.md)
+is a source-unit diagnostic, not a complete dependency build. Its nano
+results predate the SA148 local signal adapter; trusted terminal integration
+and a fresh audit are needed before selecting the next actual gap.
+Full regex, gettext/libiconv and curses builds and interactive nano acceptance
+remain open. See the [nano roadmap](../docs/NANO_MILESTONE_ROADMAP.md).
+
+Historical details: [previous README](../docs/history/readme-2026-12-22/third_party.md).

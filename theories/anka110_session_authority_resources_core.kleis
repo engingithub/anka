@@ -1,0 +1,68 @@
+import "anka110_session_authority_authority_core.kleis"
+// Counts and bytes include retained but logically inactive records. Work is
+// cumulative attempts. No runtime ceiling or default is selected in Kleis.
+data SMUsage = SMUsage(records : BitVec64,bytes : BitVec64,work : BitVec64)
+data SMBudget = SMBudget(records : BitVec64,bytes : BitVec64,work : BitVec64)
+data SMAccount = SMAccount(session : SMUsage,owner : SMUsage,global : SMUsage)
+data SMCeilings = SMCeilings(session : SMBudget,owner : SMBudget,global : SMBudget)
+define sm_fits(u : SMUsage,p : SMBudget,r : BitVec64,b : BitVec64,w : BitVec64) =
+    match u { SMUsage(ur,ub,uw) => match p { SMBudget(pr,pb,pw) => sm_room(ur,r,pr) ∧ sm_room(ub,b,pb) ∧ sm_room(uw,w,pw) }}
+define sm_charge(u : SMUsage,r : BitVec64,b : BitVec64,w : BitVec64) =
+    match u { SMUsage(ur,ub,uw) => SMUsage(bvadd(ur,r),bvadd(ub,b),bvadd(uw,w)) }
+// Session and owner aggregates may overlap but each is bounded by global
+// usage. Do not assume either is a subset of the other.
+define sm_usage_le(a : SMUsage,b : SMUsage) = match a { SMUsage(ar,ab,aw) => match b { SMUsage(br,bb,bw) =>
+    bvule(ar,br) ∧ bvule(ab,bb) ∧ bvule(aw,bw) }}
+define sm_account_consistent(a : SMAccount) = match a { SMAccount(l,o,g) => sm_usage_le(l,g) ∧ sm_usage_le(o,g) }
+define sm_admission(a : SMAccount,p : SMCeilings,r : BitVec64,b : BitVec64,w : BitVec64) =
+    match a { SMAccount(l,o,g) => match p { SMCeilings(lc,oc,gc) => sm_usage_le(l,g) ∧ sm_usage_le(o,g) ∧
+        sm_fits(l,lc,r,b,w) ∧ sm_fits(o,oc,r,b,w) ∧ sm_fits(g,gc,r,b,w) }}
+define sm_reserve(a : SMAccount,p : SMCeilings,r : BitVec64,b : BitVec64,w : BitVec64) =
+    if sm_admission(a,p,r,b,w) then match a { SMAccount(l,o,g) => SMAccount(sm_charge(l,r,b,w),sm_charge(o,r,b,w),sm_charge(g,r,b,w)) } else a
+data SMAdmissionOutcome = SMNoWork | SMRefused | SMPublished
+data SMAdmissionResult = SMAdmissionResult(account : SMAccount,result : SMAdmissionOutcome)
+define sm_allocate_after_work(charged : SMAccount,p : SMCeilings,r : BitVec64,b : BitVec64,semantics : Bool) =
+    if semantics ∧ r≠sm_u(0) ∧ b≠sm_u(0) ∧ sm_admission(charged,p,r,b,sm_u(0))
+    then SMAdmissionResult(sm_reserve(charged,p,r,b,sm_u(0)),SMPublished)
+    else SMAdmissionResult(charged,SMRefused)
+// Positive selected work before semantics; failed validation or reservation
+// retains the work charge but never publishes/charges live records or bytes.
+define sm_attempt(a : SMAccount,p : SMCeilings,r : BitVec64,b : BitVec64,w : BitVec64,semantics : Bool) =
+    if w≠sm_u(0) ∧ sm_admission(a,p,sm_u(0),sm_u(0),w)
+    then sm_allocate_after_work(sm_reserve(a,p,sm_u(0),sm_u(0),w),p,r,b,semantics)
+    else SMAdmissionResult(a,SMNoWork)
+define sm_refund_ok(u : SMUsage,r : BitVec64,b : BitVec64) =
+    match u { SMUsage(ur,ub,uw) => bvule(r,ur) ∧ bvule(b,ub) }
+define sm_refund(u : SMUsage,r : BitVec64,b : BitVec64) =
+    match u { SMUsage(ur,ub,uw) => SMUsage(bvsub(ur,r),bvsub(ub,b),uw) }
+// The ledger owns the exact token AND consumed state, not the guest.
+// Both allocation identity and exact charged scopes must match, and actual
+// quiescent reclamation must have occurred. Work is never refunded.
+data SMChargeScope = SMChargeScope(session : SMId,owner : SMId,account : SMId)
+data SMRelease = SMRelease(token : SMId,allocation : SMId,scope : SMChargeScope,records : BitVec64,bytes : BitVec64,used : Bool)
+data SMReleaseState = SMReleaseState(account : SMAccount,token : SMRelease)
+define sm_release_once(a : SMAccount,t : SMRelease,token : SMId,allocation : SMId,scope : SMChargeScope,authentic : Bool,quiescent : Bool,reclaimed : Bool) =
+    match t { SMRelease(ti,ai,sc,r,b,used) => match a { SMAccount(l,o,g) =>
+        if authentic ∧ quiescent ∧ reclaimed ∧ ¬used ∧ ti=token ∧ ai=allocation ∧ sc=scope ∧
+            r≠sm_u(0) ∧ b≠sm_u(0) ∧ sm_usage_le(l,g) ∧ sm_usage_le(o,g) ∧ sm_refund_ok(l,r,b) ∧ sm_refund_ok(o,r,b) ∧ sm_refund_ok(g,r,b)
+        then SMReleaseState(SMAccount(sm_refund(l,r,b),sm_refund(o,r,b),sm_refund(g,r,b)),SMRelease(ti,ai,sc,r,b,sm_yes()))
+        else SMReleaseState(a,t) }}
+// Independent reserved-control profile. Outstanding close records are charged
+// in advance. The one-use close cut uses its own reserve even if data work is
+// exhausted; no liveness guarantee follows from capacity alone.
+data SMControlBudget = SMControlBudget(records : BitVec64,bytes : BitVec64,work : BitVec64)
+data SMControlReserve = SMControlReserve(session : SMId,token : SMId,records : BitVec64,bytes : BitVec64,work : BitVec64,used : Bool)
+define sm_control_reservation(u : SMUsage,p : SMControlBudget,r : BitVec64,b : BitVec64,w : BitVec64) =
+    match p { SMControlBudget(pr,pb,pw) => r≠sm_u(0) ∧ b≠sm_u(0) ∧ w≠sm_u(0) ∧ sm_fits(u,SMBudget(pr,pb,pw),r,b,w) }
+data SMControlResult = SMControlResult(session : SMSession,reserve : SMControlReserve)
+define sm_control_close(s : SMSession,c : SMControlReserve,id : SMId,token : SMId,authorized : Bool,authentic : Bool,need_records : BitVec64,need_bytes : BitVec64,need_work : BitVec64) =
+    match c { SMControlReserve(si,t,r,b,w,used) =>
+        if sm_open(s) ∧ sm_session_id(s)=id ∧ si=id ∧ t=token ∧ ¬used ∧ authorized ∧ authentic ∧
+            need_records≠sm_u(0) ∧ need_bytes≠sm_u(0) ∧ need_work≠sm_u(0) ∧
+            bvule(need_records,r) ∧ bvule(need_bytes,b) ∧ bvule(need_work,w)
+        then SMControlResult(SMSession(id,SMClosed),SMControlReserve(si,t,r,b,w,sm_yes())) else SMControlResult(s,c) }
+
+// Join exact administrative grant validation with the one-use reserved cut.
+define sm_control_close_with_grant(s : SMSession,c : SMControlReserve,id : SMId,token : SMId,g : SMGrant,u : SMUse,
+    authentic : Bool,need_records : BitVec64,need_bytes : BitVec64,need_work : BitVec64) =
+    sm_control_close(s,c,id,token,sm_auth(g,u,SMWhole(id),SMClose),authentic,need_records,need_bytes,need_work)

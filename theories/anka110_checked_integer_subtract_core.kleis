@@ -1,0 +1,10 @@
+import "anka110_checked_integer_add_core.kleis"
+
+// Subtraction is exact addition of the opposite mathematical value.
+// In particular, subtracting INT64_MIN never requires signed negation.
+define ck_sub(k : TDIntKind,ak : TDIntKind,a : BitVec64,bk : TDIntKind,b : BitVec64) : CKResult =
+    if ck_kind(k) ∧ ck_input(ak,a) ∧ ck_input(bk,b) then
+        CKComputed(k,td_repr(k,bvsub(a,b)),
+            ck_sum_overflow(k,ck_negative(ak,a),ck_magnitude(ak,a),
+                ¬ck_negative(bk,b) ∧ b≠cf_u(0),ck_magnitude(bk,b)))
+    else CKInvalid

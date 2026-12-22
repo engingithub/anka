@@ -1,0 +1,7 @@
+test_terminal_modules_byte_identical_and_link (__main__.TerminalNative.test_terminal_modules_byte_identical_and_link) ... SA148 terminal: four byte-identical AOMs and exact selected module link; no guest execution
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.307s
+
+OK

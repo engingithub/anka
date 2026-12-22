@@ -1,0 +1,25 @@
+import "anka110_native_event_core.kleis"
+// Terminal event sources use logical sessions, not OS process groups.
+// Transient transport loss preserves the session and application. Explicit
+// close is a session lifecycle action, not process termination.
+data NESessionPhase = NEAttached | NEDetached | NEClosed
+data NESession = NESession(id : NEIdentity,process : NEKey,attachment : BitVec64,phase : NESessionPhase)
+data NETerminalKind = NEGeometry | NEAttention | NECloseNotice
+define ne_session_detach(s : NESession,id : NEIdentity,attachment : BitVec64,authenticated : Bool) : NESession =
+    match s { NESession(i,k,a,p) => if authenticated ∧ i=id ∧ a=attachment ∧ p=NEAttached
+        then NESession(i,k,a,NEDetached) else s }
+define ne_session_reattach(s : NESession,id : NEIdentity,authorized : Bool,application_live : Bool) : NESession =
+    match s { NESession(i,k,a,p) => if authorized ∧ application_live ∧ i=id ∧ p=NEDetached ∧ ne_nextable(a)
+        then NESession(i,k,bvadd(a,ne_u(1)),NEAttached) else s }
+define ne_session_close(s : NESession,id : NEIdentity,authorized_close : Bool) : NESession =
+    match s { NESession(i,k,a,p) => if authorized_close ∧ i=id ∧ p≠NEClosed
+        then NESession(i,k,a,NEClosed) else s }
+// Binding each native event kind to its exact channel is supplied by the
+// trusted session registry. A close notice is emitted only at an authorized
+// explicit close cut, not an arbitrary transport failure.
+define ne_terminal_post(s : NESession,id : NEIdentity,attachment : BitVec64,endpoint : NEEndpoint,
+    kind : NETerminalKind,bound_endpoint : NEEndpoint,bound_kind : NETerminalKind,
+    authenticated : Bool,post_cap : Bool,application_live : Bool,close_cut : Bool) =
+    match s { NESession(i,k,a,p) => authenticated ∧ post_cap ∧ application_live ∧ i=id ∧ a=attachment ∧
+        ne_endpoint_owner(endpoint)=k ∧ endpoint=bound_endpoint ∧ kind=bound_kind ∧
+        (if kind=NECloseNotice then p=NEClosed ∧ close_cut else p=NEAttached ∧ ¬close_cut) }

@@ -1,0 +1,137 @@
+{
+  "task": "SA148",
+  "scope": "formal-only cooperative user-space adapter proposal; not POSIX compliance",
+  "selected_base": {
+    "archive": "Archive(20261222-152947).zip",
+    "sha256": "072fb6fa608f97f12c66bf6bd26456dc5ca4881b024e044a826a3e06b8fcd708",
+    "applied_NE147_regression_overlay": "anka110-native-events-regression-fix.zip",
+    "overlay_sha256": "fb6f5da5ff0f66a55559062405368c381eb5d3fe95fc55e3d0ebb5f9d3ba6abc"
+  },
+  "ne147_developer_reported": {
+    "focus_passed": 14,
+    "ordinary_passed": 2557,
+    "ordinary_failed": 1,
+    "ignored": 48,
+    "corrected_profile_exact_rerun": {
+      "passed": 1,
+      "failed": 0,
+      "filtered_out": 2605,
+      "seconds": 0.01,
+      "watchdog_exit": 0
+    },
+    "uniform_full_regression_under_corrected_profile": false,
+    "rerun_evidence_sha256": "0272da4a372aef6e1f5b141989a7e76d0b7fdfd69da71d87083f222a8c2aa7ae"
+  },
+  "source_inventory": {
+    "archive_pins": {
+      "gettext": {
+        "filename": "gettext-1.0.tar.xz",
+        "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+      },
+      "libiconv": {
+        "filename": "libiconv-1.19.1.tar.gz",
+        "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
+      },
+      "nano": {
+        "filename": "nano-9.3.tar.xz",
+        "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+      }
+    },
+    "recipe_sha256": {
+      "gnu-gettext": "a6e3b6e50a94f205a99ae22f72edefc76d967cf05ae82945d109c7bbc52d4320",
+      "gnu-libiconv": "59a77f68670a0c9ee5c879d1da2a840913c3fdadb34e03cd8f5ecf99d2e9f1e6",
+      "gnu-regex": "4b77be82a003bd9ac3a12bfec12ca7008d29dc74a6e02e26c9df6ae9f49f1b99",
+      "gnu-unicode": "a23e9531bdfe5363838674fb761b34b3744bb4c743778e46a486ff51830bc47d"
+    },
+    "files": 212,
+    "files_with_lexical_hits": 6,
+    "scope": "selected recipe C sources and included implementation files; nano editor units and all src headers; lexical, not active configuration or exhaustive transitive headers",
+    "reproduced": true,
+    "sha256": "0a82215e22eda6282f4fbda8675e42192eba180d3bed34f5e6021a54b0b7dd3d"
+  },
+  "kleis": {
+    "executable_sha256": "f3080a3660050573f6379b9814b6fb0140c0cc60953b195b379e2d61611ced53",
+    "stdlib_prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "stdlib_kleis_files_sha256_manifest_digest": "497a823a44ddb5435a54c4e62d1858653edf50a473023cbe6524b66b5fabe0e7",
+    "timeout_seconds": 120,
+    "selector": "--only-signal-adapter",
+    "family_positive_and_hostile_counts": {
+      "surface": 60,
+      "routing": 42,
+      "dispatch": 34,
+      "interrupt": 48,
+      "boundary": 29
+    },
+    "positive_passed": 213,
+    "hostile_explicitly_disproved": 213
+  },
+  "checks": {
+    "python_adapter_tests": 8,
+    "python_ne147_tests": 6,
+    "python_tc146_tests": 8,
+    "source_inventory_reproduced": true,
+    "rust_compiled_remotely": false,
+    "rust_tests_run_remotely": false,
+    "guest_acceptance_run": false,
+    "new_dependency_build_or_audit": false,
+    "existing_base_files_verified_unchanged": 1440
+  },
+  "unchanged": [
+    "kernel/Rust",
+    "C/compiler paths",
+    "userspace/include",
+    "NE147 native contracts",
+    "older signal draft",
+    "all existing policy files",
+    "dependency locks"
+  ],
+  "pending": [
+    "developer local Kleis gate",
+    "C representation and typed sentinel ABI",
+    "errno target labels",
+    "runtime adapter and actual resource policy selection",
+    "exact interruptible service custody and wake routing",
+    "reviewed nano source branch adaptation",
+    "both compiler paths and complete fixed point",
+    "new pinned dependency audit"
+  ],
+  "file_sha256": {
+    "README.md": "ad3e86dfe88c5f8cb7548cf2a115bd54345ce1c2fddf72fdb66073fc8d7ab28f",
+    "ARCHITECTURE.md": "c58b14ab1b50228a726ff9068e483181fe4a35e74c143838fd4894086300d7e8",
+    "DESIGN_NOTES.md": "910b47c4c258fb5c509cdd36289a4925b5029e9e2732442ad4f0b3d0458c10bd",
+    "docs/ACCEPTANCE.md": "5f3525590ca43534de8961b834ce358f5e2299177cf4dbf5ccecdbcd2f5add3f",
+    "docs/NANO_COMPILER_TARGET.md": "2adb60a302b2fd262d27c7645763fcc182207ffd2f2fb8013ee89aff434df9f0",
+    "docs/C_COMPILER_CONVERGENCE.md": "bb0d583e3f9cec0a0591d92f40a1b131c71626cfc73f2ace15e8223578311a46",
+    "docs/NANO_MILESTONE_ROADMAP.md": "b07cf2d18d8c99254f6952532bb6908894dbb4c63699298fe70d906e9f7ac66e",
+    "docs/NANO_GAPS.md": "77cfdb5a1ad126ab9b68a1ff15571a72b8296d54a1a4926b75e7ffeb7925e467",
+    "docs/Anka64-next-session-compiler-shell-ssh.md": "192e62f1c8d8922edcc0fad9f78bdcbe45866bd44b40a2c19f20fd5cbc935b1d",
+    "docs/NATIVE_EVENTS.md": "6bc929be406049096b3b6f3a32cdde266c2326c6c316ec97aadd0f6eb5b38f06",
+    "docs/NATIVE_EVENTS_RUNTIME.md": "ff6c5a8623ba24c178b60b69d7e2260a9160786849497395d766518bfe2e37d9",
+    "docs/NATIVE_EVENTS_REGRESSION_FIX.md": "b13f4083984dd80100fb04929c60fb4e2b1c75b5438f39f835fe71216d180cfd",
+    "docs/NATIVE_EVENTS_STORAGE_RERUN.log": "0272da4a372aef6e1f5b141989a7e76d0b7fdfd69da71d87083f222a8c2aa7ae",
+    "docs/SIGNAL_ADAPTER.md": "d7b179359e0e741d1dc1d07763753c622c7e3c146146d36b1963f4e0d28504aa",
+    "docs/SIGNAL_ADAPTER_SOURCE_INVENTORY.json": "0a82215e22eda6282f4fbda8675e42192eba180d3bed34f5e6021a54b0b7dd3d",
+    "docs/SIGNAL_ADAPTER_SOURCE_INVENTORY.log": "17720778eb31f155fb5354845ed8c663acd7d2e39c13150d714a85c9ea941f4b",
+    "docs/SIGNAL_ADAPTER_KLEIS.log": "9883221d5ef612627c2e8379f5bf930d48f683d8a65563dec5e737dfe508089c",
+    "scripts/check-anka109-gates.py": "891f6187c2c8e7f69df64c912b6fe19f71b294dfe3ff9ce470f152db3db788aa",
+    "scripts/check-anka110-signal-adapter.sh": "3d267dbbd58699372a37e5a4da3f7a4f4c9720357dabd1a9584ac93281aa94af",
+    "scripts/generate-anka110-signal-adapter.py": "e30aaa703479065c2313adab285a864ad8fb7d1830530a47dccde960ebf04471",
+    "scripts/test_anka110_signal_adapter.py": "db7562038443f22dd52855a6ab7b775bdd89da6fa78be194539cadb30b45ad3c",
+    "scripts/audit-anka110-signal-sources.py": "9d1b7a1b19c987287c4785e33a9008f00e101c6ba583937f6c910b68869e6cbc",
+    "theories/anka110_signal_adapter_boundary.kleis": "6fecb36d5691a1579f15199b6aca071f5a7deb40f17e65cf3c1693a0cf87e4cf",
+    "theories/anka110_signal_adapter_boundary_core.kleis": "0832d6c918268876abe0eb82b65afb42247d09c185fcd959bcbc67c3db5c05fb",
+    "theories/anka110_signal_adapter_boundary_false_witnesses.kleis": "b665784be6af4450dc72ac7f7efc36b81bccca46f6370622dd0b55530fef7c5e",
+    "theories/anka110_signal_adapter_dispatch.kleis": "0674ac6176e341290272431061fb27c52457102c4fdd8a05667c9369f7b89da3",
+    "theories/anka110_signal_adapter_dispatch_core.kleis": "06dbe7400edf37f6b395e15e0bd2e80e6c0153af0d266a84135984c12d76b4e9",
+    "theories/anka110_signal_adapter_dispatch_false_witnesses.kleis": "756b0c938253ac771663c4287ff9f40d5396238e10874cded16f73f705ae9a63",
+    "theories/anka110_signal_adapter_interrupt.kleis": "1c8848cda650bb95295b763ae3cb375aeb58886af48eea9ccc848944b3444fd7",
+    "theories/anka110_signal_adapter_interrupt_core.kleis": "99072f03e1a2c6db6bbe7734d68855d89ad360ce5accc964dbbda9b1454d436b",
+    "theories/anka110_signal_adapter_interrupt_false_witnesses.kleis": "da1b1d7863576284009d3e386945cd192e0b5a963be4488c1368642ee6650766",
+    "theories/anka110_signal_adapter_routing.kleis": "dfb4da75030f0cf48e00fdb03639bb2fa6471e1b40fb000a7567e55b9e0ab58e",
+    "theories/anka110_signal_adapter_routing_core.kleis": "105ed52e878a5a4349f77893f57e339b401332a78361ce70c1a1c499333ea0d3",
+    "theories/anka110_signal_adapter_routing_false_witnesses.kleis": "9e0ed721de0e0ed0039d4478e63363c0a096c62b70b450060513c7931ba68e3e",
+    "theories/anka110_signal_adapter_surface.kleis": "57b893aeb5e7d5887af9a1b5f478da45be9d18de9f0a7c53a15acf847fda96d3",
+    "theories/anka110_signal_adapter_surface_core.kleis": "bb01af163a2a1ce9f7e4cc10505555452913231884e587e23ee12402bdf8dd15",
+    "theories/anka110_signal_adapter_surface_false_witnesses.kleis": "728c9f643463648b698e539c1031332300509e6695a2f6d781e4c509016c8ade"
+  }
+}

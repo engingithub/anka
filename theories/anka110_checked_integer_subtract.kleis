@@ -1,0 +1,339 @@
+// TC146 generated from scripts/generate-anka110-checked-integer.py.
+// Positive contracts; not runtime acceptance.
+import "anka110_checked_integer_subtract_core.kleis"
+
+example "CK146-subtract-TDSChar-upper-fit" {
+    assert(ck_sub(TDSChar,TDLongLong,cf_u(127),TDLongLong,cf_u(0))=CKComputed(TDSChar,cf_u(127),cf_no()))
+}
+
+example "CK146-subtract-TDSChar-upper-over" {
+    assert(ck_sub(TDSChar,TDLongLong,cf_u(127),TDLongLong,cf_max())=CKComputed(TDSChar,cf_u(18446744073709551488),cf_yes()))
+}
+
+example "CK146-subtract-TDSChar-lower-fit" {
+    assert(ck_sub(TDSChar,TDLongLong,cf_u(18446744073709551488),TDLongLong,cf_u(0))=CKComputed(TDSChar,cf_u(18446744073709551488),cf_no()))
+}
+
+example "CK146-subtract-TDSChar-lower-over" {
+    assert(ck_sub(TDSChar,TDLongLong,cf_u(18446744073709551488),TDLongLong,cf_u(1))=CKComputed(TDSChar,cf_u(127),cf_yes()))
+}
+
+example "CK146-subtract-TDUChar-upper-fit" {
+    assert(ck_sub(TDUChar,TDLongLong,cf_u(255),TDLongLong,cf_u(0))=CKComputed(TDUChar,cf_u(255),cf_no()))
+}
+
+example "CK146-subtract-TDUChar-upper-over" {
+    assert(ck_sub(TDUChar,TDLongLong,cf_u(255),TDLongLong,cf_max())=CKComputed(TDUChar,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-TDUChar-lower-fit" {
+    assert(ck_sub(TDUChar,TDLongLong,cf_u(0),TDLongLong,cf_u(0))=CKComputed(TDUChar,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-TDUChar-lower-over" {
+    assert(ck_sub(TDUChar,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDUChar,cf_u(255),cf_yes()))
+}
+
+example "CK146-subtract-TDShort-upper-fit" {
+    assert(ck_sub(TDShort,TDLongLong,cf_u(32767),TDLongLong,cf_u(0))=CKComputed(TDShort,cf_u(32767),cf_no()))
+}
+
+example "CK146-subtract-TDShort-upper-over" {
+    assert(ck_sub(TDShort,TDLongLong,cf_u(32767),TDLongLong,cf_max())=CKComputed(TDShort,cf_u(18446744073709518848),cf_yes()))
+}
+
+example "CK146-subtract-TDShort-lower-fit" {
+    assert(ck_sub(TDShort,TDLongLong,cf_u(18446744073709518848),TDLongLong,cf_u(0))=CKComputed(TDShort,cf_u(18446744073709518848),cf_no()))
+}
+
+example "CK146-subtract-TDShort-lower-over" {
+    assert(ck_sub(TDShort,TDLongLong,cf_u(18446744073709518848),TDLongLong,cf_u(1))=CKComputed(TDShort,cf_u(32767),cf_yes()))
+}
+
+example "CK146-subtract-TDUShort-upper-fit" {
+    assert(ck_sub(TDUShort,TDLongLong,cf_u(65535),TDLongLong,cf_u(0))=CKComputed(TDUShort,cf_u(65535),cf_no()))
+}
+
+example "CK146-subtract-TDUShort-upper-over" {
+    assert(ck_sub(TDUShort,TDLongLong,cf_u(65535),TDLongLong,cf_max())=CKComputed(TDUShort,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-TDUShort-lower-fit" {
+    assert(ck_sub(TDUShort,TDLongLong,cf_u(0),TDLongLong,cf_u(0))=CKComputed(TDUShort,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-TDUShort-lower-over" {
+    assert(ck_sub(TDUShort,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDUShort,cf_u(65535),cf_yes()))
+}
+
+example "CK146-subtract-TDInt-upper-fit" {
+    assert(ck_sub(TDInt,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(0))=CKComputed(TDInt,cf_u(9223372036854775807),cf_no()))
+}
+
+example "CK146-subtract-TDInt-upper-over" {
+    assert(ck_sub(TDInt,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_max())=CKComputed(TDInt,cf_u(9223372036854775808),cf_yes()))
+}
+
+example "CK146-subtract-TDInt-lower-fit" {
+    assert(ck_sub(TDInt,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(0))=CKComputed(TDInt,cf_u(9223372036854775808),cf_no()))
+}
+
+example "CK146-subtract-TDInt-lower-over" {
+    assert(ck_sub(TDInt,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(1))=CKComputed(TDInt,cf_u(9223372036854775807),cf_yes()))
+}
+
+example "CK146-subtract-TDUInt-upper-fit" {
+    assert(ck_sub(TDUInt,TDULongLong,cf_max(),TDLongLong,cf_u(0))=CKComputed(TDUInt,cf_max(),cf_no()))
+}
+
+example "CK146-subtract-TDUInt-upper-over" {
+    assert(ck_sub(TDUInt,TDULongLong,cf_max(),TDLongLong,cf_max())=CKComputed(TDUInt,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-TDUInt-lower-fit" {
+    assert(ck_sub(TDUInt,TDLongLong,cf_u(0),TDLongLong,cf_u(0))=CKComputed(TDUInt,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-TDUInt-lower-over" {
+    assert(ck_sub(TDUInt,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDUInt,cf_max(),cf_yes()))
+}
+
+example "CK146-subtract-TDLong-upper-fit" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(0))=CKComputed(TDLong,cf_u(9223372036854775807),cf_no()))
+}
+
+example "CK146-subtract-TDLong-upper-over" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_max())=CKComputed(TDLong,cf_u(9223372036854775808),cf_yes()))
+}
+
+example "CK146-subtract-TDLong-lower-fit" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(0))=CKComputed(TDLong,cf_u(9223372036854775808),cf_no()))
+}
+
+example "CK146-subtract-TDLong-lower-over" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(1))=CKComputed(TDLong,cf_u(9223372036854775807),cf_yes()))
+}
+
+example "CK146-subtract-TDULong-upper-fit" {
+    assert(ck_sub(TDULong,TDULongLong,cf_max(),TDLongLong,cf_u(0))=CKComputed(TDULong,cf_max(),cf_no()))
+}
+
+example "CK146-subtract-TDULong-upper-over" {
+    assert(ck_sub(TDULong,TDULongLong,cf_max(),TDLongLong,cf_max())=CKComputed(TDULong,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-TDULong-lower-fit" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(0),TDLongLong,cf_u(0))=CKComputed(TDULong,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-TDULong-lower-over" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDULong,cf_max(),cf_yes()))
+}
+
+example "CK146-subtract-TDLongLong-upper-fit" {
+    assert(ck_sub(TDLongLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(0))=CKComputed(TDLongLong,cf_u(9223372036854775807),cf_no()))
+}
+
+example "CK146-subtract-TDLongLong-upper-over" {
+    assert(ck_sub(TDLongLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_max())=CKComputed(TDLongLong,cf_u(9223372036854775808),cf_yes()))
+}
+
+example "CK146-subtract-TDLongLong-lower-fit" {
+    assert(ck_sub(TDLongLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(0))=CKComputed(TDLongLong,cf_u(9223372036854775808),cf_no()))
+}
+
+example "CK146-subtract-TDLongLong-lower-over" {
+    assert(ck_sub(TDLongLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(1))=CKComputed(TDLongLong,cf_u(9223372036854775807),cf_yes()))
+}
+
+example "CK146-subtract-TDULongLong-upper-fit" {
+    assert(ck_sub(TDULongLong,TDULongLong,cf_max(),TDLongLong,cf_u(0))=CKComputed(TDULongLong,cf_max(),cf_no()))
+}
+
+example "CK146-subtract-TDULongLong-upper-over" {
+    assert(ck_sub(TDULongLong,TDULongLong,cf_max(),TDLongLong,cf_max())=CKComputed(TDULongLong,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-TDULongLong-lower-fit" {
+    assert(ck_sub(TDULongLong,TDLongLong,cf_u(0),TDLongLong,cf_u(0))=CKComputed(TDULongLong,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-TDULongLong-lower-over" {
+    assert(ck_sub(TDULongLong,TDLongLong,cf_u(0),TDLongLong,cf_u(1))=CKComputed(TDULongLong,cf_max(),cf_yes()))
+}
+
+example "CK146-subtract-mixed-0" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-mixed-1" {
+    assert(ck_sub(TDLong,TDLongLong,cf_max(),TDULongLong,cf_max())=CKComputed(TDLong,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-mixed-2" {
+    assert(ck_sub(TDLong,TDULongLong,cf_max(),TDULongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775807),cf_no()))
+}
+
+example "CK146-subtract-mixed-3" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(0),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775808),cf_yes()))
+}
+
+example "CK146-subtract-mixed-4" {
+    assert(ck_sub(TDLong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_max(),cf_yes()))
+}
+
+example "CK146-subtract-mixed-5" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(0),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDULong,cf_u(9223372036854775808),cf_no()))
+}
+
+example "CK146-subtract-mixed-6" {
+    assert(ck_sub(TDULong,TDULongLong,cf_max(),TDULongLong,cf_max())=CKComputed(TDULong,cf_u(0),cf_no()))
+}
+
+example "CK146-subtract-mixed-7" {
+    assert(ck_sub(TDULong,TDULongLong,cf_max(),TDLongLong,cf_max())=CKComputed(TDULong,cf_u(0),cf_yes()))
+}
+
+example "CK146-subtract-mixed-8" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(9223372036854775808),TDLongLong,cf_max())=CKComputed(TDULong,cf_u(9223372036854775809),cf_yes()))
+}
+
+example "CK146-subtract-mixed-9" {
+    assert(ck_sub(TDULong,TDLongLong,cf_max(),TDLongLong,cf_u(18446744073709551614))=CKComputed(TDULong,cf_u(1),cf_no()))
+}
+
+example "CK146-subtract-mixed-10" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(0),TDULongLong,cf_max())=CKComputed(TDULong,cf_u(1),cf_yes()))
+}
+
+example "CK146-subtract-mixed-11" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(9223372036854775807),TDLongLong,cf_max())=CKComputed(TDULong,cf_u(9223372036854775808),cf_no()))
+}
+
+example "CK146-subtract-mixed-12" {
+    assert(ck_sub(TDSChar,TDLongLong,cf_u(0),TDLongLong,cf_u(129))=CKComputed(TDSChar,cf_u(127),cf_yes()))
+}
+
+example "CK146-subtract-mixed-13" {
+    assert(ck_sub(TDUChar,TDLongLong,cf_u(0),TDLongLong,cf_u(255))=CKComputed(TDUChar,cf_u(1),cf_yes()))
+}
+
+example "CK146-subtract-mixed-14" {
+    assert(ck_sub(TDShort,TDLongLong,cf_u(32767),TDLongLong,cf_max())=CKComputed(TDShort,cf_u(18446744073709518848),cf_yes()))
+}
+
+example "CK146-subtract-mixed-15" {
+    assert(ck_sub(TDUShort,TDLongLong,cf_u(0),TDLongLong,cf_u(18446744073709486081))=CKComputed(TDUShort,cf_u(65535),cf_no()))
+}
+
+example "CK146-subtract-source-TDSChar" {
+    assert(ck_sub(TDULong,TDSChar,cf_u(18446744073709551488),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709551487),cf_yes()))
+}
+
+example "CK146-subtract-right-TDSChar" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDSChar,cf_u(18446744073709551488))=CKComputed(TDLong,cf_u(129),cf_no()))
+}
+
+example "CK146-subtract-source-TDUChar" {
+    assert(ck_sub(TDULong,TDUChar,cf_u(255),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(254),cf_no()))
+}
+
+example "CK146-subtract-right-TDUChar" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDUChar,cf_u(255))=CKComputed(TDLong,cf_u(18446744073709551362),cf_no()))
+}
+
+example "CK146-subtract-source-TDShort" {
+    assert(ck_sub(TDULong,TDShort,cf_u(18446744073709518848),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709518847),cf_yes()))
+}
+
+example "CK146-subtract-right-TDShort" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDShort,cf_u(18446744073709518848))=CKComputed(TDLong,cf_u(32769),cf_no()))
+}
+
+example "CK146-subtract-source-TDUShort" {
+    assert(ck_sub(TDULong,TDUShort,cf_u(65535),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(65534),cf_no()))
+}
+
+example "CK146-subtract-right-TDUShort" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDUShort,cf_u(65535))=CKComputed(TDLong,cf_u(18446744073709486082),cf_no()))
+}
+
+example "CK146-subtract-source-TDInt" {
+    assert(ck_sub(TDULong,TDInt,cf_u(9223372036854775808),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(9223372036854775807),cf_yes()))
+}
+
+example "CK146-subtract-right-TDInt" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDInt,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775809),cf_yes()))
+}
+
+example "CK146-subtract-source-TDUInt" {
+    assert(ck_sub(TDULong,TDUInt,cf_max(),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709551614),cf_no()))
+}
+
+example "CK146-subtract-right-TDUInt" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDUInt,cf_max())=CKComputed(TDLong,cf_u(2),cf_yes()))
+}
+
+example "CK146-subtract-source-TDLong" {
+    assert(ck_sub(TDULong,TDLong,cf_u(9223372036854775808),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(9223372036854775807),cf_yes()))
+}
+
+example "CK146-subtract-right-TDLong" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775809),cf_yes()))
+}
+
+example "CK146-subtract-source-TDULong" {
+    assert(ck_sub(TDULong,TDULong,cf_max(),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709551614),cf_no()))
+}
+
+example "CK146-subtract-right-TDULong" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDULong,cf_max())=CKComputed(TDLong,cf_u(2),cf_yes()))
+}
+
+example "CK146-subtract-source-TDLongLong" {
+    assert(ck_sub(TDULong,TDLongLong,cf_u(9223372036854775808),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(9223372036854775807),cf_yes()))
+}
+
+example "CK146-subtract-right-TDLongLong" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDLongLong,cf_u(9223372036854775808))=CKComputed(TDLong,cf_u(9223372036854775809),cf_yes()))
+}
+
+example "CK146-subtract-source-TDULongLong" {
+    assert(ck_sub(TDULong,TDULongLong,cf_max(),TDUChar,cf_u(1))=CKComputed(TDULong,cf_u(18446744073709551614),cf_no()))
+}
+
+example "CK146-subtract-right-TDULongLong" {
+    assert(ck_sub(TDLong,TDSChar,cf_u(1),TDULongLong,cf_max())=CKComputed(TDLong,cf_u(2),cf_yes()))
+}
+
+example "CK146-subtract-bool-result" {
+    assert(ck_sub(TDBool,TDInt,cf_u(1),TDInt,cf_u(1))=CKInvalid)
+}
+
+example "CK146-subtract-plain-char-result" {
+    assert(ck_sub(TDChar,TDInt,cf_u(1),TDInt,cf_u(1))=CKInvalid)
+}
+
+example "CK146-subtract-bool-source" {
+    assert(ck_sub(TDInt,TDBool,cf_u(1),TDInt,cf_u(1))=CKInvalid)
+}
+
+example "CK146-subtract-plain-char-source" {
+    assert(ck_sub(TDInt,TDInt,cf_u(1),TDChar,cf_u(1))=CKInvalid)
+}
+
+example "CK146-subtract-noncanonical-signed" {
+    assert(ck_sub(TDInt,TDSChar,cf_u(255),TDInt,cf_u(1))=CKInvalid)
+}
+
+example "CK146-subtract-noncanonical-unsigned" {
+    assert(ck_sub(TDInt,TDInt,cf_u(1),TDUShort,cf_u(65536))=CKInvalid)
+}
+
+example "CK146-subtract-law-unsigned-identity" {
+    assert(∀(x : BitVec64). (ck_sub(TDULong,TDULong,x,TDULong,cf_u(0))=CKComputed(TDULong,x,cf_no())))
+}
+
+example "CK146-subtract-law-unsigned-self" {
+    assert(∀(x : BitVec64). (ck_sub(TDInt,TDUInt,x,TDUInt,x)=CKComputed(TDInt,cf_u(0),cf_no())))
+}

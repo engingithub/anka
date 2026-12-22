@@ -1,0 +1,62 @@
+// SM149 independent common identities, protected record projections and abstract rights.
+// No transport protocol, kernel syscall numbers or resource-policy defaults.
+define sm_u(n : ℕ) = bvconst(n,64)
+define sm_g(n : ℕ) = bvconst(n,32)
+define sm_yes() = sm_u(0)=sm_u(0)
+define sm_no() = sm_u(0)≠sm_u(0)
+define sm_max() = bvnot(sm_u(0))
+define sm_nextable(n : BitVec64) = n≠sm_max()
+define sm_subset(child : BitVec64,parent : BitVec64) = bvand(child,bvnot(parent))=sm_u(0)
+define sm_has(rights : BitVec64,need : BitVec64) = need≠sm_u(0) ∧ sm_subset(need,rights)
+define sm_room(used : BitVec64,need : BitVec64,cap : BitVec64) =
+    bvule(used,cap) ∧ bvule(need,bvsub(cap,used))
+
+data SMId = SMId(slot : BitVec64,generation : BitVec64)
+// A subject is a stable authenticated principal; actor identifies its exact
+// current execution or service incarnation. Neither is a grant.
+data SMIncarnation = SMProcess(slot : BitVec64,generation : BitVec32) | SMService(id : SMId) | SMPeer(id : SMId)
+data SMActor = SMActor(subject : SMId,incarnation : SMIncarnation)
+define sm_subject(a : SMActor) : SMId = match a { SMActor(s,i) => s }
+data SMSessionPhase = SMOpen | SMClosed
+data SMSession = SMSession(id : SMId,phase : SMSessionPhase)
+define sm_session_id(s : SMSession) : SMId = match s { SMSession(i,p) => i }
+define sm_open(s : SMSession) = match s { SMSession(i,p) => p=SMOpen }
+data SMMemberPhase = SMMemberActive | SMMemberRemoved
+data SMMember = SMMember(id : SMId,session : SMId,subject : SMId,phase : SMMemberPhase)
+define sm_member_id(m : SMMember) : SMId = match m { SMMember(i,s,p,ph) => i }
+define sm_member_active(s : SMSession,m : SMMember) =
+    match m { SMMember(i,si,p,ph) => sm_open(s) ∧ si=sm_session_id(s) ∧ ph=SMMemberActive }
+define sm_member_actor(s : SMSession,m : SMMember,a : SMActor) =
+    match m { SMMember(i,si,p,ph) => sm_member_active(s,m) ∧ p=sm_subject(a) }
+// Each attachment lane belongs to one membership, with its own epoch.
+// A transport identity also has an independent incarnation.
+data SMRoute = SMRoute(session : SMId,member : SMId,lane : SMId,epoch : BitVec64,transport : SMId,actor : SMActor)
+data SMAttachmentPhase = SMAttached | SMDetached
+data SMAttachment = SMAttachment(route : SMRoute,phase : SMAttachmentPhase)
+define sm_route_session(r : SMRoute) : SMId = match r { SMRoute(s,m,l,e,t,a) => s }
+define sm_route_member(r : SMRoute) : SMId = match r { SMRoute(s,m,l,e,t,a) => m }
+define sm_route_actor(r : SMRoute) : SMActor = match r { SMRoute(s,m,l,e,t,a) => a }
+define sm_route_matches(s : SMSession,m : SMMember,r : SMRoute) =
+    match r { SMRoute(si,mi,l,e,t,a) => sm_member_actor(s,m,a) ∧ si=sm_session_id(s) ∧ mi=sm_member_id(m) }
+define sm_attachment_live(s : SMSession,m : SMMember,a : SMAttachment,r : SMRoute) =
+    match a { SMAttachment(current,p) => p=SMAttached ∧ current=r ∧ sm_route_matches(s,m,r) }
+
+data SMScope = SMWhole(session : SMId) | SMMemberScope(session : SMId,member : SMId) | SMRouteScope(route : SMRoute)
+data SMRight = SMAdmit | SMRemove | SMAttach | SMDetach | SMClose | SMBind | SMEmit | SMReceive | SMDelegate | SMRevoke | SMCollect
+// These masks are finite abstract set encodings, not ABI constants.
+define sm_right(r : SMRight) = match r {
+    SMAdmit => sm_u(1) | SMRemove => sm_u(2) | SMAttach => sm_u(4) | SMDetach => sm_u(8) |
+    SMClose => sm_u(16) | SMBind => sm_u(32) | SMEmit => sm_u(64) | SMReceive => sm_u(128) |
+    SMDelegate => sm_u(256) | SMRevoke => sm_u(512) | SMCollect => sm_u(1024) }
+define sm_scope_rights(s : SMScope) = match s {
+    SMWhole(i) => sm_u(1811) |
+    SMMemberScope(i,m) => sm_u(1956) |
+    SMRouteScope(r) => sm_u(1864) }
+data SMOrigin = SMRoot | SMDelegated(parent : SMId)
+data SMGrantPhase = SMGranted | SMRevoked
+data SMGrant = SMGrant(id : SMId,holder : SMActor,scope : SMScope,rights : BitVec64,origin : SMOrigin,phase : SMGrantPhase)
+// Trusted resolver evidence at the serialized use cut: authentic record,
+// exact current actor, current named scope, and live delegation ancestry.
+// 'scope_current' is record existence/incarnation; open/active is separately
+// checked by the operation. A closed record may still need collection.
+data SMUse = SMUse(presented : SMId,caller : SMActor,authentic : Bool,caller_live : Bool,scope_current : Bool,lineage_live : Bool)

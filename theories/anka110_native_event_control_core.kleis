@@ -1,0 +1,53 @@
+import "anka110_native_event_core.kleis"
+// Running includes blocked and paused. Pause is orthogonal to accepted wait;
+// it does not erase the wait or private callback frame. Terminal reasons do
+// not become user events. No numerical lifecycle codes are assigned.
+data NEPhase = NERunning | NEZombie | NEFree | NERetired
+data NEEnd = NENoEnd | NEExited(code : BitVec64) | NEForced | NEProtectionFault | NESupervisorFault
+data NEProc = NEProc(key : NEKey,phase : NEPhase,paused : Bool,blocked : Bool,
+    upcall : Bool,shutdown : Bool,result : NEEnd)
+define ne_proc_key(p : NEProc) : NEKey = match p { NEProc(k,s,pa,b,u,sh,r) => k }
+define ne_proc_running(p : NEProc) = match p { NEProc(k,s,pa,b,u,sh,r) => s=NERunning }
+define ne_schedulable(p : NEProc) = match p { NEProc(k,s,pa,b,u,sh,r) => s=NERunning ∧ ¬pa ∧ ¬b }
+define ne_proc_valid(p : NEProc) = match p { NEProc(k,s,pa,b,u,sh,r) =>
+    if s=NERunning then r=NENoEnd else
+        ¬pa ∧ ¬b ∧ ¬u ∧ ¬sh ∧ (if s=NEZombie then r≠NENoEnd else r=NENoEnd) }
+define ne_control_ready(p : NEProc,target : NEKey,authorized : Bool,boundary : Bool) =
+    ne_proc_valid(p) ∧ ne_proc_running(p) ∧ ne_proc_key(p)=target ∧ authorized ∧ boundary
+// The serialized scheduler transition is independent of notification capacity,
+// handler masks and whether an ordinary callback is active.
+define ne_apply_control(p : NEProc,target : NEKey,op : NEControl,authorized : Bool,boundary : Bool) : NEProc =
+    if ne_control_ready(p,target,authorized,boundary) then
+        match p { NEProc(k,s,pa,b,u,sh,r) => match op {
+            NERequestShutdown => NEProc(k,s,pa,b,u,ne_yes(),r) |
+            NEForceEnd => NEProc(k,NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),NEForced) |
+            NEPause => NEProc(k,s,ne_yes(),b,u,sh,r) |
+            NEResume => NEProc(k,s,ne_no(),b,u,sh,r) }} else p
+// Kernel-only fault or genuine program exit. Forced end goes through separate
+// administrative authorization. Neither ordinary callbacks nor fault recovery
+// can restore the old execution context of a Zombie.
+define ne_finish(p : NEProc,target : NEKey,result : NEEnd,kernel_observed : Bool,boundary : Bool) : NEProc =
+    if ne_control_ready(p,target,kernel_observed,boundary) ∧ result≠NENoEnd ∧ result≠NEForced then
+        match p { NEProc(k,s,pa,b,u,sh,r) => NEProc(k,NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),result) } else p
+// Wait clears only with matching accepted-operation evidence. A paused
+// process remains paused on completion. A late completion cannot affect
+// the replacement process even if the slot is the same.
+define ne_complete_wait(p : NEProc,target : NEKey,exact_wait : Bool) : NEProc =
+    match p { NEProc(k,s,pa,b,u,sh,r) =>
+        if k=target ∧ s=NERunning ∧ b ∧ exact_wait then NEProc(k,s,pa,ne_no(),u,sh,r) else p }
+define ne_reclaim(p : NEProc,target : NEKey,collector_authorized : Bool,cleanup_complete : Bool,quiescent : Bool) : NEProc =
+    match p { NEProc(k,s,pa,b,u,sh,r) =>
+        if ne_proc_valid(p) ∧ k=target ∧ s=NEZombie ∧ collector_authorized ∧ cleanup_complete ∧ quiescent then
+            match k { NEKey(slot,g) => if g=ne_gmax() then
+                NEProc(k,NERetired,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd)
+                else NEProc(NEKey(slot,bvadd(g,ne_g(1))),NEFree,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd) }
+        else p }
+define ne_spawn(p : NEProc,target : NEKey,admitted : Bool) : NEProc = match p {
+    NEProc(k,s,pa,b,u,sh,r) =>
+        if ne_proc_valid(p) ∧ k=target ∧ s=NEFree ∧ admitted then
+            NEProc(k,NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd) else p }
+// Use the exact capability grant rather than a caller's claimed authorization.
+define ne_control_with_grant(p : NEProc,grant : NEControlGrant,presented : NEIdentity,caller : NEPrincipal,
+    target : NEKey,op : NEControl,authentic : Bool,caller_live : Bool,boundary : Bool) : NEProc =
+    ne_apply_control(p,target,op,
+        ne_control_auth(grant,presented,caller,target,op,authentic,caller_live,ne_proc_running(p)),boundary)

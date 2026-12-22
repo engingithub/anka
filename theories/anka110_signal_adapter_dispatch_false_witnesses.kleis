@@ -1,0 +1,138 @@
+// SA148 user-space adapter: dispatch; generated, not kernel semantics.
+import "anka110_signal_adapter_dispatch_core.kleis"
+
+example "FALSE-SA148 dispatch 001: typed ordinary call" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SACall(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8)))))
+}
+
+example "FALSE-SA148 dispatch 002: ignore discards only adapter event" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADiscard))
+}
+
+example "FALSE-SA148 dispatch 003: resize default discards" {
+    assert(¬(sa_dispatch(SAResize,SAConfig(SADefault,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADiscard))
+}
+
+example "FALSE-SA148 dispatch 004: default orderly exit SAInterrupt" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SADefault,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAOrderlyExit))
+}
+
+example "FALSE-SA148 dispatch 005: default orderly exit SAShutdown" {
+    assert(¬(sa_dispatch(SAShutdown,SAConfig(SADefault,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SAOrderlyExit))
+}
+
+example "FALSE-SA148 dispatch 006: blocked process" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_yes(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 007: paused process" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_yes(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 008: not safe point" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 009: critical section" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 010: nested callback" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 011: masked occurrence" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(1),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 012: resource unavailable" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_no())=SADeferred))
+}
+
+example "FALSE-SA148 dispatch 013: unsupported label" {
+    assert(¬(sa_dispatch(SAUnsupported,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 014: bad receipt" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 015: no pending" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 016: wrong process" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(5)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 017: dead process" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NEZombie,ne_no(),ne_no(),ne_no(),ne_no(),NEForced),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 018: raw entry" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_no(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 019: stale entry" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_no(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 020: wrong image" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(11),ne_u(3))),ne_u(0),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 021: unknown mask bits" {
+    assert(¬(sa_dispatch(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),ne_u(8),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())=SARejected))
+}
+
+example "FALSE-SA148 dispatch 022: ordinary frame saves mask and blocks self and action mask" {
+    assert(¬(sa_begin_checked(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7))))
+}
+
+example "FALSE-SA148 dispatch 023: no frame budget no frame" {
+    assert(¬(sa_begin_checked(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no())=SANoFrame(ne_u(4))))
+}
+
+example "FALSE-SA148 dispatch 024: reused token no frame" {
+    assert(¬(sa_begin_checked(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes())=SANoFrame(ne_u(4))))
+}
+
+example "FALSE-SA148 dispatch 025: unsafe cut no frame" {
+    assert(¬(sa_begin_checked(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SANoFrame(ne_u(4))))
+}
+
+example "FALSE-SA148 dispatch 026: recursive call no frame" {
+    assert(¬(sa_begin_checked(SAInterrupt,SAConfig(SAHandler(NEEntry(NEIdentity(ne_u(10),ne_u(3)),ne_u(8))),ne_u(2),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SANoFrame(ne_u(4))))
+}
+
+example "FALSE-SA148 dispatch 027: ignored no frame" {
+    assert(¬(sa_begin_checked(SAInterrupt,SAConfig(SAIgnore,ne_u(0),ne_u(0)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes())=SANoFrame(ne_u(4))))
+}
+
+example "FALSE-SA148 dispatch 028: ordinary exact return restores old mask" {
+    assert(¬(sa_finish(SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_yes(),ne_yes(),ne_yes())=SANoFrame(ne_u(4))))
+}
+
+example "FALSE-SA148 dispatch 029: replacement context no restore" {
+    assert(¬(sa_finish(SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7)),NEContext(NEKey(ne_u(7),ne_g(5)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_yes(),ne_yes(),ne_yes())=SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7))))
+}
+
+example "FALSE-SA148 dispatch 030: wrong token no restore" {
+    assert(¬(sa_finish(SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(41),ne_u(3)),ne_yes(),ne_yes(),ne_yes())=SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7))))
+}
+
+example "FALSE-SA148 dispatch 031: dead owner no restore" {
+    assert(¬(sa_finish(SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_no(),ne_yes(),ne_yes())=SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7))))
+}
+
+example "FALSE-SA148 dispatch 032: no ordinary return no restore" {
+    assert(¬(sa_finish(SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_yes(),ne_no(),ne_yes())=SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7))))
+}
+
+example "FALSE-SA148 dispatch 033: forged frame no restore" {
+    assert(¬(sa_finish(SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_yes(),ne_yes(),ne_no())=SAActive(SAFrame(NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_u(4)),ne_u(7))))
+}
+
+example "FALSE-SA148 dispatch 034: duplicate finish does not restore again" {
+    assert(¬(sa_finish(SANoFrame(ne_u(4)),NEContext(NEKey(ne_u(7),ne_g(4)),ne_u(1),ne_u(3),NEIdentity(ne_u(10),ne_u(3))),NEIdentity(ne_u(40),ne_u(3)),ne_yes(),ne_yes(),ne_yes())=SANoFrame(ne_u(4))))
+}

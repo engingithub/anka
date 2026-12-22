@@ -1,0 +1,34 @@
+import "anka110_checked_integer_subtract_core.kleis"
+import "anka110_checked_integer_multiply_core.kleis"
+
+// Lowering evidence (not guest-provided permission flags): every argument
+// expression is evaluated once; snapshots and the cached destination survive
+// calls/spills. No C argument evaluation order is imposed by this predicate.
+define ck_evaluations(r : ℕ,a : ℕ,b : ℕ,snapshots : Bool,same_destination : Bool,well_sequenced : Bool) : Bool =
+    r=1 ∧ a=1 ∧ b=1 ∧ snapshots ∧ same_destination ∧ well_sequenced
+
+// Authority is revalidated at the store, including after operand side effects.
+// layout means the scalar destination is an authorized typed, aligned scalar
+// view; a protected pointer/reference cell cannot be overwritten this way.
+// No readable or initialized requirement: ckd_* writes without reading *r.
+define ck_access(k : TDIntKind,p : CPValue,id : BitVec(256),generation : BitVec64,extent : BitVec64,
+    current : Bool,authentic : Bool,modifiable : Bool,layout : Bool) : Bool =
+    ck_kind(k) ∧ modifiable ∧ layout ∧ cp_live(p,id,generation,extent,td_bytes(k),cf_u(2),current,authentic)
+
+data CKStatus = CKStored(overflow : Bool) | CKRejected
+data CKCommit = CKCommit(word : BitVec64,initialized : Bool,reads : ℕ,writes : ℕ,
+    status : CKStatus,prior_effects : ℕ)
+
+// The old word and initialized bit model memory state, not an actual load.
+// Effects that already took place while evaluating arguments are not rolled
+// back. Overflow and success both write exactly once; faults write zero times.
+define ck_commit(k : TDIntKind,old : BitVec64,initialized : Bool,value : CKResult,
+    evaluated : Bool,access : Bool,prior : ℕ) : CKCommit = match value {
+    CKComputed(vk,v,overflow) =>
+        if evaluated ∧ access ∧ vk=k ∧ ck_input(k,v) then CKCommit(v,cf_yes(),0,1,CKStored(overflow),prior)
+        else CKCommit(old,initialized,0,0,CKRejected,prior) |
+    CKInvalid => CKCommit(old,initialized,0,0,CKRejected,prior)
+}
+// Header publication may not outrun implementation and real acceptance.
+define ck_available(formal : Bool,stage3 : Bool,abi2 : Bool,fixed_point : Bool,guest : Bool) : Bool =
+    formal ∧ stage3 ∧ abi2 ∧ fixed_point ∧ guest

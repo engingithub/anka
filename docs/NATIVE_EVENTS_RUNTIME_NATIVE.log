@@ -1,0 +1,12 @@
+test_focus_evidence_fails_closed (__main__.Runner.test_focus_evidence_fails_closed) ... ok
+test_modes_and_preflight (__main__.Runner.test_modes_and_preflight) ... ok
+test_runner_commands_with_stubbed_watchdog (__main__.Runner.test_runner_commands_with_stubbed_watchdog) ... ok
+test_selected_overrides_and_invalid_configuration (__main__.Runner.test_selected_overrides_and_invalid_configuration) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.057s
+
+OK
+NE147 selected policy /workspace/scratch/566de8098de9/native-events-work/config/native-events.conf: {"channel_bytes": 262144, "channel_records": 256, "control_records": 256, "global_bytes": 4194304, "global_work": 1000000000000, "owner_bytes": 524288, "owner_control_records": 32, "owner_records": 512, "owner_work": 10000000000, "records": 4096}
+NE147 registered 14 focused tests; source checks only.
+NE147 native preflight passed; Rust compilation and tests not run.

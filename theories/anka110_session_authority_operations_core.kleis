@@ -1,0 +1,50 @@
+import "anka110_session_authority_attachment_core.kleis"
+// A session-bound operation may outlive an attachment. A route-bound
+// operation keeps its original attachment identity even after disconnect.
+// A cancellation grant is independently scoped, never a session admin right.
+data SMExtent = SMSessionBound | SMRouteBound(route : SMRoute)
+data SMOpKey = SMOpKey(session : SMId,member : SMId,id : SMId,requester : SMActor,service : SMActor,extent : SMExtent)
+data SMOpPhase = SMPending | SMCommitted | SMDone | SMCancelled | SMFailed
+data SMOperation = SMOperation(key : SMOpKey,phase : SMOpPhase,cancel_requested : Bool,value : BitVec64)
+data SMCancelGrant = SMCancelGrant(id : SMId,holder : SMActor,key : SMOpKey)
+data SMResultGrant = SMResultGrant(id : SMId,holder : SMActor,key : SMOpKey)
+define sm_begin(s : SMSession,m : SMMember,a : SMAttachment,o : SMOperation,actor_verified : Bool,service_verified : Bool,
+    operation_authorized : Bool,fresh : Bool,reserved : Bool) =
+    match o { SMOperation(k,p,c,v) => match k { SMOpKey(si,mi,i,requester,service,extent) =>
+        si=sm_session_id(s) ∧ mi=sm_member_id(m) ∧ sm_member_actor(s,m,requester) ∧
+        actor_verified ∧ service_verified ∧ operation_authorized ∧ fresh ∧ reserved ∧
+        p=SMPending ∧ ¬c ∧ v=sm_u(0) ∧
+        (match extent { SMSessionBound => sm_yes() | SMRouteBound(r) =>
+            sm_attachment_live(s,m,a,r) ∧ sm_route_actor(r)=requester }) }}
+define sm_cancel_ok(g : SMCancelGrant,id : SMId,caller : SMActor,key : SMOpKey,authentic : Bool,caller_live : Bool) =
+    match g { SMCancelGrant(i,h,k) => authentic ∧ caller_live ∧ i=id ∧ h=caller ∧ k=key }
+define sm_request(o : SMOperation,k : SMOpKey,authorized : Bool) =
+    match o { SMOperation(ky,p,c,v) => if ky=k ∧ p=SMPending ∧ authorized
+        then SMOperation(ky,p,sm_yes(),v) else o }
+define sm_cancel(o : SMOperation,g : SMCancelGrant,id : SMId,caller : SMActor,k : SMOpKey,authentic : Bool,caller_live : Bool) =
+    sm_request(o,k,sm_cancel_ok(g,id,caller,k,authentic,caller_live))
+// Settlement belongs to the original exact owning service. The session may
+// already be closed; no caller-supplied live session flag blocks reconciliation.
+// A separately authenticated service recovery/handoff would need a new gate.
+define sm_service(k : SMOpKey,caller : SMActor,authentic : Bool) =
+    match k { SMOpKey(si,mi,i,r,s,e) => authentic ∧ s=caller }
+define sm_commit(o : SMOperation,k : SMOpKey,caller : SMActor,authentic : Bool,value : BitVec64) =
+    match o { SMOperation(ky,p,c,v) => if ky=k ∧ p=SMPending ∧ sm_service(k,caller,authentic)
+        then SMOperation(ky,SMCommitted,c,value) else o }
+define sm_ack_cancel(o : SMOperation,k : SMOpKey,caller : SMActor,authentic : Bool,quiescent : Bool,no_effect : Bool) =
+    match o { SMOperation(ky,p,c,v) => if ky=k ∧ p=SMPending ∧ c ∧ sm_service(k,caller,authentic) ∧ quiescent ∧ no_effect
+        then SMOperation(ky,SMCancelled,c,sm_u(0)) else o }
+define sm_fail(o : SMOperation,k : SMOpKey,caller : SMActor,authentic : Bool,quiescent : Bool,no_effect : Bool,value : BitVec64) =
+    match o { SMOperation(ky,p,c,v) => if ky=k ∧ p=SMPending ∧ sm_service(k,caller,authentic) ∧ quiescent ∧ no_effect
+        then SMOperation(ky,SMFailed,c,value) else o }
+define sm_publish_result(o : SMOperation,k : SMOpKey,caller : SMActor,authentic : Bool,receipt_exact : Bool) =
+    match o { SMOperation(ky,p,c,v) => if ky=k ∧ p=SMCommitted ∧ sm_service(k,caller,authentic) ∧ receipt_exact
+        then SMOperation(ky,SMDone,c,v) else o }
+define sm_terminal_op(p : SMOpPhase) = p=SMDone ∨ p=SMCancelled ∨ p=SMFailed
+// Result access is not operation retargeting. This selected profile binds
+// disclosure to the original requester; recovery needs explicit new policy.
+define sm_result_ok(o : SMOperation,g : SMResultGrant,id : SMId,caller : SMActor,k : SMOpKey,authentic : Bool,caller_live : Bool) =
+    match o { SMOperation(ky,p,c,v) => match k { SMOpKey(si,mi,i,r,s,e) =>
+        match g { SMResultGrant(gi,h,gk) => ky=k ∧ sm_terminal_op(p) ∧ gi=id ∧ gk=k ∧ h=caller ∧ caller=r ∧ authentic ∧ caller_live }}}
+define sm_collect_op(o : SMOperation,k : SMOpKey,authorized : Bool,quiescent : Bool,retirement_exact : Bool) =
+    match o { SMOperation(ky,p,c,v) => ky=k ∧ sm_terminal_op(p) ∧ authorized ∧ quiescent ∧ retirement_exact }

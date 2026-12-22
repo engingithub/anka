@@ -1,0 +1,18 @@
+import "anka110_session_authority_attachment_core.kleis"
+// Session closure disables routing, not the participant or its transport.
+// Close is an independently authorized serialized state transition. Teardown
+// uses pre-reserved control capacity; it cannot require ordinary queue room.
+define sm_can_close(p : SMSessionPhase,authorized : Bool) = authorized ∧ p=SMOpen
+define sm_close_phase(p : SMSessionPhase,authorized : Bool) =
+    if sm_can_close(p,authorized) then SMClosed else p
+define sm_close(s : SMSession,id : SMId,g : SMGrant,u : SMUse,control_reserved : Bool) : SMSession =
+    match s { SMSession(i,p) => if p=SMOpen ∧ i=id ∧ control_reserved ∧ sm_auth(g,u,SMWhole(i),SMClose)
+        then SMSession(i,SMClosed) else s }
+define sm_collect_session(s : SMSession,id : SMId,g : SMGrant,u : SMUse,
+    no_members : Bool,no_attachments : Bool,no_operations : Bool,no_receipts : Bool,quiescent : Bool,retirement_exact : Bool) =
+    match s { SMSession(i,p) => p=SMClosed ∧ i=id ∧ sm_auth(g,u,SMWhole(i),SMCollect) ∧
+        no_members ∧ no_attachments ∧ no_operations ∧ no_receipts ∧ quiescent ∧ retirement_exact }
+// The retained record of a member/attachment/operation is not silently
+// reclaimed by session close. Registry marks and reclaims each at its own cut.
+define sm_close_cut(before : SMSession,after : SMSession,id : SMId) =
+    before=SMSession(id,SMOpen) ∧ after=SMSession(id,SMClosed)

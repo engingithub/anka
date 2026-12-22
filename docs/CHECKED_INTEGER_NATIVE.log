@@ -1,0 +1,151 @@
+TC146 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-checked-integer.py
+e": 8462336,
+      "tables_base": 8724480,
+      "compiler_base": 9773056,
+      "launcher_base": 11870208,
+      "child_stack_base": 11878400,
+      "virtual_end": 12931072,
+      "virtual_headroom": 54177792,
+      "call_displacement_words": -524288
+    },
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 11271144,
+      "placed_bytes": 15134720,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 15134720,
+      "virtual_end": 15286272,
+      "placement_headroom": 43585536,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  }
+}
+TC146 native preflight: /workspace/scratch/566de8098de9/work/target/checked-integer-acceptance/preflight.json
+
+TC146 test_anka110_checked_integer_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_checked_integer_compiler.py
+test_emitted_arithmetic_against_exact_oracle (__main__.CheckedCompiler.test_emitted_arithmetic_against_exact_oracle) ... TC146: 3000 identical emitted type/operator combinations; 519000 exact arithmetic cases
+ok
+test_header_guest_probe_and_link (__main__.CheckedCompiler.test_header_guest_probe_and_link) ... ok
+test_invalid_types_arity_and_conflicting_effects (__main__.CheckedCompiler.test_invalid_types_arity_and_conflicting_effects) ... ok
+test_null_destination_is_typed_but_not_authorized (__main__.CheckedCompiler.test_null_destination_is_typed_but_not_authorized) ... ok
+test_selected_fixup_ceiling_refuses (__main__.CheckedCompiler.test_selected_fixup_ceiling_refuses) ... ok
+test_selected_output_ceiling_refuses_then_restores (__main__.CheckedCompiler.test_selected_output_ceiling_refuses_then_restores) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 27.371s
+
+OK
+
+TC146 test_anka110_bootstrap_source: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_bootstrap_source.py
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.455s
+
+OK
+
+TC146 test_anka110_types: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_types.py
+g_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 9.144s
+
+OK
+P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+
+TC146 test_anka110_control_flow: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_control_flow.py
+_and_operands_fail_closed (__main__.ControlFlow.test_invalid_control_and_operands_fail_closed) ... ok
+test_p107_local_initialization_sources_preprocess_compile_and_link (__main__.ControlFlow.test_p107_local_initialization_sources_preprocess_compile_and_link) ... ok
+test_protected_values_compile_and_link (__main__.ControlFlow.test_protected_values_compile_and_link) ... ok
+test_rust_bootstrap_probe_seals_output_and_propagates_refusal (__main__.ControlFlow.test_rust_bootstrap_probe_seals_output_and_propagates_refusal) ... ok
+test_scalar_execution_and_both_module_paths (__main__.ControlFlow.test_scalar_execution_and_both_module_paths) ... ok
+test_selected_budgets_exact_boundary_and_refusal (__main__.ControlFlow.test_selected_budgets_exact_boundary_and_refusal) ... ok
+test_workspace_selection_crosses_old_one_mib_cap (__main__.ControlFlow.test_workspace_selection_crosses_old_one_mib_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.677s
+
+OK
+
+TC146 test_anka110_compiler_output_bounds: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_bounds.py
+er_fits_its_construction_input_and_publication_bounds) ... ok
+test_exact_self_source_honors_selected_named_local_capacity (__main__.OutputBounds.test_exact_self_source_honors_selected_named_local_capacity) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.305s
+
+OK
+
+TC146 test_anka110_compiler_output_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_output_retry.py
+w_bad_geometry_and_first_error) ... ok
+test_each_tail_allocator_checks_exact_fit_and_one_word_short (__main__.OutputRetry.test_each_tail_allocator_checks_exact_fit_and_one_word_short) ... ok
+test_later_p107_function_table_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... P107 output preflight: source_bytes=1355 functions=65 output_bytes=141296 selected_capacity=1048576 retained_tail_bytes=2600
+ok
+test_p107_table_arena_override_and_capacity_refusal (__main__.OutputRetry.test_p107_table_arena_override_and_capacity_refusal) ... ok
+test_source_and_table_capacity_do_not_become_output_retry (__main__.OutputRetry.test_source_and_table_capacity_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.254s
+
+OK
+
+TC146 test_anka110_compiler_workspace_retry: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_compiler_workspace_retry.py
+26a04c3063c87056d", "image_sha256": "d981dd2f1e866790f07d2eebedce7a0cbdbcc6be9f3f6c22d8793a99ff69ebbe"}
+ok
+test_encoding_ceiling_invalid_need_and_first_error_stay_terminal (__main__.WorkspaceRetry.test_encoding_ceiling_invalid_need_and_first_error_stay_terminal) ... ok
+test_nested_record_and_array_rehome_request_field_growth (__main__.WorkspaceRetry.test_nested_record_and_array_rehome_request_field_growth) ... ok
+test_record_growth_for_struct_union_array_and_function_signature (__main__.WorkspaceRetry.test_record_growth_for_struct_union_array_and_function_signature) ... ok
+test_selected_workspace_ceiling_refuses_without_silent_increase (__main__.WorkspaceRetry.test_selected_workspace_ceiling_refuses_without_silent_increase) ... ok
+test_signature_requests_whole_field_reservation_before_mutation (__main__.WorkspaceRetry.test_signature_requests_whole_field_reservation_before_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.163s
+
+OK
+
+TC146 test_anka110_calls_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_calls_runtime.py
+ted_va_arg
+TC144 native: stage3 cross_module_signature
+TC144 native: abi2 cross_module_signature
+ok
+test_exact_guest_probe_compiles_in_both_profiles (__main__.Calls.test_exact_guest_probe_compiles_in_both_profiles) ... ok
+test_native_output_storage_honors_two_mib_selection (__main__.Calls.test_native_output_storage_honors_two_mib_selection) ... ok
+test_selected_call_limits_reach_both_compilers (__main__.Calls.test_selected_call_limits_reach_both_compilers) ... ok
+test_static_callback_forward_definition_and_private_refusal (__main__.Calls.test_static_callback_forward_definition_and_private_refusal) ... ok
+test_static_callback_imports_in_aggregates_and_local_statics (__main__.Calls.test_static_callback_imports_in_aggregates_and_local_statics) ... ok
+test_static_callback_keeps_import_and_exact_symbol_identity (__main__.Calls.test_static_callback_keeps_import_and_exact_symbol_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.998s
+
+OK
+
+Selected TC146 checks passed: --native /workspace/scratch/566de8098de9/work/target/checked-integer-acceptance/result-native.json
+Native evidence only. No Rust build, exact guest fixed point, or guest execution claimed.

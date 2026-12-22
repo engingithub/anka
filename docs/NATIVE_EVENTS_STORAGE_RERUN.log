@@ -1,0 +1,12 @@
+Developer-supplied console evidence, 2026-12-22; exact rerun, not a new complete regression.
+running 1 test
+test anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight ... TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=147232171 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=147249965 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=147185711 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=147176411 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=147181172 owner_remaining=409522176 global_remaining=818543392
+TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 536870912, retained: 402653184, transient: 268435456 }, global_bytes: 1073741824 } retained=127348736 transient_request=147185037 owner_remaining=409522176 global_remaining=818543392
+ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2605 filtered out; finished in 0.01s
+[host watchdog] exit=0 elapsed=0.092s log=/Users/enginatik/git/cee/anka/target/native-event-acceptance/storage-preflight.log
+Selected NE147 runtime checks passed: --storage-preflight-only /Users/enginatik/git/cee/anka/target/native-event-acceptance/result-storage-preflight-only.json

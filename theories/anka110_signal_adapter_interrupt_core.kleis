@@ -1,0 +1,46 @@
+import "anka110_signal_adapter_dispatch_core.kleis"
+import "anka110_native_event_cancellation_core.kleis"
+// A temporary Ctrl+C registration is scoped to one operation and one
+// nonrepeating binding. Trusted input adapter must capture identity at
+// ingress, not relabel an old queued event with whichever operation is current.
+data SAWindow = SAWindow(id : NEIdentity,target : NEOpKey,enabled : Bool)
+define sa_attention_matches(w : SAWindow,id : NEIdentity,key : NEOpKey,receipt : Bool) =
+    match w { SAWindow(i,k,en) => en ∧ i=id ∧ k=key ∧ receipt }
+// The trusted service bridge may request cancellation even while the guest
+// is blocked. It never executes a handler in the blocked guest. The current
+// registered interrupt plan (explicit opt-in, mask, typed action snapshot)
+// and the exact operation must be bound before the native wait.
+define sa_arm_interrupt(c : SAConfig,ctx : NEContext,mask : BitVec64,registered : Bool,
+    typed : Bool,live : Bool) =
+    registered ∧ sa_set_ok(mask) ∧ ¬sa_masked(mask,SAInterrupt) ∧ sa_config_ok(c,ctx,typed,live) ∧
+    match c { SAConfig(a,m,f) => match a { SAHandler(e) => ne_yes() | SAIgnore => ne_no() | SADefault => ne_no() }}
+define sa_cancel(w : SAWindow,id : NEIdentity,key : NEOpKey,op : NEOp,grant : NECancelGrant,presented : NEIdentity,
+    caller : NEPrincipal,armed : Bool,receipt : Bool,cap_live : Bool,caller_live : Bool,op_live : Bool) =
+    if armed ∧ sa_attention_matches(w,id,key,receipt) then
+        ne_cancel_with_grant(op,grant,presented,caller,key,cap_live,caller_live,op_live) else op
+// No artificial wake/return until the actual native result is published.
+// 'cause_exact' comes from the adapter's exclusive cancellation binding and
+// actual service settlement, NOT merely NEOp.cancel_requested.
+data SAIOResult = SAIORejected | SAIOPending | SAInterrupted | SANativeCancelled | SAIOValue(value : BitVec64) | SAIOFailure(value : BitVec64)
+define sa_io_result(w : SAWindow,id : NEIdentity,key : NEOpKey,op : NEOp,exact : Bool,cause_exact : Bool) =
+    match op { NEOp(k,p,c,v) =>
+        if ¬exact ∨ k≠key ∨ ¬sa_attention_matches(w,id,key,ne_yes()) then SAIORejected else
+            match ne_op_result(op) {
+                NEInFlight => SAIOPending | NEHasResult(n) => SAIOValue(n) |
+                NEWasCancelled => if c ∧ cause_exact then SAInterrupted else SANativeCancelled |
+                NEFailure(n) => SAIOFailure(n) }}
+define sa_window_admit(w : SAWindow,ctx : NEContext,op : NEOp,armed : Bool,fresh : Bool,charged : Bool) =
+    match w { SAWindow(i,k,en) => match k { NEOpKey(req,svc,oid) => match ctx { NEContext(p,c,d,im) =>
+        match op { NEOp(ok,phase,requested,v) =>
+            en ∧ armed ∧ fresh ∧ charged ∧ p=req ∧ k=ok ∧ phase=NEPending ∧ ¬requested }}}}
+// Wait-first NE147 waits on one endpoint. Never claim that this waits on
+// unrelated channels/latch or I/O. A complete wake route must be established
+// by an actual service adapter, or polling must have a selected bounded,
+// enforced wake/deadline. Unavailable multiplex/deadline support is refusal.
+data SAWaitPlan = SAWaitRefused | SAWaitReady | SAWaitOnRoute | SAWaitBoundedPoll
+define sa_wait_plan(ready : Bool,all_sources_wake : Bool,atomic_cut : Bool,deadline_enforced : Bool,
+    interval : BitVec64,interval_limit : BitVec64,charged : Bool) =
+    if ¬charged then SAWaitRefused else if ready then SAWaitReady else
+        if all_sources_wake ∧ atomic_cut then SAWaitOnRoute else
+            if deadline_enforced ∧ interval≠ne_u(0) ∧ bvule(interval,interval_limit)
+            then SAWaitBoundedPoll else SAWaitRefused

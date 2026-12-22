@@ -339,6 +339,23 @@ impl Anka64Core {
         Some((image.words, image.kinds))
     }
 
+    /// Exact private syscall context identity for a suspended NE147 wait.
+    /// Neither the guest-visible header nor a current process slot is enough
+    /// to authorize completion of an older trap. Zero is exhausted identity.
+    pub(crate) fn native_syscall_identity(&self) -> Option<(u64,DomainId,u64)> {
+        let saved=self.saved_event_contexts.last()?;
+        let header=self.event_frames.last()?;
+        if self.privilege!=Privilege::Supervisor || header.cause!=EventCause::Syscall
+            || self.event_frames.len()!=self.saved_event_contexts.len()
+            || saved.header!=*header || saved.context_id!=self.context_id || saved.domain!=self.domain
+            || saved.event_id==0 || saved.result_consumed
+            || self.protected_context_enabled!=saved.image.is_some()
+            || self.pointer_frames.as_ref().is_some_and(|s|!s.active.is_empty()) {
+            return None;
+        }
+        Some((saved.context_id,saved.domain,saved.event_id))
+    }
+
     /// Validate the complete protected range without performing an operand read.
     /// &mut Kernel/Fabric serializes this borrow through final publication.
     pub(crate) fn syscall_read_span(&self, fabric: &Fabric,

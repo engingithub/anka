@@ -1,0 +1,20 @@
+import "anka110_checked_integer_types_core.kleis"
+
+// Same sign: compare against the destination magnitude bound before addition.
+// Opposite signs: magnitude subtraction is nonwrapping in the selected order.
+// A zero result is representable with either sign, even in unsigned targets.
+define ck_sum_overflow(k : TDIntKind,an : Bool,a : BitVec64,bn : Bool,b : BitVec64) : Bool =
+    if an=bn then
+        let limit=ck_limit(k,an) in
+        if bvugt(a,limit) then cf_yes() else bvugt(b,bvsub(limit,a))
+    else if bvuge(a,b) then bvugt(bvsub(a,b),ck_limit(k,an))
+    else bvugt(bvsub(b,a),ck_limit(k,bn))
+
+// Modulo 2^64 low word followed by destination truncation/sign extension is
+// congruent to the exact mathematical sum modulo the destination width.
+define ck_add(k : TDIntKind,ak : TDIntKind,a : BitVec64,bk : TDIntKind,b : BitVec64) : CKResult =
+    if ck_kind(k) ∧ ck_input(ak,a) ∧ ck_input(bk,b) then
+        CKComputed(k,td_repr(k,bvadd(a,b)),
+            ck_sum_overflow(k,ck_negative(ak,a),ck_magnitude(ak,a),
+                ck_negative(bk,b),ck_magnitude(bk,b)))
+    else CKInvalid

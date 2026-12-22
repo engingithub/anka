@@ -1,0 +1,43 @@
+import "anka110_session_authority_attachment_core.kleis"
+// Logical binding and payload identity are opaque and protocol independent.
+// Endpoint is an exact incarnation; event kind is a selected opaque identity.
+data SMDeliveryPolicy = SMCurrentOnly | SMRetainOriginal
+data SMBinding = SMBinding(id : SMId,session : SMId,source : SMId,target : SMId,receiver : SMActor,endpoint : SMId,kind : SMId,policy : SMDeliveryPolicy)
+define sm_binding_live(s : SMSession,source : SMMember,target : SMMember,b : SMBinding) =
+    match b { SMBinding(i,si,src,dst,actor,ep,k,selected) =>
+        sm_member_active(s,source) ∧ sm_member_actor(s,target,actor) ∧
+        si=sm_session_id(s) ∧ src=sm_member_id(source) ∧ dst=sm_member_id(target) }
+define sm_bind_ok(s : SMSession,source : SMMember,target : SMMember,b : SMBinding,g : SMGrant,u : SMUse,
+    target_consents : Bool,endpoint_authorized : Bool,fresh : Bool,reserved : Bool) =
+    sm_binding_live(s,source,target,b) ∧ sm_auth(g,u,SMMemberScope(sm_session_id(s),sm_member_id(source)),SMBind) ∧
+        target_consents ∧ endpoint_authorized ∧ fresh ∧ reserved
+data SMReceipt = SMReceipt(id : SMId,origin : SMRoute,binding : SMBinding,sequence : BitVec64,payload : SMId)
+data SMReceiptPhase = SMQueued | SMDelivered | SMDiscarded
+data SMReceiptRecord = SMReceiptRecord(receipt : SMReceipt,phase : SMReceiptPhase)
+define sm_use_actor(u : SMUse) : SMActor = match u { SMUse(i,a,b,c,d,e) => a }
+define sm_accept(s : SMSession,source : SMMember,target : SMMember,a : SMAttachment,b : SMBinding,
+    record : SMReceiptRecord,g : SMGrant,u : SMUse,binding_exact : Bool,native_admitted : Bool,fresh : Bool,reserved : Bool) =
+    match record { SMReceiptRecord(r,p) => match r { SMReceipt(i,origin,bind,seq,payload) =>
+        p=SMQueued ∧ bind=b ∧ sm_binding_live(s,source,target,b) ∧ sm_attachment_live(s,source,a,origin) ∧
+        sm_use_actor(u)=sm_route_actor(origin) ∧ sm_auth(g,u,SMRouteScope(origin),SMEmit) ∧
+        seq≠sm_u(0) ∧ binding_exact ∧ native_admitted ∧ fresh ∧ reserved }}
+// Accepted provenance is immutable. RetainOriginal optionally admits a
+// historical origin, never rewriting it to the current attachment or receiver.
+// Both policies require open session, active original members and exact current
+// receiver/endpoint grant; registry receipt admission/order is rechecked.
+define sm_deliver(s : SMSession,source : SMMember,target : SMMember,a : SMAttachment,b : SMBinding,
+    record : SMReceiptRecord,presented : SMReceipt,policy : SMDeliveryPolicy,g : SMGrant,u : SMUse,
+    binding_exact : Bool,receipt_exact : Bool,native_take : Bool) : SMReceiptRecord =
+    match record { SMReceiptRecord(r,p) => match r { SMReceipt(i,origin,bind,seq,payload) =>
+        match b { SMBinding(bi,si,src,dst,actor,ep,k,selected) =>
+            if p=SMQueued ∧ r=presented ∧ bind=b ∧ sm_binding_live(s,source,target,b) ∧
+                sm_route_matches(s,source,origin) ∧ sm_use_actor(u)=actor ∧ sm_auth(g,u,SMMemberScope(si,dst),SMReceive) ∧
+                binding_exact ∧ receipt_exact ∧ native_take ∧ policy=selected ∧
+                (selected=SMRetainOriginal ∨ sm_attachment_live(s,source,a,origin))
+            then SMReceiptRecord(r,SMDelivered) else record }}}
+// Discard is not delivery and does not refund retained bytes. Exact protected
+// retirement of the corresponding storage is a separate resource transition.
+define sm_discard(record : SMReceiptRecord,presented : SMReceipt,retirement_authorized : Bool,exact : Bool,native_retired : Bool) : SMReceiptRecord =
+    match record { SMReceiptRecord(r,p) =>
+        if p=SMQueued ∧ r=presented ∧ retirement_authorized ∧ exact ∧ native_retired
+        then SMReceiptRecord(r,SMDiscarded) else record }

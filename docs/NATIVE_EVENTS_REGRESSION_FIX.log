@@ -1,0 +1,47 @@
+=== REMOTE: Python tests (mock watchdog only; no Cargo) ===
+test_compiler_storage_selection (__main__.Runner.test_compiler_storage_selection) ... ok
+test_focus_evidence_fails_closed (__main__.Runner.test_focus_evidence_fails_closed) ... ok
+test_modes_and_preflight (__main__.Runner.test_modes_and_preflight) ... ok
+test_runner_commands_with_stubbed_watchdog (__main__.Runner.test_runner_commands_with_stubbed_watchdog) ... ok
+test_selected_overrides_and_invalid_configuration (__main__.Runner.test_selected_overrides_and_invalid_configuration) ... ok
+test_storage_only_runner_keeps_previous_logs_and_explicit_profile (__main__.Runner.test_storage_only_runner_keeps_previous_logs_and_explicit_profile) ... ok
+test_storage_pass_fails_closed (__main__.Runner.test_storage_pass_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.072s
+
+OK
+=== REMOTE: Rust-free source/policy preflight ===
+NE147 selected policy /workspace/scratch/566de8098de9/ne147-regression-fix/config/native-events.conf: {"channel_bytes": 262144, "channel_records": 256, "control_records": 256, "global_bytes": 4194304, "global_work": 1000000000000, "owner_bytes": 524288, "owner_control_records": 32, "owner_records": 512, "owner_work": 10000000000, "records": 4096}
+NE147 selected compiler storage /workspace/scratch/566de8098de9/ne147-regression-fix/config/compiler-storage-large.conf: {"compiler_owner_bytes": 268435456, "custodian_owner_bytes": 536870912, "global_bytes": 1073741824, "retained_bytes": 402653184, "transient_bytes": 268435456, "version": 1}
+NE147 registered 14 focused tests; source checks only.
+NE147 native preflight passed; Rust compilation and tests not run.
+=== DEVELOPER LAPTOP: original supplied log excerpts, unmodified ===
+[host watchdog] exit=0 elapsed=18.478s log=/Users/enginatik/git/cee/anka/target/native-event-acceptance/build.log
+NE147 focused: cargo test --release --lib anka64::os::native_events::tests:: -- --nocapture --test-threads=1
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 2592 filtered out; finished in 0.01s
+
+[host watchdog] exit=0 elapsed=0.386s log=/Users/enginatik/git/cee/anka/target/native-event-acceptance/focused.log
+Selected NE147 runtime checks passed: --focused /Users/enginatik/git/cee/anka/target/native-event-acceptance/result-focused.json
+[host watchdog] exit=0 elapsed=0.123s log=/Users/enginatik/git/cee/anka/target/native-event-acceptance/build.log
+NE147 focused: cargo test --release --lib anka64::os::native_events::tests:: -- --nocapture --test-threads=1
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 2592 filtered out; finished in 0.00s
+
+[host watchdog] exit=0 elapsed=0.028s log=/Users/enginatik/git/cee/anka/target/native-event-acceptance/focused.log
+NE147 regression: cargo test --release --lib -- --nocapture --test-threads=1
+test anka64::userspace_rebuild::stdio_tests::tc145_guest_fixed_point_and_both_compilers ... ignored, TC145 complete compiler fixed point, guest-built libraries, both paths and fresh file grants
+test anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight ... TH141 storage preflight: profile=CompilerStorageProfile { compiler_owner_bytes: 268435456, custodian: StorageAllowance { total: 268435456, retained: 268435456, transient: 268435456 }, global_bytes: 536870912 } retained=127348736 transient_request=147232171 owner_remaining=141086720 global_remaining=281672480
+
+thread 'anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight' (696553) panicked at src/anka64/userspace_rebuild/stdio_tests.rs:51:102:
+called `Result::unwrap()` on an `Err` value: "TH141 storage preflight: StorageDenied(StorageDenial { resource: OwnerBytes, class: Transient, requested_bytes: 147232171, rounded_bytes: 147234816, owner_remaining: 141086720, class_remaining: 268435456, global_remaining: 281672480, usage: StorageUsage { owner_limit: 268435456, owner_used: 127348736, retained_limit: 268435456, retained_used: 127348736, transient_limit: 268435456, transient_used: 0, global_limit: 536870912, global_used: 255198432 } }); select an adequate ANKA_COMPILER_STORAGE_CONFIG before bootstrap"
+FAILED
+
+failures:
+
+failures:
+    anka64::userspace_rebuild::stdio_tests::tc145_stdio_storage_and_current_module_preflight
+
+test result: FAILED. 2557 passed; 1 failed; 48 ignored; 0 measured; 0 filtered out; finished in 2887.00s
+
+error: test failed, to rerun pass `--lib`
+[host watchdog] exit=101 elapsed=2887.051s log=/Users/enginatik/git/cee/anka/target/native-event-acceptance/regression.log

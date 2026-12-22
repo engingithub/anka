@@ -1,0 +1,170 @@
+// SA148 user-space adapter: routing; generated, not kernel semantics.
+import "anka110_signal_adapter_routing_core.kleis"
+
+example "FALSE-SA148 routing 001: geometry has resize label" {
+    assert(¬(sa_terminal_label(NEGeometry)=SAResize))
+}
+
+example "FALSE-SA148 routing 002: attention has interrupt label" {
+    assert(¬(sa_terminal_label(NEAttention)=SAInterrupt))
+}
+
+example "FALSE-SA148 routing 003: explicit close has no signal label" {
+    assert(¬(sa_terminal_label(NECloseNotice)=SAUnsupported))
+}
+
+example "FALSE-SA148 routing 004: authenticated geometry accepted" {
+    assert(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())))
+}
+
+example "FALSE-SA148 routing 005: authenticated attention on bound channel" {
+    assert(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEAttention,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEAttention,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes())))
+}
+
+example "FALSE-SA148 routing 006: close never signal" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEClosed),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NECloseNotice,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NECloseNotice,ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 007: detached" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEDetached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 008: stale epoch" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(6),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 009: wrong session" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(101),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 010: endpoint mismatch" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(13),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 011: kind mismatch" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEAttention,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 012: forged origin" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_no(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 013: missing post capability" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_no(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 014: dead guest" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_no(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 015: missing receive" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_no(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 016: forged receipt" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_no(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 017: storage denial" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(4)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_no()))))
+}
+
+example "FALSE-SA148 routing 018: wrong owner generation" {
+    assert(¬(¬(sa_terminal_admit(NESession(NEIdentity(ne_u(100),ne_u(3)),NEKey(ne_u(7),ne_g(5)),ne_u(7),NEAttached),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),NEGeometry,ne_yes(),ne_yes(),ne_yes(),ne_no(),ne_yes(),ne_yes(),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 019: latest geometry replaces older pending geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 020: duplicate preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 021: older sequence preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(2),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 022: different attachment preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(8),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 023: different endpoint preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(13),ne_u(1)),ne_u(4),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 024: different session preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(99),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 025: unaccepted receipt preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_u(120),ne_no(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 026: no storage reservation preserves geometry" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_u(120),ne_yes(),ne_no())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(3),ne_yes(),ne_u(80))))
+}
+
+example "FALSE-SA148 routing 027: exact dispatch consumes current version" {
+    assert(¬(sa_resize_consume(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),ne_u(7),ne_u(4),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_no(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 028: old ack preserves pending resize" {
+    assert(¬(sa_resize_consume(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),ne_u(7),ne_u(3),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 029: masked or deferred preserves pending resize" {
+    assert(¬(sa_resize_consume(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),ne_u(7),ne_u(4),ne_no(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 030: stale attachment preserves pending resize" {
+    assert(¬(sa_resize_consume(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),ne_u(6),ne_u(4),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 031: forged consumption preserves pending resize" {
+    assert(¬(sa_resize_consume(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),ne_u(7),ne_u(4),ne_yes(),ne_no())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 032: reattach clears old pending keeps high-water" {
+    assert(¬(sa_resize_reattach(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),NEIdentity(ne_u(100),ne_u(3)),ne_u(8),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(8),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_no(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 033: same epoch not replacement" {
+    assert(¬(sa_resize_reattach(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 034: reattach needs authorization" {
+    assert(¬(sa_resize_reattach(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120)),NEIdentity(ne_u(100),ne_u(3)),ne_u(8),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_no(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_yes(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 035: stale ingress after reattach" {
+    assert(¬(sa_resize_ingest(SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(8),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_no(),ne_u(120)),NEIdentity(ne_u(100),ne_u(3)),ne_u(7),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(5),ne_u(120),ne_yes(),ne_yes())=SAResizeState(NEIdentity(ne_u(100),ne_u(3)),ne_u(8),NEEndpoint(NEKey(ne_u(7),ne_g(4)),ne_u(12),ne_u(1)),ne_u(4),ne_no(),ne_u(120))))
+}
+
+example "FALSE-SA148 routing 036: actual native shutdown latch" {
+    assert(¬(sa_shutdown_ready(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no()),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_yes(),NENoEnd),ne_yes())))
+}
+
+example "FALSE-SA148 routing 037: no latch" {
+    assert(¬(¬(sa_shutdown_ready(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no()),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_no(),NENoEnd),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 038: wrong incarnation" {
+    assert(¬(¬(sa_shutdown_ready(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no()),NEProc(NEKey(ne_u(7),ne_g(5)),NERunning,ne_no(),ne_no(),ne_no(),ne_yes(),NENoEnd),ne_yes()))))
+}
+
+example "FALSE-SA148 routing 039: untrusted observation" {
+    assert(¬(¬(sa_shutdown_ready(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no()),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_yes(),NENoEnd),ne_no()))))
+}
+
+example "FALSE-SA148 routing 040: deferred shutdown remains pending" {
+    assert(¬(sa_shutdown_consume(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no()),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_yes(),NENoEnd),ne_yes(),ne_no())=SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no())))
+}
+
+example "FALSE-SA148 routing 041: shutdown consumed once" {
+    assert(¬(sa_shutdown_consume(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_no()),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_yes(),NENoEnd),ne_yes(),ne_yes())=SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_yes())))
+}
+
+example "FALSE-SA148 routing 042: no repeated shutdown from persistent latch" {
+    assert(¬(¬(sa_shutdown_ready(SAShutdownState(NEKey(ne_u(7),ne_g(4)),ne_yes()),NEProc(NEKey(ne_u(7),ne_g(4)),NERunning,ne_no(),ne_no(),ne_no(),ne_yes(),NENoEnd),ne_yes()))))
+}

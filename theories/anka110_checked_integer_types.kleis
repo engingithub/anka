@@ -1,0 +1,135 @@
+// TC146 generated from scripts/generate-anka110-checked-integer.py.
+// Positive contracts; not runtime acceptance.
+import "anka110_checked_integer_types_core.kleis"
+
+example "CK146-types-TDSChar-allowed" {
+    assert(ck_kind(TDSChar))
+}
+
+example "CK146-types-TDUChar-allowed" {
+    assert(ck_kind(TDUChar))
+}
+
+example "CK146-types-TDShort-allowed" {
+    assert(ck_kind(TDShort))
+}
+
+example "CK146-types-TDUShort-allowed" {
+    assert(ck_kind(TDUShort))
+}
+
+example "CK146-types-TDInt-allowed" {
+    assert(ck_kind(TDInt))
+}
+
+example "CK146-types-TDUInt-allowed" {
+    assert(ck_kind(TDUInt))
+}
+
+example "CK146-types-TDLong-allowed" {
+    assert(ck_kind(TDLong))
+}
+
+example "CK146-types-TDULong-allowed" {
+    assert(ck_kind(TDULong))
+}
+
+example "CK146-types-TDLongLong-allowed" {
+    assert(ck_kind(TDLongLong))
+}
+
+example "CK146-types-TDULongLong-allowed" {
+    assert(ck_kind(TDULongLong))
+}
+
+example "CK146-types-bool-excluded" {
+    assert(¬ck_kind(TDBool))
+}
+
+example "CK146-types-plain-char-excluded" {
+    assert(¬ck_kind(TDChar))
+}
+
+example "CK146-types-enum-excluded" {
+    assert(¬ck_integer(TDEnum(cf_id(1))))
+}
+
+example "CK146-types-void-excluded" {
+    assert(¬ck_integer(TDVoid))
+}
+
+example "CK146-types-pointer-source-excluded" {
+    assert(¬ck_integer(TDPointer(TDInteger(TDInt))))
+}
+
+example "CK146-types-array-source-excluded" {
+    assert(¬ck_integer(TDArray(TDInteger(TDInt),cf_u(2))))
+}
+
+example "CK146-types-integer-not-destination" {
+    assert(¬ck_destination(TDInteger(TDInt)))
+}
+
+example "CK146-types-void-pointer-excluded" {
+    assert(¬ck_destination(TDPointer(TDVoid)))
+}
+
+example "CK146-types-bool-pointer-excluded" {
+    assert(¬ck_destination(TDPointer(TDInteger(TDBool))))
+}
+
+example "CK146-types-enum-pointer-excluded" {
+    assert(¬ck_destination(TDPointer(TDEnum(cf_id(1)))))
+}
+
+example "CK146-types-const-object-excluded" {
+    assert(¬ck_destination(TDPointer(td_qualify(TDInteger(TDInt),cf_u(1)))))
+}
+
+example "CK146-types-const-pointer-allowed" {
+    assert(ck_destination(td_qualify(TDPointer(TDInteger(TDInt)),cf_u(1))))
+}
+
+example "CK146-types-volatile-object-allowed" {
+    assert(ck_destination(TDPointer(td_qualify(TDInteger(TDSChar),cf_u(2)))))
+}
+
+example "CK146-types-unknown-qualifier-excluded" {
+    assert(¬ck_destination(TDPointer(td_qualify(TDInteger(TDInt),cf_u(4)))))
+}
+
+example "CK146-types-qualified-inputs-allowed" {
+    assert(ck_signature(TDPointer(TDInteger(TDShort)),td_qualify(TDInteger(TDLong),cf_u(1)),td_qualify(TDInteger(TDUChar),cf_u(2))))
+}
+
+example "CK146-types-return-kind" {
+    assert(ck_return_type()=TDInteger(TDBool))
+}
+
+example "CK146-types-unsigned-high-bit" {
+    assert(¬ck_negative(TDUInt,cf_max()))
+}
+
+example "CK146-types-signed-minimum-magnitude" {
+    assert(ck_magnitude(TDInt,cf_u(9223372036854775808))=cf_u(9223372036854775808))
+}
+
+example "CK146-types-schar-exact-minimum" {
+    assert(ck_input(TDSChar,td_repr(TDSChar,cf_u(128))))
+}
+
+example "CK146-types-schar-not-zero-extended" {
+    assert(¬ck_input(TDSChar,cf_u(128)))
+}
+
+example "CK146-types-uchar-high-end" {
+    assert(ck_input(TDUChar,cf_u(255)))
+}
+
+example "CK146-types-uchar-above-width" {
+    assert(¬ck_input(TDUChar,cf_u(256)))
+}
+
+example "CK146-types-size-alias" {
+    assert(ck_signature(TDPointer(TDInteger(td_size_type())),TDInteger(TDUInt),TDInteger(TDLong)))
+}

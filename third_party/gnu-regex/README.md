@@ -1,21 +1,18 @@
-# GNU regex: nano 9.3 bundled snapshot
+# GNU regex — nano 9.3 bundled snapshot
 
-Source identity is the nano 9.3 archive and file hashes in [build.json](build.json),
-referenced by [the lockfile](../dependencies.lock.json). No separate gnulib
-release/commit is asserted. Anka port revision is **0**, with no patches or
-target build acceptance.
+Source identity is the nano 9.3 archive and file hashes in
+[build.json](build.json), referenced by the
+[lockfile](../dependencies.lock.json). No separate gnulib release or commit
+is asserted. Anka port revision is **0**, with no source patches.
+Regex files retain GNU C Library copyright and LGPL 2.1-or-later notices; bundled support has its own notices. Preserve these and nano’s license material.
 
-`lib/regex.c` includes `regex_internal.c`, `regcomp.c` and `regexec.c` as one
-translation unit. The recipe distinguishes required and conditional allocation,
-Unicode, locale and locking support, and pins the sixteen editor units used for
-the real-regex-header diagnostic.
+The recipe distinguishes required and conditional allocation, Unicode, locale and locking support. `lib/regex.c` includes `regex_internal.c`, `regcomp.c` and `regexec.c` as a single translation unit; do not link these as independent duplicates. The TC146 checked-integer work advances the
+first real regex preprocessing blocker to
+`lib/regex_internal.h:31`, which includes `stdcountof.h`.
+Other candidates reach further headers and compiler gaps.
+None of the 47 audited source units has been accepted through both native
+adapters; a complete guest regex build is still open.
 
-Regex files retain GNU C Library copyright and LGPL version 2.1-or-later notices.
-Bundled support has its own notices; preserve these and nano's license material.
-Do not relabel every bundled file as having one license.
-
-Included regex, large offsets, UTF-8 and NLS are selected. Wide-character ABI,
-generated gnulib wrappers and exact conditional object selection remain open.
-Regex stops at `<errno.h>` in `lib/libc-config.h`; the editor header diagnostic
-reaches `<sys/types.h>` in `regex.h`.
-See [the dependency baseline](../../docs/REGEX_DEPENDENCIES.md).
+Consult the [regex dependency plan](../../docs/REGEX_DEPENDENCIES.md) and
+[TC146 pinned audit](../../docs/CHECKED_INTEGER_DEPENDENCY_AUDIT.md).
+Historical details: [previous README](../../docs/history/readme-2026-12-22/third_party__gnu-regex.md).

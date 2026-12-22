@@ -1,0 +1,50 @@
+identity: 25 positive / 25 hostile
+membership: 26 positive / 26 hostile
+authority: 41 positive / 41 hostile
+attachment: 37 positive / 37 hostile
+receipts: 46 positive / 46 hostile
+lifecycle: 21 positive / 21 hostile
+operations: 54 positive / 54 hostile
+resources: 36 positive / 36 hostile
+ne147: 87 positive / 87 hostile
+test_common_contract_does_not_import_protocol_or_ne147 (__main__.SessionAuthority.test_common_contract_does_not_import_protocol_or_ne147) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.SessionAuthority.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.SessionAuthority.test_generated_positive_hostile_pairs) ... identity: 25 positive / 25 hostile
+membership: 26 positive / 26 hostile
+authority: 41 positive / 41 hostile
+attachment: 37 positive / 37 hostile
+receipts: 46 positive / 46 hostile
+lifecycle: 21 positive / 21 hostile
+operations: 54 positive / 54 hostile
+resources: 36 positive / 36 hostile
+ne147: 87 positive / 87 hostile
+ok
+test_immutable_predecessor_contracts (__main__.SessionAuthority.test_immutable_predecessor_contracts) ... ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.SessionAuthority.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.SessionAuthority.test_no_axioms_or_assumptions) ... ok
+test_selector_exclusive_exact_and_default (__main__.SessionAuthority.test_selector_exclusive_exact_and_default) ... ok
+test_timeout_configurable_and_runner_selection (__main__.SessionAuthority.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.525s
+
+OK
+PASS: anka110_session_authority_identity.kleis: 25 positive witnesses
+PASS: anka110_session_authority_identity_false_witnesses.kleis: 25/25 explicitly disproved
+PASS: anka110_session_authority_membership.kleis: 26 positive witnesses
+PASS: anka110_session_authority_membership_false_witnesses.kleis: 26/26 explicitly disproved
+PASS: anka110_session_authority_authority.kleis: 41 positive witnesses
+PASS: anka110_session_authority_authority_false_witnesses.kleis: 41/41 explicitly disproved
+PASS: anka110_session_authority_attachment.kleis: 37 positive witnesses
+PASS: anka110_session_authority_attachment_false_witnesses.kleis: 37/37 explicitly disproved
+PASS: anka110_session_authority_receipts.kleis: 46 positive witnesses
+PASS: anka110_session_authority_receipts_false_witnesses.kleis: 46/46 explicitly disproved
+PASS: anka110_session_authority_lifecycle.kleis: 21 positive witnesses
+PASS: anka110_session_authority_lifecycle_false_witnesses.kleis: 21/21 explicitly disproved
+PASS: anka110_session_authority_operations.kleis: 54 positive witnesses
+PASS: anka110_session_authority_operations_false_witnesses.kleis: 54/54 explicitly disproved
+PASS: anka110_session_authority_resources.kleis: 36 positive witnesses
+PASS: anka110_session_authority_resources_false_witnesses.kleis: 36/36 explicitly disproved
+PASS: anka110_session_authority_ne147.kleis: 87 positive witnesses
+PASS: anka110_session_authority_ne147_false_witnesses.kleis: 87/87 explicitly disproved
+SM149 session authority formal checks passed; runtime refinement, trusted provisioning and protocol integration are separate.
