@@ -1,0 +1,102 @@
+{
+  "base_main": "b1c0b0960b8675c2728938b4ea2dfa175a15183f",
+  "base_tree": "a6d950f72a9ac6b3627cc93d03135e3fd05d3b22",
+  "baseline_provenance": {
+    "tracked_git_blobs_matched": 2448,
+    "unavailable_unmodified_dotfiles": [
+      ".gitignore",
+      ".idea/.gitignore",
+      ".idea/GitLink.xml",
+      ".idea/vcs.xml",
+      ".theory-sessions/session.kleis"
+    ]
+  },
+  "checkpoint": "TC151",
+  "date": "2026-12-22",
+  "families": {
+    "lowering": {
+      "hostile_explicitly_disproved": 45,
+      "positive_passed": 45
+    },
+    "operand": {
+      "hostile_explicitly_disproved": 41,
+      "positive_passed": 41
+    },
+    "resources": {
+      "hostile_explicitly_disproved": 20,
+      "positive_passed": 20
+    },
+    "shape": {
+      "hostile_explicitly_disproved": 57,
+      "positive_passed": 57
+    },
+    "surface": {
+      "hostile_explicitly_disproved": 25,
+      "positive_passed": 25
+    }
+  },
+  "fm150_predecessor_python_runner_tests_passed": 7,
+  "limitations": [
+    "fixed-bound arrays only; variably modified and incomplete types excluded",
+    "concrete Kleis model witnesses, not end-to-end compiler proof",
+    "header projection consumes checked operand result",
+    "no Rust compilation or Rust tests executed",
+    "no compiler or runtime implementation, guest witness, exact fixed point rerun or fresh dependency build attempted"
+  ],
+  "predecessors_pinned": 11,
+  "runner_tests_passed": 9,
+  "schema": 1,
+  "solver": {
+    "binary_identity": "same SHA-256 as FM150 formal evidence",
+    "invocation": "bash scripts/check-anka110-array-count.sh",
+    "preexisting_binary_sha256": "f3080a3660050573f6379b9814b6fb0140c0cc60953b195b379e2d61611ced53",
+    "stdlib_prelude_sha256": "86014730d7bf2cc048632208d21c20aec6390f2c7ceaa8230cb2291976158432",
+    "timeout_seconds_per_theory": 900
+  },
+  "source_inventory": {
+    "gettext": "two templates freshly pinned and scanned",
+    "nano": "inherited FM150 pinned header evidence only; fresh scan pending user laptop"
+  },
+  "source_sha256": {
+    "README.md": "c73edc2e70c080a1f819c4c9a83e95dbd9e6c45a2d0e6ff03efc1e7af83ed9a5",
+    "docs/ACCEPTANCE.md": "936a56110b465e436eba275336e3df942db3d49c4b295e7b2870e7ff206612aa",
+    "docs/ARRAY_COUNT.md": "91b13f0007c429e59af6b1d2c5ec53f9efc975ad12d8eddc6b5ba9a5561cd60c",
+    "docs/ARRAY_COUNT_KLEIS.log": "5f32bb38efdd29a1532687ffcc82a953a56fa641e508c001d85fc2b818c0df8b",
+    "docs/ARRAY_COUNT_PREDECESSORS.json": "afbc4108507de12023e3fdbbea4a6a121092d5af64f55d1e852d406082b66a7a",
+    "docs/ARRAY_COUNT_SOURCE_INVENTORY.json": "6aefe0df82cfa665774d94cdc7179a11a0923447836be9f507d8ea971280a49a",
+    "docs/FILE_METADATA_DEPENDENCY_AUDIT.md": "70481c0bb2438834685d23a840ac08f0e072a1cc7aaed076ad288ef3690ca9f6",
+    "docs/NANO_GAPS.md": "e298b01cf8008b634c5b0f69b4bdda04ba0259a04975b28a34261f323e4fe8e2",
+    "docs/NANO_MILESTONE_ROADMAP.md": "e68da41399e7cdca8d4042a69fdceb40b08ed2038ff2912216061e6ad5dd4ddd",
+    "scripts/audit-anka110-array-count-sources.py": "143e113295c1539739f6016c44eb83677b5bcf0d8dcb6f3e72ea3b4319dba858",
+    "scripts/check-anka109-gates.py": "6e5892adefc1f6f042d64c0dd31329118ba75ea14c9d9a822301677145c62f01",
+    "scripts/check-anka110-array-count.sh": "673115d7ecaad3187ce56eafecafb08a9a400d29f575fe3c1df8ccf04524f381",
+    "scripts/generate-anka110-array-count.py": "bf71879cb7a78a133c7984dec70a8ea1ebc85b6fe55cfefde870b919453eefe3",
+    "scripts/test_anka110_array_count.py": "791bfc41eb4ceb3cb4ae8acee58c2eae7ce900cf562fd4da3513565bd8363feb",
+    "theories/anka110_array_count_lowering.kleis": "e850c7427b62a67331ecf2b3a52cf1add81988bef9da30e8e089d67d49aa60b7",
+    "theories/anka110_array_count_lowering_core.kleis": "20e1c9968b74408e9f37d85db2a7bb56a554378e7f37e50211ce01ea4ec35da1",
+    "theories/anka110_array_count_lowering_false_witnesses.kleis": "07d69a86fb0733beb874c5b29eb793e25beaefa92dc72903b516a17bdd164f45",
+    "theories/anka110_array_count_operand.kleis": "98f8a5316778c98cb06f8eb6efb7d6b54b7939808893432f294400f04d82f4b8",
+    "theories/anka110_array_count_operand_core.kleis": "87bea1c774e88e99af87dd1e02539848a816d03ee94b78afc177e15156e0ae66",
+    "theories/anka110_array_count_operand_false_witnesses.kleis": "b675d06f35e05f5bf8671fd500a241df5f58625a0b99e741dc0b0e057951237d",
+    "theories/anka110_array_count_resources.kleis": "dd5d6d76398e57a4cbc44fa8169cce05d1011588056983ee83315292c016df57",
+    "theories/anka110_array_count_resources_core.kleis": "39b298ebca2499461b7359e95446596ef282a2a6c06e948255a0d57efebe48e2",
+    "theories/anka110_array_count_resources_false_witnesses.kleis": "ba7f8bb0aebf7385442f0e3a991ad4e07e469b3a9dd727e598b5828a168559e8",
+    "theories/anka110_array_count_shape.kleis": "55bd898658d6e1078fe5d207334183ab72e0139ce8385935aada5a1d801adbfc",
+    "theories/anka110_array_count_shape_core.kleis": "b750dd30441633d824037aa8fddffbabee4ab336ad07381a16a336d836e22a11",
+    "theories/anka110_array_count_shape_false_witnesses.kleis": "eb8ee8197e0e5619f97925b240f34a6e3625f6e6c21487b8e31566f1f58e5615",
+    "theories/anka110_array_count_surface.kleis": "67385bd79d2ce0d7790d5ac7100f8d800742f9bb138b8f8c54c8203bbef0befa",
+    "theories/anka110_array_count_surface_core.kleis": "63dfda4054aee5ff43ad1f2f3fb9a2b360ca593144401932c41ca6c15e5274b2",
+    "theories/anka110_array_count_surface_false_witnesses.kleis": "591cc34b13e0af9572691ef3bd74f12d9b8724af7b572255e42a38c76a6cc176"
+  },
+  "status": "formal_work_environment_pass_laptop_confirmation_pending",
+  "total_hostile": 188,
+  "total_positive": 188,
+  "unchanged_production_inputs": {
+    "config/compiler-run.conf": "6ac6f2ed7fe32a0bd89a6d33e4baf6b16690d65dea48c4b4a7a6cfaa65cf5885",
+    "config/structures.conf": "4f4c146dd9aceb1ef3032901739151c084b09691b50169f647bce9440ad322f2",
+    "third_party/dependencies.lock.json": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+    "userspace/include/stddef.h": "33e28c0be89786057503b7557710428ff06897393152f9f5174a222d93d99354",
+    "userspace/system/compiler/ankacc2_abi2.c": "15148772f38097cf5a699bd15f7a52a63892dd801c6a19468d82e5f7d196349c",
+    "userspace/system/compiler/ankacc2_stage3.c": "70f067d60fdc9fadf31615933f7a3777f7080e3be791e4c35189d27ebccf8804"
+  }
+}

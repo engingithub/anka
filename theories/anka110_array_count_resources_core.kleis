@@ -1,0 +1,28 @@
+// TC151: use the selected compiler budgets; no hidden query limit.
+import "anka110_array_count_lowering_core.kleis"
+data ACBudget = ACBudget(work : BitVec64,scratch : BitVec64,entries : BitVec64)
+data ACUsage = ACUsage(work : BitVec64,scratch : BitVec64,entries : BitVec64,failed : Bool)
+define ac_work(u : ACUsage) : BitVec64 = match u { ACUsage(w,s,e,f) => w }
+define ac_scratch(u : ACUsage) : BitVec64 = match u { ACUsage(w,s,e,f) => s }
+define ac_entries(u : ACUsage) : BitVec64 = match u { ACUsage(w,s,e,f) => e }
+define ac_failed(u : ACUsage) : Bool = match u { ACUsage(w,s,e,f) => f }
+// One checked admission. Scratch/descriptor work is transient for this query;
+// an attempt pays work even when its transient request cannot be admitted.
+define ac_reserve(u : ACUsage,p : ACBudget,cost : BitVec64,scratch : BitVec64,entries : BitVec64) : ACUsage =
+ match p { ACBudget(w,s,e) =>
+ let workok = ¬ac_failed(u) ∧ cost≠cf_u(0) ∧ na_room(ac_work(u),cost,w) in
+ let ok = workok ∧ na_room(ac_scratch(u),scratch,s) ∧ na_room(ac_entries(u),entries,e) in
+ ACUsage(if workok then bvadd(ac_work(u),cost) else ac_work(u),
+ if ok then bvadd(ac_scratch(u),scratch) else ac_scratch(u),
+ if ok then bvadd(ac_entries(u),entries) else ac_entries(u),¬ok)
+ }
+// Release this query's transient reservation, not earlier ownership or work.
+// caller supplies the exact pre-query snapshot, as a checked compiler input.
+define ac_finish(before : ACUsage,reserved : ACUsage,valid : Bool) : ACUsage =
+ ACUsage(ac_work(reserved),ac_scratch(before),ac_entries(before),
+ ac_failed(reserved) ∨ ¬valid)
+// Publication remains gated by the existing module validator and selected
+// identical producer/consumer profiles; rejection cannot publish an object.
+define ac_publish(result : ACResult,u : ACUsage,producer : ACBudget,consumer : ACBudget,
+ validated : Bool) : Bool =
+ ¬ac_failed(u) ∧ result≠ACRejected ∧ producer=consumer ∧ validated

@@ -1,0 +1,82 @@
+// TC151 resources; generated, formal only.
+import "anka110_array_count_resources_core.kleis"
+
+example "FALSE-TC151 resources 001: exact reservation" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(90),cf_u(80),cf_u(7))=ACUsage(cf_u(100),cf_u(100),cf_u(10),cf_no())))
+}
+
+example "FALSE-TC151 resources 002: finish restores transient charges only" {
+    assert(¬(ac_finish(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(90),cf_u(80),cf_u(7)),cf_yes())=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no())))
+}
+
+example "FALSE-TC151 resources 003: error sticky after finish" {
+    assert(¬(ac_finish(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(90),cf_u(80),cf_u(7)),cf_no())=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 004: work refusal atomic" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(91),cf_u(80),cf_u(7))=ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 005: scratch refusal atomic" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(90),cf_u(81),cf_u(7))=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 006: entries refusal atomic" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(90),cf_u(80),cf_u(8))=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 007: zero work refusal atomic" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(0),cf_u(1),cf_u(1))=ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 008: prior failure cannot recover" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_u(1),cf_u(1),cf_u(1))=ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 009: work cannot wrap" {
+    assert(¬(ac_reserve(ACUsage(cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_no()),ACBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),cf_u(1),cf_u(1),cf_u(1))=ACUsage(cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_yes())))
+}
+
+example "FALSE-TC151 resources 010: scratch cannot wrap" {
+    assert(¬(ac_reserve(ACUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_no()),ACBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),cf_u(1),cf_u(1),cf_u(1))=ACUsage(cf_u(1),cf_u(18446744073709551615),cf_u(0),cf_yes())))
+}
+
+example "FALSE-TC151 resources 011: entries cannot wrap" {
+    assert(¬(ac_reserve(ACUsage(cf_u(0),cf_u(0),cf_u(18446744073709551615),cf_no()),ACBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),cf_u(1),cf_u(1),cf_u(1))=ACUsage(cf_u(1),cf_u(0),cf_u(18446744073709551615),cf_yes())))
+}
+
+example "FALSE-TC151 resources 012: larger selected policy accepted" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(200),cf_u(200),cf_u(30)),cf_u(91),cf_u(81),cf_u(8))=ACUsage(cf_u(101),cf_u(101),cf_u(11),cf_no())))
+}
+
+example "FALSE-TC151 resources 013: smaller policy no hidden default" {
+    assert(¬(ac_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(11),cf_u(20),cf_u(3)),cf_u(1),cf_u(1),cf_u(0))=ACUsage(cf_u(11),cf_u(20),cf_u(3),cf_yes())))
+}
+
+example "FALSE-TC151 resources 014: validated publication" {
+    assert(¬(ac_publish(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_yes())))
+}
+
+example "FALSE-TC151 resources 015: reject cannot publish" {
+    assert(¬(¬(ac_publish(ACRejected,ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_yes()))))
+}
+
+example "FALSE-TC151 resources 016: failed query cannot publish" {
+    assert(¬(¬(ac_publish(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_yes()))))
+}
+
+example "FALSE-TC151 resources 017: unvalidated module cannot publish" {
+    assert(¬(¬(ac_publish(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(100),cf_u(100),cf_u(10)),cf_no()))))
+}
+
+example "FALSE-TC151 resources 018: work mismatch cannot publish" {
+    assert(¬(¬(ac_publish(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(101),cf_u(100),cf_u(10)),cf_yes()))))
+}
+
+example "FALSE-TC151 resources 019: scratch mismatch cannot publish" {
+    assert(¬(¬(ac_publish(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(100),cf_u(101),cf_u(10)),cf_yes()))))
+}
+
+example "FALSE-TC151 resources 020: entries mismatch cannot publish" {
+    assert(¬(¬(ac_publish(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(100),cf_u(10)),ACBudget(cf_u(100),cf_u(100),cf_u(11)),cf_yes()))))
+}

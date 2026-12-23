@@ -10,7 +10,7 @@ that a program is installed in a particular guest.
 | --- | --- |
 | Basic monitor and networking | `hello.c`, `socket_echo.c` |
 | Protected memory and I/O | `pointer_probe.c`, `protected_pointer_probe.c`, `byte_pointer_probe.c`, `typed_input_probe.c`, `typed_output_probe.c`, `malloc_probe.c`, `local_initialization_probe.c` |
-| C language | `structure_probe.c`, `types_probe.c`, `control_flow_probe.c`, `calls_probe.c`, `checked_integer_probe.c` |
+| C language | `structure_probe.c`, `types_probe.c`, `control_flow_probe.c`, `calls_probe.c`, `checked_integer_probe.c`, `array_count_probe.c` ([TC151 guest acceptance](../../docs/ARRAY_COUNT_ACCEPTANCE.md) passed) |
 | Target library | `string_probe.c`, `target_headers_probe.c`, `nano_adapter_probe.c`, `unions_locale_probe.c`, `stdio_probe.c`, `stdio_close_probe.c`, `signal_adapter_probe.c`, `terminal_adapter_probe.c` |
 | File and directory tools | `cat.c`, `wc.c`, `file_lifecycle.c`, `file_readback.c`, `directory_lifecycle.c` |
 | Storage and execution | `storage_select.c`, `storage_upload.c`, `storage_download.c`, [protected_modules](protected_modules) |

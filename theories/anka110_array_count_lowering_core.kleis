@@ -1,0 +1,24 @@
+// TC151: no execution of a fixed-bound operand, no new runtime authority.
+import "anka110_array_count_shape_core.kleis"
+data ACPlan = ACNoPlan | ACImmediate(kind : TDIntKind,value : BitVec64)
+define ac_plan(result : ACResult) : ACPlan = match result {
+ ACRejected => ACNoPlan | ACConstant(k,n) => ACImmediate(k,n)
+}
+// Candidate emission evidence. These fields count effects originating from
+// the operand, not instructions needed to materialize/use the result.
+data ACEffects = ACEffects(evaluations : BitVec64,reads : BitVec64,writes : BitVec64,
+ calls : BitVec64,checks : BitVec64,allocations : BitVec64,authority : BitVec64,
+ relocations : BitVec64)
+define ac_pure() : ACEffects =
+ ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0))
+define ac_emission(result : ACResult,plan : ACPlan,effects : ACEffects,
+ runtime : Bool,ice : Bool) : Bool = match result {
+ ACRejected => plan=ACNoPlan ∧ effects=ac_pure() ∧ ¬runtime ∧ ¬ice |
+ ACConstant(k,n) => k=td_size_type() ∧ n≠cf_u(0) ∧
+ plan=ac_plan(result) ∧ effects=ac_pure() ∧ ¬runtime ∧ ice
+}
+// Both compiler paths agree on typed plan, acceptance and no operand effects.
+// It is not the complete-byte compiler fixed point; that is a separate gate.
+define ac_pair(result : ACResult,a : ACPlan,b : ACPlan,ea : ACEffects,eb : ACEffects,
+ icea : Bool,iceb : Bool) : Bool =
+ ac_emission(result,a,ea,cf_no(),icea) ∧ ac_emission(result,b,eb,cf_no(),iceb)

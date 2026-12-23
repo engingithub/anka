@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "checkpoint": "TC151",
+  "date": "2026-12-23",
+  "acceptance": "compiler_and_runtime_complete",
+  "prior_guest_evidence": {
+    "path": "docs/ARRAY_COUNT_LAPTOP_GUEST_VERIFICATION.json",
+    "sha256": "1a236c559ff657440ce3cf6875b8b081c049370b57b72c5758197e22f391e14b",
+    "source_hashes_matched": 1912,
+    "exact_predecessors": 11,
+    "guest_seconds": 575.61,
+    "exact_fixed_point": {
+      "aom_bytes": 777896,
+      "linked_image_bytes": 506448,
+      "complete_byte_equality_asserted": true
+    },
+    "abi2_producer_image_bytes": 3622936,
+    "fresh_launches_returning_42": 12,
+    "final_transient_bytes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "corrected_kleis_revalidation": {
+    "evidence": "developer-reported summary; no raw solver logs or exact laptop CLI digest supplied",
+    "kleis_pr": 95,
+    "supplied_corrected_linux_x86_64_cli": {
+      "filename": "kleis-linux-x86_64(10)",
+      "sha256": "ef5b71a1bf1f4263e668dedd155d9349c6b640ae747aea3ba8f480e92375187c",
+      "byte_count": 15510912,
+      "not_laptop_binary_digest": true
+    },
+    "installed_cli_reported_matches_rebuilt_release": true,
+    "gates": [
+      {
+        "gate": "TC137",
+        "scope": "Integer types and conversions",
+        "positive_passed": 338,
+        "hostile_explicitly_disproved": 338
+      },
+      {
+        "gate": "TC139",
+        "scope": "Array geometry and bounds",
+        "positive_passed": 260,
+        "hostile_explicitly_disproved": 260
+      },
+      {
+        "gate": "TC146",
+        "scope": "Checked integer arithmetic",
+        "positive_passed": 342,
+        "hostile_explicitly_disproved": 342
+      },
+      {
+        "gate": "NE147",
+        "scope": "Native event resources",
+        "positive_passed": 251,
+        "hostile_explicitly_disproved": 251
+      },
+      {
+        "gate": "SM149",
+        "scope": "Session authority and generations",
+        "positive_passed": 373,
+        "hostile_explicitly_disproved": 373
+      },
+      {
+        "gate": "FM150",
+        "scope": "File identities and metadata",
+        "positive_passed": 315,
+        "hostile_explicitly_disproved": 315
+      },
+      {
+        "gate": "TC151",
+        "scope": "Array counts and limits",
+        "positive_passed": 188,
+        "hostile_explicitly_disproved": 188
+      }
+    ],
+    "positive_passed": 2067,
+    "hostile_explicitly_disproved": 2067,
+    "theory_files_with_matching_prior_witness_counts": 98,
+    "supporting_test_executions_passed": 228,
+    "integer_precision_reproducer_expected_verdict": true,
+    "tc137_nested_match_controls_expected_verdict": true,
+    "tc151_uncommitted_working_tree": true,
+    "anka_files_changed_in_revalidation": false,
+    "all_seven_gates_passed": true
+  },
+  "ordinary_regression": {
+    "evidence": "developer-reported console summary; raw result JSON and full log not supplied",
+    "selection": "--full-regression",
+    "selected_checks_passed": true,
+    "passed": 2590,
+    "failed": 0,
+    "ignored": 52,
+    "measured": 0,
+    "filtered_out": 0,
+    "seconds": 3167.82,
+    "watchdog_exit": 0,
+    "watchdog_elapsed_seconds": 3167.866
+  },
+  "native_tests_previously_passed": 73,
+  "pinned_dependency_audit_pending": true,
+  "remote_rust_build_or_tests": false,
+  "source_theory_config_or_runtime_changes_in_this_update": false
+}

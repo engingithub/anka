@@ -1,5 +1,9 @@
 # AnkaCC, AnkaPP and AnkaLD
 
+[TC151 checked array count](../../../docs/ARRAY_COUNT_RUNTIME.md) provides the GNU
+portability header `stdcountof.h` through both compiler paths (native diagnostics
+passed; exact [laptop fixed point, guest acceptance, full regression and corrected-Kleis revalidation](../../../docs/ARRAY_COUNT_ACCEPTANCE.md) passed).
+
 **AnkaCC is a self-hosting C23 compiler under development for Anka64, with
 documented protection-related restrictions.** The language target is ISO/IEC
 9899:2024. AnkaCC2 is its second-generation implementation. The compiler

@@ -1,0 +1,230 @@
+// TC151 shape; generated, formal only.
+import "anka110_array_count_shape_core.kleis"
+
+example "TC151 shape 001: element kind TDBool" {
+    assert(ac_query(na_array(na_scalar(TDBool),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDBool),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 002: element kind TDChar" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 003: element kind TDSChar" {
+    assert(ac_query(na_array(na_scalar(TDSChar),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDSChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 004: element kind TDUChar" {
+    assert(ac_query(na_array(na_scalar(TDUChar),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDUChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 005: element kind TDShort" {
+    assert(ac_query(na_array(na_scalar(TDShort),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDShort),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 006: element kind TDUShort" {
+    assert(ac_query(na_array(na_scalar(TDUShort),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDUShort),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 007: element kind TDInt" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 008: element kind TDUInt" {
+    assert(ac_query(na_array(na_scalar(TDUInt),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDUInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 009: element kind TDLong" {
+    assert(ac_query(na_array(na_scalar(TDLong),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDLong),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 010: element kind TDULong" {
+    assert(ac_query(na_array(na_scalar(TDULong),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDULong),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 011: element kind TDLongLong" {
+    assert(ac_query(na_array(na_scalar(TDLongLong),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDLongLong),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 012: element kind TDULongLong" {
+    assert(ac_query(na_array(na_scalar(TDULongLong),cf_u(17),cf_u(1099511627776),cf_u(64)),na_scalar(TDULongLong),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(17)))
+}
+
+example "TC151 shape 013: extent 1" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(1),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(1)))
+}
+
+example "TC151 shape 014: extent 2" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(2),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(2)))
+}
+
+example "TC151 shape 015: extent 7" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(7),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(7)))
+}
+
+example "TC151 shape 016: extent 65536" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(65536),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(65536)))
+}
+
+example "TC151 shape 017: extent 65537" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(65537),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(65537)))
+}
+
+example "TC151 shape 018: extent 1073741823" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(1073741823)))
+}
+
+example "TC151 shape 019: invalid extent 0" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(0),cf_u(18446744073709551615),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(18446744073709551615),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 020: invalid extent 1073741824" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(1073741824),cf_u(18446744073709551615),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(18446744073709551615),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 021: invalid extent 18446744073709551615" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(18446744073709551615),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 022: count independent of element width na_scalar(TDInt)" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(7),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(7)))
+}
+
+example "TC151 shape 023: count independent of element width na_pointer(nadc_type(na_scalar(TDInt)))" {
+    assert(ac_query(na_array(na_pointer(nadc_type(na_scalar(TDInt))),cf_u(7),cf_u(1099511627776),cf_u(64)),na_pointer(nadc_type(na_scalar(TDInt))),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(7)))
+}
+
+example "TC151 shape 024: count independent of element width NAType(TDStruct(cf_id(1)),cf_u(144),cf_u(8),cf_u(0" {
+    assert(ac_query(na_array(NAType(TDStruct(cf_id(1)),cf_u(144),cf_u(8),cf_u(0),cf_yes()),cf_u(7),cf_u(1099511627776),cf_u(64)),NAType(TDStruct(cf_id(1)),cf_u(144),cf_u(8),cf_u(0),cf_yes()),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(7)))
+}
+
+example "TC151 shape 025: row outer only" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 shape 026: matrix outer only" {
+    assert(ac_query(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(3)))
+}
+
+example "TC151 shape 027: cube outer only" {
+    assert(ac_query(na_array(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)),cf_u(2),cf_u(1099511627776),cf_u(64)),na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(2)))
+}
+
+example "TC151 shape 028: matrix bytes predecessor" {
+    assert(na_sizeof(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)))=cf_u(96))
+}
+
+example "TC151 shape 029: matrix count not flat elements" {
+    assert(¬(ac_query(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(12))))
+}
+
+example "TC151 shape 030: size_t identity not merely width" {
+    assert(td_size_type()=TDULong)
+}
+
+example "TC151 shape 031: size_t 64 bit unsigned" {
+    assert(td_unsigned(TDULong) ∧ td_width(TDULong)=cf_u(64))
+}
+
+example "TC151 shape 032: distinct result kind TDInt" {
+    assert(¬(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDInt,cf_u(4))))
+}
+
+example "TC151 shape 033: distinct result kind TDUInt" {
+    assert(¬(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDUInt,cf_u(4))))
+}
+
+example "TC151 shape 034: distinct result kind TDLong" {
+    assert(¬(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDLong,cf_u(4))))
+}
+
+example "TC151 shape 035: distinct result kind TDULongLong" {
+    assert(¬(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULongLong,cf_u(4))))
+}
+
+example "TC151 shape 036: wrong bytes rejected" {
+    assert(ac_query(NAType(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(31),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 037: wrong alignment rejected" {
+    assert(ac_query(NAType(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(32),cf_u(16),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 038: wrong depth rejected" {
+    assert(ac_query(NAType(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(32),cf_u(8),cf_u(2),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 039: invalid node rejected" {
+    assert(ac_query(NAType(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(32),cf_u(8),cf_u(1),cf_no()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 040: wrong element rejected" {
+    assert(ac_query(NAType(TDArray(nadc_type(na_scalar(TDChar)),cf_u(4)),cf_u(32),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 041: scalar descriptor rejected" {
+    assert(ac_query(NAType(nadc_type(na_scalar(TDInt)),cf_u(32),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 042: unknown qualifier rejected" {
+    assert(ac_query(NAType(TDQualified(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(4)),cf_u(32),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 043: qualified array 1" {
+    assert(ac_query(NAType(TDQualified(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(1)),cf_u(32),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 shape 044: qualified array 2" {
+    assert(ac_query(NAType(TDQualified(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(2)),cf_u(32),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 shape 045: qualified array 3" {
+    assert(ac_query(NAType(TDQualified(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(3)),cf_u(32),cf_u(8),cf_u(1),cf_yes()),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 shape 046: variable rejected" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACVariable,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 047: incomplete rejected" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACIncomplete,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 048: unchecked rejected" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_no(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 049: count budget rejected" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(3),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 050: byte budget rejected" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(31),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 051: depth budget rejected" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(0))=ACRejected)
+}
+
+example "TC151 shape 052: exact budgets accepted" {
+    assert(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(4),cf_u(32),cf_u(1))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 shape 053: enlarged selected count allowed" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(65537),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(65537),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(65537)))
+}
+
+example "TC151 shape 054: smaller selected count refused" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(65537),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(65536),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 055: product overflow refused" {
+    assert(ac_query(na_array(NAType(TDStruct(cf_id(2)),cf_u(9223372036854775808),cf_u(8),cf_u(0),cf_yes()),cf_u(2),cf_u(18446744073709551615),cf_u(64)),NAType(TDStruct(cf_id(2)),cf_u(9223372036854775808),cf_u(8),cf_u(0),cf_yes()),ACFixed,cf_yes(),cf_u(1073741823),cf_u(18446744073709551615),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 056: incomplete element refused" {
+    assert(ac_query(na_array(NAType(TDVoid,cf_u(0),cf_u(1),cf_u(0),cf_no()),cf_u(4),cf_u(1099511627776),cf_u(64)),NAType(TDVoid,cf_u(0),cf_u(1),cf_u(0),cf_no()),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 shape 057: pointer is not array" {
+    assert(ac_query(na_pointer(nadc_type(na_scalar(TDInt))),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}

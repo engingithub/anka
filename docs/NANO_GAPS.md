@@ -1,5 +1,9 @@
 # Nano 9.3: concrete Anka gaps
 
+**TC151 accepted (2026-12-23):** [developer laptop evidence](ARRAY_COUNT_ACCEPTANCE.md) confirms the exact complete-byte compiler fixed point (777,896-byte AOM / 506,448-byte linked image), twelve protected launches through both compiler paths returning 42, zero ABI-2 transient retention and the full ordinary Rust regression (**2,590 passed, zero failed, 52 ignored; 3,167.82s**). After Kleis PR #95 corrected integer precision, seven Anka gates revalidated: 2,067 positive / 2,067 explicitly disproved hostile assertions, 98 theory files with unchanged witness counts and 228 supporting test executions. [Implementation](ARRAY_COUNT_RUNTIME.md) retains configurable resource policies and eleven pinned predecessors. Next: rerun the pinned GNU dependency audit; upstream library builds and nano remain open.
+
+**TC151 formal checkpoint (2026-12-22):** [checked fixed-array count](ARRAY_COUNT.md) refines TC139 array descriptors and TC137 size_t. GNU stdcountof.h is a portability interface, not a C23 header; the selected contract suppresses outer decay and operand effects, rejects pointer/incomplete/variable-bound queries, and retains existing configurable limits. Target header, both compiler paths, exact fixed point and fresh pinned audit remain separate.
+
 **FM150 accepted (2026-12-22):** [developer laptop acceptance](FILE_METADATA_ACCEPTANCE.md) confirms 315 positive / 315 hostile formal witnesses, seven runner checks, six focused runtime checks, the exact complete-byte compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both protected guest paths exit 42, 666.36 s), and the full ordinary Rust regression (**2,589 passed, zero failed, 51 ignored; 2,921.19 s**). [Runtime](FILE_METADATA_RUNTIME.md) supplies native scoped metadata, pinned version, guarded save and selected user-space sys/stat.h without changing existing file/AOM admission contracts. Production trusted timestamp provisioning and the nano port remain separate. [Current pinned audit](FILE_METADATA_DEPENDENCY_AUDIT.md): all 16 nano units now stop at curses.h (definitions.h:71); next isolated compiler/library task is stdcountof.h in GNU regex (regex_internal.h:31).
 
 **Post-session pinned dependency audit (2026-12-22):** [fresh measurement](POST_SESSION_DEPENDENCY_AUDIT.md) advances all 16 nano units from signal.h to sys/stat.h at src/definitions.h:66. Regex still stops at stdcountof.h; gettext portability and libiconv USE_MBSTATE_T configuration remain unresolved. No resource refusals. This is the measured baseline for FM150; checked array count remains an independent regex task.
@@ -224,7 +228,7 @@ source rewriting or silent clamping is authorized by a larger selected limit.
 1. Reuse the accepted TC134–TC146 compiler, Unicode/locale, typed calls and
    protected file/directory/stdio foundations, NE147/SA148/SM149 and FM150.
    Current measured source evidence is in the [post-FM150 audit](FILE_METADATA_DEPENDENCY_AUDIT.md).
-2. Address checked array-count support (`stdcountof.h`) for regex next, then
+2. TC151 checked array-count support (`stdcountof.h`) is accepted. Rerun the pinned audit, then
    re-audit the pinned sources and resolve truthful generated gettext/libiconv
    configuration. Formalize new behavior before implementation; do not
    substitute declarations for missing providers.

@@ -1,0 +1,102 @@
+// TC151 surface; generated, formal only.
+import "anka110_array_count_surface_core.kleis"
+
+example "TC151 surface 001: target-owned header admitted" {
+    assert(ac_header(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no())))
+}
+
+example "TC151 surface 002: sizeof ratio not target binding" {
+    assert(¬(ac_header(ACHeader(ACSizeRatio,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 003: sizeof ratio cannot produce count" {
+    assert(ac_header_result(ACHeader(ACSizeRatio,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 004: runtime function not target binding" {
+    assert(¬(ac_header(ACHeader(ACFunction,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 005: runtime function cannot produce count" {
+    assert(ac_header_result(ACHeader(ACFunction,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 006: host header not target binding" {
+    assert(¬(ac_header(ACHeader(ACHostHeader,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 007: host header cannot produce count" {
+    assert(ac_header_result(ACHeader(ACHostHeader,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 008: absent not target binding" {
+    assert(¬(ac_header(ACHeader(ACAbsent,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 009: absent cannot produce count" {
+    assert(ac_header_result(ACHeader(ACAbsent,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 010: unauthorized not target binding" {
+    assert(¬(ac_header(ACHeader(ACIntrinsic,cf_no(),cf_yes(),TDULong,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 011: unauthorized cannot produce count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_no(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 012: no include guard not target binding" {
+    assert(¬(ac_header(ACHeader(ACIntrinsic,cf_yes(),cf_no(),TDULong,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 013: no include guard cannot produce count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_no(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 014: wrong result kind not target binding" {
+    assert(¬(ac_header(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDUInt,cf_u(1),cf_no()))))
+}
+
+example "TC151 surface 015: wrong result kind cannot produce count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDUInt,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 016: lost operand not target binding" {
+    assert(¬(ac_header(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(0),cf_no()))))
+}
+
+example "TC151 surface 017: lost operand cannot produce count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(0),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 018: duplicated operand not target binding" {
+    assert(¬(ac_header(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(2),cf_no()))))
+}
+
+example "TC151 surface 019: duplicated operand cannot produce count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(2),cf_no()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 020: false C23 header claim not target binding" {
+    assert(¬(ac_header(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_yes()))))
+}
+
+example "TC151 surface 021: false C23 header claim cannot produce count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_yes()),ACConstant(TDULong,cf_u(4)))=ACRejected)
+}
+
+example "TC151 surface 022: public header binds array query" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(4)))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 surface 023: public header preserves rejected operand decision" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACRejected)=ACRejected)
+}
+
+example "TC151 surface 024: public header preserves singleton count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(1)))=ACConstant(TDULong,cf_u(1)))
+}
+
+example "TC151 surface 025: public header preserves maximum representable checked count" {
+    assert(ac_header_result(ACHeader(ACIntrinsic,cf_yes(),cf_yes(),TDULong,cf_u(1),cf_no()),ACConstant(TDULong,cf_u(1073741823)))=ACConstant(TDULong,cf_u(1073741823)))
+}

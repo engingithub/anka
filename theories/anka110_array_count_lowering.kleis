@@ -1,0 +1,182 @@
+// TC151 lowering; generated, formal only.
+import "anka110_array_count_lowering_core.kleis"
+
+example "TC151 lowering 001: query emits immediate" {
+    assert(ac_plan(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)))=ACImmediate(TDULong,cf_u(4)))
+}
+
+example "TC151 lowering 002: rejection has no plan" {
+    assert(ac_plan(ACRejected)=ACNoPlan)
+}
+
+example "TC151 lowering 003: pure compile time constant" {
+    assert(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ac_pure(),cf_no(),cf_yes()))
+}
+
+example "TC151 lowering 004: rejected no effect no constant" {
+    assert(ac_emission(ACRejected,ACNoPlan,ac_pure(),cf_no(),cf_no()))
+}
+
+example "TC151 lowering 005: wrong immediate 0" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(0)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 006: wrong immediate 3" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(3)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 007: wrong immediate 5" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(5)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 008: wrong immediate 32" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(32)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 009: wrong immediate 18446744073709551615" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(18446744073709551615)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 010: signed immediate" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDLong,cf_u(4)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 011: no compile time constant" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ac_pure(),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 012: runtime query path" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ac_pure(),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 013: rejection cannot emit result" {
+    assert(¬(ac_emission(ACRejected,ACImmediate(TDULong,cf_u(4)),ac_pure(),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 014: rejection is not ICE" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 015: zero fabricated constant" {
+    assert(¬(ac_emission(ACConstant(TDULong,cf_u(0)),ACImmediate(TDULong,cf_u(0)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 016: signed fabricated constant" {
+    assert(¬(ac_emission(ACConstant(TDLong,cf_u(4)),ACImmediate(TDLong,cf_u(4)),ac_pure(),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 017: forbidden evaluation" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 018: rejected query no evaluation" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 019: ABI2 effect mismatch evaluation" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 020: forbidden read" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 021: rejected query no read" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 022: ABI2 effect mismatch read" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 023: forbidden write" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 024: rejected query no write" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 025: ABI2 effect mismatch write" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 026: forbidden call" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 027: rejected query no call" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 028: ABI2 effect mismatch call" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 029: forbidden pointer check" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 030: rejected query no pointer check" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 031: ABI2 effect mismatch pointer check" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 032: forbidden allocation" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 033: rejected query no allocation" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 034: ABI2 effect mismatch allocation" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 035: forbidden authority change" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 036: rejected query no authority change" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 037: ABI2 effect mismatch authority change" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1),cf_u(0)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 038: forbidden operand relocation" {
+    assert(¬(ac_emission(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)),cf_no(),cf_yes())))
+}
+
+example "TC151 lowering 039: rejected query no operand relocation" {
+    assert(¬(ac_emission(ACRejected,ACNoPlan,ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)),cf_no(),cf_no())))
+}
+
+example "TC151 lowering 040: ABI2 effect mismatch operand relocation" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ACEffects(cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(0),cf_u(1)),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 041: both paths same pure immediate" {
+    assert(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ac_pure(),cf_yes(),cf_yes()))
+}
+
+example "TC151 lowering 042: both paths reject" {
+    assert(ac_pair(ACRejected,ACNoPlan,ACNoPlan,ac_pure(),ac_pure(),cf_no(),cf_no()))
+}
+
+example "TC151 lowering 043: Stage3 wrong value" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(3)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ac_pure(),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 044: ABI2 wrong value" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(3)),ac_pure(),ac_pure(),cf_yes(),cf_yes())))
+}
+
+example "TC151 lowering 045: ABI2 lacks ICE" {
+    assert(¬(ac_pair(ac_query(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64)),ACImmediate(TDULong,cf_u(4)),ACImmediate(TDULong,cf_u(4)),ac_pure(),ac_pure(),cf_yes(),cf_no())))
+}

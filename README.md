@@ -82,7 +82,8 @@ protected guest paths exit 42, and 2,589 ordinary Rust tests passed
 (0 failed, 51 ignored). Production clock provisioning remains separate.
 The [post-FM150 pinned dependency audit](docs/FILE_METADATA_DEPENDENCY_AUDIT.md)
 now reaches curses.h in all 16 nano translation units; GNU regex still reaches
-stdcountof.h. Checked array counting, generated gettext/libiconv configuration,
+stdcountof.h. [TC151 checked array counting](docs/ARRAY_COUNT_ACCEPTANCE.md) is accepted through both compiler paths, with corrected-Kleis revalidation, exact guest fixed point and full ordinary Rust regression. Rerun the pinned dependency audit to identify the next actual blocker. Generated
+gettext/libiconv configuration,
 complete dependency builds, curses/terminal integration and interactive nano
 acceptance remain on the docket.
 
@@ -92,6 +93,15 @@ acceptance remain on the docket.
 - [Native events](docs/NATIVE_EVENTS_RUNTIME.md),
   [signal adapter](docs/SIGNAL_ADAPTER_RUNTIME.md) and
   [session authority](docs/SESSION_AUTHORITY_RUNTIME.md)
+
+## Development methodology
+
+Nano remains the immediate milestone. After it, development will gradually
+move onto standalone Anka64, starting with MCPUR (the Rust reference CPU)
+and later Anka64 on QEMU where appropriate. Host Rust development continues
+for machine semantics, reference work, verification and other tasks where
+it is the right environment. See the
+[development methodology and transition plan](docs/DEVELOPMENT_METHODOLOGY.md).
 
 ## Developer quick start
 

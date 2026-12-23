@@ -1,0 +1,16 @@
+// TC151: target-owned portability header, not a host configure decision.
+import "anka110_array_count_operand_core.kleis"
+data ACBinding = ACIntrinsic | ACSizeRatio | ACFunction | ACHostHeader | ACAbsent
+data ACHeader = ACHeader(binding : ACBinding,authorized : Bool,guarded : Bool,
+ target_size_type : TDIntKind,operand_copies : BitVec64,claims_c23_header : Bool)
+// The macro routes one preserved token sequence to compiler type checking.
+// It must not substitute a pointer-permissive byte ratio or runtime function.
+define ac_header(h : ACHeader) : Bool = match h {
+ ACHeader(binding,authorized,guarded,k,copies,claim) =>
+ binding=ACIntrinsic ∧ authorized ∧ guarded ∧ k=td_size_type() ∧
+ copies=cf_u(1) ∧ ¬claim
+}
+// The type-query result is already checked by ac_bound_query. This
+// projection does not parse C or relax that predecessor's constraints.
+define ac_header_result(h : ACHeader,r : ACResult) : ACResult =
+ if ac_header(h) then r else ACRejected

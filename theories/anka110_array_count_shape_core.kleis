@@ -1,0 +1,35 @@
+// TC151: refine the existing TC139 canonical array descriptor. No new array ABI.
+import "anka110_nano_declarators_core.kleis"
+
+// Descriptor representation ceiling, not a default or a replacement for policy.
+// qacount masks the existing 30-bit field in both AnkaCC implementations.
+define ac_count_field_max() : BitVec64 = cf_u(1073741823)
+define ac_outer(t : TDType) : BitVec64 = match td_base(t) {
+ TDArray(e,n) => n | other => cf_u(0)
+}
+define ac_array_type(t : TDType) : Bool = match td_base(t) {
+ TDArray(e,n) => cf_yes() | other => cf_no()
+}
+define ac_element(t : TDType) : TDType = match td_base(t) {
+ TDArray(e,n) => e | other => TDVoid
+}
+// e is the existing checked element descriptor. Reconstruct geometry using
+// TC139 and require exact agreement, rather than trusting a detached count.
+define ac_shape(t : NAType,e : NAType,elements : BitVec64,bytes : BitVec64,depth : BitVec64) : Bool =
+ let n = ac_outer(nadc_type(t)) in
+ let expected = na_array(e,n,bytes,depth) in
+ nadc_valid(t) ∧ ac_array_type(nadc_type(t)) ∧
+ td_qualifiers(td_cv(nadc_type(t))) ∧
+ bvule(n,elements) ∧ bvule(n,ac_count_field_max()) ∧
+ nadc_valid(expected) ∧ td_base(nadc_type(t))=nadc_type(expected) ∧
+ nadc_bytes(t)=nadc_bytes(expected) ∧ nadc_align(t)=nadc_align(expected) ∧
+ nadc_depth(t)=nadc_depth(expected)
+
+data ACBound = ACFixed | ACVariable | ACIncomplete
+data ACResult = ACRejected | ACConstant(kind : TDIntKind,value : BitVec64)
+// checked includes grammar, constraint checking, canonical descriptor graph
+// and element completeness; no run-time pointer observation is an input.
+define ac_query(t : NAType,e : NAType,bound : ACBound,checked : Bool,
+ elements : BitVec64,bytes : BitVec64,depth : BitVec64) : ACResult =
+ if checked ∧ bound=ACFixed ∧ ac_shape(t,e,elements,bytes,depth)
+ then ACConstant(td_size_type(),ac_outer(nadc_type(t))) else ACRejected

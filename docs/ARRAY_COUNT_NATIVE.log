@@ -1,0 +1,373 @@
+=== preflight ===
+{
+  "ankacc2_stage3.c": {
+    "source_bytes": 125638,
+    "sha256": "ac7a3898c6915f68913050c199aea720b7b1dc4fb3af3835959a65e4d4446e34",
+    "bootstrap_code_bytes": 343688,
+    "bootstrap_functions": 236,
+    "instructions": {
+      "count": 85922,
+      "nops": 0,
+      "off22_min_words": -84419,
+      "off22_max_words": 61074,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 136498,
+    "bootstrap_output_headroom": 1753464,
+    "bootstrap_function_headroom": 20
+  },
+  "ankacc2_abi2.c": {
+    "source_bytes": 193104,
+    "sha256": "419c4539335fccc140dd161a7b7e710901501361f0349c4e8f33e646cc435da1"
+  },
+  "ankapp.c": {
+    "source_bytes": 59469,
+    "sha256": "efc40939199a046725ebafa6909c6f3d6c2b38f61eef6cdaacdfdac1593cced7",
+    "bootstrap_code_bytes": 107180,
+    "bootstrap_functions": 80,
+    "instructions": {
+      "count": 26795,
+      "nops": 0,
+      "off22_min_words": -26606,
+      "off22_max_words": 20349,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 202667,
+    "bootstrap_output_headroom": 1989972,
+    "bootstrap_function_headroom": 176
+  },
+  "ankald.c": {
+    "source_bytes": 35199,
+    "sha256": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414",
+    "bootstrap_code_bytes": 95904,
+    "bootstrap_functions": 82,
+    "instructions": {
+      "count": 23976,
+      "nops": 0,
+      "off22_min_words": -22771,
+      "off22_max_words": 18316,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 226937,
+    "bootstrap_output_headroom": 2001248,
+    "bootstrap_function_headroom": 174
+  },
+  "stage3_linked_native": {
+    "aom_bytes": 777896,
+    "code_bytes": 506448,
+    "image_bytes": 506448,
+    "entry": 292904,
+    "image_sha256": "dbacecf15407c541e2319d96ee2c6fc2ba7599b7d9bfc94b9ac8ae59c8f3cbda"
+  },
+  "abi2_protected": {
+    "aom_bytes": 3907376,
+    "code_bytes": 801228,
+    "image_bytes": 3622936,
+    "entry": 0,
+    "functions": 244,
+    "maximum_function_locals": 1904,
+    "lit_start": 801232,
+    "alignment_gap": 4,
+    "instructions": {
+      "count": 200307,
+      "nops": 0,
+      "off22_min_words": -194439,
+      "off22_max_words": 162774,
+      "maximum_pframe_ordinal": 243
+    },
+    "aom_sha256": "d7ea074f443e32ecee506f974b217df6e3f8f5569ac38e5ac4254ad99bbd4e8f",
+    "image_sha256": "4e88076335591bc846bfb96704c94ecd6c742f3ce56346801ec5f03cafc27304",
+    "source_headroom": 69032,
+    "output_headroom": 4481232,
+    "scratch_bytes": 2805560,
+    "peak_output_and_scratch_bytes": 6712936,
+    "simultaneous_output_headroom": 1675672,
+    "bootstrap_table_bytes_required": 307200,
+    "bootstrap_table_headroom": 741376,
+    "function_headroom": 12,
+    "single_frame_live_local_headroom": 14480,
+    "compiler_admission_end": 5787648,
+    "service_input_pool_start": 5787648,
+    "service_tools_backing_estimate": 753664,
+    "service_provenance_end": 16777216,
+    "service_provenance_headroom": 10235904,
+    "service_ram_bytes": 67108864,
+    "service_slots": 2,
+    "per_slot_stack_bytes": 1048576,
+    "producer_static_bytes": 0,
+    "compiler_transport": {
+      "placed_bytes": 9433088,
+      "placement_headroom": 49287168,
+      "kernel_physical_end": 59838464,
+      "ram_headroom": 7270400,
+      "source_backing_bytes": 196608,
+      "source_base": 8462336,
+      "tables_base": 8658944,
+      "compiler_base": 8966144,
+      "launcher_base": 9474048,
+      "child_stack_base": 9482240,
+      "virtual_end": 10534912,
+      "virtual_headroom": 56573952,
+      "call_displacement_words": -53750
+    },
+    "compiler_at_selected_artifact_ceilings": {
+      "placed_bytes": 11829248,
+      "placement_headroom": 46891008,
+      "kernel_physical_end": 59838464,
+      "ram_headroom": 7270400,
+      "source_backing_bytes": 262144,
+      "source_base": 8462336,
+      "tables_base": 8724480,
+      "compiler_base": 9773056,
+      "launcher_base": 11870208,
+      "child_stack_base": 11878400,
+      "virtual_end": 12931072,
+      "virtual_headroom": 54177792,
+      "call_displacement_words": -524288
+    },
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 11722128,
+      "placed_bytes": 15732736,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 15732736,
+      "virtual_end": 15884288,
+      "placement_headroom": 42987520,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  }
+}
+TC151 native preflight: /workspace/scratch/566de8098de9/tc151-impl/target/array-count-acceptance/preflight.json
+
+=== test_anka110_array_count ===
+test_archive_pin_refused_before_scan (__main__.ArrayCount.test_archive_pin_refused_before_scan) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.ArrayCount.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.ArrayCount.test_generated_positive_hostile_pairs) ... shape: 57 positive / 57 hostile
+operand: 41 positive / 41 hostile
+lowering: 45 positive / 45 hostile
+resources: 20 positive / 20 hostile
+surface: 25 positive / 25 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.ArrayCount.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.ArrayCount.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.ArrayCount.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.ArrayCount.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.ArrayCount.test_source_inventory_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.ArrayCount.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.324s
+
+OK
+
+=== test_anka110_array_count_compiler ===
+test_constant_contexts_and_unsigned_result (__main__.ArrayCountCompiler.test_constant_contexts_and_unsigned_result) ... ok
+test_guest_probe_and_link (__main__.ArrayCountCompiler.test_guest_probe_and_link) ... ok
+test_outer_shape_and_type (__main__.ArrayCountCompiler.test_outer_shape_and_type) ... ok
+test_rejected_operands (__main__.ArrayCountCompiler.test_rejected_operands) ... ok
+test_selected_array_ceiling (__main__.ArrayCountCompiler.test_selected_array_ceiling) ... ok
+test_unevaluated_effects (__main__.ArrayCountCompiler.test_unevaluated_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.276s
+
+OK
+
+=== test_anka110_bootstrap_source ===
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.242s
+
+OK
+
+=== test_anka110_types ===
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.916s
+
+OK
+
+=== test_anka110_control_flow ===
+test_compiled_branches_remain_inside_their_functions (__main__.ControlFlow.test_compiled_branches_remain_inside_their_functions) ... ok
+test_complete_guest_probe_and_fault_sources (__main__.ControlFlow.test_complete_guest_probe_and_fault_sources) ... ok
+test_invalid_control_and_operands_fail_closed (__main__.ControlFlow.test_invalid_control_and_operands_fail_closed) ... ok
+test_p107_local_initialization_sources_preprocess_compile_and_link (__main__.ControlFlow.test_p107_local_initialization_sources_preprocess_compile_and_link) ... ok
+test_protected_values_compile_and_link (__main__.ControlFlow.test_protected_values_compile_and_link) ... ok
+test_rust_bootstrap_probe_seals_output_and_propagates_refusal (__main__.ControlFlow.test_rust_bootstrap_probe_seals_output_and_propagates_refusal) ... ok
+test_scalar_execution_and_both_module_paths (__main__.ControlFlow.test_scalar_execution_and_both_module_paths) ... ok
+test_selected_budgets_exact_boundary_and_refusal (__main__.ControlFlow.test_selected_budgets_exact_boundary_and_refusal) ... ok
+test_workspace_selection_crosses_old_one_mib_cap (__main__.ControlFlow.test_workspace_selection_crosses_old_one_mib_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.747s
+
+OK
+
+=== test_anka110_compiler_output_bounds ===
+test_abi2_control_flow_exhaustion_does_not_patch_past_output (__main__.OutputBounds.test_abi2_control_flow_exhaustion_does_not_patch_past_output) ... ok
+test_abi2_producer_fits_its_construction_input_and_publication_bounds (__main__.OutputBounds.test_abi2_producer_fits_its_construction_input_and_publication_bounds) ... ok
+test_exact_self_source_honors_selected_named_local_capacity (__main__.OutputBounds.test_exact_self_source_honors_selected_named_local_capacity) ... ok
+test_exhausted_self_compile_preserves_adjacent_source_and_first_error (__main__.OutputBounds.test_exhausted_self_compile_preserves_adjacent_source_and_first_error) ... ok
+test_patch_writes_require_an_emitted_aligned_slot (__main__.OutputBounds.test_patch_writes_require_an_emitted_aligned_slot) ... ok
+test_raw_prologue_preflights_all_four_slots (__main__.OutputBounds.test_raw_prologue_preflights_all_four_slots) ... ok
+test_self_compile_fits_explicit_bootstrap_reservation (__main__.OutputBounds.test_self_compile_fits_explicit_bootstrap_reservation) ... ok
+test_string_probe_still_fits_application_profile (__main__.OutputBounds.test_string_probe_still_fits_application_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.487s
+
+OK
+
+=== test_anka110_compiler_output_retry ===
+test_actual_p107_publication_sources_retry_and_capacity_independence (__main__.OutputRetry.test_actual_p107_publication_sources_retry_and_capacity_independence) ... ok
+test_checked_need_overflow_bad_geometry_and_first_error (__main__.OutputRetry.test_checked_need_overflow_bad_geometry_and_first_error) ... ok
+test_each_tail_allocator_checks_exact_fit_and_one_word_short (__main__.OutputRetry.test_each_tail_allocator_checks_exact_fit_and_one_word_short) ... ok
+test_later_p107_function_table_case_still_fits_selected_arena (__main__.OutputRetry.test_later_p107_function_table_case_still_fits_selected_arena) ... P107 output preflight: source_bytes=1355 functions=65 output_bytes=141296 selected_capacity=1048576 retained_tail_bytes=2600
+ok
+test_p107_table_arena_override_and_capacity_refusal (__main__.OutputRetry.test_p107_table_arena_override_and_capacity_refusal) ... ok
+test_source_and_table_capacity_do_not_become_output_retry (__main__.OutputRetry.test_source_and_table_capacity_do_not_become_output_retry) ... ok
+test_variable_literal_reservation_requests_its_entire_extent (__main__.OutputRetry.test_variable_literal_reservation_requests_its_entire_extent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.418s
+
+OK
+
+=== test_anka110_compiler_workspace_retry ===
+test_all_stdio_sources_retry_from_service_counts_and_match_fixtures (__main__.WorkspaceRetry.test_all_stdio_sources_retry_from_service_counts_and_match_fixtures) ... TC145 workspace preflight: {"unit": "stdio", "source_bytes": 17567, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 1, "cursor": 2915, "reply": [1, 36, 33, 0, 2915, 0], "records": 32, "fields": 97}, {"counts": [128, 256, 64, 64, 64, 128, 128], "workspace_bytes": 65536, "status": 1, "cursor": 6854, "reply": [1, 37, 129, 0, 6854, 0], "records": 35, "fields": 126}, {"counts": [128, 256, 64, 64, 64, 256, 128], "workspace_bytes": 69632, "status": 0, "cursor": 17567, "reply": [0, 0, 0, 275024, 17567, 0], "records": 39, "fields": 135}], "artifact_bytes": 275024, "artifact_sha256": "dd76bb2cbcd4b51f11d3fb96e7038899f3c024a0de94ecfbad65a4567259f6ba"}
+TC145 workspace preflight: {"unit": "format", "source_bytes": 22957, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 1, "cursor": 2732, "reply": [1, 36, 33, 0, 2732, 0], "records": 32, "fields": 92}, {"counts": [128, 256, 64, 64, 64, 128, 128], "workspace_bytes": 65536, "status": 1, "cursor": 3583, "reply": [1, 37, 129, 0, 3583, 0], "records": 36, "fields": 126}, {"counts": [128, 256, 64, 64, 64, 256, 128], "workspace_bytes": 69632, "status": 1, "cursor": 17656, "reply": [1, 36, 65, 0, 17656, 0], "records": 64, "fields": 236}, {"counts": [128, 256, 64, 64, 128, 256, 128], "workspace_bytes": 73728, "status": 0, "cursor": 22957, "reply": [0, 0, 0, 328240, 22957, 0], "records": 68, "fields": 247}], "artifact_bytes": 328240, "artifact_sha256": "b89937d6412d754406162b98399af2c4906a3a73f00180a7b1ee4b0ef522c69c"}
+TC145 workspace preflight: {"unit": "dirent", "source_bytes": 4124, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 0, "cursor": 4124, "reply": [0, 0, 0, 52624, 4124, 0], "records": 12, "fields": 29}], "artifact_bytes": 52624, "artifact_sha256": "3fce860b8f910b94ad18f89cc45e7d037f2d9b685b3f832a27144a287fd74c39"}
+TC145 workspace preflight: {"unit": "errno", "source_bytes": 336, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 0, "cursor": 336, "reply": [0, 0, 0, 5224, 336, 0], "records": 1, "fields": 1}], "artifact_bytes": 5224, "artifact_sha256": "605b4129f1b1b90276bf35bc2b5e708f5d98253b35bbbfb329b4c9ca503beddf"}
+TC145 workspace preflight: {"unit": "locale", "source_bytes": 3292, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 0, "cursor": 3292, "reply": [0, 0, 0, 62248, 3292, 0], "records": 18, "fields": 60}], "artifact_bytes": 62248, "artifact_sha256": "238f0db7bee089ac999c298d390f9e9b0b680ad0df5046ddeac718f860dd55dd"}
+TC145 workspace preflight: {"unit": "probe", "source_bytes": 10285, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 1, "cursor": 2627, "reply": [1, 36, 33, 0, 2627, 0], "records": 32, "fields": 88}, {"counts": [128, 256, 64, 64, 64, 128, 128], "workspace_bytes": 65536, "status": 1, "cursor": 3470, "reply": [1, 37, 131, 0, 3470, 0], "records": 38, "fields": 127}, {"counts": [128, 256, 64, 64, 64, 256, 128], "workspace_bytes": 69632, "status": 0, "cursor": 10285, "reply": [0, 0, 0, 167952, 10285, 0], "records": 50, "fields": 153}], "artifact_bytes": 167952, "artifact_sha256": "df146172fdf1b812a440268b52c79eec4e63ccb794fb71a3e00557dc2fc036c5"}
+TC145 workspace preflight: {"unit": "close_control", "source_bytes": 6734, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 1, "cursor": 4255, "reply": [1, 36, 33, 0, 4255, 0], "records": 32, "fields": 94}, {"counts": [128, 256, 64, 64, 64, 128, 128], "workspace_bytes": 65536, "status": 0, "cursor": 6734, "reply": [0, 0, 0, 77616, 6734, 0], "records": 34, "fields": 100}], "artifact_bytes": 77616, "artifact_sha256": "bc1ee284f13b0c95d4054aed6deb88b282f8eb708991cc9fd6153c612fb054ff"}
+TC145 workspace preflight: {"unit": "close_stale", "source_bytes": 6823, "attempts": [{"counts": [128, 256, 64, 64, 32, 128, 128], "workspace_bytes": 61440, "status": 1, "cursor": 4256, "reply": [1, 36, 33, 0, 4256, 0], "records": 32, "fields": 94}, {"counts": [128, 256, 64, 64, 64, 128, 128], "workspace_bytes": 65536, "status": 0, "cursor": 6823, "reply": [0, 0, 0, 77952, 6823, 0], "records": 34, "fields": 100}], "artifact_bytes": 77952, "artifact_sha256": "24f7870d25e21137a1aa758a5402a1106ee38fa2f0351fa4993431a9bb02ef4b"}
+ok
+test_complete_changed_producer_compiles_and_links_with_selected_policy (__main__.WorkspaceRetry.test_complete_changed_producer_compiles_and_links_with_selected_policy) ... TC145 producer preflight: {"source_bytes": 193104, "aom_bytes": 3907376, "image_bytes": 3622936, "code_bytes": 801228, "frame_count": 244, "source_sha256": "419c4539335fccc140dd161a7b7e710901501361f0349c4e8f33e646cc435da1", "image_sha256": "4e88076335591bc846bfb96704c94ecd6c742f3ce56346801ec5f03cafc27304"}
+ok
+test_encoding_ceiling_invalid_need_and_first_error_stay_terminal (__main__.WorkspaceRetry.test_encoding_ceiling_invalid_need_and_first_error_stay_terminal) ... ok
+test_nested_record_and_array_rehome_request_field_growth (__main__.WorkspaceRetry.test_nested_record_and_array_rehome_request_field_growth) ... ok
+test_record_growth_for_struct_union_array_and_function_signature (__main__.WorkspaceRetry.test_record_growth_for_struct_union_array_and_function_signature) ... ok
+test_selected_workspace_ceiling_refuses_without_silent_increase (__main__.WorkspaceRetry.test_selected_workspace_ceiling_refuses_without_silent_increase) ... ok
+test_signature_requests_whole_field_reservation_before_mutation (__main__.WorkspaceRetry.test_signature_requests_whole_field_reservation_before_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.132s
+
+OK
+
+=== test_anka110_calls_runtime ===
+test_complete_sources_compile_and_link_in_both_profiles (__main__.Calls.test_complete_sources_compile_and_link_in_both_profiles) ... TC144 native: stage3 local_callback
+TC144 native: abi2 local_callback
+TC144 native: stage3 callback_argument
+TC144 native: abi2 callback_argument
+TC144 native: stage3 callback_address
+TC144 native: abi2 callback_address
+TC144 native: stage3 callback_return
+TC144 native: abi2 callback_return
+TC144 native: stage3 callback_record
+TC144 native: abi2 callback_record
+TC144 native: stage3 callback_static_array
+TC144 native: abi2 callback_static_array
+TC144 native: stage3 callback_import
+TC144 native: abi2 callback_import
+TC144 native: stage3 nested_arguments
+TC144 native: abi2 nested_arguments
+TC144 native: stage3 fixed_7
+TC144 native: abi2 fixed_7
+TC144 native: stage3 fixed_8
+TC144 native: abi2 fixed_8
+TC144 native: stage3 fixed_9
+TC144 native: abi2 fixed_9
+TC144 native: stage3 fixed_16
+TC144 native: abi2 fixed_16
+TC144 native: stage3 fixed_32
+TC144 native: abi2 fixed_32
+TC144 native: stage3 mixed_spill
+TC144 native: abi2 mixed_spill
+TC144 native: stage3 indirect_spill
+TC144 native: abi2 indirect_spill
+TC144 native: stage3 variadic_scalars
+TC144 native: abi2 variadic_scalars
+TC144 native: stage3 variadic_pointer
+TC144 native: abi2 variadic_pointer
+TC144 native: stage3 variadic_copy
+TC144 native: abi2 variadic_copy
+TC144 native: stage3 variadic_promotions
+TC144 native: abi2 variadic_promotions
+TC144 native: stage3 variadic_callback
+TC144 native: abi2 variadic_callback
+TC144 native: stage3 cursor_forward
+TC144 native: abi2 cursor_forward
+TC144 native: stage3 null_callback
+TC144 native: abi2 null_callback
+TC144 native: stage3 expired_cursor
+TC144 native: abi2 expired_cursor
+TC144 native: stage3 exhausted_cursor
+TC144 native: abi2 exhausted_cursor
+TC144 native: stage3 wrong_tail_type
+TC144 native: abi2 wrong_tail_type
+TC144 native: stage3 ended_cursor
+TC144 native: abi2 ended_cursor
+TC144 native: stage3 wrong_callback_type
+TC144 native: abi2 wrong_callback_type
+TC144 native: stage3 function_to_void
+TC144 native: abi2 function_to_void
+TC144 native: stage3 raw_function_address
+TC144 native: abi2 raw_function_address
+TC144 native: stage3 function_arithmetic
+TC144 native: abi2 function_arithmetic
+TC144 native: stage3 wrong_va_start
+TC144 native: abi2 wrong_va_start
+TC144 native: stage3 nonvariadic_start
+TC144 native: abi2 nonvariadic_start
+TC144 native: stage3 unpromoted_va_arg
+TC144 native: abi2 unpromoted_va_arg
+TC144 native: stage3 cross_module_signature
+TC144 native: abi2 cross_module_signature
+ok
+test_exact_guest_probe_compiles_in_both_profiles (__main__.Calls.test_exact_guest_probe_compiles_in_both_profiles) ... ok
+test_native_output_storage_honors_two_mib_selection (__main__.Calls.test_native_output_storage_honors_two_mib_selection) ... ok
+test_selected_call_limits_reach_both_compilers (__main__.Calls.test_selected_call_limits_reach_both_compilers) ... ok
+test_static_callback_forward_definition_and_private_refusal (__main__.Calls.test_static_callback_forward_definition_and_private_refusal) ... ok
+test_static_callback_imports_in_aggregates_and_local_statics (__main__.Calls.test_static_callback_imports_in_aggregates_and_local_statics) ... ok
+test_static_callback_keeps_import_and_exact_symbol_identity (__main__.Calls.test_static_callback_keeps_import_and_exact_symbol_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.382s
+
+OK
+
+Selected TC151 checks passed: --native
+Native evidence only. No Rust build, exact guest fixed point, or guest execution claimed.

@@ -1,0 +1,154 @@
+{
+  "archives": {
+    "gettext": {
+      "archive_usage": {
+        "archive_bytes": 10721600,
+        "archive_members": 9346,
+        "expanded_regular_bytes": 247291870,
+        "regular_files": 9038
+      },
+      "filename": "gettext-1.0.tar.xz",
+      "files_scanned": 2,
+      "matches": [
+        {
+          "file": "gettext-runtime/gnulib-lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 50,
+              "tokens": [
+                "countof"
+              ]
+            },
+            {
+              "line": 52,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 79,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 108,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 112,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            }
+          ],
+          "sha256": "56b3dafcdce8ad09559f79f48b6aefa2e1874e2a3c97da0fbcf6c8a0d76794c7"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 50,
+              "tokens": [
+                "countof"
+              ]
+            },
+            {
+              "line": 52,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 79,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 108,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 112,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            }
+          ],
+          "sha256": "56b3dafcdce8ad09559f79f48b6aefa2e1874e2a3c97da0fbcf6c8a0d76794c7"
+        }
+      ],
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+    }
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "nano_prior_evidence": {
+    "archive_sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d",
+    "audit_sha256": "9ed8d96d22d5b94a64f2d340453309bcd88bcf1a4294c972514f8b01a6d2d645",
+    "header": "lib/regex_internal.h",
+    "header_sha256": "79403219994590bc17f99f3c4fdfea814ad08c58b9c689d1c2aedde8add7d0de",
+    "missing_include_candidates": [
+      {
+        "delimiter": "<",
+        "line": 31,
+        "requester": "lib/regex_internal.h",
+        "spelling": "stdcountof.h",
+        "templates": [
+          "lib/stdcountof.in.h"
+        ]
+      }
+    ],
+    "site": {
+      "line": 31,
+      "offset": 1115,
+      "text": "#include <stdcountof.h>"
+    },
+    "status": "FM150 audit evidence only; fresh nano archive unavailable here",
+    "unit": "lib/regex.c"
+  },
+  "schema": 1,
+  "scope": "lexical, not active PP branches; nano lib/src C/header templates and gettext gnulib stdcountof templates only",
+  "selected_limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  }
+}

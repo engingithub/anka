@@ -1,0 +1,27 @@
+// TC151: distinguish a type query from normal value conversion.
+import "anka110_array_count_shape_core.kleis"
+
+// Unary * and [] here compute only expression types. Runtime access still
+// requires the existing authenticated pointer and subscript contracts.
+define ac_deref(t : TDType) : TDType = match td_base(t) {
+ TDPointer(p) => p | other => TDVoid
+}
+define ac_subscript(t : TDType,integer_index : Bool) : TDType =
+ if integer_index then ac_deref(na_decay(t)) else TDVoid
+define ac_address(t : TDType) : TDType = TDPointer(t)
+// The outer operand is unevaluated, not a general exemption from inner C
+// conversions: a+0 and adjusted array parameters are pointers.
+data ACContext = ACDirect | ACTypeName | ACParameter | ACPointerValue | ACAddress
+define ac_operand(t : TDType,c : ACContext) : TDType = match c {
+ ACDirect => t | ACTypeName => t | ACParameter => na_parameter(t) |
+ ACPointerValue => na_decay(t) | ACAddress => ac_address(t)
+}
+// Type aliases and qualifiers do not change the stored bound.
+// A literal is already decoded by existing string handling; length excludes NUL.
+define ac_literal(length : BitVec64,storage : BitVec64,limit : BitVec64) : Bool =
+ na_room(length,cf_u(1),limit) ∧ storage=bvadd(length,cf_u(1))
+// Bind the selected pre-decay expression type to the checked descriptor;
+// a caller cannot substitute an array descriptor for a pointer expression.
+define ac_bound_query(selected : TDType,t : NAType,e : NAType,bound : ACBound,
+ checked : Bool,elements : BitVec64,bytes : BitVec64,depth : BitVec64) : ACResult =
+ ac_query(t,e,bound,checked ∧ selected=nadc_type(t),elements,bytes,depth)

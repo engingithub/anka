@@ -1,0 +1,45 @@
+shape: 57 positive / 57 hostile
+operand: 41 positive / 41 hostile
+lowering: 45 positive / 45 hostile
+resources: 20 positive / 20 hostile
+surface: 25 positive / 25 hostile
+test_archive_pin_refused_before_scan (__main__.ArrayCount.test_archive_pin_refused_before_scan) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.ArrayCount.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.ArrayCount.test_generated_positive_hostile_pairs) ... shape: 57 positive / 57 hostile
+operand: 41 positive / 41 hostile
+lowering: 45 positive / 45 hostile
+resources: 20 positive / 20 hostile
+surface: 25 positive / 25 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.ArrayCount.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.ArrayCount.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.ArrayCount.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.ArrayCount.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.ArrayCount.test_source_inventory_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.ArrayCount.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.285s
+
+OK
+TC151: checking anka110_array_count_shape.kleis (57 witnesses)
+PASS: anka110_array_count_shape.kleis: 57 positive witnesses
+TC151: checking anka110_array_count_shape_false_witnesses.kleis (57 witnesses)
+PASS: anka110_array_count_shape_false_witnesses.kleis: 57/57 explicitly disproved
+TC151: checking anka110_array_count_operand.kleis (41 witnesses)
+PASS: anka110_array_count_operand.kleis: 41 positive witnesses
+TC151: checking anka110_array_count_operand_false_witnesses.kleis (41 witnesses)
+PASS: anka110_array_count_operand_false_witnesses.kleis: 41/41 explicitly disproved
+TC151: checking anka110_array_count_lowering.kleis (45 witnesses)
+PASS: anka110_array_count_lowering.kleis: 45 positive witnesses
+TC151: checking anka110_array_count_lowering_false_witnesses.kleis (45 witnesses)
+PASS: anka110_array_count_lowering_false_witnesses.kleis: 45/45 explicitly disproved
+TC151: checking anka110_array_count_resources.kleis (20 witnesses)
+PASS: anka110_array_count_resources.kleis: 20 positive witnesses
+TC151: checking anka110_array_count_resources_false_witnesses.kleis (20 witnesses)
+PASS: anka110_array_count_resources_false_witnesses.kleis: 20/20 explicitly disproved
+TC151: checking anka110_array_count_surface.kleis (25 witnesses)
+PASS: anka110_array_count_surface.kleis: 25 positive witnesses
+TC151: checking anka110_array_count_surface_false_witnesses.kleis (25 witnesses)
+PASS: anka110_array_count_surface_false_witnesses.kleis: 25/25 explicitly disproved
+TC151 formal checks passed; target header, compiler implementation, exact fixed point and pinned dependency acceptance are separate.

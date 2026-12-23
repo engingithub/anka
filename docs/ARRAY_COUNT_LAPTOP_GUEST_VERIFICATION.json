@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "checkpoint": "TC151",
+  "source": "developer-supplied source archive and console log",
+  "archive_sha256": "059a849ff0397eabcc5420202d055920a2def6b3b5c03b2fbf9c0db0481eda71",
+  "laptop_log_sha256": "2c39e7178bd9b3a1bc01f9f55681dfd79097f478f9c64bb98909149e9f77f48b",
+  "native_source_sha256_matches": 1912,
+  "exact_predecessor_pins": 11,
+  "selection": "--guest-only",
+  "selected_checks_passed": true,
+  "laptop_release_build_seconds": 19.12,
+  "storage_preflight": {
+    "passed": 1,
+    "failed": 0,
+    "seconds": 0.03
+  },
+  "guest": {
+    "passed": 1,
+    "failed": 0,
+    "seconds": 575.61,
+    "watchdog_exit": 0,
+    "exact_fixed_point": {
+      "aom_bytes": 777896,
+      "linked_image_bytes": 506448,
+      "complete_byte_equality_asserted": true
+    },
+    "abi2_producer_linked_bytes": 3622936,
+    "cases": [
+      "fixed array counts and unevaluated operands",
+      "null protected row is not evaluated",
+      "unused external reference"
+    ],
+    "paths": [
+      "Stage-3",
+      "ABI-2"
+    ],
+    "successful_fresh_launches_asserted": 12,
+    "return_value_asserted": 42,
+    "abi2_final_transient_bytes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "full_regression_passed": false,
+  "full_regression_run_in_supplied_log": false,
+  "pinned_dependency_audit_run_in_supplied_log": false,
+  "raw_runner_result_json_supplied": false,
+  "remote_rust_build_or_tests": false
+}

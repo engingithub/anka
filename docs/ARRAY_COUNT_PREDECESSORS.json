@@ -1,0 +1,17 @@
+{
+  "base_main": "b1c0b0960b8675c2728938b4ea2dfa175a15183f",
+  "predecessors": {
+    "theories/anka109_persistence.kleis": "c956989aab0951232e6b7284ea6c6dbeebebc481677ccad8c7e872eedd139d46",
+    "theories/anka109_recognition.kleis": "5748126249c6165accf8a359cc440887131d6871caa70be050256f2423328d0f",
+    "theories/anka110_compiler_foundations_core.kleis": "0d7a44194261262a5e7cc102bd0517f05d92cbc6df8c6b7e0218fbe08d5d766f",
+    "theories/anka110_durable_record.kleis": "dc0fb7f2f65bc19a2071de3e956583ef468d312c42ddd3683c035e67eb9f4480",
+    "theories/anka110_file_snapshots_core.kleis": "0d4e11fabb754ffd5590758e6edca2df621da47e2418ef6d8789e3cfbbb56460",
+    "theories/anka110_guest_files_core.kleis": "67d8afa6a2b11c52886450bdef82895547f95e2bd27e9f8af5736cf5806bd307",
+    "theories/anka110_nano_common_core.kleis": "bcd9d0239c1b4fcb4a0c896c894c796a8362eff684d69af8ed210aa9cf0caabd",
+    "theories/anka110_nano_declarators_core.kleis": "ca25f6c3a0b6208039b39548ca68625ae6ad494f816d4623a652de03152d13c9",
+    "theories/anka110_ordinary_files_core.kleis": "ec241eadc2bd3f2ef2768928aa86c4a482ff82a7bb5dc5c2012ddc3d8cf99798",
+    "theories/anka110_storage_profiles_core.kleis": "fcd23e968b3c1ea332049e20cd03e2e2de56468b9cad8e75434a255a55351c30",
+    "theories/anka110_types_core.kleis": "44c75f79076154976ee291b6cafba65dc230f829e4024dc6b4d0bfcdbb895279"
+  },
+  "schema": 1
+}

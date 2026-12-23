@@ -1,0 +1,166 @@
+// TC151 operand; generated, formal only.
+import "anka110_array_count_operand_core.kleis"
+
+example "TC151 operand 001: ACDirect suppresses decay" {
+    assert(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACDirect)=nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))))
+}
+
+example "TC151 operand 002: ACDirect yields count" {
+    assert(ac_bound_query(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACDirect),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 operand 003: ACTypeName suppresses decay" {
+    assert(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACTypeName)=nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))))
+}
+
+example "TC151 operand 004: ACTypeName yields count" {
+    assert(ac_bound_query(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACTypeName),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 operand 005: ACParameter not array" {
+    assert(¬(ac_array_type(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACParameter))))
+}
+
+example "TC151 operand 006: ACParameter cannot substitute descriptor" {
+    assert(ac_bound_query(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACParameter),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 007: ACPointerValue not array" {
+    assert(¬(ac_array_type(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACPointerValue))))
+}
+
+example "TC151 operand 008: ACPointerValue cannot substitute descriptor" {
+    assert(ac_bound_query(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACPointerValue),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 009: ACAddress not array" {
+    assert(¬(ac_array_type(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACAddress))))
+}
+
+example "TC151 operand 010: ACAddress cannot substitute descriptor" {
+    assert(ac_bound_query(ac_operand(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),ACAddress),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 011: alias retained" {
+    assert(na_type_alias(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)))=na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)))
+}
+
+example "TC151 operand 012: parameter array of arrays adjusts one layer" {
+    assert(ac_operand(nadc_type(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64))),ACParameter)=TDPointer(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)))))
+}
+
+example "TC151 operand 013: pointer to array is a pointer" {
+    assert(ac_query(na_pointer(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)))),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 014: dereference pointer to array selects row" {
+    assert(ac_bound_query(ac_deref(TDPointer(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))))),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 operand 015: ordinary pointer dereference is scalar" {
+    assert(ac_bound_query(ac_deref(TDPointer(nadc_type(na_scalar(TDInt)))),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 016: subscript matrix selects row type" {
+    assert(ac_bound_query(ac_subscript(nadc_type(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64))),cf_yes()),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 operand 017: subscript pointer to matrix selects matrix type" {
+    assert(ac_bound_query(ac_subscript(TDPointer(nadc_type(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)))),cf_yes()),na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64)),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(3)))
+}
+
+example "TC151 operand 018: scalar subscript not array" {
+    assert(ac_bound_query(ac_subscript(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_yes()),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 019: invalid index type refused" {
+    assert(ac_bound_query(ac_subscript(nadc_type(na_array(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),cf_u(3),cf_u(1099511627776),cf_u(64))),cf_no()),na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDInt),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACRejected)
+}
+
+example "TC151 operand 020: address of array then type-only dereference" {
+    assert(ac_deref(ac_address(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64)))))=nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))))
+}
+
+example "TC151 operand 021: qualified element retained by decay" {
+    assert(ac_operand(TDQualified(nadc_type(na_array(na_scalar(TDInt),cf_u(4),cf_u(1099511627776),cf_u(64))),cf_u(1)),ACPointerValue)=TDPointer(td_qualify(nadc_type(na_scalar(TDInt)),cf_u(1))))
+}
+
+example "TC151 operand 022: inferred bound admitted after completion" {
+    assert(na_array_completion(cf_u(0),cf_u(4),cf_yes()))
+}
+
+example "TC151 operand 023: unchecked inference refused" {
+    assert(¬(na_array_completion(cf_u(0),cf_u(4),cf_no())))
+}
+
+example "TC151 operand 024: cannot complete with zero" {
+    assert(¬(na_array_completion(cf_u(0),cf_u(0),cf_yes())))
+}
+
+example "TC151 operand 025: decoded string count includes NUL 0" {
+    assert(ac_literal(cf_u(0),cf_u(1),cf_u(1)))
+}
+
+example "TC151 operand 026: string array count 0" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(1),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(1)))
+}
+
+example "TC151 operand 027: string storage missing terminator 0" {
+    assert(¬(ac_literal(cf_u(0),cf_u(0),cf_u(1))))
+}
+
+example "TC151 operand 028: decoded string count includes NUL 1" {
+    assert(ac_literal(cf_u(1),cf_u(2),cf_u(2)))
+}
+
+example "TC151 operand 029: string array count 1" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(2),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(2)))
+}
+
+example "TC151 operand 030: string storage missing terminator 1" {
+    assert(¬(ac_literal(cf_u(1),cf_u(1),cf_u(2))))
+}
+
+example "TC151 operand 031: decoded string count includes NUL 3" {
+    assert(ac_literal(cf_u(3),cf_u(4),cf_u(4)))
+}
+
+example "TC151 operand 032: string array count 3" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(4),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(4)))
+}
+
+example "TC151 operand 033: string storage missing terminator 3" {
+    assert(¬(ac_literal(cf_u(3),cf_u(3),cf_u(4))))
+}
+
+example "TC151 operand 034: decoded string count includes NUL 4" {
+    assert(ac_literal(cf_u(4),cf_u(5),cf_u(5)))
+}
+
+example "TC151 operand 035: string array count 4" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(5),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(5)))
+}
+
+example "TC151 operand 036: string storage missing terminator 4" {
+    assert(¬(ac_literal(cf_u(4),cf_u(4),cf_u(5))))
+}
+
+example "TC151 operand 037: decoded string count includes NUL 129" {
+    assert(ac_literal(cf_u(129),cf_u(130),cf_u(130)))
+}
+
+example "TC151 operand 038: string array count 129" {
+    assert(ac_query(na_array(na_scalar(TDChar),cf_u(130),cf_u(1099511627776),cf_u(64)),na_scalar(TDChar),ACFixed,cf_yes(),cf_u(1073741823),cf_u(1099511627776),cf_u(64))=ACConstant(TDULong,cf_u(130)))
+}
+
+example "TC151 operand 039: string storage missing terminator 129" {
+    assert(¬(ac_literal(cf_u(129),cf_u(129),cf_u(130))))
+}
+
+example "TC151 operand 040: literal size overflow" {
+    assert(¬(ac_literal(cf_u(18446744073709551615),cf_u(0),cf_u(18446744073709551615))))
+}
+
+example "TC151 operand 041: literal budget too small" {
+    assert(¬(ac_literal(cf_u(3),cf_u(4),cf_u(3))))
+}

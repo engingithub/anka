@@ -21,8 +21,9 @@ stop at **`src/definitions.h:71: #include <curses.h>`**. This advances the
 post-session baseline at line 66; it does not imply that part of the
 translation units was compiled or that nano can run. The first selected
 GNU regex source still stops at `lib/regex_internal.h:31: #include
-<stdcountof.h>`. The next small C23/compiler-library slice can address
-checked array counting, independently of the substantially larger curses
+<stdcountof.h>`. The next small compiler-library compatibility slice can address
+checked array counting (the GNU portability header is not a C23 standard
+header), independently of the substantially larger curses
 port. Gettext still selects `varargs.h` under its incomplete configuration;
 libiconv still needs its generated `iconv.h` and reviewed portability
 selections. Other listed candidate units have additional gaps.
