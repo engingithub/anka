@@ -1103,6 +1103,38 @@ int substitute(int m,int args){
     }
     return dopaste(h);
 }
+int icmarker(int t){
+    if(tk(t)!=256){return 0;}
+    if(*(t+16)!=9){return 0;}
+    return (ch(t,0)==95)&(ch(t,1)==95)&(ch(t,2)==97)&(ch(t,3)==110)&(ch(t,4)==107)&(ch(t,5)==97)&(ch(t,6)==95)&(ch(t,7)==105)&(ch(t,8)==99);
+}
+int icexpand(int t){
+    int open=nx(t);int sel=nx(open);int comma=nx(sel);int arg=nx(comma);int close=nx(arg);
+    if((tk(open)!=40)|(tk(sel)!=257)|(tk(comma)!=44)|(tk(arg)!=257)|(tk(close)!=41)){return bad(11);}
+    if(*(sel+16)!=1){return bad(11);}
+    int mode=ch(sel,0)-48;
+    if((mode<1)|(mode>8)){return bad(11);}
+    int v=numbermode(arg,1);
+    if(err()!=0){return 0;}
+    int max=(0-1)>>1;
+    if(mode==1){max=127;}
+    if(mode==2){max=255;}
+    if(mode==3){max=32767;}
+    if(mode==4){max=65535;}
+    if((mode==6)|(mode==8)){max=0-1;}
+    if(ul(max,v)!=0){return bad(11);}
+    int u=(mode==6)|(mode==8);int l=(mode==7)|(mode==8);
+    int n=*(arg+16);
+    if(u+l>man(88)-n){return bad(16);}
+    int p=take(n+u+l);
+    if(p==0){return 0;}
+    if(cp(p,*(arg+8),n)==0){return 0;}
+    if(tick(u+l)==0){return 0;}
+    if(u!=0){wb(p+n,85);n=n+1;}
+    if(l!=0){wb(p+n,76);n=n+1;}
+    *(t+8)=p;*(t+16)=n;*(t+24)=257;*t=nx(close);
+    return t;
+}
 int expandtokens(int t){
     set(72,st(72)+1);
     if(st(72)>man(128)){
@@ -1115,6 +1147,10 @@ int expandtokens(int t){
     while((t!=0)&(err()==0)){
         spot(t);
         tick(1);
+        if(icmarker(t)!=0){
+            t=icexpand(t);
+            if(err()!=0){set(72,st(72)-1);return 0;}
+        }
         int next=nx(t);
         if(builtin(t)!=0){t=builtinvalue(t);}
         int m=lookup(t);
@@ -1192,7 +1228,7 @@ int expandtokens(int t){
     set(72,st(72)-1);
     return h;
 }
-int number(int t){
+int numbermode(int t,int checked){
     int n=*(t+16);
     int i=0;
     int base=10;
@@ -1231,6 +1267,7 @@ int digits=0;
             count=1;
         }
         if(count!=0){
+            if(checked!=0){return bad(11);}
             int c=ch(t,i);
             if((c==85)|(c==117)){
                 if(u!=0){
@@ -1269,6 +1306,7 @@ value=value*base+d;
     if(digits==0){
         return bad(11);
     }
+    if(checked!=0){return value;}
     if((value<0)&(u==0)){
         if(base==10){
             return bad(11);
@@ -1278,6 +1316,7 @@ value=value*base+d;
     set(88,u);
     return value;
 }
+int number(int t){return numbermode(t,0);}
 int charvalue(int t){
     int i=1;
 if(ch(t,0)!=39){i=2;}

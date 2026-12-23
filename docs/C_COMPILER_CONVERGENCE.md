@@ -1,5 +1,7 @@
 # AnkaCC C23 convergence and protected-library roadmap
 
+**TC152 accepted (2026-12-23):** [developer laptop acceptance](INTEGER_HEADER_ACCEPTANCE.md) confirms 652 positive / 652 explicitly disproved hostile Kleis witnesses, ten Python checks, 127 native tests plus preflight, the exact complete-byte compiler fixed point (777,896-byte AOM / 506,448-byte linked image), both protected compiler paths and eight fresh launches returning 42 with zero ABI-2 transient retention. Full ordinary Rust regression: **2,591 passed, zero failed, 53 ignored; 3,160.26s**. [Runtime implementation](INTEGER_HEADER_RUNTIME.md) supplies truthful target `stdint.h`, shared `inttypes.h` aliases, checked PP136 constant tokens and generated target facts. The [pinned dependency audit](INTEGER_HEADER_DEPENDENCY_AUDIT.md) advances regex to `libintl.h` and three gettext printf-support units to the unsupported exact `int32_t`. No invented integer ranks, pointer round trips, budget increases or remote Rust build/test.
+
 [TC151](ARRAY_COUNT_RUNTIME.md) adds GNU checked fixed-array counting through
 the existing canonical type graph in both paths. Native diagnostics pass;
 the [laptop exact compiler fixed point, guest witness and full ordinary regression](ARRAY_COUNT_ACCEPTANCE.md) pass. The TC151 formal gate also passed corrected-Kleis revalidation. This portability

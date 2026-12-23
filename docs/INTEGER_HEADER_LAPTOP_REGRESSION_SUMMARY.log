@@ -1,0 +1,5 @@
+test result: ok. 2591 passed; 0 failed; 53 ignored; 0 measured; 0 filtered out; finished in 3160.26s
+
+[host watchdog] exit=0 elapsed=3160.310s log=/Users/enginatik/git/cee/anka/target/integer-header-acceptance/regression.log
+
+Selected TC152 checks passed: --full-regression /Users/enginatik/git/cee/anka/target/integer-header-acceptance/result-full-regression.json

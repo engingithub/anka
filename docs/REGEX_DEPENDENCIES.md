@@ -1,5 +1,7 @@
 # Regex and NLS dependency baseline
 
+**TC152 accepted (2026-12-23):** [integer header acceptance](INTEGER_HEADER_ACCEPTANCE.md) is complete through both protected compiler paths, exact compiler fixed point and full ordinary Rust regression. The [pinned TC152 native audit](INTEGER_HEADER_DEPENDENCY_AUDIT.md) advances the selected regex unit to missing authorized `libintl.h` at `lib/gettext.h:26`; three gettext printf-support units expose an assumed exact `int32_t`. These are configuration and source-port blockers, not grounds for fictitious integer typedefs. Complete guest libraries and nano remain open.
+
 **TC146 checked integer implementation checkpoint, 2026-12-22:** [implementation and evidence](CHECKED_INTEGER_RUNTIME.md) cover C23 checked add/subtract/multiply through both AnkaCC paths. The developer confirmed all 342 positive and 342 hostile Kleis witnesses. Native compiler diagnostics and a fresh pinned audit pass their scoped checks; the audit advances regex to `stdcountof.h` (`lib/regex_internal.h:31`). The [developer laptop guest acceptance](CHECKED_INTEGER_ACCEPTANCE.md) confirms the exact complete-byte fixed point and both protected guest paths (594.84s); the full ordinary Rust regression is not shown. This does not establish complete upstream library acceptance.
 
 **TC145 functional acceptance complete, 2026-12-22:** [protected stdio

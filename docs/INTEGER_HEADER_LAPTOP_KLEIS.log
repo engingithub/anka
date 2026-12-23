@@ -1,0 +1,107 @@
+
+Kleis:anka enginatik$
+Kleis:anka enginatik$
+Kleis:anka enginatik$
+Kleis:anka enginatik$
+Kleis:anka enginatik$ cd "$HOME/git/cee/anka" && \
+> unzip -o "$HOME/Downloads/anka110-integer-header-kleis.zip" -d . && \
+> git diff --check && \
+> bash scripts/check-anka110-integer-header.sh
+Archive:  /Users/enginatik/Downloads/anka110-integer-header-kleis.zip
+  inflating: ./README.md
+  inflating: ./docs/ACCEPTANCE.md
+  inflating: ./docs/ARRAY_COUNT_ACCEPTANCE.md
+  inflating: ./docs/ARRAY_COUNT_RUNTIME.md
+  inflating: ./docs/C_COMPILER_CONVERGENCE.md
+  inflating: ./docs/INTEGER_HEADER.md
+  inflating: ./docs/INTEGER_HEADER_KLEIS.log
+  inflating: ./docs/INTEGER_HEADER_PRECISION.log
+  inflating: ./docs/INTEGER_HEADER_PREDECESSORS.json
+  inflating: ./docs/INTEGER_HEADER_PREDECESSOR_KLEIS.log
+  inflating: ./docs/INTEGER_HEADER_PYTHON_RECHECK.log
+  inflating: ./docs/INTEGER_HEADER_SOURCE_INVENTORY.json
+  inflating: ./docs/INTEGER_HEADER_VERIFICATION.json
+  inflating: ./docs/NANO_GAPS.md
+  inflating: ./docs/NANO_MILESTONE_ROADMAP.md
+  inflating: ./docs/POST_TC151_ARRAY_COUNT_INVENTORY.json
+  inflating: ./docs/POST_TC151_DEPENDENCY_AUDIT.json
+  inflating: ./docs/POST_TC151_DEPENDENCY_AUDIT.md
+  inflating: ./docs/POST_TC151_DEPENDENCY_AUDIT_DETAILS.md
+  inflating: ./docs/POST_TC151_DEPENDENCY_AUDIT_PROVENANCE.json
+  inflating: ./scripts/audit-anka110-integer-header-sources.py
+  inflating: ./scripts/check-anka109-gates.py
+  inflating: ./scripts/check-anka110-integer-header.sh
+  inflating: ./scripts/generate-anka110-integer-header.py
+  inflating: ./scripts/test_anka110_integer_header.py
+  inflating: ./theories/anka110_integer_header_configuration.kleis
+  inflating: ./theories/anka110_integer_header_configuration_core.kleis
+  inflating: ./theories/anka110_integer_header_configuration_false_witnesses.kleis
+  inflating: ./theories/anka110_integer_header_constants.kleis
+  inflating: ./theories/anka110_integer_header_constants_core.kleis
+  inflating: ./theories/anka110_integer_header_constants_false_witnesses.kleis
+  inflating: ./theories/anka110_integer_header_limits.kleis
+  inflating: ./theories/anka110_integer_header_limits_core.kleis
+  inflating: ./theories/anka110_integer_header_limits_false_witnesses.kleis
+  inflating: ./theories/anka110_integer_header_portability.kleis
+  inflating: ./theories/anka110_integer_header_portability_core.kleis
+  inflating: ./theories/anka110_integer_header_portability_false_witnesses.kleis
+  inflating: ./theories/anka110_integer_header_resources.kleis
+  inflating: ./theories/anka110_integer_header_resources_core.kleis
+  inflating: ./theories/anka110_integer_header_resources_false_witnesses.kleis
+  inflating: ./theories/anka110_integer_header_types.kleis
+  inflating: ./theories/anka110_integer_header_types_core.kleis
+  inflating: ./theories/anka110_integer_header_types_false_witnesses.kleis
+  inflating: ./third_party/gnu-regex/README.md
+types: 220 positive / 220 hostile
+limits: 161 positive / 161 hostile
+constants: 122 positive / 122 hostile
+configuration: 31 positive / 31 hostile
+portability: 96 positive / 96 hostile
+resources: 22 positive / 22 hostile
+test_alias_oracle_and_wire_boundaries (__main__.IntegerHeader) ... ok
+test_archive_pin_refused_before_scan (__main__.IntegerHeader) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.IntegerHeader) ... ok
+test_generated_positive_hostile_pairs (__main__.IntegerHeader) ... types: 220 positive / 220 hostile
+limits: 161 positive / 161 hostile
+constants: 122 positive / 122 hostile
+configuration: 31 positive / 31 hostile
+portability: 96 positive / 96 hostile
+resources: 22 positive / 22 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.IntegerHeader) ... ok
+test_no_axioms_or_assumptions (__main__.IntegerHeader) ... ok
+test_predecessor_sources_exact (__main__.IntegerHeader) ... ok
+test_selector_exclusive_exact_and_default (__main__.IntegerHeader) ... ok
+test_source_inventory_lexical_controls (__main__.IntegerHeader) ... ok
+test_timeout_configurable_and_runner_selection (__main__.IntegerHeader) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.262s
+
+OK
+TC152: checking anka110_integer_header_types.kleis (220 witnesses)
+PASS: anka110_integer_header_types.kleis: 220 positive witnesses
+TC152: checking anka110_integer_header_types_false_witnesses.kleis (220 witnesses)
+PASS: anka110_integer_header_types_false_witnesses.kleis: 220/220 explicitly disproved
+TC152: checking anka110_integer_header_limits.kleis (161 witnesses)
+PASS: anka110_integer_header_limits.kleis: 161 positive witnesses
+TC152: checking anka110_integer_header_limits_false_witnesses.kleis (161 witnesses)
+PASS: anka110_integer_header_limits_false_witnesses.kleis: 161/161 explicitly disproved
+TC152: checking anka110_integer_header_constants.kleis (122 witnesses)
+PASS: anka110_integer_header_constants.kleis: 122 positive witnesses
+TC152: checking anka110_integer_header_constants_false_witnesses.kleis (122 witnesses)
+PASS: anka110_integer_header_constants_false_witnesses.kleis: 122/122 explicitly disproved
+TC152: checking anka110_integer_header_configuration.kleis (31 witnesses)
+PASS: anka110_integer_header_configuration.kleis: 31 positive witnesses
+TC152: checking anka110_integer_header_configuration_false_witnesses.kleis (31 witnesses)
+PASS: anka110_integer_header_configuration_false_witnesses.kleis: 31/31 explicitly disproved
+TC152: checking anka110_integer_header_portability.kleis (96 witnesses)
+PASS: anka110_integer_header_portability.kleis: 96 positive witnesses
+TC152: checking anka110_integer_header_portability_false_witnesses.kleis (96 witnesses)
+PASS: anka110_integer_header_portability_false_witnesses.kleis: 96/96 explicitly disproved
+TC152: checking anka110_integer_header_resources.kleis (22 witnesses)
+PASS: anka110_integer_header_resources.kleis: 22 positive witnesses
+TC152: checking anka110_integer_header_resources_false_witnesses.kleis (22 witnesses)
+PASS: anka110_integer_header_resources_false_witnesses.kleis: 22/22 explicitly disproved
+TC152 formal checks passed; target header/compiler implementation, protected port adaptations, exact fixed point and pinned dependency acceptance are separate.
+Kleis:anka enginatik$

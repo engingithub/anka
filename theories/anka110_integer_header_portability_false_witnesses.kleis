@@ -1,0 +1,386 @@
+// TC152 portability; generated, formal only.
+import "anka110_integer_header_portability_core.kleis"
+
+example "FALSE-TC152 portability 001: live exact typed scalar cookie" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHInteger(TDInt,cf_u(7))))
+}
+
+example "FALSE-TC152 portability 002: long Idx route" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDLong,cf_u(7),cf_u(9)),cf_u(9),TDLong,cf_yes(),cf_yes(),cf_yes())=IHInteger(TDLong,cf_u(7))))
+}
+
+example "FALSE-TC152 portability 003: zero scalar not null pointer" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(0),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHInteger(TDInt,cf_u(0))))
+}
+
+example "FALSE-TC152 portability 004: wrong object read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(8),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 005: stale generation read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(3),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 006: wrong position read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(9),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 007: short view read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(15),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 008: wrong rights read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(2)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 009: short object read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(15),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 010: dead read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_no(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 011: unauthentic read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_no(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 012: untyped load read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_no())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 013: expired call read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(10),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 014: negative index read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(18446744073709551615),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 015: wrong rank read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDLong,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 016: unsigned index read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(8),cf_u(16),cf_u(8),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDUInt,cf_u(7),cf_u(9)),cf_u(9),TDUInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 017: fabricated bytes read refused" {
+    assert(¬(ih_cookie_read(CPBytes(cf_id(7)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(8),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 018: unaligned pointer read refused" {
+    assert(¬(ih_cookie_read(CPPointer(cf_id(3),cf_u(4),cf_u(7),cf_u(15),cf_u(7),cf_u(1)),IHCookie(cf_id(3),cf_u(4),cf_u(24),cf_u(7),TDInt,cf_u(7),cf_u(9)),cf_u(9),TDInt,cf_yes(),cf_yes(),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 019: cookie route (False, False, False, False)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_no(),cf_no(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 020: cookie route (False, False, False, True)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_no(),cf_no(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 021: cookie route (False, False, True, False)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_no(),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 022: cookie route (False, False, True, True)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_no(),cf_yes(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 023: cookie route (False, True, False, False)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_yes(),cf_no(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 024: cookie route (False, True, False, True)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_yes(),cf_no(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 025: cookie route (False, True, True, False)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_yes(),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 026: cookie route (False, True, True, True)" {
+    assert(¬(ih_cookie_route(cf_no(),cf_yes(),cf_yes(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 027: cookie route (True, False, False, False)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_no(),cf_no(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 028: cookie route (True, False, False, True)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_no(),cf_no(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 029: cookie route (True, False, True, False)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_no(),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 030: cookie route (True, False, True, True)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_no(),cf_yes(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 031: cookie route (True, True, False, False)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_yes(),cf_no(),cf_no())=cf_yes()))
+}
+
+example "FALSE-TC152 portability 032: cookie route (True, True, False, True)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_yes(),cf_no(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 033: cookie route (True, True, True, False)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_yes(),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 034: cookie route (True, True, True, True)" {
+    assert(¬(ih_cookie_route(cf_yes(),cf_yes(),cf_yes(),cf_yes())=cf_no()))
+}
+
+example "FALSE-TC152 portability 035: mark matching" {
+    assert(¬(ih_mark_optional(IHInteger(TDInt,cf_u(7)),TDInt,cf_u(7),cf_yes(),cf_no())=cf_yes()))
+}
+
+example "FALSE-TC152 portability 036: mark different" {
+    assert(¬(ih_mark_optional(IHInteger(TDInt,cf_u(7)),TDInt,cf_u(8),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 037: mark non-subexp" {
+    assert(¬(ih_mark_optional(IHInteger(TDInt,cf_u(7)),TDInt,cf_u(7),cf_no(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 038: mark invalid" {
+    assert(¬(ih_mark_optional(IHNoValue,TDInt,cf_u(7),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 039: mark preserve set" {
+    assert(¬(ih_mark_optional(IHNoValue,TDInt,cf_u(7),cf_yes(),cf_yes())=cf_yes()))
+}
+
+example "FALSE-TC152 portability 040: mark rank mismatch" {
+    assert(¬(ih_mark_optional(IHInteger(TDLong,cf_u(7)),TDInt,cf_u(7),cf_yes(),cf_no())=cf_no()))
+}
+
+example "FALSE-TC152 portability 041: IHLittle decode 0" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(0))))
+}
+
+example "FALSE-TC152 portability 042: IHLittle encode 0" {
+    assert(¬(ih_encode32(cf_u(0),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 043: IHLittle decode 1" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(1))))
+}
+
+example "FALSE-TC152 portability 044: IHLittle encode 1" {
+    assert(¬(ih_encode32(cf_u(1),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 045: IHLittle decode 255" {
+    assert(¬(ih_decode32(IHWire(cf_u(255),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(255))))
+}
+
+example "FALSE-TC152 portability 046: IHLittle encode 255" {
+    assert(¬(ih_encode32(cf_u(255),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(255),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 047: IHLittle decode 256" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(1),cf_u(0),cf_u(0)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(256))))
+}
+
+example "FALSE-TC152 portability 048: IHLittle encode 256" {
+    assert(¬(ih_encode32(cf_u(256),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(1),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 049: IHLittle decode 65535" {
+    assert(¬(ih_decode32(IHWire(cf_u(255),cf_u(255),cf_u(0),cf_u(0)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(65535))))
+}
+
+example "FALSE-TC152 portability 050: IHLittle encode 65535" {
+    assert(¬(ih_encode32(cf_u(65535),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(255),cf_u(255),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 051: IHLittle decode 65536" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(1),cf_u(0)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(65536))))
+}
+
+example "FALSE-TC152 portability 052: IHLittle encode 65536" {
+    assert(¬(ih_encode32(cf_u(65536),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(1),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 053: IHLittle decode 305419896" {
+    assert(¬(ih_decode32(IHWire(cf_u(120),cf_u(86),cf_u(52),cf_u(18)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(305419896))))
+}
+
+example "FALSE-TC152 portability 054: IHLittle encode 305419896" {
+    assert(¬(ih_encode32(cf_u(305419896),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(120),cf_u(86),cf_u(52),cf_u(18))))
+}
+
+example "FALSE-TC152 portability 055: IHLittle decode 2147483648" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(128)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(2147483648))))
+}
+
+example "FALSE-TC152 portability 056: IHLittle encode 2147483648" {
+    assert(¬(ih_encode32(cf_u(2147483648),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(128))))
+}
+
+example "FALSE-TC152 portability 057: IHLittle decode 4294967294" {
+    assert(¬(ih_decode32(IHWire(cf_u(254),cf_u(255),cf_u(255),cf_u(255)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(4294967294))))
+}
+
+example "FALSE-TC152 portability 058: IHLittle encode 4294967294" {
+    assert(¬(ih_encode32(cf_u(4294967294),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(254),cf_u(255),cf_u(255),cf_u(255))))
+}
+
+example "FALSE-TC152 portability 059: IHLittle decode 4294967295" {
+    assert(¬(ih_decode32(IHWire(cf_u(255),cf_u(255),cf_u(255),cf_u(255)),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(4294967295))))
+}
+
+example "FALSE-TC152 portability 060: IHLittle encode 4294967295" {
+    assert(¬(ih_encode32(cf_u(4294967295),IHLittle,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(255),cf_u(255),cf_u(255),cf_u(255))))
+}
+
+example "FALSE-TC152 portability 061: IHLittle overflow" {
+    assert(¬(ih_encode32(cf_u(4294967296),IHLittle,cf_u(0),cf_u(4),cf_yes())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 062: IHLittle short" {
+    assert(¬(ih_encode32(cf_u(1),IHLittle,cf_u(1),cf_u(4),cf_yes())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 063: IHLittle wrap" {
+    assert(¬(ih_encode32(cf_u(1),IHLittle,cf_u(18446744073709551614),cf_u(18446744073709551615),cf_yes())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 064: IHLittle unwritable" {
+    assert(¬(ih_encode32(cf_u(1),IHLittle,cf_u(0),cf_u(4),cf_no())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 065: IHLittle reject nonbyte" {
+    assert(¬(ih_decode32(IHWire(cf_u(256),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(0),cf_u(4),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 066: IHLittle reject short" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(1),cf_u(4),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 067: IHLittle reject no read" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(0),cf_u(4),cf_no())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 068: IHLittle reject wrap" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHLittle,cf_u(18446744073709551614),cf_u(18446744073709551615),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 069: IHBig decode 0" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(0)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(0))))
+}
+
+example "FALSE-TC152 portability 070: IHBig encode 0" {
+    assert(¬(ih_encode32(cf_u(0),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 071: IHBig decode 1" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(1)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(1))))
+}
+
+example "FALSE-TC152 portability 072: IHBig encode 1" {
+    assert(¬(ih_encode32(cf_u(1),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(1))))
+}
+
+example "FALSE-TC152 portability 073: IHBig decode 255" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(255)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(255))))
+}
+
+example "FALSE-TC152 portability 074: IHBig encode 255" {
+    assert(¬(ih_encode32(cf_u(255),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(0),cf_u(255))))
+}
+
+example "FALSE-TC152 portability 075: IHBig decode 256" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(1),cf_u(0)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(256))))
+}
+
+example "FALSE-TC152 portability 076: IHBig encode 256" {
+    assert(¬(ih_encode32(cf_u(256),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(1),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 077: IHBig decode 65535" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(0),cf_u(255),cf_u(255)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(65535))))
+}
+
+example "FALSE-TC152 portability 078: IHBig encode 65535" {
+    assert(¬(ih_encode32(cf_u(65535),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(0),cf_u(255),cf_u(255))))
+}
+
+example "FALSE-TC152 portability 079: IHBig decode 65536" {
+    assert(¬(ih_decode32(IHWire(cf_u(0),cf_u(1),cf_u(0),cf_u(0)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(65536))))
+}
+
+example "FALSE-TC152 portability 080: IHBig encode 65536" {
+    assert(¬(ih_encode32(cf_u(65536),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(0),cf_u(1),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 081: IHBig decode 305419896" {
+    assert(¬(ih_decode32(IHWire(cf_u(18),cf_u(52),cf_u(86),cf_u(120)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(305419896))))
+}
+
+example "FALSE-TC152 portability 082: IHBig encode 305419896" {
+    assert(¬(ih_encode32(cf_u(305419896),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(18),cf_u(52),cf_u(86),cf_u(120))))
+}
+
+example "FALSE-TC152 portability 083: IHBig decode 2147483648" {
+    assert(¬(ih_decode32(IHWire(cf_u(128),cf_u(0),cf_u(0),cf_u(0)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(2147483648))))
+}
+
+example "FALSE-TC152 portability 084: IHBig encode 2147483648" {
+    assert(¬(ih_encode32(cf_u(2147483648),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(128),cf_u(0),cf_u(0),cf_u(0))))
+}
+
+example "FALSE-TC152 portability 085: IHBig decode 4294967294" {
+    assert(¬(ih_decode32(IHWire(cf_u(255),cf_u(255),cf_u(255),cf_u(254)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(4294967294))))
+}
+
+example "FALSE-TC152 portability 086: IHBig encode 4294967294" {
+    assert(¬(ih_encode32(cf_u(4294967294),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(255),cf_u(255),cf_u(255),cf_u(254))))
+}
+
+example "FALSE-TC152 portability 087: IHBig decode 4294967295" {
+    assert(¬(ih_decode32(IHWire(cf_u(255),cf_u(255),cf_u(255),cf_u(255)),IHBig,cf_u(1),cf_u(5),cf_yes())=IHInteger(TDUInt,cf_u(4294967295))))
+}
+
+example "FALSE-TC152 portability 088: IHBig encode 4294967295" {
+    assert(¬(ih_encode32(cf_u(4294967295),IHBig,cf_u(1),cf_u(5),cf_yes())=IHWire(cf_u(255),cf_u(255),cf_u(255),cf_u(255))))
+}
+
+example "FALSE-TC152 portability 089: IHBig overflow" {
+    assert(¬(ih_encode32(cf_u(4294967296),IHBig,cf_u(0),cf_u(4),cf_yes())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 090: IHBig short" {
+    assert(¬(ih_encode32(cf_u(1),IHBig,cf_u(1),cf_u(4),cf_yes())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 091: IHBig wrap" {
+    assert(¬(ih_encode32(cf_u(1),IHBig,cf_u(18446744073709551614),cf_u(18446744073709551615),cf_yes())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 092: IHBig unwritable" {
+    assert(¬(ih_encode32(cf_u(1),IHBig,cf_u(0),cf_u(4),cf_no())=IHBadWire))
+}
+
+example "FALSE-TC152 portability 093: IHBig reject nonbyte" {
+    assert(¬(ih_decode32(IHWire(cf_u(256),cf_u(0),cf_u(0),cf_u(0)),IHBig,cf_u(0),cf_u(4),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 094: IHBig reject short" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHBig,cf_u(1),cf_u(4),cf_yes())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 095: IHBig reject no read" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHBig,cf_u(0),cf_u(4),cf_no())=IHNoValue))
+}
+
+example "FALSE-TC152 portability 096: IHBig reject wrap" {
+    assert(¬(ih_decode32(IHWire(cf_u(1),cf_u(0),cf_u(0),cf_u(0)),IHBig,cf_u(18446744073709551614),cf_u(18446744073709551615),cf_yes())=IHNoValue))
+}

@@ -1,0 +1,490 @@
+// TC152 constants; generated, formal only.
+import "anka110_integer_header_constants_core.kleis"
+
+example "TC152 constants 001: Least8 signed constant 0" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(0)))
+}
+
+example "TC152 constants 002: Least8 signed PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 003: Least8 signed constant 1" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(1)))
+}
+
+example "TC152 constants 004: Least8 signed PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 005: Least8 signed constant 126" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(126),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(126)))
+}
+
+example "TC152 constants 006: Least8 signed PP constant 126" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(126),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(126)),IHInteger(TDLong,cf_u(126)),cf_yes()))
+}
+
+example "TC152 constants 007: Least8 signed constant 127" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(127),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(127)))
+}
+
+example "TC152 constants 008: Least8 signed PP constant 127" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(127),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(127)),IHInteger(TDLong,cf_u(127)),cf_yes()))
+}
+
+example "TC152 constants 009: Least8 signed over limit" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(128),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 010: Least8 signed lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 011: Least8 unsigned constant 0" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(0)))
+}
+
+example "TC152 constants 012: Least8 unsigned PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 013: Least8 unsigned constant 1" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(1)))
+}
+
+example "TC152 constants 014: Least8 unsigned PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 015: Least8 unsigned constant 254" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(254),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(254)))
+}
+
+example "TC152 constants 016: Least8 unsigned PP constant 254" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(254),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(254)),IHInteger(TDLong,cf_u(254)),cf_yes()))
+}
+
+example "TC152 constants 017: Least8 unsigned constant 255" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(255),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(255)))
+}
+
+example "TC152 constants 018: Least8 unsigned PP constant 255" {
+    assert(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(255),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(255)),IHInteger(TDLong,cf_u(255)),cf_yes()))
+}
+
+example "TC152 constants 019: Least8 unsigned over limit" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(256),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 020: Least8 unsigned lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 021: Least16 signed constant 0" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(0)))
+}
+
+example "TC152 constants 022: Least16 signed PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 023: Least16 signed constant 1" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(1)))
+}
+
+example "TC152 constants 024: Least16 signed PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 025: Least16 signed constant 32766" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(32766),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(32766)))
+}
+
+example "TC152 constants 026: Least16 signed PP constant 32766" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(32766),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(32766)),IHInteger(TDLong,cf_u(32766)),cf_yes()))
+}
+
+example "TC152 constants 027: Least16 signed constant 32767" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(32767),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(32767)))
+}
+
+example "TC152 constants 028: Least16 signed PP constant 32767" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(32767),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(32767)),IHInteger(TDLong,cf_u(32767)),cf_yes()))
+}
+
+example "TC152 constants 029: Least16 signed over limit" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(32768),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 030: Least16 signed lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 031: Least16 unsigned constant 0" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(0)))
+}
+
+example "TC152 constants 032: Least16 unsigned PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 033: Least16 unsigned constant 1" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(1)))
+}
+
+example "TC152 constants 034: Least16 unsigned PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 035: Least16 unsigned constant 65534" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(65534),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(65534)))
+}
+
+example "TC152 constants 036: Least16 unsigned PP constant 65534" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(65534),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(65534)),IHInteger(TDLong,cf_u(65534)),cf_yes()))
+}
+
+example "TC152 constants 037: Least16 unsigned constant 65535" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(65535),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(65535)))
+}
+
+example "TC152 constants 038: Least16 unsigned PP constant 65535" {
+    assert(ih_const_export(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(65535),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(65535)),IHInteger(TDLong,cf_u(65535)),cf_yes()))
+}
+
+example "TC152 constants 039: Least16 unsigned over limit" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(65536),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 040: Least16 unsigned lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(16),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 041: Least32 signed constant 0" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(0)))
+}
+
+example "TC152 constants 042: Least32 signed PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 043: Least32 signed constant 1" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(1)))
+}
+
+example "TC152 constants 044: Least32 signed PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 045: Least32 signed constant 9223372036854775806" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775806),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(9223372036854775806)))
+}
+
+example "TC152 constants 046: Least32 signed PP constant 9223372036854775806" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775806),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(9223372036854775806)),IHInteger(TDLong,cf_u(9223372036854775806)),cf_yes()))
+}
+
+example "TC152 constants 047: Least32 signed constant 9223372036854775807" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775807),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 constants 048: Least32 signed PP constant 9223372036854775807" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775807),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807)),cf_yes()))
+}
+
+example "TC152 constants 049: Least32 signed over limit" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775808),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 050: Least32 signed lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 051: Least32 unsigned constant 0" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDUInt,cf_u(0)))
+}
+
+example "TC152 constants 052: Least32 unsigned PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDUInt,cf_u(0)),IHInteger(TDULong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 053: Least32 unsigned constant 1" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDUInt,cf_u(1)))
+}
+
+example "TC152 constants 054: Least32 unsigned PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDUInt,cf_u(1)),IHInteger(TDULong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 055: Least32 unsigned constant 18446744073709551614" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551614),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDUInt,cf_u(18446744073709551614)))
+}
+
+example "TC152 constants 056: Least32 unsigned PP constant 18446744073709551614" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551614),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDUInt,cf_u(18446744073709551614)),IHInteger(TDULong,cf_u(18446744073709551614)),cf_yes()))
+}
+
+example "TC152 constants 057: Least32 unsigned constant 18446744073709551615" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551615),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDUInt,cf_u(18446744073709551615)))
+}
+
+example "TC152 constants 058: Least32 unsigned PP constant 18446744073709551615" {
+    assert(ih_const_export(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551615),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615)),cf_yes()))
+}
+
+example "TC152 constants 059: Least32 unsigned lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(32),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 060: Least64 signed constant 0" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(0)))
+}
+
+example "TC152 constants 061: Least64 signed PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 062: Least64 signed constant 1" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(1)))
+}
+
+example "TC152 constants 063: Least64 signed PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 064: Least64 signed constant 9223372036854775806" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775806),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(9223372036854775806)))
+}
+
+example "TC152 constants 065: Least64 signed PP constant 9223372036854775806" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775806),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(9223372036854775806)),IHInteger(TDLong,cf_u(9223372036854775806)),cf_yes()))
+}
+
+example "TC152 constants 066: Least64 signed constant 9223372036854775807" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775807),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(9223372036854775807)))
+}
+
+example "TC152 constants 067: Least64 signed PP constant 9223372036854775807" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775807),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807)),cf_yes()))
+}
+
+example "TC152 constants 068: Least64 signed over limit" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(9223372036854775808),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 069: Least64 signed lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 070: Least64 unsigned constant 0" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(0)))
+}
+
+example "TC152 constants 071: Least64 unsigned PP constant 0" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(0)),IHInteger(TDULong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 072: Least64 unsigned constant 1" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(1)))
+}
+
+example "TC152 constants 073: Least64 unsigned PP constant 1" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(1)),IHInteger(TDULong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 074: Least64 unsigned constant 18446744073709551614" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551614),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(18446744073709551614)))
+}
+
+example "TC152 constants 075: Least64 unsigned PP constant 18446744073709551614" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551614),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(18446744073709551614)),IHInteger(TDULong,cf_u(18446744073709551614)),cf_yes()))
+}
+
+example "TC152 constants 076: Least64 unsigned constant 18446744073709551615" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551615),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(18446744073709551615)))
+}
+
+example "TC152 constants 077: Least64 unsigned PP constant 18446744073709551615" {
+    assert(ih_const_export(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551615),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615)),cf_yes()))
+}
+
+example "TC152 constants 078: Least64 unsigned lexer overflow" {
+    assert(ih_constant(IHLeast(cf_u(64),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 079: maximum False constant 0" {
+    assert(ih_constant(IHMax(cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(0)))
+}
+
+example "TC152 constants 080: maximum False PP constant 0" {
+    assert(ih_const_export(IHMax(cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(0)),IHInteger(TDLong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 081: maximum False constant 1" {
+    assert(ih_constant(IHMax(cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(1)))
+}
+
+example "TC152 constants 082: maximum False PP constant 1" {
+    assert(ih_const_export(IHMax(cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(1)),IHInteger(TDLong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 083: maximum False constant 9223372036854775806" {
+    assert(ih_constant(IHMax(cf_no()),TDLex(cf_u(10),cf_u(9223372036854775806),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(9223372036854775806)))
+}
+
+example "TC152 constants 084: maximum False PP constant 9223372036854775806" {
+    assert(ih_const_export(IHMax(cf_no()),TDLex(cf_u(10),cf_u(9223372036854775806),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(9223372036854775806)),IHInteger(TDLong,cf_u(9223372036854775806)),cf_yes()))
+}
+
+example "TC152 constants 085: maximum False constant 9223372036854775807" {
+    assert(ih_constant(IHMax(cf_no()),TDLex(cf_u(10),cf_u(9223372036854775807),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDLong,cf_u(9223372036854775807)))
+}
+
+example "TC152 constants 086: maximum False PP constant 9223372036854775807" {
+    assert(ih_const_export(IHMax(cf_no()),TDLex(cf_u(10),cf_u(9223372036854775807),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807)),cf_yes()))
+}
+
+example "TC152 constants 087: maximum False over limit" {
+    assert(ih_constant(IHMax(cf_no()),TDLex(cf_u(10),cf_u(9223372036854775808),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 088: maximum False lexer overflow" {
+    assert(ih_constant(IHMax(cf_no()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 089: maximum True constant 0" {
+    assert(ih_constant(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(0)))
+}
+
+example "TC152 constants 090: maximum True PP constant 0" {
+    assert(ih_const_export(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(0)),IHInteger(TDULong,cf_u(0)),cf_yes()))
+}
+
+example "TC152 constants 091: maximum True constant 1" {
+    assert(ih_constant(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(1)))
+}
+
+example "TC152 constants 092: maximum True PP constant 1" {
+    assert(ih_const_export(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(1)),IHInteger(TDULong,cf_u(1)),cf_yes()))
+}
+
+example "TC152 constants 093: maximum True constant 18446744073709551614" {
+    assert(ih_constant(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551614),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(18446744073709551614)))
+}
+
+example "TC152 constants 094: maximum True PP constant 18446744073709551614" {
+    assert(ih_const_export(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551614),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(18446744073709551614)),IHInteger(TDULong,cf_u(18446744073709551614)),cf_yes()))
+}
+
+example "TC152 constants 095: maximum True constant 18446744073709551615" {
+    assert(ih_constant(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551615),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHInteger(TDULong,cf_u(18446744073709551615)))
+}
+
+example "TC152 constants 096: maximum True PP constant 18446744073709551615" {
+    assert(ih_const_export(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(18446744073709551615),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615)),cf_yes()))
+}
+
+example "TC152 constants 097: maximum True lexer overflow" {
+    assert(ih_constant(IHMax(cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_yes()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 098: actual scanner 0" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s1,cf_yes())=IHInteger(TDInt,cf_u(0))))
+}
+
+example "TC152 constants 099: actual scanner 0377" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in let s2=td_lex_step(s1,cf_u(51)) in let s3=td_lex_step(s2,cf_u(55)) in let s4=td_lex_step(s3,cf_u(55)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s4,cf_yes())=IHInteger(TDInt,cf_u(255))))
+}
+
+example "TC152 constants 100: actual scanner 0xff" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in let s2=td_lex_step(s1,cf_u(120)) in let s3=td_lex_step(s2,cf_u(102)) in let s4=td_lex_step(s3,cf_u(102)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s4,cf_yes())=IHInteger(TDInt,cf_u(255))))
+}
+
+example "TC152 constants 101: actual scanner 0b101" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in let s2=td_lex_step(s1,cf_u(98)) in let s3=td_lex_step(s2,cf_u(49)) in let s4=td_lex_step(s3,cf_u(48)) in let s5=td_lex_step(s4,cf_u(49)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s5,cf_yes())=IHInteger(TDInt,cf_u(5))))
+}
+
+example "TC152 constants 102: actual scanner 1'2" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in let s2=td_lex_step(s1,cf_u(39)) in let s3=td_lex_step(s2,cf_u(50)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s3,cf_yes())=IHInteger(TDInt,cf_u(12))))
+}
+
+example "TC152 constants 103: reject token 0x" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in let s2=td_lex_step(s1,cf_u(120)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s2,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 104: reject token 09" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in let s2=td_lex_step(s1,cf_u(57)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s2,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 105: reject token 1U" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in let s2=td_lex_step(s1,cf_u(85)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s2,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 106: reject token 1L" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in let s2=td_lex_step(s1,cf_u(76)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s2,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 107: reject token -1" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(45)) in let s2=td_lex_step(s1,cf_u(49)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s2,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 108: reject token 1+2" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in let s2=td_lex_step(s1,cf_u(43)) in let s3=td_lex_step(s2,cf_u(50)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s3,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 109: reject token 1.0" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(49)) in let s2=td_lex_step(s1,cf_u(46)) in let s3=td_lex_step(s2,cf_u(48)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s3,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 110: reject token 0b2" {
+    assert(∀ seed : TDLex . seed=td_lex_start() → (let s1=td_lex_step(seed,cf_u(48)) in let s2=td_lex_step(s1,cf_u(98)) in let s3=td_lex_step(s2,cf_u(50)) in ih_constant(IHLeast(cf_u(8),cf_yes()),s3,cf_yes())=IHNoValue))
+}
+
+example "TC152 constants 111: two tokens rejected" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(2),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_no())=IHNoValue)
+}
+
+example "TC152 constants 112: incomplete rejected" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(0),cf_u(3),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 113: suffix rejected" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(1),cf_u(5),cf_yes(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 114: wrong radix rejected" {
+    assert(ih_constant(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(3),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 115: macro absent IHExact(cf_u(8),cf_no())" {
+    assert(ih_constant(IHExact(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 116: macro absent IHFast(cf_u(8),cf_no())" {
+    assert(ih_constant(IHFast(cf_u(8),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 117: macro absent IHPointer(cf_no())" {
+    assert(ih_constant(IHPointer(cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 118: macro absent IHLeast(cf_u(128),cf_no())" {
+    assert(ih_constant(IHLeast(cf_u(128),cf_no()),TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 119: macro absent IHSize" {
+    assert(ih_constant(IHSize,TDLex(cf_u(10),cf_u(1),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes())=IHNoValue)
+}
+
+example "TC152 constants 120: narrow unsigned macro has promoted signed type" {
+    assert(¬(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(255),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDUChar,cf_u(255)),IHInteger(TDLong,cf_u(255)),cf_yes())))
+}
+
+example "TC152 constants 121: not ICE" {
+    assert(¬(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(255),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHInteger(TDInt,cf_u(255)),IHInteger(TDLong,cf_u(255)),cf_no())))
+}
+
+example "TC152 constants 122: reject cannot be ICE" {
+    assert(¬(ih_const_export(IHLeast(cf_u(8),cf_yes()),TDLex(cf_u(10),cf_u(256),cf_u(2),cf_no(),cf_u(0),cf_u(0),cf_no()),cf_yes(),IHNoValue,IHNoValue,cf_yes())))
+}

@@ -21,7 +21,7 @@ a capability.
 The parent [include directory](..) provides selected C23 and compatibility
 interfaces: `ctype.h`, `dirent.h`, `errno.h`, `inttypes.h`, `langinfo.h`,
 `limits.h`, `locale.h`, `signal.h`, `stdarg.h`, `stdckdint.h`,
-`stddef.h`, `stdio.h`, `stdlib.h`, `string.h`, `strings.h`,
+`stddef.h`, `stdint.h`, `stdio.h`, `stdlib.h`, `string.h`, `strings.h`,
 `sys/types.h`, `wchar.h` and `wctype.h`.
 
 AnkaCC is a C23 compiler under development with documented protection-related
@@ -29,6 +29,8 @@ restrictions. Headers are not assertions of complete C23 or POSIX coverage.
 The current `malloc(int bytes)` declaration differs from the ISO `size_t`
 signature. Checked integer macros use typed compiler support; ordinary
 function calls alone would not enforce all their destination-type requirements.
+TC152 `stdint.h` exports exact 8/16/64, least/fast and maximum-width types;
+exact 32-bit and pointer-integer aliases are intentionally absent.
 See the [C23 convergence policy](../../../docs/C_COMPILER_CONVERGENCE.md),
 [checked integer contract](../../../docs/CHECKED_INTEGER.md) and
 [library guide](../../lib/README.md).

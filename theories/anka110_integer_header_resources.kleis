@@ -1,0 +1,90 @@
+// TC152 resources; generated, formal only.
+import "anka110_integer_header_resources_core.kleis"
+
+example "TC152 resources 001: exact limit" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_u(90),cf_u(180),cf_u(17))=ACUsage(cf_u(100),cf_u(200),cf_u(20),cf_no()))
+}
+
+example "TC152 resources 002: work refusal" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_u(91),cf_u(180),cf_u(17))=ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes()))
+}
+
+example "TC152 resources 003: scratch refusal charged work" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_u(90),cf_u(181),cf_u(17))=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes()))
+}
+
+example "TC152 resources 004: entry refusal charged work" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_u(90),cf_u(180),cf_u(18))=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes()))
+}
+
+example "TC152 resources 005: sticky failure" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_u(1),cf_u(1),cf_u(1))=ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes()))
+}
+
+example "TC152 resources 006: larger configurable limits" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(101),cf_u(201),cf_u(21)),cf_u(91),cf_u(181),cf_u(18))=ACUsage(cf_u(101),cf_u(201),cf_u(21),cf_no()))
+}
+
+example "TC152 resources 007: smaller configurable limits" {
+    assert(ih_reserve(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(10),cf_u(20),cf_u(3)),cf_u(1),cf_u(1),cf_u(1))=ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes()))
+}
+
+example "TC152 resources 008: work cannot wrap" {
+    assert(ih_reserve(ACUsage(cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_no()),ACBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),cf_u(1),cf_u(0),cf_u(0))=ACUsage(cf_u(18446744073709551615),cf_u(0),cf_u(0),cf_yes()))
+}
+
+example "TC152 resources 009: scratch cannot wrap" {
+    assert(ih_reserve(ACUsage(cf_u(0),cf_u(18446744073709551615),cf_u(0),cf_no()),ACBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),cf_u(1),cf_u(1),cf_u(0))=ACUsage(cf_u(1),cf_u(18446744073709551615),cf_u(0),cf_yes()))
+}
+
+example "TC152 resources 010: entries cannot wrap" {
+    assert(ih_reserve(ACUsage(cf_u(0),cf_u(0),cf_u(18446744073709551615),cf_no()),ACBudget(cf_u(18446744073709551615),cf_u(18446744073709551615),cf_u(18446744073709551615)),cf_u(1),cf_u(0),cf_u(1))=ACUsage(cf_u(1),cf_u(0),cf_u(18446744073709551615),cf_yes()))
+}
+
+example "TC152 resources 011: finish releases transient" {
+    assert(ac_finish(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACUsage(cf_u(100),cf_u(200),cf_u(20),cf_no()),cf_yes())=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_no()))
+}
+
+example "TC152 resources 012: failure releases transient only" {
+    assert(ac_finish(ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACUsage(cf_u(100),cf_u(200),cf_u(20),cf_no()),cf_no())=ACUsage(cf_u(100),cf_u(20),cf_u(3),cf_yes()))
+}
+
+example "TC152 resources 013: checked publication" {
+    assert(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_yes()))
+}
+
+example "TC152 resources 014: failed reservation" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_yes()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_yes())))
+}
+
+example "TC152 resources 015: header missing aliases" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_yes())))
+}
+
+example "TC152 resources 016: unvalidated" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_no())))
+}
+
+example "TC152 resources 017: work mismatch" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(101),cf_u(200),cf_u(20)),cf_yes())))
+}
+
+example "TC152 resources 018: scratch mismatch" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(201),cf_u(20)),cf_yes())))
+}
+
+example "TC152 resources 019: entry mismatch" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(21)),cf_yes())))
+}
+
+example "TC152 resources 020: unaccounted work" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(101),cf_u(20),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_yes())))
+}
+
+example "TC152 resources 021: unaccounted scratch" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(201),cf_u(3),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_yes())))
+}
+
+example "TC152 resources 022: unaccounted entries" {
+    assert(¬(ih_publish(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),ACUsage(cf_u(10),cf_u(20),cf_u(21),cf_no()),ACBudget(cf_u(100),cf_u(200),cf_u(20)),ACBudget(cf_u(100),cf_u(200),cf_u(20)),cf_yes())))
+}

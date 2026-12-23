@@ -6,13 +6,15 @@ Source identity is the nano 9.3 archive and file hashes in
 is asserted. Anka port revision is **0**, with no source patches.
 Regex files retain GNU C Library copyright and LGPL 2.1-or-later notices; bundled support has its own notices. Preserve these and nano’s license material.
 
-The recipe distinguishes required and conditional allocation, Unicode, locale and locking support. `lib/regex.c` includes `regex_internal.c`, `regcomp.c` and `regexec.c` as a single translation unit; do not link these as independent duplicates. The TC146 checked-integer work advances the
-first real regex preprocessing blocker to
-`lib/regex_internal.h:31`, which includes `stdcountof.h`.
+The recipe distinguishes required and conditional allocation, Unicode, locale and locking support. `lib/regex.c` includes `regex_internal.c`, `regcomp.c` and `regexec.c` as a single translation unit; do not link these as independent duplicates. TC146, TC151 and TC152 supply checked integers, array counting and truthful
+integer-header support. The [TC152 native audit](../../docs/INTEGER_HEADER_DEPENDENCY_AUDIT.md)
+advances the first selected regex preprocessing blocker to
+`lib/gettext.h:26`, which includes `libintl.h`. The integer-header compiler
+and runtime [acceptance](../../docs/INTEGER_HEADER_ACCEPTANCE.md) is complete.
 Other candidates reach further headers and compiler gaps.
 None of the 47 audited source units has been accepted through both native
 adapters; a complete guest regex build is still open.
 
 Consult the [regex dependency plan](../../docs/REGEX_DEPENDENCIES.md) and
-[TC146 pinned audit](../../docs/CHECKED_INTEGER_DEPENDENCY_AUDIT.md).
+[TC152 pinned audit](../../docs/INTEGER_HEADER_DEPENDENCY_AUDIT.md). The [post-TC151 audit](../../docs/POST_TC151_DEPENDENCY_AUDIT.md) remains a historical snapshot.
 Historical details: [previous README](../../docs/history/readme-2026-12-22/third_party__gnu-regex.md).

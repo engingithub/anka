@@ -1,0 +1,11 @@
+// TC152: reuse selected TC151 reservation and accounting, not fixed ceilings.
+import "anka110_array_count_resources_core.kleis"
+import "anka110_integer_header_configuration_core.kleis"
+define ih_reserve(u : ACUsage,b : ACBudget,work : BitVec64,scratch : BitVec64,entries : BitVec64) : ACUsage =
+ ac_reserve(u,b,work,scratch,entries)
+define ih_budget_fit(u : ACUsage,b : ACBudget) : Bool = match b {
+ ACBudget(w,s,e) => bvule(ac_work(u),w) ∧ bvule(ac_scratch(u),s) ∧ bvule(ac_entries(u),e)
+}
+define ih_publish(h : IHHeader,target : BitVec(256),provider : BitVec(256),u : ACUsage,
+ producer : ACBudget,consumer : ACBudget,validated : Bool) : Bool =
+ ih_header_ready(h,target,provider) ∧ ¬ac_failed(u) ∧ producer=consumer ∧ ih_budget_fit(u,producer) ∧ validated

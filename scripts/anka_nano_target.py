@@ -18,7 +18,7 @@ def load_profile(path):
         raise ValueError('disabled feature selection changed; review required')
     if p['predefines'] != {'HAVE_CONFIG_H': '1', 'ANKA_NANO_CONFIGURATION_AUDIT': '1'}:
         raise ValueError('explicit configuration audit predefines required')
-    allowed = {'HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
+    allowed = {'HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
                'HAVE_STDLIB_H': 'userspace/include/stdlib.h',
                'HAVE_STRING_H': 'userspace/include/string.h',
                'HAVE_STRINGS_H': 'userspace/include/strings.h',
@@ -40,6 +40,8 @@ def load_profile(path):
     for name in p['absent_header_macros']:
         if not re.fullmatch(r'HAVE_[A-Z0-9_]+', name):
             raise ValueError('invalid absent-header macro')
+    from anka_integer_header import verify
+    verify(ROOT)
     return p
 
 

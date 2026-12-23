@@ -68,7 +68,8 @@
     "HAVE_WCTYPE_H": "userspace/include/wctype.h",
     "HAVE_STDIO_H": "userspace/include/stdio.h",
     "HAVE_STDARG_H": "userspace/include/stdarg.h",
-    "HAVE_SYS_STAT_H": "userspace/include/sys/stat.h"
+    "HAVE_SYS_STAT_H": "userspace/include/sys/stat.h",
+    "HAVE_STDINT_H": "userspace/include/stdint.h"
   },
   "absent_header_macros": [
     "HAVE_SYS_PARAM_H",
@@ -77,8 +78,7 @@
     "HAVE_TERM_H",
     "HAVE_TERMIOS_H",
     "HAVE_NCURSES_H",
-    "HAVE_CURSES_H",
-    "HAVE_STDINT_H"
+    "HAVE_CURSES_H"
   ],
   "data_model": {
     "verified_current": {

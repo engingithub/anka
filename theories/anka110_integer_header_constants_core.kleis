@@ -1,0 +1,24 @@
+// TC152: INTn_C/UINTn_C correspond to least-width, not exact-width names.
+import "anka110_integer_header_limits_core.kleis"
+import "anka110_types_literals_core.kleis"
+// The checked lexical state comes from one whole preprocessing token.
+// Larger-than-word literals fail in the existing scanner before expansion.
+define ih_constant_for(t : IHType,s : TDLex,one_token : Bool) : IHValue =
+ match t {
+ IHUnavailable => IHNoValue |
+ IHKind(k) => match s {
+ TDLex(r,v,p,u,l,lc,bad) =>
+ if one_token ∧ td_lex_complete(s) ∧ ¬u ∧ l=cf_u(0) ∧
+ (p=cf_u(1) ∨ p=cf_u(2)) ∧
+ (r=cf_u(2) ∨ r=cf_u(8) ∨ r=cf_u(10) ∨ r=cf_u(16)) ∧ bvule(v,th_limit_max(k))
+ then IHInteger(td_promote(k),v) else IHNoValue
+ }
+ }
+define ih_constant(n : IHName,s : TDLex,one_token : Bool) : IHValue =
+ match n {
+ IHLeast(w,u) => ih_constant_for(ih_least(w,u),s,one_token) |
+ IHMax(u) => ih_constant_for(ih_pair(TDLong,u),s,one_token) |
+ other => IHNoValue
+ }
+define ih_const_export(n : IHName,s : TDLex,one_token : Bool,c : IHValue,pp : IHValue,ice : Bool) : Bool =
+ c=ih_constant(n,s,one_token) ∧ pp=ih_pp_value(c) ∧ ice=(c≠IHNoValue)

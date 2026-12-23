@@ -80,16 +80,22 @@ directory and immutable artifact contracts. Its
 exact compiler fixed point (770,520-byte AOM / 500,208-byte image), both
 protected guest paths exit 42, and 2,589 ordinary Rust tests passed
 (0 failed, 51 ignored). Production clock provisioning remains separate.
-The [post-FM150 pinned dependency audit](docs/FILE_METADATA_DEPENDENCY_AUDIT.md)
-now reaches curses.h in all 16 nano translation units; GNU regex still reaches
-stdcountof.h. [TC151 checked array counting](docs/ARRAY_COUNT_ACCEPTANCE.md) is accepted through both compiler paths, with corrected-Kleis revalidation, exact guest fixed point and full ordinary Rust regression. Rerun the pinned dependency audit to identify the next actual blocker. Generated
-gettext/libiconv configuration,
-complete dependency builds, curses/terminal integration and interactive nano
+[TC151 checked array counting](docs/ARRAY_COUNT_ACCEPTANCE.md) is accepted
+through both compiler paths, with corrected-Kleis revalidation, exact guest
+fixed point and full ordinary Rust regression. The
+[TC152 integer header](docs/INTEGER_HEADER_ACCEPTANCE.md) is accepted:
+652 positive and 652 explicitly disproved hostile Kleis witnesses, 127 native
+tests plus preflight, exact compiler fixed point, both protected guest paths,
+and 2,591 ordinary Rust tests passed (0 failed, 53 ignored). The
+[TC152 pinned dependency audit](docs/INTEGER_HEADER_DEPENDENCY_AUDIT.md)
+reaches `libintl.h` in GNU regex, exact `int32_t` assumptions in gettext
+printf-support candidates, and `curses.h` in all 16 nano translation units.
+Generated gettext/libiconv configuration, complete dependency builds, curses/terminal integration and interactive nano
 acceptance remain on the docket.
 
 - [Nano milestone roadmap](docs/NANO_MILESTONE_ROADMAP.md)
 - [Measured nano gaps](docs/NANO_GAPS.md)
-- [Pinned dependency audit](docs/FILE_METADATA_DEPENDENCY_AUDIT.md)
+- [Pinned dependency audit](docs/INTEGER_HEADER_DEPENDENCY_AUDIT.md)
 - [Native events](docs/NATIVE_EVENTS_RUNTIME.md),
   [signal adapter](docs/SIGNAL_ADAPTER_RUNTIME.md) and
   [session authority](docs/SESSION_AUTHORITY_RUNTIME.md)

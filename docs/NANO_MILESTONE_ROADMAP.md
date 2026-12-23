@@ -2,11 +2,15 @@
 
 Nano remains the immediate milestone. The [future development methodology](DEVELOPMENT_METHODOLOGY.md) plans standalone MCPUR and a gradual QEMU guest-development transition after nano; it adds no dependency to this docket.
 
-**TC151 accepted (2026-12-23):** [developer laptop evidence](ARRAY_COUNT_ACCEPTANCE.md) confirms the exact complete-byte compiler fixed point (777,896-byte AOM / 506,448-byte linked image), twelve protected launches through both compiler paths returning 42, zero ABI-2 transient retention and the full ordinary Rust regression (**2,590 passed, zero failed, 52 ignored; 3,167.82s**). After Kleis PR #95 corrected integer precision, seven Anka gates revalidated: 2,067 positive / 2,067 explicitly disproved hostile assertions, 98 theory files with unchanged witness counts and 228 supporting test executions. [Implementation](ARRAY_COUNT_RUNTIME.md) retains configurable resource policies and eleven pinned predecessors. Next: rerun the pinned GNU dependency audit; upstream library builds and nano remain open.
+**TC152 accepted (2026-12-23):** [developer laptop acceptance](INTEGER_HEADER_ACCEPTANCE.md) confirms 652 positive / 652 explicitly disproved hostile Kleis witnesses, ten Python checks, 127 native tests plus preflight, the exact complete-byte compiler fixed point (777,896-byte AOM / 506,448-byte linked image), both protected compiler paths and eight fresh launches returning 42 with zero ABI-2 transient retention. Full ordinary Rust regression: **2,591 passed, zero failed, 53 ignored; 3,160.26s**. [Runtime implementation](INTEGER_HEADER_RUNTIME.md) supplies truthful target `stdint.h`, shared `inttypes.h` aliases, checked PP136 constant tokens and generated target facts. The [pinned dependency audit](INTEGER_HEADER_DEPENDENCY_AUDIT.md) advances regex to `libintl.h` and three gettext printf-support units to the unsupported exact `int32_t`. No invented integer ranks, pointer round trips, budget increases or remote Rust build/test.
+
+**Post-TC151 pinned dependency audit (2026-12-23):** [native diagnostic sweep](POST_TC151_DEPENDENCY_AUDIT.md) at verified merged main `10fc2d4` advances the selected GNU regex source from `stdcountof.h` to `stdint.h` (`lib/regex_internal.h:32`). All 16 nano units still stop at `curses.h`. All 25 jointly accepted units have matching artifact hashes across both compiler paths; zero resource refusals. This was the basis for TC152 truthful C23 integer header exports (reuse TC137/TH141; no invented exact-width types or pointer integer round trip). Generated configuration and complete upstream dependency builds remain open. No remote Rust build/test or guest execution.
+
+**TC151 accepted (2026-12-23):** [developer laptop evidence](ARRAY_COUNT_ACCEPTANCE.md) confirms the exact complete-byte compiler fixed point (777,896-byte AOM / 506,448-byte linked image), twelve protected launches through both compiler paths returning 42, zero ABI-2 transient retention and the full ordinary Rust regression (**2,590 passed, zero failed, 52 ignored; 3,167.82s**). After Kleis PR #95 corrected integer precision, seven Anka gates revalidated: 2,067 positive / 2,067 explicitly disproved hostile assertions, 98 theory files with unchanged witness counts and 228 supporting test executions. [Implementation](ARRAY_COUNT_RUNTIME.md) retains configurable resource policies and eleven pinned predecessors. The subsequent pinned audit is recorded above; upstream library builds and nano remain open.
 
 **TC151 formal checkpoint (2026-12-22):** [checked fixed-array count](ARRAY_COUNT.md) refines TC139 array descriptors and TC137 size_t. GNU stdcountof.h is a portability interface, not a C23 header; the selected contract suppresses outer decay and operand effects, rejects pointer/incomplete/variable-bound queries, and retains existing configurable limits. Target header, both compiler paths, exact fixed point and fresh pinned audit remain separate.
 
-**FM150 accepted (2026-12-22):** [developer laptop acceptance](FILE_METADATA_ACCEPTANCE.md) confirms 315 positive / 315 hostile formal witnesses, seven runner checks, six focused runtime checks, the exact complete-byte compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both protected guest paths exit 42, 666.36 s), and the full ordinary Rust regression (**2,589 passed, zero failed, 51 ignored; 2,921.19 s**). [Runtime](FILE_METADATA_RUNTIME.md) supplies native scoped metadata, pinned version, guarded save and selected user-space sys/stat.h without changing existing file/AOM admission contracts. Production trusted timestamp provisioning and the nano port remain separate. [Current pinned audit](FILE_METADATA_DEPENDENCY_AUDIT.md): all 16 nano units now stop at curses.h (definitions.h:71); next isolated compiler/library task is stdcountof.h in GNU regex (regex_internal.h:31).
+**FM150 accepted (2026-12-22):** [developer laptop acceptance](FILE_METADATA_ACCEPTANCE.md) confirms 315 positive / 315 hostile formal witnesses, seven runner checks, six focused runtime checks, the exact complete-byte compiler fixed point (770,520-byte AOM / 500,208-byte linked image; both protected guest paths exit 42, 666.36 s), and the full ordinary Rust regression (**2,589 passed, zero failed, 51 ignored; 2,921.19 s**). [Runtime](FILE_METADATA_RUNTIME.md) supplies native scoped metadata, pinned version, guarded save and selected user-space sys/stat.h without changing existing file/AOM admission contracts. Production trusted timestamp provisioning and the nano port remain separate. [FM150-era pinned audit](FILE_METADATA_DEPENDENCY_AUDIT.md): all 16 nano units now stop at curses.h (definitions.h:71); next isolated compiler/library task is stdcountof.h in GNU regex (regex_internal.h:31).
 
 **Post-session pinned dependency audit (2026-12-22):** [fresh measurement](POST_SESSION_DEPENDENCY_AUDIT.md) advances all 16 nano units from signal.h to sys/stat.h at src/definitions.h:66. Regex still stops at stdcountof.h; gettext portability and libiconv USE_MBSTATE_T configuration remain unresolved. No resource refusals. This is the measured baseline for FM150; checked array count remains an independent regex task.
 
@@ -93,8 +97,10 @@ become complete guest-built libraries/programs.
 TC145 stdio/formatting and TC146 checked integer are accepted. The
 integrated NE147/SA148/SM149 runtime/terminal and FM150 native metadata
 acceptance have passed, including their separate protected guest witnesses
-and the full ordinary regression. Advance checked array-count support
-(`stdcountof.h`) next, followed by a fresh pinned audit. Generated configuration,
+and the full ordinary regression. TC151 checked array counting and TC152
+truthful integer header acceptance also passed.
+The [fresh TC152 pinned audit](INTEGER_HEADER_DEPENDENCY_AUDIT.md) identifies
+`libintl.h` as the next isolated regex blocker. Generated configuration,
 remaining source-derived C/pointer/aggregate-call blockers, truthful production
 clock evidence and actual curses/nano integration remain open. Preserve
 UTF-8/NLS intent and distinct truncation, append and replacement-rename
@@ -290,8 +296,8 @@ The configured baseline, PP136 and the delivered TC137 scope have acceptance
 evidence. TC138 control flow, TC139 arrays/adapters and now
 [TC140 globals/static storage](STATIC_STORAGE_ACCEPTANCE.md) have dedicated guest
 acceptance. Continue the pinned target dependency/header inventory and measured
-remaining C/runtime gaps. The [post-FM150 dependency checkpoint](FILE_METADATA_DEPENDENCY_AUDIT.md)
-reaches `stdcountof.h` in regex and `curses.h` in all sixteen nano units. Generated
+remaining C/runtime gaps. The [TC152 dependency checkpoint](INTEGER_HEADER_DEPENDENCY_AUDIT.md)
+reaches `libintl.h` in regex and `curses.h` in all sixteen nano units. Generated
 package configuration and complete dependency links remain open; metadata
 acceptance is not a claim that those upstream translation units or nano now build.
 

@@ -1,0 +1,539 @@
+TC152 preflight: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/preflight-anka110-integer-header.py
+{
+  "ankacc2_stage3.c": {
+    "source_bytes": 125638,
+    "sha256": "ac7a3898c6915f68913050c199aea720b7b1dc4fb3af3835959a65e4d4446e34",
+    "bootstrap_code_bytes": 343688,
+    "bootstrap_functions": 236,
+    "instructions": {
+      "count": 85922,
+      "nops": 0,
+      "off22_min_words": -84419,
+      "off22_max_words": 61074,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 136498,
+    "bootstrap_output_headroom": 1753464,
+    "bootstrap_function_headroom": 20
+  },
+  "ankacc2_abi2.c": {
+    "source_bytes": 193104,
+    "sha256": "419c4539335fccc140dd161a7b7e710901501361f0349c4e8f33e646cc435da1"
+  },
+  "ankapp.c": {
+    "source_bytes": 60897,
+    "sha256": "9c7a367836c9908863bec6968e23218e4aaf512022ca6b04cd0aaba1e8a740bf",
+    "bootstrap_code_bytes": 111272,
+    "bootstrap_functions": 83,
+    "instructions": {
+      "count": 27818,
+      "nops": 0,
+      "off22_min_words": -27629,
+      "off22_max_words": 21372,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 201239,
+    "bootstrap_output_headroom": 1985880,
+    "bootstrap_function_headroom": 173
+  },
+  "ankald.c": {
+    "source_bytes": 35199,
+    "sha256": "a8a66199b986361dc92415a4e9a263412850b98394057e2fcd45a2829bbcc414",
+    "bootstrap_code_bytes": 95904,
+    "bootstrap_functions": 82,
+    "instructions": {
+      "count": 23976,
+      "nops": 0,
+      "off22_min_words": -22771,
+      "off22_max_words": 18316,
+      "maximum_pframe_ordinal": 0
+    },
+    "bootstrap_source_headroom": 226937,
+    "bootstrap_output_headroom": 2001248,
+    "bootstrap_function_headroom": 174
+  },
+  "stage3_linked_native": {
+    "aom_bytes": 777896,
+    "code_bytes": 506448,
+    "image_bytes": 506448,
+    "entry": 292904,
+    "image_sha256": "dbacecf15407c541e2319d96ee2c6fc2ba7599b7d9bfc94b9ac8ae59c8f3cbda"
+  },
+  "abi2_protected": {
+    "aom_bytes": 3907376,
+    "code_bytes": 801228,
+    "image_bytes": 3622936,
+    "entry": 0,
+    "functions": 244,
+    "maximum_function_locals": 1904,
+    "lit_start": 801232,
+    "alignment_gap": 4,
+    "instructions": {
+      "count": 200307,
+      "nops": 0,
+      "off22_min_words": -194439,
+      "off22_max_words": 162774,
+      "maximum_pframe_ordinal": 243
+    },
+    "aom_sha256": "d7ea074f443e32ecee506f974b217df6e3f8f5569ac38e5ac4254ad99bbd4e8f",
+    "image_sha256": "4e88076335591bc846bfb96704c94ecd6c742f3ce56346801ec5f03cafc27304",
+    "source_headroom": 69032,
+    "output_headroom": 4481232,
+    "scratch_bytes": 2805560,
+    "peak_output_and_scratch_bytes": 6712936,
+    "simultaneous_output_headroom": 1675672,
+    "bootstrap_table_bytes_required": 307200,
+    "bootstrap_table_headroom": 741376,
+    "function_headroom": 12,
+    "single_frame_live_local_headroom": 14480,
+    "compiler_admission_end": 5787648,
+    "service_input_pool_start": 5787648,
+    "service_tools_backing_estimate": 757760,
+    "service_provenance_end": 16777216,
+    "service_provenance_headroom": 10231808,
+    "service_ram_bytes": 67108864,
+    "service_slots": 2,
+    "per_slot_stack_bytes": 1048576,
+    "producer_static_bytes": 0,
+    "compiler_transport": {
+      "placed_bytes": 9433088,
+      "placement_headroom": 49287168,
+      "kernel_physical_end": 59838464,
+      "ram_headroom": 7270400,
+      "source_backing_bytes": 196608,
+      "source_base": 8462336,
+      "tables_base": 8658944,
+      "compiler_base": 8966144,
+      "launcher_base": 9474048,
+      "child_stack_base": 9482240,
+      "virtual_end": 10534912,
+      "virtual_headroom": 56573952,
+      "call_displacement_words": -53750
+    },
+    "compiler_at_selected_artifact_ceilings": {
+      "placed_bytes": 11829248,
+      "placement_headroom": 46891008,
+      "kernel_physical_end": 59838464,
+      "ram_headroom": 7270400,
+      "source_backing_bytes": 262144,
+      "source_base": 8462336,
+      "tables_base": 8724480,
+      "compiler_base": 9773056,
+      "launcher_base": 11870208,
+      "child_stack_base": 11878400,
+      "virtual_end": 12931072,
+      "virtual_headroom": 54177792,
+      "call_displacement_words": -524288
+    },
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 11722128,
+      "placed_bytes": 15732736,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 15732736,
+      "virtual_end": 15884288,
+      "placement_headroom": 42987520,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  }
+}
+TC152 native preflight: /workspace/scratch/566de8098de9/tc152-runtime/target/integer-header-acceptance/preflight.json
+336,
+      "tables_base": 8724480,
+      "compiler_base": 9773056,
+      "launcher_base": 11870208,
+      "child_stack_base": 11878400,
+      "virtual_end": 12931072,
+      "virtual_headroom": 54177792,
+      "call_displacement_words": -524288
+    },
+    "linker_transport": {
+      "control_bytes": 168,
+      "scratch_bytes": 11722128,
+      "placed_bytes": 15732736,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 15732736,
+      "virtual_end": 15884288,
+      "placement_headroom": 42987520,
+      "kernel_physical_end": 58806272
+    },
+    "linker_at_selected_artifact_ceilings": {
+      "control_bytes": 168,
+      "scratch_bytes": 25165824,
+      "placed_bytes": 35655680,
+      "publication_bytes": 0,
+      "placement_peak_bytes": 35655680,
+      "virtual_end": 35807232,
+      "placement_headroom": 23064576,
+      "kernel_physical_end": 58806272
+    }
+  }
+}
+TC152 native preflight: /workspace/scratch/566de8098de9/tc152-runtime/target/integer-header-acceptance/preflight.json
+
+TC152 test_anka110_integer_header: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_integer_header.py
+test_alias_oracle_and_wire_boundaries (__main__.IntegerHeader.test_alias_oracle_and_wire_boundaries) ... ok
+test_archive_pin_refused_before_scan (__main__.IntegerHeader.test_archive_pin_refused_before_scan) ... ok
+test_empty_or_duplicate_witnesses_fail_before_solver (__main__.IntegerHeader.test_empty_or_duplicate_witnesses_fail_before_solver) ... ok
+test_generated_positive_hostile_pairs (__main__.IntegerHeader.test_generated_positive_hostile_pairs) ... types: 220 positive / 220 hostile
+limits: 161 positive / 161 hostile
+constants: 122 positive / 122 hostile
+configuration: 31 positive / 31 hostile
+portability: 96 positive / 96 hostile
+resources: 22 positive / 22 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.IntegerHeader.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.IntegerHeader.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.IntegerHeader.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.IntegerHeader.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.IntegerHeader.test_source_inventory_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.IntegerHeader.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.546s
+
+OK
+ ... types: 220 positive / 220 hostile
+limits: 161 positive / 161 hostile
+constants: 122 positive / 122 hostile
+configuration: 31 positive / 31 hostile
+portability: 96 positive / 96 hostile
+resources: 22 positive / 22 hostile
+ok
+test_incomplete_or_uncertain_evidence_fails_closed (__main__.IntegerHeader.test_incomplete_or_uncertain_evidence_fails_closed) ... ok
+test_no_axioms_or_assumptions (__main__.IntegerHeader.test_no_axioms_or_assumptions) ... ok
+test_predecessor_sources_exact (__main__.IntegerHeader.test_predecessor_sources_exact) ... ok
+test_selector_exclusive_exact_and_default (__main__.IntegerHeader.test_selector_exclusive_exact_and_default) ... ok
+test_source_inventory_lexical_controls (__main__.IntegerHeader.test_source_inventory_lexical_controls) ... ok
+test_timeout_configurable_and_runner_selection (__main__.IntegerHeader.test_timeout_configurable_and_runner_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.546s
+
+OK
+
+TC152 test_anka110_integer_header_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_integer_header_compiler.py
+test_all_aliases_and_limits (__main__.IntegerHeaderCompiler.test_all_aliases_and_limits) ... ok
+test_all_constant_forms_and_ranks (__main__.IntegerHeaderCompiler.test_all_constant_forms_and_ranks) ... ok
+test_argument_prescan_and_if (__main__.IntegerHeaderCompiler.test_argument_prescan_and_if) ... ok
+test_config_receipt_and_bounded_refusal (__main__.IntegerHeaderCompiler.test_config_receipt_and_bounded_refusal) ... ok
+test_hostile_tokens_no_output (__main__.IntegerHeaderCompiler.test_hostile_tokens_no_output) ... ok
+test_optional_names_and_pointer_protection (__main__.IntegerHeaderCompiler.test_optional_names_and_pointer_protection) ... ok
+test_real_probe_and_link (__main__.IntegerHeaderCompiler.test_real_probe_and_link) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.940s
+
+OK
+test_all_aliases_and_limits (__main__.IntegerHeaderCompiler.test_all_aliases_and_limits) ... ok
+test_all_constant_forms_and_ranks (__main__.IntegerHeaderCompiler.test_all_constant_forms_and_ranks) ... ok
+test_argument_prescan_and_if (__main__.IntegerHeaderCompiler.test_argument_prescan_and_if) ... ok
+test_config_receipt_and_bounded_refusal (__main__.IntegerHeaderCompiler.test_config_receipt_and_bounded_refusal) ... ok
+test_hostile_tokens_no_output (__main__.IntegerHeaderCompiler.test_hostile_tokens_no_output) ... ok
+test_optional_names_and_pointer_protection (__main__.IntegerHeaderCompiler.test_optional_names_and_pointer_protection) ... ok
+test_real_probe_and_link (__main__.IntegerHeaderCompiler.test_real_probe_and_link) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.940s
+
+OK
+
+TC152 test_anka110_bootstrap_source: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_bootstrap_source.py
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.238s
+
+OK
+test_bootstrap_identifier_boundary_is_checked (__main__.BootstrapSource.test_bootstrap_identifier_boundary_is_checked) ... ok
+test_bootstrap_rejects_standalone_block_without_exhausting_output (__main__.BootstrapSource.test_bootstrap_rejects_standalone_block_without_exhausting_output) ... ok
+test_complete_stage3_source_is_in_bootstrap_language (__main__.BootstrapSource.test_complete_stage3_source_is_in_bootstrap_language) ... ok
+test_forward_fixups_use_the_explicit_reservation (__main__.BootstrapSource.test_forward_fixups_use_the_explicit_reservation) ... ok
+test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter (__main__.BootstrapSource.test_pp136_complete_preprocessor_uses_real_bootstrap_parser_and_emitter) ... ok
+test_tc135_complete_linker_source_is_in_bootstrap_language (__main__.BootstrapSource.test_tc135_complete_linker_source_is_in_bootstrap_language) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.238s
+
+OK
+
+TC152 test_anka110_types: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_types.py
+test_aggregate_declarations_and_qualifiers (__main__.Types.test_aggregate_declarations_and_qualifiers) ... ok
+test_constant_errors_and_unevaluated_operands (__main__.Types.test_constant_errors_and_unevaluated_operands) ... ok
+test_exact_guest_probe (__main__.Types.test_exact_guest_probe) ... ok
+test_guest_fixture_sources_preprocess_without_repair (__main__.Types.test_guest_fixture_sources_preprocess_without_repair) ... ok
+test_integer_tokens_and_widths (__main__.Types.test_integer_tokens_and_widths) ... ok
+test_large_service_source_and_selected_refusal (__main__.Types.test_large_service_source_and_selected_refusal) ... ok
+test_large_stage3_source_uses_actual_backing (__main__.Types.test_large_stage3_source_uses_actual_backing) ... ok
+test_literal_tokens_cross_preprocessing_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.578s
+
+OK
+g_and_both_compilers (__main__.Types.test_literal_tokens_cross_preprocessing_and_both_compilers) ... ok
+test_narrow_function_boundaries (__main__.Types.test_narrow_function_boundaries) ... ok
+test_p107_inline_and_included_source_expectations (__main__.Types.test_p107_inline_and_included_source_expectations) ... P107 native preflight: 23 inline cases and six included programs passed preprocessing, compiler and linker checks; guest runtime remains separate.
+ok
+test_parameter_adjustment_and_qualification (__main__.Types.test_parameter_adjustment_and_qualification) ... ok
+test_pointer_truth_and_tc138_increment (__main__.Types.test_pointer_truth_and_tc138_increment) ... ok
+test_promotions_conversion_and_arithmetic (__main__.Types.test_promotions_conversion_and_arithmetic) ... ok
+test_scopes_multiple_declarators_and_enum_ice (__main__.Types.test_scopes_multiple_declarators_and_enum_ice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.578s
+
+OK
+
+TC152 test_anka110_preprocessing: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_preprocessing.py
+test_all_30_accepted_source_fixtures (__main__.Preprocessing.test_all_30_accepted_source_fixtures) ... ok
+test_argument_boundaries_variadic_and_empty_replacements (__main__.Preprocessing.test_argument_boundaries_variadic_and_empty_replacements) ... ok
+test_compatible_redefinition_and_protected_predefines (__main__.Preprocessing.test_compatible_redefinition_and_protected_predefines) ... ok
+test_each_resource_is_selected_and_exhaustion_has_no_output (__main__.Preprocessing.test_each_resource_is_selected_and_exhaustion_has_no_output) ... ok
+test_fixed_point_source_bytes_are_unchanged (__main__.Preprocessing.test_fixed_point_source_bytes_are_unchanged) ... ok
+test_function_rescan_crosses_replacement_boundary (__main__.Preprocessing.test_function_rescan_crosses_replacement_boundary) ... ok
+test_header_authority_distinguishes_requester_delimiter_and_exact_spelling (__main__.Preprocessing.test_header_authority_distinguishes_requester_delimiter_and_exact_spelling) ... ok
+test_inactive_groups_have_no_effects_but_balance (__main__.Preprocessing.test_inactive_groups_have_no_effects_but_balance) ... ok
+test_integer_precedence_signed_unsigned_and_checked_operations (__main__.Preprocessing.test_integer_precedence_signed_unsigned_and_checked_operations) ... ok
+test_larger_sources_names_and_include_depth_have_no_old_caps (__main__.Preprocessing.test_larger_sources_names_and_include_depth_have_no_old_caps) ... ok
+test_literals_are_single_tokens_before_macro_lookup (__main__.Preprocessing.test_literals_are_single_tokens_before_macro_lookup) ... ok
+test_nested_suppression_remains_on_argument_tokens_after_outer_return (__main__.Preprocessing.test_nested_suppression_remains_on_argument_tokens_after_outer_return) ... ok
+test_p107_heap_return_modules_are_complete_source_files (__main__.Preprocessing.test_p107_heap_return_modules_are_complete_source_files) ... ok
+test_phase_order_splices_comments_crlf_and_physical_diagnostics (__main__.Preprocessing.test_phase_order_splices_comments_crlf_and_physical_diagnostics) ... ok
+test_policy_invalidity_and_binding_duplicates_fail_before_copy (__main__.Preprocessing.test_policy_invalidity_and_binding_duplicates_fail_before_copy) ... ok
+test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers (__main__.Preprocessing.test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers) ... ok
+test_stringize_padding_escapes_and_pasting_only_original_operators (__main__.Preprocessing.test_stringize_padding_escapes_and_pasting_only_original_operators) ... ok
+test_tc137_conditional_integer_tokens_validate_bases_and_separators (__main__.Preprocessing.test_tc137_conditional_integer_tokens_validate_bases_and_separators) ... ok
+test_tc137_digit_separators_survive_tokens_macros_and_splices (__main__.Preprocessing.test_tc137_digit_separators_survive_tokens_macros_and_splices) ... ok
+test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes (__main__.Preprocessing.test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes) ... ok
+test_unsigned_division_boundaries_use_cpu_division (__main__.Preprocessing.test_unsigned_division_boundaries_use_cpu_division) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.370s
+
+OK
+ers (__main__.Preprocessing.test_serialization_does_not_fuse_tokens_and_preserves_pp_numbers) ... ok
+test_stringize_padding_escapes_and_pasting_only_original_operators (__main__.Preprocessing.test_stringize_padding_escapes_and_pasting_only_original_operators) ... ok
+test_tc137_conditional_integer_tokens_validate_bases_and_separators (__main__.Preprocessing.test_tc137_conditional_integer_tokens_validate_bases_and_separators) ... ok
+test_tc137_digit_separators_survive_tokens_macros_and_splices (__main__.Preprocessing.test_tc137_digit_separators_survive_tokens_macros_and_splices) ... ok
+test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes (__main__.Preprocessing.test_tc137_guest_conditional_transport_oracles_match_exact_native_bytes) ... ok
+test_unsigned_division_boundaries_use_cpu_division (__main__.Preprocessing.test_unsigned_division_boundaries_use_cpu_division) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.370s
+
+OK
+
+TC152 test_anka110_target_configuration: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_target_configuration.py
+test_cli_failure_preserves_previous_candidate_and_success_is_complete (__main__.Generation.test_cli_failure_preserves_previous_candidate_and_success_is_complete) ... ok
+test_determinism_and_all_identity_dimensions (__main__.Generation.test_determinism_and_all_identity_dimensions) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation.test_generation_limits_exact_then_one_short_and_larger) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation.test_nondefault_policy_and_invalid_environment) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation.test_sorted_schema_no_duplicates_no_injected_directives) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation.test_target_facts_do_not_advertise_gcc_or_nls_runtime) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation.test_unknown_absent_present_and_macro_styles_are_distinct) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation.test_unresolved_real_template_cannot_be_published_as_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.816s
+
+OK
+n__.Generation.test_determinism_and_all_identity_dimensions) ... ok
+test_generation_limits_exact_then_one_short_and_larger (__main__.Generation.test_generation_limits_exact_then_one_short_and_larger) ... ok
+test_nondefault_policy_and_invalid_environment (__main__.Generation.test_nondefault_policy_and_invalid_environment) ... ok
+test_sorted_schema_no_duplicates_no_injected_directives (__main__.Generation.test_sorted_schema_no_duplicates_no_injected_directives) ... ok
+test_target_facts_do_not_advertise_gcc_or_nls_runtime (__main__.Generation.test_target_facts_do_not_advertise_gcc_or_nls_runtime) ... ok
+test_unknown_absent_present_and_macro_styles_are_distinct (__main__.Generation.test_unknown_absent_present_and_macro_styles_are_distinct) ... ok
+test_unresolved_real_template_cannot_be_published_as_header (__main__.Generation.test_unresolved_real_template_cannot_be_published_as_header) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.816s
+
+OK
+
+TC152 test_anka110_nano_target: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_nano_target.py
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.753s
+
+OK
+test_changed_scope_or_unverified_header_is_rejected (__main__.TargetChecks.test_changed_scope_or_unverified_header_is_rejected) ... ok
+test_diagnostic_config_requires_explicit_opt_in (__main__.TargetChecks.test_diagnostic_config_requires_explicit_opt_in) ... ok
+test_feature_intent_and_absent_headers_have_distinct_truth (__main__.TargetChecks.test_feature_intent_and_absent_headers_have_distinct_truth) ... ok
+test_header_lookup_is_bound_to_requester_and_delimiter (__main__.TargetChecks.test_header_lookup_is_bound_to_requester_and_delimiter) ... ok
+test_profile_header_is_deterministic_and_newline_terminated (__main__.TargetChecks.test_profile_header_is_deterministic_and_newline_terminated) ... ok
+test_unknown_config_slots_stay_unresolved (__main__.TargetChecks.test_unknown_config_slots_stay_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.753s
+
+OK
+
+TC152 test_anka110_stdio_runtime: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_stdio_runtime.py
+/tmp/anka-tc145-jcuhh0e7/native.c: In function ‘tc_si_span’:
+/tmp/anka-tc145-jcuhh0e7/native.c:175:25: warning: passing argument 1 of ‘tc_anka_stdio_io’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  175 |     if(tc_anka_stdio_io(p,0,9+3*write,n)<0)return tc_si_fail( 4 );
+      |                         ^
+/tmp/anka-tc145-jcuhh0e7/native.c:16:33: note: expected ‘void *’ but argument is of type ‘const void *’
+   16 | static int64_t tc_anka_stdio_io(void*,void*,int64_t,int64_t);
+      |                                 ^~~~~
+test_buffered_write_flush_seek_and_close (__main__.Algorithms.test_buffered_write_flush_seek_and_close) ... ok
+test_close_clears_each_selected_standard_binding (__main__.Algorithms.test_close_clears_each_selected_standard_binding) ... ok
+test_close_preserves_unrelated_standard_binding (__main__.Algorithms.test_close_preserves_unrelated_standard_binding) ... ok
+test_corresponding_signed_unsigned_extension_is_representable_only (__main__.Algorithms.test_corresponding_signed_unsigned_extension_is_representable_only) ... ok
+test_each_selected_format_budget_refuses_and_refunds (__main__.Algorithms.test_each_selected_format_budget_refuses_and_refunds) ... ok
+test_eof_partial_items_byte_255_pushback_and_fgets_one (__main__.Algorithms.test_eof_partial_items_byte_255_pushback_and_fgets_one) ... ok
+test_exact_percent_field_and_zero_output_budgets (__main__.Algorithms.test_exact_percent_field_and_zero_output_budgets) ... ok
+test_exact_string_output_limit_and_empty_fputs (__main__.Algorithms.test_exact_string_output_limit_and_empty_fputs) ... ok
+test_external_buffer_uncertainty_freezes_exact_payload (__main__.Algorithms.test_external_buffer_uncertainty_freezes_exact_payload) ... ok
+test_failed_public_retirement_preserves_bindings_and_can_retry (__main__.Algorithms.test_failed_public_retirement_preserves_bindings_and_can_retry) ... ok
+test_failed_seek_preserves_position_and_buffer (__main__.Algorithms.test_failed_seek_preserves_position_and_buffer) ... ok
+test_integer_extremes_ranks_and_flags (__main__.Algorithms.test_integer_extremes_ranks_and_flags) ... ok
+test_known_write_failure_and_mode_gaps (__main__.Algorithms.test_known_write_failure_and_mode_gaps) ... ok
+test_mixed_holes_wrong_rank_and_missing_args_refuse (__main__.Algorithms.test_mixed_holes_wrong_rank_and_missing_args_refuse) ... ok
+test_n_const_readonly_narrow_overflow_and_alias_refuse (__main__.Algorithms.test_n_const_readonly_narrow_overflow_and_alias_refuse) ... ok
+test_n_zero_still_writes_count_and_bad_plan_writes_nothing (__main__.Algorithms.test_n_zero_still_writes_count_and_bad_plan_writes_nothing) ... ok
+test_opaque_pointer_never_prints_bits (__main__.Algorithms.test_opaque_pointer_never_prints_bits) ... ok
+test_overlap_refuses_before_output (__main__.Algorithms.test_overlap_refuses_before_output) ... ok
+test_pending_close_clears_bindings_but_keeps_private_state_until_observed (__main__.Algorithms.test_pending_close_clears_bindings_but_keeps_private_state_until_observed) ... ok
+test_positional_width_precision_and_reuse (__main__.Algorithms.test_positional_width_precision_and_reuse) ... ok
+test_precision_zero_does_not_read (__main__.Algorithms.test_precision_zero_does_not_read) ... ok
+test_stream_quota_zero_buffer_locks_and_pushback (__main__.Algorithms.test_stream_quota_zero_buffer_locks_and_pushback) ... ok
+test_truncation_returns_would_length (__main__.Algorithms.test_truncation_returns_would_length) ... ok
+test_unknown_write_is_observed_without_duplicate_effect (__main__.Algorithms.test_unknown_write_is_observed_without_duplicate_effect) ... ok
+test_utf8_precision_scalar_validation_and_c_locale (__main__.Algorithms.test_utf8_precision_scalar_validation_and_c_locale) ... ok
+test_all_guest_library_units_compile_on_both_paths (__main__.RealCompilers.test_all_guest_library_units_compile_on_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 7.356s
+
+OK
+indings_but_keeps_private_state_until_observed) ... ok
+test_positional_width_precision_and_reuse (__main__.Algorithms.test_positional_width_precision_and_reuse) ... ok
+test_precision_zero_does_not_read (__main__.Algorithms.test_precision_zero_does_not_read) ... ok
+test_stream_quota_zero_buffer_locks_and_pushback (__main__.Algorithms.test_stream_quota_zero_buffer_locks_and_pushback) ... ok
+test_truncation_returns_would_length (__main__.Algorithms.test_truncation_returns_would_length) ... ok
+test_unknown_write_is_observed_without_duplicate_effect (__main__.Algorithms.test_unknown_write_is_observed_without_duplicate_effect) ... ok
+test_utf8_precision_scalar_validation_and_c_locale (__main__.Algorithms.test_utf8_precision_scalar_validation_and_c_locale) ... ok
+test_all_guest_library_units_compile_on_both_paths (__main__.RealCompilers.test_all_guest_library_units_compile_on_both_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 7.356s
+
+OK
+
+TC152 test_anka110_checked_integer_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_checked_integer_compiler.py
+test_emitted_arithmetic_against_exact_oracle (__main__.CheckedCompiler.test_emitted_arithmetic_against_exact_oracle) ... TC146: 3000 identical emitted type/operator combinations; 519000 exact arithmetic cases
+ok
+test_header_guest_probe_and_link (__main__.CheckedCompiler.test_header_guest_probe_and_link) ... ok
+test_invalid_types_arity_and_conflicting_effects (__main__.CheckedCompiler.test_invalid_types_arity_and_conflicting_effects) ... ok
+test_null_destination_is_typed_but_not_authorized (__main__.CheckedCompiler.test_null_destination_is_typed_but_not_authorized) ... ok
+test_selected_fixup_ceiling_refuses (__main__.CheckedCompiler.test_selected_fixup_ceiling_refuses) ... ok
+test_selected_output_ceiling_refuses_then_restores (__main__.CheckedCompiler.test_selected_output_ceiling_refuses_then_restores) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 26.841s
+
+OK
+test_emitted_arithmetic_against_exact_oracle (__main__.CheckedCompiler.test_emitted_arithmetic_against_exact_oracle) ... TC146: 3000 identical emitted type/operator combinations; 519000 exact arithmetic cases
+ok
+test_header_guest_probe_and_link (__main__.CheckedCompiler.test_header_guest_probe_and_link) ... ok
+test_invalid_types_arity_and_conflicting_effects (__main__.CheckedCompiler.test_invalid_types_arity_and_conflicting_effects) ... ok
+test_null_destination_is_typed_but_not_authorized (__main__.CheckedCompiler.test_null_destination_is_typed_but_not_authorized) ... ok
+test_selected_fixup_ceiling_refuses (__main__.CheckedCompiler.test_selected_fixup_ceiling_refuses) ... ok
+test_selected_output_ceiling_refuses_then_restores (__main__.CheckedCompiler.test_selected_output_ceiling_refuses_then_restores) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 26.841s
+
+OK
+
+TC152 test_anka110_array_count_compiler: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_array_count_compiler.py
+test_constant_contexts_and_unsigned_result (__main__.ArrayCountCompiler.test_constant_contexts_and_unsigned_result) ... ok
+test_guest_probe_and_link (__main__.ArrayCountCompiler.test_guest_probe_and_link) ... ok
+test_outer_shape_and_type (__main__.ArrayCountCompiler.test_outer_shape_and_type) ... ok
+test_rejected_operands (__main__.ArrayCountCompiler.test_rejected_operands) ... ok
+test_selected_array_ceiling (__main__.ArrayCountCompiler.test_selected_array_ceiling) ... ok
+test_unevaluated_effects (__main__.ArrayCountCompiler.test_unevaluated_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.321s
+
+OK
+test_constant_contexts_and_unsigned_result (__main__.ArrayCountCompiler.test_constant_contexts_and_unsigned_result) ... ok
+test_guest_probe_and_link (__main__.ArrayCountCompiler.test_guest_probe_and_link) ... ok
+test_outer_shape_and_type (__main__.ArrayCountCompiler.test_outer_shape_and_type) ... ok
+test_rejected_operands (__main__.ArrayCountCompiler.test_rejected_operands) ... ok
+test_selected_array_ceiling (__main__.ArrayCountCompiler.test_selected_array_ceiling) ... ok
+test_unevaluated_effects (__main__.ArrayCountCompiler.test_unevaluated_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.321s
+
+OK
+
+TC152 test_anka110_regex_audit: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 scripts/test_anka110_regex_audit.py
+test_archive_identity_and_resource_refusals_precede_use (__main__.AuditChecks.test_archive_identity_and_resource_refusals_precede_use) ... ok
+test_comments_and_uninstantiated_templates_do_not_supply_headers (__main__.AuditChecks.test_comments_and_uninstantiated_templates_do_not_supply_headers) ... ok
+test_configuration_preserves_nls_without_inventing_host_types (__main__.AuditChecks.test_configuration_preserves_nls_without_inventing_host_types) ... ok
+test_invalid_and_nondefault_diagnostic_policies (__main__.AuditChecks.test_invalid_and_nondefault_diagnostic_policies) ... ok
+test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback (__main__.AuditChecks.test_literal_binding_is_requester_delimiter_specific_and_never_host_fallback) ... ok
+test_no_network_without_fetch_and_no_bad_download_publication (__main__.AuditChecks.test_no_network_without_fetch_and_no_bad_download_publication) ... ok
+test_recipe_and_existing_nano_pin_match (__main__.AuditChecks.test_recipe_and_existing_nano_pin_match) ... ok
+test_unicode_port_requires_exact_sources_generator_and_revision (__main__.AuditChecks.test_unicode_port_requires_exact_sources_generator_and_revision) ... ok
+test_unsafe_tar_member_is_never_extracted (__main__.AuditChecks.test_unsafe_tar_member_is_never_extracted) ... ok
+test_call_policy_reaches_both_actual_compilers (__main__.NativeTransportChecks.test_call_policy_reaches_both_actual_compilers) ... ok
+test_controls_and_known_gaps_reach_both_real_compilers (__main__.NativeTransportChecks.test_controls_and_known_gaps_reach_both_real_compilers) ... ok
+test_macro_diagnostic_uses_physical_token_origin (__main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.591s
+
+OK
+main__.NativeTransportChecks.test_macro_diagnostic_uses_physical_token_origin) ... ok
+test_missing_header_is_reported_by_real_pp136_before_compilation (__main__.NativeTransportChecks.test_missing_header_is_reported_by_real_pp136_before_compilation) ... ok
+test_native_geometry_refuses_before_writing_outside_transport (__main__.NativeTransportChecks.test_native_geometry_refuses_before_writing_outside_transport) ... ok
+test_nondefault_native_backing_is_honored_and_geometry_refuses_early (__main__.NativeTransportChecks.test_nondefault_native_backing_is_honored_and_geometry_refuses_early) ... ok
+test_output_capacity_request_is_not_a_language_failure (__main__.NativeTransportChecks.test_output_capacity_request_is_not_a_language_failure) ... ok
+test_source_beyond_old_20k_fixture_and_selected_refusal (__main__.NativeTransportChecks.test_source_beyond_old_20k_fixture_and_selected_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.591s
+
+OK
+
+Selected TC152 checks passed: --native /workspace/scratch/566de8098de9/tc152-runtime/target/integer-header-acceptance/result-native.json
+Native evidence only. No Rust build, exact guest fixed point, or guest execution claimed.

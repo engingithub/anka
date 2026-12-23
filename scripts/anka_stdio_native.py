@@ -13,7 +13,7 @@ from pathlib import Path
 from anka_preprocessing_native import Engine
 
 ROOT=Path(__file__).resolve().parents[1]
-HEADERS=('stdio.h','stddef.h','stdarg.h','errno.h','stdlib.h','inttypes.h',
+HEADERS=('stdio.h','stddef.h','stdarg.h','errno.h','stdlib.h','inttypes.h','stdint.h',
          'anka/path.h','anka/stdio_internal.h','anka/locale_types.h')
 LIBRARIES=('stdio.c','format.c','dirent.c','errno.c','locale.c')
 
@@ -46,13 +46,17 @@ class Native:
                               for n in ('stdio.c','format.c'))).decode()
         finally:engine.close()
         names=set(re.findall(r'\b(?:int|long|size_t|void|FILE|char|struct\s+\w+)\s*\**\s*(\w+)\s*\(',source))
+        # The native host prefix includes host stdint.h; keep target aliases
+        # distinct even where the host happens to have the same representation.
+        from anka_integer_header import ROWS, names as integer_names
+        names.update(alias for row in ROWS for alias in integer_names(row[0])[:2])
         names.update(('wchar_t','mbstate_t','stdin','stdout','stderr','malloc','free','syscall','anka_file_io','anka_file_ref',
                       'anka_stdio_io','anka_stdio_ref','anka_byte_pair','__anka_errno_location','__anka_locale_profile','anka_path_open'))
         source=re.sub(r'\b__anka_va_start\s*\(\s*(\w+)\s*,[^)]*\)',r'\1=0',source)
         source=re.sub(r'\b__anka_va_end\s*\([^)]*\)',r'(void)0',source)
+        source=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:'tc_'+m[0] if m[0] in names else m[0],source)
         source=re.sub(r'\bunsigned\s+int\b','uint64_t',source)
         source=re.sub(r'\bint\b','int64_t',source)
-        source=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:'tc_'+m[0] if m[0] in names else m[0],source)
         prefix=(ROOT/'scripts/stdio-native-prefix.c').read_text()
         suffix=(ROOT/'scripts/stdio-native-suffix.c').read_text()
         file=Path(self.temp.name)/'native.c';file.write_text(prefix+'\n'+source+'\n'+suffix)

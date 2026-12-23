@@ -113,7 +113,7 @@ def reviewed_profile():
     abi={'char_bytes':1,'short_bytes':2,'int_bytes':8,'long_bytes':8,'long_long_bytes':8,'pointer_bytes':16,
          'size_t':'unsigned long','ptrdiff_t':'long','ssize_t':'long','off_t':'long','ino_t':'unsigned long','wchar_t':'int','wint_t':'int','mbstate_t_bytes':64}
     if p['abi']!=abi:raise ValueError('unreviewed target ABI')
-    expected={'HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
+    expected={'HAVE_STDINT_H':'userspace/include/stdint.h','HAVE_STDIO_H':'userspace/include/stdio.h','HAVE_STDARG_H':'userspace/include/stdarg.h',
               'HAVE_ERRNO_H':'userspace/include/errno.h','HAVE_LIMITS_H':'userspace/include/limits.h',
               'HAVE_STDDEF_H':'userspace/include/stddef.h','HAVE_SYS_STAT_H':'userspace/include/sys/stat.h','HAVE_SYS_TYPES_H':'userspace/include/sys/types.h','HAVE_CTYPE_H':'userspace/include/ctype.h','HAVE_LOCALE_H':'userspace/include/locale.h','HAVE_LANGINFO_H':'userspace/include/langinfo.h','HAVE_WCHAR_H':'userspace/include/wchar.h','HAVE_WCTYPE_H':'userspace/include/wctype.h'}
     widths={'SIZEOF_INT':'8','SIZEOF_LONG':'8','SIZEOF_VOID_P':'16','SIZEOF_WCHAR_T':'8','SIZEOF_WINT_T':'8'}
@@ -126,6 +126,8 @@ def reviewed_profile():
         if n in expected and (s['kind']!='header' or s['value']!='1' or s['provider']!=expected[n] or not (ROOT/expected[n]).is_file()):raise ValueError('unverified target header')
         if n in widths and (s['kind']!='abi' or s['value']!=widths[n]):raise ValueError('target ABI mismatch')
         if n=='_GL_GNUC_PREREQ' and (s['kind']!='compiler' or s['value']!='0' or s['parameters']!=['major','minor']):raise ValueError('AnkaCC is not GCC')
+    from anka_integer_header import verify
+    verify(ROOT)
     return p
 
 
@@ -142,7 +144,7 @@ def generate(*,selected=None,compiler_images=None,bindings=(),mode='diagnostic')
     output,usage=render(template,profile['slots'],selected)
     lock=json.loads((ROOT/'third_party/dependencies.lock.json').read_text())
     providers={s['provider'] for s in profile['slots']}
-    providers.update(('userspace/lib/stdio.c','userspace/lib/format.c','userspace/include/inttypes.h','config/stdio.conf',
+    providers.update(('userspace/lib/stdio.c','userspace/lib/format.c','userspace/include/inttypes.h','userspace/include/signal.h','userspace/include/anka/locale_types.h','scripts/anka_integer_header.py','config/stdio.conf',
                       'userspace/lib/errno.c','userspace/lib/stat.c','userspace/include/anka/metadata.h','userspace/system/compiler/ankacc2_stage3.c','userspace/system/compiler/ankacc2_abi2.c',
                       'scripts/anka_target_headers.py','config/nano-target.json','config/preprocessing.conf','userspace/lib/unicode/profile.json','config/locale.conf'))
     identities={n:sha((ROOT/n).read_bytes()) for n in sorted(providers)}

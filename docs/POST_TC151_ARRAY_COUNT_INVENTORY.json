@@ -1,0 +1,275 @@
+{
+  "archives": {
+    "gettext": {
+      "archive_usage": {
+        "archive_bytes": 10721600,
+        "archive_members": 9346,
+        "expanded_regular_bytes": 247291870,
+        "regular_files": 9038
+      },
+      "filename": "gettext-1.0.tar.xz",
+      "files_scanned": 2,
+      "matches": [
+        {
+          "file": "gettext-runtime/gnulib-lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 50,
+              "tokens": [
+                "countof"
+              ]
+            },
+            {
+              "line": 52,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 79,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 108,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 112,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            }
+          ],
+          "sha256": "56b3dafcdce8ad09559f79f48b6aefa2e1874e2a3c97da0fbcf6c8a0d76794c7"
+        },
+        {
+          "file": "gettext-tools/gnulib-lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 50,
+              "tokens": [
+                "countof"
+              ]
+            },
+            {
+              "line": 52,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 79,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 97,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 108,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 112,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            }
+          ],
+          "sha256": "56b3dafcdce8ad09559f79f48b6aefa2e1874e2a3c97da0fbcf6c8a0d76794c7"
+        }
+      ],
+      "sha256": "71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7"
+    },
+    "nano": {
+      "archive_usage": {
+        "archive_bytes": 1776496,
+        "archive_members": 821,
+        "expanded_regular_bytes": 15736520,
+        "regular_files": 807
+      },
+      "filename": "nano-9.3.tar.xz",
+      "files_scanned": 397,
+      "matches": [
+        {
+          "file": "lib/localeinfo.c",
+          "hits": [
+            {
+              "line": 28,
+              "tokens": [
+                "stdcountof.h"
+              ]
+            },
+            {
+              "line": 129,
+              "tokens": [
+                "countof"
+              ]
+            },
+            {
+              "line": 164,
+              "tokens": [
+                "countof"
+              ]
+            }
+          ],
+          "sha256": "12144d49b6cf7202221acdaf4fb87ca51609c5e9be64bf979e1216ca2b22899d"
+        },
+        {
+          "file": "lib/regcomp.c",
+          "hits": [
+            {
+              "line": 521,
+              "tokens": [
+                "countof"
+              ]
+            }
+          ],
+          "sha256": "5ecede1fe82c36a470a7224dcc8601f948b156211921307915bc4ab0d86ac004"
+        },
+        {
+          "file": "lib/regex_internal.h",
+          "hits": [
+            {
+              "line": 31,
+              "tokens": [
+                "stdcountof.h"
+              ]
+            }
+          ],
+          "sha256": "79403219994590bc17f99f3c4fdfea814ad08c58b9c689d1c2aedde8add7d0de"
+        },
+        {
+          "file": "lib/stat-time.h",
+          "hits": [
+            {
+              "line": 31,
+              "tokens": [
+                "stdcountof.h"
+              ]
+            },
+            {
+              "line": 236,
+              "tokens": [
+                "countof"
+              ]
+            }
+          ],
+          "sha256": "68240bde407a5ab347d83b80603a8da9498a769b751f5a258c852fbcace9bdb6"
+        },
+        {
+          "file": "lib/stdcountof.in.h",
+          "hits": [
+            {
+              "line": 55,
+              "tokens": [
+                "countof"
+              ]
+            },
+            {
+              "line": 57,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 84,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 102,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 107,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 114,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            },
+            {
+              "line": 118,
+              "tokens": [
+                "_gl_verify_is_array"
+              ]
+            }
+          ],
+          "sha256": "c08a176c383293684f3f0d53388e28a6a68c05e134069e5035babb5131c08249"
+        },
+        {
+          "file": "lib/uniwidth/width.c",
+          "hits": [
+            {
+              "line": 23,
+              "tokens": [
+                "stdcountof.h"
+              ]
+            },
+            {
+              "line": 61,
+              "tokens": [
+                "countof"
+              ]
+            }
+          ],
+          "sha256": "a4f6a792dcbb5e598ab2a8a1fb8b9807b2c9b8eecac0e33eacf8def7801d3710"
+        }
+      ],
+      "sha256": "a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d"
+    }
+  },
+  "lock_sha256": "264f4be9080137a4a3ebcb5ef0b0d4d4984347c1ef9949a3c2582b1437265daa",
+  "schema": 1,
+  "scope": "lexical, not active PP branches; nano lib/src C/header templates and gettext gnulib stdcountof templates only",
+  "selected_limits": {
+    "abi_table_entries": 2048,
+    "abi_workspace_bytes": 2097152,
+    "archive_bytes": 67108864,
+    "archive_members": 50000,
+    "compiler_output_bytes": 1048576,
+    "compiler_source_bytes": 1048576,
+    "download_timeout_seconds": 30,
+    "expanded_bytes": 268435456,
+    "native_memory_bytes": 16777216,
+    "note": "Diagnostic transport reservations only. PP136 and compiler policies are independently selected from their existing configuration paths. All refusals remain visible; no clipping or retry with silently raised limits.",
+    "schema": 1,
+    "worker_timeout_seconds": 180
+  }
+}

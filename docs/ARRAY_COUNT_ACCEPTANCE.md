@@ -20,7 +20,7 @@ about a Git commit or a hash of the running laptop binary.
 | Exact guest witness | 1 passed, 0 failed, 575.61 s; host watchdog exit 0 |
 | Ordinary Rust regression (separate selection) | 2,590 passed, 0 failed, 52 ignored, 3,167.82 s; host watchdog exit 0 |
 | Corrected-Kleis revalidation | Seven gates, 2,067 positive / 2,067 explicitly disproved hostile assertions; no regressions reported |
-| Fresh pinned GNU dependency audit | Pending; not selected |
+| Fresh pinned GNU dependency audit | [Separate post-merge native audit](POST_TC151_DEPENDENCY_AUDIT.md): regex advances to stdint.h |
 
 The three cases are fixed array counts and unevaluated operands, null
 protected row not evaluated, and an unused external reference. The guest
@@ -92,6 +92,6 @@ native or guest-run evidence.
 
 **TC151 compiler and runtime acceptance is complete.** There is no new
 runtime policy or resource-limit change. No remote Rust build or test was
-run. Next: rerun the actual pinned GNU dependency audit to determine the
-next blocker. The full upstream dependency builds and interactive nano
+run. The [subsequent native dependency audit](POST_TC151_DEPENDENCY_AUDIT.md)
+identifies stdint.h as the next blocker. The full upstream dependency builds and interactive nano
 acceptance are not yet established.

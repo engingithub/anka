@@ -1,0 +1,126 @@
+// TC152 configuration; generated, formal only.
+import "anka110_integer_header_configuration_core.kleis"
+
+example "TC152 configuration 001: checked current target publishes presence" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THDefineOne)
+}
+
+example "TC152 configuration 002: incomplete authorized remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 003: incomplete authorized version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 004: incomplete guarded remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 005: incomplete guarded version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 006: incomplete aliases remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 007: incomplete aliases version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 008: incomplete limits remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 009: incomplete limits version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 010: incomplete constants remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 011: incomplete constants version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 012: incomplete pp remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 013: incomplete pp version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 014: incomplete optional remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 015: incomplete optional version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 016: incomplete shared remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 017: incomplete shared version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 018: incomplete host remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 019: incomplete host version claim" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 020: unknown remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THUnknown,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 021: unchecked remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_no()))=THUnresolved)
+}
+
+example "TC152 configuration 022: wrong target remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(8),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 023: runtime evidence remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THRuntimeEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 024: compiler evidence remains unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THCompilerEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 025: checked absent is undefined" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THAbsent,cf_yes()))=THUndefine)
+}
+
+example "TC152 configuration 026: stale provider unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(3),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 027: zero selected target unknown" {
+    assert(ih_have_stdint(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(0),cf_id(2),THObservation(cf_id(1),THHeaderEvidence,THPresent,cf_yes()))=THUnresolved)
+}
+
+example "TC152 configuration 028: unreviewed version claim invalid" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_no(),IHInteger(TDLong,cf_u(202311)))))
+}
+
+example "TC152 configuration 029: reviewed C23 version claim" {
+    assert(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202311))))
+}
+
+example "TC152 configuration 030: wrong version" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDLong,cf_u(202000)))))
+}
+
+example "TC152 configuration 031: wrong version rank" {
+    assert(¬(ih_version_claim(IHHeader(cf_id(1),cf_id(2),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_yes(),cf_no()),cf_id(1),cf_id(2),cf_yes(),IHInteger(TDInt,cf_u(202311)))))
+}

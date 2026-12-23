@@ -1,0 +1,47 @@
+// TC152: future source-port boundary, NOT implemented GNU library code.
+import "anka110_integer_header_limits_core.kleis"
+import "anka110_types_conversions_core.kleis"
+// Regex callback receives a genuine pointer to a live scalar context.
+// Idx is int or long (regoff_t selected by upstream configuration).
+// validated snapshot/load evidence cannot be supplied by an untrusted caller.
+data IHCookie = IHCookie(object : BitVec(256),generation : BitVec64,extent : BitVec64,
+ offset : BitVec64,kind : TDIntKind,index : BitVec64,call : BitVec64)
+define ih_cookie_type(k : TDIntKind) : Bool = k=TDInt ∨ k=TDLong
+define ih_cookie_position(p : CPValue,at : BitVec64) : Bool = match p {
+ CPPointer(o,g,l,h,pos,r) => pos=at | other => cf_no()
+}
+define ih_cookie_read(p : CPValue,c : IHCookie,active_call : BitVec64,expected : TDIntKind,
+ current : Bool,authentic : Bool,typed_load : Bool) : IHValue =
+ match c { IHCookie(o,g,e,at,k,i,call) =>
+ if ih_cookie_type(k) ∧ k=expected ∧ td_value(k,i) ∧ bvsle(cf_u(0),i) ∧
+ call≠cf_u(0) ∧ call=active_call ∧ typed_load ∧
+ cp_live(p,o,g,e,td_bytes(k),cf_u(1),current,authentic) ∧
+ ih_cookie_position(p,at) ∧ bvurem(at,td_bytes(k))=cf_u(0)
+ then IHInteger(k,i) else IHNoValue }
+// Rejected read or different index leaves the tree flag unchanged. No
+// persistence/escape of the borrowed cookie beyond the synchronous call.
+define ih_mark_optional(v : IHValue,k : TDIntKind,node : BitVec64,subexp : Bool,prior : Bool) : Bool =
+ prior ∨ (subexp ∧ ih_cookie_type(k) ∧ v=IHInteger(k,node))
+define ih_cookie_route(typed_pointer : Bool,synchronous : Bool,escaped : Bool,integer_roundtrip : Bool) : Bool =
+ typed_pointer ∧ synchronous ∧ ¬escaped ∧ ¬integer_roundtrip
+// GNU MO 32-bit wire fields are four bytes even without a uint32_t type.
+// Decode to an existing canonical unsigned scalar; no pointer casting.
+// Bytes are trusted only after an independent exact span/read validation.
+data IHOrder = IHLittle | IHBig
+data IHWire = IHWire(a : BitVec64,b : BitVec64,c : BitVec64,d : BitVec64) | IHBadWire
+define ih_u32_max() : BitVec64 = cf_u(4294967295)
+define ih_octet(v : BitVec64) : Bool = bvule(v,cf_u(255))
+define ih_u32_pack(a : BitVec64,b : BitVec64,c : BitVec64,d : BitVec64) : BitVec64 =
+ bvor(bvor(a,bvshl(b,cf_u(8))),bvor(bvshl(c,cf_u(16)),bvshl(d,cf_u(24))))
+define ih_decode32(w : IHWire,order : IHOrder,offset : BitVec64,extent : BitVec64,read : Bool) : IHValue =
+ match w { IHBadWire => IHNoValue | IHWire(a,b,c,d) =>
+ if read ∧ cf_span(offset,cf_u(4),extent) ∧ ih_octet(a) ∧ ih_octet(b) ∧ ih_octet(c) ∧ ih_octet(d)
+ then IHInteger(TDUInt,if order=IHLittle then ih_u32_pack(a,b,c,d) else ih_u32_pack(d,c,b,a))
+ else IHNoValue }
+define ih_wire_octet(v : BitVec64,shift : BitVec64) : BitVec64 = bvand(bvlshr(v,shift),cf_u(255))
+define ih_encode32(v : BitVec64,order : IHOrder,offset : BitVec64,extent : BitVec64,write : Bool) : IHWire =
+ if write ∧ cf_span(offset,cf_u(4),extent) ∧ bvule(v,ih_u32_max()) then
+ let a=ih_wire_octet(v,cf_u(0)) in let b=ih_wire_octet(v,cf_u(8)) in
+ let c=ih_wire_octet(v,cf_u(16)) in let d=ih_wire_octet(v,cf_u(24)) in
+ if order=IHLittle then IHWire(a,b,c,d) else IHWire(d,c,b,a)
+ else IHBadWire

@@ -1,0 +1,646 @@
+// TC152 limits; generated, formal only.
+import "anka110_integer_header_limits_core.kleis"
+
+example "TC152 limits 001: Exact8 signed IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(8),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(127)))
+}
+
+example "TC152 limits 002: Exact8 signed IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(8),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(18446744073709551488)))
+}
+
+example "TC152 limits 003: Exact8 signed IHWidth" {
+    assert(ih_limit(IHExact(cf_u(8),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(8)))
+}
+
+example "TC152 limits 004: Exact8 unsigned IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(8),cf_yes()),IHMaximum)=IHInteger(TDInt,cf_u(255)))
+}
+
+example "TC152 limits 005: Exact8 unsigned IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(8),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 006: Exact8 unsigned IHWidth" {
+    assert(ih_limit(IHExact(cf_u(8),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(8)))
+}
+
+example "TC152 limits 007: Exact16 signed IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(16),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(32767)))
+}
+
+example "TC152 limits 008: Exact16 signed IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(16),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(18446744073709518848)))
+}
+
+example "TC152 limits 009: Exact16 signed IHWidth" {
+    assert(ih_limit(IHExact(cf_u(16),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(16)))
+}
+
+example "TC152 limits 010: Exact16 unsigned IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(16),cf_yes()),IHMaximum)=IHInteger(TDInt,cf_u(65535)))
+}
+
+example "TC152 limits 011: Exact16 unsigned IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(16),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 012: Exact16 unsigned IHWidth" {
+    assert(ih_limit(IHExact(cf_u(16),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(16)))
+}
+
+example "TC152 limits 013: Exact32 signed IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(32),cf_no()),IHMaximum)=IHNoValue)
+}
+
+example "TC152 limits 014: Exact32 signed IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(32),cf_no()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 015: Exact32 signed IHWidth" {
+    assert(ih_limit(IHExact(cf_u(32),cf_no()),IHWidth)=IHNoValue)
+}
+
+example "TC152 limits 016: Exact32 unsigned IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(32),cf_yes()),IHMaximum)=IHNoValue)
+}
+
+example "TC152 limits 017: Exact32 unsigned IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(32),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 018: Exact32 unsigned IHWidth" {
+    assert(ih_limit(IHExact(cf_u(32),cf_yes()),IHWidth)=IHNoValue)
+}
+
+example "TC152 limits 019: Exact64 signed IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(64),cf_no()),IHMaximum)=IHInteger(TDLong,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 020: Exact64 signed IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(64),cf_no()),IHMinimum)=IHInteger(TDLong,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 021: Exact64 signed IHWidth" {
+    assert(ih_limit(IHExact(cf_u(64),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 022: Exact64 unsigned IHMaximum" {
+    assert(ih_limit(IHExact(cf_u(64),cf_yes()),IHMaximum)=IHInteger(TDULong,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 023: Exact64 unsigned IHMinimum" {
+    assert(ih_limit(IHExact(cf_u(64),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 024: Exact64 unsigned IHWidth" {
+    assert(ih_limit(IHExact(cf_u(64),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 025: Least8 signed IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(8),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(127)))
+}
+
+example "TC152 limits 026: Least8 signed IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(8),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(18446744073709551488)))
+}
+
+example "TC152 limits 027: Least8 signed IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(8),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(8)))
+}
+
+example "TC152 limits 028: Least8 unsigned IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(8),cf_yes()),IHMaximum)=IHInteger(TDInt,cf_u(255)))
+}
+
+example "TC152 limits 029: Least8 unsigned IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(8),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 030: Least8 unsigned IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(8),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(8)))
+}
+
+example "TC152 limits 031: Least16 signed IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(16),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(32767)))
+}
+
+example "TC152 limits 032: Least16 signed IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(16),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(18446744073709518848)))
+}
+
+example "TC152 limits 033: Least16 signed IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(16),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(16)))
+}
+
+example "TC152 limits 034: Least16 unsigned IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(16),cf_yes()),IHMaximum)=IHInteger(TDInt,cf_u(65535)))
+}
+
+example "TC152 limits 035: Least16 unsigned IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(16),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 036: Least16 unsigned IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(16),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(16)))
+}
+
+example "TC152 limits 037: Least32 signed IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(32),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 038: Least32 signed IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(32),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 039: Least32 signed IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(32),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 040: Least32 unsigned IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(32),cf_yes()),IHMaximum)=IHInteger(TDUInt,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 041: Least32 unsigned IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(32),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 042: Least32 unsigned IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(32),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 043: Least64 signed IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(64),cf_no()),IHMaximum)=IHInteger(TDLong,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 044: Least64 signed IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(64),cf_no()),IHMinimum)=IHInteger(TDLong,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 045: Least64 signed IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(64),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 046: Least64 unsigned IHMaximum" {
+    assert(ih_limit(IHLeast(cf_u(64),cf_yes()),IHMaximum)=IHInteger(TDULong,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 047: Least64 unsigned IHMinimum" {
+    assert(ih_limit(IHLeast(cf_u(64),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 048: Least64 unsigned IHWidth" {
+    assert(ih_limit(IHLeast(cf_u(64),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 049: Fast8 signed IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(8),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 050: Fast8 signed IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(8),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 051: Fast8 signed IHWidth" {
+    assert(ih_limit(IHFast(cf_u(8),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 052: Fast8 unsigned IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(8),cf_yes()),IHMaximum)=IHInteger(TDUInt,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 053: Fast8 unsigned IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(8),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 054: Fast8 unsigned IHWidth" {
+    assert(ih_limit(IHFast(cf_u(8),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 055: Fast16 signed IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(16),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 056: Fast16 signed IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(16),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 057: Fast16 signed IHWidth" {
+    assert(ih_limit(IHFast(cf_u(16),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 058: Fast16 unsigned IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(16),cf_yes()),IHMaximum)=IHInteger(TDUInt,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 059: Fast16 unsigned IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(16),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 060: Fast16 unsigned IHWidth" {
+    assert(ih_limit(IHFast(cf_u(16),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 061: Fast32 signed IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(32),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 062: Fast32 signed IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(32),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 063: Fast32 signed IHWidth" {
+    assert(ih_limit(IHFast(cf_u(32),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 064: Fast32 unsigned IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(32),cf_yes()),IHMaximum)=IHInteger(TDUInt,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 065: Fast32 unsigned IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(32),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 066: Fast32 unsigned IHWidth" {
+    assert(ih_limit(IHFast(cf_u(32),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 067: Fast64 signed IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(64),cf_no()),IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 068: Fast64 signed IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(64),cf_no()),IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 069: Fast64 signed IHWidth" {
+    assert(ih_limit(IHFast(cf_u(64),cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 070: Fast64 unsigned IHMaximum" {
+    assert(ih_limit(IHFast(cf_u(64),cf_yes()),IHMaximum)=IHInteger(TDUInt,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 071: Fast64 unsigned IHMinimum" {
+    assert(ih_limit(IHFast(cf_u(64),cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 072: Fast64 unsigned IHWidth" {
+    assert(ih_limit(IHFast(cf_u(64),cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 073: maximum False IHMaximum" {
+    assert(ih_limit(IHMax(cf_no()),IHMaximum)=IHInteger(TDLong,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 074: maximum False IHMinimum" {
+    assert(ih_limit(IHMax(cf_no()),IHMinimum)=IHInteger(TDLong,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 075: maximum False IHWidth" {
+    assert(ih_limit(IHMax(cf_no()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 076: pointer integer False IHMaximum" {
+    assert(ih_limit(IHPointer(cf_no()),IHMaximum)=IHNoValue)
+}
+
+example "TC152 limits 077: pointer integer False IHMinimum" {
+    assert(ih_limit(IHPointer(cf_no()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 078: pointer integer False IHWidth" {
+    assert(ih_limit(IHPointer(cf_no()),IHWidth)=IHNoValue)
+}
+
+example "TC152 limits 079: maximum True IHMaximum" {
+    assert(ih_limit(IHMax(cf_yes()),IHMaximum)=IHInteger(TDULong,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 080: maximum True IHMinimum" {
+    assert(ih_limit(IHMax(cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 081: maximum True IHWidth" {
+    assert(ih_limit(IHMax(cf_yes()),IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 082: pointer integer True IHMaximum" {
+    assert(ih_limit(IHPointer(cf_yes()),IHMaximum)=IHNoValue)
+}
+
+example "TC152 limits 083: pointer integer True IHMinimum" {
+    assert(ih_limit(IHPointer(cf_yes()),IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 084: pointer integer True IHWidth" {
+    assert(ih_limit(IHPointer(cf_yes()),IHWidth)=IHNoValue)
+}
+
+example "TC152 limits 085: Size IHMaximum" {
+    assert(ih_limit(IHSize,IHMaximum)=IHInteger(TDULong,cf_u(18446744073709551615)))
+}
+
+example "TC152 limits 086: Size IHMinimum" {
+    assert(ih_limit(IHSize,IHMinimum)=IHNoValue)
+}
+
+example "TC152 limits 087: Size IHWidth" {
+    assert(ih_limit(IHSize,IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 088: Difference IHMaximum" {
+    assert(ih_limit(IHDifference,IHMaximum)=IHInteger(TDLong,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 089: Difference IHMinimum" {
+    assert(ih_limit(IHDifference,IHMinimum)=IHInteger(TDLong,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 090: Difference IHWidth" {
+    assert(ih_limit(IHDifference,IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 091: SigAtomic IHMaximum" {
+    assert(ih_limit(IHSigAtomic,IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 092: SigAtomic IHMinimum" {
+    assert(ih_limit(IHSigAtomic,IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 093: SigAtomic IHWidth" {
+    assert(ih_limit(IHSigAtomic,IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 094: WChar IHMaximum" {
+    assert(ih_limit(IHWChar,IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 095: WChar IHMinimum" {
+    assert(ih_limit(IHWChar,IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 096: WChar IHWidth" {
+    assert(ih_limit(IHWChar,IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 097: WInt IHMaximum" {
+    assert(ih_limit(IHWInt,IHMaximum)=IHInteger(TDInt,cf_u(9223372036854775807)))
+}
+
+example "TC152 limits 098: WInt IHMinimum" {
+    assert(ih_limit(IHWInt,IHMinimum)=IHInteger(TDInt,cf_u(9223372036854775808)))
+}
+
+example "TC152 limits 099: WInt IHWidth" {
+    assert(ih_limit(IHWInt,IHWidth)=IHInteger(TDInt,cf_u(64)))
+}
+
+example "TC152 limits 100: Exact8 signed PP maximum type/value" {
+    assert(ih_limit_export(IHExact(cf_u(8),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(127)),IHInteger(TDLong,cf_u(127))))
+}
+
+example "TC152 limits 101: Exact8 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHExact(cf_u(8),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(127)),IHInteger(TDLong,cf_u(126)))))
+}
+
+example "TC152 limits 102: Exact8 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHExact(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(255)),IHInteger(TDLong,cf_u(255))))
+}
+
+example "TC152 limits 103: Exact8 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHExact(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(255)),IHInteger(TDLong,cf_u(254)))))
+}
+
+example "TC152 limits 104: Exact16 signed PP maximum type/value" {
+    assert(ih_limit_export(IHExact(cf_u(16),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(32767)),IHInteger(TDLong,cf_u(32767))))
+}
+
+example "TC152 limits 105: Exact16 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHExact(cf_u(16),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(32767)),IHInteger(TDLong,cf_u(32766)))))
+}
+
+example "TC152 limits 106: Exact16 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHExact(cf_u(16),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(65535)),IHInteger(TDLong,cf_u(65535))))
+}
+
+example "TC152 limits 107: Exact16 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHExact(cf_u(16),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(65535)),IHInteger(TDLong,cf_u(65534)))))
+}
+
+example "TC152 limits 108: Exact64 signed PP maximum type/value" {
+    assert(ih_limit_export(IHExact(cf_u(64),cf_no()),IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 109: Exact64 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHExact(cf_u(64),cf_no()),IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 110: Exact64 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHExact(cf_u(64),cf_yes()),IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 111: Exact64 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHExact(cf_u(64),cf_yes()),IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 112: Least8 signed PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(8),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(127)),IHInteger(TDLong,cf_u(127))))
+}
+
+example "TC152 limits 113: Least8 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(8),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(127)),IHInteger(TDLong,cf_u(126)))))
+}
+
+example "TC152 limits 114: Least8 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(255)),IHInteger(TDLong,cf_u(255))))
+}
+
+example "TC152 limits 115: Least8 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(255)),IHInteger(TDLong,cf_u(254)))))
+}
+
+example "TC152 limits 116: Least16 signed PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(16),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(32767)),IHInteger(TDLong,cf_u(32767))))
+}
+
+example "TC152 limits 117: Least16 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(16),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(32767)),IHInteger(TDLong,cf_u(32766)))))
+}
+
+example "TC152 limits 118: Least16 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(16),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(65535)),IHInteger(TDLong,cf_u(65535))))
+}
+
+example "TC152 limits 119: Least16 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(16),cf_yes()),IHMaximum,IHInteger(TDInt,cf_u(65535)),IHInteger(TDLong,cf_u(65534)))))
+}
+
+example "TC152 limits 120: Least32 signed PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(32),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 121: Least32 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(32),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 122: Least32 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(32),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 123: Least32 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(32),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 124: Least64 signed PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(64),cf_no()),IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 125: Least64 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(64),cf_no()),IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 126: Least64 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHLeast(cf_u(64),cf_yes()),IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 127: Least64 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(64),cf_yes()),IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 128: Fast8 signed PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(8),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 129: Fast8 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(8),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 130: Fast8 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 131: Fast8 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 132: Fast16 signed PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(16),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 133: Fast16 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(16),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 134: Fast16 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(16),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 135: Fast16 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(16),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 136: Fast32 signed PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(32),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 137: Fast32 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(32),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 138: Fast32 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(32),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 139: Fast32 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(32),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 140: Fast64 signed PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(64),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 141: Fast64 signed wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(64),cf_no()),IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 142: Fast64 unsigned PP maximum type/value" {
+    assert(ih_limit_export(IHFast(cf_u(64),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 143: Fast64 unsigned wrong PP maximum" {
+    assert(¬(ih_limit_export(IHFast(cf_u(64),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 144: maximum False PP maximum type/value" {
+    assert(ih_limit_export(IHMax(cf_no()),IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 145: maximum False wrong PP maximum" {
+    assert(¬(ih_limit_export(IHMax(cf_no()),IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 146: maximum True PP maximum type/value" {
+    assert(ih_limit_export(IHMax(cf_yes()),IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 147: maximum True wrong PP maximum" {
+    assert(¬(ih_limit_export(IHMax(cf_yes()),IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 148: Size PP maximum type/value" {
+    assert(ih_limit_export(IHSize,IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551615))))
+}
+
+example "TC152 limits 149: Size wrong PP maximum" {
+    assert(¬(ih_limit_export(IHSize,IHMaximum,IHInteger(TDULong,cf_u(18446744073709551615)),IHInteger(TDULong,cf_u(18446744073709551614)))))
+}
+
+example "TC152 limits 150: Difference PP maximum type/value" {
+    assert(ih_limit_export(IHDifference,IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 151: Difference wrong PP maximum" {
+    assert(¬(ih_limit_export(IHDifference,IHMaximum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 152: SigAtomic PP maximum type/value" {
+    assert(ih_limit_export(IHSigAtomic,IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 153: SigAtomic wrong PP maximum" {
+    assert(¬(ih_limit_export(IHSigAtomic,IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 154: WChar PP maximum type/value" {
+    assert(ih_limit_export(IHWChar,IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 155: WChar wrong PP maximum" {
+    assert(¬(ih_limit_export(IHWChar,IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 156: WInt PP maximum type/value" {
+    assert(ih_limit_export(IHWInt,IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807))))
+}
+
+example "TC152 limits 157: WInt wrong PP maximum" {
+    assert(¬(ih_limit_export(IHWInt,IHMaximum,IHInteger(TDInt,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775806)))))
+}
+
+example "TC152 limits 158: nominal width not actual IHLeast(cf_u(32),cf_no())" {
+    assert(¬(ih_limit_export(IHLeast(cf_u(32),cf_no()),IHWidth,IHInteger(TDInt,cf_u(32)),IHInteger(TDLong,cf_u(32)))))
+}
+
+example "TC152 limits 159: nominal width not actual IHFast(cf_u(8),cf_yes())" {
+    assert(¬(ih_limit_export(IHFast(cf_u(8),cf_yes()),IHWidth,IHInteger(TDInt,cf_u(32)),IHInteger(TDLong,cf_u(32)))))
+}
+
+example "TC152 limits 160: UINT8_MAX not unsigned int" {
+    assert(¬(ih_limit_export(IHExact(cf_u(8),cf_yes()),IHMaximum,IHInteger(TDUInt,cf_u(255)),IHInteger(TDULong,cf_u(255)))))
+}
+
+example "TC152 limits 161: INT64_MIN not positive max" {
+    assert(¬(ih_limit_export(IHExact(cf_u(64),cf_no()),IHMinimum,IHInteger(TDLong,cf_u(9223372036854775807)),IHInteger(TDLong,cf_u(9223372036854775807)))))
+}

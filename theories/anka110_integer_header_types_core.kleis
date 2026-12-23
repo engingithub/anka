@@ -1,0 +1,45 @@
+// TC152: truthful selected integer names, no target integer ABI change.
+import "anka110_target_types_core.kleis"
+import "anka110_checked_integer_add_core.kleis"
+data IHName = IHExact(width : BitVec64,unsigned : Bool) | IHLeast(width : BitVec64,unsigned : Bool) |
+ IHFast(width : BitVec64,unsigned : Bool) | IHMax(unsigned : Bool) | IHPointer(unsigned : Bool) |
+ IHSize | IHDifference | IHSigAtomic | IHWChar | IHWInt
+data IHType = IHKind(kind : TDIntKind) | IHUnavailable
+define ih_width_supported(n : BitVec64) : Bool =
+ n=cf_u(8) ∨ n=cf_u(16) ∨ n=cf_u(32) ∨ n=cf_u(64)
+define ih_pair(k : TDIntKind,u : Bool) : IHType =
+ IHKind(if u then td_unsigned_peer(k) else k)
+define ih_exact(n : BitVec64,u : Bool) : IHType =
+ if n=cf_u(8) then ih_pair(TDSChar,u) else
+ if n=cf_u(16) then ih_pair(TDShort,u) else
+ if n=cf_u(64) then ih_pair(TDLong,u) else IHUnavailable
+// Select the least storage width (not necessarily the least rank among ties).
+// For least32, int is 64 bits; least64 and exact64 use canonical long.
+define ih_least(n : BitVec64,u : Bool) : IHType =
+ if n=cf_u(32) then ih_pair(TDInt,u) else ih_exact(n,u)
+// Selected register-sized fast aliases; no performance benchmark is asserted.
+define ih_fast(n : BitVec64,u : Bool) : IHType =
+ if ih_width_supported(n) then ih_pair(TDInt,u) else IHUnavailable
+define ih_type(n : IHName) : IHType = match n {
+ IHExact(w,u) => ih_exact(w,u) | IHLeast(w,u) => ih_least(w,u) |
+ IHFast(w,u) => ih_fast(w,u) | IHMax(u) => ih_pair(TDLong,u) |
+ IHPointer(u) => IHUnavailable |
+ IHSize => IHKind(td_size_type()) | IHDifference => IHKind(td_difference_type()) |
+ IHSigAtomic => IHKind(TDInt) | IHWChar => IHKind(TDInt) | IHWInt => IHKind(TDInt)
+}
+define ih_export(n : IHName, actual : IHType) : Bool = ih_type(n)=actual
+define ih_present(n : IHName) : Bool = ih_type(n)≠IHUnavailable
+// Canonical type identity, not just same bytes/signedness.
+define ih_compatible(n : IHName,actual : TDType) : Bool = match ih_type(n) {
+ IHKind(k) => actual=TDInteger(k) | IHUnavailable => cf_no()
+}
+define ih_object_bytes(n : IHName,k : TDIntKind,b : BitVec64) : Bool =
+ ih_export(n,IHKind(k)) ∧ b=td_bytes(k)
+
+// Alias use in checked addition is a projection to TC146, never a new
+// integer width, arithmetic path or permission to narrow silently.
+define ih_checked_add(dst : IHName,left : IHName,a : BitVec64,right : IHName,b : BitVec64) : CKResult =
+ match ih_type(dst) { IHUnavailable => CKInvalid | IHKind(k) =>
+ match ih_type(left) { IHUnavailable => CKInvalid | IHKind(ak) =>
+ match ih_type(right) { IHUnavailable => CKInvalid | IHKind(bk) =>
+ ck_add(k,ak,a,bk,b) } } }

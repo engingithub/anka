@@ -1,0 +1,882 @@
+// TC152 types; generated, formal only.
+import "anka110_integer_header_types_core.kleis"
+
+example "FALSE-TC152 types 001: Exact8 signed selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(8),cf_no()))=IHKind(TDSChar)))
+}
+
+example "FALSE-TC152 types 002: Exact8 signed present status" {
+    assert(¬(ih_present(IHExact(cf_u(8),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 003: Exact8 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHExact(cf_u(8),cf_no()),TDSChar,cf_u(1))))
+}
+
+example "FALSE-TC152 types 004: Exact8 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHExact(cf_u(8),cf_no()),TDSChar,cf_u(2)))))
+}
+
+example "FALSE-TC152 types 005: Exact8 signed canonical declaration" {
+    assert(¬(ih_compatible(IHExact(cf_u(8),cf_no()),TDInteger(TDSChar))))
+}
+
+example "FALSE-TC152 types 006: Exact8 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(8),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 007: Exact8 unsigned selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(8),cf_yes()))=IHKind(TDUChar)))
+}
+
+example "FALSE-TC152 types 008: Exact8 unsigned present status" {
+    assert(¬(ih_present(IHExact(cf_u(8),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 009: Exact8 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHExact(cf_u(8),cf_yes()),TDUChar,cf_u(1))))
+}
+
+example "FALSE-TC152 types 010: Exact8 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHExact(cf_u(8),cf_yes()),TDUChar,cf_u(2)))))
+}
+
+example "FALSE-TC152 types 011: Exact8 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHExact(cf_u(8),cf_yes()),TDInteger(TDUChar))))
+}
+
+example "FALSE-TC152 types 012: Exact8 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(8),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 013: Exact16 signed selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(16),cf_no()))=IHKind(TDShort)))
+}
+
+example "FALSE-TC152 types 014: Exact16 signed present status" {
+    assert(¬(ih_present(IHExact(cf_u(16),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 015: Exact16 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHExact(cf_u(16),cf_no()),TDShort,cf_u(2))))
+}
+
+example "FALSE-TC152 types 016: Exact16 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHExact(cf_u(16),cf_no()),TDShort,cf_u(3)))))
+}
+
+example "FALSE-TC152 types 017: Exact16 signed canonical declaration" {
+    assert(¬(ih_compatible(IHExact(cf_u(16),cf_no()),TDInteger(TDShort))))
+}
+
+example "FALSE-TC152 types 018: Exact16 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(16),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 019: Exact16 unsigned selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(16),cf_yes()))=IHKind(TDUShort)))
+}
+
+example "FALSE-TC152 types 020: Exact16 unsigned present status" {
+    assert(¬(ih_present(IHExact(cf_u(16),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 021: Exact16 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHExact(cf_u(16),cf_yes()),TDUShort,cf_u(2))))
+}
+
+example "FALSE-TC152 types 022: Exact16 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHExact(cf_u(16),cf_yes()),TDUShort,cf_u(3)))))
+}
+
+example "FALSE-TC152 types 023: Exact16 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHExact(cf_u(16),cf_yes()),TDInteger(TDUShort))))
+}
+
+example "FALSE-TC152 types 024: Exact16 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(16),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 025: Exact32 signed selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(32),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 026: Exact32 signed present status" {
+    assert(¬(ih_present(IHExact(cf_u(32),cf_no()))=cf_no()))
+}
+
+example "FALSE-TC152 types 027: Exact32 signed cannot masquerade as long" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(32),cf_no()),TDInteger(TDLong)))))
+}
+
+example "FALSE-TC152 types 028: Exact32 unsigned selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(32),cf_yes()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 029: Exact32 unsigned present status" {
+    assert(¬(ih_present(IHExact(cf_u(32),cf_yes()))=cf_no()))
+}
+
+example "FALSE-TC152 types 030: Exact32 unsigned cannot masquerade as long" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(32),cf_yes()),TDInteger(TDLong)))))
+}
+
+example "FALSE-TC152 types 031: Exact64 signed selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(64),cf_no()))=IHKind(TDLong)))
+}
+
+example "FALSE-TC152 types 032: Exact64 signed present status" {
+    assert(¬(ih_present(IHExact(cf_u(64),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 033: Exact64 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHExact(cf_u(64),cf_no()),TDLong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 034: Exact64 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHExact(cf_u(64),cf_no()),TDLong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 035: Exact64 signed canonical declaration" {
+    assert(¬(ih_compatible(IHExact(cf_u(64),cf_no()),TDInteger(TDLong))))
+}
+
+example "FALSE-TC152 types 036: Exact64 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(64),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 037: Exact64 unsigned selected alias" {
+    assert(¬(ih_type(IHExact(cf_u(64),cf_yes()))=IHKind(TDULong)))
+}
+
+example "FALSE-TC152 types 038: Exact64 unsigned present status" {
+    assert(¬(ih_present(IHExact(cf_u(64),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 039: Exact64 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHExact(cf_u(64),cf_yes()),TDULong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 040: Exact64 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHExact(cf_u(64),cf_yes()),TDULong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 041: Exact64 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHExact(cf_u(64),cf_yes()),TDInteger(TDULong))))
+}
+
+example "FALSE-TC152 types 042: Exact64 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHExact(cf_u(64),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 043: Least8 signed selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(8),cf_no()))=IHKind(TDSChar)))
+}
+
+example "FALSE-TC152 types 044: Least8 signed present status" {
+    assert(¬(ih_present(IHLeast(cf_u(8),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 045: Least8 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(8),cf_no()),TDSChar,cf_u(1))))
+}
+
+example "FALSE-TC152 types 046: Least8 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(8),cf_no()),TDSChar,cf_u(2)))))
+}
+
+example "FALSE-TC152 types 047: Least8 signed canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(8),cf_no()),TDInteger(TDSChar))))
+}
+
+example "FALSE-TC152 types 048: Least8 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(8),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 049: Least8 unsigned selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(8),cf_yes()))=IHKind(TDUChar)))
+}
+
+example "FALSE-TC152 types 050: Least8 unsigned present status" {
+    assert(¬(ih_present(IHLeast(cf_u(8),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 051: Least8 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(8),cf_yes()),TDUChar,cf_u(1))))
+}
+
+example "FALSE-TC152 types 052: Least8 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(8),cf_yes()),TDUChar,cf_u(2)))))
+}
+
+example "FALSE-TC152 types 053: Least8 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(8),cf_yes()),TDInteger(TDUChar))))
+}
+
+example "FALSE-TC152 types 054: Least8 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(8),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 055: Least16 signed selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(16),cf_no()))=IHKind(TDShort)))
+}
+
+example "FALSE-TC152 types 056: Least16 signed present status" {
+    assert(¬(ih_present(IHLeast(cf_u(16),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 057: Least16 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(16),cf_no()),TDShort,cf_u(2))))
+}
+
+example "FALSE-TC152 types 058: Least16 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(16),cf_no()),TDShort,cf_u(3)))))
+}
+
+example "FALSE-TC152 types 059: Least16 signed canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(16),cf_no()),TDInteger(TDShort))))
+}
+
+example "FALSE-TC152 types 060: Least16 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(16),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 061: Least16 unsigned selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(16),cf_yes()))=IHKind(TDUShort)))
+}
+
+example "FALSE-TC152 types 062: Least16 unsigned present status" {
+    assert(¬(ih_present(IHLeast(cf_u(16),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 063: Least16 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(16),cf_yes()),TDUShort,cf_u(2))))
+}
+
+example "FALSE-TC152 types 064: Least16 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(16),cf_yes()),TDUShort,cf_u(3)))))
+}
+
+example "FALSE-TC152 types 065: Least16 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(16),cf_yes()),TDInteger(TDUShort))))
+}
+
+example "FALSE-TC152 types 066: Least16 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(16),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 067: Least32 signed selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(32),cf_no()))=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 068: Least32 signed present status" {
+    assert(¬(ih_present(IHLeast(cf_u(32),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 069: Least32 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(32),cf_no()),TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 070: Least32 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(32),cf_no()),TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 071: Least32 signed canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(32),cf_no()),TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 072: Least32 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(32),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 073: Least32 unsigned selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(32),cf_yes()))=IHKind(TDUInt)))
+}
+
+example "FALSE-TC152 types 074: Least32 unsigned present status" {
+    assert(¬(ih_present(IHLeast(cf_u(32),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 075: Least32 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(32),cf_yes()),TDUInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 076: Least32 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(32),cf_yes()),TDUInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 077: Least32 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(32),cf_yes()),TDInteger(TDUInt))))
+}
+
+example "FALSE-TC152 types 078: Least32 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(32),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 079: Least64 signed selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(64),cf_no()))=IHKind(TDLong)))
+}
+
+example "FALSE-TC152 types 080: Least64 signed present status" {
+    assert(¬(ih_present(IHLeast(cf_u(64),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 081: Least64 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(64),cf_no()),TDLong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 082: Least64 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(64),cf_no()),TDLong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 083: Least64 signed canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(64),cf_no()),TDInteger(TDLong))))
+}
+
+example "FALSE-TC152 types 084: Least64 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(64),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 085: Least64 unsigned selected alias" {
+    assert(¬(ih_type(IHLeast(cf_u(64),cf_yes()))=IHKind(TDULong)))
+}
+
+example "FALSE-TC152 types 086: Least64 unsigned present status" {
+    assert(¬(ih_present(IHLeast(cf_u(64),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 087: Least64 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHLeast(cf_u(64),cf_yes()),TDULong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 088: Least64 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHLeast(cf_u(64),cf_yes()),TDULong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 089: Least64 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHLeast(cf_u(64),cf_yes()),TDInteger(TDULong))))
+}
+
+example "FALSE-TC152 types 090: Least64 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHLeast(cf_u(64),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 091: Fast8 signed selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(8),cf_no()))=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 092: Fast8 signed present status" {
+    assert(¬(ih_present(IHFast(cf_u(8),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 093: Fast8 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(8),cf_no()),TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 094: Fast8 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(8),cf_no()),TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 095: Fast8 signed canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(8),cf_no()),TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 096: Fast8 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(8),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 097: Fast8 unsigned selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(8),cf_yes()))=IHKind(TDUInt)))
+}
+
+example "FALSE-TC152 types 098: Fast8 unsigned present status" {
+    assert(¬(ih_present(IHFast(cf_u(8),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 099: Fast8 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(8),cf_yes()),TDUInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 100: Fast8 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(8),cf_yes()),TDUInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 101: Fast8 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(8),cf_yes()),TDInteger(TDUInt))))
+}
+
+example "FALSE-TC152 types 102: Fast8 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(8),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 103: Fast16 signed selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(16),cf_no()))=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 104: Fast16 signed present status" {
+    assert(¬(ih_present(IHFast(cf_u(16),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 105: Fast16 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(16),cf_no()),TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 106: Fast16 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(16),cf_no()),TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 107: Fast16 signed canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(16),cf_no()),TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 108: Fast16 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(16),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 109: Fast16 unsigned selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(16),cf_yes()))=IHKind(TDUInt)))
+}
+
+example "FALSE-TC152 types 110: Fast16 unsigned present status" {
+    assert(¬(ih_present(IHFast(cf_u(16),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 111: Fast16 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(16),cf_yes()),TDUInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 112: Fast16 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(16),cf_yes()),TDUInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 113: Fast16 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(16),cf_yes()),TDInteger(TDUInt))))
+}
+
+example "FALSE-TC152 types 114: Fast16 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(16),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 115: Fast32 signed selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(32),cf_no()))=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 116: Fast32 signed present status" {
+    assert(¬(ih_present(IHFast(cf_u(32),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 117: Fast32 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(32),cf_no()),TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 118: Fast32 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(32),cf_no()),TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 119: Fast32 signed canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(32),cf_no()),TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 120: Fast32 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(32),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 121: Fast32 unsigned selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(32),cf_yes()))=IHKind(TDUInt)))
+}
+
+example "FALSE-TC152 types 122: Fast32 unsigned present status" {
+    assert(¬(ih_present(IHFast(cf_u(32),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 123: Fast32 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(32),cf_yes()),TDUInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 124: Fast32 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(32),cf_yes()),TDUInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 125: Fast32 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(32),cf_yes()),TDInteger(TDUInt))))
+}
+
+example "FALSE-TC152 types 126: Fast32 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(32),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 127: Fast64 signed selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(64),cf_no()))=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 128: Fast64 signed present status" {
+    assert(¬(ih_present(IHFast(cf_u(64),cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 129: Fast64 signed exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(64),cf_no()),TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 130: Fast64 signed wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(64),cf_no()),TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 131: Fast64 signed canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(64),cf_no()),TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 132: Fast64 signed wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(64),cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 133: Fast64 unsigned selected alias" {
+    assert(¬(ih_type(IHFast(cf_u(64),cf_yes()))=IHKind(TDUInt)))
+}
+
+example "FALSE-TC152 types 134: Fast64 unsigned present status" {
+    assert(¬(ih_present(IHFast(cf_u(64),cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 135: Fast64 unsigned exact object bytes" {
+    assert(¬(ih_object_bytes(IHFast(cf_u(64),cf_yes()),TDUInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 136: Fast64 unsigned wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHFast(cf_u(64),cf_yes()),TDUInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 137: Fast64 unsigned canonical declaration" {
+    assert(¬(ih_compatible(IHFast(cf_u(64),cf_yes()),TDInteger(TDUInt))))
+}
+
+example "FALSE-TC152 types 138: Fast64 unsigned wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHFast(cf_u(64),cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 139: maximum False selected alias" {
+    assert(¬(ih_type(IHMax(cf_no()))=IHKind(TDLong)))
+}
+
+example "FALSE-TC152 types 140: maximum False present status" {
+    assert(¬(ih_present(IHMax(cf_no()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 141: maximum False exact object bytes" {
+    assert(¬(ih_object_bytes(IHMax(cf_no()),TDLong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 142: maximum False wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHMax(cf_no()),TDLong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 143: maximum False canonical declaration" {
+    assert(¬(ih_compatible(IHMax(cf_no()),TDInteger(TDLong))))
+}
+
+example "FALSE-TC152 types 144: maximum False wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHMax(cf_no()),TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 145: pointer integer False selected alias" {
+    assert(¬(ih_type(IHPointer(cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 146: pointer integer False present status" {
+    assert(¬(ih_present(IHPointer(cf_no()))=cf_no()))
+}
+
+example "FALSE-TC152 types 147: pointer integer False cannot masquerade as long" {
+    assert(¬(¬(ih_compatible(IHPointer(cf_no()),TDInteger(TDLong)))))
+}
+
+example "FALSE-TC152 types 148: maximum True selected alias" {
+    assert(¬(ih_type(IHMax(cf_yes()))=IHKind(TDULong)))
+}
+
+example "FALSE-TC152 types 149: maximum True present status" {
+    assert(¬(ih_present(IHMax(cf_yes()))=cf_yes()))
+}
+
+example "FALSE-TC152 types 150: maximum True exact object bytes" {
+    assert(¬(ih_object_bytes(IHMax(cf_yes()),TDULong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 151: maximum True wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHMax(cf_yes()),TDULong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 152: maximum True canonical declaration" {
+    assert(¬(ih_compatible(IHMax(cf_yes()),TDInteger(TDULong))))
+}
+
+example "FALSE-TC152 types 153: maximum True wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHMax(cf_yes()),TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 154: pointer integer True selected alias" {
+    assert(¬(ih_type(IHPointer(cf_yes()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 155: pointer integer True present status" {
+    assert(¬(ih_present(IHPointer(cf_yes()))=cf_no()))
+}
+
+example "FALSE-TC152 types 156: pointer integer True cannot masquerade as long" {
+    assert(¬(¬(ih_compatible(IHPointer(cf_yes()),TDInteger(TDLong)))))
+}
+
+example "FALSE-TC152 types 157: Size selected alias" {
+    assert(¬(ih_type(IHSize)=IHKind(TDULong)))
+}
+
+example "FALSE-TC152 types 158: Size present status" {
+    assert(¬(ih_present(IHSize)=cf_yes()))
+}
+
+example "FALSE-TC152 types 159: Size exact object bytes" {
+    assert(¬(ih_object_bytes(IHSize,TDULong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 160: Size wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHSize,TDULong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 161: Size canonical declaration" {
+    assert(¬(ih_compatible(IHSize,TDInteger(TDULong))))
+}
+
+example "FALSE-TC152 types 162: Size wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHSize,TDInteger(TDULongLong)))))
+}
+
+example "FALSE-TC152 types 163: Difference selected alias" {
+    assert(¬(ih_type(IHDifference)=IHKind(TDLong)))
+}
+
+example "FALSE-TC152 types 164: Difference present status" {
+    assert(¬(ih_present(IHDifference)=cf_yes()))
+}
+
+example "FALSE-TC152 types 165: Difference exact object bytes" {
+    assert(¬(ih_object_bytes(IHDifference,TDLong,cf_u(8))))
+}
+
+example "FALSE-TC152 types 166: Difference wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHDifference,TDLong,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 167: Difference canonical declaration" {
+    assert(¬(ih_compatible(IHDifference,TDInteger(TDLong))))
+}
+
+example "FALSE-TC152 types 168: Difference wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHDifference,TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 169: SigAtomic selected alias" {
+    assert(¬(ih_type(IHSigAtomic)=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 170: SigAtomic present status" {
+    assert(¬(ih_present(IHSigAtomic)=cf_yes()))
+}
+
+example "FALSE-TC152 types 171: SigAtomic exact object bytes" {
+    assert(¬(ih_object_bytes(IHSigAtomic,TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 172: SigAtomic wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHSigAtomic,TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 173: SigAtomic canonical declaration" {
+    assert(¬(ih_compatible(IHSigAtomic,TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 174: SigAtomic wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHSigAtomic,TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 175: WChar selected alias" {
+    assert(¬(ih_type(IHWChar)=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 176: WChar present status" {
+    assert(¬(ih_present(IHWChar)=cf_yes()))
+}
+
+example "FALSE-TC152 types 177: WChar exact object bytes" {
+    assert(¬(ih_object_bytes(IHWChar,TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 178: WChar wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHWChar,TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 179: WChar canonical declaration" {
+    assert(¬(ih_compatible(IHWChar,TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 180: WChar wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHWChar,TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 181: WInt selected alias" {
+    assert(¬(ih_type(IHWInt)=IHKind(TDInt)))
+}
+
+example "FALSE-TC152 types 182: WInt present status" {
+    assert(¬(ih_present(IHWInt)=cf_yes()))
+}
+
+example "FALSE-TC152 types 183: WInt exact object bytes" {
+    assert(¬(ih_object_bytes(IHWInt,TDInt,cf_u(8))))
+}
+
+example "FALSE-TC152 types 184: WInt wrong byte extent" {
+    assert(¬(¬(ih_object_bytes(IHWInt,TDInt,cf_u(9)))))
+}
+
+example "FALSE-TC152 types 185: WInt canonical declaration" {
+    assert(¬(ih_compatible(IHWInt,TDInteger(TDInt))))
+}
+
+example "FALSE-TC152 types 186: WInt wrong canonical rank" {
+    assert(¬(¬(ih_compatible(IHWInt,TDInteger(TDLongLong)))))
+}
+
+example "FALSE-TC152 types 187: Exact unsupported 0" {
+    assert(¬(ih_type(IHExact(cf_u(0),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 188: Least unsupported 0" {
+    assert(¬(ih_type(IHLeast(cf_u(0),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 189: Fast unsupported 0" {
+    assert(¬(ih_type(IHFast(cf_u(0),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 190: Exact unsupported 1" {
+    assert(¬(ih_type(IHExact(cf_u(1),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 191: Least unsupported 1" {
+    assert(¬(ih_type(IHLeast(cf_u(1),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 192: Fast unsupported 1" {
+    assert(¬(ih_type(IHFast(cf_u(1),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 193: Exact unsupported 7" {
+    assert(¬(ih_type(IHExact(cf_u(7),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 194: Least unsupported 7" {
+    assert(¬(ih_type(IHLeast(cf_u(7),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 195: Fast unsupported 7" {
+    assert(¬(ih_type(IHFast(cf_u(7),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 196: Exact unsupported 24" {
+    assert(¬(ih_type(IHExact(cf_u(24),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 197: Least unsupported 24" {
+    assert(¬(ih_type(IHLeast(cf_u(24),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 198: Fast unsupported 24" {
+    assert(¬(ih_type(IHFast(cf_u(24),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 199: Exact unsupported 63" {
+    assert(¬(ih_type(IHExact(cf_u(63),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 200: Least unsupported 63" {
+    assert(¬(ih_type(IHLeast(cf_u(63),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 201: Fast unsupported 63" {
+    assert(¬(ih_type(IHFast(cf_u(63),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 202: Exact unsupported 65" {
+    assert(¬(ih_type(IHExact(cf_u(65),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 203: Least unsupported 65" {
+    assert(¬(ih_type(IHLeast(cf_u(65),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 204: Fast unsupported 65" {
+    assert(¬(ih_type(IHFast(cf_u(65),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 205: Exact unsupported 128" {
+    assert(¬(ih_type(IHExact(cf_u(128),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 206: Least unsupported 128" {
+    assert(¬(ih_type(IHLeast(cf_u(128),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 207: Fast unsupported 128" {
+    assert(¬(ih_type(IHFast(cf_u(128),cf_no()))=IHUnavailable))
+}
+
+example "FALSE-TC152 types 208: exact8 not unsigned" {
+    assert(¬(¬(ih_export(IHExact(cf_u(8),cf_no()),IHKind(TDUChar)))))
+}
+
+example "FALSE-TC152 types 209: exact16 not unsigned" {
+    assert(¬(¬(ih_export(IHExact(cf_u(16),cf_no()),IHKind(TDUShort)))))
+}
+
+example "FALSE-TC152 types 210: exact64 not unsigned" {
+    assert(¬(¬(ih_export(IHExact(cf_u(64),cf_no()),IHKind(TDULong)))))
+}
+
+example "FALSE-TC152 types 211: TC137 pointer bytes unchanged" {
+    assert(¬(th_sizeof(THProtectedPointerSize)=cf_u(16)))
+}
+
+example "FALSE-TC152 types 212: size_t rank unchanged" {
+    assert(¬(td_size_type()=TDULong))
+}
+
+example "FALSE-TC152 types 213: ptrdiff_t rank unchanged" {
+    assert(¬(td_difference_type()=TDLong))
+}
+
+example "FALSE-TC152 types 214: TC146 uint8 overflow" {
+    assert(¬(ih_checked_add(IHExact(cf_u(8),cf_yes()),IHExact(cf_u(8),cf_yes()),cf_u(255),IHExact(cf_u(8),cf_yes()),cf_u(1))=CKComputed(TDUChar,cf_u(0),cf_yes())))
+}
+
+example "FALSE-TC152 types 215: TC146 least32 holds 2^32" {
+    assert(¬(ih_checked_add(IHLeast(cf_u(32),cf_yes()),IHLeast(cf_u(32),cf_yes()),cf_u(4294967295),IHLeast(cf_u(32),cf_yes()),cf_u(1))=CKComputed(TDUInt,cf_u(4294967296),cf_no())))
+}
+
+example "FALSE-TC152 types 216: TC146 uint64 overflow" {
+    assert(¬(ih_checked_add(IHExact(cf_u(64),cf_yes()),IHExact(cf_u(64),cf_yes()),cf_u(18446744073709551615),IHExact(cf_u(64),cf_yes()),cf_u(1))=CKComputed(TDULong,cf_u(0),cf_yes())))
+}
+
+example "FALSE-TC152 types 217: TC146 intmax overflow" {
+    assert(¬(ih_checked_add(IHMax(cf_no()),IHMax(cf_no()),cf_u(9223372036854775807),IHMax(cf_no()),cf_u(1))=CKComputed(TDLong,cf_u(9223372036854775808),cf_yes())))
+}
+
+example "FALSE-TC152 types 218: TC146 absent destination" {
+    assert(¬(ih_checked_add(IHExact(cf_u(32),cf_no()),IHExact(cf_u(8),cf_yes()),cf_u(1),IHExact(cf_u(8),cf_yes()),cf_u(1))=CKInvalid))
+}
+
+example "FALSE-TC152 types 219: TC146 absent left" {
+    assert(¬(ih_checked_add(IHExact(cf_u(8),cf_yes()),IHPointer(cf_no()),cf_u(1),IHExact(cf_u(8),cf_yes()),cf_u(1))=CKInvalid))
+}
+
+example "FALSE-TC152 types 220: TC146 absent right" {
+    assert(¬(ih_checked_add(IHExact(cf_u(8),cf_yes()),IHExact(cf_u(8),cf_yes()),cf_u(1),IHExact(cf_u(32),cf_yes()),cf_u(1))=CKInvalid))
+}

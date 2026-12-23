@@ -1,5 +1,11 @@
 # AnkaCC, AnkaPP and AnkaLD
 
+[TC152 integer header](../../../docs/INTEGER_HEADER_RUNTIME.md) adds target
+`stdint.h` and checked constant expansion in the shared PP136 preprocessor,
+without changing the two compiler emitters or integer/pointer ABI. Native
+checks and [laptop exact fixed point, protected guest acceptance and full
+regression](../../../docs/INTEGER_HEADER_ACCEPTANCE.md) passed.
+
 [TC151 checked array count](../../../docs/ARRAY_COUNT_RUNTIME.md) provides the GNU
 portability header `stdcountof.h` through both compiler paths (native diagnostics
 passed; exact [laptop fixed point, guest acceptance, full regression and corrected-Kleis revalidation](../../../docs/ARRAY_COUNT_ACCEPTANCE.md) passed).

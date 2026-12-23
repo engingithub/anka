@@ -107,7 +107,7 @@ return 42 without byte output; the ABI-2 storage checkpoint must show zero
 transient retention. The ordinary preflight uses the existing large compiler
 storage profile unless the developer selects another.
 
-No Rust compile or Rust test was run remotely. The [developer laptop evidence](ARRAY_COUNT_ACCEPTANCE.md) now confirms exact compiler convergence and protected guest execution (575.61s), including all six compile/link combinations, twelve successful launches and zero ABI-2 transient retention. The subsequent full ordinary regression passed (2,590 passed, zero failed, 52 ignored; 3,167.82s). Additionally, after Kleis PR #95 corrected integer precision, all seven Anka gates revalidated (2,067 positive / 2,067 hostile, 98 theory files, 228 supporting executions). This closes TC151 compiler/runtime acceptance. The fresh pinned dependency audit remains a separate next step.
+No Rust compile or Rust test was run remotely. The [developer laptop evidence](ARRAY_COUNT_ACCEPTANCE.md) now confirms exact compiler convergence and protected guest execution (575.61s), including all six compile/link combinations, twelve successful launches and zero ABI-2 transient retention. The subsequent full ordinary regression passed (2,590 passed, zero failed, 52 ignored; 3,167.82s). Additionally, after Kleis PR #95 corrected integer precision, all seven Anka gates revalidated (2,067 positive / 2,067 hostile, 98 theory files, 228 supporting executions). This closes TC151 compiler/runtime acceptance. The [separate post-merge pinned dependency audit](POST_TC151_DEPENDENCY_AUDIT.md) has since measured stdint.h as the next regex blocker.
 
 The previous audit reached the pinned GNU regex include of
 `stdcountof.h`; all 16 nano units reached `curses.h`. The target header
@@ -115,10 +115,10 @@ will be discovered by the existing diagnostic dependency bundle's target
 header inventory. No host configure result or new feature macro is
 introduced. The exact nano archive was unavailable here; the source
 inventory checks the pinned gettext templates and records the inherited
-FM150 nano evidence. The fresh pinned inventory and full dependency audit
-must run on the laptop to identify the next *actual* source blocker,
-not an inferred one. These native diagnostics do not constitute any upstream
-library or nano build.
+FM150 nano evidence. The exact nano archive was subsequently recovered and hash-verified; the
+[post-merge native audit](POST_TC151_DEPENDENCY_AUDIT.md) ran with all
+three pinned archives and confirmed the next *actual* blocker, stdint.h.
+These native diagnostics do not constitute any upstream library or nano build.
 
 ## Laptop commands
 

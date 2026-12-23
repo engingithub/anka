@@ -1,0 +1,20 @@
+// TC152: macro existence, values and canonical promoted types.
+import "anka110_integer_header_types_core.kleis"
+data IHMacro = IHMinimum | IHMaximum | IHWidth
+data IHValue = IHInteger(kind : TDIntKind,word : BitVec64) | IHNoValue
+define ih_limit(n : IHName,m : IHMacro) : IHValue = match ih_type(n) {
+ IHUnavailable => IHNoValue |
+ IHKind(k) => match m {
+  IHMinimum => if td_unsigned(k) then IHNoValue else IHInteger(th_limit_type(k),th_limit_min(k)) |
+  IHMaximum => IHInteger(th_limit_type(k),th_limit_max(k)) |
+  IHWidth => IHInteger(TDInt,td_width(k))
+ }
+}
+// Integer constants must be observable in #if too. PP uses the maximum
+// signed/unsigned model; this does not change the C expression's rank.
+define ih_pp_value(v : IHValue) : IHValue = match v {
+ IHNoValue => IHNoValue |
+ IHInteger(k,w) => IHInteger(if td_unsigned(k) then TDULong else TDLong,w)
+}
+define ih_limit_export(n : IHName,m : IHMacro, c : IHValue, pp : IHValue) : Bool =
+ c=ih_limit(n,m) ∧ pp=ih_pp_value(c)

@@ -1,0 +1,60 @@
+{
+  "base_main": "10fc2d49808b5d142134bf22d43bb9dcfabef5ef",
+  "source_archive": "Archive(20261223-174922).zip",
+  "source_archive_sha256": "52fedfe43722fbb0f03821b3b57b0456e917aae9cbab82e2734ac341111f438e",
+  "source_archive_file_count": 2524,
+  "laptop_formal_log_original_sha256": "b88a6a0e0f18337d38792bfb30bd30353c90b8442f28d26085e0425e842f926f",
+  "laptop_formal_log_note": "Verbatim line text with trailing whitespace trimmed and LF normalized for repository hygiene. User supplied output, not remotely executed.",
+  "audit_source_matches_delivery": true,
+  "native_source_matches_delivery": true,
+  "native_test_counts": {
+    "test_anka110_integer_header": 10,
+    "test_anka110_integer_header_compiler": 7,
+    "test_anka110_bootstrap_source": 6,
+    "test_anka110_types": 14,
+    "test_anka110_preprocessing": 21,
+    "test_anka110_target_configuration": 8,
+    "test_anka110_nano_target": 6,
+    "test_anka110_stdio_runtime": 26,
+    "test_anka110_checked_integer_compiler": 6,
+    "test_anka110_array_count_compiler": 6,
+    "test_anka110_regex_audit": 17
+  },
+  "native_total_test_count": 127,
+  "accepted_dependency_artifact_hashes_unchanged": 25,
+  "changed_preprocessing_sites": [
+    [
+      "gnu-gettext",
+      "gettext-runtime/intl/gnulib-lib/printf-args.c",
+      0,
+      null,
+      null
+    ],
+    [
+      "gnu-gettext",
+      "gettext-runtime/intl/gnulib-lib/printf-parse.c",
+      0,
+      null,
+      null
+    ],
+    [
+      "gnu-gettext",
+      "gettext-runtime/intl/gnulib-lib/wprintf-parse.c",
+      0,
+      null,
+      null
+    ],
+    [
+      "gnu-regex",
+      "lib/regex.c",
+      2,
+      "lib/gettext.h",
+      {
+        "line": 26,
+        "offset": 1075,
+        "text": "# include <libintl.h>"
+      }
+    ]
+  ],
+  "remote_rust_compilation_or_tests": false
+}

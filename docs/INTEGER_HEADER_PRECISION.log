@@ -1,0 +1,13 @@
+Kleis uploaded Linux binary version: kleis 1.0.0
+FM12 precision reproducer (direct and compound):
+✅ direct
+✅ compound
+
+✅ 2 examples passed
+Opposite assertions (expected exit 1 and two explicit Z3 disproofs):
+❌ direct opposite
+   Assertion disproved by Z3. Counterexample:
+❌ compound opposite
+   Assertion disproved by Z3. Counterexample:
+
+❌ 0/2 examples passed (2 failed)

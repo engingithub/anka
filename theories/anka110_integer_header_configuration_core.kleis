@@ -1,0 +1,21 @@
+// TC152: checked target-owned header facts; no host or inferred presence.
+import "anka110_integer_header_limits_core.kleis"
+import "anka110_target_configuration_core.kleis"
+data IHHeader = IHHeader(target : BitVec(256),provider : BitVec(256),
+ authorized : Bool,guarded : Bool,aliases : Bool,limits : Bool,constants : Bool,
+ pp : Bool,optional_omitted : Bool,shared : Bool,host : Bool)
+define ih_header_ready(h : IHHeader,target : BitVec(256),selected : BitVec(256)) : Bool =
+ match h { IHHeader(t,p,a,g,ty,l,c,pp,o,s,host) =>
+ t=target ∧ p=selected ∧ target≠cf_id(0) ∧ selected≠cf_id(0) ∧
+ a ∧ g ∧ ty ∧ l ∧ c ∧ pp ∧ o ∧ s ∧ ¬host }
+ // Observations must come from checked header validators; missing evidence is unknown.
+define ih_header_fact(h : IHHeader,target : BitVec(256),selected : BitVec(256),o : THObservation) : THFact =
+ let fact=th_fact(o,target,THHeaderEvidence) in
+ if fact=THPresent then (if ih_header_ready(h,target,selected) then THPresent else THUnknown)
+ else fact
+define ih_have_stdint(h : IHHeader,target : BitVec(256),selected : BitVec(256),o : THObservation) : THMacro =
+ th_config_macro(ih_header_fact(h,target,selected,o),THPresenceMacro)
+// A header version claim is not inferred from the existence of a file or a
+// subset of probes. Full standard-header review is separately validated.
+define ih_version_claim(h : IHHeader,target : BitVec(256),selected : BitVec(256),reviewed : Bool,observed : IHValue) : Bool =
+ ih_header_ready(h,target,selected) ∧ reviewed ∧ observed=IHInteger(TDLong,cf_u(202311))

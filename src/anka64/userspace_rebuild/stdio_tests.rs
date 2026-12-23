@@ -19,6 +19,7 @@ fn bundle(source:&[u8])->SourceBundle {
         ("stdarg.h",include_bytes!("../../../userspace/include/stdarg.h")),
         ("errno.h",include_bytes!("../../../userspace/include/errno.h")),
         ("stdlib.h",include_bytes!("../../../userspace/include/stdlib.h")),
+        ("stdint.h",include_bytes!("../../../userspace/include/stdint.h")),
         ("inttypes.h",include_bytes!("../../../userspace/include/inttypes.h")),
         ("dirent.h",include_bytes!("../../../userspace/include/dirent.h")),
         ("locale.h",include_bytes!("../../../userspace/include/locale.h")),

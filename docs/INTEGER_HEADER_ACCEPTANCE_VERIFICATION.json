@@ -1,0 +1,95 @@
+{
+  "task": "TC152",
+  "date": "2026-12-23",
+  "status": "accepted",
+  "evidence_scope": "Summary derived from supplied laptop console log, reported separate full-regression output, current source archive and earlier formal/native records; not a raw laptop runner JSON or measurement of the running binary.",
+  "base_main": "10fc2d49808b5d142134bf22d43bb9dcfabef5ef",
+  "source_archive": {
+    "name": "Archive(20261223-194200).zip",
+    "sha256": "304b77f14e385d97bd7fb429c2b9fbc62496b6187a938f42af36532b73f24da3",
+    "guest_archive_name": "Archive(20261223-184012).zip",
+    "guest_archive_sha256": "2aff4a4057c6c05e8047a915ddebff38412c3ce0a8346150c066343a855a31f7",
+    "archive_member_names_sizes_and_crc_match": true,
+    "runtime_delivery_files_matched": 37,
+    "exact_native_source_hashes_matched": 1943,
+    "exact_audit_source_hashes_matched": 268,
+    "exact_predecessor_hashes_matched": 21
+  },
+  "kleis": {
+    "positive": 652,
+    "explicitly_disproved_hostile": 652,
+    "supporting_python_checks": 10,
+    "log": "INTEGER_HEADER_LAPTOP_KLEIS.log"
+  },
+  "native": {
+    "tests_passed": 127,
+    "suites": 11,
+    "native_preflight_passed": true,
+    "record": "INTEGER_HEADER_NATIVE_VERIFICATION.json"
+  },
+  "guest": {
+    "selection": "--guest-only",
+    "console_log": "INTEGER_HEADER_LAPTOP_GUEST.log",
+    "original_console_sha256": "671cc51e2c492e12003d82440bcef25f2c704e1ccd2a232f230d1fa0b2172b12",
+    "saved_console_sha256": "70a7fed8b43e82f6c2ee97a0d1ed671e045adddeb977a03657ea3e7c3bce8226",
+    "console_normalization": "Trailing whitespace trimmed and line endings normalized to LF. Repeated runner tails retained; they are not separate tests.",
+    "release_build_watchdog_seconds": 18.993,
+    "focused": {
+      "passed": 1,
+      "failed": 0,
+      "elapsed_seconds": 0.02
+    },
+    "fixed_point": {
+      "aom_bytes": 777896,
+      "linked_image_bytes": 506448,
+      "complete_bytes_equal_asserted": true
+    },
+    "protected_producer_image_bytes": 3622936,
+    "cases": 2,
+    "paths": [
+      "Stage-3",
+      "ABI-2"
+    ],
+    "fresh_launches_asserted": 8,
+    "expected_exit": 42,
+    "byte_output_empty_asserted": true,
+    "malformed_constant_refusals_asserted": 4,
+    "abi2_transient_retention_bytes": [
+      0,
+      0
+    ],
+    "passed": 1,
+    "failed": 0,
+    "elapsed_seconds": 621.86,
+    "host_watchdog_exit": 0,
+    "host_watchdog_seconds": 621.889
+  },
+  "full_regression": {
+    "selection": "--full-regression",
+    "evidence": "developer-reported summary only",
+    "summary_file": "INTEGER_HEADER_LAPTOP_REGRESSION_SUMMARY.log",
+    "passed": 2591,
+    "failed": 0,
+    "ignored": 53,
+    "measured": 0,
+    "filtered_out": 0,
+    "elapsed_seconds": 3160.26,
+    "host_watchdog_exit": 0,
+    "host_watchdog_seconds": 3160.31,
+    "raw_log_supplied": false,
+    "raw_result_json_supplied": false
+  },
+  "native_dependency_audit": {
+    "record": "INTEGER_HEADER_DEPENDENCY_AUDIT.json",
+    "scope": "native diagnostics, not complete guest dependency builds",
+    "units": 207,
+    "compiler_reached": 74,
+    "accepted_by_both": 25,
+    "accepted_artifact_hashes_unchanged": 25,
+    "regex_next_blocker": "lib/gettext.h:26: libintl.h",
+    "gettext_printf_assumption": "int32_t at printf-args.h:130",
+    "nano_units_blocked_at_curses_h": 16
+  },
+  "remote_rust_compile_or_tests": false,
+  "production_code_policy_or_theory_changes_in_acceptance_packet": false
+}
